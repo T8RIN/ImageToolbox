@@ -1864,7 +1864,7 @@ or click one of the badges below.
 
     - Undo and redo history in editing tools
     - Randomizing output filename
-    - Using image cheksum as filename
+    - Using image checksum as filename
     - Checksum Tools with ability to calculate and compare hashes
     - 64 different hashing algorithms
     - Audio files Album Cover export
