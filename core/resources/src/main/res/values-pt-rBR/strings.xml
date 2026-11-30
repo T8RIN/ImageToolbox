@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">Algo deu errado: %1$s</string>
     <string name="size">Tamanho %1$s</string>
     <string name="loading">Carregando…</string>
@@ -118,7 +117,7 @@
     <string name="nothing_found_by_search">Nada encontrado pela sua consulta</string>
     <string name="search_here">Pesquise aqui</string>
     <string name="dynamic_colors_sub">Se ativado, as cores do aplicativo serão adotadas nas cores do papel de parede</string>
-    <string name="failed_to_save">Falha ao salvar %d imagens</string>
+    <string name="failed_to_save">Arquivos não salvos: %d</string>
     <string name="email">E-mail</string>
     <string name="primary">Primário</string>
     <string name="tertiary">Terciário</string>
