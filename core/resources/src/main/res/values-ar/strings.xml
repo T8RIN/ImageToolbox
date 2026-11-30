@@ -9310,4 +9310,6 @@
     <string name="magnifier_dot">نقطة وسط المكبر</string>
     <string name="magnifier_dot_sub">يساعد على تحديد المكان الذي تلمس فيه الصورة</string>
     <string name="magnifier_dot_size">حجم النقطة</string>
+    <string name="pick_files_to_start">اختر الملفات للبدء</string>
+    <string name="files_count">الملفات: %d</string>
 </resources>

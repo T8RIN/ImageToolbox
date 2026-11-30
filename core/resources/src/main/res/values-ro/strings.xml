@@ -9307,4 +9307,6 @@
     <string name="magnifier_dot">Punct central lupă</string>
     <string name="magnifier_dot_sub">Ajută la identificarea locului în care atingeți imaginea</string>
     <string name="magnifier_dot_size">Dimensiunea punctului</string>
+    <string name="pick_files_to_start">Alegeți fișierele pentru a începe</string>
+    <string name="files_count">Fișiere: %d</string>
 </resources>

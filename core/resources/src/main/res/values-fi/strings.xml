@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">Suurennuslasin keskipiste</string>
     <string name="magnifier_dot_sub">Auttaa paikantamaan, missä kosketat kuvaa</string>
     <string name="magnifier_dot_size">Pisteen koko</string>
+    <string name="pick_files_to_start">Aloita valitsemalla tiedostot</string>
+    <string name="files_count">Tiedostot: %d</string>
 </resources>

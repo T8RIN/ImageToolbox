@@ -9308,4 +9308,6 @@
     <string name="magnifier_dot">Středová tečka lupy</string>
     <string name="magnifier_dot_sub">Pomáhá určit, kde se dotýkáte obrázku</string>
     <string name="magnifier_dot_size">Velikost bodu</string>
+    <string name="pick_files_to_start">Začněte výběrem souborů</string>
+    <string name="files_count">Soubory: %d</string>
 </resources>

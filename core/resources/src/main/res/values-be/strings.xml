@@ -9308,4 +9308,6 @@
     <string name="magnifier_dot">Цэнтральная кропка лупы</string>
     <string name="magnifier_dot_sub">Дапамагае дакладна вызначыць, дзе вы дакранаецеся да выявы</string>
     <string name="magnifier_dot_size">Памер кропкі</string>
+    <string name="pick_files_to_start">Выберыце файлы для пачатку</string>
+    <string name="files_count">Файлы: %d</string>
 </resources>

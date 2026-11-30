@@ -9307,4 +9307,6 @@
     <string name="magnifier_dot">Ponto central da lupa</string>
     <string name="magnifier_dot_sub">Ajuda a identificar onde você toca na imagem</string>
     <string name="magnifier_dot_size">Tamanho do ponto</string>
+    <string name="pick_files_to_start">Escolha os arquivos para começar</string>
+    <string name="files_count">Arquivos: %d</string>
 </resources>

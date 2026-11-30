@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">ম্যাগনিফায়ার সেন্টার ডট</string>
     <string name="magnifier_dot_sub">আপনি ছবিটি কোথায় স্পর্শ করবেন তা চিহ্নিত করতে সহায়তা করে</string>
     <string name="magnifier_dot_size">ডট সাইজ</string>
+    <string name="pick_files_to_start">শুরু করতে ফাইল বাছাই করুন</string>
+    <string name="files_count">ফাইল: %d</string>
 </resources>

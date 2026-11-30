@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">Punto centrale della lente d\'ingrandimento</string>
     <string name="magnifier_dot_sub">Aiuta a individuare il punto in cui tocchi l\'immagine</string>
     <string name="magnifier_dot_size">Dimensione del punto</string>
+    <string name="pick_files_to_start">Scegli i file per iniziare</string>
+    <string name="files_count">File: %d</string>
 </resources>

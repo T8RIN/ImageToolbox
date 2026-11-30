@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">Dot sa gitna ng magnifier</string>
     <string name="magnifier_dot_sub">Tumutulong na matukoy kung saan mo hinawakan ang larawan</string>
     <string name="magnifier_dot_size">Laki ng tuldok</string>
+    <string name="pick_files_to_start">Pumili ng mga file upang magsimula</string>
+    <string name="files_count">Mga file: %d</string>
 </resources>

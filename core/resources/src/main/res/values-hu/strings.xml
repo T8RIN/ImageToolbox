@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">Nagyító középpontja</string>
     <string name="magnifier_dot_sub">Segít meghatározni, hol érinti meg a képet</string>
     <string name="magnifier_dot_size">Pont mérete</string>
+    <string name="pick_files_to_start">Az indításhoz válassza ki a fájlokat</string>
+    <string name="files_count">Fájlok: %d</string>
 </resources>

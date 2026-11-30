@@ -9305,4 +9305,6 @@
     <string name="magnifier_dot">放大镜中心点</string>
     <string name="magnifier_dot_sub">帮助确定您触摸图像的位置</string>
     <string name="magnifier_dot_size">网点尺寸</string>
+    <string name="pick_files_to_start">选择要启动的文件</string>
+    <string name="files_count">文件：%d</string>
 </resources>

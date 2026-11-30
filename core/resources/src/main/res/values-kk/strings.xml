@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">Үлкейткіш орталық нүкте</string>
     <string name="magnifier_dot_sub">Кескінді қай жерде түртетініңізді анықтауға көмектеседі</string>
     <string name="magnifier_dot_size">Нүкте өлшемі</string>
+    <string name="pick_files_to_start">Бастау үшін файлдарды таңдаңыз</string>
+    <string name="files_count">Файлдар: %d</string>
 </resources>

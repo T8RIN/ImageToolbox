@@ -9308,4 +9308,6 @@
     <string name="magnifier_dot">Stredová bodka lupy</string>
     <string name="magnifier_dot_sub">Pomáha presne určiť, kde sa dotknete obrázka</string>
     <string name="magnifier_dot_size">Veľkosť bodu</string>
+    <string name="pick_files_to_start">Začnite výberom súborov</string>
+    <string name="files_count">Súbory: %d</string>
 </resources>

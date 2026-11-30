@@ -9308,4 +9308,6 @@
     <string name="magnifier_dot">Didintuvo centrinis taškas</string>
     <string name="magnifier_dot_sub">Padeda tiksliai nustatyti, kur paliečiate vaizdą</string>
     <string name="magnifier_dot_size">Taško dydis</string>
+    <string name="pick_files_to_start">Norėdami pradėti, pasirinkite failus</string>
+    <string name="files_count">Failai: %d</string>
 </resources>

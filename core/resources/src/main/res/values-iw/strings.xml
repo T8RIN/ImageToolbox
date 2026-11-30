@@ -9308,4 +9308,6 @@
     <string name="magnifier_dot">נקודת מרכז זכוכית מגדלת</string>
     <string name="magnifier_dot_sub">עוזר לזהות היכן אתה נוגע בתמונה</string>
     <string name="magnifier_dot_size">גודל נקודה</string>
+    <string name="pick_files_to_start">בחר קבצים להתחיל</string>
+    <string name="files_count">קבצים: %d</string>
 </resources>

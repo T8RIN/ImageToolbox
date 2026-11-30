@@ -9307,4 +9307,6 @@
     <string name="magnifier_dot">Централна тачка лупе</string>
     <string name="magnifier_dot_sub">Помаже да се прецизно одреди где додирујете слику</string>
     <string name="magnifier_dot_size">Величина тачке</string>
+    <string name="pick_files_to_start">Изаберите датотеке за почетак</string>
+    <string name="files_count">Фајлови: __ПХ_0__</string>
 </resources>

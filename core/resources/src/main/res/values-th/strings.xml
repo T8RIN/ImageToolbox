@@ -9305,4 +9305,6 @@
     <string name="magnifier_dot">จุดศูนย์กลางแว่นขยาย</string>
     <string name="magnifier_dot_sub">ช่วยระบุตำแหน่งที่คุณสัมผัสภาพ</string>
     <string name="magnifier_dot_size">ขนาดจุด</string>
+    <string name="pick_files_to_start">เลือกไฟล์เพื่อเริ่มต้น</string>
+    <string name="files_count">ไฟล์: %d</string>
 </resources>

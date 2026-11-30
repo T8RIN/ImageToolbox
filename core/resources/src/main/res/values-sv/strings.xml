@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">Förstoringsglas mittpunkt</string>
     <string name="magnifier_dot_sub">Hjälper till att lokalisera var du trycker på bilden</string>
     <string name="magnifier_dot_size">Punktstorlek</string>
+    <string name="pick_files_to_start">Välj filer att starta</string>
+    <string name="files_count">Filer: %d</string>
 </resources>

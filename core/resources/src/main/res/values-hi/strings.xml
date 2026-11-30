@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">आवर्धक केंद्र बिंदु</string>
     <string name="magnifier_dot_sub">यह इंगित करने में मदद करता है कि आप छवि को कहां छूते हैं</string>
     <string name="magnifier_dot_size">बिंदु का आकार</string>
+    <string name="pick_files_to_start">प्रारंभ करने के लिए फ़ाइलें चुनें</string>
+    <string name="files_count">फ़ाइलें: %d</string>
 </resources>

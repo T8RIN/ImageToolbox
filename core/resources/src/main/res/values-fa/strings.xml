@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">نقطه مرکزی ذره بین</string>
     <string name="magnifier_dot_sub">کمک می کند تا دقیقاً جایی که تصویر را لمس می کنید</string>
     <string name="magnifier_dot_size">اندازه نقطه</string>
+    <string name="pick_files_to_start">فایل ها را برای شروع انتخاب کنید</string>
+    <string name="files_count">فایل ها: %d</string>
 </resources>

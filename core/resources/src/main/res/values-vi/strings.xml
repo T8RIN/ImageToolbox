@@ -9305,4 +9305,6 @@
     <string name="magnifier_dot">Dấu chấm ở giữa kính lúp</string>
     <string name="magnifier_dot_sub">Giúp xác định chính xác nơi bạn chạm vào hình ảnh</string>
     <string name="magnifier_dot_size">Kích thước chấm</string>
+    <string name="pick_files_to_start">Chọn tập tin để bắt đầu</string>
+    <string name="files_count">Tệp: %d</string>
 </resources>

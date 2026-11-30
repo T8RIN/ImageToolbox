@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">Punt central de la lupa</string>
     <string name="magnifier_dot_sub">Ajuda a identificar on toqueu la imatge</string>
     <string name="magnifier_dot_size">Mida del punt</string>
+    <string name="pick_files_to_start">Trieu fitxers per començar</string>
+    <string name="files_count">Fitxers: %d</string>
 </resources>

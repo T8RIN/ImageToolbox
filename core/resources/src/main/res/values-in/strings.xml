@@ -9305,4 +9305,6 @@
     <string name="magnifier_dot">Titik tengah kaca pembesar</string>
     <string name="magnifier_dot_sub">Membantu menentukan di mana Anda menyentuh gambar</string>
     <string name="magnifier_dot_size">Ukuran titik</string>
+    <string name="pick_files_to_start">Pilih file untuk memulai</string>
+    <string name="files_count">File: %d</string>
 </resources>

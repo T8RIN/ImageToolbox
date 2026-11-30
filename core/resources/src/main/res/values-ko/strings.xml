@@ -9305,4 +9305,6 @@
     <string name="magnifier_dot">돋보기 중앙 점</string>
     <string name="magnifier_dot_sub">이미지를 터치하는 위치를 정확히 찾아내는 데 도움이 됩니다.</string>
     <string name="magnifier_dot_size">도트 크기</string>
+    <string name="pick_files_to_start">시작할 파일 선택</string>
+    <string name="files_count">파일: %d</string>
 </resources>

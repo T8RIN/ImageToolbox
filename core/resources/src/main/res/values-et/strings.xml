@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">Suurendi keskpunkt</string>
     <string name="magnifier_dot_sub">Aitab määrata pildi puudutamise koha</string>
     <string name="magnifier_dot_size">Punkti suurus</string>
+    <string name="pick_files_to_start">Valige alustamiseks failid</string>
+    <string name="files_count">Failid: %d</string>
 </resources>

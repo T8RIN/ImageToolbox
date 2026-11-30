@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">Mittelpunkt der Lupe</string>
     <string name="magnifier_dot_sub">Hilft dabei, genau zu bestimmen, wo Sie das Bild berühren</string>
     <string name="magnifier_dot_size">Punktgröße</string>
+    <string name="pick_files_to_start">Wählen Sie die zu startenden Dateien aus</string>
+    <string name="files_count">Dateien: %d</string>
 </resources>

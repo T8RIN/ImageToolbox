@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">உருப்பெருக்கி மையப் புள்ளி</string>
     <string name="magnifier_dot_sub">நீங்கள் படத்தை எங்கு தொடுகிறீர்கள் என்பதைக் கண்டறிய உதவுகிறது</string>
     <string name="magnifier_dot_size">புள்ளி அளவு</string>
+    <string name="pick_files_to_start">தொடங்க கோப்புகளைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="files_count">கோப்புகள்: %d</string>
 </resources>

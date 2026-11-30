@@ -9305,4 +9305,6 @@
     <string name="magnifier_dot">拡大鏡の中心点</string>
     <string name="magnifier_dot_sub">画像に触れた場所を特定するのに役立ちます</string>
     <string name="magnifier_dot_size">ドットサイズ</string>
+    <string name="pick_files_to_start">開始するファイルを選択してください</string>
+    <string name="files_count">ファイル: %d</string>
 </resources>

@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">మాగ్నిఫైయర్ సెంటర్ డాట్</string>
     <string name="magnifier_dot_sub">మీరు చిత్రాన్ని ఎక్కడ తాకుతున్నారో గుర్తించడంలో సహాయపడుతుంది</string>
     <string name="magnifier_dot_size">చుక్క పరిమాణం</string>
+    <string name="pick_files_to_start">ప్రారంభించడానికి ఫైల్‌లను ఎంచుకోండి</string>
+    <string name="files_count">ఫైల్‌లు: %d</string>
 </resources>

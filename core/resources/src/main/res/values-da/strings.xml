@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">Midterprik for forstørrelsesglas</string>
     <string name="magnifier_dot_sub">Hjælper med at lokalisere, hvor du rører ved billedet</string>
     <string name="magnifier_dot_size">Prikstørrelse</string>
+    <string name="pick_files_to_start">Vælg filer for at starte</string>
+    <string name="files_count">Filer: %d</string>
 </resources>

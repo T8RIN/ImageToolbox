@@ -9306,4 +9306,6 @@
     <string name="magnifier_dot">Vergrootglas middenpunt</string>
     <string name="magnifier_dot_sub">Helpt te bepalen waar u de afbeelding aanraakt</string>
     <string name="magnifier_dot_size">Puntgrootte</string>
+    <string name="pick_files_to_start">Kies bestanden om te starten</string>
+    <string name="files_count">Bestanden: %d</string>
 </resources>

@@ -9308,4 +9308,6 @@
     <string name="magnifier_dot">Środkowa kropka lupy</string>
     <string name="magnifier_dot_sub">Pomaga wskazać miejsce dotknięcia obrazu</string>
     <string name="magnifier_dot_size">Rozmiar kropki</string>
+    <string name="pick_files_to_start">Wybierz pliki, aby rozpocząć</string>
+    <string name="files_count">Pliki: %d</string>
 </resources>
