@@ -43,7 +43,7 @@ agp = "9.5.2"
 hilt = "2.60.1"
 gms = "4.6.0"
 
-ktor = "3.6.1"
+ktor = "3.6.2"
 coil = "3.6.3"
 dotlottieAndroid = "0.16.0"
 appCompat = "1.8.0"
