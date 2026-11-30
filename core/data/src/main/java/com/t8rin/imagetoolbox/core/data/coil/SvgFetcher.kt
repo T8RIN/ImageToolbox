@@ -18,34 +18,36 @@
 package com.t8rin.imagetoolbox.core.data.coil
 
 import coil3.ImageLoader
-import coil3.Uri
 import coil3.decode.DataSource
 import coil3.decode.ImageSource
 import coil3.fetch.Fetcher
 import coil3.fetch.SourceFetchResult
+import coil3.map.Mapper
 import coil3.request.Options
+import com.t8rin.imagetoolbox.core.domain.image.model.SvgDocument
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import okio.Buffer
 
-internal object SvgFetcher : Fetcher.Factory<Uri> {
+internal object SvgFetcher : Fetcher.Factory<SvgDocument> {
 
     private val xmlEncoding = Regex("""^(\uFEFF?<\?xml\s+[^?]*?\bencoding\s*=\s*["'])[^"']+""")
 
+    val mapper = Mapper<String, SvgDocument> { text, _ ->
+        if (text.firstOrNull { !it.isWhitespace() && it != '\uFEFF' } == '<') {
+            runCatching { SvgDocument.parse(text) }.getOrNull()
+        } else null
+    }
+
     override fun create(
-        data: Uri,
+        data: SvgDocument,
         options: Options,
         imageLoader: ImageLoader
-    ): Fetcher? {
-        val text = data.toString()
-        if (text.firstOrNull { !it.isWhitespace() && it != '\uFEFF' } != '<') return null
-
-        return Fetcher {
-            val svg = xmlEncoding.replaceFirst(text, "$1UTF-8")
-            SourceFetchResult(
-                source = ImageSource(Buffer().writeUtf8(svg), options.fileSystem),
-                mimeType = MimeType.Svg.entry,
-                dataSource = DataSource.MEMORY
-            )
-        }
+    ): Fetcher = Fetcher {
+        val svg = xmlEncoding.replaceFirst(data.text, "$1UTF-8")
+        SourceFetchResult(
+            source = ImageSource(Buffer().writeUtf8(svg), options.fileSystem),
+            mimeType = MimeType.Svg.entry,
+            dataSource = DataSource.MEMORY
+        )
     }
 }

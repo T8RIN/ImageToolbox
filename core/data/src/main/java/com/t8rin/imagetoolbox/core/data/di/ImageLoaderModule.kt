@@ -132,6 +132,7 @@ internal object ImageLoaderModule {
                 add(GifDecoder.Factory())
                 add(AnimatedWebPDecoder.Factory())
             }
+            add(SvgFetcher.mapper)
             add(SvgFetcher)
             add(SvgDecoderCompat.Factory())
             add(VVCDecoder.Factory())

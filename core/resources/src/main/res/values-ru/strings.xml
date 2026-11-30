@@ -1045,6 +1045,7 @@
     <string name="images_to_svg_sub">Трассировка данных изображений в изображения SVG</string>
     <string name="svg_editor">Редактор SVG</string>
     <string name="svg_editor_sub">Редактирование кода SVG с предпросмотром</string>
+    <string name="create_svg_sub">Шаблон SVG с одним кругом</string>
     <string name="invalid_svg">Не удалось отобразить SVG</string>
     <string name="use_sampled_palette">Использовать выборочную палитру</string>
     <string name="use_sampled_palette_sub">Палитра квантования будет выбрана, если эта опция включена</string>

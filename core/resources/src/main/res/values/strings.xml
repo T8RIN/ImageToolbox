@@ -1986,6 +1986,7 @@
     <string name="images_to_svg_sub">Trace given images to SVG images</string>
     <string name="svg_editor">SVG Editor</string>
     <string name="svg_editor_sub">Edit SVG source code with a live preview</string>
+    <string name="create_svg_sub">SVG template with a single circle</string>
     <string name="invalid_svg">Couldn\'t preview this SVG</string>
     <string name="use_sampled_palette">Use Sampled Palette</string>
     <string name="use_sampled_palette_sub">Quantization palette will be sampled if this option enabled</string>
