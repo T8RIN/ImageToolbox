@@ -1009,7 +1009,7 @@ internal sealed interface NavigationChild {
 
     class ComparePdfTool(private val component: ComparePdfToolComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.firstUri, component.secondUri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 
@@ -1019,7 +1019,7 @@ internal sealed interface NavigationChild {
 
     class ResizePdfPagesTool(private val component: ResizePdfPagesToolComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.uri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 
@@ -1029,7 +1029,7 @@ internal sealed interface NavigationChild {
 
     class SanitizePdfTool(private val component: SanitizePdfToolComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.uri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 
@@ -1069,7 +1069,7 @@ internal sealed interface NavigationChild {
 
     class PageNumbersPdfTool(private val component: PageNumbersPdfToolComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.uri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 
@@ -1079,7 +1079,7 @@ internal sealed interface NavigationChild {
 
     class OCRPdfTool(private val component: OCRPdfToolComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.uri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 
@@ -1109,7 +1109,7 @@ internal sealed interface NavigationChild {
 
     class ProtectPdfTool(private val component: ProtectPdfToolComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.uri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 
@@ -1119,7 +1119,7 @@ internal sealed interface NavigationChild {
 
     class UnlockPdfTool(private val component: UnlockPdfToolComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.uri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 
@@ -1129,7 +1129,7 @@ internal sealed interface NavigationChild {
 
     class CompressPdfTool(private val component: CompressPdfToolComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.uri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 
@@ -1139,7 +1139,7 @@ internal sealed interface NavigationChild {
 
     class GrayscalePdfTool(private val component: GrayscalePdfToolComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.uri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 
@@ -1149,7 +1149,7 @@ internal sealed interface NavigationChild {
 
     class PdfDarkModeTool(private val component: PdfDarkModeToolComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.uri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 
@@ -1159,7 +1159,7 @@ internal sealed interface NavigationChild {
 
     class RepairPdfTool(private val component: RepairPdfToolComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.uri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 
@@ -1199,7 +1199,7 @@ internal sealed interface NavigationChild {
 
     class FlattenPdfTool(private val component: FlattenPdfToolComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.uri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 
@@ -1210,7 +1210,7 @@ internal sealed interface NavigationChild {
     class ExtractImagesPdfTool(private val component: ExtractImagesPdfToolComponent) :
         NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.uri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 
@@ -1220,7 +1220,7 @@ internal sealed interface NavigationChild {
 
     class ZipConvertPdfTool(private val component: ZipConvertPdfToolComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.uri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 
@@ -1240,7 +1240,7 @@ internal sealed interface NavigationChild {
 
     class PrintPdfTool(private val component: PrintPdfToolComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) = source.assistantScreen(
-            listOfNotNull(component.uri),
+            component.uris,
             "haveChanges" to component.haveChanges
         )
 

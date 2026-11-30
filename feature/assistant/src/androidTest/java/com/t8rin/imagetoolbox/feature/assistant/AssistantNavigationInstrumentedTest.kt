@@ -25,6 +25,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.utils.screensFor
 import com.t8rin.imagetoolbox.core.ui.widget.utils.withSelectedUris
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -76,7 +77,7 @@ class AssistantNavigationInstrumentedTest {
     }
 
     @Test
-    fun passesPdfInputsWithoutConfusingToolsThatShareAnId() {
+    fun passesPdfInputsToPdfTools() {
         assertEquals(
             Screen.PdfTools.ComparePdf(pdfs),
             Screen.PdfTools.ComparePdf().withSelectedUris(pdfs, ExtraDataType.Pdf)
@@ -86,12 +87,38 @@ class AssistantNavigationInstrumentedTest {
             Screen.PdfTools.Split().withSelectedUris(pdfs, ExtraDataType.Pdf)
         )
         assertEquals(
-            Screen.PdfTools.DarkMode(pdfs.first()),
+            Screen.PdfTools.DarkMode(pdfs),
             Screen.PdfTools.DarkMode().withSelectedUris(pdfs, ExtraDataType.Pdf)
         )
         assertEquals(
             Screen.CodePreview,
             Screen.CodePreview.withSelectedUris(pdfs, ExtraDataType.Pdf)
+        )
+    }
+
+    @Test
+    fun pdfPickerOffersToolsForTheEntireSelection() {
+        val single = pdfs.take(1)
+        assertTrue(Screen.PdfTools.Compress(single) in single.screensFor(ExtraDataType.Pdf))
+
+        val singleOptions = Screen.PdfTools.options(single)
+        assertEquals(Screen.PdfTools.options.map { it.id }, singleOptions.map { it.id })
+        assertTrue(Screen.PdfTools.Split(single.first()) in singleOptions)
+        assertTrue(Screen.PdfTools.Compress(single) in singleOptions)
+        assertTrue(Screen.PdfTools.ImagesToPdf() in singleOptions)
+
+        val pair = Screen.PdfTools.options(pdfs)
+        assertEquals(pair, pdfs.screensFor(ExtraDataType.Pdf).take(pair.size))
+        assertFalse(pair.any { it is Screen.PdfTools.Split || it is Screen.PdfTools.ImagesToPdf })
+        assertTrue(Screen.PdfTools.ComparePdf(pdfs) in pair)
+
+        val three = pdfs + "file:///third.pdf".toUri()
+        val tools = three.screensFor(ExtraDataType.Pdf)
+        assertFalse(tools.any { it is Screen.PdfTools.ComparePdf })
+        assertTrue(Screen.PdfTools.Compress(three) in tools)
+        assertEquals(
+            Screen.PdfTools.ComparePdf(three),
+            Screen.PdfTools.ComparePdf().withSelectedUris(three, ExtraDataType.Pdf)
         )
     }
 

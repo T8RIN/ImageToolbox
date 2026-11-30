@@ -52,20 +52,24 @@ fun ComparePdfToolContent(component: ComparePdfToolComponent) {
         mimeType = MimeType.Pdf,
         onSuccess = component::setSecondUri
     )
+    val hasFiles = component.firstUri != null || component.secondUri != null
 
     BasePdfToolContent(
         component = component,
         contentPicker = firstPicker,
-        isPickedAlready = component.firstUri != null,
-        canShowScreenData = component.firstUri != null,
+        isPickedAlready = hasFiles,
+        canShowScreenData = hasFiles,
         canSave = component.canProcess,
         canShare = component.canProcess,
         title = stringResource(R.string.compare_pdf),
+        passwordUri = component.passwordUri,
         controls = {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 PdfCompareSlot(
                     title = stringResource(R.string.first_pdf),
                     uri = component.firstUri,
+                    previewUri = component.previewUri(component.firstUri),
+                    pageCount = component.pageCount(component.firstUri),
                     index = 0,
                     onPick = firstPicker::pickFile,
                     onRemove = { component.setFirstUri(null) }
@@ -73,6 +77,8 @@ fun ComparePdfToolContent(component: ComparePdfToolComponent) {
                 PdfCompareSlot(
                     title = stringResource(R.string.second_pdf),
                     uri = component.secondUri,
+                    previewUri = component.previewUri(component.secondUri),
+                    pageCount = component.pageCount(component.secondUri),
                     index = 1,
                     onPick = secondPicker::pickFile,
                     onRemove = { component.setSecondUri(null) }

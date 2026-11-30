@@ -70,6 +70,7 @@
     <string name="version">Версия</string>
     <string name="keep_exif">Сохранить EXIF</string>
     <string name="images">Изображения: %d</string>
+    <string name="files_count">Файлы: %d</string>
     <string name="change_preview">Изменить превью</string>
     <string name="remove">Убрать</string>
     <string name="palette_sub">Создать образец цветовой палитры по данному изображению</string>
@@ -140,7 +141,7 @@
     <string name="nothing_found_by_search">Ничего не найдено по вашему запросу</string>
     <string name="search_here">Ищите здесь</string>
     <string name="dynamic_colors_sub">При включении тема приложения будет подстраиваться под ваши обои</string>
-    <string name="failed_to_save">Не удалось сохранить %d изображение(я)</string>
+    <string name="failed_to_save">Не сохранено файлов: %d</string>
     <string name="primary">Первичный</string>
     <string name="tertiary">Третичный</string>
     <string name="secondary">Вторичный</string>
@@ -302,6 +303,7 @@
     <string name="encrypt">Зашифровать</string>
     <string name="decrypt">Расшифровать</string>
     <string name="pick_file_to_start">Выберите файл, чтобы начать</string>
+    <string name="pick_files_to_start">Выберите файлы, чтобы начать</string>
     <string name="file_proceed">Файл готов</string>
     <string name="features">Функции</string>
     <string name="implementation">Реализация</string>

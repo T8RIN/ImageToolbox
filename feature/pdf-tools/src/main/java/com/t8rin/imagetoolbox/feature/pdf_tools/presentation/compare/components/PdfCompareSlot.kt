@@ -42,6 +42,8 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.PdfPreviewIt
 internal fun PdfCompareSlot(
     title: String,
     uri: Uri?,
+    previewUri: Uri?,
+    pageCount: Int,
     index: Int,
     onPick: () -> Unit,
     onRemove: () -> Unit
@@ -67,7 +69,12 @@ internal fun PdfCompareSlot(
             color = MaterialTheme.colorScheme.surface
         ) {
             if (uri != null) {
-                PdfPreviewItem(uri = uri, onRemove = onRemove)
+                PdfPreviewItem(
+                    uri = uri,
+                    previewUri = previewUri,
+                    pageCount = pageCount,
+                    onRemove = onRemove
+                )
             } else {
                 PreferenceItem(
                     title = stringResource(R.string.pick_file),

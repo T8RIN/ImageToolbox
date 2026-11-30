@@ -979,7 +979,7 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.PageNumbers -> PageNumbersPdfTool(
             pageNumbersPdfToolComponentFactory(
-                initialUri = config.uri,
+                initialUris = config.uris,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::replaceTo
@@ -988,7 +988,7 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.OCR -> OCRPdfTool(
             ocrPdfToolComponentFactory(
-                initialUri = config.uri,
+                initialUris = config.uris,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::replaceTo
@@ -1015,7 +1015,7 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.Protect -> ProtectPdfTool(
             protectPdfToolComponentFactory(
-                initialUri = config.uri,
+                initialUris = config.uris,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::replaceTo
@@ -1024,7 +1024,7 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.Unlock -> UnlockPdfTool(
             unlockPdfToolComponentFactory(
-                initialUri = config.uri,
+                initialUris = config.uris,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::replaceTo
@@ -1033,7 +1033,7 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.Compress -> CompressPdfTool(
             compressPdfToolComponentFactory(
-                initialUri = config.uri,
+                initialUris = config.uris,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::replaceTo
@@ -1042,7 +1042,7 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.Grayscale -> GrayscalePdfTool(
             grayscalePdfToolComponentFactory(
-                initialUri = config.uri,
+                initialUris = config.uris,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::replaceTo
@@ -1051,7 +1051,7 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.DarkMode -> PdfDarkModeTool(
             pdfDarkModeToolComponentFactory(
-                initialUri = config.uri,
+                initialUris = config.uris,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::replaceTo
@@ -1060,7 +1060,7 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.Repair -> RepairPdfTool(
             repairPdfToolComponentFactory(
-                initialUri = config.uri,
+                initialUris = config.uris,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::replaceTo
@@ -1096,7 +1096,7 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.Flatten -> FlattenPdfTool(
             flattenPdfToolComponentFactory(
-                initialUri = config.uri,
+                initialUris = config.uris,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::replaceTo
@@ -1105,7 +1105,7 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.ExtractImages -> ExtractImagesPdfTool(
             extractImagesPdfToolComponentFactory(
-                initialUri = config.uri,
+                initialUris = config.uris,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::replaceTo
@@ -1114,7 +1114,7 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.ZipConvert -> ZipConvertPdfTool(
             zipConvertPdfToolComponentFactory(
-                initialUri = config.uri,
+                initialUris = config.uris,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::replaceTo
@@ -1132,7 +1132,7 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.Print -> PrintPdfTool(
             printPdfToolComponentFactory(
-                initialUri = config.uri,
+                initialUris = config.uris,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::replaceTo
@@ -1177,7 +1177,7 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.ResizePdfPages -> ResizePdfPagesTool(
             resizePdfPagesToolComponentFactory(
-                initialUri = config.uri,
+                initialUris = config.uris,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::replaceTo
@@ -1186,7 +1186,7 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.PdfTools.SanitizePdf -> SanitizePdfTool(
             sanitizePdfToolComponentFactory(
-                initialUri = config.uri,
+                initialUris = config.uris,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::replaceTo

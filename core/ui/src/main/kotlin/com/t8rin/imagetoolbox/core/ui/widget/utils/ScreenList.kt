@@ -89,50 +89,48 @@ fun List<Uri>.screensFor(
         } else emptyList()
     }
     val pdfAvailableScreens by lazy {
-        val multiplePdf = Screen.PdfTools.Merge(uris.takeIf { it.isNotEmpty() })
+        if (uris.size > 1) {
+            return@lazy Screen.PdfTools.options(uris, includeAllModes) + filesAvailableScreens
+        }
 
-        val pdfScreens = if (uris.size == 1) {
+        val uri = uris.singleOrNull()
+
+        val pdfScreens = if (uri != null) {
             listOf(
-                Screen.PdfTools.Preview(
-                    uris.firstOrNull()
-                ),
-                Screen.PdfTools.DarkMode(
-                    uris.firstOrNull()
-                ),
-                Screen.PdfTools.ExtractPages(
-                    uris.firstOrNull()
-                ),
-                multiplePdf,
-                Screen.PdfTools.Split(uris.firstOrNull()),
-                Screen.PdfTools.RemovePages(uris.firstOrNull()),
-                Screen.PdfTools.Rotate(uris.firstOrNull()),
-                Screen.PdfTools.Rearrange(uris.firstOrNull()),
-                Screen.PdfTools.Crop(uris.firstOrNull()),
-                Screen.PdfTools.PageNumbers(uris.firstOrNull()),
-                Screen.PdfTools.Watermark(uris.firstOrNull()),
-                Screen.PdfTools.Signature(uris.firstOrNull()),
-                Screen.PdfTools.Compress(uris.firstOrNull()),
-                Screen.PdfTools.RemoveAnnotations(uris.firstOrNull()),
-                Screen.PdfTools.Flatten(uris.firstOrNull()),
-                Screen.PdfTools.Print(uris.firstOrNull()),
-                Screen.PdfTools.Grayscale(uris.firstOrNull()),
-                Screen.PdfTools.Repair(uris.firstOrNull()),
-                Screen.PdfTools.Protect(uris.firstOrNull()),
-                Screen.PdfTools.Unlock(uris.firstOrNull()),
-                Screen.PdfTools.Metadata(uris.firstOrNull()),
-                Screen.PdfTools.ExtractImages(uris.firstOrNull()),
-                Screen.PdfTools.OCR(uris.firstOrNull()),
-                Screen.PdfTools.ZipConvert(uris.firstOrNull()),
+                Screen.PdfTools.Preview(uri),
+                Screen.PdfTools.DarkMode(uris),
+                Screen.PdfTools.ExtractPages(uri),
+                Screen.PdfTools.Merge(uris),
+                Screen.PdfTools.Split(uri),
+                Screen.PdfTools.RemovePages(uri),
+                Screen.PdfTools.Rotate(uri),
+                Screen.PdfTools.Rearrange(uri),
+                Screen.PdfTools.Crop(uri),
+                Screen.PdfTools.PageNumbers(uris),
+                Screen.PdfTools.Watermark(uri),
+                Screen.PdfTools.Signature(uri),
+                Screen.PdfTools.Compress(uris),
+                Screen.PdfTools.RemoveAnnotations(uri),
+                Screen.PdfTools.Flatten(uris),
+                Screen.PdfTools.Print(uris),
+                Screen.PdfTools.Grayscale(uris),
+                Screen.PdfTools.Repair(uris),
+                Screen.PdfTools.Protect(uris),
+                Screen.PdfTools.Unlock(uris),
+                Screen.PdfTools.Metadata(uri),
+                Screen.PdfTools.ExtractImages(uris),
+                Screen.PdfTools.OCR(uris),
+                Screen.PdfTools.ZipConvert(uris),
             )
         } else {
-            listOf(multiplePdf)
+            listOf(Screen.PdfTools.Merge())
         }
 
         pdfScreens + filesAvailableScreens + if (includeAllModes) {
             listOf(
                 Screen.PdfTools.ComparePdf(uris),
-                Screen.PdfTools.ResizePdfPages(uris.firstOrNull()),
-                Screen.PdfTools.SanitizePdf(uris.firstOrNull())
+                Screen.PdfTools.ResizePdfPages(uris),
+                Screen.PdfTools.SanitizePdf(uris)
             )
         } else emptyList()
     }

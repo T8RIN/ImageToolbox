@@ -17,8 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.protect
 
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import com.t8rin.imagetoolbox.core.resources.Icons
@@ -30,43 +28,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Cancel
 import com.t8rin.imagetoolbox.core.resources.icons.Shuffle
-import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
-import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolContent
-import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.PdfPreviewItem
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolContent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.protect.screenLogic.ProtectPdfToolComponent
 
 @Composable
 fun ProtectPdfToolContent(
     component: ProtectPdfToolComponent
 ) {
-    BasePdfToolContent(
+    BatchPdfToolContent(
         component = component,
-        contentPicker = rememberFilePicker(
-            mimeType = MimeType.Pdf,
-            onSuccess = component::setUri
-        ),
-        isPickedAlready = component.initialUri != null,
-        canShowScreenData = component.uri != null,
         title = stringResource(R.string.protect_pdf),
-        canSave = component.password.isNotEmpty(),
         controls = {
-            component.uri?.let {
-                PdfPreviewItem(
-                    uri = it,
-                    onRemove = {
-                        component.setUri(null)
-                    }
-                )
-                Spacer(Modifier.height(16.dp))
-            }
-
             RoundedTextField(
                 modifier = Modifier
                     .container(
@@ -107,9 +85,6 @@ fun ProtectPdfToolContent(
                     Text(stringResource(R.string.password))
                 }
             )
-        },
-        onFilledPassword = {
-            component.setUri(component.uri)
         }
     )
 }

@@ -114,7 +114,8 @@ fun FileReorderVerticalList(
         "$pages ${stringResource(R.string.pages_short)}"
     },
     title: String = stringResource(R.string.files_order),
-    coerceHeight: Boolean = true
+    coerceHeight: Boolean = true,
+    previewUri: (Uri) -> Uri? = { it }
 ) {
     val data = remember { mutableStateOf(files.orEmpty().withReorderKeys()) }
 
@@ -269,7 +270,7 @@ fun FileReorderVerticalList(
                                     .widthIn(max = 120.dp)
                             ) {
                                 Picture(
-                                    model = uri,
+                                    model = previewUri(uri),
                                     modifier = Modifier
                                         .fillMaxHeight()
                                         .defaultMinSize(minWidth = 60.dp),

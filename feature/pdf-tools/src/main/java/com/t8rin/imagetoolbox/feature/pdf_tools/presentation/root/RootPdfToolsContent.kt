@@ -39,9 +39,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -72,16 +73,13 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.root.screenLogic.Ro
 fun RootPdfToolsContent(
     component: RootPdfToolsComponent
 ) {
-    var tempSelectionUri by rememberSaveable { mutableStateOf<Uri?>(null) }
+    var tempSelectionUris by rememberSaveable { mutableStateOf(emptyList<Uri>()) }
     var showSelectionPdfPicker by rememberSaveable { mutableStateOf(false) }
 
-    LaunchedEffect(showSelectionPdfPicker) {
-        if (!showSelectionPdfPicker) tempSelectionUri = null
-    }
     val selectionPdfPicker = rememberFilePicker(
         mimeType = MimeType.Pdf,
-        onSuccess = { uri: Uri ->
-            tempSelectionUri = uri
+        onSuccess = { uris: List<Uri> ->
+            tempSelectionUris = uris
             showSelectionPdfPicker = true
         }
     )
@@ -130,7 +128,7 @@ fun RootPdfToolsContent(
                         onPrimaryButtonClick = { },
                         actions = { },
                         secondaryButtonIcon = Icons.Rounded.FileOpen,
-                        secondaryButtonText = stringResource(R.string.pick_file)
+                        secondaryButtonText = stringResource(R.string.pick_files)
                     )
                 },
                 contentWindowInsets = WindowInsets.systemBars
@@ -185,7 +183,14 @@ fun RootPdfToolsContent(
             }
         },
         sheetContent = {
-            if (tempSelectionUri == null) showSelectionPdfPicker = false
+            if (tempSelectionUris.isEmpty()) showSelectionPdfPicker = false
+            DisposableEffect(Unit) {
+                onDispose { tempSelectionUris = emptyList() }
+            }
+
+            val tools = remember(tempSelectionUris) {
+                Screen.PdfTools.options(tempSelectionUris)
+            }
 
             LazyVerticalStaggeredGrid(
                 columns = StaggeredGridCells.Adaptive(250.dp),
@@ -197,7 +202,7 @@ fun RootPdfToolsContent(
                 contentPadding = PaddingValues(12.dp),
                 flingBehavior = enhancedFlingBehavior()
             ) {
-                items(Screen.PdfTools.options) { screen ->
+                items(tools) { screen ->
                     PreferenceItem(
                         title = stringResource(screen.title),
                         subtitle = stringResource(screen.subtitle),
@@ -205,10 +210,7 @@ fun RootPdfToolsContent(
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
                             showSelectionPdfPicker = false
-                            component.navigate(
-                                screen = screen,
-                                tempSelectionUri = tempSelectionUri
-                            )
+                            component.onNavigate(screen)
                         }
                     )
                 }
@@ -216,7 +218,7 @@ fun RootPdfToolsContent(
         },
         title = {
             TitleItem(
-                text = stringResource(id = R.string.pick_file),
+                text = stringResource(id = R.string.pick_files),
                 icon = Icons.Rounded.FileOpen
             )
         }

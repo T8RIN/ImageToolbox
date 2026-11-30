@@ -30,7 +30,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCompareParams
-import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.MultiPdfToolComponent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -40,11 +40,11 @@ class ComparePdfToolComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
-    private val pdfManager: PdfManager,
+    pdfManager: PdfManager,
     private val shareProvider: ImageShareProvider<Bitmap>,
     private val fileController: FileController,
     dispatchersHolder: DispatchersHolder
-) : BasePdfToolComponent(
+) : MultiPdfToolComponent(
     onGoBack = onGoBack,
     onNavigate = onNavigate,
     dispatchersHolder = dispatchersHolder,
@@ -58,18 +58,35 @@ class ComparePdfToolComponent @AssistedInject internal constructor(
     val firstUri by _firstUri
     private val _secondUri = mutableStateOf(initialUris?.getOrNull(1))
     val secondUri by _secondUri
-    val canProcess get() = firstUri != null && secondUri != null
+    override val uris: List<Uri> get() = listOfNotNull(firstUri, secondUri)
+
+    private val comparablePdfs get() = selectedPdfs.takeIf { it.size == 2 }
+    override val canProcess: Boolean get() = comparablePdfs != null
 
     private val _params = mutableStateOf(PdfCompareParams())
     val params by _params
 
+    init {
+        checkPdfs()
+    }
+
     fun setFirstUri(uri: Uri?) {
+        if (savingJob?.isActive == true) return
         _firstUri.value = uri
         updateChangesState()
+        checkPdfs()
     }
 
     fun setSecondUri(uri: Uri?) {
+        if (savingJob?.isActive == true) return
         _secondUri.value = uri
+        updateChangesState()
+        checkPdfs()
+    }
+
+    override fun removeFromSelection(uri: Uri) {
+        if (firstUri == uri) _firstUri.value = null
+        if (secondUri == uri) _secondUri.value = null
         updateChangesState()
     }
 
@@ -83,16 +100,17 @@ class ComparePdfToolComponent @AssistedInject internal constructor(
         else registerChanges()
     }
 
-    private suspend fun process(): Uri = pdfManager.comparePdfs(
-        firstUri = firstUri.toString(),
-        secondUri = secondUri.toString(),
+    private suspend fun process(pdfs: List<CheckedPdf>): String = pdfManager.comparePdfs(
+        firstUri = pdfs[0].readableUri.toString(),
+        secondUri = pdfs[1].readableUri.toString(),
         params = params
-    ).toUri()
+    )
 
     override fun saveTo(uri: Uri) {
+        val inputs = comparablePdfs ?: return
         doSaving {
             fileController.transferBytes(
-                fromUri = process().toString(),
+                fromUri = process(inputs),
                 toUri = uri.toString()
             ).onSuccess(::registerSave)
         }
@@ -112,10 +130,13 @@ class ComparePdfToolComponent @AssistedInject internal constructor(
     override fun prepareForSharing(
         onSuccess: suspend (List<Uri>) -> Unit,
         onFailure: (Throwable) -> Unit
-    ) = doSharing(
-        action = { onSuccess(listOf(process())) },
-        onFailure = onFailure
-    )
+    ) {
+        val inputs = comparablePdfs ?: return
+        doSharing(
+            action = { onSuccess(listOf(process(inputs).toUri())) },
+            onFailure = onFailure
+        )
+    }
 
     @AssistedFactory
     fun interface Factory {

@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.core.ui.widget.image
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -51,7 +52,8 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 fun ImageCounter(
     imageCount: Int?,
     onRepick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    @StringRes text: Int = R.string.images
 ) {
     AnimatedVisibility(
         modifier = modifier.padding(bottom = 16.dp),
@@ -86,7 +88,7 @@ fun ImageCounter(
                         bottomEnd = CornerSize(4.dp),
                     )
                 ) {
-                    Text(stringResource(R.string.images, imageCount ?: 0L))
+                    Text(stringResource(text, imageCount ?: 0L))
                 }
                 EnhancedIconButton(
                     onClick = { if ((imageCount ?: 0) > 1) onRepick() },

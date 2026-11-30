@@ -19,6 +19,7 @@
 
 package com.t8rin.imagetoolbox.core.ui.widget.dialogs
 
+import android.net.Uri
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
@@ -34,6 +35,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
@@ -41,6 +43,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Password
 import com.t8rin.imagetoolbox.core.resources.icons.Shield
 import com.t8rin.imagetoolbox.core.resources.icons.Visibility
 import com.t8rin.imagetoolbox.core.resources.icons.VisibilityOff
+import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.rememberFilename
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
@@ -51,12 +54,13 @@ import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 fun PasswordRequestDialog(
     isVisible: Boolean,
     onDismiss: () -> Unit,
-    onFillPassword: (String) -> Unit
+    onFillPassword: (String) -> Unit,
+    uriToSkip: Uri? = null
 ) {
-    var password by remember(isVisible) {
+    var password by remember(isVisible, uriToSkip) {
         mutableStateOf("")
     }
-    var hidePassword by remember(isVisible) {
+    var hidePassword by remember(isVisible, uriToSkip) {
         mutableStateOf(true)
     }
 
@@ -70,7 +74,12 @@ fun PasswordRequestDialog(
             )
         },
         title = {
-            Text(stringResource(R.string.password))
+            Text(
+                text = uriToSkip?.let { rememberFilename(it) ?: it.lastPathSegment }
+                    ?: stringResource(R.string.password),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
         },
         text = {
             RoundedTextField(
@@ -135,7 +144,7 @@ fun PasswordRequestDialog(
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 onClick = onDismiss
             ) {
-                Text(stringResource(R.string.close))
+                Text(stringResource(if (uriToSkip == null) R.string.close else R.string.skip))
             }
         }
     )

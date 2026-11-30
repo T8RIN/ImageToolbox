@@ -189,20 +189,34 @@ internal class AndroidPdfHelper @Inject constructor(
         }
     }
 
-    override suspend fun checkPdf(uri: String): PdfCheckResult = withContext(defaultDispatcher) {
+    override suspend fun checkPdf(uri: String): PdfCheckResult =
+        checkPdf(uri, masterPassword, decryptWithoutPassword = false)
+
+    override suspend fun checkPdf(
+        uri: String,
+        password: String?
+    ): PdfCheckResult = checkPdf(uri, password, decryptWithoutPassword = true)
+
+    private suspend fun checkPdf(
+        uri: String,
+        password: String?,
+        decryptWithoutPassword: Boolean
+    ): PdfCheckResult = withContext(defaultDispatcher) {
         try {
-            usePdf(uri) { document ->
-                if (masterPassword.isNullOrBlank()) {
-                    PdfCheckResult.Open
-                } else {
+            usePdf(uri, password) { document ->
+                val pageCount = document.numberOfPages
+                if (!password.isNullOrBlank() || (decryptWithoutPassword && document.isEncrypted)) {
                     PdfCheckResult.Protected.Unlocked(
-                        document.save(
+                        decryptedUri = document.save(
                             filename = uri.toUri().filename()?.let { "$PDF$it" } ?: tempName(
                                 key = "unlocked",
                                 uri = uri
                             )
-                        )
+                        ),
+                        pageCount = pageCount
                     )
+                } else {
+                    PdfCheckResult.Open(pageCount)
                 }
             }
         } catch (_: InvalidPasswordException) {

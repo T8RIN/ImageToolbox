@@ -18,9 +18,6 @@
 package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.ocr.screenLogic
 
 import android.net.Uri
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.core.net.toUri
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
@@ -28,138 +25,88 @@ import com.t8rin.imagetoolbox.core.domain.image.ShareProvider
 import com.t8rin.imagetoolbox.core.domain.model.ExtraDataType
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
+import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
-import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
-import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolComponent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class OCRPdfToolComponent @AssistedInject internal constructor(
-    @Assisted val initialUri: Uri?,
+    @Assisted initialUris: List<Uri>?,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
-    private val pdfManager: PdfManager,
-    private val fileController: FileController,
-    private val shareProvider: ShareProvider,
+    pdfManager: PdfManager,
+    fileController: FileController,
+    shareProvider: ShareProvider,
     dispatchersHolder: DispatchersHolder
-) : BasePdfToolComponent(
+) : BatchPdfToolComponent(
+    initialUris = initialUris,
     onGoBack = onGoBack,
     onNavigate = onNavigate,
     dispatchersHolder = dispatchersHolder,
     componentContext = componentContext,
-    pdfManager = pdfManager
+    pdfManager = pdfManager,
+    shareProvider = shareProvider,
+    fileController = fileController
 ) {
-    override val _haveChanges: MutableState<Boolean> = mutableStateOf(initialUri != null)
-    override val haveChanges: Boolean by _haveChanges
-
     override val extraDataType: ExtraDataType = ExtraDataType.File
     override val mimeType: MimeType.Single = MimeType.Txt
+    private val sharedNames = mutableMapOf<String, Int>()
 
-    private val _uri: MutableState<Uri?> = mutableStateOf(initialUri)
-    val uri by _uri
-
-    init {
-        checkPdf(
-            uri = initialUri,
-            onDecrypted = { _uri.value = it }
-        )
-    }
-
-    fun setUri(uri: Uri?) {
-        if (uri == null) {
-            registerChangesCleared()
-        } else {
-            registerChanges()
-        }
-        _uri.update { uri }
-        checkPdf(
-            uri = uri,
-            onDecrypted = { _uri.value = it }
-        )
-    }
-
-    override fun createTargetFilename(): String =
+    override fun createFilename(uri: Uri?): String =
         "${uri?.filename()?.substringBeforeLast('.') ?: timestamp()}_extracted.txt"
 
     fun navigateToOcr() {
-        doSharing(
-            action = {
-                pdfManager.extractPagesFromPdf(uri.toString())
-            },
-            onSuccess = { uris ->
+        processPdfs(
+            process = pdfManager::extractPagesFromPdf,
+            onSuccess = { results ->
+                val pages = results.flatten().map(String::toUri)
                 onNavigate(
-                    Screen.RecognizeText(Screen.RecognizeText.Type.WriteToFile(uris.map { it.toUri() }))
+                    Screen.RecognizeText(Screen.RecognizeText.Type.WriteToFile(pages))
                 )
             },
             onFailure = {
                 AppToastHost.showFailureToast(it)
-                _uri.value = null
-                registerChangesCleared()
+                if (uris.size == 1) {
+                    replaceUris(emptyList())
+                }
             }
         )
     }
 
-    override fun saveTo(
-        uri: Uri
-    ) {
-        doSaving {
-            val processed = stripText()
-
-            fileController.writeBytes(
-                uri = uri.toString(),
-                block = {
-                    it.writeBytes(processed)
-                }
-            ).onSuccess(::registerSave)
-        }
-    }
-
-    override fun performSharing(
-        onSuccess: () -> Unit,
-        onFailure: (Throwable) -> Unit
-    ) {
-        prepareForSharing(
-            onSuccess = {
-                shareProvider.shareUris(it.map(Uri::toString))
-                registerSave()
-                onSuccess()
-            },
-            onFailure = onFailure
+    override suspend fun savePdf(input: String, output: Uri): SaveResult {
+        val processed = stripText(input)
+        return fileController.writeBytes(
+            uri = output.toString(),
+            block = {
+                it.writeBytes(processed)
+            }
         )
     }
 
-    override fun prepareForSharing(
-        onSuccess: suspend (List<Uri>) -> Unit,
-        onFailure: (Throwable) -> Unit
-    ) {
-        doSharing(
-            action = {
-                val processed = stripText()
-
-                shareProvider.cacheData(
-                    filename = createTargetFilename(),
-                    writeData = {
-                        it.writeBytes(processed)
-                    }
-                )?.toUri()?.let {
-                    onSuccess(listOf(it))
-                    registerSave()
-                }
-            },
-            onFailure = onFailure
-        )
+    override suspend fun processPdf(uri: String): String {
+        if (done == 0) sharedNames.clear()
+        val processed = stripText(uri)
+        val filename = createFilename(uri.toUri())
+        val count = (sharedNames[filename] ?: 0) + 1
+        return shareProvider.cacheDataOrThrow(
+            filename = if (count == 1) filename else "${filename.removeSuffix(".txt")} ($count).txt",
+            writeData = {
+                it.writeBytes(processed)
+            }
+        ).also { sharedNames[filename] = count }
     }
 
-    private suspend fun stripText(): ByteArray = pdfManager.stripText(
-        uri = _uri.value.toString()
+    private suspend fun stripText(uri: String): ByteArray = pdfManager.stripText(
+        uri = uri
     ).mapIndexed { index, text ->
         "--- ${getString(R.string.page)} ${index + 1} ---\n$text\n\n"
     }.joinToString("").encodeToByteArray()
@@ -167,7 +114,7 @@ class OCRPdfToolComponent @AssistedInject internal constructor(
     @AssistedFactory
     fun interface Factory {
         operator fun invoke(
-            initialUri: Uri?,
+            initialUris: List<Uri>?,
             componentContext: ComponentContext,
             onGoBack: () -> Unit,
             onNavigate: (Screen) -> Unit,

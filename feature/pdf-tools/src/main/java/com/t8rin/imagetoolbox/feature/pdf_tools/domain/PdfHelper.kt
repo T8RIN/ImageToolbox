@@ -41,4 +41,9 @@ interface PdfHelper {
         uri: String
     ): PdfCheckResult
 
+    suspend fun checkPdf(
+        uri: String,
+        password: String?
+    ): PdfCheckResult
+
 }

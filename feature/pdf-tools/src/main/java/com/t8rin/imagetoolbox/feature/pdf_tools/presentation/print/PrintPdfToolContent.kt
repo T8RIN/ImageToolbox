@@ -28,11 +28,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
-import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Receipt
 import com.t8rin.imagetoolbox.core.resources.icons.ViewWeek
-import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.DataSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.QualitySelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
@@ -43,8 +41,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PageOrientation
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PageSize
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PrintPdfParams
-import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolContent
-import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.PdfPreviewItem
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolContent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.print.screenLogic.PrintPdfToolComponent
 import kotlin.math.roundToInt
 
@@ -54,25 +51,10 @@ fun PrintPdfToolContent(
 ) {
     val params = component.params
 
-    BasePdfToolContent(
+    BatchPdfToolContent(
         component = component,
-        contentPicker = rememberFilePicker(
-            mimeType = MimeType.Pdf,
-            onSuccess = component::setUri
-        ),
-        isPickedAlready = component.initialUri != null,
-        canShowScreenData = component.uri != null,
         title = stringResource(R.string.print_pdf),
         controls = {
-            component.uri?.let {
-                PdfPreviewItem(
-                    uri = it,
-                    onRemove = {
-                        component.setUri(null)
-                    }
-                )
-                Spacer(Modifier.height(16.dp))
-            }
             QualitySelector(
                 imageFormat = ImageFormat.Jpg,
                 quality = Quality.Base((params.quality * 100).roundToInt()),
@@ -144,9 +126,6 @@ fun PrintPdfToolContent(
                 shape = ShapeDefaults.large,
                 valueSuffix = "%"
             )
-        },
-        onFilledPassword = {
-            component.setUri(component.uri)
         }
     )
 }

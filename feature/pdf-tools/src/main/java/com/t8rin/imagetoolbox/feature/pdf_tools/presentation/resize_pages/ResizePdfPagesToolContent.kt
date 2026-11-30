@@ -24,36 +24,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Receipt
-import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.DataSelector
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PageSize
-import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolContent
-import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.PdfPreviewItem
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolContent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.resize_pages.components.PdfPageResizeModeSelector
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.resize_pages.screenLogic.ResizePdfPagesToolComponent
 
 @Composable
 fun ResizePdfPagesToolContent(component: ResizePdfPagesToolComponent) {
-    BasePdfToolContent(
+    BatchPdfToolContent(
         component = component,
-        contentPicker = rememberFilePicker(
-            mimeType = MimeType.Pdf,
-            onSuccess = component::setUri
-        ),
-        isPickedAlready = component.initialUri != null,
-        canShowScreenData = component.uri != null,
         title = stringResource(R.string.resize_pdf_pages),
+        previewSpacing = 12.dp,
         controls = {
-            component.uri?.let { uri ->
-                PdfPreviewItem(uri = uri, onRemove = { component.setUri(null) })
-                Spacer(Modifier.height(12.dp))
-            }
-
             val params = component.params
             DataSelector(
                 value = params.pageSize,
@@ -70,7 +57,6 @@ fun ResizePdfPagesToolContent(component: ResizePdfPagesToolComponent) {
                 value = params.mode,
                 onValueChange = { component.updateParams(params.copy(mode = it)) }
             )
-        },
-        onFilledPassword = { component.setUri(component.uri) }
+        }
     )
 }

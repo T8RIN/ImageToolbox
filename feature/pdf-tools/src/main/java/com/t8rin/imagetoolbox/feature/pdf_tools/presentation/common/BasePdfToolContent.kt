@@ -79,6 +79,7 @@ internal fun BasePdfToolContent(
     canSave: Boolean = true,
     canShare: Boolean = canSave,
     onFilledPassword: () -> Unit = {},
+    passwordUri: Uri? = null,
     forceImagePreviewToMax: Boolean = false,
     placeControlsSeparately: Boolean = false,
     addHorizontalCutoutPaddingIfNoPreview: Boolean = placeImagePreview && showImagePreviewAsStickyHeader,
@@ -87,6 +88,8 @@ internal fun BasePdfToolContent(
     noDataText: String = stringResource(R.string.pick_file_to_start),
     onPrimaryButtonClick: (() -> Unit)? = null,
     onPrimaryButtonLongClick: (() -> Unit)? = null,
+    done: Int = 0,
+    left: Int = -1,
     drawBottomShadow: Boolean = true,
     shareDialogTitle: String = "PDF",
     shareDialogIcon: ImageVector = Icons.Outlined.Pdf
@@ -225,6 +228,8 @@ internal fun BasePdfToolContent(
 
     LoadingDialog(
         visible = component.isSaving,
+        done = done,
+        left = left,
         onCancelLoading = component::cancelSaving
     )
 
@@ -241,10 +246,8 @@ internal fun BasePdfToolContent(
 
     PasswordRequestDialog(
         isVisible = component.showPasswordRequestDialog,
-        onDismiss = {
-            component.hidePasswordRequestDialog()
-            component.onGoBack()
-        },
+        uriToSkip = passwordUri,
+        onDismiss = component::dismissPassword,
         onFillPassword = {
             component.setPassword(it)
             onFilledPassword()

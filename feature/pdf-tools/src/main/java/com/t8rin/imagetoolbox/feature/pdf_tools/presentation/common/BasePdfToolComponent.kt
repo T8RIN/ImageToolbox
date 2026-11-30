@@ -46,13 +46,14 @@ abstract class BasePdfToolComponent(
     dispatchersHolder: DispatchersHolder,
     componentContext: ComponentContext,
     private val pdfManager: PdfManager,
+    private val usesMasterPassword: Boolean = true
 ) : BaseComponent(dispatchersHolder, componentContext) {
 
     private val _isSaving: MutableState<Boolean> = mutableStateOf(false)
     val isSaving by _isSaving
 
     protected val _showPasswordRequestDialog: MutableState<Boolean> = mutableStateOf(false)
-    val showPasswordRequestDialog by _showPasswordRequestDialog
+    open val showPasswordRequestDialog by _showPasswordRequestDialog
 
     protected var isRtl = false
 
@@ -60,8 +61,8 @@ abstract class BasePdfToolComponent(
     open val mimeType: MimeType.Single = MimeType.Pdf
 
     init {
-        doOnDestroy {
-            pdfManager.setMasterPassword(null)
+        if (usesMasterPassword) {
+            doOnDestroy { pdfManager.setMasterPassword(null) }
         }
     }
 
@@ -74,8 +75,9 @@ abstract class BasePdfToolComponent(
         pdfManager.setMasterPassword(password)
     }
 
-    fun hidePasswordRequestDialog() {
+    open fun dismissPassword() {
         _showPasswordRequestDialog.update { false }
+        onGoBack()
     }
 
     fun updateIsRtl(isRtl: Boolean) {
@@ -144,7 +146,7 @@ abstract class BasePdfToolComponent(
                 _isSaving.value = true
                 parseFileSaveResult(action())
             }.onFailure {
-                if (it is SecurityException) {
+                if (usesMasterPassword && it is SecurityException) {
                     _showPasswordRequestDialog.update { true }
                 } else {
                     parseFileSaveResult(SaveResult.Error.Exception(it))
@@ -164,7 +166,7 @@ abstract class BasePdfToolComponent(
                 _isSaving.value = true
                 onSuccess(action())
             }.onFailure {
-                if (it is SecurityException) {
+                if (usesMasterPassword && it is SecurityException) {
                     _showPasswordRequestDialog.update { true }
                 } else {
                     onFailure(it)

@@ -20,16 +20,12 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.dark_mode
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
-import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.rememberPdfPages
 import com.t8rin.imagetoolbox.core.ui.widget.other.InfoContainer
-import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolContent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolContent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.dark_mode.components.PdfDarkModeCustomControls
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.dark_mode.components.PdfDarkModePreview
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.dark_mode.components.PdfDarkModeThemeSelector
@@ -39,26 +35,16 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.dark_mode.screenLog
 fun PdfDarkModeToolContent(
     component: PdfDarkModeToolComponent
 ) {
-    val pageCount by rememberPdfPages(component.uri)
-
-    BasePdfToolContent(
+    BatchPdfToolContent(
         component = component,
-        contentPicker = rememberFilePicker(
-            mimeType = MimeType.Pdf,
-            onSuccess = component::setUri
-        ),
-        isPickedAlready = component.initialUri != null,
-        canShowScreenData = component.uri != null,
         title = stringResource(R.string.pdf_dark_mode),
         imagePreview = {
             PdfDarkModePreview(
-                uri = component.uri,
+                uri = component.previewUri,
                 params = component.params,
-                pageCount = pageCount
+                pageCount = component.pageCount
             )
         },
-        placeImagePreview = true,
-        showImagePreviewAsStickyHeader = true,
         controls = {
             PdfDarkModeThemeSelector(
                 value = component.params.theme,
@@ -74,9 +60,6 @@ fun PdfDarkModeToolContent(
             InfoContainer(
                 text = stringResource(R.string.pdf_dark_mode_info)
             )
-        },
-        onFilledPassword = {
-            component.setUri(component.uri)
         }
     )
 }

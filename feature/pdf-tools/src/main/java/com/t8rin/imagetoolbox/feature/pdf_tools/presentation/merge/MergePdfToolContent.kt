@@ -39,6 +39,10 @@ fun MergePdfToolContent(
         isPickedAlready = !component.initialUris.isNullOrEmpty(),
         canShowScreenData = component.uris.isNotEmpty(),
         title = stringResource(R.string.merge_pdf),
+        secondaryButtonText = stringResource(R.string.pick_files),
+        noDataText = stringResource(R.string.pick_files_to_start),
+        canSave = component.canProcess,
+        passwordUri = component.passwordUri,
         controls = {
             val addFilesPicker = rememberFilePicker(
                 mimeType = MimeType.Pdf,
@@ -47,6 +51,8 @@ fun MergePdfToolContent(
 
             FileReorderVerticalList(
                 files = component.uris,
+                previewUri = component::previewUri,
+                additionalInfo = { "${component.pageCount(it)} ${stringResource(R.string.pages_short)}" },
                 onReorder = component::setUris,
                 onNeedToAddFile = addFilesPicker::pickFile,
                 onNeedToRemoveFileAt = component::removeAt

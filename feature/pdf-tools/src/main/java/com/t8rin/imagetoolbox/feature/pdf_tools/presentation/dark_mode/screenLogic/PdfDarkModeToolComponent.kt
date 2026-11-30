@@ -24,7 +24,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.core.net.toUri
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
@@ -35,57 +34,33 @@ import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfDarkModeParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfDarkModeTheme
-import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolComponent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
 class PdfDarkModeToolComponent @AssistedInject internal constructor(
-    @Assisted val initialUri: Uri?,
+    @Assisted initialUris: List<Uri>?,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
-    private val pdfManager: PdfManager,
-    private val shareProvider: ImageShareProvider<Bitmap>,
-    private val fileController: FileController,
+    pdfManager: PdfManager,
+    shareProvider: ImageShareProvider<Bitmap>,
+    fileController: FileController,
     dispatchersHolder: DispatchersHolder
-) : BasePdfToolComponent(
+) : BatchPdfToolComponent(
+    initialUris = initialUris,
     onGoBack = onGoBack,
     onNavigate = onNavigate,
     dispatchersHolder = dispatchersHolder,
     componentContext = componentContext,
-    pdfManager = pdfManager
+    pdfManager = pdfManager,
+    shareProvider = shareProvider,
+    fileController = fileController,
+    filenameKey = "dark_mode"
 ) {
-    override val _haveChanges: MutableState<Boolean> = mutableStateOf(initialUri != null)
-    override val haveChanges: Boolean by _haveChanges
-
-    private val _uri: MutableState<Uri?> = mutableStateOf(initialUri)
-    val uri by _uri
-
     private val _params: MutableState<PdfDarkModeParams> = mutableStateOf(PdfDarkModeParams())
     val params by _params
-
-    init {
-        checkPdf(
-            uri = initialUri,
-            onDecrypted = { _uri.value = it }
-        )
-    }
-
-    override fun getKey(): Pair<String, Uri?> = "dark_mode" to uri
-
-    fun setUri(uri: Uri?) {
-        if (uri == null) {
-            registerChangesCleared()
-        } else {
-            registerChanges()
-        }
-        _uri.update { uri }
-        checkPdf(
-            uri = uri,
-            onDecrypted = { _uri.value = it }
-        )
-    }
 
     fun updateTheme(theme: PdfDarkModeTheme) {
         registerChanges()
@@ -102,58 +77,15 @@ class PdfDarkModeToolComponent @AssistedInject internal constructor(
         _params.update { it.copy(customBlendMode = blendMode) }
     }
 
-    override fun saveTo(uri: Uri) {
-        doSaving {
-            val processed = pdfManager.convertToDarkMode(
-                uri = _uri.value.toString(),
-                params = params
-            )
-
-            fileController.transferBytes(
-                fromUri = processed,
-                toUri = uri.toString()
-            ).onSuccess(::registerSave)
-        }
-    }
-
-    override fun performSharing(
-        onSuccess: () -> Unit,
-        onFailure: (Throwable) -> Unit
-    ) {
-        prepareForSharing(
-            onSuccess = {
-                shareProvider.shareUris(it.map(Uri::toString))
-                registerSave()
-                onSuccess()
-            },
-            onFailure = onFailure
-        )
-    }
-
-    override fun prepareForSharing(
-        onSuccess: suspend (List<Uri>) -> Unit,
-        onFailure: (Throwable) -> Unit
-    ) {
-        doSharing(
-            action = {
-                onSuccess(
-                    listOf(
-                        pdfManager.convertToDarkMode(
-                            uri = _uri.value.toString(),
-                            params = params
-                        ).toUri()
-                    )
-                )
-                registerSave()
-            },
-            onFailure = onFailure
-        )
-    }
+    override suspend fun processPdf(uri: String): String = pdfManager.convertToDarkMode(
+        uri = uri,
+        params = params
+    )
 
     @AssistedFactory
     fun interface Factory {
         operator fun invoke(
-            initialUri: Uri?,
+            initialUris: List<Uri>?,
             componentContext: ComponentContext,
             onGoBack: () -> Unit,
             onNavigate: (Screen) -> Unit,

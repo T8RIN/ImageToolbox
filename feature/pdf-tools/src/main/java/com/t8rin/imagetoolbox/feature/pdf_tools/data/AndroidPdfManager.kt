@@ -800,13 +800,10 @@ internal class AndroidPdfManager @Inject constructor(
         }
     }
 
-    override suspend fun unlockPdf(
-        uri: String,
-        password: String
-    ): String = catchPdf {
+    override suspend fun unlockPdf(uri: String): String = catchPdf {
         usePdf(
             uri = uri,
-            password = password,
+            password = null,
             action = { document ->
                 document.save(
                     filename = tempName(

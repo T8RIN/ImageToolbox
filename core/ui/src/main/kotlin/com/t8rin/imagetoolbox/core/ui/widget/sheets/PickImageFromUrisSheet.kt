@@ -76,6 +76,7 @@ fun PickImageFromUrisSheet(
     selectedUri: Uri?,
     onUriRemoved: (Uri) -> Unit,
     columns: Int,
+    previewUri: (Uri) -> Uri? = { it },
     onUriPicked: (Uri) -> Unit
 ) {
     val hasUris = uris.notNullAnd { it.size >= 2 }
@@ -132,7 +133,7 @@ fun PickImageFromUrisSheet(
                             ) {
                                 Picture(
                                     transformations = transformations,
-                                    model = uri,
+                                    model = previewUri(uri),
                                     modifier = Modifier
                                         .aspectRatio(1f)
                                         .clip(pictureShape)

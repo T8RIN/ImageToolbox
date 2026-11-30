@@ -1011,7 +1011,7 @@
     <string name="nothing_found_by_search">Nothing found by your query</string>
     <string name="search_here">Search here</string>
     <string name="dynamic_colors_sub">If enabled, then app colors will be adopted to wallpaper colors</string>
-    <string name="failed_to_save">Failed to save %d image(s)</string>
+    <string name="failed_to_save">Files not saved: %d</string>
     <string name="telegram" translatable="false">Telegram</string>
     <string name="email">Email</string>
     <string name="github" translatable="false">GitHub</string>
@@ -1178,6 +1178,7 @@
     <string name="encrypt">Encrypt</string>
     <string name="decrypt">Decrypt</string>
     <string name="pick_file_to_start">Pick file to start</string>
+    <string name="pick_files_to_start">Pick files to start</string>
     <string name="open_markup_project">Open project</string>
     <string name="open_markup_project_sub">Continue editing a previously saved Image Toolbox project</string>
     <string name="markup_project_open_failed">Unable to open Image Toolbox project</string>
@@ -1361,6 +1362,7 @@
     <string name="search_option">Search</string>
     <string name="search_option_sub">Enables ability to search through all available tools on the main screen</string>
     <string name="pdf_tools">PDF Tools</string>
+    <string name="files_count">Files: %d</string>
     <string name="pdf_tools_sub">Operate with PDF files: Preview, Convert to batch of images or create one from given pictures</string>
     <string name="preview_pdf">Preview PDF</string>
     <string name="pdf_dark_mode">PDF Dark Mode</string>

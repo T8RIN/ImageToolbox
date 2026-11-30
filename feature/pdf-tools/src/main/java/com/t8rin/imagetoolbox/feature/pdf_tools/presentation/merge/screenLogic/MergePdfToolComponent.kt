@@ -30,7 +30,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
-import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.MultiPdfToolComponent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -40,11 +40,11 @@ class MergePdfToolComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
-    private val pdfManager: PdfManager,
+    pdfManager: PdfManager,
     private val shareProvider: ImageShareProvider<Bitmap>,
     private val fileController: FileController,
     dispatchersHolder: DispatchersHolder
-) : BasePdfToolComponent(
+) : MultiPdfToolComponent(
     onGoBack = onGoBack,
     onNavigate = onNavigate,
     dispatchersHolder = dispatchersHolder,
@@ -55,26 +55,43 @@ class MergePdfToolComponent @AssistedInject internal constructor(
     override val haveChanges: Boolean by _haveChanges
 
     private val _uris: MutableState<List<Uri>> = mutableStateOf(initialUris.orEmpty())
-    val uris by _uris
+    override val uris by _uris
+
+    init {
+        checkPdfs()
+    }
+
+    override fun removeFromSelection(uri: Uri) {
+        _uris.update { files -> files.filterNot { it == uri } }
+        if (uris.isEmpty()) registerChangesCleared()
+    }
 
     fun setUris(uris: List<Uri>) {
+        if (savingJob?.isActive == true) return
         registerChanges()
         _uris.update { uris }
+        checkPdfs()
     }
 
     fun addUris(uris: List<Uri>) {
+        if (savingJob?.isActive == true) return
         _uris.update { (it + uris).distinct() }
+        checkPdfs()
     }
 
     fun removeAt(index: Int) {
+        if (savingJob?.isActive == true) return
         _uris.update { it.toMutableList().apply { removeAt(index) } }
+        checkPdfs()
     }
 
     override fun saveTo(
         uri: Uri
     ) {
+        val inputs = selectedPdfs.map { it.readableUri.toString() }
+        if (inputs.isEmpty()) return
         doSaving {
-            val processed = pdfManager.mergePdfs(uris.map(Uri::toString))
+            val processed = pdfManager.mergePdfs(inputs)
 
             fileController.transferBytes(
                 fromUri = processed,
@@ -101,9 +118,11 @@ class MergePdfToolComponent @AssistedInject internal constructor(
         onSuccess: suspend (List<Uri>) -> Unit,
         onFailure: (Throwable) -> Unit
     ) {
+        val inputs = selectedPdfs.map { it.readableUri.toString() }
+        if (inputs.isEmpty()) return
         doSharing(
             action = {
-                onSuccess(listOf(pdfManager.mergePdfs(uris.map(Uri::toString)).toUri()))
+                onSuccess(listOf(pdfManager.mergePdfs(inputs).toUri()))
                 registerSave()
             },
             onFailure = onFailure

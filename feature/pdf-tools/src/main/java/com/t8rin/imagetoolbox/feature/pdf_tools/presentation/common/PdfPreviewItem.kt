@@ -33,7 +33,6 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -59,7 +58,9 @@ import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemDefaults
 internal fun PdfPreviewItem(
     uri: Uri,
     onRemove: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    previewUri: Uri? = uri,
+    pageCount: Int = rememberPdfPages(previewUri).value
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -70,7 +71,7 @@ internal fun PdfPreviewItem(
             )
     ) {
         Picture(
-            model = uri,
+            model = previewUri,
             modifier = Modifier
                 .height(80.dp)
                 .defaultMinSize(minWidth = 60.dp)
@@ -93,10 +94,9 @@ internal fun PdfPreviewItem(
             )
             Spacer(Modifier.height(4.dp))
             val size = rememberHumanFileSize(uri)
-            val pages by rememberPdfPages(uri)
 
             Text(
-                text = "$size • $pages ${stringResource(R.string.pages_short)}",
+                text = "$size • $pageCount ${stringResource(R.string.pages_short)}",
                 fontSize = 12.sp,
                 textAlign = TextAlign.Start,
                 fontWeight = FontWeight.Normal,

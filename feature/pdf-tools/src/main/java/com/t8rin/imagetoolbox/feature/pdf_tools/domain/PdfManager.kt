@@ -104,8 +104,7 @@ interface PdfManager : PdfHelper {
     ): String
 
     suspend fun unlockPdf(
-        uri: String,
-        password: String
+        uri: String
     ): String
 
     suspend fun extractPagesFromPdf(

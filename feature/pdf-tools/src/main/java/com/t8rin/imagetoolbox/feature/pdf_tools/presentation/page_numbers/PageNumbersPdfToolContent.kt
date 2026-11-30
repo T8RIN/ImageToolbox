@@ -24,7 +24,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -32,17 +31,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.t8rin.colors.util.roundToTwoDigits
-import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
-import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.rememberPdfPages
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ColorRowSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.PositionSelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
-import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolContent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolContent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.page_numbers.components.PageNumbersPreview
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.page_numbers.screenLogic.PageNumbersPdfToolComponent
 
@@ -50,28 +46,18 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.page_numbers.screen
 fun PageNumbersPdfToolContent(
     component: PageNumbersPdfToolComponent
 ) {
-    val pageCount by rememberPdfPages(component.uri)
     val params = component.params
 
-    BasePdfToolContent(
+    BatchPdfToolContent(
         component = component,
-        contentPicker = rememberFilePicker(
-            mimeType = MimeType.Pdf,
-            onSuccess = component::setUri
-        ),
-        isPickedAlready = component.initialUri != null,
-        canShowScreenData = component.uri != null,
         title = stringResource(R.string.page_numbers),
-        actions = {},
         imagePreview = {
             PageNumbersPreview(
-                uri = component.uri,
+                uri = component.previewUri,
                 params = params,
-                pageCount = pageCount
+                pageCount = component.pageCount
             )
         },
-        placeImagePreview = true,
-        showImagePreviewAsStickyHeader = true,
         controls = {
             RoundedTextField(
                 modifier = Modifier
@@ -138,9 +124,6 @@ fun PageNumbersPdfToolContent(
                     shape = ShapeDefaults.large
                 )
             )
-        },
-        onFilledPassword = {
-            component.setUri(component.uri)
         }
     )
 }
