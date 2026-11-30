@@ -35,7 +35,6 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -155,9 +154,6 @@ fun SvgEditorContent(component: SvgEditorComponent) {
                     onValueChange = component::updateSource,
                     language = "xml",
                     hint = stringResource(R.string.code_preview_code_hint),
-                    minLines = 5,
-                    maxLines = 16,
-                    textStyle = MaterialTheme.typography.bodyMedium,
                     isError = component.previewError != null,
                     supportingText = component.previewError?.let { message -> { Text(message) } }
                 )

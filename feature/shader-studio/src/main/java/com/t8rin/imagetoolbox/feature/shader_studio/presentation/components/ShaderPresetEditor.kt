@@ -64,7 +64,7 @@ internal fun ShaderPresetEditor(component: ShaderStudioComponent) {
         CodeTextField(
             value = component.shaderSource,
             onValueChange = component::updateShaderSource,
-            language = GLSL_LANGUAGE,
+            language = "glsl",
             hint = stringResource(R.string.shader_main_body_info),
             modifier = Modifier.fillMaxWidth(),
             supportingText = component.validationErrors.takeIf { it.isNotEmpty() }?.let {
@@ -87,7 +87,7 @@ internal fun ShaderPresetEditor(component: ShaderStudioComponent) {
                 CodeTextField(
                     value = component.helperSource,
                     onValueChange = component::updateHelperSource,
-                    language = GLSL_LANGUAGE,
+                    language = "glsl",
                     hint = stringResource(R.string.shader_helper_code_info),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -98,5 +98,3 @@ internal fun ShaderPresetEditor(component: ShaderStudioComponent) {
         )
     }
 }
-
-private const val GLSL_LANGUAGE = "glsl"
