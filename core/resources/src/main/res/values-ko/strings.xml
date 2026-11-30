@@ -9307,4 +9307,9 @@
     <string name="magnifier_dot_size">도트 크기</string>
     <string name="pick_files_to_start">시작할 파일 선택</string>
     <string name="files_count">파일: %d</string>
+    <string name="svg_editor">SVG 편집기</string>
+    <string name="svg_editor_sub">실시간 미리보기로 SVG 소스 코드 편집</string>
+    <string name="create_svg_sub">단일 원이 있는 SVG 템플릿</string>
+    <string name="invalid_svg">이 SVG를 미리 볼 수 없습니다.</string>
+    <string name="search_keywords_svg_editor">svg 벡터 편집 소스 코드 xml 미리보기</string>
 </resources>

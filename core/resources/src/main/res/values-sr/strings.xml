@@ -9309,4 +9309,9 @@
     <string name="magnifier_dot_size">Величина тачке</string>
     <string name="pick_files_to_start">Изаберите датотеке за почетак</string>
     <string name="files_count">Фајлови: __ПХ_0__</string>
+    <string name="svg_editor">СВГ Едитор</string>
+    <string name="svg_editor_sub">Уредите СВГ изворни код са прегледом уживо</string>
+    <string name="create_svg_sub">СВГ шаблон са једним кругом</string>
+    <string name="invalid_svg">Није могуће прегледати овај СВГ</string>
+    <string name="search_keywords_svg_editor">свг вектор за уређивање изворног кода кмл преглед</string>
 </resources>

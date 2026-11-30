@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">اندازه نقطه</string>
     <string name="pick_files_to_start">فایل ها را برای شروع انتخاب کنید</string>
     <string name="files_count">فایل ها: %d</string>
+    <string name="svg_editor">ویرایشگر SVG</string>
+    <string name="svg_editor_sub">کد منبع SVG را با پیش نمایش زنده ویرایش کنید</string>
+    <string name="create_svg_sub">قالب SVG با یک دایره</string>
+    <string name="invalid_svg">پیش‌نمایش این SVG ممکن نیست</string>
+    <string name="search_keywords_svg_editor">svg وکتور ویرایش کد منبع xml پیش نمایش</string>
 </resources>

@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">புள்ளி அளவு</string>
     <string name="pick_files_to_start">தொடங்க கோப்புகளைத் தேர்ந்தெடுக்கவும்</string>
     <string name="files_count">கோப்புகள்: %d</string>
+    <string name="svg_editor">எஸ்விஜி எடிட்டர்</string>
+    <string name="svg_editor_sub">நேரடி முன்னோட்டத்துடன் SVG மூலக் குறியீட்டைத் திருத்தவும்</string>
+    <string name="create_svg_sub">ஒற்றை வட்டம் கொண்ட SVG டெம்ப்ளேட்</string>
+    <string name="invalid_svg">இந்த SVG ஐ முன்னோட்டமிட முடியவில்லை</string>
+    <string name="search_keywords_svg_editor">svg திசையன் மூலக் குறியீட்டைத் திருத்து xml முன்னோட்டம்</string>
 </resources>

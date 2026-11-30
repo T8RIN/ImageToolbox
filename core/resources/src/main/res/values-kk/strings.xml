@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">Нүкте өлшемі</string>
     <string name="pick_files_to_start">Бастау үшін файлдарды таңдаңыз</string>
     <string name="files_count">Файлдар: %d</string>
+    <string name="svg_editor">SVG редакторы</string>
+    <string name="svg_editor_sub">SVG бастапқы кодын тікелей алдын ала қарау арқылы өңдеңіз</string>
+    <string name="create_svg_sub">Жалғыз шеңбері бар SVG үлгісі</string>
+    <string name="invalid_svg">Бұл SVG алдын ала қарау мүмкін болмады</string>
+    <string name="search_keywords_svg_editor">svg векторының бастапқы кодын xml алдын ала қарау</string>
 </resources>

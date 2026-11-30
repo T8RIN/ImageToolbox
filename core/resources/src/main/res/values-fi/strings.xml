@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">Pisteen koko</string>
     <string name="pick_files_to_start">Aloita valitsemalla tiedostot</string>
     <string name="files_count">Tiedostot: %d</string>
+    <string name="svg_editor">SVG-editori</string>
+    <string name="svg_editor_sub">Muokkaa SVG-lähdekoodia live-esikatselulla</string>
+    <string name="create_svg_sub">SVG-malli yhdellä ympyrällä</string>
+    <string name="invalid_svg">Tätä SVG:tä ei voitu esikatsella</string>
+    <string name="search_keywords_svg_editor">svg-vektori muokkaa lähdekoodia xml-esikatselu</string>
 </resources>

@@ -9307,4 +9307,9 @@
     <string name="magnifier_dot_size">Ukuran titik</string>
     <string name="pick_files_to_start">Pilih file untuk memulai</string>
     <string name="files_count">File: %d</string>
+    <string name="svg_editor">Penyunting SVG</string>
+    <string name="svg_editor_sub">Edit kode sumber SVG dengan pratinjau langsung</string>
+    <string name="create_svg_sub">Templat SVG dengan satu lingkaran</string>
+    <string name="invalid_svg">Tidak dapat melihat pratinjau SVG ini</string>
+    <string name="search_keywords_svg_editor">svg vektor edit kode sumber pratinjau xml</string>
 </resources>

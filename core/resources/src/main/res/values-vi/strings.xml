@@ -9307,4 +9307,9 @@
     <string name="magnifier_dot_size">Kích thước chấm</string>
     <string name="pick_files_to_start">Chọn tập tin để bắt đầu</string>
     <string name="files_count">Tệp: %d</string>
+    <string name="svg_editor">Trình chỉnh sửa SVG</string>
+    <string name="svg_editor_sub">Chỉnh sửa mã nguồn SVG bằng bản xem trước trực tiếp</string>
+    <string name="create_svg_sub">Mẫu SVG có một vòng tròn</string>
+    <string name="invalid_svg">Không thể xem trước SVG này</string>
+    <string name="search_keywords_svg_editor">svg chỉnh sửa mã nguồn xml xem trước</string>
 </resources>

@@ -9307,4 +9307,9 @@
     <string name="magnifier_dot_size">网点尺寸</string>
     <string name="pick_files_to_start">选择要启动的文件</string>
     <string name="files_count">文件：%d</string>
+    <string name="svg_editor">SVG 编辑器</string>
+    <string name="svg_editor_sub">通过实时预览编辑 SVG 源代码</string>
+    <string name="create_svg_sub">带有单个圆圈的 SVG 模板</string>
+    <string name="invalid_svg">无法预览此 SVG</string>
+    <string name="search_keywords_svg_editor">svg矢量编辑源代码xml预览</string>
 </resources>

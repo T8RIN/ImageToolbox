@@ -9309,4 +9309,9 @@
     <string name="magnifier_dot_size">Dimensiunea punctului</string>
     <string name="pick_files_to_start">Alegeți fișierele pentru a începe</string>
     <string name="files_count">Fișiere: %d</string>
+    <string name="svg_editor">Editor SVG</string>
+    <string name="svg_editor_sub">Editați codul sursă SVG cu o previzualizare live</string>
+    <string name="create_svg_sub">Șablon SVG cu un singur cerc</string>
+    <string name="invalid_svg">Nu s-a putut previzualiza acest SVG</string>
+    <string name="search_keywords_svg_editor">svg vector editare cod sursă previzualizare xml</string>
 </resources>

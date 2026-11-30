@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">Punktgröße</string>
     <string name="pick_files_to_start">Wählen Sie die zu startenden Dateien aus</string>
     <string name="files_count">Dateien: %d</string>
+    <string name="svg_editor">SVG-Editor</string>
+    <string name="svg_editor_sub">Bearbeiten Sie den SVG-Quellcode mit einer Live-Vorschau</string>
+    <string name="create_svg_sub">SVG-Vorlage mit einem einzelnen Kreis</string>
+    <string name="invalid_svg">Diese SVG-Datei konnte nicht in der Vorschau angezeigt werden</string>
+    <string name="search_keywords_svg_editor">SVG-Vektor, Quellcode bearbeiten, XML-Vorschau</string>
 </resources>

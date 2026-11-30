@@ -9310,4 +9310,9 @@
     <string name="magnifier_dot_size">Veľkosť bodu</string>
     <string name="pick_files_to_start">Začnite výberom súborov</string>
     <string name="files_count">Súbory: %d</string>
+    <string name="svg_editor">Editor SVG</string>
+    <string name="svg_editor_sub">Upravte zdrojový kód SVG pomocou živého náhľadu</string>
+    <string name="create_svg_sub">Šablóna SVG s jedným kruhom</string>
+    <string name="invalid_svg">Nepodarilo sa zobraziť ukážku tohto SVG</string>
+    <string name="search_keywords_svg_editor">svg vektor upraviť zdrojový kód xml náhľad</string>
 </resources>

@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">Pont mérete</string>
     <string name="pick_files_to_start">Az indításhoz válassza ki a fájlokat</string>
     <string name="files_count">Fájlok: %d</string>
+    <string name="svg_editor">SVG szerkesztő</string>
+    <string name="svg_editor_sub">Szerkessze az SVG-forráskódot élő előnézettel</string>
+    <string name="create_svg_sub">SVG sablon egyetlen körrel</string>
+    <string name="invalid_svg">Ennek az SVG-nek az előnézete nem sikerült</string>
+    <string name="search_keywords_svg_editor">svg vector forráskód szerkesztése xml előnézet</string>
 </resources>

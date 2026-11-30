@@ -9310,4 +9310,9 @@
     <string name="magnifier_dot_size">Taško dydis</string>
     <string name="pick_files_to_start">Norėdami pradėti, pasirinkite failus</string>
     <string name="files_count">Failai: %d</string>
+    <string name="svg_editor">SVG redaktorius</string>
+    <string name="svg_editor_sub">Redaguokite SVG šaltinio kodą naudodami tiesioginę peržiūrą</string>
+    <string name="create_svg_sub">SVG šablonas su vienu apskritimu</string>
+    <string name="invalid_svg">Nepavyko peržiūrėti šio SVG</string>
+    <string name="search_keywords_svg_editor">SVG vektorius redaguoti šaltinio kodą xml peržiūra</string>
 </resources>

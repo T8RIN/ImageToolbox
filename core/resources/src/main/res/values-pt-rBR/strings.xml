@@ -9309,4 +9309,9 @@
     <string name="magnifier_dot_size">Tamanho do ponto</string>
     <string name="pick_files_to_start">Escolha os arquivos para começar</string>
     <string name="files_count">Arquivos: %d</string>
+    <string name="svg_editor">Editor SVG</string>
+    <string name="svg_editor_sub">Edite o código-fonte SVG com uma visualização ao vivo</string>
+    <string name="create_svg_sub">Modelo SVG com um único círculo</string>
+    <string name="invalid_svg">Não foi possível visualizar este SVG</string>
+    <string name="search_keywords_svg_editor">svg vector editar código fonte visualização xml</string>
 </resources>

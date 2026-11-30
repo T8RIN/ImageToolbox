@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">Punkti suurus</string>
     <string name="pick_files_to_start">Valige alustamiseks failid</string>
     <string name="files_count">Failid: %d</string>
+    <string name="svg_editor">SVG redaktor</string>
+    <string name="svg_editor_sub">Redigeerige SVG lähtekoodi reaalajas eelvaatega</string>
+    <string name="create_svg_sub">SVG mall ühe ringiga</string>
+    <string name="invalid_svg">Selle SVG eelvaadet ei saanud kuvada</string>
+    <string name="search_keywords_svg_editor">svg vektor redigeeri lähtekoodi xml eelvaade</string>
 </resources>

@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">ডট সাইজ</string>
     <string name="pick_files_to_start">শুরু করতে ফাইল বাছাই করুন</string>
     <string name="files_count">ফাইল: %d</string>
+    <string name="svg_editor">এসভিজি সম্পাদক</string>
+    <string name="svg_editor_sub">একটি লাইভ প্রিভিউ সহ SVG সোর্স কোড সম্পাদনা করুন</string>
+    <string name="create_svg_sub">একটি একক বৃত্ত সহ SVG টেমপ্লেট৷</string>
+    <string name="invalid_svg">এই SVG-এর পূর্বরূপ দেখা যায়নি৷</string>
+    <string name="search_keywords_svg_editor">svg ভেক্টর সম্পাদনা সোর্স কোড xml পূর্বরূপ</string>
 </resources>

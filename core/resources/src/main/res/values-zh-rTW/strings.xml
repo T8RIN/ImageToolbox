@@ -9307,4 +9307,9 @@
     <string name="magnifier_dot_size">網點尺寸</string>
     <string name="pick_files_to_start">選擇要啟動的文件</string>
     <string name="files_count">文件：%d</string>
+    <string name="svg_editor">SVG 編輯器</string>
+    <string name="svg_editor_sub">透過即時預覽編輯 SVG 原始碼</string>
+    <string name="create_svg_sub">帶有單一圓圈的 SVG 模板</string>
+    <string name="invalid_svg">無法預覽此 SVG</string>
+    <string name="search_keywords_svg_editor">svg向量編輯原始碼xml預覽</string>
 </resources>

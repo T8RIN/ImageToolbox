@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">Punktstorlek</string>
     <string name="pick_files_to_start">Välj filer att starta</string>
     <string name="files_count">Filer: %d</string>
+    <string name="svg_editor">SVG Editor</string>
+    <string name="svg_editor_sub">Redigera SVG-källkod med en liveförhandsvisning</string>
+    <string name="create_svg_sub">SVG-mall med en enda cirkel</string>
+    <string name="invalid_svg">Det gick inte att förhandsgranska denna SVG</string>
+    <string name="search_keywords_svg_editor">svg vektor redigera källkod xml förhandsgranskning</string>
 </resources>

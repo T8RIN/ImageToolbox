@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">Laki ng tuldok</string>
     <string name="pick_files_to_start">Pumili ng mga file upang magsimula</string>
     <string name="files_count">Mga file: %d</string>
+    <string name="svg_editor">SVG Editor</string>
+    <string name="svg_editor_sub">I-edit ang SVG source code na may live na preview</string>
+    <string name="create_svg_sub">SVG template na may isang bilog</string>
+    <string name="invalid_svg">Hindi ma-preview ang SVG na ito</string>
+    <string name="search_keywords_svg_editor">svg vector edit source code xml preview</string>
 </resources>

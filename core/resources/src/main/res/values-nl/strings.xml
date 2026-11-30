@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">Puntgrootte</string>
     <string name="pick_files_to_start">Kies bestanden om te starten</string>
     <string name="files_count">Bestanden: %d</string>
+    <string name="svg_editor">SVG-editor</string>
+    <string name="svg_editor_sub">Bewerk de SVG-broncode met een live preview</string>
+    <string name="create_svg_sub">SVG-sjabloon met één cirkel</string>
+    <string name="invalid_svg">Kan geen voorbeeld van deze SVG bekijken</string>
+    <string name="search_keywords_svg_editor">SVG vector broncode bewerken xml voorbeeld</string>
 </resources>

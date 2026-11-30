@@ -9310,4 +9310,9 @@
     <string name="magnifier_dot_size">Rozmiar kropki</string>
     <string name="pick_files_to_start">Wybierz pliki, aby rozpocząć</string>
     <string name="files_count">Pliki: %d</string>
+    <string name="svg_editor">Edytor SVG</string>
+    <string name="svg_editor_sub">Edytuj kod źródłowy SVG z podglądem na żywo</string>
+    <string name="create_svg_sub">Szablon SVG z pojedynczym okręgiem</string>
+    <string name="invalid_svg">Nie można wyświetlić podglądu tego pliku SVG</string>
+    <string name="search_keywords_svg_editor">svg wektor edycja kodu źródłowego XML podgląd</string>
 </resources>

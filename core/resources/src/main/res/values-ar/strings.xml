@@ -9312,4 +9312,9 @@
     <string name="magnifier_dot_size">حجم النقطة</string>
     <string name="pick_files_to_start">اختر الملفات للبدء</string>
     <string name="files_count">الملفات: %d</string>
+    <string name="svg_editor">محرر SVG</string>
+    <string name="svg_editor_sub">قم بتحرير كود مصدر SVG من خلال المعاينة المباشرة</string>
+    <string name="create_svg_sub">قالب SVG بدائرة واحدة</string>
+    <string name="invalid_svg">تعذرت معاينة SVG هذا</string>
+    <string name="search_keywords_svg_editor">svg ناقلات تحرير كود المصدر معاينة XML</string>
 </resources>

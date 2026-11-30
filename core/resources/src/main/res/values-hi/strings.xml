@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">बिंदु का आकार</string>
     <string name="pick_files_to_start">प्रारंभ करने के लिए फ़ाइलें चुनें</string>
     <string name="files_count">फ़ाइलें: %d</string>
+    <string name="svg_editor">एसवीजी संपादक</string>
+    <string name="svg_editor_sub">लाइव पूर्वावलोकन के साथ एसवीजी स्रोत कोड संपादित करें</string>
+    <string name="create_svg_sub">एकल वृत्त के साथ एसवीजी टेम्पलेट</string>
+    <string name="invalid_svg">इस SVG का पूर्वावलोकन नहीं किया जा सका</string>
+    <string name="search_keywords_svg_editor">एसवीजी वेक्टर संपादन स्रोत कोड एक्सएमएल पूर्वावलोकन</string>
 </resources>

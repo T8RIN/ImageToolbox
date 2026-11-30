@@ -9307,4 +9307,9 @@
     <string name="magnifier_dot_size">ขนาดจุด</string>
     <string name="pick_files_to_start">เลือกไฟล์เพื่อเริ่มต้น</string>
     <string name="files_count">ไฟล์: %d</string>
+    <string name="svg_editor">ตัวแก้ไข SVG</string>
+    <string name="svg_editor_sub">แก้ไขซอร์สโค้ด SVG ด้วยการแสดงตัวอย่างสด</string>
+    <string name="create_svg_sub">เทมเพลต SVG ที่มีวงกลมเดียว</string>
+    <string name="invalid_svg">ไม่สามารถดูตัวอย่าง SVG นี้</string>
+    <string name="search_keywords_svg_editor">svg vector แก้ไขตัวอย่างซอร์สโค้ด xml</string>
 </resources>

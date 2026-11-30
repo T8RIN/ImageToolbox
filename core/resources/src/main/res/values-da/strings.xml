@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">Prikstørrelse</string>
     <string name="pick_files_to_start">Vælg filer for at starte</string>
     <string name="files_count">Filer: %d</string>
+    <string name="svg_editor">SVG Editor</string>
+    <string name="svg_editor_sub">Rediger SVG-kildekode med en live forhåndsvisning</string>
+    <string name="create_svg_sub">SVG-skabelon med en enkelt cirkel</string>
+    <string name="invalid_svg">Kunne ikke forhåndsvise denne SVG</string>
+    <string name="search_keywords_svg_editor">svg vektor rediger kildekode xml forhåndsvisning</string>
 </resources>

@@ -9307,4 +9307,9 @@
     <string name="magnifier_dot_size">ドットサイズ</string>
     <string name="pick_files_to_start">開始するファイルを選択してください</string>
     <string name="files_count">ファイル: %d</string>
+    <string name="svg_editor">SVGエディター</string>
+    <string name="svg_editor_sub">ライブプレビューでSVGソースコードを編集</string>
+    <string name="create_svg_sub">単一の円を持つ SVG テンプレート</string>
+    <string name="invalid_svg">この SVG をプレビューできませんでした</string>
+    <string name="search_keywords_svg_editor">SVG ベクター編集ソース コード XML プレビュー</string>
 </resources>

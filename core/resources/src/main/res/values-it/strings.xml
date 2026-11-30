@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">Dimensione del punto</string>
     <string name="pick_files_to_start">Scegli i file per iniziare</string>
     <string name="files_count">File: %d</string>
+    <string name="svg_editor">Editore SVG</string>
+    <string name="svg_editor_sub">Modifica il codice sorgente SVG con un\'anteprima dal vivo</string>
+    <string name="create_svg_sub">Modello SVG con un singolo cerchio</string>
+    <string name="invalid_svg">Impossibile visualizzare l\'anteprima di questo SVG</string>
+    <string name="search_keywords_svg_editor">svg vettoriale modifica anteprima xml del codice sorgente</string>
 </resources>

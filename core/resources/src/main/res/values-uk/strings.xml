@@ -9310,4 +9310,9 @@
     <string name="magnifier_dot_size">Розмір точки</string>
     <string name="pick_files_to_start">Виберіть файли для початку</string>
     <string name="files_count">Файли: %d</string>
+    <string name="svg_editor">Редактор SVG</string>
+    <string name="svg_editor_sub">Редагуйте вихідний код SVG із попереднім переглядом</string>
+    <string name="create_svg_sub">Шаблон SVG з одним колом</string>
+    <string name="invalid_svg">Не вдалося переглянути цей SVG</string>
+    <string name="search_keywords_svg_editor">svg векторне редагування вихідного коду xml попередній перегляд</string>
 </resources>

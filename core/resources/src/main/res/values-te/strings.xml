@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">చుక్క పరిమాణం</string>
     <string name="pick_files_to_start">ప్రారంభించడానికి ఫైల్‌లను ఎంచుకోండి</string>
     <string name="files_count">ఫైల్‌లు: %d</string>
+    <string name="svg_editor">SVG ఎడిటర్</string>
+    <string name="svg_editor_sub">ప్రత్యక్ష ప్రివ్యూతో SVG సోర్స్ కోడ్‌ని సవరించండి</string>
+    <string name="create_svg_sub">ఒకే సర్కిల్‌తో SVG టెంప్లేట్</string>
+    <string name="invalid_svg">ఈ SVGని పరిదృశ్యం చేయడం సాధ్యపడలేదు</string>
+    <string name="search_keywords_svg_editor">svg వెక్టర్ ఎడిట్ సోర్స్ కోడ్ xml ప్రివ్యూ</string>
 </resources>

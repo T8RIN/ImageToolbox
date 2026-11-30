@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">Nokta boyutu</string>
     <string name="pick_files_to_start">Başlamak için dosyaları seçin</string>
     <string name="files_count">Dosyalar: %d</string>
+    <string name="svg_editor">SVG Düzenleyici</string>
+    <string name="svg_editor_sub">Canlı önizlemeyle SVG kaynak kodunu düzenleyin</string>
+    <string name="create_svg_sub">Tek daireli SVG şablonu</string>
+    <string name="invalid_svg">Bu SVG önizlenemedi</string>
+    <string name="search_keywords_svg_editor">svg vektör kaynak kodunu düzenleme xml önizlemesi</string>
 </resources>

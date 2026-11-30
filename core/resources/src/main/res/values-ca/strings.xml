@@ -9308,4 +9308,9 @@
     <string name="magnifier_dot_size">Mida del punt</string>
     <string name="pick_files_to_start">Trieu fitxers per començar</string>
     <string name="files_count">Fitxers: %d</string>
+    <string name="svg_editor">Editor SVG</string>
+    <string name="svg_editor_sub">Editeu el codi font SVG amb una vista prèvia en directe</string>
+    <string name="create_svg_sub">Plantilla SVG amb un sol cercle</string>
+    <string name="invalid_svg">No s\'ha pogut previsualitzar aquest SVG</string>
+    <string name="search_keywords_svg_editor">svg vector editar codi font vista prèvia xml</string>
 </resources>

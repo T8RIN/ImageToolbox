@@ -9310,4 +9310,9 @@
     <string name="magnifier_dot_size">גודל נקודה</string>
     <string name="pick_files_to_start">בחר קבצים להתחיל</string>
     <string name="files_count">קבצים: %d</string>
+    <string name="svg_editor">עורך SVG</string>
+    <string name="svg_editor_sub">ערוך קוד מקור SVG עם תצוגה מקדימה חיה</string>
+    <string name="create_svg_sub">תבנית SVG עם עיגול בודד</string>
+    <string name="invalid_svg">לא ניתן היה להציג בתצוגה מקדימה את ה-SVG הזה</string>
+    <string name="search_keywords_svg_editor">svg וקטור עריכת קוד מקור xml תצוגה מקדימה</string>
 </resources>
