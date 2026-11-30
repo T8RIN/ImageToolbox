@@ -188,6 +188,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SignaturePdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SingleEdit
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SplitPdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SvgEditor
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SvgMaker
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.TextureGeneration
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.UnlockPdfTool
@@ -204,6 +205,7 @@ import com.t8rin.imagetoolbox.feature.screenshot_framing.presentation.screenLogi
 import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.SettingsComponent
 import com.t8rin.imagetoolbox.feature.shader_studio.presentation.screenLogic.ShaderStudioComponent
 import com.t8rin.imagetoolbox.feature.single_edit.presentation.screenLogic.SingleEditComponent
+import com.t8rin.imagetoolbox.feature.svg_editor.presentation.screenLogic.SvgEditorComponent
 import com.t8rin.imagetoolbox.feature.svg_maker.presentation.screenLogic.SvgMakerComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.ArcadeStatisticsComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.UsageStatisticsComponent
@@ -261,6 +263,7 @@ internal class ChildProvider @Inject constructor(
     private val settingsComponentFactory: SettingsComponent.Factory,
     private val shaderStudioComponentFactory: ShaderStudioComponent.Factory,
     private val singleEditComponentFactory: SingleEditComponent.Factory,
+    private val svgEditorComponentFactory: SvgEditorComponent.Factory,
     private val svgMakerComponentFactory: SvgMakerComponent.Factory,
     private val watermarkingComponentFactory: WatermarkingComponent.Factory,
     private val webpToolsComponentFactory: WebpToolsComponent.Factory,
@@ -768,6 +771,14 @@ internal class ChildProvider @Inject constructor(
                 componentContext = componentContext,
                 initialUri = config.uri,
                 onNavigate = ::navigateTo,
+                onGoBack = ::navigateBack
+            )
+        )
+
+        is Screen.SvgEditor -> SvgEditor(
+            svgEditorComponentFactory(
+                componentContext = componentContext,
+                initialUri = config.uri,
                 onGoBack = ::navigateBack
             )
         )

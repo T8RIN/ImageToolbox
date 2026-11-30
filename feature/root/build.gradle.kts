@@ -57,6 +57,7 @@ dependencies {
     implementation(projects.feature.settings)
     implementation(projects.feature.easterEgg)
     implementation(projects.feature.svgMaker)
+    implementation(projects.feature.svgEditor)
     implementation(projects.feature.formatConversion)
     implementation(projects.feature.documentScanner)
     implementation(projects.feature.scanQrCode)

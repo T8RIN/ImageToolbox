@@ -1043,6 +1043,9 @@
     <string name="svg_warning">Использование этого инструмента для отслеживания больших изображений без уменьшения масштаба не рекомендуется, это может привести к сбою и увеличению времени обработки</string>
     <string name="images_to_svg">Изображения в SVG</string>
     <string name="images_to_svg_sub">Трассировка данных изображений в изображения SVG</string>
+    <string name="svg_editor">Редактор SVG</string>
+    <string name="svg_editor_sub">Редактирование кода SVG с предпросмотром</string>
+    <string name="invalid_svg">Не удалось отобразить SVG</string>
     <string name="use_sampled_palette">Использовать выборочную палитру</string>
     <string name="use_sampled_palette_sub">Палитра квантования будет выбрана, если эта опция включена</string>
     <string name="path_omit">Пропуск пути</string>
@@ -3569,6 +3572,7 @@
     <string name="search_keywords_zip">zip архив сжать пакет распаковать файлы</string>
     <string name="search_keywords_jxl_tools">jxl jpeg xl конвертировать изображения в формат jpg</string>
     <string name="search_keywords_svg_maker">Преобразование векторной трассировки SVG в XML</string>
+    <string name="search_keywords_svg_editor">svg вектор редактор исходный код xml предпросмотр</string>
     <string name="search_keywords_format_conversion">конвертировать формат jpg jpeg png webp heic avif jxl bmp</string>
     <string name="search_keywords_document_scanner">сканер документов сканирование бумаги перспектива обрезка</string>
     <string name="search_keywords_scan_qr_code">сканирование сканера штрих-кода qr</string>

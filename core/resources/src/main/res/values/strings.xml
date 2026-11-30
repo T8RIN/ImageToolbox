@@ -1984,6 +1984,9 @@
     <string name="cupertino_switch_sub">A switch based on the \"Cupertino\" design system</string>
     <string name="images_to_svg">Images to SVG</string>
     <string name="images_to_svg_sub">Trace given images to SVG images</string>
+    <string name="svg_editor">SVG Editor</string>
+    <string name="svg_editor_sub">Edit SVG source code with a live preview</string>
+    <string name="invalid_svg">Couldn\'t preview this SVG</string>
     <string name="use_sampled_palette">Use Sampled Palette</string>
     <string name="use_sampled_palette_sub">Quantization palette will be sampled if this option enabled</string>
     <string name="path_omit">Path Omit</string>
@@ -3767,6 +3770,7 @@
     <string name="search_keywords_zip">zip archive compress pack unpack files</string>
     <string name="search_keywords_jxl_tools">jxl jpeg xl convert jpg image format</string>
     <string name="search_keywords_svg_maker">svg vector trace convert xml</string>
+    <string name="search_keywords_svg_editor">svg vector edit source code xml preview</string>
     <string name="search_keywords_format_conversion">format convert jpg jpeg png webp heic avif jxl bmp</string>
     <string name="search_keywords_document_scanner">document scanner scan paper perspective crop</string>
     <string name="search_keywords_scan_qr_code">qr barcode code scanner scan</string>

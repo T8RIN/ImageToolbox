@@ -52,13 +52,16 @@ fun List<Uri>.screensFor(
                 Screen.ArchiveTools(uris)
             )
         } else {
+            val uri = uris.singleOrNull()
+            val extension = uri?.getExtension().orEmpty()
             listOfNotNull(
-                Screen.PdfTools.ComicToPdf(uris.firstOrNull()).takeIf {
-                    uris.firstOrNull().type("cbr", "cbz", "cb7", "cbt")
+                Screen.PdfTools.ComicToPdf(uri).takeIf {
+                    listOf("cbr", "cbz", "cb7", "cbt").any(extension::contains)
                 },
+                Screen.SvgEditor(uri).takeIf { extension == "svg" },
                 Screen.BatchRename(uris),
-                Screen.Cipher(uris.firstOrNull()),
-                Screen.ChecksumTools(uris.firstOrNull()),
+                Screen.Cipher(uri),
+                Screen.ChecksumTools(uri),
                 Screen.ArchiveTools(uris)
             )
         }

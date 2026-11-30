@@ -200,6 +200,8 @@ import com.t8rin.imagetoolbox.feature.shader_studio.presentation.ShaderStudioCon
 import com.t8rin.imagetoolbox.feature.shader_studio.presentation.screenLogic.ShaderStudioComponent
 import com.t8rin.imagetoolbox.feature.single_edit.presentation.SingleEditContent
 import com.t8rin.imagetoolbox.feature.single_edit.presentation.screenLogic.SingleEditComponent
+import com.t8rin.imagetoolbox.feature.svg_editor.presentation.SvgEditorContent
+import com.t8rin.imagetoolbox.feature.svg_editor.presentation.screenLogic.SvgEditorComponent
 import com.t8rin.imagetoolbox.feature.svg_maker.presentation.SvgMakerContent
 import com.t8rin.imagetoolbox.feature.svg_maker.presentation.screenLogic.SvgMakerComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.ArcadeStatisticsContent
@@ -799,6 +801,11 @@ internal sealed interface NavigationChild {
 
         @Composable
         override fun Content() = SingleEditContent(component)
+    }
+
+    class SvgEditor(private val component: SvgEditorComponent) : NavigationChild {
+        @Composable
+        override fun Content() = SvgEditorContent(component)
     }
 
     class SvgMaker(private val component: SvgMakerComponent) : NavigationChild {

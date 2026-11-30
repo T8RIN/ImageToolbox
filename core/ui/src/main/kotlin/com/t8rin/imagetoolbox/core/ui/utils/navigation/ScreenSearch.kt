@@ -81,6 +81,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.Settings
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SettingsCategory
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.ShaderStudio
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SingleEdit
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SvgEditor
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SvgMaker
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.TextureGeneration
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.UsageStatistics
@@ -165,6 +166,7 @@ private fun Screen.searchKeywordsRes(): Int? = when (this) {
     is ArchiveTools -> R.string.search_keywords_zip
     is JxlTools -> R.string.search_keywords_jxl_tools
     is SvgMaker -> R.string.search_keywords_svg_maker
+    is SvgEditor -> R.string.search_keywords_svg_editor
     is FormatConversion -> R.string.search_keywords_format_conversion
     is FractalGeneration -> R.string.search_keywords_fractal_generation
     is DocumentScanner -> R.string.search_keywords_document_scanner

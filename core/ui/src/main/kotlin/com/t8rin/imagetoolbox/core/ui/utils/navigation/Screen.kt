@@ -1440,6 +1440,15 @@ sealed class Screen(
         subtitle = R.string.arcade_games_sub
     )
 
+    @Serializable
+    data class SvgEditor(
+        val uri: Uri? = null
+    ) : Screen(
+        id = 89,
+        title = R.string.svg_editor,
+        subtitle = R.string.svg_editor_sub
+    )
+
     companion object : ScreenConstants by ScreenConstants
 
 }

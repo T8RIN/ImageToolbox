@@ -427,6 +427,7 @@ object ContextUtils {
         val filename = filename().orEmpty()
         if (filename.endsWith(".qoi")) return "qoi"
         if (filename.endsWith(".jxl")) return "jxl"
+        if (filename.endsWith(".svg", ignoreCase = true)) return "svg"
         return if (ContentResolver.SCHEME_CONTENT == scheme) {
             MimeTypeMap.getSingleton()
                 .getExtensionFromMimeType(

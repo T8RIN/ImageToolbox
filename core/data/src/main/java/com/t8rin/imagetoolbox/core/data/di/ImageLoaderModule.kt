@@ -47,6 +47,7 @@ import com.t8rin.imagetoolbox.core.data.coil.HeifDecoder
 import com.t8rin.imagetoolbox.core.data.coil.OriginalUriMapper
 import com.t8rin.imagetoolbox.core.data.coil.PdfDecoder
 import com.t8rin.imagetoolbox.core.data.coil.SvgDecoderCompat
+import com.t8rin.imagetoolbox.core.data.coil.SvgFetcher
 import com.t8rin.imagetoolbox.core.data.coil.TimeMeasureInterceptor
 import com.t8rin.imagetoolbox.core.data.coil.VVCDecoder
 import com.t8rin.imagetoolbox.core.data.coil.rawDecodeOptions
@@ -131,6 +132,7 @@ internal object ImageLoaderModule {
                 add(GifDecoder.Factory())
                 add(AnimatedWebPDecoder.Factory())
             }
+            add(SvgFetcher)
             add(SvgDecoderCompat.Factory())
             add(VVCDecoder.Factory())
             add(HeifDecoder.Factory())
