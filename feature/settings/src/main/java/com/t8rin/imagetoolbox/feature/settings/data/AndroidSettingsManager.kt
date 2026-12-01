@@ -48,9 +48,11 @@ import com.t8rin.imagetoolbox.core.domain.model.SystemBarsVisibility
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
+import com.t8rin.imagetoolbox.core.domain.updateHuggingFaceHost
 import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.toggle
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
+import com.t8rin.imagetoolbox.core.domain.utils.toHuggingFaceHostOrNull
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.FontLibrary
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
@@ -174,6 +176,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.GROUPED_SCREEN_ORDER
 import com.t8rin.imagetoolbox.feature.settings.data.keys.GROUP_OPTIONS_BY_TYPE
 import com.t8rin.imagetoolbox.feature.settings.data.keys.HELP_TIPS_BUTTON_HINT_DISMISSED
 import com.t8rin.imagetoolbox.feature.settings.data.keys.HIDDEN_FOR_SHARE_SCREENS
+import com.t8rin.imagetoolbox.feature.settings.data.keys.HUGGING_FACE_HOST
 import com.t8rin.imagetoolbox.feature.settings.data.keys.ICON_SHAPE
 import com.t8rin.imagetoolbox.feature.settings.data.keys.IMAGE_HEADER_BLOCKED
 import com.t8rin.imagetoolbox.feature.settings.data.keys.IMAGE_HEADER_POSITION
@@ -285,6 +288,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -417,11 +421,13 @@ internal class AndroidSettingsManager @Inject constructor(
         )
     }
 
-    override val settingsState: StateFlow<SettingsState> = rawFlow().stateIn(
-        scope = appScope,
-        started = SharingStarted.Eagerly,
-        initialValue = default
-    )
+    override val settingsState: StateFlow<SettingsState> = rawFlow()
+        .onEach { updateHuggingFaceHost(it.huggingFaceHost) }
+        .stateIn(
+            scope = appScope,
+            started = SharingStarted.Eagerly,
+            initialValue = default
+        )
 
     override suspend fun toggleAddSequenceNumber() = toggle(
         key = ADD_SEQ_NUM_TO_FILENAME,
@@ -456,6 +462,10 @@ internal class AndroidSettingsManager @Inject constructor(
 
     override suspend fun setAiAssistantModel(model: AssistantModel) = edit {
         it[AI_ASSISTANT_MODEL_TYPE] = model.ordinal
+    }
+
+    override suspend fun setHuggingFaceHost(host: String) = edit {
+        it[HUGGING_FACE_HOST] = host.toHuggingFaceHostOrNull() ?: return@edit
     }
 
     override suspend fun setGalleryColumns(value: Int) = edit {

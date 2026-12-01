@@ -36,8 +36,26 @@ const val APP_CHANGELOG = "$APP_RELEASES.atom"
 const val RES_HOST = "$AUTHOR_GITHUB/ImageToolboxRemoteResources"
 const val LENS_PROFILES_LINK = "$RES_HOST/tree/main/lens_profile"
 const val RES_BASE_URL = "$RES_HOST/raw/refs/heads/main/*"
-const val HF_BASE_URL = "https://huggingface.co/T8RIN/imagetoolbox-models/resolve/main/*"
-const val EMOJI_KITCHEN_HOME_URL = "https://huggingface.co/datasets/T8RIN/emoji-kitchen"
+const val DEFAULT_HF_HOST = "huggingface.co"
+
+@Volatile
+var HF_HOST = DEFAULT_HF_HOST
+    private set
+
+fun updateHuggingFaceHost(host: String) {
+    HF_HOST = host
+}
+
+val HF_ORIGIN: String
+    get() = "https://$HF_HOST"
+
+const val HF_MODEL_PATH = "/T8RIN/imagetoolbox-models/resolve/main/*"
+
+val HF_BASE_URL: String
+    get() = "$HF_ORIGIN$HF_MODEL_PATH"
+
+val EMOJI_KITCHEN_HOME_URL: String
+    get() = "$HF_ORIGIN/datasets/T8RIN/emoji-kitchen"
 
 const val EMOJI_KITCHEN_COLLECTION_SIZE = 2_248_752_546L
 

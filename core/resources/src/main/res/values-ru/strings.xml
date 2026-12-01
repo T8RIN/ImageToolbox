@@ -6286,6 +6286,8 @@
     <string name="help_tip_large_files_page_2_step_3">Оставьте место для временных и готовых файлов. Если проблема повторяется на небольшом исходнике, укажите инструмент, параметры, формат и приложите логи.</string>
     <string name="ai_assistant">Ассистент</string>
     <string name="ai_assistant_subtitle">Помощь с инструментами и настройками. Для начала скачайте модель в чате.</string>
+    <string name="hugging_face_host">Хост Hugging Face</string>
+    <string name="hugging_face_host_sub">Введите хост зеркала Hugging Face, например hf-mirror.com</string>
     <string name="assistant_lite">Lite</string>
     <string name="assistant_advanced">Advanced</string>
     <string name="assistant_max">Max</string>

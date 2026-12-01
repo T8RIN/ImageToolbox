@@ -9349,4 +9349,6 @@
     <string name="collage_transition_india_ink">Indien bläck</string>
     <string name="collage_transition_requires_snapping">Knäppning förblir på medan en fotoövergång är aktiv</string>
     <string name="collage_transition_constellations">Konstellationer</string>
+    <string name="hugging_face_host">Kramande ansiktsvärd</string>
+    <string name="hugging_face_host_sub">Ange en Hugging Face-spegelvärd, till exempel hf-mirror.com</string>
 </resources>

@@ -9349,4 +9349,6 @@
     <string name="collage_transition_india_ink">Үндістандық сия</string>
     <string name="collage_transition_requires_snapping">Фотосуретті ауыстыру белсенді болған кезде түсіру қосулы болады</string>
     <string name="collage_transition_constellations">Шоқжұлдыздар</string>
+    <string name="hugging_face_host">Құшақтап тұрған бет иесі</string>
+    <string name="hugging_face_host_sub">hf-mirror.com сияқты Құшақтап тұрған бет айна хостын енгізіңіз</string>
 </resources>

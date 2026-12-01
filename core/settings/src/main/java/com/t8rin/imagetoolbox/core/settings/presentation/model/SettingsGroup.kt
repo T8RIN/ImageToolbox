@@ -427,7 +427,8 @@ sealed class SettingsGroup(
             Setting.GeneratePreviews,
             Setting.RememberImageHeaderState,
             Setting.EnableSheetGestures,
-            Setting.SheetNestedScroll
+            Setting.SheetNestedScroll,
+            Setting.HuggingFaceHost
         ),
         initialState = false
     )

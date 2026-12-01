@@ -9348,4 +9348,6 @@
     <string name="collage_transition_india_ink">tinta India</string>
     <string name="collage_transition_requires_snapping">Gertakan tetap aktif saat transisi foto aktif</string>
     <string name="collage_transition_constellations">Rasi bintang</string>
+    <string name="hugging_face_host">Memeluk Wajah Tuan Rumah</string>
+    <string name="hugging_face_host_sub">Masukkan host cermin Hugging Face, seperti hf-mirror.com</string>
 </resources>

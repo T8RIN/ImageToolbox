@@ -60,6 +60,7 @@ internal val SEMANTIC_SEARCH_SETTINGS = stringPreferencesKey("SEMANTIC_SEARCH_SE
 internal val AI_ASSISTANT_ENABLED = booleanPreferencesKey("AI_ASSISTANT_ENABLED")
 internal val AI_ASSISTANT_SETUP_COMPLETE = booleanPreferencesKey("AI_ASSISTANT_SETUP_COMPLETE")
 internal val AI_ASSISTANT_MODEL_TYPE = intPreferencesKey("AI_ASSISTANT_MODEL_TYPE")
+internal val HUGGING_FACE_HOST = stringPreferencesKey("HUGGING_FACE_HOST")
 internal val SCREEN_ORDER = stringPreferencesKey("order")
 internal val GROUPED_SCREEN_ORDER = stringPreferencesKey("GROUPED_SCREEN_ORDER")
 internal val EMOJI_COUNT = intPreferencesKey("em_count")

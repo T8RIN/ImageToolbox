@@ -6028,6 +6028,8 @@
     <string name="show_help_tips_button_sub">在主屏幕工具栏中显示帮助和提示</string>
     <string name="ai_assistant">助手</string>
     <string name="ai_assistant_subtitle">帮助使用工具和设置。在聊天中下载模型即可开始使用。</string>
+    <string name="hugging_face_host">Hugging Face 主机</string>
+    <string name="hugging_face_host_sub">请输入 Hugging Face 镜像主机名，例如 hf-mirror.com</string>
     <string name="assistant_lite">精简版</string>
     <string name="assistant_advanced">先进的</string>
     <string name="assistant_max">最大限度</string>

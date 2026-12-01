@@ -78,7 +78,7 @@ internal class StyleTransferProcessor @Inject constructor(
         val styleModel = checkNotNull(StyleTransferModel.from(model))
         var failure: Throwable? = null
         downloadManager.downloadZip(
-            url = model.downloadLink,
+            url = model.downloadUrl,
             destinationPath = modelsDir.absolutePath,
             onStart = {},
             onProgress = { trySend(it) },

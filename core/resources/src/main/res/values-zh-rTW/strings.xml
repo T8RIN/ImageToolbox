@@ -6011,6 +6011,8 @@
     <string name="show_help_tips_button_sub">在主螢幕工具列中顯示幫助和提示</string>
     <string name="ai_assistant">助理</string>
     <string name="ai_assistant_subtitle">幫助使用工具和設定。在聊天中下載模型即可開始使用。</string>
+    <string name="hugging_face_host">Hugging Face 主機</string>
+    <string name="hugging_face_host_sub">請輸入 Hugging Face 鏡像主機名稱，例如 hf-mirror.com</string>
     <string name="assistant_lite">精簡版</string>
     <string name="assistant_advanced">先進的</string>
     <string name="assistant_max">最大限度</string>

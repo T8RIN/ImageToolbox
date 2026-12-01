@@ -9351,4 +9351,6 @@
     <string name="collage_transition_india_ink">Indijos rašalas</string>
     <string name="collage_transition_requires_snapping">Užfiksavimas išlieka, kol aktyvus nuotraukos perėjimas</string>
     <string name="collage_transition_constellations">Žvaigždynai</string>
+    <string name="hugging_face_host">Apkabinantis veidą šeimininkas</string>
+    <string name="hugging_face_host_sub">Įveskite Hugging Face veidrodžio prieglobą, pvz., hf-mirror.com</string>
 </resources>

@@ -19,11 +19,12 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.domain.model
 
-import com.t8rin.imagetoolbox.core.domain.HF_BASE_URL
+import com.t8rin.imagetoolbox.core.domain.HF_MODEL_PATH
+import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.imagetoolbox.core.resources.R
 
 data class NeuralModel(
-    val downloadLink: String,
+    private val downloadLink: String,
     val name: String = downloadLink.substringAfterLast("/"),
     val title: String,
     val description: Int?,
@@ -49,7 +50,11 @@ data class NeuralModel(
                 isUvDocUnwarper || isStyleTransfer || type == Type.DEPTH || isAiDetector ||
                 isDocShadow || isFaceRestoration || name == "dehazeformer_t.onnx"
 
-    val pointerLink: String = downloadLink.replace("/resolve/", "/blob/")
+    val downloadUrl: String
+        get() = if (isImported) downloadLink else "$HF_ORIGIN$downloadLink"
+
+    val pointerLink: String
+        get() = downloadUrl.replace("/resolve/", "/blob/")
 
     enum class Type {
         UPSCALE, REMOVE_BG, COLORIZE, DE_JPEG, DENOISE, ARTIFACTS, ENHANCE, ANIME, SCANS,
@@ -1412,7 +1417,7 @@ data class NeuralModel(
             checksum = checksum
         )
 
-        private fun res(path: String): String = HF_BASE_URL.replace("*", path)
+        private fun res(path: String): String = HF_MODEL_PATH.replace("*", path)
     }
 
 }

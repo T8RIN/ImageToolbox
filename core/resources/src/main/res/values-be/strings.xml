@@ -9351,4 +9351,6 @@
     <string name="collage_transition_india_ink">Індыя чарніла</string>
     <string name="collage_transition_requires_snapping">Прывязка застаецца ўключанай, пакуль актыўны пераход фота</string>
     <string name="collage_transition_constellations">Сузор\'і</string>
+    <string name="hugging_face_host">Абдымаючы твар гаспадара</string>
+    <string name="hugging_face_host_sub">Увядзіце люстраны хост Hugging Face, напрыклад hf-mirror.com</string>
 </resources>

@@ -77,6 +77,8 @@ interface SettingsInteractor : SimpleSettingsInteractor {
 
     suspend fun setAiAssistantModel(model: AssistantModel)
 
+    suspend fun setHuggingFaceHost(host: String)
+
     suspend fun toggleAddFileSize()
 
     suspend fun setEmoji(emoji: Int)

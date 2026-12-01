@@ -9349,4 +9349,6 @@
     <string name="collage_transition_india_ink">India tint</string>
     <string name="collage_transition_requires_snapping">Pildistamine jääb sisse, kuni foto üleminek on aktiivne</string>
     <string name="collage_transition_constellations">Tähtkujud</string>
+    <string name="hugging_face_host">Kallistav nägu Host</string>
+    <string name="hugging_face_host_sub">Sisestage Hugging Face peegli host, näiteks hf-mirror.com</string>
 </resources>

@@ -278,6 +278,8 @@ class SettingsComponent @AssistedInject internal constructor(
     fun setAiAssistantEnabled(enabled: Boolean) =
         settingsScope { setAiAssistantEnabled(enabled) }
 
+    fun setHuggingFaceHost(host: String) = settingsScope { setHuggingFaceHost(host) }
+
     fun toggleAddFileSize() = settingsScope { toggleAddFileSize() }
 
     fun setEmoji(emoji: Int) = settingsScope { setEmoji(emoji) }

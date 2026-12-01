@@ -45,14 +45,9 @@ import java.nio.FloatBuffer
 import kotlin.math.roundToInt
 
 abstract class GenericBackgroundRemover(
-    path: String,
+    private val path: String,
     open val trainedSize: Int?
 ) : NeuralTool() {
-
-    private val downloadLink = baseUrl.replace(
-        oldValue = "*",
-        newValue = path
-    )
 
     protected val env: OrtEnvironment by lazy { OrtEnvironment.getEnvironment() }
     protected var session: OrtSession? = null
@@ -63,7 +58,7 @@ abstract class GenericBackgroundRemover(
     val modelFile
         get() = File(
             directory,
-            downloadLink.substringAfterLast('/')
+            path.substringAfterLast('/')
         )
 
     protected open val _isDownloaded =
@@ -178,7 +173,7 @@ abstract class GenericBackgroundRemover(
         }
 
         downloader.download(
-            url = downloadLink,
+            url = baseUrl.replace("*", path),
             destinationPath = modelFile.absolutePath,
             onProgress = { send(it) }
         )

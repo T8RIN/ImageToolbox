@@ -82,7 +82,7 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         check(supports(model))
         var failure: Throwable? = null
         downloadManager.downloadZip(
-            url = model.downloadLink,
+            url = model.downloadUrl,
             destinationPath = modelsDir.absolutePath,
             onStart = {},
             onProgress = { trySend(it) },

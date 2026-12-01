@@ -9349,4 +9349,6 @@
     <string name="collage_transition_india_ink">Inchiostro indiano</string>
     <string name="collage_transition_requires_snapping">Lo snap rimane attivo mentre è attiva una transizione foto</string>
     <string name="collage_transition_constellations">Costellazioni</string>
+    <string name="hugging_face_host">Host che abbraccia il viso</string>
+    <string name="hugging_face_host_sub">Inserisci un host mirror di Hugging Face, come hf-mirror.com</string>
 </resources>

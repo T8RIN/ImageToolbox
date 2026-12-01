@@ -9348,4 +9348,6 @@
     <string name="collage_transition_india_ink">mực Ấn Độ</string>
     <string name="collage_transition_requires_snapping">Tính năng chụp nhanh vẫn tiếp tục trong khi quá trình chuyển đổi ảnh đang hoạt động</string>
     <string name="collage_transition_constellations">Chòm sao</string>
+    <string name="hugging_face_host">Chủ nhà ôm mặt</string>
+    <string name="hugging_face_host_sub">Nhập máy chủ nhân bản Ôm Mặt, chẳng hạn như hf-mirror.com</string>
 </resources>

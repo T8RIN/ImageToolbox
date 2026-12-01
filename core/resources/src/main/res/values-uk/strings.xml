@@ -9351,4 +9351,6 @@
     <string name="collage_transition_india_ink">Індійська туш</string>
     <string name="collage_transition_requires_snapping">Зйомка залишається ввімкненою, поки активний перехід фото</string>
     <string name="collage_transition_constellations">Сузір\'я</string>
+    <string name="hugging_face_host">Обіймати обличчя господаря</string>
+    <string name="hugging_face_host_sub">Введіть дзеркальний хост Hugging Face, наприклад hf-mirror.com</string>
 </resources>

@@ -9351,4 +9351,6 @@
     <string name="collage_transition_india_ink">Indický inkoust</string>
     <string name="collage_transition_requires_snapping">Přichytávání zůstane zapnuté, když je aktivní přechod fotografie</string>
     <string name="collage_transition_constellations">Souhvězdí</string>
+    <string name="hugging_face_host">Hostitel objímání tváře</string>
+    <string name="hugging_face_host_sub">Zadejte hostitele zrcadlení Hugging Face, například hf-mirror.com</string>
 </resources>

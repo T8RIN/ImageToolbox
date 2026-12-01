@@ -9349,4 +9349,6 @@
     <string name="collage_transition_india_ink">భారతదేశ సిరా</string>
     <string name="collage_transition_requires_snapping">ఫోటో మార్పు సక్రియంగా ఉన్నప్పుడు స్నాపింగ్ ఆన్‌లో ఉంటుంది</string>
     <string name="collage_transition_constellations">రాశులు</string>
+    <string name="hugging_face_host">హగ్గింగ్ ఫేస్ హోస్ట్</string>
+    <string name="hugging_face_host_sub">hf-mirror.com వంటి హగ్గింగ్ ఫేస్ మిర్రర్ హోస్ట్‌ని నమోదు చేయండి</string>
 </resources>

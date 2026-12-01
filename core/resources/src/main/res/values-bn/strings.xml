@@ -9349,4 +9349,6 @@
     <string name="collage_transition_india_ink">ভারতের কালি</string>
     <string name="collage_transition_requires_snapping">ফটো ট্রানজিশন সক্রিয় থাকাকালীন স্ন্যাপিং চালু থাকে</string>
     <string name="collage_transition_constellations">নক্ষত্রপুঞ্জ</string>
+    <string name="hugging_face_host">আলিঙ্গন মুখ হোস্ট</string>
+    <string name="hugging_face_host_sub">একটি আলিঙ্গন মুখ মিরর হোস্ট লিখুন, যেমন hf-mirror.com</string>
 </resources>

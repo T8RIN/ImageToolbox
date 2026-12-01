@@ -17,10 +17,52 @@
 
 package com.t8rin.imagetoolbox.core.domain.utils
 
+import com.t8rin.imagetoolbox.core.domain.DEFAULT_HF_HOST
+import com.t8rin.imagetoolbox.core.domain.EMOJI_KITCHEN_HOME_URL
+import com.t8rin.imagetoolbox.core.domain.HF_BASE_URL
+import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
+import com.t8rin.imagetoolbox.core.domain.updateHuggingFaceHost
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class StringUtilsTest {
+
+    @Test
+    fun testHuggingFaceHostNormalization() {
+        assertEquals("hf-mirror.com", " hf-mirror.com ".toHuggingFaceHostOrNull())
+        assertEquals("127.0.0.1", "127.0.0.1".toHuggingFaceHostOrNull())
+        assertNull("https://hf-mirror.com".toHuggingFaceHostOrNull())
+        assertNull("hf-mirror.com:443".toHuggingFaceHostOrNull())
+        assertNull("hf-mirror.com/repo".toHuggingFaceHostOrNull())
+        assertNull("hf-mirror.com?download=true".toHuggingFaceHostOrNull())
+        assertNull("user@hf-mirror.com".toHuggingFaceHostOrNull())
+    }
+
+    @Test
+    fun testHuggingFaceUrlsReadCurrentHost() {
+        val model = AssistantModel.Lite
+        val mirror = "hf-mirror.com"
+        val path = "/T8RIN/imagetoolbox-models/resolve/main/model.zip?download=true"
+
+        try {
+            assertEquals("https://$DEFAULT_HF_HOST/Qwen/Qwen3-0.6B", model.sourceUrl)
+            updateHuggingFaceHost(mirror)
+            assertEquals(
+                "https://$mirror$path",
+                HF_BASE_URL.replace("*", "model.zip?download=true")
+            )
+            assertEquals("https://$mirror/Qwen/Qwen3-0.6B", model.sourceUrl)
+            assertEquals("https://$mirror/datasets/T8RIN/emoji-kitchen", EMOJI_KITCHEN_HOME_URL)
+        } finally {
+            updateHuggingFaceHost(DEFAULT_HF_HOST)
+        }
+
+        assertEquals(
+            "https://$DEFAULT_HF_HOST$path",
+            HF_BASE_URL.replace("*", "model.zip?download=true")
+        )
+    }
 
     @Test
     fun testSlice() {

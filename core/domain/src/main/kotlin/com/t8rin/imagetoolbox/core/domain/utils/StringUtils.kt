@@ -19,6 +19,13 @@
 
 package com.t8rin.imagetoolbox.core.domain.utils
 
+import java.net.URI
+
+fun String.toHuggingFaceHostOrNull(): String? {
+    val host = trim()
+    return runCatching { URI("https://$host").host }.getOrNull()?.takeIf { it == host }
+}
+
 fun String.trimTrailingZero(): String {
     val value = this
     return if (value.isNotEmpty()) {

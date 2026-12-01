@@ -9349,4 +9349,6 @@
     <string name="collage_transition_india_ink">Tusche</string>
     <string name="collage_transition_requires_snapping">Das Einrasten bleibt aktiviert, während ein Fotoübergang aktiv ist</string>
     <string name="collage_transition_constellations">Konstellationen</string>
+    <string name="hugging_face_host">Umarmendes Gesicht des Gastgebers</string>
+    <string name="hugging_face_host_sub">Geben Sie einen Hugging Face Mirror-Host ein, z. B. hf-mirror.com</string>
 </resources>

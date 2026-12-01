@@ -9349,4 +9349,6 @@
     <string name="collage_transition_india_ink">encre de Chine</string>
     <string name="collage_transition_requires_snapping">La capture reste activée pendant qu\'une transition photo est active</string>
     <string name="collage_transition_constellations">Constellations</string>
+    <string name="hugging_face_host">Hôte au visage câlin</string>
+    <string name="hugging_face_host_sub">Entrez un hôte miroir Hugging Face, tel que hf-mirror.com</string>
 </resources>

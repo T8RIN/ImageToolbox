@@ -9351,4 +9351,6 @@
     <string name="collage_transition_india_ink">דיו הודו</string>
     <string name="collage_transition_requires_snapping">הצילום נשאר פועל בזמן שמעבר תמונה פעיל</string>
     <string name="collage_transition_constellations">קבוצות כוכבים</string>
+    <string name="hugging_face_host">מארח פנים מחבק</string>
+    <string name="hugging_face_host_sub">הזן מארח מראה של Hugging Face, כגון hf-mirror.com</string>
 </resources>

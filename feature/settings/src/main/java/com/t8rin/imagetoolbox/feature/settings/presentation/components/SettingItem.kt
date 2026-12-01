@@ -279,6 +279,12 @@ internal fun SettingItem(
                 )
             }
 
+            Setting.HuggingFaceHost -> {
+                HuggingFaceHostSettingItem(
+                    onValueChange = component::setHuggingFaceHost
+                )
+            }
+
             Setting.ImagePickerMode -> {
                 ImagePickerModeSettingItemGroup(
                     onValueChange = component::setImagePickerMode,

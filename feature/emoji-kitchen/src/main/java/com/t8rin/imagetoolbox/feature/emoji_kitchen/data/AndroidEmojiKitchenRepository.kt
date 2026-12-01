@@ -488,8 +488,8 @@ internal class AndroidEmojiKitchenRepository @Inject constructor(
 
         const val MAX_CACHE_SIZE = 128L * 1024 * 1024
 
-        const val EMOJI_KITCHEN_COLLECTION_URL =
-            "$EMOJI_KITCHEN_HOME_URL/resolve/2ea4c4b87e7ee7223b58fe5bb3403e753b535b1c/emoji-kitchen.zip"
+        val EMOJI_KITCHEN_COLLECTION_URL: String
+            get() = "$EMOJI_KITCHEN_HOME_URL/resolve/2ea4c4b87e7ee7223b58fe5bb3403e753b535b1c/emoji-kitchen.zip"
         const val EMOJI_KITCHEN_COLLECTION_SHA256 =
             "d0c2d555f85f094473df6401dc5857acda0490a453ae271afa90447559776390"
     }

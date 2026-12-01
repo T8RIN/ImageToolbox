@@ -19,6 +19,7 @@
 
 package com.t8rin.imagetoolbox.core.settings.domain.model
 
+import com.t8rin.imagetoolbox.core.domain.DEFAULT_HF_HOST
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageScaleMode
 import com.t8rin.imagetoolbox.core.domain.image.model.Preset
@@ -58,6 +59,7 @@ data class SettingsState(
     val isAiAssistantEnabled: Boolean,
     val isAiAssistantSetupComplete: Boolean,
     val aiAssistantModel: AssistantModel,
+    val huggingFaceHost: String,
     val clearCacheOnLaunch: Boolean,
     val cacheAutoClearLimitBytes: Long,
     val cacheAutoClearInterval: CacheAutoClearInterval,
@@ -231,6 +233,7 @@ data class SettingsState(
                 isAiAssistantEnabled = true,
                 isAiAssistantSetupComplete = false,
                 aiAssistantModel = AssistantModel.Lite,
+                huggingFaceHost = DEFAULT_HF_HOST,
                 clearCacheOnLaunch = false,
                 cacheAutoClearLimitBytes = 20L * 1024 * 1024,
                 cacheAutoClearInterval = CacheAutoClearInterval.OnAppLaunch,

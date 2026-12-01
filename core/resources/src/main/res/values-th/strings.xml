@@ -9348,4 +9348,6 @@
     <string name="collage_transition_india_ink">หมึกอินเดีย</string>
     <string name="collage_transition_requires_snapping">การสแนปจะยังคงเปิดอยู่ในขณะที่มีการเปลี่ยนรูปภาพ</string>
     <string name="collage_transition_constellations">กลุ่มดาว</string>
+    <string name="hugging_face_host">พิธีกรหน้ากอด</string>
+    <string name="hugging_face_host_sub">ป้อนโฮสต์กระจก Hugging Face เช่น hf-mirror.com</string>
 </resources>

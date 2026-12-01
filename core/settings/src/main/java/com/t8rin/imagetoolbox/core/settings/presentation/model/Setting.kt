@@ -248,6 +248,12 @@ sealed class Setting(
     )
 
     @Serializable
+    data object HuggingFaceHost : Setting(
+        title = R.string.hugging_face_host,
+        subtitle = R.string.hugging_face_host_sub
+    )
+
+    @Serializable
     data object ImagePickerMode : Setting(
         title = R.string.photo_picker,
         subtitle = R.string.photo_picker_sub

@@ -9349,4 +9349,6 @@
     <string name="collage_transition_india_ink">tus</string>
     <string name="collage_transition_requires_snapping">A kattanás bekapcsolva marad, amíg a fényképátmenet aktív</string>
     <string name="collage_transition_constellations">Csillagképek</string>
+    <string name="hugging_face_host">Átölelő Arc Gazda</string>
+    <string name="hugging_face_host_sub">Adjon meg egy Hugging Face tükör gazdagépet, például a hf-mirror.com</string>
 </resources>

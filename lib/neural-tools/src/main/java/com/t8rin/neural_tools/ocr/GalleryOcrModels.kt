@@ -188,8 +188,8 @@ class GalleryOcrModels(private val directory: File) : NeuralTool() {
         private const val SHA256 =
             "ab4fdb4f330d65230c7375dff0de9b2495d2fad4b626a81934334af162e3ea4e"
         const val ARCHIVE_SIZE = 227_830_216L
-        const val URL =
-            "https://huggingface.co/T8RIN/imagetoolbox-models/resolve/main/ImageToolbox-OCR-Kit.zip"
+        val URL: String
+            get() = baseUrl.replace("*", "ImageToolbox-OCR-Kit.zip")
         private const val DETECTOR = "models/detector/pp-ocrv5-mobile-det.onnx"
         private const val ROUTER = "models/router/script-line.onnx"
         private const val LABELS = "models/router/labels.json"

@@ -9348,4 +9348,6 @@
     <string name="collage_transition_india_ink">인도 잉크</string>
     <string name="collage_transition_requires_snapping">사진 전환이 활성화된 동안 스냅은 계속 켜져 있습니다.</string>
     <string name="collage_transition_constellations">별자리</string>
+    <string name="hugging_face_host">포옹하는 얼굴 호스트</string>
+    <string name="hugging_face_host_sub">hf-mirror.com과 같은 Hugging Face 미러 호스트를 입력하세요.</string>
 </resources>

@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.core.settings.domain
 
+import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
 import com.t8rin.imagetoolbox.core.settings.domain.model.FontPackFont
 import kotlinx.coroutines.flow.StateFlow
@@ -38,8 +39,8 @@ interface FontLibrary {
     companion object {
         const val FONT_COUNT = 5024
         const val ARCHIVE_SIZE = 1072279300L
-        const val ARCHIVE_PAGE =
-            "https://huggingface.co/T8RIN/imagetoolbox-models/blob/main/ImageToolbox-Fonts.zip"
+        val ARCHIVE_PAGE: String
+            get() = "$HF_ORIGIN/T8RIN/imagetoolbox-models/blob/main/ImageToolbox-Fonts.zip"
     }
 
 }

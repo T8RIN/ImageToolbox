@@ -216,7 +216,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
             close()
         } else {
             downloadManager.download(
-                url = model.downloadLink,
+                url = model.downloadUrl,
                 onStart = {
                     trySend(
                         DownloadProgress(

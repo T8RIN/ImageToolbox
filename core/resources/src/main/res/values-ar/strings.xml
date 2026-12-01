@@ -9353,4 +9353,6 @@
     <string name="collage_transition_india_ink">حبر الهند</string>
     <string name="collage_transition_requires_snapping">يستمر الالتقاط أثناء تنشيط عملية نقل الصورة</string>
     <string name="collage_transition_constellations">الأبراج</string>
+    <string name="hugging_face_host">معانقة الوجه المضيف</string>
+    <string name="hugging_face_host_sub">أدخل مضيف مرآة Hugging Face، مثل hf-mirror.com</string>
 </resources>

@@ -83,7 +83,7 @@ object PaddleOCR : NeuralTool() {
     private fun modelDirectory(model: Model): File = File(directory, model.name).apply(File::mkdirs)
 
     private fun modelUrl(model: Model): String =
-        "https://huggingface.co/T8RIN/imagetoolbox-models/resolve/main/paddleocr/${model.fileName}?download=true"
+        baseUrl.replace("*", "paddleocr/${model.fileName}?download=true")
 
     private fun modelFiles(model: Model): ModelFiles? {
         fun resolveFrom(folder: File): ModelFiles? {

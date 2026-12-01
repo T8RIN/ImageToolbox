@@ -9350,4 +9350,6 @@
     <string name="collage_transition_india_ink">Tinta da Índia</string>
     <string name="collage_transition_requires_snapping">O encaixe permanece ativado enquanto uma transição de foto está ativa</string>
     <string name="collage_transition_constellations">Constelações</string>
+    <string name="hugging_face_host">Abraçando o anfitrião do rosto</string>
+    <string name="hugging_face_host_sub">Insira um host de espelho Hugging Face, como hf-mirror.com</string>
 </resources>

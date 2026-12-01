@@ -9348,4 +9348,6 @@
     <string name="collage_transition_india_ink">墨汁</string>
     <string name="collage_transition_requires_snapping">写真のトランジションがアクティブな間、スナップはオンのままになります</string>
     <string name="collage_transition_constellations">星座</string>
+    <string name="hugging_face_host">ハグフェイスホスト</string>
+    <string name="hugging_face_host_sub">hf-mirror.com などのハグ フェイス ミラー ホストを入力します。</string>
 </resources>

@@ -9349,4 +9349,6 @@
     <string name="collage_transition_india_ink">Intian muste</string>
     <string name="collage_transition_requires_snapping">Napsaus pysyy päällä, kun valokuvasiirtymä on aktiivinen</string>
     <string name="collage_transition_constellations">Tähtikuvioita</string>
+    <string name="hugging_face_host">Hugging Face Host</string>
+    <string name="hugging_face_host_sub">Anna Hugging Face -peilipalvelin, kuten hf-mirror.com</string>
 </resources>

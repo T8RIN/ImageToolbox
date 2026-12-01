@@ -9349,4 +9349,6 @@
     <string name="collage_transition_india_ink">Tinta índia</string>
     <string name="collage_transition_requires_snapping">L\'ajustament es manté activat mentre una transició fotogràfica està activa</string>
     <string name="collage_transition_constellations">Constel·lacions</string>
+    <string name="hugging_face_host">Amfitrió de la cara abraçada</string>
+    <string name="hugging_face_host_sub">Introduïu un host de mirall Hugging Face, com ara hf-mirror.com</string>
 </resources>

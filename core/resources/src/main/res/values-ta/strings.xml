@@ -9349,4 +9349,6 @@
     <string name="collage_transition_india_ink">இந்திய மை</string>
     <string name="collage_transition_requires_snapping">ஒரு புகைப்பட மாற்றம் செயலில் இருக்கும் போது ஸ்னாப்பிங் தொடர்ந்து இருக்கும்</string>
     <string name="collage_transition_constellations">விண்மீன்கள்</string>
+    <string name="hugging_face_host">கட்டிப்பிடிக்கும் முக புரவலன்</string>
+    <string name="hugging_face_host_sub">hf-mirror.com போன்ற ஹக்கிங் ஃபேஸ் மிரர் ஹோஸ்டை உள்ளிடவும்</string>
 </resources>

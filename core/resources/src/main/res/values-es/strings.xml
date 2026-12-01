@@ -9349,4 +9349,6 @@
     <string name="collage_transition_india_ink">tinta china</string>
     <string name="collage_transition_requires_snapping">El ajuste permanece activo mientras una transición de foto está activa</string>
     <string name="collage_transition_constellations">Constelaciones</string>
+    <string name="hugging_face_host">Anfitrión de cara de abrazo</string>
+    <string name="hugging_face_host_sub">Ingrese un servidor espejo de Hugging Face, como hf-mirror.com</string>
 </resources>

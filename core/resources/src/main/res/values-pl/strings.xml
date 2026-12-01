@@ -9351,4 +9351,6 @@
     <string name="collage_transition_india_ink">Atrament indyjski</string>
     <string name="collage_transition_requires_snapping">Przyciąganie pozostaje włączone, gdy aktywne jest przejście zdjęć</string>
     <string name="collage_transition_constellations">Konstelacje</string>
+    <string name="hugging_face_host">Gospodarz z przytulną twarzą</string>
+    <string name="hugging_face_host_sub">Wprowadź hosta lustrzanego Hugging Face, takiego jak hf-mirror.com</string>
 </resources>

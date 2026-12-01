@@ -9350,4 +9350,6 @@
     <string name="collage_transition_india_ink">tuş</string>
     <string name="collage_transition_requires_snapping">Captarea rămâne activată în timp ce o tranziție foto este activă</string>
     <string name="collage_transition_constellations">Constelații</string>
+    <string name="hugging_face_host">Gazdă îmbrățișată</string>
+    <string name="hugging_face_host_sub">Introduceți o gazdă de oglindă Hugging Face, cum ar fi hf-mirror.com</string>
 </resources>

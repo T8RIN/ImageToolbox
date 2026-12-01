@@ -64,6 +64,7 @@ internal fun Preferences.toSettingsState(
         ?: default.isAiAssistantSetupComplete,
     aiAssistantModel = AssistantModel.fromOrdinal(this[AI_ASSISTANT_MODEL_TYPE])
         ?: default.aiAssistantModel,
+    huggingFaceHost = this[HUGGING_FACE_HOST] ?: default.huggingFaceHost,
     galleryColumns = this[GALLERY_COLUMNS]?.coerceIn(0, SettingsState.MaxGalleryColumns)
         ?: default.galleryColumns,
     showGalleryFileSize = this[SHOW_GALLERY_FILE_SIZE] ?: default.showGalleryFileSize,

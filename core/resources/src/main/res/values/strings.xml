@@ -6314,6 +6314,8 @@
     <string name="help_tip_large_files_page_2_step_3">Keep enough free storage for temporary and output files. If the problem repeats on a small input, report the tool, parameters, format, and app logs.</string>
     <string name="ai_assistant">Assistant</string>
     <string name="ai_assistant_subtitle">Help with tools and settings. Download a model in the chat to get started.</string>
+    <string name="hugging_face_host">Hugging Face Host</string>
+    <string name="hugging_face_host_sub">Enter a Hugging Face mirror host, such as hf-mirror.com</string>
     <string name="assistant_lite">Lite</string>
     <string name="assistant_advanced">Advanced</string>
     <string name="assistant_max">Max</string>
