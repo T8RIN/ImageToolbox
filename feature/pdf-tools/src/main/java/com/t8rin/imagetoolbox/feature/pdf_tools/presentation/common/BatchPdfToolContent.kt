@@ -107,6 +107,8 @@ internal fun BatchPdfToolContent(
     FailedPdfSavesSheet(
         failures = component.failedSaves,
         previewUri = component::previewUri,
+        pageCount = component::pageCount,
+        onNavigate = component.onNavigate,
         onDismiss = component::dismissFailedSaves
     )
 }

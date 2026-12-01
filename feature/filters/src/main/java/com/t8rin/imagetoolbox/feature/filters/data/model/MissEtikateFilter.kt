@@ -39,7 +39,7 @@ internal class MissEtikateFilter(
         LUT512x512Filter(
             FilterValues.lut512x512(
                 intensity = value.strength,
-                image = ImageModel(R.drawable.lookup_miss_etikate)
+                image = ImageModel(R.raw.lookup_miss_etikate)
             )
         )
     )

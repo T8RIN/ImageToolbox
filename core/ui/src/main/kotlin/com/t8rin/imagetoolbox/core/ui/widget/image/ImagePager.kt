@@ -77,6 +77,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.t8rin.imagetoolbox.core.domain.model.ExtraDataType
 import com.t8rin.imagetoolbox.core.domain.utils.humanFileSize
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
@@ -113,7 +114,9 @@ fun ImagePager(
     onNavigate: (Screen) -> Unit,
     onUriSelected: (Uri?) -> Unit,
     onShare: (Uri) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    extraDataType: ExtraDataType? = null,
+    imageModel: (Uri, Int) -> Any = { uri, _ -> uri }
 ) {
     val useOpaqueBackground = LocalSettingsState.current.useOpaqueImageViewerBackground
 
@@ -212,14 +215,14 @@ fun ImagePager(
                 HorizontalPager(
                     state = pagerState,
                     modifier = Modifier.fillMaxSize(),
-                    beyondViewportPageCount = 5,
+                    beyondViewportPageCount = if (extraDataType == ExtraDataType.Pdf) 1 else 5,
                     pageSpacing = if (pagerState.pageCount > 1) 16.dp
                     else 0.dp
                 ) { page ->
                     Box(
                         modifier = Modifier.fillMaxSize()
                     ) {
-                        val model = uris?.getOrNull(page)
+                        val model = uris?.getOrNull(page)?.let { imageModel(it, page) }
                         var isImageLoaded by remember(model) { mutableStateOf(false) }
                         val zoomState = rememberZoomState()
                         LaunchedEffect(isImageLoaded) {
@@ -390,7 +393,9 @@ fun ImagePager(
                         if (showBottomHist) {
                             Spacer(Modifier.width(16.dp))
                             HistogramChart(
-                                model = uris?.getOrNull(pagerState.currentPage) ?: Uri.EMPTY,
+                                model = uris?.getOrNull(pagerState.currentPage)?.let {
+                                    imageModel(it, pagerState.currentPage)
+                                } ?: Uri.EMPTY,
                                 modifier = Modifier
                                     .height(50.dp)
                                     .width(90.dp),
@@ -406,6 +411,7 @@ fun ImagePager(
 
             ProcessImagesPreferenceSheet(
                 uris = listOfNotNull(selectedUri),
+                extraDataType = extraDataType,
                 visible = wantToEdit,
                 onDismiss = {
                     wantToEdit = false

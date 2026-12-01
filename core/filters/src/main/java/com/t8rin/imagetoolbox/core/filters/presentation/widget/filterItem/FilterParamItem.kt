@@ -21,12 +21,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.model.ColorModel
 import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
 import com.t8rin.imagetoolbox.core.domain.utils.roundTo
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterParam
+import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toColor
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toModel
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ColorRowSelector
@@ -44,11 +44,11 @@ fun FilterParamItem(
     previewOnly: Boolean,
     onValueChange: (Float) -> Unit
 ) {
-    val title = info.title?.let { stringResource(it) }.orEmpty()
+    val title = info.title?.let { packedStringResource(it) }.orEmpty()
     val current = value.takeIf(Float::isFinite)?.coerceIn(info.valueRange) ?: info.valueRange.start
     when {
         info.options.size == 2 -> EnhancedButtonGroup(
-            items = info.options.map { stringResource(it) },
+            items = info.options.map { packedStringResource(it) },
             selectedIndex = current.roundToInt().coerceIn(0, 1),
             onIndexChange = { onValueChange(it.toFloat()) },
             title = title,
@@ -57,7 +57,7 @@ fun FilterParamItem(
         )
 
         info.options.isNotEmpty() -> {
-            val labels = info.options.map { stringResource(it) }
+            val labels = info.options.map { packedStringResource(it) }
             DataSelector(
                 value = current.roundToInt().coerceIn(labels.indices),
                 onValueChange = { onValueChange(it.toFloat()) },
@@ -106,7 +106,7 @@ fun FilterColorParamItem(
     ColorRowSelector(
         value = value.toColor(),
         onValueChange = { if (!previewOnly) onValueChange(it.toModel()) },
-        title = stringResource(requireNotNull(info.title)),
+        title = packedStringResource(requireNotNull(info.title)),
         allowCustom = !previewOnly,
         allowScroll = !previewOnly,
         allowAlpha = allowAlpha
@@ -122,7 +122,7 @@ fun <T : Enum<T>> FilterEnumParamItem(
     previewOnly: Boolean,
     onValueChange: (T) -> Unit
 ) {
-    val title = info.title?.let { stringResource(it) }.orEmpty()
+    val title = info.title?.let { packedStringResource(it) }.orEmpty()
     val labels = entries.map { label(it) }
     EnhancedButtonGroup(
         items = labels,

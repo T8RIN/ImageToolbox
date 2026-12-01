@@ -39,7 +39,7 @@ internal class FilmStock50Filter(
         LUT512x512Filter(
             FilterValues.lut512x512(
                 intensity = value.strength,
-                image = ImageModel(R.drawable.lookup_filmstock_50)
+                image = ImageModel(R.raw.lookup_filmstock_50)
             )
         )
     )

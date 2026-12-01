@@ -35,7 +35,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.t8rin.imagetoolbox.core.resources.helpStringResource
+import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.feature.help.domain.model.HelpPage
@@ -51,13 +51,13 @@ internal fun TutorialPageItem(
     ) {
         if (showTitle) {
             Text(
-                text = helpStringResource(page.title),
+                text = packedStringResource(page.title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
             )
         }
         Text(
-            text = helpStringResource(page.description),
+            text = packedStringResource(page.description),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -69,7 +69,7 @@ internal fun TutorialPageItem(
                 page.steps.forEachIndexed { index, stepId ->
                     StepItem(
                         stepNumber = index + 1,
-                        text = helpStringResource(stepId),
+                        text = packedStringResource(stepId),
                         shape = ShapeDefaults.byIndex(index, page.steps.size)
                     )
                 }

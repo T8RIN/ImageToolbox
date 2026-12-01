@@ -27,7 +27,6 @@ import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.tukaani.xz.LZMA2Options
 import org.tukaani.xz.XZOutputStream
-import java.util.zip.GZIPInputStream
 
 @CacheableTask
 abstract class CompressReleaseResourcesTask : DefaultTask() {
@@ -46,17 +45,15 @@ abstract class CompressReleaseResourcesTask : DefaultTask() {
         output.deleteRecursively()
 
         val options = LZMA2Options(6).apply { dictSize = 1 shl 20 }
+        val packedResources = setOf("help_texts.json", "texture_texts.json")
         source.walkTopDown().filter { file ->
-            file.isFile && (file.name == "help_texts.json" ||
-                    file.name == "image_toolbox_universal_bold.gz")
+            file.isFile && file.name in packedResources
         }.forEach { file ->
             val target = output.resolve(file.relativeTo(source).path)
                 .resolveSibling("${file.nameWithoutExtension}.xz")
             target.parentFile.mkdirs()
 
-            file.inputStream().buffered().let { input ->
-                if (file.extension == "gz") GZIPInputStream(input) else input
-            }.use { input ->
+            file.inputStream().buffered().use { input ->
                 XZOutputStream(
                     target.outputStream().buffered(),
                     options

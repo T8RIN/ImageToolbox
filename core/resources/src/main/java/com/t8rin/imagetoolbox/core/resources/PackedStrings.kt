@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.core.resources
 
 import android.content.Context
+import android.content.res.Resources
 import android.util.LruCache
 import android.util.TypedValue
 import androidx.annotation.StringRes
@@ -26,39 +27,50 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import com.t8rin.imagetoolbox.core.resources.utils.openDecodedRawResource
-import org.json.JSONObject
+import org.json.JSONArray
 
-private val helpStrings = LruCache<String, JSONObject>(4)
+private val helpStrings = LruCache<Pair<Int, String>, JSONArray>(4)
+private val textureStrings = LruCache<Pair<Int, String>, JSONArray>(4)
 
-fun Context.getHelpString(
+fun Context.getPackedString(
+    @StringRes id: Int
+): String = resources.getPackedString(id)
+
+fun Context.getPackedString(
+    @StringRes id: Int,
+    vararg formatArgs: Any
+): String = String.format(resources.configuration.locales[0], getPackedString(id), *formatArgs)
+
+private fun Resources.getPackedString(
     @StringRes id: Int
 ): String {
     val value = getString(id)
-    if (!value.startsWith("help_tip_") && !value.startsWith("filter_help_")) return value
+    val raw = when {
+        value.startsWith("help_text_") -> R.raw.help_texts
+        value.startsWith("texture_text_") -> R.raw.texture_texts
+        else -> return value
+    }
+    val index = value.substringAfterLast('_').toIntOrNull() ?: return value
 
-    val resource = TypedValue().also { resources.getValue(R.raw.help_texts, it, true) }
-    val path = "${resource.assetCookie}:${resource.string}"
-    val strings =
-        helpStrings[path] ?: resources.openDecodedRawResource(R.raw.help_texts).bufferedReader()
-            .use {
-            JSONObject(it.readText())
-        }.also { helpStrings.put(path, it) }
+    val resource = TypedValue().also { getValue(raw, it, true) }
+    val key = resource.assetCookie to resource.string.toString()
+    val cache = if (raw == R.raw.help_texts) helpStrings else textureStrings
+    val strings = synchronized(cache) {
+        cache[key] ?: openDecodedRawResource(raw).bufferedReader().use {
+            JSONArray(it.readText())
+        }.also { cache.put(key, it) }
+    }
 
-    return strings.getString(value)
+    return strings.getString(index)
 }
 
-fun Context.getHelpString(
-    @StringRes id: Int,
-    vararg formatArgs: Any
-): String = String.format(resources.configuration.locales[0], getHelpString(id), *formatArgs)
-
 @Composable
-fun helpStringResource(
+fun packedStringResource(
     @StringRes id: Int
 ): String {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     return remember(context, configuration, id) {
-        context.getHelpString(id)
+        context.getPackedString(id)
     }
 }

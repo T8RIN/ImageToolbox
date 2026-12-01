@@ -21,7 +21,7 @@ import android.content.Context
 import android.content.res.Configuration
 import androidx.annotation.StringRes
 import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
-import com.t8rin.imagetoolbox.core.resources.getHelpString
+import com.t8rin.imagetoolbox.core.resources.getPackedString
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Locale
 import javax.inject.Inject
@@ -32,12 +32,12 @@ internal class AndroidResourceManager @Inject constructor(
 
     override fun getString(
         resId: Int
-    ): String = context.getHelpString(resId)
+    ): String = context.getPackedString(resId)
 
     override fun getString(
         resId: Int,
         vararg formatArgs: Any
-    ): String = context.getHelpString(resId, *formatArgs)
+    ): String = context.getPackedString(resId, *formatArgs)
 
     override fun getStringLocalized(
         resId: Int,
@@ -63,7 +63,7 @@ internal class AndroidResourceManager @Inject constructor(
         locale: Locale,
     ): String = createConfigurationContext(
         Configuration(resources.configuration).apply { setLocale(locale) }
-    ).getHelpString(resId)
+    ).getPackedString(resId)
 
     private fun Context.getStringLocalized(
         @StringRes
@@ -72,5 +72,5 @@ internal class AndroidResourceManager @Inject constructor(
         vararg formatArgs: Any
     ): String = createConfigurationContext(
         Configuration(resources.configuration).apply { setLocale(locale) }
-    ).getHelpString(resId, *formatArgs)
+    ).getPackedString(resId, *formatArgs)
 }

@@ -27,7 +27,7 @@ import androidx.compose.ui.res.stringResource
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.resources.helpStringResource
+import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.resources.icons.Info
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
@@ -46,11 +46,11 @@ internal fun FilterHelpDialog(
         icon = {
             Icon(imageVector = Icons.Outlined.Info, contentDescription = null)
         },
-        title = { Text(stringResource(filter.title)) },
+        title = { Text(packedStringResource(filter.title)) },
         text = {
             val scrollState = rememberScrollState()
             Text(
-                text = helpStringResource(filter.helpDescription),
+                text = packedStringResource(filter.helpDescription),
                 modifier = Modifier
                     .fillMaxWidth()
                     .fadingEdges(

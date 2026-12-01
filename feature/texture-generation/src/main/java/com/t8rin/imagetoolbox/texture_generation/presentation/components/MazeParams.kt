@@ -21,6 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toColor
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toModel
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.SeedSelector
@@ -36,7 +37,7 @@ internal fun MazeParams(value: TextureParams, onValueChange: (TextureParams) -> 
         EnumParam(
             value = params.algorithm,
             entries = MazeAlgorithm.entries,
-            title = stringResource(R.string.texture_maze_algorithm),
+            title = packedStringResource(R.string.texture_maze_algorithm),
             onValueChange = { onValueChange(value.copy(mazeParams = params.copy(algorithm = it))) },
             shape = ShapeDefaults.top
         )
@@ -54,7 +55,7 @@ internal fun MazeParams(value: TextureParams, onValueChange: (TextureParams) -> 
         )
         FloatParam(
             value = params.wallWidth,
-            title = stringResource(R.string.texture_maze_wall_width),
+            title = packedStringResource(R.string.texture_maze_wall_width),
             range = 0.02f..0.8f,
             onValueChange = { onValueChange(value.copy(mazeParams = params.copy(wallWidth = it))) }
         )
@@ -67,7 +68,7 @@ internal fun MazeParams(value: TextureParams, onValueChange: (TextureParams) -> 
         if (params.algorithm != MazeAlgorithm.BlobbyDivision) {
             FloatParam(
                 value = params.directionBias,
-                title = stringResource(R.string.texture_maze_direction_bias),
+                title = packedStringResource(R.string.texture_maze_direction_bias),
                 range = 0f..1f,
                 onValueChange = { onValueChange(value.copy(mazeParams = params.copy(directionBias = it))) }
             )
@@ -82,19 +83,19 @@ internal fun MazeParams(value: TextureParams, onValueChange: (TextureParams) -> 
         ) {
             FloatParam(
                 value = params.branching,
-                title = stringResource(R.string.texture_maze_branching),
+                title = packedStringResource(R.string.texture_maze_branching),
                 range = 0f..1f,
                 onValueChange = { onValueChange(value.copy(mazeParams = params.copy(branching = it))) }
             )
         }
         FloatParam(
             value = params.braid,
-            title = stringResource(R.string.texture_maze_braid),
+            title = packedStringResource(R.string.texture_maze_braid),
             range = 0f..1f,
             onValueChange = { onValueChange(value.copy(mazeParams = params.copy(braid = it))) }
         )
         PreferenceRowSwitch(
-            title = stringResource(R.string.texture_maze_openings),
+            title = packedStringResource(R.string.texture_maze_openings),
             checked = params.openings,
             onClick = { onValueChange(value.copy(mazeParams = params.copy(openings = it))) },
             applyHorizontalPadding = false,
@@ -102,7 +103,7 @@ internal fun MazeParams(value: TextureParams, onValueChange: (TextureParams) -> 
             shape = ShapeDefaults.center
         )
         ColorParam(
-            title = stringResource(R.string.texture_wall_color),
+            title = packedStringResource(R.string.texture_wall_color),
             value = value.foregroundColor.toColor(),
             onValueChange = { onValueChange(value.copy(foregroundColor = it.toModel())) }
         )

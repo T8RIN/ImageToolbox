@@ -45,7 +45,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Lightbulb
 import com.t8rin.imagetoolbox.core.resources.icons.Schedule
 import com.t8rin.imagetoolbox.core.resources.icons.StarShine
 import com.t8rin.imagetoolbox.core.resources.icons.TableEye
-import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.core.utils.getString
 import kotlin.reflect.KProperty1
 
 abstract class UiFilter<T : Any> protected constructor(
@@ -100,7 +100,7 @@ abstract class UiFilter<T : Any> protected constructor(
 
         internal val filters: List<UiFilter<*>> by lazy {
             val generated = group?.let(filterCatalog::filters).orEmpty()
-            (data + generated).sortedBy { appContext.getString(it.title) }
+            (data + generated).sortedBy { getString(it.title) }
         }
 
         private val filtersForTemplateCreation: List<UiFilter<*>> by lazy {

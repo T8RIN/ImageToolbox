@@ -39,7 +39,7 @@ internal class GoldenForestFilter(
         LUT512x512Filter(
             FilterValues.lut512x512(
                 intensity = value.strength,
-                image = ImageModel(R.drawable.lookup_golden_forest)
+                image = ImageModel(R.raw.lookup_golden_forest)
             )
         )
     )

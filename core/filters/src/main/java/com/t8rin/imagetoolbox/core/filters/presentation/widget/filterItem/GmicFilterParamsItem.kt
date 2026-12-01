@@ -24,11 +24,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.utils.roundTo
 import com.t8rin.imagetoolbox.core.filters.domain.model.params.GmicFilterParams
 import com.t8rin.imagetoolbox.core.filters.domain.model.GmicParameterInfo
+import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.ui.widget.color_picker.ColorSelectionRowDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ColorRowSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.DataSelector
@@ -59,7 +59,7 @@ fun GmicFilterParamsItem(
                     if (info.isSeed) {
                         SeedSelector(
                             value = currentValue.toFloat(),
-                            title = stringResource(info.title),
+                            title = packedStringResource(info.title),
                             valueRange = info.range,
                             roundTo = if (info.isInteger) 0 else info.roundTo,
                             onValueChange = onValueChange,
@@ -70,7 +70,7 @@ fun GmicFilterParamsItem(
                     } else {
                         EnhancedSliderItem(
                             value = currentValue.toFloat(),
-                            title = stringResource(info.title),
+                            title = packedStringResource(info.title),
                             valueRange = info.range,
                             internalStateTransformation = {
                                 if (info.isInteger) it.toInt()
@@ -84,7 +84,7 @@ fun GmicFilterParamsItem(
                 }
 
                 is GmicParameterInfo.Toggle -> PreferenceRowSwitch(
-                    title = stringResource(info.title),
+                    title = packedStringResource(info.title),
                     checked = currentValue.toBoolean(),
                     onClick = {
                         onFilterChange(value.withValue(index, it.toString()))
@@ -106,7 +106,7 @@ fun GmicFilterParamsItem(
                         onFilterChange(value.withValue(index, it))
                     },
                     entries = info.entries,
-                    title = stringResource(info.title),
+                    title = packedStringResource(info.title),
                     titleIcon = null,
                     itemContentText = { it.toReadableName() },
                     spanCount = 1,
@@ -120,7 +120,7 @@ fun GmicFilterParamsItem(
                     onValueChange = {
                         onFilterChange(value.withValue(index, it.toArgb().toString()))
                     },
-                    title = stringResource(info.title),
+                    title = packedStringResource(info.title),
                     allowScroll = !previewOnly,
                     allowCustom = !previewOnly,
                     icon = null,

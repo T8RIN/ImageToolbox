@@ -73,6 +73,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.utils.openDecodedAsset
 import com.t8rin.imagetoolbox.core.resources.icons.ArrowBack
 import com.t8rin.imagetoolbox.core.resources.icons.Close
 import com.t8rin.imagetoolbox.core.resources.icons.ContentCopy
@@ -476,7 +477,7 @@ private data class GmicCatalogParameter(
 )
 
 private fun Context.readGmicCatalog(): GmicCatalog {
-    val root = assets.open(GMIC_COMMANDS_ASSET).bufferedReader().use {
+    val root = assets.openDecodedAsset(GMIC_COMMANDS_ASSET).bufferedReader().use {
         JSONObject(it.readText())
     }
     val filters = buildList {
@@ -579,4 +580,4 @@ private fun String.toPlainText(): String = Html.fromHtml(
 
 private fun String.toReadableName(): String = replaceFirstChar(Char::uppercase)
 
-private const val GMIC_COMMANDS_ASSET = "update402.json"
+private const val GMIC_COMMANDS_ASSET = "update402.json.xz"

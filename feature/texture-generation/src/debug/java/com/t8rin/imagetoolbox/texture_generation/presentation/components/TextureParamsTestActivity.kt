@@ -35,6 +35,7 @@ import coil3.size.Size
 import coil3.transform.Transformation
 import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
+import com.t8rin.imagetoolbox.core.resources.getPackedString
 import com.t8rin.imagetoolbox.core.settings.domain.SimpleSettingsInteractor
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.settings.presentation.model.toUiState
@@ -62,7 +63,7 @@ class TextureParamsTestActivity : ComponentActivity() {
             arrayOf(SimpleSettingsInteractor::class.java)
         ) { _, method, _ -> error("Unexpected settings change: ${method.name}") } as SimpleSettingsInteractor
         val resourceManager = object : ResourceManager {
-            override fun getString(resId: Int) = this@TextureParamsTestActivity.getString(resId)
+            override fun getString(resId: Int) = this@TextureParamsTestActivity.getPackedString(resId)
             override fun getString(resId: Int, vararg formatArgs: Any) =
                 this@TextureParamsTestActivity.getString(resId, *formatArgs)
 

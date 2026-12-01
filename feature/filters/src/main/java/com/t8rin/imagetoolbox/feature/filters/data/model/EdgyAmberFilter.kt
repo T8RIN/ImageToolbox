@@ -39,7 +39,7 @@ internal class EdgyAmberFilter(
         LUT512x512Filter(
             FilterValues.lut512x512(
                 intensity = value.strength,
-                image = ImageModel(R.drawable.lookup_edgy_amber)
+                image = ImageModel(R.raw.lookup_edgy_amber)
             )
         )
     )

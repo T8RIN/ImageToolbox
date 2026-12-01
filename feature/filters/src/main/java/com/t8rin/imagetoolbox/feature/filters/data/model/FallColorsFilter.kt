@@ -39,7 +39,7 @@ internal class FallColorsFilter(
         LUT512x512Filter(
             FilterValues.lut512x512(
                 intensity = value.strength,
-                image = ImageModel(R.drawable.lookup_fall_colors)
+                image = ImageModel(R.raw.lookup_fall_colors)
             )
         )
     )

@@ -29,33 +29,52 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.t8rin.imagetoolbox.core.data.coil.PdfImageRequest
+import com.t8rin.imagetoolbox.core.domain.model.ExtraDataType
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.WarningAmber
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.rememberFilename
+import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.shareUris
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
+import com.t8rin.imagetoolbox.core.ui.widget.image.ImagePager
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
+import java.util.Collections
 
 @Composable
 internal fun FailedPdfSavesSheet(
     failures: List<Pair<Uri, String>>,
     previewUri: (Uri) -> Uri?,
+    pageCount: (Uri) -> Int,
+    onNavigate: (Screen) -> Unit,
     onDismiss: () -> Unit
 ) {
+    val context = LocalContext.current
+    var selectedUri by remember { mutableStateOf<Uri?>(null) }
+
     EnhancedModalBottomSheet(
         visible = failures.isNotEmpty(),
         onDismiss = { if (!it) onDismiss() },
+        enableBackHandler = selectedUri == null,
         title = {
             TitleItem(
                 text = stringResource(R.string.failed_to_save_files, failures.size),
@@ -91,7 +110,10 @@ internal fun FailedPdfSavesSheet(
                 ) {
                     Picture(
                         model = previewUri(uri) ?: uri,
-                        modifier = Modifier.size(68.dp),
+                        modifier = Modifier
+                            .size(68.dp)
+                            .clip(ShapeDefaults.mini)
+                            .hapticsClickable { selectedUri = uri },
                         shape = ShapeDefaults.mini,
                         contentScale = ContentScale.Fit,
                         filterQuality = FilterQuality.High,
@@ -114,5 +136,21 @@ internal fun FailedPdfSavesSheet(
                 }
             }
         }
+
+        ImagePager(
+            visible = selectedUri != null,
+            selectedUri = selectedUri,
+            uris = selectedUri?.let { Collections.nCopies(pageCount(it).coerceAtLeast(1), it) },
+            onNavigate = {
+                selectedUri = null
+                onDismiss()
+                onNavigate(it)
+            },
+            onUriSelected = { selectedUri = it },
+            onShare = { context.shareUris(listOf(it)) },
+            onDismiss = { selectedUri = null },
+            extraDataType = ExtraDataType.Pdf,
+            imageModel = { uri, page -> PdfImageRequest(previewUri(uri) ?: uri, pdfPage = page) }
+        )
     }
 }

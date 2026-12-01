@@ -56,6 +56,7 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Bookmark
 import com.t8rin.imagetoolbox.core.resources.icons.BookmarkRemove
 import com.t8rin.imagetoolbox.core.resources.icons.Info
+import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.LocalFilterPreviewModelProvider
@@ -98,7 +99,7 @@ internal fun FilterSelectionItem(
     }
 
     PreferenceItemOverload(
-        title = stringResource(filter.title),
+        title = packedStringResource(filter.title),
         startIcon = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 FilterPreviewPicture(

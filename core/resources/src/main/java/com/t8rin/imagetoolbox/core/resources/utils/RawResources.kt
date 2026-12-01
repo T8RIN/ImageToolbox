@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.core.resources.utils
 
+import android.content.res.AssetManager
 import android.content.res.Resources
 import android.util.TypedValue
 import androidx.annotation.RawRes
@@ -28,10 +29,14 @@ internal fun Resources.openDecodedRawResource(
     @RawRes id: Int
 ): InputStream {
     val value = TypedValue().also { getValue(id, it, true) }
-    val input = openRawResource(id).buffered()
-    return when (value.string.toString().substringAfterLast('.')) {
-        "xz" -> XZInputStream(input, 4 * 1024)
-        "gz" -> GZIPInputStream(input)
-        else -> input
-    }
+    return openRawResource(id).buffered().decode(value.string.toString())
 }
+
+fun AssetManager.openDecodedAsset(path: String): InputStream = open(path).buffered().decode(path)
+
+private fun InputStream.decode(path: String): InputStream =
+    when (path.substringAfterLast('.')) {
+        "xz" -> XZInputStream(this, 4 * 1024)
+        "gz" -> GZIPInputStream(this)
+        else -> this
+    }

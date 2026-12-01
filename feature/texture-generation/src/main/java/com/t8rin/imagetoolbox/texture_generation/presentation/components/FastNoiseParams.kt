@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toColor
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toModel
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.SeedSelector
@@ -58,7 +59,7 @@ internal fun FastNoiseParams(
             if (info == null) return@forEachIndexed
             FloatParam(
                 value = params.values[index],
-                title = stringResource(info.title),
+                title = packedStringResource(info.title),
                 range = info.range,
                 roundTo = info.roundTo,
                 onValueChange = { newValue ->
@@ -75,7 +76,7 @@ internal fun FastNoiseParams(
         }
         config.colors.forEachIndexed { index, title ->
             ColorParam(
-                title = stringResource(title),
+                title = packedStringResource(title),
                 value = params.colors[index].toColor(),
                 onValueChange = { color ->
                     onValueChange(

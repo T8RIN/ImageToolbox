@@ -89,8 +89,8 @@ private object FontCache {
 
     private fun File.isValidFont(): Boolean = isFile && length() == FILE_SIZE
 
-    private const val CACHE_KEY = "0802121be13b0439"
-    private const val FILE_SIZE = 5_957_336L
+    private const val CACHE_KEY = "5c5dd8f87ec8b656"
+    private const val FILE_SIZE = 14_824_252L
     private const val NAME = "image_toolbox_universal_bold"
 
 }

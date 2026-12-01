@@ -39,7 +39,7 @@ internal class CandlelightFilter(
         LUT512x512Filter(
             FilterValues.lut512x512(
                 intensity = value.strength,
-                image = ImageModel(R.drawable.lookup_candlelight)
+                image = ImageModel(R.raw.lookup_candlelight)
             )
         )
     )

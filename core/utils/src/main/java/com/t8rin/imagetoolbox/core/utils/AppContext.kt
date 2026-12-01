@@ -25,6 +25,7 @@ import android.net.NetworkCapabilities
 import androidx.annotation.StringRes
 import androidx.core.content.getSystemService
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.getPackedString
 
 class AppContext private constructor(
     application: Context
@@ -51,7 +52,7 @@ val appContext: AppContext
         "AppContext not initialized"
     }
 
-fun getString(@StringRes resId: Int): String = appContext.getString(resId)
+fun getString(@StringRes resId: Int): String = appContext.getPackedString(resId)
 
 fun getString(
     @StringRes resId: Int,

@@ -22,10 +22,10 @@ import com.t8rin.imagetoolbox.core.resources.utils.DefaultPdfFont
 import com.tom_roush.fontbox.ttf.TTFParser
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.tukaani.xz.XZInputStream
 import java.io.ByteArrayInputStream
 import java.nio.file.Files
 import java.nio.file.Path
-import java.util.zip.GZIPInputStream
 import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.io.path.nameWithoutExtension
 
@@ -34,7 +34,7 @@ class DefaultPdfFontTest {
     @Test
     fun `default PDF font covers every app language and special glyph`() {
         val fontResource = defaultPdfFontResource()
-        val fontBytes = GZIPInputStream(Files.newInputStream(fontResource)).use {
+        val fontBytes = XZInputStream(Files.newInputStream(fontResource), 4 * 1024).use {
             it.readBytes()
         }
 
@@ -52,7 +52,7 @@ class DefaultPdfFontTest {
                 )
                 val cmap = font.unicodeCmapLookup
 
-                (samples + localizedAppText() + commonCharacters()).flatMap { (group, text) ->
+                (samples + localizedAppText() + commonCharacters() + cjkCoverage).flatMap { (group, text) ->
                     text.codePoints()
                         .distinct()
                         .filter { !Character.isWhitespace(it) && !Character.isISOControl(it) }
@@ -127,6 +127,11 @@ class DefaultPdfFontTest {
         .first { Files.exists(it.resolve("settings.gradle.kts")) }
 
     private companion object {
+        val cjkCoverage = mapOf(
+            "CJK Unified Ideographs" to ('\u4E00'..'\u9FEF').joinToString(""),
+            "CJK Unified Ideographs Extension A" to ('\u3400'..'\u4DB5').joinToString("")
+        )
+
         val samples = mapOf(
             "Arabic" to "صفحة {n} من {total} صَفْحَةٌ ٠١٢٣٤٥٦٧٨٩",
             "Persian" to "صفحه {n} از {total} ۰۱۲۳۴۵۶۷۸۹",

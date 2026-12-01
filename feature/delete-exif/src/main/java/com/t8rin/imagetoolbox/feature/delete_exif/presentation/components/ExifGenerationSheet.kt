@@ -47,6 +47,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.LocationOn
 import com.t8rin.imagetoolbox.core.resources.icons.Longitude
 import com.t8rin.imagetoolbox.core.resources.icons.Tune
 import com.t8rin.imagetoolbox.core.resources.icons.WandStars
+import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.ui.utils.helper.rememberPrevious
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.DataSelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
@@ -104,7 +105,7 @@ internal fun ExifGenerationSheet(
                 value = settings.lighting,
                 onValueChange = { component.updateReplacementSettings { copy(lighting = it) } },
                 entries = ExifLighting.entries,
-                title = stringResource(R.string.texture_lighting),
+                title = packedStringResource(R.string.texture_lighting),
                 titleIcon = Icons.Rounded.WandStars,
                 itemContentText = { stringResource(it.titleRes()) },
                 spanCount = 1,

@@ -66,28 +66,29 @@ abstract class GenerateHelpResourcesTask : DefaultTask() {
                     ?: return@mapNotNull null
                 val document = parser.parse(file)
                 val strings = document.getElementsByTagName("string")
-                val help = (0 until strings.length)
+                val packed = (0 until strings.length)
                     .map { strings.item(it) as Element }
-                    .filter {
-                        val name = it.getAttribute("name")
-                        name.startsWith("help_tip_") || name.startsWith("filter_help_")
+                    .groupBy { PackedStrings.forName(it.getAttribute("name")) }
+                val values = PackedStrings.entries.associateWith { group ->
+                    val elements = packed[group].orEmpty()
+                    val texts = elements.associate { element ->
+                        val builder = XmlStringBuilder().append(element.textContent)
+                        val value = builder.getFlattenedXml()
+                        check(value.success) { "${file.path}: ${builder.error}" }
+                        element.getAttribute("name") to value.styleString.str
                     }
-                val values = help.associate { element ->
-                    val builder = XmlStringBuilder().append(element.textContent)
-                    val value = builder.getFlattenedXml()
-                    check(value.success) { "${file.path}: ${builder.error}" }
-                    element.getAttribute("name") to value.styleString.str
-                }
 
-                help.forEach { element ->
-                    if (folder.name == "values") {
-                        // Keep existing R.string IDs without putting the translated text in the table.
-                        element.textContent = element.getAttribute("name")
-                        element.setAttribute("translatable", "false")
-                        element.removeAttribute("formatted")
-                    } else {
-                        element.parentNode.removeChild(element)
+                    elements.forEachIndexed { index, element ->
+                        if (folder.name == "values") {
+                            // Keep R.string IDs for texts stored in raw resources.
+                            element.textContent = "${group.indexPrefix}$index"
+                            element.setAttribute("translatable", "false")
+                            element.removeAttribute("formatted")
+                        } else {
+                            element.parentNode.removeChild(element)
+                        }
                     }
+                    texts
                 }
                 TransformerFactory.newInstance().newTransformer().transform(
                     DOMSource(document),
@@ -101,7 +102,25 @@ abstract class GenerateHelpResourcesTask : DefaultTask() {
         translations.forEach { (qualifiers, values) ->
             val raw = directory.resolve(qualifiers.replaceFirst("values", "raw"))
             raw.mkdirs()
-            raw.resolve("help_texts.json").writeText(json.toJson(fallback + values))
+            fallback.forEach { (group, defaults) ->
+                val localized = values.getValue(group)
+                val texts = defaults.map { (name, text) -> localized[name] ?: text }
+                raw.resolve(group.fileName).writeText(json.toJson(texts))
+            }
+        }
+    }
+
+    private enum class PackedStrings(val fileName: String, val indexPrefix: String) {
+        Help("help_texts.json", "help_text_"),
+        Texture("texture_texts.json", "texture_text_");
+
+        companion object {
+            fun forName(name: String): PackedStrings? = when {
+                name.startsWith("help_tip_") || name.startsWith("filter_help_") -> Help
+                name == "texture_generation" || name == "texture_generation_sub" -> null
+                name.startsWith("texture_") -> Texture
+                else -> null
+            }
         }
     }
 }

@@ -39,7 +39,7 @@ internal class RetroYellowFilter(
         LUT512x512Filter(
             FilterValues.lut512x512(
                 intensity = value.strength,
-                image = ImageModel(R.drawable.lookup_retro_yellow)
+                image = ImageModel(R.raw.lookup_retro_yellow)
             )
         )
     )

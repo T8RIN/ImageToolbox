@@ -39,7 +39,7 @@ internal class FoggyNightFilter(
         LUT512x512Filter(
             FilterValues.lut512x512(
                 intensity = value.strength,
-                image = ImageModel(R.drawable.lookup_foggy_night)
+                image = ImageModel(R.raw.lookup_foggy_night)
             )
         )
     )

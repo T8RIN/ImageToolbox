@@ -39,7 +39,7 @@ internal class CelluloidFilter(
         LUT512x512Filter(
             FilterValues.lut512x512(
                 intensity = value.strength,
-                image = ImageModel(R.drawable.lookup_celluloid)
+                image = ImageModel(R.raw.lookup_celluloid)
             )
         )
     )

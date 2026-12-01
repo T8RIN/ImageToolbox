@@ -39,7 +39,7 @@ internal class SoftEleganceFilter(
         LUT512x512Filter(
             FilterValues.lut512x512(
                 intensity = value.strength,
-                image = ImageModel(R.drawable.lookup_soft_elegance_1)
+                image = ImageModel(R.raw.lookup_soft_elegance_1)
             )
         )
     )

@@ -71,6 +71,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.MoreVert
 import com.t8rin.imagetoolbox.core.resources.icons.RemoveCircle
 import com.t8rin.imagetoolbox.core.resources.icons.Visibility
 import com.t8rin.imagetoolbox.core.resources.icons.VisibilityOff
+import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.blend
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
@@ -333,7 +334,7 @@ fun <T : Any> FilterItem(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = stringResource(filter.title),
+                            text = packedStringResource(filter.title),
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier
                                 .alpha(
@@ -381,8 +382,8 @@ fun <T : Any> FilterItem(
                             }
                         )
                         ValueDialog(
-                            title = controls.single().title?.let { stringResource(it) }
-                                ?: stringResource(filter.title),
+                            title = controls.single().title?.let { packedStringResource(it) }
+                                ?: packedStringResource(filter.title),
                             valueRange = controls.single().valueRange,
                             valueState = sliderValue.toString(),
                             expanded = showValueDialog && !previewOnly,

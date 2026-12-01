@@ -39,7 +39,7 @@ internal class GreenishFilter(
         LUT512x512Filter(
             FilterValues.lut512x512(
                 intensity = value.strength,
-                image = ImageModel(R.drawable.lookup_greenish)
+                image = ImageModel(R.raw.lookup_greenish)
             )
         )
     )

@@ -25,9 +25,9 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.imagetoolbox.core.di.entryPoint
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.resources.getHelpString
+import com.t8rin.imagetoolbox.core.resources.getPackedString
 import com.t8rin.imagetoolbox.feature.assistant.di.AssistantEntryPoint
-import org.json.JSONObject
+import org.json.JSONArray
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -53,7 +53,7 @@ class HelpResourcesInstrumentedTest {
             assertEquals(
                 language,
                 title,
-                localizedContext(language).getHelpString(R.string.help_tip_choose_tool_title)
+                localizedContext(language).getPackedString(R.string.help_tip_choose_tool_title)
             )
         }
     }
@@ -66,31 +66,35 @@ class HelpResourcesInstrumentedTest {
             "pl", "pt-BR", "ro", "ru", "sk", "sr", "sv", "ta", "te", "th", "tr",
             "uk", "vi", "zh-CN", "zh-TW"
         )
-        val expectedKeys =
-            localizedContext("en").resources.openRawResource(R.raw.help_texts).bufferedReader()
-                .use {
-                    JSONObject(it.readText()).keys().asSequence().toSet()
-                }
+        val baseline = localizedContext("en").resources
+        val indices = R.string::class.java.fields.filter {
+            it.name.startsWith("help_tip_") || it.name.startsWith("filter_help_")
+        }.map {
+            baseline.getString(it.getInt(null)).removePrefix("help_text_").toInt()
+        }.sorted()
+        assertTrue(indices.isNotEmpty())
+        assertEquals(indices.indices.toList(), indices)
+
         languages.forEach { language ->
             val localizedContext = localizedContext(language)
             val resources = localizedContext.resources
             val strings = resources.openRawResource(R.raw.help_texts).bufferedReader().use {
-                JSONObject(it.readText())
+                JSONArray(it.readText())
             }
-            assertEquals(language, expectedKeys, strings.keys().asSequence().toSet())
+            assertEquals(language, indices.size, strings.length())
             listOf(
                 R.string.help_tip_choose_tool_title,
                 R.string.help_tip_choose_tool_description,
                 R.string.help_tip_choose_tool_step_1,
                 R.string.filter_help_aces_filmic_tone_mapping
             ).forEach { id ->
-                val key = resources.getString(id)
-                assertEquals(language, strings.getString(key), localizedContext.getHelpString(id))
-                assertTrue(language, localizedContext.getHelpString(id).isNotBlank())
+                val index = resources.getString(id).removePrefix("help_text_").toInt()
+                assertEquals(language, strings.getString(index), localizedContext.getPackedString(id))
+                assertTrue(language, localizedContext.getPackedString(id).isNotBlank())
             }
             assertEquals(
                 resources.getString(R.string.close),
-                localizedContext.getHelpString(R.string.close)
+                localizedContext.getPackedString(R.string.close)
             )
         }
     }
@@ -102,7 +106,7 @@ class HelpResourcesInstrumentedTest {
             val resources = localizedContext.resources
             assertEquals(
                 resources.getString(R.string.download_description, "12 MB", "Tesseract"),
-                localizedContext.getHelpString(R.string.download_description, "12 MB", "Tesseract")
+                localizedContext.getPackedString(R.string.download_description, "12 MB", "Tesseract")
             )
         }
     }
@@ -163,9 +167,9 @@ class HelpResourcesInstrumentedTest {
                     listOf(it.title, it.description) + it.steps
                 }
                 resources.forEach { resource ->
-                    val text = localized.getHelpString(resource)
+                    val text = localized.getPackedString(resource)
                     assertTrue("$language: $id", text.isNotBlank())
-                    assertTrue("$language: $id: $text", !text.startsWith("help_tip_"))
+                    assertTrue("$language: $id: $text", !text.startsWith("help_text_"))
                 }
             }
         }

@@ -56,6 +56,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Brick
 import com.t8rin.imagetoolbox.core.resources.icons.Build
 import com.t8rin.imagetoolbox.core.resources.icons.FilterAlt
 import com.t8rin.imagetoolbox.core.resources.icons.Search
+import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.DataSelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
@@ -120,7 +121,7 @@ fun TextureParamsSelection(
                     onValueChange(value.withDefaultsFor(it))
                 },
                 entries = filteredTypes,
-                title = stringResource(if (category == TextureCategory.All) R.string.texture_type else category.titleRes),
+                title = packedStringResource(if (category == TextureCategory.All) R.string.texture_type else category.titleRes),
                 titleIcon = Icons.TwoTone.Brick,
                 badgeContent = {
                     Text(filteredTypes.size.toString())
@@ -176,7 +177,7 @@ fun TextureParamsSelection(
                                         }
                                     ) {
                                         Text(
-                                            text = stringResource(item.titleRes),
+                                            text = packedStringResource(item.titleRes),
                                             modifier = Modifier.weight(1f)
                                         )
                                         Spacer(Modifier.width(8.dp))
@@ -229,7 +230,7 @@ fun TextureParamsSelection(
                             shape = ShapeDefaults.extraSmall
                         )
                         Spacer(Modifier.width(4.dp))
-                        Text(stringResource(type.titleRes()))
+                        Text(packedStringResource(type.titleRes()))
 
                         EnhancedIconButton(
                             onClick = { onToggleFavorite(type) },

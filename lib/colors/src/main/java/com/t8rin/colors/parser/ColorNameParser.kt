@@ -20,6 +20,7 @@ package com.t8rin.colors.parser
 import android.content.Context
 import android.util.JsonReader
 import androidx.compose.ui.graphics.Color
+import com.t8rin.imagetoolbox.core.resources.utils.openDecodedAsset
 import com.t8rin.colors.util.ColorUtil
 import com.t8rin.colors.util.HexUtil
 import kotlinx.coroutines.Dispatchers
@@ -108,7 +109,8 @@ private object ColorNameParserImpl : ColorNameParser {
     ) = withContext(Dispatchers.IO) {
         try {
             val names = colorNames.toMutableMap()
-            JsonReader(context.assets.open(colorsAsset).bufferedReader()).use { reader ->
+            val asset = if (colorsAsset == "color_names.json") "$colorsAsset.xz" else colorsAsset
+            JsonReader(context.assets.openDecodedAsset(asset).bufferedReader()).use { reader ->
                 reader.beginObject()
 
                 while (reader.hasNext()) {
