@@ -8186,6 +8186,7 @@
     <string name="collage_global_corners">Скругление как у коллажа</string>
     <string name="collage_shadow">Тень</string>
     <string name="collage_transition_width">Ширина перехода</string>
+    <string name="collage_transition_requires_snapping">Привязка включена, пока между фото есть переход</string>
     <string name="collage_transition_none">Без перехода</string>
     <string name="collage_transition_halftone">Печатный растр</string>
     <string name="collage_transition_torn_paper">Рваная бумага</string>
@@ -8218,6 +8219,7 @@
     <string name="collage_transition_soundwave">Звуковая волна</string>
     <string name="collage_transition_thermal">Тепловизор</string>
     <string name="collage_transition_india_ink">Тушь</string>
+    <string name="collage_transition_constellations">Созвездия</string>
     <string name="collage_style_summary">Фото: %1$d · Промежутки: %2$d · Поля: %3$d · Скругления: %4$d</string>
     <string name="collage_style_apply_full">Применить полностью</string>
     <string name="collage_style_apply_full_sub">Восстановить раскладку, положение разделителей и оформление фото.</string>

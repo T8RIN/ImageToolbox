@@ -52,7 +52,6 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Collage
 import com.t8rin.imagetoolbox.core.resources.icons.ImageReset
-import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.Picker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFileCreator
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
@@ -74,7 +73,6 @@ import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
 import com.t8rin.imagetoolbox.core.ui.widget.text.TopAppBarTitle
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
 import com.t8rin.imagetoolbox.core.utils.getString
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
@@ -178,22 +176,6 @@ fun CollageMakerContent(
         else component.onGoBack()
     }
 
-    var resettingTrigger by rememberSaveable {
-        mutableIntStateOf(0)
-    }
-
-    val settings = LocalSettingsState.current
-
-    LaunchedEffect(
-        settings.isNightMode,
-        settings.appColorTuple,
-        settings.isDynamicColors
-    ) {
-        delay(500)
-        resettingTrigger++
-    }
-
-
     val canShowScreenData = !component.uris.isNullOrEmpty()
 
     AdaptiveBottomScaffoldLayoutScreen(
@@ -281,7 +263,6 @@ fun CollageMakerContent(
                 component = component,
                 isPortrait = isPortrait,
                 isLoading = isLoading,
-                resettingTrigger = resettingTrigger,
                 onLoadingChange = { isLoading = it },
                 onOutputSizeChanged = { width, height ->
                     outputSize = width to height

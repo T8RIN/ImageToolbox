@@ -8230,6 +8230,7 @@
     <string name="collage_global_corners">Use collage corners</string>
     <string name="collage_shadow">Shadow</string>
     <string name="collage_transition_width">Transition width</string>
+    <string name="collage_transition_requires_snapping">Snapping stays on while a photo transition is active</string>
     <string name="collage_transition_none">None</string>
     <string name="collage_transition_halftone">Halftone</string>
     <string name="collage_transition_torn_paper">Torn paper</string>
@@ -8262,6 +8263,7 @@
     <string name="collage_transition_soundwave">Sound wave</string>
     <string name="collage_transition_thermal">Thermal imaging</string>
     <string name="collage_transition_india_ink">India ink</string>
+    <string name="collage_transition_constellations">Constellations</string>
     <string name="collage_style_summary">Photos: %1$d · Spacing: %2$d · Margins: %3$d · Corners: %4$d</string>
     <string name="collage_style_apply_full">Apply everything</string>
     <string name="collage_style_apply_full_sub">Restore the layout, divider positions and photo styling.</string>

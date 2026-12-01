@@ -355,6 +355,151 @@ class CollageTransitionTest {
         }
 
     @Test
+    fun photoPanHidesTheSlotTransitionUntilReleaseOrCancel() = runBlocking(Dispatchers.Main) {
+        val layout = createLayout(sourceSize = 192, squareSources = true, textured = true)
+        val plain = layout.preview()
+        layout.slotStyles = listOf(
+            CollageSlotStyle(transition = CollageTransition.Smooth, transitionWidth = 100f)
+        )
+        layout.setOutlineStyle(Color.TRANSPARENT, Color.TRANSPARENT, 1f)
+        val initial = layout.preview()
+        val frame = layout.getChildAt(0) as FrameImageView
+        var down = 0L
+        fun touch(action: Int, x: Float) {
+            val now = SystemClock.uptimeMillis()
+            if (action == MotionEvent.ACTION_DOWN) down = now
+            val event = MotionEvent.obtain(down, now, action, x, 96f, 0)
+            try {
+                layout.dispatchTouchEvent(event)
+            } finally {
+                event.recycle()
+            }
+        }
+
+        try {
+            val y =
+                (0 until plain.height).first { plain.getPixel(96, it) != initial.getPixel(96, it) }
+            touch(MotionEvent.ACTION_DOWN, 30f)
+            touch(MotionEvent.ACTION_MOVE, 31f)
+            assertFalse(frame.isTransforming)
+            val held = layout.preview()
+            assertTrue(initial.sameAs(held))
+            held.recycle()
+            touch(MotionEvent.ACTION_UP, 31f)
+
+            for ((start, end, action) in listOf(
+                Triple(30f, 75f, MotionEvent.ACTION_UP),
+                Triple(75f, 30f, MotionEvent.ACTION_CANCEL)
+            )) {
+                val before = frame.snapshotState()
+                touch(MotionEvent.ACTION_DOWN, start)
+                touch(MotionEvent.ACTION_MOVE, end)
+                assertTrue(frame.isTransforming)
+                assertFalse(before == frame.snapshotState())
+                val moving = layout.preview()
+                assertEquals(plain.getPixel(96, y), moving.getPixel(96, y))
+                moving.recycle()
+
+                touch(action, end)
+                withTimeout(2000) { while (frame.isTransforming) delay(16) }
+                val restored = layout.preview()
+                val output = layout.createImage(1f)
+                try {
+                    assertTrue("Restored seam used a stale photo", output.sameAs(restored))
+                    if (action == MotionEvent.ACTION_UP) assertFalse(initial.sameAs(restored))
+                    else assertTrue(initial.sameAs(restored))
+                } finally {
+                    restored.recycle()
+                    output.recycle()
+                }
+            }
+        } finally {
+            plain.recycle()
+            initial.recycle()
+            layout.release()
+        }
+    }
+
+    @Test
+    fun snapRemainsEnabledUntilTheLastTransitionIsRemoved() = runBlocking(Dispatchers.Main) {
+        val layout = createLayout(sourceSize = 192)
+        val view = layout.getChildAt(0) as FrameImageView
+        val initial = view.snapshotState()
+        val shifted = initial.copy(
+            matrixValues = initial.matrixValues.toMutableList().apply { set(2, 60f) },
+            userAllowedEmptySpace = true
+        )
+        try {
+            view.restoreState(shifted)
+            assertEquals(shifted, view.snapshotState())
+            layout.setTransition(CollageTransition.Smooth, 80f)
+            assertEquals(initial, view.snapshotState())
+
+            layout.slotStyles = listOf(CollageSlotStyle(transition = CollageTransition.TornPaper))
+            layout.setTransition(CollageTransition.None, 80f)
+            layout.setEnableSnapToBorders(true)
+            layout.setEnableSnapToBorders(false)
+            view.restoreState(shifted)
+            assertEquals(initial, view.snapshotState())
+
+            val project = layout.snapshotState()
+            val replacement = shifted.copy(uri = project.images.last().uri)
+            layout.restoreState(project.copy(images = listOf(replacement, project.images.last())))
+            assertFalse(layout.imagesReady)
+            withTimeout(2000) { while (!layout.imagesReady) delay(16) }
+            assertEquals(initial.copy(uri = replacement.uri), view.snapshotState())
+
+            val empty = project.images.last().copy(uri = null)
+            layout.restoreState(project.copy(images = listOf(replacement, empty)))
+            withTimeout(2000) { while (!layout.imagesReady) delay(16) }
+            layout.restoreState(layout.snapshotState())
+            assertTrue("An empty slot kept transition restoration waiting", layout.imagesReady)
+
+            layout.slotStyles = emptyList()
+            view.restoreState(replacement)
+            assertEquals(replacement, view.snapshotState())
+        } finally {
+            layout.release()
+        }
+    }
+
+    @Test
+    fun resettingPositionsRestoresTheOriginalDividerAndBothPhotoMatrices() =
+        runBlocking(Dispatchers.Main) {
+            val layout = createLayout(sourceSize = 192, squareSources = true)
+            try {
+                val model = CollageLayout(title = "split", photoItemList = layout.mPhotoItems)
+                    .withRectangularHandles()
+                layout.setParamsManager(model.paramsManager)
+                layout.setStateListeners(model.title, null, null)
+                val initial = layout.snapshotState()
+                checkNotNull(model.paramsManager).restoreValues(listOf(0.65f))
+                layout.measurePreview()
+                val resized = layout.snapshotState()
+                layout.restoreState(resized.copy(images = resized.images.map { image ->
+                    val matrix = image.matrixValues.toMutableList()
+                    matrix[2] -= 18f
+                    image.copy(matrixValues = matrix)
+                }))
+                val moved = layout.snapshotState()
+                assertTrue(initial.layoutParams != moved.layoutParams)
+                assertTrue(
+                    initial.images.zip(moved.images)
+                        .all { (a, b) -> a.matrixValues != b.matrixValues })
+
+                val reset = moved.resetPositions()
+                layout.restoreState(reset)
+                assertEquals(initial, layout.snapshotState())
+                layout.restoreState(moved)
+                assertEquals(moved, layout.snapshotState())
+                layout.restoreState(reset)
+                assertEquals(initial, layout.snapshotState())
+            } finally {
+                layout.release()
+            }
+        }
+
+    @Test
     fun widthKeepsSmallPhotosReadableBesideALargePhoto() = runBlocking(Dispatchers.Main) {
         val strips = listOf(Color.BLUE, Color.YELLOW, Color.MAGENTA, Color.CYAN)
         val layout = createLayout(
@@ -452,6 +597,61 @@ class CollageTransitionTest {
                 layout.release()
             }
         }
+
+    @Test
+    fun closingAGutterPreservesPhotoFramingInPreviewAndExport() = runBlocking(Dispatchers.Main) {
+        val layout = createLayout(
+            sourceSize = 384,
+            textured = true,
+            bounds = listOf(RectF(0f, 0f, .488f, 1f), RectF(.512f, 0f, 1f, 1f))
+        )
+        val plain = layout.preview()
+        val plainExport = layout.createImage(1f)
+        layout.setTransition(CollageTransition.Smooth, 100f)
+        val blended = layout.preview()
+        val blendedExport = layout.createImage(1f)
+        try {
+            for ((before, after) in listOf(plain to blended, plainExport to blendedExport)) {
+                val middle = before.width / 2
+                assertEquals(Color.GREEN, before.getPixel(middle, before.height / 2))
+                assertTrue(Color.green(after.getPixel(middle, after.height / 2)) < 180)
+                var error = 0
+                var samples = 0
+                for (y in 5 until before.height - 5 step 3) {
+                    for (x in 5 until before.width - 5 step 3) {
+                        if (x in before.width / 4 until before.width * 3 / 4) continue
+                        val expected = before.getPixel(x, y)
+                        val actual = after.getPixel(x, y)
+                        if (before.getPixel(x - 1, y) == expected && before.getPixel(
+                                x + 1,
+                                y
+                            ) == expected &&
+                            before.getPixel(x, y - 1) == expected && before.getPixel(
+                                x,
+                                y + 1
+                            ) == expected
+                        ) assertEquals("Checker cell moved at ($x,$y)", expected, actual)
+                        error += abs(Color.red(expected) - Color.red(actual)) +
+                                abs(Color.green(expected) - Color.green(actual)) +
+                                abs(Color.blue(expected) - Color.blue(actual))
+                        samples++
+                    }
+                }
+                // drawBitmap and a bilinear BitmapShader round fractional checker edges differently.
+                val meanError = error / (3f * samples)
+                assertTrue(
+                    "Photo moved in ${before.width}px collage (mean RGB error $meanError)",
+                    meanError <= 2f
+                )
+            }
+        } finally {
+            plain.recycle()
+            plainExport.recycle()
+            blended.recycle()
+            blendedExport.recycle()
+            layout.release()
+        }
+    }
 
     @Test
     fun fitKeepsThePhotoSizeWhenTheSavedImageAlreadyCoversItsSlot() =

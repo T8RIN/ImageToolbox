@@ -287,5 +287,5 @@ private val CollageTransition.title: Int
         CollageTransition.Lenticular -> R.string.lenticular_print
         CollageTransition.PhotoNegative -> R.string.negative
         CollageTransition.Tusche -> R.string.collage_transition_india_ink
-        CollageTransition.AnamorphicFlare -> R.string.anamorphic_streaks
+        CollageTransition.Constellations -> R.string.collage_transition_constellations
     }

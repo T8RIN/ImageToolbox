@@ -22,6 +22,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PathMeasure
+import android.graphics.PointF
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.RadialGradient
@@ -31,7 +32,9 @@ import com.t8rin.collages.model.CollageTransition
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlin.math.sqrt
 import kotlin.random.Random
 
 internal fun drawCollageTransitionDecoration(
@@ -46,6 +49,11 @@ internal fun drawCollageTransitionDecoration(
         CollageTransition.Hearts -> heart
         CollageTransition.Sparkles -> sparkle
         CollageTransition.Stars -> star
+        CollageTransition.Constellations -> return canvas.drawConstellations(
+            edges,
+            width,
+            shortSide
+        )
         CollageTransition.Butterflies -> butterfly
         else -> return
     }
@@ -99,6 +107,120 @@ internal fun drawCollageTransitionDecoration(
                 }
             }
             distance += spacing * (0.6f + random.nextFloat() * 0.8f)
+        }
+    } while (measure.nextContour())
+}
+
+private class Asterism(val stars: List<PointF>, val route: IntArray, val brightest: Int)
+
+private val asterisms = listOf(
+    // Big Dipper, with the bowl closing at Megrez.
+    Asterism(
+        listOf(
+            PointF(0f, -.26f), PointF(.2f, -.09f), PointF(.39f, -.13f), PointF(.58f, -.06f),
+            PointF(.66f, .22f), PointF(.93f, .29f), PointF(1f, -.02f)
+        ),
+        intArrayOf(0, 1, 2, 3, 4, 5, 6, 3), 6
+    ),
+    // Orion, with the three closely spaced belt stars across the waist.
+    Asterism(
+        listOf(
+            PointF(.08f, -.33f), PointF(.17f, .25f), PointF(.54f, -.1f), PointF(.5f, 0f),
+            PointF(.46f, .1f), PointF(.98f, -.22f), PointF(.85f, .31f)
+        ),
+        intArrayOf(2, 0, 1, 4, 6, 5, 2, 3, 4), 6
+    ),
+    // Cassiopeia.
+    Asterism(
+        listOf(
+            PointF(0f, -.22f), PointF(.24f, .21f), PointF(.49f, -.09f),
+            PointF(.71f, .27f), PointF(1f, -.25f)
+        ),
+        intArrayOf(0, 1, 2, 3, 4), 1
+    )
+)
+
+private val starlight = RadialGradient(
+    0f, 0f, 1f, intArrayOf(0xfffff8e6.toInt(), 0xcbbde6ff.toInt(), 0x66749fe3, 0x00749fe3),
+    floatArrayOf(0f, .17f, .43f, 1f), Shader.TileMode.CLAMP
+)
+
+private fun Canvas.drawConstellations(edges: Path, width: Float, shortSide: Float) {
+    val measure = PathMeasure(edges, false)
+    val pos = FloatArray(2)
+    val tangent = FloatArray(2)
+    val points = FloatArray(asterisms.maxOf { it.stars.size } * 2)
+    val route = Path()
+    val random = Random(217)
+    val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        strokeJoin = Paint.Join.ROUND
+        strokeCap = Paint.Cap.ROUND
+        xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
+    }
+    var group = 0
+    do {
+        val length = measure.length
+        if (length <= 0f) continue
+        val count = (length / (shortSide * .39f)).roundToInt().coerceAtLeast(1)
+        val spacing = length / count
+        val span = min(spacing * .84f, sqrt(width * shortSide) * .85f)
+        val breadth = min(span, width * 2f)
+        repeat(count) { index ->
+            val chart = asterisms[group++ % asterisms.size]
+            val start = spacing * (index + .5f) - span / 2f
+            fun locate(along: Float, across: Float) {
+                measure.getPosTan(start + span * along, pos, tangent)
+                pos[0] -= tangent[1] * breadth * across
+                pos[1] += tangent[0] * breadth * across
+            }
+
+            paint.style = Paint.Style.FILL
+            repeat(8) {
+                locate(random.nextFloat(), random.nextFloat() - .5f)
+                val radius = span * (.008f + random.nextFloat() * .008f)
+                paint.color = 0x95dceaff.toInt()
+                drawCircle(pos[0], pos[1], radius, paint)
+            }
+            for ((i, star) in chart.stars.withIndex()) {
+                locate(star.x, star.y)
+                points[i * 2] = pos[0]
+                points[i * 2 + 1] = pos[1]
+            }
+            route.rewind()
+            for ((i, node) in chart.route.withIndex()) {
+                if (i == 0) route.moveTo(points[node * 2], points[node * 2 + 1])
+                else route.lineTo(points[node * 2], points[node * 2 + 1])
+            }
+            paint.style = Paint.Style.STROKE
+            paint.color = 0x8a263857.toInt()
+            paint.strokeWidth = span * .035f
+            drawPath(route, paint)
+            paint.color = 0xe9deedff.toInt()
+            paint.strokeWidth = span * .016f
+            drawPath(route, paint)
+            paint.style = Paint.Style.FILL
+            for (i in chart.stars.indices) {
+                val x = points[i * 2]
+                val y = points[i * 2 + 1]
+                val bright = i == chart.brightest
+                val radius = span * if (bright) .042f else .018f + .004f * (i % 3)
+                paint.color = 0xbb283555.toInt()
+                drawCircle(x, y, radius * 1.4f, paint)
+                if (bright) withSave {
+                    translate(x, y)
+                    scale(radius * 4f, radius * 4f)
+                    paint.color = Color.WHITE
+                    paint.shader = starlight
+                    drawCircle(0f, 0f, 1f, paint)
+                    paint.shader = null
+                    scale(.72f, .72f)
+                    rotate(12f)
+                    paint.color = 0xffffe8b6.toInt()
+                    drawPath(sparkle, paint)
+                }
+                paint.color = if (bright) Color.WHITE else 0xffe6f4ff.toInt()
+                drawCircle(x, y, radius, paint)
+            }
         }
     } while (measure.nextContour())
 }

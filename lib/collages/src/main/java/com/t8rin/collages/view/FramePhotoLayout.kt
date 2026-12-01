@@ -28,28 +28,24 @@ import android.graphics.Color
 import android.graphics.DashPathEffect
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.PointF
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
 import android.graphics.RectF
-import android.graphics.RenderNode
 import android.graphics.Shader
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
-import android.os.Build
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.LinearInterpolator
 import android.widget.RelativeLayout
-import androidx.annotation.RequiresApi
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.getSystemService
 import androidx.core.graphics.createBitmap
-import androidx.core.graphics.withClip
-import androidx.core.graphics.withSave
 import androidx.core.graphics.withTranslation
 import com.t8rin.collages.geometry.collageOutputDimensions
 import com.t8rin.collages.geometry.collagePreviewSize
@@ -57,7 +53,6 @@ import com.t8rin.collages.handles.CollageHandleBounds
 import com.t8rin.collages.handles.Handle
 import com.t8rin.collages.handles.ParamsManager
 import com.t8rin.collages.handles.collageHandleBounds
-import com.t8rin.collages.image.CollageTransitionMask
 import com.t8rin.collages.image.CollageTransitionMasks
 import com.t8rin.collages.image.FrameImageRender
 import com.t8rin.collages.image.ImageDecoder
@@ -84,30 +79,34 @@ internal class FramePhotoLayout(
     maxImageZoom: Float
 ) : RelativeLayout(context), FrameImageView.OnImageClickListener {
 
-    private data class FrameMetrics(
-        val leftMargin: Int,
-        val topMargin: Int,
-        val width: Int,
-        val height: Int
-    )
+    private class FrameMetrics(private val bounds: RectF) {
+        val leftMargin = bounds.left.roundToInt()
+        val topMargin = bounds.top.roundToInt()
+        val width = (bounds.right.roundToInt() - leftMargin).coerceAtLeast(1)
+        val height = (bounds.bottom.roundToInt() - topMargin).coerceAtLeast(1)
+
+        fun placeOutline(path: Path, scaleX: Float = 1f, scaleY: Float = 1f): Path = path.apply {
+            // Views have integer bounds. Keep both sides of a shared edge in collage coordinates.
+            transform(Matrix().apply {
+                setScale(bounds.width() * scaleX / width, bounds.height() * scaleY / height)
+                postTranslate(bounds.left * scaleX, bounds.top * scaleY)
+            })
+        }
+    }
 
     private fun computeFrameMetrics(
         bound: RectF,
         width: Int = mViewWidth,
         height: Int = mViewHeight,
         padding: Float = min(outerPadding * 2, min(width, height) * .24f)
-    ): FrameMetrics {
-        val left = (padding + (width - padding * 2) * bound.left).roundToInt()
-        val top = (padding + (height - padding * 2) * bound.top).roundToInt()
-        val right = (padding + (width - padding * 2) * bound.right).roundToInt()
-        val bottom = (padding + (height - padding * 2) * bound.bottom).roundToInt()
-        return FrameMetrics(
-            left,
-            top,
-            (right - left).coerceAtLeast(1),
-            (bottom - top).coerceAtLeast(1)
+    ) = FrameMetrics(
+        RectF(
+            padding + (width - padding * 2) * bound.left,
+            padding + (height - padding * 2) * bound.top,
+            padding + (width - padding * 2) * bound.right,
+            padding + (height - padding * 2) * bound.bottom
         )
-    }
+    )
 
     private class ImageDrag(
         val source: FrameImageView,
@@ -221,6 +220,7 @@ internal class FramePhotoLayout(
     }
 
     override fun onDetachedFromWindow() {
+        mItemImageViews.forEach(FrameImageView::finishTransform)
         finishHandleDrag()
         resetImageDrag()
         selectionAnimator?.end()
@@ -250,17 +250,17 @@ internal class FramePhotoLayout(
     private var quickTransitionPreview = false
     private var renderingTransition = false
     private var transitionPreview: Bitmap? = null
-    private var panOverlay: Bitmap? = null
-    private var panScene: PanScene? = null
     private var transitionNeedsRedraw = true
     private val transitionPaint = Paint(Paint.FILTER_BITMAP_FLAG)
     private val previewBounds = Rect()
     private var transitionOpacity = 1f
+    private var transitionTargetOpacity = 1f
     private var transitionAnimator: ValueAnimator? = null
     private var fadeInNextPreview = false
     private val draggingFrame get() = activeHandle != null || imageDrag != null
     private val canRefreshTransition
-        get() = !draggingFrame && (!fadeInNextPreview || transitionOpacity == 0f)
+        get() = !draggingFrame && !transformingImage &&
+                (!fadeInNextPreview || transitionOpacity == 0f && imagesReady)
     private var appliedSpace: Float? = null
     private var lastSpace = 0f
     private var lastCorner = 0f
@@ -271,8 +271,6 @@ internal class FramePhotoLayout(
         }
 
     private fun invalidateTransitionMasks(widthOnly: Boolean = false) {
-        panScene = null
-        panOverlay = null
         maskRevision++
         if (!widthOnly) sceneRevision++
         transitionMasks?.release()
@@ -296,10 +294,20 @@ internal class FramePhotoLayout(
         transitionWidth = strength
         adjustingTransitionWidth = adjustingWidth
         invalidateTransitionMasks(widthOnly)
-        if (!transitionsEnabled) transitionPreview = null
-        if (wasEnabled != transitionsEnabled && mItemImageViews.isNotEmpty()) {
-            setSpace(lastSpace, lastCorner)
+        updateTransitionEnabled(wasEnabled)
+    }
+
+    private fun updateTransitionEnabled(wasEnabled: Boolean) {
+        if (wasEnabled == transitionsEnabled) return
+        if (!transitionsEnabled) {
+            transitionPreview = null
+            transitionAnimator?.cancel()
+            transitionAnimator = null
+            fadeInNextPreview = false
+            transitionOpacity = if (draggingFrame || transformingImage) 0f else 1f
         }
+        updateSnapToBorders()
+        if (mItemImageViews.isNotEmpty()) setSpace(lastSpace, lastCorner)
     }
 
     fun invalidateTransitionPreview() {
@@ -319,10 +327,7 @@ internal class FramePhotoLayout(
             }
             field = value
             if (effectChanged || widthChanged) invalidateTransitionMasks(widthOnly = !effectChanged)
-            if (!transitionsEnabled) transitionPreview = null
-            if (wasEnabled != transitionsEnabled && mItemImageViews.isNotEmpty()) {
-                setSpace(lastSpace, lastCorner)
-            }
+            updateTransitionEnabled(wasEnabled)
         }
     var slotBorderShaders: List<((Float, Float) -> Shader)?> = emptyList()
     var outerPadding: Float = 0f
@@ -357,11 +362,13 @@ internal class FramePhotoLayout(
     private var selectedItemIndex: Int? = null
     private var activeHandle: Handle? = null
     private var paramsManager: ParamsManager? = null
+    private var initialLayoutParams = emptyList<Float>()
     private var handleDrawable: Drawable? = null
 
     // Flags propagated from upper layers
     private var disableRotation: Boolean = false
     private var enableSnapToBorders: Boolean = false
+    private val snapToBorders get() = enableSnapToBorders || transitionsEnabled
 
     private val isNotLargeThan1Gb: Boolean
         get() = getMemoryInfo().run {
@@ -378,6 +385,7 @@ internal class FramePhotoLayout(
 
     fun setParamsManager(manager: ParamsManager?) {
         paramsManager = manager
+        initialLayoutParams = manager?.snapshotValues()?.toList().orEmpty()
         // Update item views whenever params change
         paramsManager?.onItemUpdated = { itemIndex -> resizeItem(itemIndex) }
     }
@@ -393,11 +401,13 @@ internal class FramePhotoLayout(
     fun setEnableSnapToBorders(enable: Boolean) {
         if (enableSnapToBorders == enable) return
         enableSnapToBorders = enable
-        // Update existing children
-        for (v in mItemImageViews) {
-            v.setSnapToBordersEnabled(enableSnapToBorders)
-        }
+        updateSnapToBorders()
         onStateReadyListener?.invoke(snapshotState())
+    }
+
+    private fun updateSnapToBorders() {
+        val enabled = snapToBorders
+        mItemImageViews.forEach { it.setSnapToBordersEnabled(enabled) }
     }
 
     fun build(
@@ -407,7 +417,6 @@ internal class FramePhotoLayout(
         corner: Float = 0f
     ) {
         finishHandleDrag()
-        clearTransitionPreview()
         appliedSpace = null
         lastSpace = space
         lastCorner = corner
@@ -418,6 +427,7 @@ internal class FramePhotoLayout(
         selectionAlpha = FloatArray(mPhotoItems.size)
         updateOutlineAnimation()
         mItemImageViews.forEach(FrameImageView::release)
+        clearTransitionPreview()
         mItemImageViews.clear()
         removeAllViews()
         if (viewWidth < 1 || viewHeight < 1) {
@@ -450,13 +460,13 @@ internal class FramePhotoLayout(
 
     fun release() {
         finishHandleDrag()
-        clearTransitionPreview()
         selectedItemIndex = null
         resetImageDrag()
         selectionAnimator?.cancel()
         selectionAlpha.fill(0f)
         updateOutlineAnimation()
         mItemImageViews.forEach(FrameImageView::release)
+        clearTransitionPreview()
         onStateReadyListener = null
         onImagesLoaded = null
         onUserStateChangeListener = null
@@ -541,13 +551,14 @@ internal class FramePhotoLayout(
 
     fun restoreState(state: CollageState) {
         if (state.layoutId != layoutId) return
-        if (activeHandle != null) {
-            interactionStartState = null
-            finishHandleDrag()
-        }
+        interactionStartState = null
+        finishHandleDrag()
+        resetImageDrag()
+        if (transformingImage) mItemImageViews.forEach(FrameImageView::finishTransform)
         isRestoringState = true
-        paramsManager?.takeIf { it.snapshotValues().toList() != state.layoutParams }
-            ?.restoreValues(state.layoutParams)
+        val layoutParams = state.layoutParams.ifEmpty { initialLayoutParams }
+        paramsManager?.takeIf { it.snapshotValues().toList() != layoutParams }
+            ?.restoreValues(layoutParams)
         var restored = true
         state.images.forEach { imageState ->
             val imageRestored = mItemImageViews
@@ -620,10 +631,10 @@ internal class FramePhotoLayout(
             val oldUri = item.imagePath
             val changed = (oldUri?.toString() ?: "") != (newUri.toString())
             if (changed) {
+                val view = mItemImageViews.getOrNull(i)
+                view?.finishTransform()
                 item.imagePath = newUri
-                if (i < mItemImageViews.size) {
-                    mItemImageViews[i].reloadImageFromPhotoItem()
-                }
+                view?.reloadImageFromPhotoItem()
             }
         }
     }
@@ -656,7 +667,7 @@ internal class FramePhotoLayout(
         )
         val metrics = computeFrameMetrics(item.bound)
         imageView.setRotationEnabled(!disableRotation)
-        imageView.setSnapToBordersEnabled(enableSnapToBorders)
+        imageView.setSnapToBordersEnabled(snapToBorders)
         imageView.init(metrics.width.toFloat(), metrics.height.toFloat(), space, corner)
         imageView.setOnImageClickListener(this)
         val params = LayoutParams(metrics.width, metrics.height)
@@ -700,18 +711,16 @@ internal class FramePhotoLayout(
         val styles =
             mItemImageViews.map { slotStyles.getOrNull(it.photoItem.index) ?: CollageSlotStyle() }
         val frames = mItemImageViews.mapNotNull { view ->
-            val (left, top, width, height) = computeFrameMetrics(
+            val metrics = computeFrameMetrics(
                 view.photoItem.bound, outputWidth, outputHeight,
                 min(outerPadding * 2 * decorationScale, min(outputWidth, outputHeight) * .24f)
             )
             view.prepareOutputImage(
-                width.toFloat(), height.toFloat(), decorationScale, includeEmpty = effect != null
+                metrics.width.toFloat(), metrics.height.toFloat(), decorationScale,
+                includeEmpty = effect != null
             )?.let {
                 OutputFrame(
-                    left = left,
-                    top = top,
-                    width = width,
-                    height = height,
+                    metrics = metrics,
                     sourceSize = sourceDimensions[view.photoItem.imagePath]
                         ?: max(outputWidth, outputHeight),
                     image = it
@@ -728,20 +737,18 @@ internal class FramePhotoLayout(
                 if (effect != null && frames.size > 1) {
                     val masks = CollageTransitionMasks(
                         outputWidth, outputHeight,
-                        frames.map {
-                            it.image.outline(it.width, it.height).apply {
-                                offset(it.left.toFloat(), it.top.toFloat())
-                            }
+                        frames.map { (metrics, _, image) ->
+                            metrics.placeOutline(image.outline(metrics.width, metrics.height))
                         },
                         widthPercent, effect, slotStyles = styles
                     )
                     try {
-                        frames.forEachIndexed { index, frame ->
+                        frames.forEachIndexed { index, (metrics, sourceSize, image) ->
                             currentCoroutineContext().ensureActive()
                             masks.masks[index]?.let {
-                                frame.image.draw(
-                                    canvas, frame.sourceSize, it,
-                                    frame.left.toFloat(), frame.top.toFloat()
+                                image.draw(
+                                    canvas, sourceSize, it,
+                                    metrics.leftMargin.toFloat(), metrics.topMargin.toFloat()
                                 )
                             }
                         }
@@ -749,14 +756,20 @@ internal class FramePhotoLayout(
                     } finally {
                         masks.release()
                     }
-                    frames.forEach { frame ->
-                        canvas.withTranslation(frame.left.toFloat(), frame.top.toFloat()) {
-                            frame.image.drawBorder(this)
+                    frames.forEach { (metrics, _, image) ->
+                        canvas.withTranslation(
+                            metrics.leftMargin.toFloat(),
+                            metrics.topMargin.toFloat()
+                        ) {
+                            image.drawBorder(this)
                         }
                     }
-                    frames.asReversed().forEach { frame ->
-                        canvas.withTranslation(frame.left.toFloat(), frame.top.toFloat()) {
-                            frame.image.drawShadow(this, behind = true)
+                    frames.asReversed().forEach { (metrics, _, image) ->
+                        canvas.withTranslation(
+                            metrics.leftMargin.toFloat(),
+                            metrics.topMargin.toFloat()
+                        ) {
+                            image.drawShadow(this, behind = true)
                         }
                     }
                     if (shader == null) {
@@ -782,18 +795,21 @@ internal class FramePhotoLayout(
                         shader
                     )
                 }
-                for ((left1, top1, _, _, _, image) in frames) {
+                for ((metrics, _, image) in frames) {
                     currentCoroutineContext().ensureActive()
-                    canvas.withTranslation(left1.toFloat(), top1.toFloat()) {
+                    canvas.withTranslation(
+                        metrics.leftMargin.toFloat(),
+                        metrics.topMargin.toFloat()
+                    ) {
                         image.drawShadow(this)
                     }
                 }
-                for ((left1, top1, width1, height1, sourceSize, image) in frames) {
+                for ((metrics, sourceSize, image) in frames) {
                     currentCoroutineContext().ensureActive()
                     val save = canvas.save()
                     try {
-                        canvas.translate(left1.toFloat(), top1.toFloat())
-                        canvas.clipRect(0, 0, width1, height1)
+                        canvas.translate(metrics.leftMargin.toFloat(), metrics.topMargin.toFloat())
+                        canvas.clipRect(0, 0, metrics.width, metrics.height)
                         image.draw(canvas, sourceSize)
                     } finally {
                         canvas.restoreToCount(save)
@@ -808,10 +824,7 @@ internal class FramePhotoLayout(
     }
 
     private data class OutputFrame(
-        val left: Int,
-        val top: Int,
-        val width: Int,
-        val height: Int,
+        val metrics: FrameMetrics,
         val sourceSize: Int,
         val image: FrameImageRender
     )
@@ -954,18 +967,16 @@ internal class FramePhotoLayout(
     }
 
     override fun onImageTransformStart() {
+        if (transformingImage) return
         transformingImage = true
         beginUserInteraction()
+        hideTransitionForDrag()
     }
 
     override fun onImageTransformEnd() {
         if (mItemImageViews.any { it.isTransforming }) return
         transformingImage = false
-        if (quickTransitionPreview && !adjustingTransitionWidth) invalidateTransitionMasks()
-        if (panScene != null) {
-            transitionNeedsRedraw = true
-            invalidate()
-        }
+        restoreTransitionAfterDrag()
         finishUserInteraction()
     }
 
@@ -989,6 +1000,7 @@ internal class FramePhotoLayout(
         super.onWindowFocusChanged(hasWindowFocus)
         updateOutlineAnimation()
         if (!hasWindowFocus) {
+            if (transformingImage) mItemImageViews.forEach(FrameImageView::finishTransform)
             resetImageDrag(animate = true)
             // Clear selection when window focus is lost
             if (selectedItemIndex != null) {
@@ -1032,9 +1044,11 @@ internal class FramePhotoLayout(
     }
 
     private fun restoreTransitionAfterDrag() {
-        fadeInNextPreview = transitionsEnabled && (transitionNeedsRedraw || renderingTransition ||
-                mItemImageViews.any { it.transitionImageChanged })
+        if (draggingFrame || transformingImage) return
+        fadeInNextPreview = transitionsEnabled && (!imagesReady || transitionNeedsRedraw ||
+                renderingTransition || mItemImageViews.any { it.transitionImageChanged })
         if (fadeInNextPreview) {
+            fadeTransitionTo(0f)
             transitionNeedsRedraw = true
             invalidate()
         } else {
@@ -1043,6 +1057,8 @@ internal class FramePhotoLayout(
     }
 
     private fun fadeTransitionTo(opacity: Float) {
+        if (transitionTargetOpacity == opacity && transitionAnimator?.isRunning == true) return
+        transitionTargetOpacity = opacity
         transitionAnimator?.cancel()
         transitionAnimator = null
         if (!isAttachedToWindow || !transitionsEnabled) {
@@ -1062,16 +1078,14 @@ internal class FramePhotoLayout(
 
     private data class TransitionFrame(
         val bitmap: Bitmap,
-        val masks: CollageTransitionMasks,
-        val panOverlay: Bitmap?
+        val masks: CollageTransitionMasks
     )
 
-    private fun updateTransitionPreview(canDrawPan: Boolean) {
+    private fun updateTransitionPreview() {
         if (renderingTransition || !transitionNeedsRedraw &&
             mItemImageViews.none { it.transitionImageChanged }
         ) return
-        val quick =
-            isAttachedToWindow && (adjustingTransitionWidth || transformingImage && !canDrawPan)
+        val quick = isAttachedToWindow && adjustingTransitionWidth
         if (quick != quickTransitionPreview) {
             quickTransitionPreview = quick
             invalidateTransitionMasks()
@@ -1081,11 +1095,14 @@ internal class FramePhotoLayout(
         val h = (height * scale).roundToInt().coerceAtLeast(1)
         val sx = w.toFloat() / width
         val sy = h.toFloat() / height
-        val scaleMatrix = Matrix().apply { setScale(sx, sy) }
         val cachedMasks = transitionMasks
         transitionMasks = null
         val paths = if (cachedMasks != null) emptyList() else mItemImageViews.map { view ->
-            view.transitionOutline(view.left, view.top).apply { if (quick) transform(scaleMatrix) }
+            computeFrameMetrics(view.photoItem.bound).placeOutline(
+                view.transitionOutline(0, 0),
+                sx,
+                sy
+            )
         }
         val images = mItemImageViews.map { it.transitionImage(sx, sy) }
         val styles =
@@ -1107,8 +1124,8 @@ internal class FramePhotoLayout(
                 images.forEachIndexed { index, image ->
                     masks.masks[index]?.let { image?.draw(canvas, it) }
                 }
-                val overlay = masks.finish(bitmap, cachePanOverlay = canDrawPan && !quick)
-                return TransitionFrame(bitmap, masks, overlay)
+                masks.finish(bitmap)
+                return TransitionFrame(bitmap, masks)
             } catch (throwable: Throwable) {
                 output?.recycle()
                 masks.release()
@@ -1117,19 +1134,14 @@ internal class FramePhotoLayout(
         }
 
         fun apply(frame: TransitionFrame) {
-            val (bitmap, masks, overlay) = frame
+            val (bitmap, masks) = frame
             if (revision == maskRevision) transitionMasks = masks else masks.release()
             // During a drag, show each completed sample and start the next at the latest width.
-            val imagesChanged = mItemImageViews.any {
-                if (transformingImage && !fadeInNextPreview) it.transitionSourceChanged
-                else it.transitionImageChanged
-            }
-            if (canRefreshTransition && scene == sceneRevision && !imagesChanged &&
+            if (canRefreshTransition && scene == sceneRevision &&
+                mItemImageViews.none { it.transitionImageChanged } &&
                 (revision == maskRevision || !fadeInNextPreview && quick && adjustingTransitionWidth)
             ) {
                 transitionPreview = bitmap
-                panOverlay = overlay
-                panScene = null
                 if (fadeInNextPreview) {
                     fadeInNextPreview = false
                     fadeTransitionTo(1f)
@@ -1137,7 +1149,6 @@ internal class FramePhotoLayout(
             } else {
                 transitionNeedsRedraw = true
                 bitmap.recycle()
-                overlay?.recycle()
             }
         }
 
@@ -1156,99 +1167,19 @@ internal class FramePhotoLayout(
         }
     }
 
-    @RequiresApi(29)
-    private class PanScene(
-        val moving: FrameImageView,
-        private val masks: CollageTransitionMasks,
-        private val movingMask: CollageTransitionMask,
-        views: List<FrameImageView>,
-        private val preview: Bitmap,
-        private val overlay: Bitmap?
-    ) {
-        private val bounds = Rect(0, 0, preview.width, preview.height)
-        private val dirty = Rect().apply {
-            movingMask.bounds.roundOut(this)
-            inset(-1, -1)
-            if (!intersect(bounds)) setEmpty()
-        }
-        private val overlayPaint = Paint(Paint.FILTER_BITMAP_FLAG).apply {
-            xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
-        }
-        private val backdrop = if (dirty.isEmpty) null else RenderNode("Collage photos").apply {
-            setPosition(dirty.left, dirty.top, dirty.right, dirty.bottom)
-            setUseCompositingLayer(true, null)
-            val canvas = beginRecording()
-            try {
-                canvas.translate(-dirty.left.toFloat(), -dirty.top.toFloat())
-                val patch = RectF(dirty)
-                views.forEachIndexed { i, view ->
-                    val mask = masks.masks[i]
-                    if (view !== moving && mask != null && RectF.intersects(mask.bounds, patch)) {
-                        view.currentTransitionImage()?.draw(canvas, mask)
-                    }
-                }
-            } finally {
-                endRecording()
-            }
-        }
-
-        fun draw(canvas: Canvas) {
-            canvas.withSave {
-                canvas.clipOutRect(dirty)
-                canvas.drawBitmap(preview, null, bounds, null)
-            }
-
-            val neighbors = backdrop ?: return
-            canvas.withClip(dirty) {
-                val layer = saveLayer(null, null)
-                drawRenderNode(neighbors)
-                moving.currentTransitionImage()?.draw(this, movingMask)
-                overlay?.let { drawBitmap(it, null, bounds, overlayPaint) }
-                masks.clipOutline(this)
-                restoreToCount(layer)
-            }
-        }
-    }
-
-    @RequiresApi(29)
-    private fun currentPanScene(): PanScene? {
-        if (adjustingTransitionWidth || quickTransitionPreview || draggingFrame || transitionOpacity != 1f) {
-            panScene = null
-            return null
-        }
-        if (!transformingImage) return panScene
-        val index = mItemImageViews.indexOfFirst { it.isTransforming }
-        val moving = mItemImageViews.getOrNull(index) ?: return null
-        if (mItemImageViews.any { it !== moving && it.transitionImageChanged } || moving.transitionSourceChanged) {
-            panScene = null
-            return null
-        }
-        panScene?.takeIf { it.moving === moving }?.let { return it }
-        val masks = transitionMasks ?: return null
-        val mask = masks.masks[index] ?: return null
-        val preview = transitionPreview ?: return null
-        if (!moving.transitionImageChanged || transitionNeedsRedraw) return null
-        return PanScene(moving, masks, mask, mItemImageViews, preview, panOverlay).also {
-            panScene = it
-        }
-    }
-
     private fun drawTransitionPreview(canvas: Canvas) {
-        val canDrawPan = Build.VERSION.SDK_INT >= 29 && canvas.isHardwareAccelerated
-        val live = if (Build.VERSION.SDK_INT >= 29 && canDrawPan) currentPanScene() else null
-        if (canRefreshTransition && (live == null || !transformingImage)) updateTransitionPreview(
-            canDrawPan
-        )
-        val preview = transitionPreview
-        if (Build.VERSION.SDK_INT >= 29 && live != null) {
-            live.draw(canvas)
-        } else {
-            if (preview == null || transitionOpacity < 1f) super.dispatchDraw(canvas)
-            if (preview == null || transitionOpacity <= 0f) return
-            transitionPaint.alpha = (255 * transitionOpacity).roundToInt()
-            previewBounds.set(0, 0, width, height)
-            canvas.drawBitmap(preview, null, previewBounds, transitionPaint)
+        if (transitionTargetOpacity == 1f && transitionAnimator?.isRunning == true &&
+            (!imagesReady || transitionNeedsRedraw || mItemImageViews.any { it.transitionImageChanged })
+        ) {
+            restoreTransitionAfterDrag()
         }
+        if (canRefreshTransition) updateTransitionPreview()
+        val preview = transitionPreview
+        if (preview == null || transitionOpacity < 1f) super.dispatchDraw(canvas)
+        if (preview == null || transitionOpacity <= 0f) return
+        transitionPaint.alpha = (255 * transitionOpacity).roundToInt()
+        previewBounds.set(0, 0, width, height)
+        canvas.drawBitmap(preview, null, previewBounds, transitionPaint)
         if (!draggingFrame) mItemImageViews.forEach { it.drawTransitionBorder(canvas) }
     }
 

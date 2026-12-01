@@ -25,4 +25,9 @@ data class CollageState(
     val images: List<CollageImageState>,
     val layoutParams: List<Float>,
     val design: CollageDesign? = null
-)
+) {
+    fun resetPositions() = copy(
+        layoutParams = emptyList(),
+        images = images.map { it.copy(matrixValues = emptyList(), userAllowedEmptySpace = false) }
+    )
+}

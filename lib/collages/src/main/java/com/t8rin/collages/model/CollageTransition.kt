@@ -68,7 +68,7 @@ enum class CollageTransition {
     Lenticular,
     PhotoNegative,
     Tusche,
-    AnamorphicFlare
+    Constellations
 }
 
 internal val CollageTransition.blendFraction: Float
@@ -78,7 +78,7 @@ internal val CollageTransition.blendFraction: Float
         CollageTransition.BarbedWire, CollageTransition.Pearls, CollageTransition.Bamboo -> 0f
 
         CollageTransition.NeonArc, CollageTransition.Soundwave, CollageTransition.Comic,
-        CollageTransition.Rgb, CollageTransition.Ripple, CollageTransition.LiquidGlass,
+        CollageTransition.Rgb, CollageTransition.Ripple,
         CollageTransition.Cyanotype, CollageTransition.Lenticular, CollageTransition.Tusche -> .32f
 
         CollageTransition.Thermal -> .4f

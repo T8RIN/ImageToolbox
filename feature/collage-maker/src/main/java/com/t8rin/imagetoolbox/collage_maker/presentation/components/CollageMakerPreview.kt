@@ -86,7 +86,6 @@ internal fun CollageMakerPreview(
     component: CollageMakerComponent,
     isPortrait: Boolean,
     isLoading: Boolean,
-    resettingTrigger: Int,
     onLoadingChange: (Boolean) -> Unit,
     onOutputSizeChanged: (Int, Int) -> Unit,
     onEditSlot: (Int) -> Unit
@@ -94,7 +93,6 @@ internal fun CollageMakerPreview(
     var imagesReady by remember(
         component.uris,
         component.collageType.layoutId,
-        resettingTrigger,
         component.collageResetKey
     ) {
         mutableStateOf(false)
@@ -127,7 +125,7 @@ internal fun CollageMakerPreview(
             component.addImages(uris)
         }
 
-        LaunchedEffect(resettingTrigger, component.collageResetKey) {
+        LaunchedEffect(component.collageResetKey) {
             showItemMenu = false
             tapIndex = -1
             zoomState.reset()
@@ -144,9 +142,10 @@ internal fun CollageMakerPreview(
                 val ratio = component.aspectRatio.value
                 val previewWidth = minOf(maxWidth, maxHeight * ratio)
                 AnimatedContent(
-                    targetState = resettingTrigger to component.collageResetKey,
+                    targetState = component.collageResetKey,
                     transitionSpec = { fadeIn() togetherWith fadeOut() }
                 ) { trigger ->
+                    fun isCurrentPreview() = trigger == component.collageResetKey
                     key(trigger) {
                         Box(
                             modifier = Modifier
@@ -166,10 +165,13 @@ internal fun CollageMakerPreview(
                                 modifier = Modifier
                                     .padding(4.dp)
                                     .clip(ShapeDefaults.extraSmall)
-                                    .transparencyChecker(),
+                                    .then(
+                                        if (component.hasTransparentBackground) Modifier.transparencyChecker()
+                                        else Modifier
+                                    ),
                                 images = component.uris ?: emptyList(),
                                 collageType = component.collageType,
-                                collageCreationTrigger = component.collageCreationTrigger,
+                                collageCreationTrigger = isCurrentPreview() && component.collageCreationTrigger,
                                 onCollageCreated = {
                                     component.updateCollageBitmap(it)
                                     onLoadingChange(false)
@@ -212,13 +214,21 @@ internal fun CollageMakerPreview(
                                 },
                                 disableRotation = component.params.disableRotation,
                                 enableSnapToBorders = component.params.enableSnapToBorders,
-                                state = component.collageState,
-                                onStateReady = component::updateCollageState,
-                                onImagesLoaded = {
-                                    imagesReady = true
-                                    onLoadingChange(false)
+                                state = if (isCurrentPreview()) component.collageState else null,
+                                onStateReady = {
+                                    if (isCurrentPreview()) component.updateCollageState(it)
                                 },
-                                onUserStateChange = component::onCollageStateChange,
+                                onImagesLoaded = {
+                                    if (isCurrentPreview()) {
+                                        imagesReady = true
+                                        onLoadingChange(false)
+                                    }
+                                },
+                                onUserStateChange = { before, after, swapped ->
+                                    if (isCurrentPreview()) {
+                                        component.onCollageStateChange(before, after, swapped)
+                                    }
+                                },
                                 onImageTap = { index ->
                                     if (index >= 0) {
                                         tapIndex = index

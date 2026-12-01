@@ -22,8 +22,6 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.PathMeasure
-import android.graphics.PointF
 import android.graphics.RectF
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withSave
@@ -50,7 +48,7 @@ internal fun applyCollageTransitionEffect(
     when (transition) {
         CollageTransition.None, CollageTransition.Smooth -> Unit
         CollageTransition.Hearts, CollageTransition.Sparkles,
-        CollageTransition.Stars, CollageTransition.Butterflies ->
+        CollageTransition.Stars, CollageTransition.Butterflies, CollageTransition.Constellations ->
             drawCollageTransitionDecoration(canvas(), transition, edges, width)
 
         CollageTransition.TornPaper, CollageTransition.LightLeak ->
@@ -62,8 +60,25 @@ internal fun applyCollageTransitionEffect(
         CollageTransition.Soundwave ->
             drawCollageTransitionTrim(canvas(), transition, edges, width)
 
+        CollageTransition.LiquidGlass -> applyLiquidGlass(
+            bitmap,
+            listOf(GlassBand(edges, width, clip))
+        )
         else -> applyPhotoEffect(bitmap, transition, edges, width, clip)
     }
+}
+
+internal fun applyLiquidGlass(bitmap: Bitmap, bands: List<GlassBand>) {
+    if (bands.isEmpty()) return
+    val edges = Path().apply { for (band in bands) addPath(band.path) }
+    applyPhotoEffect(
+        bitmap,
+        CollageTransition.LiquidGlass,
+        edges,
+        bands.maxOf { it.width },
+        glassClip(bands),
+        bands
+    )
 }
 
 private fun applyPhotoEffect(
@@ -71,7 +86,8 @@ private fun applyPhotoEffect(
     transition: CollageTransition,
     edges: Path,
     width: Float,
-    clip: Path?
+    clip: Path?,
+    glassBands: List<GlassBand>? = null
 ) {
     val bounds = RectF().also { edges.computeBounds(it, true) }
     bounds.inset(-width / 2 - 1, -width / 2 - 1)
@@ -82,8 +98,12 @@ private fun applyPhotoEffect(
     val right = ceil(bounds.right).toInt()
     val bottom = ceil(bounds.bottom).toInt()
     val columns = right - left
-    val unit = min(width * .14f, min(bitmap.width, bitmap.height) / 58f).coerceAtLeast(1f)
+    val shortSide = min(bitmap.width, bitmap.height).toFloat()
+    val unit = if (transition == CollageTransition.LiquidGlass) {
+        min(width * .18f, shortSide * .12f).coerceAtLeast(1f)
+    } else min(width * .14f, shortSide / 58f).coerceAtLeast(1f)
     val reach = when (transition) {
+        CollageTransition.LiquidGlass -> ceil(unit).toInt() + 1
         CollageTransition.Tusche -> (unit * .46f).roundToInt()
         CollageTransition.StainedGlass -> ceil(unit * 4).toInt() + 2
         else -> ceil(unit * 2).toInt() + 2
@@ -91,14 +111,12 @@ private fun applyPhotoEffect(
     val rows = max(64, reach).coerceAtMost(bottom - top)
     val sourceLeft = (left - reach).coerceAtLeast(0)
     val sourceRight = (right + reach).coerceAtMost(bitmap.width)
-    val flare =
-        if (transition == CollageTransition.AnamorphicFlare) findFlare(bitmap, edges) else null
     val source = PixelStrip(
-        bitmap, sourceLeft, sourceRight - sourceLeft, rows + reach * 2, flare,
+        bitmap, sourceLeft, sourceRight - sourceLeft, rows + reach * 2,
         tuscheUnit = unit.takeIf { transition == CollageTransition.Tusche }
     )
 
-    val mask = transitionMask(edges, width, bounds)
+    val mask = transitionMask(edges, width, bounds, glassBands, bitmap)
     val strip = createBitmap(columns, rows)
     val canvas = Canvas(strip)
     val paint = Paint(Paint.FILTER_BITMAP_FLAG)
@@ -107,7 +125,7 @@ private fun applyPhotoEffect(
     try {
         for (y in top until bottom step rows) {
             val count = min(rows, bottom - y)
-            strip.eraseColor(Color.BLACK)
+            strip.eraseColor(if (glassBands == null) Color.BLACK else Color.TRANSPARENT)
             canvas.withSave {
                 translate(-left.toFloat(), -y.toFloat())
                 if (clip != null) clipPath(clip)
@@ -124,12 +142,14 @@ private fun applyPhotoEffect(
                     val py = y + row
                     var i = row * columns + start
                     for (px in left + start until left + end) {
-                        val strength = output.pixels[i] and 255
+                        val surface = output.pixels[i]
+                        val strength =
+                            if (glassBands == null) surface and 255 else Color.alpha(surface)
                         val color = source[px, py]
                         output.pixels[i++] =
                             if (strength == 0 || Color.alpha(color) == 0) color else {
                                 val effect =
-                                    source.effect(transition, px, py, color, unit, strength / 255f)
+                                    source.effect(transition, px, py, color, unit, surface)
                                 mix(color, effect, strength)
                             }
                     }
@@ -168,7 +188,7 @@ private class EffectRows(private val width: Int, rows: Int) {
         for (row in 0 until rows) {
             val offset = row * width
             for (i in offset + start until offset + end) {
-                if (pixels[i] != Color.BLACK) return true
+                if (pixels[i] != Color.BLACK && pixels[i] != Color.TRANSPARENT) return true
             }
         }
         return false
@@ -192,7 +212,9 @@ private class EffectRows(private val width: Int, rows: Int) {
     }
 }
 
-private fun transitionMask(edges: Path, width: Float, bounds: RectF): Bitmap {
+private fun transitionMask(
+    edges: Path, width: Float, bounds: RectF, glassBands: List<GlassBand>?, photo: Bitmap
+): Bitmap {
     val scale = min(1f, 1024f / max(bounds.width(), bounds.height()))
     val bitmap = Bitmap.createBitmap(
         ceil(bounds.width() * scale).toInt().coerceAtLeast(1),
@@ -203,6 +225,19 @@ private fun transitionMask(edges: Path, width: Float, bounds: RectF): Bitmap {
     canvas.drawColor(Color.BLACK)
     canvas.scale(bitmap.width / bounds.width(), bitmap.height / bounds.height())
     canvas.translate(-bounds.left, -bounds.top)
+    if (glassBands != null) {
+        drawLiquidGlassSurface(
+            canvas,
+            bitmap,
+            glassBands,
+            width,
+            bounds,
+            scale,
+            photo.width,
+            photo.height
+        )
+        return bitmap
+    }
     val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeJoin = Paint.Join.ROUND
@@ -223,7 +258,6 @@ private class PixelStrip(
     private val left: Int,
     private val width: Int,
     capacity: Int,
-    private val flare: PointF?,
     tuscheUnit: Float?
 ) {
     private val pixels = IntArray(width * min(capacity, bitmap.height))
@@ -243,14 +277,30 @@ private class PixelStrip(
     operator fun get(x: Int, y: Int): Int =
         pixels[(y - top).coerceIn(0, height - 1) * width + (x - left).coerceIn(0, width - 1)]
 
+    private fun refract(x: Float, y: Float, fallback: Int): Int {
+        val px = floor(x).toInt()
+        val py = floor(y).toInt()
+        val fx = ((x - px) * 255f).roundToInt()
+        val fy = ((y - py) * 255f).roundToInt()
+        fun texel(x: Int, y: Int): Int {
+            val color = get(x, y)
+            return if (Color.alpha(color) == 0) fallback else color
+        }
+
+        val a = mix(texel(px, py), texel(px + 1, py), fx)
+        val b = mix(texel(px, py + 1), texel(px + 1, py + 1), fx)
+        return mix(a, b, fy)
+    }
+
     fun effect(
         type: CollageTransition,
         x: Int,
         y: Int,
         color: Int,
         unit: Float,
-        strength: Float
+        surface: Int
     ): Int {
+        val strength = (surface and 255) / 255f
         fun sample(dx: Float, dy: Float): Int {
             val pixel = get(x + dx.roundToInt(), y + dy.roundToInt())
             return if (Color.alpha(pixel) == 0) color else pixel
@@ -339,22 +389,10 @@ private class PixelStrip(
             }
 
             CollageTransition.LiquidGlass -> {
-                val flow = sin(x / unit * .32f + sin(y / unit * .28f))
-                val bulge = sin(strength * 3.141593f) * unit
-                val dx = (1.05f + flow * .65f) * bulge
-                val dy = (.85f - flow * .5f) * bulge
-                val glass = Color.rgb(
-                    Color.red(sample(dx + unit * .25f, dy)),
-                    Color.green(sample(dx, dy)),
-                    Color.blue(sample(dx - unit * .25f, dy))
-                )
-                val rim = strength + flow * .09f
-                val shadow = (1f - abs(rim - .76f) * 10).coerceAtLeast(0f)
-                val glint = (1f - abs(rim - .60f) * 12).coerceAtLeast(0f)
-                mix(
-                    mix(glass, 0xff153a55.toInt(), (100 * shadow).toInt()),
-                    0xffedffff.toInt(), (205 * glint).toInt()
-                )
+                val dx = (Color.red(surface) - 128) / 127f
+                val dy = (Color.green(surface) - 128) / 127f
+                val glass = refract(x + dx * unit, y + dy * unit, color)
+                mix(glass, 0xfff2fbff.toInt(), Color.blue(surface))
             }
 
             CollageTransition.Glitch -> {
@@ -424,26 +462,6 @@ private class PixelStrip(
             }
 
             CollageTransition.Tusche -> checkNotNull(tusche).effect(x, y, x - left, y - top, height)
-
-            CollageTransition.AnamorphicFlare -> {
-                val center = flare ?: return color
-                val dx = (x + .5f - center.x) / unit
-                val dy = (y + .5f - center.y) / unit
-                val beam = 1f / (1f + dx * dx * .022f + dy * dy * 8f)
-                val bloom = 1f / (1f + (dx * dx + dy * dy) * .68f)
-                val ghostX = dx - 2.3f
-                val ghostY = dy + .8f
-                val ring = abs(ghostX * ghostX + ghostY * ghostY * 1.8f - .95f)
-                val ghost = (1f - ring * 2.3f).coerceAtLeast(0f)
-                val light = maxOf(
-                    luma(sample(-unit * 1.9f, 0f)),
-                    luma(color),
-                    luma(sample(unit * 1.9f, 0f))
-                )
-                val streak = mix(color, 0xff6ab9ff.toInt(), (beam * 190 + light * .15f).toInt())
-                val reflection = mix(streak, 0xffd2a7e9.toInt(), (ghost * 100).toInt())
-                mix(reflection, 0xfffff1c8.toInt(), (bloom * 245).toInt())
-            }
 
             CollageTransition.StainedGlass -> stainedGlass(x, y, unit * 2.3f, color)
             else -> color
@@ -534,30 +552,6 @@ private val thermalColors = intArrayOf(
     0xff11143e.toInt(), 0xff662391.toInt(), 0xffdc344d.toInt(),
     0xffff9d24.toInt(), 0xfffff9c9.toInt()
 )
-
-private fun findFlare(bitmap: Bitmap, edges: Path): PointF {
-    val measure = PathMeasure(edges, false)
-    val pos = FloatArray(2)
-    val center = PointF()
-    var best = -1f
-    do {
-        for (i in 1..31) {
-            val t = i / 32f
-            if (!measure.getPosTan(measure.length * t, pos, null)) continue
-            val pixel = bitmap.getPixel(
-                pos[0].toInt().coerceIn(0, bitmap.width - 1),
-                pos[1].toInt().coerceIn(0, bitmap.height - 1)
-            )
-            if (Color.alpha(pixel) == 0) continue
-            val score = luma(pixel) + 16f * (1f - abs(2f * t - 1f))
-            if (score > best) {
-                best = score
-                center.set(pos[0], pos[1])
-            }
-        }
-    } while (measure.nextContour())
-    return center
-}
 
 private fun smoothNoise(x: Float, y: Float): Float {
     val column = x.toInt()

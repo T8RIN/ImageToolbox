@@ -80,7 +80,9 @@ class CollageProjectMapperTest {
                 )
             )
         )
-        val project = CollageProject(current, listOf(original), emptyList())
+        val reset = current.copy(collageState = current.collageState!!.resetPositions())
+        assertEquals(design, reset.collageState?.design)
+        val project = CollageProject(current, listOf(original), listOf(reset))
         assertEquals(
             project,
             project.toFile(linkedMapOf()).toProject(mapOf(0 to "first", 1 to "second"))

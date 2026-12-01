@@ -214,6 +214,15 @@ class CollageMakerComponent @AssistedInject internal constructor(
 
     fun setTransition(value: CollageTransition) = updateDecoration(params.copy(transition = value))
 
+    val hasTransitions: Boolean
+        get() {
+            val images = uris.orEmpty()
+            return images.size > 1 && images.indices.any {
+                (params.slotStyles.getOrNull(it)?.transition
+                    ?: params.transition) != CollageTransition.None
+            }
+        }
+
     private data class TransitionWidthEdit(val slotIndex: Int?, val width: Float)
 
     private var transitionWidthEdit by mutableStateOf<TransitionWidthEdit?>(null)
@@ -292,6 +301,9 @@ class CollageMakerComponent @AssistedInject internal constructor(
     val backgroundColor: Color by _backgroundColor
     var backgroundGradient by mutableStateOf<GradientFill?>(null)
         private set
+    val hasTransparentBackground: Boolean
+        get() = backgroundGradient?.palette?.colors?.any { (it.colorInt ushr 24) != 255 }
+            ?: (backgroundColor.alpha != 1f)
 
     private val _collageCreationTrigger = mutableStateOf(false)
     val collageCreationTrigger by _collageCreationTrigger
@@ -612,7 +624,7 @@ class CollageMakerComponent @AssistedInject internal constructor(
     }
 
     fun setEnableSnapToBorders(value: Boolean) {
-        if (params.enableSnapToBorders == value) return
+        if (hasTransitions || params.enableSnapToBorders == value) return
         beginPendingHistoryTransaction()
         updateParams(params.copy(enableSnapToBorders = value))
         registerChanges()
@@ -722,6 +734,7 @@ class CollageMakerComponent @AssistedInject internal constructor(
             if (
                 history.size == 1 &&
                 redoHistory.isEmpty() &&
+                !canUndo &&
                 history.single().copy(collageState = null) == current.copy(collageState = null)
             ) {
                 resetHistory()
@@ -761,9 +774,10 @@ class CollageMakerComponent @AssistedInject internal constructor(
     }
 
     fun resetCollage() {
+        finalizePendingHistoryTransaction()
         transitionWidthEdit = null
         beginPendingHistoryTransaction()
-        _collageState.update { null }
+        _collageState.update { it?.resetPositions() }
         _collageResetKey.update { it + 1 }
         registerChanges()
         schedulePendingHistoryCommit()

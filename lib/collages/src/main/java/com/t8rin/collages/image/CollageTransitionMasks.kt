@@ -29,6 +29,7 @@ import android.graphics.PathMeasure
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.RectF
+import android.graphics.Region
 import android.graphics.Shader
 import android.os.Build
 import androidx.core.graphics.createBitmap
@@ -54,25 +55,19 @@ internal class CollageTransitionMasks(
     slotStyles: List<CollageSlotStyle> = emptyList()
 ) {
     private val seams: List<TransitionSeam>
-    private val customized = slotStyles.any { it.transition != null }
     private val outline = Path()
     private val hardEdgesOnly: Boolean
     val masks: List<CollageTransitionMask?>
 
     fun release() = masks.forEach { it?.release() }
 
-    fun finish(bitmap: Bitmap, cachePanOverlay: Boolean = false): Bitmap? {
-        val overlay = if (cachePanOverlay && seams.any { it.hasEdges }) {
-            bitmap.copy(Bitmap.Config.ARGB_8888, true)
-        } else null
-        for (seam in seams) seam.draw(bitmap)
-        overlay?.let { extractPanOverlay(it, bitmap) }
-        clipOutline(Canvas(bitmap))
-        return overlay
-    }
-
-    fun clipOutline(canvas: Canvas) {
-        if (!hardEdgesOnly) canvas.drawPath(outline, clearOutside)
+    fun finish(bitmap: Bitmap) {
+        if (seams.any { it.transition == CollageTransition.LiquidGlass }) {
+            val glass = buildList { seams.forEach { it.collectGlass(this) } }
+            applyLiquidGlass(bitmap, glass)
+        }
+        for (seam in seams) if (seam.transition != CollageTransition.LiquidGlass) seam.draw(bitmap)
+        if (!hardEdgesOnly) Canvas(bitmap).drawPath(outline, clearOutside)
     }
 
     init {
@@ -105,40 +100,61 @@ internal class CollageTransitionMasks(
         }
         bitmap.getPixels(owners, 0, w, 0, 0, w, h)
         bitmap.recycle()
-        val slotPixels = IntArray(paths.size + 1)
-        for (i in owners.indices) {
-            val id = owners[i] and 0xffffff
-            owners[i] = id
-            slotPixels[id]++
+        for (i in owners.indices) owners[i] = owners[i] and 0xffffff
+        val collageBounds = RectF().also { outline.computeBounds(it, true) }
+        if (!collageBounds.intersect(0f, 0f, width.toFloat(), height.toFloat())) {
+            collageBounds.setEmpty()
         }
-        val slotBounds = paths.map { path -> RectF().also { path.computeBounds(it, true) } }
-        // Area divided by the longer side gives the visible thickness of narrow or angled slots.
-        var slotSize = shortSide
-        for ((index, bounds) in slotBounds.withIndex()) {
-            val pixels = slotPixels[index + 1]
-            val length = max(bounds.width(), bounds.height())
-            if (pixels > 0 && length > 0f) {
-                slotSize = min(slotSize, pixels / (sx * sy * length))
+        val repair = !outline.isRect(RectF())
+        val gutters = if (repair && owners.contains(0)) {
+            CollageTransitionGutters.fill(owners, w, h, sx, sy, collageBounds, paths.size) { a, b ->
+                val first = slotStyles.getOrNull(a - 1)?.transition
+                val second = slotStyles.getOrNull(b - 1)?.transition
+                (first ?: second ?: transition) != CollageTransition.None ||
+                        (second ?: first ?: transition) != CollageTransition.None
+            }
+        } else null
+        val slotPixels = IntArray(paths.size + 1)
+        for (id in owners) slotPixels[id]++
+        val slotBounds = paths.mapIndexed { index, path ->
+            RectF().also {
+                path.computeBounds(it, true)
+                gutters?.extent(index)?.let(it::union)
             }
         }
-        fun seam(type: CollageTransition, percent: Float) = TransitionSeam(
-            type,
-            if (type == CollageTransition.None) 0f else collageTransitionBand(slotSize, percent)
-        )
-
-        val global = seam(transition, widthPercent)
-        val local = if (customized) paths.indices.map { index ->
-            val style = slotStyles.getOrNull(index)
-            style?.transition?.let { seam(it, style.transitionWidth ?: widthPercent) }
-        } else emptyList()
-        seams = (listOf(global) + local.filterNotNull()).distinct()
-        val localIds =
-            IntArray(local.size + 1) { id -> local.getOrNull(id - 1)?.let(seams::indexOf) ?: -1 }
+        // Area divided by the longer side gives the visible thickness of narrow or angled slots.
+        val slotSizes = FloatArray(paths.size) { index ->
+            val bounds = slotBounds[index]
+            val length = max(bounds.width(), bounds.height())
+            val pixels = slotPixels[index + 1]
+            if (pixels > 0 && length > 0f) min(
+                shortSide,
+                pixels / (sx * sy * length)
+            ) else shortSide
+        }
+        val slotSize = slotSizes.minOrNull() ?: shortSide
+        val perNeighbor = repair || slotStyles.any { it.transition != null } ||
+                slotSizes.any { it - slotSize > 1f / scale }
+        val global = TransitionSeam(transition, collageTransitionBand(slotSize, widthPercent))
+        val activeSeams = mutableListOf(global)
+        seams = activeSeams
 
         // A single override covers both faces. With two overrides each photo controls its own face.
+        val seamIds = mutableMapOf((global.transition to global.band) to 0)
         fun seamId(owner: Int, neighbor: Int): Int {
-            val own = localIds[owner]
-            return if (own >= 0) own else localIds[neighbor].coerceAtLeast(0)
+            val style = slotStyles.getOrNull(owner - 1)?.takeIf { it.transition != null }
+                ?: slotStyles.getOrNull(neighbor - 1)?.takeIf { it.transition != null }
+            val type = style?.transition ?: transition
+            val size = min(slotSizes[owner - 1], slotSizes[neighbor - 1])
+            val gutter = gutters?.width(owner, neighbor) ?: 0f
+            val band = collageTransitionBand(
+                if (gutter > 0f) min(size, 5f * gutter) else size,
+                style?.transitionWidth ?: widthPercent
+            )
+            return seamIds.getOrPut(type to band) {
+                activeSeams.add(TransitionSeam(type, band))
+                activeSeams.lastIndex
+            }
         }
 
         fun owner(x: Float, y: Float): Int {
@@ -147,64 +163,20 @@ internal class CollageTransitionMasks(
             return if (column in 0 until w && row in 0 until h) owners[row * w + column] else 0
         }
 
-        val visiblePaths = arrayOfNulls<Path>(paths.size)
-        fun visiblePath(index: Int): Path = visiblePaths[index] ?: Path(paths[index]).also { clip ->
-            for (next in index + 1 until paths.size) {
-                if (RectF.intersects(slotBounds[index], slotBounds[next])) clip.op(
-                    paths[next],
-                    Path.Op.DIFFERENCE
-                )
-            }
-            visiblePaths[index] = clip
-        }
-
-        val collageBounds = RectF().also { outline.computeBounds(it, true) }
-        if (!collageBounds.intersect(
-                0f,
-                0f,
-                width.toFloat(),
-                height.toFloat()
-            )
-        ) collageBounds.setEmpty()
-        outline.toggleInverseFillType()
-        val needsEdges = seams.any {
-            !it.transition.usesPatternMask && it.transition != CollageTransition.None &&
-                    it.transition != CollageTransition.Smooth
-        }
-        if (needsEdges) {
-            paths.forEachIndexed { index, path ->
-                val id = index + 1
-                addSharedEdges(
-                    path,
-                    id,
-                    1f / scale,
-                    ::owner,
-                    customized
-                ) { neighbor, measure, start, end ->
-                    val first = if (customized) seams[seamId(id, neighbor)] else global
-                    val second = if (customized) seams[seamId(neighbor, id)] else global
-                    if (first === second) first.add(measure, start, end)
-                    else {
-                        first.add(measure, start, end, visiblePath(index))
-                        second.add(measure, start, end, visiblePath(neighbor - 1))
-                    }
-                }
-            }
-        }
-
-        val slotBands = FloatArray(paths.size) { if (customized) 0f else global.blendBand }
+        val slotBands = FloatArray(paths.size) { if (perNeighbor) 0f else global.blendBand }
         val neighbors =
-            if (customized) Array(paths.size + 1) { IntArray(paths.size + 1) { -1 } } else null
-        if (neighbors != null) {
-            fun connect(a: Int, b: Int) {
-                if (a == b || a == 0 || b == 0 || neighbors[a][b] >= 0) return
-                val intoB = seamId(b, a)
-                val intoA = seamId(a, b)
-                neighbors[a][b] = intoB
-                neighbors[b][a] = intoA
-                slotBands[a - 1] = max(slotBands[a - 1], seams[intoB].blendBand)
-                slotBands[b - 1] = max(slotBands[b - 1], seams[intoA].blendBand)
-            }
+            if (perNeighbor) Array(paths.size + 1) { IntArray(paths.size + 1) { -1 } } else null
+
+        fun connect(a: Int, b: Int) {
+            if (neighbors == null || a == b || a == 0 || b == 0 || neighbors[a][b] >= 0) return
+            val intoB = seamId(b, a)
+            val intoA = seamId(a, b)
+            neighbors[a][b] = intoB
+            neighbors[b][a] = intoA
+            slotBands[a - 1] = max(slotBands[a - 1], seams[intoB].blendBand)
+            slotBands[b - 1] = max(slotBands[b - 1], seams[intoA].blendBand)
+        }
+        if (neighbors != null && (!repair || gutters != null)) {
             for (y in 0 until h) {
                 for (x in 0 until w) {
                     val pixel = y * w + x
@@ -214,14 +186,114 @@ internal class CollageTransitionMasks(
             }
         }
 
-        hardEdgesOnly = slotBands.all { it == 0f }
-        if (hardEdgesOnly) {
-            masks = paths.indices.map { index ->
-                val visible = visiblePath(index)
-                val bounds = RectF().also { visible.computeBounds(it, true) }
-                if (visible.isEmpty || !bounds.intersect(collageBounds)) null
-                else CollageTransitionMask(bounds, slotBounds[index], shape = visible)
+        val gutterEdges = arrayOfNulls<Path>(paths.size)
+        fun edgePath(index: Int): Path {
+            if (gutters?.extends(index) != true) return paths[index]
+            return gutterEdges[index]
+                ?: checkNotNull(gutters.contour(index)).also { gutterEdges[index] = it }
+        }
+
+        val visiblePaths = arrayOfNulls<Path>(paths.size)
+        fun visiblePath(index: Int): Path =
+            visiblePaths[index] ?: Path(edgePath(index)).also { clip ->
+                for (next in index + 1 until paths.size) {
+                    if (RectF.intersects(slotBounds[index], slotBounds[next])) clip.op(
+                        edgePath(next),
+                        Path.Op.DIFFERENCE
+                    )
+                }
+                visiblePaths[index] = clip
             }
+
+        val needsEdges = (slotStyles.mapNotNull { it.transition } + transition).any {
+            !it.usesPatternMask && it != CollageTransition.None && it != CollageTransition.Smooth
+        }
+        // Independent contours in the catalog can differ by a fraction of a pixel. Only
+        // repair a shared edge: a hole or an exposed outside edge has no second photo.
+        // Some catalog bounds are stored to three decimal places in normalized coordinates.
+        val precision = max(1f, longSide * .0005f)
+        val repairVectorEdges = repair && gutters == null
+        val joins = arrayOfNulls<Path>(if (repairVectorEdges) paths.size else 0)
+        val regions = arrayOfNulls<Region>(paths.size)
+        val frame = Region(0, 0, width, height)
+        fun touches(id: Int, x: Float, y: Float): Boolean {
+            val region = regions[id - 1] ?: Region().also {
+                it.setPath(paths[id - 1], frame)
+                regions[id - 1] = it
+            }
+            return region.contains(floor(x).toInt(), floor(y).toInt())
+        }
+        if (needsEdges || repairVectorEdges) {
+            paths.indices.forEach { index ->
+                val id = index + 1
+                addSharedEdges(
+                    edgePath(index), id, 1f / scale, precision, ::owner, perNeighbor,
+                    if (repairVectorEdges && scale < 1f) ::touches else null
+                ) { neighbor, measure, start, end ->
+                    if (repairVectorEdges) {
+                        val join = joins[neighbor - 1] ?: Path().also { joins[neighbor - 1] = it }
+                        join.addSegment(measure, start, end)
+                    }
+                    if (perNeighbor) connect(id, neighbor)
+                    if (needsEdges) {
+                        val first = neighbors?.let { seams[it[neighbor][id]] } ?: global
+                        val second = neighbors?.let { seams[it[id][neighbor]] } ?: global
+                        if (first === second) first.add(measure, start, end)
+                        else {
+                            first.add(measure, start, end, visiblePath(index))
+                            second.add(measure, start, end, visiblePath(neighbor - 1))
+                        }
+                    }
+                }
+            }
+        }
+
+        hardEdgesOnly = gutters == null && slotBands.all { it == 0f }
+        gutters?.closeOutline(outline, collageBounds)
+        if (repairVectorEdges && joins.any { it != null }) {
+            val stroke = Paint().apply {
+                style = Paint.Style.STROKE
+                strokeWidth = 2f * precision
+                strokeJoin = Paint.Join.ROUND
+            }
+            val limits = Path().apply { addRect(collageBounds, Path.Direction.CW) }
+            val edges = Path()
+            for (join in joins) if (join != null) edges.addPath(join)
+            val gaps = Path()
+            stroke.getFillPath(edges, gaps)
+            if (hardEdgesOnly) gaps.op(outline, Path.Op.DIFFERENCE)
+            gaps.op(limits, Path.Op.INTERSECT)
+            if (!gaps.isEmpty) {
+                outline.op(gaps, Path.Op.UNION)
+                if (hardEdgesOnly) {
+                    for ((index, join) in joins.withIndex()) {
+                        if (join == null) continue
+                        val part = Path()
+                        stroke.getFillPath(join, part)
+                        part.op(gaps, Path.Op.INTERSECT)
+                        if (!part.isEmpty) {
+                            visiblePath(index).op(part, Path.Op.UNION)
+                            gaps.op(part, Path.Op.DIFFERENCE)
+                        }
+                    }
+                }
+            }
+        }
+        val isolated = Path()
+        fun vectorMask(index: Int): CollageTransitionMask? {
+            val visible = visiblePath(index)
+            val bounds = RectF().also { visible.computeBounds(it, true) }
+            if (visible.isEmpty || !bounds.intersect(collageBounds)) return null
+            if (!hardEdgesOnly) isolated.addPath(visible)
+            return CollageTransitionMask(
+                bounds,
+                shape = visible,
+                extendPhoto = gutters?.extends(index) == true
+            )
+        }
+
+        if (hardEdgesOnly) {
+            masks = paths.indices.map(::vectorMask)
         } else {
             // Integral images give the coverage of every neighbour in the same footprint.
             // Quantizing cumulative coverage keeps all masks summing to exactly 255 at junctions.
@@ -250,8 +322,8 @@ internal class CollageTransitionMasks(
             }
 
             sumOwners(0, 0, 0, w, h)
-            val allSums = if (customized) sums.copyOf() else sums
-            if (!customized) {
+            val allSums = if (perNeighbor) sums.copyOf() else sums
+            if (!perNeighbor) {
                 for (y in 0 until h) {
                     for (x in 0 until w) {
                         area[y * w + x] = footprints[0].coverage(sums, x, y, 0, 0, w, h)
@@ -259,9 +331,13 @@ internal class CollageTransitionMasks(
                 }
             }
             val pending = mutableListOf<LocalTransitionMask>()
-            val outputOwners = if (customized) extendOuterEdges(owners, w, h) else owners
+            val outputOwners = if (perNeighbor && slotPixels[0] > 0) extendOuterEdges(owners, w, h)
+            else owners
             masks = paths.mapIndexed { index, path ->
                 if (path.isEmpty) return@mapIndexed null
+                if (neighbors != null && neighbors[index + 1].all { it < 0 }) {
+                    return@mapIndexed vectorMask(index)
+                }
                 val bounds = slotBounds[index]
                 val band = slotBands[index]
                 val imageBounds = RectF(bounds).apply { inset(-band / 2f, -band / 2f) }
@@ -281,13 +357,13 @@ internal class CollageTransitionMasks(
                         val pixel = y * w + x
                         val owner = outputOwners[pixel]
                         val seam = if (neighbors == null) 0 else neighbors[index + 1][owner]
-                        if (seam < 0 || customized && seams[seam].blendBand == 0f) continue
+                        if (seam < 0 || perNeighbor && seams[seam].blendBand == 0f) continue
                         val footprint = footprints[seam]
                         val covered = footprint.coverage(sums, x, y, x0, y0, x1, y1)
                         if (covered == 0) continue
-                        val total = if (customized) footprint.coverage(allSums, x, y, 0, 0, w, h)
+                        val total = if (perNeighbor) footprint.coverage(allSums, x, y, 0, 0, w, h)
                         else area[pixel]
-                        val before = if (customized) {
+                        val before = if (perNeighbor) {
                             if (index + 1 < owner) 0 else total - covered
                         } else accumulated[pixel]
                         val after = before + covered
@@ -300,17 +376,30 @@ internal class CollageTransitionMasks(
 
                             else -> (after * 255 + total / 2) / total - (before * 255 + total / 2) / total
                         }
-                        if (customized) area[pixel] += weight else accumulated[pixel] = after
+                        if (perNeighbor) area[pixel] += weight else accumulated[pixel] = after
                         alpha[(y - y0) * rowBytes + x - x0] = weight.toByte()
                     }
                 }
-                if (customized) pending += LocalTransitionMask(index + 1, x0, y0, mask, alpha)
+                if (perNeighbor) pending += LocalTransitionMask(index + 1, x0, y0, mask, alpha)
                 else mask.copyPixelsFromBuffer(ByteBuffer.wrap(alpha))
                 val destination = RectF(x0 / sx, y0 / sy, x1 / sx, y1 / sy)
-                CollageTransitionMask(destination, imageBounds, mask = mask)
+                CollageTransitionMask(
+                    destination, imageBounds.takeIf { band > 0f }, mask = mask,
+                    extendPhoto = gutters?.extends(index) == true
+                )
             }
             for (mask in pending) mask.finish(w, outputOwners, area, accumulated)
         }
+        // Detached photos already antialias their own silhouette.
+        if (!isolated.isEmpty) {
+            val rim = Path()
+            Paint().apply {
+                style = Paint.Style.STROKE
+                strokeWidth = 2f
+            }.getFillPath(isolated, rim)
+            outline.op(rim, Path.Op.UNION)
+        }
+        outline.toggleInverseFillType()
     }
 }
 
@@ -323,12 +412,16 @@ private data class TransitionSeam(val transition: CollageTransition, val band: F
     val blendBand = band * transition.blendFraction
     private val edges = Path()
     private val clipped = mutableMapOf<Path, Path>()
-    val hasEdges get() = !edges.isEmpty || clipped.isNotEmpty()
 
     fun add(measure: PathMeasure, start: Float, end: Float, clip: Path? = null) {
         val target = if (clip == null) edges else clipped.getOrPut(clip) { Path() }
-        val segment = Path()
-        if (measure.getSegment(start, end, segment, true)) target.addPath(segment)
+        target.addSegment(measure, start, end)
+    }
+
+    fun collectGlass(result: MutableList<GlassBand>) {
+        if (transition != CollageTransition.LiquidGlass || band <= 0f) return
+        if (!edges.isEmpty) result.add(GlassBand(edges, band))
+        for ((clip, path) in clipped) result.add(GlassBand(path, band, clip))
     }
 
     fun draw(bitmap: Bitmap) {
@@ -418,12 +511,19 @@ private class LocalTransitionMask(
     }
 }
 
+private fun Path.addSegment(measure: PathMeasure, start: Float, end: Float) {
+    val segment = Path()
+    if (measure.getSegment(start, end, segment, true)) addPath(segment)
+}
+
 private fun addSharedEdges(
     path: Path,
     id: Int,
     step: Float,
+    precision: Float,
     owner: (Float, Float) -> Int,
     separateNeighbors: Boolean,
+    touches: ((Int, Float, Float) -> Boolean)?,
     segment: (Int, PathMeasure, Float, Float) -> Unit
 ) {
     val measure = PathMeasure(path, false)
@@ -436,11 +536,23 @@ private fun addSharedEdges(
         var active = 0
         for (i in 0 until count) {
             if (!measure.getPosTan((i + .5f) * interval, mid, tangent)) continue
-            val dx = tangent[1] * step * 1.25f
-            val dy = -tangent[0] * step * 1.25f
+            val distance = max(step * 1.25f, precision + step * .5f)
+            val dx = tangent[1] * distance
+            val dy = -tangent[0] * distance
             val a = owner(mid[0] - dx, mid[1] - dy)
             val b = owner(mid[0] + dx, mid[1] + dy)
-            val next = if (a != 0 && b != 0 && a != b && max(a, b) == id) {
+            val shared = a != 0 && b != 0 && a != b && max(a, b) == id &&
+                    (touches == null || touches(
+                        a,
+                        mid[0] - tangent[1] * precision,
+                        mid[1] + tangent[0] * precision
+                    ) &&
+                            touches(
+                                b,
+                                mid[0] + tangent[1] * precision,
+                                mid[1] - tangent[0] * precision
+                            ))
+            val next = if (shared) {
                 if (separateNeighbors) min(a, b) else 1
             } else 0
             if (active != next) {
@@ -455,9 +567,10 @@ private fun addSharedEdges(
 
 internal class CollageTransitionMask(
     val bounds: RectF,
-    private val imageBounds: RectF,
+    private val imageBounds: RectF? = null,
     private val mask: Bitmap? = null,
-    private val shape: Path? = null
+    private val shape: Path? = null,
+    private val extendPhoto: Boolean = false
 ) {
     private val maskShader = mask?.let {
         BitmapShader(it, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
@@ -474,11 +587,8 @@ internal class CollageTransitionMask(
         }
     }
 
-    private var drawnOnHardware = false
-
     fun release() {
-        // A display list can still refer to this texture after the gesture finishes.
-        if (!drawnOnHardware) mask?.recycle()
+        mask?.recycle()
     }
 
     fun imageMatrix(
@@ -489,7 +599,7 @@ internal class CollageTransitionMask(
         allowEmptySpace: Boolean
     ): Matrix {
         val transform = Matrix(matrix).apply { postTranslate(left, top) }
-        if (!allowEmptySpace) {
+        if (!extendPhoto && !allowEmptySpace && imageBounds != null) {
             transform.setValues(
                 ImageTransform.fit(
                     FloatArray(9).also(transform::getValues),
@@ -507,9 +617,15 @@ internal class CollageTransitionMask(
     }
 
     fun draw(canvas: Canvas, image: Bitmap, matrix: Matrix, allowEmptySpace: Boolean) {
-        if (canvas.isHardwareAccelerated) drawnOnHardware = true
-        val shader = BitmapShader(image, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
-        shader.setLocalMatrix(matrix)
+        // Keep the original framing and reflect just the missing source pixels across a closed gutter.
+        val tileMode =
+            if (extendPhoto && !allowEmptySpace) Shader.TileMode.MIRROR else Shader.TileMode.CLAMP
+        val shader = BitmapShader(image, tileMode, tileMode).apply {
+            if (extendPhoto && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                filterMode = BitmapShader.FILTER_MODE_LINEAR
+            }
+            setLocalMatrix(matrix)
+        }
         val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
             this.shader =
                 maskShader?.let { ComposeShader(shader, it, PorterDuff.Mode.DST_IN) } ?: shader
@@ -531,50 +647,6 @@ internal class CollageTransitionMask(
             }
             if (shape == null) drawRect(bounds, paint) else drawPath(shape, paint)
         }
-    }
-}
-
-// Keep just the ink, highlights and color changes of the last full preview. During a pan
-// these can be composited onto the live photos without baking either photo into the seam.
-private fun extractPanOverlay(original: Bitmap, finished: Bitmap) {
-    val width = original.width
-    val rows = min(32, original.height)
-    val before = IntArray(width * rows)
-    val after = IntArray(before.size)
-    for (y in 0 until original.height step rows) {
-        val height = min(rows, original.height - y)
-        original.getPixels(before, 0, width, 0, y, width, height)
-        finished.getPixels(after, 0, width, 0, y, width, height)
-        for (i in 0 until width * height) {
-            val base = before[i]
-            val effect = after[i]
-            before[i] = if (base == effect || Color.alpha(base) == 0) Color.TRANSPARENT else {
-                // Find the smallest source-over alpha that can produce all three target channels.
-                fun opacity(a: Int, b: Int): Int = when {
-                    b > a -> ((b - a) * 255 + 254 - a) / (255 - a)
-                    b < a -> ((a - b) * 255 + a - 1) / a
-                    else -> 0
-                }
-
-                val r = Color.red(base)
-                val g = Color.green(base)
-                val b = Color.blue(base)
-                val alpha = maxOf(
-                    opacity(r, Color.red(effect)),
-                    opacity(g, Color.green(effect)),
-                    opacity(b, Color.blue(effect))
-                ).coerceAtLeast(1)
-
-                fun channel(a: Int, b: Int) = (a + (b - a) * 255 / alpha).coerceIn(0, 255)
-                Color.argb(
-                    alpha,
-                    channel(r, Color.red(effect)),
-                    channel(g, Color.green(effect)),
-                    channel(b, Color.blue(effect))
-                )
-            }
-        }
-        original.setPixels(before, 0, width, 0, y, width, height)
     }
 }
 

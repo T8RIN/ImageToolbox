@@ -36,6 +36,7 @@ import android.graphics.Region
 import android.graphics.Shader
 import android.view.GestureDetector
 import android.view.MotionEvent
+import android.view.ViewConfiguration
 import android.view.animation.DecelerateInterpolator
 import android.widget.RelativeLayout
 import androidx.appcompat.widget.AppCompatImageView
@@ -152,6 +153,8 @@ internal class FrameImageView(
     private val mBackgroundPath = Path()
     private val mPolygon = ArrayList<PointF>()
     private val mPathRect = Rect(0, 0, 0, 0)
+    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
+    private val touchStart = PointF()
     private var mSelected = true
     private val mConvertedPoints = ArrayList<PointF>()
 
@@ -178,10 +181,7 @@ internal class FrameImageView(
     fun setSnapToBordersEnabled(enabled: Boolean) {
         if (snapToBordersEnabled == enabled) return
         snapToBordersEnabled = enabled
-        if (enabled) {
-            finishTransform()
-            snapToBorders()
-        }
+        if (enabled && !isTransforming) snapToBorders()
     }
 
     var originalLayoutParams: RelativeLayout.LayoutParams
@@ -283,6 +283,7 @@ internal class FrameImageView(
         if (token == imageLoadToken && imageLoadJob?.isActive == true) return
 
         imageLoadJob?.cancel()
+        if (pendingState?.uri != token) pendingState = null
         imageLoadToken = token
 
         imageLoadJob = CoroutineScope(Dispatchers.Main.immediate).launch {
@@ -351,7 +352,7 @@ internal class FrameImageView(
             reloadImageFromPhotoItem()
             return false
         }
-        if (image == null || imageLoadJob?.isActive == true) {
+        if (imageLoadJob?.isActive == true) {
             pendingState = state
             return false
         }
@@ -460,8 +461,8 @@ internal class FrameImageView(
             hitRegion.setPath(outlinePath, Region(0, 0, viewWidth.toInt(), viewHeight.toInt()))
         }
         if (previousBounds != null && !previousBounds.contentEquals(imageBounds())) {
-            stopSettling()
             snapToBorders()
+            if (settleAnimator != null) finishTransform()
         }
         invalidate()
     }
@@ -552,13 +553,10 @@ internal class FrameImageView(
     private var lastAllowEmptySpace = false
     private val allowEmptySpace get() = style.fit || userAllowedEmptySpace
 
-    val transitionSourceChanged: Boolean
-        get() = lastTransitionImageId != System.identityHashCode(image) ||
-                lastImageGeneration != (image?.generationId ?: 0)
-
     val transitionImageChanged: Boolean
-        get() = transitionSourceChanged || lastTransitionMatrix != mImageMatrix ||
-                lastAllowEmptySpace != allowEmptySpace
+        get() = lastTransitionImageId != System.identityHashCode(image) ||
+                lastImageGeneration != (image?.generationId ?: 0) ||
+                lastTransitionMatrix != mImageMatrix || lastAllowEmptySpace != allowEmptySpace
 
     fun transitionOutline(left: Int, top: Int): Path = Path(outlinePath).apply {
         offset(left.toFloat(), top.toFloat())
@@ -585,10 +583,6 @@ internal class FrameImageView(
         lastImageGeneration = image?.generationId ?: 0
         lastTransitionMatrix.set(mImageMatrix)
         lastAllowEmptySpace = allowEmptySpace
-        return currentTransitionImage(scaleX, scaleY)
-    }
-
-    fun currentTransitionImage(scaleX: Float = 1f, scaleY: Float = 1f): TransitionImage? {
         val bitmap = image?.takeUnless(Bitmap::isRecycled) ?: return null
         val matrix = Matrix(mImageMatrix).apply {
             postTranslate(left.toFloat(), top.toFloat())
@@ -720,24 +714,45 @@ internal class FrameImageView(
             mSelected = isSelected(event.x, event.y)
             if (!mSelected) return false
             stopSettling()
-            if (!isTransforming) {
-                isTransforming = true
-                mOnImageClickListener?.onImageTransformStart()
-            }
+            touchStart.set(event.x, event.y)
         }
         if (!mSelected) return false
         mGestureDetector.onTouchEvent(event)
-        if (image?.isRecycled == false) {
-            mTouchHandler?.touch(event)
-            mTouchHandler?.matrix?.let(mImageMatrix::set)
-            invalidate()
-        }
+        updateTransform(event)
         if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) {
             mSelected = false
             parent?.requestDisallowInterceptTouchEvent(false)
-            if (snapToBordersEnabled) settleToBorders() else finishTransform()
+            if (isTransforming) {
+                if (snapToBordersEnabled) settleToBorders() else finishTransform()
+            }
         }
         return true
+    }
+
+    private fun updateTransform(event: MotionEvent) {
+        val handler = mTouchHandler ?: return
+        if (event.actionMasked != MotionEvent.ACTION_MOVE) {
+            if (event.actionMasked == MotionEvent.ACTION_POINTER_UP && event.pointerCount == 2) {
+                val remaining = 1 - event.actionIndex
+                touchStart.set(event.getX(remaining), event.getY(remaining))
+            }
+            handler.touch(event)
+            return
+        }
+        if (image?.isRecycled != false || !isStateReady()) return
+        if (!isTransforming && event.pointerCount == 1) {
+            val dx = event.x - touchStart.x
+            val dy = event.y - touchStart.y
+            if (dx * dx + dy * dy <= touchSlop * touchSlop) return
+        }
+        handler.touch(event)
+        if (handler.matrix == mImageMatrix) return
+        if (!isTransforming) {
+            isTransforming = true
+            mOnImageClickListener?.onImageTransformStart()
+        }
+        mImageMatrix.set(handler.matrix)
+        invalidate()
     }
 
     private fun imageBounds(): FloatArray {
@@ -815,6 +830,7 @@ internal class FrameImageView(
             FloatArray(9).also(mImageMatrix::getValues),
             bitmap.width.toFloat(), bitmap.height.toFloat(), imageBounds()
         )
+        if (snapToBordersEnabled && userAllowedEmptySpace) snapToBorders()
         mOnImageClickListener?.onImageTransformEnd()
     }
 

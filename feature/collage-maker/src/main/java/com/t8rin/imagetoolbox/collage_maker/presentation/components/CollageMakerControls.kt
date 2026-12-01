@@ -31,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.t8rin.collages.model.CollageTransition
 import com.t8rin.colors.util.roundToTwoDigits
 import com.t8rin.imagetoolbox.collage_maker.domain.CollageStyle
 import com.t8rin.imagetoolbox.collage_maker.presentation.screenLogic.CollageMakerComponent
@@ -71,10 +70,7 @@ internal fun CollageMakerControls(
 ) {
     val images = component.uris.orEmpty()
     val multiplePhotos = images.size > 1
-    val hasTransitions = multiplePhotos && images.indices.any {
-        (component.params.slotStyles.getOrNull(it)?.transition
-            ?: component.params.transition) != CollageTransition.None
-    }
+    val hasTransitions = component.hasTransitions
     Column(
         modifier = Modifier
             .padding(16.dp)
@@ -236,8 +232,12 @@ internal fun CollageMakerControls(
         )
         PreferenceRowSwitch(
             title = stringResource(id = R.string.enable_snapping_to_borders),
-            subtitle = stringResource(id = R.string.enable_snapping_to_borders_sub),
-            checked = component.params.enableSnapToBorders,
+            subtitle = stringResource(
+                if (hasTransitions) R.string.collage_transition_requires_snapping
+                else R.string.enable_snapping_to_borders_sub
+            ),
+            checked = hasTransitions || component.params.enableSnapToBorders,
+            enabled = !hasTransitions,
             startIcon = Icons.Rounded.PinEnd,
             onClick = component::setEnableSnapToBorders
         )
@@ -250,8 +250,7 @@ internal fun CollageMakerControls(
             value = component.imageFormat,
             quality = component.quality,
             onValueChange = component::setImageFormat,
-            entries = if (component.backgroundGradient?.palette?.colors?.any { (it.colorInt ushr 24) != 255 }
-                    ?: (component.backgroundColor.alpha != 1f)) {
+            entries = if (component.hasTransparentBackground) {
                 ImageFormatGroup.alphaContainedEntries
             } else ImageFormatGroup.entries,
             forceEnabled = true
