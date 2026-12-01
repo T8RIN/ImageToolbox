@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">Geluidsgolf</string>
     <string name="collage_transition_thermal">Thermische beeldvorming</string>
     <string name="collage_transition_india_ink">Oost-Indische inkt</string>
+    <string name="collage_transition_requires_snapping">Snappen blijft ingeschakeld zolang er een fotoovergang actief is</string>
+    <string name="collage_transition_constellations">Sterrenbeelden</string>
 </resources>

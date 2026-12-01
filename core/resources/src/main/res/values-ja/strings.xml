@@ -9346,4 +9346,6 @@
     <string name="collage_transition_soundwave">音波</string>
     <string name="collage_transition_thermal">熱画像処理</string>
     <string name="collage_transition_india_ink">墨汁</string>
+    <string name="collage_transition_requires_snapping">写真のトランジションがアクティブな間、スナップはオンのままになります</string>
+    <string name="collage_transition_constellations">星座</string>
 </resources>

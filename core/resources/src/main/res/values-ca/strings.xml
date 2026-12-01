@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">Ona sonora</string>
     <string name="collage_transition_thermal">Imatge tèrmica</string>
     <string name="collage_transition_india_ink">Tinta índia</string>
+    <string name="collage_transition_requires_snapping">L\'ajustament es manté activat mentre una transició fotogràfica està activa</string>
+    <string name="collage_transition_constellations">Constel·lacions</string>
 </resources>

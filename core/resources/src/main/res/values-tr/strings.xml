@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">Ses dalgası</string>
     <string name="collage_transition_thermal">Termal görüntüleme</string>
     <string name="collage_transition_india_ink">çini mürekkebi</string>
+    <string name="collage_transition_requires_snapping">Fotoğraf geçişi etkinken yakalama açık kalıyor</string>
+    <string name="collage_transition_constellations">Takımyıldızlar</string>
 </resources>

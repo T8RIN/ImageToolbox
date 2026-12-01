@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">Дыбыс толқыны</string>
     <string name="collage_transition_thermal">Термиялық бейнелеу</string>
     <string name="collage_transition_india_ink">Үндістандық сия</string>
+    <string name="collage_transition_requires_snapping">Фотосуретті ауыстыру белсенді болған кезде түсіру қосулы болады</string>
+    <string name="collage_transition_constellations">Шоқжұлдыздар</string>
 </resources>

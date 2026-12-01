@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">Lydbølge</string>
     <string name="collage_transition_thermal">Termisk billeddannelse</string>
     <string name="collage_transition_india_ink">Indien blæk</string>
+    <string name="collage_transition_requires_snapping">Snapping forbliver aktiveret, mens en fotoovergang er aktiv</string>
+    <string name="collage_transition_constellations">Konstellationer</string>
 </resources>

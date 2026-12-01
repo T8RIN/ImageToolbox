@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">ధ్వని తరంగం</string>
     <string name="collage_transition_thermal">థర్మల్ ఇమేజింగ్</string>
     <string name="collage_transition_india_ink">భారతదేశ సిరా</string>
+    <string name="collage_transition_requires_snapping">ఫోటో మార్పు సక్రియంగా ఉన్నప్పుడు స్నాపింగ్ ఆన్‌లో ఉంటుంది</string>
+    <string name="collage_transition_constellations">రాశులు</string>
 </resources>

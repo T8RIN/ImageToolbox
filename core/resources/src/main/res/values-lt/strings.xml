@@ -9349,4 +9349,6 @@
     <string name="collage_transition_soundwave">Garso banga</string>
     <string name="collage_transition_thermal">Terminis vaizdavimas</string>
     <string name="collage_transition_india_ink">Indijos rašalas</string>
+    <string name="collage_transition_requires_snapping">Užfiksavimas išlieka, kol aktyvus nuotraukos perėjimas</string>
+    <string name="collage_transition_constellations">Žvaigždynai</string>
 </resources>

@@ -9346,4 +9346,6 @@
     <string name="collage_transition_soundwave">聲波</string>
     <string name="collage_transition_thermal">熱成像</string>
     <string name="collage_transition_india_ink">印度墨水</string>
+    <string name="collage_transition_requires_snapping">照片過渡處於活動狀態時，捕捉保持開啟狀態</string>
+    <string name="collage_transition_constellations">星座</string>
 </resources>

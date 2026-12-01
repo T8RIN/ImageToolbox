@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">ध्वनि तरंग</string>
     <string name="collage_transition_thermal">थर्मल इमेजिंग</string>
     <string name="collage_transition_india_ink">इंडिया इंक</string>
+    <string name="collage_transition_requires_snapping">फ़ोटो ट्रांज़िशन सक्रिय होने पर स्नैपिंग चालू रहती है</string>
+    <string name="collage_transition_constellations">तारामंडल</string>
 </resources>

@@ -9346,4 +9346,6 @@
     <string name="collage_transition_soundwave">Sóng âm</string>
     <string name="collage_transition_thermal">Hình ảnh nhiệt</string>
     <string name="collage_transition_india_ink">mực Ấn Độ</string>
+    <string name="collage_transition_requires_snapping">Tính năng chụp nhanh vẫn tiếp tục trong khi quá trình chuyển đổi ảnh đang hoạt động</string>
+    <string name="collage_transition_constellations">Chòm sao</string>
 </resources>

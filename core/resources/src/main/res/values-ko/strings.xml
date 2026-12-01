@@ -9346,4 +9346,6 @@
     <string name="collage_transition_soundwave">음파</string>
     <string name="collage_transition_thermal">열화상</string>
     <string name="collage_transition_india_ink">인도 잉크</string>
+    <string name="collage_transition_requires_snapping">사진 전환이 활성화된 동안 스냅은 계속 켜져 있습니다.</string>
+    <string name="collage_transition_constellations">별자리</string>
 </resources>

@@ -9346,4 +9346,6 @@
     <string name="collage_transition_soundwave">Gelombang suara</string>
     <string name="collage_transition_thermal">Pencitraan termal</string>
     <string name="collage_transition_india_ink">tinta India</string>
+    <string name="collage_transition_requires_snapping">Gertakan tetap aktif saat transisi foto aktif</string>
+    <string name="collage_transition_constellations">Rasi bintang</string>
 </resources>

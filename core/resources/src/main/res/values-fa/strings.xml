@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">موج صوتی</string>
     <string name="collage_transition_thermal">تصویربرداری حرارتی</string>
     <string name="collage_transition_india_ink">جوهر هند</string>
+    <string name="collage_transition_requires_snapping">هنگامی که انتقال عکس فعال است، Snapping روشن می‌ماند</string>
+    <string name="collage_transition_constellations">صورت های فلکی</string>
 </resources>

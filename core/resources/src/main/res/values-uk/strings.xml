@@ -9349,4 +9349,6 @@
     <string name="collage_transition_soundwave">звукова хвиля</string>
     <string name="collage_transition_thermal">Тепловізор</string>
     <string name="collage_transition_india_ink">Індійська туш</string>
+    <string name="collage_transition_requires_snapping">Зйомка залишається ввімкненою, поки активний перехід фото</string>
+    <string name="collage_transition_constellations">Сузір\'я</string>
 </resources>

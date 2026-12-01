@@ -9349,4 +9349,6 @@
     <string name="collage_transition_soundwave">גל קול</string>
     <string name="collage_transition_thermal">הדמיה תרמית</string>
     <string name="collage_transition_india_ink">דיו הודו</string>
+    <string name="collage_transition_requires_snapping">הצילום נשאר פועל בזמן שמעבר תמונה פעיל</string>
+    <string name="collage_transition_constellations">קבוצות כוכבים</string>
 </resources>

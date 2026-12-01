@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">Hanghullám</string>
     <string name="collage_transition_thermal">Hőképalkotás</string>
     <string name="collage_transition_india_ink">tus</string>
+    <string name="collage_transition_requires_snapping">A kattanás bekapcsolva marad, amíg a fényképátmenet aktív</string>
+    <string name="collage_transition_constellations">Csillagképek</string>
 </resources>

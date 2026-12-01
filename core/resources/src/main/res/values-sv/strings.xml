@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">Ljudvåg</string>
     <string name="collage_transition_thermal">Värmebild</string>
     <string name="collage_transition_india_ink">Indien bläck</string>
+    <string name="collage_transition_requires_snapping">Knäppning förblir på medan en fotoövergång är aktiv</string>
+    <string name="collage_transition_constellations">Konstellationer</string>
 </resources>

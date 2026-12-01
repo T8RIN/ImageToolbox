@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">Ääniaalto</string>
     <string name="collage_transition_thermal">Lämpökuvaus</string>
     <string name="collage_transition_india_ink">Intian muste</string>
+    <string name="collage_transition_requires_snapping">Napsaus pysyy päällä, kun valokuvasiirtymä on aktiivinen</string>
+    <string name="collage_transition_constellations">Tähtikuvioita</string>
 </resources>

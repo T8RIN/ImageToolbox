@@ -9349,4 +9349,6 @@
     <string name="collage_transition_soundwave">Гукавая хваля</string>
     <string name="collage_transition_thermal">Цеплавізар</string>
     <string name="collage_transition_india_ink">Індыя чарніла</string>
+    <string name="collage_transition_requires_snapping">Прывязка застаецца ўключанай, пакуль актыўны пераход фота</string>
+    <string name="collage_transition_constellations">Сузор\'і</string>
 </resources>

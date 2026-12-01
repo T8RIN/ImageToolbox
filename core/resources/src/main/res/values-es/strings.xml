@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">onda sonora</string>
     <string name="collage_transition_thermal">Imagen térmica</string>
     <string name="collage_transition_india_ink">tinta china</string>
+    <string name="collage_transition_requires_snapping">El ajuste permanece activo mientras una transición de foto está activa</string>
+    <string name="collage_transition_constellations">Constelaciones</string>
 </resources>

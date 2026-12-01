@@ -9348,4 +9348,6 @@
     <string name="collage_transition_soundwave">Звучни талас</string>
     <string name="collage_transition_thermal">Термално снимање</string>
     <string name="collage_transition_india_ink">Индијско мастило</string>
+    <string name="collage_transition_requires_snapping">Снимање остаје укључено док је активан прелаз фотографије</string>
+    <string name="collage_transition_constellations">Сазвежђа</string>
 </resources>

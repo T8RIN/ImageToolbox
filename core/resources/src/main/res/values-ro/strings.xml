@@ -9348,4 +9348,6 @@
     <string name="collage_transition_soundwave">Unda sonoră</string>
     <string name="collage_transition_thermal">Imagini termice</string>
     <string name="collage_transition_india_ink">tuş</string>
+    <string name="collage_transition_requires_snapping">Captarea rămâne activată în timp ce o tranziție foto este activă</string>
+    <string name="collage_transition_constellations">Constelații</string>
 </resources>

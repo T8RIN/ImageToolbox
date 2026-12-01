@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">Sound wave</string>
     <string name="collage_transition_thermal">Thermal imaging</string>
     <string name="collage_transition_india_ink">tinta ng India</string>
+    <string name="collage_transition_requires_snapping">Mananatiling naka-on ang pag-snap habang aktibo ang isang paglipat ng larawan</string>
+    <string name="collage_transition_constellations">Mga konstelasyon</string>
 </resources>

@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">Schallwelle</string>
     <string name="collage_transition_thermal">Wärmebildtechnik</string>
     <string name="collage_transition_india_ink">Tusche</string>
+    <string name="collage_transition_requires_snapping">Das Einrasten bleibt aktiviert, während ein Fotoübergang aktiv ist</string>
+    <string name="collage_transition_constellations">Konstellationen</string>
 </resources>

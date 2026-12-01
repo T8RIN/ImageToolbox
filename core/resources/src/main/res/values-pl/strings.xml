@@ -9349,4 +9349,6 @@
     <string name="collage_transition_soundwave">Fala dźwiękowa</string>
     <string name="collage_transition_thermal">Obrazowanie termowizyjne</string>
     <string name="collage_transition_india_ink">Atrament indyjski</string>
+    <string name="collage_transition_requires_snapping">Przyciąganie pozostaje włączone, gdy aktywne jest przejście zdjęć</string>
+    <string name="collage_transition_constellations">Konstelacje</string>
 </resources>

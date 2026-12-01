@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">Onda sonora</string>
     <string name="collage_transition_thermal">Immagini termiche</string>
     <string name="collage_transition_india_ink">Inchiostro indiano</string>
+    <string name="collage_transition_requires_snapping">Lo snap rimane attivo mentre è attiva una transizione foto</string>
+    <string name="collage_transition_constellations">Costellazioni</string>
 </resources>

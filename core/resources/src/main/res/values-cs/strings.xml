@@ -9349,4 +9349,6 @@
     <string name="collage_transition_soundwave">Zvuková vlna</string>
     <string name="collage_transition_thermal">Termovize</string>
     <string name="collage_transition_india_ink">Indický inkoust</string>
+    <string name="collage_transition_requires_snapping">Přichytávání zůstane zapnuté, když je aktivní přechod fotografie</string>
+    <string name="collage_transition_constellations">Souhvězdí</string>
 </resources>

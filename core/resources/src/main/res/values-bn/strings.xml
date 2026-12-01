@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">শব্দ তরঙ্গ</string>
     <string name="collage_transition_thermal">থার্মাল ইমেজিং</string>
     <string name="collage_transition_india_ink">ভারতের কালি</string>
+    <string name="collage_transition_requires_snapping">ফটো ট্রানজিশন সক্রিয় থাকাকালীন স্ন্যাপিং চালু থাকে</string>
+    <string name="collage_transition_constellations">নক্ষত্রপুঞ্জ</string>
 </resources>

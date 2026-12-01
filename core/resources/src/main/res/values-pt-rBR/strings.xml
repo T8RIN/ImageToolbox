@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources xmlns:tools="http://schemas.android.com/tools">
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">Algo deu errado: %1$s</string>
     <string name="size">Tamanho %1$s</string>
     <string name="loading">Carregando…</string>
@@ -9347,4 +9348,6 @@
     <string name="collage_transition_soundwave">Onda sonora</string>
     <string name="collage_transition_thermal">Imagens térmicas</string>
     <string name="collage_transition_india_ink">Tinta da Índia</string>
+    <string name="collage_transition_requires_snapping">O encaixe permanece ativado enquanto uma transição de foto está ativa</string>
+    <string name="collage_transition_constellations">Constelações</string>
 </resources>

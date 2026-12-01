@@ -9346,4 +9346,6 @@
     <string name="collage_transition_soundwave">คลื่นเสียง</string>
     <string name="collage_transition_thermal">การถ่ายภาพความร้อน</string>
     <string name="collage_transition_india_ink">หมึกอินเดีย</string>
+    <string name="collage_transition_requires_snapping">การสแนปจะยังคงเปิดอยู่ในขณะที่มีการเปลี่ยนรูปภาพ</string>
+    <string name="collage_transition_constellations">กลุ่มดาว</string>
 </resources>

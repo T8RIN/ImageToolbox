@@ -9347,4 +9347,6 @@
     <string name="collage_transition_soundwave">Helilaine</string>
     <string name="collage_transition_thermal">Termiline pildistamine</string>
     <string name="collage_transition_india_ink">India tint</string>
+    <string name="collage_transition_requires_snapping">Pildistamine jääb sisse, kuni foto üleminek on aktiivne</string>
+    <string name="collage_transition_constellations">Tähtkujud</string>
 </resources>
