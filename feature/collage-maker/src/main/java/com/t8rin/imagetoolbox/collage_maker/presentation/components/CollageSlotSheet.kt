@@ -80,6 +80,37 @@ internal fun CollageSlotSheet(
                 onClick = { component.setSlotStyle(index, style.copy(fit = it)) },
                 resultModifier = Modifier.padding(16.dp)
             )
+            if (component.uris.orEmpty().size > 1) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    PreferenceRowSwitch(
+                        applyHorizontalPadding = false,
+                        shape = if (style.transition == null) ShapeDefaults.default else ShapeDefaults.top,
+                        title = stringResource(R.string.collage_global_transition),
+                        checked = style.transition == null,
+                        onClick = { inherit ->
+                            component.setSlotStyle(
+                                index,
+                                style.copy(
+                                    transition = if (inherit) null else component.params.transition,
+                                    transitionWidth = if (inherit) null else component.params.transitionWidth
+                                )
+                            )
+                        }
+                    )
+                    AnimatedVisibility(style.transition != null) {
+                        CollageTransitionSelector(
+                            transition = style.transition ?: component.params.transition,
+                            width = { component.transitionWidth(index) },
+                            onTransitionChange = {
+                                component.setSlotStyle(index, style.copy(transition = it))
+                            },
+                            onWidthChange = { component.setTransitionWidth(it, index) },
+                            onWidthChangeFinished = { component.finishTransitionWidthChange(index) },
+                            grouped = true
+                        )
+                    }
+                }
+            }
             Column(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {

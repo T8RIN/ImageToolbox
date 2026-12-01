@@ -88,11 +88,14 @@ private fun CollageProjectSnapshotFile.toSnapshot(
                 ratio.heightProportion.isFinite() && ratio.heightProportion > 0f
     )
     require(params.spacing in 0f..50f && params.cornerRadius in 0f..50f)
+    require(params.transitionWidth in 1f..100f)
     require(params.shadowRadius in 0f..20f)
     require(params.outerPadding in 0f..50f && params.borderWidth in 0f..30f)
     require(
         params.slotStyles.size <= count && params.slotStyles.all {
-            (it.cornerRadius?.let { radius -> radius in 0f..50f } != false) && it.borderWidth in 0f..30f && it.shadowRadius in 0f..20f
+            (it.cornerRadius?.let { radius -> radius in 0f..50f } != false) &&
+                    (it.transitionWidth?.let { width -> width in 1f..100f } != false) &&
+                    it.borderWidth in 0f..30f && it.shadowRadius in 0f..20f
         }
     )
     require(params.slotBorderGradients.size <= count)

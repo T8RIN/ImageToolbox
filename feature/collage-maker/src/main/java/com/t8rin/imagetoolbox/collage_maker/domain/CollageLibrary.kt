@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.collage_maker.domain
 
 import com.t8rin.collages.model.CollageSlotStyle
+import com.t8rin.collages.model.CollageTransition
 import com.t8rin.imagetoolbox.core.domain.model.GradientFill
 
 data class CollageStyle(
@@ -35,7 +36,9 @@ data class CollageStyle(
     val layoutParams: List<Float> = emptyList(),
     val imageCount: Int = 0,
     val slotStyles: List<CollageSlotStyle> = emptyList(),
-    val slotBorderGradients: List<GradientFill?> = emptyList()
+    val slotBorderGradients: List<GradientFill?> = emptyList(),
+    val transition: CollageTransition = CollageTransition.None,
+    val transitionWidth: Float = 20f
 )
 
 data class SavedCollageStyle(
@@ -57,6 +60,8 @@ fun CollageStyle.applyTo(params: CollageParams, imageCount: Int): CollageParams 
     borderGradient = borderGradient,
     shadowRadius = shadowRadius,
     shadowColor = shadowColor,
+    transition = transition,
+    transitionWidth = transitionWidth,
     slotStyles = List(imageCount) { index ->
         slotStyles.getOrNull(index) ?: CollageSlotStyle(
             borderWidth = borderWidth,

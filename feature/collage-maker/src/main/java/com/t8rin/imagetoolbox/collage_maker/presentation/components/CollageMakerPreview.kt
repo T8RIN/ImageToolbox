@@ -184,6 +184,9 @@ internal fun CollageMakerPreview(
                                     }
                                 },
                                 spacing = component.params.spacing,
+                                transition = component.params.transition,
+                                transitionWidth = component.transitionWidth(),
+                                adjustingTransitionWidth = component.isAdjustingTransitionWidth,
                                 cornerRadius = component.params.cornerRadius,
                                 aspectRatio = component.aspectRatio.value,
                                 outputScaleRatio = component.params.outputScaleRatio,
@@ -192,7 +195,7 @@ internal fun CollageMakerPreview(
                                 maxImageZoom = ZoomDefaults.MaxZoom,
                                 canvasScale = zoomState.scale,
                                 outerPadding = component.params.outerPadding,
-                                slotStyles = component.uris.orEmpty().indices.map(component::slotStyle),
+                                slotStyles = component.uris.orEmpty().indices.map(component::previewSlotStyle),
                                 slotBorderShaders = remember(
                                     component.params.borderGradient,
                                     component.params.slotBorderGradients,

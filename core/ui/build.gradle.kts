@@ -51,6 +51,7 @@ dependencies {
     implementation(projects.core.games)
 
     implementation(libs.dotlottie.android)
+    implementation(libs.compose.highlight)
 
     // Navigation
     api(libs.decompose)

@@ -23,6 +23,7 @@ import com.t8rin.collages.model.CollagePoint
 import com.t8rin.collages.model.CollageSlot
 import com.t8rin.collages.model.CollageSlotStyle
 import com.t8rin.collages.model.CollageState
+import com.t8rin.collages.model.CollageTransition
 import com.t8rin.imagetoolbox.collage_maker.domain.CollageParams
 import com.t8rin.imagetoolbox.collage_maker.domain.CollageProject
 import com.t8rin.imagetoolbox.collage_maker.domain.CollageProjectSnapshot
@@ -63,6 +64,7 @@ class CollageProjectMapperTest {
             collageState = original.collageState!!.copy(layoutId = "custom_test", design = design),
             params = CollageParams(
                 outerPadding = 24f, borderWidth = 12f, shadowRadius = 8f,
+                transition = CollageTransition.Rgb, transitionWidth = 34f,
                 shadowColor = 0x88223344.toInt(),
                 borderGradient = GradientFill(angle = 90f),
                 slotBorderGradients = listOf(GradientFill(angle = 45f), null),
@@ -71,7 +73,9 @@ class CollageProjectMapperTest {
                         cornerRadius = 32f,
                         borderWidth = 5f,
                         fit = true,
-                        shadowColor = 0x88775533.toInt()
+                        shadowColor = 0x88775533.toInt(),
+                        transition = CollageTransition.Honeycomb,
+                        transitionWidth = 68f
                     )
                 )
             )

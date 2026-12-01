@@ -59,6 +59,7 @@ val testedProjects = listOf(
     "feature/multi-frame-fusion",
     "feature/pdf-tools",
     "feature/screenshot-framing",
+    "feature/svg-editor",
     "feature/svg-maker",
     "feature/texture-generation",
     "feature/webp-tools",

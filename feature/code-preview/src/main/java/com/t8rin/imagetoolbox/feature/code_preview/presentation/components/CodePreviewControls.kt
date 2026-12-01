@@ -24,17 +24,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormatGroup
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
@@ -44,7 +39,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.Code
 import com.t8rin.imagetoolbox.core.resources.icons.Highlight
 import com.t8rin.imagetoolbox.core.resources.icons.Palette
 import com.t8rin.imagetoolbox.core.resources.icons.Regex
-import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.provider.ProvideContainerDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ColorRowSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.DataSelector
@@ -55,6 +49,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.palette_selection.GradientBackgroundSelector
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
+import com.t8rin.imagetoolbox.core.ui.widget.text.CodeTextField
 import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.feature.code_preview.presentation.model.CodeLanguage
@@ -67,14 +62,6 @@ import kotlin.math.roundToInt
 @Composable
 internal fun CodePreviewControls(component: CodePreviewComponent) {
     val params = component.params
-    val isNightMode = LocalSettingsState.current.isNightMode
-    val highlightedCode = rememberCodeHighlight(
-        code = params.code,
-        language = params.language,
-        theme = if (isNightMode) {
-            CodePreviewTheme.TomorrowNight
-        } else CodePreviewTheme.Tomorrow
-    )
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Column(
@@ -89,24 +76,11 @@ internal fun CodePreviewControls(component: CodePreviewComponent) {
                 icon = Icons.Rounded.Code,
                 modifier = Modifier.padding(bottom = 4.dp)
             )
-            RoundedTextField(
+            CodeTextField(
                 value = params.code,
                 onValueChange = component::updateCode,
+                language = params.language.highlightKey,
                 hint = stringResource(R.string.code_preview_code_hint),
-                singleLine = false,
-                textStyle = TextStyle(
-                    fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onSurface
-                ),
-                keyboardOptions = KeyboardOptions(
-                    capitalization = KeyboardCapitalization.None,
-                    autoCorrectEnabled = false,
-                    imeAction = ImeAction.Default
-                ),
-                visualTransformation = remember(highlightedCode) {
-                    CodeHighlightVisualTransformation(highlightedCode)
-                },
-                shape = ShapeDefaults.large,
                 modifier = Modifier.fillMaxWidth()
             )
             DataSelector(

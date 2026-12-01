@@ -86,6 +86,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Pdf
 import com.t8rin.imagetoolbox.core.resources.icons.Preview
 import com.t8rin.imagetoolbox.core.resources.icons.Print
 import com.t8rin.imagetoolbox.core.resources.icons.QrCode
+import com.t8rin.imagetoolbox.core.resources.icons.RebaseEdit
 import com.t8rin.imagetoolbox.core.resources.icons.Rotate90Cw
 import com.t8rin.imagetoolbox.core.resources.icons.Scanner
 import com.t8rin.imagetoolbox.core.resources.icons.ScissorsSmall
@@ -170,6 +171,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.Settings
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SettingsCategory
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.ShaderStudio
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SingleEdit
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SvgEditor
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SvgMaker
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.TextureGeneration
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.UsageStatistics
@@ -235,6 +237,7 @@ internal fun Screen.simpleName(): String = when (this) {
     is Watermarking -> "Watermarking"
     is ArchiveTools -> "ArchiveTools"
     is SvgMaker -> "Svg"
+    is SvgEditor -> "SVG_Editor"
     is FormatConversion -> "Convert"
     is FractalGeneration -> "Fractal_Generation"
     is DocumentScanner -> "Document_Scanner"
@@ -347,6 +350,7 @@ internal fun Screen.icon(): ImageVector? = when (this) {
     is Watermarking -> Icons.Outlined.Watermark
     is ArchiveTools -> Icons.Outlined.FolderZip
     is SvgMaker -> Icons.Outlined.VectorPolyline
+    is SvgEditor -> Icons.Outlined.RebaseEdit
     is FormatConversion -> Icons.Outlined.ImageConvert
     is FractalGeneration -> Icons.Outlined.Hub
     is DocumentScanner -> Icons.Outlined.DocumentScanner
@@ -452,6 +456,7 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is Watermarking -> Icons.TwoTone.Watermark
     is ArchiveTools -> Icons.TwoTone.FolderZip
     is SvgMaker -> Icons.TwoTone.VectorPolyline
+    is SvgEditor -> Icons.TwoTone.RebaseEdit
     is FormatConversion -> Icons.TwoTone.ImageConvert
     is FractalGeneration -> Icons.TwoTone.Hub
     is DocumentScanner -> Icons.TwoTone.DocumentScanner
@@ -548,6 +553,7 @@ private object ScreenConstantsImpl : ScreenConstants {
                     EditExif(),
                     DeleteExif(),
                     BatchRename(),
+                    SvgEditor(),
                 ),
                 title = R.string.edit,
                 selectedIcon = Icons.Rounded.MiniEditLarge,
@@ -632,5 +638,5 @@ private object ScreenConstantsImpl : ScreenConstants {
             .sortedBy { it.id }
     }
 
-    override val FEATURES_COUNT = 112 + PdfTools.options.size
+    override val FEATURES_COUNT = 113 + PdfTools.options.size
 }

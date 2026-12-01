@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.collage_maker.domain
 
 import com.t8rin.collages.model.CollageSlotStyle
+import com.t8rin.collages.model.CollageTransition
 import com.t8rin.imagetoolbox.core.domain.model.GradientFill
 import com.t8rin.imagetoolbox.core.domain.model.GradientType
 import org.junit.Assert.assertEquals
@@ -28,13 +29,15 @@ class CollageStyleTest {
     private val gradient = GradientFill(angle = 45f, type = GradientType.Radial)
     private val photo = CollageSlotStyle(
         cornerRadius = 27f, borderWidth = 9f, borderColor = 0xff456789.toInt(),
-        fit = true, shadowRadius = 12f, shadowColor = 0x80556677.toInt()
+        fit = true, shadowRadius = 12f, shadowColor = 0x80556677.toInt(),
+        transition = CollageTransition.TornPaper, transitionWidth = 67f
     )
     private val style = CollageStyle(
         spacing = 4f, outerPadding = 18f, cornerRadius = 3f,
         borderWidth = 2f, borderColor = -1, backgroundColor = -1,
         borderGradient = gradient, slotStyles = listOf(photo),
-        slotBorderGradients = listOf(null)
+        slotBorderGradients = listOf(null),
+        transition = CollageTransition.Hearts, transitionWidth = 42f
     )
 
     @Test
@@ -43,6 +46,8 @@ class CollageStyleTest {
         assertEquals(photo, result.slotStyles.single())
         assertNull(result.slotBorderGradients.single())
         assertEquals(gradient, result.borderGradient)
+        assertEquals(CollageTransition.Hearts, result.transition)
+        assertEquals(42f, result.transitionWidth)
     }
 
     @Test
@@ -52,6 +57,8 @@ class CollageStyleTest {
         assertEquals(listOf(null, gradient, gradient), result.slotBorderGradients)
         assertEquals(2f, result.slotStyles[2].borderWidth)
         assertNull(result.slotStyles[2].cornerRadius)
+        assertNull(result.slotStyles[2].transition)
+        assertNull(result.slotStyles[2].transitionWidth)
         assertEquals(.8f, result.outputScaleRatio)
         assertEquals(false, result.disableRotation)
     }

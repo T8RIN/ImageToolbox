@@ -33,6 +33,7 @@ import com.t8rin.collages.config.CollageConstants
 import com.t8rin.collages.layout.CollageLayoutStore
 import com.t8rin.collages.model.CollageSlotStyle
 import com.t8rin.collages.model.CollageState
+import com.t8rin.collages.model.CollageTransition
 import com.t8rin.collages.model.CollageType
 import com.t8rin.imagetoolbox.collage_maker.domain.CollageLibrary
 import com.t8rin.imagetoolbox.collage_maker.domain.CollageParams
@@ -104,6 +105,8 @@ class CollageMakerComponent @AssistedInject internal constructor(
             gradient = backgroundGradient,
             shadowRadius = params.shadowRadius,
             shadowColor = params.shadowColor,
+            transition = params.transition,
+            transitionWidth = params.transitionWidth,
             borderGradient = params.borderGradient,
             layoutId = collageType.layoutId,
             layoutParams = collageState?.layoutParams.orEmpty(),
@@ -208,6 +211,53 @@ class CollageMakerComponent @AssistedInject internal constructor(
     )
 
     fun setOuterPadding(value: Float) = updateDecoration(params.copy(outerPadding = value))
+
+    fun setTransition(value: CollageTransition) = updateDecoration(params.copy(transition = value))
+
+    private data class TransitionWidthEdit(val slotIndex: Int?, val width: Float)
+
+    private var transitionWidthEdit by mutableStateOf<TransitionWidthEdit?>(null)
+    val isAdjustingTransitionWidth get() = transitionWidthEdit != null
+
+    fun transitionWidth(slotIndex: Int? = null): Float {
+        val edit = transitionWidthEdit
+        if (edit != null && edit.slotIndex == slotIndex) return edit.width
+        return slotIndex?.let { params.slotStyles.getOrNull(it)?.transitionWidth }
+            ?: params.transitionWidth
+    }
+
+    fun previewSlotStyle(index: Int): CollageSlotStyle {
+        val style = slotStyle(index)
+        val edit = transitionWidthEdit
+        return if (edit?.slotIndex == index) style.copy(transitionWidth = edit.width) else style
+    }
+
+    fun setTransitionWidth(value: Float, slotIndex: Int? = null) {
+        if (transitionWidth(slotIndex) != value) {
+            transitionWidthEdit = TransitionWidthEdit(slotIndex, value)
+        }
+    }
+
+    fun finishTransitionWidthChange(slotIndex: Int? = null) {
+        val edit = transitionWidthEdit ?: return
+        if (edit.slotIndex != slotIndex) return
+        transitionWidthEdit = null
+        if (transitionWidth(slotIndex) == edit.width) return
+        val updated = if (slotIndex == null) {
+            params.copy(transitionWidth = edit.width)
+        } else {
+            val style = params.slotStyles.getOrNull(slotIndex) ?: return
+            if (style.transition == null) return
+            val styles = params.slotStyles.toMutableList()
+            styles[slotIndex] = style.copy(transitionWidth = edit.width)
+            params.copy(slotStyles = styles)
+        }
+        finalizePendingHistoryTransaction()
+        val before = currentHistorySnapshot()
+        updateParams(updated)
+        commitHistoryFrom(before)
+    }
+
     fun setBorderWidth(value: Float) = updateDecoration(
         params.copy(
             borderWidth = value,
@@ -259,6 +309,7 @@ class CollageMakerComponent @AssistedInject internal constructor(
         private set
 
     private fun updateParams(value: CollageParams) {
+        transitionWidthEdit = null
         params = value.copy(outputScaleRatio = value.outputScaleRatio.coerceIn(0.1f, 1f))
     }
 
@@ -419,6 +470,7 @@ class CollageMakerComponent @AssistedInject internal constructor(
 
     fun updateUris(uris: List<Uri>?) {
         if (_uris.value == uris) return
+        transitionWidthEdit = null
 
         componentScope.launch {
             _isImageLoading.update { true }
@@ -709,6 +761,7 @@ class CollageMakerComponent @AssistedInject internal constructor(
     }
 
     fun resetCollage() {
+        transitionWidthEdit = null
         beginPendingHistoryTransaction()
         _collageState.update { null }
         _collageResetKey.update { it + 1 }

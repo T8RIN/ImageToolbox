@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.t8rin.collages.model.CollageTransition
 import com.t8rin.colors.util.roundToTwoDigits
 import com.t8rin.imagetoolbox.collage_maker.domain.CollageStyle
 import com.t8rin.imagetoolbox.collage_maker.presentation.screenLogic.CollageMakerComponent
@@ -68,6 +69,12 @@ internal fun CollageMakerControls(
     onSaveProject: () -> Unit,
     onApplyStyle: (CollageStyle) -> Unit
 ) {
+    val images = component.uris.orEmpty()
+    val multiplePhotos = images.size > 1
+    val hasTransitions = multiplePhotos && images.indices.any {
+        (component.params.slotStyles.getOrNull(it)?.transition
+            ?: component.params.transition) != CollageTransition.None
+    }
     Column(
         modifier = Modifier
             .padding(16.dp)
@@ -93,6 +100,15 @@ internal fun CollageMakerControls(
         )
 
         CollageLayoutSelector(component)
+        if (multiplePhotos) {
+            CollageTransitionSelector(
+                transition = component.params.transition,
+                width = { component.transitionWidth() },
+                onTransitionChange = component::setTransition,
+                onWidthChange = { component.setTransitionWidth(it) },
+                onWidthChangeFinished = { component.finishTransitionWidthChange() }
+            )
+        }
         StylePresetSelector(
             state = styleSelectorState,
             showSelection = false,
@@ -166,25 +182,27 @@ internal fun CollageMakerControls(
                 setOf(DomainAspectRatio.Original)
             }
         )
-        EnhancedSliderItem(
-            modifier = Modifier.fillMaxWidth(),
-            value = component.params.spacing,
-            title = stringResource(R.string.spacing),
-            valueRange = 0f..50f,
-            internalStateTransformation = {
-                it.roundToTwoDigits()
-            },
-            onValueChange = component::setSpacing,
-            sliderModifier = Modifier
-                .padding(
-                    top = 14.dp,
-                    start = 12.dp,
-                    end = 12.dp,
-                    bottom = 10.dp
-                ),
-            icon = Icons.Rounded.FormatLineSpacing,
-            shape = ShapeDefaults.extraLarge
-        )
+        AnimatedVisibility(!hasTransitions) {
+            EnhancedSliderItem(
+                modifier = Modifier.fillMaxWidth(),
+                value = component.params.spacing,
+                title = stringResource(R.string.spacing),
+                valueRange = 0f..50f,
+                internalStateTransformation = {
+                    it.roundToTwoDigits()
+                },
+                onValueChange = component::setSpacing,
+                sliderModifier = Modifier
+                    .padding(
+                        top = 14.dp,
+                        start = 12.dp,
+                        end = 12.dp,
+                        bottom = 10.dp
+                    ),
+                icon = Icons.Rounded.FormatLineSpacing,
+                shape = ShapeDefaults.extraLarge
+            )
+        }
         EnhancedSliderItem(
             modifier = Modifier.fillMaxWidth(),
             value = component.params.cornerRadius,

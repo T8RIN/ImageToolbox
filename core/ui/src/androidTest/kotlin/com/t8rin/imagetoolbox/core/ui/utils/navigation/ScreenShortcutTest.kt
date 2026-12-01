@@ -43,11 +43,12 @@ class ScreenShortcutTest {
 
         assertEquals(Screen.Photomosaic(), screenFor(73))
         assertEquals(Screen.CodePreview, screenFor(80))
-        val screen = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            Screen.Gallery
+        assertEquals(Screen.SvgEditor(), screenFor(89))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            assertEquals(Screen.Gallery, screenFor(81))
+            assertEquals(Screen.PdfTools.ComicToPdf(), screenFor(88))
         } else {
-            Screen.PdfTools.ComicToPdf()
+            assertEquals(Screen.PdfTools.ComicToPdf(), screenFor(81))
         }
-        assertEquals(screen, screenFor(81))
     }
 }

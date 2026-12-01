@@ -17,17 +17,22 @@
 
 package com.t8rin.imagetoolbox.feature.assistant
 
+import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.imagetoolbox.core.domain.model.ExtraDataType
+import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.utils.screensFor
 import com.t8rin.imagetoolbox.core.ui.widget.utils.withSelectedUris
+import com.t8rin.imagetoolbox.core.utils.filename
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
 
 @RunWith(AndroidJUnit4::class)
 class AssistantNavigationInstrumentedTest {
@@ -74,6 +79,24 @@ class AssistantNavigationInstrumentedTest {
             it is Screen.RecognizeText && it.type is Screen.RecognizeText.Type.WriteToSearchablePdf
         })
         assertFalse(single.screensFor(null).any { it is Screen.PalettePdfTool })
+    }
+
+    @Test
+    fun offersSvgEditorForASingleSvgWithoutADisplayNameExtension() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val file = File.createTempFile("drawing", ".svg", context.cacheDir)
+        try {
+            val uri = FileProvider.getUriForFile(
+                context, context.getString(R.string.file_provider), file, "Drawing"
+            )
+            assertEquals("Drawing", uri.filename())
+            assertTrue(Screen.SvgEditor(uri) in listOf(uri).screensFor(null))
+            assertTrue(Screen.SvgEditor(uri) in listOf(uri).screensFor(ExtraDataType.File))
+            assertFalse((images + uri).screensFor(null).any { it is Screen.SvgEditor })
+            assertFalse(images.take(1).screensFor(null).any { it is Screen.SvgEditor })
+        } finally {
+            file.delete()
+        }
     }
 
     @Test

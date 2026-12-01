@@ -77,7 +77,6 @@ internal fun CollageLayoutSelector(
     }
     val isExpanded = expanded && layoutCount > 1
     val height by animateDpAsState(if (isExpanded) 378.dp else 142.dp)
-    val rotation by animateFloatAsState(if (isExpanded) 180f else 0f)
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -120,17 +119,7 @@ internal fun CollageLayoutSelector(
                     }
                 }
                 if (layoutCount > 12) {
-                    EnhancedIconButton(
-                        onClick = {
-                            expanded = !expanded
-                        }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.KeyboardArrowDown,
-                            contentDescription = null,
-                            modifier = Modifier.rotate(rotation)
-                        )
-                    }
+                    CollageExpandButton(isExpanded) { expanded = !expanded }
                 }
             }
         }
@@ -208,6 +197,18 @@ internal fun CollageLayoutSelector(
                     .padding(8.dp)
                     .clip(ShapeDefaults.extremeSmall)
             }
+        )
+    }
+}
+
+@Composable
+internal fun CollageExpandButton(expanded: Boolean, onClick: () -> Unit) {
+    val rotation by animateFloatAsState(if (expanded) 180f else 0f)
+    EnhancedIconButton(onClick = onClick) {
+        Icon(
+            imageVector = Icons.Rounded.KeyboardArrowDown,
+            contentDescription = null,
+            modifier = Modifier.rotate(rotation)
         )
     }
 }
