@@ -80,6 +80,7 @@
     <string name="nothing_found_by_search">No s\'ha trobat res amb aquesta la consulta</string>
     <string name="dynamic_colors_sub">Si s\'habilita, els colors de l\'aplicació s\'adaptaran als colors del fons de pantalla</string>
     <string name="failed_to_save">No s\'ha pogut desar %d imatges</string>
+    <string name="failed_to_save_files">No s\'han pogut desar %d fitxers</string>
     <string name="search_here">Cerca aquí</string>
     <string name="email">Correu electrònic</string>
     <string name="secondary">Secundari</string>

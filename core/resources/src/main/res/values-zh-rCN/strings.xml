@@ -117,7 +117,8 @@
     <string name="help_translate_sub">纠正翻译错误或将项目本地化为其他语言</string>
     <string name="nothing_found_by_search">没有发现您所查询的内容</string>
     <string name="dynamic_colors_sub">如果启用，则应用颜色将更改为壁纸颜色</string>
-    <string name="failed_to_save">未保存的文件数：%d</string>
+    <string name="failed_to_save">无法保存%d张图片</string>
+    <string name="failed_to_save_files">未保存的文件数：%d</string>
     <string name="add">添加</string>
     <string name="values">值</string>
     <string name="permission">权限</string>

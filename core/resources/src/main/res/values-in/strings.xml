@@ -120,6 +120,7 @@
     <string name="search_here">Cari di sini</string>
     <string name="dynamic_colors_sub">Jika diaktifkan, maka warna aplikasi akan diadopsi ke warna wallpaper</string>
     <string name="failed_to_save">Gagal menyimpan gambar %d</string>
+    <string name="failed_to_save_files">Gagal menyimpan %d file</string>
     <string name="primary">Primer</string>
     <string name="tertiary">Tersier</string>
     <string name="secondary">Sekunder</string>

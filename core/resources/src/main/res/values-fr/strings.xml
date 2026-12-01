@@ -119,6 +119,7 @@
     <string name="nothing_found_by_search">Rien n\'a été trouvé lors de votre recherche</string>
     <string name="dynamic_colors_sub">Si cette option est activée, les couleurs de l’application seront adoptées pour les couleurs du fond d’écran.</string>
     <string name="failed_to_save">Echec de l’enregistrement des images %d</string>
+    <string name="failed_to_save_files">Impossible d\'enregistrer %d fichier(s)</string>
     <string name="surface">Surface</string>
     <string name="donation_sub">Cette application est entièrement gratuite, mais si vous souhaitez soutenir le développement du projet, vous pouvez cliquer ici</string>
     <string name="primary">Primaire</string>

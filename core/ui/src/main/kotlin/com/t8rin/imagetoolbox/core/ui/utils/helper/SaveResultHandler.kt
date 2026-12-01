@@ -35,7 +35,10 @@ interface SaveResultHandler {
 
     fun parseFileSaveResult(saveResult: SaveResult)
 
-    fun parseSaveResults(results: List<SaveResult>)
+    fun parseSaveResults(
+        results: List<SaveResult>,
+        failureMessage: Int = R.string.failed_to_save
+    )
 
     companion object : SaveResultHandler by SaveResultHandlerImpl
 }
@@ -104,7 +107,10 @@ private object SaveResultHandlerImpl : SaveResultHandler {
         }
     }
 
-    override fun parseSaveResults(results: List<SaveResult>) {
+    override fun parseSaveResults(
+        results: List<SaveResult>,
+        failureMessage: Int
+    ) {
         if (results.size == 1) {
             return parseSaveResult(
                 saveResult = results.first()
@@ -185,7 +191,7 @@ private object SaveResultHandlerImpl : SaveResultHandler {
                     duration = ToastDuration.Long
                 )
             }
-            AppToastHost.showFailureToast(getString(R.string.failed_to_save, failed))
+            AppToastHost.showFailureToast(getString(failureMessage, failed))
             AppToastHost.showToast(
                 message = getString(
                     R.string.smth_went_wrong,

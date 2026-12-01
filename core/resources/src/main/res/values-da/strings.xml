@@ -119,6 +119,7 @@
     <string name="search_here">Søg her</string>
     <string name="dynamic_colors_sub">Hvis den er aktiveret, vil appens farver blive tilpasset tapetets farver</string>
     <string name="failed_to_save">Det lykkedes ikke at gemme %d billede(r)</string>
+    <string name="failed_to_save_files">Kunne ikke gemme %d fil(er)</string>
     <string name="primary">Primært</string>
     <string name="tertiary">Tertiær</string>
     <string name="secondary">Sekundær</string>

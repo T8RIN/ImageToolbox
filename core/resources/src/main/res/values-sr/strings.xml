@@ -109,6 +109,7 @@
     <string name="grant">Grant</string>
     <string name="permission_sub">App nužda pristup na tvoj spremište na spremati image, free i neodložan, without da free moći ne rad, naime please grant dozvola on the budući dialog</string>
     <string name="failed_to_save">Zakazati na spremati %d image(s)</string>
+    <string name="failed_to_save_files">Број несачуваних датотека: %d</string>
     <string name="grant_permission_manual">App nužda this dozvola na rad, please grant free manually</string>
     <string name="external_storage">Vanjski spremište</string>
     <string name="monet_colors">Monet colors</string>

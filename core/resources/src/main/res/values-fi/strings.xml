@@ -119,6 +119,7 @@
     <string name="search_here">Etsi täältä</string>
     <string name="dynamic_colors_sub">Jos käytössä, sovelluksen värit mukautuvat taustakuvan väriin</string>
     <string name="failed_to_save">%d tallentaminen epäonnistui</string>
+    <string name="failed_to_save_files">%d tiedoston tallentaminen epäonnistui</string>
     <string name="email">Sähköpostiosoite</string>
     <string name="primary">Ensisijainen</string>
     <string name="tertiary">Kolmannen asteen</string>

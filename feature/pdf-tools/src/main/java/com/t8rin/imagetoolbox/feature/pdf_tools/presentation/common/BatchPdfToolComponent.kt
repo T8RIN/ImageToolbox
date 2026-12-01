@@ -134,7 +134,10 @@ abstract class BatchPdfToolComponent internal constructor(
                     action = { saveInFolder(folder, it, path) }
                 )
                 if (results.all { it is SaveResult.Success }) registerSave()
-                parseSaveResults(results)
+                parseSaveResults(
+                    results = results,
+                    failureMessage = R.string.failed_to_save_files
+                )
             },
             onFailure = AppToastHost::showFailureToast
         )

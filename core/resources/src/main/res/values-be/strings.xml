@@ -529,6 +529,7 @@
     <string name="nothing_found_by_search">Па вашым запыце нічога не знойдзена</string>
     <string name="search_here">Шукайце тут</string>
     <string name="failed_to_save">Не ўдалося захаваць %d відарыс(ы)</string>
+    <string name="failed_to_save_files">Не захавана файлаў: %d</string>
     <string name="secondary">Другасны</string>
     <string name="add">Дадаць</string>
     <string name="permission">Дазвол</string>

@@ -127,6 +127,7 @@
     <string name="search_here">ค้นหาที่นี่</string>
     <string name="dynamic_colors_sub">หากเปิดใช้งาน สีของแอพจะถูกนำไปใช้กับสีวอลเปเปอร์</string>
     <string name="failed_to_save">บันทึกภาพ %d ไม่สำเร็จ</string>
+    <string name="failed_to_save_files">ไม่สามารถบันทึกไฟล์ %d ไฟล์</string>
     <string name="secondary">รอง</string>
     <string name="border_thickness">ความหนาของเส้นขอบ</string>
     <string name="surface">พื้นผิว</string>

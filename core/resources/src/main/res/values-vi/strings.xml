@@ -119,6 +119,7 @@
     <string name="search_here">Tìm kiếm ở đây</string>
     <string name="dynamic_colors_sub">Nếu được bật thì màu ứng dụng sẽ được áp dụng giống màu hình nền</string>
     <string name="failed_to_save">Không lưu được %d hình ảnh</string>
+    <string name="failed_to_save_files">Không lưu được %d tệp</string>
     <string name="email">Email</string>
     <string name="primary">Sơ cấp</string>
     <string name="tertiary">Cao cấp</string>

@@ -162,6 +162,7 @@
     <string name="shadows">Árnyékok</string>
     <string name="reset_image_sub">Kép változásai pontos értékekre fognak visszaállni</string>
     <string name="failed_to_save">%d kép mentése sikertelen</string>
+    <string name="failed_to_save_files">Nem sikerült menteni %d fájlt</string>
     <string name="amoled_mode">Amoled mód</string>
     <string name="sphere_refraction">Gömbtörés</string>
     <string name="cannot_change_palette_while_dynamic_colors_applied">Az alkalmazás színsémája nem módosítható, amíg a dinamikus színek be vannak kapcsolva</string>

@@ -88,6 +88,7 @@
     <string name="nothing_found_by_search">검색어에서 아무것도 찾지 못했습니다.</string>
     <string name="search_here">여기에서 검색</string>
     <string name="failed_to_save">%d 이미지 저장 실패</string>
+    <string name="failed_to_save_files">파일 %d개를 저장하지 못했습니다</string>
     <string name="primary">기본</string>
     <string name="tertiary">제삼기</string>
     <string name="secondary">보조</string>

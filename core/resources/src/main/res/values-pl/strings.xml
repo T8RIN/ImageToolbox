@@ -119,6 +119,7 @@
     <string name="nothing_found_by_search">Nic nie znaleziono na podstawie Twojego zapytania</string>
     <string name="dynamic_colors_sub">Jeśli opcja ta jest włączona, kolory aplikacji zostaną dostosowane do koloru tapety</string>
     <string name="failed_to_save">Nie udało się zapisać %d obrazów</string>
+    <string name="failed_to_save_files">Liczba niezapisanych plików: %d</string>
     <string name="surface">Powierzchnia</string>
     <string name="fab_alignment">Wyrównanie przycisków pływających</string>
     <string name="check_updates">Sprawdź, czy są aktualizacje</string>

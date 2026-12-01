@@ -90,6 +90,7 @@
     <string name="pipette">Тамызғыш</string>
     <string name="stay">Қалу</string>
     <string name="failed_to_save">%d сурет сақталмады</string>
+    <string name="failed_to_save_files">%d файл сақталмады</string>
     <string name="amoled_mode">Amoled режімі</string>
     <string name="disabled">Сөндірулі</string>
     <string name="language">Тіл</string>

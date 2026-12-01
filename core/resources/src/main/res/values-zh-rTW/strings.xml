@@ -119,6 +119,7 @@
     <string name="single_edit">編輯單一圖片</string>
     <string name="palette_sub">從選取的圖片產生調色盤樣本</string>
     <string name="failed_to_save">無法儲存 %d 圖片</string>
+    <string name="failed_to_save_files">有 %d 個檔案無法儲存</string>
     <string name="border_thickness">邊框厚度</string>
     <string name="surface">表面</string>
     <string name="donation_sub">這個應用程式是完全免費的，但如果您想支持專案開發，您可以點擊這裡</string>

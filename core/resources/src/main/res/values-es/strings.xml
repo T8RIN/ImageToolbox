@@ -119,6 +119,7 @@
     <string name="nothing_found_by_search">No se ha encontrado nada con tu consulta</string>
     <string name="dynamic_colors_sub">Si está habilitado, los colores de la aplicación se adaptarán a los colores del fondo de pantalla</string>
     <string name="failed_to_save">Error al guardar %d imagen(es)</string>
+    <string name="failed_to_save_files">Error al guardar %d archivo(s)</string>
     <string name="primary">Primario</string>
     <string name="tertiary">Terciario</string>
     <string name="secondary">Secundario</string>

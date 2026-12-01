@@ -119,6 +119,7 @@
     <string name="search_here">यहां खोजें</string>
     <string name="dynamic_colors_sub">यदि सक्षम किया गया है, तो ऐप रंग वॉलपेपर रंगों के अनुरूप हो जाएंगे</string>
     <string name="failed_to_save">%d छवि(यों) को सहेजने में विफल</string>
+    <string name="failed_to_save_files">%d फ़ाइल सहेजने में विफल</string>
     <string name="surface">सतह</string>
     <string name="check_updates">अपडेट के लिए जांचें</string>
     <string name="check_updates_sub">यदि सक्षम है, तो ऐप स्टार्टअप के बाद आपको अपडेट डायलॉग दिखाया जाएगा</string>

@@ -119,6 +119,7 @@
     <string name="nothing_found_by_search">Deine Suchanfrage hat nichts gefunden</string>
     <string name="dynamic_colors_sub">Wenn aktiviert, werden die Farben der Anwendung an die Farben des Hintergrundbildes angepasst.</string>
     <string name="failed_to_save">Fehler beim Speichern von %d-Bildern</string>
+    <string name="failed_to_save_files">Nicht gespeicherte Dateien: %d</string>
     <string name="surface">Oberfläche</string>
     <string name="values">Werte</string>
     <string name="add">Hinzufügen</string>

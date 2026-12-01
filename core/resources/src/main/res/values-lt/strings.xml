@@ -150,6 +150,7 @@
     <string name="help_translate_sub">Ištaisykite vertimo klaidas arba lokalizuokite projektą kitomis kalbomis</string>
     <string name="dynamic_colors_sub">Jei įjungta, programos spalvos bus pritaikytos ekrano fono spalvoms</string>
     <string name="failed_to_save">Nepavyko išsaugoti %d vaizdo (-ų)</string>
+    <string name="failed_to_save_files">Nepavyko išsaugoti failų: %d</string>
     <string name="email">El. paštas</string>
     <string name="primary">Pirminis</string>
     <string name="tertiary">Tretinis</string>

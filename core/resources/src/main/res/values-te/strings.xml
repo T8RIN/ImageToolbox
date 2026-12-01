@@ -56,6 +56,7 @@
     <string name="help_translate">అనువదించడానికి సహాయపదండి</string>
     <string name="help_translate_sub">అనువాద తప్పులను సరిచేయండి లేదా అనువర్తనాన్ని మరొక భాషలోకి స్థానికరించండి</string>
     <string name="failed_to_save">%d చిత్రాలను నిల్వ ఉంచడం లో విఫలం</string>
+    <string name="failed_to_save_files">%d ఫైల్‌లను సేవ్ చేయడం సాధ్యపడలేదు</string>
     <string name="border_thickness">సరిహద్దు మందం</string>
     <string name="grant_permission_manual">సరిగ్గా పనిచేయుటకు అనువర్తననికి ఈ అనుమతి అవసరం, దయచేసి మానవీయంగా మంజూరు చేయండి</string>
     <string name="check_updates">నవీకరణల కోసం వెతకండి</string>

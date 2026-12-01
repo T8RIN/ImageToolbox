@@ -117,7 +117,8 @@
     <string name="nothing_found_by_search">Nada encontrado pela sua consulta</string>
     <string name="search_here">Pesquise aqui</string>
     <string name="dynamic_colors_sub">Se ativado, as cores do aplicativo serão adotadas nas cores do papel de parede</string>
-    <string name="failed_to_save">Arquivos não salvos: %d</string>
+    <string name="failed_to_save">Falha ao salvar %d imagens</string>
+    <string name="failed_to_save_files">Arquivos não salvos: %d</string>
     <string name="email">E-mail</string>
     <string name="primary">Primário</string>
     <string name="tertiary">Terciário</string>

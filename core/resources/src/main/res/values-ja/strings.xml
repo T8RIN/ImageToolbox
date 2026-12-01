@@ -119,6 +119,7 @@
     <string name="search_here">ここで検索</string>
     <string name="dynamic_colors_sub">有効にすると、アプリの色が壁紙の色に合わせて調整されます</string>
     <string name="failed_to_save">%d個の画像の保存に失敗しました</string>
+    <string name="failed_to_save_files">%d件のファイルを保存できませんでした</string>
     <string name="values">値</string>
     <string name="add">追加</string>
     <string name="permission">権限</string>

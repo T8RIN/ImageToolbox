@@ -119,6 +119,7 @@
     <string name="nothing_found_by_search">لم يُعثر على شيء من خلال استعلامك</string>
     <string name="dynamic_colors_sub">إذا فعّلته، فسيتم تكييف ألوان التطبيق مع ألوان خلفية الشاشة</string>
     <string name="failed_to_save">فشل حفظ %d صورة (صور)</string>
+    <string name="failed_to_save_files">عدد الملفات التي تعذّر حفظها: %d</string>
     <string name="surface">سطح</string>
     <string name="donation_sub">هذا التطبيق مجاني تمامًا، ولكن إذا كنت ترغب في دعم تطوير المشروع، يمكنك النقر هنا</string>
     <string name="fab_alignment">محاذاة FAB</string>

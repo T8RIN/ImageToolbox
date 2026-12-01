@@ -119,6 +119,7 @@
     <string name="nothing_found_by_search">Nessun risultato per questa ricerca</string>
     <string name="dynamic_colors_sub">Se abilitato, i colori dell\'app verranno adottati per i colori dello sfondo</string>
     <string name="failed_to_save">Impossibile salvare le immagini %d</string>
+    <string name="failed_to_save_files">Impossibile salvare %d file</string>
     <string name="surface">Superficie</string>
     <string name="secondary">Secondario</string>
     <string name="permission_sub">L\'app ha bisogno di accedere alla memoria per salvare le immagini. Per favore concedi l\'autorizzazione nella finestra di dialogo seguente</string>

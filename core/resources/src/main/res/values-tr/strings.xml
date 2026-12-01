@@ -119,6 +119,7 @@
     <string name="search_here">Burada ara</string>
     <string name="dynamic_colors_sub">Etkinleştirilirse, uygulama renkleri duvar kağıdı renklerine uyarlanacaktır</string>
     <string name="failed_to_save">%d resim kaydedilemedi</string>
+    <string name="failed_to_save_files">%d dosya kaydedilemedi</string>
     <string name="email">E-posta</string>
     <string name="primary">Birincil</string>
     <string name="tertiary">Üçüncül</string>

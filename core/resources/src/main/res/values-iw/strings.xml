@@ -115,6 +115,7 @@
     <string name="issue_tracker">עוקב אחר בעיות</string>
     <string name="issue_tracker_sub">שלח לכאן דוחות באגים ובקשות לתכונות חדשות</string>
     <string name="failed_to_save">שמירת התמונות %d נכשלה</string>
+    <string name="failed_to_save_files">מספר הקבצים שלא נשמרו: %d</string>
     <string name="help_translate">עזרה בתרגום</string>
     <string name="help_translate_sub">תקן טעויות תרגום או התאם את הפרויקט לשפות אחרות</string>
     <string name="nothing_found_by_search">שום דבר לא נמצא על ידי השאילתה שלך</string>

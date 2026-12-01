@@ -258,6 +258,7 @@
     <string name="search_here">Sök här</string>
     <string name="dynamic_colors_sub">Om aktiverad kommer appens färger att anpassas till bakgrundsbildens färger</string>
     <string name="failed_to_save">Lyckades inte spara %d bild(er)</string>
+    <string name="failed_to_save_files">Det gick inte att spara %d fil(er)</string>
     <string name="email">Email</string>
     <string name="primary">Främsta</string>
     <string name="tertiary">I tredje hand</string>

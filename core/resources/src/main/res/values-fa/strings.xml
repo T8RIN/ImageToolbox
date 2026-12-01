@@ -137,6 +137,7 @@
     <string name="search_here">اینجا جستجو کنید</string>
     <string name="dynamic_colors_sub">اگر فعال باشد، رنگ‌های برنامه برای رنگ‌های کاغذدیواری استفاده می‌شوند</string>
     <string name="failed_to_save">ذخیره %d تصویر(ها) ناموفق بود</string>
+    <string name="failed_to_save_files">تعداد فایل‌های ذخیره‌نشده: %d</string>
     <string name="email">رایانامه</string>
     <string name="tertiary">سومین</string>
     <string name="secondary">فرعی</string>

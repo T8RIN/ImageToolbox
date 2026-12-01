@@ -119,6 +119,7 @@
     <string name="search_here">এখানে অনুসন্ধান করুন</string>
     <string name="dynamic_colors_sub">যদি সক্ষম করা থাকে, তাহলে অ্যাপের রং ওয়ালপেপারের রঙে গৃহীত হবে</string>
     <string name="failed_to_save">%d ছবি(গুলি) সংরক্ষণ করতে ব্যর্থ হয়েছে</string>
+    <string name="failed_to_save_files">%dটি ফাইল সংরক্ষণ করা যায়নি</string>
     <string name="email">ইমেইল</string>
     <string name="primary">প্রাথমিক</string>
     <string name="tertiary">টারশিয়ারি</string>

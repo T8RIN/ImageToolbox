@@ -119,6 +119,7 @@
     <string name="nothing_found_by_search">Interogarea dvs. nu a găsit nimic</string>
     <string name="dynamic_colors_sub">Dacă este activată, atunci culorile aplicației vor fi adoptate la culorile fundalului</string>
     <string name="failed_to_save">Nu a reușit să salveze imagini %d</string>
+    <string name="failed_to_save_files">Nu s-au salvat %d fișiere</string>
     <string name="surface">Suprafață</string>
     <string name="primary">Principal</string>
     <string name="tertiary">Terțiar</string>

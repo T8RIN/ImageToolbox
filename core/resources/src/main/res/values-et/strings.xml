@@ -89,6 +89,7 @@
     <string name="clipboard_paste_invalid_color_code">Aseta korrektne aRGB värvikood</string>
     <string name="clipboard_paste_invalid_empty">Pole mitte midagi asetada</string>
     <string name="failed_to_save">%d pildi salvestamine ei õnnestunud</string>
+    <string name="failed_to_save_files">%d faili salvestamine ebaõnnestus</string>
     <string name="email">E-post</string>
     <string name="compare">Võrdle</string>
     <string name="settings">Seadistused</string>

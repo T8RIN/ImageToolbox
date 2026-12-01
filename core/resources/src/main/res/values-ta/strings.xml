@@ -147,6 +147,7 @@
     <string name="search_here">இங்கே தேடவும்</string>
     <string name="dynamic_colors_sub">இயக்கப்பட்டால், ஆப்ஸ் வண்ணங்கள் வால்பேப்பர் வண்ணங்களாக மாற்றப்படும்</string>
     <string name="failed_to_save">%d படத்தை(களை) சேமிக்க முடியவில்லை</string>
+    <string name="failed_to_save_files">%d கோப்புகளைச் சேமிக்க முடியவில்லை</string>
     <string name="email">மின்னஞ்சல்</string>
     <string name="primary">முதன்மை</string>
     <string name="tertiary">மூன்றாம் நிலை</string>

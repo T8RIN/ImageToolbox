@@ -206,6 +206,7 @@
     <string name="search_here">Zoek hier</string>
     <string name="dynamic_colors_sub">Indien ingeschakeld, worden app-kleuren overgenomen in achtergrondkleuren</string>
     <string name="failed_to_save">Kan %d afbeelding(en) niet opslaan</string>
+    <string name="failed_to_save_files">Kan %d bestand(en) niet opslaan</string>
     <string name="email">E-mail</string>
     <string name="primary">Primair</string>
     <string name="tertiary">Tertiair</string>

@@ -141,7 +141,8 @@
     <string name="nothing_found_by_search">Ничего не найдено по вашему запросу</string>
     <string name="search_here">Ищите здесь</string>
     <string name="dynamic_colors_sub">При включении тема приложения будет подстраиваться под ваши обои</string>
-    <string name="failed_to_save">Не сохранено файлов: %d</string>
+    <string name="failed_to_save">Не удалось сохранить %d изображение(я)</string>
+    <string name="failed_to_save_files">Не сохранено файлов: %d</string>
     <string name="primary">Первичный</string>
     <string name="tertiary">Третичный</string>
     <string name="secondary">Вторичный</string>

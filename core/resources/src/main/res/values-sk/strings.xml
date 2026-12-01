@@ -120,6 +120,7 @@
     <string name="search_here">Hľadať tu</string>
     <string name="dynamic_colors_sub">Ak je táto funkcia zapnutá, farby aplikácie sa prispôsobia farbám tapety</string>
     <string name="failed_to_save">Nepodarilo sa uložiť %d obrázok (obrázkov)</string>
+    <string name="failed_to_save_files">Neuložené súbory: %d</string>
     <string name="primary">Primárne</string>
     <string name="tertiary">Terciárne</string>
     <string name="secondary">Sekundárne</string>
