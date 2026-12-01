@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="something_went_wrong">发生错误</string>
     <string name="pick_image">选择图片以开始</string>
     <string name="close">关闭</string>
@@ -118,7 +117,7 @@
     <string name="help_translate_sub">纠正翻译错误或将项目本地化为其他语言</string>
     <string name="nothing_found_by_search">没有发现您所查询的内容</string>
     <string name="dynamic_colors_sub">如果启用，则应用颜色将更改为壁纸颜色</string>
-    <string name="failed_to_save">无法保存%d张图片</string>
+    <string name="failed_to_save">未保存的文件数：%d</string>
     <string name="add">添加</string>
     <string name="values">值</string>
     <string name="permission">权限</string>
@@ -3201,7 +3200,7 @@
     <string name="search_keywords_load_net_image">url 网络 下载 互联网链接 图像</string>
     <string name="search_keywords_pick_color_from_image">选择器吸管样本十六进制 RGB 颜色</string>
     <string name="search_keywords_palette_tools">调色板颜色样本提取主导</string>
-    <string name="search_keywords_delete_exif">EXIF 元数据 隐私 删除 清除 GPS 位置 替换 随机 伪造 相机配置</string>
+    <string name="search_keywords_delete_exif">EXIF元数据隐私 移除 剥离 清理GPS位置信息 替换 随机化 伪造相机配置文件</string>
     <string name="search_keywords_compare">比较前后差异</string>
     <string name="search_keywords_limit_resize">限制调整大小最大最小百万像素尺寸夹</string>
     <string name="search_keywords_pdf_tools">pdf文档页面工具</string>
