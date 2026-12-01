@@ -39,14 +39,18 @@ import android.view.MotionEvent
 import android.view.animation.DecelerateInterpolator
 import android.widget.RelativeLayout
 import androidx.appcompat.widget.AppCompatImageView
+import androidx.core.graphics.withClip
+import androidx.core.graphics.withTranslation
 import androidx.core.net.toUri
 import com.t8rin.collages.geometry.GeometryUtils
 import com.t8rin.collages.geometry.ImageTransform
 import com.t8rin.collages.geometry.collageSpacingEdges
 import com.t8rin.collages.geometry.insetMask
 import com.t8rin.collages.gesture.MultiTouchHandler
+import com.t8rin.collages.image.CollageTransitionMask
 import com.t8rin.collages.image.FrameImageRender
 import com.t8rin.collages.image.ImageDecoder
+import com.t8rin.collages.image.drawCollageBorder
 import com.t8rin.collages.image.drawCollageImage
 import com.t8rin.collages.image.drawCollageShadow
 import com.t8rin.collages.model.CollageImageState
@@ -131,10 +135,7 @@ internal class FrameImageView(
         if (style == value) return
         val fitChanged = style.fit != value.fit
         style = value
-        if (fitChanged) {
-            resetImageMatrix()
-            userAllowedEmptySpace = value.fit
-        }
+        if (fitChanged) resetImageMatrix() else invalidate()
     }
 
     private var corner = 0f
@@ -142,6 +143,8 @@ internal class FrameImageView(
     private val mPath = Path()
     private val hitRegion = Region()
     private val outlinePath = Path()
+    private val frameRect = RectF()
+    private var fillsFrame = false
     private var previousImage: Bitmap? = null
     private val previousImageMatrix = Matrix()
     private var imageProgress = 1f
@@ -428,8 +431,8 @@ internal class FrameImageView(
         setSpace(this.space, this.corner)
     }
 
-    fun setSpace(space: Float, corner: Float) {
-        val previousBounds = imageBounds()
+    fun setSpace(space: Float, corner: Float, snapIfChanged: Boolean = snapToBordersEnabled) {
+        val previousBounds = if (snapIfChanged) imageBounds() else null
         this.space = space
         this.corner = corner
         setSpace(
@@ -445,11 +448,18 @@ internal class FrameImageView(
         )
         setBorderShader(borderShaderFactory)
         outlinePath.rewind()
+        fillsFrame = mClearPath.isEmpty && !mPath.isInverseFillType && mPath.isRect(frameRect) &&
+                frameRect.left == 0f && frameRect.top == 0f &&
+                frameRect.right == viewWidth && frameRect.bottom == viewHeight
         outlinePath.addRect(0f, 0f, viewWidth, viewHeight, Path.Direction.CW)
         outlinePath.op(mPath, Path.Op.INTERSECT)
         if (!mClearPath.isEmpty) outlinePath.op(mClearPath, Path.Op.DIFFERENCE)
-        hitRegion.setPath(outlinePath, Region(0, 0, viewWidth.toInt(), viewHeight.toInt()))
-        if (snapToBordersEnabled && !previousBounds.contentEquals(imageBounds())) {
+        if (fillsFrame) {
+            hitRegion.set(0, 0, viewWidth.toInt(), viewHeight.toInt())
+        } else {
+            hitRegion.setPath(outlinePath, Region(0, 0, viewWidth.toInt(), viewHeight.toInt()))
+        }
+        if (previousBounds != null && !previousBounds.contentEquals(imageBounds())) {
             stopSettling()
             snapToBorders()
         }
@@ -473,7 +483,7 @@ internal class FrameImageView(
         mPath.reset()
         mClearPath.reset()
         mBackgroundPath.reset()
-        setSpace(space, corner)
+        setSpace(space, corner, snapIfChanged = false)
         if (snapToBordersEnabled || scaleImage && !userAllowedEmptySpace) snapToBorders()
         mTouchHandler?.matrix = mImageMatrix
         updateScaleRange()
@@ -504,8 +514,8 @@ internal class FrameImageView(
                 (viewWidth - bitmap.width * scale) / 2,
                 (viewHeight - bitmap.height * scale) / 2
             )
-            userAllowedEmptySpace = true
         }
+        userAllowedEmptySpace = style.fit
         mTouchHandler?.matrix = mImageMatrix
         updateScaleRange()
         invalidate()
@@ -517,6 +527,14 @@ internal class FrameImageView(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
+        if (fillsFrame && mBackgroundPath.isEmpty && imageProgress == 1f && style.borderWidth == 0f) {
+            image?.takeUnless(Bitmap::isRecycled)?.let { bitmap ->
+                mPaint.color = mBackgroundColor
+                mPaint.alpha = 255
+                canvas.withClip(frameRect) { drawBitmap(bitmap, mImageMatrix, mPaint) }
+            }
+            return
+        }
         drawCollageImage(
             canvas, mPath, mBackgroundPath, mClearPath,
             image, mImageMatrix, mBackgroundColor, mPaint,
@@ -528,17 +546,86 @@ internal class FrameImageView(
         )
     }
 
+    private var lastTransitionImageId = 0
+    private var lastImageGeneration = 0
+    private val lastTransitionMatrix = Matrix()
+    private var lastAllowEmptySpace = false
+    private val allowEmptySpace get() = style.fit || userAllowedEmptySpace
+
+    val transitionSourceChanged: Boolean
+        get() = lastTransitionImageId != System.identityHashCode(image) ||
+                lastImageGeneration != (image?.generationId ?: 0)
+
+    val transitionImageChanged: Boolean
+        get() = transitionSourceChanged || lastTransitionMatrix != mImageMatrix ||
+                lastAllowEmptySpace != allowEmptySpace
+
+    fun transitionOutline(left: Int, top: Int): Path = Path(outlinePath).apply {
+        offset(left.toFloat(), top.toFloat())
+    }
+
+    override fun invalidate() {
+        super.invalidate()
+        (parent as? FramePhotoLayout)?.invalidateTransitionPreview()
+    }
+
+    class TransitionImage(
+        private val bitmap: Bitmap,
+        private val matrix: Matrix,
+        private val allowEmptySpace: Boolean
+    ) {
+        fun draw(canvas: Canvas, mask: CollageTransitionMask) {
+            val transform = mask.imageMatrix(bitmap, matrix, 0f, 0f, allowEmptySpace)
+            mask.draw(canvas, bitmap, transform, allowEmptySpace)
+        }
+    }
+
+    fun transitionImage(scaleX: Float, scaleY: Float): TransitionImage? {
+        lastTransitionImageId = System.identityHashCode(image)
+        lastImageGeneration = image?.generationId ?: 0
+        lastTransitionMatrix.set(mImageMatrix)
+        lastAllowEmptySpace = allowEmptySpace
+        return currentTransitionImage(scaleX, scaleY)
+    }
+
+    fun currentTransitionImage(scaleX: Float = 1f, scaleY: Float = 1f): TransitionImage? {
+        val bitmap = image?.takeUnless(Bitmap::isRecycled) ?: return null
+        val matrix = Matrix(mImageMatrix).apply {
+            postTranslate(left.toFloat(), top.toFloat())
+            postScale(scaleX, scaleY)
+        }
+        return TransitionImage(bitmap, matrix, allowEmptySpace)
+    }
+
+    fun drawTransitionBorder(canvas: Canvas) {
+        if (style.borderWidth <= 0f) return
+        canvas.withTranslation(left.toFloat(), top.toFloat()) {
+            withClip(outlinePath) {
+                drawCollageBorder(
+                    this, outlinePath, style.borderWidth * min(
+                        viewWidth / photoItem.bound.width(),
+                        viewHeight / photoItem.bound.height()
+                    ) / 1000f, style.borderColor, borderShader, mPaint
+                )
+            }
+        }
+    }
+
     fun drawShadow(canvas: Canvas) {
-        drawCollageShadow(
-            canvas, mPath, mClearPath,
-            style.shadowRadius * min(
-                viewWidth / photoItem.bound.width(),
-                viewHeight / photoItem.bound.height()
-            ) / 1000f,
-            style.shadowColor,
-            alpha,
-            mPaint
-        )
+        if (style.shadowRadius <= 0f || Color.alpha(style.shadowColor) == 0) return
+        canvas.withTranslation(left.toFloat(), top.toFloat()) {
+            concat(this@FrameImageView.matrix)
+            drawCollageShadow(
+                this, mPath, mClearPath,
+                style.shadowRadius * min(
+                    viewWidth / photoItem.bound.width(),
+                    viewHeight / photoItem.bound.height()
+                ) / 1000f,
+                style.shadowColor,
+                alpha,
+                mPaint
+            )
+        }
     }
 
     fun drawOutline(canvas: Canvas, paint: Paint) {
@@ -565,6 +652,7 @@ internal class FrameImageView(
     }
 
     private fun finishImageTransition() {
+        if (imageAnimator == null) return
         imageAnimator?.removeAllListeners()
         imageAnimator?.cancel()
         imageAnimator = null
@@ -576,9 +664,11 @@ internal class FrameImageView(
     fun prepareOutputImage(
         viewWidth: Float,
         viewHeight: Float,
-        decorationScale: Float
+        decorationScale: Float,
+        includeEmpty: Boolean = false
     ): FrameImageRender? {
-        val preview = image?.takeUnless(Bitmap::isRecycled) ?: return null
+        val preview = image?.takeUnless(Bitmap::isRecycled)
+        if (preview == null && !includeEmpty) return null
         val path = Path()
         val clearPath = Path()
         val backgroundPath = Path()
@@ -616,7 +706,8 @@ internal class FrameImageView(
                 viewWidth / photoItem.bound.width(),
                 viewHeight / photoItem.bound.height()
             ) / 1000f, style.shadowColor,
-            borderShaderFactory?.invoke(viewWidth, viewHeight)
+            borderShaderFactory?.invoke(viewWidth, viewHeight),
+            allowEmptySpace
         )
     }
 

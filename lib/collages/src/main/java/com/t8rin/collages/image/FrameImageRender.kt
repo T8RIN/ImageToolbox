@@ -36,7 +36,7 @@ import kotlin.math.max
 internal class FrameImageRender(
     private val context: Context,
     private val uri: Uri?,
-    private val preview: Bitmap,
+    private val preview: Bitmap?,
     private val matrix: Matrix,
     private val path: Path,
     private val backgroundPath: Path,
@@ -46,27 +46,54 @@ internal class FrameImageRender(
     private val borderColor: Int = -1,
     private val shadowRadius: Float = 0f,
     private val shadowColor: Int = 0x55000000,
-    private val borderShader: Shader? = null
+    private val borderShader: Shader? = null,
+    private val allowEmptySpace: Boolean = false
 ) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
 
-    fun drawShadow(canvas: Canvas) = drawCollageShadow(
-        canvas, path, clearPath, shadowRadius, shadowColor, paint = paint
+    fun drawShadow(canvas: Canvas, behind: Boolean = false) = drawCollageShadow(
+        canvas, path, clearPath, shadowRadius, shadowColor, paint = paint, behind = behind
     )
 
-    suspend fun draw(canvas: Canvas, sourceSize: Int) {
-        val values = FloatArray(9).also(matrix::getValues)
+    fun outline(width: Int, height: Int): Path = Path().apply {
+        addRect(0f, 0f, width.toFloat(), height.toFloat(), Path.Direction.CW)
+        op(path, Path.Op.INTERSECT)
+        if (!clearPath.isEmpty) op(clearPath, Path.Op.DIFFERENCE)
+    }
+
+    fun drawBorder(canvas: Canvas) {
+        val clip =
+            if (clearPath.isEmpty) path else Path(path).apply { op(clearPath, Path.Op.DIFFERENCE) }
+        canvas.withClip(clip) {
+            drawCollageBorder(this, clip, borderWidth, borderColor, borderShader, paint)
+        }
+    }
+
+    suspend fun draw(
+        canvas: Canvas,
+        sourceSize: Int,
+        mask: CollageTransitionMask? = null,
+        left: Float = 0f,
+        top: Float = 0f
+    ) {
+        val preview = preview ?: return
+        val outputMatrix = mask?.imageMatrix(preview, matrix, left, top, allowEmptySpace) ?: matrix
+        val values = FloatArray(9).also(outputMatrix::getValues)
         val decodeSize = ceil(max(preview.width, preview.height) * hypot(values[0], values[3]))
             .toInt().coerceIn(1, sourceSize.coerceAtLeast(1))
         val image = uri?.let {
             ImageDecoder.decodeFileToBitmap(context, it, decodeSize, cache = false)
         } ?: preview
         try {
-            val imageMatrix = Matrix(matrix).apply {
+            val imageMatrix = Matrix(outputMatrix).apply {
                 preScale(
                     preview.width.toFloat() / image.width,
                     preview.height.toFloat() / image.height
                 )
+            }
+            if (mask != null) {
+                mask.draw(canvas, image, imageMatrix, allowEmptySpace)
+                return
             }
             drawCollageImage(
                 canvas, path, backgroundPath, clearPath, image, imageMatrix,
@@ -123,16 +150,26 @@ internal fun drawCollageImage(
         } else if (image != null && !image.isRecycled) {
             drawBitmap(image, matrix, paint)
         }
-        if (borderWidth > 0f) {
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = borderWidth * 2
-            paint.color = if (borderShader == null) borderColor else android.graphics.Color.WHITE
-            paint.shader = borderShader
-            drawPath(clip, paint)
-            paint.shader = null
-            paint.style = Paint.Style.FILL
-        }
+        drawCollageBorder(this, clip, borderWidth, borderColor, borderShader, paint)
     }
+}
+
+internal fun drawCollageBorder(
+    canvas: Canvas,
+    clip: Path,
+    width: Float,
+    color: Int,
+    shader: Shader?,
+    paint: Paint
+) {
+    if (width <= 0f) return
+    paint.style = Paint.Style.STROKE
+    paint.strokeWidth = width * 2
+    paint.color = if (shader == null) color else android.graphics.Color.WHITE
+    paint.shader = shader
+    canvas.drawPath(clip, paint)
+    paint.shader = null
+    paint.style = Paint.Style.FILL
 }
 
 internal fun drawCollageShadow(
@@ -142,7 +179,8 @@ internal fun drawCollageShadow(
     radius: Float,
     color: Int,
     alpha: Float = 1f,
-    paint: Paint
+    paint: Paint,
+    behind: Boolean = false
 ) {
     if (radius <= 0f || android.graphics.Color.alpha(color) == 0 || alpha <= 0f) return
     val clip = if (clearPath.isEmpty) path else Path(path).apply {
@@ -151,7 +189,7 @@ internal fun drawCollageShadow(
     val bounds = RectF()
     clip.computeBounds(bounds, true)
     bounds.inset(-radius * 2, -radius * 2)
-    val layer = canvas.saveLayer(bounds, null)
+    val layer = canvas.saveLayer(bounds, if (behind) behindPaint else null)
     paint.color = android.graphics.Color.BLACK
     val opacity = (android.graphics.Color.alpha(color) * alpha).toInt().coerceIn(0, 255)
     paint.setShadowLayer(radius, 0f, radius / 3, (color and 0x00ffffff) or (opacity shl 24))
@@ -164,4 +202,7 @@ internal fun drawCollageShadow(
 }
 
 private val imageBlendMode = PorterDuffXfermode(PorterDuff.Mode.ADD)
+private val behindPaint = Paint().apply {
+    xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_OVER)
+}
 private val shadowCutoutMode = PorterDuffXfermode(PorterDuff.Mode.CLEAR)

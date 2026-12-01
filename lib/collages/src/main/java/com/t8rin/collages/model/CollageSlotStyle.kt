@@ -23,5 +23,7 @@ data class CollageSlotStyle(
     val borderColor: Int = -1,
     val fit: Boolean = false,
     val shadowRadius: Float = 0f,
-    val shadowColor: Int = 0x55000000
+    val shadowColor: Int = 0x55000000,
+    val transition: CollageTransition? = null,
+    val transitionWidth: Float? = null
 )

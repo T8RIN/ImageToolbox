@@ -56,6 +56,7 @@ import com.t8rin.collages.gesture.CollageTouchDispatcher
 import com.t8rin.collages.layout.CollageLayoutStore
 import com.t8rin.collages.model.CollageSlotStyle
 import com.t8rin.collages.model.CollageState
+import com.t8rin.collages.model.CollageTransition
 import com.t8rin.collages.model.CollageType
 import com.t8rin.collages.view.FramePhotoLayout
 import kotlinx.coroutines.CancellationException
@@ -91,7 +92,10 @@ fun Collage(
     onStateReady: ((CollageState) -> Unit)? = null,
     onImagesLoaded: (() -> Unit)? = null,
     onOutputSizeChanged: ((Int, Int) -> Unit)? = null,
-    onUserStateChange: ((before: CollageState, after: CollageState, swappedImages: Pair<Int, Int>?) -> Unit)? = null
+    onUserStateChange: ((before: CollageState, after: CollageState, swappedImages: Pair<Int, Int>?) -> Unit)? = null,
+    transition: CollageTransition = CollageTransition.None,
+    transitionWidth: Float = 20f,
+    adjustingTransitionWidth: Boolean = false
 ) {
     require(maxImageZoom.isFinite() && maxImageZoom >= 1f)
     val outlineColor = MaterialTheme.colorScheme.primary.toArgb()
@@ -168,6 +172,11 @@ fun Collage(
                             target.layoutDesign = layout?.design
                             target.slotStyles = slotStyles
                             target.slotBorderShaders = slotBorderShaders
+                            target.setTransition(
+                                transition,
+                                transitionWidth,
+                                adjustingTransitionWidth
+                            )
                             target.outerPadding = outerPadding * decorationScale
                             target.setOutlineStyle(outlineColor, outlineAccent, canvasScale)
                             target.setBackgroundColor(backgroundColor)
@@ -202,7 +211,7 @@ fun Collage(
                                 applied.state.current = it
                                 target.restoreState(it)
                             }
-                            target.onImageStateReady()
+                            if (!adjustingTransitionWidth) target.onImageStateReady()
                         }
                     )
                 }

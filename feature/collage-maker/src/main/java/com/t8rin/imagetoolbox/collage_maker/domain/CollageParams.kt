@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.collage_maker.domain
 
 import com.t8rin.collages.model.CollageSlotStyle
+import com.t8rin.collages.model.CollageTransition
 import com.t8rin.imagetoolbox.core.domain.model.GradientFill
 
 data class CollageParams(
@@ -33,7 +34,9 @@ data class CollageParams(
     val cornerRadius: Float = 0f,
     val outputScaleRatio: Float = 0.5f,
     val disableRotation: Boolean = true,
-    val enableSnapToBorders: Boolean = true
+    val enableSnapToBorders: Boolean = true,
+    val transition: CollageTransition = CollageTransition.None,
+    val transitionWidth: Float = 20f
 ) {
     fun swapPhotos(first: Int, second: Int, imageCount: Int): CollageParams {
         if (first !in 0 until imageCount || second !in 0 until imageCount || first == second) return this

@@ -186,6 +186,7 @@
 -keep class com.t8rin.collages.model.CollageSlot { *; }
 -keep class com.t8rin.collages.model.CollagePoint { *; }
 -keep class com.t8rin.collages.model.CollageSlotStyle { *; }
+-keep enum com.t8rin.collages.model.CollageTransition { *; }
 
 # Shader JSON DTOs are private and read by Moshi.
 -keep class com.t8rin.imagetoolbox.core.filters.domain.model.shader.ShaderPresetJson { *; }
