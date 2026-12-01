@@ -21,10 +21,11 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           java-package: 'jdk'
-          cache: gradle
+
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Build Market Debug APKs
-        run: bash ./gradlew assembleMarketDebug
+        run: bash ./gradlew :app:assembleMarketDebug --build-cache --max-workers=3 -Pkotlin.daemon.jvmargs=-Xmx4g
 
       - name: Upload Market Debug APK
         uses: actions/upload-artifact@v7
