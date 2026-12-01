@@ -22,17 +22,16 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           java-package: 'jdk'
-          cache: gradle
+
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Set up Keystore
         run: |
-          sudo apt update -y || true
-          sudo apt install -y --no-install-recommends coreutils
           mkdir -p $RUNNER_TEMP/keystores
           echo "${{ secrets.SIGNING_KEY }}" | base64 --decode > $RUNNER_TEMP/keystores/keystore.jks
 
       - name: Build Market APKs
-        run: bash ./gradlew assembleMarketRelease
+        run: bash ./gradlew :app:assembleMarketRelease --build-cache --max-workers=3 -Pkotlin.daemon.jvmargs=-Xmx4g
 
       - name: Sign Market APKs
         run: |
