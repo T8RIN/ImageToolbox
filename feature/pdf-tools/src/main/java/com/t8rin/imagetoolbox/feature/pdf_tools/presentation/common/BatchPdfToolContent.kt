@@ -103,4 +103,10 @@ internal fun BatchPdfToolContent(
         onUriRemoved = component::removeUri,
         columns = if (isPortrait) 2 else 4
     )
+
+    FailedPdfSavesSheet(
+        failures = component.failedSaves,
+        previewUri = component::previewUri,
+        onDismiss = component::dismissFailedSaves
+    )
 }

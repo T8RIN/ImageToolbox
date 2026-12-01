@@ -31,7 +31,9 @@ import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
 import com.t8rin.imagetoolbox.core.domain.saving.updateProgress
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
+import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.Save
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.appContext
@@ -67,6 +69,8 @@ abstract class BatchPdfToolComponent internal constructor(
 
     private val _done = mutableIntStateOf(0)
     val done by _done
+    private val _failedSaves = mutableStateOf(emptyList<Pair<Uri, String>>())
+    internal val failedSaves by _failedSaves
 
     init {
         initialUris?.let(::setUris)
@@ -117,9 +121,14 @@ abstract class BatchPdfToolComponent internal constructor(
         doSaving { savePdf(pdf.readableUri.toString(), uri).onSuccess(::registerSave) }
     }
 
+    internal fun dismissFailedSaves() {
+        _failedSaves.value = emptyList()
+    }
+
     fun saveToFolder(uri: Uri) {
         val pdfs = selectedPdfs
         if (pdfs.isEmpty() || savingJob?.isActive == true) return
+        dismissFailedSaves()
         doSharing(
             action = {
                 val (folder, path) = withContext(ioDispatcher) {
@@ -130,14 +139,32 @@ abstract class BatchPdfToolComponent internal constructor(
                 }
                 val results = mapPdfs(
                     pdfs = pdfs,
-                    onFailure = { SaveResult.Error.Exception(it) },
+                    onFailure = { _, error -> SaveResult.Error.Exception(error) },
                     action = { saveInFolder(folder, it, path) }
                 )
-                if (results.all { it is SaveResult.Success }) registerSave()
-                parseSaveResults(
-                    results = results,
-                    failureMessage = R.string.failed_to_save_files
-                )
+                val failures = pdfs.zip(results).mapNotNull { (pdf, result) ->
+                    val reason = when (result) {
+                        SaveResult.Error.MissingPermissions -> getString(R.string.no_permissions)
+                        is SaveResult.Error.Exception -> result.throwable.localizedMessage
+                            ?.takeIf(String::isNotBlank) ?: getString(R.string.processing_failed)
+
+                        else -> return@mapNotNull null
+                    }
+                    pdf.originalUri to reason
+                }
+                if (failures.isEmpty()) {
+                    if (results.all { it is SaveResult.Success }) registerSave()
+                    parseSaveResults(results)
+                } else {
+                    results.filterIsInstance<SaveResult.Success>().firstOrNull()?.let { result ->
+                        AppToastHost.showToast(
+                            message = result.message
+                                ?: getString(R.string.saved_to_without_filename, path),
+                            icon = Icons.Rounded.Save
+                        )
+                    }
+                    _failedSaves.value = failures
+                }
             },
             onFailure = AppToastHost::showFailureToast
         )
@@ -199,8 +226,8 @@ abstract class BatchPdfToolComponent internal constructor(
             action = {
                 val outputs = mapPdfs(
                     pdfs = pdfs,
-                    onFailure = {
-                        onFailure(it)
+                    onFailure = { pdf, error ->
+                        onFailure(if (pdfs.size == 1) error else pdfFailure(pdf.originalUri, error))
                         null
                     },
                     action = { process(it.readableUri.toString()) }
@@ -213,14 +240,12 @@ abstract class BatchPdfToolComponent internal constructor(
 
     private suspend fun <T> KeepAliveService.mapPdfs(
         pdfs: List<CheckedPdf>,
-        onFailure: (Throwable) -> T,
+        onFailure: suspend (CheckedPdf, Throwable) -> T,
         action: suspend (CheckedPdf) -> T
     ): List<T> {
         _done.intValue = 0
         return pdfs.mapIndexed { index, pdf ->
-            val result = runSuspendCatching { action(pdf) }.getOrElse {
-                onFailure(if (pdfs.size == 1) it else pdfFailure(pdf.originalUri, it))
-            }
+            val result = runSuspendCatching { action(pdf) }.getOrElse { onFailure(pdf, it) }
             if (pdfs.size > 1) {
                 _done.intValue = index + 1
                 updateProgress(done = done, total = pdfs.size)
