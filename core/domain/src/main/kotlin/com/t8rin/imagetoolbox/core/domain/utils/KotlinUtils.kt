@@ -34,13 +34,11 @@ inline fun <reified T> T?.notNullAnd(
     predicate: (T) -> Boolean
 ): Boolean = this != null && predicate(this)
 
-fun CharSequence.isBase64() = isNotEmpty() && BASE64_PATTERN.matches(this)
+fun CharSequence.isBase64() = isNotEmpty() && length % 4 == 0 && BASE64_PATTERN.matches(this)
 
 fun CharSequence.trimToBase64() = toString().filter { !it.isWhitespace() }.substringAfter(",")
 
-private val BASE64_PATTERN = Regex(
-    "^(?=(.{4})*$)[A-Za-z0-9+/]*={0,2}$"
-)
+private val BASE64_PATTERN = Regex("[A-Za-z0-9+/]*={0,2}")
 
 inline fun <reified R> Any.cast(): R = this as R
 

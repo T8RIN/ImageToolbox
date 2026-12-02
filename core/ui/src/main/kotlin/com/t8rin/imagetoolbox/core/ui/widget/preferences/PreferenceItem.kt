@@ -32,7 +32,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -45,6 +47,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.util.lerp
+import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.utils.provider.isInsideParentContainer
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 
 private val DefaultStartTransition: AnimatedContentTransitionScope<ImageVector>.() -> ContentTransform =
@@ -144,6 +149,18 @@ fun PreferenceItem(
 
 
 object PreferenceItemDefaults {
+
+    internal val SubtitleColor: Color
+        @Composable
+        get() {
+            val surfaceAlpha = MaterialTheme.colorScheme.surface.alpha
+            val alpha = lerp(1f, 0.5f, surfaceAlpha)
+            return LocalContentColor.current.copy(
+                alpha = if (isInsideParentContainer && !LocalSettingsState.current.isNightMode) {
+                    lerp(1f, alpha, surfaceAlpha)
+                } else alpha
+            )
+        }
 
     val TitleFontStyle: TextStyle
         @Composable

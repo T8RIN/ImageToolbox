@@ -26,6 +26,7 @@ import com.t8rin.imagetoolbox.core.domain.model.ColorModel
 import com.t8rin.imagetoolbox.core.domain.model.HashingType
 import com.t8rin.imagetoolbox.core.domain.model.SystemBarsVisibility
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
+import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
 import com.t8rin.imagetoolbox.core.settings.domain.model.BackupProgress
 import com.t8rin.imagetoolbox.core.settings.domain.model.CacheAutoClearInterval
 import com.t8rin.imagetoolbox.core.settings.domain.model.ColorHarmonizer
@@ -173,6 +174,12 @@ interface SettingsInteractor : SimpleSettingsInteractor {
     suspend fun toggleDrawFabShadows()
 
     suspend fun toggleLockDrawOrientation()
+
+    suspend fun updateAppBackground(transform: (AppBackground) -> AppBackground)
+
+    suspend fun setAppBackgroundPhoto(uri: String)
+
+    suspend fun setAppBackgroundTransparency(value: Float)
 
     suspend fun setThemeStyle(value: Int)
 

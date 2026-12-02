@@ -68,6 +68,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.PushPin
 import com.t8rin.imagetoolbox.core.settings.domain.model.SliderType
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSimpleSettingsInteractor
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundSurface
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalScreenSize
@@ -154,9 +155,18 @@ fun LazyListScope.imageStickyHeader(
                 .onGloballyPositioned(onGloballyPositioned)
                 .animateContentSizeNoClip()
         ) {
-            val color = if (backgroundColor.isSpecified) {
-                backgroundColor
-            } else MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
+            val background = if (backgroundColor.isSpecified) {
+                Modifier.background(backgroundColor)
+            } else {
+                val colors = MaterialTheme.colorScheme
+                val opacity = 0.85f
+                val backdrop = appBackgroundSurface(
+                    color = colors.surface.copy(alpha = colors.surfaceContainer.alpha),
+                    layerAlpha = opacity
+                )
+                if (backdrop == Modifier) Modifier.background(colors.surface.copy(alpha = opacity))
+                else backdrop
+            }
 
             Column(
                 modifier = Modifier
@@ -174,7 +184,7 @@ fun LazyListScope.imageStickyHeader(
                         ).value,
                         gravity = FadingEdgesGravity.End
                     )
-                    .background(color)
+                    .then(background)
                     .padding(
                         start = padding,
                         end = padding,

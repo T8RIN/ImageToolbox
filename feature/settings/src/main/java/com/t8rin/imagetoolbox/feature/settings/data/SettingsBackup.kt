@@ -17,13 +17,24 @@
 
 package com.t8rin.imagetoolbox.feature.settings.data
 
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.PreferencesSerializer
+import androidx.datastore.preferences.core.edit
 import com.t8rin.imagetoolbox.core.domain.GLOBAL_STORAGE_NAME
+import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.model.BackupProgress
+import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.feature.settings.data.keys.APP_OPEN_COUNT
+import com.t8rin.imagetoolbox.feature.settings.data.keys.SAVE_FOLDER_URI
+import com.t8rin.imagetoolbox.feature.settings.data.keys.migrateAppBackgroundPhoto
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import okio.buffer
+import okio.source
 import java.io.File
 import java.io.FilterInputStream
 import java.io.InputStream
@@ -39,10 +50,10 @@ internal object SettingsBackup {
 
     fun settingsFile(filesDir: File): File = File(filesDir, SETTINGS_PATH)
 
-    fun reset(filesDir: File) {
-        settingsFile(filesDir).apply {
-            delete()
-            createNewFile()
+    suspend fun reset(dataStore: DataStore<Preferences>) {
+        dataStore.edit {
+            it.clear()
+            it[APP_OPEN_COUNT] = SettingsState.Default.appOpenCount + 1
         }
     }
 
@@ -102,7 +113,7 @@ internal object SettingsBackup {
         directory: File,
         totalBytes: Long? = null,
         onProgress: (BackupProgress) -> Unit = {}
-    ): File = coroutineScope {
+    ): Preferences = coroutineScope {
         val reporter = ProgressReporter(totalBytes, onProgress)
         val source = object : FilterInputStream(input) {
             override fun read(): Int = `in`.read().also {
@@ -142,14 +153,20 @@ internal object SettingsBackup {
             file.outputStream().use { source.copyBackupTo(it) }
         }
 
-        return@coroutineScope settingsFile(directory).also {
-            if (!it.isFile) {
-                throw IllegalArgumentException(
-                    appContext.getString(R.string.corrupted_file_or_not_a_backup)
-                )
+        val preferences = runSuspendCatching {
+            settingsFile(directory).source().buffer().use {
+                PreferencesSerializer.readFrom(it)
             }
-
-            reporter.finish()
+        }.getOrElse {
+            throw IllegalArgumentException(
+                appContext.getString(R.string.corrupted_file_or_not_a_backup),
+                it
+            )
+        }
+        reporter.finish()
+        preferences.toMutablePreferences().apply {
+            migrateAppBackgroundPhoto()
+            this[SAVE_FOLDER_URI] = ""
         }
     }
 

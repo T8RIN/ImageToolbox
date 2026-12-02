@@ -2956,6 +2956,14 @@
     <string name="gradient_mirror">Mirror repeat</string>
     <string name="gradient_mirror_sub">Alternate the gradient\'s forward and reverse direction</string>
     <string name="gradient">Gradient</string>
+    <string name="app_background">App background</string>
+    <string name="app_background_sub">Choose a gradient or photo for the app</string>
+    <string name="app_background_photo">Photo</string>
+    <string name="app_background_custom_photo">Your photo</string>
+    <string name="app_background_replace_photo">Replace photo</string>
+    <string name="app_background_coast">Coast</string>
+    <string name="app_background_hills">Misty hills</string>
+    <string name="app_background_mountains">Blue hour</string>
     <string name="gradient_map">Gradient map</string>
     <string name="moire">Moire</string>
     <string name="autumn">Autumn</string>

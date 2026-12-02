@@ -23,6 +23,7 @@ import androidx.compose.material3.MaterialTheme.LocalMaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
@@ -198,7 +199,7 @@ private class DrawHorizontalStrokeNode(
                 x = 0.dp,
                 y = if (top) (-1).dp else 2.dp
             ),
-            isAlphaContentClip = false
+            isAlphaContentClip = currentValueOf(LocalMaterialTheme).colorScheme.surface.alpha < 1f
         )
 
         drawContent()
@@ -308,6 +309,7 @@ private class DrawHorizontalStrokeNode(
         if (isAlphaContentClip) {
             clipPath(
                 path = path,
+                clipOp = ClipOp.Difference,
                 block = block
             )
         } else {

@@ -17,7 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.emoji_kitchen.presentation.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -178,7 +177,7 @@ internal fun EmojiKitchenExploreSheet(
                     onClick = { showPicker = true },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(EnhancedBottomSheetDefaults.containerColor)
+                        .then(EnhancedBottomSheetDefaults.containerBackground)
                         .padding(start = 16.dp, top = 20.dp, end = 16.dp),
                     shape = ShapeDefaults.large
                 )

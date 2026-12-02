@@ -67,8 +67,8 @@ fun PreferenceRowSwitch(
     contentInsteadOfSwitch: (@Composable () -> Unit)? = null,
     titleFontStyle: TextStyle = PreferenceItemDefaults.TitleFontStyle,
     animateSubtitle: Boolean = true,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
     PreferenceRow(
         autoShadowElevation = autoShadowElevation,
         enabled = enabled,
@@ -146,6 +146,7 @@ fun PreferenceRowSwitch(
     contentInsteadOfSwitch: (@Composable () -> Unit)? = null,
     titleFontStyle: TextStyle = PreferenceItemDefaults.TitleFontStyle,
     animateSubtitle: Boolean = true,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
     PreferenceRowSwitch(
         modifier = modifier,
@@ -175,6 +176,7 @@ fun PreferenceRowSwitch(
         drawContainer = drawContainer,
         contentInsteadOfSwitch = contentInsteadOfSwitch,
         titleFontStyle = titleFontStyle,
-        animateSubtitle = animateSubtitle
+        animateSubtitle = animateSubtitle,
+        interactionSource = interactionSource
     )
 }

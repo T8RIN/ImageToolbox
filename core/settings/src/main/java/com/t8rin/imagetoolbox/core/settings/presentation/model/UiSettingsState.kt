@@ -55,6 +55,7 @@ import com.t8rin.imagetoolbox.core.resources.BuildConfig
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.emoji.Emoji
 import com.t8rin.imagetoolbox.core.resources.emoji.Emoji.initEmoji
+import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
 import com.t8rin.imagetoolbox.core.settings.domain.model.CacheAutoClearInterval
 import com.t8rin.imagetoolbox.core.settings.domain.model.ColorHarmonizer
 import com.t8rin.imagetoolbox.core.settings.domain.model.CopyToClipboardMode
@@ -139,6 +140,7 @@ data class UiSettingsState(
     val lockDrawOrientation: Boolean,
     val themeContrastLevel: Double,
     val themeStyle: PaletteStyle,
+    val appBackground: AppBackground,
     val isInvertThemeColors: Boolean,
     val screensSearchEnabled: Boolean,
     val showHelpTipsButton: Boolean,
@@ -454,6 +456,7 @@ fun SettingsState.toUiState(
                 lockDrawOrientation = lockDrawOrientation,
                 themeContrastLevel = themeContrastLevel,
                 themeStyle = themeStyle,
+                appBackground = appBackground,
                 isInvertThemeColors = isInvertThemeColors,
                 screensSearchEnabled = screensSearchEnabled,
                 showHelpTipsButton = showHelpTipsButton,

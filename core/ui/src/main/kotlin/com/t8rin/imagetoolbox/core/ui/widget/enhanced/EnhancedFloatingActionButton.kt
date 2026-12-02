@@ -50,6 +50,7 @@ import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.mixedContainer
 import com.t8rin.imagetoolbox.core.ui.theme.onMixedContainer
+import com.t8rin.imagetoolbox.core.ui.theme.opaqueSurface
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ProvidesValue
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.AutoCornersShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
@@ -140,7 +141,7 @@ fun EnhancedFloatingActionButton(
             elevation = FloatingActionButtonDefaults.bottomAppBarFabElevation(),
             contentColor = animateColorAsState(contentColor).value,
             shape = shape,
-            containerColor = animateColorAsState(containerColor).value,
+            containerColor = animateColorAsState(containerColor.opaqueSurface()).value,
             interactionSource = realInteractionSource,
             content = {
                 Row(

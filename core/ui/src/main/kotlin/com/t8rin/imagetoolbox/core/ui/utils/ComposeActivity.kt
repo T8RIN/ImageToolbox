@@ -76,7 +76,6 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
-import kotlinx.coroutines.runBlocking
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -128,11 +127,7 @@ abstract class ComposeActivity : AppCompatActivity() {
     override fun attachBaseContext(newBase: Context) {
         newBase.entryPoint<SettingsStateEntryPoint> {
             this@ComposeActivity.settingsManager = this.settingsManager
-            _settingsState.update {
-                runBlocking {
-                    settingsManager.getSettingsState()
-                }
-            }
+            _settingsState.value = settingsManager.settingsState.value
         }
         settingsState.fontScale?.let { scale ->
             applyOverrideConfiguration(

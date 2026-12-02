@@ -22,7 +22,9 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsInteractor
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.feature.settings.data.AndroidSettingsManager
+import com.t8rin.imagetoolbox.feature.settings.data.AppBackgroundPhotoImporterImpl
 import com.t8rin.imagetoolbox.feature.settings.data.AutoCacheCleanupUseCaseImpl
+import com.t8rin.imagetoolbox.feature.settings.domain.AppBackgroundPhotoImporter
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -51,6 +53,11 @@ internal interface SettingsModule {
     fun provideSettingsInteractor(
         repository: SettingsManager
     ): SettingsInteractor
+
+    @Binds
+    fun bindAppBackgroundPhotoImporter(
+        impl: AppBackgroundPhotoImporterImpl
+    ): AppBackgroundPhotoImporter
 
     @Singleton
     @Binds

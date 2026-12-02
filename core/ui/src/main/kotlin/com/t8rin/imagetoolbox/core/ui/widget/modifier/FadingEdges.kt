@@ -48,7 +48,7 @@ fun Modifier.fadingEdges(
 } else if (scrollableState != null && !scrollableState.canScrollBackward && !scrollableState.canScrollForward) {
     Modifier
 } else {
-    val fillType = if (color.isSpecified) {
+    val fillType = if (color.isSpecified && color.alpha == 1f) {
         FadingEdgesFillType.FadeColor(
             color = color
         )

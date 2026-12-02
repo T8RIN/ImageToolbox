@@ -68,9 +68,8 @@ fun SettingGroupItem(
             )
         },
         color = takeColorFromScheme {
-            surfaceContainer.blend(
-                surfaceContainerLowest, 0.4f
-            )
+            surfaceContainer.blend(surfaceContainerLowest, 0.4f)
+                .copy(alpha = 1f)
         },
         onLongClick = {
             scope.launch {

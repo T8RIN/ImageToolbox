@@ -119,7 +119,6 @@ fun AppLogsContent(
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surface)
             .clearFocusOnTap(),
         topBar = {
             EnhancedTopAppBar(

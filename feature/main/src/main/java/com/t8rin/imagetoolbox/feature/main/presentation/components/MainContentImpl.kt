@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Velocity
 import com.t8rin.imagetoolbox.core.settings.domain.model.SnowfallMode
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ProvidesValue
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.provider.rememberCurrentLifecycleEvent
@@ -221,6 +222,7 @@ internal fun MainContentImpl(
                     exit = fadeOut() + shrinkVertically()
                 ) {
                     AnimatedContent(
+                        modifier = Modifier.appBackgroundBehind(),
                         targetState = Triple(
                             first = settingsState.groupOptionsByTypes,
                             second = showFavoriteTabInGroupedMode,

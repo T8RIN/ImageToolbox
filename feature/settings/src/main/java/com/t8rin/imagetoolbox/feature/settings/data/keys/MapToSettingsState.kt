@@ -145,6 +145,7 @@ internal fun Preferences.toSettingsState(
     lockDrawOrientation = this[LOCK_DRAW_ORIENTATION] ?: default.lockDrawOrientation,
     themeContrastLevel = this[THEME_CONTRAST_LEVEL] ?: default.themeContrastLevel,
     themeStyle = this[THEME_STYLE] ?: default.themeStyle,
+    appBackground = toAppBackground(default.appBackground),
     isInvertThemeColors = this[INVERT_THEME] ?: default.isInvertThemeColors,
     screensSearchEnabled = this[SCREEN_SEARCH_ENABLED] ?: default.screensSearchEnabled,
     showHelpTipsButton = this[SHOW_HELP_TIPS_BUTTON] ?: default.showHelpTipsButton,

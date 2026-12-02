@@ -25,7 +25,6 @@ import androidx.core.net.toUri
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.PreferencesSerializer
 import androidx.datastore.preferences.core.edit
 import com.t8rin.imagetoolbox.core.data.utils.isInstalledFromPlayStore
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
@@ -53,9 +52,9 @@ import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.toggle
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.domain.utils.toHuggingFaceHostOrNull
-import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.FontLibrary
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
+import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
 import com.t8rin.imagetoolbox.core.settings.domain.model.BackupProgress
 import com.t8rin.imagetoolbox.core.settings.domain.model.CacheAutoClearInterval
 import com.t8rin.imagetoolbox.core.settings.domain.model.ColorHarmonizer
@@ -114,6 +113,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.APP_OPEN_COUNT
 import com.t8rin.imagetoolbox.feature.settings.data.keys.ARCADE_GAME_ORDER
 import com.t8rin.imagetoolbox.feature.settings.data.keys.ASCII_CUSTOM_GRADIENTS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.AUTO_CACHE_CLEAR
+import com.t8rin.imagetoolbox.feature.settings.data.keys.AppBackgroundPreferences
 import com.t8rin.imagetoolbox.feature.settings.data.keys.BACKGROUND_COLOR_FOR_NA_FORMATS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.BORDER_WIDTH
 import com.t8rin.imagetoolbox.feature.settings.data.keys.CACHE_AUTO_CLEAR_INTERVAL
@@ -276,6 +276,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_RANDOM_EMOJIS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.VIBRATION_STRENGTH
 import com.t8rin.imagetoolbox.feature.settings.data.keys.WEBLATE_INFO_DIALOG_OPEN_COUNT
 import com.t8rin.imagetoolbox.feature.settings.data.keys.arcadeGameOrder
+import com.t8rin.imagetoolbox.feature.settings.data.keys.migrateAppBackgroundPhoto
 import com.t8rin.imagetoolbox.feature.settings.data.keys.toGradientPalettes
 import com.t8rin.imagetoolbox.feature.settings.data.keys.toScreenOrder
 import com.t8rin.imagetoolbox.feature.settings.data.keys.toSettingsState
@@ -284,16 +285,14 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
-import okio.buffer
-import okio.source
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -305,6 +304,7 @@ import javax.inject.Inject
 internal class AndroidSettingsManager @Inject constructor(
     @ApplicationContext private val context: Context,
     private val dataStore: DataStore<Preferences>,
+    private val appBackground: AppBackgroundPreferences,
     private val shareProvider: Lazy<ShareProvider>,
     private val fileController: Lazy<FileController>,
     private val fontLibrary: Lazy<FontLibrary>,
@@ -314,13 +314,13 @@ internal class AndroidSettingsManager @Inject constructor(
     appScope: AppScope,
 ) : DispatchersHolder by dispatchersHolder, SettingsManager {
 
+    private val default = SettingsState.Default
+
     init {
         appScope.launch {
             registerAppOpen()
         }
     }
-
-    private val default = SettingsState.Default
 
     private val currentSettings: SettingsState get() = settingsState.value
 
@@ -421,13 +421,11 @@ internal class AndroidSettingsManager @Inject constructor(
         )
     }
 
-    override val settingsState: StateFlow<SettingsState> = rawFlow()
-        .onEach { updateHuggingFaceHost(it.huggingFaceHost) }
-        .stateIn(
-            scope = appScope,
-            started = SharingStarted.Eagerly,
-            initialValue = default
-        )
+    override val settingsState: StateFlow<SettingsState> = runBlocking {
+        rawFlow()
+            .onEach { updateHuggingFaceHost(it.huggingFaceHost) }
+            .stateIn(appScope)
+    }
 
     override suspend fun toggleAddSequenceNumber() = toggle(
         key = ADD_SEQ_NUM_TO_FILENAME,
@@ -522,6 +520,14 @@ internal class AndroidSettingsManager @Inject constructor(
         defaultValue = default.showUpdateDialogOnStartup
     )
 
+
+    override suspend fun updateAppBackground(transform: (AppBackground) -> AppBackground) =
+        appBackground.update(transform)
+
+    override suspend fun setAppBackgroundPhoto(uri: String) = appBackground.setPhoto(uri)
+
+    override suspend fun setAppBackgroundTransparency(value: Float) =
+        appBackground.setTransparency(value)
 
     override suspend fun setColorTuple(colorTuple: String) = edit {
         it[APP_COLOR_TUPLE] = colorTuple
@@ -679,7 +685,7 @@ internal class AndroidSettingsManager @Inject constructor(
                 val directory = File.createTempFile("backup_restore_", null, context.cacheDir)
                 check(directory.delete() && directory.mkdirs())
                 try {
-                    val settingsFile = checkNotNull(
+                    val preferences = checkNotNull(
                         context.contentResolver.openInputStream(backupFileUri.toUri())
                     ).use {
                         SettingsBackup.read(
@@ -690,25 +696,12 @@ internal class AndroidSettingsManager @Inject constructor(
                             onProgress = onProgress
                         )
                     }
-                    val preferences = runSuspendCatching {
-                        settingsFile.inputStream().source().buffer().use {
-                            PreferencesSerializer.readFrom(it)
-                        }
-                    }.getOrElse {
-                        throw IllegalArgumentException(
-                            context.getString(R.string.corrupted_file_or_not_a_backup),
-                            it
-                        )
-                    }
                     SettingsBackup.restoreFiles(
                         directory = directory,
                         filesDir = context.filesDir
                     )
-                    dataStore.updateData {
-                        preferences.toMutablePreferences().apply {
-                            this[SAVE_FOLDER_URI] = ""
-                        }
-                    }
+                    appBackground.cancelPendingPhoto()
+                    dataStore.updateData { preferences }
                 } finally {
                     directory.deleteRecursively()
                 }
@@ -716,9 +709,9 @@ internal class AndroidSettingsManager @Inject constructor(
         }.onFailure(onFailure).onSuccess { onSuccess() }
     }
 
-    override suspend fun resetSettings() = withContext(defaultDispatcher) {
-        SettingsBackup.reset(context.filesDir)
-        registerAppOpen()
+    override suspend fun resetSettings() {
+        appBackground.cancelPendingPhoto()
+        SettingsBackup.reset(dataStore)
     }
 
     override fun createBackupFilename(): String =
@@ -773,6 +766,7 @@ internal class AndroidSettingsManager @Inject constructor(
     )
 
     private suspend fun registerAppOpen() = edit {
+        it.migrateAppBackgroundPhoto()
         val v = it[APP_OPEN_COUNT] ?: default.appOpenCount
         it[APP_OPEN_COUNT] = v + 1
     }

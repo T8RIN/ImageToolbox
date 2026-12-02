@@ -61,6 +61,7 @@ fun EnhancedChip(
     interactionSource: MutableInteractionSource? = null,
     defaultMinSize: Dp = 36.dp,
     onLongClick: (() -> Unit)? = null,
+    useAppBackground: Boolean = false,
     label: @Composable () -> Unit
 ) {
     val scrollAnchor = if (onClick != null) rememberScrollAnchor() else null
@@ -100,7 +101,8 @@ fun EnhancedChip(
                         .copy(alpha = 0.9f)
                         .compositeOverSafe(Color.Black),
                     shape = resultShape,
-                    autoShadowElevation = 0.5.dp
+                    autoShadowElevation = 0.5.dp,
+                    useAppBackground = useAppBackground
                 )
                 .then(
                     onClick?.let { action ->

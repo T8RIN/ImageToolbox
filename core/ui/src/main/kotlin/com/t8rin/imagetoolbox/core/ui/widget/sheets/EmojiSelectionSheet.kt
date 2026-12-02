@@ -20,7 +20,6 @@ package com.t8rin.imagetoolbox.core.ui.widget.sheets
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -413,7 +412,7 @@ fun EmojiSelectionSheet(
                         ).value,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(EnhancedBottomSheetDefaults.containerColor)
+                            .then(EnhancedBottomSheetDefaults.containerBackground)
                             .padding(start = 16.dp, top = 20.dp, bottom = 8.dp, end = 16.dp),
                         shape = ShapeDefaults.extremeLarge,
                         checked = emojiEnabled,

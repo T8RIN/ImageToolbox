@@ -58,6 +58,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
+import androidx.compose.ui.util.lerp
 import androidx.graphics.shapes.Morph
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
@@ -144,13 +145,16 @@ fun SourceNotPickedWidget(
                         Modifier
                             .width(canvasWidth)
                             .heightIn(min = canvasWidth * 250 / 420)
-                            .container(
-                                color = containerColor,
-                                resultPadding = 24.dp
-                            )
-                    } else {
-                        Modifier.container(color = containerColor)
-                    }
+                    } else Modifier
+                )
+                .container(
+                    color = containerColor,
+                    resultPadding = if (isLarge) 24.dp else 4.dp,
+                    appBackgroundAlpha = lerp(
+                        1f,
+                        MaterialTheme.colorScheme.surface.alpha,
+                        if (LocalSettingsState.current.isNightMode) 0.52f else 2f / 3f
+                    )
                 )
                 .hapticsClickable(
                     enabled = onClick != null,

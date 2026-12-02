@@ -47,6 +47,7 @@ import com.t8rin.imagetoolbox.core.ui.theme.DisabledAlpha
 import com.t8rin.imagetoolbox.core.ui.theme.mixedContainer
 import com.t8rin.imagetoolbox.core.ui.theme.onMixedContainer
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
+import com.t8rin.imagetoolbox.core.ui.theme.opaqueSurface
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ProvidesValue
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalContainerBrush
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.AutoCircleShape
@@ -160,7 +161,7 @@ fun EnhancedIconButton(
                     when {
                         !enabled -> disabledContainerColor
                         brush != null -> Color.Transparent
-                        else -> containerColor
+                        else -> containerColor.opaqueSurface()
                     }
                 ).value,
                 disabledContentColor = disabledContentColor,

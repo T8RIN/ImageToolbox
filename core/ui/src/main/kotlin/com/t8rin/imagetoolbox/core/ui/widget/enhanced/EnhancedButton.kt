@@ -49,6 +49,7 @@ import com.t8rin.imagetoolbox.core.ui.theme.DisabledAlpha
 import com.t8rin.imagetoolbox.core.ui.theme.mixedContainer
 import com.t8rin.imagetoolbox.core.ui.theme.onMixedContainer
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
+import com.t8rin.imagetoolbox.core.ui.theme.opaqueSurface
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ProvidesValue
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.AutoCircleShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.materialShadow
@@ -142,7 +143,7 @@ fun EnhancedButton(
                         else MaterialTheme.colorScheme.onSurface.copy(DisabledAlpha)
                     ).value,
                     containerColor = animateColorAsState(
-                        if (enabled) containerColor
+                        if (enabled) containerColor.opaqueSurface()
                         else MaterialTheme.colorScheme.onSurface.copy(0.12f)
                     ).value
                 ),

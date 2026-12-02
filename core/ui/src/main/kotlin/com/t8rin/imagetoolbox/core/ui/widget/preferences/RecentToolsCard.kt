@@ -87,7 +87,9 @@ fun RecentToolsCard(
         ) {
             Spacer(Modifier.width(11.dp))
             IconShapeContainer(
-                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(
+                    alpha = MaterialTheme.colorScheme.surfaceContainer.alpha
+                ),
                 contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                 modifier = if (onHistoryClick != null) {
                     Modifier.scaleOnTap(
@@ -150,6 +152,7 @@ fun RecentToolsCard(
                     EnhancedChip(
                         selected = false,
                         onClick = { onNavigate(tool) },
+                        useAppBackground = true,
                         unselectedColor = containerColor,
                         selectedColor = Color.Transparent,
                         contentPadding = PaddingValues(

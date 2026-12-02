@@ -220,7 +220,7 @@ fun SettingsContent(
         MaterialTheme.colorScheme.surfaceContainerLow.blend(
             color = MaterialTheme.colorScheme.primaryContainer,
             fraction = fraction
-        )
+        ).copy(alpha = 1f)
     } else {
         MaterialTheme.colorScheme.surfaceContainerLow
     }
@@ -406,15 +406,9 @@ fun SettingsContent(
                         WindowInsetsSides.End + WindowInsetsSides.Top
                     )
                 },
-                colors = if (isStandaloneScreen) {
-                    EnhancedTopAppBarDefaults.colors()
-                } else {
-                    EnhancedTopAppBarDefaults.colors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.blend(
-                            color = MaterialTheme.colorScheme.surfaceContainer,
-                            fraction = 0.5f
-                        )
-                    )
+                containerColor = MaterialTheme.colorScheme.run {
+                    if (isStandaloneScreen) surfaceContainer
+                    else surfaceContainerHigh.blend(surfaceContainer, 0.5f)
                 },
                 scrollBehavior = if (isStandaloneScreen) {
                     scrollBehavior
@@ -570,6 +564,7 @@ fun SettingsContent(
                                                         SettingItem(
                                                             setting = setting,
                                                             component = component,
+                                                            isNested = !oneColumn,
                                                             containerColor = if (showTargetHighlight && setting == targetSetting) {
                                                                 highlightedContainerColor
                                                             } else {
@@ -597,6 +592,7 @@ fun SettingsContent(
                                                     SettingItem(
                                                         setting = setting,
                                                         component = component,
+                                                        isNested = true,
                                                         containerColor = if (showTargetHighlight && setting == targetSetting) {
                                                             highlightedContainerColor
                                                         } else {

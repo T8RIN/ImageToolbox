@@ -44,11 +44,30 @@ fun ColorScheme.outlineVariant(
     .copy(alpha = luminance)
     .compositeOverSafe(onTopOf.takeOrElse { surface })
 
+internal fun ColorScheme.isSurfaceColor(color: Color): Boolean = when (color) {
+    surface, surfaceDim, surfaceBright, surfaceVariant, surfaceContainerLowest,
+    surfaceContainerLow, surfaceContainer, surfaceContainerHigh, surfaceContainerHighest -> true
+
+    else -> false
+}
+
+@Composable
+internal fun Color.opaqueSurface(): Color {
+    val colors = MaterialTheme.colorScheme
+    return if (colors.surface.alpha < 1f && colors.isSurfaceColor(this)) copy(alpha = 1f) else this
+}
+
 @Composable
 fun Color.toAmoled(): Color {
     val settingsState = LocalSettingsState.current
     return if (settingsState.isAmoledMode && settingsState.isAmoledModeExtended && settingsState.isNightMode) {
-        Color.Black
+        val colors = MaterialTheme.colorScheme
+        when {
+            colors.surface.alpha == 1f -> Color.Black
+            this == Color.Unspecified -> Color.Black.copy(alpha = colors.surfaceContainer.alpha)
+            colors.isSurfaceColor(this) -> Color.Black.copy(alpha = alpha)
+            else -> Color.Black
+        }
     } else this
 }
 

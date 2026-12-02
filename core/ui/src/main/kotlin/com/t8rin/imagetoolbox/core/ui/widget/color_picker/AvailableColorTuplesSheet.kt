@@ -19,7 +19,6 @@ package com.t8rin.imagetoolbox.core.ui.widget.color_picker
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,7 +51,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -90,6 +88,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
 import com.t8rin.imagetoolbox.core.ui.widget.palette_selection.PaletteStyleSelection
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.text.AutoSizeText
@@ -321,11 +320,14 @@ fun AvailableColorTuplesSheet(
                             fontSize = 18.sp
                         )
                     }
-                    Box {
+                    val edgeColor = MaterialTheme.colorScheme.surfaceContainer
+                    val edges = Modifier.fadingEdges(color = edgeColor, length = 8.dp)
+                    Box(contentAlignment = Alignment.Center) {
                         Row(
                             modifier = Modifier
+                                .then(if (edgeColor.alpha < 1f) edges else Modifier)
                                 .enhancedHorizontalScroll(listState)
-                                .padding(PaddingValues(16.dp)),
+                                .padding(16.dp),
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             defList.forEach { colorTuple ->
@@ -338,31 +340,9 @@ fun AvailableColorTuplesSheet(
                                 )
                             }
                         }
-
-                        Box(
-                            modifier = Modifier
-                                .align(Alignment.CenterStart)
-                                .width(8.dp)
-                                .height(64.dp)
-                                .background(
-                                    brush = Brush.horizontalGradient(
-                                        0f to MaterialTheme.colorScheme.surfaceContainer,
-                                        1f to Color.Transparent
-                                    )
-                                )
-                        )
-                        Box(
-                            modifier = Modifier
-                                .align(Alignment.CenterEnd)
-                                .width(8.dp)
-                                .height(64.dp)
-                                .background(
-                                    brush = Brush.horizontalGradient(
-                                        0f to Color.Transparent,
-                                        1f to MaterialTheme.colorScheme.surfaceContainer
-                                    )
-                                )
-                        )
+                        if (edgeColor.alpha == 1f) {
+                            Spacer(Modifier.fillMaxWidth().height(64.dp).then(edges))
+                        }
                     }
                 }
             }

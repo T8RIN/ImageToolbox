@@ -165,6 +165,7 @@ fun ImagePreviewContent(
 
             Scaffold(
                 modifier = Modifier.fillMaxSize(),
+                containerColor = Color.Transparent,
                 topBar = {
                     EnhancedTopAppBar(
                         type = EnhancedTopAppBarType.Large,

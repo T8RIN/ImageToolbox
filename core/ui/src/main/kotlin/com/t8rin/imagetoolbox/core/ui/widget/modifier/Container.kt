@@ -35,15 +35,22 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.isUnspecified
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.takeOrElse
 import com.t8rin.imagetoolbox.core.resources.utils.compositeOverSafe
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.LocalAppBackgroundBackdrop
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
+import com.t8rin.imagetoolbox.core.ui.theme.isSurfaceColor
+import com.t8rin.imagetoolbox.core.ui.theme.opaqueSurface
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalContainerBrush
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalContainerShape
 import com.t8rin.imagetoolbox.core.ui.utils.provider.SafeLocalContainerColor
+import com.t8rin.imagetoolbox.core.ui.utils.provider.isInsideParentContainer
+import kotlin.math.sqrt
 
 @Composable
 fun Modifier.container(
@@ -57,7 +64,9 @@ fun Modifier.container(
     composeColorOnTopOfBackground: Boolean = true,
     isShadowClip: Boolean = if (color.isUnspecified) true else color.alpha < 1f,
     isStandaloneContainer: Boolean = true,
-    shadowColor: Color = Color.Black
+    shadowColor: Color = Color.Black,
+    useAppBackground: Boolean = composeColorOnTopOfBackground,
+    appBackgroundAlpha: Float = MaterialTheme.colorScheme.surfaceContainer.alpha
 ): Modifier {
     val resultShape = LocalContainerShape.current ?: shape ?: ShapeDefaults.default
     val settingsState = LocalSettingsState.current
@@ -68,11 +77,11 @@ fun Modifier.container(
 
     val colorScheme = MaterialTheme.colorScheme
 
-    val containerColor = if (color.isUnspecified) {
-        SafeLocalContainerColor
-    } else if (composeColorOnTopOfBackground) {
-        color.compositeOverSafe(colorScheme.background)
-    } else color
+    val baseColor = color.takeOrElse { SafeLocalContainerColor }
+    val opaqueColor = baseColor.opaqueSurface()
+    val containerColor = if (!color.isUnspecified && composeColorOnTopOfBackground) {
+        opaqueColor.compositeOverSafe(colorScheme.background.copy(alpha = 1f))
+    } else opaqueColor
 
     val enableShadow = if (isStandaloneContainer) settingsState.drawContainerShadows else true
 
@@ -84,6 +93,18 @@ fun Modifier.container(
     }
 
     val brush = LocalContainerBrush.current
+    val isNested = isInsideParentContainer
+    val surfaceAlpha = when {
+        !useAppBackground || brush != null -> 1f
+        isNested && (!settingsState.isNightMode || colorScheme.isSurfaceColor(baseColor)) -> {
+            1f - sqrt(1f - appBackgroundAlpha)
+        }
+
+        else -> appBackgroundAlpha
+    }
+    val fillColor = containerColor.copy(alpha = containerColor.alpha * surfaceAlpha)
+    val drawFill = surfaceAlpha == 1f || containerColor.alpha != 1f ||
+            isNested || LocalAppBackgroundBackdrop.current == null
 
     return this
         .materialShadow(
@@ -97,29 +118,32 @@ fun Modifier.container(
             color = shadowColor
         )
         .then(
+            if (drawFill) Modifier
+            else Modifier.appBackgroundBehind(shape = resultShape, tint = fillColor)
+        )
+        .then(
             remember(
                 resultShape,
                 clip,
                 resultPadding,
                 brush,
-                containerColor,
+                drawFill,
+                fillColor,
                 targetBorderWidth,
                 outlineColor
             ) {
                 Modifier
                     .then(
-                        if (resultShape is CornerBasedShape) {
+                        if (!drawFill && targetBorderWidth <= 0.dp) {
+                            Modifier
+                        } else if (resultShape is CornerBasedShape) {
                             Modifier
                                 .then(
-                                    brush?.let {
-                                        Modifier.background(
-                                            brush = brush,
-                                            shape = resultShape
-                                        )
-                                    } ?: Modifier.background(
-                                        color = containerColor,
-                                        shape = resultShape
-                                    )
+                                    when {
+                                        brush != null -> Modifier.background(brush, resultShape)
+                                        drawFill -> Modifier.background(fillColor, resultShape)
+                                        else -> Modifier
+                                    }
                                 )
                                 .then(
                                     if (targetBorderWidth > 0.dp) {
@@ -146,15 +170,11 @@ fun Modifier.container(
                                 }
 
                                 onDrawWithContent {
-                                    brush?.let {
-                                        drawOutline(
-                                            outline = outline,
-                                            brush = brush
-                                        )
-                                    } ?: drawOutline(
-                                        outline = outline,
-                                        color = containerColor
-                                    )
+                                    if (brush != null) {
+                                        drawOutline(outline = outline, brush = brush)
+                                    } else if (drawFill) {
+                                        drawOutline(outline = outline, color = fillColor)
+                                    }
 
                                     stroke?.let {
                                         drawOutline(

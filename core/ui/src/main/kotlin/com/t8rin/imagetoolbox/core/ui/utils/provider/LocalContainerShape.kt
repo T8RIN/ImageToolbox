@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.core.ui.utils.provider
 
+import android.view.View
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -25,12 +26,18 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.platform.LocalView
 
 val LocalContainerShape = compositionLocalOf<Shape?> { null }
 
 val LocalContainerColor = compositionLocalOf<Color?> { null }
 
 val LocalContainerBrush = compositionLocalOf<Brush?> { null }
+
+private val LocalParentContainerView = compositionLocalOf<View?> { null }
+
+internal val isInsideParentContainer: Boolean
+    @Composable get() = LocalParentContainerView.current === LocalView.current
 
 val SafeLocalContainerColor
     @Composable
@@ -43,12 +50,14 @@ fun ProvideContainerDefaults(
     shape: Shape? = null,
     color: Color? = null,
     brush: Brush? = null,
+    isNested: Boolean = false,
     content: @Composable () -> Unit
 ) = CompositionLocalProvider(
     values = arrayOf(
         LocalContainerShape provides shape,
         LocalContainerColor provides color,
-        LocalContainerBrush provides brush
+        LocalContainerBrush provides brush,
+        LocalParentContainerView provides if (isNested) LocalView.current else LocalParentContainerView.current
     ),
     content = content
 )

@@ -22,6 +22,7 @@ import android.graphics.Color
 import com.t8rin.imagetoolbox.core.data.image.utils.healAlpha
 import com.t8rin.imagetoolbox.core.data.saving.io.StreamWriteable
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
+import com.t8rin.imagetoolbox.core.domain.utils.isBase64
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterValues
 import com.t8rin.imagetoolbox.core.filters.domain.model.enums.MirrorSide
 import com.t8rin.imagetoolbox.feature.filters.data.model.MirrorFilter
@@ -35,6 +36,15 @@ import java.io.IOException
 import java.io.OutputStream
 
 class ImageUtilitiesRegressionTest {
+    @Test
+    fun base64AcceptsLargeImagePayloadsAndChecksPadding() {
+        val payload = "AQID".repeat(1024 * 1024)
+        assertTrue(payload.isBase64())
+        assertTrue("/w==".isBase64())
+        assertFalse("AQI".isBase64())
+        assertFalse("A=ID".isBase64())
+    }
+
     @Test
     fun alphaRestorationKeepsOpaqueSourceRegionsAndRestoresTransparentOnes() = runBlocking {
         val original = pixels(256, 2)

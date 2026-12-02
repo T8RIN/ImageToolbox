@@ -48,6 +48,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.t8rin.gesture.detectPointerTransformGestures
 import com.t8rin.imagetoolbox.core.settings.domain.model.FastSettingsSide
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
 import com.t8rin.imagetoolbox.core.ui.utils.animation.FancyTransitionEasing
 import com.t8rin.imagetoolbox.core.ui.utils.helper.PredictiveBackObserver
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
@@ -109,8 +110,12 @@ internal fun SettingsBackdropWrapper(
 
     val isTargetRevealed = scaffoldState.targetValue == BackdropValue.Revealed
     val noAnimations = settingsComponent.settingsState.motionDurationScale == 0f
+    val showBackLayer =
+        canExpandSettings && (noAnimations || scaffoldState.isRevealed || isTargetRevealed)
     val gridState = rememberLazyStaggeredGridState()
 
+    val layerColor =
+        MaterialTheme.colorScheme.surface.takeIf { it.alpha == 1f } ?: Color.Transparent
     BackdropScaffold(
         scaffoldState = scaffoldState,
         appBar = {},
@@ -126,6 +131,10 @@ internal fun SettingsBackdropWrapper(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
+                    .then(
+                        if (showBackLayer && layerColor == Color.Transparent) Modifier.appBackgroundBehind()
+                        else Modifier
+                    )
                     .drawWithContent {
                         drawContent()
                         drawRect(color)
@@ -181,7 +190,7 @@ internal fun SettingsBackdropWrapper(
             }
         },
         backLayerContent = {
-            if (canExpandSettings && (noAnimations || scaffoldState.isRevealed || isTargetRevealed)) {
+            if (showBackLayer) {
                 PredictiveBackObserver(
                     onProgress = {
                         predictiveBackProgress = it * 1.3f
@@ -210,8 +219,8 @@ internal fun SettingsBackdropWrapper(
             .calculateBottomPadding(),
         persistentAppBar = false,
         frontLayerElevation = 0.dp,
-        backLayerBackgroundColor = MaterialTheme.colorScheme.surface,
-        frontLayerBackgroundColor = MaterialTheme.colorScheme.surface,
+        backLayerBackgroundColor = layerColor,
+        frontLayerBackgroundColor = layerColor,
         frontLayerScrimColor = Color.Transparent,
         frontLayerShape = RectangleShape,
         gesturesEnabled = scaffoldState.isRevealed

@@ -201,7 +201,7 @@ fun PreferenceRow(
                                 textAlign = TextAlign.Start,
                                 fontWeight = FontWeight.Normal,
                                 lineHeight = 14.sp,
-                                color = LocalContentColor.current.copy(alpha = 0.5f)
+                                color = PreferenceItemDefaults.SubtitleColor
                             )
                         }
                     }

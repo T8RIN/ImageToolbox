@@ -91,7 +91,8 @@ fun EnhancedSwitch(
                 borderColor = Color.Transparent,
                 isShadowClip = true,
                 isStandaloneContainer = false,
-                color = Color.Transparent
+                color = Color.Transparent,
+                useAppBackground = false
             )
         val switchOnCheckedChange: ((Boolean) -> Unit)? = onCheckedChange?.let {
             { boolean ->

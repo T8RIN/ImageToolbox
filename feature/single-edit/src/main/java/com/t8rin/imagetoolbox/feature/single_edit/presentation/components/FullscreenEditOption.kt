@@ -85,6 +85,7 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Close
 import com.t8rin.imagetoolbox.core.resources.icons.Tune
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
 import com.t8rin.imagetoolbox.core.ui.theme.toAmoled
 import com.t8rin.imagetoolbox.core.ui.utils.helper.PredictiveBackObserver
 import com.t8rin.imagetoolbox.core.ui.utils.helper.shouldUseFloatingButtons
@@ -189,6 +190,8 @@ fun FullscreenEditOption(
         )
 
         Surface(
+            color = MaterialTheme.colorScheme.surface.copy(alpha = 1f),
+            contentColor = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier
                 .fillMaxSize()
                 .withLayoutCorners { corners ->
@@ -278,7 +281,8 @@ fun FullscreenEditOption(
                                         shape = animatedShape
                                         clip = progress > 0f
                                     }
-                                    .clearFocusOnTap(),
+                                    .clearFocusOnTap()
+                                    .appBackgroundBehind(),
                                 topBar = {
                                     val scope = rememberCoroutineScope()
                                     Box(
@@ -397,7 +401,8 @@ fun FullscreenEditOption(
                                     Modifier
                                         .container(
                                             shape = RectangleShape,
-                                            resultPadding = 0.dp
+                                            resultPadding = 0.dp,
+                                            useAppBackground = false
                                         )
                                         .weight(0.8f)
                                         .fillMaxHeight()

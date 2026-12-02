@@ -29,7 +29,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -78,8 +77,10 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
@@ -116,6 +117,7 @@ import com.t8rin.imagetoolbox.core.settings.presentation.model.toUiFont
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalFontLibrary
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSimpleSettingsInteractor
+import com.t8rin.imagetoolbox.core.ui.theme.LocalAppBackgroundBackdrop
 import com.t8rin.imagetoolbox.core.ui.theme.ProvideTypography
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFileCreator
@@ -330,6 +332,14 @@ fun PickFontFamilySheet(
                 val itemPadding = Modifier.padding(bottom = itemSpacing)
                 val animateItems = listState != browseState || collapsingGroups.isEmpty()
                 val containerColor = EnhancedBottomSheetDefaults.containerColor
+                val showFade = !isArranging && listState.canScrollBackward
+                val fadeThroughContent = showFade && containerColor.alpha < 1f &&
+                        LocalAppBackgroundBackdrop.current != null
+                val fadeColors = listOf(
+                    if (fadeThroughContent) Color.Black else containerColor,
+                    Color.Transparent
+                )
+                val fadeBlendMode = if (fadeThroughContent) BlendMode.DstOut else BlendMode.SrcOver
                 val topPadding = if (isArranging) 0.dp else 8.dp
                 val overscrollEffect = rememberOverscrollEffect()
                 val scrollOverscrollEffect = remember(overscrollEffect) {
@@ -346,9 +356,14 @@ fun PickFontFamilySheet(
                     modifier = Modifier
                         .overscroll(overscrollEffect)
                         .padding(top = topPadding)
+                        .then(
+                            if (fadeThroughContent) Modifier.graphicsLayer {
+                                compositingStrategy = CompositingStrategy.Offscreen
+                            } else Modifier
+                        )
                         .drawWithContent {
                             drawContent()
-                            if (!isArranging && listState.canScrollBackward) {
+                            if (showFade) {
                                 val layout = listState.layoutInfo
                                 val viewportStart = layout.viewportStartOffset
                                 val pinnedHeader = layout.pinnedFontGroup()
@@ -356,15 +371,15 @@ fun PickFontFamilySheet(
                                     (it.offset - viewportStart + it.size - itemSpacing.toPx())
                                         .coerceAtLeast(0f)
                                 } ?: 0f
-                                val colors = listOf(containerColor, Color.Transparent)
                                 val clippedHeaderHeight =
                                     pinnedHeader?.let { viewportStart - it.offset } ?: 0
                                 if (clippedHeaderHeight > 0 && top > 0f) {
                                     val length =
                                         minOf(clippedHeaderHeight.toFloat(), topPadding.toPx())
                                     drawRect(
-                                        brush = Brush.verticalGradient(colors, endY = length),
-                                        size = Size(size.width, minOf(top, length))
+                                        brush = Brush.verticalGradient(fadeColors, endY = length),
+                                        size = Size(size.width, minOf(top, length)),
+                                        blendMode = fadeBlendMode
                                     )
                                 }
                                 val nextHeaderTop = layout.visibleItemsInfo.firstOrNull {
@@ -382,12 +397,13 @@ fun PickFontFamilySheet(
                                 )
                                 if (bottom > top) drawRect(
                                     brush = Brush.verticalGradient(
-                                        colors = colors,
+                                        colors = fadeColors,
                                         startY = top,
                                         endY = bottom
                                     ),
                                     topLeft = Offset(0f, top),
-                                    size = Size(size.width, bottom - top)
+                                    size = Size(size.width, bottom - top),
+                                    blendMode = fadeBlendMode
                                 )
                             }
                         },
@@ -570,7 +586,7 @@ fun PickFontFamilySheet(
                                 modifier = placement
                                     .then(itemPadding)
                                     .negativePadding(horizontal = 16.dp)
-                                    .background(containerColor)
+                                    .then(EnhancedBottomSheetDefaults.containerBackground)
                                     .padding(horizontal = 16.dp),
                                 onClick = {
                                     if (expanded) {

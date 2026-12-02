@@ -55,12 +55,14 @@ internal fun SettingItem(
     setting: Setting,
     component: SettingsComponent,
     containerColor: Color = MaterialTheme.colorScheme.surface,
+    isNested: Boolean = false,
 ) {
     val isUpdateAvailable by component.isUpdateAvailable.subscribeAsState()
     val shape = LocalContainerShape.current
 
     ProvideContainerDefaults(
         color = containerColor,
+        isNested = isNested,
         shape = when (setting) {
             Setting.SavingFolder, Setting.NightMode, Setting.ImagePickerMode -> null
             else -> shape
@@ -103,6 +105,14 @@ internal fun SettingItem(
 
             Setting.Author -> {
                 AuthorSettingItem()
+            }
+
+            Setting.AppBackground -> {
+                AppBackgroundSettingItem(
+                    onValueChange = component::setAppBackground,
+                    onPickPhoto = component::setAppBackgroundPhoto,
+                    onTransparencyChange = component::setAppBackgroundTransparency
+                )
             }
 
             Setting.AppLogs -> {
@@ -687,7 +697,10 @@ internal fun SettingItem(
             }
 
             Setting.MainScreenTitle -> {
-                MainScreenTitleSettingItem(onValueChange = component::setMainScreenTitle)
+                MainScreenTitleSettingItem(
+                    onValueChange = component::setMainScreenTitle,
+                    shape = ShapeDefaults.center
+                )
             }
 
             Setting.SliderType -> {

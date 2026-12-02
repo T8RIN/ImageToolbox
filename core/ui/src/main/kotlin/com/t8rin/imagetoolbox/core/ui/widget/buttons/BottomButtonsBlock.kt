@@ -72,6 +72,7 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.AddPhotoAlt
 import com.t8rin.imagetoolbox.core.resources.icons.Save
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.theme.toAmoled
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
@@ -191,6 +192,7 @@ fun BottomButtonsBlock(
                                 top = false,
                                 enabled = drawBothStrokes && enableHorizontalStroke
                             )
+                            .appBackgroundBehind()
                             .background(
                                 MaterialTheme.colorScheme.surfaceContainer.toAmoled()
                             ),
@@ -214,7 +216,8 @@ fun BottomButtonsBlock(
                     .drawHorizontalStroke(
                         top = false,
                         enabled = drawBothStrokes && enableHorizontalStroke
-                    ),
+                    )
+                    .appBackgroundBehind(),
                 actions = actions,
                 floatingActionButton = {
                     Row {

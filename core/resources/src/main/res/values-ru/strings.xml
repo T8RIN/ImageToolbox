@@ -1930,6 +1930,14 @@
     <string name="gradient_mirror">Зеркальный повтор</string>
     <string name="gradient_mirror_sub">Чередовать прямое и обратное направление градиента</string>
     <string name="gradient">Градиент</string>
+    <string name="app_background">Фон приложения</string>
+    <string name="app_background_sub">Выберите градиент или фото для приложения</string>
+    <string name="app_background_photo">Фото</string>
+    <string name="app_background_custom_photo">Своё фото</string>
+    <string name="app_background_replace_photo">Заменить фото</string>
+    <string name="app_background_coast">Побережье</string>
+    <string name="app_background_hills">Холмы в тумане</string>
+    <string name="app_background_mountains">Сумерки</string>
     <string name="moire">Муар</string>
     <string name="autumn">Осень</string>
     <string name="bone">Кость</string>

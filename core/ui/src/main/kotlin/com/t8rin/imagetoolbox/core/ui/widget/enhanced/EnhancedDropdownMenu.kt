@@ -30,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorPosition
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Surface
+import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -39,6 +40,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.opaqueSurface
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
 import com.t8rin.imagetoolbox.core.ui.theme.toAmoled
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
@@ -71,7 +73,8 @@ fun EnhancedDropdownMenu(
         ) {
             Surface(
                 shape = shape,
-                color = containerColor.toAmoled(),
+                color = containerColor.opaqueSurface().toAmoled(),
+                contentColor = contentColorFor(containerColor.toAmoled()),
                 shadowElevation = if (settings.drawContainerShadows && enableAutoShadows) 1.dp else 0.dp,
                 border = if (settings.borderWidth > 0.dp) {
                     BorderStroke(

@@ -56,6 +56,7 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundSurface
 import com.t8rin.imagetoolbox.core.ui.theme.blend
 import com.t8rin.imagetoolbox.core.ui.theme.toAmoled
 import com.t8rin.imagetoolbox.core.ui.utils.animation.FancyTransitionEasing
@@ -359,6 +360,7 @@ private fun EnhancedModalSheetImpl(
     ProvideContainerDefaults(
         color = EnhancedBottomSheetDefaults.contentContainerColor
     ) {
+        val backdrop = appBackgroundSurface(containerColor)
         ModalSheet(
             sheetState = sheetState,
             onDismiss = {
@@ -394,6 +396,7 @@ private fun EnhancedModalSheetImpl(
                     autoElevation = autoElevation
                 )
                 .clip(shape)
+                .then(backdrop)
                 .animateContentSizeNoClip(
                     animationSpec = spring(),
                     alignment = Alignment.BottomCenter
@@ -401,7 +404,7 @@ private fun EnhancedModalSheetImpl(
             modifier = modifier,
             shape = shape,
             elevation = elevation,
-            containerColor = containerColor,
+            containerColor = if (backdrop == Modifier) containerColor else Color.Transparent,
             contentColor = contentColor,
             scrimColor = scrimColor,
             content = {
@@ -453,6 +456,14 @@ object EnhancedBottomSheetDefaults {
     val containerColor: Color
         @Composable
         get() = MaterialTheme.colorScheme.surfaceContainerLow.toAmoled()
+
+    val containerBackground: Modifier
+        @Composable
+        get() {
+            val color = containerColor
+            val backdrop = appBackgroundSurface(color)
+            return if (backdrop == Modifier) Modifier.background(color) else backdrop
+        }
 
     val contentContainerColor: Color
         @Composable

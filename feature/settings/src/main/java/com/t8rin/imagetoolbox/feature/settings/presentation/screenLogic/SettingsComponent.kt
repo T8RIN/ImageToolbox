@@ -50,6 +50,7 @@ import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
+import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
 import com.t8rin.imagetoolbox.core.settings.domain.model.BackupProgress
 import com.t8rin.imagetoolbox.core.settings.domain.model.CacheAutoClearInterval
 import com.t8rin.imagetoolbox.core.settings.domain.model.ColorHarmonizer
@@ -73,6 +74,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.SwitchType
 import com.t8rin.imagetoolbox.core.settings.presentation.model.Setting
 import com.t8rin.imagetoolbox.core.settings.presentation.model.SettingsGroup
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
+import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.media_picker.domain.GalleryOcrRepository
@@ -436,6 +438,19 @@ class SettingsComponent @AssistedInject internal constructor(
     }
 
     fun setThemeContrast(value: Float) = settingsScope { setThemeContrast(value.toDouble()) }
+
+    fun setAppBackground(transform: (AppBackground) -> AppBackground) = settingsScope {
+        updateAppBackground(transform)
+    }
+
+    fun setAppBackgroundTransparency(value: Float) = settingsScope {
+        setAppBackgroundTransparency(value)
+    }
+
+    fun setAppBackgroundPhoto(uri: Uri) = settingsScope {
+        runSuspendCatching { setAppBackgroundPhoto(uri.toString()) }
+            .onFailure(AppToastHost::showFailureToast)
+    }
 
     fun setThemeStyle(value: Int) = settingsScope { setThemeStyle(value) }
 

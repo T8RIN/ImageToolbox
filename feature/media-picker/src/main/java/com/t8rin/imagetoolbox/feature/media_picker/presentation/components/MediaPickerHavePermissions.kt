@@ -63,8 +63,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.KeyboardArrowDown
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundSurface
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedChip
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBarDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.drawHorizontalStroke
@@ -151,13 +153,15 @@ internal fun MediaPickerHavePermissions(
         topBar = {
             val hasAlbums = selectedAlbumIndex != Album.TRASH_ID && albums.size > 1
             val isRefreshing = mediaState.isRefreshing
+            val containerColor = EnhancedTopAppBarDefaults.backdropColor()
+            val backdrop = appBackgroundSurface(containerColor)
 
             Column(
                 Modifier
                     .drawHorizontalStroke(
                         enabled = hasAlbums || isRefreshing || showCategories
                     )
-                    .background(MaterialTheme.colorScheme.surfaceContainer)
+                    .then(if (backdrop == Modifier) Modifier.background(containerColor) else backdrop)
             ) {
                 AnimatedVisibility(
                     modifier = Modifier.fillMaxWidth(),
@@ -196,6 +200,7 @@ internal fun MediaPickerHavePermissions(
                                 val isImageVisible = showAlbumThumbnail && album.uri.isNotEmpty()
                                 EnhancedChip(
                                     selected = selected,
+                                    useAppBackground = true,
                                     selectedColor = MaterialTheme.colorScheme.secondaryContainer,
                                     unselectedColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                                     unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,

@@ -57,6 +57,7 @@ import androidx.compose.material3.TimePickerDialogDefaults
 import androidx.compose.material3.TimePickerDisplayMode
 import androidx.compose.material3.TimePickerLayoutType
 import androidx.compose.material3.TimePickerState
+import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -79,6 +80,7 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Keyboard
 import com.t8rin.imagetoolbox.core.resources.icons.Schedule
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundSurface
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.alertDialogBorder
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
 import kotlin.math.truncate
@@ -143,7 +145,7 @@ fun EnhancedDatePickerDialog(
                 .enhancedVerticalScroll(scrollState),
             state = state,
             dateFormatter = dateFormatter,
-            colors = colors,
+            colors = colors.dialogColors(),
             title = title,
             headline = headline,
             showModeToggle = showModeToggle,
@@ -216,7 +218,7 @@ fun EnhancedDateRangePickerDialog(
                 ),
             state = state,
             dateFormatter = dateFormatter,
-            colors = colors,
+            colors = colors.dialogColors(),
             title = title,
             headline = headline,
             showModeToggle = showModeToggle,
@@ -318,6 +320,10 @@ fun EnhancedTimePickerDialog(
 }
 
 @Composable
+private fun DatePickerColors.dialogColors(): DatePickerColors =
+    if (MaterialTheme.colorScheme.surface.alpha == 1f) this else copy(containerColor = Color.Transparent)
+
+@Composable
 private fun EnhancedDatePickerDialogContainer(
     visible: Boolean,
     onDismissRequest: () -> Unit,
@@ -337,6 +343,7 @@ private fun EnhancedDatePickerDialogContainer(
         modifier = modifier,
         placeAboveAll = placeAboveAll,
     ) {
+        val backdrop = appBackgroundSurface(containerColor)
         Surface(
             modifier = Modifier
                 .alertDialogBorder(
@@ -353,10 +360,14 @@ private fun EnhancedDatePickerDialogContainer(
                 )
                 .heightIn(max = ContainerHeight),
             shape = shape,
-            color = containerColor,
+            color = if (backdrop == Modifier) containerColor else Color.Transparent,
+            contentColor = contentColorFor(containerColor),
             tonalElevation = tonalElevation,
         ) {
-            Column(verticalArrangement = Arrangement.SpaceBetween) {
+            Column(
+                modifier = backdrop,
+                verticalArrangement = Arrangement.SpaceBetween
+            ) {
                 DatePickerContainer(content = content)
 
                 if (showButtons) {

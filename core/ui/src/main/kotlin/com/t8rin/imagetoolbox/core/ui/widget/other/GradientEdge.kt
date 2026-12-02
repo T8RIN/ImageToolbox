@@ -1,6 +1,6 @@
 /*
  * ImageToolbox is an image editor for android
- * Copyright (c) 2024 T8RIN (Malik Mukhametzyanov)
+ * Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,8 +22,13 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundSurface
 
 @Composable
 fun GradientEdge(
@@ -32,29 +37,21 @@ fun GradientEdge(
     startColor: Color,
     endColor: Color
 ) {
-    when (orientation) {
-        Orientation.Vertical -> {
-            Box(
-                modifier = modifier
-                    .background(
-                        brush = Brush.verticalGradient(
-                            0f to startColor,
-                            0.7f to startColor,
-                            1f to endColor
-                        )
-                    )
-            )
-        }
-
-        Orientation.Horizontal -> {
-            Box(
-                modifier = modifier
-                    .background(
-                        brush = Brush.horizontalGradient(
-                            0f to startColor, 0.7f to startColor, 1f to endColor
-                        )
-                    )
-            )
-        }
+    val backdrop = if (endColor == Color.Transparent) appBackgroundSurface(startColor) else Modifier
+    val start = if (backdrop == Modifier) startColor else Color.Black
+    val stops = arrayOf(0f to start, 0.7f to start, 1f to endColor)
+    val brush = when (orientation) {
+        Orientation.Vertical -> Brush.verticalGradient(*stops)
+        Orientation.Horizontal -> Brush.horizontalGradient(*stops)
     }
+    Box(
+        modifier = if (backdrop == Modifier) modifier.background(brush)
+        else modifier
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+            .drawWithContent {
+                drawContent()
+                drawRect(brush, blendMode = BlendMode.DstIn)
+            }
+            .then(backdrop)
+    )
 }

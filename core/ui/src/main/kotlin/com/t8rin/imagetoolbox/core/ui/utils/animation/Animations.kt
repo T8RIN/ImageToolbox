@@ -30,10 +30,15 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.extensions.compose.stack.animation.StackAnimation
 import com.arkivanov.decompose.extensions.compose.stack.animation.fade
@@ -44,6 +49,8 @@ import com.arkivanov.decompose.extensions.compose.stack.animation.scale
 import com.arkivanov.decompose.extensions.compose.stack.animation.slide
 import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
 import com.arkivanov.essenty.backhandler.BackHandler
+import com.t8rin.imagetoolbox.core.ui.theme.LocalAppBackgroundBackdrop
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
 
 fun fancySlideTransition(
     isForward: Boolean,
@@ -75,7 +82,8 @@ fun fancySlideTransition(
 fun <Configuration : Any, NavigationChild : Any> toolboxPredictiveBackAnimation(
     backHandler: BackHandler,
     onBack: () -> Unit
-): StackAnimation<Configuration, NavigationChild> = predictiveBackAnimation(
+): StackAnimation<Configuration, NavigationChild> =
+    predictiveBackAnimation<Configuration, NavigationChild>(
     backHandler = backHandler,
     onBack = onBack,
     fallbackAnimation = stackAnimation(
@@ -97,7 +105,20 @@ fun <Configuration : Any, NavigationChild : Any> toolboxPredictiveBackAnimation(
         )
     ),
     selector = { backEvent, _, _ -> androidPredictiveBackAnimatableV1(backEvent) },
-)
+    ).withAppBackground()
+
+private fun <C : Any, T : Any> StackAnimation<C, T>.withAppBackground(): StackAnimation<C, T> =
+    StackAnimation { stack, modifier, content ->
+        val hasBackdrop = LocalAppBackgroundBackdrop.current != null
+        val canvas =
+            if (hasBackdrop) modifier.background(MaterialTheme.colorScheme.surface) else modifier
+        this(stack, canvas) { child ->
+            if (hasBackdrop) {
+                Spacer(Modifier.fillMaxSize().appBackgroundBehind())
+            }
+            content(child)
+        }
+    }
 
 inline fun <T> springySpec() = spring<T>(
     dampingRatio = 0.35f,

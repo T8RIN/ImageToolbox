@@ -43,8 +43,12 @@ fun GradientGeometrySelector(
     onValueChange: (GradientGeometry) -> Unit,
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.surface,
-    inactiveButtonColor: Color = MaterialTheme.colorScheme.surfaceContainer
+    inactiveButtonColor: Color = MaterialTheme.colorScheme.surfaceContainer,
+    onValuePreview: ((GradientGeometry) -> Unit)? = null
 ) {
+    val update = onValuePreview ?: onValueChange
+    val commit = onValueChange.takeIf { onValuePreview != null }
+
     Column(
         verticalArrangement = Arrangement.spacedBy(4.dp),
         modifier = modifier
@@ -78,7 +82,9 @@ fun GradientGeometrySelector(
             ) {
                 EnhancedSliderItem(
                     value = value.centerX,
-                    onValueChange = { onValueChange(value.copy(centerX = it)) },
+                    onValueChange = { update(value.copy(centerX = it)) },
+                    onValueChangeFinished = commit?.let { save -> { save(value.copy(centerX = it)) } },
+                    isAnimated = onValuePreview == null,
                     valueRange = 0f..1f,
                     title = stringResource(R.string.center_x),
                     internalStateTransformation = { it.roundToTwoDigits() },
@@ -87,7 +93,9 @@ fun GradientGeometrySelector(
                 )
                 EnhancedSliderItem(
                     value = value.centerY,
-                    onValueChange = { onValueChange(value.copy(centerY = it)) },
+                    onValueChange = { update(value.copy(centerY = it)) },
+                    onValueChangeFinished = commit?.let { save -> { save(value.copy(centerY = it)) } },
+                    isAnimated = onValuePreview == null,
                     valueRange = 0f..1f,
                     title = stringResource(R.string.center_y),
                     internalStateTransformation = { it.roundToTwoDigits() },
@@ -102,7 +110,9 @@ fun GradientGeometrySelector(
         ) {
             EnhancedSliderItem(
                 value = value.radius,
-                onValueChange = { onValueChange(value.copy(radius = it)) },
+                onValueChange = { update(value.copy(radius = it)) },
+                onValueChangeFinished = commit?.let { save -> { save(value.copy(radius = it)) } },
+                isAnimated = onValuePreview == null,
                 valueRange = 0.05f..2f,
                 title = stringResource(R.string.radius),
                 internalStateTransformation = { it.roundToTwoDigits() },
@@ -116,7 +126,9 @@ fun GradientGeometrySelector(
         ) {
             EnhancedSliderItem(
                 value = value.angle,
-                onValueChange = { onValueChange(value.copy(angle = it)) },
+                onValueChange = { update(value.copy(angle = it)) },
+                onValueChangeFinished = commit?.let { save -> { save(value.copy(angle = it)) } },
+                isAnimated = onValuePreview == null,
                 valueRange = 0f..360f,
                 title = stringResource(R.string.angle),
                 internalStateTransformation = { it.roundToInt().toFloat() },

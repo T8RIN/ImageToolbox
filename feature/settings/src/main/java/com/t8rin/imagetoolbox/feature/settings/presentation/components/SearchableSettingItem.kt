@@ -92,7 +92,7 @@ internal fun SearchableSettingItem(
             is Setting.NightMode -> null
             else -> ShapeDefaults.small
         }
-        ProvideContainerDefaults(itemShape) {
+        ProvideContainerDefaults(shape = itemShape, isNested = true) {
             SettingItem(
                 setting = setting,
                 component = component

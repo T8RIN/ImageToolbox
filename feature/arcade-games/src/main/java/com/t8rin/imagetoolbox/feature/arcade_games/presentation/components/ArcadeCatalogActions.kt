@@ -50,6 +50,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Close
 import com.t8rin.imagetoolbox.core.resources.icons.FinanceMode
 import com.t8rin.imagetoolbox.core.resources.icons.Search
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedFloatingActionButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedFloatingActionButtonType
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
@@ -81,6 +82,7 @@ internal fun ArcadeCatalogActions(
                 modifier = Modifier
                     .fillMaxWidth()
                     .drawHorizontalStroke(top = true)
+                    .appBackgroundBehind()
                     .background(MaterialTheme.colorScheme.surfaceContainer)
                     .pointerInput(Unit) { detectTapGestures { } }
                     .windowInsetsPadding(insets)

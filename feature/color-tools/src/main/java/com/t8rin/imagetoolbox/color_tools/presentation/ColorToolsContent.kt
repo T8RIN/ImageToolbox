@@ -56,6 +56,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Palette
 import com.t8rin.imagetoolbox.core.resources.icons.PushPin
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.rememberAppColorTuple
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
 import com.t8rin.imagetoolbox.core.ui.widget.AdaptiveLayoutScreen
 import com.t8rin.imagetoolbox.core.ui.widget.color_picker.ColorPager
@@ -160,6 +161,7 @@ fun ColorToolsContent(
                                 length = 16.dp,
                                 gravity = FadingEdgesGravity.End
                             )
+                            .appBackgroundBehind()
                             .background(MaterialTheme.colorScheme.surface)
                             .padding(20.dp)
                     } else {

@@ -94,7 +94,8 @@ sealed class SettingsGroup(
             Setting.ColorBlindScheme,
             Setting.AllowImageMonet,
             Setting.BorderThickness,
-            Setting.MainScreenTitle
+            Setting.MainScreenTitle,
+            Setting.AppBackground,
         ),
         initialState = false
     )

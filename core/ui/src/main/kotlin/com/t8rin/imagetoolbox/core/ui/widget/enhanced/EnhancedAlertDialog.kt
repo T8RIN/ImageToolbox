@@ -44,6 +44,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -71,6 +72,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.t8rin.imagetoolbox.core.settings.domain.model.DialogPosition
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundSurface
 import com.t8rin.imagetoolbox.core.ui.theme.toAmoled
 import com.t8rin.imagetoolbox.core.ui.utils.helper.PredictiveBackObserver
 import com.t8rin.imagetoolbox.core.ui.widget.icon_shape.IconShapeContainer
@@ -297,13 +299,15 @@ private fun EnhancedAlertDialogContent(
     titleContentColor: Color,
     textContentColor: Color,
 ) {
+    val backdrop = appBackgroundSurface(containerColor)
     Surface(
         modifier = modifier,
         shape = shape,
-        color = containerColor,
+        color = if (backdrop == Modifier) containerColor else Color.Transparent,
+        contentColor = contentColorFor(containerColor),
         tonalElevation = tonalElevation,
     ) {
-        Column(modifier = Modifier.padding(DialogPadding)) {
+        Column(modifier = backdrop.padding(DialogPadding)) {
             icon?.let {
                 CompositionLocalProvider(LocalContentColor provides iconContentColor) {
                     Box(

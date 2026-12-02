@@ -59,6 +59,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.opaqueSurface
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ProvidesValue
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shapeByInteraction
 import kotlinx.coroutines.delay
@@ -121,7 +122,7 @@ fun EnhancedToggleButton(
                 .semantics { role = Role.Checkbox },
             enabled = enabled,
             shape = buttonShape,
-            color = containerColor,
+            color = containerColor.opaqueSurface(),
             contentColor = contentColor,
             shadowElevation = 0.dp,
             border = border,

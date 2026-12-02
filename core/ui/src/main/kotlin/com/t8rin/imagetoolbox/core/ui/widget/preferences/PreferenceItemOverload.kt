@@ -34,7 +34,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
@@ -214,7 +213,7 @@ fun PreferenceItemOverload(
                                     Text(
                                         text = sub,
                                         style = subtitleFontStyle,
-                                        color = LocalContentColor.current.copy(alpha = 0.5f)
+                                        color = PreferenceItemDefaults.SubtitleColor
                                     )
                                 }
                             }

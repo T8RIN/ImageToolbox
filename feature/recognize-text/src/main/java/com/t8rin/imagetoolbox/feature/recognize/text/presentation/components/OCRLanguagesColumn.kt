@@ -17,7 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.recognize.text.presentation.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -122,7 +121,7 @@ internal fun OCRLanguagesColumn(
             Column(
                 modifier = Modifier
                     .negativePadding(horizontal = 16.dp)
-                    .background(EnhancedBottomSheetDefaults.containerColor)
+                    .then(EnhancedBottomSheetDefaults.containerBackground)
                     .padding(horizontal = 16.dp)
             ) {
                 Spacer(modifier = Modifier.height(20.dp))

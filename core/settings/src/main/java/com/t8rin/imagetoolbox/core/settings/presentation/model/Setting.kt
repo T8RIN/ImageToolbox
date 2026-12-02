@@ -764,6 +764,12 @@ sealed class Setting(
     )
 
     @Serializable
+    data object AppBackground : Setting(
+        title = R.string.app_background,
+        subtitle = R.string.app_background_sub
+    )
+
+    @Serializable
     data object AppLogs : Setting(
         title = R.string.app_logs,
         subtitle = R.string.app_logs_sub

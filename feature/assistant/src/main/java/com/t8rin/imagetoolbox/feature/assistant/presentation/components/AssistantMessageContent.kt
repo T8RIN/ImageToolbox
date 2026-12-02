@@ -36,9 +36,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
+import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
@@ -48,6 +50,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Help
 import com.t8rin.imagetoolbox.core.resources.icons.OpenInNew
 import com.t8rin.imagetoolbox.core.resources.icons.Refresh
 import com.t8rin.imagetoolbox.core.resources.icons.Settings
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundSurface
 import com.t8rin.imagetoolbox.core.ui.utils.helper.Clipboard
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedChip
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedCircularProgressIndicator
@@ -72,15 +75,20 @@ internal fun AssistantMessageContent(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         if (message.question.isNotEmpty() || message.context.selectedUris.isNotEmpty()) {
+            val colors = MaterialTheme.colorScheme
+            val containerColor =
+                colors.secondaryContainer.copy(alpha = colors.surfaceContainer.alpha)
+            val backdrop = appBackgroundSurface(containerColor)
             Surface(
                 modifier = Modifier
                     .align(Alignment.End)
                     .widthIn(max = 560.dp),
                 shape = ShapeDefaults.large,
-                color = MaterialTheme.colorScheme.secondaryContainer
+                color = if (backdrop == Modifier) containerColor else Color.Transparent,
+                contentColor = contentColorFor(colors.secondaryContainer)
             ) {
                 Column(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    modifier = backdrop.padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     if (message.context.selectedUris.isNotEmpty()) {

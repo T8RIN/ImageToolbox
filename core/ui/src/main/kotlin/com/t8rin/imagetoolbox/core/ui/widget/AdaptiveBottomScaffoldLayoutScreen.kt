@@ -73,6 +73,7 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.ArrowBack
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
 import com.t8rin.imagetoolbox.core.ui.utils.animation.fancySlideTransition
 import com.t8rin.imagetoolbox.core.ui.utils.helper.PredictiveBackObserver
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
@@ -163,6 +164,7 @@ fun AdaptiveBottomScaffoldLayoutScreen(
                 )
         ) {
             Scaffold(
+                containerColor = Color.Transparent,
                 topBar = {
                     EnhancedTopAppBar(
                         type = if (collapseTopAppBarWhenHaveData && canShowScreenData) EnhancedTopAppBarType.Normal
@@ -383,7 +385,8 @@ fun AdaptiveBottomScaffoldLayoutScreen(
                                     shape = animatedShape
                                     clip = progress > 0f
                                 }
-                                .clearFocusOnTap(),
+                                .clearFocusOnTap()
+                                .appBackgroundBehind(),
                             topBar = {
                                 val scope = rememberCoroutineScope()
                                 Box(
