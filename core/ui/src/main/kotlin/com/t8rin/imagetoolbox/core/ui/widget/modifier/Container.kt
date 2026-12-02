@@ -72,8 +72,9 @@ fun selectableContainerColor(
 ): Color {
     val target = if (selected) selectedColor else unselectedColor
     // With a wallpaper, container animates the resolved tint and wallpaper together.
-    return if (useAppBackground && LocalAppBackgroundBackdrop.current != null) target
-    else animateColorAsState(target).value
+    if (useAppBackground && LocalAppBackgroundBackdrop.current != null) return target
+    // Resolve the surface role before interpolation loses its identity.
+    return animateColorAsState(if (useAppBackground) target else target.opaqueSurface()).value
 }
 
 @Composable

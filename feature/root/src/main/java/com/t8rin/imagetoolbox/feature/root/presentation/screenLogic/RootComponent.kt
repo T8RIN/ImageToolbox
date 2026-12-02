@@ -439,8 +439,7 @@ class RootComponent @AssistedInject internal constructor(
     fun navigateTo(screen: Screen) {
         componentScope.launch {
             delay(100)
-            screen.saveToHistory().simpleName.makeLog("Navigator")
-                .also(analyticsManager::registerScreenOpen)
+            registerScreenOpen(screen)
             navController.pushNew(screen)
             hideSelectDialog()
         }
@@ -449,8 +448,7 @@ class RootComponent @AssistedInject internal constructor(
     fun replaceTo(screen: Screen) {
         componentScope.launch {
             delay(100)
-            screen.saveToHistory().simpleName.makeLog("Navigator")
-                .also(analyticsManager::registerScreenOpen)
+            registerScreenOpen(screen)
             navController.navigate(
                 transformer = { stack ->
                     stack.dropLastWhile { it !is Screen.PdfTools && it !is Screen.Main } + screen
@@ -465,8 +463,7 @@ class RootComponent @AssistedInject internal constructor(
         if (currentScreen != Screen.Main && currentScreen !is Screen.Settings && currentScreen !is Screen.SettingsCategory) {
             navigateBack()
         }
-        screen.saveToHistory().simpleName.makeLog("Navigator")
-            .also(analyticsManager::registerScreenOpen)
+        registerScreenOpen(screen)
         navController.pushNew(screen)
     }
 
@@ -514,11 +511,10 @@ class RootComponent @AssistedInject internal constructor(
     fun shouldReturnToExternalAppAfterSave(): Boolean =
         isExternalLaunch && settingsState.returnToExternalAppAfterSave
 
-    private fun Screen.saveToHistory() = apply {
-        if (id < 0) return@apply
-
-        componentScope.launch {
-            appHistoryRepository.pushLastTool(id)
+    private fun registerScreenOpen(screen: Screen) {
+        componentScope.launch(ioDispatcher) {
+            screen.simpleName.makeLog("Navigator").also(analyticsManager::registerScreenOpen)
+            if (screen.id >= 0) appHistoryRepository.pushLastTool(screen.id)
         }
     }
 
