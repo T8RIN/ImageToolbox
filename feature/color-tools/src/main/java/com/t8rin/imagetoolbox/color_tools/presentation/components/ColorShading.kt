@@ -114,8 +114,7 @@ internal fun ColorShading(
                     onValueChangeFinished = { shadingVariation = it.roundToInt() },
                     internalStateTransformation = { it.roundToInt() },
                     behaveAsContainer = true,
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    steps = 125
+                    containerColor = MaterialTheme.colorScheme.surface
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Row(

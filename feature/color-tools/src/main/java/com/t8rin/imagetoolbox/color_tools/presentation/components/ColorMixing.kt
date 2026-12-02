@@ -117,8 +117,7 @@ internal fun ColorMixing(
                     internalStateTransformation = { it.roundToInt() },
                     shape = ShapeDefaults.bottom,
                     behaveAsContainer = true,
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    steps = 125
+                    containerColor = MaterialTheme.colorScheme.surface
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Column(
