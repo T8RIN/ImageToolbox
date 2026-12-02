@@ -29,6 +29,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -222,7 +223,6 @@ internal fun MainContentImpl(
                     exit = fadeOut() + shrinkVertically()
                 ) {
                     AnimatedContent(
-                        modifier = Modifier.appBackgroundBehind(),
                         targetState = Triple(
                             first = settingsState.groupOptionsByTypes,
                             second = showFavoriteTabInGroupedMode,
@@ -235,32 +235,34 @@ internal fun MainContentImpl(
                     ) { (groupOptionsByTypes, showFavorite, favoriteState) ->
                         val (showFavoriteAsLast, searching) = favoriteState
 
-                        if (groupOptionsByTypes && !searching) {
-                            MainNavigationBar(
-                                selectedIndex = selectedNavigationItem,
-                                showFavorite = showFavorite,
-                                showFavoriteAsLast = showFavoriteAsLast,
-                                onValueChange = { selectedNavigationItem = it }
-                            )
-                        } else if (!searching) {
-                            MainNavigationBarForFavorites(
-                                selectedIndex = selectedNavigationItem,
-                                showFavoriteAsLast = showFavoriteAsLast,
-                                onValueChange = { selectedNavigationItem = it }
-                            )
-                        } else {
-                            SearchableBottomBar(
-                                searching = true,
-                                updateAvailable = isUpdateAvailable,
-                                onTryGetUpdate = onTryGetUpdate,
-                                screenSearchKeyword = screenSearchKeyword,
-                                onUpdateSearch = {
-                                    screenSearchKeyword = it
-                                },
-                                onCloseSearch = {
-                                    showScreenSearch = false
-                                }
-                            )
+                        Box(Modifier.appBackgroundBehind(), propagateMinConstraints = true) {
+                            if (groupOptionsByTypes && !searching) {
+                                MainNavigationBar(
+                                    selectedIndex = selectedNavigationItem,
+                                    showFavorite = showFavorite,
+                                    showFavoriteAsLast = showFavoriteAsLast,
+                                    onValueChange = { selectedNavigationItem = it }
+                                )
+                            } else if (!searching) {
+                                MainNavigationBarForFavorites(
+                                    selectedIndex = selectedNavigationItem,
+                                    showFavoriteAsLast = showFavoriteAsLast,
+                                    onValueChange = { selectedNavigationItem = it }
+                                )
+                            } else {
+                                SearchableBottomBar(
+                                    searching = true,
+                                    updateAvailable = isUpdateAvailable,
+                                    onTryGetUpdate = onTryGetUpdate,
+                                    screenSearchKeyword = screenSearchKeyword,
+                                    onUpdateSearch = {
+                                        screenSearchKeyword = it
+                                    },
+                                    onCloseSearch = {
+                                        showScreenSearch = false
+                                    }
+                                )
+                            }
                         }
                     }
                 }

@@ -434,7 +434,9 @@ class SettingsComponent @AssistedInject internal constructor(
                     )
                 }
         }
-        if (this@SettingsComponent.settingsState.isDynamicColors) toggleDynamicColors()
+        val settings = this@SettingsComponent.settingsState
+        if (settings.isDynamicColors) toggleDynamicColors()
+        if (settings.appBackground.hasBackgroundColors) setUseAppBackgroundColors(false)
     }
 
     fun setThemeContrast(value: Float) = settingsScope { setThemeContrast(value.toDouble()) }
@@ -445,6 +447,14 @@ class SettingsComponent @AssistedInject internal constructor(
 
     fun setAppBackgroundTransparency(value: Float) = settingsScope {
         setAppBackgroundTransparency(value)
+    }
+
+    fun setAppBackgroundBlurRadius(value: Int) = settingsScope {
+        setAppBackgroundBlurRadius(value)
+    }
+
+    fun setUseAppBackgroundColors(value: Boolean) = settingsScope {
+        setUseAppBackgroundColors(value)
     }
 
     fun setAppBackgroundPhoto(uri: Uri) = settingsScope {

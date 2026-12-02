@@ -40,7 +40,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
-import okio.Buffer
 import okio.buffer
 import okio.sink
 import org.junit.Assert.assertEquals
@@ -108,7 +107,7 @@ class AppBackgroundPreferencesTest {
     }
 
     @Test
-    fun transparencyChangeDuringImportKeepsBothChanges() = withDataStore { store ->
+    fun appearanceChangesDuringPhotoImportSurviveTheSelection() = withDataStore { store ->
         val reading = CompletableDeferred<Unit>()
         val result = CompletableDeferred<ByteArray>()
         val background = AppBackgroundPreferences(store) {
@@ -120,11 +119,16 @@ class AppBackgroundPreferencesTest {
         val pending = launch { background.setPhoto("slow") }
         reading.await()
         background.setTransparency(0.3f)
+        background.setBlurRadius(16)
+        background.setUseBackgroundColors(true)
         result.complete(byteArrayOf(7))
         pending.join()
 
         val saved = store.data.first().toAppBackground(default)
         assertEquals(0.3f, saved.transparency, 0f)
+        assertEquals(16, saved.blurRadius)
+        assertTrue(saved.hasBackgroundColors)
+        assertEquals(false, store.data.first()[DYNAMIC_COLORS])
         assertEquals(AppBackground.Photo.Custom, saved.photo)
     }
 
@@ -160,13 +164,13 @@ class AppBackgroundPreferencesTest {
                 centerY = 0.6f,
                 radius = 1.4f
             ),
-            transparency = 0.75f
+            transparency = 0.75f,
+            blurRadius = 12,
+            useBackgroundColors = true
         )
         val preferences = mutablePreferencesOf().apply {
             setAppBackgroundPhoto(Base64.getDecoder().decode(webp))
-            updateAppBackground(default) {
-                it.copy(gradient = expected.gradient, transparency = expected.transparency)
-            }
+            updateAppBackground(default) { expected }
         }
         val filesDir = temporary.newFolder()
         val settingsFile = SettingsBackup.settingsFile(filesDir)
@@ -180,31 +184,40 @@ class AppBackgroundPreferencesTest {
                 SettingsBackup.read(it, temporary.newFolder())
             }
             assertEquals("fullBackup=$fullBackup", expected, restored.toAppBackground(default))
+            assertEquals(false, restored[DYNAMIC_COLORS])
         }
     }
 
     @Test
-    fun legacyPhotoAndGradientSurviveSettingsRestore() = runBlocking {
-        val prefs = mutablePreferencesOf(
-            APP_BACKGROUND_MODE to "Photo",
-            APP_BACKGROUND_PHOTO to "Custom",
-            APP_BACKGROUND_CUSTOM_PHOTO to byteArrayOf(1, 2, 3),
-            APP_BACKGROUND_GRADIENT to "Radial,90.0,0.2,0.3,1.5,Ocean",
-            SAVE_FOLDER_URI to "content://old-folder"
+    fun backgroundAndSystemColorsHonorTheLatestSelection() = withDataStore { store ->
+        val background = AppBackgroundPreferences(store) { AppBackgroundPhotoImporter { null } }
+        background.update { it.copy(isEnabled = true) }
+        background.setUseBackgroundColors(true)
+        assertEquals(false, store.data.first()[DYNAMIC_COLORS])
+        assertTrue(store.data.first().toAppBackground(default).hasBackgroundColors)
+
+        background.setTransparency(0f)
+        assertFalse(store.data.first().toAppBackground(default).hasBackgroundColors)
+        background.update { it.copy(isEnabled = false) }
+        assertTrue(store.data.first().toAppBackground(default).useBackgroundColors)
+        store.edit { it.setDynamicColors(true) }
+        background.update { it.copy(isEnabled = true, transparency = 1f) }
+
+        val prefs = store.data.first()
+        assertEquals(true, prefs[DYNAMIC_COLORS])
+        assertFalse(prefs.toAppBackground(default).useBackgroundColors)
+    }
+
+    @Test
+    fun blurRadiusIsBoundedForSavedAndRestoredValues() = withDataStore { store ->
+        val background = AppBackgroundPreferences(store) { AppBackgroundPhotoImporter { null } }
+        background.setBlurRadius(Int.MAX_VALUE)
+        assertEquals(
+            AppBackground.BlurRadiusRange.last,
+            store.data.first()[APP_BACKGROUND_BLUR_RADIUS]
         )
-        val backup = Buffer()
-        PreferencesSerializer.writeTo(prefs, backup)
-        val normalized = SettingsBackup.read(backup.inputStream(), temporary.newFolder())
-        val restored = normalized.toAppBackground(default)
-        assertEquals(prefs.toAppBackground(default), restored)
-        assertTrue(restored.isEnabled)
-        assertEquals(AppBackground.Photo.Custom, restored.photo)
-        assertEquals("data:image/webp;base64,AQID", normalized[APP_BACKGROUND_PHOTO_DATA])
-        assertNull(normalized[APP_BACKGROUND_CUSTOM_PHOTO])
-        assertEquals("", normalized[SAVE_FOLDER_URI])
-        assertEquals(GradientType.Radial, restored.gradient.type)
-        assertEquals(GradientPalette.Ocean, restored.gradient.palette)
-        assertEquals(default.transparency, restored.transparency, 0f)
+        store.edit { it[APP_BACKGROUND_BLUR_RADIUS] = -1 }
+        assertEquals(0, store.data.first().toAppBackground(default).blurRadius)
     }
 
     @Test
@@ -221,9 +234,7 @@ class AppBackgroundPreferencesTest {
     }
 
     @Test
-    fun legacyOffAndMissingSettingsStartDisabled() {
-        val legacy = mutablePreferencesOf(APP_BACKGROUND_MODE to "Off")
-        assertFalse(legacy.toAppBackground(default).isEnabled)
+    fun missingBackgroundSettingsUseDefaults() {
         assertEquals(default, mutablePreferencesOf().toAppBackground(default))
     }
 

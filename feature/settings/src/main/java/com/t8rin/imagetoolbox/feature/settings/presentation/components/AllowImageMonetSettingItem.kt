@@ -18,12 +18,12 @@
 package com.t8rin.imagetoolbox.feature.settings.presentation.components
 
 import androidx.compose.foundation.layout.padding
-import com.t8rin.imagetoolbox.core.resources.Icons
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.WaterDrop
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
@@ -43,11 +43,14 @@ fun AllowImageMonetSettingItem(
     PreferenceRowSwitch(
         modifier = modifier,
         shape = shape,
-        enabled = !settingsState.isDynamicColors,
+        enabled = !settingsState.usesAutomaticColors,
         onDisabledClick = {
             AppToastHost.showToast(
                 icon = Icons.Outlined.WaterDrop,
-                message = getString(R.string.cannot_use_monet_while_dynamic_colors_applied)
+                message = getString(
+                    if (settingsState.appBackground.hasBackgroundColors) R.string.app_background_palette_sub
+                    else R.string.cannot_use_monet_while_dynamic_colors_applied
+                )
             )
         },
         title = stringResource(R.string.allow_image_monet),

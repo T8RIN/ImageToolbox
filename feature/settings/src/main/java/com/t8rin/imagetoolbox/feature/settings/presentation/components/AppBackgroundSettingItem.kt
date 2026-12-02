@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.settings.presentation.components
 
 import android.net.Uri
+import android.os.Build
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -42,20 +43,25 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.BlurCircular
 import com.t8rin.imagetoolbox.core.resources.icons.Opacity
+import com.t8rin.imagetoolbox.core.resources.icons.Palette
 import com.t8rin.imagetoolbox.core.resources.icons.Texture
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.LocalAppBackgroundBlurRadius
 import com.t8rin.imagetoolbox.core.ui.theme.LocalAppBackgroundGradientPreview
 import com.t8rin.imagetoolbox.core.ui.theme.LocalAppBackgroundTransparency
 import com.t8rin.imagetoolbox.core.ui.theme.drawable
@@ -80,6 +86,8 @@ internal fun AppBackgroundSettingItem(
     onValueChange: ((AppBackground) -> AppBackground) -> Unit,
     onPickPhoto: (Uri) -> Unit,
     onTransparencyChange: (Float) -> Unit,
+    onBlurRadiusChange: (Int) -> Unit,
+    onUseBackgroundColorsChange: (Boolean) -> Unit,
     shape: Shape = ShapeDefaults.bottom,
     modifier: Modifier = Modifier.padding(horizontal = 8.dp)
 ) {
@@ -136,9 +144,39 @@ internal fun AppBackgroundSettingItem(
                         inactiveButtonColor = MaterialTheme.colorScheme.surfaceContainerLow,
                         activeButtonColor = MaterialTheme.colorScheme.secondaryContainer
                     )
-                    AppBackgroundTransparency(
-                        savedValue = value.transparency,
-                        onValueChange = onTransparencyChange
+                    val transparency = LocalAppBackgroundTransparency.current
+                    AppBackgroundSlider(
+                        title = stringResource(R.string.transparency),
+                        icon = Icons.Rounded.Opacity,
+                        value = { (transparency.floatValue * 100).roundToInt() },
+                        onPreview = { transparency.floatValue = it / 100f },
+                        onCancel = { transparency.floatValue = value.transparency },
+                        onValueChange = { onTransparencyChange(it / 100f) },
+                        range = 0..100,
+                        suffix = "%",
+                        shape = ShapeDefaults.top
+                    )
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        val blurRadius = LocalAppBackgroundBlurRadius.current
+                        AppBackgroundSlider(
+                            title = stringResource(R.string.blur_radius),
+                            icon = Icons.Outlined.BlurCircular,
+                            value = { blurRadius.intValue },
+                            onPreview = { blurRadius.intValue = it },
+                            onCancel = { blurRadius.intValue = value.blurRadius },
+                            onValueChange = onBlurRadiusChange,
+                            range = AppBackground.BlurRadiusRange,
+                            suffix = " Dp",
+                            shape = ShapeDefaults.center
+                        )
+                    }
+                    PreferenceRowSwitch(
+                        title = stringResource(R.string.app_background_palette),
+                        subtitle = stringResource(R.string.app_background_palette_sub),
+                        startIcon = Icons.Outlined.Palette,
+                        checked = value.useBackgroundColors,
+                        onClick = onUseBackgroundColorsChange,
+                        shape = ShapeDefaults.center
                     )
                     AnimatedContent(
                         targetState = value.mode,
@@ -207,35 +245,39 @@ internal fun AppBackgroundSettingItem(
 }
 
 @Composable
-private fun AppBackgroundTransparency(
-    savedValue: Float,
-    onValueChange: (Float) -> Unit
+private fun AppBackgroundSlider(
+    title: String,
+    icon: ImageVector,
+    value: () -> Int,
+    onPreview: (Int) -> Unit,
+    onCancel: () -> Unit,
+    onValueChange: (Int) -> Unit,
+    range: IntRange,
+    suffix: String,
+    shape: Shape
 ) {
-    val transparency = LocalAppBackgroundTransparency.current
-    var dragging by remember(transparency) { mutableStateOf(false) }
-
-    DisposableEffect(transparency) {
-        onDispose {
-            if (dragging) transparency.floatValue = savedValue
-        }
+    var dragging by remember { mutableStateOf(false) }
+    val cancelPreview by rememberUpdatedState(onCancel)
+    DisposableEffect(Unit) {
+        onDispose { if (dragging) cancelPreview() }
     }
 
     EnhancedSliderItem(
-        value = (transparency.floatValue * 100).roundToInt(),
-        title = stringResource(R.string.transparency),
-        icon = Icons.Rounded.Opacity,
-        valueRange = 0f..100f,
-        valueSuffix = "%",
+        value = value(),
+        title = title,
+        icon = icon,
+        valueRange = range.first.toFloat()..range.last.toFloat(),
+        valueSuffix = suffix,
         internalStateTransformation = { it.roundToInt() },
         onValueChange = {
             dragging = true
-            transparency.floatValue = it.roundToInt() / 100f
+            onPreview(it.roundToInt())
         },
         onValueChangeFinished = {
             dragging = false
-            onValueChange(it.roundToInt() / 100f)
+            onValueChange(it.roundToInt())
         },
-        shape = ShapeDefaults.top
+        shape = shape
     )
 }
 

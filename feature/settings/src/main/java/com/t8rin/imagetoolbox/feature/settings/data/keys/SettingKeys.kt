@@ -18,7 +18,6 @@
 package com.t8rin.imagetoolbox.feature.settings.data.keys
 
 import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.byteArrayPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -88,11 +87,12 @@ internal val THEME_CONTRAST_LEVEL = doublePreferencesKey("THEME_CONTRAST_LEVEL")
 internal val THEME_STYLE = intPreferencesKey("THEME_STYLE")
 internal val APP_BACKGROUND_ENABLED = booleanPreferencesKey("APP_BACKGROUND_ENABLED")
 internal val APP_BACKGROUND_TRANSPARENCY = floatPreferencesKey("APP_BACKGROUND_TRANSPARENCY")
+internal val APP_BACKGROUND_BLUR_RADIUS = intPreferencesKey("APP_BACKGROUND_BLUR_RADIUS")
+internal val APP_BACKGROUND_USE_COLORS = booleanPreferencesKey("APP_BACKGROUND_USE_COLORS")
 internal val APP_BACKGROUND_MODE = stringPreferencesKey("APP_BACKGROUND_MODE")
 internal val APP_BACKGROUND_GRADIENT = stringPreferencesKey("APP_BACKGROUND_GRADIENT")
 internal val APP_BACKGROUND_PHOTO = stringPreferencesKey("APP_BACKGROUND_PHOTO")
 internal val APP_BACKGROUND_PHOTO_DATA = stringPreferencesKey("APP_BACKGROUND_PHOTO_DATA")
-internal val APP_BACKGROUND_CUSTOM_PHOTO = byteArrayPreferencesKey("APP_BACKGROUND_CUSTOM_PHOTO")
 internal val INVERT_THEME = booleanPreferencesKey("INVERT_THEME")
 internal val SCREEN_SEARCH_ENABLED = booleanPreferencesKey("SCREEN_SEARCH_ENABLED")
 internal val SHOW_HELP_TIPS_BUTTON = booleanPreferencesKey("SHOW_HELP_TIPS_BUTTON")

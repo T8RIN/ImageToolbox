@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.core.ui.theme
 
 import android.annotation.SuppressLint
 import android.os.Build
+import androidx.compose.animation.core.EaseOutQuad
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
@@ -36,13 +37,16 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.util.lerp
 import com.t8rin.dynamic.theme.ColorTuple
 import com.t8rin.dynamic.theme.DynamicTheme
+import com.t8rin.dynamic.theme.DynamicThemeState
 import com.t8rin.dynamic.theme.rememberDynamicThemeState
 import com.t8rin.imagetoolbox.core.domain.model.GradientGeometry
 import com.t8rin.imagetoolbox.core.games.presentation.components.LocalArcadeButton
@@ -58,6 +62,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.AutoCornersShape
 @Composable
 fun ImageToolboxTheme(
     backgroundTransparency: Float = 0f,
+    backgroundColors: ColorTuple? = null,
     content: @Composable () -> Unit
 ) {
     val settingsState = LocalSettingsState.current
@@ -65,7 +70,8 @@ fun ImageToolboxTheme(
 
     DynamicTheme(
         typography = rememberTypography(settingsState.font),
-        state = rememberDynamicThemeState(rememberAppColorTuple()),
+        state = if (backgroundColors == null) rememberDynamicThemeState(rememberAppColorTuple())
+        else remember(backgroundColors) { DynamicThemeState(backgroundColors, isFixed = true) },
         colorBlindType = settingsState.colorBlindType,
         defaultColorTuple = settingsState.appColorTuple,
         dynamicColor = settingsState.isDynamicColors,
@@ -87,7 +93,7 @@ fun ImageToolboxTheme(
         isDarkTheme = settingsState.isNightMode,
         contrastLevel = settingsState.themeContrastLevel,
         style = settingsState.themeStyle,
-        isInvertColors = settingsState.isInvertThemeColors,
+        isInvertColors = settingsState.isInvertThemeColors && backgroundColors == null,
         colorAnimationSpec = tween(
             durationMillis = 400,
             easing = FancyTransitionEasing
@@ -108,12 +114,8 @@ fun ImageToolboxTheme(
             ) {
                 val colors = MaterialTheme.colorScheme
                 MaterialExpressiveTheme(
-                    colorScheme = remember(
-                        colors,
-                        backgroundTransparency,
-                        settingsState.isNightMode
-                    ) {
-                        colors.withAppBackground(backgroundTransparency, settingsState.isNightMode)
+                    colorScheme = remember(colors, backgroundTransparency) {
+                        colors.withAppBackground(backgroundTransparency)
                     },
                     motionScheme = CustomMotionScheme,
                     shapes = modifiedShapes(),
@@ -128,21 +130,35 @@ fun ImageToolboxTheme(
 fun ImageToolboxThemeSurface(
     content: @Composable BoxScope.() -> Unit
 ) {
-    val background = LocalSettingsState.current.appBackground
+    val settingsState = LocalSettingsState.current
+    val background = settingsState.appBackground
     val visibility by animateFloatAsState(
         targetValue = if (background.isEnabled) 1f else 0f,
         animationSpec = tween(350, easing = AlphaEasing)
     )
     val transparency =
         remember(background.transparency) { mutableFloatStateOf(background.transparency) }
-    val backdrop =
-        if (background.isEnabled || visibility > 0f) rememberAppBackgroundBackdrop() else null
+    val backgroundTransparency = transparency.floatValue * visibility
+    val backdrop = if (backgroundTransparency > 0f) rememberAppBackgroundBackdrop() else null
+    val backgroundColors = if (
+        background.hasBackgroundColors && transparency.floatValue > 0f && !settingsState.isDynamicColors
+    ) rememberAppBackgroundColors(background) else null
     CompositionLocalProvider(
+        LocalSettingsState provides remember(settingsState, backgroundColors) {
+            if (backgroundColors != null) settingsState.copy(appColorTuple = backgroundColors)
+            else settingsState
+        },
         LocalAppBackgroundBackdrop provides backdrop,
         LocalAppBackgroundGradientPreview provides remember { mutableStateOf<GradientGeometry?>(null) },
+        LocalAppBackgroundBlurRadius provides remember(background.blurRadius) {
+            mutableIntStateOf(background.blurRadius)
+        },
         LocalAppBackgroundTransparency provides transparency
     ) {
-        ImageToolboxTheme(backgroundTransparency = transparency.floatValue * visibility) {
+        ImageToolboxTheme(
+            backgroundTransparency = backgroundTransparency,
+            backgroundColors = backgroundColors
+        ) {
             Surface(
                 modifier = Modifier.fillMaxSize(),
                 color = MaterialTheme.colorScheme.surface.copy(alpha = 1f),
@@ -152,7 +168,9 @@ fun ImageToolboxThemeSurface(
                     if (backdrop != null) {
                         AppBackgroundLayer(
                             background = background,
-                            modifier = Modifier.matchParentSize().recordAppBackground(backdrop)
+                            modifier = Modifier
+                                .matchParentSize()
+                                .recordAppBackground(backdrop)
                         )
                     }
                     content()
@@ -162,22 +180,35 @@ fun ImageToolboxThemeSurface(
     }
 }
 
-private fun ColorScheme.withAppBackground(transparency: Float, isNightMode: Boolean): ColorScheme {
+private fun ColorScheme.withAppBackground(transparency: Float): ColorScheme {
     if (transparency == 0f) return this
-    val alpha = 1f - 0.75f * transparency
-    val containerAlpha = lerp(1f, alpha, if (isNightMode) 0.75f else 0.5f)
+    val darkSurface = surface.luminance() < onSurface.luminance()
+    val wallpaperAlpha = EaseOutQuad.transform(transparency) * if (darkSurface) 0.30f else 0.38f
+    val alpha = 1f - wallpaperAlpha
+    val ink = if (darkSurface) Color.White else Color.Black
+    fun Color.raisedSurface() = blend(onSurface, 0.2f * transparency).copy(alpha = alpha)
+    fun Color.containerInk(background: Color) = blend(
+        if (luminance() > background.luminance()) Color.White else Color.Black,
+        0.25f * transparency
+    )
+
     return copy(
         background = surface.copy(alpha = alpha),
         surface = surface.copy(alpha = alpha),
         surfaceDim = surfaceDim.copy(alpha = alpha),
         surfaceBright = surfaceBright.copy(alpha = alpha),
-        surfaceVariant = surfaceVariant.copy(alpha = containerAlpha),
-        onSurfaceVariant = onSurfaceVariant.blend(onSurface, 1f - alpha),
-        surfaceContainerLowest = surfaceContainerLowest.copy(alpha = containerAlpha),
-        surfaceContainerLow = surfaceContainerLow.copy(alpha = containerAlpha),
-        surfaceContainer = surfaceContainer.copy(alpha = containerAlpha),
-        surfaceContainerHigh = surfaceContainerHigh.copy(alpha = containerAlpha),
-        surfaceContainerHighest = surfaceContainerHighest.copy(alpha = containerAlpha)
+        surfaceVariant = surfaceVariant.copy(alpha = alpha),
+        onSurface = onSurface.blend(ink, transparency),
+        onSurfaceVariant = onSurfaceVariant.blend(ink, transparency),
+        onPrimaryContainer = onPrimaryContainer.containerInk(primaryContainer),
+        onSecondaryContainer = onSecondaryContainer.containerInk(secondaryContainer),
+        onTertiaryContainer = onTertiaryContainer.containerInk(tertiaryContainer),
+        onErrorContainer = onErrorContainer.containerInk(errorContainer),
+        surfaceContainerLowest = surfaceContainerLowest.copy(alpha = alpha),
+        surfaceContainerLow = surfaceContainerLow.copy(alpha = alpha),
+        surfaceContainer = surfaceContainer.raisedSurface(),
+        surfaceContainerHigh = surfaceContainerHigh.raisedSurface(),
+        surfaceContainerHighest = surfaceContainerHighest.raisedSurface()
     )
 }
 

@@ -181,6 +181,10 @@ interface SettingsInteractor : SimpleSettingsInteractor {
 
     suspend fun setAppBackgroundTransparency(value: Float)
 
+    suspend fun setAppBackgroundBlurRadius(value: Int)
+
+    suspend fun setUseAppBackgroundColors(value: Boolean)
+
     suspend fun setThemeStyle(value: Int)
 
     suspend fun setThemeContrast(value: Double)

@@ -160,7 +160,7 @@ fun LazyListScope.imageStickyHeader(
             } else {
                 val colors = MaterialTheme.colorScheme
                 val opacity = 0.85f
-                val backdrop = appBackgroundSurface(
+                val backdrop = Modifier.appBackgroundSurface(
                     color = colors.surface.copy(alpha = colors.surfaceContainer.alpha),
                     layerAlpha = opacity
                 )

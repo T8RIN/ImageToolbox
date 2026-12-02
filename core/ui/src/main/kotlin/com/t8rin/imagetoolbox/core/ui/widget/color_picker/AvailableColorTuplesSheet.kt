@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.core.ui.widget.color_picker
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -51,6 +52,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -321,11 +323,10 @@ fun AvailableColorTuplesSheet(
                         )
                     }
                     val edgeColor = MaterialTheme.colorScheme.surfaceContainer
-                    val edges = Modifier.fadingEdges(color = edgeColor, length = 8.dp)
-                    Box(contentAlignment = Alignment.Center) {
+                    Box {
                         Row(
                             modifier = Modifier
-                                .then(if (edgeColor.alpha < 1f) edges else Modifier)
+                                .fadingEdges(enabled = edgeColor.alpha < 1f, length = 8.dp)
                                 .enhancedHorizontalScroll(listState)
                                 .padding(16.dp),
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -341,7 +342,29 @@ fun AvailableColorTuplesSheet(
                             }
                         }
                         if (edgeColor.alpha == 1f) {
-                            Spacer(Modifier.fillMaxWidth().height(64.dp).then(edges))
+                            val edge = Modifier.size(width = 8.dp, height = 64.dp)
+                            Spacer(
+                                Modifier
+                                    .align(Alignment.CenterStart)
+                                    .then(edge)
+                                    .background(
+                                        Brush.horizontalGradient(
+                                            0f to edgeColor,
+                                            1f to Color.Transparent
+                                        )
+                                    )
+                            )
+                            Spacer(
+                                Modifier
+                                    .align(Alignment.CenterEnd)
+                                    .then(edge)
+                                    .background(
+                                        Brush.horizontalGradient(
+                                            0f to Color.Transparent,
+                                            1f to edgeColor
+                                        )
+                                    )
+                            )
                         }
                     }
                 }
@@ -465,8 +488,8 @@ fun AvailableColorTuplesSheet(
     )
     colorPicker()
 
-    LaunchedEffect(settingsState.isDynamicColors, visible) {
-        if (settingsState.isDynamicColors && visible) onDismiss()
+    LaunchedEffect(settingsState.usesAutomaticColors, visible) {
+        if (settingsState.usesAutomaticColors && visible) onDismiss()
     }
 }
 

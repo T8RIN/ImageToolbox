@@ -25,8 +25,17 @@ data class AppBackground(
     val gradient: GradientFill = GradientFill(angle = 90f),
     val photo: Photo = Photo.Coast,
     val customPhoto: String? = null,
-    val transparency: Float = 0.6f
+    val transparency: Float = 0.6f,
+    val blurRadius: Int = 0,
+    val useBackgroundColors: Boolean = false
 ) {
+    val hasBackgroundColors: Boolean
+        get() = isEnabled && useBackgroundColors && transparency > 0f
+
+    companion object {
+        val BlurRadiusRange = 0..32
+    }
+
     enum class Mode {
         Gradient, Photo
     }

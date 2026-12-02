@@ -29,7 +29,6 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.settings.data.keys.APP_OPEN_COUNT
 import com.t8rin.imagetoolbox.feature.settings.data.keys.SAVE_FOLDER_URI
-import com.t8rin.imagetoolbox.feature.settings.data.keys.migrateAppBackgroundPhoto
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -165,7 +164,6 @@ internal object SettingsBackup {
         }
         reporter.finish()
         preferences.toMutablePreferences().apply {
-            migrateAppBackgroundPhoto()
             this[SAVE_FOLDER_URI] = ""
         }
     }

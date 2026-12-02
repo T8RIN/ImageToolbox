@@ -71,7 +71,7 @@ fun ColorSchemeSettingItem(
     modifier: Modifier = Modifier.padding(horizontal = 8.dp),
 ) {
     val settingsState = LocalSettingsState.current
-    val enabled = !settingsState.isDynamicColors
+    val enabled = !settingsState.usesAutomaticColors
 
     var showPickColorSheet by rememberSaveable { mutableStateOf(false) }
     PreferenceRow(
@@ -87,7 +87,10 @@ fun ColorSchemeSettingItem(
         onDisabledClick = {
             AppToastHost.showToast(
                 icon = Icons.Rounded.Palette,
-                message = getString(R.string.cannot_change_palette_while_dynamic_colors_applied)
+                message = getString(
+                    if (settingsState.appBackground.hasBackgroundColors) R.string.app_background_palette_sub
+                    else R.string.cannot_change_palette_while_dynamic_colors_applied
+                )
             )
         },
         endContent = {

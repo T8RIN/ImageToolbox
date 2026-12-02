@@ -284,7 +284,7 @@ private fun EnhancedModalSheetImpl(
 
         previousJob?.cancelAndJoin()
 
-        internalCancelable.value = if (visible) cancelable else true
+        internalCancelable.value = !visible || cancelable
         isAnimating = true
         animationTargetVisible = visible
 
@@ -360,7 +360,7 @@ private fun EnhancedModalSheetImpl(
     ProvideContainerDefaults(
         color = EnhancedBottomSheetDefaults.contentContainerColor
     ) {
-        val backdrop = appBackgroundSurface(containerColor)
+        val backdrop = Modifier.appBackgroundSurface(containerColor)
         ModalSheet(
             sheetState = sheetState,
             onDismiss = {
@@ -461,7 +461,7 @@ object EnhancedBottomSheetDefaults {
         @Composable
         get() {
             val color = containerColor
-            val backdrop = appBackgroundSurface(color)
+            val backdrop = Modifier.appBackgroundSurface(color)
             return if (backdrop == Modifier) Modifier.background(color) else backdrop
         }
 

@@ -1932,6 +1932,8 @@
     <string name="gradient">Градиент</string>
     <string name="app_background">Фон приложения</string>
     <string name="app_background_sub">Выберите градиент или фото для приложения</string>
+    <string name="app_background_palette">Палитра фона</string>
+    <string name="app_background_palette_sub">Тема приложения использует цвета выбранного фона</string>
     <string name="app_background_photo">Фото</string>
     <string name="app_background_custom_photo">Своё фото</string>
     <string name="app_background_replace_photo">Заменить фото</string>

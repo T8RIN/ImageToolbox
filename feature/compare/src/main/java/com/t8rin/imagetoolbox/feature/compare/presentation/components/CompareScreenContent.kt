@@ -83,6 +83,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Percent
 import com.t8rin.imagetoolbox.core.resources.icons.Pix
 import com.t8rin.imagetoolbox.core.resources.icons.Tune
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
 import com.t8rin.imagetoolbox.core.ui.theme.blend
 import com.t8rin.imagetoolbox.core.ui.theme.onPrimaryContainerFixed
 import com.t8rin.imagetoolbox.core.ui.theme.primaryContainerFixed
@@ -377,7 +378,8 @@ internal fun CompareScreenContent(
                             .drawHorizontalStroke(
                                 top = true,
                                 enabled = !showButtonsAtTheTop
-                            ),
+                            )
+                            .appBackgroundBehind(),
                         floatingActionButton = {
                             EnhancedFloatingActionButton(
                                 onClick = imagePicker::pickImage,

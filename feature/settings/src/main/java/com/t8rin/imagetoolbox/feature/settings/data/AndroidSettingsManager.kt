@@ -276,7 +276,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_RANDOM_EMOJIS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.VIBRATION_STRENGTH
 import com.t8rin.imagetoolbox.feature.settings.data.keys.WEBLATE_INFO_DIALOG_OPEN_COUNT
 import com.t8rin.imagetoolbox.feature.settings.data.keys.arcadeGameOrder
-import com.t8rin.imagetoolbox.feature.settings.data.keys.migrateAppBackgroundPhoto
+import com.t8rin.imagetoolbox.feature.settings.data.keys.setDynamicColors
 import com.t8rin.imagetoolbox.feature.settings.data.keys.toGradientPalettes
 import com.t8rin.imagetoolbox.feature.settings.data.keys.toScreenOrder
 import com.t8rin.imagetoolbox.feature.settings.data.keys.toSettingsState
@@ -529,6 +529,11 @@ internal class AndroidSettingsManager @Inject constructor(
     override suspend fun setAppBackgroundTransparency(value: Float) =
         appBackground.setTransparency(value)
 
+    override suspend fun setAppBackgroundBlurRadius(value: Int) = appBackground.setBlurRadius(value)
+
+    override suspend fun setUseAppBackgroundColors(value: Boolean) =
+        appBackground.setUseBackgroundColors(value)
+
     override suspend fun setColorTuple(colorTuple: String) = edit {
         it[APP_COLOR_TUPLE] = colorTuple
     }
@@ -557,13 +562,7 @@ internal class AndroidSettingsManager @Inject constructor(
     }
 
     override suspend fun toggleDynamicColors() = edit {
-        it.toggle(
-            key = DYNAMIC_COLORS,
-            defaultValue = default.isDynamicColors
-        )
-        if (it[DYNAMIC_COLORS] == true) {
-            it[ALLOW_IMAGE_MONET] = false
-        }
+        it.setDynamicColors(!(it[DYNAMIC_COLORS] ?: default.isDynamicColors))
     }
 
     override suspend fun setBorderWidth(width: Float) = edit {
@@ -766,7 +765,6 @@ internal class AndroidSettingsManager @Inject constructor(
     )
 
     private suspend fun registerAppOpen() = edit {
-        it.migrateAppBackgroundPhoto()
         val v = it[APP_OPEN_COUNT] ?: default.appOpenCount
         it[APP_OPEN_COUNT] = v + 1
     }

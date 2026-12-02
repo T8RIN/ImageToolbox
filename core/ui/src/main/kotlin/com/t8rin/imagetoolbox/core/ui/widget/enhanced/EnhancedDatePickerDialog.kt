@@ -343,7 +343,7 @@ private fun EnhancedDatePickerDialogContainer(
         modifier = modifier,
         placeAboveAll = placeAboveAll,
     ) {
-        val backdrop = appBackgroundSurface(containerColor)
+        val backdrop = Modifier.appBackgroundSurface(containerColor)
         Surface(
             modifier = Modifier
                 .alertDialogBorder(

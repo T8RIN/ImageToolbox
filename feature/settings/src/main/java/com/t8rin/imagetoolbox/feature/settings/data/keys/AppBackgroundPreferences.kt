@@ -73,6 +73,19 @@ internal class AppBackgroundPreferences @Inject constructor(
         }
     }
 
+    suspend fun setBlurRadius(value: Int) {
+        dataStore.edit {
+            it[APP_BACKGROUND_BLUR_RADIUS] = value.coerceIn(AppBackground.BlurRadiusRange)
+        }
+    }
+
+    suspend fun setUseBackgroundColors(value: Boolean) {
+        dataStore.edit {
+            it[APP_BACKGROUND_USE_COLORS] = value
+            it.applyAppBackgroundColors()
+        }
+    }
+
     fun cancelPendingPhoto() {
         pendingPhoto.getAndSet(null)?.cancel()
     }
@@ -80,17 +93,22 @@ internal class AppBackgroundPreferences @Inject constructor(
 
 internal fun Preferences.toAppBackground(default: AppBackground): AppBackground {
     val mode = AppBackground.Mode.entries.firstOrNull { it.name == this[APP_BACKGROUND_MODE] }
-    val customPhoto = customPhoto()
+    val customPhoto = this[APP_BACKGROUND_PHOTO_DATA]?.takeIf {
+        it.startsWith(WEBP_DATA_URI_PREFIX) && it.length > WEBP_DATA_URI_PREFIX.length
+    }
     val photo = AppBackground.Photo.entries.firstOrNull { it.name == this[APP_BACKGROUND_PHOTO] }
         ?.takeUnless { it == AppBackground.Photo.Custom && customPhoto == null }
 
     return AppBackground(
-        isEnabled = this[APP_BACKGROUND_ENABLED] ?: (mode != null),
+        isEnabled = this[APP_BACKGROUND_ENABLED] ?: default.isEnabled,
         mode = mode ?: default.mode,
         gradient = this[APP_BACKGROUND_GRADIENT]?.toGradientFill() ?: default.gradient,
         photo = photo ?: default.photo,
         customPhoto = customPhoto,
-        transparency = this[APP_BACKGROUND_TRANSPARENCY].toTransparency(default)
+        transparency = this[APP_BACKGROUND_TRANSPARENCY].toTransparency(default),
+        blurRadius = this[APP_BACKGROUND_BLUR_RADIUS]?.coerceIn(AppBackground.BlurRadiusRange)
+            ?: default.blurRadius,
+        useBackgroundColors = this[APP_BACKGROUND_USE_COLORS] ?: default.useBackgroundColors
     )
 }
 
@@ -106,32 +124,36 @@ internal fun MutablePreferences.updateAppBackground(
     }
     this[APP_BACKGROUND_PHOTO] = value.photo.name
     this[APP_BACKGROUND_TRANSPARENCY] = value.transparency.toTransparency(default)
+    this[APP_BACKGROUND_BLUR_RADIUS] = value.blurRadius.coerceIn(AppBackground.BlurRadiusRange)
+    this[APP_BACKGROUND_USE_COLORS] = value.useBackgroundColors
+    applyAppBackgroundColors()
+}
+
+internal fun MutablePreferences.setDynamicColors(enabled: Boolean) {
+    this[DYNAMIC_COLORS] = enabled
+    if (enabled) {
+        this[ALLOW_IMAGE_MONET] = false
+        this[APP_BACKGROUND_USE_COLORS] = false
+    }
+}
+
+private fun MutablePreferences.applyAppBackgroundColors() {
+    if (this[APP_BACKGROUND_ENABLED] == true && this[APP_BACKGROUND_USE_COLORS] == true) {
+        this[DYNAMIC_COLORS] = false
+    }
 }
 
 internal fun MutablePreferences.setAppBackgroundPhoto(bytes: ByteArray) {
     require(bytes.isNotEmpty())
-    this[APP_BACKGROUND_PHOTO_DATA] = bytes.toPhotoDataUri()
-    remove(APP_BACKGROUND_CUSTOM_PHOTO)
+    this[APP_BACKGROUND_PHOTO_DATA] = WEBP_DATA_URI_PREFIX + bytes.toByteString().base64()
     this[APP_BACKGROUND_PHOTO] = AppBackground.Photo.Custom.name
     this[APP_BACKGROUND_ENABLED] = true
     this[APP_BACKGROUND_MODE] = AppBackground.Mode.Photo.name
+    applyAppBackgroundColors()
 }
-
-internal fun MutablePreferences.migrateAppBackgroundPhoto() {
-    if (APP_BACKGROUND_CUSTOM_PHOTO in this) {
-        customPhoto()?.let { this[APP_BACKGROUND_PHOTO_DATA] = it }
-        remove(APP_BACKGROUND_CUSTOM_PHOTO)
-    }
-}
-
-private fun Preferences.customPhoto(): String? = this[APP_BACKGROUND_PHOTO_DATA]?.takeIf {
-    it.startsWith(WEBP_DATA_URI_PREFIX) && it.length > WEBP_DATA_URI_PREFIX.length
-} ?: this[APP_BACKGROUND_CUSTOM_PHOTO]?.takeIf { it.isNotEmpty() }?.toPhotoDataUri()
 
 private fun Float?.toTransparency(default: AppBackground): Float =
     this?.takeIf(Float::isFinite)?.coerceIn(0f, 1f) ?: default.transparency
-
-private fun ByteArray.toPhotoDataUri(): String = WEBP_DATA_URI_PREFIX + toByteString().base64()
 
 private fun String.toGradientFill(): GradientFill? {
     val parts = split(',', limit = 6)

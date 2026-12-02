@@ -26,7 +26,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
@@ -36,6 +39,9 @@ import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.isUnspecified
 import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.modifier.modifierLocalConsumer
+import androidx.compose.ui.modifier.modifierLocalOf
+import androidx.compose.ui.modifier.modifierLocalProvider
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.takeOrElse
@@ -43,6 +49,7 @@ import com.t8rin.imagetoolbox.core.resources.utils.compositeOverSafe
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.LocalAppBackgroundBackdrop
 import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
+import com.t8rin.imagetoolbox.core.ui.theme.blend
 import com.t8rin.imagetoolbox.core.ui.theme.isSurfaceColor
 import com.t8rin.imagetoolbox.core.ui.theme.opaqueSurface
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
@@ -51,6 +58,8 @@ import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalContainerShape
 import com.t8rin.imagetoolbox.core.ui.utils.provider.SafeLocalContainerColor
 import com.t8rin.imagetoolbox.core.ui.utils.provider.isInsideParentContainer
 import kotlin.math.sqrt
+
+private val ModifierLocalRaiseChildSurface = modifierLocalOf { false }
 
 @Composable
 fun Modifier.container(
@@ -62,11 +71,10 @@ fun Modifier.container(
     autoShadowElevation: Dp = if (color != Color.Transparent) 1.dp else 0.dp,
     clip: Boolean = true,
     composeColorOnTopOfBackground: Boolean = true,
-    isShadowClip: Boolean = if (color.isUnspecified) true else color.alpha < 1f,
+    isShadowClip: Boolean = color.isUnspecified || color.alpha < 1f,
     isStandaloneContainer: Boolean = true,
     shadowColor: Color = Color.Black,
-    useAppBackground: Boolean = composeColorOnTopOfBackground,
-    appBackgroundAlpha: Float = MaterialTheme.colorScheme.surfaceContainer.alpha
+    useAppBackground: Boolean = composeColorOnTopOfBackground
 ): Modifier {
     val resultShape = LocalContainerShape.current ?: shape ?: ShapeDefaults.default
     val settingsState = LocalSettingsState.current
@@ -76,14 +84,43 @@ fun Modifier.container(
     }
 
     val colorScheme = MaterialTheme.colorScheme
-
+    val backdrop = LocalAppBackgroundBackdrop.current
+    val brush = LocalContainerBrush.current
+    val isNested = isInsideParentContainer
     val baseColor = color.takeOrElse { SafeLocalContainerColor }
-    val opaqueColor = baseColor.opaqueSurface()
-    val containerColor = if (!color.isUnspecified && composeColorOnTopOfBackground) {
+    val isSurface = colorScheme.isSurfaceColor(baseColor)
+    val hasBackdrop = backdrop != null && useAppBackground && brush == null
+    val hasOwnAlpha = hasBackdrop && !isSurface && baseColor.alpha < 1f
+    var opaqueColor = baseColor.opaqueSurface()
+    var nesting: Modifier = Modifier
+    if (hasBackdrop && !hasOwnAlpha) {
+        var raiseChildren = baseColor != colorScheme.surfaceContainerHighest
+        if (baseColor == colorScheme.surfaceContainerLow) {
+            var useHighSurface by remember { mutableStateOf(isNested) }
+            nesting = remember {
+                Modifier.modifierLocalConsumer {
+                    useHighSurface = ModifierLocalRaiseChildSurface.current
+                }
+            }
+            val role = if (useHighSurface) colorScheme.surfaceContainerHighest
+            else colorScheme.surfaceContainerHigh
+            opaqueColor = opaqueColor.blend(
+                color = role.copy(alpha = 1f),
+                fraction = sqrt(1f - colorScheme.surface.alpha)
+            )
+            raiseChildren = !useHighSurface
+        }
+        val childSurface = remember(raiseChildren) {
+            Modifier.modifierLocalProvider(ModifierLocalRaiseChildSurface) { raiseChildren }
+        }
+        nesting = nesting.then(childSurface)
+    }
+    val containerColor =
+        if (!color.isUnspecified && composeColorOnTopOfBackground && !hasOwnAlpha) {
         opaqueColor.compositeOverSafe(colorScheme.background.copy(alpha = 1f))
     } else opaqueColor
 
-    val enableShadow = if (isStandaloneContainer) settingsState.drawContainerShadows else true
+    val enableShadow = !isStandaloneContainer || settingsState.drawContainerShadows
 
     val outlineColor = remember(borderColor, colorScheme.onSecondaryContainer, containerColor) {
         borderColor ?: colorScheme.outlineVariant(
@@ -92,21 +129,16 @@ fun Modifier.container(
         )
     }
 
-    val brush = LocalContainerBrush.current
-    val isNested = isInsideParentContainer
     val surfaceAlpha = when {
-        !useAppBackground || brush != null -> 1f
-        isNested && (!settingsState.isNightMode || colorScheme.isSurfaceColor(baseColor)) -> {
-            1f - sqrt(1f - appBackgroundAlpha)
-        }
-
-        else -> appBackgroundAlpha
+        !hasBackdrop || hasOwnAlpha -> 1f
+        isNested && !isSurface && !settingsState.isNightMode -> 1f - sqrt(1f - colorScheme.surface.alpha)
+        else -> colorScheme.surface.alpha
     }
     val fillColor = containerColor.copy(alpha = containerColor.alpha * surfaceAlpha)
-    val drawFill = surfaceAlpha == 1f || containerColor.alpha != 1f ||
-            isNested || LocalAppBackgroundBackdrop.current == null
+    val drawFill = surfaceAlpha == 1f || containerColor.alpha != 1f || (isNested && !isSurface)
 
     return this
+        .then(nesting)
         .materialShadow(
             shape = resultShape,
             elevation = animateDpAsState(

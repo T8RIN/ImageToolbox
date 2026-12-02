@@ -190,7 +190,7 @@ fun FullscreenEditOption(
         )
 
         Surface(
-            color = MaterialTheme.colorScheme.surface.copy(alpha = 1f),
+            color = if (useScaffold) MaterialTheme.colorScheme.surface else Color.Transparent,
             contentColor = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier
                 .fillMaxSize()
@@ -202,6 +202,7 @@ fun FullscreenEditOption(
                         clip = true
                     }
                 }
+                .appBackgroundBehind()
         ) {
             Column {
                 if (useScaffold) {
@@ -299,7 +300,8 @@ fun FullscreenEditOption(
                                                 .drawHorizontalStroke(
                                                     top = false,
                                                     enabled = showControls
-                                                ),
+                                                )
+                                                .appBackgroundBehind(),
                                             actions = {
                                                 actions()
                                                 if (showControls) {
@@ -401,8 +403,7 @@ fun FullscreenEditOption(
                                     Modifier
                                         .container(
                                             shape = RectangleShape,
-                                            resultPadding = 0.dp,
-                                            useAppBackground = false
+                                            resultPadding = 0.dp
                                         )
                                         .weight(0.8f)
                                         .fillMaxHeight()

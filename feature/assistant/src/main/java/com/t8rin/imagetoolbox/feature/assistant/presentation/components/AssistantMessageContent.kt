@@ -78,7 +78,7 @@ internal fun AssistantMessageContent(
             val colors = MaterialTheme.colorScheme
             val containerColor =
                 colors.secondaryContainer.copy(alpha = colors.surfaceContainer.alpha)
-            val backdrop = appBackgroundSurface(containerColor)
+            val backdrop = Modifier.appBackgroundSurface(containerColor)
             Surface(
                 modifier = Modifier
                     .align(Alignment.End)

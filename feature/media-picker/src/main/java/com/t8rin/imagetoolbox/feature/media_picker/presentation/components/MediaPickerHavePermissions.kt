@@ -64,9 +64,9 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.KeyboardArrowDown
 import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundSurface
+import com.t8rin.imagetoolbox.core.ui.theme.toAmoled
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedChip
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBarDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.drawHorizontalStroke
@@ -153,8 +153,8 @@ internal fun MediaPickerHavePermissions(
         topBar = {
             val hasAlbums = selectedAlbumIndex != Album.TRASH_ID && albums.size > 1
             val isRefreshing = mediaState.isRefreshing
-            val containerColor = EnhancedTopAppBarDefaults.backdropColor()
-            val backdrop = appBackgroundSurface(containerColor)
+            val containerColor = MaterialTheme.colorScheme.surfaceContainer
+            val backdrop = Modifier.appBackgroundSurface(containerColor.toAmoled())
 
             Column(
                 Modifier

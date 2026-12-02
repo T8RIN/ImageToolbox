@@ -37,7 +37,9 @@ fun GradientEdge(
     startColor: Color,
     endColor: Color
 ) {
-    val backdrop = if (endColor == Color.Transparent) appBackgroundSurface(startColor) else Modifier
+    val backdrop = if (endColor == Color.Transparent) {
+        Modifier.appBackgroundSurface(startColor)
+    } else Modifier
     val start = if (backdrop == Modifier) startColor else Color.Black
     val stops = arrayOf(0f to start, 0.7f to start, 1f to endColor)
     val brush = when (orientation) {

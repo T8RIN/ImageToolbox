@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.ArrowBack
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
 import com.t8rin.imagetoolbox.core.ui.utils.helper.PredictiveBackObserver
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBar
@@ -126,6 +127,7 @@ internal fun FullscreenDebugMenu(
                         }
                 ) {
                     Scaffold(
+                        modifier = Modifier.appBackgroundBehind(),
                         topBar = {
                             EnhancedTopAppBar(
                                 title = {

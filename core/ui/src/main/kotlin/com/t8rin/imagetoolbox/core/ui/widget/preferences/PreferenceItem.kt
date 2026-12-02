@@ -47,9 +47,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.util.lerp
-import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
-import com.t8rin.imagetoolbox.core.ui.utils.provider.isInsideParentContainer
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 
 private val DefaultStartTransition: AnimatedContentTransitionScope<ImageVector>.() -> ContentTransform =
@@ -154,11 +151,8 @@ object PreferenceItemDefaults {
         @Composable
         get() {
             val surfaceAlpha = MaterialTheme.colorScheme.surface.alpha
-            val alpha = lerp(1f, 0.5f, surfaceAlpha)
             return LocalContentColor.current.copy(
-                alpha = if (isInsideParentContainer && !LocalSettingsState.current.isNightMode) {
-                    lerp(1f, alpha, surfaceAlpha)
-                } else alpha
+                alpha = (0.5f + 2f * (1f - surfaceAlpha)).coerceAtMost(1f)
             )
         }
 

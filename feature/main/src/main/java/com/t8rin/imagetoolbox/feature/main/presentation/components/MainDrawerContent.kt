@@ -123,7 +123,7 @@ internal fun MainDrawerContent(
     )
 
     val containerColor = MaterialTheme.colorScheme.surface
-    val backdrop = appBackgroundSurface(containerColor)
+    val backdrop = Modifier.appBackgroundSurface(containerColor)
     val settingsStateHolder = rememberSaveableStateHolder()
     var sheetWidth by remember { mutableIntStateOf(0) }
     // Once the drawer is offscreen, its gesture handlers can no longer receive pointer up.
@@ -164,7 +164,9 @@ internal fun MainDrawerContent(
         drawerShape = shape,
         windowInsets = WindowInsets(0)
     ) {
-        Box(modifier = Modifier.fillMaxSize().then(backdrop)) {
+        Box(modifier = Modifier
+            .fillMaxSize()
+            .then(backdrop)) {
             if (showSettings) {
                 settingsStateHolder.SaveableStateProvider("settings") {
                     LocalLayoutDirection.ProvidesValue(

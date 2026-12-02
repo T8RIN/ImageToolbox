@@ -30,7 +30,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -51,6 +50,7 @@ import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
 import com.arkivanov.essenty.backhandler.BackHandler
 import com.t8rin.imagetoolbox.core.ui.theme.LocalAppBackgroundBackdrop
 import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundSurface
 
 fun fancySlideTransition(
     isForward: Boolean,
@@ -110,11 +110,12 @@ fun <Configuration : Any, NavigationChild : Any> toolboxPredictiveBackAnimation(
 private fun <C : Any, T : Any> StackAnimation<C, T>.withAppBackground(): StackAnimation<C, T> =
     StackAnimation { stack, modifier, content ->
         val hasBackdrop = LocalAppBackgroundBackdrop.current != null
-        val canvas =
-            if (hasBackdrop) modifier.background(MaterialTheme.colorScheme.surface) else modifier
+        val canvas = modifier.appBackgroundSurface(MaterialTheme.colorScheme.surface)
         this(stack, canvas) { child ->
             if (hasBackdrop) {
-                Spacer(Modifier.fillMaxSize().appBackgroundBehind())
+                Spacer(Modifier
+                    .fillMaxSize()
+                    .appBackgroundBehind())
             }
             content(child)
         }

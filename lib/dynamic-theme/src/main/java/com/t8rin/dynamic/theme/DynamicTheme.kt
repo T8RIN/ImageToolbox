@@ -577,20 +577,22 @@ val DynamicThemeStateSaver = listSaver(
 
 @Stable
 class DynamicThemeState(
-    initialColorTuple: ColorTuple
+    initialColorTuple: ColorTuple,
+    private val isFixed: Boolean = false
 ) {
     private val _colorTuple: MutableState<ColorTuple> = mutableStateOf(initialColorTuple.asSrgb())
     val colorTuple: State<ColorTuple> = _colorTuple
 
     fun updateColor(color: Color) {
-        _colorTuple.value = ColorTuple(primary = color.asSrgb(), secondary = null, tertiary = null)
+        updateColorTuple(ColorTuple(color))
     }
 
     fun updateColorTuple(newColorTuple: ColorTuple) {
-        _colorTuple.value = newColorTuple.asSrgb()
+        if (!isFixed) _colorTuple.value = newColorTuple.asSrgb()
     }
 
     fun updateColorByImage(bitmap: Bitmap) {
+        if (isFixed) return
         CoroutineScope(Dispatchers.Main).launch {
             updateColor(bitmap.saturate(2f).extractPrimaryColor())
         }

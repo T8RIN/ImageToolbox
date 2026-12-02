@@ -37,8 +37,6 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
-import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
 import com.t8rin.imagetoolbox.core.ui.theme.toAmoled
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.drawHorizontalStroke
@@ -59,8 +57,7 @@ fun EnhancedTopAppBar(
     val usesBackdrop = colors == null && MaterialTheme.colorScheme.surface.alpha < 1f
     val palette = colors ?: EnhancedTopAppBarDefaults.colors(containerColor)
     val barColors = if (usesBackdrop) {
-        val tint = EnhancedTopAppBarDefaults.backdropColor(containerColor)
-        palette.copy(containerColor = tint, scrolledContainerColor = tint)
+        palette.copy(scrolledContainerColor = palette.containerColor)
     } else palette
     val barModifier = modifier
         .drawHorizontalStroke(enabled = drawHorizontalStroke)
@@ -131,19 +128,6 @@ object EnhancedTopAppBarDefaults {
         @Composable
         get() = WindowInsets.safeDrawing
             .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
-
-    @Composable
-    fun backdropColor(color: Color = MaterialTheme.colorScheme.surfaceContainer): Color {
-        val scheme = MaterialTheme.colorScheme
-        val transparency = 1f - scheme.surface.alpha
-        if (transparency == 0f) return color
-
-        val shade = if (LocalSettingsState.current.isNightMode) {
-            (2f * transparency).coerceAtMost(1f)
-        } else 0f
-        return lerp(color.toAmoled(), scheme.surfaceContainerLowest.toAmoled(), shade)
-            .copy(alpha = 1f - transparency * 2f / 3f)
-    }
 
     @Composable
     fun colors(

@@ -2958,6 +2958,8 @@
     <string name="gradient">Gradient</string>
     <string name="app_background">App background</string>
     <string name="app_background_sub">Choose a gradient or photo for the app</string>
+    <string name="app_background_palette">Background palette</string>
+    <string name="app_background_palette_sub">The app theme uses colors from the selected background</string>
     <string name="app_background_photo">Photo</string>
     <string name="app_background_custom_photo">Your photo</string>
     <string name="app_background_replace_photo">Replace photo</string>

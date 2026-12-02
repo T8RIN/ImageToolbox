@@ -17,6 +17,9 @@
 
 package com.t8rin.imagetoolbox.core.ui.theme
 
+import android.app.WallpaperColors
+import android.graphics.Bitmap
+import android.os.Build
 import android.view.ViewTreeObserver
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
@@ -32,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.neverEqualPolicy
 import androidx.compose.runtime.produceState
@@ -41,13 +45,14 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.paint
+import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.layer.CompositingStrategy
@@ -62,21 +67,30 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.dp
 import coil3.compose.asPainter
 import coil3.imageLoader
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
+import coil3.request.allowHardware
 import coil3.size.Precision
 import coil3.size.Scale
+import coil3.toBitmap
+import com.t8rin.dynamic.theme.ColorTuple
+import com.t8rin.dynamic.theme.extractPrimaryColor
 import com.t8rin.imagetoolbox.core.domain.model.GradientFill
 import com.t8rin.imagetoolbox.core.domain.model.GradientGeometry
+import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
 import com.t8rin.imagetoolbox.core.ui.utils.animation.AlphaEasing
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toBrush
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlin.math.ceil
 
 val LocalAppBackgroundTransparency = staticCompositionLocalOf { mutableFloatStateOf(0f) }
+val LocalAppBackgroundBlurRadius = staticCompositionLocalOf { mutableIntStateOf(0) }
 val LocalAppBackgroundGradientPreview =
     staticCompositionLocalOf { mutableStateOf<GradientGeometry?>(null) }
 internal val LocalAppBackgroundBackdrop = staticCompositionLocalOf<AppBackgroundBackdrop?> { null }
@@ -91,19 +105,30 @@ internal fun rememberAppBackgroundBackdrop(): AppBackgroundBackdrop {
     return remember(layer) { AppBackgroundBackdrop(layer) }
 }
 
-internal fun Modifier.recordAppBackground(backdrop: AppBackgroundBackdrop): Modifier =
-    onGloballyPositioned { backdrop.coordinates = it }.drawWithContent {
-        backdrop.layer.record { this@drawWithContent.drawContent() }
-        drawLayer(backdrop.layer)
+@Composable
+internal fun Modifier.recordAppBackground(backdrop: AppBackgroundBackdrop): Modifier {
+    val blurRadius = LocalAppBackgroundBlurRadius.current
+    return onGloballyPositioned { backdrop.coordinates = it }.drawWithCache {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val radius = blurRadius.intValue.dp.toPx()
+            backdrop.layer.renderEffect = if (radius > 0f) {
+                BlurEffect(radius, radius, TileMode.Clamp)
+            } else null
+        }
+        onDrawWithContent {
+            backdrop.layer.record { this@onDrawWithContent.drawContent() }
+            drawLayer(backdrop.layer)
+        }
     }
+}
 
 @Composable
-fun appBackgroundSurface(
+fun Modifier.appBackgroundSurface(
     color: Color,
     layerAlpha: Float = 1f
 ): Modifier = if (color.isSpecified && color.alpha < 1f) {
-    Modifier.appBackgroundBehind(tint = color, layerAlpha = layerAlpha)
-} else Modifier
+    appBackgroundBehind(tint = color, layerAlpha = layerAlpha)
+} else this
 
 @Composable
 fun Modifier.appBackgroundBehind(
@@ -160,6 +185,44 @@ val AppBackground.Photo.drawable: Int?
         AppBackground.Photo.Sunset -> R.drawable.app_background_sunset
         AppBackground.Photo.Custom -> null
     }
+
+@Composable
+internal fun rememberAppBackgroundColors(background: AppBackground): ColorTuple? {
+    val palette =
+        background.gradient.palette.takeIf { background.mode == AppBackground.Mode.Gradient }
+    val photo = if (palette == null) background.photo.drawable ?: background.customPhoto else null
+    val context = LocalContext.current
+
+    return produceState<ColorTuple?>(null, palette, photo, context) {
+        withContext(Dispatchers.Default) {
+            val bitmap = if (palette != null) {
+                val samples = IntArray(64) { palette.colorIntAt((it + 0.5) / 64) }
+                Bitmap.createBitmap(samples, samples.size, 1, Bitmap.Config.ARGB_8888)
+            } else {
+                val request = ImageRequest.Builder(context)
+                    .data(photo)
+                    .size(112)
+                    .allowHardware(false)
+                    .precision(Precision.EXACT)
+                    .build()
+                (context.imageLoader.execute(request) as? SuccessResult)?.image?.toBitmap()
+            } ?: return@withContext null
+            bitmap.runSuspendCatching { backgroundColorTuple() }.getOrNull()
+        }?.let { value = it }
+    }.value
+}
+
+private fun Bitmap.backgroundColorTuple(): ColorTuple {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1) {
+        return ColorTuple(extractPrimaryColor(default = getPixel(width / 2, height / 2)))
+    }
+    val colors = WallpaperColors.fromBitmap(this)
+    return ColorTuple(
+        primary = Color(colors.primaryColor.toArgb()),
+        secondary = colors.secondaryColor?.let { Color(it.toArgb()) },
+        tertiary = colors.tertiaryColor?.let { Color(it.toArgb()) }
+    )
+}
 
 @Composable
 internal fun AppBackgroundLayer(
@@ -246,7 +309,10 @@ internal fun AppBackgroundLayer(
 
             BackgroundFrame.Empty -> Modifier
         }
-        Box(Modifier.fillMaxSize().background(surface).then(fill))
+        Box(Modifier
+            .fillMaxSize()
+            .background(surface)
+            .then(fill))
     }
 }
 

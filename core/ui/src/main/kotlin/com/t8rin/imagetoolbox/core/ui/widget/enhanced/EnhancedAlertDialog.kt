@@ -299,7 +299,7 @@ private fun EnhancedAlertDialogContent(
     titleContentColor: Color,
     textContentColor: Color,
 ) {
-    val backdrop = appBackgroundSurface(containerColor)
+    val backdrop = Modifier.appBackgroundSurface(containerColor)
     Surface(
         modifier = modifier,
         shape = shape,

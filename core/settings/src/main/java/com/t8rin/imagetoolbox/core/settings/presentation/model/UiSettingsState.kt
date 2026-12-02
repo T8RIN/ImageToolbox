@@ -244,6 +244,9 @@ data class UiSettingsState(
     val markupLayerTextDefaults: MarkupLayerTextDefaults,
     val rawDevelopSettings: RawDevelopSettings,
 ) {
+    val usesAutomaticColors: Boolean
+        get() = isDynamicColors || appBackground.hasBackgroundColors
+
     val activeMagnifierDotColor: Color
         get() = if (magnifierDotEnabled) magnifierDotColor else Color.Unspecified
 }
@@ -398,7 +401,7 @@ fun SettingsState.toUiState(
             UiSettingsState(
                 isNightMode = isNightMode,
                 isDynamicColors = isDynamicColors,
-                allowChangeColorByImage = allowChangeColorByImage,
+                allowChangeColorByImage = allowChangeColorByImage && !appBackground.hasBackgroundColors,
                 emojisCount = emojisCount,
                 isAmoledMode = isAmoledMode,
                 isAmoledModeExtended = isAmoledModeExtended,

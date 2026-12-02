@@ -114,8 +114,7 @@ internal fun SettingsBackdropWrapper(
         canExpandSettings && (noAnimations || scaffoldState.isRevealed || isTargetRevealed)
     val gridState = rememberLazyStaggeredGridState()
 
-    val layerColor =
-        MaterialTheme.colorScheme.surface.takeIf { it.alpha == 1f } ?: Color.Transparent
+    val surface = MaterialTheme.colorScheme.surface
     BackdropScaffold(
         scaffoldState = scaffoldState,
         appBar = {},
@@ -131,10 +130,6 @@ internal fun SettingsBackdropWrapper(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .then(
-                        if (showBackLayer && layerColor == Color.Transparent) Modifier.appBackgroundBehind()
-                        else Modifier
-                    )
                     .drawWithContent {
                         drawContent()
                         drawRect(color)
@@ -206,6 +201,7 @@ internal fun SettingsBackdropWrapper(
                         .fillMaxWidth()
                         .height(LocalScreenSize.current.height)
                         .alpha(1f - animatedPredictiveBackProgress)
+                        .appBackgroundBehind()
                 ) {
                     SettingsContent(
                         component = settingsComponent,
@@ -219,8 +215,8 @@ internal fun SettingsBackdropWrapper(
             .calculateBottomPadding(),
         persistentAppBar = false,
         frontLayerElevation = 0.dp,
-        backLayerBackgroundColor = layerColor,
-        frontLayerBackgroundColor = layerColor,
+        backLayerBackgroundColor = surface,
+        frontLayerBackgroundColor = if (surface.alpha == 1f) surface else Color.Transparent,
         frontLayerScrimColor = Color.Transparent,
         frontLayerShape = RectangleShape,
         gesturesEnabled = scaffoldState.isRevealed

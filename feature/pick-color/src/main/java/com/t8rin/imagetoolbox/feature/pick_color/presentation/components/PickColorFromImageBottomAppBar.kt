@@ -43,6 +43,7 @@ import com.t8rin.colors.parser.ColorNameParser
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.AddPhotoAlt
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
 import com.t8rin.imagetoolbox.core.ui.theme.toAmoled
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedFloatingActionButton
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.drawHorizontalStroke
@@ -70,7 +71,8 @@ internal fun PickColorFromImageBottomAppBar(
         BottomAppBar(
             containerColor = BottomAppBarDefaults.containerColor.toAmoled(),
             modifier = Modifier
-                .drawHorizontalStroke(true),
+                .drawHorizontalStroke(true)
+                .appBackgroundBehind(),
             actions = {
                 switch()
                 Spacer(Modifier.width(16.dp))

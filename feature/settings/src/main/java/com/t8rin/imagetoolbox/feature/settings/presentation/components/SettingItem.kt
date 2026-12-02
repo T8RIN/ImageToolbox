@@ -111,7 +111,9 @@ internal fun SettingItem(
                 AppBackgroundSettingItem(
                     onValueChange = component::setAppBackground,
                     onPickPhoto = component::setAppBackgroundPhoto,
-                    onTransparencyChange = component::setAppBackgroundTransparency
+                    onTransparencyChange = component::setAppBackgroundTransparency,
+                    onBlurRadiusChange = component::setAppBackgroundBlurRadius,
+                    onUseBackgroundColorsChange = component::setUseAppBackgroundColors
                 )
             }
 
