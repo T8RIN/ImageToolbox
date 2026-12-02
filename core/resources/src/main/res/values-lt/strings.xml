@@ -9353,4 +9353,14 @@
     <string name="collage_transition_constellations">Žvaigždynai</string>
     <string name="hugging_face_host">Apkabinantis veidą šeimininkas</string>
     <string name="hugging_face_host_sub">Įveskite Hugging Face veidrodžio prieglobą, pvz., hf-mirror.com</string>
+    <string name="app_background">Programos fonas</string>
+    <string name="app_background_sub">Pasirinkite programos gradientą arba nuotrauką</string>
+    <string name="app_background_palette">Fono paletė</string>
+    <string name="app_background_palette_sub">Programos tema naudoja spalvas iš pasirinkto fono</string>
+    <string name="app_background_photo">Nuotrauka</string>
+    <string name="app_background_custom_photo">Jūsų nuotrauka</string>
+    <string name="app_background_replace_photo">Pakeiskite nuotrauką</string>
+    <string name="app_background_coast">Pakrantė</string>
+    <string name="app_background_hills">Miglotos kalvos</string>
+    <string name="app_background_mountains">Mėlyna valanda</string>
 </resources>

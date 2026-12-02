@@ -9353,4 +9353,14 @@
     <string name="collage_transition_constellations">Súhvezdia</string>
     <string name="hugging_face_host">Hostiteľ objímajúcej tváre</string>
     <string name="hugging_face_host_sub">Zadajte hostiteľa zrkadla Hugging Face, napríklad hf-mirror.com</string>
+    <string name="app_background">Pozadie aplikácie</string>
+    <string name="app_background_sub">Vyberte prechod alebo fotografiu pre aplikáciu</string>
+    <string name="app_background_palette">Paleta pozadia</string>
+    <string name="app_background_palette_sub">Téma aplikácie používa farby z vybratého pozadia</string>
+    <string name="app_background_photo">Fotografia</string>
+    <string name="app_background_custom_photo">Vaša fotografia</string>
+    <string name="app_background_replace_photo">Nahradiť fotografiu</string>
+    <string name="app_background_coast">Pobrežie</string>
+    <string name="app_background_hills">Hmlisté kopce</string>
+    <string name="app_background_mountains">Modrá hodina</string>
 </resources>

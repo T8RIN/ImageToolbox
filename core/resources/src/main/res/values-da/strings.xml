@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">Konstellationer</string>
     <string name="hugging_face_host">Knusende ansigtsvært</string>
     <string name="hugging_face_host_sub">Indtast en Hugging Face-spejlvært, såsom hf-mirror.com</string>
+    <string name="app_background">App baggrund</string>
+    <string name="app_background_sub">Vælg en gradient eller et billede til appen</string>
+    <string name="app_background_palette">Baggrundspalet</string>
+    <string name="app_background_palette_sub">App-temaet bruger farver fra den valgte baggrund</string>
+    <string name="app_background_photo">Foto</string>
+    <string name="app_background_custom_photo">Dit foto</string>
+    <string name="app_background_replace_photo">Udskift foto</string>
+    <string name="app_background_coast">Kyst</string>
+    <string name="app_background_hills">Tågede bakker</string>
+    <string name="app_background_mountains">Blå time</string>
 </resources>

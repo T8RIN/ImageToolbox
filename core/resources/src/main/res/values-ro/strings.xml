@@ -9352,4 +9352,14 @@
     <string name="collage_transition_constellations">Constelații</string>
     <string name="hugging_face_host">Gazdă îmbrățișată</string>
     <string name="hugging_face_host_sub">Introduceți o gazdă de oglindă Hugging Face, cum ar fi hf-mirror.com</string>
+    <string name="app_background">Fundalul aplicației</string>
+    <string name="app_background_sub">Alegeți un gradient sau o fotografie pentru aplicație</string>
+    <string name="app_background_palette">Paleta de fundal</string>
+    <string name="app_background_palette_sub">Tema aplicației folosește culori din fundalul selectat</string>
+    <string name="app_background_photo">Fotografie</string>
+    <string name="app_background_custom_photo">Poza ta</string>
+    <string name="app_background_replace_photo">Înlocuiește fotografia</string>
+    <string name="app_background_coast">Coasta</string>
+    <string name="app_background_hills">Dealuri cețoase</string>
+    <string name="app_background_mountains">Ora albastră</string>
 </resources>

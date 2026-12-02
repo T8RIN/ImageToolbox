@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">Tähtikuvioita</string>
     <string name="hugging_face_host">Hugging Face Host</string>
     <string name="hugging_face_host_sub">Anna Hugging Face -peilipalvelin, kuten hf-mirror.com</string>
+    <string name="app_background">Sovelluksen tausta</string>
+    <string name="app_background_sub">Valitse sovellukselle liukuväri tai valokuva</string>
+    <string name="app_background_palette">Tausta paletti</string>
+    <string name="app_background_palette_sub">Sovelluksen teema käyttää värejä valitulta taustalta</string>
+    <string name="app_background_photo">Kuva</string>
+    <string name="app_background_custom_photo">Sinun valokuvasi</string>
+    <string name="app_background_replace_photo">Vaihda valokuva</string>
+    <string name="app_background_coast">Rannikko</string>
+    <string name="app_background_hills">Sumuiset kukkulat</string>
+    <string name="app_background_mountains">Sininen tunti</string>
 </resources>

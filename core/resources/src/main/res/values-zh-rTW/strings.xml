@@ -9350,4 +9350,14 @@
     <string name="collage_transition_india_ink">印度墨水</string>
     <string name="collage_transition_requires_snapping">照片過渡處於活動狀態時，捕捉保持開啟狀態</string>
     <string name="collage_transition_constellations">星座</string>
+    <string name="app_background">應用背景</string>
+    <string name="app_background_sub">為應用程式選擇漸層或照片</string>
+    <string name="app_background_palette">背景調色板</string>
+    <string name="app_background_palette_sub">應用程式主題使用所選背景中的顏色</string>
+    <string name="app_background_photo">照片</string>
+    <string name="app_background_custom_photo">你的照片</string>
+    <string name="app_background_replace_photo">替換照片</string>
+    <string name="app_background_coast">海岸</string>
+    <string name="app_background_hills">雲霧繚繞的山丘</string>
+    <string name="app_background_mountains">藍色時刻</string>
 </resources>

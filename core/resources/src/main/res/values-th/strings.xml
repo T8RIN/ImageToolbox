@@ -9350,4 +9350,14 @@
     <string name="collage_transition_constellations">กลุ่มดาว</string>
     <string name="hugging_face_host">พิธีกรหน้ากอด</string>
     <string name="hugging_face_host_sub">ป้อนโฮสต์กระจก Hugging Face เช่น hf-mirror.com</string>
+    <string name="app_background">พื้นหลังของแอป</string>
+    <string name="app_background_sub">เลือกการไล่ระดับสีหรือรูปถ่ายสำหรับแอป</string>
+    <string name="app_background_palette">จานสีพื้นหลัง</string>
+    <string name="app_background_palette_sub">ธีมของแอปใช้สีจากพื้นหลังที่เลือก</string>
+    <string name="app_background_photo">รูปถ่าย</string>
+    <string name="app_background_custom_photo">รูปภาพของคุณ</string>
+    <string name="app_background_replace_photo">แทนที่รูปถ่าย</string>
+    <string name="app_background_coast">ชายฝั่ง</string>
+    <string name="app_background_hills">เนินเขาหมอก</string>
+    <string name="app_background_mountains">ชั่วโมงสีฟ้า</string>
 </resources>

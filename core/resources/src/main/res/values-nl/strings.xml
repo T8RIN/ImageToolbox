@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">Sterrenbeelden</string>
     <string name="hugging_face_host">Knuffelend gezicht Gastheer</string>
     <string name="hugging_face_host_sub">Voer een Hugging Face-spiegelhost in, zoals hf-mirror.com</string>
+    <string name="app_background">App-achtergrond</string>
+    <string name="app_background_sub">Kies een verloop of foto voor de app</string>
+    <string name="app_background_palette">Achtergrondpalet</string>
+    <string name="app_background_palette_sub">Het app-thema gebruikt kleuren van de geselecteerde achtergrond</string>
+    <string name="app_background_photo">Foto</string>
+    <string name="app_background_custom_photo">Jouw foto</string>
+    <string name="app_background_replace_photo">Vervang foto</string>
+    <string name="app_background_coast">Kust</string>
+    <string name="app_background_hills">Mistige heuvels</string>
+    <string name="app_background_mountains">Blauw uur</string>
 </resources>

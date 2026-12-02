@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">Takımyıldızlar</string>
     <string name="hugging_face_host">Sarılma Yüz Sunucusu</string>
     <string name="hugging_face_host_sub">Hf-mirror.com gibi bir Hugging Face ayna sunucusuna girin</string>
+    <string name="app_background">Uygulama arka planı</string>
+    <string name="app_background_sub">Uygulama için bir degrade veya fotoğraf seçin</string>
+    <string name="app_background_palette">Arka plan paleti</string>
+    <string name="app_background_palette_sub">Uygulama teması seçilen arka plandaki renkleri kullanır</string>
+    <string name="app_background_photo">Fotoğraf</string>
+    <string name="app_background_custom_photo">Fotoğrafınız</string>
+    <string name="app_background_replace_photo">Fotoğrafı değiştir</string>
+    <string name="app_background_coast">Sahil</string>
+    <string name="app_background_hills">Puslu tepeler</string>
+    <string name="app_background_mountains">Mavi saat</string>
 </resources>

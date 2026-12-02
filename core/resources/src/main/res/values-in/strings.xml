@@ -9350,4 +9350,14 @@
     <string name="collage_transition_constellations">Rasi bintang</string>
     <string name="hugging_face_host">Memeluk Wajah Tuan Rumah</string>
     <string name="hugging_face_host_sub">Masukkan host cermin Hugging Face, seperti hf-mirror.com</string>
+    <string name="app_background">Latar belakang aplikasi</string>
+    <string name="app_background_sub">Pilih gradien atau foto untuk aplikasi</string>
+    <string name="app_background_palette">Palet latar belakang</string>
+    <string name="app_background_palette_sub">Tema aplikasi menggunakan warna dari latar belakang yang dipilih</string>
+    <string name="app_background_photo">Foto</string>
+    <string name="app_background_custom_photo">Foto Anda</string>
+    <string name="app_background_replace_photo">Ganti foto</string>
+    <string name="app_background_coast">Pesisir</string>
+    <string name="app_background_hills">Bukit berkabut</string>
+    <string name="app_background_mountains">Jam biru</string>
 </resources>

@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">صورت های فلکی</string>
     <string name="hugging_face_host">میزبان چهره در آغوش</string>
     <string name="hugging_face_host_sub">یک میزبان آینه‌ای Hugging Face، مانند hf-mirror.com را وارد کنید</string>
+    <string name="app_background">پس زمینه برنامه</string>
+    <string name="app_background_sub">یک گرادیان یا عکس برای برنامه انتخاب کنید</string>
+    <string name="app_background_palette">پالت پس زمینه</string>
+    <string name="app_background_palette_sub">تم برنامه از رنگ های پس زمینه انتخاب شده استفاده می کند</string>
+    <string name="app_background_photo">عکس</string>
+    <string name="app_background_custom_photo">عکس شما</string>
+    <string name="app_background_replace_photo">عکس را جایگزین کنید</string>
+    <string name="app_background_coast">ساحل</string>
+    <string name="app_background_hills">تپه های مه آلود</string>
+    <string name="app_background_mountains">ساعت آبی</string>
 </resources>

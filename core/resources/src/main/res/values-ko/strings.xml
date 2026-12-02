@@ -9350,4 +9350,14 @@
     <string name="collage_transition_constellations">별자리</string>
     <string name="hugging_face_host">포옹하는 얼굴 호스트</string>
     <string name="hugging_face_host_sub">hf-mirror.com과 같은 Hugging Face 미러 호스트를 입력하세요.</string>
+    <string name="app_background">앱 배경</string>
+    <string name="app_background_sub">앱의 그라데이션이나 사진을 선택하세요</string>
+    <string name="app_background_palette">배경 팔레트</string>
+    <string name="app_background_palette_sub">앱 테마는 선택한 배경의 색상을 사용합니다.</string>
+    <string name="app_background_photo">사진</string>
+    <string name="app_background_custom_photo">귀하의 사진</string>
+    <string name="app_background_replace_photo">사진 교체</string>
+    <string name="app_background_coast">해안</string>
+    <string name="app_background_hills">안개 낀 언덕</string>
+    <string name="app_background_mountains">블루아워</string>
 </resources>

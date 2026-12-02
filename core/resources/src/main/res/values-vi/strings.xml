@@ -9350,4 +9350,14 @@
     <string name="collage_transition_constellations">Chòm sao</string>
     <string name="hugging_face_host">Chủ nhà ôm mặt</string>
     <string name="hugging_face_host_sub">Nhập máy chủ nhân bản Ôm Mặt, chẳng hạn như hf-mirror.com</string>
+    <string name="app_background">Nền ứng dụng</string>
+    <string name="app_background_sub">Chọn màu chuyển sắc hoặc ảnh cho ứng dụng</string>
+    <string name="app_background_palette">Bảng màu nền</string>
+    <string name="app_background_palette_sub">Chủ đề ứng dụng sử dụng màu sắc từ nền đã chọn</string>
+    <string name="app_background_photo">Ảnh</string>
+    <string name="app_background_custom_photo">Ảnh của bạn</string>
+    <string name="app_background_replace_photo">Thay thế ảnh</string>
+    <string name="app_background_coast">Bờ biển</string>
+    <string name="app_background_hills">Đồi mù sương</string>
+    <string name="app_background_mountains">Giờ xanh</string>
 </resources>

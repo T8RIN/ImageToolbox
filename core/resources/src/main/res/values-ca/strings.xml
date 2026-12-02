@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">Constel·lacions</string>
     <string name="hugging_face_host">Amfitrió de la cara abraçada</string>
     <string name="hugging_face_host_sub">Introduïu un host de mirall Hugging Face, com ara hf-mirror.com</string>
+    <string name="app_background">Fons de l\'aplicació</string>
+    <string name="app_background_sub">Trieu un degradat o una foto per a l\'aplicació</string>
+    <string name="app_background_palette">Paleta de fons</string>
+    <string name="app_background_palette_sub">El tema de l\'aplicació utilitza colors del fons seleccionat</string>
+    <string name="app_background_photo">Foto</string>
+    <string name="app_background_custom_photo">La teva foto</string>
+    <string name="app_background_replace_photo">Substitueix la foto</string>
+    <string name="app_background_coast">Costa</string>
+    <string name="app_background_hills">Turons brumosos</string>
+    <string name="app_background_mountains">Hora blava</string>
 </resources>

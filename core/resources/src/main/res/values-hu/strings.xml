@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">Csillagképek</string>
     <string name="hugging_face_host">Átölelő Arc Gazda</string>
     <string name="hugging_face_host_sub">Adjon meg egy Hugging Face tükör gazdagépet, például a hf-mirror.com</string>
+    <string name="app_background">App háttér</string>
+    <string name="app_background_sub">Válasszon színátmenetet vagy fotót az alkalmazáshoz</string>
+    <string name="app_background_palette">Háttér paletta</string>
+    <string name="app_background_palette_sub">Az alkalmazás témája a kiválasztott háttér színeit használja</string>
+    <string name="app_background_photo">Fénykép</string>
+    <string name="app_background_custom_photo">Az Ön fényképe</string>
+    <string name="app_background_replace_photo">Cserélje ki a fényképet</string>
+    <string name="app_background_coast">Tengerpart</string>
+    <string name="app_background_hills">Ködös dombok</string>
+    <string name="app_background_mountains">Kék óra</string>
 </resources>

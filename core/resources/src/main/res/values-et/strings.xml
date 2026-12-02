@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">Tähtkujud</string>
     <string name="hugging_face_host">Kallistav nägu Host</string>
     <string name="hugging_face_host_sub">Sisestage Hugging Face peegli host, näiteks hf-mirror.com</string>
+    <string name="app_background">Rakenduse taust</string>
+    <string name="app_background_sub">Valige rakenduse jaoks gradient või foto</string>
+    <string name="app_background_palette">Tausta palett</string>
+    <string name="app_background_palette_sub">Rakenduse teema kasutab valitud tausta värve</string>
+    <string name="app_background_photo">Foto</string>
+    <string name="app_background_custom_photo">Sinu foto</string>
+    <string name="app_background_replace_photo">Asenda foto</string>
+    <string name="app_background_coast">Rannik</string>
+    <string name="app_background_hills">Udused künkad</string>
+    <string name="app_background_mountains">Sinine tund</string>
 </resources>

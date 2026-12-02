@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">तारामंडल</string>
     <string name="hugging_face_host">हगिंग फेस होस्ट</string>
     <string name="hugging_face_host_sub">हगिंग फेस मिरर होस्ट दर्ज करें, जैसे hf-mirror.com</string>
+    <string name="app_background">ऐप पृष्ठभूमि</string>
+    <string name="app_background_sub">ऐप के लिए एक ग्रेडिएंट या फोटो चुनें</string>
+    <string name="app_background_palette">पृष्ठभूमि पैलेट</string>
+    <string name="app_background_palette_sub">ऐप थीम चयनित पृष्ठभूमि से रंगों का उपयोग करती है</string>
+    <string name="app_background_photo">तस्वीर</string>
+    <string name="app_background_custom_photo">अपना फोटो </string>
+    <string name="app_background_replace_photo">फ़ोटो बदलें</string>
+    <string name="app_background_coast">तट</string>
+    <string name="app_background_hills">धुंध भरी पहाड़ियाँ</string>
+    <string name="app_background_mountains">नीला घंटा</string>
 </resources>

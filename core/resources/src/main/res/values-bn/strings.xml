@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">নক্ষত্রপুঞ্জ</string>
     <string name="hugging_face_host">আলিঙ্গন মুখ হোস্ট</string>
     <string name="hugging_face_host_sub">একটি আলিঙ্গন মুখ মিরর হোস্ট লিখুন, যেমন hf-mirror.com</string>
+    <string name="app_background">অ্যাপের পটভূমি</string>
+    <string name="app_background_sub">অ্যাপের জন্য একটি গ্রেডিয়েন্ট বা ফটো বেছে নিন</string>
+    <string name="app_background_palette">পটভূমি প্যালেট</string>
+    <string name="app_background_palette_sub">অ্যাপের থিমটি নির্বাচিত পটভূমি থেকে রং ব্যবহার করে</string>
+    <string name="app_background_photo">ছবি</string>
+    <string name="app_background_custom_photo">তোমার ছবি</string>
+    <string name="app_background_replace_photo">ফটো প্রতিস্থাপন করুন</string>
+    <string name="app_background_coast">উপকূল</string>
+    <string name="app_background_hills">কুয়াশাচ্ছন্ন পাহাড়</string>
+    <string name="app_background_mountains">নীল ঘন্টা</string>
 </resources>

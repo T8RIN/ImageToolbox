@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">Шоқжұлдыздар</string>
     <string name="hugging_face_host">Құшақтап тұрған бет иесі</string>
     <string name="hugging_face_host_sub">hf-mirror.com сияқты Құшақтап тұрған бет айна хостын енгізіңіз</string>
+    <string name="app_background">Қолданбаның фоны</string>
+    <string name="app_background_sub">Қолданба үшін градиент немесе фотосуретті таңдаңыз</string>
+    <string name="app_background_palette">Фон палитрасы</string>
+    <string name="app_background_palette_sub">Қолданба тақырыбы таңдалған фонда түстерді пайдаланады</string>
+    <string name="app_background_photo">Фото</string>
+    <string name="app_background_custom_photo">Сіздің фотосуретіңіз</string>
+    <string name="app_background_replace_photo">Фотосуретті ауыстырыңыз</string>
+    <string name="app_background_coast">Жағалау</string>
+    <string name="app_background_hills">Тұманды төбелер</string>
+    <string name="app_background_mountains">Көк сағат</string>
 </resources>

@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">Konstellationen</string>
     <string name="hugging_face_host">Umarmendes Gesicht des Gastgebers</string>
     <string name="hugging_face_host_sub">Geben Sie einen Hugging Face Mirror-Host ein, z. B. hf-mirror.com</string>
+    <string name="app_background">App-Hintergrund</string>
+    <string name="app_background_sub">Wählen Sie einen Farbverlauf oder ein Foto für die App</string>
+    <string name="app_background_palette">Hintergrundpalette</string>
+    <string name="app_background_palette_sub">Das App-Design verwendet Farben aus dem ausgewählten Hintergrund</string>
+    <string name="app_background_photo">Foto</string>
+    <string name="app_background_custom_photo">Dein Foto</string>
+    <string name="app_background_replace_photo">Foto ersetzen</string>
+    <string name="app_background_coast">Küste</string>
+    <string name="app_background_hills">Neblige Hügel</string>
+    <string name="app_background_mountains">Blaue Stunde</string>
 </resources>

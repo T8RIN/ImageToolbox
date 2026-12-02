@@ -9353,4 +9353,14 @@
     <string name="collage_transition_constellations">Сузір\'я</string>
     <string name="hugging_face_host">Обіймати обличчя господаря</string>
     <string name="hugging_face_host_sub">Введіть дзеркальний хост Hugging Face, наприклад hf-mirror.com</string>
+    <string name="app_background">Фон програми</string>
+    <string name="app_background_sub">Виберіть градієнт або фотографію для програми</string>
+    <string name="app_background_palette">Палітра фону</string>
+    <string name="app_background_palette_sub">Тема програми використовує кольори вибраного фону</string>
+    <string name="app_background_photo">Фото</string>
+    <string name="app_background_custom_photo">Ваше фото</string>
+    <string name="app_background_replace_photo">Замінити фото</string>
+    <string name="app_background_coast">узбережжя</string>
+    <string name="app_background_hills">Туманні пагорби</string>
+    <string name="app_background_mountains">Синя година</string>
 </resources>

@@ -9350,4 +9350,14 @@
     <string name="collage_transition_constellations">星座</string>
     <string name="hugging_face_host">ハグフェイスホスト</string>
     <string name="hugging_face_host_sub">hf-mirror.com などのハグ フェイス ミラー ホストを入力します。</string>
+    <string name="app_background">アプリの背景</string>
+    <string name="app_background_sub">アプリのグラデーションまたは写真を選択してください</string>
+    <string name="app_background_palette">背景パレット</string>
+    <string name="app_background_palette_sub">アプリのテーマは選択した背景の色を使用します</string>
+    <string name="app_background_photo">写真</string>
+    <string name="app_background_custom_photo">あなたの写真</string>
+    <string name="app_background_replace_photo">写真を置き換える</string>
+    <string name="app_background_coast">海岸</string>
+    <string name="app_background_hills">霧の丘</string>
+    <string name="app_background_mountains">ブルーアワー</string>
 </resources>

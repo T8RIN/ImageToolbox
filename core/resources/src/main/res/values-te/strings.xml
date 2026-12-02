@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">రాశులు</string>
     <string name="hugging_face_host">హగ్గింగ్ ఫేస్ హోస్ట్</string>
     <string name="hugging_face_host_sub">hf-mirror.com వంటి హగ్గింగ్ ఫేస్ మిర్రర్ హోస్ట్‌ని నమోదు చేయండి</string>
+    <string name="app_background">యాప్ నేపథ్యం</string>
+    <string name="app_background_sub">యాప్ కోసం గ్రేడియంట్ లేదా ఫోటోను ఎంచుకోండి</string>
+    <string name="app_background_palette">నేపథ్య పాలెట్</string>
+    <string name="app_background_palette_sub">యాప్ థీమ్ ఎంచుకున్న నేపథ్యం నుండి రంగులను ఉపయోగిస్తుంది</string>
+    <string name="app_background_photo">ఫోటో</string>
+    <string name="app_background_custom_photo">మీ ఫోటో</string>
+    <string name="app_background_replace_photo">ఫోటోను భర్తీ చేయండి</string>
+    <string name="app_background_coast">తీరం</string>
+    <string name="app_background_hills">పొగమంచు కొండలు</string>
+    <string name="app_background_mountains">నీలం గంట</string>
 </resources>

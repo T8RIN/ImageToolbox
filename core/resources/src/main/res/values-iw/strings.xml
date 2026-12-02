@@ -9353,4 +9353,14 @@
     <string name="collage_transition_constellations">קבוצות כוכבים</string>
     <string name="hugging_face_host">מארח פנים מחבק</string>
     <string name="hugging_face_host_sub">הזן מארח מראה של Hugging Face, כגון hf-mirror.com</string>
+    <string name="app_background">רקע אפליקציה</string>
+    <string name="app_background_sub">בחר שיפוע או תמונה עבור האפליקציה</string>
+    <string name="app_background_palette">פלטת רקע</string>
+    <string name="app_background_palette_sub">ערכת הנושא של האפליקציה משתמשת בצבעים מהרקע שנבחר</string>
+    <string name="app_background_photo">תַצלוּם</string>
+    <string name="app_background_custom_photo">התמונה שלך</string>
+    <string name="app_background_replace_photo">החלף תמונה</string>
+    <string name="app_background_coast">חוֹף</string>
+    <string name="app_background_hills">גבעות ערפיליות</string>
+    <string name="app_background_mountains">שעה כחולה</string>
 </resources>

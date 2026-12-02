@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">விண்மீன்கள்</string>
     <string name="hugging_face_host">கட்டிப்பிடிக்கும் முக புரவலன்</string>
     <string name="hugging_face_host_sub">hf-mirror.com போன்ற ஹக்கிங் ஃபேஸ் மிரர் ஹோஸ்டை உள்ளிடவும்</string>
+    <string name="app_background">பயன்பாட்டின் பின்னணி</string>
+    <string name="app_background_sub">பயன்பாட்டிற்கான சாய்வு அல்லது புகைப்படத்தைத் தேர்வு செய்யவும்</string>
+    <string name="app_background_palette">பின்னணி தட்டு</string>
+    <string name="app_background_palette_sub">ஆப்ஸ் தீம் தேர்ந்தெடுக்கப்பட்ட பின்னணியில் இருந்து வண்ணங்களைப் பயன்படுத்துகிறது</string>
+    <string name="app_background_photo">புகைப்படம்</string>
+    <string name="app_background_custom_photo">உங்கள் புகைப்படம்</string>
+    <string name="app_background_replace_photo">புகைப்படத்தை மாற்றவும்</string>
+    <string name="app_background_coast">கடற்கரை</string>
+    <string name="app_background_hills">மூடுபனி மலைகள்</string>
+    <string name="app_background_mountains">நீல மணி</string>
 </resources>

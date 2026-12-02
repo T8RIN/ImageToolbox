@@ -9352,4 +9352,14 @@
     <string name="collage_transition_constellations">Сазвежђа</string>
     <string name="hugging_face_host">Хуггинг Фаце Хост</string>
     <string name="hugging_face_host_sub">Унесите хост огледала Хуггинг Фаце, као што је хф-миррор.цом</string>
+    <string name="app_background">Позадина апликације</string>
+    <string name="app_background_sub" />
+    <string name="app_background_palette">Палета позадине</string>
+    <string name="app_background_palette_sub">Тема апликације користи боје са изабране позадине</string>
+    <string name="app_background_photo">Пхото</string>
+    <string name="app_background_custom_photo">Ваша фотографија</string>
+    <string name="app_background_replace_photo">Замените фотографију</string>
+    <string name="app_background_coast">Цоаст</string>
+    <string name="app_background_hills">Магловита брда</string>
+    <string name="app_background_mountains">Плави сат</string>
 </resources>

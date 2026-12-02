@@ -9351,4 +9351,14 @@
     <string name="collage_transition_constellations">Mga konstelasyon</string>
     <string name="hugging_face_host">Hugging Face Host</string>
     <string name="hugging_face_host_sub">Magpasok ng Hugging Face mirror host, gaya ng hf-mirror.com</string>
+    <string name="app_background">Background ng app</string>
+    <string name="app_background_sub">Pumili ng gradient o larawan para sa app</string>
+    <string name="app_background_palette">Palette ng background</string>
+    <string name="app_background_palette_sub">Gumagamit ang tema ng app ng mga kulay mula sa napiling background</string>
+    <string name="app_background_photo">Larawan</string>
+    <string name="app_background_custom_photo">Ang iyong larawan</string>
+    <string name="app_background_replace_photo">Palitan ang larawan</string>
+    <string name="app_background_coast">Baybayin</string>
+    <string name="app_background_hills">Maulap na burol</string>
+    <string name="app_background_mountains">Asul na oras</string>
 </resources>

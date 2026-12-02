@@ -9355,4 +9355,14 @@
     <string name="collage_transition_constellations">الأبراج</string>
     <string name="hugging_face_host">معانقة الوجه المضيف</string>
     <string name="hugging_face_host_sub">أدخل مضيف مرآة Hugging Face، مثل hf-mirror.com</string>
+    <string name="app_background">خلفية التطبيق</string>
+    <string name="app_background_sub" />
+    <string name="app_background_palette">لوحة الخلفية</string>
+    <string name="app_background_palette_sub" />
+    <string name="app_background_photo">صورة</string>
+    <string name="app_background_custom_photo">صورتك</string>
+    <string name="app_background_replace_photo" />
+    <string name="app_background_coast" />
+    <string name="app_background_hills" />
+    <string name="app_background_mountains" />
 </resources>
