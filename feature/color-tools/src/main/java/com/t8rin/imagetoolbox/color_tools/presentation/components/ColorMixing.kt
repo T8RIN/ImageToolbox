@@ -111,13 +111,13 @@ internal fun ColorMixing(
                 EnhancedSliderItem(
                     value = mixingVariation,
                     title = stringResource(R.string.variation),
-                    valueRange = 2f..20f,
-                    onValueChange = { mixingVariation = it.roundToInt() },
+                    valueRange = 2f..128f,
+                    onValueChange = {},
+                    onValueChangeFinished = { mixingVariation = it.roundToInt() },
                     internalStateTransformation = { it.roundToInt() },
                     shape = ShapeDefaults.bottom,
                     behaveAsContainer = true,
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    steps = 17
+                    containerColor = MaterialTheme.colorScheme.surface
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Column(
