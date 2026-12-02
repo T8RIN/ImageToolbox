@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="language">اللغة</string>
     <string name="amoled_mode">وضع Amoled</string>
     <string name="amoled_mode_sub">إذا فُعّل لون الأسطح فسيتم ضبطه على الظلام المطلق في الوضع الليلي</string>
@@ -9356,13 +9355,7 @@
     <string name="hugging_face_host">معانقة الوجه المضيف</string>
     <string name="hugging_face_host_sub">أدخل مضيف مرآة Hugging Face، مثل hf-mirror.com</string>
     <string name="app_background">خلفية التطبيق</string>
-    <string name="app_background_sub" />
     <string name="app_background_palette">لوحة الخلفية</string>
-    <string name="app_background_palette_sub" />
     <string name="app_background_photo">صورة</string>
     <string name="app_background_custom_photo">صورتك</string>
-    <string name="app_background_replace_photo" />
-    <string name="app_background_coast" />
-    <string name="app_background_hills" />
-    <string name="app_background_mountains" />
 </resources>
