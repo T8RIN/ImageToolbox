@@ -39,8 +39,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.SettingsSuggest
 import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.settings.domain.model.NightMode
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
-import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
-import com.t8rin.imagetoolbox.core.ui.utils.provider.SafeLocalContainerColor
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 
 @Composable
@@ -77,10 +76,10 @@ fun NightModeSettingItemGroup(
             PreferenceItem(
                 onClick = { onValueChange(nightMode) },
                 title = title,
-                containerColor = takeColorFromScheme {
-                    if (selected) secondaryContainer.copy(0.7f)
-                    else SafeLocalContainerColor
-                },
+                containerColor = selectableContainerColor(
+                    selected = selected,
+                    selectedColor = MaterialTheme.colorScheme.secondaryContainer.copy(0.7f)
+                ),
                 shape = itemShape,
                 startIcon = icon,
                 modifier = Modifier

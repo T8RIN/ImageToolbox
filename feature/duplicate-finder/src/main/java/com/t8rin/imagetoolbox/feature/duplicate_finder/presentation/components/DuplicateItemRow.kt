@@ -49,12 +49,12 @@ import com.t8rin.imagetoolbox.core.resources.icons.BookmarkStar
 import com.t8rin.imagetoolbox.core.resources.icons.Visibility
 import com.t8rin.imagetoolbox.core.ui.theme.ImageToolboxThemeForPreview
 import com.t8rin.imagetoolbox.core.ui.theme.PreviewFocusFix
-import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBadge
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedCheckbox
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRow
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateItem
 
@@ -86,13 +86,10 @@ internal fun DuplicateItemRow(
             ).joinToString(separator = " • ")
         },
         shape = shape,
-        containerColor = takeColorFromScheme {
-            if (isSelected) {
-                secondaryContainer
-            } else {
-                surfaceContainer
-            }
-        },
+        containerColor = selectableContainerColor(
+            selected = isSelected,
+            unselectedColor = MaterialTheme.colorScheme.surfaceContainer
+        ),
         onClick = onToggleSelection,
         applyHorizontalPadding = false,
         startContent = {

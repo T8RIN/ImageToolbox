@@ -55,6 +55,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -150,6 +151,7 @@ internal fun MediaPickerHavePermissions(
     }
 
     Scaffold(
+        containerColor = Color.Transparent,
         topBar = {
             val hasAlbums = selectedAlbumIndex != Album.TRASH_ID && albums.size > 1
             val isRefreshing = mediaState.isRefreshing

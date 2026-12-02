@@ -44,12 +44,11 @@ import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonUnchecked
 import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.settings.domain.model.FlingType
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
-import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
-import com.t8rin.imagetoolbox.core.ui.utils.provider.SafeLocalContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 
@@ -111,10 +110,7 @@ fun FlingTypeSettingItem(
                     onClick = { onValueChange(type) },
                     title = type.title,
                     subtitle = type.subtitle,
-                    containerColor = takeColorFromScheme {
-                        if (selected) secondaryContainer
-                        else SafeLocalContainerColor
-                    },
+                    containerColor = selectableContainerColor(selected),
                     shape = ShapeDefaults.byIndex(index, entries.size),
                     modifier = Modifier
                         .fillMaxWidth()

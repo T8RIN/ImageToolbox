@@ -21,6 +21,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -32,6 +33,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonChecked
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonUnchecked
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 
 @Composable
@@ -66,13 +68,11 @@ internal fun BuiltInImagePresetItem(
             }
         },
         shape = ShapeDefaults.byIndex(index, profilesCount),
-        containerColor = takeColorFromScheme {
-            if (selected) {
-                primaryContainer
-            } else {
-                surfaceContainerLow
-            }
-        },
+        containerColor = selectableContainerColor(
+            selected = selected,
+            selectedColor = MaterialTheme.colorScheme.primaryContainer,
+            unselectedColor = MaterialTheme.colorScheme.surfaceContainerLow
+        ),
         contentColor = takeColorFromScheme {
             if (selected) {
                 onPrimaryContainer

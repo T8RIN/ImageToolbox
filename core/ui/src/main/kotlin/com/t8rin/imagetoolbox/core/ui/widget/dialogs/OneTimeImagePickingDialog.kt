@@ -47,15 +47,14 @@ import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonUnchecked
 import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.settings.presentation.model.PicturePickerMode
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
-import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.ImagePicker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.Picker
-import com.t8rin.imagetoolbox.core.ui.utils.provider.SafeLocalContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.saver.PicturePickerModeSaver
 
@@ -135,10 +134,12 @@ fun OneTimeImagePickingDialog(
                             onClick = { selectedPickerMode = mode },
                             title = stringResource(mode.title),
                             startIcon = mode.icon,
-                            containerColor = takeColorFromScheme {
-                                if (selected) secondaryContainer.copy(0.7f)
-                                else SafeLocalContainerColor
-                            },
+                            containerColor = selectableContainerColor(
+                                selected = selected,
+                                selectedColor = MaterialTheme.colorScheme.secondaryContainer.copy(
+                                    0.7f
+                                )
+                            ),
                             endIcon = if (selected) {
                                 Icons.Rounded.RadioButtonChecked
                             } else Icons.Rounded.RadioButtonUnchecked,

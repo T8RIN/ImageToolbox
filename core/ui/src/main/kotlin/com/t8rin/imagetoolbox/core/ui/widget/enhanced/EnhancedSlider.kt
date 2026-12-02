@@ -31,6 +31,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
 import com.t8rin.imagetoolbox.core.settings.domain.model.SliderType
@@ -44,6 +45,8 @@ import com.t8rin.imagetoolbox.core.ui.widget.sliders.M2Slider
 import com.t8rin.imagetoolbox.core.ui.widget.sliders.M3RangeSlider
 import com.t8rin.imagetoolbox.core.ui.widget.sliders.M3Slider
 import com.t8rin.imagetoolbox.core.ui.widget.sliders.fancyThumbShape
+
+val LocalSliderGestureModifier = staticCompositionLocalOf<Modifier> { Modifier }
 
 @Composable
 fun EnhancedSlider(
@@ -103,6 +106,8 @@ fun EnhancedSlider(
         value
     }
 
+    val sliderModifier =
+        if (enabled) modifier.then(LocalSliderGestureModifier.current) else modifier
     when (sliderType) {
         SliderType.Fancy -> {
             FancySlider(
@@ -111,7 +116,7 @@ fun EnhancedSlider(
                 colors = realColors,
                 interactionSource = interactionSource,
                 thumbShape = fancyThumbShape(),
-                modifier = modifier,
+                modifier = sliderModifier,
                 onValueChange = onValueChange,
                 onValueChangeFinished = onValueChangeFinished,
                 valueRange = valueRange,
@@ -126,7 +131,7 @@ fun EnhancedSlider(
                 enabled = enabled,
                 colors = realColors,
                 interactionSource = interactionSource,
-                modifier = modifier,
+                modifier = sliderModifier,
                 onValueChange = onValueChange,
                 onValueChangeFinished = onValueChangeFinished,
                 valueRange = valueRange,
@@ -141,7 +146,7 @@ fun EnhancedSlider(
                 enabled = enabled,
                 colors = realColors,
                 interactionSource = interactionSource,
-                modifier = modifier,
+                modifier = sliderModifier,
                 onValueChange = onValueChange,
                 onValueChangeFinished = onValueChangeFinished,
                 valueRange = valueRange,
@@ -156,7 +161,7 @@ fun EnhancedSlider(
                 enabled = enabled,
                 colors = realColors,
                 interactionSource = interactionSource,
-                modifier = modifier,
+                modifier = sliderModifier,
                 onValueChange = onValueChange,
                 onValueChangeFinished = onValueChangeFinished,
                 valueRange = valueRange,
@@ -216,6 +221,8 @@ fun EnhancedRangeSlider(
         }
     }
 
+    val sliderModifier =
+        if (enabled) modifier.then(LocalSliderGestureModifier.current) else modifier
     when (sliderType) {
         SliderType.Fancy -> {
             FancyRangeSlider(
@@ -225,7 +232,7 @@ fun EnhancedRangeSlider(
                 startInteractionSource = startInteractionSource,
                 endInteractionSource = endInteractionSource,
                 thumbShape = fancyThumbShape(),
-                modifier = modifier,
+                modifier = sliderModifier,
                 onValueChange = onValueChange,
                 onValueChangeFinished = onValueChangeFinished,
                 valueRange = valueRange,
@@ -241,7 +248,7 @@ fun EnhancedRangeSlider(
                 colors = realColors,
                 startInteractionSource = startInteractionSource,
                 endInteractionSource = endInteractionSource,
-                modifier = modifier,
+                modifier = sliderModifier,
                 onValueChange = onValueChange,
                 onValueChangeFinished = onValueChangeFinished,
                 valueRange = valueRange,
@@ -257,7 +264,7 @@ fun EnhancedRangeSlider(
                 colors = realColors,
                 startInteractionSource = startInteractionSource,
                 endInteractionSource = endInteractionSource,
-                modifier = modifier,
+                modifier = sliderModifier,
                 onValueChange = onValueChange,
                 onValueChangeFinished = onValueChangeFinished,
                 valueRange = valueRange,
@@ -273,7 +280,7 @@ fun EnhancedRangeSlider(
                 colors = realColors,
                 startInteractionSource = startInteractionSource,
                 endInteractionSource = endInteractionSource,
-                modifier = modifier,
+                modifier = sliderModifier,
                 onValueChange = onValueChange,
                 onValueChangeFinished = onValueChangeFinished,
                 valueRange = valueRange,

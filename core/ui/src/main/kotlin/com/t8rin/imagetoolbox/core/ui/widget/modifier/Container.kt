@@ -64,6 +64,19 @@ import kotlin.math.sqrt
 private val ModifierLocalRaiseChildSurface = modifierLocalOf { false }
 
 @Composable
+fun selectableContainerColor(
+    selected: Boolean,
+    selectedColor: Color = MaterialTheme.colorScheme.secondaryContainer,
+    unselectedColor: Color = SafeLocalContainerColor,
+    useAppBackground: Boolean = true
+): Color {
+    val target = if (selected) selectedColor else unselectedColor
+    // With a wallpaper, container animates the resolved tint and wallpaper together.
+    return if (useAppBackground && LocalAppBackgroundBackdrop.current != null) target
+    else animateColorAsState(target).value
+}
+
+@Composable
 fun Modifier.container(
     shape: Shape? = null,
     color: Color = Color.Unspecified,

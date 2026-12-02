@@ -49,13 +49,12 @@ import com.t8rin.imagetoolbox.core.resources.icons.RoundedCorner
 import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.settings.domain.model.ShapeType
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
-import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
-import com.t8rin.imagetoolbox.core.ui.utils.provider.SafeLocalContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.AutoCornersShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
@@ -117,10 +116,7 @@ fun ShapeTypeSettingItem(
                     onClick = { onValueChange(type.copy(settingsState.shapesType.strength)) },
                     title = stringResource(type.title()),
                     subtitle = stringResource(type.subtitle()),
-                    containerColor = takeColorFromScheme {
-                        if (selected) secondaryContainer
-                        else SafeLocalContainerColor
-                    },
+                    containerColor = selectableContainerColor(selected),
                     shape = ShapeDefaults.byIndex(index, entries.size),
                     startIcon = {
                         Spacer(

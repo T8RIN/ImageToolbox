@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -34,9 +35,8 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.FolderShared
 import com.t8rin.imagetoolbox.core.resources.icons.FolderSpecial
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
-import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFolderPicker
-import com.t8rin.imagetoolbox.core.ui.utils.provider.SafeLocalContainerColor
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.utils.uiPath
 
@@ -60,10 +60,10 @@ fun SavingFolderSettingItemGroup(
             title = stringResource(R.string.def),
             subtitle = stringResource(R.string.default_folder),
             enabled = enabled,
-            containerColor = takeColorFromScheme {
-                if (currentFolderUri == null) secondaryContainer.copy(0.7f)
-                else SafeLocalContainerColor
-            },
+            containerColor = selectableContainerColor(
+                selected = currentFolderUri == null,
+                selectedColor = MaterialTheme.colorScheme.secondaryContainer.copy(0.7f)
+            ),
             startIcon = Icons.Outlined.FolderSpecial,
             modifier = Modifier
                 .fillMaxWidth()
@@ -80,10 +80,11 @@ fun SavingFolderSettingItemGroup(
                 default = stringResource(R.string.unspecified)
             ),
             enabled = enabled,
-            containerColor = takeColorFromScheme {
-                if (currentFolderUri != null) secondaryContainer.copy(0.7f)
-                else Color.Unspecified
-            },
+            containerColor = selectableContainerColor(
+                selected = currentFolderUri != null,
+                selectedColor = MaterialTheme.colorScheme.secondaryContainer.copy(0.7f),
+                unselectedColor = Color.Unspecified
+            ),
             startIcon = Icons.Outlined.FolderShared,
             modifier = Modifier
                 .fillMaxWidth()

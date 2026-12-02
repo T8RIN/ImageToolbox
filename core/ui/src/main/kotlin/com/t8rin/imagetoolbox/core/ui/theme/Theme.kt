@@ -150,7 +150,7 @@ fun ImageToolboxThemeSurface(
     }
     val backdrop = if (hasBackdrop) rememberAppBackgroundBackdrop(animateContainerColors) else null
     val backgroundColors = if (
-        background.isEnabled && background.useBackgroundColors && backdrop != null && !settingsState.isDynamicColors
+        background.hasBackgroundColors && !settingsState.isDynamicColors
     ) rememberAppBackgroundColors(background) else null
     CompositionLocalProvider(
         LocalSettingsState provides remember(settingsState, backgroundColors) {

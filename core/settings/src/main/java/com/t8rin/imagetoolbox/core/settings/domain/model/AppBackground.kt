@@ -30,7 +30,7 @@ data class AppBackground(
     val useBackgroundColors: Boolean = false
 ) {
     val hasBackgroundColors: Boolean
-        get() = isEnabled && useBackgroundColors && transparency > 0f
+        get() = isEnabled && useBackgroundColors
 
     companion object {
         val BlurRadiusRange = 0..32

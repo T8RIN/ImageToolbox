@@ -29,9 +29,8 @@ import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonChecked
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonUnchecked
 import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
-import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
-import com.t8rin.imagetoolbox.core.ui.utils.provider.SafeLocalContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.utils.appContext
 
@@ -47,10 +46,7 @@ fun PaletteStyleSelectionItem(
         onClick = onClick,
         title = style.getTitle(appContext),
         subtitle = style.getSubtitle(appContext),
-        containerColor = takeColorFromScheme {
-            if (selected) secondaryContainer
-            else SafeLocalContainerColor
-        },
+        containerColor = selectableContainerColor(selected),
         modifier = Modifier
             .fillMaxWidth()
             .border(

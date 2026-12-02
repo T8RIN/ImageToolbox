@@ -78,7 +78,6 @@ import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.ui.theme.Yellow
 import com.t8rin.imagetoolbox.core.ui.theme.rememberCustomColorScheme
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
-import com.t8rin.imagetoolbox.core.ui.utils.provider.SafeLocalContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBottomSheetDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
@@ -90,6 +89,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.longPress
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.AutoCornersShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.Disableable
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shapeByInteraction
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
@@ -373,9 +373,7 @@ private fun MediaGroupingOptions(
     PreferenceItem(
         title = stringResource(R.string.all),
         shape = ShapeDefaults.byIndex(0, count),
-        containerColor = takeColorFromScheme {
-            if (allSelected) secondaryContainer else SafeLocalContainerColor
-        },
+        containerColor = selectableContainerColor(allSelected),
         endIcon = if (allSelected) Icons.Rounded.RadioButtonChecked
         else Icons.Rounded.RadioButtonUnchecked,
         modifier = Modifier.fillMaxWidth(),
@@ -386,9 +384,7 @@ private fun MediaGroupingOptions(
         PreferenceItem(
             title = stringResource(grouping.title),
             shape = ShapeDefaults.byIndex(index + 1, count),
-            containerColor = takeColorFromScheme {
-                if (selected) secondaryContainer else SafeLocalContainerColor
-            },
+            containerColor = selectableContainerColor(selected),
             endIcon = if (selected) Icons.Rounded.RadioButtonChecked
             else Icons.Rounded.RadioButtonUnchecked,
             modifier = Modifier.fillMaxWidth(),
@@ -448,9 +444,7 @@ private fun MediaSortingOptions(
         PreferenceItem(
             title = stringResource(title),
             shape = ShapeDefaults.byIndex(index, items.size),
-            containerColor = takeColorFromScheme {
-                if (selected) secondaryContainer else SafeLocalContainerColor
-            },
+            containerColor = selectableContainerColor(selected),
             endIcon = if (selected) Icons.Rounded.RadioButtonChecked
             else Icons.Rounded.RadioButtonUnchecked,
             modifier = Modifier.fillMaxWidth(),
@@ -484,9 +478,10 @@ private fun MediaOrderOptions(order: OrderType, onChange: (OrderType) -> Unit) {
                 else R.string.gallery_descending
             ),
             shape = ShapeDefaults.byIndex(index, 2),
-            containerColor = takeColorFromScheme {
-                if (selected) tertiaryContainer else SafeLocalContainerColor
-            },
+            containerColor = selectableContainerColor(
+                selected = selected,
+                selectedColor = MaterialTheme.colorScheme.tertiaryContainer
+            ),
             endIcon = if (selected) Icons.Rounded.RadioButtonChecked
             else Icons.Rounded.RadioButtonUnchecked,
             modifier = Modifier.fillMaxWidth(),

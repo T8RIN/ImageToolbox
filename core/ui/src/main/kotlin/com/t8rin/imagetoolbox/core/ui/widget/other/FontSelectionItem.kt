@@ -39,10 +39,9 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.FontPackFont.Script
 import com.t8rin.imagetoolbox.core.settings.presentation.model.UiFontFamily
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.ProvideTypography
-import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
-import com.t8rin.imagetoolbox.core.ui.utils.provider.SafeLocalContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 
 @Composable
@@ -71,9 +70,7 @@ fun FontSelectionItem(
             title = name ?: stringResource(R.string.system),
             animateTitle = false,
             subtitle = previewText.takeUnless { arranging },
-            containerColor = takeColorFromScheme {
-                if (selected && !arranging) secondaryContainer else SafeLocalContainerColor
-            },
+            containerColor = selectableContainerColor(selected && !arranging),
             modifier = modifier.border(
                 width = settingsState.borderWidth,
                 color = animateColorAsState(

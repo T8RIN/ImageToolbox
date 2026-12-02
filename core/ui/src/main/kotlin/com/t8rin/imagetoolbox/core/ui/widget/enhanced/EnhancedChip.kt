@@ -44,6 +44,7 @@ import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalContainerShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shapeByInteraction
 
 @Composable
@@ -65,9 +66,11 @@ fun EnhancedChip(
     label: @Composable () -> Unit
 ) {
     val scrollAnchor = if (onClick != null) rememberScrollAnchor() else null
-    val color by animateColorAsState(
-        if (selected) selectedColor
-        else unselectedColor
+    val color = selectableContainerColor(
+        selected = selected,
+        selectedColor = selectedColor,
+        unselectedColor = unselectedColor,
+        useAppBackground = useAppBackground
     )
     val contentColor by animateColorAsState(
         if (selected) selectedContentColor

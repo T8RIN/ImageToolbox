@@ -205,8 +205,9 @@ class AppBackgroundPreferencesTest {
         assertTrue(store.data.first().toAppBackground(default).hasBackgroundColors)
 
         background.setTransparency(0f)
-        assertFalse(store.data.first().toAppBackground(default).hasBackgroundColors)
+        assertTrue(store.data.first().toAppBackground(default).hasBackgroundColors)
         background.update { it.copy(isEnabled = false) }
+        assertFalse(store.data.first().toAppBackground(default).hasBackgroundColors)
         assertTrue(store.data.first().toAppBackground(default).useBackgroundColors)
         store.edit { it.setDynamicColors(true) }
         background.update { it.copy(isEnabled = true, transparency = 1f) }
