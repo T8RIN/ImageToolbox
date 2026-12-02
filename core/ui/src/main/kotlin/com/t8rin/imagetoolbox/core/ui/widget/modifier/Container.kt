@@ -20,6 +20,7 @@
 package com.t8rin.imagetoolbox.core.ui.widget.modifier
 
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.padding
@@ -45,6 +46,7 @@ import androidx.compose.ui.modifier.modifierLocalProvider
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.takeOrElse
+import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.resources.utils.compositeOverSafe
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.LocalAppBackgroundBackdrop
@@ -107,7 +109,7 @@ fun Modifier.container(
             opaqueColor = opaqueColor.blend(
                 color = role.copy(alpha = 1f),
                 fraction = sqrt(1f - colorScheme.surface.alpha)
-            )
+            ).copy(alpha = 1f) // blendARGB can truncate opaque alpha to 254.
             raiseChildren = !useHighSurface
         }
         val childSurface = remember(raiseChildren) {
@@ -134,8 +136,22 @@ fun Modifier.container(
         isNested && !isSurface && !settingsState.isNightMode -> 1f - sqrt(1f - colorScheme.surface.alpha)
         else -> colorScheme.surface.alpha
     }
-    val fillColor = containerColor.copy(alpha = containerColor.alpha * surfaceAlpha)
-    val drawFill = surfaceAlpha == 1f || containerColor.alpha != 1f || (isNested && !isSurface)
+    val tint = containerColor.copy(alpha = containerColor.alpha * surfaceAlpha)
+    val needsWallpaper = surfaceAlpha < 1f && containerColor.alpha == 1f && (!isNested || isSurface)
+    val animateFill = hasBackdrop && backdrop.animateContainerColors.value
+    val fillColor = if (animateFill) animateColorAsState(tint).value else tint
+    val wallpaper = if (needsWallpaper) 1f - tint.alpha else 0f
+    val wallpaperWeight = if (animateFill) animateFloatAsState(wallpaper).value else wallpaper
+    val drawFill = wallpaperWeight <= 0f
+    val backing = if (drawFill) Modifier else {
+        // The rest of the pixel is the parent, visible wherever neither the wallpaper nor the tint covers it.
+        val opacity = (fillColor.alpha + wallpaperWeight).coerceIn(0f, 1f)
+        Modifier.appBackgroundBehind(
+            shape = resultShape,
+            tint = fillColor.copy(alpha = (fillColor.alpha / opacity).coerceIn(0f, 1f)),
+            layerAlpha = opacity
+        )
+    }
 
     return this
         .then(nesting)
@@ -149,10 +165,7 @@ fun Modifier.container(
             isClipped = isShadowClip,
             color = shadowColor
         )
-        .then(
-            if (drawFill) Modifier
-            else Modifier.appBackgroundBehind(shape = resultShape, tint = fillColor)
-        )
+        .then(backing)
         .then(
             remember(
                 resultShape,

@@ -222,7 +222,8 @@ internal fun AppBackgroundSettingItem(
 
                                 AppBackground.Mode.Photo -> {
                                     AppBackgroundPhotos(
-                                        value = value,
+                                        selected = value.photo,
+                                        customPhoto = value.customPhoto,
                                         onSelect = { photo -> onValueChange { it.copy(photo = photo) } }
                                     )
                                     ImageSelector(
@@ -285,11 +286,12 @@ private fun AppBackgroundSlider(
 
 @Composable
 private fun AppBackgroundPhotos(
-    value: AppBackground,
+    selected: AppBackground.Photo,
+    customPhoto: String?,
     onSelect: (AppBackground.Photo) -> Unit
 ) {
     val photos = AppBackground.Photo.entries.filter {
-        it.drawable != null || value.customPhoto != null
+        it.drawable != null || customPhoto != null
     }
 
     Row(
@@ -309,11 +311,11 @@ private fun AppBackgroundPhotos(
                     .hapticsClickable { onSelect(photo) }
             ) {
                 Picture(
-                    model = photo.drawable ?: value.customPhoto,
+                    model = photo.drawable ?: customPhoto,
                     modifier = Modifier.matchParentSize()
                 )
                 BoxAnimatedVisibility(
-                    visible = photo == value.photo,
+                    visible = photo == selected,
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(4.dp),

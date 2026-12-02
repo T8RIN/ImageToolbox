@@ -34,12 +34,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -57,12 +59,11 @@ import com.t8rin.imagetoolbox.core.ui.utils.animation.FancyTransitionEasing
 import com.t8rin.imagetoolbox.core.ui.utils.helper.DeviceInfo
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.AutoCornersShape
-import kotlin.math.ceil
 
 @SuppressLint("NewApi")
 @Composable
 fun ImageToolboxTheme(
-    backgroundTransparency: Float = 0f,
+    backgroundTransparency: () -> Float = { 0f },
     backgroundColors: ColorTuple? = null,
     content: @Composable () -> Unit
 ) {
@@ -100,6 +101,7 @@ fun ImageToolboxTheme(
             easing = FancyTransitionEasing
         ),
         content = {
+            val transparency = backgroundTransparency()
             CompositionLocalProvider(
                 LocalArcadeButton provides { onClick, enabled, containerColor, contentColor, buttonContent ->
                     EnhancedButton(
@@ -110,13 +112,13 @@ fun ImageToolboxTheme(
                         content = buttonContent
                     )
                 },
-                LocalTonalElevationEnabled provides (backgroundTransparency == 0f && !(settingsState.isAmoledMode &&
+                LocalTonalElevationEnabled provides (transparency == 0f && !(settingsState.isAmoledMode &&
                         settingsState.isAmoledModeExtended && settingsState.isNightMode))
             ) {
                 val colors = MaterialTheme.colorScheme
                 MaterialExpressiveTheme(
-                    colorScheme = remember(colors, backgroundTransparency) {
-                        colors.withAppBackground(backgroundTransparency)
+                    colorScheme = remember(colors, transparency) {
+                        colors.withAppBackground(transparency)
                     },
                     motionScheme = CustomMotionScheme,
                     shapes = modifiedShapes(),
@@ -137,18 +139,16 @@ fun ImageToolboxThemeSurface(
         targetValue = if (background.isEnabled) 1f else 0f,
         animationSpec = tween(350, easing = AlphaEasing)
     )
-    val savedTransparency = background.transparency
-    val transparency = remember(savedTransparency) { mutableFloatStateOf(savedTransparency) }
-    val themeTransparency by remember(transparency) {
-        derivedStateOf {
-            val value = transparency.floatValue
-            // Between these levels only the wallpaper needs to redraw during a drag.
-            val upper = ceil(value * 4f) / 4f
-            if (value <= savedTransparency) minOf(upper, savedTransparency) else upper
-        }
+    val transparency = remember { mutableFloatStateOf(background.transparency) }
+    val blurRadius = remember { mutableIntStateOf(background.blurRadius) }
+    LaunchedEffect(background.transparency) { transparency.floatValue = background.transparency }
+    LaunchedEffect(background.blurRadius) { blurRadius.intValue = background.blurRadius }
+    val hasBackdrop by remember { derivedStateOf { transparency.floatValue > 0f && visibility > 0f } }
+    val savedTransparency = rememberUpdatedState(background.transparency)
+    val animateContainerColors = remember {
+        derivedStateOf { visibility == 1f && transparency.floatValue == savedTransparency.value }
     }
-    val backgroundTransparency = themeTransparency * visibility
-    val backdrop = if (backgroundTransparency > 0f) rememberAppBackgroundBackdrop() else null
+    val backdrop = if (hasBackdrop) rememberAppBackgroundBackdrop(animateContainerColors) else null
     val backgroundColors = if (
         background.isEnabled && background.useBackgroundColors && backdrop != null && !settingsState.isDynamicColors
     ) rememberAppBackgroundColors(background) else null
@@ -159,13 +159,11 @@ fun ImageToolboxThemeSurface(
         },
         LocalAppBackgroundBackdrop provides backdrop,
         LocalAppBackgroundGradientPreview provides remember { mutableStateOf<GradientGeometry?>(null) },
-        LocalAppBackgroundBlurRadius provides remember(background.blurRadius) {
-            mutableIntStateOf(background.blurRadius)
-        },
+        LocalAppBackgroundBlurRadius provides blurRadius,
         LocalAppBackgroundTransparency provides transparency
     ) {
         ImageToolboxTheme(
-            backgroundTransparency = backgroundTransparency,
+            backgroundTransparency = { transparency.floatValue * visibility },
             backgroundColors = backgroundColors
         ) {
             Surface(
@@ -175,19 +173,11 @@ fun ImageToolboxThemeSurface(
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     if (backdrop != null) {
-                        val surface = MaterialTheme.colorScheme.surface
-                        val exposure = EaseOutQuad.transform(backgroundTransparency)
                         AppBackgroundLayer(
                             background = background,
                             modifier = Modifier
                                 .matchParentSize()
-                                .recordAppBackground(backdrop) {
-                                    val preview = transparency.floatValue * visibility
-                                    if (preview < backgroundTransparency && exposure > 0f) {
-                                        val alpha = 1f - EaseOutQuad.transform(preview) / exposure
-                                        drawRect(surface.copy(alpha = alpha))
-                                    }
-                                }
+                                .recordAppBackground(backdrop)
                         )
                     }
                     content()

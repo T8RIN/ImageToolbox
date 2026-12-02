@@ -22,11 +22,13 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
@@ -140,7 +142,7 @@ data class UiSettingsState(
     val lockDrawOrientation: Boolean,
     val themeContrastLevel: Double,
     val themeStyle: PaletteStyle,
-    val appBackground: AppBackground,
+    private val appBackgroundState: State<AppBackground>,
     val isInvertThemeColors: Boolean,
     val screensSearchEnabled: Boolean,
     val showHelpTipsButton: Boolean,
@@ -244,6 +246,8 @@ data class UiSettingsState(
     val markupLayerTextDefaults: MarkupLayerTextDefaults,
     val rawDevelopSettings: RawDevelopSettings,
 ) {
+    val appBackground: AppBackground by appBackgroundState
+
     val usesAutomaticColors: Boolean
         get() = isDynamicColors || appBackground.hasBackgroundColors
 
@@ -396,6 +400,7 @@ fun SettingsState.toUiState(
         }
     }
 
+    val appBackgroundState = rememberUpdatedState(appBackground)
     return remember(this, selectedEmoji) {
         derivedStateOf {
             UiSettingsState(
@@ -459,7 +464,7 @@ fun SettingsState.toUiState(
                 lockDrawOrientation = lockDrawOrientation,
                 themeContrastLevel = themeContrastLevel,
                 themeStyle = themeStyle,
-                appBackground = appBackground,
+                appBackgroundState = appBackgroundState,
                 isInvertThemeColors = isInvertThemeColors,
                 screensSearchEnabled = screensSearchEnabled,
                 showHelpTipsButton = showHelpTipsButton,

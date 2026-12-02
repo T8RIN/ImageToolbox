@@ -17,9 +17,15 @@
 
 package com.t8rin.imagetoolbox.core.ui.utils.state
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.junit4.createComposeRule
+import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
+import com.t8rin.imagetoolbox.core.settings.presentation.model.toUiState
+import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import io.github.alexzhirkevich.qrose.QrCodePainter
 import io.github.alexzhirkevich.qrose.rememberQrCodePainter
 import org.junit.Assert.assertEquals
@@ -29,8 +35,48 @@ import org.junit.Rule
 import org.junit.Test
 
 class ComposeMemoizationTest {
+    @Suppress("DEPRECATION")
     @get:Rule
     val compose = createComposeRule()
+
+    @Test
+    fun savingBlurUpdatesOnlyBackgroundReaders() {
+        val settings = mutableStateOf(SettingsState.Default)
+        var galleryReads = 0
+        var galleryColumns = 0
+        var blur = 0
+        val gallery: @Composable () -> Unit = {
+            val columns = LocalSettingsState.current.galleryColumns
+            SideEffect {
+                galleryReads++
+                galleryColumns = columns
+            }
+        }
+        val wallpaper: @Composable () -> Unit = {
+            val radius = LocalSettingsState.current.appBackground.blurRadius
+            SideEffect { blur = radius }
+        }
+        compose.setContent {
+            CompositionLocalProvider(LocalSettingsState provides settings.value.toUiState()) {
+                gallery()
+                wallpaper()
+            }
+        }
+        val initialReads = compose.runOnIdle {
+            settings.value = settings.value.copy(
+                appBackground = settings.value.appBackground.copy(blurRadius = 21)
+            )
+            galleryReads
+        }
+        compose.runOnIdle {
+            assertEquals(21, blur)
+            assertEquals(initialReads, galleryReads)
+            settings.value = settings.value.copy(galleryColumns = galleryColumns + 1)
+        }
+        compose.runOnIdle {
+            assertEquals(settings.value.galleryColumns, galleryColumns)
+        }
+    }
 
     @Test
     fun unchangedKeysReuseDerivedStateAndQrOptions() {

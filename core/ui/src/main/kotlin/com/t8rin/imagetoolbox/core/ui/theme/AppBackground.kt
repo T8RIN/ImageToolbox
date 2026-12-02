@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -56,7 +57,6 @@ import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TileMode
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
@@ -108,28 +108,31 @@ val LocalAppBackgroundGradientPreview =
     staticCompositionLocalOf { mutableStateOf<GradientGeometry?>(null) }
 internal val LocalAppBackgroundBackdrop = staticCompositionLocalOf<AppBackgroundBackdrop?> { null }
 
-internal class AppBackgroundBackdrop(val layer: GraphicsLayer) {
+internal class AppBackgroundBackdrop(
+    val layer: GraphicsLayer,
+    val animateContainerColors: State<Boolean>
+) {
     var coordinates by mutableStateOf<LayoutCoordinates?>(null, neverEqualPolicy())
 }
 
 @Composable
-internal fun rememberAppBackgroundBackdrop(): AppBackgroundBackdrop {
+internal fun rememberAppBackgroundBackdrop(animateContainerColors: State<Boolean>): AppBackgroundBackdrop {
     val layer = rememberGraphicsLayer()
-    return remember(layer) { AppBackgroundBackdrop(layer) }
+    return remember(layer, animateContainerColors) {
+        AppBackgroundBackdrop(
+            layer,
+            animateContainerColors
+        )
+    }
 }
 
-internal fun Modifier.recordAppBackground(
-    backdrop: AppBackgroundBackdrop,
-    overlay: DrawScope.() -> Unit = {}
-): Modifier = onGloballyPositioned { backdrop.coordinates = it }
-    .graphicsLayer()
-    .drawWithContent {
-        backdrop.layer.record {
-            this@drawWithContent.drawContent()
-            overlay()
+internal fun Modifier.recordAppBackground(backdrop: AppBackgroundBackdrop): Modifier =
+    onGloballyPositioned { backdrop.coordinates = it }
+        .graphicsLayer()
+        .drawWithContent {
+            backdrop.layer.record { this@drawWithContent.drawContent() }
+            drawLayer(backdrop.layer)
         }
-        drawLayer(backdrop.layer)
-    }
 
 @Composable
 private fun Modifier.blurBackgroundPhoto(savedRadius: Int): Modifier {
@@ -139,8 +142,9 @@ private fun Modifier.blurBackgroundPhoto(savedRadius: Int): Modifier {
     }
     if (!hasBlur) return this
 
-    val filtered = rememberGraphicsLayer()
-    // Cache the filtered pixels before the overlay, so tint changes and scrolling can reuse them.
+    val fullLayer = rememberGraphicsLayer()
+    val previewLayer = rememberGraphicsLayer()
+    // Keep the filtered photo cached while the surfaces above it scroll.
     return graphicsLayer(compositingStrategy = LayerCompositingStrategy.Offscreen).drawWithCache {
         val radius = blurRadius.intValue
         if (radius == 0 || size.isEmpty()) return@drawWithCache onDrawWithContent { drawContent() }
@@ -155,6 +159,8 @@ private fun Modifier.blurBackgroundPhoto(savedRadius: Int): Modifier {
             ceil(size.width / divisor).toInt(),
             ceil(size.height / divisor).toInt()
         )
+        // A preview must not resize the full-resolution render target needed on release.
+        val filtered = if (divisor == 1) fullLayer else previewLayer
         val scaleX = sampleSize.width / size.width
         val scaleY = sampleSize.height / size.height
         filtered.renderEffect = BlurEffect(radiusPx * scaleX, radiusPx * scaleY, TileMode.Clamp)
@@ -320,6 +326,7 @@ internal fun AppBackgroundLayer(
         return
     }
 
+    val savedBlurRadius = background.blurRadius
     AnimatedContent(
         targetState = frame,
         contentKey = { if (it is BackgroundFrame.Gradient) it.fill.type to it.fill.palette else it },
@@ -356,7 +363,7 @@ internal fun AppBackgroundLayer(
             }
 
             is BackgroundFrame.Photo -> Modifier
-                .blurBackgroundPhoto(background.blurRadius)
+                .blurBackgroundPhoto(savedBlurRadius)
                 .clipToBounds()
                 .paint(
                     painter = current.painter,
