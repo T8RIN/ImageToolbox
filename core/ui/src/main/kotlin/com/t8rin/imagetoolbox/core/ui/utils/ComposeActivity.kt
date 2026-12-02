@@ -145,24 +145,21 @@ abstract class ComposeActivity : AppCompatActivity() {
 
         observeReview()
 
-        settingsManager
-            .settingsState
-            .onEach { state ->
-                _settingsState.update { state }
-                handleSystemBarsBehavior()
-                handleSecureMode()
-                updateFirebaseParams()
-                applyDynamicColors()
-            }
-            .launchIn(activityScope)
-
         updateFirebaseParams()
-
         handleSystemBarsBehavior()
-
         handleSecureMode()
-
         applyDynamicColors()
+
+        settingsManager.settingsState.onEach { state ->
+            val previous = settingsState
+            _settingsState.update { state }
+            if (previous.systemBarsVisibility != state.systemBarsVisibility ||
+                previous.isSystemBarsVisibleBySwipe != state.isSystemBarsVisibleBySwipe
+            ) handleSystemBarsBehavior()
+            if (previous.isSecureMode != state.isSecureMode) handleSecureMode()
+            if (previous.allowCollectCrashlytics != state.allowCollectCrashlytics) updateFirebaseParams()
+            if (previous.appColorTuple != state.appColorTuple) applyDynamicColors()
+        }.launchIn(lifecycleScope)
 
         if (savedInstanceState == null) onFirstLaunch()
 
@@ -187,7 +184,7 @@ abstract class ComposeActivity : AppCompatActivity() {
         }
     }
 
-    fun applyDynamicColors() {
+    private fun applyDynamicColors() {
         val colorTuple = settingsState.appColorTuple.asColorTuple()
         runCatching {
             DynamicColors.applyToActivityIfAvailable(
