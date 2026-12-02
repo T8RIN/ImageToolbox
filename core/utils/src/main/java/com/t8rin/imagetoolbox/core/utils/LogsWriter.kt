@@ -25,10 +25,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import java.io.BufferedWriter
-import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
-import java.io.InputStream
 import java.io.RandomAccessFile
 
 internal class LogsWriter(
@@ -42,6 +40,9 @@ internal class LogsWriter(
 ) {
 
     internal var logsFile: File? = null
+
+    @Volatile
+    private var generation = 0L
 
     init {
         val create = suspend {
@@ -86,6 +87,7 @@ internal class LogsWriter(
         }
     }
 
+    @Synchronized
     private fun trimLogs(file: File) {
         val limit = maxFileSize?.toLong()?.coerceAtLeast(0L) ?: return
         if (file.length() <= limit) return
@@ -102,6 +104,7 @@ internal class LogsWriter(
             output.seek(0)
             output.write(bytes, start, bytes.size - start)
             output.setLength((bytes.size - start).toLong())
+            generation++
         }
     }
 
@@ -128,97 +131,82 @@ internal class LogsWriter(
         return bytes.toString(Charsets.UTF_8)
     }
 
-    @Synchronized
     fun readLogLineReferences(
-        startOffset: Long = 0L,
-        startLineNumber: Int = 0,
+        previous: LogLinesSnapshot = LogLinesSnapshot.Empty,
         query: String = ""
     ): LogLinesSnapshot {
-        val file = logsFile?.takeIf { it.exists() } ?: return LogLinesSnapshot()
-        val normalizedStartOffset = startOffset.coerceIn(0L, file.length())
-        val searchQuery = query.takeIf(String::isNotEmpty)
-        val lines = mutableListOf<LogLineReference>()
-        val lineBytes = searchQuery?.let { ByteArrayOutputStream() }
+        val file = logsFile?.takeIf(File::exists) ?: return LogLinesSnapshot.Empty
+        val version = generation
+        val length = file.length()
+        val base = previous.takeIf {
+            it.generation == version && it.endOffset <= length && (it.complete || it.endOffset == length)
+        } ?: LogLinesSnapshot.Empty
+        val sameQuery = base.query == query
+        if (base === previous && length == base.endOffset && sameQuery) return base
 
-        var position = normalizedStartOffset
-        var lineStart = normalizedStartOffset
-        var lineNumber = startLineNumber
-        var previousWasCarriageReturn = false
+        val append = length > base.endOffset
+        val ends = if (append) base.ends.copyForAppend() else base.ends
+        val matches = when {
+            query.isEmpty() -> null
+            sameQuery -> base.matches?.copyForAppend() ?: LogPositions()
+            else -> LogPositions()
+        }
+        val matcher = matches?.let { LogQuery(query) }
+        var position = if (sameQuery || matches == null) base.endOffset else 0L
+        var lineNumber = if (position == 0L) 0 else base.ends.size
+        var complete = position == 0L || base.complete
 
-        fun addLine(lineEnd: Long) {
+        fun finishLine(end: Long) {
+            if (append && end >= base.endOffset) ends.add(end)
+            if (matcher?.finishLine() == true) matches.add(lineNumber.toLong())
             lineNumber++
-            val end = lineEnd.coerceAtLeast(lineStart)
-            val matches = searchQuery?.let { query ->
-                lineBytes
-                    ?.toByteArray()
-                    ?.toString(Charsets.UTF_8)
-                    ?.contains(query, ignoreCase = true) == true
-            } ?: true
-
-            if (matches) {
-                lines.add(
-                    LogLineReference(
-                        number = lineNumber,
-                        start = lineStart,
-                        end = end
-                    )
-                )
-            }
-            lineBytes?.reset()
         }
 
-        file.inputStream().buffered().use { inputStream ->
-            inputStream.skipFully(normalizedStartOffset)
-
-            while (true) {
-                val value = inputStream.read()
-                if (value == -1) break
-
-                if (value == NEW_LINE) {
-                    addLine(
-                        lineEnd = if (previousWasCarriageReturn) position - 1 else position
-                    )
-                    lineStart = position + 1
-                    previousWasCarriageReturn = false
-                } else {
-                    lineBytes?.write(value)
-                    previousWasCarriageReturn = value == CARRIAGE_RETURN
+        RandomAccessFile(file, "r").use { input ->
+            input.seek(position)
+            val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+            while (position < length && generation == version) {
+                if (Thread.interrupted()) throw InterruptedException()
+                val count =
+                    input.read(buffer, 0, minOf(buffer.size.toLong(), length - position).toInt())
+                if (count < 0) break
+                var start = 0
+                for (i in 0 until count) {
+                    if (buffer[i] == NEW_LINE.toByte()) {
+                        matcher?.append(buffer, start, i)
+                        finishLine(position + i)
+                        start = i + 1
+                    }
                 }
-
-                position++
+                matcher?.append(buffer, start, count)
+                complete = start == count
+                position += count
             }
         }
-
-        if (position > lineStart) {
-            addLine(
-                lineEnd = if (previousWasCarriageReturn) position - 1 else position
-            )
+        if (position != length || synchronized(this) { version != generation }) {
+            return LogLinesSnapshot.Empty
         }
+        if (!complete) finishLine(position)
 
-        return LogLinesSnapshot(
-            lines = lines,
-            endOffset = position,
-            lastLineNumber = lineNumber
-        )
+        return LogLinesSnapshot(ends, matches, query, length, version, complete)
     }
 
     @Synchronized
     fun readLogLine(line: LogLineReference): String {
         val file = logsFile?.takeIf { it.exists() } ?: return ""
+        if (line.generation != generation) return ""
         val availableBytes = (file.length() - line.start).coerceAtLeast(0L)
-        val bytesCount = (line.end - line.start)
-            .coerceAtLeast(0L)
-            .coerceAtMost(availableBytes)
-            .toInt()
-        if (bytesCount == 0) return ""
+        val length = (line.end - line.start).coerceIn(0L, availableBytes)
+        if (length == 0L) return ""
 
-        val bytes = ByteArray(bytesCount)
-        RandomAccessFile(file, "r").use { randomAccessFile ->
-            randomAccessFile.seek(line.start)
-            randomAccessFile.readFully(bytes)
+        val bytes = ByteArray(minOf(length, MAX_LINE_PREVIEW.toLong()).toInt())
+        RandomAccessFile(file, "r").use { input ->
+            input.seek(line.start)
+            input.readFully(bytes)
         }
 
-        return bytes.toString(Charsets.UTF_8)
+        val text = bytes.toString(Charsets.UTF_8)
+        return if (length > bytes.size) text.trimEnd('�') + "…" else text.removeSuffix("\r")
     }
 
     companion object {
@@ -230,21 +218,44 @@ internal class LogsWriter(
         internal const val MAX_SIZE = 40 * 1024 * 1024 * 8
         internal const val PREVIEW_SIZE = 512 * 1024
         private const val NEW_LINE = '\n'.code
-        private const val CARRIAGE_RETURN = '\r'.code
+        private const val MAX_LINE_PREVIEW = 16 * 1024
     }
 }
 
-private fun InputStream.skipFully(bytesToSkip: Long) {
-    var remaining = bytesToSkip
-    while (remaining > 0) {
-        val skipped = skip(remaining)
-        if (skipped > 0) {
-            remaining -= skipped
-        } else if (read() == -1) {
-            return
-        } else {
-            remaining--
+// Keep enough UTF-8 bytes between windows for a case-insensitive match across a read boundary.
+private class LogQuery(private val query: String) {
+    private val overlap = query.length * 4 + 4
+    private val bytes = ByteArray(overlap + maxOf(DEFAULT_BUFFER_SIZE, overlap))
+    private var size = 0
+    private var matched = false
+
+    fun append(source: ByteArray, start: Int, end: Int) {
+        var offset = start
+        while (offset < end && !matched) {
+            val count = minOf(end - offset, bytes.size - size)
+            source.copyInto(bytes, size, offset, offset + count)
+            offset += count
+            size += count
+            if (size == bytes.size) {
+                var boundary = size - 1
+                while (boundary > 0 && bytes[boundary].toInt() and 0xc0 == 0x80) boundary--
+                matched =
+                    String(bytes, 0, boundary, Charsets.UTF_8).contains(query, ignoreCase = true)
+                var keep = size - overlap
+                while (keep < size && bytes[keep].toInt() and 0xc0 == 0x80) keep++
+                bytes.copyInto(bytes, 0, keep, size)
+                size -= keep
+            }
         }
+    }
+
+    fun finishLine(): Boolean {
+        val length = if (size > 0 && bytes[size - 1] == '\r'.code.toByte()) size - 1 else size
+        val result =
+            matched || String(bytes, 0, length, Charsets.UTF_8).contains(query, ignoreCase = true)
+        size = 0
+        matched = false
+        return result
     }
 }
 

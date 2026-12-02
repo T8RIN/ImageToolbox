@@ -18,7 +18,6 @@
 package com.t8rin.imagetoolbox.feature.help.presentation.components
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -63,6 +62,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Close
 import com.t8rin.imagetoolbox.core.resources.icons.Search
 import com.t8rin.imagetoolbox.core.resources.icons.SearchOff
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.surfaceBackground
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedFloatingActionButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBar
@@ -136,9 +136,7 @@ internal fun HelpScaffold(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .drawHorizontalStroke(true)
-                                .background(
-                                    MaterialTheme.colorScheme.surfaceContainer
-                                )
+                                .surfaceBackground(MaterialTheme.colorScheme.surfaceContainer)
                                 .pointerInput(Unit) { detectTapGestures { } }
                                 .windowInsetsPadding(insets)
                                 .padding(16.dp)

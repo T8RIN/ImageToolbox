@@ -26,7 +26,6 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -73,6 +72,7 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.AddPhotoAlt
 import com.t8rin.imagetoolbox.core.resources.icons.Save
 import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
+import com.t8rin.imagetoolbox.core.ui.theme.surfaceBackground
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.theme.toAmoled
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
@@ -171,7 +171,7 @@ fun BottomButtonsBlock(
                     Column(
                         modifier = Modifier
                             .fillMaxHeight()
-                            .background(
+                            .surfaceBackground(
                                 MaterialTheme.colorScheme.surfaceContainerLow.toAmoled()
                             )
                             .consumeWindowInsets(cutout.only(WindowInsetsSides.Start)),
@@ -192,8 +192,7 @@ fun BottomButtonsBlock(
                                 top = false,
                                 enabled = drawBothStrokes && enableHorizontalStroke
                             )
-                            .appBackgroundBehind()
-                            .background(
+                            .surfaceBackground(
                                 MaterialTheme.colorScheme.surfaceContainer.toAmoled()
                             ),
                         horizontalArrangement = Arrangement.Center,

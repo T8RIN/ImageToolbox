@@ -17,7 +17,6 @@
 
 package com.t8rin.imagetoolbox.core.ui.widget.enhanced.derivative
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -38,6 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.ui.theme.surfaceBackground
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBottomSheetDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
@@ -81,7 +81,7 @@ fun EnhancedZoomableModalBottomSheet(
 
             Column(
                 modifier = Modifier
-                    .background(containerColor)
+                    .surfaceBackground(containerColor)
                     .navigationBarsPadding()
             ) {
                 Box(

@@ -18,7 +18,6 @@
 package com.t8rin.imagetoolbox.core.ui.widget.enhanced
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -41,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.t8rin.imagetoolbox.core.resources.utils.compositeOverSafe
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.surfaceBackground
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.drawHorizontalStroke
 import kotlin.math.tan
 
@@ -66,7 +66,7 @@ fun EnhancedModalSheetDragHandle(
                         .zIndex(Float.MAX_VALUE)
                 } else Modifier
             )
-            .background(color),
+            .surfaceBackground(color),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         if (showDragHandle && dragHandleWidth > 0.dp) {
@@ -81,7 +81,7 @@ fun EnhancedModalSheetDragHandle(
                     angleDegrees = bendAngle,
                     strokeWidth = strokeWidth,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(0.4f).compositeOverSafe(
-                        MaterialTheme.colorScheme.surface
+                        MaterialTheme.colorScheme.surface.copy(alpha = 1f)
                     )
                 )
             }

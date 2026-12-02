@@ -60,6 +60,7 @@ import coil3.request.ImageRequest
 import coil3.toBitmap
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.model.flexibleResize
+import com.t8rin.imagetoolbox.core.ui.theme.surfaceBackground
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedLoadingIndicator
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
@@ -192,7 +193,7 @@ internal fun LegacyPdfViewer(
                 state = listState,
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                    .surfaceBackground(MaterialTheme.colorScheme.surfaceContainerLow)
                     .clipToBounds()
                     .zoomable(
                         rememberZoomState()

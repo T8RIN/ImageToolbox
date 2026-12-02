@@ -22,7 +22,6 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -58,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundSurface
 import com.t8rin.imagetoolbox.core.ui.theme.blend
+import com.t8rin.imagetoolbox.core.ui.theme.surfaceBackground
 import com.t8rin.imagetoolbox.core.ui.theme.toAmoled
 import com.t8rin.imagetoolbox.core.ui.utils.animation.FancyTransitionEasing
 import com.t8rin.imagetoolbox.core.ui.utils.helper.PredictiveBackObserver
@@ -125,7 +125,7 @@ fun EnhancedModalBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .drawHorizontalStroke(true, autoElevation = 6.dp)
-                    .background(EnhancedBottomSheetDefaults.barContainerColor)
+                    .surfaceBackground(EnhancedBottomSheetDefaults.barContainerColor)
                     .padding(8.dp)
                     .navigationBarsPadding()
                     .padding(end = endConfirmButtonPadding),
@@ -170,7 +170,7 @@ fun EnhancedModalBottomSheet(
                     modifier = Modifier
                         .fillMaxWidth()
                         .drawHorizontalStroke(true, autoElevation = 6.dp)
-                        .background(EnhancedBottomSheetDefaults.barContainerColor)
+                        .surfaceBackground(EnhancedBottomSheetDefaults.barContainerColor)
                         .navigationBarsPadding()
                         .padding(8.dp)
                         .then(
@@ -459,11 +459,7 @@ object EnhancedBottomSheetDefaults {
 
     val containerBackground: Modifier
         @Composable
-        get() {
-            val color = containerColor
-            val backdrop = Modifier.appBackgroundSurface(color)
-            return if (backdrop == Modifier) Modifier.background(color) else backdrop
-        }
+        get() = Modifier.surfaceBackground(containerColor)
 
     val contentContainerColor: Color
         @Composable

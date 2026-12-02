@@ -174,6 +174,12 @@ private fun Modifier.blurBackgroundPhoto(savedRadius: Int): Modifier {
 }
 
 @Composable
+fun Modifier.surfaceBackground(color: Color): Modifier =
+    if (color.alpha > 0f && color.alpha < 1f && LocalAppBackgroundBackdrop.current != null) {
+        appBackgroundBehind(tint = color)
+    } else background(color)
+
+@Composable
 fun Modifier.appBackgroundSurface(
     color: Color,
     layerAlpha: Float = 1f

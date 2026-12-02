@@ -58,6 +58,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -78,7 +79,6 @@ import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.ui.theme.Yellow
 import com.t8rin.imagetoolbox.core.ui.theme.rememberCustomColorScheme
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBottomSheetDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
@@ -272,7 +272,7 @@ internal fun MediaSearchAndFilter(
                     PrimaryTabRow(
                         divider = {},
                         modifier = Modifier.padding(horizontal = 8.dp),
-                        containerColor = EnhancedBottomSheetDefaults.barContainerColor,
+                        containerColor = Color.Transparent,
                         selectedTabIndex = pagerState.currentPage,
                         indicator = {
                             TabRowDefaults.PrimaryIndicator(

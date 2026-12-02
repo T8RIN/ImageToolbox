@@ -19,7 +19,6 @@ package com.t8rin.imagetoolbox.feature.filters.presentation.components.addEditMa
 
 import android.net.Uri
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -48,6 +47,7 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.ArrowBack
 import com.t8rin.imagetoolbox.core.resources.icons.Texture
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.surfaceBackground
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.ExitWithoutSavingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBottomSheetDefaults
@@ -125,7 +125,7 @@ fun AddEditMaskSheet(
                     .fillMaxWidth()
                     .drawHorizontalStroke(autoElevation = 3.dp)
                     .zIndex(Float.MAX_VALUE)
-                    .background(EnhancedBottomSheetDefaults.barContainerColor)
+                    .surfaceBackground(EnhancedBottomSheetDefaults.barContainerColor)
                     .padding(8.dp)
             ) {
                 EnhancedIconButton(

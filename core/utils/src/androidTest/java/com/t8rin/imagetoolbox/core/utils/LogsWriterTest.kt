@@ -21,6 +21,7 @@ import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -119,6 +120,45 @@ class LogsWriterTest {
 
         assertTrue(file.length() > LIMIT)
         assertTrue(file.readText().endsWith("$message\n"))
+    }
+
+    @Test
+    fun millionsOfRowsCanBeIndexedSearchedAndAppended() {
+        val writer = writer(limit = null)
+        val block = "я\r\n".repeat(1024).toByteArray()
+        file.outputStream().buffered().use { output ->
+            repeat(2300) { output.write(block) }
+        }
+
+        val initial = writer.readLogLineReferences()
+        val count = 2300 * 1024
+        assertEquals(count, initial.lines.size)
+        assertEquals("я", writer.readLogLine(initial.lines[8192]))
+        assertEquals(count, initial.lines.last().number)
+
+        val matches = writer.readLogLineReferences(initial, "Я")
+        assertEquals(count, matches.lines.size)
+        assertEquals(count, matches.lines.last().number)
+        writer.writeLog(log("следующая"))
+        val updated = writer.readLogLineReferences(matches, "Я")
+        assertEquals(count + 1, updated.lines.size)
+        assertEquals(count, matches.lines.size)
+        assertEquals("следующая", writer.readLogLine(updated.lines.last()))
+    }
+
+    @Test
+    fun searchFindsMatchesAcrossBuffersAndBeyondTheRowPreview() {
+        val writer = writer(limit = null)
+        file.writeText("a".repeat(8191) + "кОт" + "b".repeat(100_000) + "Лес\r\nend")
+        val initial = writer.readLogLineReferences()
+        assertTrue(writer.readLogLine(initial.lines.first()).endsWith("…"))
+        for (query in listOf("КОТ", "лес")) {
+            assertEquals(1, writer.readLogLineReferences(initial, query).lines.single().number)
+        }
+        file.appendText("ing\n")
+        val updated = writer.readLogLineReferences(initial, "ending")
+        assertEquals(2, updated.lines.single().number)
+        assertEquals("ending", writer.readLogLine(updated.lines.single()))
     }
 
     private fun writer(limit: Int? = LIMIT) = LogsWriter(

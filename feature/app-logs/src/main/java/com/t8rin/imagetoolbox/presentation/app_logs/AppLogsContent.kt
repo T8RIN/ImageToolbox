@@ -22,7 +22,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -80,6 +79,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Search
 import com.t8rin.imagetoolbox.core.resources.icons.SearchOff
 import com.t8rin.imagetoolbox.core.resources.icons.Share
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.surfaceBackground
 import com.t8rin.imagetoolbox.core.ui.utils.animation.springySpec
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedCancellableCircularProgressIndicator
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedCircularProgressIndicator
@@ -166,9 +166,7 @@ fun AppLogsContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .drawHorizontalStroke(true)
-                            .background(
-                                MaterialTheme.colorScheme.surfaceContainer
-                            )
+                            .surfaceBackground(MaterialTheme.colorScheme.surfaceContainer)
                             .pointerInput(Unit) { detectTapGestures { } }
                             .windowInsetsPadding(insets)
                             .padding(16.dp)
@@ -307,7 +305,7 @@ fun AppLogsContent(
                     isRefreshing = component.isRefreshing && lineCount > 0,
                     state = state,
                     color = MaterialTheme.colorScheme.primary,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 1f)
                 )
             },
             contentAlignment = Alignment.Center

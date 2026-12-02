@@ -75,6 +75,7 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.ArrowBack
 import com.t8rin.imagetoolbox.core.resources.icons.Extension
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.theme.surfaceBackground
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.LocalFilterPreviewModelProvider
@@ -160,7 +161,7 @@ fun FilterTemplateCreationSheet(
                     .fillMaxWidth()
                     .drawHorizontalStroke(autoElevation = 3.dp)
                     .zIndex(Float.MAX_VALUE)
-                    .background(EnhancedBottomSheetDefaults.barContainerColor)
+                    .surfaceBackground(EnhancedBottomSheetDefaults.barContainerColor)
                     .padding(8.dp)
             ) {
                 EnhancedIconButton(

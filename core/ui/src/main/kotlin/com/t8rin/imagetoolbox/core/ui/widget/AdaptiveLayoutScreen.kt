@@ -86,6 +86,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.scrollAnchoredItem
 import com.t8rin.imagetoolbox.core.ui.widget.image.imageStickyHeader
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.clearFocusOnTap
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.drawHorizontalStroke
 import com.t8rin.imagetoolbox.core.ui.widget.utils.isExpanded
 import com.t8rin.imagetoolbox.core.ui.widget.utils.rememberAvailableHeight
 import kotlinx.coroutines.Dispatchers
@@ -162,7 +163,9 @@ fun AdaptiveLayoutScreen(
                 modifier = Modifier.fillMaxSize(),
                 containerColor = Color.Transparent,
                 topBar = {
-                    Column {
+                    Column(
+                        modifier = Modifier.drawHorizontalStroke(enabled = underTopAppBarContent != null)
+                    ) {
                         EnhancedTopAppBar(
                             type = EnhancedTopAppBarType.Large,
                             scrollBehavior = scrollBehavior,

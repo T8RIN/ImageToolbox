@@ -156,9 +156,9 @@ fun Modifier.container(
     val wallpaper = if (needsWallpaper) 1f - tint.alpha else 0f
     val wallpaperWeight = if (animateFill) animateFloatAsState(wallpaper).value else wallpaper
     val drawFill = wallpaperWeight <= 0f
+    // The parent shows through wherever neither the wallpaper nor the tint covers the pixel.
+    val opacity = (fillColor.alpha + wallpaperWeight).coerceIn(0f, 1f)
     val backing = if (drawFill) Modifier else {
-        // The rest of the pixel is the parent, visible wherever neither the wallpaper nor the tint covers it.
-        val opacity = (fillColor.alpha + wallpaperWeight).coerceIn(0f, 1f)
         Modifier.appBackgroundBehind(
             shape = resultShape,
             tint = fillColor.copy(alpha = (fillColor.alpha / opacity).coerceIn(0f, 1f)),
@@ -175,7 +175,7 @@ fun Modifier.container(
                     0.dp
                 )
             ),
-            isClipped = isShadowClip,
+            isClipped = isShadowClip || (hasBackdrop && opacity < 1f),
             color = shadowColor
         )
         .then(backing)

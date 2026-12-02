@@ -65,6 +65,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Texture
 import com.t8rin.imagetoolbox.core.resources.icons.Undo
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
+import com.t8rin.imagetoolbox.core.ui.theme.surfaceBackground
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.EraseModeButton
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.PanModeButton
@@ -148,7 +149,7 @@ internal fun SeamCarvingMaskSheet(
                     .fillMaxWidth()
                     .drawHorizontalStroke(autoElevation = 3.dp)
                     .zIndex(Float.MAX_VALUE)
-                    .background(EnhancedBottomSheetDefaults.barContainerColor)
+                    .surfaceBackground(EnhancedBottomSheetDefaults.barContainerColor)
                     .padding(8.dp)
             ) {
                 EnhancedIconButton(

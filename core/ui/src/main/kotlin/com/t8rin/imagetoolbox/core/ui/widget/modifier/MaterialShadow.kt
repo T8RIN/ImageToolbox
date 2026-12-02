@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Paint
@@ -138,8 +139,11 @@ fun Modifier.materialShadow(
                         }
 
                         onDrawBehind {
-                            drawIntoCanvas {
-                                it.drawPath(path, paint)
+                            drawIntoCanvas { canvas ->
+                                canvas.save()
+                                if (isClipped) canvas.clipPath(path, ClipOp.Difference)
+                                canvas.drawPath(path, paint)
+                                canvas.restore()
                             }
                         }
                     }

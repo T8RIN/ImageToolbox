@@ -17,7 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.checksum_tools.presentation.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -47,8 +46,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -62,11 +59,12 @@ import com.t8rin.imagetoolbox.core.resources.icons.CompareArrows
 import com.t8rin.imagetoolbox.core.resources.icons.FolderMatch
 import com.t8rin.imagetoolbox.core.resources.icons.TextFields
 import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
+import com.t8rin.imagetoolbox.core.ui.theme.surfaceBackground
+import com.t8rin.imagetoolbox.core.ui.theme.toAmoled
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalScreenSize
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.longPress
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.AutoCornersShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
-import com.t8rin.imagetoolbox.core.ui.widget.modifier.drawHorizontalStroke
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shapeByInteraction
 import kotlinx.coroutines.launch
 
@@ -77,23 +75,10 @@ internal fun ChecksumToolsTabs(
     val scope = rememberCoroutineScope()
 
     val haptics = LocalHapticFeedback.current
-    val topAppBarColor = MaterialTheme.colorScheme.surfaceContainer
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .drawHorizontalStroke()
-            .background(topAppBarColor)
-            .drawWithContent {
-                drawContent()
-                drawRect(
-                    color = topAppBarColor,
-                    size = size.copy(height = 6.dp.toPx()),
-                    topLeft = Offset(
-                        x = 0f,
-                        y = -4.dp.toPx()
-                    )
-                )
-            },
+            .surfaceBackground(MaterialTheme.colorScheme.surfaceContainer.toAmoled()),
         horizontalArrangement = Arrangement.Center
     ) {
         val modifier = Modifier.windowInsetsPadding(

@@ -18,7 +18,6 @@
 package com.t8rin.imagetoolbox.presentation.app_logs.screenLogic
 
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
@@ -29,12 +28,15 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.LogLineReference
+import com.t8rin.imagetoolbox.core.utils.LogLinesSnapshot
 import com.t8rin.imagetoolbox.core.utils.Logger
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.runInterruptible
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 class AppLogsComponent @AssistedInject constructor(
     @Assisted componentContext: ComponentContext,
@@ -44,8 +46,8 @@ class AppLogsComponent @AssistedInject constructor(
     private val settingsManager: SettingsManager
 ) : BaseComponent(dispatchersHolder, componentContext) {
 
-    private val allLines = mutableStateListOf<LogLineReference>()
-    private val matchingLines = mutableStateListOf<LogLineReference>()
+    private val snapshot = mutableStateOf(LogLinesSnapshot.Empty)
+    private val readMutex = Mutex()
 
     private val _searchQuery = mutableStateOf("")
     val searchQuery by _searchQuery
@@ -61,16 +63,11 @@ class AppLogsComponent @AssistedInject constructor(
 
     private var refreshJob by smartJob()
     private var searchJob by smartJob()
-    private var indexedOffset = 0L
-    private var indexedLineNumber = 0
-    private var searchIndexedOffset = 0L
-    private var searchIndexedLineNumber = 0
+    private val activeLines: List<LogLineReference>
+        get() = snapshot.value.lines
 
     val linesCount: Int
         get() = activeLines.size
-
-    private val activeLines: List<LogLineReference>
-        get() = if (searchQuery.isBlank()) allLines else matchingLines
 
     init {
         refreshLogs()
@@ -79,10 +76,12 @@ class AppLogsComponent @AssistedInject constructor(
 
     fun refreshLogs() {
         refreshJob = componentScope.launch {
-            syncLogs(
-                forceRebuild = true,
-                showLoading = true
-            )
+            _isRefreshing.update { true }
+            try {
+                syncLogs()
+            } finally {
+                _isRefreshing.update { false }
+            }
         }
     }
 
@@ -90,24 +89,11 @@ class AppLogsComponent @AssistedInject constructor(
         _searchQuery.update { query }
         searchJob = componentScope.launch {
             _isSearchLoading.update { true }
-            delay(400)
-            if (query.isBlank()) {
-                matchingLines.clear()
-                searchIndexedOffset = indexedOffset
-                searchIndexedLineNumber = indexedLineNumber
-                _isSearchLoading.update { false }
-                return@launch
-            }
-
             try {
-                syncSearch(
-                    query = query,
-                    forceRebuild = true
-                )
+                delay(400)
+                syncLogs()
             } finally {
-                if (query == searchQuery) {
-                    _isSearchLoading.update { false }
-                }
+                if (query == searchQuery) _isSearchLoading.update { false }
             }
         }
     }
@@ -136,74 +122,22 @@ class AppLogsComponent @AssistedInject constructor(
         componentScope.launch {
             while (true) {
                 delay(LOG_REFRESH_INTERVAL)
-                runCatching {
-                    syncLogs(
-                        forceRebuild = false,
-                        showLoading = false
-                    )
+                if (!isRefreshing && !isSearchLoading) {
+                    runSuspendCatching { syncLogs() }
                 }
             }
         }
     }
 
-    private suspend fun syncLogs(
-        forceRebuild: Boolean,
-        showLoading: Boolean
-    ) {
-        if (showLoading) _isRefreshing.update { true }
-
-        try {
-            val currentLength = withContext(ioDispatcher) {
-                Logger.logsFileLength()
-            }
-            val shouldRebuild = forceRebuild || currentLength < indexedOffset
-
-            if (!shouldRebuild && currentLength == indexedOffset) return
-
-            val snapshot = withContext(ioDispatcher) {
-                Logger.readLogLineReferences(
-                    startOffset = if (shouldRebuild) 0L else indexedOffset,
-                    startLineNumber = if (shouldRebuild) 0 else indexedLineNumber
-                )
-            }
-
-            if (shouldRebuild) allLines.clear()
-            allLines.addAll(snapshot.lines)
-            indexedOffset = snapshot.endOffset
-            indexedLineNumber = snapshot.lastLineNumber
-
-            searchQuery.takeIf(String::isNotBlank)?.let { query ->
-                syncSearch(
-                    query = query,
-                    forceRebuild = shouldRebuild || searchIndexedOffset > indexedOffset
-                )
-            }
-        } finally {
-            if (showLoading) {
-                _isRefreshing.update { false }
-            }
+    private suspend fun syncLogs() = readMutex.withLock {
+        val query = searchQuery.takeUnless(String::isBlank).orEmpty()
+        val previous = snapshot.value
+        val updated = runInterruptible(ioDispatcher) {
+            Logger.readLogLineReferences(previous, query)
         }
-    }
-
-    private suspend fun syncSearch(
-        query: String,
-        forceRebuild: Boolean
-    ) {
-        val shouldRebuild = forceRebuild || searchIndexedOffset > indexedOffset
-        val snapshot = withContext(ioDispatcher) {
-            Logger.readLogLineReferences(
-                startOffset = if (shouldRebuild) 0L else searchIndexedOffset,
-                startLineNumber = if (shouldRebuild) 0 else searchIndexedLineNumber,
-                query = query
-            )
+        if (query == searchQuery.takeUnless(String::isBlank).orEmpty()) {
+            snapshot.value = updated
         }
-
-        if (query != searchQuery) return
-
-        if (shouldRebuild) matchingLines.clear()
-        matchingLines.addAll(snapshot.lines)
-        searchIndexedOffset = snapshot.endOffset
-        searchIndexedLineNumber = snapshot.lastLineNumber
     }
 
     @AssistedFactory
