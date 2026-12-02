@@ -521,6 +521,8 @@ internal class AndroidSettingsManager @Inject constructor(
     )
 
 
+    override val isImportingAppBackgroundPhoto = appBackground.isImportingPhoto
+
     override suspend fun updateAppBackground(transform: (AppBackground) -> AppBackground) =
         appBackground.update(transform)
 

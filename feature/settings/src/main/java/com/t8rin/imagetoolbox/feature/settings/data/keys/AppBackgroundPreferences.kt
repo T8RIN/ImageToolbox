@@ -32,9 +32,11 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.getAndUpdate
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import okio.ByteString.Companion.toByteString
-import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
 
 private const val WEBP_DATA_URI_PREFIX = "data:image/webp;base64,"
@@ -43,7 +45,8 @@ internal class AppBackgroundPreferences @Inject constructor(
     private val dataStore: DataStore<Preferences>,
     private val photoImporter: Lazy<AppBackgroundPhotoImporter>
 ) {
-    private val pendingPhoto = AtomicReference<Job?>()
+    private val pendingPhoto = MutableStateFlow<Job?>(null)
+    val isImportingPhoto = pendingPhoto.map { it != null }
 
     suspend fun setPhoto(uri: String): Unit = coroutineScope {
         val job = launch(start = CoroutineStart.LAZY) {
@@ -53,7 +56,7 @@ internal class AppBackgroundPreferences @Inject constructor(
                 it.setAppBackgroundPhoto(bytes)
             }
         }
-        pendingPhoto.getAndSet(job)?.cancel()
+        pendingPhoto.getAndUpdate { job }?.cancel()
         try {
             job.join()
         } finally {
@@ -87,7 +90,7 @@ internal class AppBackgroundPreferences @Inject constructor(
     }
 
     fun cancelPendingPhoto() {
-        pendingPhoto.getAndSet(null)?.cancel()
+        pendingPhoto.getAndUpdate { null }?.cancel()
     }
 }
 

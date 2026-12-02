@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.MobileShare
+import com.t8rin.imagetoolbox.core.resources.utils.compositeOverSafe
 import com.t8rin.imagetoolbox.core.ui.theme.mixedContainer
 import com.t8rin.imagetoolbox.core.ui.theme.onMixedContainer
 import com.t8rin.imagetoolbox.core.ui.utils.animation.springySpec
@@ -48,7 +49,10 @@ fun SendLogsSettingItem(
     isSendingLogs: Boolean,
     modifier: Modifier = Modifier.padding(horizontal = 8.dp),
     shape: Shape = ShapeDefaults.center,
-    color: Color = MaterialTheme.colorScheme.mixedContainer.copy(0.9f),
+    color: Color = MaterialTheme.colorScheme.run {
+        val tint = mixedContainer.copy(alpha = 0.9f)
+        if (surface.alpha == 1f) tint else tint.compositeOverSafe(surface.copy(alpha = 1f))
+    },
     contentColor: Color = MaterialTheme.colorScheme.onMixedContainer
 ) {
     val progressAnimatable = remember { Animatable(if (isSendingLogs) 1f else 0f) }

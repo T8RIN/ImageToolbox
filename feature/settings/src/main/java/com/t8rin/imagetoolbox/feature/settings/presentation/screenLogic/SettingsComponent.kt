@@ -112,6 +112,7 @@ class SettingsComponent @AssistedInject internal constructor(
     private val _settingsState = mutableStateOf(SettingsState.Default)
     val settingsState: SettingsState by _settingsState
 
+    val isImportingAppBackgroundPhoto = settingsManager.isImportingAppBackgroundPhoto
     val semanticSearchState = semanticSearchRepository.state
     val galleryOcrState = galleryOcrRepository.state
 

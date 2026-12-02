@@ -43,6 +43,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.ShapeType
 import com.t8rin.imagetoolbox.core.settings.domain.model.SliderType
 import com.t8rin.imagetoolbox.core.settings.domain.model.SnowfallMode
 import com.t8rin.imagetoolbox.core.settings.domain.model.SwitchType
+import kotlinx.coroutines.flow.Flow
 
 interface SettingsInteractor : SimpleSettingsInteractor {
 
@@ -174,6 +175,8 @@ interface SettingsInteractor : SimpleSettingsInteractor {
     suspend fun toggleDrawFabShadows()
 
     suspend fun toggleLockDrawOrientation()
+
+    val isImportingAppBackgroundPhoto: Flow<Boolean>
 
     suspend fun updateAppBackground(transform: (AppBackground) -> AppBackground)
 

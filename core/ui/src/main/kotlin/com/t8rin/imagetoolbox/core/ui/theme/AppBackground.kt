@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -45,7 +46,9 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.paint
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
@@ -53,7 +56,10 @@ import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.layer.CompositingStrategy
 import androidx.compose.ui.graphics.layer.GraphicsLayer
@@ -67,6 +73,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import coil3.compose.asPainter
 import coil3.imageLoader
@@ -80,14 +87,20 @@ import com.t8rin.dynamic.theme.ColorTuple
 import com.t8rin.dynamic.theme.extractPrimaryColor
 import com.t8rin.imagetoolbox.core.domain.model.GradientFill
 import com.t8rin.imagetoolbox.core.domain.model.GradientGeometry
+import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
+import com.t8rin.imagetoolbox.core.domain.model.GradientType
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
 import com.t8rin.imagetoolbox.core.ui.utils.animation.AlphaEasing
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toBrush
+import com.t8rin.imagetoolbox.core.ui.utils.helper.toModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.ceil
+import kotlin.math.exp
+import kotlin.math.roundToInt
+import androidx.compose.ui.graphics.CompositingStrategy as LayerCompositingStrategy
 
 val LocalAppBackgroundTransparency = staticCompositionLocalOf { mutableFloatStateOf(0f) }
 val LocalAppBackgroundBlurRadius = staticCompositionLocalOf { mutableIntStateOf(0) }
@@ -105,19 +118,51 @@ internal fun rememberAppBackgroundBackdrop(): AppBackgroundBackdrop {
     return remember(layer) { AppBackgroundBackdrop(layer) }
 }
 
-@Composable
-internal fun Modifier.recordAppBackground(backdrop: AppBackgroundBackdrop): Modifier {
-    val blurRadius = LocalAppBackgroundBlurRadius.current
-    return onGloballyPositioned { backdrop.coordinates = it }.drawWithCache {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val radius = blurRadius.intValue.dp.toPx()
-            backdrop.layer.renderEffect = if (radius > 0f) {
-                BlurEffect(radius, radius, TileMode.Clamp)
-            } else null
+internal fun Modifier.recordAppBackground(
+    backdrop: AppBackgroundBackdrop,
+    overlay: DrawScope.() -> Unit = {}
+): Modifier = onGloballyPositioned { backdrop.coordinates = it }
+    .graphicsLayer()
+    .drawWithContent {
+        backdrop.layer.record {
+            this@drawWithContent.drawContent()
+            overlay()
         }
+        drawLayer(backdrop.layer)
+    }
+
+@Composable
+private fun Modifier.blurBackgroundPhoto(savedRadius: Int): Modifier {
+    val blurRadius = LocalAppBackgroundBlurRadius.current
+    val hasBlur by remember(blurRadius) {
+        derivedStateOf { Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && blurRadius.intValue > 0 }
+    }
+    if (!hasBlur) return this
+
+    val filtered = rememberGraphicsLayer()
+    // Cache the filtered pixels before the overlay, so tint changes and scrolling can reuse them.
+    return graphicsLayer(compositingStrategy = LayerCompositingStrategy.Offscreen).drawWithCache {
+        val radius = blurRadius.intValue
+        if (radius == 0 || size.isEmpty()) return@drawWithCache onDrawWithContent { drawContent() }
+        val radiusPx = radius.dp.toPx()
+        // Keep the settled image at full resolution. A wide kernel can be previewed on fewer pixels.
+        val divisor = when {
+            radius == savedRadius || radiusPx < 12f -> 1
+            radiusPx < 24f -> 2
+            else -> 4
+        }
+        val sampleSize = IntSize(
+            ceil(size.width / divisor).toInt(),
+            ceil(size.height / divisor).toInt()
+        )
+        val scaleX = sampleSize.width / size.width
+        val scaleY = sampleSize.height / size.height
+        filtered.renderEffect = BlurEffect(radiusPx * scaleX, radiusPx * scaleY, TileMode.Clamp)
         onDrawWithContent {
-            backdrop.layer.record { this@onDrawWithContent.drawContent() }
-            drawLayer(backdrop.layer)
+            filtered.record(sampleSize) {
+                scale(scaleX, scaleY, Offset.Zero) { this@onDrawWithContent.drawContent() }
+            }
+            scale(1f / scaleX, 1f / scaleY, Offset.Zero) { drawLayer(filtered) }
         }
     }
 }
@@ -291,15 +336,27 @@ internal fun AppBackgroundLayer(
         val fill = when (current) {
             is BackgroundFrame.Gradient -> {
                 val preview = LocalAppBackgroundGradientPreview.current
+                val blurRadius = LocalAppBackgroundBlurRadius.current
+                val palette by remember(current.fill.palette, current.fill.type, blurRadius) {
+                    derivedStateOf {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                            current.fill.palette.blurForAppBackground(
+                                radius = blurRadius.intValue,
+                                sweep = current.fill.type == GradientType.Sweep
+                            )
+                        } else current.fill.palette
+                    }
+                }
                 Modifier.drawWithCache {
                     val geometry = preview.value?.takeIf { it.type == current.fill.type }
-                    val brush =
-                        (geometry?.withPalette(current.fill.palette) ?: current.fill).toBrush()
+                        ?: current.fill.geometry
+                    val brush = geometry.withPalette(palette).toBrush()
                     onDrawBehind { drawRect(brush) }
                 }
             }
 
             is BackgroundFrame.Photo -> Modifier
+                .blurBackgroundPhoto(background.blurRadius)
                 .clipToBounds()
                 .paint(
                     painter = current.painter,
@@ -320,4 +377,46 @@ private sealed interface BackgroundFrame {
     data object Empty : BackgroundFrame
     data class Gradient(val fill: GradientFill) : BackgroundFrame
     class Photo(val painter: Painter) : BackgroundFrame
+}
+
+internal fun GradientPalette.blurForAppBackground(radius: Int, sweep: Boolean): GradientPalette {
+    if (radius <= 0) return this
+
+    // Sample between the output stops so the two sides of a sweep seam have equal weight.
+    val segments = 128
+    val samples = sampleColors(segments * 2 + 1)
+    val strength = radius.coerceIn(AppBackground.BlurRadiusRange).toDouble() /
+            AppBackground.BlurRadiusRange.last
+    // At full strength the kernel reaches across the gradient. A sweep spans a circumference.
+    val sigma = strength * segments / 3.0 / (if (sweep) Math.PI else 1.0)
+    val reach = ceil(3.0 * sigma).toInt()
+    val weights = DoubleArray(2 * reach) { tap ->
+        val distance = (tap - reach + 0.5) / sigma
+        exp(-0.5 * distance * distance)
+    }
+    val weightSum = weights.sum()
+    return GradientPalette.Custom(List(segments + 1) { stop ->
+        var alpha = 0.0
+        var red = 0.0
+        var green = 0.0
+        var blue = 0.0
+        for (tap in weights.indices) {
+            val index = 2 * (stop + tap - reach) + 1
+            val sample = if (sweep) Math.floorMod(index, samples.lastIndex)
+            else index.coerceIn(0, samples.lastIndex)
+            val argb = samples[sample].colorInt
+            val weight = weights[tap] * (argb ushr 24)
+            alpha += weight
+            red += weight * (argb ushr 16 and 255)
+            green += weight * (argb ushr 8 and 255)
+            blue += weight * (argb and 255)
+        }
+        if (alpha == 0.0) Color.Transparent.toModel()
+        else Color(
+            red = (red / alpha).roundToInt(),
+            green = (green / alpha).roundToInt(),
+            blue = (blue / alpha).roundToInt(),
+            alpha = (alpha / weightSum).roundToInt()
+        ).toModel()
+    })
 }

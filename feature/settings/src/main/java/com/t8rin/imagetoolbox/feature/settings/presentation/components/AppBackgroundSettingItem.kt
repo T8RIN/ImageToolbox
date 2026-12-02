@@ -83,6 +83,7 @@ import kotlin.math.roundToInt
 
 @Composable
 internal fun AppBackgroundSettingItem(
+    isImportingPhoto: Boolean,
     onValueChange: ((AppBackground) -> AppBackground) -> Unit,
     onPickPhoto: (Uri) -> Unit,
     onTransparencyChange: (Float) -> Unit,
@@ -226,6 +227,7 @@ internal fun AppBackgroundSettingItem(
                                     )
                                     ImageSelector(
                                         value = value.customPhoto,
+                                        isLoading = isImportingPhoto,
                                         onValueChange = onPickPhoto,
                                         title = stringResource(R.string.app_background_custom_photo),
                                         subtitle = if (value.customPhoto != null) {

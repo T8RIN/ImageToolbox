@@ -57,6 +57,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.animation.FancyTransitionEasing
 import com.t8rin.imagetoolbox.core.ui.utils.helper.DeviceInfo
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.AutoCornersShape
+import kotlin.math.ceil
 
 @SuppressLint("NewApi")
 @Composable
@@ -136,12 +137,20 @@ fun ImageToolboxThemeSurface(
         targetValue = if (background.isEnabled) 1f else 0f,
         animationSpec = tween(350, easing = AlphaEasing)
     )
-    val transparency =
-        remember(background.transparency) { mutableFloatStateOf(background.transparency) }
-    val backgroundTransparency = transparency.floatValue * visibility
+    val savedTransparency = background.transparency
+    val transparency = remember(savedTransparency) { mutableFloatStateOf(savedTransparency) }
+    val themeTransparency by remember(transparency) {
+        derivedStateOf {
+            val value = transparency.floatValue
+            // Between these levels only the wallpaper needs to redraw during a drag.
+            val upper = ceil(value * 4f) / 4f
+            if (value <= savedTransparency) minOf(upper, savedTransparency) else upper
+        }
+    }
+    val backgroundTransparency = themeTransparency * visibility
     val backdrop = if (backgroundTransparency > 0f) rememberAppBackgroundBackdrop() else null
     val backgroundColors = if (
-        background.hasBackgroundColors && transparency.floatValue > 0f && !settingsState.isDynamicColors
+        background.isEnabled && background.useBackgroundColors && backdrop != null && !settingsState.isDynamicColors
     ) rememberAppBackgroundColors(background) else null
     CompositionLocalProvider(
         LocalSettingsState provides remember(settingsState, backgroundColors) {
@@ -166,11 +175,19 @@ fun ImageToolboxThemeSurface(
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     if (backdrop != null) {
+                        val surface = MaterialTheme.colorScheme.surface
+                        val exposure = EaseOutQuad.transform(backgroundTransparency)
                         AppBackgroundLayer(
                             background = background,
                             modifier = Modifier
                                 .matchParentSize()
-                                .recordAppBackground(backdrop)
+                                .recordAppBackground(backdrop) {
+                                    val preview = transparency.floatValue * visibility
+                                    if (preview < backgroundTransparency && exposure > 0f) {
+                                        val alpha = 1f - EaseOutQuad.transform(preview) / exposure
+                                        drawRect(surface.copy(alpha = alpha))
+                                    }
+                                }
                         )
                     }
                     content()

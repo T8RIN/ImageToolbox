@@ -50,6 +50,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberImagePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.rememberFilename
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeImagePickingDialog
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedCircularProgressIndicator
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
@@ -65,7 +66,8 @@ fun ImageSelector(
     color: Color = MaterialTheme.colorScheme.surfaceContainerLow,
     shape: Shape = ShapeDefaults.large,
     contentScale: ContentScale = ContentScale.Crop,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    isLoading: Boolean = false
 ) {
     val imagePicker = rememberImagePicker(onSuccess = onValueChange)
 
@@ -106,10 +108,18 @@ fun ImageSelector(
             )
         },
         endIcon = {
-            Icon(
-                imageVector = Icons.Rounded.MiniEdit,
-                contentDescription = stringResource(R.string.edit)
-            )
+            if (isLoading) {
+                EnhancedCircularProgressIndicator(
+                    modifier = Modifier.size(24.dp),
+                    trackColor = MaterialTheme.colorScheme.primary.copy(0.2f),
+                    strokeWidth = 3.dp
+                )
+            } else {
+                Icon(
+                    imageVector = Icons.Rounded.MiniEdit,
+                    contentDescription = stringResource(R.string.edit)
+                )
+            }
         },
         modifier = modifier,
         shape = shape,

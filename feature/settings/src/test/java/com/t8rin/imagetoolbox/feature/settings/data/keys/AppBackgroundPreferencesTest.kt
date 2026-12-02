@@ -62,20 +62,27 @@ class AppBackgroundPreferencesTest {
     @Test
     fun newerSelectionWinsWhenTwoScreensImportPhotos() = withDataStore { store ->
         val reading = CompletableDeferred<Unit>()
+        val replacement = CompletableDeferred<ByteArray>()
         val importer = AppBackgroundPhotoImporter { uri ->
             if (uri == "first") {
                 reading.complete(Unit)
                 awaitCancellation()
             }
-            byteArrayOf(1, 2, 3)
+            replacement.await()
         }
         val background = AppBackgroundPreferences(store) { importer }
         val first = launch { background.setPhoto("first") }
         reading.await()
-        background.setPhoto("second")
-        first.join()
+        assertTrue(background.isImportingPhoto.first())
 
+        val second = launch { background.setPhoto("second") }
+        first.join()
         assertFalse(first.isCancelled)
+        assertTrue(background.isImportingPhoto.first())
+
+        replacement.complete(byteArrayOf(1, 2, 3))
+        second.join()
+        assertFalse(background.isImportingPhoto.first())
         val saved = store.data.first().toAppBackground(default)
         assertEquals(AppBackground.Photo.Custom, saved.photo)
         assertEquals("data:image/webp;base64,AQID", saved.customPhoto)
@@ -101,6 +108,7 @@ class AppBackgroundPreferencesTest {
         pending.join()
 
         assertFalse(pending.isCancelled)
+        assertFalse(background.isImportingPhoto.first())
         val saved = store.data.first().toAppBackground(default)
         assertEquals(AppBackground.Photo.Forest, saved.photo)
         assertNull(saved.customPhoto)
