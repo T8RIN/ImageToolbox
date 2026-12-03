@@ -9361,4 +9361,14 @@
     <string name="app_background_coast">తీరం</string>
     <string name="app_background_hills">పొగమంచు కొండలు</string>
     <string name="app_background_mountains">నీలం గంట</string>
+    <string name="app_themes">థీమ్స్</string>
+    <string name="app_themes_sub">యాప్ థీమ్‌లను సృష్టించండి మరియు వాటి మధ్య మారండి</string>
+    <string name="app_theme_add">థీమ్‌ని సృష్టించండి</string>
+    <string name="app_theme_save">థీమ్‌ను సేవ్ చేయండి</string>
+    <string name="app_theme_unsaved_changes">థీమ్‌లో మార్పులను సేవ్ చేయకుండానే నిష్క్రమించాలా?</string>
+    <string name="app_theme_colors">రంగులు</string>
+    <string name="app_theme_background">నేపథ్యం</string>
+    <string name="app_theme_delete">థీమ్‌ను తొలగించండి</string>
+    <string name="app_theme_delete_warn">మీరు సేవ్ చేసిన థీమ్‌ల నుండి “%1$s” తీసివేయబడుతుంది. ఇది రద్దు చేయబడదు.</string>
+    <string name="app_theme_import_failed">థీమ్‌ను దిగుమతి చేయడం సాధ్యపడలేదు</string>
 </resources>

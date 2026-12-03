@@ -1,4 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+
 <resources>
     <string name="flexible">Fleksibel</string>
     <string name="ok">OK</string>
@@ -9345,4 +9361,14 @@
     <string name="app_background_coast">Kyst</string>
     <string name="app_background_hills">Tågede bakker</string>
     <string name="app_background_mountains">Blå time</string>
-<string name="app_themes">Temaer</string><string name="app_themes_sub">Opret og skift mellem app-temaer</string><string name="app_theme_add">Opret tema</string><string name="app_theme_save">Gem tema</string><string name="app_theme_unsaved_changes">Vil du afslutte uden at gemme ændringer af temaet?</string><string name="app_theme_colors">Farver</string><string name="app_theme_background">Baggrund</string><string name="app_theme_delete">Slet tema</string><string name="app_theme_delete_warn">\"%1$s\" vil blive fjernet fra dine gemte temaer. Dette kan ikke fortrydes.</string><string name="app_theme_import_failed">Temaet kunne ikke importeres</string></resources>
+    <string name="app_themes">Temaer</string>
+    <string name="app_themes_sub">Opret og skift mellem app-temaer</string>
+    <string name="app_theme_add">Opret tema</string>
+    <string name="app_theme_save">Gem tema</string>
+    <string name="app_theme_unsaved_changes">Vil du afslutte uden at gemme ændringer af temaet?</string>
+    <string name="app_theme_colors">Farver</string>
+    <string name="app_theme_background">Baggrund</string>
+    <string name="app_theme_delete">Slet tema</string>
+    <string name="app_theme_delete_warn">\"%1$s\" vil blive fjernet fra dine gemte temaer. Dette kan ikke fortrydes.</string>
+    <string name="app_theme_import_failed">Temaet kunne ikke importeres</string>
+</resources>

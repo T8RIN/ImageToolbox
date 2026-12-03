@@ -9362,4 +9362,14 @@
     <string name="app_background_hills">Магловита брда</string>
     <string name="app_background_mountains">Плави сат</string>
     <string name="app_background_sub">Изаберите градијент или фотографију за апликацију</string>
+    <string name="app_themes">Теме</string>
+    <string name="app_themes_sub">Креирајте и прелазите између тема апликација</string>
+    <string name="app_theme_add">Креирајте тему</string>
+    <string name="app_theme_save">Сачувај тему</string>
+    <string name="app_theme_unsaved_changes">Желите ли да изађете без чувања промена у теми?</string>
+    <string name="app_theme_colors">Боје</string>
+    <string name="app_theme_background">Позадина</string>
+    <string name="app_theme_delete">Избриши тему</string>
+    <string name="app_theme_delete_warn">„%1$s“ ће бити уклоњено из ваших сачуваних тема. Ово се не може поништити.</string>
+    <string name="app_theme_import_failed">Није могуће увести тему</string>
 </resources>

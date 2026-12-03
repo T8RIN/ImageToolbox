@@ -9361,4 +9361,14 @@
     <string name="app_background_coast">கடற்கரை</string>
     <string name="app_background_hills">மூடுபனி மலைகள்</string>
     <string name="app_background_mountains">நீல மணி</string>
+    <string name="app_themes">தீம்கள்</string>
+    <string name="app_themes_sub">பயன்பாட்டு தீம்களை உருவாக்கி, இடையில் மாறவும்</string>
+    <string name="app_theme_add">தீம் உருவாக்கவும்</string>
+    <string name="app_theme_save">தீம் சேமிக்கவும்</string>
+    <string name="app_theme_unsaved_changes">தீமில் மாற்றங்களைச் சேமிக்காமல் வெளியேறவா?</string>
+    <string name="app_theme_colors">நிறங்கள்</string>
+    <string name="app_theme_background">பின்னணி</string>
+    <string name="app_theme_delete">தீம் நீக்கு</string>
+    <string name="app_theme_delete_warn">நீங்கள் சேமித்த தீம்களில் இருந்து “%1$s” அகற்றப்படும். இதை செயல்தவிர்க்க முடியாது.</string>
+    <string name="app_theme_import_failed">தீம் இறக்குமதி செய்ய முடியவில்லை</string>
 </resources>

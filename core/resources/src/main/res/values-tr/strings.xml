@@ -9361,4 +9361,14 @@
     <string name="app_background_coast">Sahil</string>
     <string name="app_background_hills">Puslu tepeler</string>
     <string name="app_background_mountains">Mavi saat</string>
+    <string name="app_themes">Temalar</string>
+    <string name="app_themes_sub">Uygulama temaları oluşturun ve bunlar arasında geçiş yapın</string>
+    <string name="app_theme_add">Tema oluştur</string>
+    <string name="app_theme_save">Temayı kaydet</string>
+    <string name="app_theme_unsaved_changes">Temadaki değişiklikleri kaydetmeden çıkılsın mı?</string>
+    <string name="app_theme_colors">Renkler</string>
+    <string name="app_theme_background">Arka plan</string>
+    <string name="app_theme_delete">Temayı sil</string>
+    <string name="app_theme_delete_warn">“%1$s” kayıtlı temalarınızdan kaldırılacak. Bu geri alınamaz.</string>
+    <string name="app_theme_import_failed">Tema içe aktarılamadı</string>
 </resources>

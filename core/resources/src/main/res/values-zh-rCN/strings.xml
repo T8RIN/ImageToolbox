@@ -9360,4 +9360,14 @@
     <string name="app_background_coast">海岸</string>
     <string name="app_background_hills">云雾缭绕的山丘</string>
     <string name="app_background_mountains">蓝色时刻</string>
+    <string name="app_themes">主题</string>
+    <string name="app_themes_sub">创建和切换应用程序主题</string>
+    <string name="app_theme_add">创建主题</string>
+    <string name="app_theme_save">保存主题</string>
+    <string name="app_theme_unsaved_changes">退出而不保存对主题的更改？</string>
+    <string name="app_theme_colors">颜色</string>
+    <string name="app_theme_background">背景</string>
+    <string name="app_theme_delete">删除主题</string>
+    <string name="app_theme_delete_warn">“%1$s”将从您保存的主题中删除。此操作无法撤消。</string>
+    <string name="app_theme_import_failed">无法导入主题</string>
 </resources>

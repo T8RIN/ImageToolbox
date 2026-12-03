@@ -1,4 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="size">Rozmiar %1$s</string>
     <string name="width">Szerokość %1$s</string>
@@ -9347,4 +9363,14 @@
     <string name="app_background_coast">Wybrzeże</string>
     <string name="app_background_hills">Mgliste wzgórza</string>
     <string name="app_background_mountains">Niebieska godzina</string>
-<string name="app_themes">Motywy</string><string name="app_themes_sub">Twórz i przełączaj motywy aplikacji</string><string name="app_theme_add">Utwórz motyw</string><string name="app_theme_save">Zapisz motyw</string><string name="app_theme_unsaved_changes">Wyjść bez zapisywania zmian w motywie?</string><string name="app_theme_colors">Zabarwienie</string><string name="app_theme_background">Tło</string><string name="app_theme_delete">Usuń motyw</string><string name="app_theme_delete_warn">„%1$s” zostanie usunięty z zapisanych motywów. Tego nie można cofnąć.</string><string name="app_theme_import_failed">Nie można zaimportować motywu</string></resources>
+    <string name="app_themes">Motywy</string>
+    <string name="app_themes_sub">Twórz i przełączaj motywy aplikacji</string>
+    <string name="app_theme_add">Utwórz motyw</string>
+    <string name="app_theme_save">Zapisz motyw</string>
+    <string name="app_theme_unsaved_changes">Wyjść bez zapisywania zmian w motywie?</string>
+    <string name="app_theme_colors">Zabarwienie</string>
+    <string name="app_theme_background">Tło</string>
+    <string name="app_theme_delete">Usuń motyw</string>
+    <string name="app_theme_delete_warn">„%1$s” zostanie usunięty z zapisanych motywów. Tego nie można cofnąć.</string>
+    <string name="app_theme_import_failed">Nie można zaimportować motywu</string>
+</resources>

@@ -9360,4 +9360,14 @@
     <string name="app_background_coast">ชายฝั่ง</string>
     <string name="app_background_hills">เนินเขาหมอก</string>
     <string name="app_background_mountains">ชั่วโมงสีฟ้า</string>
+    <string name="app_themes">ธีมส์</string>
+    <string name="app_themes_sub">สร้างและสลับระหว่างธีมของแอป</string>
+    <string name="app_theme_add">สร้างธีม</string>
+    <string name="app_theme_save">บันทึกธีม</string>
+    <string name="app_theme_unsaved_changes">ออกโดยไม่บันทึกการเปลี่ยนแปลงธีมใช่ไหม</string>
+    <string name="app_theme_colors">สี</string>
+    <string name="app_theme_background">พื้นหลัง</string>
+    <string name="app_theme_delete">ลบธีม</string>
+    <string name="app_theme_delete_warn">“%1$s” จะถูกนำออกจากธีมที่คุณบันทึกไว้ สิ่งนี้ไม่สามารถยกเลิกได้</string>
+    <string name="app_theme_import_failed">ไม่สามารถนำเข้าธีมได้</string>
 </resources>

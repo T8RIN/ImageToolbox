@@ -1,4 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+
 <resources>
     <string name="language">اللغة</string>
     <string name="amoled_mode">وضع Amoled</string>
@@ -9349,4 +9365,14 @@
     <string name="app_background_coast">ساحل</string>
     <string name="app_background_hills">التلال الضبابية</string>
     <string name="app_background_mountains">الساعة الزرقاء</string>
-<string name="app_themes">المواضيع</string><string name="app_themes_sub">إنشاء والتبديل بين سمات التطبيق</string><string name="app_theme_add">إنشاء موضوع</string><string name="app_theme_save">حفظ الموضوع</string><string name="app_theme_unsaved_changes">هل تريد الخروج دون حفظ التغييرات التي تم إجراؤها على السمة؟</string><string name="app_theme_colors">الألوان</string><string name="app_theme_background">خلفية</string><string name="app_theme_delete">حذف الموضوع</string><string name="app_theme_delete_warn">ستتم إزالة \"%1$s\" من السمات المحفوظة. لا يمكن التراجع عن هذا.</string><string name="app_theme_import_failed">لا يمكن استيراد المظهر</string></resources>
+    <string name="app_themes">المواضيع</string>
+    <string name="app_themes_sub">إنشاء والتبديل بين سمات التطبيق</string>
+    <string name="app_theme_add">إنشاء موضوع</string>
+    <string name="app_theme_save">حفظ الموضوع</string>
+    <string name="app_theme_unsaved_changes">هل تريد الخروج دون حفظ التغييرات التي تم إجراؤها على السمة؟</string>
+    <string name="app_theme_colors">الألوان</string>
+    <string name="app_theme_background">خلفية</string>
+    <string name="app_theme_delete">حذف الموضوع</string>
+    <string name="app_theme_delete_warn">ستتم إزالة \"%1$s\" من السمات المحفوظة. لا يمكن التراجع عن هذا.</string>
+    <string name="app_theme_import_failed">لا يمكن استيراد المظهر</string>
+</resources>

@@ -9360,4 +9360,14 @@
     <string name="app_background_coast">Bờ biển</string>
     <string name="app_background_hills">Đồi mù sương</string>
     <string name="app_background_mountains">Giờ xanh</string>
+    <string name="app_themes">Chủ đề</string>
+    <string name="app_themes_sub">Tạo và chuyển đổi giữa các chủ đề ứng dụng</string>
+    <string name="app_theme_add">Tạo chủ đề</string>
+    <string name="app_theme_save">Lưu chủ đề</string>
+    <string name="app_theme_unsaved_changes">Thoát mà không lưu các thay đổi đối với chủ đề?</string>
+    <string name="app_theme_colors">Màu sắc</string>
+    <string name="app_theme_background">Lý lịch</string>
+    <string name="app_theme_delete">Xóa chủ đề</string>
+    <string name="app_theme_delete_warn">“%1$s” sẽ bị xóa khỏi chủ đề đã lưu của bạn. Điều này không thể hoàn tác được.</string>
+    <string name="app_theme_import_failed">Không thể nhập chủ đề</string>
 </resources>

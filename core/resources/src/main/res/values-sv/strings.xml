@@ -9361,4 +9361,14 @@
     <string name="app_background_coast">Kust</string>
     <string name="app_background_hills">Dimmiga kullar</string>
     <string name="app_background_mountains">Blå timme</string>
+    <string name="app_themes">teman</string>
+    <string name="app_themes_sub">Skapa och växla mellan appteman</string>
+    <string name="app_theme_add">Skapa tema</string>
+    <string name="app_theme_save">Spara tema</string>
+    <string name="app_theme_unsaved_changes">Avsluta utan att spara ändringar av temat?</string>
+    <string name="app_theme_colors">Färger</string>
+    <string name="app_theme_background">Bakgrund</string>
+    <string name="app_theme_delete">Ta bort tema</string>
+    <string name="app_theme_delete_warn">\"%1$s\" kommer att tas bort från dina sparade teman. Detta kan inte ångras.</string>
+    <string name="app_theme_import_failed">Det gick inte att importera tema</string>
 </resources>

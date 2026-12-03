@@ -9363,4 +9363,14 @@
     <string name="app_background_coast">узбережжя</string>
     <string name="app_background_hills">Туманні пагорби</string>
     <string name="app_background_mountains">Синя година</string>
+    <string name="app_themes">Теми</string>
+    <string name="app_themes_sub">Створюйте теми програм і перемикайтеся між ними</string>
+    <string name="app_theme_add">Створити тему</string>
+    <string name="app_theme_save">Зберегти тему</string>
+    <string name="app_theme_unsaved_changes">Вийти без збереження змін до теми?</string>
+    <string name="app_theme_colors">Кольори</string>
+    <string name="app_theme_background">Фон</string>
+    <string name="app_theme_delete">Видалити тему</string>
+    <string name="app_theme_delete_warn">“%1$s” буде видалено зі збережених тем. Це неможливо скасувати.</string>
+    <string name="app_theme_import_failed">Не вдалося імпортувати тему</string>
 </resources>
