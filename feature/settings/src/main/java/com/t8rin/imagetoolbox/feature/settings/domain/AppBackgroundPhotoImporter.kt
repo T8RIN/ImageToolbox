@@ -18,5 +18,5 @@
 package com.t8rin.imagetoolbox.feature.settings.domain
 
 internal fun interface AppBackgroundPhotoImporter {
-    suspend fun importPhoto(uri: String): ByteArray?
+    suspend fun importPhoto(uri: String): String?
 }

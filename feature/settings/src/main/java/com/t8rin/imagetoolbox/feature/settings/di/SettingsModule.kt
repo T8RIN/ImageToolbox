@@ -23,8 +23,12 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.feature.settings.data.AndroidSettingsManager
 import com.t8rin.imagetoolbox.feature.settings.data.AppBackgroundPhotoImporterImpl
+import com.t8rin.imagetoolbox.feature.settings.data.AppThemeRepositoryImpl
 import com.t8rin.imagetoolbox.feature.settings.data.AutoCacheCleanupUseCaseImpl
+import com.t8rin.imagetoolbox.feature.settings.data.keys.AppBackgroundPreferencesImpl
+import com.t8rin.imagetoolbox.feature.settings.domain.AppBackgroundPreferences
 import com.t8rin.imagetoolbox.feature.settings.domain.AppBackgroundPhotoImporter
+import com.t8rin.imagetoolbox.feature.settings.domain.AppThemeRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -53,6 +57,18 @@ internal interface SettingsModule {
     fun provideSettingsInteractor(
         repository: SettingsManager
     ): SettingsInteractor
+
+    @Singleton
+    @Binds
+    fun bindAppBackgroundPreferences(
+        impl: AppBackgroundPreferencesImpl
+    ): AppBackgroundPreferences
+
+    @Singleton
+    @Binds
+    fun bindAppThemeRepository(
+        impl: AppThemeRepositoryImpl
+    ): AppThemeRepository
 
     @Binds
     fun bindAppBackgroundPhotoImporter(

@@ -226,6 +226,7 @@ private fun Screen.searchKeywordsRes(): Int? = when (this) {
     is Main,
     is Settings,
     is SettingsCategory,
+    is Screen.ThemeEditor,
     is AppLogs,
     is LibrariesInfo,
     is LibraryDetails,

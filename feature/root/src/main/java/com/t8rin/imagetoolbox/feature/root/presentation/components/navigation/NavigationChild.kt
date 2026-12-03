@@ -193,9 +193,11 @@ import com.t8rin.imagetoolbox.feature.scan_qr_code.presentation.ScanQrCodeConten
 import com.t8rin.imagetoolbox.feature.scan_qr_code.presentation.screenLogic.ScanQrCodeComponent
 import com.t8rin.imagetoolbox.feature.screenshot_framing.presentation.ScreenshotFramingContent
 import com.t8rin.imagetoolbox.feature.screenshot_framing.presentation.screenLogic.ScreenshotFramingComponent
+import com.t8rin.imagetoolbox.feature.settings.presentation.AppThemesContent
 import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsCategoryContent
 import com.t8rin.imagetoolbox.feature.settings.presentation.SettingsContent
 import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.SettingsComponent
+import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.ThemeLibraryComponent
 import com.t8rin.imagetoolbox.feature.shader_studio.presentation.ShaderStudioContent
 import com.t8rin.imagetoolbox.feature.shader_studio.presentation.screenLogic.ShaderStudioComponent
 import com.t8rin.imagetoolbox.feature.single_edit.presentation.SingleEditContent
@@ -757,6 +759,11 @@ internal sealed interface NavigationChild {
                 SettingsContent(component)
             }
         }
+    }
+
+    class ThemeLibrary(private val component: ThemeLibraryComponent) : NavigationChild {
+        @Composable
+        override fun Content() = AppThemesContent(component)
     }
 
     class SettingsCategory(private val component: SettingsComponent) : NavigationChild {

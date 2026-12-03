@@ -2956,6 +2956,16 @@
     <string name="gradient_mirror">Mirror repeat</string>
     <string name="gradient_mirror_sub">Alternate the gradient\'s forward and reverse direction</string>
     <string name="gradient">Gradient</string>
+    <string name="app_themes">Themes</string>
+    <string name="app_themes_sub">Create and switch between app themes</string>
+    <string name="app_theme_add">Create theme</string>
+    <string name="app_theme_save">Save theme</string>
+    <string name="app_theme_unsaved_changes">Exit without saving changes to the theme?</string>
+    <string name="app_theme_colors">Colors</string>
+    <string name="app_theme_background">Background</string>
+    <string name="app_theme_delete">Delete theme</string>
+    <string name="app_theme_delete_warn">“%1$s” will be removed from your saved themes. This cannot be undone.</string>
+    <string name="app_theme_import_failed">Could not import theme</string>
     <string name="app_background">App background</string>
     <string name="app_background_sub">Choose a gradient or photo for the app</string>
     <string name="app_background_palette">Background palette</string>

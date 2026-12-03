@@ -39,7 +39,6 @@ import com.t8rin.imagetoolbox.core.settings.presentation.model.Setting
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.isInstalledFromPlayStore
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
-import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalComponentActivity
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalContainerShape
 import com.t8rin.imagetoolbox.core.ui.utils.provider.ProvideContainerDefaults
 import com.t8rin.imagetoolbox.core.ui.utils.provider.rememberCurrentLifecycleEvent
@@ -105,6 +104,17 @@ internal fun SettingItem(
 
             Setting.Author -> {
                 AuthorSettingItem()
+            }
+
+            Setting.AppThemes -> {
+                val themes by component.appThemeList.collectAsStateWithLifecycle()
+                AppThemesSettingItem(
+                    themes = themes,
+                    onThemeSelected = component::applyTheme,
+                    onClick = {
+                        component.onNavigate(Screen.ThemeEditor())
+                    }
+                )
             }
 
             Setting.AppBackground -> {
@@ -254,13 +264,7 @@ internal fun SettingItem(
             }
 
             Setting.FontScale -> {
-                val context = LocalComponentActivity.current
-                FontScaleSettingItem(
-                    onValueChange = {
-                        component.setFontScale(it)
-                        context.recreate()
-                    }
-                )
+                FontScaleSettingItem(onValueChange = component::setFontScale)
             }
 
             Setting.GroupOptions -> {

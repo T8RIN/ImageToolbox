@@ -24,7 +24,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.Value
 import com.t8rin.dynamic.theme.ColorTuple
@@ -79,11 +78,15 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.media_picker.domain.GalleryOcrRepository
 import com.t8rin.imagetoolbox.feature.media_picker.domain.SemanticSearchRepository
+import com.t8rin.imagetoolbox.feature.settings.domain.AppThemeRepository
+import com.t8rin.imagetoolbox.feature.settings.domain.model.AppThemeList
+import com.t8rin.imagetoolbox.feature.settings.presentation.model.asString
 import com.t8rin.imagetoolbox.feature.settings.presentation.model.description
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.onEach
 import java.util.Locale
@@ -100,6 +103,7 @@ class SettingsComponent @AssistedInject internal constructor(
     private val imageGetter: ImageGetter<Bitmap>,
     private val fileController: FileController,
     private val settingsManager: SettingsManager,
+    private val appThemes: AppThemeRepository,
     private val resourceManager: ResourceManager,
     private val shareProvider: ShareProvider,
     private val keepAliveService: KeepAliveService,
@@ -111,6 +115,13 @@ class SettingsComponent @AssistedInject internal constructor(
 
     private val _settingsState = mutableStateOf(SettingsState.Default)
     val settingsState: SettingsState by _settingsState
+
+    internal val appThemeList: StateFlow<AppThemeList> = appThemes.themes
+
+    internal fun applyTheme(id: String) = componentScope.launch {
+        runSuspendCatching { appThemes.apply(id) }
+            .onFailure(AppToastHost::showFailureToast)
+    }
 
     val isImportingAppBackgroundPhoto = settingsManager.isImportingAppBackgroundPhoto
     val semanticSearchState = semanticSearchRepository.state
@@ -293,13 +304,8 @@ class SettingsComponent @AssistedInject internal constructor(
 
     fun toggleShowUpdateDialog() = settingsScope { toggleShowUpdateDialogOnStartup() }
 
-    fun setColorTuple(colorTuple: ColorTuple) = settingsScope {
-        setColorTuple(
-            colorTuple.run {
-                "${primary.toArgb()}*${secondary?.toArgb()}*${tertiary?.toArgb()}*${surface?.toArgb()}*${neutralVariant?.toArgb()}*${error?.toArgb()}"
-            }
-        )
-    }
+    fun setColorTuple(colorTuple: ColorTuple) =
+        settingsScope { setColorTuple(colorTuple.asString()) }
 
     fun toggleDynamicColors() = settingsScope { toggleDynamicColors() }
 
@@ -316,10 +322,6 @@ class SettingsComponent @AssistedInject internal constructor(
     fun setNightMode(nightMode: NightMode) = settingsScope { setNightMode(nightMode) }
 
     fun setSaveFolderUri(uri: Uri?) = settingsScope { setSaveFolderUri(uri?.toString()) }
-
-    private fun List<ColorTuple>.asString(): String = joinToString(separator = "*") {
-        "${it.primary.toArgb()}/${it.secondary?.toArgb()}/${it.tertiary?.toArgb()}/${it.surface?.toArgb()}/${it.neutralVariant?.toArgb()}/${it.error?.toArgb()}"
-    }
 
     fun setColorTuples(colorTuples: List<ColorTuple>) =
         settingsScope { setColorTuples(colorTuples.asString()) }

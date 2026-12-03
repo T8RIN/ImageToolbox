@@ -1,20 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-  ~ ImageToolbox is an image editor for android
-  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
-  ~
-  ~ Licensed under the Apache License, Version 2.0 (the "License");
-  ~ you may not use this file except in compliance with the License.
-  ~
-  ~ Unless required by applicable law or agreed to in writing, software
-  ~ distributed under the License is distributed on an "AS IS" BASIS,
-  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  ~ See the License for the specific language governing permissions and
-  ~ limitations under the License.
-  ~
-  ~ You should have received a copy of the Apache License
-  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="size">Formaat %1$s</string>
     <string name="loading">Laden…</string>
@@ -9361,4 +9345,4 @@
     <string name="app_background_coast">Kust</string>
     <string name="app_background_hills">Mistige heuvels</string>
     <string name="app_background_mountains">Blauw uur</string>
-</resources>
+<string name="app_themes">Thema\'s</string><string name="app_themes_sub">Maak en schakel tussen app-thema\'s</string><string name="app_theme_add">Maak een thema</string><string name="app_theme_save">Thema opslaan</string><string name="app_theme_unsaved_changes">Afsluiten zonder de wijzigingen in het thema op te slaan?</string><string name="app_theme_colors">Kleuren</string><string name="app_theme_background">Achtergrond</string><string name="app_theme_delete">Thema verwijderen</string><string name="app_theme_delete_warn">“%1$s” wordt verwijderd uit uw opgeslagen thema\'s. Dit kan niet ongedaan worden gemaakt.</string><string name="app_theme_import_failed">Kan thema niet importeren</string></resources>

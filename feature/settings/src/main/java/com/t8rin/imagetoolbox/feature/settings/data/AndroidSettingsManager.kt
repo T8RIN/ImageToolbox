@@ -113,7 +113,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.APP_OPEN_COUNT
 import com.t8rin.imagetoolbox.feature.settings.data.keys.ARCADE_GAME_ORDER
 import com.t8rin.imagetoolbox.feature.settings.data.keys.ASCII_CUSTOM_GRADIENTS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.AUTO_CACHE_CLEAR
-import com.t8rin.imagetoolbox.feature.settings.data.keys.AppBackgroundPreferences
+import com.t8rin.imagetoolbox.feature.settings.domain.AppBackgroundPreferences
 import com.t8rin.imagetoolbox.feature.settings.data.keys.BACKGROUND_COLOR_FOR_NA_FORMATS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.BORDER_WIDTH
 import com.t8rin.imagetoolbox.feature.settings.data.keys.CACHE_AUTO_CLEAR_INTERVAL

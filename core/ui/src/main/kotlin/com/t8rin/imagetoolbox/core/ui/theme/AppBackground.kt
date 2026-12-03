@@ -204,7 +204,7 @@ val AppBackground.Photo.drawable: Int?
     }
 
 @Composable
-internal fun rememberAppBackgroundColors(background: AppBackground): ColorTuple? {
+fun rememberAppBackgroundColors(background: AppBackground): ColorTuple? {
     val palette =
         background.gradient.palette.takeIf { background.mode == AppBackground.Mode.Gradient }
     val photo = if (palette == null) background.photo.drawable ?: background.customPhoto else null
@@ -347,13 +347,7 @@ private fun rememberFrameLayer(
     val reduced = if (current is BackgroundFrame.Photo) rememberGraphicsLayer() else full
     val fill = (current as? BackgroundFrame.Gradient)?.fill
     val palette = remember(fill?.palette, fill?.type, blur) {
-        derivedStateOf {
-            fill?.palette?.let {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    it.blurForAppBackground(blur.intValue, fill.type == GradientType.Sweep)
-                } else it
-            }
-        }
+        derivedStateOf { fill?.appBackgroundPalette(blur.intValue) }
     }
     return {
         val radius =
@@ -416,6 +410,11 @@ private sealed interface BackgroundFrame {
     }
     class Photo(val painter: Painter) : BackgroundFrame
 }
+
+fun GradientFill.appBackgroundPalette(blurRadius: Int): GradientPalette =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        palette.blurForAppBackground(blurRadius, type == GradientType.Sweep)
+    } else palette
 
 internal fun GradientPalette.blurForAppBackground(radius: Int, sweep: Boolean): GradientPalette {
     if (radius <= 0) return this

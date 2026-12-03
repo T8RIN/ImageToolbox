@@ -145,6 +145,15 @@ sealed class Screen(
     )
 
     @Serializable
+    data class ThemeEditor(
+        val importUri: String? = null
+    ) : Screen(
+        id = -12,
+        title = R.string.app_themes,
+        subtitle = 0
+    )
+
+    @Serializable
     data object EasterEgg : Screen(
         id = -2,
         title = 0,

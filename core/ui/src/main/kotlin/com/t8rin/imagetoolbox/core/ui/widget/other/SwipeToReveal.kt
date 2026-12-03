@@ -39,7 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
@@ -47,7 +47,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.ui.utils.animation.AlphaEasing
-import kotlin.math.absoluteValue
 import kotlin.math.roundToInt
 
 typealias RevealState = SwipeableState<RevealValue>
@@ -62,7 +61,6 @@ fun SwipeToReveal(
     directions: Set<RevealDirection> = setOf(
         RevealDirection.StartToEnd,
     ),
-    alphaTransformEnabled: Boolean = false,
     interactionSource: MutableInteractionSource = remember {
         MutableInteractionSource()
     },
@@ -73,33 +71,36 @@ fun SwipeToReveal(
 ) {
     Box(modifier) {
         val maxRevealPx = with(LocalDensity.current) { maxRevealDp.toPx() }
-        val draggedRatio =
-            (state.offset.value.absoluteValue / maxRevealPx.absoluteValue).coerceIn(0f, 1f)
-
-        val alpha = if (alphaTransformEnabled) alphaEasing.transform(draggedRatio) else 1f
 
         // non swipable with hidden content
         Box(
             modifier = Modifier.matchParentSize()
         ) {
             Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .alpha(alpha),
+                modifier = Modifier.fillMaxSize(),
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .fillMaxHeight(),
+                        .fillMaxHeight()
+                        .graphicsLayer {
+                            val progress = if (enableSwipe) state.offset.value / maxRevealPx else 0f
+                            alpha = alphaEasing.transform(progress.coerceIn(0f, 1f))
+                        },
                     contentAlignment = Alignment.CenterStart,
                     content = revealedContentStart
                 )
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .fillMaxHeight(),
+                        .fillMaxHeight()
+                        .graphicsLayer {
+                            val progress =
+                                if (enableSwipe) -state.offset.value / maxRevealPx else 0f
+                            alpha = alphaEasing.transform(progress.coerceIn(0f, 1f))
+                        },
                     contentAlignment = Alignment.CenterEnd,
                     content = revealedContentEnd
                 )

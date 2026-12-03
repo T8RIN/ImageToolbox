@@ -81,7 +81,8 @@ sealed class SettingsGroup(
             Setting.ColorScheme,
             Setting.DynamicColors,
             Setting.AmoledMode,
-            Setting.IconShape
+            Setting.IconShape,
+            Setting.AppThemes,
         ),
         initialState = true
     )

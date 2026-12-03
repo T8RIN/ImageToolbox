@@ -116,6 +116,7 @@
                 <data android:pathSuffix=".qoi" />
                 <data android:pathSuffix=".itp" />
                 <data android:pathSuffix=".itc" />
+                <data android:pathSuffix=".itt" />
                 <data android:mimeType="application/vnd.shana.informed.formtemplate" />
                 <data android:mimeType="application/x-imagetoolbox-project" />
                 <data android:mimeType="application/x-imagetoolbox-collage" />

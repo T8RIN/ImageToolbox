@@ -17,17 +17,36 @@
 
 package com.t8rin.imagetoolbox.core.ui.theme
 
+import android.content.res.Configuration
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontSynthesis
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.settings.presentation.model.UiFontFamily
+
+@Composable
+fun rememberFontDensity(fontScale: Float?): Density {
+    val density = LocalDensity.current
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val scale = fontScale?.takeIf { it > 0f }
+        ?: context.applicationContext.resources.configuration.fontScale
+    return if (density.fontScale == scale) density else remember(context, configuration, scale) {
+        Density(context.createConfigurationContext(Configuration().apply {
+            this.fontScale = scale
+        }))
+    }
+}
 
 @Composable
 fun rememberTypography(

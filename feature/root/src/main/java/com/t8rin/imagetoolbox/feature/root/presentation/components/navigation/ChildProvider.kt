@@ -203,6 +203,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.screenLogic.RootComponen
 import com.t8rin.imagetoolbox.feature.scan_qr_code.presentation.screenLogic.ScanQrCodeComponent
 import com.t8rin.imagetoolbox.feature.screenshot_framing.presentation.screenLogic.ScreenshotFramingComponent
 import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.SettingsComponent
+import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.ThemeLibraryComponent
 import com.t8rin.imagetoolbox.feature.shader_studio.presentation.screenLogic.ShaderStudioComponent
 import com.t8rin.imagetoolbox.feature.single_edit.presentation.screenLogic.SingleEditComponent
 import com.t8rin.imagetoolbox.feature.svg_editor.presentation.screenLogic.SvgEditorComponent
@@ -261,6 +262,7 @@ internal class ChildProvider @Inject constructor(
     private val resizeAndConvertComponentFactory: ResizeAndConvertComponent.Factory,
     private val scanQrCodeComponentFactory: ScanQrCodeComponent.Factory,
     private val settingsComponentFactory: SettingsComponent.Factory,
+    private val themeLibraryComponentFactory: ThemeLibraryComponent.Factory,
     private val shaderStudioComponentFactory: ShaderStudioComponent.Factory,
     private val singleEditComponentFactory: SingleEditComponent.Factory,
     private val svgEditorComponentFactory: SvgEditorComponent.Factory,
@@ -710,6 +712,14 @@ internal class ChildProvider @Inject constructor(
                 componentContext = componentContext,
                 initialQrCodeContent = config.qrCodeContent,
                 uriToAnalyze = config.uriToAnalyze,
+                onGoBack = ::navigateBack
+            )
+        )
+
+        is Screen.ThemeEditor -> NavigationChild.ThemeLibrary(
+            themeLibraryComponentFactory(
+                componentContext = componentContext,
+                importUri = config.importUri,
                 onGoBack = ::navigateBack
             )
         )

@@ -24,6 +24,7 @@ import com.t8rin.imagetoolbox.core.domain.image.ImageCompressor
 import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
+import com.t8rin.imagetoolbox.feature.settings.data.keys.toAppBackgroundPhotoData
 import com.t8rin.imagetoolbox.feature.settings.domain.AppBackgroundPhotoImporter
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -35,7 +36,7 @@ internal class AppBackgroundPhotoImporterImpl @Inject constructor(
     dispatchersHolder: DispatchersHolder
 ) : AppBackgroundPhotoImporter, DispatchersHolder by dispatchersHolder {
 
-    override suspend fun importPhoto(uri: String): ByteArray? = withContext(ioDispatcher) {
+    override suspend fun importPhoto(uri: String): String? = withContext(ioDispatcher) {
         val bitmap =
             imageGetter.getImage(data = uri, size = MAX_PHOTO_SIDE) ?: return@withContext null
         val longSide = maxOf(bitmap.width, bitmap.height)
@@ -51,7 +52,7 @@ internal class AppBackgroundPhotoImporterImpl @Inject constructor(
                 image = photo,
                 imageFormat = ImageFormat.Webp.Lossy,
                 quality = Quality.Base(88)
-            )
+            ).toAppBackgroundPhotoData()
         } finally {
             if (photo !== bitmap) photo.recycle()
         }

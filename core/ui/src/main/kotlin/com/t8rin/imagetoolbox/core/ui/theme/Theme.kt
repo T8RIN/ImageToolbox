@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import com.t8rin.dynamic.theme.ColorTuple
 import com.t8rin.dynamic.theme.DynamicTheme
 import com.t8rin.dynamic.theme.DynamicThemeState
@@ -160,7 +161,8 @@ fun ImageToolboxThemeSurface(
         LocalAppBackgroundBackdrop provides backdrop,
         LocalAppBackgroundGradientPreview provides remember { mutableStateOf<GradientGeometry?>(null) },
         LocalAppBackgroundBlurRadius provides blurRadius,
-        LocalAppBackgroundTransparency provides transparency
+        LocalAppBackgroundTransparency provides transparency,
+        LocalDensity provides rememberFontDensity(settingsState.fontScale)
     ) {
         ImageToolboxTheme(
             backgroundTransparency = { transparency.floatValue * visibility },
@@ -187,7 +189,7 @@ fun ImageToolboxThemeSurface(
     }
 }
 
-private fun ColorScheme.withAppBackground(transparency: Float): ColorScheme {
+fun ColorScheme.withAppBackground(transparency: Float): ColorScheme {
     if (transparency == 0f) return this
     val darkSurface = surface.luminance() < onSurface.luminance()
     val wallpaperAlpha = EaseOutQuad.transform(transparency) * if (darkSurface) 0.30f else 0.38f

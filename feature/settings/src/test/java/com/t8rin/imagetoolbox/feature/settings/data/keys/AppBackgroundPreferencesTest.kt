@@ -68,9 +68,9 @@ class AppBackgroundPreferencesTest {
                 reading.complete(Unit)
                 awaitCancellation()
             }
-            replacement.await()
+            replacement.await().toAppBackgroundPhotoData()
         }
-        val background = AppBackgroundPreferences(store) { importer }
+        val background = AppBackgroundPreferencesImpl(store) { importer }
         val first = launch { background.setPhoto("first") }
         reading.await()
         assertTrue(background.isImportingPhoto.first())
@@ -91,7 +91,7 @@ class AppBackgroundPreferencesTest {
     @Test
     fun pickingAPresetDuringImportKeepsThePreset() = withDataStore { store ->
         val reading = CompletableDeferred<Unit>()
-        val background = AppBackgroundPreferences(store) {
+        val background = AppBackgroundPreferencesImpl(store) {
             AppBackgroundPhotoImporter {
                 reading.complete(Unit)
                 awaitCancellation()
@@ -118,10 +118,10 @@ class AppBackgroundPreferencesTest {
     fun appearanceChangesDuringPhotoImportSurviveTheSelection() = withDataStore { store ->
         val reading = CompletableDeferred<Unit>()
         val result = CompletableDeferred<ByteArray>()
-        val background = AppBackgroundPreferences(store) {
+        val background = AppBackgroundPreferencesImpl(store) {
             AppBackgroundPhotoImporter {
                 reading.complete(Unit)
-                result.await()
+                result.await().toAppBackgroundPhotoData()
             }
         }
         val pending = launch { background.setPhoto("slow") }
@@ -143,7 +143,7 @@ class AppBackgroundPreferencesTest {
     @Test
     fun resetClearsTheLiveStoreAndSubsequentEditsStartFromDefaults() = withDataStore { store ->
         store.edit {
-            it.setAppBackgroundPhoto(byteArrayOf(1))
+            it.setAppBackgroundPhoto(byteArrayOf(1).toAppBackgroundPhotoData())
             it[APP_OPEN_COUNT] = 15
         }
         SettingsBackup.reset(store)
@@ -177,7 +177,7 @@ class AppBackgroundPreferencesTest {
             useBackgroundColors = true
         )
         val preferences = mutablePreferencesOf().apply {
-            setAppBackgroundPhoto(Base64.getDecoder().decode(webp))
+            setAppBackgroundPhoto(Base64.getDecoder().decode(webp).toAppBackgroundPhotoData())
             updateAppBackground(default) { expected }
         }
         val filesDir = temporary.newFolder()
@@ -198,7 +198,7 @@ class AppBackgroundPreferencesTest {
 
     @Test
     fun backgroundAndSystemColorsHonorTheLatestSelection() = withDataStore { store ->
-        val background = AppBackgroundPreferences(store) { AppBackgroundPhotoImporter { null } }
+        val background = AppBackgroundPreferencesImpl(store) { AppBackgroundPhotoImporter { null } }
         background.update { it.copy(isEnabled = true) }
         background.setUseBackgroundColors(true)
         assertEquals(false, store.data.first()[DYNAMIC_COLORS])
@@ -219,7 +219,7 @@ class AppBackgroundPreferencesTest {
 
     @Test
     fun blurRadiusIsBoundedForSavedAndRestoredValues() = withDataStore { store ->
-        val background = AppBackgroundPreferences(store) { AppBackgroundPhotoImporter { null } }
+        val background = AppBackgroundPreferencesImpl(store) { AppBackgroundPhotoImporter { null } }
         background.setBlurRadius(Int.MAX_VALUE)
         assertEquals(
             AppBackground.BlurRadiusRange.last,
@@ -232,7 +232,7 @@ class AppBackgroundPreferencesTest {
     @Test
     fun disablingBackgroundKeepsPhotoAndTransparency() {
         val prefs = mutablePreferencesOf(APP_BACKGROUND_TRANSPARENCY to 0.8f)
-        prefs.setAppBackgroundPhoto(byteArrayOf(1, 2, 3))
+        prefs.setAppBackgroundPhoto(byteArrayOf(1, 2, 3).toAppBackgroundPhotoData())
         val before = prefs.toAppBackground(default)
         prefs.updateAppBackground(default) { it.copy(isEnabled = false) }
 

@@ -23,6 +23,7 @@ import android.provider.MediaStore
 import com.t8rin.imagetoolbox.core.domain.BACKUP_FILE_EXT
 import com.t8rin.imagetoolbox.core.domain.LEGACY_CAMERA_ACTION_REVIEW
 import com.t8rin.imagetoolbox.core.domain.TEMPLATE_EXT
+import com.t8rin.imagetoolbox.core.domain.THEME_FILE_EXT
 import com.t8rin.imagetoolbox.core.domain.model.ExtraDataType
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
@@ -84,6 +85,9 @@ fun Intent?.handleDeeplinks(
         fun Uri?.isCollageProject(): Boolean = this?.toString().isEndsWith(".itc") ||
                 this?.filename().isEndsWith(".itc")
 
+        fun Uri?.isTheme(): Boolean = this?.toString().isEndsWith(".$THEME_FILE_EXT") ||
+                this?.filename().isEndsWith(".$THEME_FILE_EXT")
+
         val startsWithImage = type?.startsWith("image/") == true
         val hasExtraFormats = clipData?.clipList()
             ?.any {
@@ -101,6 +105,8 @@ fun Intent?.handleDeeplinks(
             data.isTemplate() -> onHasExtraDataType(ExtraDataType.Template(data.toString()))
 
             data.isMarkupProject() -> onNavigate(Screen.MarkupLayers(data))
+
+            data.isTheme() -> onNavigate(Screen.ThemeEditor(data.toString()))
 
             startsWithImage || hasExtraFormats || dataHasExtraFormats -> {
                 when (action) {
@@ -212,6 +218,11 @@ fun Intent?.handleDeeplinks(
                                     return
                                 }
 
+                                if (it.isTheme()) {
+                                    onNavigate(Screen.ThemeEditor(importUri = it.toString()))
+                                    return
+                                }
+
                                 if (it.toString().contains(BACKUP_FILE_EXT, true)) {
                                     onHasExtraDataType(ExtraDataType.Backup(it.toString()))
                                     return
@@ -244,6 +255,11 @@ fun Intent?.handleDeeplinks(
 
                                 if (uri.isTemplate()) {
                                     onHasExtraDataType(ExtraDataType.Template(uri.toString()))
+                                    return
+                                }
+
+                                if (action == Intent.ACTION_VIEW && uri.isTheme()) {
+                                    onNavigate(Screen.ThemeEditor(importUri = uri.toString()))
                                     return
                                 }
 

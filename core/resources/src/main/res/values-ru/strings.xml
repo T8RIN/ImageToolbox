@@ -1930,6 +1930,16 @@
     <string name="gradient_mirror">Зеркальный повтор</string>
     <string name="gradient_mirror_sub">Чередовать прямое и обратное направление градиента</string>
     <string name="gradient">Градиент</string>
+    <string name="app_themes">Темы</string>
+    <string name="app_themes_sub">Создавайте темы приложения и переключайтесь между ними</string>
+    <string name="app_theme_add">Создать тему</string>
+    <string name="app_theme_save">Сохранить тему</string>
+    <string name="app_theme_unsaved_changes">Выйти без сохранения изменений темы?</string>
+    <string name="app_theme_colors">Цвета</string>
+    <string name="app_theme_background">Фон</string>
+    <string name="app_theme_delete">Удалить тему</string>
+    <string name="app_theme_delete_warn">Тема «%1$s» будет удалена из списка. Это действие нельзя отменить.</string>
+    <string name="app_theme_import_failed">Не удалось импортировать тему</string>
     <string name="app_background">Фон приложения</string>
     <string name="app_background_sub">Выберите градиент или фото для приложения</string>
     <string name="app_background_palette">Палитра фона</string>

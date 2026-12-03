@@ -27,6 +27,7 @@ import com.t8rin.imagetoolbox.core.domain.model.GradientType
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.feature.settings.domain.AppBackgroundPhotoImporter
+import com.t8rin.imagetoolbox.feature.settings.domain.AppBackgroundPreferences
 import dagger.Lazy
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
@@ -41,19 +42,19 @@ import javax.inject.Inject
 
 private const val WEBP_DATA_URI_PREFIX = "data:image/webp;base64,"
 
-internal class AppBackgroundPreferences @Inject constructor(
+internal class AppBackgroundPreferencesImpl @Inject constructor(
     private val dataStore: DataStore<Preferences>,
     private val photoImporter: Lazy<AppBackgroundPhotoImporter>
-) {
+) : AppBackgroundPreferences {
     private val pendingPhoto = MutableStateFlow<Job?>(null)
-    val isImportingPhoto = pendingPhoto.map { it != null }
+    override val isImportingPhoto = pendingPhoto.map { it != null }
 
-    suspend fun setPhoto(uri: String): Unit = coroutineScope {
+    override suspend fun setPhoto(uri: String): Unit = coroutineScope {
         val job = launch(start = CoroutineStart.LAZY) {
-            val bytes = photoImporter.get().importPhoto(uri) ?: return@launch
+            val photo = photoImporter.get().importPhoto(uri) ?: return@launch
             dataStore.edit {
                 this@launch.ensureActive()
-                it.setAppBackgroundPhoto(bytes)
+                it.setAppBackgroundPhoto(photo)
             }
         }
         pendingPhoto.getAndUpdate { job }?.cancel()
@@ -64,32 +65,32 @@ internal class AppBackgroundPreferences @Inject constructor(
         }
     }
 
-    suspend fun update(transform: (AppBackground) -> AppBackground) {
+    override suspend fun update(transform: (AppBackground) -> AppBackground) {
         cancelPendingPhoto()
         dataStore.edit { it.updateAppBackground(SettingsState.Default.appBackground, transform) }
     }
 
-    suspend fun setTransparency(value: Float) {
+    override suspend fun setTransparency(value: Float) {
         dataStore.edit {
             it[APP_BACKGROUND_TRANSPARENCY] =
                 value.toTransparency(SettingsState.Default.appBackground)
         }
     }
 
-    suspend fun setBlurRadius(value: Int) {
+    override suspend fun setBlurRadius(value: Int) {
         dataStore.edit {
             it[APP_BACKGROUND_BLUR_RADIUS] = value.coerceIn(AppBackground.BlurRadiusRange)
         }
     }
 
-    suspend fun setUseBackgroundColors(value: Boolean) {
+    override suspend fun setUseBackgroundColors(value: Boolean) {
         dataStore.edit {
             it[APP_BACKGROUND_USE_COLORS] = value
             it.applyAppBackgroundColors()
         }
     }
 
-    fun cancelPendingPhoto() {
+    override fun cancelPendingPhoto() {
         pendingPhoto.getAndUpdate { null }?.cancel()
     }
 }
@@ -146,9 +147,13 @@ private fun MutablePreferences.applyAppBackgroundColors() {
     }
 }
 
-internal fun MutablePreferences.setAppBackgroundPhoto(bytes: ByteArray) {
-    require(bytes.isNotEmpty())
-    this[APP_BACKGROUND_PHOTO_DATA] = WEBP_DATA_URI_PREFIX + bytes.toByteString().base64()
+internal fun ByteArray.toAppBackgroundPhotoData(): String {
+    require(isNotEmpty())
+    return WEBP_DATA_URI_PREFIX + toByteString().base64()
+}
+
+internal fun MutablePreferences.setAppBackgroundPhoto(photo: String) {
+    this[APP_BACKGROUND_PHOTO_DATA] = photo
     this[APP_BACKGROUND_PHOTO] = AppBackground.Photo.Custom.name
     this[APP_BACKGROUND_ENABLED] = true
     this[APP_BACKGROUND_MODE] = AppBackground.Mode.Photo.name

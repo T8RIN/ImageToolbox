@@ -108,7 +108,8 @@ fun BottomButtonsBlock(
     primaryButtonContainerColor: Color = MaterialTheme.colorScheme.primaryContainer,
     primaryButtonContentColor: Color = contentColorFor(primaryButtonContainerColor),
     enableHorizontalStroke: Boolean = true,
-    drawBothStrokes: Boolean = false
+    drawBothStrokes: Boolean = false,
+    centerPortraitButtons: Boolean = false
 ) {
     val isPortrait by isPortraitOrientationAsState()
     val useFloatingButtons = shouldUseFloatingButtons()
@@ -205,6 +206,93 @@ fun BottomButtonsBlock(
                 button()
             }
         } else if (portrait) {
+            val buttons = @Composable {
+                Row {
+                    val middle = @Composable {
+                        AnimatedVisibility(visible = showMiddleFabInRow) {
+                            middleFab?.let {
+                                ProvideFABType(EnhancedFloatingActionButtonType.SecondaryHorizontal) {
+                                    Column(
+                                        modifier = Modifier.padding(end = spacing),
+                                        content = { it() }
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    if (!isPrimaryButtonVisible) middle()
+
+                    AnimatedVisibility(visible = isSecondaryButtonVisible) {
+                        EnhancedFloatingActionButton(
+                            onClick = onSecondaryButtonClick,
+                            onLongClick = onSecondaryButtonLongClick,
+                            containerColor = takeColorFromScheme {
+                                if (isPrimaryButtonVisible) tertiaryContainer
+                                else primaryContainer
+                            },
+                            type = if (isPrimaryButtonVisible) {
+                                EnhancedFloatingActionButtonType.SecondaryHorizontal
+                            } else {
+                                EnhancedFloatingActionButtonType.Primary
+                            },
+                            modifier = Modifier.padding(end = spacing)
+                        ) {
+                            Icon(
+                                imageVector = secondaryButtonIcon,
+                                contentDescription = null
+                            )
+                        }
+                    }
+
+                    if (isPrimaryButtonVisible) middle()
+
+                    AnimatedVisibility(visible = isPrimaryButtonVisible) {
+                        EnhancedFloatingActionButton(
+                            onClick = if (isPrimaryButtonEnabled) {
+                                onPrimaryButtonClick
+                            } else {
+                                onDisabledPrimaryButtonClick
+                            },
+                            onLongClick = onPrimaryButtonLongClick.takeIf { isPrimaryButtonEnabled },
+                            interactionSource = remember { MutableInteractionSource() }.takeIf {
+                                isPrimaryButtonEnabled || onDisabledPrimaryButtonClick != null
+                            },
+                            containerColor = takeColorFromScheme {
+                                if (isPrimaryButtonEnabled) primaryButtonContainerColor
+                                else surfaceContainerHighest
+                            },
+                            contentColor = takeColorFromScheme {
+                                if (isPrimaryButtonEnabled) primaryButtonContentColor
+                                else outline
+                            }
+                        ) {
+                            AnimatedContent(
+                                targetState = primaryButtonIcon to primaryButtonText,
+                                transitionSpec = { fadeIn() + scaleIn() togetherWith fadeOut() + scaleOut() }
+                            ) { (icon, text) ->
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.Center
+                                ) {
+                                    if (text.isNotEmpty()) {
+                                        Spacer(Modifier.width(16.dp))
+                                    }
+                                    Icon(
+                                        imageVector = icon,
+                                        contentDescription = null
+                                    )
+                                    if (text.isNotEmpty()) {
+                                        Spacer(Modifier.width(16.dp))
+                                        Text(text)
+                                        Spacer(Modifier.width(16.dp))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             BottomAppBar(
                 containerColor = BottomAppBarDefaults.containerColor.toAmoled(),
                 modifier = Modifier
@@ -217,93 +305,21 @@ fun BottomButtonsBlock(
                         enabled = drawBothStrokes && enableHorizontalStroke
                     )
                     .appBackgroundBehind(),
-                actions = actions,
-                floatingActionButton = {
-                    Row {
-                        val middle = @Composable {
-                            AnimatedVisibility(visible = showMiddleFabInRow) {
-                                middleFab?.let {
-                                    ProvideFABType(EnhancedFloatingActionButtonType.SecondaryHorizontal) {
-                                        Column(
-                                            modifier = Modifier.padding(end = spacing),
-                                            content = { it() }
-                                        )
-                                    }
-                                }
-                            }
+                actions = {
+                    if (centerPortraitButtons) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            actions()
+                            buttons()
                         }
-                        if (!isPrimaryButtonVisible) middle()
-
-                        AnimatedVisibility(visible = isSecondaryButtonVisible) {
-                            EnhancedFloatingActionButton(
-                                onClick = onSecondaryButtonClick,
-                                onLongClick = onSecondaryButtonLongClick,
-                                containerColor = takeColorFromScheme {
-                                    if (isPrimaryButtonVisible) tertiaryContainer
-                                    else primaryContainer
-                                },
-                                type = if (isPrimaryButtonVisible) {
-                                    EnhancedFloatingActionButtonType.SecondaryHorizontal
-                                } else {
-                                    EnhancedFloatingActionButtonType.Primary
-                                },
-                                modifier = Modifier.padding(end = spacing)
-                            ) {
-                                Icon(
-                                    imageVector = secondaryButtonIcon,
-                                    contentDescription = null
-                                )
-                            }
-                        }
-
-                        if (isPrimaryButtonVisible) middle()
-
-                        AnimatedVisibility(visible = isPrimaryButtonVisible) {
-                            EnhancedFloatingActionButton(
-                                onClick = if (isPrimaryButtonEnabled) {
-                                    onPrimaryButtonClick
-                                } else {
-                                    onDisabledPrimaryButtonClick
-                                },
-                                onLongClick = onPrimaryButtonLongClick.takeIf { isPrimaryButtonEnabled },
-                                interactionSource = remember { MutableInteractionSource() }.takeIf {
-                                    isPrimaryButtonEnabled || onDisabledPrimaryButtonClick != null
-                                },
-                                containerColor = takeColorFromScheme {
-                                    if (isPrimaryButtonEnabled) primaryButtonContainerColor
-                                    else surfaceContainerHighest
-                                },
-                                contentColor = takeColorFromScheme {
-                                    if (isPrimaryButtonEnabled) primaryButtonContentColor
-                                    else outline
-                                }
-                            ) {
-                                AnimatedContent(
-                                    targetState = primaryButtonIcon to primaryButtonText,
-                                    transitionSpec = { fadeIn() + scaleIn() togetherWith fadeOut() + scaleOut() }
-                                ) { (icon, text) ->
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.Center
-                                    ) {
-                                        if (text.isNotEmpty()) {
-                                            Spacer(Modifier.width(16.dp))
-                                        }
-                                        Icon(
-                                            imageVector = icon,
-                                            contentDescription = null
-                                        )
-                                        if (text.isNotEmpty()) {
-                                            Spacer(Modifier.width(16.dp))
-                                            Text(text)
-                                            Spacer(Modifier.width(16.dp))
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                    } else {
+                        actions()
                     }
-                }
+                },
+                floatingActionButton = if (centerPortraitButtons) null else buttons
             )
         } else if (!floating) {
             val direction = LocalLayoutDirection.current

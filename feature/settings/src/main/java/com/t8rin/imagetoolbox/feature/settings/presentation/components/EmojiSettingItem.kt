@@ -57,7 +57,7 @@ import com.t8rin.imagetoolbox.core.utils.getString
 @Composable
 fun EmojiSettingItem(
     selectedEmojiIndex: Int,
-    onAddColorTupleFromEmoji: (String) -> Unit,
+    onAddColorTupleFromEmoji: ((String) -> Unit)? = null,
     onUpdateEmoji: (Int) -> Unit,
     modifier: Modifier = Modifier.padding(horizontal = 8.dp),
     shape: Shape = ShapeDefaults.top
@@ -108,7 +108,7 @@ fun EmojiSettingItem(
                         ?.let(Emoji::animatedIconFor)
                         ?.toString(),
                     modifier = Modifier.then(
-                        if (emoji != null) {
+                        if (emoji != null && onAddColorTupleFromEmoji != null) {
                             Modifier.scaleOnTap(
                                 onRelease = { time ->
                                     if (time > 500) {

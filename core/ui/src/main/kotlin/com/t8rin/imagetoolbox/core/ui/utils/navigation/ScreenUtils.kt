@@ -233,6 +233,7 @@ internal fun Screen.simpleName(): String = when (this) {
     is WeightResize -> "Resize_By_Bytes"
     is Settings -> "Settings"
     is SettingsCategory -> "Settings_Category"
+    is Screen.ThemeEditor -> "Theme_Editor"
     is SingleEdit -> "Single_Edit"
     is Watermarking -> "Watermarking"
     is ArchiveTools -> "ArchiveTools"
@@ -307,6 +308,7 @@ internal fun Screen.icon(): ImageVector? = when (this) {
     is Main,
     is Settings,
     is SettingsCategory,
+    is Screen.ThemeEditor,
     is AppLogs,
     is LibrariesInfo,
     is MeshGradients,
@@ -413,6 +415,7 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is Main,
     is Settings,
     is SettingsCategory,
+    is Screen.ThemeEditor,
     is AppLogs,
     is LibrariesInfo,
     is MeshGradients,

@@ -1,20 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-  ~ ImageToolbox is an image editor for android
-  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
-  ~
-  ~ Licensed under the Apache License, Version 2.0 (the "License");
-  ~ you may not use this file except in compliance with the License.
-  ~
-  ~ Unless required by applicable law or agreed to in writing, software
-  ~ distributed under the License is distributed on an "AS IS" BASIS,
-  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  ~ See the License for the specific language governing permissions and
-  ~ limitations under the License.
-  ~
-  ~ You should have received a copy of the Apache License
-  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pick_image">이미지 선택</string>
     <string name="width">너비 %1$s</string>
@@ -9360,4 +9344,4 @@
     <string name="app_background_coast">해안</string>
     <string name="app_background_hills">안개 낀 언덕</string>
     <string name="app_background_mountains">블루아워</string>
-</resources>
+<string name="app_themes">테마</string><string name="app_themes_sub">앱 테마 생성 및 전환</string><string name="app_theme_add">테마 만들기</string><string name="app_theme_save">테마 저장</string><string name="app_theme_unsaved_changes">테마 변경사항을 저장하지 않고 종료하시겠습니까?</string><string name="app_theme_colors">그림 물감</string><string name="app_theme_background">배경</string><string name="app_theme_delete">테마 삭제</string><string name="app_theme_delete_warn">\'%1$s\'이(가) 저장된 테마에서 제거됩니다. 이 작업은 취소할 수 없습니다.</string><string name="app_theme_import_failed">테마를 가져올 수 없습니다.</string></resources>

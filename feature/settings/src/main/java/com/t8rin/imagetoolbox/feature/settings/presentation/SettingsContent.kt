@@ -146,6 +146,8 @@ fun SettingsContent(
 ) {
     val isStandaloneScreen = appBarNavigationIcon == null
     val settingsState = LocalSettingsState.current
+    val isExtendedAmoled =
+        settingsState.isNightMode && settingsState.isAmoledMode && settingsState.isAmoledModeExtended
     val simpleSettingsInteractor = LocalSimpleSettingsInteractor.current
     val scope = rememberCoroutineScope()
     val layoutDirection = LocalLayoutDirection.current
@@ -407,7 +409,7 @@ fun SettingsContent(
                     )
                 },
                 containerColor = MaterialTheme.colorScheme.run {
-                    if (isStandaloneScreen) surfaceContainer
+                    if (isStandaloneScreen || isExtendedAmoled) surfaceContainer
                     else surfaceContainerHigh.blend(surfaceContainer, 0.5f)
                 },
                 scrollBehavior = if (isStandaloneScreen) {
