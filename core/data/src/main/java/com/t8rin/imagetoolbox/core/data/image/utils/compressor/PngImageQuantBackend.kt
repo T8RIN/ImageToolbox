@@ -21,6 +21,7 @@ import android.graphics.Bitmap
 import com.t8rin.imagetoolbox.core.data.image.utils.ImageCompressorBackend
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
 import com.t8rin.trickle.ImageQuant
+import com.t8rin.trickle.withPngColorInfo
 
 internal data object PngImageQuantBackend : ImageCompressorBackend {
 

@@ -22,6 +22,7 @@ import android.graphics.Bitmap
 import com.t8rin.imagetoolbox.core.data.image.utils.ImageCompressorBackend
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
 import com.t8rin.tiff_coder.TiffCoder
+import com.t8rin.trickle.colorProfile
 import kotlinx.coroutines.runInterruptible
 import org.beyka.tiffbitmapfactory.CompressionScheme
 import org.beyka.tiffbitmapfactory.Orientation

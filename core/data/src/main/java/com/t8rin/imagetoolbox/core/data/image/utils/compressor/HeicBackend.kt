@@ -25,6 +25,7 @@ import com.radzivon.bartoshyk.avif.coder.PreciseMode
 import com.t8rin.imagetoolbox.core.data.image.utils.ImageCompressorBackend
 import com.t8rin.imagetoolbox.core.domain.image.model.HeicChromaSubsampling
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
+import com.t8rin.trickle.colorProfile
 import com.radzivon.bartoshyk.avif.coder.HeicChromaSubsampling as BackendChromaSubsampling
 
 internal data class HeicBackend(

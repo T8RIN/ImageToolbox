@@ -27,6 +27,7 @@ import com.t8rin.imagetoolbox.core.domain.image.model.VvcChroma
 import com.t8rin.trickle.VvcCicp
 import com.t8rin.trickle.VvcContainer
 import com.t8rin.trickle.VvcEncoder
+import com.t8rin.trickle.colorProfile
 import com.t8rin.trickle.VvcBitDepth as BackendBitDepth
 import com.t8rin.trickle.VvcChroma as BackendChroma
 

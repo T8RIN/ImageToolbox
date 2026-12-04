@@ -310,7 +310,7 @@ class ImagePreviewPipelineTest {
                 dispatchersHolder = Dispatchers
             )
             val jpegAndPng = listOf(
-                ImageFormat.Jpeg, ImageFormat.MozJpeg, ImageFormat.Jpegli,
+                ImageFormat.Jpeg, ImageFormat.MozJpeg, ImageFormat.Jpegli, ImageFormat.Jhm17,
                 ImageFormat.Png.Lossless, ImageFormat.Png.Lossy, ImageFormat.Png.OxiPNG,
                 ImageFormat.Png.ImageQuant
             )

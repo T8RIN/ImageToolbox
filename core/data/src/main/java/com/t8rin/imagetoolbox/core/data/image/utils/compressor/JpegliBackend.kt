@@ -20,6 +20,7 @@ package com.t8rin.imagetoolbox.core.data.image.utils.compressor
 import android.graphics.Bitmap
 import com.t8rin.imagetoolbox.core.data.image.utils.ImageCompressorBackend
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
+import com.t8rin.trickle.withJpegColorInfo
 import io.github.awxkee.jpegli.coder.IccStrategy
 import io.github.awxkee.jpegli.coder.JpegliCoder
 import io.github.awxkee.jpegli.coder.Scalar

@@ -20,7 +20,6 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.data.utils
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.Color
 import androidx.core.net.toUri
-import com.t8rin.imagetoolbox.core.data.image.utils.compressor.colorProfile
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
 import com.t8rin.imagetoolbox.core.domain.model.RectModel
 import com.t8rin.imagetoolbox.core.domain.saving.io.InputFileNotFoundException
@@ -31,6 +30,7 @@ import com.t8rin.imagetoolbox.core.resources.utils.defaultPdfFontFile
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMetadata
+import com.t8rin.trickle.colorProfile
 import com.tom_roush.harmony.awt.AWTColor
 import com.tom_roush.pdfbox.cos.COSArray
 import com.tom_roush.pdfbox.cos.COSBase

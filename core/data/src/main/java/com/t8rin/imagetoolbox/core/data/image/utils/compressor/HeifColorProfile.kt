@@ -21,6 +21,7 @@ import android.graphics.ColorSpace
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.core.graphics.createBitmap
+import com.t8rin.trickle.colorProfile
 import java.nio.ByteBuffer
 
 internal fun ByteArray.preferDisplayP3Nclx() {
