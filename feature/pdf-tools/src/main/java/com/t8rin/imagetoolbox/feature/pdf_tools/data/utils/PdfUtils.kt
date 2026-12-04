@@ -20,6 +20,7 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.data.utils
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.Color
 import androidx.core.net.toUri
+import com.t8rin.imagetoolbox.core.data.image.utils.compressor.colorProfile
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
 import com.t8rin.imagetoolbox.core.domain.model.RectModel
 import com.t8rin.imagetoolbox.core.domain.saving.io.InputFileNotFoundException
@@ -43,6 +44,7 @@ import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
 import com.tom_roush.pdfbox.pdmodel.PDResources
 import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
+import com.tom_roush.pdfbox.pdmodel.common.PDStream
 import com.tom_roush.pdfbox.pdmodel.encryption.AccessPermission
 import com.tom_roush.pdfbox.pdmodel.encryption.InvalidPasswordException
 import com.tom_roush.pdfbox.pdmodel.encryption.StandardProtectionPolicy
@@ -253,7 +255,17 @@ internal fun Bitmap.asXObject(
 ): PDImageXObject = if (quality >= 1f) {
     LosslessFactory.createFromImage(document, this)
 } else {
-    JPEGFactory.createFromImage(document, this, quality.coerceAtLeast(0f))
+    JPEGFactory.createFromImage(document, this, quality.coerceAtLeast(0f)).apply {
+        colorProfile()?.let { icc ->
+            val profile = PDStream(document, icc.inputStream(), COSName.FLATE_DECODE)
+            profile.cosObject.setInt(COSName.N, 3)
+            profile.cosObject.setItem(COSName.ALTERNATE, COSName.DEVICERGB)
+            cosObject.setItem(COSName.COLORSPACE, COSArray().apply {
+                add(COSName.ICCBASED)
+                add(profile.cosObject)
+            })
+        }
+    }
 }
 
 internal fun PDDocument.getAllImages(): List<PDImageXObject> =

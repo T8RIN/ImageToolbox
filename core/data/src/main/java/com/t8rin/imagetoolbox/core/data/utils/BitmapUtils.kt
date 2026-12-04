@@ -1,6 +1,6 @@
 /*
  * ImageToolbox is an image editor for android
- * Copyright (c) 2024 T8RIN (Malik Mukhametzyanov)
+ * Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,10 +18,13 @@
 package com.t8rin.imagetoolbox.core.data.utils
 
 import android.graphics.Bitmap
+import android.graphics.Gainmap
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Build.VERSION.SDK_INT
+import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toBitmap
+import androidx.core.graphics.scale
 import coil3.Image
 import java.io.ByteArrayOutputStream
 
@@ -43,6 +46,41 @@ fun getSuitableConfig(
 } ?: Bitmap.Config.ARGB_8888
 
 fun Bitmap.toSoftware(): Bitmap = copy(getSuitableConfig(this), false) ?: this
+
+internal fun Bitmap.createCompatibleBitmap(width: Int, height: Int): Bitmap {
+    val config = safeConfig.toSoftware()
+    if (SDK_INT >= Build.VERSION_CODES.O) {
+        colorSpace?.let { return createBitmap(width, height, config, true, it) }
+    }
+    return createBitmap(width, height, config)
+}
+
+internal fun Bitmap.withScaledGainmapFrom(source: Bitmap): Bitmap = apply {
+    if (SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE || this === source || hasGainmap()) {
+        return@apply
+    }
+    val original = source.gainmap ?: return@apply
+    val contents = original.gainmapContents
+    val scaled = contents.scale(
+        width = ((contents.width.toLong() * width + source.width / 2) / source.width).toInt()
+            .coerceAtLeast(1),
+        height = ((contents.height.toLong() * height + source.height / 2) / source.height).toInt()
+            .coerceAtLeast(1)
+    )
+    gainmap = if (SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+        Gainmap(original, scaled)
+    } else {
+        Gainmap(scaled).apply {
+            original.ratioMin.let { setRatioMin(it[0], it[1], it[2]) }
+            original.ratioMax.let { setRatioMax(it[0], it[1], it[2]) }
+            original.gamma.let { setGamma(it[0], it[1], it[2]) }
+            original.epsilonSdr.let { setEpsilonSdr(it[0], it[1], it[2]) }
+            original.epsilonHdr.let { setEpsilonHdr(it[0], it[1], it[2]) }
+            minDisplayRatioForHdrTransition = original.minDisplayRatioForHdrTransition
+            displayRatioForFullHdr = original.displayRatioForFullHdr
+        }
+    }
+}
 
 val Bitmap.aspectRatio: Float get() = width / height.toFloat()
 

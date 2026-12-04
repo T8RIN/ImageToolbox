@@ -19,7 +19,10 @@ package com.t8rin.imagetoolbox.core.data.coil
 
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.Gainmap
+import androidx.core.graphics.createBitmap
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import coil3.ImageLoader
 import coil3.request.CachePolicy
@@ -37,6 +40,8 @@ import com.awxkee.jxlcoderlibjxl.JxlAnimatedEncoder
 import com.awxkee.jxlcoderlibjxl.JxlChannelsConfiguration
 import com.awxkee.jxlcoderlibjxl.JxlCompressionOption
 import com.awxkee.jxlcoderlibjxl.JxlDecodingSpeed
+import com.t8rin.imagetoolbox.core.data.image.utils.compressor.JxlBackend
+import com.t8rin.imagetoolbox.core.domain.image.model.Quality
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -129,6 +134,62 @@ class AnimatedJxlDecoderInstrumentedTest {
             }
         } finally {
             loader.shutdown()
+        }
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 34)
+    fun coilKeepsJixelGainmapAtOriginalAndSampledSizes() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val loader = ImageLoader.Builder(context)
+            .components { add(AnimatedJxlDecoder.Factory(exceptionLogger = { throw it })) }
+            .build()
+        val map = createBitmap(16, 12).apply { eraseColor(Color.rgb(64, 128, 192)) }
+        val source = createBitmap(64, 48, hasAlpha = false).apply {
+            eraseColor(Color.GRAY)
+            gainmap = Gainmap(map).apply {
+                setRatioMax(2f, 3f, 4f)
+                displayRatioForFullHdr = 4f
+            }
+        }
+        try {
+            for (lossless in listOf(true, false)) {
+                val encoded = JxlBackend(isJixel = true, isLossless = lossless)
+                    .compress(source, Quality.Jxl(qualityValue = 85))
+                for ((size, expected) in listOf(
+                    Size.ORIGINAL to (64 to 48),
+                    Size(32, 24) to (32 to 24)
+                )) {
+                    val result = loader.execute(
+                        ImageRequest.Builder(context)
+                            .data(encoded)
+                            .size(size)
+                            .allowHardware(false)
+                            .memoryCachePolicy(CachePolicy.DISABLED)
+                            .build()
+                    )
+                    assertTrue(result.toString(), result is SuccessResult)
+                    val bitmap = requireNotNull(result.image).toBitmap()
+                    try {
+                        assertEquals(expected.first, bitmap.width)
+                        assertEquals(expected.second, bitmap.height)
+                        val gainmap = requireNotNull(bitmap.gainmap)
+                        assertArrayEquals(floatArrayOf(2f, 3f, 4f), gainmap.ratioMax, 0.001f)
+                        assertEquals(4f, gainmap.displayRatioForFullHdr, 0.001f)
+                        val contents = gainmap.gainmapContents
+                        val sample = contents.getPixel(contents.width / 2, contents.height / 2)
+                        assertTrue(Color.red(sample) < Color.green(sample))
+                        assertTrue(Color.green(sample) < Color.blue(sample))
+                    } finally {
+                        bitmap.gainmap?.gainmapContents?.recycle()
+                        bitmap.recycle()
+                    }
+                }
+            }
+        } finally {
+            loader.shutdown()
+            source.recycle()
+            map.recycle()
         }
     }
 

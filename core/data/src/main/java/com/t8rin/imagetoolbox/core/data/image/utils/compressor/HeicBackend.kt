@@ -53,7 +53,7 @@ internal data class HeicBackend(
                 losslessYcbcr = !heicQuality.useGbrLossless && isLossless,
                 ignoreGainmapErrors = true
             )
-        )
+        ).withHeifColorProfile(image.colorProfile())
     }
 
 }

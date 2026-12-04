@@ -19,7 +19,22 @@ package com.t8rin.imagetoolbox.core.data.image
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Color
+import android.graphics.ColorSpace
+import android.graphics.Gainmap
+import android.graphics.ImageDecoder
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.get
+import androidx.core.graphics.set
+import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
+import coil3.decode.DataSource
+import coil3.decode.ImageSource
+import coil3.fetch.SourceFetchResult
+import coil3.request.Options
+import coil3.size.Size
+import coil3.toBitmap
+import com.t8rin.imagetoolbox.core.data.coil.HeifDecoder
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageCompressor
 import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
@@ -27,11 +42,15 @@ import com.t8rin.imagetoolbox.core.domain.image.ImageScaler
 import com.t8rin.imagetoolbox.core.domain.image.ImageTransformer
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
+import com.t8rin.imagetoolbox.core.domain.image.model.ImageScaleMode
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
 import com.t8rin.imagetoolbox.core.domain.image.model.ResizeType
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.settings.domain.model.FilenameBehavior
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
+import com.t8rin.tiff_coder.TiffCoder
+import com.t8rin.trickle.Trickle
+import com.t8rin.trickle.TrickleUtils.checkHasAlpha
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.awaitCancellation
@@ -41,6 +60,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import okio.Buffer
+import okio.FileSystem
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -48,7 +69,9 @@ import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.lang.reflect.Proxy
+import kotlin.math.abs
 
 class ImagePreviewPipelineTest {
     private val bitmap = Bitmap.createBitmap(32, 32, Bitmap.Config.ARGB_8888).apply {
@@ -227,6 +250,134 @@ class ImagePreviewPipelineTest {
             old.join()
         }
         assertEquals(listOf(0, 0, 222), sizes.toList())
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 26)
+    fun backgroundChecksPixelsEvenWhenAlphaFlagDisagrees() = runBlocking {
+        val source = createBitmap(8, 8)
+        try {
+            source.eraseColor(Color.BLUE)
+            assertTrue(source.hasAlpha())
+            assertTrue(Trickle.drawColorBehind(source, Color.RED) === source)
+
+            source[4, 4] = Color.TRANSPARENT
+            source.setHasAlpha(false)
+            assertTrue(source.checkHasAlpha())
+            val flattened = Trickle.drawColorBehind(source, Color.RED)
+            try {
+                assertEquals(Color.RED, flattened[4, 4])
+                assertEquals(Color.BLUE, flattened[0, 0])
+                assertTrue(!source.hasAlpha())
+            } finally {
+                if (flattened !== source) flattened.recycle()
+            }
+        } finally {
+            source.recycle()
+        }
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 36)
+    fun resizeAndExportKeepDisplayP3AndSupportedGainmaps() = runBlocking {
+        val p3 = ColorSpace.get(ColorSpace.Named.DISPLAY_P3)
+        val source = createBitmap(512, 512, colorSpace = p3, hasAlpha = false).apply {
+            eraseColor(Color.pack(.72f, .31f, .22f, 1f, p3))
+        }
+        val map = createBitmap(128, 128).apply { eraseColor(Color.GRAY) }
+        source.gainmap = Gainmap(map)
+        val realScaler = AndroidImageScaler(
+            settings, transformer, proxy { name, _ -> error(name) }, Dispatchers
+        )
+        val scaled =
+            realScaler.scaleImage(source, 256, 192, imageScaleMode = ImageScaleMode.Bicubic())
+        val scaledMap = checkNotNull(scaled.gainmap).gainmapContents
+        try {
+            assertEquals(p3, scaled.colorSpace)
+            assertEquals(64, scaledMap.width)
+            assertEquals(48, scaledMap.height)
+            val context = InstrumentationRegistry.getInstrumentation().targetContext
+            val compressor = AndroidImageCompressor(
+                context = context,
+                imageTransformer = transformer,
+                imageScaler = realScaler,
+                imageGetter = getter,
+                settingsProvider = settings,
+                dispatchersHolder = Dispatchers
+            )
+            for (format in listOf(
+                ImageFormat.Jpeg, ImageFormat.Png.Lossless, ImageFormat.Png.OxiPNG,
+                ImageFormat.Tiff, ImageFormat.Avif.LossyAv1, ImageFormat.Heic.Lossy
+            )) {
+                if (format is ImageFormat.Heic) scaled.gainmap = null
+                val encoded = compressor.compress(scaled, format, Quality.Base())
+                val file =
+                    File.createTempFile("color-profile", ".${format.extension}", context.cacheDir)
+                val decoded = try {
+                    file.writeBytes(encoded)
+                    if (format == ImageFormat.Tiff) {
+                        checkNotNull(TiffCoder.decode(file))
+                    } else {
+                        ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder, _, _ ->
+                            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                        }
+                    }
+                } finally {
+                    file.delete()
+                }
+                try {
+                    assertEquals(format.title, p3, decoded.colorSpace)
+                    for (shift in listOf(16, 8, 0)) {
+                        val actual = (decoded[8, 8] shr shift) and 255
+                        val expected = (source[8, 8] shr shift) and 255
+                        assertTrue(format.title, abs(actual - expected) <= 3)
+                    }
+                    if (format !is ImageFormat.Heic && format != ImageFormat.Tiff) {
+                        assertTrue(format.title, decoded.hasGainmap())
+                    }
+                    if (format is ImageFormat.Heic || format == ImageFormat.Avif.LossyAv1) {
+                        for (size in listOf(Size.ORIGINAL, Size(128, 96))) {
+                            ImageSource(
+                                Buffer().write(encoded),
+                                FileSystem.SYSTEM
+                            ).use { imageSource ->
+                                val reader = HeifDecoder(
+                                    SourceFetchResult(
+                                        imageSource,
+                                        "image/${format.extension}",
+                                        DataSource.MEMORY
+                                    ),
+                                    Options(context = context, size = size)
+                                )
+                                val result = checkNotNull(reader.decode())
+                                val reopened = result.image.toBitmap()
+                                try {
+                                    val label = "${format.title} $size"
+                                    assertEquals(label, size != Size.ORIGINAL, result.isSampled)
+                                    assertEquals(label, p3, reopened.colorSpace)
+                                    assertEquals(
+                                        label,
+                                        format == ImageFormat.Avif.LossyAv1,
+                                        reopened.hasGainmap()
+                                    )
+                                } finally {
+                                    reopened.gainmap?.gainmapContents?.recycle()
+                                    reopened.recycle()
+                                }
+                            }
+                        }
+                    }
+                } finally {
+                    decoded.gainmap?.gainmapContents?.recycle()
+                    decoded.recycle()
+                }
+            }
+        } finally {
+            if (scaledMap !== map) scaledMap.recycle()
+            if (scaled !== source) scaled.recycle()
+            source.recycle()
+            map.recycle()
+        }
     }
 
     private fun creator(compressor: ImageCompressor<Bitmap>) = AndroidImagePreviewCreator(

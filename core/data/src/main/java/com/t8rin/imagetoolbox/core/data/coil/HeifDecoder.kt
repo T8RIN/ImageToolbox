@@ -34,6 +34,7 @@ import coil3.size.pxOrElse
 import com.radzivon.bartoshyk.avif.coder.Coder
 import com.radzivon.bartoshyk.avif.coder.PreferredColorConfig
 import com.radzivon.bartoshyk.avif.coder.ScaleMode
+import com.t8rin.imagetoolbox.core.data.image.utils.compressor.preferDisplayP3Nclx
 import com.t8rin.imagetoolbox.core.utils.Logger
 import com.t8rin.imagetoolbox.core.utils.makeLog
 import kotlinx.coroutines.runInterruptible
@@ -50,7 +51,9 @@ class HeifDecoder(
     override suspend fun decode(): DecodeResult? = runInterruptible {
         try {
             // ColorSpace is preferred to be ignored due to lib is trying to handle all color profile by itself
-            val sourceData = source.source.source().readByteArray()
+            val sourceData = source.source.source().readByteArray().apply {
+                preferDisplayP3Nclx()
+            }
 
             var mPreferredColorConfig: PreferredColorConfig = when (options.bitmapConfig) {
                 Bitmap.Config.ALPHA_8 -> PreferredColorConfig.RGBA_8888

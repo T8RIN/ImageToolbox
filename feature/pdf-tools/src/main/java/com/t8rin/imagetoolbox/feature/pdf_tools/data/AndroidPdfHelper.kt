@@ -25,9 +25,6 @@ import androidx.core.graphics.scale
 import androidx.core.net.toFile
 import androidx.core.net.toUri
 import androidx.core.text.HtmlCompat
-import com.awxkee.aire.Aire
-import com.awxkee.aire.ResizeFunction
-import com.awxkee.aire.ScaleColorSpace
 import com.t8rin.imagetoolbox.core.data.utils.aspectRatio
 import com.t8rin.imagetoolbox.core.data.utils.observeHasChanges
 import com.t8rin.imagetoolbox.core.domain.PDF
@@ -38,7 +35,9 @@ import com.t8rin.imagetoolbox.core.domain.image.ImageScaler
 import com.t8rin.imagetoolbox.core.domain.image.ShareProvider
 import com.t8rin.imagetoolbox.core.domain.image.model.BlendingMode
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageScaleDirection
+import com.t8rin.imagetoolbox.core.domain.image.model.ImageScaleMode
 import com.t8rin.imagetoolbox.core.domain.image.model.ResizeType
+import com.t8rin.imagetoolbox.core.domain.image.model.ScaleColorSpace
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.resources.R
@@ -453,12 +452,11 @@ internal class AndroidPdfHelper @Inject constructor(
 
             images.forEachIndexed { index, image ->
                 val bitmap = if (targetWidth != null && image.width != targetWidth) {
-                    Aire.scale(
-                        bitmap = image,
-                        dstWidth = targetWidth,
-                        dstHeight = (targetWidth / image.aspectRatio).toInt().coerceAtLeast(1),
-                        scaleMode = ResizeFunction.Bicubic,
-                        colorSpace = ScaleColorSpace.SRGB
+                    imageScaler.scaleImage(
+                        image = image,
+                        width = targetWidth,
+                        height = (targetWidth / image.aspectRatio).toInt().coerceAtLeast(1),
+                        imageScaleMode = ImageScaleMode.Bicubic(ScaleColorSpace.SRGB)
                     )
                 } else image
 

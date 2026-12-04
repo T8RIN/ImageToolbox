@@ -18,10 +18,13 @@
 package com.t8rin.imagetoolbox.core.data.image.utils.compressor
 
 import android.graphics.Bitmap
+import android.graphics.ColorSpace
+import android.os.Build
 import com.t8rin.imagetoolbox.core.data.image.utils.ImageCompressorBackend
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
 import com.t8rin.imagetoolbox.core.domain.image.model.VvcBitDepth
 import com.t8rin.imagetoolbox.core.domain.image.model.VvcChroma
+import com.t8rin.trickle.VvcCicp
 import com.t8rin.trickle.VvcContainer
 import com.t8rin.trickle.VvcEncoder
 import com.t8rin.trickle.VvcBitDepth as BackendBitDepth
@@ -39,6 +42,8 @@ internal data class VvcBackend(
             qualityValue = quality.qualityValue.coerceIn(1..100)
         )
 
+        val isDisplayP3 = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                image.colorSpace == ColorSpace.get(ColorSpace.Named.DISPLAY_P3)
         return VvcEncoder.encode(
             bitmap = image,
             options = VvcEncoder.Options(
@@ -46,7 +51,11 @@ internal data class VvcBackend(
                 lossless = isLossless,
                 chroma = vvcQuality.chroma.toBackend(),
                 bitDepth = vvcQuality.bitDepth.toBackend(),
-                container = VvcContainer.HEIF
+                container = VvcContainer.HEIF,
+                cicp = if (isDisplayP3) {
+                    VvcCicp(primaries = VvcCicp.Primaries.SMPTE_432)
+                } else VvcCicp.DEFAULT,
+                iccProfile = if (isDisplayP3) image.colorProfile() else null
             )
         )
     }

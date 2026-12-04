@@ -36,12 +36,14 @@ import coil3.size.Dimension
 import coil3.size.Size
 import coil3.size.pxOrElse
 import com.awxkee.jxlcoder.JxlAnimatedImage
+import com.awxkee.jxlcoder.JxlCoder
 import com.awxkee.jxlcoder.PreferredColorConfig
 import com.awxkee.jxlcoder.animation.AnimatedDrawable
 import com.awxkee.jxlcoder.animation.JxlAnimatedStore
 import kotlinx.coroutines.runInterruptible
 import okio.BufferedSource
 import okio.ByteString.Companion.toByteString
+import java.nio.ByteBuffer
 
 class AnimatedJxlDecoder(
     private val source: SourceFetchResult,
@@ -69,14 +71,20 @@ class AnimatedJxlDecoder(
                 mPreferredColorConfig = PreferredColorConfig.RGBA_1010102
             }
 
-            if (options.size == Size.ORIGINAL || (options.size.width is Dimension.Undefined && options.size.height is Dimension.Undefined)) {
-                val originalImage = JxlAnimatedImage(
-                    byteArray = sourceData,
-                    preferredColorConfig = mPreferredColorConfig
-                )
+            val size = options.size
+            val isSampled = size != Size.ORIGINAL &&
+                    (size.width !is Dimension.Undefined || size.height !is Dimension.Undefined)
+            val maxSize = maxOf(size.width.pxOrElse { 0 }, size.height.pxOrElse { 0 })
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && sourceData.hasGainmapBox()) {
+                val bitmap = if (isSampled) {
+                    JxlCoder.decodeSampled(sourceData, maxSize, maxSize, mPreferredColorConfig)
+                } else {
+                    JxlCoder.decode(sourceData, mPreferredColorConfig)
+                }
                 return@runInterruptible DecodeResult(
-                    image = originalImage.toCoilImage(),
-                    isSampled = false
+                    image = bitmap.toDrawable(options.context.resources).asImage(),
+                    isSampled = isSampled
                 )
             }
 
@@ -85,19 +93,16 @@ class AnimatedJxlDecoder(
                 preferredColorConfig = mPreferredColorConfig
             )
 
-            val (dstWidth, dstHeight) = (originalImage.getWidth() to originalImage.getHeight()).flexibleResize(
-                maxOf(
-                    options.size.width.pxOrElse { 0 },
-                    options.size.height.pxOrElse { 0 }
-                )
-            )
+            val (dstWidth, dstHeight) = if (isSampled) {
+                (originalImage.getWidth() to originalImage.getHeight()).flexibleResize(maxSize)
+            } else 0 to 0
 
             DecodeResult(
                 image = originalImage.toCoilImage(
                     dstWidth = dstWidth,
                     dstHeight = dstHeight
                 ),
-                isSampled = true
+                isSampled = isSampled
             )
         } catch (e: Exception) {
             exceptionLogger?.invoke(e)
@@ -172,6 +177,25 @@ class AnimatedJxlDecoder(
         }
     }
 
+}
+
+private fun ByteArray.hasGainmapBox(): Boolean {
+    val boxes = ByteBuffer.wrap(this)
+    while (boxes.remaining() >= 8) {
+        val start = boxes.position()
+        val size32 = boxes.int.toLong() and 0xffffffffL
+        val type = boxes.int
+        val boxSize = when (size32) {
+            0L -> (size - start).toLong()
+            1L -> if (boxes.remaining() >= Long.SIZE_BYTES) boxes.long else return false
+            else -> size32
+        }
+        val headerSize = boxes.position() - start
+        if (boxSize < headerSize || boxSize > size - start) return false
+        if (type == 0x6a68676d && boxSize > headerSize) return true // jhgm
+        boxes.position(start + boxSize.toInt())
+    }
+    return false
 }
 
 private fun Pair<Int, Int>.flexibleResize(

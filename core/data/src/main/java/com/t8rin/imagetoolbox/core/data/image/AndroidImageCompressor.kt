@@ -38,6 +38,7 @@ import com.t8rin.imagetoolbox.core.domain.model.sizeTo
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.settings.domain.model.FilenameBehavior
 import com.t8rin.trickle.Trickle
+import com.t8rin.trickle.TrickleUtils.checkHasAlpha
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -75,6 +76,10 @@ internal class AndroidImageCompressor @Inject constructor(
                         color = settingsState.backgroundForNoAlphaImageFormats.colorInt,
                         input = software
                     )
+                }
+            } else if (!software.hasAlpha() && software.checkHasAlpha()) {
+                software.copy(software.config ?: Bitmap.Config.ARGB_8888, false).apply {
+                    setHasAlpha(true)
                 }
             } else software
         }
@@ -119,7 +124,7 @@ internal class AndroidImageCompressor @Inject constructor(
             imageScaler
                 .scaleImage(
                     image = imageTransformer.rotate(
-                        image = image.apply { setHasAlpha(true) },
+                        image = image,
                         degrees = imageInfo.rotationDegrees
                     ),
                     width = imageInfo.width,

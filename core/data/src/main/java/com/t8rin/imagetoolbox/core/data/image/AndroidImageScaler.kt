@@ -20,16 +20,19 @@ package com.t8rin.imagetoolbox.core.data.image
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.PorterDuff
+import android.os.Build
+import android.os.Build.VERSION.SDK_INT
 import androidx.core.graphics.BitmapCompat
 import androidx.core.graphics.applyCanvas
-import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import com.awxkee.aire.Aire
 import com.awxkee.aire.ResizeFunction
 import com.t8rin.imagetoolbox.core.data.image.utils.drawBitmap
 import com.t8rin.imagetoolbox.core.data.utils.aspectRatio
-import com.t8rin.imagetoolbox.core.data.utils.safeConfig
+import com.t8rin.imagetoolbox.core.data.utils.createCompatibleBitmap
+import com.t8rin.imagetoolbox.core.data.utils.isHardware
 import com.t8rin.imagetoolbox.core.data.utils.toSoftware
+import com.t8rin.imagetoolbox.core.data.utils.withScaledGainmapFrom
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageScaler
 import com.t8rin.imagetoolbox.core.domain.image.ImageTransformer
@@ -48,12 +51,15 @@ import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.trickle.MagicResizeType
 import com.t8rin.trickle.Trickle
+import com.t8rin.trickle.TrickleUtils.checkHasAlpha
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
 import com.awxkee.aire.ScaleColorSpace as AireScaleColorSpace
+
+private const val MAX_NATIVE_RESIZE_PIXELS = 24_000_000L
 
 internal class AndroidImageScaler @Inject constructor(
     settingsProvider: SettingsProvider,
@@ -233,7 +239,9 @@ internal class AndroidImageScaler @Inject constructor(
             )
         )
 
-        createBitmap(targetWidth, targetHeight, drawImage.safeConfig).apply { setHasAlpha(true) }
+        drawImage.cropOpaqueTo(targetWidth, targetHeight, position)?.let { return@withContext it }
+
+        drawImage.createCompatibleBitmap(targetWidth, targetHeight)
             .applyCanvas {
                 drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR)
                 canvasColor?.let {
@@ -300,6 +308,8 @@ internal class AndroidImageScaler @Inject constructor(
             imageScaleMode = imageScaleMode
         )
 
+        drawImage.cropOpaqueTo(targetWidth, targetHeight, position)?.let { return@withContext it }
+
         val blurredBitmap = if (canvasColor == null) {
             imageTransformer.transform(
                 image = drawImage.let { bitmap ->
@@ -328,7 +338,7 @@ internal class AndroidImageScaler @Inject constructor(
             )
         } else null
 
-        createBitmap(targetWidth, targetHeight, drawImage.safeConfig).apply { setHasAlpha(true) }
+        drawImage.createCompatibleBitmap(targetWidth, targetHeight)
             .applyCanvas {
                 drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR)
                 canvasColor?.let {
@@ -346,6 +356,24 @@ internal class AndroidImageScaler @Inject constructor(
             }
     }
 
+    private fun Bitmap.cropOpaqueTo(width: Int, height: Int, position: Position): Bitmap? {
+        if (width > this.width || height > this.height || checkHasAlpha()) return null
+
+        val dx = this.width - width
+        val dy = this.height - height
+        val left = when (position) {
+            Position.TopLeft, Position.CenterLeft, Position.BottomLeft -> 0
+            Position.TopCenter, Position.Center, Position.BottomCenter -> (dx / 2f).roundToInt()
+            Position.TopRight, Position.CenterRight, Position.BottomRight -> dx
+        }
+        val top = when (position) {
+            Position.TopLeft, Position.TopCenter, Position.TopRight -> 0
+            Position.CenterLeft, Position.Center, Position.CenterRight -> (dy / 2f).roundToInt()
+            Position.BottomLeft, Position.BottomCenter, Position.BottomRight -> dy
+        }
+        return Bitmap.createBitmap(this, left, top, width, height)
+    }
+
     private suspend fun createScaledBitmap(
         image: Bitmap,
         width: Int,
@@ -354,21 +382,40 @@ internal class AndroidImageScaler @Inject constructor(
     ): Bitmap = withContext(defaultDispatcher) {
         if (width == image.width && height == image.height) return@withContext image
 
-        val softwareImage = image.toSoftware()
-
-        if (imageScaleMode is ImageScaleMode.Base) {
-            return@withContext if (width < softwareImage.width && height < softwareImage.width) {
-                BitmapCompat.createScaledBitmap(softwareImage, width, height, null, true)
-            } else {
-                softwareImage.scale(width, height)
-            }
-        }
-
+        val softwareImage = if (image.config?.isHardware == true) image.toSoftware() else image
         val mode = imageScaleMode.takeIf {
             it != ImageScaleMode.NotPresent && it.value >= 0
         } ?: settingsState.defaultImageScaleMode
 
-        when (mode) {
+        // Native interpolation can stage several full-resolution buffers.
+        if (image.width.toLong() * image.height > MAX_NATIVE_RESIZE_PIXELS ||
+            width.toLong() * height > MAX_NATIVE_RESIZE_PIXELS
+        ) {
+            return@withContext softwareImage.scale(
+                width, height, filter = mode !is ImageScaleMode.Nearest
+            ).withScaledGainmapFrom(image)
+        }
+
+        if (imageScaleMode is ImageScaleMode.Base) {
+            val scaled = if (width < softwareImage.width && height < softwareImage.height) {
+                BitmapCompat.createScaledBitmap(softwareImage, width, height, null, true)
+            } else {
+                softwareImage.scale(width, height)
+            }
+            return@withContext scaled.withScaledGainmapFrom(image)
+        }
+
+        if (SDK_INT in Build.VERSION_CODES.O until Build.VERSION_CODES.Q &&
+            softwareImage.colorSpace?.isSrgb == false
+        ) {
+            return@withContext softwareImage.scale(
+                width,
+                height,
+                filter = mode !is ImageScaleMode.Nearest
+            )
+        }
+
+        val scaled = when (mode) {
             is ImageScaleMode.Nearest -> softwareImage.scale(
                 width = width,
                 height = height,
@@ -404,6 +451,19 @@ internal class AndroidImageScaler @Inject constructor(
                 colorSpace = mode.scaleColorSpace.toColorSpace()
             )
         }
+        if (SDK_INT >= Build.VERSION_CODES.Q) {
+            softwareImage.colorSpace?.takeIf { it != scaled.colorSpace }?.let { colorSpace ->
+                // Native resizers return the samples in the input color space.
+                if (scaled.config != softwareImage.config && !colorSpace.isSrgb) {
+                    if (scaled !== softwareImage) scaled.recycle()
+                    return@withContext softwareImage.scale(width, height)
+                        .withScaledGainmapFrom(image)
+                }
+                @Suppress("UsePropertyAccessSyntax")
+                scaled.setColorSpace(colorSpace)
+            }
+        }
+        scaled.withScaledGainmapFrom(image)
     }
 
     private fun ImageScaleMode.toResizeFunction(): ResizeFunction = when (this) {

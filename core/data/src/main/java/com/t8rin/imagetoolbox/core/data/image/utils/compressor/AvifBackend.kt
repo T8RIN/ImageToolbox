@@ -39,7 +39,7 @@ internal data class AvifBackend(
     ): ByteArray {
         val avifQuality = quality as? Quality.Avif ?: Quality.Avif()
 
-        return Coder().encodeAvif(
+        val bytes = Coder().encodeAvif(
             bitmap = image,
             options = AvifEncodingOptions(
                 quality = avifQuality.qualityValue,
@@ -59,6 +59,7 @@ internal data class AvifBackend(
                 ignoreGainmapErrors = true
             )
         )
+        return if (isAv1) bytes.withHeifColorProfile(image.colorProfile()) else bytes
     }
 
 }

@@ -10,8 +10,8 @@ versionCode = "282"
 
 jvmTarget = "21"
 
-imageToolboxLibs = "8.4.1"
-trickle = "2.1.1"
+imageToolboxLibs = "8.4.2"
+trickle = "2.1.2"
 evaluator = "1.0.0"
 quickie = "1.19.0"
 fadingEdges = "1.0.4"
@@ -25,7 +25,7 @@ jpegliCoder = "1.0.2"
 
 tesseract = "4.9.0"
 material3 = "1.5.0"
-composeVersion = "1.13.0"
+composeVersion = "1.13.1"
 dataStore = "1.3.0"
 appUpdateKtx = "2.1.0"
 appUpdate = "2.1.0"
@@ -39,7 +39,7 @@ detektCompose = "0.6.10"
 decompose = "3.6.2"
 
 kotlin = "2.4.21"
-agp = "9.5.2"
+agp = "9.5.3"
 hilt = "2.60.1"
 gms = "4.6.0"
 

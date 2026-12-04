@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.data
 
 import android.graphics.Bitmap
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.scale
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.imagetoolbox.core.data.saving.io.StreamWriteable
@@ -62,7 +63,10 @@ class PdfImageScalingTest {
                 appScope = scope,
                 shareProvider = shareProvider,
                 imageGetter = dependency(),
-                imageScaler = dependency(),
+                imageScaler = dependency { name, args ->
+                    check(name == "scaleImage")
+                    (args[0] as Bitmap).scale(args[1] as Int, args[2] as Int)
+                },
                 dispatchersHolder = dependency<DispatchersHolder> { _, _ -> Dispatchers.Unconfined }
             )
             val expectedSizes = listOf(
