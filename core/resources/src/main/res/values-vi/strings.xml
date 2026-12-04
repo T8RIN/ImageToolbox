@@ -9370,4 +9370,25 @@
     <string name="app_theme_delete">Xóa chủ đề</string>
     <string name="app_theme_delete_warn">“%1$s” sẽ bị xóa khỏi chủ đề đã lưu của bạn. Điều này không thể hoàn tác được.</string>
     <string name="app_theme_import_failed">Không thể nhập chủ đề</string>
+    <string name="overscroll_type">Hiệu ứng cuộn quá mức</string>
+    <string name="overscroll_default_sub">Chọn hiệu ứng dựa trên phiên bản Android và nền ứng dụng</string>
+    <string name="overscroll_android_sub">Sử dụng hiệu ứng cuộn quá mức tích hợp sẵn của Android</string>
+    <string name="overscroll_stretch_sub">Kéo dài danh sách và phục hồi nhanh chóng</string>
+    <string name="overscroll_soft_stretch">Căng mềm</string>
+    <string name="overscroll_soft_stretch_sub">Kéo dài ít hơn và ổn định chậm hơn</string>
+    <string name="overscroll_bounce">Tung lên</string>
+    <string name="overscroll_bounce_sub">Di chuyển danh sách qua cạnh và đưa nó trở lại</string>
+    <string name="overscroll_soft_bounce">Độ nảy mềm</string>
+    <string name="overscroll_soft_bounce_sub">Di chuyển danh sách đi xa hơn với sự trở lại nhẹ nhàng hơn</string>
+    <string name="overscroll_ios_sub">Di chuyển danh sách với lực cản tăng dần khi bạn kéo qua mép</string>
+    <string name="overscroll_compress">nén</string>
+    <string name="overscroll_compress_sub">Nén danh sách khi được kéo qua mép</string>
+    <string name="overscroll_glow_sub">Làm mờ đi ánh sáng dịu nhẹ dọc theo rìa</string>
+    <string name="overscroll_edge_highlight">Làm nổi bật cạnh</string>
+    <string name="overscroll_edge_highlight_sub">Hiển thị một đường mỏng dọc theo cạnh</string>
+    <string name="overscroll_disabled_sub">Cuộn dừng ở cạnh</string>
+    <string name="overscroll_spring">Mùa xuân</string>
+    <string name="overscroll_spring_sub">Kéo dài danh sách khi bạn kéo và tạo cho nó độ nảy nhẹ khi thả ra</string>
+    <string name="overscroll_zoom_out">Thu nhỏ</string>
+    <string name="overscroll_zoom_out_sub">Thu nhỏ toàn bộ danh sách một chút khi bạn kéo qua mép</string>
 </resources>

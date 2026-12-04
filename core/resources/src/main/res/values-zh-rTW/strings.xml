@@ -9370,4 +9370,25 @@
     <string name="app_theme_delete">刪除主題</string>
     <string name="app_theme_delete_warn">「%1$s」將從您儲存的主題中刪除。此操作無法撤銷。</string>
     <string name="app_theme_import_failed">無法匯入主題</string>
+    <string name="overscroll_type">過度滾動效果</string>
+    <string name="overscroll_default_sub">根據Android版本和應用程式背景選擇效果</string>
+    <string name="overscroll_android_sub">使用Android內建的過度滾動效果</string>
+    <string name="overscroll_stretch_sub">拉伸列表并快速彈回</string>
+    <string name="overscroll_soft_stretch">軟彈性</string>
+    <string name="overscroll_soft_stretch_sub">拉伸更小，穩定更慢</string>
+    <string name="overscroll_bounce">彈跳</string>
+    <string name="overscroll_bounce_sub">將列表移過邊緣並將其彈回</string>
+    <string name="overscroll_soft_bounce">軟彈跳</string>
+    <string name="overscroll_soft_bounce_sub">以更溫和的返回方式將列表移得更遠</string>
+    <string name="overscroll_ios_sub">當您拉過邊緣時，會以越來越大的阻力移動列表</string>
+    <string name="overscroll_compress">壓縮</string>
+    <string name="overscroll_compress_sub">當拉過邊緣時壓縮列表</string>
+    <string name="overscroll_glow_sub">使邊緣發出柔和的光芒</string>
+    <string name="overscroll_edge_highlight">邊緣高光</string>
+    <string name="overscroll_edge_highlight_sub">沿邊緣顯示一條細線</string>
+    <string name="overscroll_disabled_sub">滾動停在邊緣</string>
+    <string name="overscroll_spring">春天</string>
+    <string name="overscroll_spring_sub" />
+    <string name="overscroll_zoom_out">縮小</string>
+    <string name="overscroll_zoom_out_sub" />
 </resources>

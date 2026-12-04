@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">Thema verwijderen</string>
     <string name="app_theme_delete_warn">“%1$s” wordt verwijderd uit uw opgeslagen thema\'s. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="app_theme_import_failed">Kan thema niet importeren</string>
+    <string name="overscroll_type">Overscroll Effect</string>
+    <string name="overscroll_default_sub">Kiest een effect op basis van de Android-versie en app-achtergrond</string>
+    <string name="overscroll_android_sub">Maakt gebruik van het ingebouwde Android-overscroll-effect</string>
+    <string name="overscroll_stretch_sub">Rekt de lijst uit en springt snel terug</string>
+    <string name="overscroll_soft_stretch">Zachte stretch</string>
+    <string name="overscroll_soft_stretch_sub">Rekt minder uit en zakt langzamer in</string>
+    <string name="overscroll_bounce">Stuiteren</string>
+    <string name="overscroll_bounce_sub">Verplaatst de lijst voorbij de rand en veert deze terug</string>
+    <string name="overscroll_soft_bounce">Zachte stuiter</string>
+    <string name="overscroll_soft_bounce_sub">Verplaatst de lijst verder met een zachtere terugkeer</string>
+    <string name="overscroll_ios_sub">Verplaatst de lijst met toenemende weerstand terwijl u langs de rand trekt</string>
+    <string name="overscroll_compress">Comprimeren</string>
+    <string name="overscroll_compress_sub">Comprimeert de lijst wanneer deze over de rand wordt getrokken</string>
+    <string name="overscroll_glow_sub">Vervaagt een zachte gloed over de rand</string>
+    <string name="overscroll_edge_highlight">Randmarkering</string>
+    <string name="overscroll_edge_highlight_sub">Toont een dunne lijn langs de rand</string>
+    <string name="overscroll_disabled_sub">Het scrollen stopt aan de rand</string>
+    <string name="overscroll_spring">Lente</string>
+    <string name="overscroll_spring_sub">Rekt de lijst uit terwijl je eraan trekt en geeft hem een ​​lichte veerkracht bij het loslaten</string>
+    <string name="overscroll_zoom_out">Uitzoomen</string>
+    <string name="overscroll_zoom_out_sub">Verkleint de hele lijst iets als u voorbij de rand trekt</string>
 </resources>

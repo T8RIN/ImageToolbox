@@ -9372,4 +9372,25 @@
     <string name="app_theme_delete">Ștergeți tema</string>
     <string name="app_theme_delete_warn">„%1$s” va fi eliminat din temele tale salvate. Acest lucru nu poate fi anulat.</string>
     <string name="app_theme_import_failed">Tema nu a putut fi importată</string>
+    <string name="overscroll_type">Efect de suprascroll</string>
+    <string name="overscroll_default_sub">Alege un efect bazat pe versiunea Android și fundalul aplicației</string>
+    <string name="overscroll_android_sub">Utilizează efectul încorporat de suprascroll Android</string>
+    <string name="overscroll_stretch_sub">Întinde lista și revine repede</string>
+    <string name="overscroll_soft_stretch">Stretch moale</string>
+    <string name="overscroll_soft_stretch_sub">Se întinde mai puțin și se instalează mai încet</string>
+    <string name="overscroll_bounce">Sări</string>
+    <string name="overscroll_bounce_sub">Mută ​​lista dincolo de margine și o întoarce înapoi</string>
+    <string name="overscroll_soft_bounce">Bounce moale</string>
+    <string name="overscroll_soft_bounce_sub">Mută ​​lista mai departe cu o întoarcere mai blândă</string>
+    <string name="overscroll_ios_sub">Mută ​​lista cu rezistență crescândă pe măsură ce treci de margine</string>
+    <string name="overscroll_compress">Comprima</string>
+    <string name="overscroll_compress_sub">Comprimă lista atunci când este tras de margine</string>
+    <string name="overscroll_glow_sub">Se estompează o strălucire moale peste margine</string>
+    <string name="overscroll_edge_highlight">Evidențierea marginii</string>
+    <string name="overscroll_edge_highlight_sub">Afișează o linie subțire de-a lungul marginii</string>
+    <string name="overscroll_disabled_sub">Defilarea se oprește la margine</string>
+    <string name="overscroll_spring">Primăvară</string>
+    <string name="overscroll_spring_sub">Întinde lista în timp ce trageți și îi dă o săritură ușoară la eliberare</string>
+    <string name="overscroll_zoom_out">Micșorați</string>
+    <string name="overscroll_zoom_out_sub">Se micșorează ușor întreaga listă pe măsură ce trageți de margine</string>
 </resources>

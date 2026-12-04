@@ -9373,4 +9373,25 @@
     <string name="app_theme_delete">מחק ערכת נושא</string>
     <string name="app_theme_delete_warn">\"%1$s\" יוסר מהעיצובים השמורים שלך. לא ניתן לבטל זאת.</string>
     <string name="app_theme_import_failed">לא ניתן לייבא עיצוב</string>
+    <string name="overscroll_type">אפקט גלילה יתר</string>
+    <string name="overscroll_default_sub">בוחר אפקט על סמך גרסת אנדרואיד ורקע האפליקציה</string>
+    <string name="overscroll_android_sub">משתמש באפקט הגלילה המובנה של אנדרואיד</string>
+    <string name="overscroll_stretch_sub">מותח את הרשימה ומקפיץ במהירות</string>
+    <string name="overscroll_soft_stretch">מתיחה רכה</string>
+    <string name="overscroll_soft_stretch_sub">נמתח פחות ומתיישב לאט יותר</string>
+    <string name="overscroll_bounce">לִקְפּוֹץ</string>
+    <string name="overscroll_bounce_sub">מזיז את הרשימה מעבר לקצה ומקפיץ אותה בחזרה</string>
+    <string name="overscroll_soft_bounce">קפיצה רכה</string>
+    <string name="overscroll_soft_bounce_sub">מרחיק את הרשימה עם חזרה עדינה יותר</string>
+    <string name="overscroll_ios_sub">מזיז את הרשימה עם התנגדות גוברת ככל שאתה מושך מעבר לקצה</string>
+    <string name="overscroll_compress">לִדחוֹס</string>
+    <string name="overscroll_compress_sub">דוחס את הרשימה כאשר נמשך מעבר לקצה</string>
+    <string name="overscroll_glow_sub">דוהה זוהר רך על הקצה</string>
+    <string name="overscroll_edge_highlight">הדגשת קצה</string>
+    <string name="overscroll_edge_highlight_sub">מראה קו דק לאורך הקצה</string>
+    <string name="overscroll_disabled_sub">הגלילה נעצרת בקצה</string>
+    <string name="overscroll_spring">אָבִיב</string>
+    <string name="overscroll_spring_sub">מותח את הרשימה תוך כדי משיכה ונותן לה הקפצה קלה בשחרור</string>
+    <string name="overscroll_zoom_out">זום אאוט</string>
+    <string name="overscroll_zoom_out_sub">מכווץ מעט את כל הרשימה כשאתה חולף מעבר לקצה</string>
 </resources>

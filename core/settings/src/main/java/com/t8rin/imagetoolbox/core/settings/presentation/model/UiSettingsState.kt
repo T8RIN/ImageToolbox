@@ -70,6 +70,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.LoadingGame
 import com.t8rin.imagetoolbox.core.settings.domain.model.MarkupLayerTextDefaults
 import com.t8rin.imagetoolbox.core.settings.domain.model.NightMode
 import com.t8rin.imagetoolbox.core.settings.domain.model.OneTimeSaveLocation
+import com.t8rin.imagetoolbox.core.settings.domain.model.OverscrollType
 import com.t8rin.imagetoolbox.core.settings.domain.model.RawDevelopSettings
 import com.t8rin.imagetoolbox.core.settings.domain.model.SemanticSearchSettings
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
@@ -236,6 +237,7 @@ data class UiSettingsState(
     val filenamePattern: String?,
     val filenameBehavior: FilenameBehavior,
     val flingType: FlingType,
+    val overscrollType: OverscrollType,
     val hiddenForShareScreens: List<Int>,
     val keepDateTime: Boolean,
     val isAlwaysClearExif: Boolean,
@@ -558,6 +560,7 @@ fun SettingsState.toUiState(
                 filenamePattern = filenamePattern,
                 filenameBehavior = filenameBehavior,
                 flingType = flingType,
+                overscrollType = overscrollType,
                 hiddenForShareScreens = hiddenForShareScreens,
                 keepDateTime = keepDateTime,
                 isAlwaysClearExif = isAlwaysClearExif,

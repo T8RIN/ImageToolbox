@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">Slet tema</string>
     <string name="app_theme_delete_warn">\"%1$s\" vil blive fjernet fra dine gemte temaer. Dette kan ikke fortrydes.</string>
     <string name="app_theme_import_failed">Temaet kunne ikke importeres</string>
+    <string name="overscroll_type">Overscroll-effekt</string>
+    <string name="overscroll_default_sub">Vælger en effekt baseret på Android-versionen og app-baggrunden</string>
+    <string name="overscroll_android_sub">Bruger den indbyggede Android overscroll-effekt</string>
+    <string name="overscroll_stretch_sub">Strækker listen og springer hurtigt tilbage</string>
+    <string name="overscroll_soft_stretch">Blød Stretch</string>
+    <string name="overscroll_soft_stretch_sub">Strækker sig mindre og sætter sig langsommere</string>
+    <string name="overscroll_bounce">Bounce</string>
+    <string name="overscroll_bounce_sub">Flytter listen forbi kanten og springer den tilbage</string>
+    <string name="overscroll_soft_bounce">Blødt Bounce</string>
+    <string name="overscroll_soft_bounce_sub">Flytter listen længere med en blidere tilbagevenden</string>
+    <string name="overscroll_ios_sub">Flytter listen med stigende modstand, når du trækker forbi kanten</string>
+    <string name="overscroll_compress">Sammenpresse</string>
+    <string name="overscroll_compress_sub">Komprimerer listen, når den trækkes forbi kanten</string>
+    <string name="overscroll_glow_sub">Falder en blød glød hen over kanten</string>
+    <string name="overscroll_edge_highlight">Edge Highlight</string>
+    <string name="overscroll_edge_highlight_sub">Viser en tynd streg langs kanten</string>
+    <string name="overscroll_disabled_sub">Rulning stopper ved kanten</string>
+    <string name="overscroll_spring">Forår</string>
+    <string name="overscroll_spring_sub">Strækker listen, mens du trækker, og giver den et let hop ved frigivelse</string>
+    <string name="overscroll_zoom_out">Zoom ud</string>
+    <string name="overscroll_zoom_out_sub">Krymper lidt hele listen, når du trækker forbi kanten</string>
 </resources>

@@ -17,13 +17,11 @@
 
 package com.t8rin.imagetoolbox.core.ui.widget.other
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -34,13 +32,13 @@ import com.t8rin.imagetoolbox.core.resources.icons.BookmarkRemove
 import com.t8rin.imagetoolbox.core.resources.icons.DragHandle
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonChecked
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonUnchecked
-import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.settings.domain.model.FontPackFont.Script
 import com.t8rin.imagetoolbox.core.settings.presentation.model.UiFontFamily
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.ProvideTypography
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerBorderColor
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 
@@ -61,7 +59,6 @@ fun FontSelectionItem(
     arranging: Boolean = false,
     reorderBadge: (@Composable () -> Unit)? = null
 ) {
-    val settingsState = LocalSettingsState.current
     val (_, name, isVariable) = font
     ProvideTypography(font) {
         PreferenceItemOverload(
@@ -71,15 +68,8 @@ fun FontSelectionItem(
             animateTitle = false,
             subtitle = previewText.takeUnless { arranging },
             containerColor = selectableContainerColor(selected && !arranging),
-            modifier = modifier.border(
-                width = settingsState.borderWidth,
-                color = animateColorAsState(
-                    if (selected && !arranging) {
-                        MaterialTheme.colorScheme.onSecondaryContainer.copy(0.5f)
-                    } else Color.Transparent
-                ).value,
-                shape = shape
-            ),
+            borderColor = selectableContainerBorderColor(selected && !arranging),
+            modifier = modifier,
             shape = shape,
             drawStartIconContainer = false,
             endIcon = when {

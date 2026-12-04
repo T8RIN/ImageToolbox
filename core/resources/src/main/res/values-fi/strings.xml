@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">Poista teema</string>
     <string name="app_theme_delete_warn">\"%1$s\" poistetaan tallennetuista teemoistasi. Tätä ei voi kumota.</string>
     <string name="app_theme_import_failed">Teemaa ei voitu tuoda</string>
+    <string name="overscroll_type">Ylivieritystehoste</string>
+    <string name="overscroll_default_sub">Valitsee tehosteen Android-version ja sovelluksen taustan perusteella</string>
+    <string name="overscroll_android_sub">Käyttää sisäänrakennettua Android-ylivieritystehostetta</string>
+    <string name="overscroll_stretch_sub">Venyttää listaa ja ponnahtaa takaisin nopeasti</string>
+    <string name="overscroll_soft_stretch">Pehmeä Stretch</string>
+    <string name="overscroll_soft_stretch_sub">Venyy vähemmän ja asettuu hitaammin</string>
+    <string name="overscroll_bounce">Pomppia</string>
+    <string name="overscroll_bounce_sub">Siirtää luettelon reunan ohi ja joustaa sen takaisin</string>
+    <string name="overscroll_soft_bounce">Pehmeä pomppu</string>
+    <string name="overscroll_soft_bounce_sub">Siirtää luetteloa pidemmälle pehmeämmällä paluulla</string>
+    <string name="overscroll_ios_sub">Siirtää luetteloa kasvavalla vastuksella, kun vedät reunan ohi</string>
+    <string name="overscroll_compress">Pakkaa</string>
+    <string name="overscroll_compress_sub">Pakkaa listan, kun se vedetään reunan yli</string>
+    <string name="overscroll_glow_sub">Häivyttää pehmeän hehkun reunasta</string>
+    <string name="overscroll_edge_highlight">Reunakorostus</string>
+    <string name="overscroll_edge_highlight_sub">Näyttää ohuen viivan reunassa</string>
+    <string name="overscroll_disabled_sub">Vieritys pysähtyy reunaan</string>
+    <string name="overscroll_spring">Kevät</string>
+    <string name="overscroll_spring_sub">Venyttää listaa vetäessäsi ja antaa sille kevyen pomppimisen vapautettaessa</string>
+    <string name="overscroll_zoom_out">Loitonna</string>
+    <string name="overscroll_zoom_out_sub">Pienentää hieman koko listaa, kun vedät reunan ohi</string>
 </resources>

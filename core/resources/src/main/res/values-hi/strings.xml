@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">थीम हटाएँ</string>
     <string name="app_theme_delete_warn">आपके सहेजे गए थीम से \"%1$s\" हटा दिया जाएगा। इसे असंपादित नहीं किया जा सकता है।</string>
     <string name="app_theme_import_failed">विषय आयात नहीं किया जा सका</string>
+    <string name="overscroll_type">ओवरस्क्रॉल प्रभाव</string>
+    <string name="overscroll_default_sub">एंड्रॉइड संस्करण और ऐप पृष्ठभूमि के आधार पर एक प्रभाव चुनता है</string>
+    <string name="overscroll_android_sub">अंतर्निहित एंड्रॉइड ओवरस्क्रॉल प्रभाव का उपयोग करता है</string>
+    <string name="overscroll_stretch_sub">सूची को बढ़ाता है और तुरंत वापस आता है</string>
+    <string name="overscroll_soft_stretch">मुलायम खिंचाव</string>
+    <string name="overscroll_soft_stretch_sub">कम खिंचता है और अधिक धीरे-धीरे जमता है</string>
+    <string name="overscroll_bounce">उछलना</string>
+    <string name="overscroll_bounce_sub">सूची को किनारे से आगे ले जाता है और वापस लौटाता है</string>
+    <string name="overscroll_soft_bounce">नरम उछाल</string>
+    <string name="overscroll_soft_bounce_sub">सौम्य रिटर्न के साथ सूची को और आगे ले जाता है</string>
+    <string name="overscroll_ios_sub">जैसे-जैसे आप किनारे को पार करते हैं, सूची बढ़ते प्रतिरोध के साथ आगे बढ़ती है</string>
+    <string name="overscroll_compress">संकुचित करें</string>
+    <string name="overscroll_compress_sub">किनारे से आगे खींचे जाने पर सूची संपीड़ित हो जाती है</string>
+    <string name="overscroll_glow_sub">किनारे पर एक नरम चमक फीकी पड़ जाती है</string>
+    <string name="overscroll_edge_highlight">एज हाइलाइट</string>
+    <string name="overscroll_edge_highlight_sub">किनारे पर एक पतली रेखा दिखाता है</string>
+    <string name="overscroll_disabled_sub">स्क्रॉल करना किनारे पर रुक जाता है</string>
+    <string name="overscroll_spring">वसंत</string>
+    <string name="overscroll_spring_sub">जैसे-जैसे आप खींचते हैं, सूची खिंचती जाती है और रिलीज़ होने पर इसे हल्का उछाल मिलता है</string>
+    <string name="overscroll_zoom_out">ज़ूम आउट</string>
+    <string name="overscroll_zoom_out_sub">जैसे ही आप किनारे से आगे बढ़ते हैं तो पूरी सूची थोड़ी सी सिकुड़ जाती है</string>
 </resources>

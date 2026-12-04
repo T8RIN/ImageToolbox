@@ -17,19 +17,15 @@
 
 package com.t8rin.imagetoolbox.core.ui.widget.palette_selection
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import com.t8rin.dynamic.theme.PaletteStyle
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonChecked
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonUnchecked
-import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
-import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerBorderColor
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.utils.appContext
@@ -47,18 +43,8 @@ fun PaletteStyleSelectionItem(
         title = style.getTitle(appContext),
         subtitle = style.getSubtitle(appContext),
         containerColor = selectableContainerColor(selected),
-        modifier = Modifier
-            .fillMaxWidth()
-            .border(
-                width = settingsState.borderWidth,
-                color = animateColorAsState(
-                    if (selected) MaterialTheme.colorScheme
-                        .onSecondaryContainer
-                        .copy(alpha = 0.5f)
-                    else Color.Transparent
-                ).value,
-                shape = ShapeDefaults.default
-            ),
+        borderColor = selectableContainerBorderColor(selected),
+        modifier = Modifier.fillMaxWidth(),
         endIcon = if (selected) Icons.Rounded.RadioButtonChecked else Icons.Rounded.RadioButtonUnchecked
     )
 }

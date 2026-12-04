@@ -76,6 +76,7 @@ fun PreferenceItemOverload(
     shape: Shape = ShapeDefaults.default,
     pressedShape: Shape = ShapeDefaults.pressed,
     containerColor: Color = Color.Unspecified,
+    borderColor: Color? = null,
     contentColor: Color = contentColorFor(backgroundColor = containerColor),
     overrideIconShapeContentColor: Boolean = false,
     resultModifier: Modifier = Modifier.padding(16.dp),
@@ -120,6 +121,7 @@ fun PreferenceItemOverload(
                     shape = animatedShape,
                     resultPadding = 0.dp,
                     color = containerColor,
+                    borderColor = borderColor,
                     composeColorOnTopOfBackground = containerColor != Color.Transparent,
                     autoShadowElevation = autoShadowElevation
                 )

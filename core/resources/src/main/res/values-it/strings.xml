@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">Elimina tema</string>
     <string name="app_theme_delete_warn">\"%1$s\" verrà rimosso dai temi salvati. Questa operazione non può essere annullata.</string>
     <string name="app_theme_import_failed">Impossibile importare il tema</string>
+    <string name="overscroll_type">Effetto di scorrimento eccessivo</string>
+    <string name="overscroll_default_sub">Scegli un effetto in base alla versione di Android e allo sfondo dell\'app</string>
+    <string name="overscroll_android_sub">Utilizza l\'effetto overscroll integrato in Android</string>
+    <string name="overscroll_stretch_sub">Allunga l\'elenco e torna indietro rapidamente</string>
+    <string name="overscroll_soft_stretch">Morbido elasticizzato</string>
+    <string name="overscroll_soft_stretch_sub">Si allunga meno e si assesta più lentamente</string>
+    <string name="overscroll_bounce">Rimbalzo</string>
+    <string name="overscroll_bounce_sub">Sposta l\'elenco oltre il bordo e lo riporta indietro</string>
+    <string name="overscroll_soft_bounce">Rimbalzo morbido</string>
+    <string name="overscroll_soft_bounce_sub">Sposta l\'elenco più avanti con un ritorno più graduale</string>
+    <string name="overscroll_ios_sub">Sposta l\'elenco con resistenza crescente man mano che si supera il bordo</string>
+    <string name="overscroll_compress">Comprimere</string>
+    <string name="overscroll_compress_sub">Comprime l\'elenco quando viene tirato oltre il bordo</string>
+    <string name="overscroll_glow_sub">Sfuma una luce soffusa lungo il bordo</string>
+    <string name="overscroll_edge_highlight">Evidenziazione del bordo</string>
+    <string name="overscroll_edge_highlight_sub">Mostra una linea sottile lungo il bordo</string>
+    <string name="overscroll_disabled_sub">Lo scorrimento si interrompe al bordo</string>
+    <string name="overscroll_spring">Primavera</string>
+    <string name="overscroll_spring_sub">Allunga l\'elenco mentre lo tiri e gli dà un leggero rimbalzo al rilascio</string>
+    <string name="overscroll_zoom_out">Rimpicciolisci</string>
+    <string name="overscroll_zoom_out_sub">Rimpicciolisce leggermente l\'intero elenco man mano che si supera il bordo</string>
 </resources>

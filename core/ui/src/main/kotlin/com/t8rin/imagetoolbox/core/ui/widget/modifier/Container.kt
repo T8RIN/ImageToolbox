@@ -78,6 +78,10 @@ fun selectableContainerColor(
 }
 
 @Composable
+fun selectableContainerBorderColor(selected: Boolean): Color? =
+    if (selected) MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.5f) else null
+
+@Composable
 fun Modifier.container(
     shape: Shape? = null,
     color: Color = Color.Unspecified,

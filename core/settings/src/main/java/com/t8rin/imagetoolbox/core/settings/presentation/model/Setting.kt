@@ -860,6 +860,12 @@ sealed class Setting(
     )
 
     @Serializable
+    data object OverscrollType : Setting(
+        title = R.string.overscroll_type,
+        subtitle = null
+    )
+
+    @Serializable
     data object MotionDurationScale : Setting(
         title = R.string.motion_duration_scale,
         subtitle = R.string.motion_duration_scale_sub

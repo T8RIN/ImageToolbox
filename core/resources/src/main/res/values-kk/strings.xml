@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">Тақырыпты жою</string>
     <string name="app_theme_delete_warn">«%1$s» сақталған тақырыптарыңыздан жойылады. Бұл әрекетті қайтару мүмкін емес.</string>
     <string name="app_theme_import_failed">Тақырыпты импорттау мүмкін болмады</string>
+    <string name="overscroll_type">Жылжыту эффектісі</string>
+    <string name="overscroll_default_sub">Android нұсқасы мен қолданба фоны негізінде әсерді таңдайды</string>
+    <string name="overscroll_android_sub">Кірістірілген Android перевод эффектісін пайдаланады</string>
+    <string name="overscroll_stretch_sub">Тізімді ұзартады және жылдам кері серпінді</string>
+    <string name="overscroll_soft_stretch">Жұмсақ созылу</string>
+    <string name="overscroll_soft_stretch_sub">Аз созылып, баяу орналасады</string>
+    <string name="overscroll_bounce">Секіру</string>
+    <string name="overscroll_bounce_sub">Тізімді шетінен жылжытады және оны артқа серпеді</string>
+    <string name="overscroll_soft_bounce">Жұмсақ секіру</string>
+    <string name="overscroll_soft_bounce_sub">Тізімді жұмсақ қайтару арқылы алысқа жылжытады</string>
+    <string name="overscroll_ios_sub">Тізімді жиектен өткен сайын қарсылық артып жылжытады</string>
+    <string name="overscroll_compress">Компресс</string>
+    <string name="overscroll_compress_sub">Жиегінен өткенде тізімді қысады</string>
+    <string name="overscroll_glow_sub">Жиегі бойынша жұмсақ жылтырды өшіреді</string>
+    <string name="overscroll_edge_highlight">Жиекті бөлектеу</string>
+    <string name="overscroll_edge_highlight_sub">Жиегі бойынша жіңішке сызықты көрсетеді</string>
+    <string name="overscroll_disabled_sub">Айналдыру шетінде тоқтайды</string>
+    <string name="overscroll_spring">Көктем</string>
+    <string name="overscroll_spring_sub">Тартқан кезде тізімді ұзартады және босату кезінде жеңіл серпіліс береді</string>
+    <string name="overscroll_zoom_out">Кішірейту</string>
+    <string name="overscroll_zoom_out_sub">Шетінен өткенде бүкіл тізімді сәл қысқартады</string>
 </resources>

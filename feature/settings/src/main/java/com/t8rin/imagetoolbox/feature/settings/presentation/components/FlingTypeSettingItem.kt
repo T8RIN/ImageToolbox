@@ -17,7 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.settings.presentation.components
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,7 +30,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -41,13 +39,13 @@ import com.t8rin.imagetoolbox.core.resources.icons.Animation
 import com.t8rin.imagetoolbox.core.resources.icons.MiniEdit
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonChecked
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonUnchecked
-import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.settings.domain.model.FlingType
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerBorderColor
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
@@ -111,19 +109,9 @@ fun FlingTypeSettingItem(
                     title = type.title,
                     subtitle = type.subtitle,
                     containerColor = selectableContainerColor(selected),
+                    borderColor = selectableContainerBorderColor(selected),
                     shape = ShapeDefaults.byIndex(index, entries.size),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .border(
-                            width = settingsState.borderWidth,
-                            color = animateColorAsState(
-                                if (selected) MaterialTheme.colorScheme
-                                    .onSecondaryContainer
-                                    .copy(alpha = 0.5f)
-                                else Color.Transparent
-                            ).value,
-                            shape = ShapeDefaults.byIndex(index, entries.size)
-                        ),
+                    modifier = Modifier.fillMaxWidth(),
                     endIcon = if (selected) {
                         Icons.Rounded.RadioButtonChecked
                     } else Icons.Rounded.RadioButtonUnchecked

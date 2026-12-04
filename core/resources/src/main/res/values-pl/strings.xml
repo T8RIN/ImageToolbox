@@ -9373,4 +9373,25 @@
     <string name="app_theme_delete">Usuń motyw</string>
     <string name="app_theme_delete_warn">„%1$s” zostanie usunięty z zapisanych motywów. Tego nie można cofnąć.</string>
     <string name="app_theme_import_failed">Nie można zaimportować motywu</string>
+    <string name="overscroll_type">Efekt overscrollu</string>
+    <string name="overscroll_default_sub">Wybiera efekt na podstawie wersji Androida i tła aplikacji</string>
+    <string name="overscroll_android_sub">Wykorzystuje wbudowany efekt przewijania Androida</string>
+    <string name="overscroll_stretch_sub">Rozciąga listę i szybko wraca</string>
+    <string name="overscroll_soft_stretch">Miękkie rozciągnięcie</string>
+    <string name="overscroll_soft_stretch_sub">Mniej się rozciąga i wolniej osiada</string>
+    <string name="overscroll_bounce">Odbić się</string>
+    <string name="overscroll_bounce_sub">Przesuwa listę poza krawędź i cofa ją</string>
+    <string name="overscroll_soft_bounce">Miękkie odbicie</string>
+    <string name="overscroll_soft_bounce_sub">Przesuwa listę dalej z łagodniejszym powrotem</string>
+    <string name="overscroll_ios_sub">Przesuwa listę z rosnącym oporem w miarę przechodzenia przez krawędź</string>
+    <string name="overscroll_compress">Kompres</string>
+    <string name="overscroll_compress_sub">Kompresuje listę po przeciągnięciu poza krawędź</string>
+    <string name="overscroll_glow_sub">Zanika delikatny blask na krawędzi</string>
+    <string name="overscroll_edge_highlight">Podświetlenie krawędzi</string>
+    <string name="overscroll_edge_highlight_sub">Pokazuje cienką linię wzdłuż krawędzi</string>
+    <string name="overscroll_disabled_sub">Przewijanie zatrzymuje się na krawędzi</string>
+    <string name="overscroll_spring">Wiosna</string>
+    <string name="overscroll_spring_sub">Rozciąga listę podczas ciągnięcia i lekko ją podskakuje po puszczeniu</string>
+    <string name="overscroll_zoom_out">Pomniejsz</string>
+    <string name="overscroll_zoom_out_sub">Nieznacznie zmniejsza całą listę w miarę przesuwania się poza krawędź</string>
 </resources>

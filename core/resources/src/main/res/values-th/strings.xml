@@ -9370,4 +9370,25 @@
     <string name="app_theme_delete">ลบธีม</string>
     <string name="app_theme_delete_warn">“%1$s” จะถูกนำออกจากธีมที่คุณบันทึกไว้ สิ่งนี้ไม่สามารถยกเลิกได้</string>
     <string name="app_theme_import_failed">ไม่สามารถนำเข้าธีมได้</string>
+    <string name="overscroll_type">โอเวอร์สโครลเอฟเฟกต์</string>
+    <string name="overscroll_default_sub">เลือกเอฟเฟ็กต์ตามเวอร์ชัน Android และพื้นหลังของแอป</string>
+    <string name="overscroll_android_sub">ใช้เอฟเฟกต์โอเวอร์สโครลในตัวของ Android</string>
+    <string name="overscroll_stretch_sub">ยืดรายการและเด้งกลับอย่างรวดเร็ว</string>
+    <string name="overscroll_soft_stretch">ยืดนุ่ม</string>
+    <string name="overscroll_soft_stretch_sub">ยืดตัวน้อยลงและชำระตัวช้าลง</string>
+    <string name="overscroll_bounce">เด้ง</string>
+    <string name="overscroll_bounce_sub">ย้ายรายการผ่านขอบแล้วสปริงกลับ</string>
+    <string name="overscroll_soft_bounce">เด้งนุ่ม</string>
+    <string name="overscroll_soft_bounce_sub">ย้ายรายการไปไกลขึ้นโดยมีการย้อนกลับที่นุ่มนวลขึ้น</string>
+    <string name="overscroll_ios_sub">ย้ายรายการโดยมีแนวต้านเพิ่มขึ้นเมื่อคุณดึงผ่านขอบ</string>
+    <string name="overscroll_compress">บีบอัด</string>
+    <string name="overscroll_compress_sub">บีบอัดรายการเมื่อดึงผ่านขอบ</string>
+    <string name="overscroll_glow_sub">ส่องแสงอันนุ่มนวลจางหายไปทั่วขอบ</string>
+    <string name="overscroll_edge_highlight">ไฮไลท์ขอบ</string>
+    <string name="overscroll_edge_highlight_sub">แสดงเส้นบางๆตามขอบ</string>
+    <string name="overscroll_disabled_sub">การเลื่อนหยุดที่ขอบ</string>
+    <string name="overscroll_spring">ฤดูใบไม้ผลิ</string>
+    <string name="overscroll_spring_sub">ยืดรายการในขณะที่คุณดึงและให้แสงสะท้อนเมื่อปล่อย</string>
+    <string name="overscroll_zoom_out">ซูมออก</string>
+    <string name="overscroll_zoom_out_sub">ย่อรายการทั้งหมดเล็กน้อยเมื่อคุณดึงผ่านขอบ</string>
 </resources>

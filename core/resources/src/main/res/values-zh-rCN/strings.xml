@@ -9370,4 +9370,25 @@
     <string name="app_theme_delete">删除主题</string>
     <string name="app_theme_delete_warn">“%1$s”将从您保存的主题中删除。此操作无法撤消。</string>
     <string name="app_theme_import_failed">无法导入主题</string>
+    <string name="overscroll_type">过度滚动效果</string>
+    <string name="overscroll_default_sub">根据Android版本和应用程序背景选择效果</string>
+    <string name="overscroll_android_sub">使用Android内置的过度滚动效果</string>
+    <string name="overscroll_stretch_sub">拉伸列表并快速弹回</string>
+    <string name="overscroll_soft_stretch">软弹力</string>
+    <string name="overscroll_soft_stretch_sub">拉伸更小，稳定更慢</string>
+    <string name="overscroll_bounce">弹跳</string>
+    <string name="overscroll_bounce_sub">将列表移过边缘并将其弹回</string>
+    <string name="overscroll_soft_bounce">软弹跳</string>
+    <string name="overscroll_soft_bounce_sub">以更温和的返回方式将列表移得更远</string>
+    <string name="overscroll_ios_sub">当您拉过边缘时，会以越来越大的阻力移动列表</string>
+    <string name="overscroll_compress">压缩</string>
+    <string name="overscroll_compress_sub">当拉过边缘时压缩列表</string>
+    <string name="overscroll_glow_sub">使边缘发出柔和的光芒</string>
+    <string name="overscroll_edge_highlight">边缘高光</string>
+    <string name="overscroll_edge_highlight_sub">沿边缘显示一条细线</string>
+    <string name="overscroll_disabled_sub">滚动停在边缘</string>
+    <string name="overscroll_spring">春天</string>
+    <string name="overscroll_spring_sub">拉动时拉伸列表并在释放时使其轻微弹跳</string>
+    <string name="overscroll_zoom_out">缩小</string>
+    <string name="overscroll_zoom_out_sub">当您拉过边缘时，稍微缩小整个列表</string>
 </resources>

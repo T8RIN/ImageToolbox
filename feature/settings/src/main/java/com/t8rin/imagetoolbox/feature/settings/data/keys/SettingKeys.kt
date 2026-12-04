@@ -206,6 +206,7 @@ internal val SHAPE_BY_INTERACTION_THROTTLE = longPreferencesKey("SHAPE_BY_INTERA
 internal val FILENAME_PATTERN = stringPreferencesKey("FILENAME_PATTERN")
 internal val FILENAME_BEHAVIOR = stringPreferencesKey("FILENAME_BEHAVIOR")
 internal val FLING_TYPE = intPreferencesKey("FLING_TYPE")
+internal val OVERSCROLL_TYPE = stringPreferencesKey("OVERSCROLL_TYPE")
 internal val HIDDEN_FOR_SHARE_SCREENS =
     stringPreferencesKey("HIDDEN_FOR_SHARE_SCREENS")
 internal val KEEP_DATE_TIME =

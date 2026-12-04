@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">حذف تم</string>
     <string name="app_theme_delete_warn">\"%1$s\" از طرح های زمینه ذخیره شده شما حذف خواهد شد. این قابل واگرد نیست.</string>
     <string name="app_theme_import_failed">طرح زمینه وارد نشد</string>
+    <string name="overscroll_type">افکت Overscroll</string>
+    <string name="overscroll_default_sub">افکتی را بر اساس نسخه اندروید و پس‌زمینه برنامه انتخاب می‌کند</string>
+    <string name="overscroll_android_sub">از جلوه‌های داخلی اندروید استفاده می‌کند</string>
+    <string name="overscroll_stretch_sub">لیست را گسترش می دهد و به سرعت به عقب برمی گردد</string>
+    <string name="overscroll_soft_stretch">کشش نرم</string>
+    <string name="overscroll_soft_stretch_sub">کمتر کشیده می شود و کندتر می نشیند</string>
+    <string name="overscroll_bounce">پرش</string>
+    <string name="overscroll_bounce_sub">لیست را از لبه عبور می دهد و آن را به عقب برمی گرداند</string>
+    <string name="overscroll_soft_bounce">جهش نرم</string>
+    <string name="overscroll_soft_bounce_sub">با بازگشتی ملایم تر، فهرست را دورتر می برد</string>
+    <string name="overscroll_ios_sub">با عبور از لبه، لیست را با افزایش مقاومت حرکت می دهد</string>
+    <string name="overscroll_compress">فشرده کنید</string>
+    <string name="overscroll_compress_sub">هنگامی که از لبه عبور می کند، لیست را فشرده می کند</string>
+    <string name="overscroll_glow_sub">درخشش ملایمی را در لبه محو می کند</string>
+    <string name="overscroll_edge_highlight">برجسته لبه</string>
+    <string name="overscroll_edge_highlight_sub">یک خط باریک را در امتداد لبه نشان می دهد</string>
+    <string name="overscroll_disabled_sub">پیمایش در لبه متوقف می شود</string>
+    <string name="overscroll_spring">بهار</string>
+    <string name="overscroll_spring_sub">لیست را در حین کشیدن امتداد می دهد و در هنگام رها شدن به آن یک جهش سبک می دهد</string>
+    <string name="overscroll_zoom_out">بزرگنمایی</string>
+    <string name="overscroll_zoom_out_sub">همانطور که از لبه عبور می کنید، کل لیست را کمی کوچک می کند</string>
 </resources>

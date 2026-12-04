@@ -112,6 +112,7 @@ sealed class SettingsGroup(
             Setting.CornersSize,
             Setting.ShapeByInteractionThrottle,
             Setting.FlingType,
+            Setting.OverscrollType,
             Setting.MotionDurationScale,
             Setting.OpaqueImageViewerBackground,
             Setting.UseCompactSelectors,

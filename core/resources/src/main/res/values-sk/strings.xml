@@ -9373,4 +9373,25 @@
     <string name="app_theme_delete">Odstrániť tému</string>
     <string name="app_theme_delete_warn">„%1$s“ sa odstráni z vašich uložených motívov. Toto sa nedá vrátiť späť.</string>
     <string name="app_theme_import_failed">Nepodarilo sa importovať motív</string>
+    <string name="overscroll_type">Efekt pretáčania</string>
+    <string name="overscroll_default_sub">Vyberie efekt na základe verzie Androidu a pozadia aplikácie</string>
+    <string name="overscroll_android_sub">Používa vstavaný efekt pretáčania v systéme Android</string>
+    <string name="overscroll_stretch_sub">Roztiahne zoznam a rýchlo sa vráti späť</string>
+    <string name="overscroll_soft_stretch">Soft Stretch</string>
+    <string name="overscroll_soft_stretch_sub">Menej sa naťahuje a pomalšie sa usadzuje</string>
+    <string name="overscroll_bounce">Odraziť</string>
+    <string name="overscroll_bounce_sub">Presunie zoznam za okraj a vráti ho späť</string>
+    <string name="overscroll_soft_bounce">Mäkký odraz</string>
+    <string name="overscroll_soft_bounce_sub">Posunie zoznam ďalej s jemnejším návratom</string>
+    <string name="overscroll_ios_sub">Pohybuje zoznamom so zvyšujúcim sa odporom, keď ťaháte za okraj</string>
+    <string name="overscroll_compress">Komprimovať</string>
+    <string name="overscroll_compress_sub">Po pretiahnutí za okraj stlačí zoznam</string>
+    <string name="overscroll_glow_sub">Cez okraj slabne jemný lesk</string>
+    <string name="overscroll_edge_highlight">Zvýraznenie okrajov</string>
+    <string name="overscroll_edge_highlight_sub">Zobrazuje tenkú čiaru pozdĺž okraja</string>
+    <string name="overscroll_disabled_sub">Rolovanie sa zastaví na okraji</string>
+    <string name="overscroll_spring">jar</string>
+    <string name="overscroll_spring_sub">Pri ťahaní zoznam natiahne a pri uvoľnení ho ľahko poskočí</string>
+    <string name="overscroll_zoom_out">Oddialiť</string>
+    <string name="overscroll_zoom_out_sub">Mierne zmenší celý zoznam, keď potiahnete za okraj</string>
 </resources>

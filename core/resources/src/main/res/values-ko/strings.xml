@@ -9370,4 +9370,25 @@
     <string name="app_theme_delete">테마 삭제</string>
     <string name="app_theme_delete_warn">\'%1$s\'이(가) 저장된 테마에서 제거됩니다. 이 작업은 취소할 수 없습니다.</string>
     <string name="app_theme_import_failed">테마를 가져올 수 없습니다.</string>
+    <string name="overscroll_type">오버스크롤 효과</string>
+    <string name="overscroll_default_sub">Android 버전 및 앱 배경에 따라 효과를 선택합니다.</string>
+    <string name="overscroll_android_sub">내장된 Android 오버스크롤 효과를 사용합니다.</string>
+    <string name="overscroll_stretch_sub">목록을 확장하고 빠르게 다시 돌아옵니다.</string>
+    <string name="overscroll_soft_stretch">부드러운 스트레치</string>
+    <string name="overscroll_soft_stretch_sub">덜 늘어나며 더 천천히 고정됩니다.</string>
+    <string name="overscroll_bounce">되튐</string>
+    <string name="overscroll_bounce_sub">목록을 가장자리를 지나서 이동하고 다시 되돌립니다.</string>
+    <string name="overscroll_soft_bounce">소프트 바운스</string>
+    <string name="overscroll_soft_bounce_sub">더 부드러운 리턴으로 목록을 더 멀리 이동합니다.</string>
+    <string name="overscroll_ios_sub">가장자리를 지나갈 때 저항이 증가하면서 목록을 이동합니다.</string>
+    <string name="overscroll_compress">압박 붕대</string>
+    <string name="overscroll_compress_sub">가장자리를 지나 당길 때 목록을 압축합니다.</string>
+    <string name="overscroll_glow_sub">가장자리 전체에 부드러운 빛이 희미해집니다.</string>
+    <string name="overscroll_edge_highlight">가장자리 하이라이트</string>
+    <string name="overscroll_edge_highlight_sub">가장자리를 따라 가는 선이 표시됩니다.</string>
+    <string name="overscroll_disabled_sub">스크롤이 가장자리에서 멈춥니다.</string>
+    <string name="overscroll_spring">봄</string>
+    <string name="overscroll_spring_sub">당기면 목록이 늘어나고 놓을 때 살짝 바운스됩니다.</string>
+    <string name="overscroll_zoom_out">축소</string>
+    <string name="overscroll_zoom_out_sub">가장자리를 지나 당길 때 전체 목록이 약간 축소됩니다.</string>
 </resources>

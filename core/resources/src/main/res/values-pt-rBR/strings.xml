@@ -9372,4 +9372,25 @@
     <string name="app_theme_delete">Excluir tema</string>
     <string name="app_theme_delete_warn">“%1$s” será removido dos seus temas salvos. Isto não pode ser desfeito.</string>
     <string name="app_theme_import_failed">Não foi possível importar o tema</string>
+    <string name="overscroll_type">Efeito de rolagem</string>
+    <string name="overscroll_default_sub">Escolhe um efeito com base na versão do Android e no plano de fundo do aplicativo</string>
+    <string name="overscroll_android_sub">Usa o efeito de rolagem integrado do Android</string>
+    <string name="overscroll_stretch_sub">Amplia a lista e volta rapidamente</string>
+    <string name="overscroll_soft_stretch">Alongamento suave</string>
+    <string name="overscroll_soft_stretch_sub">Estica menos e se acomoda mais lentamente</string>
+    <string name="overscroll_bounce">Quicar</string>
+    <string name="overscroll_bounce_sub">Move a lista além da borda e a retorna</string>
+    <string name="overscroll_soft_bounce">Salto suave</string>
+    <string name="overscroll_soft_bounce_sub">Move a lista mais longe com um retorno mais suave</string>
+    <string name="overscroll_ios_sub">Move a lista com resistência crescente à medida que você ultrapassa a borda</string>
+    <string name="overscroll_compress">Compressa</string>
+    <string name="overscroll_compress_sub">Comprime a lista quando ultrapassa a borda</string>
+    <string name="overscroll_glow_sub">Desaparece um brilho suave na borda</string>
+    <string name="overscroll_edge_highlight">Destaque de borda</string>
+    <string name="overscroll_edge_highlight_sub">Mostra uma linha fina ao longo da borda</string>
+    <string name="overscroll_disabled_sub">A rolagem para na borda</string>
+    <string name="overscroll_spring">Primavera</string>
+    <string name="overscroll_spring_sub">Estica a lista conforme você puxa e dá um leve salto ao liberar</string>
+    <string name="overscroll_zoom_out">Diminuir zoom</string>
+    <string name="overscroll_zoom_out_sub">Reduz ligeiramente a lista inteira à medida que você ultrapassa a borda</string>
 </resources>

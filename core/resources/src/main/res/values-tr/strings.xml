@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">Temayı sil</string>
     <string name="app_theme_delete_warn">“%1$s” kayıtlı temalarınızdan kaldırılacak. Bu geri alınamaz.</string>
     <string name="app_theme_import_failed">Tema içe aktarılamadı</string>
+    <string name="overscroll_type">Aşırı Kaydırma Efekti</string>
+    <string name="overscroll_default_sub">Android sürümüne ve uygulama arka planına göre bir efekt seçer</string>
+    <string name="overscroll_android_sub">Yerleşik Android kaydırma efektini kullanır</string>
+    <string name="overscroll_stretch_sub">Listeyi uzatır ve hızla geri döner</string>
+    <string name="overscroll_soft_stretch">Yumuşak Streç</string>
+    <string name="overscroll_soft_stretch_sub">Daha az esner ve daha yavaş yerleşir</string>
+    <string name="overscroll_bounce">Sıçrama</string>
+    <string name="overscroll_bounce_sub">Listeyi kenarın ötesine taşır ve geri yayar</string>
+    <string name="overscroll_soft_bounce">Yumuşak Sıçrama</string>
+    <string name="overscroll_soft_bounce_sub">Daha yumuşak bir dönüşle listeyi daha ileriye taşır</string>
+    <string name="overscroll_ios_sub">Kenarı geçtikçe listeyi artan dirençle hareket ettirir</string>
+    <string name="overscroll_compress">Kompres</string>
+    <string name="overscroll_compress_sub">Kenardan çekildiğinde listeyi sıkıştırır</string>
+    <string name="overscroll_glow_sub">Kenar boyunca yumuşak bir parıltı soluyor</string>
+    <string name="overscroll_edge_highlight">Kenar Vurgulama</string>
+    <string name="overscroll_edge_highlight_sub">Kenar boyunca ince bir çizgi gösterir</string>
+    <string name="overscroll_disabled_sub">Kaydırma kenarda durur</string>
+    <string name="overscroll_spring">Bahar</string>
+    <string name="overscroll_spring_sub">Siz çekerken listeyi uzatır ve serbest bırakıldığında hafif bir sıçrama sağlar</string>
+    <string name="overscroll_zoom_out">Uzaklaştır</string>
+    <string name="overscroll_zoom_out_sub">Siz kenarı geçerken tüm listeyi hafifçe küçültür</string>
 </resources>

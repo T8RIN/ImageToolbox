@@ -9373,4 +9373,25 @@
     <string name="app_theme_delete">Видалити тему</string>
     <string name="app_theme_delete_warn">“%1$s” буде видалено зі збережених тем. Це неможливо скасувати.</string>
     <string name="app_theme_import_failed">Не вдалося імпортувати тему</string>
+    <string name="overscroll_type">Ефект прокручування</string>
+    <string name="overscroll_default_sub">Вибирає ефект на основі версії Android і фону програми</string>
+    <string name="overscroll_android_sub">Використовує вбудований ефект прокрутки Android</string>
+    <string name="overscroll_stretch_sub">Розтягує список і швидко повертається назад</string>
+    <string name="overscroll_soft_stretch">Soft Stretch</string>
+    <string name="overscroll_soft_stretch_sub">Менше розтягується і повільніше сідає</string>
+    <string name="overscroll_bounce">Відскок</string>
+    <string name="overscroll_bounce_sub">Переміщує список за край і повертає його назад</string>
+    <string name="overscroll_soft_bounce">М\'який відскок</string>
+    <string name="overscroll_soft_bounce_sub">Пересуває список далі з м’якшим поверненням</string>
+    <string name="overscroll_ios_sub">Пересуває список із зростаючим опором, коли ви переступаєте край</string>
+    <string name="overscroll_compress">Компрес</string>
+    <string name="overscroll_compress_sub">Стискає список, коли його перетягують за край</string>
+    <string name="overscroll_glow_sub">Зникає м\'яке світіння по краю</string>
+    <string name="overscroll_edge_highlight">Підсвічування країв</string>
+    <string name="overscroll_edge_highlight_sub">Показує тонку лінію вздовж краю</string>
+    <string name="overscroll_disabled_sub">Прокручування зупиняється на краю</string>
+    <string name="overscroll_spring">Весна</string>
+    <string name="overscroll_spring_sub">Розтягує список, коли ви тягнете, і легко підстрибує при відпусканні</string>
+    <string name="overscroll_zoom_out">Зменшити</string>
+    <string name="overscroll_zoom_out_sub">Трохи зменшує весь список, коли ви переходите за край</string>
 </resources>

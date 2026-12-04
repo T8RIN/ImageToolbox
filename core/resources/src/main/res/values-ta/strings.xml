@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">தீம் நீக்கு</string>
     <string name="app_theme_delete_warn">நீங்கள் சேமித்த தீம்களில் இருந்து “%1$s” அகற்றப்படும். இதை செயல்தவிர்க்க முடியாது.</string>
     <string name="app_theme_import_failed">தீம் இறக்குமதி செய்ய முடியவில்லை</string>
+    <string name="overscroll_type">ஓவர்ஸ்க்ரோல் விளைவு</string>
+    <string name="overscroll_default_sub">ஆண்ட்ராய்டு பதிப்பு மற்றும் ஆப்ஸ் பின்புலத்தின் அடிப்படையில் எஃபெக்டைத் தேர்ந்தெடுக்கும்</string>
+    <string name="overscroll_android_sub">உள்ளமைக்கப்பட்ட Android ஓவர்ஸ்க்ரோல் விளைவைப் பயன்படுத்துகிறது</string>
+    <string name="overscroll_stretch_sub">பட்டியலை நீட்டுகிறது மற்றும் விரைவாக மீண்டும் வருகிறது</string>
+    <string name="overscroll_soft_stretch">மென்மையான நீட்சி</string>
+    <string name="overscroll_soft_stretch_sub">குறைவாக நீட்டுகிறது மற்றும் மெதுவாக குடியேறுகிறது</string>
+    <string name="overscroll_bounce">துள்ளல்</string>
+    <string name="overscroll_bounce_sub">பட்டியலை விளிம்பில் நகர்த்தி, மீண்டும் ஸ்பிரிங்ஸ்</string>
+    <string name="overscroll_soft_bounce">மென்மையான துள்ளல்</string>
+    <string name="overscroll_soft_bounce_sub">மென்மையான வருவாயுடன் பட்டியலை மேலும் நகர்த்துகிறது</string>
+    <string name="overscroll_ios_sub">நீங்கள் விளிம்பைக் கடந்து செல்லும் போது, ​​அதிகரிக்கும் எதிர்ப்புடன் பட்டியலை நகர்த்துகிறது</string>
+    <string name="overscroll_compress">சுருக்கவும்</string>
+    <string name="overscroll_compress_sub">விளிம்பைக் கடந்தால் பட்டியலைச் சுருக்குகிறது</string>
+    <string name="overscroll_glow_sub">விளிம்பில் ஒரு மென்மையான ஒளி மங்குகிறது</string>
+    <string name="overscroll_edge_highlight">எட்ஜ் ஹைலைட்</string>
+    <string name="overscroll_edge_highlight_sub">விளிம்பில் ஒரு மெல்லிய கோட்டைக் காட்டுகிறது</string>
+    <string name="overscroll_disabled_sub">ஸ்க்ரோலிங் விளிம்பில் நிறுத்தப்படும்</string>
+    <string name="overscroll_spring">வசந்தம்</string>
+    <string name="overscroll_spring_sub">நீங்கள் இழுக்கும்போது பட்டியலை நீட்டுகிறது மற்றும் வெளியீட்டில் ஒரு லேசான துள்ளலை அளிக்கிறது</string>
+    <string name="overscroll_zoom_out">பெரிதாக்கவும்</string>
+    <string name="overscroll_zoom_out_sub">நீங்கள் விளிம்பைக் கடந்து செல்லும்போது முழுப் பட்டியலையும் சிறிது சுருங்குகிறது</string>
 </resources>

@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">Kustuta teema</string>
     <string name="app_theme_delete_warn">„%1$s” eemaldatakse teie salvestatud teemadest. Seda ei saa tagasi võtta.</string>
     <string name="app_theme_import_failed">Teemat ei saanud importida</string>
+    <string name="overscroll_type">Ülekerimise efekt</string>
+    <string name="overscroll_default_sub">Valib efekti Androidi versiooni ja rakenduse tausta põhjal</string>
+    <string name="overscroll_android_sub">Kasutab Androidi sisseehitatud ülekerimise efekti</string>
+    <string name="overscroll_stretch_sub">Venitab nimekirja ja hüppab kiiresti tagasi</string>
+    <string name="overscroll_soft_stretch">Pehme venitus</string>
+    <string name="overscroll_soft_stretch_sub">Venib vähem ja settib aeglasemalt</string>
+    <string name="overscroll_bounce">Põrgatama</string>
+    <string name="overscroll_bounce_sub">Liigutab loendi servast mööda ja tõmbab selle tagasi</string>
+    <string name="overscroll_soft_bounce">Pehme põrge</string>
+    <string name="overscroll_soft_bounce_sub">Liigutab loendi õrnema tagasitulekuga kaugemale</string>
+    <string name="overscroll_ios_sub">Liigutab loendit kasvava takistusega, kui tõmbate servast mööda</string>
+    <string name="overscroll_compress">Suru kokku</string>
+    <string name="overscroll_compress_sub">Tihendab loendit, kui seda servast mööda tõmmata</string>
+    <string name="overscroll_glow_sub">Peegeldab pehme sära üle serva</string>
+    <string name="overscroll_edge_highlight">Edge Highlight</string>
+    <string name="overscroll_edge_highlight_sub">Näitab õhukest joont piki serva</string>
+    <string name="overscroll_disabled_sub">Kerimine peatub serval</string>
+    <string name="overscroll_spring">Kevad</string>
+    <string name="overscroll_spring_sub">Venitab nimekirja tõmbamisel ja annab sellele vabastamisel kerge põrgatuse</string>
+    <string name="overscroll_zoom_out">Suumi välja</string>
+    <string name="overscroll_zoom_out_sub">Kahandab veidi kogu loendit, kui tõmbate servast mööda</string>
 </resources>

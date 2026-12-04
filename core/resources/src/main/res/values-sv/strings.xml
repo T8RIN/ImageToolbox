@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">Ta bort tema</string>
     <string name="app_theme_delete_warn">\"%1$s\" kommer att tas bort från dina sparade teman. Detta kan inte ångras.</string>
     <string name="app_theme_import_failed">Det gick inte att importera tema</string>
+    <string name="overscroll_type">Överrullningseffekt</string>
+    <string name="overscroll_default_sub">Väljer en effekt baserat på Android-versionen och appbakgrunden</string>
+    <string name="overscroll_android_sub">Använder den inbyggda Android-överrullningseffekten</string>
+    <string name="overscroll_stretch_sub">Sträcker ut listan och fjädrar snabbt tillbaka</string>
+    <string name="overscroll_soft_stretch">Mjuk Stretch</string>
+    <string name="overscroll_soft_stretch_sub">Sträcker sig mindre och lägger sig långsammare</string>
+    <string name="overscroll_bounce">Studsa</string>
+    <string name="overscroll_bounce_sub">Flyttar listan förbi kanten och fjädrar tillbaka den</string>
+    <string name="overscroll_soft_bounce">Mjuk studs</string>
+    <string name="overscroll_soft_bounce_sub">Flyttar listan längre med en mjukare retur</string>
+    <string name="overscroll_ios_sub">Flyttar listan med ökande motstånd när du drar förbi kanten</string>
+    <string name="overscroll_compress">Komprimera</string>
+    <string name="overscroll_compress_sub">Komprimerar listan när den dras förbi kanten</string>
+    <string name="overscroll_glow_sub">Tonar ett mjukt sken över kanten</string>
+    <string name="overscroll_edge_highlight">Edge Highlight</string>
+    <string name="overscroll_edge_highlight_sub">Visar en tunn linje längs kanten</string>
+    <string name="overscroll_disabled_sub">Scrollningen stannar vid kanten</string>
+    <string name="overscroll_spring">Fjädra</string>
+    <string name="overscroll_spring_sub">Sträcker ut listan när du drar och ger den en lätt studs när den släpps</string>
+    <string name="overscroll_zoom_out">Zooma ut</string>
+    <string name="overscroll_zoom_out_sub">Förminskar hela listan något när du drar förbi kanten</string>
 </resources>

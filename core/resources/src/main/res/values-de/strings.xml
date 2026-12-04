@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">Theme löschen</string>
     <string name="app_theme_delete_warn">„%1$s“ wird aus Ihren gespeicherten Designs entfernt. Dies kann nicht rückgängig gemacht werden.</string>
     <string name="app_theme_import_failed">Theme konnte nicht importiert werden</string>
+    <string name="overscroll_type">Overscroll-Effekt</string>
+    <string name="overscroll_default_sub">Wählt einen Effekt basierend auf der Android-Version und dem App-Hintergrund aus</string>
+    <string name="overscroll_android_sub">Verwendet den integrierten Android-Overscroll-Effekt</string>
+    <string name="overscroll_stretch_sub">Erweitert die Liste und springt schnell zurück</string>
+    <string name="overscroll_soft_stretch">Weicher Stretch</string>
+    <string name="overscroll_soft_stretch_sub">Dehnt sich weniger und baut sich langsamer ab</string>
+    <string name="overscroll_bounce">Prallen</string>
+    <string name="overscroll_bounce_sub">Verschiebt die Liste über den Rand hinaus und springt zurück</string>
+    <string name="overscroll_soft_bounce">Sanfter Sprung</string>
+    <string name="overscroll_soft_bounce_sub">Verschiebt die Liste mit einer sanfteren Rückkehr weiter</string>
+    <string name="overscroll_ios_sub">Bewegt die Leiste mit zunehmendem Widerstand, wenn Sie über die Kante hinausziehen</string>
+    <string name="overscroll_compress">Kompresse</string>
+    <string name="overscroll_compress_sub">Komprimiert die Liste, wenn sie über den Rand hinausgezogen wird</string>
+    <string name="overscroll_glow_sub">Verblasst einen sanften Schimmer am Rand</string>
+    <string name="overscroll_edge_highlight">Kantenhervorhebung</string>
+    <string name="overscroll_edge_highlight_sub">Zeigt eine dünne Linie entlang der Kante</string>
+    <string name="overscroll_disabled_sub">Das Scrollen stoppt am Rand</string>
+    <string name="overscroll_spring">Frühling</string>
+    <string name="overscroll_spring_sub">Dehnt die Liste beim Ziehen und gibt ihr beim Loslassen einen leichten Sprung</string>
+    <string name="overscroll_zoom_out">Herauszoomen</string>
+    <string name="overscroll_zoom_out_sub">Verkleinert die gesamte Liste geringfügig, wenn Sie über den Rand hinausziehen</string>
 </resources>

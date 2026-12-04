@@ -69,6 +69,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.LoadingGame
 import com.t8rin.imagetoolbox.core.settings.domain.model.MarkupLayerTextDefaults
 import com.t8rin.imagetoolbox.core.settings.domain.model.NightMode
 import com.t8rin.imagetoolbox.core.settings.domain.model.OneTimeSaveLocation
+import com.t8rin.imagetoolbox.core.settings.domain.model.OverscrollType
 import com.t8rin.imagetoolbox.core.settings.domain.model.RawDemosaicQuality
 import com.t8rin.imagetoolbox.core.settings.domain.model.RawHighlightRecovery
 import com.t8rin.imagetoolbox.core.settings.domain.model.RawOutputColorSpace
@@ -113,7 +114,6 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.APP_OPEN_COUNT
 import com.t8rin.imagetoolbox.feature.settings.data.keys.ARCADE_GAME_ORDER
 import com.t8rin.imagetoolbox.feature.settings.data.keys.ASCII_CUSTOM_GRADIENTS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.AUTO_CACHE_CLEAR
-import com.t8rin.imagetoolbox.feature.settings.domain.AppBackgroundPreferences
 import com.t8rin.imagetoolbox.feature.settings.data.keys.BACKGROUND_COLOR_FOR_NA_FORMATS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.BORDER_WIDTH
 import com.t8rin.imagetoolbox.feature.settings.data.keys.CACHE_AUTO_CLEAR_INTERVAL
@@ -209,6 +209,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.MOTION_DURATION_SCALE
 import com.t8rin.imagetoolbox.feature.settings.data.keys.NIGHT_MODE
 import com.t8rin.imagetoolbox.feature.settings.data.keys.ONE_TIME_SAVE_LOCATIONS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.OPEN_EDIT_INSTEAD_OF_PREVIEW
+import com.t8rin.imagetoolbox.feature.settings.data.keys.OVERSCROLL_TYPE
 import com.t8rin.imagetoolbox.feature.settings.data.keys.PERFORMANCE_VERSION
 import com.t8rin.imagetoolbox.feature.settings.data.keys.PRESETS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.RANDOMIZE_SEED_AFTER_SAVE
@@ -280,6 +281,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.setDynamicColors
 import com.t8rin.imagetoolbox.feature.settings.data.keys.toGradientPalettes
 import com.t8rin.imagetoolbox.feature.settings.data.keys.toScreenOrder
 import com.t8rin.imagetoolbox.feature.settings.data.keys.toSettingsState
+import com.t8rin.imagetoolbox.feature.settings.domain.AppBackgroundPreferences
 import dagger.Lazy
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.ensureActive
@@ -1608,6 +1610,10 @@ internal class AndroidSettingsManager @Inject constructor(
 
     override suspend fun setFlingType(type: FlingType) = edit {
         it[FLING_TYPE] = type.ordinal
+    }
+
+    override suspend fun setOverscrollType(type: OverscrollType) = edit {
+        it[OVERSCROLL_TYPE] = type.name
     }
 
     override suspend fun setHiddenForShareScreens(data: List<Int>) = edit { preferences ->

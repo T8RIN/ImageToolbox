@@ -182,7 +182,10 @@ fun ImageToolboxThemeSurface(
         LocalAppBackgroundGradientPreview provides remember { mutableStateOf(null) },
         LocalAppBackgroundBlurRadius provides blurRadius,
         LocalAppBackgroundTransparency provides transparency,
-        LocalOverscrollFactory provides rememberEnhancedOverscrollFactory(hasBackdrop),
+        LocalOverscrollFactory provides rememberEnhancedOverscrollFactory(
+            hasBackdrop = hasBackdrop,
+            type = settingsState.overscrollType
+        ),
         LocalDensity provides rememberFontDensity(settingsState.fontScale)
     ) {
         ImageToolboxTheme(

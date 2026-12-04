@@ -17,7 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.settings.presentation.components
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,17 +25,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonChecked
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonUnchecked
-import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.settings.presentation.model.PicturePickerMode
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerBorderColor
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 
@@ -73,6 +71,7 @@ fun ImagePickerModeSettingItemGroup(
                     selected = selected,
                     selectedColor = MaterialTheme.colorScheme.secondaryContainer.copy(0.7f)
                 ),
+                borderColor = selectableContainerBorderColor(selected),
                 contentColor = takeColorFromScheme {
                     if (selected) onSecondaryContainer
                     else MaterialTheme.colorScheme.onBackground
@@ -85,15 +84,6 @@ fun ImagePickerModeSettingItemGroup(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp)
-                    .border(
-                        width = settingsState.borderWidth,
-                        color = animateColorAsState(
-                            if (selected) {
-                                MaterialTheme.colorScheme.onSecondaryContainer.copy(0.5f)
-                            } else Color.Transparent
-                        ).value,
-                        shape = itemShape
-                    )
             )
         }
     }

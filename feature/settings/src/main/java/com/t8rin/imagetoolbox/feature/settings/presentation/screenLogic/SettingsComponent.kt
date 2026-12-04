@@ -61,6 +61,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.FlingType
 import com.t8rin.imagetoolbox.core.settings.domain.model.LoadingGame
 import com.t8rin.imagetoolbox.core.settings.domain.model.MarkupLayerTextDefaults
 import com.t8rin.imagetoolbox.core.settings.domain.model.NightMode
+import com.t8rin.imagetoolbox.core.settings.domain.model.OverscrollType
 import com.t8rin.imagetoolbox.core.settings.domain.model.RawDemosaicQuality
 import com.t8rin.imagetoolbox.core.settings.domain.model.RawHighlightRecovery
 import com.t8rin.imagetoolbox.core.settings.domain.model.RawOutputColorSpace
@@ -670,6 +671,8 @@ class SettingsComponent @AssistedInject internal constructor(
     fun setFilenamePattern(value: String) = settingsScope { setFilenamePattern(value) }
 
     fun setFlingType(type: FlingType) = settingsScope { setFlingType(type) }
+
+    fun setOverscrollType(type: OverscrollType) = settingsScope { setOverscrollType(type) }
 
     fun setMotionDurationScale(scale: Float) = settingsScope { setMotionDurationScale(scale) }
 

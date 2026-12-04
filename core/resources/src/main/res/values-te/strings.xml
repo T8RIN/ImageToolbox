@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">థీమ్‌ను తొలగించండి</string>
     <string name="app_theme_delete_warn">మీరు సేవ్ చేసిన థీమ్‌ల నుండి “%1$s” తీసివేయబడుతుంది. ఇది రద్దు చేయబడదు.</string>
     <string name="app_theme_import_failed">థీమ్‌ను దిగుమతి చేయడం సాధ్యపడలేదు</string>
+    <string name="overscroll_type">ఓవర్‌స్క్రోల్ ప్రభావం</string>
+    <string name="overscroll_default_sub">ఆండ్రాయిడ్ వెర్షన్ మరియు యాప్ బ్యాక్‌గ్రౌండ్ ఆధారంగా ఎఫెక్ట్‌ను ఎంచుకుంటుంది</string>
+    <string name="overscroll_android_sub">అంతర్నిర్మిత Android ఓవర్‌స్క్రోల్ ప్రభావాన్ని ఉపయోగిస్తుంది</string>
+    <string name="overscroll_stretch_sub">జాబితాను సాగదీస్తుంది మరియు త్వరగా తిరిగి వస్తుంది</string>
+    <string name="overscroll_soft_stretch">సాఫ్ట్ స్ట్రెచ్</string>
+    <string name="overscroll_soft_stretch_sub">తక్కువగా సాగుతుంది మరియు నెమ్మదిగా స్థిరపడుతుంది</string>
+    <string name="overscroll_bounce">బౌన్స్</string>
+    <string name="overscroll_bounce_sub">జాబితాను అంచు దాటికి తరలించి, దానిని వెనక్కి పంపుతుంది</string>
+    <string name="overscroll_soft_bounce">సాఫ్ట్ బౌన్స్</string>
+    <string name="overscroll_soft_bounce_sub">సున్నితమైన రాబడితో జాబితాను మరింత దూరం చేస్తుంది</string>
+    <string name="overscroll_ios_sub">మీరు అంచుని దాటినప్పుడు పెరుగుతున్న ప్రతిఘటనతో జాబితాను తరలిస్తుంది</string>
+    <string name="overscroll_compress">కుదించుము</string>
+    <string name="overscroll_compress_sub">అంచు దాటి లాగినప్పుడు జాబితాను కుదిస్తుంది</string>
+    <string name="overscroll_glow_sub">అంచు అంతటా మృదువైన గ్లో మసకబారుతుంది</string>
+    <string name="overscroll_edge_highlight">ఎడ్జ్ హైలైట్</string>
+    <string name="overscroll_edge_highlight_sub">అంచు వెంట సన్నని గీతను చూపుతుంది</string>
+    <string name="overscroll_disabled_sub">స్క్రోలింగ్ అంచు వద్ద ఆగిపోతుంది</string>
+    <string name="overscroll_spring">వసంత</string>
+    <string name="overscroll_spring_sub">మీరు లాగుతున్నప్పుడు జాబితాను సాగదీస్తుంది మరియు విడుదలలో తేలికగా బౌన్స్ ఇస్తుంది</string>
+    <string name="overscroll_zoom_out">జూమ్ అవుట్ చేయండి</string>
+    <string name="overscroll_zoom_out_sub">మీరు అంచుని దాటినప్పుడు మొత్తం జాబితాను కొద్దిగా తగ్గిస్తుంది</string>
 </resources>

@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">Téma törlése</string>
     <string name="app_theme_delete_warn">A „%1$s” el lesz távolítva a mentett témák közül. Ezt nem lehet visszavonni.</string>
     <string name="app_theme_import_failed">Nem sikerült importálni a témát</string>
+    <string name="overscroll_type">Túlgörgetési effektus</string>
+    <string name="overscroll_default_sub">Kiválaszt egy effektust az Android verziója és az alkalmazás háttere alapján</string>
+    <string name="overscroll_android_sub">A beépített Android túlgörgetési effektust használja</string>
+    <string name="overscroll_stretch_sub">Meghosszabbítja a listát, és gyorsan visszaugrik</string>
+    <string name="overscroll_soft_stretch">Soft Stretch</string>
+    <string name="overscroll_soft_stretch_sub">Kevésbé nyúlik és lassabban telepszik</string>
+    <string name="overscroll_bounce">Ugrál</string>
+    <string name="overscroll_bounce_sub">Elmozdítja a listát a széle mellett, és visszaugrik</string>
+    <string name="overscroll_soft_bounce">Soft Bounce</string>
+    <string name="overscroll_soft_bounce_sub">A lista távolabbra kerül, finomabb visszatéréssel</string>
+    <string name="overscroll_ios_sub">Növekvő ellenállással mozgatja a listát, ahogy elhalad a szélén</string>
+    <string name="overscroll_compress">Borogatás</string>
+    <string name="overscroll_compress_sub">Tömöríti a listát, ha a szélén túl van húzva</string>
+    <string name="overscroll_glow_sub">Halványítja a lágy fényt a szélén</string>
+    <string name="overscroll_edge_highlight">Edge Highlight</string>
+    <string name="overscroll_edge_highlight_sub">Vékony vonalat mutat a széle mentén</string>
+    <string name="overscroll_disabled_sub">A görgetés leáll a szélén</string>
+    <string name="overscroll_spring">Tavaszi</string>
+    <string name="overscroll_spring_sub">Megnyújtja a listát húzás közben, és enyhén ugrál elengedéskor</string>
+    <string name="overscroll_zoom_out">Kicsinyítés</string>
+    <string name="overscroll_zoom_out_sub">Kissé összezsugorítja az egész listát, ahogy elhalad a szélén</string>
 </resources>

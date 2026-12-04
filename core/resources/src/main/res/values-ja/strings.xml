@@ -9370,4 +9370,25 @@
     <string name="app_theme_delete">テーマの削除</string>
     <string name="app_theme_delete_warn">「%1$s」は保存したテーマから削除されます。これを元に戻すことはできません。</string>
     <string name="app_theme_import_failed">テーマをインポートできませんでした</string>
+    <string name="overscroll_type">オーバースクロール効果</string>
+    <string name="overscroll_default_sub">Android のバージョンとアプリの背景に基づいて効果を選択します</string>
+    <string name="overscroll_android_sub">組み込みの Android オーバースクロール効果を使用します</string>
+    <string name="overscroll_stretch_sub">リストを拡張してすぐに元に戻す</string>
+    <string name="overscroll_soft_stretch">ソフトストレッチ</string>
+    <string name="overscroll_soft_stretch_sub">伸びが少なく、ゆっくりと落ち着く</string>
+    <string name="overscroll_bounce">バウンス</string>
+    <string name="overscroll_bounce_sub">リストを端を越えて移動し、元に戻します</string>
+    <string name="overscroll_soft_bounce">ソフトバウンス</string>
+    <string name="overscroll_soft_bounce_sub">緩やかな戻りでリストをさらに遠くに移動します</string>
+    <string name="overscroll_ios_sub">エッジを越えて引くと抵抗が増加してリストを移動します</string>
+    <string name="overscroll_compress">圧縮する</string>
+    <string name="overscroll_compress_sub">端を越えて引っ張るとリストを圧縮します</string>
+    <string name="overscroll_glow_sub">エッジ全体に柔らかな輝きが消えます</string>
+    <string name="overscroll_edge_highlight">エッジハイライト</string>
+    <string name="overscroll_edge_highlight_sub">エッジに沿って細い線が表示されます</string>
+    <string name="overscroll_disabled_sub">スクロールが端で止まる</string>
+    <string name="overscroll_spring">春</string>
+    <string name="overscroll_spring_sub">引くとリストが伸び、リリース時に軽く弾みます。</string>
+    <string name="overscroll_zoom_out">ズームアウト</string>
+    <string name="overscroll_zoom_out_sub">端を越えるとリスト全体がわずかに縮小します</string>
 </resources>

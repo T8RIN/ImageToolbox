@@ -28,34 +28,54 @@ import androidx.compose.animation.splineBasedDecay
 import androidx.compose.foundation.OverscrollEffect
 import androidx.compose.foundation.OverscrollFactory
 import androidx.compose.foundation.rememberPlatformOverscrollFactory
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
+import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.DelegatableNode
+import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.LayoutModifierNode
+import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.requireDensity
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.Velocity
+import androidx.compose.ui.unit.dp
+import com.t8rin.imagetoolbox.core.settings.domain.model.OverscrollType
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.exp
+import kotlin.math.roundToInt
+import kotlin.math.sign
 
 @Composable
 internal fun rememberEnhancedOverscrollFactory(
-    hasBackdrop: Boolean
-): OverscrollFactory = rememberDefaultOverscrollFactory(hasBackdrop)
+    hasBackdrop: Boolean,
+    type: OverscrollType
+): OverscrollFactory? = when (type) {
+    OverscrollType.DEFAULT -> rememberDefaultOverscrollFactory(hasBackdrop)
+    OverscrollType.ANDROID_NATIVE -> rememberPlatformOverscrollFactory()
+    OverscrollType.DISABLED -> null
+    else -> remember(type) { PresetOverscrollFactory(type) }
+}
 
 @Composable
 private fun rememberDefaultOverscrollFactory(hasBackdrop: Boolean): OverscrollFactory =
@@ -239,4 +259,257 @@ private fun stretchScale(pull: Float, size: Float): Float {
     // EdgeEffect's resistance, scaled to approximate the motion of the platform's nonuniform stretch.
     val stretch = 0.016f * (distance + 1f - exp(-8.24f * distance))
     return 1f + 1.18f * stretch
+}
+
+private data class PresetOverscrollFactory(
+    val type: OverscrollType
+) : OverscrollFactory {
+    override fun createOverscrollEffect(): OverscrollEffect = PresetOverscrollEffect(type)
+}
+
+private class PresetOverscrollEffect(private val type: OverscrollType) : OverscrollEffect {
+    private val drawsEdge = type == OverscrollType.GLOW || type == OverscrollType.EDGE_HIGHLIGHT
+    private val releaseSpring = spring(
+        stiffness = when (type) {
+            OverscrollType.SOFT_STRETCH, OverscrollType.SOFT_BOUNCE -> 245f
+            OverscrollType.SPRING -> 290f
+            OverscrollType.IOS_STYLE -> 320f
+            OverscrollType.ZOOM_OUT -> 420f
+            OverscrollType.BOUNCE -> 460f
+            else -> 630f
+        },
+        dampingRatio = when (type) {
+            OverscrollType.SPRING -> 0.54f
+            OverscrollType.BOUNCE -> 0.62f
+            OverscrollType.IOS_STYLE, OverscrollType.SOFT_BOUNCE -> 0.86f
+            else -> 1f
+        },
+        visibilityThreshold = Offset(0.5f, 0.5f)
+    )
+
+    private var viewport = IntSize.Zero
+    private var pull by mutableStateOf(Offset.Zero)
+    private var animation: Job? = null
+    private val effectNode = if (drawsEdge) EdgeNode() else MotionNode()
+
+    override val node: DelegatableNode = effectNode
+    override val isInProgress: Boolean get() = pull != Offset.Zero
+
+    override fun applyToScroll(
+        delta: Offset,
+        source: NestedScrollSource,
+        performScroll: (Offset) -> Offset
+    ): Offset {
+        if (!canOverscroll()) {
+            reset()
+            return performScroll(delta)
+        }
+
+        val fromTouch = source == NestedScrollSource.UserInput
+        if (fromTouch) animation?.cancel()
+        val multiplier = if (fromTouch) 1f else 4f
+        val released = Offset(
+            relax(pull.x, delta.x * multiplier),
+            relax(pull.y, delta.y * multiplier)
+        )
+        if (released != Offset.Zero) pull += released
+
+        val consumedByEffect = if (drawsEdge) Offset.Zero else released / multiplier
+        val available = delta - consumedByEffect
+        val scrolled = performScroll(available)
+        if (fromTouch) {
+            val leftover = available - scrolled
+            val added = Offset(
+                leftover.x.takeIf { abs(it) > 0.5f } ?: 0f,
+                leftover.y.takeIf { abs(it) > 0.5f } ?: 0f
+            )
+            pull = limit(pull + added)
+            if (pull != Offset.Zero && scrolled != Offset.Zero && added == Offset.Zero) {
+                settle(Velocity.Zero)
+            }
+        }
+        return consumedByEffect + scrolled
+    }
+
+    override suspend fun applyToFling(
+        velocity: Velocity,
+        performFling: suspend (Velocity) -> Velocity
+    ) {
+        val remaining = velocity - performFling(velocity)
+        currentCoroutineContext().ensureActive()
+        if (canOverscroll()) settle(remaining) else reset()
+    }
+
+    private fun canOverscroll(): Boolean = effectNode.isAttached &&
+            viewport.width > 0 && viewport.height > 0 &&
+            (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || ValueAnimator.areAnimatorsEnabled())
+
+    private fun settle(velocity: Velocity) {
+        animation?.cancel()
+        if (!effectNode.isAttached || (pull == Offset.Zero && velocity == Velocity.Zero)) return
+
+        val start = pull
+        val speed = Offset(velocity.x, velocity.y) * 3f
+        animation = effectNode.coroutineScope.launch {
+            Animatable(start, Offset.VectorConverter).animateTo(
+                targetValue = Offset.Zero,
+                animationSpec = releaseSpring,
+                initialVelocity = speed
+            ) {
+                pull = limit(value)
+            }
+            pull = Offset.Zero
+        }
+    }
+
+    private fun limit(value: Offset): Offset {
+        val width = viewport.width.toFloat()
+        val height = viewport.height.toFloat()
+        return Offset(value.x.coerceIn(-width, width), value.y.coerceIn(-height, height))
+    }
+
+    private fun reset() {
+        animation?.cancel()
+        animation = null
+        pull = Offset.Zero
+    }
+
+    private open inner class PresetNode : Modifier.Node() {
+        override fun onDetach() {
+            reset()
+            viewport = IntSize.Zero
+        }
+    }
+
+    private inner class MotionNode : PresetNode(), LayoutModifierNode {
+        override fun MeasureScope.measure(
+            measurable: Measurable,
+            constraints: Constraints
+        ): MeasureResult {
+            val child = measurable.measure(constraints)
+            viewport = IntSize(child.width, child.height)
+            return layout(child.width, child.height) {
+                child.placeWithLayer(0, 0) {
+                    val current = pull
+                    when (type) {
+                        OverscrollType.IOS_STYLE -> {
+                            translationX = rubberBand(current.x, size.width)
+                            translationY = rubberBand(current.y, size.height)
+                        }
+
+                        OverscrollType.SPRING -> {
+                            translationX = rubberBand(current.x, size.width) * 0.62f
+                            translationY = rubberBand(current.y, size.height) * 0.62f
+                            scaleX = 1f + strength(current.x, size.width) * 0.024f
+                            scaleY = 1f + strength(current.y, size.height) * 0.024f
+                            transformOrigin = TransformOrigin(
+                                pivotFractionX = pivot(current.x, compress = false),
+                                pivotFractionY = pivot(current.y, compress = false)
+                            )
+                        }
+
+                        OverscrollType.ZOOM_OUT -> {
+                            val amount = maxOf(
+                                strength(current.x, size.width),
+                                strength(current.y, size.height)
+                            )
+                            val scale = 1f - 0.035f * amount
+                            scaleX = scale
+                            scaleY = scale
+                            transformOrigin = TransformOrigin.Center
+                            translationX = rubberBand(current.x, size.width) * 0.32f
+                            translationY = rubberBand(current.y, size.height) * 0.32f
+                        }
+
+                        OverscrollType.BOUNCE, OverscrollType.SOFT_BOUNCE -> {
+                            val travel = if (type == OverscrollType.BOUNCE) 0.05f else 0.085f
+                            translationX = current.x.sign * size.width * strength(
+                                current.x,
+                                size.width
+                            ) * travel
+                            translationY = current.y.sign * size.height * strength(
+                                current.y,
+                                size.height
+                            ) * travel
+                        }
+
+                        else -> {
+                            val stretch = when (type) {
+                                OverscrollType.SOFT_STRETCH -> 0.022f
+                                OverscrollType.COMPRESS -> -0.035f
+                                else -> 0.045f
+                            }
+                            scaleX = 1f + strength(current.x, size.width) * stretch
+                            scaleY = 1f + strength(current.y, size.height) * stretch
+                            val compress = type == OverscrollType.COMPRESS
+                            transformOrigin = TransformOrigin(
+                                pivotFractionX = pivot(current.x, compress),
+                                pivotFractionY = pivot(current.y, compress)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private inner class EdgeNode : PresetNode(), DrawModifierNode,
+        CompositionLocalConsumerModifierNode {
+        override fun ContentDrawScope.draw() {
+            viewport = IntSize(size.width.roundToInt(), size.height.roundToInt())
+            drawContent()
+            val current = pull
+            if (current == Offset.Zero) return
+
+            val color = currentValueOf(LocalContentColor)
+            drawEdge(current.x, vertical = false, color = color)
+            drawEdge(current.y, vertical = true, color = color)
+        }
+    }
+
+    private fun DrawScope.drawEdge(pull: Float, vertical: Boolean, color: Color) {
+        val length = if (vertical) size.height else size.width
+        val amount = strength(pull, length)
+        if (amount == 0f) return
+
+        val glow = type == OverscrollType.GLOW
+        val thickness = (if (glow) 42.dp.toPx() * amount else 2.dp.toPx()).coerceAtMost(length)
+        val start = if (pull > 0f) 0f else length - thickness
+        val topLeft = if (vertical) Offset(0f, start) else Offset(start, 0f)
+        val bounds = if (vertical) Size(size.width, thickness) else Size(thickness, size.height)
+        val tint = color.copy(alpha = amount * if (glow) 0.52f else 1f)
+        if (glow) {
+            val transparent = tint.copy(alpha = 0f)
+            val colors = if (pull > 0f) listOf(tint, transparent) else listOf(transparent, tint)
+            val brush = if (vertical) {
+                Brush.verticalGradient(colors, startY = start, endY = start + thickness)
+            } else {
+                Brush.horizontalGradient(colors, startX = start, endX = start + thickness)
+            }
+            drawRect(brush, topLeft = topLeft, size = bounds)
+        } else {
+            drawRect(tint, topLeft = topLeft, size = bounds)
+        }
+    }
+}
+
+private fun relax(pull: Float, delta: Float): Float = when {
+    pull > 0f && delta < 0f -> delta.coerceAtLeast(-pull)
+    pull < 0f && delta > 0f -> delta.coerceAtMost(-pull)
+    else -> 0f
+}
+
+private fun strength(pull: Float, length: Float): Float = if (length > 0f) {
+    1f - exp(-8f * (abs(pull) / length).coerceAtMost(1f))
+} else 0f
+
+private fun pivot(pull: Float, compress: Boolean): Float {
+    val atEnd = if (compress) pull > 0f else pull < 0f
+    return if (atEnd) 1f else 0f
+}
+
+private fun rubberBand(pull: Float, length: Float): Float {
+    if (length <= 0f) return 0f
+    val distance = pull * 0.55f
+    return distance / (1f + abs(distance) / (length * 0.24f))
 }

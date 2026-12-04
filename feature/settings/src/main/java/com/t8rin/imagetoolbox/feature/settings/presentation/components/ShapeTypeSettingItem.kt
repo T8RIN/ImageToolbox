@@ -36,7 +36,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -46,7 +45,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.MiniEdit
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonChecked
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonUnchecked
 import com.t8rin.imagetoolbox.core.resources.icons.RoundedCorner
-import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.settings.domain.model.ShapeType
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
@@ -54,6 +52,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.AutoCornersShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerBorderColor
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
@@ -117,6 +116,7 @@ fun ShapeTypeSettingItem(
                     title = stringResource(type.title()),
                     subtitle = stringResource(type.subtitle()),
                     containerColor = selectableContainerColor(selected),
+                    borderColor = selectableContainerBorderColor(selected),
                     shape = ShapeDefaults.byIndex(index, entries.size),
                     startIcon = {
                         Spacer(
@@ -140,18 +140,7 @@ fun ShapeTypeSettingItem(
                                 )
                         )
                     },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .border(
-                            width = settingsState.borderWidth,
-                            color = animateColorAsState(
-                                if (selected) MaterialTheme.colorScheme
-                                    .onSecondaryContainer
-                                    .copy(alpha = 0.5f)
-                                else Color.Transparent
-                            ).value,
-                            shape = ShapeDefaults.byIndex(index, entries.size)
-                        ),
+                    modifier = Modifier.fillMaxWidth(),
                     endIcon = {
                         Icon(
                             imageVector = if (selected) {

@@ -9373,4 +9373,25 @@
     <string name="app_theme_delete">Ištrinti temą</string>
     <string name="app_theme_delete_warn">„%1$s“ bus pašalintas iš jūsų išsaugotų temų. To negalima anuliuoti.</string>
     <string name="app_theme_import_failed">Nepavyko importuoti temos</string>
+    <string name="overscroll_type">Perslinkimo efektas</string>
+    <string name="overscroll_default_sub">Parenkamas efektas pagal Android versiją ir programos foną</string>
+    <string name="overscroll_android_sub">Naudoja įtaisytąjį „Android“ slinkties efektą</string>
+    <string name="overscroll_stretch_sub">Ištempia sąrašą ir greitai grįžta atgal</string>
+    <string name="overscroll_soft_stretch">Minkštas tempimas</string>
+    <string name="overscroll_soft_stretch_sub">Mažiau tempiasi ir lėčiau nusėda</string>
+    <string name="overscroll_bounce">Atšokti</string>
+    <string name="overscroll_bounce_sub">Perkelia sąrašą už krašto ir spyruokliuoja atgal</string>
+    <string name="overscroll_soft_bounce">Minkštas atšokimas</string>
+    <string name="overscroll_soft_bounce_sub">Sąrašas perkeliamas toliau su švelnesniu grįžimu</string>
+    <string name="overscroll_ios_sub">Perkeliamas sąrašas didėjant pasipriešinimui, kai traukiate už krašto</string>
+    <string name="overscroll_compress">Suspausti</string>
+    <string name="overscroll_compress_sub">Suspaudžiamas sąrašas, kai patraukiamas už krašto</string>
+    <string name="overscroll_glow_sub">Išblukina švelnų švytėjimą per kraštą</string>
+    <string name="overscroll_edge_highlight">Krašto paryškinimas</string>
+    <string name="overscroll_edge_highlight_sub">Rodo ploną liniją palei kraštą</string>
+    <string name="overscroll_disabled_sub">Slinkimas sustoja ties kraštu</string>
+    <string name="overscroll_spring">Pavasaris</string>
+    <string name="overscroll_spring_sub">Ištempia sąrašą traukiant ir lengvai atšoka jį atleidus</string>
+    <string name="overscroll_zoom_out">Sumažinti</string>
+    <string name="overscroll_zoom_out_sub">Traukiant už krašto, visas sąrašas šiek tiek susitraukia</string>
 </resources>

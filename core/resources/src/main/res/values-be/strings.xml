@@ -9373,4 +9373,25 @@
     <string name="app_theme_delete">Выдаліць тэму</string>
     <string name="app_theme_delete_warn">“%1$s” будзе выдалена з вашых захаваных тэм. Гэта нельга адмяніць.</string>
     <string name="app_theme_import_failed">Не атрымалася імпартаваць тэму</string>
+    <string name="overscroll_type">Эфект пракруткі</string>
+    <string name="overscroll_default_sub">Выбірае эфект у залежнасці ад версіі Android і фону праграмы</string>
+    <string name="overscroll_android_sub">Выкарыстоўвае ўбудаваны ў Android эфект пракруткі</string>
+    <string name="overscroll_stretch_sub">Расцягвае спіс і хутка вяртаецца назад</string>
+    <string name="overscroll_soft_stretch">Мяккая расцяжка</string>
+    <string name="overscroll_soft_stretch_sub">Менш расцягваецца і павольней асядае</string>
+    <string name="overscroll_bounce">Падскокваць</string>
+    <string name="overscroll_bounce_sub">Перамяшчае спіс за край і вяртае яго назад</string>
+    <string name="overscroll_soft_bounce">Мяккі адскок</string>
+    <string name="overscroll_soft_bounce_sub">Перамяшчае спіс далей з больш мяккім вяртаннем</string>
+    <string name="overscroll_ios_sub">Перасоўвае спіс з усё большым супраціўленнем, калі вы рухаецеся за край</string>
+    <string name="overscroll_compress">Кампрэс</string>
+    <string name="overscroll_compress_sub">Сціскае спіс, калі яго выцягваюць за край</string>
+    <string name="overscroll_glow_sub">Знікае мяккае ззянне па краі</string>
+    <string name="overscroll_edge_highlight">Вылучэнне краю</string>
+    <string name="overscroll_edge_highlight_sub">Паказвае тонкую лінію ўздоўж краю</string>
+    <string name="overscroll_disabled_sub">Пракрутка спыняецца на краі</string>
+    <string name="overscroll_spring">Вясна</string>
+    <string name="overscroll_spring_sub">Расцягвае спіс, калі вы цягнеце, і лёгка падскоквае пры адпусканні</string>
+    <string name="overscroll_zoom_out">Паменшыць</string>
+    <string name="overscroll_zoom_out_sub">Злёгку скарачае ўвесь спіс, калі вы перасякаеце край</string>
 </resources>

@@ -38,6 +38,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.FlingType
 import com.t8rin.imagetoolbox.core.settings.domain.model.LoadingGame
 import com.t8rin.imagetoolbox.core.settings.domain.model.MarkupLayerTextDefaults
 import com.t8rin.imagetoolbox.core.settings.domain.model.NightMode
+import com.t8rin.imagetoolbox.core.settings.domain.model.OverscrollType
 import com.t8rin.imagetoolbox.core.settings.domain.model.SemanticSearchSettings
 import com.t8rin.imagetoolbox.core.settings.domain.model.ShapeType
 import com.t8rin.imagetoolbox.core.settings.domain.model.SliderType
@@ -372,6 +373,8 @@ interface SettingsInteractor : SimpleSettingsInteractor {
     suspend fun setFilenamePattern(pattern: String?)
 
     suspend fun setFlingType(type: FlingType)
+
+    suspend fun setOverscrollType(type: OverscrollType)
 
     suspend fun setHiddenForShareScreens(data: List<Int>)
 

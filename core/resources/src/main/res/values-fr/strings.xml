@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">Supprimer le thème</string>
     <string name="app_theme_delete_warn">« %1$s » sera supprimé de vos thèmes enregistrés. Cela ne peut pas être annulé.</string>
     <string name="app_theme_import_failed">Impossible d\'importer le thème</string>
+    <string name="overscroll_type">Effet de défilement excessif</string>
+    <string name="overscroll_default_sub">Choisit un effet en fonction de la version Android et de l\'arrière-plan de l\'application</string>
+    <string name="overscroll_android_sub">Utilise l\'effet de défilement Android intégré</string>
+    <string name="overscroll_stretch_sub">Étire la liste et revient rapidement</string>
+    <string name="overscroll_soft_stretch">Extensible doux</string>
+    <string name="overscroll_soft_stretch_sub">S\'étire moins et s\'installe plus lentement</string>
+    <string name="overscroll_bounce">Rebond</string>
+    <string name="overscroll_bounce_sub">Déplace la liste au-delà du bord et la ramène</string>
+    <string name="overscroll_soft_bounce">Rebond doux</string>
+    <string name="overscroll_soft_bounce_sub">Déplace la liste plus loin avec un retour plus doux</string>
+    <string name="overscroll_ios_sub">Déplace la liste avec une résistance croissante à mesure que vous dépassez le bord</string>
+    <string name="overscroll_compress">Compresse</string>
+    <string name="overscroll_compress_sub">Compresse la liste lorsqu\'elle dépasse le bord</string>
+    <string name="overscroll_glow_sub">Estompe une douce lueur sur le bord</string>
+    <string name="overscroll_edge_highlight">Point culminant du bord</string>
+    <string name="overscroll_edge_highlight_sub">Affiche une fine ligne le long du bord</string>
+    <string name="overscroll_disabled_sub">Le défilement s\'arrête au bord</string>
+    <string name="overscroll_spring">Printemps</string>
+    <string name="overscroll_spring_sub">Étire la liste au fur et à mesure que vous la tirez et lui donne un léger rebond lors de la libération</string>
+    <string name="overscroll_zoom_out">Zoom arrière</string>
+    <string name="overscroll_zoom_out_sub">Réduit légèrement toute la liste à mesure que vous dépassez le bord</string>
 </resources>

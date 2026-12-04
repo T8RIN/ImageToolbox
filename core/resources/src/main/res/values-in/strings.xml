@@ -9370,4 +9370,25 @@
     <string name="app_theme_delete">Hapus tema</string>
     <string name="app_theme_delete_warn">“%1$s” akan dihapus dari tema simpanan Anda. Hal ini tidak dapat dibatalkan.</string>
     <string name="app_theme_import_failed">Tidak dapat mengimpor tema</string>
+    <string name="overscroll_type">Efek Gulir Berlebih</string>
+    <string name="overscroll_default_sub">Memilih efek berdasarkan versi Android dan latar belakang aplikasi</string>
+    <string name="overscroll_android_sub">Menggunakan efek overscroll bawaan Android</string>
+    <string name="overscroll_stretch_sub">Perluas daftarnya dan muncul kembali dengan cepat</string>
+    <string name="overscroll_soft_stretch">Peregangan Lembut</string>
+    <string name="overscroll_soft_stretch_sub">Peregangan lebih sedikit dan menetap lebih lambat</string>
+    <string name="overscroll_bounce">Melambung</string>
+    <string name="overscroll_bounce_sub">Memindahkan daftar melewati tepi dan memunculkannya kembali</string>
+    <string name="overscroll_soft_bounce">Pantulan Lembut</string>
+    <string name="overscroll_soft_bounce_sub">Memindahkan daftar lebih jauh dengan pengembalian yang lebih lembut</string>
+    <string name="overscroll_ios_sub">Memindahkan daftar dengan resistensi yang meningkat saat Anda melewati tepinya</string>
+    <string name="overscroll_compress">Kompres</string>
+    <string name="overscroll_compress_sub">Mengompresi daftar ketika ditarik melewati tepinya</string>
+    <string name="overscroll_glow_sub">Memudarkan cahaya lembut di tepinya</string>
+    <string name="overscroll_edge_highlight">Sorotan Tepi</string>
+    <string name="overscroll_edge_highlight_sub">Menunjukkan garis tipis di sepanjang tepinya</string>
+    <string name="overscroll_disabled_sub">Pengguliran berhenti di tepi</string>
+    <string name="overscroll_spring">Musim semi</string>
+    <string name="overscroll_spring_sub">Regangkan daftar saat Anda menariknya dan berikan sedikit pantulan saat dilepaskan</string>
+    <string name="overscroll_zoom_out">Perkecil</string>
+    <string name="overscroll_zoom_out_sub">Sedikit menyusutkan seluruh daftar saat Anda melewati tepinya</string>
 </resources>

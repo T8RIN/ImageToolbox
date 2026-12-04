@@ -9373,4 +9373,25 @@
     <string name="app_theme_delete">Smazat motiv</string>
     <string name="app_theme_delete_warn">„%1$s“ bude odebráno z vašich uložených motivů. Toto nelze vrátit zpět.</string>
     <string name="app_theme_import_failed">Motiv nelze importovat</string>
+    <string name="overscroll_type">Overscroll efekt</string>
+    <string name="overscroll_default_sub">Vybere efekt podle verze Androidu a pozadí aplikace</string>
+    <string name="overscroll_android_sub">Používá vestavěný efekt přetažení v systému Android</string>
+    <string name="overscroll_stretch_sub">Roztáhne seznam a rychle se vrátí zpět</string>
+    <string name="overscroll_soft_stretch">Soft Stretch</string>
+    <string name="overscroll_soft_stretch_sub">Méně se natahuje a pomaleji se usazuje</string>
+    <string name="overscroll_bounce">Odskočit</string>
+    <string name="overscroll_bounce_sub">Přesune seznam za okraj a vrátí jej zpět</string>
+    <string name="overscroll_soft_bounce">Soft Bounce</string>
+    <string name="overscroll_soft_bounce_sub">Posune seznam dále s jemnějším návratem</string>
+    <string name="overscroll_ios_sub">Posouvá seznam se zvyšujícím se odporem, když táhnete za okraj</string>
+    <string name="overscroll_compress">Komprimovat</string>
+    <string name="overscroll_compress_sub">Zkomprimuje seznam při vytažení za okraj</string>
+    <string name="overscroll_glow_sub">Přes okraj slábne jemná záře</string>
+    <string name="overscroll_edge_highlight">Zvýraznění okrajů</string>
+    <string name="overscroll_edge_highlight_sub">Zobrazuje tenkou čáru podél okraje</string>
+    <string name="overscroll_disabled_sub">Posouvání se zastaví na okraji</string>
+    <string name="overscroll_spring">Jaro</string>
+    <string name="overscroll_spring_sub">Při tahu seznam roztáhne a při uvolnění lehce poskočí</string>
+    <string name="overscroll_zoom_out">Oddálit</string>
+    <string name="overscroll_zoom_out_sub">Mírně zmenší celý seznam, když táhnete za okraj</string>
 </resources>

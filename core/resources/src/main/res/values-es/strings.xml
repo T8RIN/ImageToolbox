@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">Eliminar tema</string>
     <string name="app_theme_delete_warn">\"%1$s\" se eliminará de tus temas guardados. Esto no se puede deshacer.</string>
     <string name="app_theme_import_failed">No se pudo importar el tema</string>
+    <string name="overscroll_type">Efecto de desplazamiento</string>
+    <string name="overscroll_default_sub">Elige un efecto según la versión de Android y el fondo de la aplicación.</string>
+    <string name="overscroll_android_sub">Utiliza el efecto de desplazamiento incorporado de Android</string>
+    <string name="overscroll_stretch_sub">Alarga la lista y regresa rápidamente</string>
+    <string name="overscroll_soft_stretch">Estiramiento suave</string>
+    <string name="overscroll_soft_stretch_sub">Se estira menos y se asienta más lentamente.</string>
+    <string name="overscroll_bounce">Rebotar</string>
+    <string name="overscroll_bounce_sub">Mueve la lista más allá del borde y la regresa</string>
+    <string name="overscroll_soft_bounce">Rebote suave</string>
+    <string name="overscroll_soft_bounce_sub">Mueve la lista más lejos con un retorno más suave</string>
+    <string name="overscroll_ios_sub">Mueve la lista con resistencia creciente a medida que pasa el borde</string>
+    <string name="overscroll_compress">Comprimir</string>
+    <string name="overscroll_compress_sub">Comprime la lista cuando se pasa del borde</string>
+    <string name="overscroll_glow_sub">Se desvanece un suave brillo a lo largo del borde.</string>
+    <string name="overscroll_edge_highlight">Resaltado de borde</string>
+    <string name="overscroll_edge_highlight_sub">Muestra una línea delgada a lo largo del borde.</string>
+    <string name="overscroll_disabled_sub">El desplazamiento se detiene en el borde</string>
+    <string name="overscroll_spring">Primavera</string>
+    <string name="overscroll_spring_sub">Estira la lista a medida que tiras y le da un ligero rebote al soltarla.</string>
+    <string name="overscroll_zoom_out">Alejar</string>
+    <string name="overscroll_zoom_out_sub">Reduce ligeramente toda la lista a medida que pasa el borde</string>
 </resources>

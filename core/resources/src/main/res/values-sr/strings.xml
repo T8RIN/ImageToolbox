@@ -9372,4 +9372,25 @@
     <string name="app_theme_delete">Избриши тему</string>
     <string name="app_theme_delete_warn">„%1$s“ ће бити уклоњено из ваших сачуваних тема. Ово се не може поништити.</string>
     <string name="app_theme_import_failed">Није могуће увести тему</string>
+    <string name="overscroll_type">Оверсцролл Еффецт</string>
+    <string name="overscroll_default_sub">Бира ефекат на основу Андроид верзије и позадине апликације</string>
+    <string name="overscroll_android_sub">Користи уграђени Андроид ефекат прекомерног померања</string>
+    <string name="overscroll_stretch_sub">Протеже листу и брзо се враћа назад</string>
+    <string name="overscroll_soft_stretch">Софт Стретцх</string>
+    <string name="overscroll_soft_stretch_sub">Мање се растеже и спорије се таложи</string>
+    <string name="overscroll_bounce">Боунце</string>
+    <string name="overscroll_bounce_sub">Помера листу преко ивице и враћа је назад</string>
+    <string name="overscroll_soft_bounce">Софт Боунце</string>
+    <string name="overscroll_soft_bounce_sub">Помера листу даље уз нежнији повратак</string>
+    <string name="overscroll_ios_sub">Помера листу са све већим отпором док прелазите преко ивице</string>
+    <string name="overscroll_compress">Цомпресс</string>
+    <string name="overscroll_compress_sub">Компресује листу када се повуче преко ивице</string>
+    <string name="overscroll_glow_sub">Бледи меки сјај преко ивице</string>
+    <string name="overscroll_edge_highlight">Едге Хигхлигхт</string>
+    <string name="overscroll_edge_highlight_sub">Показује танку линију дуж ивице</string>
+    <string name="overscroll_disabled_sub">Померање се зауставља на ивици</string>
+    <string name="overscroll_spring">пролеће</string>
+    <string name="overscroll_spring_sub">Растеже листу док повлачите и даје јој лагани скок при отпуштању</string>
+    <string name="overscroll_zoom_out">Зоом Оут</string>
+    <string name="overscroll_zoom_out_sub">Благо смањује целу листу док прелазите преко ивице</string>
 </resources>

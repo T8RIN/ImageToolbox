@@ -9375,4 +9375,25 @@
     <string name="app_theme_delete">حذف الموضوع</string>
     <string name="app_theme_delete_warn">ستتم إزالة \"%1$s\" من السمات المحفوظة. لا يمكن التراجع عن هذا.</string>
     <string name="app_theme_import_failed">لا يمكن استيراد المظهر</string>
+    <string name="overscroll_type">تأثير التمرير الزائد</string>
+    <string name="overscroll_default_sub">يختار تأثيرًا بناءً على إصدار Android وخلفية التطبيق</string>
+    <string name="overscroll_android_sub">يستخدم تأثير التمرير الزائد المدمج في Android</string>
+    <string name="overscroll_stretch_sub">يمتد القائمة ويعود بسرعة</string>
+    <string name="overscroll_soft_stretch">تمدد ناعم</string>
+    <string name="overscroll_soft_stretch_sub">يمتد بشكل أقل ويستقر بشكل أبطأ</string>
+    <string name="overscroll_bounce">ترتد</string>
+    <string name="overscroll_bounce_sub">ينقل القائمة إلى ما بعد الحافة ويعيدها إلى الخلف</string>
+    <string name="overscroll_soft_bounce">ترتد الناعمة</string>
+    <string name="overscroll_soft_bounce_sub">ينقل القائمة إلى أبعد من ذلك مع عودة ألطف</string>
+    <string name="overscroll_ios_sub">يحرك القائمة بمقاومة متزايدة أثناء تجاوز الحافة</string>
+    <string name="overscroll_compress">ضغط</string>
+    <string name="overscroll_compress_sub">يضغط القائمة عند سحبها بعد الحافة</string>
+    <string name="overscroll_glow_sub">يتلاشى توهجًا ناعمًا عبر الحافة</string>
+    <string name="overscroll_edge_highlight">تسليط الضوء على الحافة</string>
+    <string name="overscroll_edge_highlight_sub">يظهر خط رفيع على طول الحافة</string>
+    <string name="overscroll_disabled_sub">يتوقف التمرير عند الحافة</string>
+    <string name="overscroll_spring">ربيع</string>
+    <string name="overscroll_spring_sub">يقوم بتمديد القائمة أثناء السحب ويمنحها ارتدادًا خفيفًا عند تحريرها</string>
+    <string name="overscroll_zoom_out">تصغير</string>
+    <string name="overscroll_zoom_out_sub">يؤدي ذلك إلى تقليص القائمة بأكملها قليلاً أثناء تجاوز الحافة</string>
 </resources>

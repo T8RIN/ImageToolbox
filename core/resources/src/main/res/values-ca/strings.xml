@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">Suprimeix el tema</string>
     <string name="app_theme_delete_warn">\"%1$s\" s\'eliminarà dels vostres temes desats. Això no es pot desfer.</string>
     <string name="app_theme_import_failed">No s\'ha pogut importar el tema</string>
+    <string name="overscroll_type">Efecte de sobrescroll</string>
+    <string name="overscroll_default_sub">Tria un efecte segons la versió d\'Android i el fons de l\'aplicació</string>
+    <string name="overscroll_android_sub">Utilitza l\'efecte de sobrescroll d\'Android integrat</string>
+    <string name="overscroll_stretch_sub">Estira la llista i torna ràpidament</string>
+    <string name="overscroll_soft_stretch">Estirament suau</string>
+    <string name="overscroll_soft_stretch_sub">S\'estira menys i s\'instal·la més lentament</string>
+    <string name="overscroll_bounce">Rebot</string>
+    <string name="overscroll_bounce_sub">Mou la llista més enllà de la vora i la torna</string>
+    <string name="overscroll_soft_bounce">Rebot suau</string>
+    <string name="overscroll_soft_bounce_sub">Mou la llista més lluny amb un retorn més suau</string>
+    <string name="overscroll_ios_sub">Mou la llista amb una resistència creixent a mesura que passes per la vora</string>
+    <string name="overscroll_compress">Comprimir</string>
+    <string name="overscroll_compress_sub">Comprimeix la llista quan s\'estira més enllà de la vora</string>
+    <string name="overscroll_glow_sub">S\'esvaeix una suau resplendor a la vora</string>
+    <string name="overscroll_edge_highlight">Ressaltat de la vora</string>
+    <string name="overscroll_edge_highlight_sub">Mostra una línia fina al llarg de la vora</string>
+    <string name="overscroll_disabled_sub">El desplaçament s\'atura a la vora</string>
+    <string name="overscroll_spring">Primavera</string>
+    <string name="overscroll_spring_sub">Estira la llista mentre estires i li dóna un lleuger rebot en llançar-la</string>
+    <string name="overscroll_zoom_out">Allunya el zoom</string>
+    <string name="overscroll_zoom_out_sub">Es redueix lleugerament tota la llista mentre passes per la vora</string>
 </resources>

@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">থিম মুছুন</string>
     <string name="app_theme_delete_warn">\"%1$s\" আপনার সংরক্ষিত থিম থেকে সরানো হবে৷ এটি পূর্বাবস্থায় ফেরানো যাবে না।</string>
     <string name="app_theme_import_failed">থিম আমদানি করা যায়নি</string>
+    <string name="overscroll_type">ওভারস্ক্রোল প্রভাব</string>
+    <string name="overscroll_default_sub">Android সংস্করণ এবং অ্যাপের পটভূমির উপর ভিত্তি করে একটি প্রভাব বেছে নেয়</string>
+    <string name="overscroll_android_sub">অন্তর্নির্মিত অ্যান্ড্রয়েড ওভারস্ক্রোল প্রভাব ব্যবহার করে</string>
+    <string name="overscroll_stretch_sub">তালিকা প্রসারিত করে এবং দ্রুত ফিরে আসে</string>
+    <string name="overscroll_soft_stretch">নরম প্রসারিত</string>
+    <string name="overscroll_soft_stretch_sub">কম প্রসারিত হয় এবং আরো ধীরে ধীরে স্থায়ী হয়</string>
+    <string name="overscroll_bounce">বাউন্স</string>
+    <string name="overscroll_bounce_sub">তালিকাটিকে প্রান্তের অতীতে নিয়ে যায় এবং এটিকে ফিরে আসে</string>
+    <string name="overscroll_soft_bounce">নরম বাউন্স</string>
+    <string name="overscroll_soft_bounce_sub">একটি মৃদু প্রত্যাবর্তনের সাথে তালিকাটিকে আরও দূরে সরিয়ে দেয়</string>
+    <string name="overscroll_ios_sub">আপনি প্রান্ত অতিক্রম করার সাথে সাথে ক্রমবর্ধমান প্রতিরোধের সাথে তালিকাটি সরান</string>
+    <string name="overscroll_compress">কম্প্রেস</string>
+    <string name="overscroll_compress_sub">প্রান্ত অতিক্রম করার সময় তালিকাটি সংকুচিত করে</string>
+    <string name="overscroll_glow_sub">প্রান্ত জুড়ে একটি নরম আভা বিবর্ণ</string>
+    <string name="overscroll_edge_highlight">এজ হাইলাইট</string>
+    <string name="overscroll_edge_highlight_sub">প্রান্ত বরাবর একটি পাতলা রেখা দেখায়</string>
+    <string name="overscroll_disabled_sub">স্ক্রলিং প্রান্তে থামে</string>
+    <string name="overscroll_spring">বসন্ত</string>
+    <string name="overscroll_spring_sub">আপনি টানানোর সাথে সাথে তালিকাটিকে প্রসারিত করে এবং রিলিজের সময় এটিকে হালকা বাউন্স দেয়</string>
+    <string name="overscroll_zoom_out">জুম আউট করুন</string>
+    <string name="overscroll_zoom_out_sub">আপনি প্রান্তটি অতিক্রম করার সাথে সাথে পুরো তালিকাটিকে সামান্য সঙ্কুচিত করে</string>
 </resources>

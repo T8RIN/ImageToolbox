@@ -806,6 +806,10 @@ internal fun SettingItem(
                 FlingTypeSettingItem(onValueChange = component::setFlingType)
             }
 
+            Setting.OverscrollType -> {
+                OverscrollTypeSettingItem(onValueChange = component::setOverscrollType)
+            }
+
             Setting.MotionDurationScale -> {
                 MotionDurationScaleSettingItem(onValueChange = component::setMotionDurationScale)
             }

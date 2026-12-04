@@ -9371,4 +9371,25 @@
     <string name="app_theme_delete">Tanggalin ang tema</string>
     <string name="app_theme_delete_warn">Aalisin ang “%1$s” sa iyong mga naka-save na tema. Hindi na ito maaaring bawiin.</string>
     <string name="app_theme_import_failed">Hindi ma-import ang tema</string>
+    <string name="overscroll_type">Overscroll Effect</string>
+    <string name="overscroll_default_sub">Pumipili ng epekto batay sa bersyon ng Android at background ng app</string>
+    <string name="overscroll_android_sub">Gumagamit ng built-in na Android overscroll effect</string>
+    <string name="overscroll_stretch_sub">Iniuunat ang listahan at mabilis na bumabalik</string>
+    <string name="overscroll_soft_stretch">Malambot na Kahabaan</string>
+    <string name="overscroll_soft_stretch_sub">Mas kaunti ang pag-uunat at mas mabagal ang pag-aayos</string>
+    <string name="overscroll_bounce">Tumalbog</string>
+    <string name="overscroll_bounce_sub">Inililipat ang listahan sa gilid at ibabalik ito</string>
+    <string name="overscroll_soft_bounce">Soft Bounce</string>
+    <string name="overscroll_soft_bounce_sub">Inilipat ang listahan nang mas malayo na may mas banayad na pagbabalik</string>
+    <string name="overscroll_ios_sub">Inililipat ang listahan nang may tumataas na resistensya habang hinihila mo ang gilid</string>
+    <string name="overscroll_compress">I-compress</string>
+    <string name="overscroll_compress_sub">Kino-compress ang listahan kapag hinila lampas sa gilid</string>
+    <string name="overscroll_glow_sub">Nagpapawi ng malambot na kinang sa gilid</string>
+    <string name="overscroll_edge_highlight">Edge Highlight</string>
+    <string name="overscroll_edge_highlight_sub">Nagpapakita ng manipis na linya sa gilid</string>
+    <string name="overscroll_disabled_sub">Huminto ang pag-scroll sa gilid</string>
+    <string name="overscroll_spring">tagsibol</string>
+    <string name="overscroll_spring_sub">Iniuunat ang listahan habang hinihila mo at binibigyan ito ng kaunting bounce sa paglabas</string>
+    <string name="overscroll_zoom_out">Mag-zoom Out</string>
+    <string name="overscroll_zoom_out_sub">Bahagyang lumiliit ang buong listahan habang hinihila mo ang gilid</string>
 </resources>

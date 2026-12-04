@@ -42,6 +42,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.LoadingGame
 import com.t8rin.imagetoolbox.core.settings.domain.model.MarkupLayerTextDefaults
 import com.t8rin.imagetoolbox.core.settings.domain.model.NightMode
 import com.t8rin.imagetoolbox.core.settings.domain.model.OneTimeSaveLocation
+import com.t8rin.imagetoolbox.core.settings.domain.model.OverscrollType
 import com.t8rin.imagetoolbox.core.settings.domain.model.RawDemosaicQuality
 import com.t8rin.imagetoolbox.core.settings.domain.model.RawDevelopSettings
 import com.t8rin.imagetoolbox.core.settings.domain.model.RawHighlightRecovery
@@ -353,6 +354,9 @@ internal fun Preferences.toSettingsState(
     flingType = this[FLING_TYPE]?.let {
         FlingType.entries[it]
     } ?: default.flingType,
+    overscrollType = this[OVERSCROLL_TYPE]?.let { name ->
+        OverscrollType.entries.firstOrNull { it.name == name }
+    } ?: default.overscrollType,
     hiddenForShareScreens = this[HIDDEN_FOR_SHARE_SCREENS]?.split(
         "/"
     )?.mapNotNull {
