@@ -56,7 +56,8 @@ fun EnhancedModalSheetDragHandle(
     heightWhenDisabled: Dp = 0.dp,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
-    val dragHandleWidth = LocalSettingsState.current.dragHandleWidth
+    val settingsState = LocalSettingsState.current
+    val dragHandleWidth = settingsState.dragHandleWidth
     Column(
         modifier
             .then(
@@ -70,6 +71,7 @@ fun EnhancedModalSheetDragHandle(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         if (showDragHandle && dragHandleWidth > 0.dp) {
+            val colorScheme = MaterialTheme.colorScheme
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -80,9 +82,13 @@ fun EnhancedModalSheetDragHandle(
                     width = dragHandleWidth,
                     angleDegrees = bendAngle,
                     strokeWidth = strokeWidth,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(0.4f).compositeOverSafe(
-                        MaterialTheme.colorScheme.surface.copy(alpha = 1f)
-                    )
+                    color = if (settingsState.appBackground.isEnabled) {
+                        colorScheme.onSurface
+                    } else {
+                        colorScheme.onSurfaceVariant.copy(0.4f).compositeOverSafe(
+                            colorScheme.surface.copy(alpha = 1f)
+                        )
+                    }
                 )
             }
         } else {

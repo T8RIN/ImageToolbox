@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -41,6 +42,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,6 +60,8 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Close
 import com.t8rin.imagetoolbox.core.resources.icons.EditAlt
+import com.t8rin.imagetoolbox.core.resources.icons.NoteAdd
+import com.t8rin.imagetoolbox.core.resources.icons.Palette
 import com.t8rin.imagetoolbox.core.resources.icons.Search
 import com.t8rin.imagetoolbox.core.resources.icons.SearchOff
 import com.t8rin.imagetoolbox.core.resources.icons.UploadFile
@@ -66,10 +70,14 @@ import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
 import com.t8rin.imagetoolbox.core.ui.widget.AdaptiveLayoutScreen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.BottomButtonsBlock
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.other.SearchBar
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
 import com.t8rin.imagetoolbox.feature.settings.domain.model.AppTheme
 import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.ThemeLibraryComponent
@@ -78,15 +86,26 @@ import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.ThemeLib
 internal fun ThemeLibraryContent(component: ThemeLibraryComponent) {
     val themes by component.themes.collectAsStateWithLifecycle()
     val isPortrait by isPortraitOrientationAsState()
-    val listState = rememberLazyListState()
+    val selectedIndex = themes.themes.indexOfFirst { it.id == themes.selectedId }
+    val listState =
+        rememberLazyListState(initialFirstVisibleItemIndex = selectedIndex.coerceAtLeast(0))
     var searching by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
+    var showCreateDialog by rememberSaveable { mutableStateOf(false) }
     var exportingThemeId by rememberSaveable { mutableStateOf<String?>(null) }
     var themeToDelete by remember { mutableStateOf<AppTheme?>(null) }
     var showDeleteDialog by remember { mutableStateOf(false) }
     val filteredThemes = remember(query, themes.themes) {
         val searchTerm = query.trim()
         themes.themes.filter { it.name.contains(searchTerm, ignoreCase = true) }
+    }
+
+    LaunchedEffect(themes.selectedId, selectedIndex, searching) {
+        if (!searching && selectedIndex >= 0 &&
+            listState.layoutInfo.visibleItemsInfo.none { it.key == themes.selectedId }
+        ) {
+            listState.animateScrollToItem(selectedIndex)
+        }
     }
 
     val updateQuery: (String) -> Unit = {
@@ -98,7 +117,8 @@ internal fun ThemeLibraryContent(component: ThemeLibraryComponent) {
     val onBack: () -> Unit = {
         if (searching) {
             searching = false
-            updateQuery("")
+            if (selectedIndex < 0) updateQuery("")
+            else query = ""
         } else {
             component.onGoBack()
         }
@@ -151,7 +171,7 @@ internal fun ThemeLibraryContent(component: ThemeLibraryComponent) {
                 isNoData = false,
                 onSecondaryButtonClick = importPicker::pickFile,
                 secondaryButtonIcon = Icons.Outlined.UploadFile,
-                onPrimaryButtonClick = { component.openEditor(null) },
+                onPrimaryButtonClick = { showCreateDialog = true },
                 primaryButtonIcon = Icons.Rounded.EditAlt,
                 primaryButtonText = if (isPortrait) stringResource(R.string.app_theme_add) else "",
                 actions = actions,
@@ -232,6 +252,53 @@ internal fun ThemeLibraryContent(component: ThemeLibraryComponent) {
                         }
                     }
                 }
+            }
+        }
+    )
+
+    EnhancedAlertDialog(
+        visible = showCreateDialog,
+        onDismissRequest = { showCreateDialog = false },
+        icon = {
+            Icon(
+                imageVector = Icons.Rounded.EditAlt,
+                contentDescription = null
+            )
+        },
+        title = {
+            Text(stringResource(R.string.app_theme_add))
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                PreferenceItem(
+                    modifier = Modifier.fillMaxWidth(),
+                    title = stringResource(R.string.app_theme_start_from_current),
+                    titleFontStyle = PreferenceItemDefaults.TitleFontStyleCentered,
+                    startIcon = Icons.Rounded.Palette,
+                    shape = ShapeDefaults.top,
+                    onClick = {
+                        showCreateDialog = false
+                        component.openEditor()
+                    }
+                )
+                PreferenceItem(
+                    modifier = Modifier.fillMaxWidth(),
+                    title = stringResource(R.string.app_theme_start_from_scratch),
+                    titleFontStyle = PreferenceItemDefaults.TitleFontStyleCentered,
+                    startIcon = Icons.Rounded.NoteAdd,
+                    shape = ShapeDefaults.bottom,
+                    onClick = {
+                        showCreateDialog = false
+                        component.openEditor(startFromDefault = true)
+                    }
+                )
+            }
+        },
+        confirmButton = {
+            EnhancedButton(
+                onClick = { showCreateDialog = false }
+            ) {
+                Text(stringResource(R.string.cancel))
             }
         }
     )

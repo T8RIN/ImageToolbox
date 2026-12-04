@@ -63,6 +63,7 @@ class ThemeLibraryComponent @AssistedInject internal constructor(
                 editorFactory(
                     componentContext = context,
                     themeId = destination.themeId,
+                    startFromDefault = destination.startFromDefault,
                     initialTheme = themes.value.themes.firstOrNull { it.id == destination.themeId },
                     onGoBack = ::closeEditor
                 )
@@ -79,9 +80,9 @@ class ThemeLibraryComponent @AssistedInject internal constructor(
         }
     }
 
-    internal fun openEditor(themeId: String?) {
+    internal fun openEditor(themeId: String? = null, startFromDefault: Boolean = false) {
         if (!isBusy && childStack.value.active.configuration == Destination.Library) {
-            navigation.pushNew(Destination.Editor(themeId))
+            navigation.pushNew(Destination.Editor(themeId, startFromDefault))
         }
     }
 
@@ -125,7 +126,10 @@ class ThemeLibraryComponent @AssistedInject internal constructor(
         data object Library : Destination
 
         @Serializable
-        data class Editor(val themeId: String?) : Destination
+        data class Editor(
+            val themeId: String?,
+            val startFromDefault: Boolean = false
+        ) : Destination
     }
 
     internal sealed interface Child {

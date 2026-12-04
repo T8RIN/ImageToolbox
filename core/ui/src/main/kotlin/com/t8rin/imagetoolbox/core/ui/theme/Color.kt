@@ -81,7 +81,7 @@ fun rememberCustomColorScheme(color: Color): ColorScheme {
         style = settingsState.themeStyle,
         contrastLevel = settingsState.themeContrastLevel,
         dynamicColor = false,
-        isInvertColors = settingsState.isInvertThemeColors
+        isInvertColors = settingsState.isInvertThemeColors && !settingsState.usesAutomaticColors
     )
 }
 

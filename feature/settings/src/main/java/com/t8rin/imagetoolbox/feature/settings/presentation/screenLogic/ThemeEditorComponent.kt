@@ -30,6 +30,7 @@ import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
+import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.settings.domain.model.ShapeType
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
@@ -49,6 +50,7 @@ import kotlinx.coroutines.ensureActive
 internal class ThemeEditorComponent @AssistedInject constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted themeId: String?,
+    @Assisted startFromDefault: Boolean,
     @Assisted initialTheme: AppTheme?,
     @Assisted val onGoBack: () -> Unit,
     private val appThemes: AppThemeRepository,
@@ -66,8 +68,10 @@ internal class ThemeEditorComponent @AssistedInject constructor(
     val isBusy by _isBusy
 
     private var base by mutableStateOf(settingsProvider.settingsState.value)
+    private val initialAppearance =
+        AppAppearance.from(if (startFromDefault) SettingsState.Default else base)
     private var draft by mutableStateOf(
-        if (themeId == null) AppAppearance.from(base) else theme?.appearance
+        if (themeId == null) initialAppearance else theme?.appearance
     )
     private var photoImportJob by mutableStateOf<Job?>(null)
     private val undoHistory = mutableStateListOf<AppAppearance>()
@@ -76,7 +80,7 @@ internal class ThemeEditorComponent @AssistedInject constructor(
     val settings by derivedStateOf { draft?.applyTo(base) }
     val isImportingPhoto get() = photoImportJob != null
     val hasChanges get() = draft != theme?.appearance
-    val hasUnsavedChanges get() = draft != (theme?.appearance ?: AppAppearance.from(base))
+    val hasUnsavedChanges get() = draft != (theme?.appearance ?: initialAppearance)
     val canUndo get() = undoHistory.isNotEmpty()
     val canRedo get() = redoHistory.isNotEmpty()
 
@@ -216,6 +220,7 @@ internal class ThemeEditorComponent @AssistedInject constructor(
         operator fun invoke(
             componentContext: ComponentContext,
             themeId: String?,
+            startFromDefault: Boolean,
             initialTheme: AppTheme?,
             onGoBack: () -> Unit
         ): ThemeEditorComponent

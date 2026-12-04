@@ -2982,6 +2982,8 @@
     <string name="app_themes">Themes</string>
     <string name="app_themes_sub">Create and switch between app themes</string>
     <string name="app_theme_add">Create theme</string>
+    <string name="app_theme_start_from_current">From current</string>
+    <string name="app_theme_start_from_scratch">From scratch</string>
     <string name="app_theme_save">Save theme</string>
     <string name="app_theme_unsaved_changes">Exit without saving changes to the theme?</string>
     <string name="app_theme_colors">Colors</string>

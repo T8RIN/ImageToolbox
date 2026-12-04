@@ -27,6 +27,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalDensity
@@ -83,10 +84,17 @@ internal fun AppThemesSettingItem(
                     }
                     val width = maxOf(with(density) { 64.dp.roundToPx() }, available / items.size)
                     val remainder = (available - width * items.size).coerceAtLeast(0)
+                    val selectedIndex = items.indexOfFirst { it.id == themes.selectedId }
                     val state = rememberLazyListState(
-                        initialFirstVisibleItemIndex = items.indexOfFirst { it.id == themes.selectedId }
-                            .coerceAtLeast(0)
+                        initialFirstVisibleItemIndex = selectedIndex.coerceAtLeast(0)
                     )
+                    LaunchedEffect(themes.selectedId, selectedIndex) {
+                        if (selectedIndex >= 0 &&
+                            state.layoutInfo.visibleItemsInfo.none { it.key == themes.selectedId }
+                        ) {
+                            state.animateScrollToItem(selectedIndex)
+                        }
+                    }
 
                     LazyRow(
                         state = state,

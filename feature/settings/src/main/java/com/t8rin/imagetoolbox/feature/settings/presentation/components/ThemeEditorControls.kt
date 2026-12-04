@@ -73,8 +73,7 @@ internal fun ThemeEditorControls(
         item(key = SettingsGroup.NightMode.titleId) {
             ThemeSettingsGroup(
                 title = SettingsGroup.NightMode.titleId,
-                icon = SettingsGroup.NightMode.icon,
-                initiallyExpanded = true
+                icon = SettingsGroup.NightMode.icon
             ) {
                 NightModeSettingItemGroup(
                     value = settings.nightMode,
@@ -85,8 +84,7 @@ internal fun ThemeEditorControls(
         item(key = R.string.app_theme_colors) {
             ThemeSettingsGroup(
                 title = R.string.app_theme_colors,
-                icon = Icons.Rounded.Palette,
-                initiallyExpanded = true
+                icon = Icons.Rounded.Palette
             ) {
                 ColorSchemeSettingItem(
                     onToggleInvertColors = { component.update { copy(isInvertThemeColors = !isInvertThemeColors) } },
@@ -237,7 +235,6 @@ internal fun ThemeEditorControls(
 private fun ThemeSettingsGroup(
     title: Int,
     icon: ImageVector,
-    initiallyExpanded: Boolean = false,
     editorVersion: Int? = null,
     content: @Composable () -> Unit
 ) {
@@ -265,6 +262,6 @@ private fun ThemeSettingsGroup(
                 }
             }
         },
-        initialState = initiallyExpanded
+        initialState = true
     )
 }

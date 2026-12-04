@@ -1937,6 +1937,8 @@
     <string name="app_themes">Темы</string>
     <string name="app_themes_sub">Создавайте темы приложения и переключайтесь между ними</string>
     <string name="app_theme_add">Создать тему</string>
+    <string name="app_theme_start_from_current">Из текущей темы</string>
+    <string name="app_theme_start_from_scratch">С нуля</string>
     <string name="app_theme_save">Сохранить тему</string>
     <string name="app_theme_unsaved_changes">Выйти без сохранения изменений темы?</string>
     <string name="app_theme_colors">Цвета</string>
