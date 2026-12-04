@@ -9434,4 +9434,8 @@
     <string name="image_ocr_text">متن از عکس</string>
     <string name="auto_hdr">HDR خودکار</string>
     <string name="auto_hdr_sub">هنگام مشاهده عکس‌ها با نقشه افزایش، به HDR بروید</string>
+    <string name="hdr_gain_map_max_gain">%1$s× حداکثر افزایش</string>
+    <string name="hdr_gain_map_full_hdr">HDR کامل در %1$s×</string>
+    <string name="app_theme_start_from_current">از فعلی</string>
+    <string name="app_theme_start_from_scratch">از ابتدا</string>
 </resources>

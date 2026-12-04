@@ -9435,4 +9435,8 @@
     <string name="image_ocr_text">Text din fotografie</string>
     <string name="auto_hdr">HDR automat</string>
     <string name="auto_hdr_sub">Comutați la HDR când vizualizați fotografii cu o hartă de câștig</string>
+    <string name="hdr_gain_map_max_gain">%1$s× Câștig maxim</string>
+    <string name="hdr_gain_map_full_hdr">Full HDR la %1$s×</string>
+    <string name="app_theme_start_from_current">Din curent</string>
+    <string name="app_theme_start_from_scratch">De la zero</string>
 </resources>

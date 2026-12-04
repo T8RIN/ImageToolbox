@@ -9434,4 +9434,8 @@
     <string name="image_ocr_text">फोटो से पाठ</string>
     <string name="auto_hdr">स्वचालित एचडीआर</string>
     <string name="auto_hdr_sub">गेन मैप के साथ तस्वीरें देखते समय एचडीआर पर स्विच करें</string>
+    <string name="hdr_gain_map_max_gain">%1$s× अधिकतम लाभ</string>
+    <string name="hdr_gain_map_full_hdr">पूर्ण HDR %1$s× पर</string>
+    <string name="app_theme_start_from_current">वर्तमान से</string>
+    <string name="app_theme_start_from_scratch">शुरूुआत से</string>
 </resources>

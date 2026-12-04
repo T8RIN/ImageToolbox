@@ -9435,4 +9435,8 @@
     <string name="image_ocr_text">Текст са фотографије</string>
     <string name="auto_hdr">Аутоматски ХДР</string>
     <string name="auto_hdr_sub">Пребаците се на ХДР када гледате фотографије са мапом појачања</string>
+    <string name="hdr_gain_map_max_gain">%1$s× Макс. појачање</string>
+    <string name="hdr_gain_map_full_hdr">Фулл ХДР при %1$s×</string>
+    <string name="app_theme_start_from_current">Од струје</string>
+    <string name="app_theme_start_from_scratch">Од нуле</string>
 </resources>

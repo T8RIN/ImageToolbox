@@ -9434,4 +9434,8 @@
     <string name="image_ocr_text">Texte de la photo</string>
     <string name="auto_hdr">HDR automatique</string>
     <string name="auto_hdr_sub">Passer en HDR lors de la visualisation de photos avec une carte de gain</string>
+    <string name="hdr_gain_map_max_gain">%1$s× Gain maximum</string>
+    <string name="hdr_gain_map_full_hdr">Full HDR à %1$s×</string>
+    <string name="app_theme_start_from_current">Du courant</string>
+    <string name="app_theme_start_from_scratch">À partir de zéro</string>
 </resources>

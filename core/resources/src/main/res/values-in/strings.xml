@@ -9433,4 +9433,8 @@
     <string name="image_ocr_text">Teks dari foto</string>
     <string name="auto_hdr">HDR otomatis</string>
     <string name="auto_hdr_sub">Beralih ke HDR saat melihat foto dengan peta penguatan</string>
+    <string name="hdr_gain_map_max_gain">%1$s× Keuntungan Maks</string>
+    <string name="hdr_gain_map_full_hdr">HDR penuh pada %1$s×</string>
+    <string name="app_theme_start_from_current">Dari saat ini</string>
+    <string name="app_theme_start_from_scratch">Dari awal</string>
 </resources>

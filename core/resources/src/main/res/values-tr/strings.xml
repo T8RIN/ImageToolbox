@@ -9434,4 +9434,8 @@
     <string name="image_ocr_text">Fotoğraftan metin</string>
     <string name="auto_hdr">Otomatik HDR</string>
     <string name="auto_hdr_sub">Fotoğrafları kazanç haritasıyla görüntülerken HDR\'ye geçin</string>
+    <string name="hdr_gain_map_max_gain">%1$s× Maksimum Kazanç</string>
+    <string name="hdr_gain_map_full_hdr">%1$s×\'da Tam HDR</string>
+    <string name="app_theme_start_from_current">Geçerli olandan</string>
+    <string name="app_theme_start_from_scratch">Sıfırdan</string>
 </resources>

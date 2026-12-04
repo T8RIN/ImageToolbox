@@ -9436,4 +9436,8 @@
     <string name="image_ocr_text">Тэкст з фота</string>
     <string name="auto_hdr">Аўтаматычны HDR</string>
     <string name="auto_hdr_sub">Пераключыцеся на HDR пры праглядзе фатаграфій з картай узмацнення</string>
+    <string name="hdr_gain_map_max_gain">%1$s× Макс. узмацненне</string>
+    <string name="hdr_gain_map_full_hdr">Поўны HDR пры %1$s×</string>
+    <string name="app_theme_start_from_current">Ад току</string>
+    <string name="app_theme_start_from_scratch">З нуля</string>
 </resources>

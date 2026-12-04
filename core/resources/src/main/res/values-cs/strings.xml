@@ -9436,4 +9436,8 @@
     <string name="image_ocr_text">Text z fotografie</string>
     <string name="auto_hdr">Automatické HDR</string>
     <string name="auto_hdr_sub">Při prohlížení fotografií s mapou zisku přepněte na HDR</string>
+    <string name="hdr_gain_map_max_gain">%1$s× maximální zisk</string>
+    <string name="hdr_gain_map_full_hdr">Full HDR při %1$s×</string>
+    <string name="app_theme_start_from_current">Z aktuálního</string>
+    <string name="app_theme_start_from_scratch">Od nuly</string>
 </resources>

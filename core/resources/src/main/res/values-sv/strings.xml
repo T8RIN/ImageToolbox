@@ -9434,4 +9434,8 @@
     <string name="image_ocr_text">Text från foto</string>
     <string name="auto_hdr">Automatisk HDR</string>
     <string name="auto_hdr_sub">Växla till HDR när du tittar på foton med en förstärkningskarta</string>
+    <string name="hdr_gain_map_max_gain">%1$s× Max förstärkning</string>
+    <string name="hdr_gain_map_full_hdr">Full HDR på %1$s×</string>
+    <string name="app_theme_start_from_current">Från nuvarande</string>
+    <string name="app_theme_start_from_scratch">Från grunden</string>
 </resources>

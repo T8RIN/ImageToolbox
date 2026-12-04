@@ -9434,4 +9434,8 @@
     <string name="image_ocr_text">Teksto mula sa larawan</string>
     <string name="auto_hdr">Awtomatikong HDR</string>
     <string name="auto_hdr_sub">Lumipat sa HDR kapag tumitingin ng mga larawang may mapa ng pakinabang</string>
+    <string name="hdr_gain_map_max_gain">%1$s× Max na Nakuha</string>
+    <string name="hdr_gain_map_full_hdr">Buong HDR sa %1$s×</string>
+    <string name="app_theme_start_from_current">Mula sa kasalukuyang</string>
+    <string name="app_theme_start_from_scratch">Mula sa simula</string>
 </resources>

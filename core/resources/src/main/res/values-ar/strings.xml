@@ -9438,4 +9438,8 @@
     <string name="image_ocr_text">النص من الصورة</string>
     <string name="auto_hdr">تقرير التنمية البشرية التلقائي</string>
     <string name="auto_hdr_sub">قم بالتبديل إلى HDR عند عرض الصور باستخدام خريطة الكسب</string>
+    <string name="hdr_gain_map_max_gain">%1$s× أقصى ربح</string>
+    <string name="hdr_gain_map_full_hdr">HDR كامل عند %1$s×</string>
+    <string name="app_theme_start_from_current">من الحالي</string>
+    <string name="app_theme_start_from_scratch">من الصفر</string>
 </resources>

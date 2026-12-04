@@ -9434,4 +9434,8 @@
     <string name="image_ocr_text">புகைப்படத்திலிருந்து உரை</string>
     <string name="auto_hdr">தானியங்கி HDR</string>
     <string name="auto_hdr_sub">ஆதாய வரைபடத்துடன் புகைப்படங்களைப் பார்க்கும்போது HDRக்கு மாறவும்</string>
+    <string name="hdr_gain_map_max_gain">%1$s× அதிகபட்ச ஆதாயம்</string>
+    <string name="hdr_gain_map_full_hdr">%1$s× இல் முழு HDR</string>
+    <string name="app_theme_start_from_current">மின்னோட்டத்திலிருந்து</string>
+    <string name="app_theme_start_from_scratch">புதிதாக</string>
 </resources>

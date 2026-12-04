@@ -9434,4 +9434,8 @@
     <string name="image_ocr_text">Teksti kuvasta</string>
     <string name="auto_hdr">Automaattinen HDR</string>
     <string name="auto_hdr_sub">Vaihda HDR-tilaan, kun katselet kuvia vahvistuskartalla</string>
+    <string name="hdr_gain_map_max_gain">%1$s× Max Gain</string>
+    <string name="hdr_gain_map_full_hdr">Full HDR %1$s×</string>
+    <string name="app_theme_start_from_current">Nykyisestä</string>
+    <string name="app_theme_start_from_scratch">tyhjästä</string>
 </resources>

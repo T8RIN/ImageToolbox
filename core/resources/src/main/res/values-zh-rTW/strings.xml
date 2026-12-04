@@ -9433,4 +9433,8 @@
     <string name="image_ocr_text">照片中的文字</string>
     <string name="auto_hdr">自動HDR</string>
     <string name="auto_hdr_sub">查看帶有增益圖的照片時切換到 HDR</string>
+    <string name="hdr_gain_map_max_gain">%1$s× 最大增益</string>
+    <string name="hdr_gain_map_full_hdr">%1$s× 的全 HDR</string>
+    <string name="app_theme_start_from_current">從目前</string>
+    <string name="app_theme_start_from_scratch">從頭開始</string>
 </resources>

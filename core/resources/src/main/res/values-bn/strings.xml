@@ -9434,4 +9434,8 @@
     <string name="image_ocr_text">ফটো থেকে পাঠ্য</string>
     <string name="auto_hdr">স্বয়ংক্রিয় এইচডিআর</string>
     <string name="auto_hdr_sub">একটি লাভ ম্যাপ সহ ফটো দেখার সময় HDR এ স্যুইচ করুন</string>
+    <string name="hdr_gain_map_max_gain">%1$s× সর্বোচ্চ লাভ</string>
+    <string name="hdr_gain_map_full_hdr">%1$s× এ সম্পূর্ণ HDR</string>
+    <string name="app_theme_start_from_current">বর্তমান থেকে</string>
+    <string name="app_theme_start_from_scratch">গোড়া থেকে</string>
 </resources>

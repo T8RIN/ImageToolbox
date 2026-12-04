@@ -9434,4 +9434,8 @@
     <string name="image_ocr_text">Text de la foto</string>
     <string name="auto_hdr">HDR automàtic</string>
     <string name="auto_hdr_sub">Canvia a HDR quan veus fotos amb un mapa de guany</string>
+    <string name="hdr_gain_map_max_gain">%1$s× Guany màxim</string>
+    <string name="hdr_gain_map_full_hdr">Full HDR a %1$s×</string>
+    <string name="app_theme_start_from_current">Del corrent</string>
+    <string name="app_theme_start_from_scratch">Des de zero</string>
 </resources>

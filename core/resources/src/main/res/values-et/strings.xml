@@ -9434,4 +9434,8 @@
     <string name="image_ocr_text">Tekst fotolt</string>
     <string name="auto_hdr">Automaatne HDR</string>
     <string name="auto_hdr_sub">Võimenduskaardiga fotode vaatamisel lülituge HDR-ile</string>
+    <string name="hdr_gain_map_max_gain">%1$s× Maksimaalne võimendus</string>
+    <string name="hdr_gain_map_full_hdr">Full HDR %1$s×</string>
+    <string name="app_theme_start_from_current">Praegusest</string>
+    <string name="app_theme_start_from_scratch">Nullist</string>
 </resources>

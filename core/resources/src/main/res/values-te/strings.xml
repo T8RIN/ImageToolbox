@@ -9434,4 +9434,8 @@
     <string name="image_ocr_text">ఫోటో నుండి వచనం</string>
     <string name="auto_hdr">ఆటోమేటిక్ HDR</string>
     <string name="auto_hdr_sub">గెయిన్ మ్యాప్‌తో ఫోటోలను వీక్షిస్తున్నప్పుడు HDRకి మారండి</string>
+    <string name="hdr_gain_map_max_gain">%1$s× గరిష్ట లాభం</string>
+    <string name="hdr_gain_map_full_hdr">%1$s× వద్ద పూర్తి HDR</string>
+    <string name="app_theme_start_from_current">కరెంట్ నుండి</string>
+    <string name="app_theme_start_from_scratch">మొదటి నుండి</string>
 </resources>

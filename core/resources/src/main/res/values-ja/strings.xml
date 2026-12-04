@@ -9433,4 +9433,8 @@
     <string name="image_ocr_text">写真からのテキスト</string>
     <string name="auto_hdr">自動HDR</string>
     <string name="auto_hdr_sub">ゲイン マップで写真を表示するときに HDR に切り替える</string>
+    <string name="hdr_gain_map_max_gain">%1$s× 最大ゲイン</string>
+    <string name="hdr_gain_map_full_hdr">フル HDR (%1$s×)</string>
+    <string name="app_theme_start_from_current">現在から</string>
+    <string name="app_theme_start_from_scratch">ゼロから</string>
 </resources>
