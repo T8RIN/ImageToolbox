@@ -99,6 +99,11 @@ class ThemeLibraryComponent @AssistedInject internal constructor(
 
     internal fun applyTheme(id: String) = runAction { appThemes.apply(id) }
 
+    internal fun reorderThemes(ids: List<String>) = componentScope.launch {
+        runSuspendCatching { appThemes.reorder(ids) }
+            .onFailure(AppToastHost::showFailureToast)
+    }
+
     internal fun deleteTheme(id: String) = runAction { appThemes.delete(id) }
 
     internal fun exportTheme(id: String, uri: Uri) = runAction {

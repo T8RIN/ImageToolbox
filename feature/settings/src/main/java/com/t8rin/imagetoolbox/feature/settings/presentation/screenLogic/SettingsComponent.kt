@@ -124,6 +124,11 @@ class SettingsComponent @AssistedInject internal constructor(
             .onFailure(AppToastHost::showFailureToast)
     }
 
+    internal fun reorderThemes(ids: List<String>) = componentScope.launch {
+        runSuspendCatching { appThemes.reorder(ids) }
+            .onFailure(AppToastHost::showFailureToast)
+    }
+
     val isImportingAppBackgroundPhoto = settingsManager.isImportingAppBackgroundPhoto
     val semanticSearchState = semanticSearchRepository.state
     val galleryOcrState = galleryOcrRepository.state

@@ -29,6 +29,7 @@ internal interface AppThemeRepository {
     suspend fun getTheme(id: String): AppTheme?
     suspend fun save(id: String?, name: String, appearance: AppAppearance): AppTheme
     suspend fun apply(id: String)
+    suspend fun reorder(ids: List<String>)
     suspend fun delete(id: String)
     suspend fun export(id: String, uri: String): SaveResult
     suspend fun share(id: String)

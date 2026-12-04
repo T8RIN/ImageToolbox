@@ -127,6 +127,18 @@ internal class AppThemeRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun reorder(ids: List<String>) {
+        withContext(defaultDispatcher) {
+            dataStore.edit { preferences ->
+                val themes = readThemes(preferences[SavedThemes])
+                val remaining = themes.associateBy(AppTheme::id).toMutableMap()
+                val ordered = ids.mapNotNull(remaining::remove).iterator()
+                val updated = themes.map { if (it.id in remaining) it else ordered.next() }
+                if (updated != themes) preferences[SavedThemes] = updated.toJson().toString()
+            }
+        }
+    }
+
     override suspend fun delete(id: String) {
         withContext(defaultDispatcher) {
             dataStore.edit { preferences ->

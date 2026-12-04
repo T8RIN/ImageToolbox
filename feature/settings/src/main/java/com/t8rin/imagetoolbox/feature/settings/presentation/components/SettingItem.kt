@@ -111,6 +111,7 @@ internal fun SettingItem(
                 AppThemesSettingItem(
                     themes = themes,
                     onThemeSelected = component::applyTheme,
+                    onThemeReorder = component::reorderThemes,
                     onClick = {
                         component.onNavigate(Screen.ThemeEditor())
                     }
