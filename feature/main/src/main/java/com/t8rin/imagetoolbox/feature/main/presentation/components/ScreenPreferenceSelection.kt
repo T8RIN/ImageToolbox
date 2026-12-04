@@ -92,6 +92,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.clipList
 import com.t8rin.imagetoolbox.core.ui.utils.helper.rememberClipboardData
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.widget.controls.rememberReorderScroll
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBadge
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedFloatingActionButton
@@ -219,7 +220,7 @@ internal fun RowScope.ScreenPreferenceSelection(
                         val data = rememberReorderableScreenList(currentScreenList)
                         var dragStartOrder by remember { mutableStateOf(data.value) }
                         val gridState = rememberLazyStaggeredGridState()
-                        val reorderScroll = rememberToolReorderScroll(gridState)
+                        val reorderScroll = rememberReorderScroll(gridState)
                         val haptics = LocalHapticFeedback.current
                         val state = rememberReorderableLazyStaggeredGridState(
                             lazyStaggeredGridState = gridState,

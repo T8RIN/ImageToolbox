@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.settings.presentation.components
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -38,11 +39,9 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,6 +49,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -70,10 +71,12 @@ import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
 import com.t8rin.imagetoolbox.core.ui.widget.AdaptiveLayoutScreen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.BottomButtonsBlock
+import com.t8rin.imagetoolbox.core.ui.widget.controls.rememberReorderScroll
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.longPress
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.other.SearchBar
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
@@ -81,15 +84,18 @@ import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
 import com.t8rin.imagetoolbox.feature.settings.domain.model.AppTheme
 import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.ThemeLibraryComponent
+import sh.calvin.reorderable.ReorderableItem
 
 @Composable
 internal fun ThemeLibraryContent(component: ThemeLibraryComponent) {
     val themes by component.themes.collectAsStateWithLifecycle()
     val isPortrait by isPortraitOrientationAsState()
-    val selectedIndex = themes.themes.indexOfFirst { it.id == themes.selectedId }
-    val listState =
-        rememberLazyListState(initialFirstVisibleItemIndex = selectedIndex.coerceAtLeast(0))
+    val haptics = LocalHapticFeedback.current
     var searching by rememberSaveable { mutableStateOf(false) }
+    val listState = rememberAppThemeListState(
+        themes = themes.themes,
+        selectedId = themes.selectedId.takeUnless { searching }
+    )
     var query by rememberSaveable { mutableStateOf("") }
     var showCreateDialog by rememberSaveable { mutableStateOf(false) }
     var exportingThemeId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -100,13 +106,10 @@ internal fun ThemeLibraryContent(component: ThemeLibraryComponent) {
         themes.themes.filter { it.name.contains(searchTerm, ignoreCase = true) }
     }
 
-    LaunchedEffect(themes.selectedId, selectedIndex, searching) {
-        if (!searching && selectedIndex >= 0 &&
-            listState.layoutInfo.visibleItemsInfo.none { it.key == themes.selectedId }
-        ) {
-            listState.animateScrollToItem(selectedIndex)
-        }
-    }
+    val reorderScroll = rememberReorderScroll(listState)
+    val (order, reorderableState) = rememberAppThemeOrder(listState, filteredThemes, reorderScroll)
+    val orderedThemes by order
+    var dragStartOrder by remember { mutableStateOf(orderedThemes) }
 
     val updateQuery: (String) -> Unit = {
         if (it != query) {
@@ -117,8 +120,7 @@ internal fun ThemeLibraryContent(component: ThemeLibraryComponent) {
     val onBack: () -> Unit = {
         if (searching) {
             searching = false
-            if (selectedIndex < 0) updateQuery("")
-            else query = ""
+            query = ""
         } else {
             component.onGoBack()
         }
@@ -217,6 +219,7 @@ internal fun ThemeLibraryContent(component: ThemeLibraryComponent) {
                 } else {
                     LazyColumn(
                         state = state,
+                        userScrollEnabled = !reorderableState.isAnyItemDragging,
                         modifier = Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(
                             start = 16.dp,
@@ -228,27 +231,54 @@ internal fun ThemeLibraryContent(component: ThemeLibraryComponent) {
                         flingBehavior = enhancedFlingBehavior()
                     ) {
                         itemsIndexed(
-                            filteredThemes,
-                            key = { _, theme -> theme.id }) { index, theme ->
-                            ThemeLibraryItem(
-                                theme = theme,
-                                selected = theme.id == themes.selectedId,
-                                shape = ShapeDefaults.byIndex(index, filteredThemes.size),
-                                modifier = Modifier.animateItem(),
-                                onSelect = { component.applyTheme(theme.id) },
-                                onEdit = { component.openEditor(theme.id) },
-                                onExport = {
-                                    if (exportingThemeId == null) {
-                                        exportingThemeId = theme.id
-                                        exportPicker.make(theme.fileName)
+                            orderedThemes,
+                            key = { _, theme -> theme.id }
+                        ) { index, theme ->
+                            ReorderableItem(reorderableState, key = theme.id) { isDragging ->
+                                ThemeLibraryItem(
+                                    theme = theme,
+                                    selected = theme.id == themes.selectedId,
+                                    shape = if (isDragging) ShapeDefaults.default
+                                    else ShapeDefaults.byIndex(index, orderedThemes.size),
+                                    modifier = Modifier
+                                        .draggableHandle(
+                                            enabled = orderedThemes.size > 1,
+                                            dragGestureDetector = reorderScroll.detector(theme.id),
+                                            onDragStarted = {
+                                                dragStartOrder = orderedThemes
+                                                haptics.longPress()
+                                            },
+                                            onDragStopped = {
+                                                val released = reorderScroll.finish(theme.id)
+                                                if (!released) {
+                                                    order.value = dragStartOrder
+                                                } else if (orderedThemes != dragStartOrder) {
+                                                    component.reorderThemes(
+                                                        orderedThemes.map(
+                                                            AppTheme::id
+                                                        )
+                                                    )
+                                                }
+                                            }
+                                        )
+                                        .scale(
+                                            animateFloatAsState(if (isDragging) 1.05f else 1f).value
+                                        ),
+                                    onSelect = { component.applyTheme(theme.id) },
+                                    onEdit = { component.openEditor(theme.id) },
+                                    onExport = {
+                                        if (exportingThemeId == null) {
+                                            exportingThemeId = theme.id
+                                            exportPicker.make(theme.fileName)
+                                        }
+                                    },
+                                    onShare = { component.shareTheme(theme.id) },
+                                    onDelete = {
+                                        themeToDelete = theme
+                                        showDeleteDialog = true
                                     }
-                                },
-                                onShare = { component.shareTheme(theme.id) },
-                                onDelete = {
-                                    themeToDelete = theme
-                                    showDeleteDialog = true
-                                }
-                            )
+                                )
+                            }
                         }
                     }
                 }

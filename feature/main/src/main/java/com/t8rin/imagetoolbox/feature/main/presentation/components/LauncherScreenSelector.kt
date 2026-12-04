@@ -80,6 +80,7 @@ import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsS
 import com.t8rin.imagetoolbox.core.ui.theme.blend
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.widget.controls.rememberReorderScroll
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
@@ -112,7 +113,7 @@ internal fun LauncherScreenSelector(
     val data = rememberReorderableScreenList(screenList)
     var dragStartOrder by remember { mutableStateOf(data.value) }
     val gridState = rememberLazyGridState()
-    val reorderScroll = rememberToolReorderScroll(gridState)
+    val reorderScroll = rememberReorderScroll(gridState)
     val haptics = LocalHapticFeedback.current
     val state = rememberReorderableLazyGridState(
         lazyGridState = gridState,

@@ -15,11 +15,12 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.feature.main.presentation.components
+package com.t8rin.imagetoolbox.core.ui.widget.controls
 
 import androidx.compose.foundation.MutatePriority
 import androidx.compose.foundation.gestures.ScrollScope
 import androidx.compose.foundation.gestures.ScrollableState
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.runtime.Composable
@@ -32,12 +33,12 @@ import kotlinx.coroutines.flow.first
 import sh.calvin.reorderable.DragGestureDetector
 
 @Composable
-internal fun rememberToolReorderScroll(
-    state: LazyStaggeredGridState
-): ToolReorderScroll = remember(state) {
-    ToolReorderScroll(state) { key, delta ->
+fun rememberReorderScroll(
+    state: LazyListState
+): ReorderScroll = remember(state) {
+    ReorderScroll(state) { key, delta ->
         with(state.layoutInfo) {
-            limitToolScroll(
+            limitReorderScroll(
                 delta = delta,
                 key = key,
                 items = visibleItemsInfo,
@@ -47,20 +48,20 @@ internal fun rememberToolReorderScroll(
                 lastIndex = totalItemsCount - 1,
                 itemKey = { it.key },
                 itemIndex = { it.index },
-                itemTop = { it.offset.y },
-                itemBottom = { it.offset.y + it.size.height }
+                itemStart = { it.offset },
+                itemEnd = { it.offset + it.size }
             )
         }
     }
 }
 
 @Composable
-internal fun rememberToolReorderScroll(
-    state: LazyGridState
-): ToolReorderScroll = remember(state) {
-    ToolReorderScroll(state) { key, delta ->
+fun rememberReorderScroll(
+    state: LazyStaggeredGridState
+): ReorderScroll = remember(state) {
+    ReorderScroll(state) { key, delta ->
         with(state.layoutInfo) {
-            limitToolScroll(
+            limitReorderScroll(
                 delta = delta,
                 key = key,
                 items = visibleItemsInfo,
@@ -70,26 +71,49 @@ internal fun rememberToolReorderScroll(
                 lastIndex = totalItemsCount - 1,
                 itemKey = { it.key },
                 itemIndex = { it.index },
-                itemTop = { it.offset.y },
-                itemBottom = { it.offset.y + it.size.height }
+                itemStart = { it.offset.y },
+                itemEnd = { it.offset.y + it.size.height }
             )
         }
     }
 }
 
-internal class ToolReorderScroll(
+@Composable
+fun rememberReorderScroll(
+    state: LazyGridState
+): ReorderScroll = remember(state) {
+    ReorderScroll(state) { key, delta ->
+        with(state.layoutInfo) {
+            limitReorderScroll(
+                delta = delta,
+                key = key,
+                items = visibleItemsInfo,
+                firstOffset = viewportStartOffset,
+                lastOffset = viewportEndOffset,
+                contentEnd = viewportEndOffset - afterContentPadding,
+                lastIndex = totalItemsCount - 1,
+                itemKey = { it.key },
+                itemIndex = { it.index },
+                itemStart = { it.offset.y },
+                itemEnd = { it.offset.y + it.size.height }
+            )
+        }
+    }
+}
+
+class ReorderScroll internal constructor(
     private val state: ScrollableState,
-    private val limitScroll: (Int, Float) -> Float
+    private val limitScroll: (Any, Float) -> Float
 ) : ScrollableState by state {
     private val scrollScope = MutableStateFlow<ScrollScope?>(null)
-    private var activeKey: Int? = null
-    private var releasedKey: Int? = null
+    private var activeKey: Any? = null
+    private var releasedKey: Any? = null
 
     @Composable
     fun LockWhileDragging(isDragging: Boolean) {
         LaunchedEffect(this, isDragging) {
             if (isDragging) {
-                // The reorder scroller owns the grid until this gesture finishes.
+                // The reorder scroller owns the list until this gesture finishes.
                 state.scroll(MutatePriority.PreventUserInput) {
                     scrollScope.value = this
                     try {
@@ -120,7 +144,7 @@ internal class ToolReorderScroll(
         })
     }
 
-    fun detector(key: Int): DragGestureDetector =
+    fun detector(key: Any): DragGestureDetector =
         DragGestureDetector { onStart, onEnd, onCancel, onDrag ->
             with(DragGestureDetector.LongPress) {
                 detect(
@@ -139,7 +163,7 @@ internal class ToolReorderScroll(
             }
         }
 
-    fun finish(key: Int): Boolean {
+    fun finish(key: Any): Boolean {
         if (activeKey != key) return false
         val released = releasedKey == key
         activeKey = null
@@ -148,9 +172,9 @@ internal class ToolReorderScroll(
     }
 }
 
-private inline fun <T> limitToolScroll(
+private inline fun <T> limitReorderScroll(
     delta: Float,
-    key: Int,
+    key: Any,
     items: List<T>,
     firstOffset: Int,
     lastOffset: Int,
@@ -158,19 +182,19 @@ private inline fun <T> limitToolScroll(
     lastIndex: Int,
     itemKey: (T) -> Any,
     itemIndex: (T) -> Int,
-    itemTop: (T) -> Int,
-    itemBottom: (T) -> Int
+    itemStart: (T) -> Int,
+    itemEnd: (T) -> Int
 ): Float {
     val dragged = items.firstOrNull { itemKey(it) == key } ?: return 0f
     return if (delta > 0f) {
-        val visibleRoom = itemBottom(dragged) - firstOffset - 1
+        val visibleRoom = itemEnd(dragged) - firstOffset - 1
         val contentRoom = if (items.any { itemIndex(it) == lastIndex }) {
-            items.maxOf { itemBottom(it) } - contentEnd
+            items.maxOf { itemEnd(it) } - contentEnd
         } else Int.MAX_VALUE
         delta.coerceAtMost(minOf(visibleRoom, contentRoom).coerceAtLeast(0).toFloat())
     } else {
-        val visibleRoom = lastOffset - itemTop(dragged) - 1
-        val contentRoom = items.firstOrNull { itemIndex(it) == 0 }?.let { -itemTop(it) }
+        val visibleRoom = lastOffset - itemStart(dragged) - 1
+        val contentRoom = items.firstOrNull { itemIndex(it) == 0 }?.let { -itemStart(it) }
             ?: Int.MAX_VALUE
         delta.coerceAtLeast(-minOf(visibleRoom, contentRoom).coerceAtLeast(0).toFloat())
     }
