@@ -18,7 +18,6 @@
 package com.t8rin.imagetoolbox.core.ui.widget.image
 
 import android.content.pm.ActivityInfo
-import android.graphics.Bitmap
 import android.os.Build
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -29,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,11 +43,15 @@ import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.window.DialogWindowProvider
+import coil3.BitmapImage
 import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImageModelEqualityDelegate
@@ -57,16 +61,10 @@ import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import coil3.request.crossfade
 import coil3.request.transformations
-import coil3.toBitmap
 import coil3.transform.Transformation
-import com.t8rin.imagetoolbox.core.domain.transformation.GenericTransformation
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.findActivity
-import com.t8rin.imagetoolbox.core.ui.utils.helper.toCoil
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shimmer
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.transparencyChecker
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalCoilApi::class)
 @Composable
@@ -96,15 +94,18 @@ fun Picture(
     showTransparencyChecker: Boolean = true,
     isLoadingFromDifferentPlace: Boolean = false,
     enableUltraHDRSupport: Boolean = false,
-    enableUltraHDRSupportTransformation: Boolean = enableUltraHDRSupport,
     size: Int? = null,
-    contentPadding: PaddingValues = PaddingValues()
+    contentPadding: PaddingValues = PaddingValues(),
+    onHdrGainmapChanged: ((Boolean) -> Unit)? = null
 ) {
     CompositionLocalProvider(
         LocalAsyncImageModelEqualityDelegate provides AsyncImageModelEqualityDelegate.AllProperties
     ) {
         when (model) {
             is ImageBitmap -> {
+                if (enableUltraHDRSupport && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    PictureHdrMode(model.asAndroidBitmap().hasGainmap(), onHdrGainmapChanged)
+                }
                 Image(
                     bitmap = model,
                     contentDescription = contentDescription,
@@ -166,7 +167,7 @@ fun Picture(
                     showTransparencyChecker = showTransparencyChecker,
                     isLoadingFromDifferentPlace = isLoadingFromDifferentPlace,
                     enableUltraHDRSupport = enableUltraHDRSupport,
-                    enableUltraHDRSupportTransformation = enableUltraHDRSupportTransformation,
+                    onHdrGainmapChanged = onHdrGainmapChanged,
                     size = size,
                     contentPadding = contentPadding
                 )
@@ -200,7 +201,7 @@ private fun CoilPicture(
     showTransparencyChecker: Boolean,
     isLoadingFromDifferentPlace: Boolean,
     enableUltraHDRSupport: Boolean,
-    enableUltraHDRSupportTransformation: Boolean,
+    onHdrGainmapChanged: ((Boolean) -> Unit)?,
     size: Int?,
     contentPadding: PaddingValues = PaddingValues()
 ) {
@@ -214,22 +215,6 @@ private fun CoilPicture(
 
     var isSuccess by remember { mutableStateOf(false) }
 
-    val hdrTransformation = remember(context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && enableUltraHDRSupport && enableUltraHDRSupportTransformation) {
-            listOf(
-                GenericTransformation<Bitmap> { bitmap ->
-                    withContext(Dispatchers.Main.immediate) {
-                        delay(1000)
-                        context.findActivity()?.window?.colorMode = if (bitmap.hasGainmap()) {
-                            ActivityInfo.COLOR_MODE_HDR
-                        } else ActivityInfo.COLOR_MODE_DEFAULT
-                    }
-                    bitmap
-                }.toCoil()
-            )
-        } else emptyList()
-    }
-
     val request = model as? ImageRequest
         ?: remember(
             context,
@@ -237,28 +222,26 @@ private fun CoilPicture(
             crossfadeEnabled,
             allowHardware,
             transformations,
-            hdrTransformation,
             size
         ) {
             ImageRequest.Builder(context)
                 .data(model)
                 .crossfade(crossfadeEnabled)
                 .allowHardware(allowHardware)
-                .transformations(
-                    (transformations ?: emptyList()) + hdrTransformation
-                )
+                .transformations(transformations.orEmpty())
                 .apply {
                     size?.let { size(it) }
                 }
                 .build()
         }
 
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && enableUltraHDRSupport) {
-        DisposableEffect(model) {
-            onDispose {
-                context.findActivity()?.window?.colorMode = ActivityInfo.COLOR_MODE_DEFAULT
-            }
-        }
+    var hasGainmap by remember(request) { mutableStateOf<Boolean?>(null) }
+
+    if (enableUltraHDRSupport && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        PictureHdrMode(
+            hasGainmap = hasGainmap,
+            onHdrGainmapChanged = onHdrGainmapChanged
+        )
     }
 
     val imageModifier = modifier
@@ -284,6 +267,15 @@ private fun CoilPicture(
             contentDescription = contentDescription,
             onState = {
                 isSuccess = it is AsyncImagePainter.State.Success
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    hasGainmap = when (it) {
+                        is AsyncImagePainter.State.Success ->
+                            (it.result.image as? BitmapImage)?.bitmap?.hasGainmap() == true
+
+                        is AsyncImagePainter.State.Error -> false
+                        else -> null
+                    }
+                }
 
                 painterState = if (error != null || loading != null || success != null) it else null
 
@@ -295,12 +287,6 @@ private fun CoilPicture(
                     }
 
                     is AsyncImagePainter.State.Success -> {
-                        if (model is ImageRequest && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && enableUltraHDRSupport) {
-                            context.findActivity()?.window?.colorMode =
-                                if (it.result.image.toBitmap(400, 400).hasGainmap()) {
-                                    ActivityInfo.COLOR_MODE_HDR
-                                } else ActivityInfo.COLOR_MODE_DEFAULT
-                        }
                         shimmerVisible = false
                         onSuccess?.invoke(it)
                         onState?.invoke(it)
@@ -340,6 +326,42 @@ private fun CoilPicture(
             shimmerVisible = false
             shimmerVisible = true
             errorOccurred = false
+        }
+    }
+}
+
+@Composable
+fun rememberPictureHdrMode(visible: Boolean): (Boolean) -> Unit {
+    val hasGainmap = remember(visible) { mutableStateOf(false) }
+    if (visible) HdrWindowMode(hasGainmap.value)
+    return remember(hasGainmap) { { hasGainmap.value = it } }
+}
+
+@Composable
+private fun PictureHdrMode(hasGainmap: Boolean?, onHdrGainmapChanged: ((Boolean) -> Unit)?) {
+    if (onHdrGainmapChanged == null) {
+        HdrWindowMode(hasGainmap)
+    } else if (hasGainmap != null) {
+        SideEffect { onHdrGainmapChanged(hasGainmap) }
+    }
+}
+
+@Composable
+private fun HdrWindowMode(hasGainmap: Boolean?) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return
+
+    val window = (LocalView.current.parent as? DialogWindowProvider)?.window
+        ?: LocalContext.current.findActivity()?.window ?: return
+    val originalColorMode = remember(window) { window.colorMode }
+    DisposableEffect(window) {
+        onDispose {
+            if (window.colorMode != originalColorMode) window.colorMode = originalColorMode
+        }
+    }
+    if (hasGainmap != null) {
+        val colorMode = if (hasGainmap) ActivityInfo.COLOR_MODE_HDR else originalColorMode
+        SideEffect {
+            if (window.colorMode != colorMode) window.colorMode = colorMode
         }
     }
 }

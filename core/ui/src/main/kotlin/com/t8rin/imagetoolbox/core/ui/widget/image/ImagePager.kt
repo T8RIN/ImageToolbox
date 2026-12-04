@@ -121,6 +121,7 @@ fun ImagePager(
     val useOpaqueBackground = LocalSettingsState.current.useOpaqueImageViewerBackground
 
     FullscreenPopup {
+        val updateHdrMode = rememberPictureHdrMode(visible)
         var predictiveBackProgress by remember {
             mutableFloatStateOf(0f)
         }
@@ -262,8 +263,8 @@ fun ImagePager(
                                         hideControls = !hideControls
                                     }
                                 ),
-                            enableUltraHDRSupport = true,
-                            enableUltraHDRSupportTransformation = false,
+                            enableUltraHDRSupport = visible && page == pagerState.currentPage,
+                            onHdrGainmapChanged = updateHdrMode,
                             contentScale = ContentScale.Fit,
                             shape = RectangleShape,
                             onLoading = {

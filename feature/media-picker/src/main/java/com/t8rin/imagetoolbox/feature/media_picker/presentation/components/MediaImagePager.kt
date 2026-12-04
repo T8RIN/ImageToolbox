@@ -107,6 +107,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.image.ImageViewerError
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImageViewerTitle
 import com.t8rin.imagetoolbox.core.ui.widget.image.MetadataPreviewButton
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
+import com.t8rin.imagetoolbox.core.ui.widget.image.rememberPictureHdrMode
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.toShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.withLayoutCorners
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.Media
@@ -138,6 +139,7 @@ internal fun MediaImagePager(
     val useOpaqueBackground = LocalSettingsState.current.useOpaqueImageViewerBackground
 
     FullscreenPopup {
+        val updateHdrMode = rememberPictureHdrMode(visible)
         var predictiveBackProgress by remember {
             mutableFloatStateOf(0f)
         }
@@ -278,8 +280,8 @@ internal fun MediaImagePager(
                                         hideControls = !hideControls
                                     }
                                 ),
-                            enableUltraHDRSupport = true,
-                            enableUltraHDRSupportTransformation = false,
+                            enableUltraHDRSupport = visible && page == pagerState.currentPage,
+                            onHdrGainmapChanged = updateHdrMode,
                             contentScale = ContentScale.Fit,
                             shape = RectangleShape,
                             onLoading = {
