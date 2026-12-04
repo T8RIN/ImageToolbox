@@ -143,17 +143,36 @@ fun ImageToolboxThemeSurface(
     )
     val transparency = remember { mutableFloatStateOf(background.transparency) }
     val blurRadius = remember { mutableIntStateOf(background.blurRadius) }
-    LaunchedEffect(background.transparency) { transparency.floatValue = background.transparency }
-    LaunchedEffect(background.blurRadius) { blurRadius.intValue = background.blurRadius }
-    val hasBackdrop by remember { derivedStateOf { transparency.floatValue > 0f && visibility > 0f } }
-    val savedTransparency = rememberUpdatedState(background.transparency)
-    val animateContainerColors = remember {
-        derivedStateOf { visibility == 1f && transparency.floatValue == savedTransparency.value }
+
+    LaunchedEffect(background.transparency) {
+        transparency.floatValue = background.transparency
     }
+    LaunchedEffect(background.blurRadius) {
+        blurRadius.intValue = background.blurRadius
+    }
+
+    val hasBackdrop by remember {
+        derivedStateOf {
+            transparency.floatValue > 0f && visibility > 0f
+        }
+    }
+
+    val savedTransparency = rememberUpdatedState(background.transparency)
+
+    val animateContainerColors = remember {
+        derivedStateOf {
+            visibility == 1f && transparency.floatValue == savedTransparency.value
+        }
+    }
+
     val backdrop = if (hasBackdrop) rememberAppBackgroundBackdrop(animateContainerColors) else null
-    val backgroundColors = if (
-        background.hasBackgroundColors && !settingsState.isDynamicColors
-    ) rememberAppBackgroundColors(background) else null
+
+    val backgroundColors = if (background.hasBackgroundColors && !settingsState.isDynamicColors) {
+        rememberAppBackgroundColors(background)
+    } else {
+        null
+    }
+
     CompositionLocalProvider(
         LocalSettingsState provides remember(settingsState, backgroundColors) {
             if (backgroundColors != null) settingsState.copy(appColorTuple = backgroundColors)
