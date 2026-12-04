@@ -9430,4 +9430,7 @@
     <string name="overscroll_spring_sub">Siz çekerken listeyi uzatır ve serbest bırakıldığında hafif bir sıçrama sağlar</string>
     <string name="overscroll_zoom_out">Uzaklaştır</string>
     <string name="overscroll_zoom_out_sub">Siz kenarı geçerken tüm listeyi hafifçe küçültür</string>
+    <string name="hdr_gain_map">HDR Kazanç Haritası</string>
+    <string name="hdr_gain_map_present">Sunmak</string>
+    <string name="image_ocr_text">Fotoğraftan metin</string>
 </resources>

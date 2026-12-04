@@ -9432,4 +9432,7 @@
     <string name="overscroll_spring_sub">Ištempia sąrašą traukiant ir lengvai atšoka jį atleidus</string>
     <string name="overscroll_zoom_out">Sumažinti</string>
     <string name="overscroll_zoom_out_sub">Traukiant už krašto, visas sąrašas šiek tiek susitraukia</string>
+    <string name="hdr_gain_map">HDR stiprinimo žemėlapis</string>
+    <string name="hdr_gain_map_present">Pateikti</string>
+    <string name="image_ocr_text">Tekstas iš nuotraukos</string>
 </resources>

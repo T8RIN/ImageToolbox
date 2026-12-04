@@ -33,13 +33,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -49,6 +52,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.domain.image.Metadata
@@ -59,14 +63,18 @@ import com.t8rin.imagetoolbox.core.domain.utils.humanFileSize
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.ContentCopy
 import com.t8rin.imagetoolbox.core.resources.icons.DataObject
 import com.t8rin.imagetoolbox.core.resources.icons.Delete
 import com.t8rin.imagetoolbox.core.resources.icons.EditCalendar
 import com.t8rin.imagetoolbox.core.resources.icons.Event
 import com.t8rin.imagetoolbox.core.resources.icons.Exif
+import com.t8rin.imagetoolbox.core.resources.icons.File
+import com.t8rin.imagetoolbox.core.resources.icons.FilterHdr
 import com.t8rin.imagetoolbox.core.resources.icons.FolderOpen
 import com.t8rin.imagetoolbox.core.resources.icons.ImageResize
 import com.t8rin.imagetoolbox.core.resources.icons.Info
+import com.t8rin.imagetoolbox.core.resources.icons.Palette
 import com.t8rin.imagetoolbox.core.resources.icons.Restore
 import com.t8rin.imagetoolbox.core.resources.icons.Share
 import com.t8rin.imagetoolbox.core.resources.icons.Star
@@ -85,12 +93,14 @@ import com.t8rin.imagetoolbox.core.ui.theme.tertiaryContainerFixed
 import com.t8rin.imagetoolbox.core.ui.utils.helper.Clipboard
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.localizedName
 import com.t8rin.imagetoolbox.core.ui.utils.provider.ProvideContainerDefaults
+import com.t8rin.imagetoolbox.core.ui.utils.provider.rememberImageColorInfoAsState
 import com.t8rin.imagetoolbox.core.ui.utils.provider.rememberImageMetadataAsState
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.other.ExpandableItem
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemDefaults
@@ -119,7 +129,8 @@ fun MetadataPreviewButton(
     isTrashed: Boolean = false,
     onFavoriteChange: ((Uri, Boolean) -> Unit)? = null,
     onTrash: ((Uri) -> Unit)? = null,
-    onDelete: ((Uri) -> Unit)? = null
+    onDelete: ((Uri) -> Unit)? = null,
+    loadRecognizedText: (suspend () -> String?)? = null
 ) {
     AnimatedContent(
         targetState = uri,
@@ -303,27 +314,58 @@ fun MetadataPreviewButton(
                     }
                 },
             ) {
+                val colorInfo by rememberImageColorInfoAsState(
+                    uri = uri,
+                    mimeType = info.mimeType,
+                    enabled = showExif
+                )
+                val details = info.data + listOfNotNull(
+                    colorInfo?.colorSpace?.let {
+                        Triple(R.string.tag_color_space, it, Icons.Outlined.Palette)
+                    },
+                    if (colorInfo?.hasGainmap == true) {
+                        Triple(
+                            R.string.hdr_gain_map,
+                            stringResource(R.string.hdr_gain_map_present),
+                            Icons.Rounded.FilterHdr
+                        )
+                    } else null
+                )
+                val recognizedText = loadRecognizedText?.let { load ->
+                    key(uri, load) {
+                        produceState<String?>(null) { value = load() }.value
+                    }
+                }
                 val hasExif = tagMap.isNotEmpty()
+                val fieldCount = details.size + if (hasExif) 1 else 0
 
                 LazyColumn(
                     contentPadding = PaddingValues(12.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                     flingBehavior = enhancedFlingBehavior()
                 ) {
-                    itemsIndexed(info.data) { index, (name, value, icon) ->
+                    if (recognizedText != null) {
+                        item(key = R.string.image_ocr_text) {
+                            RecognizedTextField(recognizedText)
+                        }
+                    }
+
+                    itemsIndexed(
+                        details,
+                        key = { _, (name) -> name }) { index, (name, value, icon) ->
                         ValueField(
                             title = stringResource(name),
                             value = value,
                             icon = icon,
                             shape = ShapeDefaults.byIndex(
                                 index = index,
-                                size = info.data.size + if (hasExif) 1 else 0
+                                size = fieldCount
                             )
                         )
                     }
 
                     if (hasExif) {
-                        item {
+                        item(key = R.string.metadata) {
                             ExpandableItem(
                                 initialState = true,
                                 visibleContent = {
@@ -368,6 +410,49 @@ fun MetadataPreviewButton(
 }
 
 @Composable
+private fun RecognizedTextField(text: String) {
+    ExpandableItem(
+        visibleContent = {
+            TitleItem(
+                icon = Icons.Outlined.TextSearch,
+                text = stringResource(R.string.image_ocr_text),
+                iconEndPadding = 14.dp,
+                modifier = Modifier.padding(10.dp)
+            )
+        },
+        expandableContent = {
+            Row(
+                modifier = Modifier
+                    .padding(horizontal = 8.dp)
+                    .fillMaxWidth()
+                    .container(
+                        shape = ShapeDefaults.small,
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        resultPadding = 12.dp
+                    ),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                SelectionContainer(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = text,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Start,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+                EnhancedIconButton(onClick = { Clipboard.copy(text) }) {
+                    Icon(
+                        imageVector = Icons.Rounded.ContentCopy,
+                        contentDescription = null
+                    )
+                }
+            }
+        }
+    )
+}
+
+@Composable
 private fun ValueField(
     title: String,
     value: String,
@@ -400,7 +485,7 @@ private data class UriInfo(
                 Triple(
                     first = R.string.filename,
                     second = it,
-                    third = Icons.Outlined.TextSearch
+                    third = Icons.Outlined.File
                 )
             )
         }

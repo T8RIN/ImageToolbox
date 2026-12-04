@@ -9430,4 +9430,7 @@
     <string name="overscroll_spring_sub">Iniuunat ang listahan habang hinihila mo at binibigyan ito ng kaunting bounce sa paglabas</string>
     <string name="overscroll_zoom_out">Mag-zoom Out</string>
     <string name="overscroll_zoom_out_sub">Bahagyang lumiliit ang buong listahan habang hinihila mo ang gilid</string>
+    <string name="hdr_gain_map">HDR Gain Map</string>
+    <string name="hdr_gain_map_present">Present</string>
+    <string name="image_ocr_text">Teksto mula sa larawan</string>
 </resources>

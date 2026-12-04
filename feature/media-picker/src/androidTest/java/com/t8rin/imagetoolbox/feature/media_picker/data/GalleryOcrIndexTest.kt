@@ -23,6 +23,7 @@ import com.t8rin.imagetoolbox.feature.media_picker.domain.model.Media
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -56,6 +57,10 @@ class GalleryOcrIndexTest {
 
         val photos = listOf(recognized, blank, partial, missing)
         assertEquals(listOf(recognized, partial), index.search(null, photos))
+        assertEquals("Station", index.getRecognizedText(partial))
+        assertNull(index.getRecognizedText(blank))
+        assertNull(index.getRecognizedText(missing))
+        assertNull(index.getRecognizedText(recognized.copy(isTrashed = true)))
         assertTrue(index.search("", photos).isEmpty())
         assertTrue(
             index.search(
@@ -78,15 +83,13 @@ class GalleryOcrIndexTest {
     @Test
     fun textSurvivesReopeningAndMatchesUnicodeCaseAndWhitespace() = runBlocking {
         val photo = media(1)
-        index.put(
-            GalleryOcrIndex.Pending(photo),
-            GalleryOcrIndex.Status.Text,
-            "ВСТРЕЧА\nВ ПЯТНИЦУ １２"
-        )
+        val text = "ВСТРЕЧА\nВ ПЯТНИЦУ １２"
+        index.put(GalleryOcrIndex.Pending(photo), GalleryOcrIndex.Status.Text, text)
         index.close()
         index = GalleryOcrIndex(context, name)
 
         assertEquals(listOf(photo), index.search("встреча  в пятницу 12", listOf(photo)))
+        assertEquals(text, index.getRecognizedText(photo))
         assertTrue(index.pending(listOf(photo)).isEmpty())
         assertTrue(index.search("другая надпись", listOf(photo)).isEmpty())
     }
@@ -105,9 +108,11 @@ class GalleryOcrIndexTest {
             photo.copy(mimeType = "image/jpeg")
         ).forEach { changed ->
             assertTrue(index.search("old text", listOf(changed)).isEmpty())
+            assertNull(index.getRecognizedText(changed))
         }
         index.writableDatabase.execSQL("UPDATE photos SET pipeline = -1")
         assertTrue(index.search("old text", listOf(photo)).isEmpty())
+        assertNull(index.getRecognizedText(photo))
         assertEquals(listOf(pending), index.pending(listOf(photo)))
         index.put(pending, GalleryOcrIndex.Status.Text, "new text")
         assertTrue(index.search("old text", listOf(photo)).isEmpty())

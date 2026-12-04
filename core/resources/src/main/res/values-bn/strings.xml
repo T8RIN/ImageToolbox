@@ -9430,4 +9430,7 @@
     <string name="overscroll_spring_sub">আপনি টানানোর সাথে সাথে তালিকাটিকে প্রসারিত করে এবং রিলিজের সময় এটিকে হালকা বাউন্স দেয়</string>
     <string name="overscroll_zoom_out">জুম আউট করুন</string>
     <string name="overscroll_zoom_out_sub">আপনি প্রান্তটি অতিক্রম করার সাথে সাথে পুরো তালিকাটিকে সামান্য সঙ্কুচিত করে</string>
+    <string name="hdr_gain_map">HDR লাভ মানচিত্র</string>
+    <string name="hdr_gain_map_present">বর্তমান</string>
+    <string name="image_ocr_text">ফটো থেকে পাঠ্য</string>
 </resources>

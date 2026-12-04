@@ -9434,4 +9434,7 @@
     <string name="overscroll_spring_sub">يقوم بتمديد القائمة أثناء السحب ويمنحها ارتدادًا خفيفًا عند تحريرها</string>
     <string name="overscroll_zoom_out">تصغير</string>
     <string name="overscroll_zoom_out_sub">يؤدي ذلك إلى تقليص القائمة بأكملها قليلاً أثناء تجاوز الحافة</string>
+    <string name="hdr_gain_map">خريطة مكاسب HDR</string>
+    <string name="hdr_gain_map_present">حاضر</string>
+    <string name="image_ocr_text">النص من الصورة</string>
 </resources>

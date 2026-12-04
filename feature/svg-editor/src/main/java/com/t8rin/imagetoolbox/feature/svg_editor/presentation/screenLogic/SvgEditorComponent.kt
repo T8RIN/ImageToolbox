@@ -22,6 +22,7 @@ import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.net.toUri
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
@@ -34,6 +35,7 @@ import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
@@ -48,6 +50,7 @@ class SvgEditorComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted initialUri: Uri?,
     @Assisted val onGoBack: () -> Unit,
+    @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
     private val imageGetter: ImageGetter<Bitmap>,
     private val shareProvider: ShareProvider,
@@ -162,6 +165,14 @@ class SvgEditorComponent @AssistedInject internal constructor(
         }
     }
 
+    fun cacheSvg(onComplete: (Uri) -> Unit) {
+        val name = filename
+        withSvgBytes { bytes ->
+            shareProvider.cacheByteArray(byteArray = bytes, filename = name)
+                ?.toUri()?.let(onComplete)
+        }
+    }
+
     private fun withSvgBytes(action: suspend (ByteArray) -> Unit) {
         if (!canSave) return
         val text = source
@@ -203,7 +214,8 @@ class SvgEditorComponent @AssistedInject internal constructor(
         operator fun invoke(
             componentContext: ComponentContext,
             initialUri: Uri?,
-            onGoBack: () -> Unit
+            onGoBack: () -> Unit,
+            onNavigate: (Screen) -> Unit
         ): SvgEditorComponent
     }
 

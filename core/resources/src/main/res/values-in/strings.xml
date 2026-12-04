@@ -9429,4 +9429,7 @@
     <string name="overscroll_spring_sub">Regangkan daftar saat Anda menariknya dan berikan sedikit pantulan saat dilepaskan</string>
     <string name="overscroll_zoom_out">Perkecil</string>
     <string name="overscroll_zoom_out_sub">Sedikit menyusutkan seluruh daftar saat Anda melewati tepinya</string>
+    <string name="hdr_gain_map">Peta Keuntungan HDR</string>
+    <string name="hdr_gain_map_present">Hadiah</string>
+    <string name="image_ocr_text">Teks dari foto</string>
 </resources>

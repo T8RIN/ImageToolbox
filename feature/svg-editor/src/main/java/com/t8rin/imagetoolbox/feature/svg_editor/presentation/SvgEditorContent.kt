@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.svg_editor.presentation
 
+import android.net.Uri
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -39,6 +40,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -69,6 +71,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
+import com.t8rin.imagetoolbox.core.ui.widget.sheets.ProcessImagesPreferenceSheet
 import com.t8rin.imagetoolbox.core.ui.widget.sheets.ZoomModalSheet
 import com.t8rin.imagetoolbox.core.ui.widget.text.CodeTextField
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
@@ -79,6 +82,7 @@ import com.t8rin.imagetoolbox.feature.svg_editor.presentation.screenLogic.SvgEdi
 fun SvgEditorContent(component: SvgEditorComponent) {
     var showExitDialog by rememberSaveable { mutableStateOf(false) }
     var showZoomSheet by rememberSaveable { mutableStateOf(false) }
+    var editSheetData by remember { mutableStateOf(emptyList<Uri>()) }
 
     val picker = rememberFilePicker(
         mimeType = MimeType.Svg,
@@ -115,7 +119,8 @@ fun SvgEditorContent(component: SvgEditorComponent) {
             }
             ShareButton(
                 enabled = component.canSave,
-                onShare = component::shareSvg
+                onShare = component::shareSvg,
+                onEdit = { component.cacheSvg { editSheetData = listOf(it) } }
             )
             if (isPortrait) {
                 UndoRedoButtons(
@@ -226,6 +231,12 @@ fun SvgEditorContent(component: SvgEditorComponent) {
         isLoading = component.isImageLoading
     )
 
+    ProcessImagesPreferenceSheet(
+        uris = editSheetData,
+        visible = editSheetData.isNotEmpty(),
+        onDismiss = { editSheetData = emptyList() },
+        onNavigate = component.onNavigate
+    )
     ZoomModalSheet(
         data = component.previewBitmap,
         visible = showZoomSheet,

@@ -406,6 +406,9 @@ class MediaPickerComponent @AssistedInject internal constructor(
         }
     }
 
+    internal suspend fun getRecognizedText(media: Media): String? =
+        runSuspendCatching { galleryOcrRepository.getRecognizedText(media) }.getOrNull()
+
     fun setSemanticSearchAutoIndexing(enabled: Boolean) = runSemanticSearchOperation {
         if (!enabled) faceDownloadJob?.cancel()
         settingsManager.setSemanticSearchEnabled(enabled)

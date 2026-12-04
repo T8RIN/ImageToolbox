@@ -95,6 +95,7 @@ internal fun BoxScope.MediaPickerGrid(
     onRequestManagePermission: () -> Unit,
     isManagePermissionAllowed: Boolean,
     onMediaAction: ((MediaAction, Media) -> Unit)? = null,
+    loadRecognizedText: (suspend (Media) -> String?)? = null,
     bottomContentPadding: Dp = 0.dp
 ) {
     val settingsState = LocalSettingsState.current
@@ -399,7 +400,8 @@ internal fun BoxScope.MediaPickerGrid(
             media = state.media,
             selectedMedia = selectedMedia,
             onMediaClick = onMediaClick,
-            onMediaAction = onMediaAction
+            onMediaAction = onMediaAction,
+            loadRecognizedText = loadRecognizedText
         )
     }
 }

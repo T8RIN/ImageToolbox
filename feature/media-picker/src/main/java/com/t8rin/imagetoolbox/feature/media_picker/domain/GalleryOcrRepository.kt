@@ -38,6 +38,8 @@ interface GalleryOcrRepository {
     /** A null query matches any recognized text. */
     suspend fun search(query: String?, media: List<Media>): List<Media>
 
+    suspend fun getRecognizedText(media: Media): String?
+
     suspend fun hasPending(media: List<Media>): Boolean
 
 }

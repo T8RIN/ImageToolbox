@@ -9430,4 +9430,7 @@
     <string name="overscroll_spring_sub">Dehnt die Liste beim Ziehen und gibt ihr beim Loslassen einen leichten Sprung</string>
     <string name="overscroll_zoom_out">Herauszoomen</string>
     <string name="overscroll_zoom_out_sub">Verkleinert die gesamte Liste geringfügig, wenn Sie über den Rand hinausziehen</string>
+    <string name="hdr_gain_map">HDR-Gain-Map</string>
+    <string name="hdr_gain_map_present">Gegenwärtig</string>
+    <string name="image_ocr_text">Text vom Foto</string>
 </resources>

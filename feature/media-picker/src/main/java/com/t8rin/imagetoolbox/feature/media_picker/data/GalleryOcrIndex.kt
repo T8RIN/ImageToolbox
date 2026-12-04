@@ -141,6 +141,18 @@ internal class GalleryOcrIndex(
         return available.values.filter { it.uri in matches }
     }
 
+    fun getRecognizedText(media: Media): String? {
+        if (media.isTrashed) return null
+        return readableDatabase.query(
+            "photos", arrayOf("text"),
+            "uri = ? AND fingerprint = ? AND pipeline = ?",
+            arrayOf(media.uri, media.fingerprint, GalleryOcr.PIPELINE_VERSION.toString()),
+            null, null, null
+        ).use { cursor ->
+            if (cursor.moveToFirst()) cursor.getString(0).takeIf(String::isNotBlank) else null
+        }
+    }
+
     suspend fun hasPending(media: List<Media>): Boolean {
         val coroutine = currentCoroutineContext()
         val available = media.filterNot { it.isTrashed }.associateBy(Media::uri)

@@ -9429,4 +9429,7 @@
     <string name="overscroll_spring_sub">당기면 목록이 늘어나고 놓을 때 살짝 바운스됩니다.</string>
     <string name="overscroll_zoom_out">축소</string>
     <string name="overscroll_zoom_out_sub">가장자리를 지나 당길 때 전체 목록이 약간 축소됩니다.</string>
+    <string name="hdr_gain_map">HDR 게인 맵</string>
+    <string name="hdr_gain_map_present">현재의</string>
+    <string name="image_ocr_text">사진의 텍스트</string>
 </resources>

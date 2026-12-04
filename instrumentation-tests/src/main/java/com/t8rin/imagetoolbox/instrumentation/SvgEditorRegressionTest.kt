@@ -121,6 +121,7 @@ class SvgEditorRegressionTest {
     fun correctedSourceUpdatesPreviewAndSavesAsSvg() = runBlocking {
         val input = File.createTempFile("svg-editor-input", ".svg", context.cacheDir)
         val output = File.createTempFile("svg-editor-output", ".svg", context.cacheDir)
+        val cached = File.createTempFile("svg-editor-cache", ".svg", context.cacheDir)
         fun uri(file: File) = FileProvider.getUriForFile(
             context, context.getString(R.string.file_provider), file
         )
@@ -135,6 +136,12 @@ class SvgEditorRegressionTest {
         input.writeText(original, Charsets.UTF_16)
         val shared = CompletableDeferred<Pair<String, ByteArray>>()
         val shareProvider = object : ShareProvider by unusedShareProvider {
+            override suspend fun cacheByteArray(byteArray: ByteArray, filename: String): String {
+                assertEquals(input.name, filename)
+                cached.writeBytes(byteArray)
+                return uri(cached).toString()
+            }
+
             override suspend fun shareByteArray(
                 byteArray: ByteArray,
                 filename: String,
@@ -185,6 +192,13 @@ class SvgEditorRegressionTest {
                 assertArrayEquals(edited.toByteArray(Charsets.UTF_16), bytes)
                 assertTrue(component.haveChanges)
 
+                val editUri = CompletableDeferred<Uri>()
+                withContext(Dispatchers.Main) { component.cacheSvg { editUri.complete(it) } }
+                await { editUri.isCompleted && !component.isSaving }
+                assertEquals(uri(cached), editUri.await())
+                assertArrayEquals(edited.toByteArray(Charsets.UTF_16), cached.readBytes())
+                assertTrue(component.haveChanges)
+
                 withContext(Dispatchers.Main) { component.saveSvg(uri(output)) }
                 await { !component.isSaving }
                 assertFalse(component.haveChanges)
@@ -197,6 +211,7 @@ class SvgEditorRegressionTest {
         } finally {
             input.delete()
             output.delete()
+            cached.delete()
         }
     }
 
@@ -239,6 +254,7 @@ class SvgEditorRegressionTest {
                 SvgEditorComponent(
                     DefaultComponentContext(lifecycle),
                     initialUri,
+                    {},
                     {},
                     files,
                     imageGetter,

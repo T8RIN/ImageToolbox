@@ -159,6 +159,8 @@ class AssistantGalleryInstrumentedTest {
             override suspend fun search(query: String?, media: List<Media>) =
                 media.filter { photo -> ocrText[photo]?.let { query == null || it.contains(query) } == true }
 
+            override suspend fun getRecognizedText(media: Media) = ocrText[media]
+
             override suspend fun hasPending(media: List<Media>) = ocrPending
         },
         scheduler = object : GalleryIndexScheduler {
@@ -706,12 +708,12 @@ class AssistantGalleryInstrumentedTest {
             ).map { "content://media/$it" }.toSet(), ranked.map { it.uri }.toSet()
         )
         assertTrue(checkNotNull(answer.gallery).state.approximate)
-        assertEquals(query, answer.gallery!!.query)
+        assertEquals(query, answer.gallery.query)
         assertEquals(resources.getString(R.string.assistant_gallery_closest), answer.text)
         assertEquals(2, thresholds.size)
         assertEquals(0f, thresholds.last())
         val reopened = search()
-        reopened.restore(listOf(answer.gallery!!))
+        reopened.restore(listOf(answer.gallery))
         assertEquals(query, reopened.currentQuery())
     }
 
@@ -742,10 +744,10 @@ class AssistantGalleryInstrumentedTest {
         val query = AssistantGalleryQuery(album = "Vacation", excludedPeople = listOf("Alex"))
         val answer = search().search(query, Mode.New, 1)
         assertEquals(20, answer.gallery!!.total)
-        assertTrue(answer.gallery!!.photos.none { photo ->
+        assertTrue(answer.gallery.photos.none { photo ->
             photos.take(10).any { it.uri == photo.uri }
         })
-        assertEquals(query, answer.gallery!!.query)
+        assertEquals(query, answer.gallery.query)
         assertEquals(0, searches)
     }
 

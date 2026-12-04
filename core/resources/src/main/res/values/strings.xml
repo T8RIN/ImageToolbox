@@ -2078,6 +2078,8 @@
     <string name="tag_exif_version">Exif Version</string>
     <string name="tag_flashpix_version">Flashpix Version</string>
     <string name="tag_color_space">Color Space</string>
+    <string name="hdr_gain_map">HDR Gain Map</string>
+    <string name="hdr_gain_map_present">Present</string>
     <string name="tag_gamma">Gamma</string>
     <string name="tag_pixel_x_dimension">Pixel X Dimension</string>
     <string name="tag_pixel_y_dimension">Pixel Y Dimension</string>
@@ -5926,6 +5928,7 @@
     <string name="gallery_category_mountains">Mountains</string>
     <string name="gallery_category_sunset">Sunset</string>
     <string name="gallery_ocr">Text search in photos</string>
+    <string name="image_ocr_text">Text from photo</string>
     <string name="gallery_ocr_sub">Find images by words on signs, in documents, and in screenshots.</string>
     <string name="gallery_ocr_download_hint">Downloads 228 MB on first use.</string>
     <string name="gallery_ocr_permission">Allow photo access to index text</string>

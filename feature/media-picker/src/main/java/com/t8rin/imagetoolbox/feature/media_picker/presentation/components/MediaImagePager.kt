@@ -126,7 +126,8 @@ internal fun MediaImagePager(
     media: List<Media>,
     selectedMedia: SnapshotStateList<Media>,
     onMediaClick: (Media) -> Unit,
-    onMediaAction: ((MediaAction, Media) -> Unit)? = null
+    onMediaAction: ((MediaAction, Media) -> Unit)? = null,
+    loadRecognizedText: (suspend (Media) -> String?)? = null
 ) {
     val visible = imagePreviewUri != null
     val visibility = remember { MutableTransitionState(false) }
@@ -319,9 +320,15 @@ internal fun MediaImagePager(
                         drawHorizontalStroke = false,
                         title = {
                             val currentMedia = currentPageMedia
+                            val loadText = remember(currentMedia, loadRecognizedText) {
+                                if (currentMedia != null && loadRecognizedText != null) {
+                                    suspend { loadRecognizedText(currentMedia) }
+                                } else null
+                            }
                             MetadataPreviewButton(
                                 uri = currentMedia?.uri?.toUri(),
                                 onShare = { context.shareUris(listOf(it)) },
+                                loadRecognizedText = loadText,
                                 dateModified = { currentMedia?.timestamp?.times(1000) },
                                 path = { currentMedia?.path },
                                 name = { currentMedia?.label },

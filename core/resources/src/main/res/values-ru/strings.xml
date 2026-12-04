@@ -1127,6 +1127,8 @@
     <string name="tag_reference_black_white">Ссылка Черный Белый</string>
     <string name="tag_flashpix_version">Версия Flashpix</string>
     <string name="tag_color_space">Цветовое пространство</string>
+    <string name="hdr_gain_map">Карта усиления HDR</string>
+    <string name="hdr_gain_map_present">Есть</string>
     <string name="tag_pixel_x_dimension">Размер X в пикселях</string>
     <string name="tag_pixel_y_dimension">Размер Y в пикселях</string>
     <string name="tag_compressed_bits_per_pixel">Сжатые биты на пиксель</string>
@@ -5883,6 +5885,7 @@
     <string name="gallery_category_mountains">Горы</string>
     <string name="gallery_category_sunset">Закат</string>
     <string name="gallery_ocr">Поиск по тексту на фото</string>
+    <string name="image_ocr_text">Текст с фото</string>
     <string name="gallery_ocr_sub">Находите снимки по словам на вывесках, в документах и на скриншотах.</string>
     <string name="gallery_ocr_download_hint">Первая загрузка — 228 МБ.</string>
     <string name="gallery_ocr_permission">Разрешите доступ к фото для индексации текста</string>

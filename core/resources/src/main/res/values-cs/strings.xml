@@ -9432,4 +9432,7 @@
     <string name="overscroll_spring_sub">Při tahu seznam roztáhne a při uvolnění lehce poskočí</string>
     <string name="overscroll_zoom_out">Oddálit</string>
     <string name="overscroll_zoom_out_sub">Mírně zmenší celý seznam, když táhnete za okraj</string>
+    <string name="hdr_gain_map">Mapa zisku HDR</string>
+    <string name="hdr_gain_map_present">Současnost</string>
+    <string name="image_ocr_text">Text z fotografie</string>
 </resources>

@@ -789,7 +789,8 @@ internal class ChildProvider @Inject constructor(
             svgEditorComponentFactory(
                 componentContext = componentContext,
                 initialUri = config.uri,
-                onGoBack = ::navigateBack
+                onGoBack = ::navigateBack,
+                onNavigate = ::navigateTo
             )
         )
 

@@ -9431,4 +9431,7 @@
     <string name="overscroll_spring_sub">Estica a lista conforme você puxa e dá um leve salto ao liberar</string>
     <string name="overscroll_zoom_out">Diminuir zoom</string>
     <string name="overscroll_zoom_out_sub">Reduz ligeiramente a lista inteira à medida que você ultrapassa a borda</string>
+    <string name="hdr_gain_map">Mapa de ganho HDR</string>
+    <string name="hdr_gain_map_present">Presente</string>
+    <string name="image_ocr_text">Texto da foto</string>
 </resources>

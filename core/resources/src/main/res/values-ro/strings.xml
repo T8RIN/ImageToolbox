@@ -9431,4 +9431,7 @@
     <string name="overscroll_spring_sub">Întinde lista în timp ce trageți și îi dă o săritură ușoară la eliberare</string>
     <string name="overscroll_zoom_out">Micșorați</string>
     <string name="overscroll_zoom_out_sub">Se micșorează ușor întreaga listă pe măsură ce trageți de margine</string>
+    <string name="hdr_gain_map">Harta câștigului HDR</string>
+    <string name="hdr_gain_map_present">Prezent</string>
+    <string name="image_ocr_text">Text din fotografie</string>
 </resources>

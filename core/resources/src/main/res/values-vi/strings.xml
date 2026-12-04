@@ -9429,4 +9429,7 @@
     <string name="overscroll_spring_sub">Kéo dài danh sách khi bạn kéo và tạo cho nó độ nảy nhẹ khi thả ra</string>
     <string name="overscroll_zoom_out">Thu nhỏ</string>
     <string name="overscroll_zoom_out_sub">Thu nhỏ toàn bộ danh sách một chút khi bạn kéo qua mép</string>
+    <string name="hdr_gain_map">Bản đồ tăng HDR</string>
+    <string name="hdr_gain_map_present">Hiện tại</string>
+    <string name="image_ocr_text">Văn bản từ ảnh</string>
 </resources>

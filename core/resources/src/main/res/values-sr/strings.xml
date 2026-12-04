@@ -9431,4 +9431,7 @@
     <string name="overscroll_spring_sub">Растеже листу док повлачите и даје јој лагани скок при отпуштању</string>
     <string name="overscroll_zoom_out">Зоом Оут</string>
     <string name="overscroll_zoom_out_sub">Благо смањује целу листу док прелазите преко ивице</string>
+    <string name="hdr_gain_map">Мапа ХДР појачања</string>
+    <string name="hdr_gain_map_present">Пресент</string>
+    <string name="image_ocr_text">Текст са фотографије</string>
 </resources>

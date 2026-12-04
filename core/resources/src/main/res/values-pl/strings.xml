@@ -9432,4 +9432,7 @@
     <string name="overscroll_spring_sub">Rozciąga listę podczas ciągnięcia i lekko ją podskakuje po puszczeniu</string>
     <string name="overscroll_zoom_out">Pomniejsz</string>
     <string name="overscroll_zoom_out_sub">Nieznacznie zmniejsza całą listę w miarę przesuwania się poza krawędź</string>
+    <string name="hdr_gain_map">Mapa wzmocnienia HDR</string>
+    <string name="hdr_gain_map_present">Obecny</string>
+    <string name="image_ocr_text">Tekst ze zdjęcia</string>
 </resources>

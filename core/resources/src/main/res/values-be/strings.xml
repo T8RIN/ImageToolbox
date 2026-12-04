@@ -9432,4 +9432,7 @@
     <string name="overscroll_spring_sub">Расцягвае спіс, калі вы цягнеце, і лёгка падскоквае пры адпусканні</string>
     <string name="overscroll_zoom_out">Паменшыць</string>
     <string name="overscroll_zoom_out_sub">Злёгку скарачае ўвесь спіс, калі вы перасякаеце край</string>
+    <string name="hdr_gain_map">Карта ўзмацнення HDR</string>
+    <string name="hdr_gain_map_present">прысутнічае</string>
+    <string name="image_ocr_text">Тэкст з фота</string>
 </resources>

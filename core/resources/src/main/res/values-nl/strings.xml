@@ -9430,4 +9430,7 @@
     <string name="overscroll_spring_sub">Rekt de lijst uit terwijl je eraan trekt en geeft hem een ​​lichte veerkracht bij het loslaten</string>
     <string name="overscroll_zoom_out">Uitzoomen</string>
     <string name="overscroll_zoom_out_sub">Verkleint de hele lijst iets als u voorbij de rand trekt</string>
+    <string name="hdr_gain_map">HDR-versterkingskaart</string>
+    <string name="hdr_gain_map_present">Cadeau</string>
+    <string name="image_ocr_text">Tekst van foto</string>
 </resources>

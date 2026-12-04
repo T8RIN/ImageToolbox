@@ -163,6 +163,11 @@ internal class AndroidGalleryOcrRepository @Inject constructor(
                 .takeIf { canSearch() }.orEmpty()
         }
 
+    override suspend fun getRecognizedText(media: Media): String? = withContext(ioDispatcher) {
+        if (!canSearch()) return@withContext null
+        GalleryOcrIndex(context).use { it.getRecognizedText(media) }
+    }
+
     override suspend fun hasPending(media: List<Media>): Boolean =
         withContext(ioDispatcher) {
             media.isNotEmpty() && canSearch() && GalleryOcrIndex(context).use { it.hasPending(media) }

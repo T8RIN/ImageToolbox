@@ -237,6 +237,7 @@ internal fun MediaPickerGridWithOverlays(
                 isManagePermissionAllowed = isManagePermissionAllowed,
                 onRequestManagePermission = onRequestManagePermission,
                 onMediaAction = component::requestMediaAction.takeIf { component.areMediaActionsAvailable },
+                loadRecognizedText = component::getRecognizedText.takeIf { ocrEnabled },
                 bottomContentPadding = maxOf(
                     if (isSearching) searchPanelHeight else controlsHeight,
                     if (selectedMedia.isNotEmpty()) selectionActionsSize.height else 0.dp
