@@ -22,6 +22,7 @@ import android.os.Build
 import androidx.compose.animation.core.EaseOutQuad
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.LocalOverscrollFactory
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -51,7 +52,6 @@ import com.t8rin.dynamic.theme.ColorTuple
 import com.t8rin.dynamic.theme.DynamicTheme
 import com.t8rin.dynamic.theme.DynamicThemeState
 import com.t8rin.dynamic.theme.rememberDynamicThemeState
-import com.t8rin.imagetoolbox.core.domain.model.GradientGeometry
 import com.t8rin.imagetoolbox.core.games.presentation.components.LocalArcadeButton
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.rememberAppColorTuple
@@ -59,6 +59,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.animation.AlphaEasing
 import com.t8rin.imagetoolbox.core.ui.utils.animation.FancyTransitionEasing
 import com.t8rin.imagetoolbox.core.ui.utils.helper.DeviceInfo
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.rememberEnhancedOverscrollFactory
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.AutoCornersShape
 
 @SuppressLint("NewApi")
@@ -159,9 +160,10 @@ fun ImageToolboxThemeSurface(
             else settingsState
         },
         LocalAppBackgroundBackdrop provides backdrop,
-        LocalAppBackgroundGradientPreview provides remember { mutableStateOf<GradientGeometry?>(null) },
+        LocalAppBackgroundGradientPreview provides remember { mutableStateOf(null) },
         LocalAppBackgroundBlurRadius provides blurRadius,
         LocalAppBackgroundTransparency provides transparency,
+        LocalOverscrollFactory provides rememberEnhancedOverscrollFactory(hasBackdrop),
         LocalDensity provides rememberFontDensity(settingsState.fontScale)
     ) {
         ImageToolboxTheme(

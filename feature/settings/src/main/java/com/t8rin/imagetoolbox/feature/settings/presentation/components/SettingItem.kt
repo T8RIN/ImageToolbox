@@ -118,9 +118,10 @@ internal fun SettingItem(
             }
 
             Setting.AppBackground -> {
-                val isImportingPhoto by component.isImportingAppBackgroundPhoto.collectAsStateWithLifecycle(
-                    false
-                )
+                val isImportingPhoto by component
+                    .isImportingAppBackgroundPhoto
+                    .collectAsStateWithLifecycle(false)
+
                 AppBackgroundSettingItem(
                     isImportingPhoto = isImportingPhoto,
                     onValueChange = component::setAppBackground,
