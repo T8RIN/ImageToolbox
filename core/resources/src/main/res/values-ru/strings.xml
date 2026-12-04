@@ -1957,6 +1957,8 @@
     <string name="app_background_coast">Побережье</string>
     <string name="app_background_hills">Холмы в тумане</string>
     <string name="app_background_mountains">Сумерки</string>
+    <string name="app_background_cherry_blossom">Сакура</string>
+    <string name="app_background_waterfall">Водопад</string>
     <string name="moire">Муар</string>
     <string name="autumn">Осень</string>
     <string name="bone">Кость</string>

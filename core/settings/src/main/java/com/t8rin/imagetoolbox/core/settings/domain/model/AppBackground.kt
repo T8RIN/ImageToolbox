@@ -41,6 +41,6 @@ data class AppBackground(
     }
 
     enum class Photo {
-        Coast, Hills, Mountains, Forest, Sunset, Custom
+        Coast, Hills, Mountains, Forest, Sunset, Desert, Arctic, CherryBlossom, Aurora, Waterfall, Custom
     }
 }

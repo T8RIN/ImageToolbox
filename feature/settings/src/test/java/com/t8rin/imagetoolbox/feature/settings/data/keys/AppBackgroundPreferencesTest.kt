@@ -243,6 +243,20 @@ class AppBackgroundPreferencesTest {
     }
 
     @Test
+    fun removingCustomPhotoClearsItsStoredData() {
+        val prefs = mutablePreferencesOf()
+        prefs.setAppBackgroundPhoto(byteArrayOf(1, 2, 3).toAppBackgroundPhotoData())
+
+        prefs.updateAppBackground(default) { it.copy(photo = default.photo, customPhoto = null) }
+
+        assertNull(prefs[APP_BACKGROUND_PHOTO_DATA])
+        assertEquals(
+            default.copy(isEnabled = true, mode = AppBackground.Mode.Photo),
+            prefs.toAppBackground(default)
+        )
+    }
+
+    @Test
     fun missingBackgroundSettingsUseDefaults() {
         assertEquals(default, mutablePreferencesOf().toAppBackground(default))
     }

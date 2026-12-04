@@ -84,7 +84,6 @@ internal object AppearanceKeys {
         preferences[DRAW_FAB_SHADOWS] = drawFabShadows
         preferences[DRAW_SWITCH_SHADOWS] = drawSwitchShadows
         preferences[DRAW_SLIDER_SHADOWS] = drawSliderShadows
-        preferences.setOrRemove(APP_BACKGROUND_PHOTO_DATA, appBackground.customPhoto)
         preferences.updateAppBackground(SettingsState.Default.appBackground) { appBackground }
         preferences.setOrRemove(SHAPES_TYPE, jsonParser.toJson(shape, ShapeType::class.java))
     }

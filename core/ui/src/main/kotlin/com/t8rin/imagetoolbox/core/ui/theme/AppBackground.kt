@@ -200,6 +200,11 @@ val AppBackground.Photo.drawable: Int?
         AppBackground.Photo.Mountains -> R.drawable.app_background_mountains
         AppBackground.Photo.Forest -> R.drawable.app_background_forest
         AppBackground.Photo.Sunset -> R.drawable.app_background_sunset
+        AppBackground.Photo.Desert -> R.drawable.app_background_desert
+        AppBackground.Photo.Arctic -> R.drawable.app_background_arctic
+        AppBackground.Photo.CherryBlossom -> R.drawable.app_background_cherry_blossom
+        AppBackground.Photo.Aurora -> R.drawable.app_background_aurora
+        AppBackground.Photo.Waterfall -> R.drawable.app_background_waterfall
         AppBackground.Photo.Custom -> null
     }
 

@@ -3002,6 +3002,8 @@
     <string name="app_background_coast">Coast</string>
     <string name="app_background_hills">Misty hills</string>
     <string name="app_background_mountains">Blue hour</string>
+    <string name="app_background_cherry_blossom">Cherry blossom</string>
+    <string name="app_background_waterfall">Waterfall</string>
     <string name="gradient_map">Gradient map</string>
     <string name="moire">Moire</string>
     <string name="autumn">Autumn</string>

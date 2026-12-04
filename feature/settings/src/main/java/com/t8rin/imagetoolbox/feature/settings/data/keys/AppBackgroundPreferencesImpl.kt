@@ -127,6 +127,12 @@ internal fun MutablePreferences.updateAppBackground(
         "$type,$angle,$centerX,$centerY,$radius,${palette.toSerializedString()}"
     }
     this[APP_BACKGROUND_PHOTO] = value.photo.name
+    val customPhoto = value.customPhoto
+    if (customPhoto == null) {
+        remove(APP_BACKGROUND_PHOTO_DATA)
+    } else {
+        this[APP_BACKGROUND_PHOTO_DATA] = customPhoto
+    }
     this[APP_BACKGROUND_TRANSPARENCY] = value.transparency.toTransparency(default)
     this[APP_BACKGROUND_BLUR_RADIUS] = value.blurRadius.coerceIn(AppBackground.BlurRadiusRange)
     this[APP_BACKGROUND_USE_COLORS] = value.useBackgroundColors

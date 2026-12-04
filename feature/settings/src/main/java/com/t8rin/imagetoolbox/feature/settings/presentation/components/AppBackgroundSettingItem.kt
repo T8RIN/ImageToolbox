@@ -30,11 +30,18 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.BlurCircular
+import com.t8rin.imagetoolbox.core.resources.icons.Delete
 import com.t8rin.imagetoolbox.core.resources.icons.Opacity
 import com.t8rin.imagetoolbox.core.resources.icons.Palette
 import com.t8rin.imagetoolbox.core.resources.icons.Texture
@@ -70,6 +78,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.buttons.MediaCheckBox
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.GradientGeometrySelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ImageSelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
@@ -226,16 +235,22 @@ internal fun AppBackgroundSettingItem(
                                         customPhoto = value.customPhoto,
                                         onSelect = { photo -> onValueChange { it.copy(photo = photo) } }
                                     )
-                                    ImageSelector(
-                                        value = value.customPhoto,
-                                        isLoading = isImportingPhoto,
-                                        onValueChange = onPickPhoto,
-                                        title = stringResource(R.string.app_background_custom_photo),
-                                        subtitle = if (value.customPhoto != null) {
-                                            stringResource(R.string.app_background_replace_photo)
-                                        } else null,
-                                        modifier = Modifier.fillMaxWidth(),
-                                        shape = ShapeDefaults.bottom
+                                    AppBackgroundPhotoSelector(
+                                        photo = value.customPhoto,
+                                        isImportingPhoto = isImportingPhoto,
+                                        onPickPhoto = onPickPhoto,
+                                        onRemovePhoto = {
+                                            onValueChange {
+                                                it.copy(
+                                                    customPhoto = null,
+                                                    photo = if (it.photo == AppBackground.Photo.Custom) {
+                                                        AppBackground.Photo.Coast
+                                                    } else {
+                                                        it.photo
+                                                    }
+                                                )
+                                            }
+                                        }
                                     )
                                 }
                             }
@@ -285,53 +300,145 @@ private fun AppBackgroundSlider(
 }
 
 @Composable
+private fun AppBackgroundPhotoSelector(
+    photo: String?,
+    isImportingPhoto: Boolean,
+    onPickPhoto: (Uri) -> Unit,
+    onRemovePhoto: () -> Unit
+) {
+    val hasPhoto = photo != null
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(IntrinsicSize.Max)
+    ) {
+        ImageSelector(
+            value = photo,
+            isLoading = isImportingPhoto,
+            onValueChange = onPickPhoto,
+            title = stringResource(R.string.app_background_custom_photo),
+            subtitle = if (hasPhoto) stringResource(R.string.app_background_replace_photo) else null,
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight(),
+            shape = if (hasPhoto) ShapeDefaults.bottomStart else ShapeDefaults.bottom
+        )
+        AnimatedVisibility(
+            visible = hasPhoto
+        ) {
+            val shape = ShapeDefaults.bottomEnd
+            EnhancedIconButton(
+                onClick = onRemovePhoto,
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .width(40.dp),
+                containerColor = MaterialTheme.colorScheme.errorContainer,
+                shape = shape,
+                forceMinimumInteractiveComponentSize = false
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Delete,
+                    contentDescription = null
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun AppBackgroundPhotos(
     selected: AppBackground.Photo,
     customPhoto: String?,
     onSelect: (AppBackground.Photo) -> Unit
 ) {
-    val photos = AppBackground.Photo.entries.filter {
-        it.drawable != null || customPhoto != null
+    val photoRows = remember {
+        AppBackground.Photo.entries
+            .filter { it != AppBackground.Photo.Custom }
+            .chunked(5)
     }
 
     Row(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
-        modifier = Modifier.container(
-            shape = ShapeDefaults.center,
-            resultPadding = 8.dp
-        )
+        modifier = Modifier
+            .container(
+                shape = ShapeDefaults.center,
+                resultPadding = 8.dp
+            )
+            .height(IntrinsicSize.Max)
     ) {
-        photos.forEach { photo ->
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .heightIn(max = 112.dp)
-                    .aspectRatio(2f / 3f)
-                    .clip(ShapeDefaults.extraSmall)
-                    .hapticsClickable { onSelect(photo) }
-            ) {
-                Picture(
-                    model = photo.drawable ?: customPhoto,
-                    modifier = Modifier.matchParentSize()
-                )
-                BoxAnimatedVisibility(
-                    visible = photo == selected,
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(4.dp),
-                    enter = fadeIn() + scaleIn(),
-                    exit = fadeOut() + scaleOut()
-                ) {
-                    MediaCheckBox(
-                        isChecked = true,
-                        checkedColor = MaterialTheme.colorScheme.primaryFixed,
-                        modifier = Modifier.background(
-                            color = MaterialTheme.colorScheme.onPrimaryFixed,
-                            shape = ShapeDefaults.circle
+        Column(
+            modifier = Modifier.weight(5f),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            photoRows.forEach { photos ->
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    photos.forEach { photo ->
+                        AppBackgroundPhoto(
+                            model = photo.drawable,
+                            selected = photo == selected,
+                            onClick = { onSelect(photo) },
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(max = 112.dp),
+                            aspectRatio = 2f / 3f
                         )
-                    )
+                    }
                 }
             }
+        }
+        if (customPhoto != null) {
+            AppBackgroundPhoto(
+                model = customPhoto,
+                selected = selected == AppBackground.Photo.Custom,
+                onClick = { onSelect(AppBackground.Photo.Custom) },
+                modifier = Modifier
+                    .weight(1.4f)
+                    .fillMaxHeight()
+            )
+        }
+    }
+}
+
+@Composable
+private fun AppBackgroundPhoto(
+    model: Any?,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier,
+    aspectRatio: Float? = null
+) {
+    Box(
+        modifier = modifier
+            .clip(ShapeDefaults.extraSmall)
+            .hapticsClickable(onClick = onClick)
+    ) {
+        aspectRatio?.let {
+            Spacer(Modifier.aspectRatio(it))
+        }
+
+        Picture(
+            model = model,
+            modifier = Modifier.matchParentSize()
+        )
+
+        BoxAnimatedVisibility(
+            visible = selected,
+            modifier = Modifier
+                .matchParentSize()
+                .wrapContentSize(Alignment.TopEnd)
+                .padding(4.dp),
+            enter = fadeIn() + scaleIn(),
+            exit = fadeOut() + scaleOut()
+        ) {
+            MediaCheckBox(
+                isChecked = true,
+                checkedColor = MaterialTheme.colorScheme.primaryFixed,
+                modifier = Modifier.background(
+                    color = MaterialTheme.colorScheme.onPrimaryFixed,
+                    shape = ShapeDefaults.circle
+                )
+            )
         }
     }
 }
@@ -343,5 +450,10 @@ private val AppBackground.Photo.title: Int
         AppBackground.Photo.Mountains -> R.string.app_background_mountains
         AppBackground.Photo.Forest -> R.string.code_background_forest
         AppBackground.Photo.Sunset -> R.string.code_background_sunset
+        AppBackground.Photo.Desert -> R.string.code_background_desert_sun
+        AppBackground.Photo.Arctic -> R.string.winter
+        AppBackground.Photo.CherryBlossom -> R.string.app_background_cherry_blossom
+        AppBackground.Photo.Aurora -> R.string.code_background_northern_lights
+        AppBackground.Photo.Waterfall -> R.string.app_background_waterfall
         AppBackground.Photo.Custom -> R.string.app_background_custom_photo
     }
