@@ -285,7 +285,11 @@ class ImagePreviewPipelineTest {
             eraseColor(Color.pack(.72f, .31f, .22f, 1f, p3))
         }
         val map = createBitmap(128, 128).apply { eraseColor(Color.GRAY) }
-        source.gainmap = Gainmap(map)
+        source.gainmap = Gainmap(map).apply {
+            setRatioMax(3f, 3.5f, 4f)
+            setGamma(0.9f, 1f, 1.1f)
+            displayRatioForFullHdr = 4f
+        }
         val realScaler = AndroidImageScaler(
             settings, transformer, proxy { name, _ -> error(name) }, Dispatchers
         )
@@ -305,9 +309,14 @@ class ImagePreviewPipelineTest {
                 settingsProvider = settings,
                 dispatchersHolder = Dispatchers
             )
-            for (format in listOf(
-                ImageFormat.Jpeg, ImageFormat.Png.Lossless, ImageFormat.Png.OxiPNG,
-                ImageFormat.Tiff, ImageFormat.Avif.LossyAv1, ImageFormat.Heic.Lossy
+            val jpegAndPng = listOf(
+                ImageFormat.Jpeg, ImageFormat.MozJpeg, ImageFormat.Jpegli,
+                ImageFormat.Png.Lossless, ImageFormat.Png.Lossy, ImageFormat.Png.OxiPNG,
+                ImageFormat.Png.ImageQuant
+            )
+            for (format in jpegAndPng + listOf(
+                ImageFormat.Webp.Lossless, ImageFormat.Webp.Lossy, ImageFormat.Tiff,
+                ImageFormat.Avif.LossyAv1, ImageFormat.Heic.Lossy
             )) {
                 if (format is ImageFormat.Heic) scaled.gainmap = null
                 val encoded = compressor.compress(scaled, format, Quality.Base())
@@ -332,8 +341,16 @@ class ImagePreviewPipelineTest {
                         val expected = (source[8, 8] shr shift) and 255
                         assertTrue(format.title, abs(actual - expected) <= 3)
                     }
-                    if (format !is ImageFormat.Heic && format != ImageFormat.Tiff) {
+                    if (format !is ImageFormat.Heic && format !is ImageFormat.Webp && format != ImageFormat.Tiff) {
                         assertTrue(format.title, decoded.hasGainmap())
+                    }
+                    if (format in jpegAndPng) {
+                        val gainmap = checkNotNull(decoded.gainmap)
+                        assertEquals(format.title, scaledMap.width, gainmap.gainmapContents.width)
+                        assertEquals(format.title, scaledMap.height, gainmap.gainmapContents.height)
+                        assertEquals(format.title, 4f, gainmap.displayRatioForFullHdr, 0.001f)
+                        assertEquals(format.title, 3.5f, gainmap.ratioMax[1], 0.001f)
+                        assertEquals(format.title, 0.9f, gainmap.gamma[0], 0.001f)
                     }
                     if (format is ImageFormat.Heic || format == ImageFormat.Avif.LossyAv1) {
                         for (size in listOf(Size.ORIGINAL, Size(128, 96))) {

@@ -9434,4 +9434,6 @@
     <string name="hdr_gain_map">Harta câștigului HDR</string>
     <string name="hdr_gain_map_present">Prezent</string>
     <string name="image_ocr_text">Text din fotografie</string>
+    <string name="auto_hdr">HDR automat</string>
+    <string name="auto_hdr_sub">Comutați la HDR când vizualizați fotografii cu o hartă de câștig</string>
 </resources>

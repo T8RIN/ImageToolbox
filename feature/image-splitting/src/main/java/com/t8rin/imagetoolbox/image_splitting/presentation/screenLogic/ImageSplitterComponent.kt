@@ -150,7 +150,9 @@ class ImageSplitterComponent @AssistedInject internal constructor(
             _isSaving.value = true
             val results = mutableListOf<SaveResult>()
             _done.value = 0
+            val sourceUri = uri
             uris.forEach { uri ->
+                val readFromSource = uri == sourceUri
                 results.add(
                     fileController.save(
                         saveTarget = ImageSaveTarget(
@@ -162,7 +164,10 @@ class ImageSplitterComponent @AssistedInject internal constructor(
                             metadata = null,
                             originalUri = uri.toString(),
                             sequenceNumber = _done.value + 1,
-                            data = fileController.readBytes(uri.toString())
+                            data = if (readFromSource) ByteArray(0) else fileController.readBytes(
+                                uri.toString()
+                            ),
+                            readFromUriInsteadOfData = readFromSource
                         ),
                         keepOriginalMetadata = false,
                         oneTimeSaveLocationUri = oneTimeSaveLocationUri

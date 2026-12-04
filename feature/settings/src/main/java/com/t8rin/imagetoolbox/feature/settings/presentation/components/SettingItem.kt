@@ -649,6 +649,10 @@ internal fun SettingItem(
                 DefaultDrawLineWidthSettingItem(onValueChange = component::setDefaultDrawLineWidth)
             }
 
+            Setting.AutoHdr -> {
+                AutoHdrSettingItem(onClick = component::toggleAutoHdr)
+            }
+
             Setting.OpaqueImageViewerBackground -> {
                 OpaqueImageViewerBackgroundSettingItem(
                     onClick = component::toggleUseOpaqueImageViewerBackground

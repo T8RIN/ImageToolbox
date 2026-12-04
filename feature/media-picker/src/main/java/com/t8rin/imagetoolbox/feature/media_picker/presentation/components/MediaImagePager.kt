@@ -61,6 +61,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -96,7 +97,9 @@ import com.t8rin.imagetoolbox.core.ui.theme.White
 import com.t8rin.imagetoolbox.core.ui.theme.blend
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.shareUris
 import com.t8rin.imagetoolbox.core.ui.utils.helper.PredictiveBackObserver
+import com.t8rin.imagetoolbox.core.ui.utils.provider.ImageColorInfo
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalScreenSize
+import com.t8rin.imagetoolbox.core.ui.utils.provider.colorInfo
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.MediaCheckBox
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBar
@@ -196,6 +199,7 @@ internal fun MediaImagePager(
                     media.size
                 }
             )
+            var imageColorInfo by remember { mutableStateOf<Pair<String, ImageColorInfo>?>(null) }
             val progress by remember(draggableState) {
                 derivedStateOf {
                     draggableState.progress(
@@ -242,6 +246,14 @@ internal fun MediaImagePager(
                     ) {
                         val model = media.getOrNull(page)?.uri
                         var isImageLoaded by remember(model) { mutableStateOf(false) }
+                        var pageColorInfo by remember(model) { mutableStateOf<ImageColorInfo?>(null) }
+                        if (page == pagerState.currentPage) {
+                            val colorInfo = pageColorInfo
+                            SideEffect {
+                                imageColorInfo =
+                                    if (model != null && colorInfo != null) model to colorInfo else null
+                            }
+                        }
                         val zoomState = rememberZoomState()
                         LaunchedEffect(isImageLoaded) {
                             if (!isImageLoaded) zoomState.reset()
@@ -286,14 +298,17 @@ internal fun MediaImagePager(
                             shape = RectangleShape,
                             onLoading = {
                                 isImageLoaded = false
+                                pageColorInfo = null
                                 model?.let(imageErrorPages::remove)
                             },
                             onSuccess = {
                                 isImageLoaded = true
+                                pageColorInfo = it.result.image.colorInfo()
                                 model?.let(imageErrorPages::remove)
                             },
                             onError = {
                                 isImageLoaded = false
+                                pageColorInfo = null
                                 if (model != null && model !in imageErrorPages) imageErrorPages.add(
                                     model
                                 )
@@ -329,6 +344,7 @@ internal fun MediaImagePager(
                             }
                             MetadataPreviewButton(
                                 uri = currentMedia?.uri?.toUri(),
+                                colorInfo = imageColorInfo?.takeIf { it.first == currentMedia?.uri }?.second,
                                 onShare = { context.shareUris(listOf(it)) },
                                 loadRecognizedText = loadText,
                                 dateModified = { currentMedia?.timestamp?.times(1000) },

@@ -21,10 +21,16 @@ import android.content.ClipboardManager
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Color
+import android.graphics.ColorSpace
+import android.graphics.Gainmap
+import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.util.Base64
+import androidx.core.graphics.createBitmap
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.lifecycle.ActivityLifecycleCallback
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
@@ -62,6 +68,7 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
 import java.io.File
+import java.nio.ByteBuffer
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
@@ -223,6 +230,74 @@ class ClearMetadataInstrumentedTest {
             assertFalse(bytes.toString(Charsets.ISO_8859_1).contains(PRIVATE_DATA))
             assertNull(ExifInterface(target).getAttribute(ExifInterface.TAG_XMP))
             assertFalse(target.readText(Charsets.ISO_8859_1).contains(PRIVATE_DATA))
+        }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 36)
+    fun newlyEncodedJpegKeepsHdrWhenOriginalMetadataIsOff() =
+        withFileController { files, settings ->
+            val source = jpegFile().also(::addMetadata)
+            settings.setCopyToClipboardMode(CopyToClipboardMode.Enabled.WithoutSaving)
+            withTimeout(5_000) {
+                settings.settingsState.first {
+                    it.copyToClipboardMode == CopyToClipboardMode.Enabled.WithoutSaving
+                }
+            }
+
+            val p3 = ColorSpace.get(ColorSpace.Named.DISPLAY_P3)
+            val bitmap = createBitmap(96, 72, colorSpace = p3, hasAlpha = false)
+            val contents = createBitmap(24, 18).apply { eraseColor(Color.GRAY) }
+            val encoded = try {
+                bitmap.eraseColor(Color.pack(.72f, .31f, .22f, 1f, p3))
+                bitmap.gainmap = Gainmap(contents)
+                ByteArrayOutputStream().use { output ->
+                    assertTrue(bitmap.compress(Bitmap.CompressFormat.JPEG, 95, output))
+                    output.toByteArray()
+                }
+            } finally {
+                bitmap.recycle()
+                contents.recycle()
+            }
+            val target = ImageSaveTarget(
+                imageInfo = ImageInfo(width = 96, height = 72, imageFormat = ImageFormat.Jpeg),
+                originalUri = Uri.fromFile(source).toString(),
+                sequenceNumber = null,
+                data = encoded
+            )
+            for (alwaysClear in listOf(true, false)) {
+                if (settings.getSettingsState().isAlwaysClearExif != alwaysClear) {
+                    settings.toggleAlwaysClearExif()
+                }
+                withTimeout(5_000) {
+                    settings.settingsState.first { it.isAlwaysClearExif == alwaysClear }
+                }
+                val metadata = if (alwaysClear) null else source.readMetadata().clearAllAttributes()
+                val result = files.save(
+                    saveTarget = target.copy(metadata = metadata),
+                    keepOriginalMetadata = false
+                )
+                assertTrue(result.toString(), result is SaveResult.Success)
+                val saved = clipboardBytes()
+                assertFalse(saved.toString(Charsets.ISO_8859_1).contains(PRIVATE_DATA))
+                val decoded = ImageDecoder.decodeBitmap(
+                    ImageDecoder.createSource(ByteBuffer.wrap(saved))
+                ) { decoder, _, _ ->
+                    decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                }
+                try {
+                    assertEquals(p3, decoded.colorSpace)
+                    assertTrue(decoded.hasGainmap())
+                } finally {
+                    decoded.gainmap?.gainmapContents?.recycle()
+                    decoded.recycle()
+                }
+            }
+            val copy = files.save(
+                saveTarget = target.copy(data = ByteArray(0), readFromUriInsteadOfData = true),
+                keepOriginalMetadata = false
+            )
+            assertTrue(copy.toString(), copy is SaveResult.Success)
+            assertFalse(clipboardBytes().toString(Charsets.ISO_8859_1).contains(PRIVATE_DATA))
         }
 
     @Test

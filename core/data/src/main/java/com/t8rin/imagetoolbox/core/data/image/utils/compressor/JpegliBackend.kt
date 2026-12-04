@@ -41,6 +41,6 @@ internal data object JpegliBackend : ImageCompressorBackend {
                 outputStream = out
             )
         }
-    }.toByteArray().withJpegColorProfile(image.colorProfile())
+    }.toByteArray().withJpegColorInfo(image)
 
 }

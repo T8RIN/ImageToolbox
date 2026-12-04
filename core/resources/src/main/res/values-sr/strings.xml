@@ -9434,4 +9434,6 @@
     <string name="hdr_gain_map">Мапа ХДР појачања</string>
     <string name="hdr_gain_map_present">Пресент</string>
     <string name="image_ocr_text">Текст са фотографије</string>
+    <string name="auto_hdr">Аутоматски ХДР</string>
+    <string name="auto_hdr_sub">Пребаците се на ХДР када гледате фотографије са мапом појачања</string>
 </resources>

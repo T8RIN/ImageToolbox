@@ -1,6 +1,6 @@
 /*
  * ImageToolbox is an image editor for android
- * Copyright (c) 2024 T8RIN (Malik Mukhametzyanov)
+ * Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,6 +23,7 @@ import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.image.model.Preset
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 
+/** [data] holds encoder output. Use [readFromUriInsteadOfData] to copy bytes from an existing file. */
 data class ImageSaveTarget(
     val imageInfo: ImageInfo,
     override val originalUri: String,
@@ -60,8 +61,8 @@ data class ImageSaveTarget(
         var result = imageInfo.hashCode()
         result = 31 * result + originalUri.hashCode()
         result = 31 * result + (sequenceNumber ?: 0)
-        result = 31 * result + (metadata?.hashCode() ?: 0)
-        result = 31 * result + (filename?.hashCode() ?: 0)
+        result = 31 * result + metadata.hashCode()
+        result = 31 * result + filename.hashCode()
         result = 31 * result + imageFormat.hashCode()
         result = 31 * result + data.contentHashCode()
         result = 31 * result + mimeType.hashCode()

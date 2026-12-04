@@ -36,7 +36,7 @@ internal data object PngImageQuantBackend : ImageCompressorBackend {
                 speed = pngQuantQuality.speed,
                 maxColors = pngQuantQuality.maxColors
             )
-        ).withPngColorProfile(image)
+        ).withPngColorInfo(image)
     }
 
 }

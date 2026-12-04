@@ -167,7 +167,10 @@ internal class AndroidFileController @Inject constructor(
 
         val clearExif = settingsState.isAlwaysClearExif && !replaceExif
         val shouldKeepMetadata = keepOriginalMetadata && !clearExif && !replaceExif
-        val data = if (saveTarget is ImageSaveTarget && saveTarget.readFromUriInsteadOfData) {
+        val imageSaveTarget = saveTarget as? ImageSaveTarget
+        val readFromUri = imageSaveTarget?.readFromUriInsteadOfData == true
+        val clearExistingMetadata = imageSaveTarget == null || readFromUri
+        val data = if (readFromUri) {
             readBytes(saveTarget.originalUri)
         } else {
             saveTarget.data
@@ -191,7 +194,8 @@ internal class AndroidFileController @Inject constructor(
                             originalUri = saveTarget.originalUri.toUri(),
                             imageSaveTarget = saveTarget,
                             replaceExif = replaceExif,
-                            deleteOnFailure = true
+                            deleteOnFailure = true,
+                            clearExistingMetadata = clearExistingMetadata
                         )
                     }
                     @Suppress("UsePropertyAccessSyntax")
@@ -238,7 +242,7 @@ internal class AndroidFileController @Inject constructor(
                     providedMetadata
                 }
                 val replacement = providedMetadata?.takeIf {
-                    replaceExif && saveTarget?.readFromUriInsteadOfData == true
+                    replaceExif && saveTarget.readFromUriInsteadOfData == true
                 }
 
                 val parcel = runCatching {
@@ -269,8 +273,9 @@ internal class AndroidFileController @Inject constructor(
                                 fileUri = originalUri,
                                 keepOriginalMetadata = shouldKeepMetadata,
                                 originalUri = originalUri,
-                                imageSaveTarget = saveTarget as? ImageSaveTarget,
-                                replaceExif = replaceExif
+                                imageSaveTarget = imageSaveTarget,
+                                replaceExif = replaceExif,
+                                clearExistingMetadata = clearExistingMetadata
                             )
                         }
                     }
@@ -362,9 +367,10 @@ internal class AndroidFileController @Inject constructor(
                     fileUri = savingFolder.fileUri,
                     keepOriginalMetadata = shouldKeepMetadata,
                     originalUri = saveTarget.originalUri.toUri(),
-                    imageSaveTarget = saveTarget as? ImageSaveTarget,
+                    imageSaveTarget = imageSaveTarget,
                     replaceExif = replaceExif,
-                    deleteOnFailure = savingFolder.fileUri != treeUri?.toUri()
+                    deleteOnFailure = savingFolder.fileUri != treeUri?.toUri(),
+                    clearExistingMetadata = clearExistingMetadata
                 )
 
                 if (settingsState.deleteOriginalsAfterSave && settingsState.filenameBehavior !is FilenameBehavior.Overwrite) {
@@ -974,7 +980,8 @@ internal class AndroidFileController @Inject constructor(
         originalUri: Uri,
         imageSaveTarget: ImageSaveTarget? = null,
         replaceExif: Boolean = false,
-        deleteOnFailure: Boolean = false
+        deleteOnFailure: Boolean = false,
+        clearExistingMetadata: Boolean = true
     ) = if (replaceExif && initialExif != null) {
         runCatching {
             checkNotNull(openFileDescriptor(fileUri)) {
@@ -989,35 +996,34 @@ internal class AndroidFileController @Inject constructor(
     } else runSuspendCatching {
         if (initialExif != null) {
             openFileDescriptor(fileUri)?.use {
-                initialExif.makeLog("initialMetadata")
-                    .copyTo(it.fileDescriptor.toMetadata().makeLog("dstMetadata"))
+                initialExif.copyTo(it.fileDescriptor.toMetadata(), clearExistingMetadata)
             }
         } else if (keepOriginalMetadata) {
             if (fileUri != originalUri) {
                 openFileDescriptor(fileUri)?.use {
                     readMetadata(originalUri.toString()).makeLog("srcMetadata")?.copyTo(
-                        it.fileDescriptor.toMetadata().makeLog("dstMetadata")
+                        it.fileDescriptor.toMetadata().makeLog("dstMetadata"),
+                        clearExistingMetadata
                     )
                 }
             } else {
                 "Nothing, copying from self to self is pointless".makeLog("copyMetadata")
             }
         } else {
-            openFileDescriptor(fileUri)?.use {
-                it.fileDescriptor.toMetadata().apply {
-                    clearAllAttributes()
-
-                    if (settingsState.keepDateTime && !settingsState.isAlwaysClearExif) {
-                        readMetadata(originalUri.toString()).makeLog("srcMetadata")
-                            ?.copyTo(
-                                metadata = this,
-                                tags = MetadataTag.dateEntries
-                            )
-                    } else {
-                        saveAttributes()
-                    }
+            // Encoders create their own rendering metadata, including HDR gain maps.
+            val dateMetadata = if (settingsState.keepDateTime && !settingsState.isAlwaysClearExif) {
+                readMetadata(originalUri.toString())?.takeIf { metadata ->
+                    MetadataTag.dateEntries.any { metadata[it] != null }
                 }
-            }.makeLog("metadataCleared")
+            } else null
+            if (clearExistingMetadata || dateMetadata != null) {
+                openFileDescriptor(fileUri)?.use {
+                    val metadata = it.fileDescriptor.toMetadata()
+                    if (clearExistingMetadata) metadata.clearAllAttributes()
+                    dateMetadata?.copyTo(metadata, MetadataTag.dateEntries)
+                        ?: metadata.saveAttributes()
+                }.makeLog("metadataCleared")
+            }
         }
 
         if (initialExif?.shouldClearAllAttributes != true) {
@@ -1129,6 +1135,18 @@ private fun Metadata.replaceAttributes(
     }
 }
 
+
+private fun Metadata.copyTo(destination: Metadata, clearExistingMetadata: Boolean) {
+    if (clearExistingMetadata) {
+        copyTo(destination)
+        return
+    }
+
+    val attributes = toMap()
+    if (attributes.isEmpty()) return
+    attributes.forEach { (tag, value) -> destination[tag] = value }
+    destination.saveAttributes()
+}
 
 private const val FILE_EXPLORER_PICKER_MODE = 3
 private const val IMAGETOOLBOX_METADATA_PREFIX = "ImageToolbox parameters: "

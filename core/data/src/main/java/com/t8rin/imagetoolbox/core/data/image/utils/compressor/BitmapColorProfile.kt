@@ -35,19 +35,20 @@ fun Bitmap.colorProfile(): ByteArray? {
     }
 }
 
-internal fun ByteArray.withPngColorProfile(source: Bitmap): ByteArray {
-    val png = source.colorSamplePng() ?: return this
-    val color = png.pngChunks().filter { it.type in PNG_COLOR_CHUNKS }.toList()
-    if (color.isEmpty()) return this
-    return ByteArrayOutputStream(size + color.sumOf { it.end - it.start }).use { out ->
+internal fun ByteArray.withPngColorInfo(source: Bitmap): ByteArray {
+    val png = source.gainmapSample(Bitmap.CompressFormat.PNG) ?: source.colorSamplePng()
+    ?: return this
+    val chunks = png.pngChunks().filter { it.type in PNG_COLOR_INFO_CHUNKS }.toList()
+    if (chunks.isEmpty()) return this
+    return ByteArrayOutputStream(size + chunks.sumOf { it.end - it.start }).use { out ->
         out.write(this, 0, 8)
         pngChunks().forEach { chunk ->
-            if (chunk.type !in PNG_COLOR_CHUNKS) out.write(
+            if (chunk.type !in PNG_COLOR_INFO_CHUNKS) out.write(
                 this,
                 chunk.start,
                 chunk.end - chunk.start
             )
-            if (chunk.type == IHDR) color.forEach { out.write(png, it.start, it.end - it.start) }
+            if (chunk.type == IHDR) chunks.forEach { out.write(png, it.start, it.end - it.start) }
         }
         out.toByteArray()
     }
@@ -55,32 +56,27 @@ internal fun ByteArray.withPngColorProfile(source: Bitmap): ByteArray {
 
 private fun Bitmap.colorSamplePng(): ByteArray? {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || colorSpace?.isSrgb != false) return null
-
-    val sample = createCompatibleBitmap(1, 1)
-    return try {
-        sample.compress(Bitmap.CompressFormat.PNG, 100)
-    } finally {
-        sample.recycle()
-    }
+    return encodeSample(Bitmap.CompressFormat.PNG)
 }
 
-internal fun ByteArray.withJpegColorProfile(profile: ByteArray?): ByteArray {
-    if (profile == null) return this
-    require(profile.size <= 65_519)
-    val header = "ICC_PROFILE\u0000".encodeToByteArray()
-    return ByteArrayOutputStream(size + profile.size + 18).use { out ->
-        out.write(this, 0, 2)
-        val length = 2 + header.size + 2 + profile.size
-        out.write(0xff)
-        out.write(0xe2)
-        out.write(length ushr 8)
-        out.write(length)
-        out.write(header)
-        out.write(1)
-        out.write(1)
-        out.write(profile)
-        out.write(this, 2, size - 2)
-        out.toByteArray()
+internal fun Bitmap.gainmapSample(format: Bitmap.CompressFormat): ByteArray? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE || !hasGainmap()) return null
+    return encodeSample(format, includeGainmap = true).takeIf { it.isNotEmpty() }
+}
+
+private fun Bitmap.encodeSample(
+    format: Bitmap.CompressFormat,
+    includeGainmap: Boolean = false
+): ByteArray {
+    val sample = createCompatibleBitmap(1, 1)
+    return try {
+        if (includeGainmap && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            // Only the auxiliary image and its metadata are taken from the encoded sample.
+            sample.gainmap = gainmap
+        }
+        sample.compress(format, 100)
+    } finally {
+        sample.recycle()
     }
 }
 
@@ -100,4 +96,8 @@ private fun ByteArray.pngChunks() = sequence {
 
 private const val IHDR = 0x49484452
 private const val ICCP = 0x69434350
-private val PNG_COLOR_CHUNKS = setOf(ICCP, 0x73524742, 0x63494350, 0x67414d41, 0x6348524d)
+private const val GMAP = 0x676D4150
+private const val GDAT = 0x67644154
+private val PNG_COLOR_INFO_CHUNKS = setOf(
+    ICCP, 0x73524742, 0x63494350, 0x67414d41, 0x6348524d, GMAP, GDAT
+)

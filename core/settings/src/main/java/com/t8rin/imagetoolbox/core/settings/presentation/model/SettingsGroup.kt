@@ -459,8 +459,9 @@ sealed class SettingsGroup(
         id = 27,
         icon = Icons.Rounded.Image,
         titleId = R.string.gallery_picker,
-        settingsList = listOf(
+        settingsList = listOfNotNull(
             Setting.GalleryColumns,
+            Setting.AutoHdr.takeIf { Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE },
             Setting.ShowGalleryFileSize,
             Setting.ShowGalleryFileExtension,
             Setting.UseGalleryStyleSelection,

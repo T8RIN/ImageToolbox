@@ -585,6 +585,10 @@ class SettingsComponent @AssistedInject internal constructor(
 
     fun toggleOpenEditInsteadOfPreview() = settingsScope { toggleOpenEditInsteadOfPreview() }
 
+    fun toggleAutoHdr() = settingsScope {
+        toggleAutoHdr()
+    }
+
     fun toggleUseOpaqueImageViewerBackground() = settingsScope {
         toggleUseOpaqueImageViewerBackground()
     }

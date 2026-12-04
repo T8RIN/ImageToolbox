@@ -284,6 +284,8 @@ interface SettingsInteractor : SimpleSettingsInteractor {
 
     suspend fun toggleOpenEditInsteadOfPreview()
 
+    suspend fun toggleAutoHdr()
+
     suspend fun toggleUseOpaqueImageViewerBackground()
 
     suspend fun toggleCanEnterPresetsByTextField()

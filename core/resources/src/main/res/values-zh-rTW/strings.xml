@@ -9432,4 +9432,6 @@
     <string name="overscroll_spring_sub">拉動時拉伸清單並在釋放時使其輕微彈跳</string>
     <string name="overscroll_zoom_out_sub">當您拉過邊緣時，稍微縮小整個列表</string>
     <string name="image_ocr_text">照片中的文字</string>
+    <string name="auto_hdr">自動HDR</string>
+    <string name="auto_hdr_sub">查看帶有增益圖的照片時切換到 HDR</string>
 </resources>

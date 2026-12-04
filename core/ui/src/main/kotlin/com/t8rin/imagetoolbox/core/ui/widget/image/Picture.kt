@@ -62,6 +62,7 @@ import coil3.request.allowHardware
 import coil3.request.crossfade
 import coil3.request.transformations
 import coil3.transform.Transformation
+import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.findActivity
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shimmer
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.transparencyChecker
@@ -333,7 +334,7 @@ private fun CoilPicture(
 @Composable
 fun rememberPictureHdrMode(visible: Boolean): (Boolean) -> Unit {
     val hasGainmap = remember(visible) { mutableStateOf(false) }
-    if (visible) HdrWindowMode(hasGainmap.value)
+    if (visible && LocalSettingsState.current.autoHdrEnabled) HdrWindowMode(hasGainmap.value)
     return remember(hasGainmap) { { hasGainmap.value = it } }
 }
 

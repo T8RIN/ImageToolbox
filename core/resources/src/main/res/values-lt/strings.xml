@@ -9435,4 +9435,6 @@
     <string name="hdr_gain_map">HDR stiprinimo žemėlapis</string>
     <string name="hdr_gain_map_present">Pateikti</string>
     <string name="image_ocr_text">Tekstas iš nuotraukos</string>
+    <string name="auto_hdr">Automatinis HDR</string>
+    <string name="auto_hdr_sub">Perjunkite į HDR žiūrėdami nuotraukas su stiprinimo žemėlapiu</string>
 </resources>

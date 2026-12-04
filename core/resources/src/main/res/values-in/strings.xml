@@ -9432,4 +9432,6 @@
     <string name="hdr_gain_map">Peta Keuntungan HDR</string>
     <string name="hdr_gain_map_present">Hadiah</string>
     <string name="image_ocr_text">Teks dari foto</string>
+    <string name="auto_hdr">HDR otomatis</string>
+    <string name="auto_hdr_sub">Beralih ke HDR saat melihat foto dengan peta penguatan</string>
 </resources>

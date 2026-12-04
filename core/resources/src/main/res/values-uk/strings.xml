@@ -9435,4 +9435,6 @@
     <string name="hdr_gain_map">Карта посилення HDR</string>
     <string name="hdr_gain_map_present">присутній</string>
     <string name="image_ocr_text">Текст з фото</string>
+    <string name="auto_hdr">Автоматичний HDR</string>
+    <string name="auto_hdr_sub">Перемикайтеся на HDR під час перегляду фотографій із картою посилення</string>
 </resources>

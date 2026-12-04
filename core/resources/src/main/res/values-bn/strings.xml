@@ -9433,4 +9433,6 @@
     <string name="hdr_gain_map">HDR লাভ মানচিত্র</string>
     <string name="hdr_gain_map_present">বর্তমান</string>
     <string name="image_ocr_text">ফটো থেকে পাঠ্য</string>
+    <string name="auto_hdr">স্বয়ংক্রিয় এইচডিআর</string>
+    <string name="auto_hdr_sub">একটি লাভ ম্যাপ সহ ফটো দেখার সময় HDR এ স্যুইচ করুন</string>
 </resources>

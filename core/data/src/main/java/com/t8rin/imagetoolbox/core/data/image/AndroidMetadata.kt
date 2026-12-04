@@ -18,14 +18,17 @@
 package com.t8rin.imagetoolbox.core.data.image
 
 import com.t8rin.exif.ExifInterface
+import com.t8rin.imagetoolbox.core.data.image.utils.compressor.updateJpegPrimarySize
 import com.t8rin.imagetoolbox.core.domain.image.Metadata
 import com.t8rin.imagetoolbox.core.domain.image.clearAttribute
 import com.t8rin.imagetoolbox.core.domain.image.model.MetadataTag
 import com.t8rin.imagetoolbox.core.domain.image.toMap
+import com.t8rin.imagetoolbox.core.utils.makeLog
 import java.io.FileDescriptor
 
 private data class ExifInterfaceMetadata(
-    private val exifInterface: ExifInterface
+    private val exifInterface: ExifInterface,
+    private val fileDescriptor: FileDescriptor? = null
 ) : Metadata {
 
     override var shouldClearAllAttributes: Boolean = false
@@ -33,6 +36,8 @@ private data class ExifInterfaceMetadata(
 
     override fun saveAttributes(): Metadata = apply {
         exifInterface.saveAttributes()
+        runCatching { fileDescriptor?.updateJpegPrimarySize() }
+            .onFailure { it.makeLog("updateJpegPrimarySize") }
     }
 
     override fun getAttribute(
@@ -63,4 +68,5 @@ private data class ExifInterfaceMetadata(
 
 internal fun ExifInterface.toMetadata(): Metadata = ExifInterfaceMetadata(this)
 
-internal fun FileDescriptor.toMetadata(): Metadata = ExifInterface(this).toMetadata()
+internal fun FileDescriptor.toMetadata(): Metadata =
+    ExifInterfaceMetadata(ExifInterface(this), this)

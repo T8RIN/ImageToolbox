@@ -21,9 +21,16 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.BitmapRegionDecoder
+import android.graphics.Gainmap
+import android.graphics.Matrix
+import android.graphics.Paint
 import android.graphics.PointF
 import android.net.Uri
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.ui.geometry.Offset
+import androidx.core.graphics.applyCanvas
+import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
 import coil3.imageLoader
 import coil3.request.ImageRequest
@@ -50,6 +57,7 @@ import java.io.FileOutputStream
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.min
+import kotlin.math.roundToInt
 import android.graphics.Rect as AndroidRect
 import coil3.size.Size as CoilSize
 
@@ -63,13 +71,13 @@ object FreeCrop : OpenCV() {
         sourcePoints: List<Offset>
     ): Uri? = withContext(Dispatchers.Default) {
         runCatching {
-            val region = context.loadRegionBitmap(imageUri, sourcePoints)
-            if (region != null) {
+            val region = context.loadRegionBitmap(imageUri, sourcePoints, fallbackBitmap)
+            val cropped = if (region != null) {
                 try {
                     crop(
                         bitmap = region.bitmap,
                         points = region.points
-                    ).cacheAsPng(context)
+                    )
                 } finally {
                     region.bitmap.recycleIfNeeded()
                 }
@@ -78,8 +86,9 @@ object FreeCrop : OpenCV() {
                 crop(
                     bitmap = sourceBitmap ?: fallbackBitmap,
                     points = if (sourceBitmap != null) sourcePoints else fallbackPoints
-                ).cacheAsPng(context)
+                )
             }
+            cropped.cacheAsPng(context)
         }.getOrNull() ?: runCatching {
             crop(
                 bitmap = fallbackBitmap,
@@ -114,25 +123,110 @@ object FreeCrop : OpenCV() {
             Point(0.0, height),
         )
 
-        val image = bitmap.toMat()
         val sourceCorners = MatOfPoint2f(tLC, tRC, bRC, bLC)
-        val output = Mat()
         try {
             val transform = Geometry.getPerspectiveTransform(sourceCorners, croppedImage)
             try {
-                Imgproc.warpPerspective(image, output, transform, Size(width, height))
-                output.toBitmap()
+                if (bitmap.needsColorPreservingWarp()) {
+                    bitmap.warpWithColorInfo(transform, width.toInt(), height.toInt())
+                } else {
+                    val image = bitmap.toMat()
+                    val output = Mat()
+                    try {
+                        Imgproc.warpPerspective(image, output, transform, Size(width, height))
+                    } catch (e: Throwable) {
+                        output.release()
+                        throw e
+                    } finally {
+                        image.release()
+                    }
+                    output.toBitmap()
+                }
             } finally {
                 transform.release()
             }
         } finally {
-            image.release()
             sourceCorners.release()
             croppedImage.release()
-            output.release()
         }
     }
 
+}
+
+private fun Bitmap.needsColorPreservingWarp(): Boolean =
+    (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            (colorSpace?.isSrgb == false || config == Bitmap.Config.RGBA_F16)) ||
+            (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && hasGainmap())
+
+private fun Bitmap.warpWithColorInfo(transform: Mat, width: Int, height: Int): Bitmap {
+    val coefficients = DoubleArray(9)
+    transform.get(0, 0, coefficients)
+    val matrix = Matrix().apply {
+        setValues(FloatArray(9) { coefficients[it].toFloat() })
+        // OpenCV coordinates denote pixel centers. Canvas uses pixel edges.
+        preTranslate(-0.5f, -0.5f)
+        postTranslate(0.5f, 0.5f)
+    }
+    val output = drawWarp(width, height, matrix)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        output.gainmap = warpedGainmap(width, height, matrix)
+    }
+    return output
+}
+
+private fun Bitmap.drawWarp(width: Int, height: Int, matrix: Matrix): Bitmap {
+    val outputConfig = when {
+        config == Bitmap.Config.ALPHA_8 -> Bitmap.Config.ALPHA_8
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                (config == Bitmap.Config.RGBA_F16 || config == Bitmap.Config.HARDWARE) -> Bitmap.Config.RGBA_F16
+
+        else -> Bitmap.Config.ARGB_8888
+    }
+    val source =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && config == Bitmap.Config.HARDWARE) {
+            checkNotNull(copy(outputConfig, false))
+        } else this
+    val output =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && outputConfig != Bitmap.Config.ALPHA_8) {
+            colorSpace?.let { createBitmap(width, height, outputConfig, colorSpace = it) }
+        } else null
+    val result = output ?: createBitmap(width, height, outputConfig)
+    try {
+        return result.applyCanvas {
+            drawBitmap(source, matrix, Paint(Paint.FILTER_BITMAP_FLAG))
+        }
+    } finally {
+        if (source !== this) source.recycle()
+    }
+}
+
+@RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+private fun Bitmap.warpedGainmap(width: Int, height: Int, matrix: Matrix): Gainmap? {
+    val original = gainmap ?: return null
+    val contents = original.gainmapContents
+    val mapWidth = (width * contents.width.toFloat() / this.width).roundToInt().coerceAtLeast(1)
+    val mapHeight = (height * contents.height.toFloat() / this.height).roundToInt().coerceAtLeast(1)
+    val mapMatrix = Matrix(matrix).apply {
+        preScale(
+            this@warpedGainmap.width / contents.width.toFloat(),
+            this@warpedGainmap.height / contents.height.toFloat()
+        )
+        postScale(mapWidth / width.toFloat(), mapHeight / height.toFloat())
+    }
+    val warped = contents.drawWarp(mapWidth, mapHeight, mapMatrix)
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+        Gainmap(original, warped)
+    } else {
+        Gainmap(warped).apply {
+            original.ratioMin.let { setRatioMin(it[0], it[1], it[2]) }
+            original.ratioMax.let { setRatioMax(it[0], it[1], it[2]) }
+            original.gamma.let { setGamma(it[0], it[1], it[2]) }
+            original.epsilonSdr.let { setEpsilonSdr(it[0], it[1], it[2]) }
+            original.epsilonHdr.let { setEpsilonHdr(it[0], it[1], it[2]) }
+            minDisplayRatioForHdrTransition = original.minDisplayRatioForHdrTransition
+            displayRatioForFullHdr = original.displayRatioForFullHdr
+        }
+    }
 }
 
 private data class RegionBitmap(
@@ -143,7 +237,8 @@ private data class RegionBitmap(
 @Suppress("DEPRECATION")
 private fun Context.loadRegionBitmap(
     uri: Uri?,
-    points: List<Offset>
+    points: List<Offset>,
+    preview: Bitmap
 ): RegionBitmap? {
     uri ?: return null
     if (!hasNormalExifOrientation(uri)) return null
@@ -157,9 +252,16 @@ private fun Context.loadRegionBitmap(
                 val bitmap = decoder.decodeRegion(
                     rect,
                     BitmapFactory.Options().apply {
-                        inPreferredConfig = Bitmap.Config.ARGB_8888
+                        inPreferredConfig =
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && preview.config == Bitmap.Config.RGBA_F16) {
+                                Bitmap.Config.RGBA_F16
+                            } else Bitmap.Config.ARGB_8888
                     }
                 ) ?: return null
+                if (!bitmap.preservesColorInfoOf(preview)) {
+                    bitmap.recycle()
+                    return null
+                }
 
                 RegionBitmap(
                     bitmap = bitmap,
@@ -177,14 +279,21 @@ private fun Context.loadRegionBitmap(
     }.getOrNull()
 }
 
+private fun Bitmap.preservesColorInfoOf(preview: Bitmap): Boolean {
+    return !(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            preview.colorSpace?.isSrgb == false && colorSpace != preview.colorSpace) && (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE ||
+            !preview.hasGainmap() || hasGainmap())
+}
+
 private fun Context.hasNormalExifOrientation(uri: Uri): Boolean {
     return runCatching {
         contentResolver.openInputStream(uri)?.use { input ->
-            ExifInterface(input).getAttributeInt(
+            val orientation = ExifInterface(input).getAttributeInt(
                 ExifInterface.TAG_ORIENTATION,
-                ExifInterface.ORIENTATION_NORMAL
+                ExifInterface.ORIENTATION_UNDEFINED
             )
-        } == ExifInterface.ORIENTATION_NORMAL
+            orientation == ExifInterface.ORIENTATION_NORMAL || orientation == ExifInterface.ORIENTATION_UNDEFINED
+        } == true
     }.getOrDefault(true)
 }
 
@@ -223,14 +332,22 @@ private fun Bitmap.recycleIfNeeded() {
 }
 
 private fun Bitmap.cacheAsPng(context: Context): Uri {
-    val file = File(
-        File(context.cacheDir, "temp").apply(File::mkdirs),
-        "temp_free_crop_${System.currentTimeMillis()}.png"
-    )
-
-    FileOutputStream(file).use { output ->
-        check(compress(Bitmap.CompressFormat.PNG, 100, output))
+    val directory = File(context.cacheDir, "temp").apply(File::mkdirs)
+    try {
+        val file = File.createTempFile("temp_free_crop_", ".png", directory)
+        try {
+            FileOutputStream(file).use { output ->
+                check(compress(Bitmap.CompressFormat.PNG, 100, output))
+            }
+            return file.toUri()
+        } catch (e: Throwable) {
+            file.delete()
+            throw e
+        }
+    } finally {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            gainmap?.gainmapContents?.recycle()
+        }
+        recycle()
     }
-
-    return file.toUri()
 }

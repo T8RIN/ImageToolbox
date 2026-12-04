@@ -614,6 +614,12 @@ sealed class Setting(
     )
 
     @Serializable
+    data object AutoHdr : Setting(
+        title = R.string.auto_hdr,
+        subtitle = R.string.auto_hdr_sub
+    )
+
+    @Serializable
     data object OpaqueImageViewerBackground : Setting(
         title = R.string.opaque_image_viewer_background,
         subtitle = R.string.opaque_image_viewer_background_sub

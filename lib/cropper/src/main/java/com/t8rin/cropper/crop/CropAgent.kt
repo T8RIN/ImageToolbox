@@ -22,6 +22,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.BitmapRegionDecoder
 import android.net.Uri
+import android.os.Build
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.BlendMode
@@ -29,6 +30,7 @@ import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asAndroidPath
@@ -92,10 +94,14 @@ internal class CropAgent {
                 roundedCropRect.height,
             )
 
-            val imageToCrop = croppedBitmap
-                .copy(Bitmap.Config.ARGB_8888, true)
-                .apply { setHasAlpha(true) }
-                .asImageBitmap()
+            if (cropOutline is CropShape && cropOutline.shape == RectangleShape) {
+                return@runCatching croppedBitmap.asImageBitmap()
+            }
+
+            val maskedBitmap = croppedBitmap.copy(croppedBitmap.cropConfig, true).apply {
+                setHasAlpha(true)
+            }
+            val imageToCrop = maskedBitmap.asImageBitmap()
 
             drawCroppedImage(
                 cropOutline = cropOutline,
@@ -105,6 +111,9 @@ internal class CropAgent {
                 imageToCrop = imageToCrop
             )
 
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                maskedBitmap.gainmap = croppedBitmap.gainmap
+            }
             imageToCrop
         }.getOrNull() ?: imageBitmap
     }
@@ -120,7 +129,11 @@ internal class CropAgent {
         density: Density,
     ): Uri? = withContext(Dispatchers.Default) {
         runCatching {
-            context.loadCroppedBitmap(imageUri, sourceCropRect)?.let { sourceBitmap ->
+            context.loadCroppedBitmap(
+                uri = imageUri,
+                cropRect = sourceCropRect,
+                preview = fallbackImageBitmap.asAndroidBitmap()
+            )?.let { sourceBitmap ->
                 crop(
                     imageBitmap = sourceBitmap.asImageBitmap(),
                     cropRect = Rect(
@@ -255,7 +268,8 @@ internal class CropAgent {
 @Suppress("DEPRECATION")
 private fun Context.loadCroppedBitmap(
     uri: Uri?,
-    cropRect: Rect
+    cropRect: Rect,
+    preview: Bitmap
 ): Bitmap? {
     uri ?: return null
     if (!hasNormalExifOrientation(uri)) return null
@@ -264,12 +278,16 @@ private fun Context.loadCroppedBitmap(
         contentResolver.openInputStream(uri)?.use { input ->
             val decoder = BitmapRegionDecoder.newInstance(input, false) ?: return null
             try {
-                decoder.decodeRegion(
+                val bitmap = decoder.decodeRegion(
                     cropRect.toAndroidRect(decoder.width, decoder.height),
                     BitmapFactory.Options().apply {
-                        inPreferredConfig = Bitmap.Config.ARGB_8888
+                        inPreferredConfig = preview.cropConfig
                     }
-                )
+                ) ?: return null
+                if (bitmap.preservesColorInfoOf(preview)) bitmap else {
+                    bitmap.recycle()
+                    null
+                }
             } finally {
                 decoder.recycle()
             }
@@ -277,14 +295,26 @@ private fun Context.loadCroppedBitmap(
     }.getOrNull()
 }
 
+private val Bitmap.cropConfig: Bitmap.Config
+    get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && config == Bitmap.Config.RGBA_F16) {
+        Bitmap.Config.RGBA_F16
+    } else Bitmap.Config.ARGB_8888
+
+private fun Bitmap.preservesColorInfoOf(preview: Bitmap): Boolean {
+    return !(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            preview.colorSpace?.isSrgb == false && colorSpace != preview.colorSpace) && (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE ||
+            !preview.hasGainmap() || hasGainmap())
+}
+
 private fun Context.hasNormalExifOrientation(uri: Uri): Boolean {
     return runCatching {
         contentResolver.openInputStream(uri)?.use { input ->
-            ExifInterface(input).getAttributeInt(
+            val orientation = ExifInterface(input).getAttributeInt(
                 ExifInterface.TAG_ORIENTATION,
-                ExifInterface.ORIENTATION_NORMAL
+                ExifInterface.ORIENTATION_UNDEFINED
             )
-        } == ExifInterface.ORIENTATION_NORMAL
+            orientation == ExifInterface.ORIENTATION_NORMAL || orientation == ExifInterface.ORIENTATION_UNDEFINED
+        } == true
     }.getOrDefault(true)
 }
 

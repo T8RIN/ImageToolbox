@@ -9435,4 +9435,6 @@
     <string name="hdr_gain_map">מפת רווחי HDR</string>
     <string name="hdr_gain_map_present">לְהַצִיג</string>
     <string name="image_ocr_text">טקסט מתוך תמונה</string>
+    <string name="auto_hdr">HDR אוטומטי</string>
+    <string name="auto_hdr_sub">עבור ל-HDR בעת הצגת תמונות עם מפת רווח</string>
 </resources>

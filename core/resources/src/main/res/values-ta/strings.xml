@@ -9433,4 +9433,6 @@
     <string name="hdr_gain_map">HDR ஆதாய வரைபடம்</string>
     <string name="hdr_gain_map_present">தற்போது</string>
     <string name="image_ocr_text">புகைப்படத்திலிருந்து உரை</string>
+    <string name="auto_hdr">தானியங்கி HDR</string>
+    <string name="auto_hdr_sub">ஆதாய வரைபடத்துடன் புகைப்படங்களைப் பார்க்கும்போது HDRக்கு மாறவும்</string>
 </resources>

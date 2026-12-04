@@ -30,6 +30,6 @@ internal data object MozJpegBackend : ImageCompressorBackend {
     ): ByteArray = Aire.mozjpeg(
         bitmap = image,
         quality = quality.qualityValue
-    ).withJpegColorProfile(image.colorProfile())
+    ).withJpegColorInfo(image)
 
 }

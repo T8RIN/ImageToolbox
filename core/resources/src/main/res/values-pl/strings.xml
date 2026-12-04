@@ -9435,4 +9435,6 @@
     <string name="hdr_gain_map">Mapa wzmocnienia HDR</string>
     <string name="hdr_gain_map_present">Obecny</string>
     <string name="image_ocr_text">Tekst ze zdjęcia</string>
+    <string name="auto_hdr">Automatyczny HDR</string>
+    <string name="auto_hdr_sub">Przełącz na HDR podczas oglądania zdjęć z mapą wzmocnienia</string>
 </resources>

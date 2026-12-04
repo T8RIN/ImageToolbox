@@ -9433,4 +9433,6 @@
     <string name="hdr_gain_map">HDR Kazanç Haritası</string>
     <string name="hdr_gain_map_present">Sunmak</string>
     <string name="image_ocr_text">Fotoğraftan metin</string>
+    <string name="auto_hdr">Otomatik HDR</string>
+    <string name="auto_hdr_sub">Fotoğrafları kazanç haritasıyla görüntülerken HDR\'ye geçin</string>
 </resources>

@@ -58,6 +58,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -90,7 +91,9 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.rememberFilename
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.rememberFileSize
 import com.t8rin.imagetoolbox.core.ui.utils.helper.PredictiveBackObserver
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.provider.ImageColorInfo
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalScreenSize
+import com.t8rin.imagetoolbox.core.ui.utils.provider.colorInfo
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBar
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBarDefaults
@@ -178,6 +181,7 @@ fun ImagePager(
                     uris?.size ?: 0
                 }
             )
+            var imageColorInfo by remember { mutableStateOf<Pair<Uri, ImageColorInfo>?>(null) }
             LaunchedEffect(pagerState.currentPage) {
                 onUriSelected(
                     uris?.getOrNull(pagerState.currentPage)
@@ -223,8 +227,17 @@ fun ImagePager(
                     Box(
                         modifier = Modifier.fillMaxSize()
                     ) {
-                        val model = uris?.getOrNull(page)?.let { imageModel(it, page) }
+                        val uri = uris?.getOrNull(page)
+                        val model = uri?.let { imageModel(it, page) }
                         var isImageLoaded by remember(model) { mutableStateOf(false) }
+                        var pageColorInfo by remember(model) { mutableStateOf<ImageColorInfo?>(null) }
+                        if (page == pagerState.currentPage) {
+                            val colorInfo = pageColorInfo
+                            SideEffect {
+                                imageColorInfo =
+                                    if (uri != null && colorInfo != null) uri to colorInfo else null
+                            }
+                        }
                         val zoomState = rememberZoomState()
                         LaunchedEffect(isImageLoaded) {
                             if (!isImageLoaded) zoomState.reset()
@@ -269,14 +282,17 @@ fun ImagePager(
                             shape = RectangleShape,
                             onLoading = {
                                 isImageLoaded = false
+                                pageColorInfo = null
                                 imageErrorPages.remove(page)
                             },
                             onSuccess = {
                                 isImageLoaded = true
+                                pageColorInfo = it.result.image.colorInfo()
                                 imageErrorPages.remove(page)
                             },
                             onError = {
                                 isImageLoaded = false
+                                pageColorInfo = null
                                 if (page !in imageErrorPages) imageErrorPages.add(page)
                             },
                             error = { ImageViewerError() }
@@ -312,6 +328,7 @@ fun ImagePager(
                         title = {
                             MetadataPreviewButton(
                                 uri = selectedUri,
+                                colorInfo = imageColorInfo?.takeIf { it.first == selectedUri }?.second,
                                 onShare = onShare,
                                 name = { selectedUriFilename },
                                 fileSize = {

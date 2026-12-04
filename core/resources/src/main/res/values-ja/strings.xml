@@ -9432,4 +9432,6 @@
     <string name="hdr_gain_map">HDR ゲイン マップ</string>
     <string name="hdr_gain_map_present">現在</string>
     <string name="image_ocr_text">写真からのテキスト</string>
+    <string name="auto_hdr">自動HDR</string>
+    <string name="auto_hdr_sub">ゲイン マップで写真を表示するときに HDR に切り替える</string>
 </resources>

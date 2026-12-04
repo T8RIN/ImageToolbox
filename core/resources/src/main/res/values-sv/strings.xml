@@ -9433,4 +9433,6 @@
     <string name="hdr_gain_map">HDR-förstärkningskarta</string>
     <string name="hdr_gain_map_present">Presentera</string>
     <string name="image_ocr_text">Text från foto</string>
+    <string name="auto_hdr">Automatisk HDR</string>
+    <string name="auto_hdr_sub">Växla till HDR när du tittar på foton med en förstärkningskarta</string>
 </resources>

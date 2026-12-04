@@ -150,6 +150,7 @@ internal val SWITCH_TYPE = intPreferencesKey("SWITCH_TYPE")
 internal val DEFAULT_DRAW_LINE_WIDTH = floatPreferencesKey("DEFAULT_DRAW_LINE_WIDTH")
 internal val ONE_TIME_SAVE_LOCATIONS = stringPreferencesKey("ONE_TIME_SAVE_LOCATIONS")
 internal val OPEN_EDIT_INSTEAD_OF_PREVIEW = booleanPreferencesKey("OPEN_EDIT_INSTEAD_OF_PREVIEW")
+internal val AUTO_HDR_ENABLED = booleanPreferencesKey("AUTO_HDR_ENABLED")
 internal val USE_OPAQUE_IMAGE_VIEWER_BACKGROUND =
     booleanPreferencesKey("USE_OPAQUE_IMAGE_VIEWER_BACKGROUND")
 internal val CAN_ENTER_PRESETS_BY_TEXT_FIELD =

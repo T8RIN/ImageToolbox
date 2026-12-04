@@ -114,6 +114,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.APP_OPEN_COUNT
 import com.t8rin.imagetoolbox.feature.settings.data.keys.ARCADE_GAME_ORDER
 import com.t8rin.imagetoolbox.feature.settings.data.keys.ASCII_CUSTOM_GRADIENTS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.AUTO_CACHE_CLEAR
+import com.t8rin.imagetoolbox.feature.settings.data.keys.AUTO_HDR_ENABLED
 import com.t8rin.imagetoolbox.feature.settings.data.keys.BACKGROUND_COLOR_FOR_NA_FORMATS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.BORDER_WIDTH
 import com.t8rin.imagetoolbox.feature.settings.data.keys.CACHE_AUTO_CLEAR_INTERVAL
@@ -1146,6 +1147,11 @@ internal class AndroidSettingsManager @Inject constructor(
 
         preferences[FAVORITE_COLORS] = newColors.joinToString("/") { it.colorInt.toString() }
     }
+
+    override suspend fun toggleAutoHdr() = toggle(
+        key = AUTO_HDR_ENABLED,
+        defaultValue = default.autoHdrEnabled
+    )
 
     override suspend fun toggleUseOpaqueImageViewerBackground() = toggle(
         key = USE_OPAQUE_IMAGE_VIEWER_BACKGROUND,

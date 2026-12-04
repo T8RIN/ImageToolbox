@@ -17,60 +17,26 @@
 
 package com.t8rin.imagetoolbox.core.ui.utils.provider
 
-import android.net.Uri
 import android.os.Build
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.State
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
 import coil3.BitmapImage
-import coil3.imageLoader
-import coil3.request.CachePolicy
-import coil3.request.ImageRequest
-import coil3.request.SuccessResult
-import coil3.size.Precision
+import coil3.Image
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 
-internal data class ImageColorInfo(
+data class ImageColorInfo(
     val colorSpace: String?,
-    val hasGainmap: Boolean?
+    val hasGainmap: Boolean
 )
 
-@Composable
-internal fun rememberImageColorInfoAsState(
-    uri: Uri,
-    mimeType: String?,
-    enabled: Boolean
-): State<ImageColorInfo?> {
-    val context = LocalContext.current
-    val info = remember(uri, mimeType) { mutableStateOf<ImageColorInfo?>(null) }
-    LaunchedEffect(uri, mimeType, enabled) {
-        if (!enabled || Build.VERSION.SDK_INT < Build.VERSION_CODES.O || mimeType !in PhotoMimeTypes) {
-            return@LaunchedEffect
-        }
-
-        info.value = null
-        val request = ImageRequest.Builder(context)
-            .data(uri)
-            .size(256)
-            .precision(Precision.INEXACT)
-            .memoryCachePolicy(CachePolicy.DISABLED)
-            .build()
-        val result = context.imageLoader.execute(request) as? SuccessResult ?: return@LaunchedEffect
-        val bitmap = (result.image as? BitmapImage)?.bitmap ?: return@LaunchedEffect
-        info.value = ImageColorInfo(
-            colorSpace = bitmap.colorSpace?.name,
-            hasGainmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                bitmap.hasGainmap()
-            } else null
-        )
-    }
-    return info
+fun Image.colorInfo(): ImageColorInfo? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return null
+    val bitmap = (this as? BitmapImage)?.bitmap ?: return null
+    return ImageColorInfo(
+        colorSpace = bitmap.colorSpace?.name,
+        hasGainmap = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && bitmap.hasGainmap()
+    )
 }
 
-private val PhotoMimeTypes = setOf(
+internal val PhotoMimeTypes = setOf(
     MimeType.Jpeg.entry,
     MimeType.Jpg.entry,
     MimeType.StaticPng.entry,

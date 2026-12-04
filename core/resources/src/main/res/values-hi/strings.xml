@@ -9433,4 +9433,6 @@
     <string name="hdr_gain_map">एचडीआर गेन मैप</string>
     <string name="hdr_gain_map_present">उपस्थित</string>
     <string name="image_ocr_text">फोटो से पाठ</string>
+    <string name="auto_hdr">स्वचालित एचडीआर</string>
+    <string name="auto_hdr_sub">गेन मैप के साथ तस्वीरें देखते समय एचडीआर पर स्विच करें</string>
 </resources>

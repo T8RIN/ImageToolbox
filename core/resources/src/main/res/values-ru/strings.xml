@@ -1127,6 +1127,8 @@
     <string name="tag_reference_black_white">Ссылка Черный Белый</string>
     <string name="tag_flashpix_version">Версия Flashpix</string>
     <string name="tag_color_space">Цветовое пространство</string>
+    <string name="auto_hdr">Автоматический HDR</string>
+    <string name="auto_hdr_sub">Включать HDR при просмотре фото с картой усиления</string>
     <string name="hdr_gain_map">Карта усиления HDR</string>
     <string name="hdr_gain_map_present">Есть</string>
     <string name="tag_pixel_x_dimension">Размер X в пикселях</string>

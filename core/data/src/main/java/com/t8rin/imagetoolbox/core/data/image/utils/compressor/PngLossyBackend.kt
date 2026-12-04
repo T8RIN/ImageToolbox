@@ -39,7 +39,7 @@ internal data object PngLossyBackend : ImageCompressorBackend {
             dithering = AirePaletteDithering.JARVIS_JUDICE_NINKE,
             colorMapper = AireColorMapper.COVER_TREE,
             compressionLevel = pngLossyQuality.compressionLevel.coerceIn(0..9)
-        ).withPngColorProfile(image)
+        ).withPngColorInfo(image)
     }
 
 }

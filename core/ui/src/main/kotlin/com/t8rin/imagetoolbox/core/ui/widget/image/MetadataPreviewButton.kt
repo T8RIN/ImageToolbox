@@ -92,8 +92,9 @@ import com.t8rin.imagetoolbox.core.ui.theme.secondaryContainerFixed
 import com.t8rin.imagetoolbox.core.ui.theme.tertiaryContainerFixed
 import com.t8rin.imagetoolbox.core.ui.utils.helper.Clipboard
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.localizedName
+import com.t8rin.imagetoolbox.core.ui.utils.provider.ImageColorInfo
+import com.t8rin.imagetoolbox.core.ui.utils.provider.PhotoMimeTypes
 import com.t8rin.imagetoolbox.core.ui.utils.provider.ProvideContainerDefaults
-import com.t8rin.imagetoolbox.core.ui.utils.provider.rememberImageColorInfoAsState
 import com.t8rin.imagetoolbox.core.ui.utils.provider.rememberImageMetadataAsState
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
@@ -130,7 +131,8 @@ fun MetadataPreviewButton(
     onFavoriteChange: ((Uri, Boolean) -> Unit)? = null,
     onTrash: ((Uri) -> Unit)? = null,
     onDelete: ((Uri) -> Unit)? = null,
-    loadRecognizedText: (suspend () -> String?)? = null
+    loadRecognizedText: (suspend () -> String?)? = null,
+    colorInfo: ImageColorInfo? = null
 ) {
     AnimatedContent(
         targetState = uri,
@@ -314,22 +316,18 @@ fun MetadataPreviewButton(
                     }
                 },
             ) {
-                val colorInfo by rememberImageColorInfoAsState(
-                    uri = uri,
-                    mimeType = info.mimeType,
-                    enabled = showExif
-                )
+                val photoColorInfo = colorInfo?.takeIf { info.mimeType in PhotoMimeTypes }
                 val present = stringResource(R.string.hdr_gain_map_present)
-                val details = remember(info.data, colorInfo, present) {
+                val details = remember(info.data, photoColorInfo, present) {
                     info.data + listOfNotNull(
-                        colorInfo?.colorSpace?.let {
+                        photoColorInfo?.colorSpace?.let {
                             Triple(
                                 first = R.string.tag_color_space,
                                 second = it,
                                 third = Icons.Outlined.Palette
                             )
                         },
-                        if (colorInfo?.hasGainmap == true) {
+                        if (photoColorInfo?.hasGainmap == true) {
                             Triple(
                                 first = R.string.hdr_gain_map,
                                 second = present,
@@ -361,6 +359,7 @@ fun MetadataPreviewButton(
                         details,
                         key = { _, (name) -> name }) { index, (name, value, icon) ->
                         ValueField(
+                            modifier = Modifier.animateItem(),
                             title = stringResource(name),
                             value = value,
                             icon = icon,
@@ -374,6 +373,7 @@ fun MetadataPreviewButton(
                     if (hasExif) {
                         item(key = R.string.metadata) {
                             ExpandableItem(
+                                modifier = Modifier.animateItem(),
                                 initialState = true,
                                 visibleContent = {
                                     TitleItem(
@@ -464,7 +464,8 @@ private fun ValueField(
     title: String,
     value: String,
     icon: ImageVector?,
-    shape: Shape
+    shape: Shape,
+    modifier: Modifier = Modifier
 ) {
     PreferenceItem(
         title = title,
@@ -473,7 +474,7 @@ private fun ValueField(
         shape = shape,
         subtitleFontStyle = PreferenceItemDefaults.SubtitleFontStyleMedium,
         onClick = { Clipboard.copy(value) },
-        modifier = Modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
     )
 }
 
