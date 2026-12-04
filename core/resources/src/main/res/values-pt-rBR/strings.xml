@@ -9432,7 +9432,6 @@
     <string name="overscroll_zoom_out">Diminuir zoom</string>
     <string name="overscroll_zoom_out_sub">Reduz ligeiramente a lista inteira à medida que você ultrapassa a borda</string>
     <string name="hdr_gain_map">Mapa de ganho HDR</string>
-    <string name="hdr_gain_map_present">Presente</string>
     <string name="image_ocr_text">Texto da foto</string>
     <string name="auto_hdr">HDR automático</string>
     <string name="auto_hdr_sub">Mude para HDR ao visualizar fotos com mapa de ganho</string>

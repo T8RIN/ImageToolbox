@@ -9430,7 +9430,6 @@
     <string name="overscroll_zoom_out">Thu nhỏ</string>
     <string name="overscroll_zoom_out_sub">Thu nhỏ toàn bộ danh sách một chút khi bạn kéo qua mép</string>
     <string name="hdr_gain_map">Bản đồ tăng HDR</string>
-    <string name="hdr_gain_map_present">Hiện tại</string>
     <string name="image_ocr_text">Văn bản từ ảnh</string>
     <string name="auto_hdr">HDR tự động</string>
     <string name="auto_hdr_sub">Chuyển sang HDR khi xem ảnh bằng bản đồ khuếch đại</string>

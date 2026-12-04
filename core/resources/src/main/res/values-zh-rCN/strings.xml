@@ -9430,7 +9430,6 @@
     <string name="overscroll_zoom_out">缩小</string>
     <string name="overscroll_zoom_out_sub">当您拉过边缘时，稍微缩小整个列表</string>
     <string name="hdr_gain_map">HDR 增益图</string>
-    <string name="hdr_gain_map_present">展示</string>
     <string name="image_ocr_text">照片中的文字</string>
     <string name="auto_hdr">自动HDR</string>
     <string name="auto_hdr_sub">查看带有增益图的照片时切换到 HDR</string>

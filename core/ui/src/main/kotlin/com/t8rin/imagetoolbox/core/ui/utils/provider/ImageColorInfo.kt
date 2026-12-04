@@ -24,7 +24,13 @@ import com.t8rin.imagetoolbox.core.domain.model.MimeType
 
 data class ImageColorInfo(
     val colorSpace: String?,
-    val hasGainmap: Boolean
+    val gainmap: GainmapInfo?
+)
+
+data class GainmapInfo(
+    val maxGain: Float,
+    val fullHdrRatio: Float,
+    val gamma: List<Float>
 )
 
 fun Image.colorInfo(): ImageColorInfo? {
@@ -32,7 +38,15 @@ fun Image.colorInfo(): ImageColorInfo? {
     val bitmap = (this as? BitmapImage)?.bitmap ?: return null
     return ImageColorInfo(
         colorSpace = bitmap.colorSpace?.name,
-        hasGainmap = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && bitmap.hasGainmap()
+        gainmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            bitmap.gainmap?.let {
+                GainmapInfo(
+                    maxGain = it.ratioMax.max(),
+                    fullHdrRatio = it.displayRatioForFullHdr,
+                    gamma = it.gamma.toList()
+                )
+            }
+        } else null
     )
 }
 

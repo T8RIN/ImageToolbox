@@ -9431,7 +9431,6 @@
     <string name="overscroll_zoom_out">Allunya el zoom</string>
     <string name="overscroll_zoom_out_sub">Es redueix lleugerament tota la llista mentre passes per la vora</string>
     <string name="hdr_gain_map">Mapa de guanys HDR</string>
-    <string name="hdr_gain_map_present">Present</string>
     <string name="image_ocr_text">Text de la foto</string>
     <string name="auto_hdr">HDR automàtic</string>
     <string name="auto_hdr_sub">Canvia a HDR quan veus fotos amb un mapa de guany</string>

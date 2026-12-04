@@ -9431,7 +9431,6 @@
     <string name="overscroll_zoom_out">Uitzoomen</string>
     <string name="overscroll_zoom_out_sub">Verkleint de hele lijst iets als u voorbij de rand trekt</string>
     <string name="hdr_gain_map">HDR-versterkingskaart</string>
-    <string name="hdr_gain_map_present">Cadeau</string>
     <string name="image_ocr_text">Tekst van foto</string>
     <string name="auto_hdr">Automatische HDR</string>
     <string name="auto_hdr_sub">Schakel over naar HDR wanneer u foto\'s bekijkt met een versterkingskaart</string>

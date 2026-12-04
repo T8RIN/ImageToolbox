@@ -9431,7 +9431,6 @@
     <string name="overscroll_zoom_out">Loitonna</string>
     <string name="overscroll_zoom_out_sub">Pienentää hieman koko listaa, kun vedät reunan ohi</string>
     <string name="hdr_gain_map">HDR-vahvistuskartta</string>
-    <string name="hdr_gain_map_present">Esittää</string>
     <string name="image_ocr_text">Teksti kuvasta</string>
     <string name="auto_hdr">Automaattinen HDR</string>
     <string name="auto_hdr_sub">Vaihda HDR-tilaan, kun katselet kuvia vahvistuskartalla</string>

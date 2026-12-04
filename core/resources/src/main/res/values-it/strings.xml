@@ -9431,7 +9431,6 @@
     <string name="overscroll_zoom_out">Rimpicciolisci</string>
     <string name="overscroll_zoom_out_sub">Rimpicciolisce leggermente l\'intero elenco man mano che si supera il bordo</string>
     <string name="hdr_gain_map">Mappa del guadagno HDR</string>
-    <string name="hdr_gain_map_present">Presente</string>
     <string name="image_ocr_text">Testo da foto</string>
     <string name="auto_hdr">HDR automatico</string>
     <string name="auto_hdr_sub">Passa a HDR quando visualizzi foto con una mappa di guadagno</string>

@@ -9431,7 +9431,6 @@
     <string name="overscroll_zoom_out">Zoom arrière</string>
     <string name="overscroll_zoom_out_sub">Réduit légèrement toute la liste à mesure que vous dépassez le bord</string>
     <string name="hdr_gain_map">Carte de gain HDR</string>
-    <string name="hdr_gain_map_present">Présent</string>
     <string name="image_ocr_text">Texte de la photo</string>
     <string name="auto_hdr">HDR automatique</string>
     <string name="auto_hdr_sub">Passer en HDR lors de la visualisation de photos avec une carte de gain</string>

@@ -9431,7 +9431,6 @@
     <string name="overscroll_zoom_out">Кішірейту</string>
     <string name="overscroll_zoom_out_sub">Шетінен өткенде бүкіл тізімді сәл қысқартады</string>
     <string name="hdr_gain_map">HDR алу картасы</string>
-    <string name="hdr_gain_map_present">Қазіргі</string>
     <string name="image_ocr_text">Фотосуреттегі мәтін</string>
     <string name="auto_hdr">Автоматты HDR</string>
     <string name="auto_hdr_sub">Пайда картасы бар фотосуреттерді көргенде HDR режиміне ауысыңыз</string>

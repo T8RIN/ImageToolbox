@@ -9435,7 +9435,6 @@
     <string name="overscroll_zoom_out">تصغير</string>
     <string name="overscroll_zoom_out_sub">يؤدي ذلك إلى تقليص القائمة بأكملها قليلاً أثناء تجاوز الحافة</string>
     <string name="hdr_gain_map">خريطة مكاسب HDR</string>
-    <string name="hdr_gain_map_present">حاضر</string>
     <string name="image_ocr_text">النص من الصورة</string>
     <string name="auto_hdr">تقرير التنمية البشرية التلقائي</string>
     <string name="auto_hdr_sub">قم بالتبديل إلى HDR عند عرض الصور باستخدام خريطة الكسب</string>

@@ -51,6 +51,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -60,6 +61,7 @@ import com.t8rin.imagetoolbox.core.domain.image.model.MetadataTag
 import com.t8rin.imagetoolbox.core.domain.image.toMap
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.utils.humanFileSize
+import com.t8rin.imagetoolbox.core.domain.utils.roundTo
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
@@ -109,6 +111,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.core.utils.dateAdded
 import com.t8rin.imagetoolbox.core.utils.fileSize
 import com.t8rin.imagetoolbox.core.utils.filename
+import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.core.utils.imageSize
 import com.t8rin.imagetoolbox.core.utils.lastModified
 import com.t8rin.imagetoolbox.core.utils.mimeType
@@ -317,8 +320,28 @@ fun MetadataPreviewButton(
                 },
             ) {
                 val photoColorInfo = colorInfo?.takeIf { info.mimeType in PhotoMimeTypes }
-                val present = stringResource(R.string.hdr_gain_map_present)
-                val details = remember(info.data, photoColorInfo, present) {
+                val gainmap = photoColorInfo?.gainmap
+                val gainmapDetails = remember(gainmap, LocalConfiguration.current) {
+                    gainmap?.let { gainmapInfo ->
+                        val maxGain = gainmapInfo.maxGain.roundTo(2)
+                        val fullHdrRatio = gainmapInfo.fullHdrRatio.roundTo(2)
+                        val gamma = gainmapInfo.gamma.map { it.roundTo(2) }
+                        val gammaValue = if (gamma.distinct().size == 1) {
+                            gamma.first().toString()
+                        } else {
+                            "RGB ${gamma.joinToString(" / ")}"
+                        }
+
+                        listOfNotNull(
+                            getString(R.string.hdr_gain_map_max_gain, maxGain),
+                            if (maxGain != fullHdrRatio) {
+                                getString(R.string.hdr_gain_map_full_hdr, fullHdrRatio)
+                            } else null,
+                            "${getString(R.string.tag_gamma)} $gammaValue"
+                        ).joinToString(" · ")
+                    }
+                }
+                val details = remember(info.data, photoColorInfo, gainmapDetails) {
                     info.data + listOfNotNull(
                         photoColorInfo?.colorSpace?.let {
                             Triple(
@@ -327,13 +350,13 @@ fun MetadataPreviewButton(
                                 third = Icons.Outlined.Palette
                             )
                         },
-                        if (photoColorInfo?.hasGainmap == true) {
+                        gainmapDetails?.let {
                             Triple(
                                 first = R.string.hdr_gain_map,
-                                second = present,
+                                second = it,
                                 third = Icons.Outlined.HdrOn
                             )
-                        } else null
+                        }
                     )
                 }
                 val recognizedText = loadRecognizedText?.let { load ->

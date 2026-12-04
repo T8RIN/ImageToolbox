@@ -9430,7 +9430,6 @@
     <string name="overscroll_zoom_out">축소</string>
     <string name="overscroll_zoom_out_sub">가장자리를 지나 당길 때 전체 목록이 약간 축소됩니다.</string>
     <string name="hdr_gain_map">HDR 게인 맵</string>
-    <string name="hdr_gain_map_present">현재의</string>
     <string name="image_ocr_text">사진의 텍스트</string>
     <string name="auto_hdr">자동 HDR</string>
     <string name="auto_hdr_sub">게인 맵이 있는 사진을 볼 때 HDR로 전환하세요</string>

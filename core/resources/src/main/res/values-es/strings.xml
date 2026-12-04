@@ -9431,7 +9431,6 @@
     <string name="overscroll_zoom_out">Alejar</string>
     <string name="overscroll_zoom_out_sub">Reduce ligeramente toda la lista a medida que pasa el borde</string>
     <string name="hdr_gain_map">Mapa de ganancia HDR</string>
-    <string name="hdr_gain_map_present">Presente</string>
     <string name="image_ocr_text">Texto de la foto</string>
     <string name="auto_hdr">HDR automático</string>
     <string name="auto_hdr_sub">Cambie a HDR al ver fotos con un mapa de ganancia</string>

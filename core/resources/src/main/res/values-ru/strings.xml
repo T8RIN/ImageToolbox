@@ -1130,7 +1130,8 @@
     <string name="auto_hdr">Автоматический HDR</string>
     <string name="auto_hdr_sub">Включать HDR при просмотре фото с картой усиления</string>
     <string name="hdr_gain_map">Карта усиления HDR</string>
-    <string name="hdr_gain_map_present">Есть</string>
+    <string name="hdr_gain_map_max_gain">Усиление до %1$s×</string>
+    <string name="hdr_gain_map_full_hdr">Полный HDR от %1$s×</string>
     <string name="tag_pixel_x_dimension">Размер X в пикселях</string>
     <string name="tag_pixel_y_dimension">Размер Y в пикселях</string>
     <string name="tag_compressed_bits_per_pixel">Сжатые биты на пиксель</string>

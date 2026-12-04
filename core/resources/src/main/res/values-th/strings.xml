@@ -9430,7 +9430,6 @@
     <string name="overscroll_zoom_out">ซูมออก</string>
     <string name="overscroll_zoom_out_sub">ย่อรายการทั้งหมดเล็กน้อยเมื่อคุณดึงผ่านขอบ</string>
     <string name="hdr_gain_map">แผนที่เกน HDR</string>
-    <string name="hdr_gain_map_present">ปัจจุบัน</string>
     <string name="image_ocr_text">ข้อความจากภาพถ่าย</string>
     <string name="auto_hdr">HDR อัตโนมัติ</string>
     <string name="auto_hdr_sub">สลับเป็น HDR เมื่อดูภาพถ่ายด้วยแผนที่เกน</string>

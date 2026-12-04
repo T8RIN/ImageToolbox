@@ -9431,7 +9431,6 @@
     <string name="overscroll_zoom_out">بزرگنمایی</string>
     <string name="overscroll_zoom_out_sub">همانطور که از لبه عبور می کنید، کل لیست را کمی کوچک می کند</string>
     <string name="hdr_gain_map">نقشه افزایش HDR</string>
-    <string name="hdr_gain_map_present">حاضر شود</string>
     <string name="image_ocr_text">متن از عکس</string>
     <string name="auto_hdr">HDR خودکار</string>
     <string name="auto_hdr_sub">هنگام مشاهده عکس‌ها با نقشه افزایش، به HDR بروید</string>
