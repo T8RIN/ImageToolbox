@@ -9438,4 +9438,6 @@
     <string name="hdr_gain_map_full_hdr">Full HDR %1$s×</string>
     <string name="app_theme_start_from_current">Praegusest</string>
     <string name="app_theme_start_from_scratch">Nullist</string>
+    <string name="app_background_cherry_blossom">Kirsiõis</string>
+    <string name="app_background_waterfall">Kosk</string>
 </resources>

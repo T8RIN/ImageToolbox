@@ -9439,4 +9439,6 @@
     <string name="hdr_gain_map_full_hdr">Фулл ХДР при %1$s×</string>
     <string name="app_theme_start_from_current">Од струје</string>
     <string name="app_theme_start_from_scratch">Од нуле</string>
+    <string name="app_background_cherry_blossom">Трешњин цвет</string>
+    <string name="app_background_waterfall">Водопад</string>
 </resources>

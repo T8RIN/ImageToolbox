@@ -9437,4 +9437,6 @@
     <string name="hdr_gain_map_full_hdr">%1$s×의 전체 HDR</string>
     <string name="app_theme_start_from_current">현재부터</string>
     <string name="app_theme_start_from_scratch">처음부터</string>
+    <string name="app_background_cherry_blossom">벚꽃</string>
+    <string name="app_background_waterfall">폭포</string>
 </resources>

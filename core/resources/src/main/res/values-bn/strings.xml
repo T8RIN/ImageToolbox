@@ -9438,4 +9438,6 @@
     <string name="hdr_gain_map_full_hdr">%1$s× এ সম্পূর্ণ HDR</string>
     <string name="app_theme_start_from_current">বর্তমান থেকে</string>
     <string name="app_theme_start_from_scratch">গোড়া থেকে</string>
+    <string name="app_background_cherry_blossom">চেরি ব্লসম</string>
+    <string name="app_background_waterfall">জলপ্রপাত</string>
 </resources>

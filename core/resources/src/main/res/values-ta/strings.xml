@@ -9438,4 +9438,6 @@
     <string name="hdr_gain_map_full_hdr">%1$s× இல் முழு HDR</string>
     <string name="app_theme_start_from_current">மின்னோட்டத்திலிருந்து</string>
     <string name="app_theme_start_from_scratch">புதிதாக</string>
+    <string name="app_background_cherry_blossom">செர்ரி மலரும்</string>
+    <string name="app_background_waterfall">அருவி</string>
 </resources>

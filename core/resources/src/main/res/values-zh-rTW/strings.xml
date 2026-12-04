@@ -9437,4 +9437,6 @@
     <string name="hdr_gain_map_full_hdr">%1$s× 的全 HDR</string>
     <string name="app_theme_start_from_current">從目前</string>
     <string name="app_theme_start_from_scratch">從頭開始</string>
+    <string name="app_background_cherry_blossom">櫻花</string>
+    <string name="app_background_waterfall">瀑布</string>
 </resources>

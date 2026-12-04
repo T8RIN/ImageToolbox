@@ -9438,4 +9438,6 @@
     <string name="hdr_gain_map_full_hdr">%1$s×\'da Tam HDR</string>
     <string name="app_theme_start_from_current">Geçerli olandan</string>
     <string name="app_theme_start_from_scratch">Sıfırdan</string>
+    <string name="app_background_cherry_blossom">Kiraz çiçeği</string>
+    <string name="app_background_waterfall">Şelale</string>
 </resources>

@@ -9437,4 +9437,6 @@
     <string name="hdr_gain_map_full_hdr">フル HDR (%1$s×)</string>
     <string name="app_theme_start_from_current">現在から</string>
     <string name="app_theme_start_from_scratch">ゼロから</string>
+    <string name="app_background_cherry_blossom">桜</string>
+    <string name="app_background_waterfall">滝</string>
 </resources>

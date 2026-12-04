@@ -72,9 +72,9 @@ import com.t8rin.imagetoolbox.core.settings.presentation.model.asColorTuple
 import com.t8rin.imagetoolbox.core.settings.presentation.model.toUiFont
 import com.t8rin.imagetoolbox.core.ui.theme.ImageToolboxThemeForPreview
 import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundPalette
-import com.t8rin.imagetoolbox.core.ui.theme.drawable
 import com.t8rin.imagetoolbox.core.ui.theme.rememberAppBackgroundColors
 import com.t8rin.imagetoolbox.core.ui.theme.rememberFontDensity
+import com.t8rin.imagetoolbox.core.ui.theme.resourceId
 import com.t8rin.imagetoolbox.core.ui.theme.withAppBackground
 import com.t8rin.imagetoolbox.core.ui.utils.helper.EnPreview
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toBrush
@@ -173,7 +173,7 @@ internal fun AppThemePreview(
                     val window = LocalWindowInfo.current.containerSize
                     val windowSize = minOf(window.width, window.height).coerceAtLeast(1)
                     Picture(
-                        model = background.photo.drawable ?: background.customPhoto,
+                        model = background.photo.resourceId ?: background.customPhoto,
                         modifier = Modifier
                             .matchParentSize()
                             .graphicsLayer {

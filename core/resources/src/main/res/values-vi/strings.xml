@@ -9437,4 +9437,6 @@
     <string name="hdr_gain_map_full_hdr">HDR đầy đủ ở %1$s×</string>
     <string name="app_theme_start_from_current">Từ hiện tại</string>
     <string name="app_theme_start_from_scratch">Từ đầu</string>
+    <string name="app_background_cherry_blossom">Hoa anh đào</string>
+    <string name="app_background_waterfall">thác nước</string>
 </resources>

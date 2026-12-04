@@ -31,14 +31,17 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -76,6 +79,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.longPress
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.other.SearchBar
@@ -182,7 +186,11 @@ internal fun ThemeLibraryContent(component: ThemeLibraryComponent) {
         },
         controls = { state ->
             AnimatedContent(
-                targetState = searching && query.isNotBlank() && filteredThemes.isEmpty(),
+                targetState = when {
+                    themes.themes.isEmpty() -> ThemeLibraryState.Empty
+                    searching && query.isNotBlank() && filteredThemes.isEmpty() -> ThemeLibraryState.NoSearchResults
+                    else -> ThemeLibraryState.List
+                },
                 modifier = Modifier
                     .fillMaxSize()
                     .windowInsetsPadding(
@@ -191,93 +199,121 @@ internal fun ThemeLibraryContent(component: ThemeLibraryComponent) {
                             .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
                     ),
                 transitionSpec = { fadeIn() togetherWith fadeOut() }
-            ) { noResults ->
-                if (noResults) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(bottom = if (isPortrait) 100.dp else 0.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Spacer(Modifier.weight(1f))
-                        Text(
-                            text = stringResource(R.string.nothing_found_by_search),
-                            fontSize = 18.sp,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
-                        )
-                        Icon(
-                            imageVector = Icons.Outlined.SearchOff,
-                            contentDescription = null,
+            ) { libraryState ->
+                when (libraryState) {
+                    ThemeLibraryState.Empty -> {
+                        Column(
                             modifier = Modifier
-                                .weight(2f)
-                                .sizeIn(maxWidth = 140.dp, maxHeight = 140.dp)
                                 .fillMaxSize()
-                        )
-                        Spacer(Modifier.weight(1f))
+                                .padding(bottom = if (isPortrait) 100.dp else 0.dp)
+                                .enhancedVerticalScroll(rememberScrollState())
+                                .padding(16.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text(
+                                text = stringResource(R.string.no_app_themes),
+                                fontSize = 18.sp,
+                                textAlign = TextAlign.Center
+                            )
+                            Spacer(Modifier.height(16.dp))
+                            Icon(
+                                imageVector = Icons.Outlined.Palette,
+                                contentDescription = null,
+                                modifier = Modifier.size(128.dp)
+                            )
+                        }
                     }
-                } else {
-                    LazyColumn(
-                        state = state,
-                        userScrollEnabled = !reorderableState.isAnyItemDragging,
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(
-                            start = 16.dp,
-                            top = 16.dp,
-                            end = 16.dp,
-                            bottom = if (isPortrait) 100.dp else 16.dp
-                        ),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                        flingBehavior = enhancedFlingBehavior()
-                    ) {
-                        itemsIndexed(
-                            orderedThemes,
-                            key = { _, theme -> theme.id }
-                        ) { index, theme ->
-                            ReorderableItem(reorderableState, key = theme.id) { isDragging ->
-                                ThemeLibraryItem(
-                                    theme = theme,
-                                    selected = theme.id == themes.selectedId,
-                                    shape = if (isDragging) ShapeDefaults.default
-                                    else ShapeDefaults.byIndex(index, orderedThemes.size),
-                                    modifier = Modifier
-                                        .draggableHandle(
-                                            enabled = orderedThemes.size > 1,
-                                            dragGestureDetector = reorderScroll.detector(theme.id),
-                                            onDragStarted = {
-                                                dragStartOrder = orderedThemes
-                                                haptics.longPress()
-                                            },
-                                            onDragStopped = {
-                                                val released = reorderScroll.finish(theme.id)
-                                                if (!released) {
-                                                    order.value = dragStartOrder
-                                                } else if (orderedThemes != dragStartOrder) {
-                                                    component.reorderThemes(
-                                                        orderedThemes.map(
-                                                            AppTheme::id
+
+                    ThemeLibraryState.NoSearchResults -> {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(bottom = if (isPortrait) 100.dp else 0.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Spacer(Modifier.weight(1f))
+                            Text(
+                                text = stringResource(R.string.nothing_found_by_search),
+                                fontSize = 18.sp,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
+                            )
+                            Icon(
+                                imageVector = Icons.Outlined.SearchOff,
+                                contentDescription = null,
+                                modifier = Modifier
+                                    .weight(2f)
+                                    .sizeIn(maxWidth = 140.dp, maxHeight = 140.dp)
+                                    .fillMaxSize()
+                            )
+                            Spacer(Modifier.weight(1f))
+                        }
+                    }
+
+                    ThemeLibraryState.List -> {
+                        LazyColumn(
+                            state = state,
+                            userScrollEnabled = !reorderableState.isAnyItemDragging,
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(
+                                start = 16.dp,
+                                top = 16.dp,
+                                end = 16.dp,
+                                bottom = if (isPortrait) 100.dp else 16.dp
+                            ),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                            flingBehavior = enhancedFlingBehavior()
+                        ) {
+                            itemsIndexed(
+                                orderedThemes,
+                                key = { _, theme -> theme.id }
+                            ) { index, theme ->
+                                ReorderableItem(reorderableState, key = theme.id) { isDragging ->
+                                    ThemeLibraryItem(
+                                        theme = theme,
+                                        selected = theme.id == themes.selectedId,
+                                        shape = if (isDragging) ShapeDefaults.default
+                                        else ShapeDefaults.byIndex(index, orderedThemes.size),
+                                        modifier = Modifier
+                                            .draggableHandle(
+                                                enabled = orderedThemes.size > 1,
+                                                dragGestureDetector = reorderScroll.detector(theme.id),
+                                                onDragStarted = {
+                                                    dragStartOrder = orderedThemes
+                                                    haptics.longPress()
+                                                },
+                                                onDragStopped = {
+                                                    val released = reorderScroll.finish(theme.id)
+                                                    if (!released) {
+                                                        order.value = dragStartOrder
+                                                    } else if (orderedThemes != dragStartOrder) {
+                                                        component.reorderThemes(
+                                                            orderedThemes.map(
+                                                                AppTheme::id
+                                                            )
                                                         )
-                                                    )
+                                                    }
                                                 }
+                                            )
+                                            .scale(
+                                                animateFloatAsState(if (isDragging) 1.05f else 1f).value
+                                            ),
+                                        onSelect = { component.applyTheme(theme.id) },
+                                        onEdit = { component.openEditor(theme.id) },
+                                        onExport = {
+                                            if (exportingThemeId == null) {
+                                                exportingThemeId = theme.id
+                                                exportPicker.make(theme.fileName)
                                             }
-                                        )
-                                        .scale(
-                                            animateFloatAsState(if (isDragging) 1.05f else 1f).value
-                                        ),
-                                    onSelect = { component.applyTheme(theme.id) },
-                                    onEdit = { component.openEditor(theme.id) },
-                                    onExport = {
-                                        if (exportingThemeId == null) {
-                                            exportingThemeId = theme.id
-                                            exportPicker.make(theme.fileName)
+                                        },
+                                        onShare = { component.shareTheme(theme.id) },
+                                        onDelete = {
+                                            themeToDelete = theme
+                                            showDeleteDialog = true
                                         }
-                                    },
-                                    onShare = { component.shareTheme(theme.id) },
-                                    onDelete = {
-                                        themeToDelete = theme
-                                        showDeleteDialog = true
-                                    }
-                                )
+                                    )
+                                }
                             }
                         }
                     }
@@ -342,4 +378,8 @@ internal fun ThemeLibraryContent(component: ThemeLibraryComponent) {
             themeToDelete?.let { component.deleteTheme(it.id) }
         }
     )
+}
+
+private enum class ThemeLibraryState {
+    List, Empty, NoSearchResults
 }

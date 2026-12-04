@@ -72,7 +72,7 @@ import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsS
 import com.t8rin.imagetoolbox.core.ui.theme.LocalAppBackgroundBlurRadius
 import com.t8rin.imagetoolbox.core.ui.theme.LocalAppBackgroundGradientPreview
 import com.t8rin.imagetoolbox.core.ui.theme.LocalAppBackgroundTransparency
-import com.t8rin.imagetoolbox.core.ui.theme.drawable
+import com.t8rin.imagetoolbox.core.ui.theme.resourceId
 import com.t8rin.imagetoolbox.core.ui.utils.provider.ProvideContainerDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.MediaCheckBox
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.GradientGeometrySelector
@@ -375,7 +375,7 @@ private fun AppBackgroundPhotos(
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     photos.forEach { photo ->
                         AppBackgroundPhoto(
-                            model = photo.drawable,
+                            model = photo.resourceId,
                             selected = photo == selected,
                             onClick = { onSelect(photo) },
                             modifier = Modifier

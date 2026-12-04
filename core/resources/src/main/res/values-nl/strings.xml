@@ -9438,4 +9438,6 @@
     <string name="hdr_gain_map_full_hdr">Volledige HDR op %1$s×</string>
     <string name="app_theme_start_from_current">Van huidig</string>
     <string name="app_theme_start_from_scratch">Vanaf nul</string>
+    <string name="app_background_cherry_blossom">Kersenbloesem</string>
+    <string name="app_background_waterfall">Waterval</string>
 </resources>

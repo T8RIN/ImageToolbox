@@ -21,7 +21,6 @@ import android.app.WallpaperColors
 import android.graphics.Bitmap
 import android.os.Build
 import android.view.ViewTreeObserver
-import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.updateTransition
@@ -192,19 +191,18 @@ fun Modifier.appBackgroundBehind(
     }
 }
 
-@get:DrawableRes
-val AppBackground.Photo.drawable: Int?
+val AppBackground.Photo.resourceId: Int?
     get() = when (this) {
-        AppBackground.Photo.Coast -> R.drawable.app_background_coast
-        AppBackground.Photo.Hills -> R.drawable.app_background_hills
-        AppBackground.Photo.Mountains -> R.drawable.app_background_mountains
-        AppBackground.Photo.Forest -> R.drawable.app_background_forest
-        AppBackground.Photo.Sunset -> R.drawable.app_background_sunset
-        AppBackground.Photo.Desert -> R.drawable.app_background_desert
-        AppBackground.Photo.Arctic -> R.drawable.app_background_arctic
-        AppBackground.Photo.CherryBlossom -> R.drawable.app_background_cherry_blossom
-        AppBackground.Photo.Aurora -> R.drawable.app_background_aurora
-        AppBackground.Photo.Waterfall -> R.drawable.app_background_waterfall
+        AppBackground.Photo.Coast -> R.raw.app_background_coast
+        AppBackground.Photo.Hills -> R.raw.app_background_hills
+        AppBackground.Photo.Mountains -> R.raw.app_background_mountains
+        AppBackground.Photo.Forest -> R.raw.app_background_forest
+        AppBackground.Photo.Sunset -> R.raw.app_background_sunset
+        AppBackground.Photo.Desert -> R.raw.app_background_desert
+        AppBackground.Photo.Arctic -> R.raw.app_background_arctic
+        AppBackground.Photo.CherryBlossom -> R.raw.app_background_cherry_blossom
+        AppBackground.Photo.Aurora -> R.raw.app_background_aurora
+        AppBackground.Photo.Waterfall -> R.raw.app_background_waterfall
         AppBackground.Photo.Custom -> null
     }
 
@@ -212,7 +210,7 @@ val AppBackground.Photo.drawable: Int?
 fun rememberAppBackgroundColors(background: AppBackground): ColorTuple? {
     val palette =
         background.gradient.palette.takeIf { background.mode == AppBackground.Mode.Gradient }
-    val photo = if (palette == null) background.photo.drawable ?: background.customPhoto else null
+    val photo = if (palette == null) background.photo.resourceId ?: background.customPhoto else null
     val context = LocalContext.current
 
     return produceState<ColorTuple?>(null, palette, photo, context) {
@@ -223,7 +221,7 @@ fun rememberAppBackgroundColors(background: AppBackground): ColorTuple? {
             } else {
                 val request = ImageRequest.Builder(context)
                     .data(photo)
-                    .size(112)
+                    .size(256)
                     .allowHardware(false)
                     .precision(Precision.EXACT)
                     .build()
@@ -235,9 +233,8 @@ fun rememberAppBackgroundColors(background: AppBackground): ColorTuple? {
 }
 
 private fun Bitmap.backgroundColorTuple(): ColorTuple {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1) {
-        return ColorTuple(extractPrimaryColor(default = getPixel(width / 2, height / 2)))
-    }
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1) return ColorTuple(extractPrimaryColor())
+
     val colors = WallpaperColors.fromBitmap(this)
     return ColorTuple(
         primary = Color(colors.primaryColor.toArgb()),
@@ -253,7 +250,8 @@ internal fun AppBackgroundLayer(
 ) {
     val surface = MaterialTheme.colorScheme.surface.copy(alpha = 1f)
     val gradient = background.gradient.takeIf { background.mode == AppBackground.Mode.Gradient }
-    val photo = if (gradient == null) background.photo.drawable ?: background.customPhoto else null
+    val photo =
+        if (gradient == null) background.photo.resourceId ?: background.customPhoto else null
     val context = LocalContext.current
     val view = LocalView.current
     val windowSize = LocalWindowInfo.current.containerSize

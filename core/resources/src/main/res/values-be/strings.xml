@@ -9440,4 +9440,6 @@
     <string name="hdr_gain_map_full_hdr">Поўны HDR пры %1$s×</string>
     <string name="app_theme_start_from_current">Ад току</string>
     <string name="app_theme_start_from_scratch">З нуля</string>
+    <string name="app_background_cherry_blossom">Вішнёвы цвет</string>
+    <string name="app_background_waterfall">Вадаспад</string>
 </resources>

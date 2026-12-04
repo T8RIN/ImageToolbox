@@ -9440,4 +9440,6 @@
     <string name="hdr_gain_map_full_hdr">Visas HDR %1$s×</string>
     <string name="app_theme_start_from_current">Iš srovės</string>
     <string name="app_theme_start_from_scratch">Nuo nulio</string>
+    <string name="app_background_cherry_blossom">Vyšnių žiedas</string>
+    <string name="app_background_waterfall">Krioklys</string>
 </resources>

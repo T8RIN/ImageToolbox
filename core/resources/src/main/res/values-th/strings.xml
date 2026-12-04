@@ -9437,4 +9437,6 @@
     <string name="hdr_gain_map_full_hdr">HDR เต็มรูปแบบที่ %1$s×</string>
     <string name="app_theme_start_from_current">จากปัจจุบัน</string>
     <string name="app_theme_start_from_scratch">ตั้งแต่เริ่มต้น</string>
+    <string name="app_background_cherry_blossom">ดอกซากุระ</string>
+    <string name="app_background_waterfall">น้ำตก</string>
 </resources>

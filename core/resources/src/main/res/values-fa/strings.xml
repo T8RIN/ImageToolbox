@@ -9438,4 +9438,6 @@
     <string name="hdr_gain_map_full_hdr">HDR کامل در %1$s×</string>
     <string name="app_theme_start_from_current">از فعلی</string>
     <string name="app_theme_start_from_scratch">از ابتدا</string>
+    <string name="app_background_cherry_blossom">شکوفه گیلاس</string>
+    <string name="app_background_waterfall">آبشار</string>
 </resources>

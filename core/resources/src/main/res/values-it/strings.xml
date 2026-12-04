@@ -9438,4 +9438,6 @@
     <string name="hdr_gain_map_full_hdr">HDR completo a %1$s×</string>
     <string name="app_theme_start_from_current">Dalla corrente</string>
     <string name="app_theme_start_from_scratch">Da zero</string>
+    <string name="app_background_cherry_blossom">Fiore di ciliegio</string>
+    <string name="app_background_waterfall">Cascata</string>
 </resources>

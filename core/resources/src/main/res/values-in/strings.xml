@@ -9437,4 +9437,6 @@
     <string name="hdr_gain_map_full_hdr">HDR penuh pada %1$s×</string>
     <string name="app_theme_start_from_current">Dari saat ini</string>
     <string name="app_theme_start_from_scratch">Dari awal</string>
+    <string name="app_background_cherry_blossom">Bunga sakura</string>
+    <string name="app_background_waterfall">Air terjun</string>
 </resources>

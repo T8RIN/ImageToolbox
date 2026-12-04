@@ -9440,4 +9440,6 @@
     <string name="hdr_gain_map_full_hdr">HDR מלא ב-%1$s×</string>
     <string name="app_theme_start_from_current">מהנוכחי</string>
     <string name="app_theme_start_from_scratch">מְאֶפֶס</string>
+    <string name="app_background_cherry_blossom">פריחת הדובדבן</string>
+    <string name="app_background_waterfall">מַפַּל מַיִם</string>
 </resources>

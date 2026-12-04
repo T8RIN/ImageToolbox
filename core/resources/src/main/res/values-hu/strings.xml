@@ -9438,4 +9438,6 @@
     <string name="hdr_gain_map_full_hdr">Teljes HDR %1$s×</string>
     <string name="app_theme_start_from_current">Az áramból</string>
     <string name="app_theme_start_from_scratch">A semmiből</string>
+    <string name="app_background_cherry_blossom">Cseresznyevirág</string>
+    <string name="app_background_waterfall">Vízesés</string>
 </resources>
