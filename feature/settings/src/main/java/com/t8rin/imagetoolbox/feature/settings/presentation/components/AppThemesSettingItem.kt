@@ -18,8 +18,11 @@
 package com.t8rin.imagetoolbox.feature.settings.presentation.components
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -34,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
@@ -88,11 +92,18 @@ internal fun AppThemesSettingItem(
                     modifier = Modifier
                         .fillMaxWidth()
                         .then(LocalDrawerGestureModifier.current)
-                        .padding(
-                            top = 12.dp,
-                            end = 16.dp,
-                            bottom = 8.dp
-                        )
+                        .padding(end = 16.dp)
+                        .pointerInput(reorderableState) {
+                            awaitEachGesture {
+                                awaitFirstDown(requireUnconsumed = false)
+                                var reordering = false
+                                do {
+                                    val event = awaitPointerEvent()
+                                    reordering = reordering || reorderableState.isAnyItemDragging
+                                    if (reordering) event.changes.forEach { it.consume() }
+                                } while (event.changes.any { it.pressed })
+                            }
+                        }
                 ) {
                     val density = LocalDensity.current
                     val spacing = 4.dp
@@ -107,10 +118,17 @@ internal fun AppThemesSettingItem(
                         modifier = Modifier
                             .fillMaxWidth()
                             .fadingEdges(state),
+                        contentPadding = PaddingValues(
+                            top = 12.dp,
+                            bottom = 8.dp
+                        ),
                         horizontalArrangement = Arrangement.spacedBy(spacing),
                         flingBehavior = enhancedFlingBehavior()
                     ) {
-                        itemsIndexed(items, key = { _, theme -> theme.id }) { index, theme ->
+                        itemsIndexed(
+                            items = items,
+                            key = { _, theme -> theme.id }
+                        ) { index, theme ->
                             val tileWidth = with(density) {
                                 (width + if (index < remainder) 1 else 0).toDp()
                             }
