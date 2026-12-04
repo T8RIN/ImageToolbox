@@ -9440,4 +9440,5 @@
     <string name="app_theme_start_from_scratch">புதிதாக</string>
     <string name="app_background_cherry_blossom">செர்ரி மலரும்</string>
     <string name="app_background_waterfall">அருவி</string>
+    <string name="no_app_themes">இதுவரை தீம்கள் இல்லை</string>
 </resources>

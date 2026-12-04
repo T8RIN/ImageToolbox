@@ -9442,4 +9442,5 @@
     <string name="app_theme_start_from_scratch">Od zera</string>
     <string name="app_background_cherry_blossom">Kwiat Wiśni</string>
     <string name="app_background_waterfall">Wodospad</string>
+    <string name="no_app_themes">Nie ma jeszcze tematów</string>
 </resources>

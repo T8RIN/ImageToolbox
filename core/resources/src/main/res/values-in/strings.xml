@@ -9439,4 +9439,5 @@
     <string name="app_theme_start_from_scratch">Dari awal</string>
     <string name="app_background_cherry_blossom">Bunga sakura</string>
     <string name="app_background_waterfall">Air terjun</string>
+    <string name="no_app_themes">Belum ada tema</string>
 </resources>

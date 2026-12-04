@@ -9440,4 +9440,5 @@
     <string name="app_theme_start_from_scratch">A semmiből</string>
     <string name="app_background_cherry_blossom">Cseresznyevirág</string>
     <string name="app_background_waterfall">Vízesés</string>
+    <string name="no_app_themes">Még nincsenek témák</string>
 </resources>

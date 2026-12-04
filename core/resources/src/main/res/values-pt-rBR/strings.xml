@@ -9441,4 +9441,5 @@
     <string name="app_theme_start_from_scratch">Do zero</string>
     <string name="app_background_cherry_blossom">Flor de cerejeira</string>
     <string name="app_background_waterfall">Cachoeira</string>
+    <string name="no_app_themes">Ainda não há temas</string>
 </resources>

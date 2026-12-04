@@ -9444,4 +9444,5 @@
     <string name="app_theme_start_from_scratch">من الصفر</string>
     <string name="app_background_cherry_blossom">إزهار الكرز</string>
     <string name="app_background_waterfall">شلال</string>
+    <string name="no_app_themes">لا توجد مواضيع حتى الآن</string>
 </resources>

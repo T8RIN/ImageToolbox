@@ -9442,4 +9442,5 @@
     <string name="app_theme_start_from_scratch">מְאֶפֶס</string>
     <string name="app_background_cherry_blossom">פריחת הדובדבן</string>
     <string name="app_background_waterfall">מַפַּל מַיִם</string>
+    <string name="no_app_themes">עדיין אין ערכות נושא</string>
 </resources>

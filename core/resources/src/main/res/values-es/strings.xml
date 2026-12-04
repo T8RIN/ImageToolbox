@@ -9440,4 +9440,5 @@
     <string name="app_theme_start_from_scratch">Desde cero</string>
     <string name="app_background_cherry_blossom">flor de cerezo</string>
     <string name="app_background_waterfall">Cascada</string>
+    <string name="no_app_themes">Aún no hay temas</string>
 </resources>

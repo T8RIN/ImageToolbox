@@ -9442,4 +9442,5 @@
     <string name="app_theme_start_from_scratch">Od nuly</string>
     <string name="app_background_cherry_blossom">Cherry blossom</string>
     <string name="app_background_waterfall">Vodopád</string>
+    <string name="no_app_themes">Zatím žádná témata</string>
 </resources>

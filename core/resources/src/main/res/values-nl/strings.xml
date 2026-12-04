@@ -9440,4 +9440,5 @@
     <string name="app_theme_start_from_scratch">Vanaf nul</string>
     <string name="app_background_cherry_blossom">Kersenbloesem</string>
     <string name="app_background_waterfall">Waterval</string>
+    <string name="no_app_themes">Nog geen thema\'s</string>
 </resources>

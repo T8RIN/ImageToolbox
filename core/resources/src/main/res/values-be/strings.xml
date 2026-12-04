@@ -9442,4 +9442,5 @@
     <string name="app_theme_start_from_scratch">З нуля</string>
     <string name="app_background_cherry_blossom">Вішнёвы цвет</string>
     <string name="app_background_waterfall">Вадаспад</string>
+    <string name="no_app_themes">Пакуль няма тэм</string>
 </resources>

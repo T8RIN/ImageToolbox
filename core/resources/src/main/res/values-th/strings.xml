@@ -9439,4 +9439,5 @@
     <string name="app_theme_start_from_scratch">ตั้งแต่เริ่มต้น</string>
     <string name="app_background_cherry_blossom">ดอกซากุระ</string>
     <string name="app_background_waterfall">น้ำตก</string>
+    <string name="no_app_themes">ยังไม่มีธีม</string>
 </resources>

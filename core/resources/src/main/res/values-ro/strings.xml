@@ -9441,4 +9441,5 @@
     <string name="app_theme_start_from_scratch">De la zero</string>
     <string name="app_background_cherry_blossom">floare de cireș</string>
     <string name="app_background_waterfall">Cascadă</string>
+    <string name="no_app_themes">Încă nu există teme</string>
 </resources>

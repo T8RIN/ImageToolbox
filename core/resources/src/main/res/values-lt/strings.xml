@@ -9442,4 +9442,5 @@
     <string name="app_theme_start_from_scratch">Nuo nulio</string>
     <string name="app_background_cherry_blossom">Vyšnių žiedas</string>
     <string name="app_background_waterfall">Krioklys</string>
+    <string name="no_app_themes">Dar nėra temų</string>
 </resources>

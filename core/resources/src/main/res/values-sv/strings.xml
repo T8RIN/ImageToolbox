@@ -9440,4 +9440,5 @@
     <string name="app_theme_start_from_scratch">Från grunden</string>
     <string name="app_background_cherry_blossom">Körsbärsblom</string>
     <string name="app_background_waterfall">Vattenfall</string>
+    <string name="no_app_themes">Inga teman ännu</string>
 </resources>

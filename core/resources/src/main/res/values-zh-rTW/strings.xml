@@ -9439,4 +9439,5 @@
     <string name="app_theme_start_from_scratch">從頭開始</string>
     <string name="app_background_cherry_blossom">櫻花</string>
     <string name="app_background_waterfall">瀑布</string>
+    <string name="no_app_themes">還沒有主題</string>
 </resources>

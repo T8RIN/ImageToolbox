@@ -9440,4 +9440,5 @@
     <string name="app_theme_start_from_scratch">Басынан бастап</string>
     <string name="app_background_cherry_blossom">Шие гүлі</string>
     <string name="app_background_waterfall">Сарқырама</string>
+    <string name="no_app_themes">Әлі тақырыптар жоқ</string>
 </resources>

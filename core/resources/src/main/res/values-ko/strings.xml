@@ -9439,4 +9439,5 @@
     <string name="app_theme_start_from_scratch">처음부터</string>
     <string name="app_background_cherry_blossom">벚꽃</string>
     <string name="app_background_waterfall">폭포</string>
+    <string name="no_app_themes">아직 테마가 없습니다.</string>
 </resources>

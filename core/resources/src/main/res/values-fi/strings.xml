@@ -9440,4 +9440,5 @@
     <string name="app_theme_start_from_scratch">tyhjästä</string>
     <string name="app_background_cherry_blossom">Kirsikankukka</string>
     <string name="app_background_waterfall">Vesiputous</string>
+    <string name="no_app_themes">Ei vielä teemoja</string>
 </resources>
