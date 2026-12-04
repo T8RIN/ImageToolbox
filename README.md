@@ -171,7 +171,7 @@ or click one of the badges below.
 |       **Feature**       |      **FOSS**      |     **Market**     |
 |:-----------------------:|:------------------:|:------------------:|
 |       QR Scanner        |       Zxing        |       MlKit        |
-| Auto Background Remover |        ONNX        |       MlKit        |
+| Auto Background Remover |        ONNX        |    ONNX, ML Kit    |
 |    Document Scanner     |       OpenCV       |       MlKit        |
 |     RAR Decryption      |        :x:         |       Junrar       |
 |        Analytics        |        :x:         | :white_check_mark: |
@@ -1552,6 +1552,7 @@ or click one of the badges below.
     - Remove Pages
     - Crop
     - Flatten
+    - Dark mode
     - Extract Images
     - Zip PDF
     - Print PDF
@@ -1561,6 +1562,7 @@ or click one of the badges below.
   - Compare
   - Resize
   - Sanitize
+  - Export color palettes as PDF
 - Document Scanning
 - AI tools (100+ ready to use models available)
     - Upscale
@@ -1609,6 +1611,8 @@ or click one of the badges below.
 - Collage Creation
     - From 1 to 100 images
     - 6000 various collage layouts
+    - Transitions between photos, with adjustable widths and per-slot settings
+    - Saved styles and editable project files
 - Image Shrinking
     - Quality compressing
     - Preset shrinking
@@ -1662,6 +1666,7 @@ or click one of the badges below.
 
 - Image Cutting (can be used as batch crop)         
 - Tracing raster images to SVG
+- SVG Editor with live preview
 - Format Conversion
     - HEIF
     - HEIC
@@ -1676,15 +1681,19 @@ or click one of the badges below.
     - ImageQuant
     - MozJpeg
     - Jpegli
+    - Jhm17
+    - Jixel
     - JXL
     - JP2
     - J2K
     - TIFF
     - TIF
+    - BMP
     - QOI
   - ICO with 16, 32, 48, 64, 128 and 256 px images in one file
     - SVG, RAW, PSD, GIF to static raster images
     - Telegram sticker PNG format
+    - Preservation of ICC color profiles and HDR gain maps in supported formats
 - Files to Zip
 - Comparing images
     - Slide
@@ -1781,6 +1790,7 @@ or click one of the badges below.
   - OCR indexing to search text in images
 - AI Assistant
   - On-device answers grounded in Help & Tips, with tool navigation and contextual settings help
+- Configurable Hugging Face host for supported downloads
 - Emoji Kitchen
   - Combine two emoji using Google's original Emoji Kitchen images
   - Browse categories, explore combinations and bookmark favorites
@@ -1808,7 +1818,7 @@ or click one of the badges below.
       LZMA, Brotli and Compress `.Z` filters
     - CPIO: NEWC, ODC, Binary and PWB; AR: BSD and GNU; ISO 9660
   - Password protection for ZIP (Store and Deflate) and 7Z (Copy, Deflate, BZIP2 and LZMA2)
-  - Password-aware extraction for ZIP, 7Z and RAR/CBR, including encrypted RAR headers
+  - Password-aware extraction for ZIP and 7Z. The Market build also handles encrypted RAR/CBR files and headers.
   - Safe extraction with path validation, entry and unpacked-size limits, optional subfolders,
     preserved directory structure and hidden-file filtering
   - Comic archive support for CBR, CBZ, CB7 and CBT, including direct conversion to PDF
@@ -1864,6 +1874,7 @@ or click one of the badges below.
 
     - Undo and redo history in editing tools
     - Randomizing output filename
+    - Filename patterns with original-name styles, image geometry, configurable random characters and built-in examples
     - Using image checksum as filename
     - Checksum Tools with ability to calculate and compare hashes
     - 64 different hashing algorithms
@@ -1898,6 +1909,8 @@ or click one of the badges below.
     - Predefined schemes
     - Color inversion
     - Contrast adjusting
+- Saved app themes with quick switching and theme file import and export
+- App backgrounds from gradients or photos
 - Controlling borders thickness
 - Enabling and disabling each existing shadow
 - Haptics controls

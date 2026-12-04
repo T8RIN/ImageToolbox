@@ -120,6 +120,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.History
 import com.t8rin.imagetoolbox.core.resources.icons.HorizontalSplit
 import com.t8rin.imagetoolbox.core.resources.icons.HouseholdSupplies
 import com.t8rin.imagetoolbox.core.resources.icons.Hub
+import com.t8rin.imagetoolbox.core.resources.icons.Huggingface
 import com.t8rin.imagetoolbox.core.resources.icons.Image
 import com.t8rin.imagetoolbox.core.resources.icons.ImageCombine
 import com.t8rin.imagetoolbox.core.resources.icons.ImageConvert
@@ -176,6 +177,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Print
 import com.t8rin.imagetoolbox.core.resources.icons.PushPin
 import com.t8rin.imagetoolbox.core.resources.icons.QrCode
 import com.t8rin.imagetoolbox.core.resources.icons.QualityHigh
+import com.t8rin.imagetoolbox.core.resources.icons.RebaseEdit
 import com.t8rin.imagetoolbox.core.resources.icons.ReleaseAlert
 import com.t8rin.imagetoolbox.core.resources.icons.RestartAlt
 import com.t8rin.imagetoolbox.core.resources.icons.Rotate90Cw
@@ -217,6 +219,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Terminal
 import com.t8rin.imagetoolbox.core.resources.icons.TextFields
 import com.t8rin.imagetoolbox.core.resources.icons.TextSearch
 import com.t8rin.imagetoolbox.core.resources.icons.TextSticky
+import com.t8rin.imagetoolbox.core.resources.icons.Texture
 import com.t8rin.imagetoolbox.core.resources.icons.Thermostat
 import com.t8rin.imagetoolbox.core.resources.icons.TiltArrowDown
 import com.t8rin.imagetoolbox.core.resources.icons.Timelapse
@@ -645,6 +648,35 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             )
         ),
         tip(
+            id = "setting-app-themes",
+            title = R.string.app_themes,
+            subtitle = R.string.app_themes_sub,
+            icon = Icons.Outlined.PaletteBox,
+            category = customization,
+            deepLink = Screen.Settings(targetSetting = Setting.AppThemes),
+            pageTitle = R.string.app_themes,
+            description = R.string.help_tip_setting_app_themes_description,
+            steps = listOf(
+                R.string.help_tip_setting_app_themes_step_1,
+                R.string.help_tip_setting_app_themes_step_2,
+                R.string.help_tip_setting_app_themes_step_3
+            )
+        ),
+        tip(
+            id = "setting-app-background",
+            title = R.string.app_background,
+            subtitle = R.string.app_background_sub,
+            icon = Icons.Outlined.Texture,
+            category = customization,
+            deepLink = Screen.Settings(targetSetting = Setting.AppBackground),
+            pageTitle = R.string.app_background,
+            description = R.string.help_tip_setting_app_background_description,
+            steps = listOf(
+                R.string.help_tip_setting_app_background_step_1,
+                R.string.help_tip_setting_app_background_step_2
+            )
+        ),
+        tip(
             id = TipIds.InterfaceTypography,
             title = R.string.help_tip_interface_typography_title,
             subtitle = R.string.help_tip_interface_typography_subtitle,
@@ -925,6 +957,20 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             pageTitle = R.string.gallery_style_selection,
             description = R.string.gallery_style_selection_sub,
             steps = listOf(R.string.help_tip_gallery_style_selection)
+        ),
+        tip(
+            id = "setting-remember-gallery-display-settings",
+            title = R.string.remember_gallery_display_settings,
+            subtitle = R.string.remember_gallery_display_settings_sub,
+            icon = Icons.Outlined.ImagesMode,
+            category = gettingStarted,
+            deepLink = Screen.Settings(targetSetting = Setting.RememberGalleryDisplaySettings),
+            pageTitle = R.string.remember_gallery_display_settings,
+            description = R.string.help_tip_setting_remember_gallery_display_settings_description,
+            steps = listOf(
+                R.string.help_tip_setting_remember_gallery_display_settings_step_1,
+                R.string.help_tip_setting_remember_gallery_display_settings_step_2
+            )
         ),
         tip(
             id = TipIds.SkipFilePicking,
@@ -1568,6 +1614,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             steps = listOf(
                 R.string.help_tip_collage_layout,
                 R.string.help_tip_collage_slots,
+                R.string.help_tip_collage_transitions,
                 R.string.help_tip_collage_styles,
                 R.string.help_tip_collage_project
             )
@@ -1630,6 +1677,21 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                 R.string.help_tip_format_choice_step_1,
                 R.string.help_tip_format_choice_step_2,
                 R.string.help_tip_format_choice_step_3
+            )
+        ),
+        tip(
+            id = "export-icc-hdr",
+            title = R.string.help_tip_export_icc_hdr_title,
+            subtitle = R.string.help_tip_export_icc_hdr_description,
+            icon = Icons.Outlined.Palette,
+            category = imageFormats,
+            deepLink = Screen.FormatConversion(),
+            pageTitle = R.string.help_tip_export_icc_hdr_title,
+            description = R.string.help_tip_export_icc_hdr_description,
+            steps = listOf(
+                R.string.help_tip_export_icc_hdr_step_1,
+                R.string.help_tip_export_icc_hdr_step_2,
+                R.string.help_tip_export_icc_hdr_step_3
             )
         ),
         tip(
@@ -1897,6 +1959,21 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                 R.string.help_tip_pdf_hub_step_1,
                 R.string.help_tip_pdf_hub_step_2,
                 R.string.help_tip_pdf_hub_step_3
+            )
+        ),
+        tip(
+            id = "pdf-batch",
+            title = R.string.help_tip_pdf_batch_title,
+            subtitle = R.string.help_tip_pdf_batch_subtitle,
+            icon = Icons.Outlined.BatchPrediction,
+            category = pdfAndDocuments,
+            deepLink = Screen.PdfTools,
+            pageTitle = R.string.help_tip_pdf_batch_title,
+            description = R.string.help_tip_pdf_batch_description,
+            steps = listOf(
+                R.string.help_tip_pdf_batch_step_1,
+                R.string.help_tip_pdf_batch_step_2,
+                R.string.help_tip_pdf_batch_step_3
             )
         ),
         pagesTip(
@@ -2444,6 +2521,20 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                 )
             )
         ),
+        tip(
+            id = "setting-hugging-face-host",
+            title = R.string.hugging_face_host,
+            subtitle = R.string.help_tip_setting_hugging_face_host_description,
+            icon = Icons.Rounded.Huggingface,
+            category = aiTools,
+            deepLink = Screen.Settings(targetSetting = Setting.HuggingFaceHost),
+            pageTitle = R.string.hugging_face_host,
+            description = R.string.help_tip_setting_hugging_face_host_description,
+            steps = listOf(
+                R.string.help_tip_setting_hugging_face_host_step_1,
+                R.string.help_tip_setting_hugging_face_host_step_2
+            )
+        ),
         pagesTip(
             id = TipIds.AiParameters,
             title = R.string.help_tip_ai_parameters_title,
@@ -2856,6 +2947,21 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                 R.string.help_tip_shader_studio_step_1,
                 R.string.help_tip_shader_studio_step_2,
                 R.string.help_tip_shader_studio_step_3
+            )
+        ),
+        tip(
+            id = "svg-editor",
+            title = R.string.svg_editor,
+            subtitle = R.string.svg_editor_sub,
+            icon = Icons.Outlined.RebaseEdit,
+            category = creativeTools,
+            deepLink = Screen.SvgEditor(),
+            pageTitle = R.string.svg_editor,
+            description = R.string.help_tip_svg_editor_description,
+            steps = listOf(
+                R.string.help_tip_svg_editor_step_1,
+                R.string.help_tip_svg_editor_step_2,
+                R.string.help_tip_svg_editor_step_3
             )
         ),
         pagesTip(
@@ -3406,11 +3512,24 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_exif_removal_description,
                     steps = listOf(
                         R.string.help_tip_exif_removal_step_1,
+                        R.string.help_tip_exif_removal_presets,
                         R.string.help_tip_exif_removal_step_2,
                         R.string.help_tip_exif_removal_step_3
                     )
                 )
             )
+        ),
+        tip(
+            id = "exif-replacement",
+            title = R.string.replace_exif,
+            subtitle = R.string.exif_generation_settings,
+            icon = Icons.Outlined.ExifEdit,
+            category = filesAndMetadata,
+            deepLink = Screen.DeleteExif(),
+            pageTitle = R.string.replace_exif,
+            description = R.string.help_tip_exif_replacement_description,
+            steps = listOf(R.string.help_tip_exif_replacement_step),
+            isCompleteWorkflow = true
         ),
         pagesTip(
             id = TipIds.GalleryWorkflow,
@@ -4686,6 +4805,20 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             )
         ),
         tip(
+            id = "setting-overscroll-type",
+            title = R.string.overscroll_type,
+            subtitle = R.string.help_tip_setting_overscroll_type_description,
+            icon = Icons.Outlined.SwipeVertical,
+            category = customization,
+            deepLink = Screen.Settings(targetSetting = Setting.OverscrollType),
+            pageTitle = R.string.overscroll_type,
+            description = R.string.help_tip_setting_overscroll_type_description,
+            steps = listOf(
+                R.string.help_tip_setting_overscroll_type_step_1,
+                R.string.help_tip_setting_overscroll_type_step_2
+            )
+        ),
+        tip(
             id = "setting-drag-handle-width",
             title = R.string.drag_handle_width,
             subtitle = R.string.help_tip_setting_drag_handle_width_description,
@@ -5047,6 +5180,20 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             steps = listOf(
                 R.string.help_tip_setting_magnifier_step_1,
                 R.string.help_tip_setting_magnifier_step_2
+            )
+        ),
+        tip(
+            id = "setting-magnifier-dot",
+            title = R.string.magnifier_dot,
+            subtitle = R.string.magnifier_dot_sub,
+            icon = Icons.Outlined.ZoomIn,
+            category = imageEditing,
+            deepLink = Screen.Settings(targetSetting = Setting.MagnifierDot),
+            pageTitle = R.string.magnifier_dot,
+            description = R.string.help_tip_setting_magnifier_dot_description,
+            steps = listOf(
+                R.string.help_tip_setting_magnifier_dot_step_1,
+                R.string.help_tip_setting_magnifier_dot_step_2
             )
         ),
         tip(
