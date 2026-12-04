@@ -45,6 +45,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Palette
 import com.t8rin.imagetoolbox.core.ui.widget.controls.rememberReorderScroll
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.longPress
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.LocalDrawerGestureModifier
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRow
@@ -86,6 +87,7 @@ internal fun AppThemesSettingItem(
                 BoxWithConstraints(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .then(LocalDrawerGestureModifier.current)
                         .padding(
                             top = 12.dp,
                             end = 16.dp,
@@ -112,7 +114,10 @@ internal fun AppThemesSettingItem(
                             val tileWidth = with(density) {
                                 (width + if (index < remainder) 1 else 0).toDp()
                             }
-                            ReorderableItem(reorderableState, key = theme.id) { isDragging ->
+                            ReorderableItem(
+                                state = reorderableState,
+                                key = theme.id
+                            ) { isDragging ->
                                 AppThemePreview(
                                     appearance = theme.appearance,
                                     modifier = Modifier

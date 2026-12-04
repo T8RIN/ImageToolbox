@@ -31,11 +31,11 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
 import com.t8rin.imagetoolbox.core.settings.domain.model.SliderType
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.LocalDrawerGestureModifier
 import com.t8rin.imagetoolbox.core.ui.widget.sliders.FancyRangeSlider
 import com.t8rin.imagetoolbox.core.ui.widget.sliders.FancySlider
 import com.t8rin.imagetoolbox.core.ui.widget.sliders.HyperOSRangeSlider
@@ -45,8 +45,6 @@ import com.t8rin.imagetoolbox.core.ui.widget.sliders.M2Slider
 import com.t8rin.imagetoolbox.core.ui.widget.sliders.M3RangeSlider
 import com.t8rin.imagetoolbox.core.ui.widget.sliders.M3Slider
 import com.t8rin.imagetoolbox.core.ui.widget.sliders.fancyThumbShape
-
-val LocalSliderGestureModifier = staticCompositionLocalOf<Modifier> { Modifier }
 
 @Composable
 fun EnhancedSlider(
@@ -107,7 +105,7 @@ fun EnhancedSlider(
     }
 
     val sliderModifier =
-        if (enabled) modifier.then(LocalSliderGestureModifier.current) else modifier
+        if (enabled) modifier.then(LocalDrawerGestureModifier.current) else modifier
     when (sliderType) {
         SliderType.Fancy -> {
             FancySlider(
@@ -222,7 +220,7 @@ fun EnhancedRangeSlider(
     }
 
     val sliderModifier =
-        if (enabled) modifier.then(LocalSliderGestureModifier.current) else modifier
+        if (enabled) modifier.then(LocalDrawerGestureModifier.current) else modifier
     when (sliderType) {
         SliderType.Fancy -> {
             FancyRangeSlider(

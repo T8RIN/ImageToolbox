@@ -77,7 +77,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.ProvidesValue
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalWindowSizeClass
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.LocalSliderGestureModifier
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.LocalDrawerGestureModifier
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.withModifier
 import com.t8rin.imagetoolbox.feature.main.presentation.components.MainContentImpl
@@ -194,30 +194,33 @@ fun MainContent(
                     if (layoutDirection == LayoutDirection.Ltr) LayoutDirection.Rtl
                     else LayoutDirection.Ltr
                 ) {
-                    var activeSliders by remember { mutableIntStateOf(0) }
-                    val sliderGestures = remember {
+                    var activeChildGestures by remember { mutableIntStateOf(0) }
+                    val drawerGestureModifier = remember {
                         Modifier.pointerInput(Unit) {
                             awaitEachGesture {
                                 awaitFirstDown(
                                     requireUnconsumed = false,
                                     pass = PointerEventPass.Initial
                                 )
-                                activeSliders++
+                                activeChildGestures++
                                 try {
                                     do {
                                         val event = awaitPointerEvent(PointerEventPass.Initial)
                                     } while (event.changes.any { it.pressed })
                                 } finally {
-                                    activeSliders--
+                                    activeChildGestures--
                                 }
                             }
                         }
                     }
                     ModalNavigationDrawer(
                         drawerState = sideSheetState,
-                        gesturesEnabled = !isReorderingScreens && activeSliders == 0,
+                        gesturesEnabled = !isReorderingScreens && activeChildGestures == 0,
                         drawerContent = {
-                            LocalSliderGestureModifier.ProvidesValue(sliderGestures, drawerContent)
+                            LocalDrawerGestureModifier.ProvidesValue(
+                                drawerGestureModifier,
+                                drawerContent
+                            )
                         },
                         content = content
                     )
