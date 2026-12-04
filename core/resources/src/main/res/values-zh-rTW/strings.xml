@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="size">大小 %1$s</string>
     <string name="loading">載入中…</string>
     <string name="no_exif">沒有發現 EXIF 資料</string>
@@ -9388,7 +9387,5 @@
     <string name="overscroll_edge_highlight_sub">沿邊緣顯示一條細線</string>
     <string name="overscroll_disabled_sub">滾動停在邊緣</string>
     <string name="overscroll_spring">春天</string>
-    <string name="overscroll_spring_sub" />
     <string name="overscroll_zoom_out">縮小</string>
-    <string name="overscroll_zoom_out_sub" />
 </resources>
