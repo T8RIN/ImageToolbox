@@ -70,8 +70,8 @@ import com.t8rin.imagetoolbox.core.resources.icons.EditCalendar
 import com.t8rin.imagetoolbox.core.resources.icons.Event
 import com.t8rin.imagetoolbox.core.resources.icons.Exif
 import com.t8rin.imagetoolbox.core.resources.icons.File
-import com.t8rin.imagetoolbox.core.resources.icons.FilterHdr
 import com.t8rin.imagetoolbox.core.resources.icons.FolderOpen
+import com.t8rin.imagetoolbox.core.resources.icons.HdrOn
 import com.t8rin.imagetoolbox.core.resources.icons.ImageResize
 import com.t8rin.imagetoolbox.core.resources.icons.Info
 import com.t8rin.imagetoolbox.core.resources.icons.Palette
@@ -319,18 +319,25 @@ fun MetadataPreviewButton(
                     mimeType = info.mimeType,
                     enabled = showExif
                 )
-                val details = info.data + listOfNotNull(
-                    colorInfo?.colorSpace?.let {
-                        Triple(R.string.tag_color_space, it, Icons.Outlined.Palette)
-                    },
-                    if (colorInfo?.hasGainmap == true) {
-                        Triple(
-                            R.string.hdr_gain_map,
-                            stringResource(R.string.hdr_gain_map_present),
-                            Icons.Rounded.FilterHdr
-                        )
-                    } else null
-                )
+                val present = stringResource(R.string.hdr_gain_map_present)
+                val details = remember(info.data, colorInfo, present) {
+                    info.data + listOfNotNull(
+                        colorInfo?.colorSpace?.let {
+                            Triple(
+                                first = R.string.tag_color_space,
+                                second = it,
+                                third = Icons.Outlined.Palette
+                            )
+                        },
+                        if (colorInfo?.hasGainmap == true) {
+                            Triple(
+                                first = R.string.hdr_gain_map,
+                                second = present,
+                                third = Icons.Outlined.HdrOn
+                            )
+                        } else null
+                    )
+                }
                 val recognizedText = loadRecognizedText?.let { load ->
                     key(uri, load) {
                         produceState<String?>(null) { value = load() }.value
