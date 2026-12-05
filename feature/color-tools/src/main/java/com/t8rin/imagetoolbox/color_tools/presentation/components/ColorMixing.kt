@@ -32,7 +32,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -47,7 +46,6 @@ import com.t8rin.imagetoolbox.core.ui.widget.dialogs.ColorCopyFormatSelectionDia
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
-import com.t8rin.imagetoolbox.core.ui.widget.other.ColorWithNameItem
 import com.t8rin.imagetoolbox.core.ui.widget.other.ExpandableItem
 import com.t8rin.imagetoolbox.core.ui.widget.saver.ColorSaver
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
@@ -58,6 +56,7 @@ internal fun ColorMixing(
     selectedColor: Color,
     appColorTuple: ColorTuple,
     onColorClick: (List<Color>, Int) -> Unit,
+    onExport: (Int, List<Color>) -> Unit
 ) {
     var mixingVariation by rememberSaveable {
         mutableIntStateOf(3)
@@ -81,11 +80,18 @@ internal fun ColorMixing(
     }
 
     ExpandableItem(
-        visibleContent = {
+        visibleContent = { expanded ->
             TitleItem(
                 text = stringResource(R.string.color_mixing),
                 icon = Icons.Rounded.Blender,
-                modifier = Modifier.padding(12.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
+                endContent = {
+                    ColorPaletteExportButton(visible = expanded) {
+                        onExport(R.string.color_mixing, mixedColors)
+                    }
+                }
             )
         },
         expandableContent = {
@@ -120,19 +126,17 @@ internal fun ColorMixing(
                     containerColor = MaterialTheme.colorScheme.surface
                 )
                 Spacer(modifier = Modifier.height(16.dp))
+                val colors = mixedColors
                 Column(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    mixedColors.forEachIndexed { index, color ->
-                        ColorWithNameItem(
+                    colors.forEachIndexed { index, color ->
+                        PaletteColorItem(
                             color = color,
-                            onClick = { onColorClick(mixedColors, index) },
-                            containerShape = ShapeDefaults.byIndex(
-                                index = index,
-                                size = mixedColors.size
-                            ),
+                            onClick = { onColorClick(colors, index) },
+                            index = index,
+                            lastIndex = colors.lastIndex,
                             onCopy = { name ->
                                 colorCopyTarget = ColorWithName(
                                     color = color,

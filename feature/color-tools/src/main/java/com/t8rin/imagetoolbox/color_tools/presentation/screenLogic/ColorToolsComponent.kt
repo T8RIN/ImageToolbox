@@ -17,17 +17,23 @@
 
 package com.t8rin.imagetoolbox.color_tools.presentation.screenLogic
 
+import android.net.Uri
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
 import com.arkivanov.decompose.ComponentContext
+import com.t8rin.imagetoolbox.core.data.utils.outputStream
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.utils.update
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.palette.Palette
+import com.t8rin.palette.PaletteFormat
+import com.t8rin.palette.getCoder
+import com.t8rin.palette.toPaletteColor
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -35,7 +41,7 @@ import dagger.assisted.AssistedInject
 class ColorToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted val onGoBack: () -> Unit,
-    fileController: FileController,
+    private val fileController: FileController,
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext) {
 
@@ -56,6 +62,27 @@ class ColorToolsComponent @AssistedInject internal constructor(
 
     fun updateSelectedColor(newColor: Color) {
         _selectedColor.update { newColor }
+    }
+
+    fun savePalette(
+        uri: Uri,
+        title: String,
+        colors: List<Color>,
+        format: PaletteFormat
+    ) {
+        trackProgress {
+            fileController.writeBytes(uri.toString()) { output ->
+                output.outputStream().use { stream ->
+                    format.getCoder().encode(
+                        palette = Palette(
+                            name = title,
+                            colors = colors.map { it.toPaletteColor() }
+                        ),
+                        output = stream
+                    )
+                }
+            }.also(::parseFileSaveResult)
+        }
     }
 
     @AssistedFactory

@@ -21,9 +21,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,60 +43,67 @@ import androidx.compose.ui.unit.dp
 import com.t8rin.colors.parser.ColorWithName
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.FileExport
 import com.t8rin.imagetoolbox.core.resources.icons.Swatch
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.ColorCopyFormatSelectionDialog
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
-import com.t8rin.imagetoolbox.core.ui.widget.other.ColorWithNameItem
 import com.t8rin.imagetoolbox.core.ui.widget.other.ExpandableItem
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import kotlin.math.roundToInt
 
 @Composable
 internal fun ColorShading(
     selectedColor: Color,
-    onColorClick: (List<Color>, Int) -> Unit
+    onColorClick: (List<Color>, Int) -> Unit,
+    onExport: (Int, List<Color>) -> Unit
 ) {
     var shadingVariation by rememberSaveable {
         mutableIntStateOf(5)
     }
-    val shades by remember(selectedColor, shadingVariation) {
+    val palettes by remember(selectedColor, shadingVariation) {
         derivedStateOf {
-            selectedColor.mixWith(
-                color = Color.Black,
-                variations = shadingVariation,
-                maxPercent = 0.9f
+            listOf(
+                R.string.tints to selectedColor.mixWith(
+                    color = Color.White,
+                    variations = shadingVariation,
+                    maxPercent = 0.8f
+                ),
+                R.string.tones to selectedColor.mixWith(
+                    color = Color(0xff8e918f),
+                    variations = shadingVariation,
+                    maxPercent = 0.9f
+                ),
+                R.string.shades to selectedColor.mixWith(
+                    color = Color.Black,
+                    variations = shadingVariation,
+                    maxPercent = 0.9f
+                )
             )
         }
     }
-    val tones by remember(selectedColor, shadingVariation) {
-        derivedStateOf {
-            selectedColor.mixWith(
-                color = Color(0xff8e918f),
-                variations = shadingVariation,
-                maxPercent = 0.9f
-            )
-        }
-    }
-    val tints by remember(selectedColor, shadingVariation) {
-        derivedStateOf {
-            selectedColor.mixWith(
-                color = Color.White,
-                variations = shadingVariation,
-                maxPercent = 0.8f
-            )
-        }
-    }
+    var showExportDialog by rememberSaveable { mutableStateOf(false) }
     var colorCopyTarget by remember {
         mutableStateOf<ColorWithName?>(null)
     }
 
     ExpandableItem(
-        visibleContent = {
+        visibleContent = { expanded ->
             TitleItem(
                 text = stringResource(R.string.color_shading),
                 icon = Icons.Rounded.Swatch,
-                modifier = Modifier.padding(12.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
+                endContent = {
+                    ColorPaletteExportButton(visible = expanded) {
+                        showExportDialog = true
+                    }
+                }
             )
         },
         expandableContent = {
@@ -117,35 +125,26 @@ internal fun ColorShading(
                     containerColor = MaterialTheme.colorScheme.surface
                 )
                 Spacer(modifier = Modifier.height(16.dp))
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    listOf(
-                        tints to R.string.tints,
-                        tones to R.string.tones,
-                        shades to R.string.shades
-                    ).forEach { (data, title) ->
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    palettes.forEach { (title, colors) ->
                         Column(
                             modifier = Modifier.weight(1f),
                             verticalArrangement = Arrangement.spacedBy(4.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(text = stringResource(title))
-                            data.forEachIndexed { index, color ->
-                                ColorWithNameItem(
+                            colors.forEachIndexed { index, color ->
+                                PaletteColorItem(
                                     color = color,
-                                    onClick = { onColorClick(data, index) },
-                                    containerShape = ShapeDefaults.byIndex(
-                                        index = index,
-                                        size = data.size
-                                    ),
+                                    onClick = { onColorClick(colors, index) },
+                                    index = index,
+                                    lastIndex = colors.lastIndex,
                                     onCopy = { name ->
                                         colorCopyTarget = ColorWithName(
                                             color = color,
                                             name = name
                                         )
-                                    },
-                                    modifier = Modifier.heightIn(min = 100.dp)
+                                    }
                                 )
                             }
                         }
@@ -155,6 +154,45 @@ internal fun ColorShading(
         },
         shape = ShapeDefaults.extraLarge,
         initialState = false
+    )
+
+    EnhancedAlertDialog(
+        visible = showExportDialog,
+        onDismissRequest = { showExportDialog = false },
+        icon = {
+            Icon(
+                imageVector = Icons.Rounded.FileExport,
+                contentDescription = null
+            )
+        },
+        title = { Text(stringResource(R.string.export)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                palettes.forEachIndexed { index, (title, colors) ->
+                    PreferenceItemOverload(
+                        modifier = Modifier.fillMaxWidth(),
+                        resultModifier = Modifier.padding(
+                            start = 32.dp,
+                            top = 16.dp,
+                            end = 16.dp,
+                            bottom = 16.dp
+                        ),
+                        title = stringResource(title),
+                        titleFontStyle = PreferenceItemDefaults.TitleFontStyleCentered,
+                        shape = ShapeDefaults.byIndex(index = index, size = palettes.size),
+                        onClick = {
+                            showExportDialog = false
+                            onExport(title, colors)
+                        }
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            EnhancedButton(onClick = { showExportDialog = false }) {
+                Text(stringResource(R.string.cancel))
+            }
+        }
     )
 
     ColorCopyFormatSelectionDialog(

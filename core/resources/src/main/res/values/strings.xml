@@ -3146,6 +3146,7 @@
     <string name="edit_palette_sub">Export/import palette across various formats</string>
     <string name="color_name">Color name</string>
     <string name="palette_name">Palette name</string>
+    <string name="copy_palette_hex_sub">Copy all colors to the clipboard, one HEX code per line</string>
     <string name="palette_format">Palette Format</string>
     <string name="import_palette">Import palette</string>
     <string name="export_palette_sub">Export generated palette to different formats</string>

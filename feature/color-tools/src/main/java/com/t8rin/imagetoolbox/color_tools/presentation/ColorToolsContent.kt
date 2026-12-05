@@ -34,6 +34,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -48,6 +49,7 @@ import com.t8rin.imagetoolbox.color_tools.presentation.components.ColorHarmonies
 import com.t8rin.imagetoolbox.color_tools.presentation.components.ColorHistogram
 import com.t8rin.imagetoolbox.color_tools.presentation.components.ColorInfo
 import com.t8rin.imagetoolbox.color_tools.presentation.components.ColorMixing
+import com.t8rin.imagetoolbox.color_tools.presentation.components.ColorPaletteExportSheet
 import com.t8rin.imagetoolbox.color_tools.presentation.components.ColorShading
 import com.t8rin.imagetoolbox.color_tools.presentation.screenLogic.ColorToolsComponent
 import com.t8rin.imagetoolbox.core.resources.Icons
@@ -68,6 +70,9 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.negativePadding
 import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 
 @Composable
 fun ColorToolsContent(
@@ -76,15 +81,33 @@ fun ColorToolsContent(
     var colorPagerColors by remember { mutableStateOf(emptyList<ColorWithName>()) }
     var colorPagerInitialPage by remember { mutableIntStateOf(0) }
     var showColorPager by remember { mutableStateOf(false) }
+    var colorPagerSelection by remember { mutableStateOf<Pair<List<Color>, Int>?>(null) }
     val onColorClick: (List<Color>, Int) -> Unit = { colors, index ->
-        colorPagerColors = colors.map { color ->
-            ColorWithName(
-                color = color,
-                name = ColorNameParser.parseColorName(color)
-            )
+        colorPagerSelection = colors to index
+    }
+
+    LaunchedEffect(colorPagerSelection) {
+        val (colors, index) = colorPagerSelection ?: return@LaunchedEffect
+        colorPagerColors = withContext(Dispatchers.Default) {
+            colors.map { color ->
+                ensureActive()
+                ColorWithName(
+                    color = color,
+                    name = ColorNameParser.parseColorName(color)
+                )
+            }
         }
         colorPagerInitialPage = index
         showColorPager = true
+    }
+
+    var showPaletteExport by rememberSaveable { mutableStateOf(false) }
+    var paletteTitle by rememberSaveable { mutableIntStateOf(R.string.palette) }
+    var paletteColors by rememberSaveable { mutableStateOf(longArrayOf()) }
+    val onExport: (Int, List<Color>) -> Unit = { title, colors ->
+        paletteTitle = title
+        paletteColors = LongArray(colors.size) { colors[it].value.toLong() }
+        showPaletteExport = true
     }
 
     val themeState = LocalDynamicThemeState.current
@@ -197,15 +220,18 @@ fun ColorToolsContent(
                     ColorMixing(
                         selectedColor = selectedColor,
                         appColorTuple = appColorTuple,
-                        onColorClick = onColorClick
+                        onColorClick = onColorClick,
+                        onExport = onExport
                     )
                     ColorHarmonies(
                         selectedColor = selectedColor,
-                        onColorClick = onColorClick
+                        onColorClick = onColorClick,
+                        onExport = onExport
                     )
                     ColorShading(
                         selectedColor = selectedColor,
-                        onColorClick = onColorClick
+                        onColorClick = onColorClick,
+                        onExport = onExport
                     )
                     ColorHistogram()
                 }
@@ -216,10 +242,21 @@ fun ColorToolsContent(
         )
     }
 
+    ColorPaletteExportSheet(
+        visible = showPaletteExport,
+        title = stringResource(paletteTitle),
+        colors = remember(paletteColors) { paletteColors.map { Color(it.toULong()) } },
+        onDismiss = { showPaletteExport = false },
+        onSave = component::savePalette
+    )
+
     ColorPager(
         visible = showColorPager,
         colors = colorPagerColors,
         initialPage = colorPagerInitialPage,
-        onDismiss = { showColorPager = false }
+        onDismiss = {
+            showColorPager = false
+            colorPagerSelection = null
+        }
     )
 }

@@ -45,4 +45,5 @@ android.namespace = "com.t8rin.imagetoolbox.feature.color_tools"
 
 dependencies {
     implementation(libs.toolbox.histogram)
+    implementation(projects.lib.palette)
 }

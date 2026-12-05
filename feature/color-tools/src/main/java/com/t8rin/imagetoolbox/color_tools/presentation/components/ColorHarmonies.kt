@@ -58,6 +58,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 internal fun ColorHarmonies(
     selectedColor: Color,
     onColorClick: (List<Color>, Int) -> Unit,
+    onExport: (Int, List<Color>) -> Unit
 ) {
     var selectedHarmony by rememberSaveable {
         mutableStateOf(HarmonyType.COMPLEMENTARY)
@@ -72,11 +73,18 @@ internal fun ColorHarmonies(
     }
 
     ExpandableItem(
-        visibleContent = {
+        visibleContent = { expanded ->
             TitleItem(
                 text = stringResource(R.string.color_harmonies),
                 icon = Icons.Rounded.BarChart,
-                modifier = Modifier.padding(12.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
+                endContent = {
+                    ColorPaletteExportButton(visible = expanded) {
+                        onExport(R.string.color_harmonies, harmonies)
+                    }
+                }
             )
         },
         expandableContent = {
