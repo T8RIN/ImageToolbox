@@ -273,8 +273,9 @@ fun ScanQrCodeContent(
     )
 
     LoadingDialog(
-        visible = component.isSaving,
-        onCancelLoading = component::cancelSaving
+        visible = component.isSaving || component.isImageLoading,
+        onCancelLoading = component::cancelSaving,
+        canCancel = component.isSaving
     )
 
 }
