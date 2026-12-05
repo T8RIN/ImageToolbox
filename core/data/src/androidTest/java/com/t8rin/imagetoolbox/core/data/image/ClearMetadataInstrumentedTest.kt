@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.core.data.image
 
 import android.content.ClipboardManager
+import android.content.ContentUris
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -27,6 +28,7 @@ import android.graphics.Gainmap
 import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import android.provider.MediaStore
 import android.util.Base64
 import androidx.core.graphics.createBitmap
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -405,9 +407,7 @@ class ClearMetadataInstrumentedTest {
             val unsupported = File(directory, "source.gif").apply { writeBytes(gif) }
 
             settings.setCopyToClipboardMode(CopyToClipboardMode.Disabled)
-            if (settings.getSettingsState().filenameBehavior !is FilenameBehavior.Overwrite) {
-                settings.toggleOverwriteFiles()
-            }
+            settings.enableOverwrite()
             withTimeout(5_000) {
                 settings.settingsState.first {
                     it.copyToClipboardMode == CopyToClipboardMode.Disabled &&
@@ -434,6 +434,101 @@ class ClearMetadataInstrumentedTest {
             assertArrayEquals(expected, source.readBytes())
         }
 
+    @Test
+    fun overwritingWithResizedJpegKeepsOriginalExif() =
+        withFileController { files, settings ->
+            val source = jpegFile().also(::addMetadata)
+            val resized = createBitmap(8, 6).let { bitmap ->
+                try {
+                    ByteArrayOutputStream().use { output ->
+                        assertTrue(bitmap.compress(Bitmap.CompressFormat.JPEG, 90, output))
+                        output.toByteArray()
+                    }
+                } finally {
+                    bitmap.recycle()
+                }
+            }
+            val previous = settings.getSettingsState()
+            settings.setCopyToClipboardMode(CopyToClipboardMode.Disabled)
+            settings.enableOverwrite()
+            if (previous.isAlwaysClearExif) settings.toggleAlwaysClearExif()
+            withTimeout(5_000) {
+                settings.settingsState.first {
+                    it.copyToClipboardMode == CopyToClipboardMode.Disabled &&
+                            it.filenameBehavior is FilenameBehavior.Overwrite && !it.isAlwaysClearExif
+                }
+            }
+
+            val result = files.save(
+                ImageSaveTarget(
+                    imageInfo = ImageInfo(width = 8, height = 6, imageFormat = ImageFormat.Jpg),
+                    originalUri = Uri.fromFile(source).toString(),
+                    sequenceNumber = null,
+                    data = resized
+                ),
+                keepOriginalMetadata = true
+            )
+
+            assertTrue(result.toString(), result is SaveResult.Success && result.isOverwritten)
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(source.path, bounds)
+            assertEquals(8, bounds.outWidth)
+            assertEquals(6, bounds.outHeight)
+            assertEquals("Test camera", ExifInterface(source).getAttribute(ExifInterface.TAG_MODEL))
+        }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 29)
+    fun savesGeneratedImageWithOverwriteEnabled() =
+        withFileController { files, settings ->
+            val data = jpegFile().readBytes()
+            val name = "ImageToolbox-regression-${System.nanoTime()}.jpg"
+            val resolver = instrumentation.targetContext.contentResolver
+            val collection = MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+            val selection = "${MediaStore.MediaColumns.DISPLAY_NAME} = ?"
+            val args = arrayOf(name)
+            val previous = settings.getSettingsState()
+            try {
+                settings.setCopyToClipboardMode(CopyToClipboardMode.Disabled)
+                settings.enableOverwrite()
+                if (previous.addImageToolboxMetadata) settings.toggleAddImageToolboxMetadata()
+                settings.setSaveFolderUri(null)
+                settings.setFilenamePattern(name)
+                withTimeout(5_000) {
+                    settings.settingsState.first {
+                        it.copyToClipboardMode == CopyToClipboardMode.Disabled &&
+                                it.filenameBehavior is FilenameBehavior.Overwrite &&
+                                !it.addImageToolboxMetadata &&
+                                it.saveFolderUri.isNullOrEmpty() && it.filenamePattern == name
+                    }
+                }
+
+                val result = files.save(
+                    ImageSaveTarget(
+                        imageInfo = ImageInfo(width = 16, height = 12, imageFormat = ImageFormat.Jpg),
+                        originalUri = "",
+                        sequenceNumber = null,
+                        data = data
+                    ),
+                    keepOriginalMetadata = false
+                )
+
+                assertTrue(result.toString(), result is SaveResult.Success && !result.isOverwritten)
+                val savedUri = checkNotNull(
+                    resolver.query(collection, arrayOf(MediaStore.MediaColumns._ID), selection, args, null)
+                ).use { cursor ->
+                    assertEquals(1, cursor.count)
+                    check(cursor.moveToFirst())
+                    ContentUris.withAppendedId(collection, cursor.getLong(0))
+                }
+                assertArrayEquals(data, resolver.openInputStream(savedUri)?.use { it.readBytes() })
+            } finally {
+                settings.setFilenamePattern(previous.filenamePattern)
+                settings.setSaveFolderUri(previous.saveFolderUri)
+                resolver.delete(collection, selection, args)
+            }
+        }
+
     private fun File.saveTarget(metadata: Metadata, format: ImageFormat = ImageFormat.Jpg) =
         ImageSaveTarget(
             imageInfo = ImageInfo(width = 16, height = 12, imageFormat = format),
@@ -449,6 +544,21 @@ class ClearMetadataInstrumentedTest {
         val clipboard = context.getSystemService(ClipboardManager::class.java)
         val uri = checkNotNull(clipboard.primaryClip?.getItemAt(0)?.uri)
         return checkNotNull(context.contentResolver.openInputStream(uri)).use { it.readBytes() }
+    }
+
+    private suspend fun SettingsManager.enableOverwrite() {
+        val previous = getSettingsState()
+        if (previous.filenameBehavior is FilenameBehavior.Overwrite) return
+        if (previous.saveToOriginalFolder) toggleSaveToOriginalFolder()
+        if (previous.deleteOriginalsAfterSave) toggleDeleteOriginalsAfterSave()
+        if (previous.filenameBehavior !is FilenameBehavior.None) setChecksumTypeForFilename(null)
+        withTimeout(5_000) {
+            settingsState.first {
+                !it.saveToOriginalFolder && !it.deleteOriginalsAfterSave &&
+                        it.filenameBehavior is FilenameBehavior.None
+            }
+        }
+        toggleOverwriteFiles()
     }
 
     private fun withFileController(block: suspend (FileController, SettingsManager) -> Unit) {
@@ -487,15 +597,32 @@ class ClearMetadataInstrumentedTest {
                     block(fileController, settings)
                 } finally {
                     val current = settings.getSettingsState()
-                    if (current.filenameBehavior is FilenameBehavior.Overwrite) {
-                        when (val behavior = original.filenameBehavior) {
-                            is FilenameBehavior.None -> settings.toggleOverwriteFiles()
-                            is FilenameBehavior.Random -> settings.toggleRandomizeFilename()
-                            is FilenameBehavior.Checksum -> settings.setChecksumTypeForFilename(
-                                behavior.hashingType
-                            )
+                    when (val behavior = original.filenameBehavior) {
+                        is FilenameBehavior.None -> if (current.filenameBehavior !is FilenameBehavior.None) {
+                            settings.setChecksumTypeForFilename(null)
+                        }
 
-                            is FilenameBehavior.Overwrite -> Unit
+                        is FilenameBehavior.Random -> if (current.filenameBehavior !is FilenameBehavior.Random) {
+                            settings.toggleRandomizeFilename()
+                        }
+
+                        is FilenameBehavior.Checksum -> if (current.filenameBehavior != behavior) {
+                            settings.setChecksumTypeForFilename(behavior.hashingType)
+                        }
+
+                        is FilenameBehavior.Overwrite -> Unit
+                    }
+                    if (current.saveToOriginalFolder != original.saveToOriginalFolder ||
+                        current.deleteOriginalsAfterSave != original.deleteOriginalsAfterSave
+                    ) {
+                        withTimeout(5_000) {
+                            settings.settingsState.first { it.filenameBehavior !is FilenameBehavior.Overwrite }
+                        }
+                        if (current.saveToOriginalFolder != original.saveToOriginalFolder) {
+                            settings.toggleSaveToOriginalFolder()
+                        }
+                        if (current.deleteOriginalsAfterSave != original.deleteOriginalsAfterSave) {
+                            settings.toggleDeleteOriginalsAfterSave()
                         }
                     }
                     if (current.keepDateTime != original.keepDateTime) settings.toggleKeepDateTime()

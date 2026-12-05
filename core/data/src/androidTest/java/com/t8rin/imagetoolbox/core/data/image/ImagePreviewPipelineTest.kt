@@ -45,6 +45,7 @@ import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageScaleMode
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
 import com.t8rin.imagetoolbox.core.domain.image.model.ResizeType
+import com.t8rin.imagetoolbox.core.domain.model.Position
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.settings.domain.model.FilenameBehavior
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
@@ -271,6 +272,81 @@ class ImagePreviewPipelineTest {
                 assertTrue(!source.hasAlpha())
             } finally {
                 if (flattened !== source) flattened.recycle()
+            }
+        } finally {
+            source.recycle()
+        }
+    }
+
+    @Test
+    fun centerCropKeepsThePixelsAtTheSelectedAnchor() = runBlocking {
+        val source = createBitmap(8, 6, hasAlpha = false)
+        val realScaler = AndroidImageScaler(
+            settings, transformer, proxy { name, _ -> error(name) }, Dispatchers
+        )
+        try {
+            for (y in 0 until source.height) {
+                for (x in 0 until source.width) {
+                    source[x, y] = Color.rgb(x * 23, y * 31, 80)
+                }
+            }
+            val offsets = mapOf(
+                Position.TopLeft to (0 to 0),
+                Position.Center to (2 to 1),
+                Position.BottomRight to (4 to 2)
+            )
+            for ((position, offset) in offsets) {
+                val cropped = realScaler.scaleImage(
+                    image = source,
+                    width = 4,
+                    height = 4,
+                    resizeType = ResizeType.CenterCrop(canvasColor = Color.WHITE, position = position)
+                )
+                try {
+                    assertEquals(4, cropped.width)
+                    assertEquals(4, cropped.height)
+                    val (left, top) = offset
+                    for (y in 0 until cropped.height) {
+                        for (x in 0 until cropped.width) {
+                            assertEquals("$position ($x, $y)", source[x + left, y + top], cropped[x, y])
+                        }
+                    }
+                } finally {
+                    if (cropped !== source) cropped.recycle()
+                }
+            }
+        } finally {
+            source.recycle()
+        }
+    }
+
+    @Test
+    fun centerCropFillsTransparentPixelsWithTheSelectedColor() = runBlocking {
+        val source = createBitmap(8, 6).apply {
+            eraseColor(Color.BLUE)
+            this[4, 2] = Color.TRANSPARENT
+        }
+        val realScaler = AndroidImageScaler(
+            settings, transformer, proxy { name, _ -> error(name) }, Dispatchers
+        )
+        try {
+            val cropped = realScaler.scaleImage(
+                image = source,
+                width = 4,
+                height = 4,
+                resizeType = ResizeType.CenterCrop(
+                    canvasColor = Color.RED,
+                    position = Position.BottomRight
+                )
+            )
+            try {
+                assertEquals(4, cropped.width)
+                assertEquals(4, cropped.height)
+                assertEquals(Color.RED, cropped[0, 0])
+                assertEquals(Color.BLUE, cropped[1, 0])
+                assertEquals(Color.TRANSPARENT, source[4, 2])
+            } finally {
+                if (cropped !== source) cropped.recycle()
             }
         } finally {
             source.recycle()
