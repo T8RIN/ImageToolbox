@@ -265,7 +265,7 @@ class RootComponent @AssistedInject internal constructor(
                 updatesJob = componentScope.launch {
                     checkForUpdates(
                         showDialog = showDialog,
-                        reportFailure = isNewRequest,
+                        isNewRequest = isNewRequest,
                         onNoUpdates = onNoUpdates ?: {}
                     )
                 }
@@ -275,7 +275,7 @@ class RootComponent @AssistedInject internal constructor(
 
     private suspend fun checkForUpdates(
         showDialog: Boolean,
-        reportFailure: Boolean,
+        isNewRequest: Boolean,
         onNoUpdates: () -> Unit
     ) = withContext(defaultDispatcher) {
         "start updates check".makeLog("checkForUpdates")
@@ -293,14 +293,18 @@ class RootComponent @AssistedInject internal constructor(
             ).makeLog("checkForUpdates") { "isNeedUpdate = $it" }
 
             if (isNeedUpdate) {
-                _isUpdateAvailable.value = true
-                _showUpdateDialog.value = showDialog
+                withContext(uiDispatcher) {
+                    _isUpdateAvailable.value = true
+                    if (!_isUpdateCancelled.value || isNewRequest) {
+                        _showUpdateDialog.value = showDialog
+                    }
+                }
             } else {
                 onNoUpdates()
             }
         }.onFailure {
             it.makeLog("checkForUpdates")
-            if (reportFailure) AppToastHost.showFailureToast(it)
+            if (isNewRequest) AppToastHost.showFailureToast(it)
         }
     }
 

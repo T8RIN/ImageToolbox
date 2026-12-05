@@ -42,6 +42,7 @@ import androidx.compose.material.contentColorFor
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
@@ -142,6 +143,12 @@ class ModalSheetState(
      */
     val isVisible: Boolean
         get() = swipeableState.currentValue != Hidden
+
+    val isSettledAtHidden: Boolean by derivedStateOf {
+        currentValue == Hidden &&
+            !isAnimationRunning &&
+            swipeableState.offset == swipeableState.anchors[Hidden]
+    }
 
     val hasHalfExpandedState: Boolean
         get() = swipeableState.hasAnchorForValue(HalfExpanded)

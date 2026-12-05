@@ -285,6 +285,8 @@ private fun EnhancedModalSheetImpl(
         previousJob?.cancelAndJoin()
 
         internalCancelable.value = !visible || cancelable
+        if (!visible && sheetState.isSettledAtHidden) return@LaunchedEffect
+
         isAnimating = true
         animationTargetVisible = visible
 
@@ -310,18 +312,8 @@ private fun EnhancedModalSheetImpl(
         }
     }
 
-    LaunchedEffect(
-        sheetState.targetValue,
-        sheetState.isAnimationRunning,
-        isAnimating,
-        visible
-    ) {
-        val isGestureDismissRunning = visible &&
-                !isAnimating &&
-                sheetState.isAnimationRunning &&
-                sheetState.targetValue == ModalBottomSheetValue.Hidden
-
-        if (isGestureDismissRunning) {
+    LaunchedEffect(sheetState.isSettledAtHidden, isAnimating, visible) {
+        if (visible && !isAnimating && sheetState.isSettledAtHidden) {
             onVisibleChange(false)
         }
     }
@@ -341,14 +333,13 @@ private fun EnhancedModalSheetImpl(
             sheetState.progress == 1f &&
             sheetState.currentValue == sheetState.targetValue
         ) {
-            val newVisible = sheetState.isVisible
-            if (newVisible != visible) {
-                onVisibleChange(newVisible)
+            if (!visible && sheetState.isVisible) {
+                onVisibleChange(true)
             }
         }
     }
 
-    if (!visible && sheetState.currentValue == sheetState.targetValue && !sheetState.isVisible && !isAnimating) return
+    if (!visible && sheetState.isSettledAtHidden && !isAnimating) return
 
     val settingsState = LocalSettingsState.current
 
