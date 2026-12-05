@@ -9440,4 +9440,5 @@
     <string name="app_background_cherry_blossom">벚꽃</string>
     <string name="app_background_waterfall">폭포</string>
     <string name="no_app_themes">아직 테마가 없습니다.</string>
+    <string name="copy_palette_hex_sub">모든 색상을 한 줄에 하나씩 HEX 코드로 클립보드에 복사합니다.</string>
 </resources>

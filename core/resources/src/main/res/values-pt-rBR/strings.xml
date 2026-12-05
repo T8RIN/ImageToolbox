@@ -9442,4 +9442,5 @@
     <string name="app_background_cherry_blossom">Flor de cerejeira</string>
     <string name="app_background_waterfall">Cachoeira</string>
     <string name="no_app_themes">Ainda não há temas</string>
+    <string name="copy_palette_hex_sub">Copie todas as cores para a área de transferência, um código HEX por linha</string>
 </resources>

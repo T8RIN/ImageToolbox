@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">شکوفه گیلاس</string>
     <string name="app_background_waterfall">آبشار</string>
     <string name="no_app_themes">هنوز موضوعی وجود ندارد</string>
+    <string name="copy_palette_hex_sub">همه رنگ ها را در کلیپ بورد، یک کد HEX در هر خط کپی کنید</string>
 </resources>

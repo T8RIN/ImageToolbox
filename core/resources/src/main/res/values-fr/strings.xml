@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">Fleur de cerisier</string>
     <string name="app_background_waterfall">Cascade</string>
     <string name="no_app_themes">Aucun thème pour l\'instant</string>
+    <string name="copy_palette_hex_sub">Copiez toutes les couleurs dans le presse-papiers, un code HEX par ligne</string>
 </resources>

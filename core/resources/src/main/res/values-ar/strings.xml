@@ -9445,4 +9445,5 @@
     <string name="app_background_cherry_blossom">إزهار الكرز</string>
     <string name="app_background_waterfall">شلال</string>
     <string name="no_app_themes">لا توجد مواضيع حتى الآن</string>
+    <string name="copy_palette_hex_sub">انسخ جميع الألوان إلى الحافظة، رمز HEX واحد في كل سطر</string>
 </resources>

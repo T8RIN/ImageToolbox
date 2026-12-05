@@ -9443,4 +9443,5 @@
     <string name="app_background_cherry_blossom">Cherry blossom</string>
     <string name="app_background_waterfall">Vodopád</string>
     <string name="no_app_themes">Zatím žádná témata</string>
+    <string name="copy_palette_hex_sub">Zkopírujte všechny barvy do schránky, jeden HEX kód na řádek</string>
 </resources>

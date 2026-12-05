@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">Kirsebærblomst</string>
     <string name="app_background_waterfall">Vandfald</string>
     <string name="no_app_themes">Ingen temaer endnu</string>
+    <string name="copy_palette_hex_sub">Kopier alle farver til udklipsholderen, én HEX-kode pr. linje</string>
 </resources>

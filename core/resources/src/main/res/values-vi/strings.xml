@@ -9440,4 +9440,5 @@
     <string name="app_background_cherry_blossom">Hoa anh đào</string>
     <string name="app_background_waterfall">thác nước</string>
     <string name="no_app_themes">Chưa có chủ đề nào</string>
+    <string name="copy_palette_hex_sub">Sao chép tất cả các màu vào bảng tạm, một mã HEX trên mỗi dòng</string>
 </resources>

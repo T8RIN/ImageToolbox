@@ -9443,4 +9443,5 @@
     <string name="app_background_waterfall">Водоспад</string>
     <string name="no_app_themes">Тем ще немає</string>
     <string name="app_background_cherry_blossom">Вишневий цвіт</string>
+    <string name="copy_palette_hex_sub">Скопіюйте всі кольори в буфер обміну, один HEX-код на рядок</string>
 </resources>

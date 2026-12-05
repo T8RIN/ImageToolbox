@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">Cherry blossom</string>
     <string name="app_background_waterfall">Talon</string>
     <string name="no_app_themes">Wala pang tema</string>
+    <string name="copy_palette_hex_sub">Kopyahin ang lahat ng kulay sa clipboard, isang HEX code bawat linya</string>
 </resources>

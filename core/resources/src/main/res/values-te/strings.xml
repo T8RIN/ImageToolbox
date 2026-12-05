@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">చెర్రీ మొగ్గ</string>
     <string name="app_background_waterfall">జలపాతం</string>
     <string name="no_app_themes">ఇంకా థీమ్‌లు లేవు</string>
+    <string name="copy_palette_hex_sub">క్లిప్‌బోర్డ్‌కి అన్ని రంగులను కాపీ చేయండి, ఒక్కో పంక్తికి ఒక HEX కోడ్</string>
 </resources>

@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">Körsbärsblom</string>
     <string name="app_background_waterfall">Vattenfall</string>
     <string name="no_app_themes">Inga teman ännu</string>
+    <string name="copy_palette_hex_sub">Kopiera alla färger till urklipp, en HEX-kod per rad</string>
 </resources>

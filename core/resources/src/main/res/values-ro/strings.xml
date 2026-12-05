@@ -9442,4 +9442,5 @@
     <string name="app_background_cherry_blossom">floare de cireș</string>
     <string name="app_background_waterfall">Cascadă</string>
     <string name="no_app_themes">Încă nu există teme</string>
+    <string name="copy_palette_hex_sub">Copiați toate culorile în clipboard, un cod HEX pe linie</string>
 </resources>

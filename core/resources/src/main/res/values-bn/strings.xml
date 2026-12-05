@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">চেরি ব্লসম</string>
     <string name="app_background_waterfall">জলপ্রপাত</string>
     <string name="no_app_themes">এখনো কোনো থিম নেই</string>
+    <string name="copy_palette_hex_sub">ক্লিপবোর্ডে সমস্ত রং কপি করুন, প্রতি লাইনে একটি HEX কোড</string>
 </resources>

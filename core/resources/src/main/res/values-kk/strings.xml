@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">Шие гүлі</string>
     <string name="app_background_waterfall">Сарқырама</string>
     <string name="no_app_themes">Әлі тақырыптар жоқ</string>
+    <string name="copy_palette_hex_sub">Барлық түстерді алмасу буферіне көшіріңіз, әр жолға бір HEX коды</string>
 </resources>

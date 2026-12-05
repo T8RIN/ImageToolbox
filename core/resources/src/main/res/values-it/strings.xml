@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">Fiore di ciliegio</string>
     <string name="app_background_waterfall">Cascata</string>
     <string name="no_app_themes">Nessun tema ancora</string>
+    <string name="copy_palette_hex_sub">Copia tutti i colori negli appunti, un codice HEX per riga</string>
 </resources>

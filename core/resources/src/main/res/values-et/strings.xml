@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">Kirsiõis</string>
     <string name="app_background_waterfall">Kosk</string>
     <string name="no_app_themes">Teemasid veel pole</string>
+    <string name="copy_palette_hex_sub">Kopeerige kõik värvid lõikepuhvrisse, üks HEX-kood rea kohta</string>
 </resources>

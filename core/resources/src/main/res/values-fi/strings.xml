@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">Kirsikankukka</string>
     <string name="app_background_waterfall">Vesiputous</string>
     <string name="no_app_themes">Ei vielä teemoja</string>
+    <string name="copy_palette_hex_sub">Kopioi kaikki värit leikepöydälle, yksi HEX-koodi riviä kohden</string>
 </resources>

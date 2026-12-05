@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">Kirschblüte</string>
     <string name="app_background_waterfall">Wasserfall</string>
     <string name="no_app_themes">Noch keine Themen</string>
+    <string name="copy_palette_hex_sub">Kopieren Sie alle Farben in die Zwischenablage, einen HEX-Code pro Zeile</string>
 </resources>

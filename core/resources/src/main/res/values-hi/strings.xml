@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">चेरी खिलना</string>
     <string name="app_background_waterfall">झरना</string>
     <string name="no_app_themes">अभी तक कोई थीम नहीं</string>
+    <string name="copy_palette_hex_sub">सभी रंगों को क्लिपबोर्ड पर कॉपी करें, प्रति पंक्ति एक HEX कोड</string>
 </resources>

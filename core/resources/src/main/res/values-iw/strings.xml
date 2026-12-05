@@ -9443,4 +9443,5 @@
     <string name="app_background_cherry_blossom">פריחת הדובדבן</string>
     <string name="app_background_waterfall">מַפַּל מַיִם</string>
     <string name="no_app_themes">עדיין אין ערכות נושא</string>
+    <string name="copy_palette_hex_sub">העתק את כל הצבעים ללוח, קוד HEX אחד בכל שורה</string>
 </resources>

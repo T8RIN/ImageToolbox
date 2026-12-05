@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">flor de cerezo</string>
     <string name="app_background_waterfall">Cascada</string>
     <string name="no_app_themes">Aún no hay temas</string>
+    <string name="copy_palette_hex_sub">Copie todos los colores al portapapeles, un código HEX por línea</string>
 </resources>

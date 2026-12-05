@@ -9440,4 +9440,5 @@
     <string name="app_background_cherry_blossom">桜</string>
     <string name="app_background_waterfall">滝</string>
     <string name="no_app_themes">まだテーマがありません</string>
+    <string name="copy_palette_hex_sub">すべての色をクリップボードにコピーします (1 行に 1 進コードを 1 つずつ)</string>
 </resources>

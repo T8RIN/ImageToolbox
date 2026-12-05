@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">Kersenbloesem</string>
     <string name="app_background_waterfall">Waterval</string>
     <string name="no_app_themes">Nog geen thema\'s</string>
+    <string name="copy_palette_hex_sub">Kopieer alle kleuren naar het klembord, één HEX-code per regel</string>
 </resources>

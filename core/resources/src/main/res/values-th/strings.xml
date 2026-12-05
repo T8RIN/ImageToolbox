@@ -9440,4 +9440,5 @@
     <string name="app_background_cherry_blossom">ดอกซากุระ</string>
     <string name="app_background_waterfall">น้ำตก</string>
     <string name="no_app_themes">ยังไม่มีธีม</string>
+    <string name="copy_palette_hex_sub">คัดลอกสีทั้งหมดไปยังคลิปบอร์ด รหัส HEX หนึ่งรหัสต่อบรรทัด</string>
 </resources>

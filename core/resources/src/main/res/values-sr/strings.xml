@@ -9442,4 +9442,5 @@
     <string name="app_background_cherry_blossom">Трешњин цвет</string>
     <string name="app_background_waterfall">Водопад</string>
     <string name="no_app_themes">Још нема тема</string>
+    <string name="copy_palette_hex_sub">Копирајте све боје у међуспремник, један ХЕКС код по реду</string>
 </resources>

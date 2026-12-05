@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">Flor de cirerer</string>
     <string name="app_background_waterfall">Cascada</string>
     <string name="no_app_themes">Encara no hi ha temes</string>
+    <string name="copy_palette_hex_sub">Copieu tots els colors al porta-retalls, un codi HEX per línia</string>
 </resources>

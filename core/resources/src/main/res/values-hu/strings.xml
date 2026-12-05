@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">Cseresznyevirág</string>
     <string name="app_background_waterfall">Vízesés</string>
     <string name="no_app_themes">Még nincsenek témák</string>
+    <string name="copy_palette_hex_sub">Másolja az összes színt a vágólapra, soronként egy HEX-kódot</string>
 </resources>

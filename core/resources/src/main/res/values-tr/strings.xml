@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">Kiraz çiçeği</string>
     <string name="app_background_waterfall">Şelale</string>
     <string name="no_app_themes">Henüz tema yok</string>
+    <string name="copy_palette_hex_sub">Tüm renkleri panoya, satır başına bir HEX kodu olacak şekilde kopyalayın</string>
 </resources>

@@ -9443,4 +9443,5 @@
     <string name="app_background_cherry_blossom">Kwiat Wiśni</string>
     <string name="app_background_waterfall">Wodospad</string>
     <string name="no_app_themes">Nie ma jeszcze tematów</string>
+    <string name="copy_palette_hex_sub">Skopiuj wszystkie kolory do schowka, po jednym kodzie HEX w linii</string>
 </resources>

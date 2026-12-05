@@ -9441,4 +9441,5 @@
     <string name="app_background_cherry_blossom">செர்ரி மலரும்</string>
     <string name="app_background_waterfall">அருவி</string>
     <string name="no_app_themes">இதுவரை தீம்கள் இல்லை</string>
+    <string name="copy_palette_hex_sub">எல்லா வண்ணங்களையும் கிளிப்போர்டுக்கு நகலெடுக்கவும், ஒரு வரிக்கு ஒரு ஹெக்ஸ் குறியீடு</string>
 </resources>
