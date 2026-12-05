@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,6 +38,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -82,6 +84,16 @@ internal fun FilterPreviewPicture(
             val previewContentDescription = stringResource(R.string.image_preview)
             val white = MaterialTheme.colorScheme.secondaryFixed
             val black = MaterialTheme.colorScheme.onSecondaryFixed
+            val density = LocalDensity.current
+            val strokeWidth = with(density) { 2.dp.toPx() }
+            val dashLength = with(density) { 3.dp.toPx() }
+            val stroke = remember(strokeWidth) { Stroke(width = strokeWidth) }
+            val dashedStroke = remember(strokeWidth, dashLength) {
+                Stroke(
+                    width = strokeWidth,
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(dashLength, dashLength))
+                )
+            }
 
             Canvas(
                 modifier = Modifier
@@ -93,19 +105,6 @@ internal fun FilterPreviewPicture(
                     }
                     .padding(4.dp)
             ) {
-                val strokeWidth = 2.dp.toPx()
-                val stroke = Stroke(
-                    width = strokeWidth
-                )
-                val dashedStroke = Stroke(
-                    width = strokeWidth,
-                    pathEffect = PathEffect.dashPathEffect(
-                        intervals = floatArrayOf(
-                            3.dp.toPx(),
-                            3.dp.toPx()
-                        )
-                    )
-                )
                 val cornerRadius = CornerRadius(8.dp.toPx())
                 val borderTopLeft = Offset(strokeWidth / 2f, strokeWidth / 2f)
 

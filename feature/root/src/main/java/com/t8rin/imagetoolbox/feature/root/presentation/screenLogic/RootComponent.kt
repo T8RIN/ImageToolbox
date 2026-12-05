@@ -440,9 +440,11 @@ class RootComponent @AssistedInject internal constructor(
         }
     }
 
-    fun navigateTo(screen: Screen) {
+    fun navigateTo(screen: Screen) = navigateTo(screen, delayMillis = 0)
+
+    private fun navigateTo(screen: Screen, delayMillis: Long) {
         componentScope.launch {
-            delay(100)
+            delay(delayMillis)
             registerScreenOpen(screen)
             navController.pushNew(screen)
             hideSelectDialog()
@@ -505,7 +507,7 @@ class RootComponent @AssistedInject internal constructor(
             onHasExtraDataType = ::updateExtraDataType,
             onColdStart = ::cancelShowingExitDialog,
             onGetUris = ::updateUris,
-            onNavigate = ::navigateTo,
+            onNavigate = { screen -> navigateTo(screen, delayMillis = 100) },
             isHasUris = !uris.isNullOrEmpty(),
             onWantGithubReview = ::onWantGithubReview,
             isOpenEditInsteadOfPreview = settingsState.openEditInsteadOfPreview

@@ -100,7 +100,10 @@ abstract class UiFilter<T : Any> protected constructor(
 
         internal val filters: List<UiFilter<*>> by lazy {
             val generated = group?.let(filterCatalog::filters).orEmpty()
-            (data + generated).sortedBy { getString(it.title) }
+            (data + generated)
+                .map { it to getString(it.title) }
+                .sortedBy { it.second }
+                .map { it.first }
         }
 
         private val filtersForTemplateCreation: List<UiFilter<*>> by lazy {

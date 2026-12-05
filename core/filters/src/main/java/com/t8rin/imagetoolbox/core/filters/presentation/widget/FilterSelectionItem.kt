@@ -103,7 +103,7 @@ internal fun FilterSelectionItem(
         startIcon = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 FilterPreviewPicture(
-                    model = remember(filter, previewModel) {
+                    model = if (showPreviewImage) remember(filter, previewModel) {
                         ImageRequest.Builder(appContext)
                             .data(previewModel.data)
                             .error(R.drawable.filter_preview_source)
@@ -112,7 +112,7 @@ internal fun FilterSelectionItem(
                             .memoryCacheKey(filter::class.simpleName + previewModel.data.hashCode())
                             .size(160, 160)
                             .build()
-                    },
+                    } else null,
                     canShowImage = showPreviewImage,
                     canOpenPreview = canOpenPreview,
                     onOpenPreview = onOpenPreview

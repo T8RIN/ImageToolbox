@@ -42,7 +42,9 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -74,6 +76,7 @@ import com.t8rin.modalsheet.rememberModalBottomSheetState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @Composable
@@ -318,23 +321,17 @@ private fun EnhancedModalSheetImpl(
         }
     }
 
-    LaunchedEffect(
-        sheetState.currentValue,
-        sheetState.targetValue,
-        sheetState.progress,
-        isAnimating,
-        visible
-    ) {
-        if (isAnimating) return@LaunchedEffect
+    val updateVisibility by rememberUpdatedState(onVisibleChange)
+    LaunchedEffect(sheetState, visible) {
+        if (visible) return@LaunchedEffect
 
-        delay(600)
-        if (
-            !isAnimating &&
-            sheetState.progress == 1f &&
-            sheetState.currentValue == sheetState.targetValue
-        ) {
-            if (!visible && sheetState.isVisible) {
-                onVisibleChange(true)
+        snapshotFlow {
+            !isAnimating && sheetState.isVisible &&
+                    sheetState.currentValue == sheetState.targetValue && sheetState.progress == 1f
+        }.collectLatest { restoreVisibility ->
+            if (restoreVisibility) {
+                delay(600)
+                updateVisibility(true)
             }
         }
     }

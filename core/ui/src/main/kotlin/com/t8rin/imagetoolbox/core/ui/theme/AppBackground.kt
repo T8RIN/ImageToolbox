@@ -20,7 +20,6 @@ package com.t8rin.imagetoolbox.core.ui.theme
 import android.app.WallpaperColors
 import android.graphics.Bitmap
 import android.os.Build
-import android.view.View
 import android.view.ViewTreeObserver
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
@@ -58,6 +57,8 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
@@ -71,6 +72,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -111,28 +113,33 @@ internal val LocalAppBackgroundBackdrop = staticCompositionLocalOf<AppBackground
 
 internal class AppBackgroundBackdrop(
     val layer: GraphicsLayer,
-    val view: View,
     val animateContainerColors: State<Boolean>
 ) {
     var coordinates by mutableStateOf<LayoutCoordinates?>(null, neverEqualPolicy())
+        private set
+    var rootCoordinates: LayoutCoordinates? = null
+        private set
     var photoFrame: BackgroundFrame.Photo? = null
+
+    fun updateCoordinates(coordinates: LayoutCoordinates) {
+        rootCoordinates = coordinates.findRootCoordinates()
+        this.coordinates = coordinates
+    }
 }
 
 @Composable
 internal fun rememberAppBackgroundBackdrop(animateContainerColors: State<Boolean>): AppBackgroundBackdrop {
     val layer = rememberGraphicsLayer()
-    val view = LocalView.current
-    return remember(layer, view, animateContainerColors) {
+    return remember(layer, animateContainerColors) {
         AppBackgroundBackdrop(
             layer = layer,
-            view = view,
             animateContainerColors = animateContainerColors
         )
     }
 }
 
 internal fun Modifier.recordAppBackground(backdrop: AppBackgroundBackdrop): Modifier =
-    onGloballyPositioned { backdrop.coordinates = it }
+    onGloballyPositioned(backdrop::updateCoordinates)
         .graphicsLayer()
         .drawWithContent {
             backdrop.layer.record { this@drawWithContent.drawContent() }
@@ -160,14 +167,40 @@ fun Modifier.appBackgroundBehind(
     layerAlpha: Float = 1f
 ): Modifier {
     val backdrop = LocalAppBackgroundBackdrop.current ?: return this
-    val sharesView = backdrop.view === LocalView.current
     var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null, neverEqualPolicy()) }
-    val layer = rememberGraphicsLayer()
-    return onGloballyPositioned { coordinates = it }.drawWithCache {
+    var rootCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    val layer = if (shape == RectangleShape && layerAlpha == 1f) null else rememberGraphicsLayer()
+    return onGloballyPositioned {
+        rootCoordinates = it.findRootCoordinates()
+        coordinates = it
+    }.drawWithCache {
         val wallpaperToLocal = Matrix()
         val localToScreen = Matrix()
         val outline = shape.createOutline(size, layoutDirection, this)
         val bounds = outline.bounds
+        val drawBackdrop: DrawScope.() -> Unit = {
+            val source = backdrop.coordinates
+            val target = coordinates
+            if (source?.isAttached == true && target?.isAttached == true) {
+                wallpaperToLocal.reset()
+                if (rootCoordinates === backdrop.rootCoordinates) {
+                    target.transformFrom(source, wallpaperToLocal)
+                } else {
+                    localToScreen.reset()
+                    source.transformToScreen(wallpaperToLocal)
+                    target.transformToScreen(localToScreen)
+                    localToScreen.invert()
+                    wallpaperToLocal *= localToScreen
+                }
+                withTransform({ transform(wallpaperToLocal) }) { drawLayer(backdrop.layer) }
+            }
+            if (tint.alpha > 0f) drawRect(tint, bounds.topLeft, bounds.size)
+        }
+        if (layer == null) {
+            return@drawWithCache onDrawBehind {
+                clipRect { drawBackdrop() }
+            }
+        }
         layer.setOutsets(
             left = ceil(-bounds.left).toInt().coerceAtLeast(0),
             top = ceil(-bounds.top).toInt().coerceAtLeast(0),
@@ -182,24 +215,7 @@ fun Modifier.appBackgroundBehind(
         layer.compositingStrategy = if (clipsInLayer) CompositingStrategy.Auto
         else CompositingStrategy.Offscreen
         onDrawBehind {
-            val source = backdrop.coordinates
-            val target = coordinates
-            layer.record {
-                if (source?.isAttached == true && target?.isAttached == true) {
-                    wallpaperToLocal.reset()
-                    if (sharesView) {
-                        target.transformFrom(source, wallpaperToLocal)
-                    } else {
-                        localToScreen.reset()
-                        source.transformToScreen(wallpaperToLocal)
-                        target.transformToScreen(localToScreen)
-                        localToScreen.invert()
-                        wallpaperToLocal *= localToScreen
-                    }
-                    withTransform({ transform(wallpaperToLocal) }) { drawLayer(backdrop.layer) }
-                }
-                if (tint.alpha > 0f) drawRect(tint, bounds.topLeft, bounds.size)
-            }
+            layer.record(block = drawBackdrop)
             drawLayer(layer)
         }
     }
