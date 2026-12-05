@@ -166,6 +166,7 @@ fun ImageToolboxThemeSurface(
     }
 
     val backdrop = if (hasBackdrop) rememberAppBackgroundBackdrop(animateContainerColors) else null
+    val parentBackdrop = LocalAppBackgroundBackdrop.current
 
     val backgroundColors = if (background.hasBackgroundColors && !settingsState.isDynamicColors) {
         rememberAppBackgroundColors(background)
@@ -194,13 +195,16 @@ fun ImageToolboxThemeSurface(
         ) {
             Surface(
                 modifier = Modifier.fillMaxSize(),
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 1f),
+                color = if (backdrop != null) Color.Transparent
+                else MaterialTheme.colorScheme.surface.copy(alpha = 1f),
                 contentColor = MaterialTheme.colorScheme.onSurface
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     if (backdrop != null) {
                         AppBackgroundLayer(
                             background = background,
+                            backdrop = backdrop,
+                            parentBackdrop = parentBackdrop,
                             modifier = Modifier
                                 .matchParentSize()
                                 .recordAppBackground(backdrop)

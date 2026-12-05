@@ -207,6 +207,7 @@ private fun CoilPicture(
     contentPadding: PaddingValues = PaddingValues()
 ) {
     val context = LocalContext.current
+    val hasStateContent = loading != null || success != null || error != null
 
     var errorOccurred by rememberSaveable { mutableStateOf(false) }
 
@@ -278,7 +279,7 @@ private fun CoilPicture(
                     }
                 }
 
-                painterState = if (error != null || loading != null || success != null) it else null
+                painterState = if (hasStateContent) it else null
 
                 when (it) {
                     is AsyncImagePainter.State.Loading -> {
@@ -311,12 +312,14 @@ private fun CoilPicture(
             modifier = Modifier.matchParentSize()
         )
 
-        Box(Modifier.matchParentSize()) {
-            when (val state = painterState) {
-                is AsyncImagePainter.State.Loading -> loading?.invoke(state)
-                is AsyncImagePainter.State.Success -> success?.invoke(state)
-                is AsyncImagePainter.State.Error -> error?.invoke(state)
-                else -> Unit
+        if (hasStateContent) {
+            Box(Modifier.matchParentSize()) {
+                when (val state = painterState) {
+                    is AsyncImagePainter.State.Loading -> loading?.invoke(state)
+                    is AsyncImagePainter.State.Success -> success?.invoke(state)
+                    is AsyncImagePainter.State.Error -> error?.invoke(state)
+                    else -> Unit
+                }
             }
         }
     }

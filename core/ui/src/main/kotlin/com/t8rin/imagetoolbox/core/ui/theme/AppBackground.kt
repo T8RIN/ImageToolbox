@@ -20,6 +20,7 @@ package com.t8rin.imagetoolbox.core.ui.theme
 import android.app.WallpaperColors
 import android.graphics.Bitmap
 import android.os.Build
+import android.view.View
 import android.view.ViewTreeObserver
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
@@ -48,10 +49,12 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.isSimple
 import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.Matrix
+import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TileMode
@@ -108,18 +111,22 @@ internal val LocalAppBackgroundBackdrop = staticCompositionLocalOf<AppBackground
 
 internal class AppBackgroundBackdrop(
     val layer: GraphicsLayer,
+    val view: View,
     val animateContainerColors: State<Boolean>
 ) {
     var coordinates by mutableStateOf<LayoutCoordinates?>(null, neverEqualPolicy())
+    var photoFrame: BackgroundFrame.Photo? = null
 }
 
 @Composable
 internal fun rememberAppBackgroundBackdrop(animateContainerColors: State<Boolean>): AppBackgroundBackdrop {
     val layer = rememberGraphicsLayer()
-    return remember(layer, animateContainerColors) {
+    val view = LocalView.current
+    return remember(layer, view, animateContainerColors) {
         AppBackgroundBackdrop(
-            layer,
-            animateContainerColors
+            layer = layer,
+            view = view,
+            animateContainerColors = animateContainerColors
         )
     }
 }
@@ -153,6 +160,7 @@ fun Modifier.appBackgroundBehind(
     layerAlpha: Float = 1f
 ): Modifier {
     val backdrop = LocalAppBackgroundBackdrop.current ?: return this
+    val sharesView = backdrop.view === LocalView.current
     var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null, neverEqualPolicy()) }
     val layer = rememberGraphicsLayer()
     return onGloballyPositioned { coordinates = it }.drawWithCache {
@@ -169,7 +177,9 @@ fun Modifier.appBackgroundBehind(
         layer.setOutline(outline)
         layer.clip = true
         layer.alpha = layerAlpha
-        layer.compositingStrategy = if (shape == RectangleShape) CompositingStrategy.Auto
+        val clipsInLayer = outline is Outline.Rectangle ||
+                (outline is Outline.Rounded && outline.roundRect.isSimple)
+        layer.compositingStrategy = if (clipsInLayer) CompositingStrategy.Auto
         else CompositingStrategy.Offscreen
         onDrawBehind {
             val source = backdrop.coordinates
@@ -177,11 +187,15 @@ fun Modifier.appBackgroundBehind(
             layer.record {
                 if (source?.isAttached == true && target?.isAttached == true) {
                     wallpaperToLocal.reset()
-                    localToScreen.reset()
-                    source.transformToScreen(wallpaperToLocal)
-                    target.transformToScreen(localToScreen)
-                    localToScreen.invert()
-                    wallpaperToLocal *= localToScreen
+                    if (sharesView) {
+                        target.transformFrom(source, wallpaperToLocal)
+                    } else {
+                        localToScreen.reset()
+                        source.transformToScreen(wallpaperToLocal)
+                        target.transformToScreen(localToScreen)
+                        localToScreen.invert()
+                        wallpaperToLocal *= localToScreen
+                    }
                     withTransform({ transform(wallpaperToLocal) }) { drawLayer(backdrop.layer) }
                 }
                 if (tint.alpha > 0f) drawRect(tint, bounds.topLeft, bounds.size)
@@ -246,6 +260,8 @@ private fun Bitmap.backgroundColorTuple(): ColorTuple {
 @Composable
 internal fun AppBackgroundLayer(
     background: AppBackground,
+    backdrop: AppBackgroundBackdrop,
+    parentBackdrop: AppBackgroundBackdrop?,
     modifier: Modifier
 ) {
     val surface = MaterialTheme.colorScheme.surface.copy(alpha = 1f)
@@ -256,7 +272,7 @@ internal fun AppBackgroundLayer(
     val view = LocalView.current
     val windowSize = LocalWindowInfo.current.containerSize
     val initialFrame = remember {
-        when {
+        parentBackdrop?.photoFrame?.takeIf { it.matches(photo, windowSize) } ?: when {
             gradient != null -> BackgroundFrame.Gradient(gradient)
             photo != null && !view.isLaidOut -> null
             else -> BackgroundFrame.Empty
@@ -264,18 +280,32 @@ internal fun AppBackgroundLayer(
     }
     val frame = produceState(initialFrame, gradient, photo, windowSize) {
         if (gradient != null) {
+            backdrop.photoFrame = null
             value = BackgroundFrame.Gradient(gradient)
         } else if (photo != null && windowSize.width > 0 && windowSize.height > 0) {
-            val request = ImageRequest.Builder(context)
-                .data(photo)
-                .size(windowSize.width, windowSize.height)
-                .scale(Scale.FILL)
-                .precision(Precision.INEXACT)
-                .memoryCacheKeyExtra("appBackgroundSize", windowSize.toString())
-                .build()
-            val result = context.imageLoader.execute(request)
-            if (result is SuccessResult) {
-                value = BackgroundFrame.Photo(result.image.asPainter(context, FilterQuality.High))
+            val cached = backdrop.photoFrame?.takeIf { it.matches(photo, windowSize) }
+                ?: parentBackdrop?.photoFrame?.takeIf { it.matches(photo, windowSize) }
+            val photoFrame = cached ?: run {
+                val request = ImageRequest.Builder(context)
+                    .data(photo)
+                    .size(windowSize.width, windowSize.height)
+                    .scale(Scale.FILL)
+                    .precision(Precision.INEXACT)
+                    .allowHardware(photo is Int)
+                    .memoryCacheKeyExtra("appBackgroundSize", windowSize.toString())
+                    .build()
+                val result = context.imageLoader.execute(request) as? SuccessResult
+                result?.let {
+                    BackgroundFrame.Photo(
+                        model = photo,
+                        windowSize = windowSize,
+                        painter = it.image.asPainter(context, FilterQuality.High)
+                    )
+                }
+            }
+            if (photoFrame != null) {
+                backdrop.photoFrame = photoFrame
+                value = photoFrame
             } else if (value == null) {
                 value = BackgroundFrame.Empty
             }
@@ -375,7 +405,7 @@ private fun rememberFrameLayer(
             BlurEffect(radiusPx * scaleX, radiusPx * scaleY, TileMode.Clamp)
         } else null
         layer.record(this, layoutDirection, sampleSize) {
-            drawRect(surface)
+            if (current !is BackgroundFrame.Photo || current.model !is Int) drawRect(surface)
             when (current) {
                 is BackgroundFrame.Gradient -> {
                     val geometry = preview.value?.takeIf { it.type == current.fill.type }
@@ -404,14 +434,21 @@ private fun rememberFrameLayer(
     }
 }
 
-private sealed interface BackgroundFrame {
+internal sealed interface BackgroundFrame {
     val key: Any get() = this
 
     data object Empty : BackgroundFrame
     data class Gradient(val fill: GradientFill) : BackgroundFrame {
         override val key = fill.type to fill.palette
     }
-    class Photo(val painter: Painter) : BackgroundFrame
+    class Photo(
+        val model: Any,
+        private val windowSize: IntSize,
+        val painter: Painter
+    ) : BackgroundFrame {
+        fun matches(model: Any?, windowSize: IntSize): Boolean =
+            this.model == model && this.windowSize == windowSize
+    }
 }
 
 fun GradientFill.appBackgroundPalette(blurRadius: Int): GradientPalette =

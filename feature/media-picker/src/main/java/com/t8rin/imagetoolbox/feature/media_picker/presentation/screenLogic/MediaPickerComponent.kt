@@ -84,7 +84,6 @@ import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -106,7 +105,7 @@ class MediaPickerComponent @AssistedInject internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext) {
 
-    private val _settingsState = mutableStateOf(SettingsState.Default)
+    private val _settingsState = mutableStateOf(settingsManager.settingsState.value)
     val settingsState: SettingsState by _settingsState
 
     val selectedMedia = mutableStateListOf<Media>()
@@ -716,13 +715,17 @@ class MediaPickerComponent @AssistedInject internal constructor(
                 .flowOn(defaultDispatcher)
                 .collectLatest { result ->
                     if (isMediaActionRunning) return@collectLatest
-                    val data =
-                        if (allowedMedia is AllowedMedia.Photos && allowedMedia.ext != null && allowedMedia.ext != "*") {
-                            result.getOrNull()?.filter { it.uri.endsWith(allowedMedia.ext) }
+                    val (data, updatedMedia) = withContext(defaultDispatcher) {
+                        val media = result.getOrNull().orEmpty()
+                        val extension = (allowedMedia as? AllowedMedia.Photos)?.ext
+                        val filtered = if (extension != null && extension != "*") {
+                            media.filter { it.uri.endsWith(extension) }
                         } else {
-                            result.getOrNull()
-                        }?.distinctBy(Media::uri) ?: emptyList()
-                    val updatedMedia = data.associateBy(Media::uri)
+                            media
+                        }.distinctBy(Media::uri)
+                        filtered to filtered.associateBy(Media::uri)
+                    }
+                    if (isMediaActionRunning) return@collectLatest
                     selectedMedia.indices.forEach { index ->
                         updatedMedia[selectedMedia[index].uri]?.let { selectedMedia[index] = it }
                     }
@@ -1041,9 +1044,6 @@ class MediaPickerComponent @AssistedInject internal constructor(
             }
         }
         runSemanticSearchOperation(semanticSearchRepository::refresh)
-        runBlocking {
-            _settingsState.value = settingsManager.getSettingsState()
-        }
         if (settingsState.rememberGalleryDisplaySettings) {
             _displaySettings.value = MediaDisplaySettings.fromString(
                 settingsState.galleryDisplaySettings

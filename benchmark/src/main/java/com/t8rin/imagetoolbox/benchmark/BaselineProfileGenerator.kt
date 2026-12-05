@@ -22,6 +22,7 @@ import androidx.benchmark.macro.junit4.BaselineProfileRule
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.Direction
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 import org.junit.Before
@@ -97,4 +98,40 @@ class BaselineProfileGenerator {
         }
     )
 
+    @Test
+    fun themeEditorPhotoScrolling() = baselineProfileRule.collect(
+        packageName = PACKAGE_NAME,
+        includeInStartupProfile = false,
+        profileBlock = {
+            startActivityAndWait()
+            device.waitForIdle()
+            device.dismissPrompts()
+            device.openSettings()
+
+            val themes = By.text(appString("app_themes"))
+            val themesEntry = device.findObject(themes) ?: device.findObjects(By.scrollable(true))
+                .maxByOrNull { it.visibleBounds.height() }
+                ?.scrollUntil(Direction.DOWN, Until.findObject(themes))
+            checkNotNull(themesEntry).click()
+            for (label in listOf("app_theme_add", "app_theme_start_from_scratch")) {
+                checkNotNull(device.wait(Until.findObject(By.text(appString(label))), TIMEOUT))
+                    .click()
+            }
+            check(device.wait(Until.hasObject(By.text(appString("app_theme_colors"))), TIMEOUT))
+            val editor = checkNotNull(
+                device.findObjects(By.scrollable(true))
+                    .maxByOrNull { it.visibleBounds.height() })
+            val background = By.text(appString("app_background"))
+            val backgroundSwitch = device.findObject(background)
+                ?: editor.scrollUntil(Direction.DOWN, Until.findObject(background))
+            checkNotNull(backgroundSwitch).click()
+
+            val photo = By.text(appString("app_background_photo"))
+            val photoTab = device.wait(Until.findObject(photo), TIMEOUT)
+                ?: editor.scrollUntil(Direction.DOWN, Until.findObject(photo))
+            checkNotNull(photoTab).click()
+            device.waitForIdle()
+            device.scrollList(swipeCount = 2)
+        }
+    )
 }

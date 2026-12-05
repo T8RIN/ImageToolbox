@@ -21,13 +21,13 @@ import android.net.Uri
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import coil3.imageLoader
 import coil3.request.ImageRequest
+import coil3.request.SuccessResult
 import coil3.toBitmap
 import com.t8rin.dynamic.theme.ColorBlindType
 import com.t8rin.dynamic.theme.ColorTuple
@@ -79,7 +80,8 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.SliderType
 import com.t8rin.imagetoolbox.core.settings.domain.model.SnowfallMode
 import com.t8rin.imagetoolbox.core.settings.domain.model.SwitchType
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Stable
 data class UiSettingsState(
@@ -274,8 +276,6 @@ fun SettingsState.toUiState(
     val allEmojis = Emoji.allIcons
     val allIconShapes: ImmutableList<IconShape> = IconShape.entries
 
-    val scope = rememberCoroutineScope()
-
     val isNightMode = nightMode.isNightMode()
 
     val selectedEmojiIndex by remember(selectedEmoji, useRandomEmojis, randomEmojiKey) {
@@ -291,37 +291,27 @@ fun SettingsState.toUiState(
         mutableStateOf(null)
     }
 
-    val appColorTupleComposed by remember(
-        allEmojis,
-        selectedEmojiIndex,
-        appColorTuple,
-        useEmojiAsPrimaryColor
-    ) {
-        derivedStateOf {
-            if (useEmojiAsPrimaryColor) {
-                selectedEmojiIndex?.let { index ->
-                    scope.launch {
-                        context.imageLoader.execute(
-                            ImageRequest.Builder(context)
-                                .target {
-                                    emojiColorTuple =
-                                        ColorTuple(it.toBitmap().extractPrimaryColor())
-                                }
-                                .data(allEmojis[index].toString())
-                                .build()
-                        )
-                    }
+    val colorEmoji = selectedEmojiIndex?.let(allEmojis::getOrNull)
+        ?.takeIf { useEmojiAsPrimaryColor }
+    LaunchedEffect(context, colorEmoji) {
+        if (colorEmoji == null) {
+            emojiColorTuple = null
+        } else {
+            val request = ImageRequest.Builder(context).data(colorEmoji.toString()).build()
+            val result = context.imageLoader.execute(request) as? SuccessResult
+            if (result != null) {
+                emojiColorTuple = withContext(Dispatchers.Default) {
+                    ColorTuple(result.image.toBitmap().extractPrimaryColor())
                 }
-            } else {
-                emojiColorTuple = null
             }
-            appColorTuple.asColorTuple()
         }
     }
 
-    val appColorTuple by remember(appColorTupleComposed, appColorTuple) {
+    val baseColorTuple = remember(appColorTuple) { appColorTuple.asColorTuple() }
+    val hasColorEmoji = colorEmoji != null
+    val appColorTuple by remember(baseColorTuple, hasColorEmoji) {
         derivedStateOf {
-            emojiColorTuple ?: appColorTupleComposed
+            emojiColorTuple.takeIf { hasColorEmoji } ?: baseColorTuple
         }
     }
 

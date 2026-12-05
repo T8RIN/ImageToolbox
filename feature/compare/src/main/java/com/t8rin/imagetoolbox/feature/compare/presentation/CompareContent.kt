@@ -77,14 +77,15 @@ fun CompareContent(
     val themeState = LocalDynamicThemeState.current
     val allowChangeColor = settingsState.allowChangeColorByImage
 
-    LaunchedEffect(component.bitmapData) {
+    LaunchedEffect(component.bitmapData, allowChangeColor) {
         component.bitmapData?.ifNotEmpty { before, after ->
             if (allowChangeColor) {
                 delay(100L) //delay to perform screen rotation
-                themeState.updateColor(
+                val color = withContext(component.defaultDispatcher) {
                     after.image.extractPrimaryColor()
                         .blend(before.image.extractPrimaryColor(), 0.5f)
-                )
+                }
+                themeState.updateColor(color)
             }
         }
     }

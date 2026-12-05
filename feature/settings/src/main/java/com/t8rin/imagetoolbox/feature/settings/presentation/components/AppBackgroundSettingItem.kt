@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.settings.presentation.components
 
+import android.content.Context
 import android.net.Uri
 import android.os.Build
 import androidx.compose.animation.AnimatedContent
@@ -25,6 +26,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -47,19 +49,34 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import coil3.compose.asPainter
+import coil3.imageLoader
+import coil3.request.ImageRequest
+import coil3.request.SuccessResult
+import coil3.request.allowHardware
+import coil3.request.crossfade
+import coil3.size.Precision
+import coil3.size.Scale
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.BlurCircular
@@ -85,9 +102,11 @@ import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shapeByInteraction
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.shimmer
 import com.t8rin.imagetoolbox.core.ui.widget.other.BoxAnimatedVisibility
 import com.t8rin.imagetoolbox.core.ui.widget.palette_selection.GradientPaletteSelector
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
+import kotlinx.coroutines.Dispatchers
 import kotlin.math.roundToInt
 
 @Composable
@@ -99,7 +118,10 @@ internal fun AppBackgroundSettingItem(
     onBlurRadiusChange: (Int) -> Unit,
     onUseBackgroundColorsChange: (Boolean) -> Unit,
     shape: Shape = ShapeDefaults.bottom,
-    modifier: Modifier = Modifier.padding(horizontal = 8.dp)
+    modifier: Modifier = Modifier.padding(horizontal = 8.dp),
+    photoPreviews: List<State<Painter?>> = rememberAppBackgroundPhotoPreviews(
+        LocalSettingsState.current.appBackground.run { isEnabled && mode == AppBackground.Mode.Photo }
+    )
 ) {
     val value = LocalSettingsState.current.appBackground
 
@@ -233,6 +255,7 @@ internal fun AppBackgroundSettingItem(
                                     AppBackgroundPhotos(
                                         selected = value.photo,
                                         customPhoto = value.customPhoto,
+                                        previews = photoPreviews,
                                         onSelect = { photo -> onValueChange { it.copy(photo = photo) } }
                                     )
                                     AppBackgroundPhotoSelector(
@@ -350,6 +373,7 @@ private fun AppBackgroundPhotoSelector(
 private fun AppBackgroundPhotos(
     selected: AppBackground.Photo,
     customPhoto: String?,
+    previews: List<State<Painter?>>,
     onSelect: (AppBackground.Photo) -> Unit
 ) {
     val photoRows = remember {
@@ -365,7 +389,7 @@ private fun AppBackgroundPhotos(
                 shape = ShapeDefaults.center,
                 resultPadding = 8.dp
             )
-            .height(IntrinsicSize.Max)
+            .then(if (customPhoto == null) Modifier else Modifier.height(IntrinsicSize.Max))
     ) {
         Column(
             modifier = Modifier.weight(5f),
@@ -375,12 +399,12 @@ private fun AppBackgroundPhotos(
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     photos.forEach { photo ->
                         AppBackgroundPhoto(
-                            model = photo.resourceId,
+                            preview = previews[photo.ordinal],
                             selected = photo == selected,
                             onClick = { onSelect(photo) },
                             modifier = Modifier
                                 .weight(1f)
-                                .heightIn(max = 112.dp),
+                                .heightIn(max = BackgroundPhotoPreviewHeight),
                             aspectRatio = 2f / 3f
                         )
                     }
@@ -389,7 +413,7 @@ private fun AppBackgroundPhotos(
         }
         if (customPhoto != null) {
             AppBackgroundPhoto(
-                model = customPhoto,
+                customPhoto = customPhoto,
                 selected = selected == AppBackground.Photo.Custom,
                 onClick = { onSelect(AppBackground.Photo.Custom) },
                 modifier = Modifier
@@ -402,11 +426,12 @@ private fun AppBackgroundPhotos(
 
 @Composable
 private fun AppBackgroundPhoto(
-    model: Any?,
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier,
-    aspectRatio: Float? = null
+    aspectRatio: Float? = null,
+    preview: State<Painter?>? = null,
+    customPhoto: String? = null
 ) {
     Box(
         modifier = modifier
@@ -417,10 +442,36 @@ private fun AppBackgroundPhoto(
             Spacer(Modifier.aspectRatio(it))
         }
 
-        Picture(
-            model = model,
-            modifier = Modifier.matchParentSize()
-        )
+        if (preview == null) {
+            val context = LocalContext.current
+            val request = remember(context, customPhoto) {
+                ImageRequest.Builder(context)
+                    .data(customPhoto)
+                    .precision(Precision.INEXACT)
+                    .decoderCoroutineContext(BackgroundPhotoPreviewDispatcher)
+                    .allowHardware(true)
+                    .crossfade(false)
+                    .build()
+            }
+            Picture(
+                model = request,
+                modifier = Modifier.matchParentSize()
+            )
+        } else {
+            val painter by preview
+            Box(Modifier
+                .matchParentSize()
+                .shimmer(painter == null)) {
+                painter?.let {
+                    Image(
+                        painter = it,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.matchParentSize()
+                    )
+                }
+            }
+        }
 
         BoxAnimatedVisibility(
             visible = selected,
@@ -442,6 +493,48 @@ private fun AppBackgroundPhoto(
         }
     }
 }
+
+@Composable
+internal fun rememberAppBackgroundPhotoPreviews(enabled: Boolean): List<State<Painter?>> {
+    val context = LocalContext.current
+    val previewSize = with(LocalDensity.current) { BackgroundPhotoPreviewHeight.roundToPx() }
+    val previews = remember(context, previewSize) {
+        List(AppBackground.Photo.entries.size) { mutableStateOf<Painter?>(null) }
+    }
+    LaunchedEffect(previews, enabled) {
+        if (!enabled) return@LaunchedEffect
+        withFrameNanos { }
+        val loader = context.imageLoader
+        for (photo in AppBackground.Photo.entries) {
+            val resourceId = photo.resourceId ?: continue
+            val preview = previews[photo.ordinal]
+            if (preview.value != null) continue
+            val result = loader.execute(backgroundPhotoRequest(context, resourceId, previewSize))
+            if (result is SuccessResult) {
+                preview.value = result.image.asPainter(context, FilterQuality.None)
+            }
+        }
+    }
+    return previews
+}
+
+private fun backgroundPhotoRequest(
+    context: Context,
+    resourceId: Int,
+    previewSize: Int
+): ImageRequest = ImageRequest.Builder(context)
+    .data(resourceId)
+    .size(previewSize)
+    // JPEG XL decodes within this square. Crop the cached bitmap when drawing it.
+    .scale(Scale.FIT)
+    .precision(Precision.INEXACT)
+    .memoryCacheKeyExtra("appBackgroundPreviewSize", previewSize.toString())
+    .decoderCoroutineContext(BackgroundPhotoPreviewDispatcher)
+    .allowHardware(true)
+    .build()
+
+private val BackgroundPhotoPreviewHeight = 112.dp
+private val BackgroundPhotoPreviewDispatcher = Dispatchers.Default.limitedParallelism(2)
 
 private val AppBackground.Photo.title: Int
     get() = when (this) {

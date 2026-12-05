@@ -29,6 +29,7 @@ import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.request.allowHardware
+import coil3.size.Precision
 import coil3.size.Size
 import coil3.toBitmap
 import com.awxkee.jxlcoder.JxlAnimatedImage
@@ -110,13 +111,16 @@ class AnimatedJxlDecoderInstrumentedTest {
             .build()
         try {
             listOf(
-                Size.ORIGINAL to (32 to 16),
-                Size(16, 16) to (16 to 8)
-            ).forEach { (size, expected) ->
+                Triple(Size.ORIGINAL, Precision.EXACT, 32 to 16),
+                Triple(Size(16, 16), Precision.INEXACT, 16 to 8),
+                Triple(Size(64, 64), Precision.INEXACT, 32 to 16),
+                Triple(Size(64, 64), Precision.EXACT, 64 to 32)
+            ).forEach { (size, precision, expected) ->
                 val result = loader.execute(
                     ImageRequest.Builder(context)
                         .data(animation())
                         .size(size)
+                        .precision(precision)
                         .allowHardware(false)
                         .memoryCachePolicy(CachePolicy.DISABLED)
                         .enableJxlAnimation(false)

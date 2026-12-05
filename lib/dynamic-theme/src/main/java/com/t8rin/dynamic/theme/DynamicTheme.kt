@@ -112,9 +112,7 @@ import com.materialkolor.scheme.Variant
 import com.materialkolor.toColorScheme
 import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.resources.utils.compositeOverSafe
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 
@@ -335,41 +333,35 @@ fun rememberAppColorTuple(
     dynamicColor: Boolean,
     darkTheme: Boolean
 ): ColorTuple {
+    if (!dynamicColor) return defaultColorTuple
+
     val context = LocalContext.current
     return remember(
         LocalLifecycleOwner.current.lifecycle.observeAsState().value,
-        dynamicColor,
+        context,
         darkTheme,
         defaultColorTuple
     ) {
-        derivedStateOf {
-            runCatching {
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val colors = if (darkTheme) dynamicDarkColorScheme(context)
+                else dynamicLightColorScheme(context)
+                ColorTuple(
+                    primary = colors.primary,
+                    secondary = colors.secondary,
+                    tertiary = colors.tertiary,
+                    surface = colors.surface,
+                    neutralVariant = colors.surfaceVariant,
+                    error = colors.error
+                )
+            } else {
                 val wallpaperManager = WallpaperManager.getInstance(context)
-                val wallColors =
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-                        wallpaperManager
-                            .getWallpaperColors(WallpaperManager.FLAG_SYSTEM)
-                    } else null
+                val wallColors = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+                    wallpaperManager.getWallpaperColors(WallpaperManager.FLAG_SYSTEM)
+                } else null
 
                 when {
-                    dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-                        if (darkTheme) {
-                            dynamicDarkColorScheme(context)
-                        } else {
-                            dynamicLightColorScheme(context)
-                        }.run {
-                            ColorTuple(
-                                primary = primary,
-                                secondary = secondary,
-                                tertiary = tertiary,
-                                surface = surface,
-                                neutralVariant = surfaceVariant,
-                                error = error
-                            )
-                        }
-                    }
-
-                    dynamicColor && wallColors != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1 -> {
+                    wallColors != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1 -> {
                         ColorTuple(
                             primary = Color(wallColors.primaryColor.toArgb()),
                             secondary = wallColors.secondaryColor?.toArgb()?.let { Color(it) },
@@ -377,7 +369,7 @@ fun rememberAppColorTuple(
                         )
                     }
 
-                    dynamicColor && ActivityCompat.checkSelfPermission(
+                    ActivityCompat.checkSelfPermission(
                         context,
                         Manifest.permission.READ_EXTERNAL_STORAGE
                     ) == PackageManager.PERMISSION_GRANTED -> {
@@ -392,9 +384,9 @@ fun rememberAppColorTuple(
 
                     else -> defaultColorTuple
                 }
-            }.getOrNull() ?: defaultColorTuple
-        }
-    }.value
+            }
+        }.getOrNull() ?: defaultColorTuple
+    }
 }
 
 @Composable
@@ -591,14 +583,20 @@ class DynamicThemeState(
         if (!isFixed) _colorTuple.value = newColorTuple.asSrgb()
     }
 
-    fun updateColorByImage(bitmap: Bitmap) {
+    suspend fun updateColorByImage(bitmap: Bitmap) {
         if (isFixed) return
-        CoroutineScope(Dispatchers.Main).launch {
-            updateColor(bitmap.saturate(2f).extractPrimaryColor())
+        val color = withContext(Dispatchers.Default) {
+            val saturated = bitmap.saturate(2f)
+            try {
+                saturated.extractPrimaryColor()
+            } finally {
+                saturated.recycle()
+            }
         }
+        updateColor(color)
     }
 
-    private suspend fun Bitmap.saturate(saturation: Float): Bitmap = withContext(Dispatchers.IO) {
+    private fun Bitmap.saturate(saturation: Float): Bitmap {
         val src = this@saturate
         val w = src.width.coerceAtMost(600)
         val h = src.height.coerceAtMost(600)
@@ -610,7 +608,7 @@ class DynamicThemeState(
         val filter = ColorMatrixColorFilter(colorMatrix)
         paint.colorFilter = filter
         canvasResult.drawBitmap(src, 0f, 0f, paint)
-        return@withContext bitmapResult
+        return bitmapResult
     }
 }
 

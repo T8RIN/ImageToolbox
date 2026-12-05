@@ -19,6 +19,9 @@ package com.t8rin.imagetoolbox.core.ui.widget
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -55,6 +58,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -91,7 +95,9 @@ import com.t8rin.imagetoolbox.core.ui.widget.utils.isExpanded
 import com.t8rin.imagetoolbox.core.ui.widget.utils.rememberAvailableHeight
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 @Composable
 fun AdaptiveLayoutScreen(
@@ -143,9 +149,20 @@ fun AdaptiveLayoutScreen(
 
     LaunchedEffect(isImagePreviewExpanded, forceImagePreviewToMax) {
         if (isImagePreviewExpanded || forceImagePreviewToMax) {
-            while (topAppBarState.heightOffset > topAppBarState.heightOffsetLimit) {
-                topAppBarState.heightOffset -= 5f
-                delay(1)
+            val limit = snapshotFlow { topAppBarState.heightOffsetLimit }
+                .first { it > -Float.MAX_VALUE }
+            val start = topAppBarState.heightOffset
+            if (start > limit) {
+                animate(
+                    initialValue = start,
+                    targetValue = limit,
+                    animationSpec = tween(
+                        durationMillis = ((start - limit) / 5f).roundToInt().coerceAtLeast(1),
+                        easing = LinearEasing
+                    )
+                ) { value, _ ->
+                    topAppBarState.heightOffset = value
+                }
             }
         }
     }

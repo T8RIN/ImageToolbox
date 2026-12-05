@@ -33,6 +33,7 @@ import coil3.request.Options
 import coil3.request.allowRgb565
 import coil3.request.bitmapConfig
 import coil3.size.Dimension
+import coil3.size.Precision
 import coil3.size.Size
 import coil3.size.pxOrElse
 import com.awxkee.jxlcoder.JxlAnimatedImage
@@ -93,16 +94,19 @@ class AnimatedJxlDecoder(
                 preferredColorConfig = mPreferredColorConfig
             )
 
-            val (dstWidth, dstHeight) = if (isSampled) {
-                (originalImage.getWidth() to originalImage.getHeight()).flexibleResize(maxSize)
-            } else 0 to 0
+            val targetSize = if (isSampled) {
+                val sourceSize = originalImage.getWidth() to originalImage.getHeight()
+                val shouldResize = options.precision == Precision.EXACT ||
+                        maxSize < maxOf(sourceSize.first, sourceSize.second)
+                if (shouldResize) sourceSize.flexibleResize(maxSize) else null
+            } else null
 
             DecodeResult(
                 image = originalImage.toCoilImage(
-                    dstWidth = dstWidth,
-                    dstHeight = dstHeight
+                    dstWidth = targetSize?.first ?: 0,
+                    dstHeight = targetSize?.second ?: 0
                 ),
-                isSampled = isSampled
+                isSampled = targetSize != null
             )
         } catch (e: Exception) {
             exceptionLogger?.invoke(e)

@@ -62,6 +62,8 @@ internal fun ThemeEditorControls(
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier
 ) {
+    val photoPreviews = rememberAppBackgroundPhotoPreviews(settings.appBackground.isEnabled)
+
     LazyVerticalStaggeredGrid(
         modifier = modifier,
         columns = StaggeredGridCells.Adaptive(300.dp),
@@ -130,7 +132,8 @@ internal fun ThemeEditorControls(
                     onUseBackgroundColorsChange = { enabled ->
                         component.setBackground { it.copy(useBackgroundColors = enabled) }
                     },
-                    shape = ShapeDefaults.default
+                    shape = ShapeDefaults.default,
+                    photoPreviews = photoPreviews
                 )
             }
         }
