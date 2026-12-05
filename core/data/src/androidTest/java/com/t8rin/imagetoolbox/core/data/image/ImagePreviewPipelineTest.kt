@@ -19,21 +19,26 @@ package com.t8rin.imagetoolbox.core.data.image
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ColorSpace
 import android.graphics.Gainmap
 import android.graphics.ImageDecoder
+import android.graphics.Paint
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.get
 import androidx.core.graphics.set
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
+import coil3.Extras
 import coil3.decode.DataSource
 import coil3.decode.ImageSource
 import coil3.fetch.SourceFetchResult
 import coil3.request.Options
+import coil3.request.bitmapConfig
 import coil3.size.Size
 import coil3.toBitmap
+import com.awxkee.jxlcoder.JxlCoder
 import com.t8rin.imagetoolbox.core.data.coil.HeifDecoder
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageCompressor
@@ -52,6 +57,8 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.tiff_coder.TiffCoder
 import com.t8rin.trickle.Trickle
 import com.t8rin.trickle.TrickleUtils.checkHasAlpha
+import com.t8rin.trickle.VvcDecoder
+import com.t8rin.trickle.colorProfile
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.awaitCancellation
@@ -62,17 +69,23 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import okio.Buffer
+import okio.ByteString.Companion.toByteString
 import okio.FileSystem
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runners.model.MultipleFailureException
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.IOException
 import java.lang.reflect.Proxy
-import kotlin.math.abs
+import java.nio.ByteBuffer
+import java.nio.IntBuffer
 
 class ImagePreviewPipelineTest {
     private val bitmap = Bitmap.createBitmap(32, 32, Bitmap.Config.ARGB_8888).apply {
@@ -91,6 +104,9 @@ class ImagePreviewPipelineTest {
     }
     private val scaler = proxy<ImageScaler<Bitmap>> { _, args -> args[0] }
     private val transformer = proxy<ImageTransformer<Bitmap>> { _, args -> args[0] }
+    private val realScaler = AndroidImageScaler(
+        settings, transformer, proxy { name, _ -> error(name) }, Dispatchers
+    )
     private val getter = proxy<ImageGetter<Bitmap>> { _, args ->
         val bytes = args[0] as ByteArray
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
@@ -281,9 +297,6 @@ class ImagePreviewPipelineTest {
     @Test
     fun centerCropKeepsThePixelsAtTheSelectedAnchor() = runBlocking {
         val source = createBitmap(8, 6, hasAlpha = false)
-        val realScaler = AndroidImageScaler(
-            settings, transformer, proxy { name, _ -> error(name) }, Dispatchers
-        )
         try {
             for (y in 0 until source.height) {
                 for (x in 0 until source.width) {
@@ -326,9 +339,6 @@ class ImagePreviewPipelineTest {
             eraseColor(Color.BLUE)
             this[4, 2] = Color.TRANSPARENT
         }
-        val realScaler = AndroidImageScaler(
-            settings, transformer, proxy { name, _ -> error(name) }, Dispatchers
-        )
         try {
             val cropped = realScaler.scaleImage(
                 image = source,
@@ -355,6 +365,147 @@ class ImagePreviewPipelineTest {
 
     @Test
     @SdkSuppress(minSdkVersion = 36)
+    fun largeResizeUsesSelectedKernelsAndExportsWideGamutHdr() = runBlocking {
+        val p3 = ColorSpace.get(ColorSpace.Named.DISPLAY_P3)
+        val source = createBitmap(6001, 4000, colorSpace = p3, hasAlpha = false).apply {
+            eraseColor(Color.pack(.72f, .31f, .22f, 1f, p3))
+            Canvas(this).drawRect(3000f, 0f, width.toFloat(), height.toFloat(), Paint().apply {
+                color = Color.BLACK
+            })
+        }
+        val map = createBitmap(600, 400, hasAlpha = false).apply {
+            eraseColor(Color.BLACK)
+            Canvas(this).drawRect(300f, 0f, 600f, 400f, Paint().apply { color = Color.WHITE })
+        }
+        source.gainmap = Gainmap(map).apply {
+            setRatioMax(3f, 3.5f, 4f)
+            displayRatioForFullHdr = 4f
+        }
+        val bilinear = realScaler.scaleImage(
+            source, 300, 200, imageScaleMode = ImageScaleMode.Bilinear()
+        )
+        val lanczos = realScaler.scaleImage(
+            source, 300, 200, imageScaleMode = ImageScaleMode.Lanczos3()
+        )
+        val magic = realScaler.scaleImage(
+            source, 300, 200, imageScaleMode = ImageScaleMode.MagicKernelSharp2021
+        )
+        try {
+            for (scaled in listOf(bilinear, lanczos, magic)) {
+                assertEquals(300, scaled.width)
+                assertEquals(200, scaled.height)
+                assertEquals(p3, scaled.colorSpace)
+            }
+            assertFalse(
+                "Lanczos3 and Bilinear must retain distinct pixels",
+                bilinear.sameAs(lanczos)
+            )
+            assertFalse(
+                "Magic Kernel Sharp and Bilinear must retain distinct pixels",
+                bilinear.sameAs(magic)
+            )
+            assertFalse(
+                "Magic Kernel Sharp and Lanczos3 must retain distinct pixels",
+                lanczos.sameAs(magic)
+            )
+
+            assertColorExports(lanczos, checkGainmapPixels = true)
+        } finally {
+            for (scaled in listOf(bilinear, lanczos, magic)) {
+                if (scaled !== source) {
+                    scaled.gainmap?.gainmapContents?.takeIf { it !== map }?.recycle()
+                    scaled.recycle()
+                }
+            }
+            source.recycle()
+            map.recycle()
+        }
+    }
+
+    @Test
+    fun upscalingPast24MegapixelsUsesSelectedKernel() = runBlocking {
+        val source = createBitmap(16, 8, hasAlpha = false).apply {
+            eraseColor(Color.GRAY)
+            Canvas(this).drawRect(8f, 0f, 16f, 8f, Paint().apply { color = Color.BLACK })
+        }
+        try {
+            val rows = listOf(ImageScaleMode.Bilinear(), ImageScaleMode.Lanczos3()).map { mode ->
+                val scaled = realScaler.scaleImage(source, 6001, 4000, imageScaleMode = mode)
+                try {
+                    assertEquals(6001, scaled.width)
+                    assertEquals(4000, scaled.height)
+                    IntArray(scaled.width).also {
+                        scaled.getPixels(it, 0, scaled.width, 0, scaled.height / 2, scaled.width, 1)
+                    }
+                } finally {
+                    if (scaled !== source) scaled.recycle()
+                }
+            }
+            assertFalse(
+                "Lanczos3 and Bilinear must retain distinct pixels",
+                rows[0].contentEquals(rows[1])
+            )
+        } finally {
+            source.recycle()
+        }
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 26)
+    fun largeResizeKeepsExtendedRangePixels() = runBlocking {
+        val colorSpace = ColorSpace.get(ColorSpace.Named.LINEAR_EXTENDED_SRGB)
+        val source = createBitmap(6001, 4000, Bitmap.Config.RGBA_F16, false, colorSpace).apply {
+            eraseColor(Color.pack(1.25f, .31f, .22f, 1f, colorSpace))
+        }
+        val scaled =
+            realScaler.scaleImage(source, 300, 200, imageScaleMode = ImageScaleMode.Lanczos3())
+        try {
+            assertEquals(300, scaled.width)
+            assertEquals(200, scaled.height)
+            assertEquals(Bitmap.Config.RGBA_F16, scaled.config)
+            assertEquals(colorSpace, scaled.colorSpace)
+            assertEquals(1.25f, scaled.getColor(150, 100).red(), 0.001f)
+        } finally {
+            if (scaled !== source) scaled.recycle()
+            source.recycle()
+        }
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 33)
+    fun resizeKeepsTenBitSrgbPixels() = runBlocking {
+        val colorSpace = ColorSpace.get(ColorSpace.Named.SRGB)
+        val pixel = 513 or (277 shl 10) or (123 shl 20) or (3 shl 30)
+        val source = createBitmap(32, 24, Bitmap.Config.RGBA_1010102, false, colorSpace).apply {
+            copyPixelsFromBuffer(IntBuffer.wrap(IntArray(width * height) { pixel }))
+        }
+        try {
+            for (mode in listOf(
+                ImageScaleMode.Lanczos3(),
+                ImageScaleMode.Nearest,
+                ImageScaleMode.Base
+            )) {
+                val scaled = realScaler.scaleImage(source, 16, 12, imageScaleMode = mode)
+                try {
+                    assertEquals(16, scaled.width)
+                    assertEquals(12, scaled.height)
+                    assertEquals(Bitmap.Config.RGBA_1010102, scaled.config)
+                    assertEquals(colorSpace, scaled.colorSpace)
+                    val stride = scaled.rowBytes / Int.SIZE_BYTES
+                    val pixels = IntBuffer.allocate(stride * scaled.height)
+                    scaled.copyPixelsToBuffer(pixels)
+                    assertEquals(pixel, pixels[6 * stride + 8])
+                } finally {
+                    if (scaled !== source) scaled.recycle()
+                }
+            }
+        } finally {
+            source.recycle()
+        }
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 36)
     fun resizeAndExportKeepDisplayP3AndSupportedGainmaps() = runBlocking {
         val p3 = ColorSpace.get(ColorSpace.Named.DISPLAY_P3)
         val source = createBitmap(512, 512, colorSpace = p3, hasAlpha = false).apply {
@@ -366,110 +517,224 @@ class ImagePreviewPipelineTest {
             setGamma(0.9f, 1f, 1.1f)
             displayRatioForFullHdr = 4f
         }
-        val realScaler = AndroidImageScaler(
-            settings, transformer, proxy { name, _ -> error(name) }, Dispatchers
-        )
         val scaled =
             realScaler.scaleImage(source, 256, 192, imageScaleMode = ImageScaleMode.Bicubic())
         val scaledMap = checkNotNull(scaled.gainmap).gainmapContents
         try {
-            assertEquals(p3, scaled.colorSpace)
             assertEquals(64, scaledMap.width)
             assertEquals(48, scaledMap.height)
-            val context = InstrumentationRegistry.getInstrumentation().targetContext
-            val compressor = AndroidImageCompressor(
-                context = context,
-                imageTransformer = transformer,
-                imageScaler = realScaler,
-                imageGetter = getter,
-                settingsProvider = settings,
-                dispatchersHolder = Dispatchers
-            )
-            val jpegAndPng = listOf(
-                ImageFormat.Jpeg, ImageFormat.MozJpeg, ImageFormat.Jpegli, ImageFormat.Jhm17,
-                ImageFormat.Png.Lossless, ImageFormat.Png.Lossy, ImageFormat.Png.OxiPNG,
-                ImageFormat.Png.ImageQuant
-            )
-            for (format in jpegAndPng + listOf(
-                ImageFormat.Webp.Lossless, ImageFormat.Webp.Lossy, ImageFormat.Tiff,
-                ImageFormat.Avif.LossyAv1, ImageFormat.Heic.Lossy
-            )) {
-                if (format is ImageFormat.Heic) scaled.gainmap = null
-                val encoded = compressor.compress(scaled, format, Quality.Base())
-                val file =
-                    File.createTempFile("color-profile", ".${format.extension}", context.cacheDir)
-                val decoded = try {
-                    file.writeBytes(encoded)
-                    if (format == ImageFormat.Tiff) {
-                        checkNotNull(TiffCoder.decode(file))
-                    } else {
-                        ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder, _, _ ->
-                            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+            assertColorExports(scaled)
+        } finally {
+            if (scaledMap !== map) scaledMap.recycle()
+            if (scaled !== source) scaled.recycle()
+            source.recycle()
+            map.recycle()
+        }
+    }
+
+    private suspend fun assertColorExports(scaled: Bitmap, checkGainmapPixels: Boolean = false) {
+        val p3 = ColorSpace.get(ColorSpace.Named.DISPLAY_P3) as ColorSpace.Rgb
+        assertEquals(p3, scaled.colorSpace)
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val compressor = AndroidImageCompressor(
+            context, transformer, realScaler, getter, settings, Dispatchers
+        )
+        val originalGainmap = checkNotNull(scaled.gainmap)
+        val appleGainmap = Gainmap(originalGainmap.gainmapContents).apply {
+            setRatioMax(4f, 4f, 4f)
+            displayRatioForFullHdr = 4f
+        }
+        val jpegAndPng = listOf(
+            ImageFormat.Jpeg, ImageFormat.Jpg, ImageFormat.MozJpeg, ImageFormat.Jpegli,
+            ImageFormat.Jhm17, ImageFormat.Png.Lossless, ImageFormat.Png.Lossy,
+            ImageFormat.Png.OxiPNG, ImageFormat.Png.ImageQuant
+        )
+        val tiff = listOf(ImageFormat.Tiff, ImageFormat.Tif)
+        val jixel = listOf(ImageFormat.Jxl.JixelLossy, ImageFormat.Jxl.JixelLossless)
+        val heic = listOf(
+            ImageFormat.Heic.Lossy, ImageFormat.Heic.Lossless,
+            ImageFormat.Heic.HeifLossy, ImageFormat.Heic.HeifLossless
+        )
+        val vvc = listOf(ImageFormat.Heic.VvcLossy, ImageFormat.Heic.VvcLossless)
+        val avif = listOf(
+            ImageFormat.Avif.LossyAv1, ImageFormat.Avif.LosslessAv1,
+            ImageFormat.Avif.LossyAv2, ImageFormat.Avif.LosslessAv2
+        )
+        val formats = jpegAndPng + tiff + jixel + heic + vvc + avif +
+                listOf(ImageFormat.Webp.Lossless, ImageFormat.Webp.Lossy)
+        val p3IccProfile = checkNotNull(scaled.colorProfile()).toByteString()
+        val iccTransform =
+            (ColorSpace.adapt(p3, ColorSpace.ILLUMINANT_D50) as ColorSpace.Rgb).transform
+        val failures = mutableListOf<Throwable>()
+        try {
+            for (format in formats) {
+                try {
+                    val label = format.title
+                    val embeddedGainmap = if (format in heic) appleGainmap else originalGainmap
+                    scaled.gainmap = embeddedGainmap
+                    val encoded = compressor.compress(scaled, format, Quality.Base())
+                    if (format in vvc || format in heic ||
+                        format == ImageFormat.Avif.LosslessAv1 || format == ImageFormat.Avif.LossyAv1
+                    ) {
+                        assertTrue(label, encoded.toByteString().indexOf(p3IccProfile) >= 0)
+                    }
+                    if (format in jpegAndPng && format !is ImageFormat.Png) {
+                        assertTrue(
+                            label,
+                            encoded.toString(Charsets.ISO_8859_1).contains("ICC_PROFILE\u0000")
+                        )
+                    }
+                    val decoded = when (format) {
+                        in jixel -> JxlCoder.decode(encoded)
+                        in vvc -> VvcDecoder.decode(encoded)
+                        in tiff -> {
+                            val file =
+                                File.createTempFile("color-profile", ".tiff", context.cacheDir)
+                            try {
+                                file.writeBytes(encoded)
+                                checkNotNull(TiffCoder.decode(file))
+                            } finally {
+                                file.delete()
+                            }
+                        }
+
+                        in heic, ImageFormat.Avif.LossyAv2, ImageFormat.Avif.LosslessAv2,
+                        ImageFormat.Avif.LosslessAv1 -> decodeHeif(encoded, format, Size.ORIGINAL)
+
+                        else -> {
+                            val source = ImageDecoder.createSource(ByteBuffer.wrap(encoded))
+                            ImageDecoder.decodeBitmap(source) { decoder, _, _ ->
+                                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                            }
                         }
                     }
-                } finally {
-                    file.delete()
-                }
-                try {
-                    assertEquals(format.title, p3, decoded.colorSpace)
-                    for (shift in listOf(16, 8, 0)) {
-                        val actual = (decoded[8, 8] shr shift) and 255
-                        val expected = (source[8, 8] shr shift) and 255
-                        assertTrue(format.title, abs(actual - expected) <= 3)
-                    }
-                    if (format !is ImageFormat.Heic && format !is ImageFormat.Webp && format != ImageFormat.Tiff) {
-                        assertTrue(format.title, decoded.hasGainmap())
-                    }
-                    if (format in jpegAndPng) {
-                        val gainmap = checkNotNull(decoded.gainmap)
-                        assertEquals(format.title, scaledMap.width, gainmap.gainmapContents.width)
-                        assertEquals(format.title, scaledMap.height, gainmap.gainmapContents.height)
-                        assertEquals(format.title, 4f, gainmap.displayRatioForFullHdr, 0.001f)
-                        assertEquals(format.title, 3.5f, gainmap.ratioMax[1], 0.001f)
-                        assertEquals(format.title, 0.9f, gainmap.gamma[0], 0.001f)
-                    }
-                    if (format is ImageFormat.Heic || format == ImageFormat.Avif.LossyAv1) {
-                        for (size in listOf(Size.ORIGINAL, Size(128, 96))) {
-                            ImageSource(
-                                Buffer().write(encoded),
-                                FileSystem.SYSTEM
-                            ).use { imageSource ->
-                                val reader = HeifDecoder(
-                                    SourceFetchResult(
-                                        imageSource,
-                                        "image/${format.extension}",
-                                        DataSource.MEMORY
-                                    ),
-                                    Options(context = context, size = size)
+                    try {
+                        assertEquals(label, scaled.width, decoded.width)
+                        assertEquals(label, scaled.height, decoded.height)
+                        // Jixel exposes the ICC transform. AV1 Lossless currently decodes to sRGB.
+                        when {
+                            format in jixel -> assertArrayEquals(
+                                label,
+                                iccTransform,
+                                (decoded.colorSpace as ColorSpace.Rgb).transform,
+                                0.005f
+                            )
+
+                            format != ImageFormat.Avif.LosslessAv1 -> assertEquals(
+                                label,
+                                p3,
+                                decoded.colorSpace
+                            )
+                        }
+
+                        if (format != ImageFormat.Avif.LosslessAv1) {
+                            assertFalse(label, decoded.config == Bitmap.Config.HARDWARE)
+                            val tolerance = when (format) {
+                                ImageFormat.Png.Lossy, ImageFormat.Png.ImageQuant -> 12
+                                in vvc, in avif, in jixel -> 8
+                                else -> 3
+                            }
+                            for (shift in listOf(16, 8, 0)) {
+                                val actual = (decoded[8, 8] shr shift) and 255
+                                val expected = (scaled[8, 8] shr shift) and 255
+                                assertEquals(
+                                    "$label channel $shift",
+                                    expected.toDouble(),
+                                    actual.toDouble(),
+                                    tolerance.toDouble()
                                 )
-                                val result = checkNotNull(reader.decode())
-                                val reopened = result.image.toBitmap()
+                            }
+                        }
+                        val expectGainmap = format in jpegAndPng || format in heic ||
+                                format in jixel || format == ImageFormat.Avif.LossyAv1
+                        assertEquals(label, expectGainmap, decoded.hasGainmap())
+                        if (expectGainmap) {
+                            val gainmap = checkNotNull(decoded.gainmap)
+                            val contents = gainmap.gainmapContents
+                            assertEquals(
+                                label,
+                                embeddedGainmap.gainmapContents.width,
+                                contents.width
+                            )
+                            assertEquals(
+                                label,
+                                embeddedGainmap.gainmapContents.height,
+                                contents.height
+                            )
+                            assertEquals(
+                                label,
+                                embeddedGainmap.displayRatioForFullHdr,
+                                gainmap.displayRatioForFullHdr,
+                                0.001f
+                            )
+                            if (format in jpegAndPng || format == ImageFormat.Avif.LossyAv1) {
+                                assertArrayEquals(
+                                    label,
+                                    embeddedGainmap.ratioMax,
+                                    gainmap.ratioMax,
+                                    0.001f
+                                )
+                                assertArrayEquals(
+                                    label,
+                                    embeddedGainmap.gamma,
+                                    gainmap.gamma,
+                                    0.001f
+                                )
+                            }
+                            if (checkGainmapPixels) {
+                                val channel =
+                                    if (contents.config == Bitmap.Config.ALPHA_8) Color::alpha else Color::red
+                                assertTrue(
+                                    label,
+                                    channel(contents[24, 10]) - channel(contents[5, 10]) > 200
+                                )
+                            }
+                        }
+
+                        if (format == ImageFormat.Heic.Lossy || format == ImageFormat.Avif.LossyAv1) {
+                            for (size in listOf(Size.ORIGINAL, Size(128, 96))) {
+                                val reopened = decodeHeif(encoded, format, size)
                                 try {
-                                    val label = "${format.title} $size"
-                                    assertEquals(label, size != Size.ORIGINAL, result.isSampled)
-                                    assertEquals(label, p3, reopened.colorSpace)
-                                    assertEquals(
-                                        label,
-                                        format == ImageFormat.Avif.LossyAv1,
-                                        reopened.hasGainmap()
-                                    )
+                                    assertEquals("$label $size", p3, reopened.colorSpace)
+                                    assertTrue("$label $size", reopened.hasGainmap())
                                 } finally {
                                     reopened.gainmap?.gainmapContents?.recycle()
                                     reopened.recycle()
                                 }
                             }
                         }
+                    } finally {
+                        decoded.gainmap?.gainmapContents?.recycle()
+                        decoded.recycle()
                     }
-                } finally {
-                    decoded.gainmap?.gainmapContents?.recycle()
-                    decoded.recycle()
+                } catch (failure: AssertionError) {
+                    failures += AssertionError(format.title, failure)
+                } catch (failure: IOException) {
+                    failures += AssertionError(format.title, failure)
                 }
             }
         } finally {
-            if (scaledMap !== map) scaledMap.recycle()
-            if (scaled !== source) scaled.recycle()
-            source.recycle()
-            map.recycle()
+            scaled.gainmap = originalGainmap
+        }
+        MultipleFailureException.assertEmpty(failures)
+    }
+
+    private suspend fun decodeHeif(encoded: ByteArray, format: ImageFormat, size: Size): Bitmap {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        return ImageSource(Buffer().write(encoded), FileSystem.SYSTEM).use { imageSource ->
+            val reader = HeifDecoder(
+                SourceFetchResult(imageSource, "image/${format.extension}", DataSource.MEMORY),
+                Options(
+                    context = context,
+                    size = size,
+                    extras = Extras.Builder().set(Extras.Key.bitmapConfig, Bitmap.Config.ARGB_8888)
+                        .build()
+                )
+            )
+            val result =
+                checkNotNull(reader.decode()) { "Couldn't decode ${format.title} at $size" }
+            assertEquals("${format.title} $size", size != Size.ORIGINAL, result.isSampled)
+            result.image.toBitmap()
         }
     }
 

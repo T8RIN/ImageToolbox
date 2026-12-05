@@ -18,9 +18,11 @@
 package com.t8rin.imagetoolbox.feature.pdf_tools.data
 
 import android.graphics.Bitmap
+import android.graphics.ColorSpace
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.imagetoolbox.core.data.saving.io.StreamWriteable
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
@@ -29,11 +31,20 @@ import com.t8rin.imagetoolbox.core.domain.image.ShareProvider
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageScaleDirection
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.asXObject
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.getAllImages
+import com.t8rin.trickle.colorProfile
+import com.tom_roush.pdfbox.cos.COSArray
+import com.tom_roush.pdfbox.cos.COSName
+import com.tom_roush.pdfbox.cos.COSStream
 import com.tom_roush.pdfbox.pdmodel.PDDocument
+import com.tom_roush.pdfbox.pdmodel.PDPage
+import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -42,6 +53,32 @@ import java.lang.reflect.Proxy
 
 @RunWith(AndroidJUnit4::class)
 class PdfImageScalingTest {
+
+    @Test
+    @SdkSuppress(minSdkVersion = 26)
+    fun jpegImageInPdfKeepsDisplayP3IccProfile() {
+        val source = createBitmap(48, 32, colorSpace = ColorSpace.get(ColorSpace.Named.DISPLAY_P3))
+        try {
+            val expected = checkNotNull(source.colorProfile())
+            val output = ByteArrayOutputStream()
+            PDDocument().use { document ->
+                val page = PDPage().also(document::addPage)
+                val image = source.asXObject(document, quality = 0.9f)
+                PDPageContentStream(document, page).use { it.drawImage(image, 0f, 0f) }
+                document.save(output)
+            }
+            PDDocument.load(output.toByteArray()).use { document ->
+                val image = document.getAllImages().single()
+                val colorSpace = image.cosObject.getDictionaryObject(COSName.COLORSPACE) as COSArray
+                assertEquals(COSName.ICCBASED, colorSpace.getObject(0))
+                val profile = colorSpace.getObject(1) as COSStream
+                assertEquals(3, profile.getInt(COSName.N))
+                assertArrayEquals(expected, profile.createInputStream().use { it.readBytes() })
+            }
+        } finally {
+            source.recycle()
+        }
+    }
 
     @Test
     fun allDirectionsSetPageSizesWithoutChangingPageOrder() = runBlocking {

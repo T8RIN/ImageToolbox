@@ -19,7 +19,9 @@ package com.t8rin.imagetoolbox.core.data.image
 
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.Paint
 import android.graphics.PorterDuff
+import android.graphics.Rect
 import android.os.Build
 import android.os.Build.VERSION.SDK_INT
 import androidx.core.graphics.BitmapCompat
@@ -58,8 +60,6 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
 import com.awxkee.aire.ScaleColorSpace as AireScaleColorSpace
-
-private const val MAX_NATIVE_RESIZE_PIXELS = 24_000_000L
 
 internal class AndroidImageScaler @Inject constructor(
     settingsProvider: SettingsProvider,
@@ -387,13 +387,20 @@ internal class AndroidImageScaler @Inject constructor(
             it != ImageScaleMode.NotPresent && it.value >= 0
         } ?: settingsState.defaultImageScaleMode
 
-        // Native interpolation can stage several full-resolution buffers.
-        if (image.width.toLong() * image.height > MAX_NATIVE_RESIZE_PIXELS ||
-            width.toLong() * height > MAX_NATIVE_RESIZE_PIXELS
-        ) {
-            return@withContext softwareImage.scale(
-                width, height, filter = mode !is ImageScaleMode.Nearest
-            ).withScaledGainmapFrom(image)
+        val config = softwareImage.config
+        if (SDK_INT >= Build.VERSION_CODES.TIRAMISU && config == Bitmap.Config.RGBA_1010102) {
+            // Bitmap.createScaledBitmap uses ARGB_8888 for RGBA_1010102 inputs.
+            val scaled = softwareImage.createCompatibleBitmap(width, height)
+            scaled.density = softwareImage.density
+            scaled.setHasAlpha(softwareImage.hasAlpha())
+            scaled.applyCanvas {
+                val paint = Paint().apply {
+                    isFilterBitmap =
+                        imageScaleMode is ImageScaleMode.Base || mode !is ImageScaleMode.Nearest
+                }
+                drawBitmap(softwareImage, null, Rect(0, 0, width, height), paint)
+            }
+            return@withContext scaled.withScaledGainmapFrom(image)
         }
 
         if (imageScaleMode is ImageScaleMode.Base) {
@@ -405,14 +412,17 @@ internal class AndroidImageScaler @Inject constructor(
             return@withContext scaled.withScaledGainmapFrom(image)
         }
 
-        if (SDK_INT in Build.VERSION_CODES.O until Build.VERSION_CODES.Q &&
-            softwareImage.colorSpace?.isSrgb == false
-        ) {
+        // The native resizers work on 8-bit channels.
+        val hasHighBitDepth = SDK_INT >= Build.VERSION_CODES.O && config == Bitmap.Config.RGBA_F16
+        val needsColorSpaceFallback =
+            SDK_INT in Build.VERSION_CODES.O until Build.VERSION_CODES.Q &&
+                    softwareImage.colorSpace?.isSrgb == false
+        if (hasHighBitDepth || needsColorSpaceFallback) {
             return@withContext softwareImage.scale(
                 width,
                 height,
                 filter = mode !is ImageScaleMode.Nearest
-            )
+            ).withScaledGainmapFrom(image)
         }
 
         val scaled = when (mode) {
