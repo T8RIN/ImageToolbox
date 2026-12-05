@@ -268,12 +268,19 @@ class ScanQrCodeComponent @AssistedInject internal constructor(
 
     fun readBarcodeFromImage(image: Any) {
         componentScope.launch {
-            syncReadBarcodeFromImage(image).onFailure {
-                AppToastHost.showFailureToast(
-                    Throwable(getString(R.string.no_barcode_found), it)
-                )
+            _isImageLoading.value = true
+            try {
+                imageBarcodeReader.readBarcode(image).onSuccess {
+                    updateParams(params.copy(content = it))
+                    processFilterTemplateFromQrContent()
+                }.onFailure {
+                    AppToastHost.showFailureToast(
+                        Throwable(getString(R.string.no_barcode_found), it)
+                    )
+                }
+            } finally {
+                _isImageLoading.value = false
             }
-            processFilterTemplateFromQrContent()
         }
     }
 
