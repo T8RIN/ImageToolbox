@@ -19,31 +19,50 @@ package com.t8rin.imagetoolbox.feature.settings.presentation
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
+import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.animation.toolboxPredictiveBackAnimation
 import com.t8rin.imagetoolbox.feature.settings.presentation.components.ThemeLibraryContent
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.rememberAppBackgroundPhotoPreviews
 import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.ThemeLibraryComponent
 
 @Composable
 fun AppThemesContent(component: ThemeLibraryComponent) {
     val stack by component.childStack.subscribeAsState()
+    val editor = (stack.active.instance as? ThemeLibraryComponent.Child.Editor)?.component
+    val editorUsesPhotos by remember(editor) {
+        derivedStateOf { editor?.settings?.appBackground?.usesPhotos == true }
+    }
+    val photoPreviews = rememberAppBackgroundPhotoPreviews(
+        enabled = editorUsesPhotos || LocalSettingsState.current.appBackground.usesPhotos
+    )
+
     Children(
         stack = stack,
         modifier = Modifier.fillMaxSize(),
         animation = remember(component) {
             toolboxPredictiveBackAnimation(
                 backHandler = component.backHandler,
+                drawChildBackdrop = { it !is ThemeLibraryComponent.Child.Editor },
                 onBack = component::closeEditor
             )
         }
     ) { child ->
         when (val page = child.instance) {
             ThemeLibraryComponent.Child.Library -> ThemeLibraryContent(component)
-            is ThemeLibraryComponent.Child.Editor -> ThemeEditorContent(page.component)
+            is ThemeLibraryComponent.Child.Editor -> ThemeEditorContent(
+                page.component,
+                photoPreviews
+            )
         }
     }
 }
+
+private val AppBackground.usesPhotos: Boolean
+    get() = isEnabled && mode == AppBackground.Mode.Photo

@@ -78,44 +78,58 @@ fun fancySlideTransition(
     )
 }
 
-@OptIn(ExperimentalDecomposeApi::class)
 fun <Configuration : Any, NavigationChild : Any> toolboxPredictiveBackAnimation(
     backHandler: BackHandler,
     onBack: () -> Unit
+): StackAnimation<Configuration, NavigationChild> = toolboxPredictiveBackAnimation(
+    backHandler = backHandler,
+    drawChildBackdrop = { true },
+    onBack = onBack
+)
+
+@OptIn(ExperimentalDecomposeApi::class)
+fun <Configuration : Any, NavigationChild : Any> toolboxPredictiveBackAnimation(
+    backHandler: BackHandler,
+    drawChildBackdrop: (NavigationChild) -> Boolean,
+    onBack: () -> Unit
 ): StackAnimation<Configuration, NavigationChild> =
     predictiveBackAnimation<Configuration, NavigationChild>(
-    backHandler = backHandler,
-    onBack = onBack,
-    fallbackAnimation = stackAnimation(
-        fade(
-            tween(
-                durationMillis = 300,
-                easing = AlphaEasing
+        backHandler = backHandler,
+        onBack = onBack,
+        fallbackAnimation = stackAnimation(
+            fade(
+                tween(
+                    durationMillis = 300,
+                    easing = AlphaEasing
+                )
+            ) + slide(
+                tween(
+                    durationMillis = 400,
+                    easing = FancyTransitionEasing
+                )
+            ) + scale(
+                tween(
+                    durationMillis = 500,
+                    easing = PointToPointEasing
+                )
             )
-        ) + slide(
-            tween(
-                durationMillis = 400,
-                easing = FancyTransitionEasing
-            )
-        ) + scale(
-            tween(
-                durationMillis = 500,
-                easing = PointToPointEasing
-            )
-        )
-    ),
-    selector = { backEvent, _, _ -> androidPredictiveBackAnimatableV1(backEvent) },
-    ).withAppBackground()
+        ),
+        selector = { backEvent, _, _ -> androidPredictiveBackAnimatableV1(backEvent) },
+    ).withAppBackground(drawChildBackdrop)
 
-private fun <C : Any, T : Any> StackAnimation<C, T>.withAppBackground(): StackAnimation<C, T> =
+private fun <C : Any, T : Any> StackAnimation<C, T>.withAppBackground(
+    drawChildBackdrop: (T) -> Boolean
+): StackAnimation<C, T> =
     StackAnimation { stack, modifier, content ->
         val hasBackdrop = LocalAppBackgroundBackdrop.current != null
         val canvas = modifier.appBackgroundSurface(MaterialTheme.colorScheme.surface)
         this(stack, canvas) { child ->
-            if (hasBackdrop) {
-                Spacer(Modifier
-                    .fillMaxSize()
-                    .appBackgroundBehind())
+            if (hasBackdrop && drawChildBackdrop(child.instance)) {
+                Spacer(
+                    Modifier
+                        .fillMaxSize()
+                        .appBackgroundBehind()
+                )
             }
             content(child)
         }

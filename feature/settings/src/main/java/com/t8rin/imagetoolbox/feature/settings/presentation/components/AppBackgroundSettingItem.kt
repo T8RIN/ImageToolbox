@@ -26,7 +26,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -59,6 +58,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.Shape
@@ -103,7 +103,6 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shapeByInteraction
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shimmer
-import com.t8rin.imagetoolbox.core.ui.widget.other.BoxAnimatedVisibility
 import com.t8rin.imagetoolbox.core.ui.widget.palette_selection.GradientPaletteSelector
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
 import kotlinx.coroutines.Dispatchers
@@ -459,21 +458,23 @@ private fun AppBackgroundPhoto(
             )
         } else {
             val painter by preview
-            Box(Modifier
-                .matchParentSize()
-                .shimmer(painter == null)) {
-                painter?.let {
-                    Image(
-                        painter = it,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.matchParentSize()
+            Spacer(
+                Modifier
+                    .matchParentSize()
+                    .shimmer(painter == null)
+                    .then(
+                        painter?.let {
+                            Modifier.paint(
+                                it,
+                                sizeToIntrinsics = false,
+                                contentScale = ContentScale.Crop
+                            )
+                        } ?: Modifier
                     )
-                }
-            }
+            )
         }
 
-        BoxAnimatedVisibility(
+        AnimatedVisibility(
             visible = selected,
             modifier = Modifier
                 .matchParentSize()

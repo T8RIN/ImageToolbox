@@ -47,6 +47,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -59,6 +60,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
@@ -76,6 +78,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.settings.presentation.model.toUiState
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.ImageToolboxThemeSurface
+import com.t8rin.imagetoolbox.core.ui.theme.appBackgroundBehind
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
 import com.t8rin.imagetoolbox.core.ui.widget.AdaptiveLayoutScreen
@@ -91,10 +94,18 @@ import com.t8rin.imagetoolbox.feature.settings.presentation.components.ThemeEdit
 import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.ThemeEditorComponent
 
 @Composable
-internal fun ThemeEditorContent(component: ThemeEditorComponent) {
+internal fun ThemeEditorContent(
+    component: ThemeEditorComponent,
+    photoPreviews: List<State<Painter?>>
+) {
     val draft = component.settings
     if (draft == null) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .appBackgroundBehind(),
+            contentAlignment = Alignment.Center
+        ) {
             EnhancedLoadingIndicator()
         }
         return
@@ -121,7 +132,8 @@ internal fun ThemeEditorContent(component: ThemeEditorComponent) {
         ImageToolboxThemeSurface {
             ThemeEditorContentImpl(
                 component = component,
-                draft = draft
+                draft = draft,
+                photoPreviews = photoPreviews
             )
         }
     }
@@ -130,7 +142,8 @@ internal fun ThemeEditorContent(component: ThemeEditorComponent) {
 @Composable
 private fun ThemeEditorContentImpl(
     component: ThemeEditorComponent,
-    draft: SettingsState
+    draft: SettingsState,
+    photoPreviews: List<State<Painter?>>
 ) {
     val theme = component.theme
     val isPortrait by isPortraitOrientationAsState()
@@ -225,6 +238,7 @@ private fun ThemeEditorContentImpl(
             ThemeEditorControls(
                 component = component,
                 settings = draft,
+                photoPreviews = photoPreviews,
                 contentPadding = PaddingValues(
                     start = 12.dp,
                     top = 12.dp,
