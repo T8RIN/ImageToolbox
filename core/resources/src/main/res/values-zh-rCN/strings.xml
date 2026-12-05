@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="something_went_wrong">发生错误</string>
     <string name="pick_image">选择图片以开始</string>
     <string name="close">关闭</string>
@@ -2822,7 +2821,7 @@
     <string name="help_tip_svg_editor_description">打开 SVG 文件或创建一个 SVG 文件并通过实时预览编辑其源。</string>
     <string name="help_tip_svg_editor_step_1">选择一个文件或点击“新建”以从示例 SVG 开始。</string>
     <string name="help_tip_svg_editor_step_2">编辑源代码并随时检查预览。如果显示错误，请检查上次更改是否缺少标签或引用。</string>
-    <string name="help_tip_svg_editor_step_3">将编辑后的 ​​SVG 保存到文件或使用“共享”将 SVG 源发送到另一个应用程序。</string>
+    <string name="help_tip_svg_editor_step_3">将编辑后的SVG保存到文件，或使用“分享”将SVG源代码发送到其他应用。</string>
     <string name="help_tip_noise_generation_title">生成噪声纹理</string>
     <string name="help_tip_noise_generation_subtitle">为背景、蒙版、叠加或实验创建程序纹理</string>
     <string name="help_tip_noise_generation_page_title">调整程序输出</string>
@@ -8025,7 +8024,7 @@
     <string name="arcade_exit_title">离开游戏？</string>
     <string name="arcade_exit_sub">当前的游戏将结束。您的高分将被保存。</string>
     <string name="arcade_games_sub">玩不同的街机迷你游戏</string>
-    <string name="arcade_dino">恐龙游戏</string>
+    <string name="arcade_dino">恐龙跑酷</string>
     <string name="arcade_doodlehopper">涂鸦跳跳兔</string>
     <string name="arcade_wingdash">飞翼冲刺</string>
     <string name="arcade_stack">高塔建造者</string>
@@ -8039,7 +8038,7 @@
     <string name="arcade_pong_sub">尽可能连续击球</string>
     <string name="arcade_2048_sub">合并相同数字达到 2048</string>
     <string name="arcade_snake_sub">吃掉食物并避免撞到墙或自己的尾巴</string>
-    <string name="arcade_blockstack">方块堆叠</string>
+    <string name="arcade_blockstack">俄罗斯方块</string>
     <string name="arcade_blockstack_sub">移动、旋转下落方块，填满一行即消除</string>
     <string name="arcade_racer">复古赛车</string>
     <string name="arcade_racer_sub">拖动切换车道，在车流中穿梭</string>
@@ -8047,7 +8046,7 @@
     <string name="arcade_ricochet_sub">拖动瞄准，松手发射，用弹球打砖块并收集额外的球，不要让砖块碰到线</string>
     <string name="arcade_spacerocks">太空岩石</string>
     <string name="arcade_spacerocks_sub">拖动控制飞船方向，飞船自动开火，击碎巨型小行星并躲避敌方炮火</string>
-    <string name="arcade_fruitslice">切水果</string>
+    <string name="arcade_fruitslice">水果忍者</string>
     <string name="arcade_fruitslice_sub">滑动切开水果，连续切中可触发连击，避开炸弹，漏切三个水果后游戏结束</string>
     <string name="arcade_bladetoss">飞刃投掷</string>
     <string name="arcade_bladetoss_sub">点击投掷飞刀，击打旋转的目标，避开已击中的飞刀，击中苹果可获得奖励</string>
@@ -8071,7 +8070,7 @@
     <string name="arcade_bomber_sub">滑动移动一步，长按持续移动，点击放置炸弹；移动时也可以放置炸弹</string>
     <string name="arcade_minesweeper">扫雷</string>
     <string name="arcade_minesweeper_sub">点击翻开格子，长按标记。当数字格子周围的雷都标完后，点击该数字可翻开周围其余格子。</string>
-    <string name="arcade_mazechaser">吃豆小精灵</string>
+    <string name="arcade_mazechaser">吃豆人</string>
     <string name="arcade_mazechaser_sub">滑动控制方向，在迷宫中移动，收集所有豆子，利用能量豆反过来追击敌人</string>
     <string name="arcade_gravityflip">重力反转</string>
     <string name="arcade_gravityflip_sub">点击反转重力方向，躲避障碍物，收集水晶为护盾充能</string>
@@ -8113,7 +8112,7 @@
     <string name="arcade_rounds_finished">回合结束</string>
     <string name="arcade_rounds_subtitle">%1$d/%2$d 轮</string>
     <string name="arcade_return">返回</string>
-    <string name="arcade_templeescape">神庙逃离</string>
+    <string name="arcade_templeescape">逃离神庙</string>
     <string name="arcade_templeescape_sub">滑动屏幕，在墙壁间冲撞，赶在被岩浆追上之前攀爬至出口，躲避尖刺和守卫，收集遗物，并利用护盾抵挡一次攻击。</string>
     <string name="arcade_spiralshaft">螺旋下落</string>
     <string name="arcade_spiralshaft_sub">左右拖动旋转高塔。连续穿过三个缺口可积攒火球，火球会击碎两个平台。避开红色区域，到达稳固落点后进入下一关。</string>
@@ -8179,7 +8178,7 @@
     <string name="help_tip_arcade_statistics">从“游戏”屏幕打开游戏统计信息，查看您的分数、玩的回合以及您上次玩每场游戏的时间。</string>
     <string name="help_tip_loading_games">在等待时启用游戏，然后在出现加载对话框时点击游戏按钮。</string>
     <string name="help_tip_loading_game_choice">在设置中选择一个游戏、随机游戏或收藏夹中的随机游戏。您还可以在 Google 助理准备回复时打开游戏。</string>
-    <string name="arcade_hilldrive">爬山赛车</string>
+    <string name="arcade_hilldrive">登山赛车</string>
     <string name="arcade_hilldrive_sub">翻山越岭，收集金币和燃料，成功翻转落地可获得奖励分</string>
     <string name="remember_gallery_display_settings">记住画廊设置</string>
     <string name="remember_gallery_display_settings_sub">在访问图库和嵌入式选择器之间保存分组和排序选项。</string>
