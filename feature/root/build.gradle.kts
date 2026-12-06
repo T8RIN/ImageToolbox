@@ -50,6 +50,7 @@ dependencies {
     implementation(projects.feature.recognizeText)
     implementation(projects.feature.gradientMaker)
     implementation(projects.feature.watermarking)
+    implementation(projects.feature.textBlindWatermark)
     implementation(projects.feature.gifTools)
     implementation(projects.feature.apngTools)
     implementation(projects.feature.archiveTools)

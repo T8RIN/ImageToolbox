@@ -9444,4 +9444,19 @@
     <string name="texture_torsion_springs">Витки пружин</string>
     <string name="texture_cuneiform_impressions">Клинописные оттиски</string>
     <string name="texture_anechoic_wedges">Акустические клинья</string>
+    <string name="text_blind_watermark">Текстовый водяной знак</string>
+    <string name="text_blind_watermark_sub">Скрытие, извлечение и удаление невидимых меток в тексте</string>
+    <string name="search_keywords_text_blind_watermark">текстовый водяной знак стеганография нулевая ширина скрыть извлечь</string>
+    <string name="cover_text">Исходный текст</string>
+    <string name="watermark">Водяной знак</string>
+    <string name="watermarked_text">Текст с водяным знаком</string>
+    <string name="embed">Встроить</string>
+    <string name="no_hidden_watermark_found">Скрытый водяной знак не обнаружен</string>
+    <string name="help_tip_text_blind_watermark_title">Скрытие невидимых заметок в обычном тексте</string>
+    <string name="help_tip_text_blind_watermark_subtitle">Встраивайте, извлекайте и очищайте знаки нулевой ширины Unicode в тексте</string>
+    <string name="help_tip_text_blind_watermark_page_title">Текстовая стеганография нулевой ширины</string>
+    <string name="help_tip_text_blind_watermark_description">Инструмент шифрует скрытую строку с помощью пароля и кодирует её в невидимые символы Unicode нулевой ширины (U+2060 и U+FEFF) внутри обычного текста.</string>
+    <string name="help_tip_text_blind_watermark_step_1">В режиме «Встроить» введите видимый текст, скрываемое сообщение и пароль, затем скопируйте результат.</string>
+    <string name="help_tip_text_blind_watermark_step_2">В режиме «Извлечь» вставьте текст и укажите тот же пароль для расшифровки.</string>
+    <string name="help_tip_text_blind_watermark_step_3">В режиме «Очистить» удалите все невидимые символы водяного знака из текста.</string>
 </resources>

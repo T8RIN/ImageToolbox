@@ -86,6 +86,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SvgMaker
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.TextureGeneration
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.UsageStatistics
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.WallpapersExport
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.TextBlindWatermark
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.Watermarking
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.WebpTools
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.WeightResize
@@ -161,6 +162,7 @@ private fun Screen.searchKeywordsRes(): Int? = when (this) {
     is RecognizeText -> R.string.search_keywords_recognize_text
     is GradientMaker -> R.string.search_keywords_gradient_maker
     is Watermarking -> R.string.search_keywords_watermarking
+    is TextBlindWatermark -> R.string.search_keywords_text_blind_watermark
     is GifTools -> R.string.search_keywords_gif_tools
     is ApngTools -> R.string.search_keywords_apng_tools
     is ArchiveTools -> R.string.search_keywords_zip

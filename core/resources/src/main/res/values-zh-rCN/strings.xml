@@ -9441,4 +9441,19 @@
     <string name="app_background_waterfall">瀑布</string>
     <string name="no_app_themes">还没有主题</string>
     <string name="copy_palette_hex_sub">将所有颜色复制到剪贴板，每行一个十六进制代码</string>
+    <string name="text_blind_watermark">文本盲水印</string>
+    <string name="text_blind_watermark_sub">在纯文本中嵌入、提取或清除零宽字符盲水印</string>
+    <string name="search_keywords_text_blind_watermark">文本盲水印 零宽字符 文本隐写 嵌入 提取 清除</string>
+    <string name="cover_text">载体文本</string>
+    <string name="watermark">水印内容</string>
+    <string name="watermarked_text">含盲水印文本</string>
+    <string name="embed">嵌入</string>
+    <string name="no_hidden_watermark_found">未检测到隐写水印</string>
+    <string name="help_tip_text_blind_watermark_title">在纯文本中隐藏不可见水印</string>
+    <string name="help_tip_text_blind_watermark_subtitle">使用零宽 Unicode 字符在文案与消息中嵌入、提取或清除暗记</string>
+    <string name="help_tip_text_blind_watermark_page_title">零宽字符文本隐写说明</string>
+    <string name="help_tip_text_blind_watermark_description">文本盲水印通过密钥混淆将隐藏信息编码为不可见的零宽 Unicode 字符（U+2060 与 U+FEFF），并无缝插入普通文本中（仅作用于纯文本）。</string>
+    <string name="help_tip_text_blind_watermark_step_1">在“嵌入”模式输入可见的载体文本、要隐藏的水印内容及密码，生成后复制分发即可。</string>
+    <string name="help_tip_text_blind_watermark_step_2">在“提取”模式粘贴文本并输入相同密码，即可解码隐藏文字。</string>
+    <string name="help_tip_text_blind_watermark_step_3">在“清除”模式可一键剔除文本中的所有零宽水印字符。</string>
 </resources>

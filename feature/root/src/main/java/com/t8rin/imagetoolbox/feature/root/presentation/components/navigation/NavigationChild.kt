@@ -212,6 +212,8 @@ import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.UsageStatisticsComponent
 import com.t8rin.imagetoolbox.feature.wallpapers_export.presentation.WallpapersExportContent
 import com.t8rin.imagetoolbox.feature.wallpapers_export.presentation.screenLogic.WallpapersExportComponent
+import com.t8rin.imagetoolbox.feature.text_blind_watermark.presentation.TextBlindWatermarkContent
+import com.t8rin.imagetoolbox.feature.text_blind_watermark.presentation.screenLogic.TextBlindWatermarkComponent
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.WatermarkingContent
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.screenLogic.WatermarkingComponent
 import com.t8rin.imagetoolbox.feature.webp_tools.presentation.WebpToolsContent
@@ -835,6 +837,11 @@ internal sealed interface NavigationChild {
 
         @Composable
         override fun Content() = WatermarkingContent(component)
+    }
+
+    class TextBlindWatermark(private val component: TextBlindWatermarkComponent) : NavigationChild {
+        @Composable
+        override fun Content() = TextBlindWatermarkContent(component)
     }
 
     class WebpTools(private val component: WebpToolsComponent) : NavigationChild {

@@ -191,6 +191,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SvgEditor
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SvgMaker
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.TextureGeneration
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.TextBlindWatermark
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.UnlockPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.UsageStatistics
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.WallpapersExport
@@ -211,6 +212,7 @@ import com.t8rin.imagetoolbox.feature.svg_maker.presentation.screenLogic.SvgMake
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.ArcadeStatisticsComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.UsageStatisticsComponent
 import com.t8rin.imagetoolbox.feature.wallpapers_export.presentation.screenLogic.WallpapersExportComponent
+import com.t8rin.imagetoolbox.feature.text_blind_watermark.presentation.screenLogic.TextBlindWatermarkComponent
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.screenLogic.WatermarkingComponent
 import com.t8rin.imagetoolbox.feature.webp_tools.presentation.screenLogic.WebpToolsComponent
 import com.t8rin.imagetoolbox.feature.weight_resize.presentation.screenLogic.WeightResizeComponent
@@ -268,6 +270,7 @@ internal class ChildProvider @Inject constructor(
     private val svgEditorComponentFactory: SvgEditorComponent.Factory,
     private val svgMakerComponentFactory: SvgMakerComponent.Factory,
     private val watermarkingComponentFactory: WatermarkingComponent.Factory,
+    private val textBlindWatermarkComponentFactory: TextBlindWatermarkComponent.Factory,
     private val webpToolsComponentFactory: WebpToolsComponent.Factory,
     private val weightResizeComponentFactory: WeightResizeComponent.Factory,
     private val archiveToolsComponentFactory: ArchiveToolsComponent.Factory,
@@ -808,6 +811,13 @@ internal class ChildProvider @Inject constructor(
                 initialUris = config.uris,
                 onGoBack = ::navigateBack,
                 onNavigate = ::navigateTo
+            )
+        )
+
+        is Screen.TextBlindWatermark -> TextBlindWatermark(
+            textBlindWatermarkComponentFactory(
+                componentContext = componentContext,
+                onGoBack = ::navigateBack
             )
         )
 

@@ -9488,4 +9488,19 @@
     <string name="texture_torsion_springs">Coil windings</string>
     <string name="texture_cuneiform_impressions">Wedge impressions</string>
     <string name="texture_anechoic_wedges">Anechoic wedges</string>
+    <string name="text_blind_watermark">Text Blind Watermark</string>
+    <string name="text_blind_watermark_sub">Hide or decode invisible zero-width watermarks in plain text</string>
+    <string name="search_keywords_text_blind_watermark">text blind watermark zero width steganography hide extract clear</string>
+    <string name="cover_text">Cover text</string>
+    <string name="watermark">Watermark</string>
+    <string name="watermarked_text">Text with watermark</string>
+    <string name="embed">Embed</string>
+    <string name="no_hidden_watermark_found">No hidden watermark detected</string>
+    <string name="help_tip_text_blind_watermark_title">Hide invisible notes inside plain text</string>
+    <string name="help_tip_text_blind_watermark_subtitle">Embed, extract, or strip zero-width Unicode watermarks in messages and captions</string>
+    <string name="help_tip_text_blind_watermark_page_title">Zero-width Unicode text steganography</string>
+    <string name="help_tip_text_blind_watermark_description">Text Blind Watermark encodes a password-protected payload using zero-width characters (U+2060 and U+FEFF) inserted into ordinary cover text.</string>
+    <string name="help_tip_text_blind_watermark_step_1">In Embed mode, enter the visible cover text, your secret watermark, and a password, then copy the result.</string>
+    <string name="help_tip_text_blind_watermark_step_2">In Extract mode, paste any copied text and enter the matching password to decode the hidden message.</string>
+    <string name="help_tip_text_blind_watermark_step_3">In Clear mode, strip all invisible zero-width watermark characters from pasted text.</string>
 </resources>

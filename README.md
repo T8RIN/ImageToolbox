@@ -1878,6 +1878,7 @@ or click one of the badges below.
     - Using image checksum as filename
     - Checksum Tools with ability to calculate and compare hashes
     - 64 different hashing algorithms
+    - Text Blind Watermark (zero-width Unicode steganography to embed, extract, and strip hidden text)
     - Audio files Album Cover export
     - Embedded media picker
     - Wallpapers Export

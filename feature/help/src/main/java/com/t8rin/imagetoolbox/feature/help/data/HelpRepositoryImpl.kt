@@ -281,6 +281,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
         const val GalleryWorkflow = "gallery-workflow"
         const val ArchiveWorkflow = "archive-workflow"
         const val Base64Workflow = "base64-workflow"
+        const val TextBlindWatermark = "text-blind-watermark"
         const val PdfComparison = "pdf-comparison"
         const val PdfPageResizing = "pdf-page-resizing"
         const val PdfSanitizing = "pdf-sanitizing"
@@ -3596,6 +3597,21 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                         R.string.help_tip_base64_workflow_step_3
                     )
                 )
+            )
+        ),
+        tip(
+            id = TipIds.TextBlindWatermark,
+            title = R.string.help_tip_text_blind_watermark_title,
+            subtitle = R.string.help_tip_text_blind_watermark_subtitle,
+            icon = Icons.Outlined.TextSearch,
+            category = textAndData,
+            deepLink = Screen.TextBlindWatermark,
+            pageTitle = R.string.help_tip_text_blind_watermark_page_title,
+            description = R.string.help_tip_text_blind_watermark_description,
+            steps = listOf(
+                R.string.help_tip_text_blind_watermark_step_1,
+                R.string.help_tip_text_blind_watermark_step_2,
+                R.string.help_tip_text_blind_watermark_step_3
             )
         ),
         pagesTip(
