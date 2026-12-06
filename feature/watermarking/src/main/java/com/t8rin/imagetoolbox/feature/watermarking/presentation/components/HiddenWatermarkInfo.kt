@@ -1,4 +1,4 @@
-/*
+﻿/*
  * ImageToolbox is an image editor for android
  * Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
  *
@@ -50,7 +50,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.feature.watermarking.domain.HiddenWatermark
 
 @Composable
-internal fun HiddenWatermarkInfo(
+fun HiddenWatermarkInfo(
     hiddenWatermark: HiddenWatermark?,
     isLoading: Boolean,
     onImageClick: (HiddenWatermark.Image) -> Unit

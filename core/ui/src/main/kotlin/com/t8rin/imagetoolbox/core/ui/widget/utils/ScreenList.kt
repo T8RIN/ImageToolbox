@@ -161,6 +161,7 @@ fun List<Uri>.screensFor(
             Screen.MarkupLayers(uris.firstOrNull()),
             Screen.ScreenshotFraming(uris),
             Screen.Watermarking(uris),
+            Screen.WatermarkDetection(uris.firstOrNull()),
             Screen.ImageStitching(uris),
             Screen.ImageStacking(uris),
             Screen.Photomosaic(uris),

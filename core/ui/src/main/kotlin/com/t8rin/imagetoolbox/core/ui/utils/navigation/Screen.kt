@@ -765,6 +765,15 @@ sealed class Screen(
     )
 
     @Serializable
+    data class WatermarkDetection(
+        val uri: Uri? = null
+    ) : Screen(
+        id = 90,
+        title = R.string.watermark_detection,
+        subtitle = R.string.watermark_detection_sub,
+    )
+
+    @Serializable
     data class GifTools(
         @SerialName("dataType") val type: Type? = null
     ) : Screen(

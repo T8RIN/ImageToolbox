@@ -26,5 +26,6 @@ android.namespace = "com.t8rin.imagetoolbox.feature.watermarking"
 
 dependencies {
     implementation(projects.feature.compare)
+    implementation(projects.lib.opencvTools)
     implementation(libs.toolbox.androidwm)
 }

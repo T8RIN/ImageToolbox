@@ -212,6 +212,8 @@ import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.UsageStatisticsComponent
 import com.t8rin.imagetoolbox.feature.wallpapers_export.presentation.WallpapersExportContent
 import com.t8rin.imagetoolbox.feature.wallpapers_export.presentation.screenLogic.WallpapersExportComponent
+import com.t8rin.imagetoolbox.feature.watermark_detection.presentation.WatermarkDetectionContent
+import com.t8rin.imagetoolbox.feature.watermark_detection.presentation.screenLogic.WatermarkDetectionComponent
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.WatermarkingContent
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.screenLogic.WatermarkingComponent
 import com.t8rin.imagetoolbox.feature.webp_tools.presentation.WebpToolsContent
@@ -835,6 +837,15 @@ internal sealed interface NavigationChild {
 
         @Composable
         override fun Content() = WatermarkingContent(component)
+    }
+
+    class WatermarkDetection(private val component: WatermarkDetectionComponent) : NavigationChild {
+        override fun assistantScreen(source: Screen?) = source.assistantScreen(
+            listOfNotNull(component.selectedUri.takeIf { it != android.net.Uri.EMPTY })
+        )
+
+        @Composable
+        override fun Content() = WatermarkDetectionContent(component)
     }
 
     class WebpTools(private val component: WebpToolsComponent) : NavigationChild {

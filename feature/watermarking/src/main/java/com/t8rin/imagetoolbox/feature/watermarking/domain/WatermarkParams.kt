@@ -174,15 +174,26 @@ data class TextParams(
     }
 }
 
+enum class InvisibleWatermarkMethod {
+    ANDROID_WM,
+    BLIND_WATERMARK
+}
+
 data class DigitalParams(
     val isInvisible: Boolean,
-    val isLSB: Boolean
+    val isLSB: Boolean,
+    val method: InvisibleWatermarkMethod = InvisibleWatermarkMethod.ANDROID_WM,
+    val passwordImg: Int = 1,
+    val passwordWm: Int = 1
 ) {
     companion object {
         val Default by lazy {
             DigitalParams(
                 isInvisible = false,
-                isLSB = true
+                isLSB = true,
+                method = InvisibleWatermarkMethod.ANDROID_WM,
+                passwordImg = 1,
+                passwordWm = 1
             )
         }
     }

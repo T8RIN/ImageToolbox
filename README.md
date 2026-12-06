@@ -1376,7 +1376,8 @@ or click one of the badges below.
     - Image
     - Stamp
     - Timestamp
-    - Digital (Steganography)
+    - Digital (Steganography: AndroidWM LSB/Frequency & Blind Watermark DWT+DCT+SVD)
+- Watermark Extraction (AndroidWM Auto/LSB/Frequency & DWT+DCT+SVD Blind Watermark)
 - Drawing on Image/Background
     - Pen
     - Flood Fil

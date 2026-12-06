@@ -50,7 +50,8 @@
 <li>Batch cutting</li>
 <li>Raster → SVG tracing</li>
 <li>Collages (2–10 images, 180+ layouts)</li>
-<li>Watermarking (text, image, timestamp, steganography)</li>
+<li>Watermarking (text, image, timestamp, steganography &amp; DWT+DCT+SVD blind watermark)</li>
+<li>Watermark Extraction (AndroidWM LSB/Frequency &amp; Blind Watermark decoding)</li>
 </ul>
 
 <h2>Barcodes</h2>

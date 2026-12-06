@@ -91,6 +91,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Rotate90Cw
 import com.t8rin.imagetoolbox.core.resources.icons.Scanner
 import com.t8rin.imagetoolbox.core.resources.icons.ScissorsSmall
 import com.t8rin.imagetoolbox.core.resources.icons.ServiceToolbox
+import com.t8rin.imagetoolbox.core.resources.icons.Shield
 import com.t8rin.imagetoolbox.core.resources.icons.ShieldLock
 import com.t8rin.imagetoolbox.core.resources.icons.SplitAlt
 import com.t8rin.imagetoolbox.core.resources.icons.Stacks
@@ -177,6 +178,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.TextureGeneration
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.UsageStatistics
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.WallpapersExport
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.Watermarking
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.WatermarkDetection
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.WebpTools
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.WeightResize
 import kotlinx.serialization.KSerializer
@@ -236,6 +238,7 @@ internal fun Screen.simpleName(): String = when (this) {
     is Screen.ThemeEditor -> "Theme_Editor"
     is SingleEdit -> "Single_Edit"
     is Watermarking -> "Watermarking"
+    is WatermarkDetection -> "Watermark_Detection"
     is ArchiveTools -> "ArchiveTools"
     is SvgMaker -> "Svg"
     is SvgEditor -> "SVG_Editor"
@@ -350,6 +353,7 @@ internal fun Screen.icon(): ImageVector? = when (this) {
     is ResizeAndConvert -> Icons.Outlined.MultipleImageEdit
     is WeightResize -> Icons.Outlined.ImageWeight
     is Watermarking -> Icons.Outlined.Watermark
+    is WatermarkDetection -> Icons.Outlined.Shield
     is ArchiveTools -> Icons.Outlined.FolderZip
     is SvgMaker -> Icons.Outlined.VectorPolyline
     is SvgEditor -> Icons.Outlined.RebaseEdit
@@ -457,6 +461,7 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is ResizeAndConvert -> Icons.TwoTone.MultipleImageEdit
     is WeightResize -> Icons.TwoTone.ImageWeight
     is Watermarking -> Icons.TwoTone.Watermark
+    is WatermarkDetection -> Icons.TwoTone.Watermark
     is ArchiveTools -> Icons.TwoTone.FolderZip
     is SvgMaker -> Icons.TwoTone.VectorPolyline
     is SvgEditor -> Icons.TwoTone.RebaseEdit
@@ -596,6 +601,7 @@ private object ScreenConstantsImpl : ScreenConstants {
                     Compare(),
                     CompressionLab(),
                     DuplicateFinder(),
+                    WatermarkDetection(),
                     Gallery.takeIf { Build.VERSION.SDK_INT >= Build.VERSION_CODES.O },
                     ImagePreview(),
                     WallpapersExport,
@@ -641,5 +647,5 @@ private object ScreenConstantsImpl : ScreenConstants {
             .sortedBy { it.id }
     }
 
-    override val FEATURES_COUNT = 113 + PdfTools.options.size
+    override val FEATURES_COUNT = 114 + PdfTools.options.size
 }

@@ -49,10 +49,12 @@ import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.imagetoolbox.core.utils.toTypeface
 import com.t8rin.imagetoolbox.feature.watermarking.domain.DigitalParams
 import com.t8rin.imagetoolbox.feature.watermarking.domain.HiddenWatermark
+import com.t8rin.imagetoolbox.feature.watermarking.domain.InvisibleWatermarkMethod
 import com.t8rin.imagetoolbox.feature.watermarking.domain.TextParams
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkApplier
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkParams
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkingType
+import com.t8rin.opencv_tools.forensics.BlindWatermarkEngine
 import com.watermark.androidwm.WatermarkBuilder
 import com.watermark.androidwm.WatermarkDetector
 import com.watermark.androidwm.bean.WatermarkImage
@@ -86,62 +88,37 @@ internal class AndroidWatermarkApplier @Inject constructor(
     ): Bitmap? = withContext(defaultDispatcher) {
         when (val type = params.watermarkingType) {
             is WatermarkingType.Text -> {
-                WatermarkBuilder
-                    .create(context, image, !originalSize)
-                    .loadWatermarkText(
-                        WatermarkText(type.text)
-                            .setPositionX(params.positionX.toDouble())
-                            .setPositionY(params.positionY.toDouble())
-                            .setRotation(params.rotation.toDouble())
-                            .setTextAlpha(
-                                (params.alpha * 255).roundToInt()
-                            )
-                            .setTextSize(
-                                type.params.size.toDouble()
-                            )
-                            .setBackgroundColor(type.params.backgroundColor)
-                            .setTextColor(type.params.color)
-                            .apply {
-                                type.params.font.toTypeface()?.let(::setTextTypeface)
-                            }
-                            .setTextStyle(
-                                Paint.Style.FILL
-                            )
-                    )
-                    .setTileMode(params.isRepeated)
-                    .apply {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                            setBlendMode(
-                                params.overlayMode.toAndroidBlendMode()
-                            )
-                        } else {
-                            setPorterDuffMode(
-                                params.overlayMode.toPorterDuffMode()
-                            )
-                        }
-                    }
-                    .generateImage(type.digitalParams)
-            }
-
-            is WatermarkingType.Image -> {
-                imageGetter.getImage(
-                    data = type.imageData,
-                    size = IntegerSize(
-                        (image.width * type.size).toInt(),
-                        (image.height * type.size).toInt()
-                    )
-                )?.let { watermarkSource ->
+                if (type.digitalParams.isInvisible && type.digitalParams.method == InvisibleWatermarkMethod.BLIND_WATERMARK) {
+                    runSuspendCatching {
+                        BlindWatermarkEngine.embedText(
+                            input = image,
+                            text = type.text,
+                            passwordImg = type.digitalParams.passwordImg,
+                            passwordWm = type.digitalParams.passwordWm
+                        )
+                    }.getOrNull()
+                } else {
                     WatermarkBuilder
                         .create(context, image, !originalSize)
-                        .loadWatermarkImage(
-                            WatermarkImage(watermarkSource)
+                        .loadWatermarkText(
+                            WatermarkText(type.text)
                                 .setPositionX(params.positionX.toDouble())
                                 .setPositionY(params.positionY.toDouble())
                                 .setRotation(params.rotation.toDouble())
-                                .setImageAlpha(
+                                .setTextAlpha(
                                     (params.alpha * 255).roundToInt()
                                 )
-                                .setSize(type.size.toDouble())
+                                .setTextSize(
+                                    type.params.size.toDouble()
+                                )
+                                .setBackgroundColor(type.params.backgroundColor)
+                                .setTextColor(type.params.color)
+                                .apply {
+                                    type.params.font.toTypeface()?.let(::setTextTypeface)
+                                }
+                                .setTextStyle(
+                                    Paint.Style.FILL
+                                )
                         )
                         .setTileMode(params.isRepeated)
                         .apply {
@@ -156,6 +133,53 @@ internal class AndroidWatermarkApplier @Inject constructor(
                             }
                         }
                         .generateImage(type.digitalParams)
+                }
+            }
+
+            is WatermarkingType.Image -> {
+                imageGetter.getImage(
+                    data = type.imageData,
+                    size = IntegerSize(
+                        (image.width * type.size).toInt(),
+                        (image.height * type.size).toInt()
+                    )
+                )?.let { watermarkSource ->
+                    if (type.digitalParams.isInvisible && type.digitalParams.method == InvisibleWatermarkMethod.BLIND_WATERMARK) {
+                        runSuspendCatching {
+                            BlindWatermarkEngine.embedImage(
+                                input = image,
+                                watermark = watermarkSource,
+                                passwordImg = type.digitalParams.passwordImg,
+                                passwordWm = type.digitalParams.passwordWm
+                            )
+                        }.getOrNull()
+                    } else {
+                        WatermarkBuilder
+                            .create(context, image, !originalSize)
+                            .loadWatermarkImage(
+                                WatermarkImage(watermarkSource)
+                                    .setPositionX(params.positionX.toDouble())
+                                    .setPositionY(params.positionY.toDouble())
+                                    .setRotation(params.rotation.toDouble())
+                                    .setImageAlpha(
+                                        (params.alpha * 255).roundToInt()
+                                    )
+                                    .setSize(type.size.toDouble())
+                            )
+                            .setTileMode(params.isRepeated)
+                            .apply {
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                                    setBlendMode(
+                                        params.overlayMode.toAndroidBlendMode()
+                                    )
+                                } else {
+                                    setPorterDuffMode(
+                                        params.overlayMode.toPorterDuffMode()
+                                    )
+                                }
+                            }
+                            .generateImage(type.digitalParams)
+                    }
                 }
             }
 
@@ -187,19 +211,23 @@ internal class AndroidWatermarkApplier @Inject constructor(
 
     @OptIn(InternalCoroutinesApi::class)
     override suspend fun checkHiddenWatermark(
-        image: Bitmap
+        image: Bitmap,
+        isLSB: Boolean?
     ): HiddenWatermark? = runSuspendCatching {
         val returnValue = suspendCancellableCoroutine<DetectionReturnValue?> { continuation ->
-            val task = WatermarkDetector
-                .create(image)
-                .detect(
-                    object : DetectFinishListener {
-                        override fun onSuccess(returnValue: DetectionReturnValue) =
-                            continuation.resume(returnValue)
+            val detector = if (isLSB == null) {
+                WatermarkDetector.create(image)
+            } else {
+                WatermarkDetector.create(image, isLSB)
+            }
+            val task = detector.detect(
+                object : DetectFinishListener {
+                    override fun onSuccess(returnValue: DetectionReturnValue) =
+                        continuation.resume(returnValue)
 
-                        override fun onFailure(message: String?) = continuation.resume(null)
-                    }
-                )
+                    override fun onFailure(message: String?) = continuation.resume(null)
+                }
+            )
             continuation.invokeOnCancellation { task.cancel(true) }
         } ?: return@runSuspendCatching null
 

@@ -26,7 +26,8 @@ interface WatermarkApplier<I> {
     ): I?
 
     suspend fun checkHiddenWatermark(
-        image: I
+        image: I,
+        isLSB: Boolean? = null
     ): HiddenWatermark?
 
 }

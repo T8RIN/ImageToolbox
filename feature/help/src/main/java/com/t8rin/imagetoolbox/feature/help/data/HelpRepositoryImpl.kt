@@ -330,6 +330,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
         const val BackgroundEdges = "background-edges"
         const val DrawWatermark = "draw-watermark"
         const val WatermarkReadability = "watermark-readability"
+        const val WatermarkExtraction = "watermark-extraction"
         const val DrawDefaults = "draw-defaults"
         const val CollageStitchStack = "collage-stitch-stack"
         const val ImageSplitting = "image-splitting"
@@ -1570,6 +1571,34 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                 R.string.help_tip_watermark_readability_step_1,
                 R.string.help_tip_watermark_readability_step_2,
                 R.string.help_tip_watermark_readability_step_3
+            )
+        ),
+        pagesTip(
+            id = TipIds.WatermarkExtraction,
+            title = R.string.help_tip_watermark_extraction_title,
+            subtitle = R.string.help_tip_watermark_extraction_subtitle,
+            icon = Icons.Outlined.Watermark,
+            category = imageEditing,
+            deepLink = Screen.WatermarkDetection(),
+            pages = listOf(
+                page(
+                    title = R.string.help_tip_watermark_extraction_page_1_title,
+                    description = R.string.help_tip_watermark_extraction_page_1_description,
+                    steps = listOf(
+                        R.string.help_tip_watermark_extraction_page_1_step_1,
+                        R.string.help_tip_watermark_extraction_page_1_step_2,
+                        R.string.help_tip_watermark_extraction_page_1_step_3
+                    )
+                ),
+                page(
+                    title = R.string.help_tip_watermark_extraction_page_2_title,
+                    description = R.string.help_tip_watermark_extraction_page_2_description,
+                    steps = listOf(
+                        R.string.help_tip_watermark_extraction_page_2_step_1,
+                        R.string.help_tip_watermark_extraction_page_2_step_2,
+                        R.string.help_tip_watermark_extraction_page_2_step_3
+                    )
+                )
             )
         ),
         tip(
