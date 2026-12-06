@@ -175,6 +175,7 @@ fun List<Uri>.screensFor(
                 Screen.GifTools.Type.ImageToGif(uris)
             ),
             Screen.Base64Tools(uris.firstOrNull()),
+            Screen.NoiseSpectrum(uris.firstOrNull()),
             Screen.ImagePreview(uris),
             Screen.DuplicateFinder(uris),
             Screen.PickColorFromImage(uris.firstOrNull()),

@@ -45,6 +45,8 @@ import kotlin.math.sin
 
 object ImageForensics : OpenCV() {
 
+    private const val MAX_NOISE_ANALYSIS_SIDE = 2048
+
     suspend fun errorLevelAnalysis(
         input: Bitmap,
         quality: Int = 90
@@ -290,6 +292,198 @@ object ImageForensics : OpenCV() {
             quantized.release()
             rectBuffer.release()
             dst.release()
+        }
+    }
+
+    data class NoiseAnalysisReport(
+        val bitmap: Bitmap,
+        val width: Int,
+        val height: Int,
+        val kernelSize: Int,
+        val amplification: Float,
+        val channel: NoiseChannel,
+        val stats: NoiseStats
+    )
+
+    data class SpectrumAnalysisReport(
+        val bitmap: Bitmap,
+        val width: Int,
+        val height: Int,
+        val stats: SpectrumStats
+    )
+
+    suspend fun noiseAnalysis(
+        input: Bitmap,
+        kernelSize: Int = 7,
+        amplification: Float = 15f,
+        channel: NoiseChannel = NoiseChannel.RGB
+    ): Bitmap = analyzeNoise(
+        input = input,
+        kernelSize = kernelSize,
+        amplification = amplification,
+        channel = channel
+    ).bitmap
+
+    suspend fun analyzeNoise(
+        input: Bitmap,
+        kernelSize: Int = 7,
+        amplification: Float = 15f,
+        channel: NoiseChannel = NoiseChannel.RGB
+    ): NoiseAnalysisReport = coroutineScope {
+        ensureActive()
+        val k = kernelSize.coerceIn(3, 21).let { if (it % 2 == 0) it + 1 else it }
+        val amp = amplification.takeIf(Float::isFinite)?.coerceIn(1f, 50f) ?: 15f
+        val src = input.toMat()
+        val rgb = Mat()
+        val blurred = Mat()
+        val outMat = Mat()
+        try {
+            Imgproc.cvtColor(src, rgb, Imgproc.COLOR_RGBA2RGB)
+            val maxSide = maxOf(rgb.cols(), rgb.rows())
+            if (maxSide > MAX_NOISE_ANALYSIS_SIDE) {
+                val scale = MAX_NOISE_ANALYSIS_SIDE.toDouble() / maxSide
+                Imgproc.resize(rgb, rgb, org.opencv.core.Size(), scale, scale, Imgproc.INTER_AREA)
+            }
+            Imgproc.medianBlur(rgb, blurred, k)
+            ensureActive()
+
+            val width = rgb.cols()
+            val height = rgb.rows()
+            val pixelCount = width * height
+            val rawBytes = ByteArray(pixelCount * 3)
+            val blurBytes = ByteArray(pixelCount * 3)
+            rgb.get(0, 0, rawBytes)
+            blurred.get(0, 0, blurBytes)
+
+            val resR = DoubleArray(pixelCount)
+            val resG = DoubleArray(pixelCount)
+            val resB = DoubleArray(pixelCount)
+            val outBytes = ByteArray(pixelCount * 4)
+
+            for (i in 0 until pixelCount) {
+                if (i and 0xFFFF == 0) ensureActive()
+                val idx = i * 3
+                val dr = (rawBytes[idx].toInt() and 0xFF) - (blurBytes[idx].toInt() and 0xFF)
+                val dg = (rawBytes[idx + 1].toInt() and 0xFF) - (blurBytes[idx + 1].toInt() and 0xFF)
+                val db = (rawBytes[idx + 2].toInt() and 0xFF) - (blurBytes[idx + 2].toInt() and 0xFF)
+
+                resR[i] = dr.toDouble()
+                resG[i] = dg.toDouble()
+                resB[i] = db.toDouble()
+
+                val outIdx = i * 4
+                when (channel) {
+                    NoiseChannel.RGB -> {
+                        outBytes[outIdx] = (128f + dr * amp).toInt().coerceIn(0, 255).toByte()
+                        outBytes[outIdx + 1] = (128f + dg * amp).toInt().coerceIn(0, 255).toByte()
+                        outBytes[outIdx + 2] = (128f + db * amp).toInt().coerceIn(0, 255).toByte()
+                    }
+                    NoiseChannel.LUMINANCE -> {
+                        val dl = 0.299f * dr + 0.587f * dg + 0.114f * db
+                        val v = (128f + dl * amp).toInt().coerceIn(0, 255).toByte()
+                        outBytes[outIdx] = v
+                        outBytes[outIdx + 1] = v
+                        outBytes[outIdx + 2] = v
+                    }
+                    NoiseChannel.RED -> {
+                        val v = (128f + dr * amp).toInt().coerceIn(0, 255).toByte()
+                        outBytes[outIdx] = v
+                        outBytes[outIdx + 1] = v
+                        outBytes[outIdx + 2] = v
+                    }
+                    NoiseChannel.GREEN -> {
+                        val v = (128f + dg * amp).toInt().coerceIn(0, 255).toByte()
+                        outBytes[outIdx] = v
+                        outBytes[outIdx + 1] = v
+                        outBytes[outIdx + 2] = v
+                    }
+                    NoiseChannel.BLUE -> {
+                        val v = (128f + db * amp).toInt().coerceIn(0, 255).toByte()
+                        outBytes[outIdx] = v
+                        outBytes[outIdx + 1] = v
+                        outBytes[outIdx + 2] = v
+                    }
+                }
+                outBytes[outIdx + 3] = 255.toByte()
+            }
+
+            ensureActive()
+            val stats = ForensicsStats.computeNoiseStats(resR, resG, resB, width, height, 32)
+            outMat.create(height, width, CvType.CV_8UC4)
+            outMat.put(0, 0, outBytes)
+
+            NoiseAnalysisReport(
+                bitmap = outMat.toBitmap(),
+                width = width,
+                height = height,
+                kernelSize = k,
+                amplification = amp,
+                channel = channel,
+                stats = stats
+            )
+        } finally {
+            src.release()
+            rgb.release()
+            blurred.release()
+            outMat.release()
+        }
+    }
+
+    suspend fun analyzeSpectrum(
+        input: Bitmap,
+        windowing: Float = 0.5f,
+        contrast: Float = 1f,
+        showCrosshair: Boolean = true
+    ): SpectrumAnalysisReport = coroutineScope {
+        ensureActive()
+        val spectrumBitmap = com.t8rin.opencv_tools.photo_filters.FourierSpectrum.apply(
+            input = input,
+            windowing = windowing,
+            contrast = contrast,
+            strength = 1f
+        )
+        val mat = spectrumBitmap.toMat()
+        val gray = Mat()
+        try {
+            Imgproc.cvtColor(mat, gray, Imgproc.COLOR_RGBA2GRAY)
+            val width = gray.cols()
+            val height = gray.rows()
+            val bytes = ByteArray(width * height)
+            gray.get(0, 0, bytes)
+            val values = DoubleArray(bytes.size) { (bytes[it].toInt() and 0xFF) / 255.0 }
+            val stats = ForensicsStats.computeSpectrumStats(values, width, height)
+
+            if (showCrosshair) {
+                val cx = width / 2.0
+                val cy = height / 2.0
+                val color = Scalar(110.0, 190.0, 255.0, 180.0)
+                Imgproc.line(
+                    mat,
+                    org.opencv.core.Point(0.0, cy),
+                    org.opencv.core.Point((width - 1).toDouble(), cy),
+                    color,
+                    1
+                )
+                Imgproc.line(
+                    mat,
+                    org.opencv.core.Point(cx, 0.0),
+                    org.opencv.core.Point(cx, (height - 1).toDouble()),
+                    color,
+                    1
+                )
+                Imgproc.circle(mat, org.opencv.core.Point(cx, cy), 8, color, 1)
+            }
+
+            val finalBitmap = if (showCrosshair) mat.toBitmap() else spectrumBitmap
+            SpectrumAnalysisReport(
+                bitmap = finalBitmap,
+                width = input.width,
+                height = input.height,
+                stats = stats
+            )
+        } finally {
+            mat.release()
+            gray.release()
         }
     }
 

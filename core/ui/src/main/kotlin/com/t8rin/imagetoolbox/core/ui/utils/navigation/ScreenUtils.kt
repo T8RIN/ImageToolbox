@@ -158,6 +158,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.MarkupLayers
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.MeshGradients
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.MultiFrameFusion
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.NoiseGeneration
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.NoiseSpectrum
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.PalettePdfTool
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.PaletteTools
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.PdfTools
@@ -248,6 +249,7 @@ internal fun Screen.simpleName(): String = when (this) {
     is ColorTools -> "Color_Tools"
     is WebpTools -> "WEBP_Tools"
     is NoiseGeneration -> "Noise_Generation"
+    is NoiseSpectrum -> "Noise_Spectrum"
     is TextureGeneration -> "Texture_Generation"
     is CollageMaker -> "Collage_Maker"
     is AppLogs -> "App_Logs"
@@ -362,6 +364,7 @@ internal fun Screen.icon(): ImageVector? = when (this) {
     is ColorTools -> Icons.Outlined.Palette
     is WebpTools -> Icons.Outlined.WebpBox
     is NoiseGeneration -> Icons.Outlined.NoiseAlt
+    is NoiseSpectrum -> Icons.Outlined.FindInPage
     is TextureGeneration -> Icons.Outlined.Brick
     is CollageMaker -> Icons.Outlined.Collage
     is MarkupLayers -> Icons.Outlined.Stacks
@@ -469,6 +472,7 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is ColorTools -> Icons.TwoTone.Palette
     is WebpTools -> Icons.TwoTone.WebpBox
     is NoiseGeneration -> Icons.Outlined.NoiseAlt
+    is NoiseSpectrum -> Icons.TwoTone.ImageSearch
     is TextureGeneration -> Icons.TwoTone.Brick
     is CollageMaker -> Icons.TwoTone.Collage
     is MarkupLayers -> Icons.TwoTone.Stacks
@@ -621,6 +625,7 @@ private object ScreenConstantsImpl : ScreenConstants {
                     ChecksumTools(),
                     ArchiveTools(),
                     AsciiArt(),
+                    NoiseSpectrum(),
                     JxlTools(),
                     ApngTools(),
                     WebpTools(),
@@ -641,5 +646,5 @@ private object ScreenConstantsImpl : ScreenConstants {
             .sortedBy { it.id }
     }
 
-    override val FEATURES_COUNT = 113 + PdfTools.options.size
+    override val FEATURES_COUNT = 114 + PdfTools.options.size
 }

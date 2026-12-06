@@ -157,8 +157,10 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MergePdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MeshGradients
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MetadataPdfTool
+import com.t8rin.imagetoolbox.feature.noise_spectrum.presentation.screenLogic.NoiseSpectrumComponent
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MultiFrameFusion
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.NoiseGeneration
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.NoiseSpectrum
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.OCRPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.PageNumbersPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.PalettePdfTool
@@ -288,6 +290,7 @@ internal class ChildProvider @Inject constructor(
     private val imageCutterComponentFactory: ImageCutterComponent.Factory,
     private val audioCoverExtractorComponentFactory: AudioCoverExtractorComponent.Factory,
     private val libraryDetailsComponentFactory: LibraryDetailsComponent.Factory,
+    private val noiseSpectrumComponentFactory: NoiseSpectrumComponent.Factory,
     private val wallpapersExportComponentFactory: WallpapersExportComponent.Factory,
     private val asciiArtComponentFactory: AsciiArtComponent.Factory,
     private val aiToolsComponentFactory: AiToolsComponent.Factory,
@@ -808,6 +811,14 @@ internal class ChildProvider @Inject constructor(
                 initialUris = config.uris,
                 onGoBack = ::navigateBack,
                 onNavigate = ::navigateTo
+            )
+        )
+
+        is Screen.NoiseSpectrum -> NoiseSpectrum(
+            noiseSpectrumComponentFactory(
+                componentContext = componentContext,
+                initialUri = config.uri,
+                onGoBack = ::navigateBack
             )
         )
 

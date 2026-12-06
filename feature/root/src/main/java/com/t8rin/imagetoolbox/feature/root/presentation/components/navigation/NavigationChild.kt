@@ -181,6 +181,8 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.watermark.Watermark
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.watermark.screenLogic.WatermarkPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.zip_convert.ZipConvertPdfToolContent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.zip_convert.screenLogic.ZipConvertPdfToolComponent
+import com.t8rin.imagetoolbox.feature.noise_spectrum.presentation.NoiseSpectrumContent
+import com.t8rin.imagetoolbox.feature.noise_spectrum.presentation.screenLogic.NoiseSpectrumComponent
 import com.t8rin.imagetoolbox.feature.photomosaic.presentation.PhotomosaicContent
 import com.t8rin.imagetoolbox.feature.photomosaic.presentation.screenLogic.PhotomosaicComponent
 import com.t8rin.imagetoolbox.feature.pick_color.presentation.PickColorFromImageContent
@@ -835,6 +837,15 @@ internal sealed interface NavigationChild {
 
         @Composable
         override fun Content() = WatermarkingContent(component)
+    }
+
+    class NoiseSpectrum(private val component: NoiseSpectrumComponent) : NavigationChild {
+        override fun assistantScreen(source: Screen?) = source.assistantScreen(
+            listOf(component.selectedUri)
+        )
+
+        @Composable
+        override fun Content() = NoiseSpectrumContent(component)
     }
 
     class WebpTools(private val component: WebpToolsComponent) : NavigationChild {

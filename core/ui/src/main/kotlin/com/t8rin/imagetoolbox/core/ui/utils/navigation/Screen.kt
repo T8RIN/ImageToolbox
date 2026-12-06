@@ -765,6 +765,15 @@ sealed class Screen(
     )
 
     @Serializable
+    data class NoiseSpectrum(
+        val uri: Uri? = null
+    ) : Screen(
+        id = 92,
+        title = R.string.noise_spectrum,
+        subtitle = R.string.noise_spectrum_sub,
+    )
+
+    @Serializable
     data class GifTools(
         @SerialName("dataType") val type: Type? = null
     ) : Screen(

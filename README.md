@@ -1882,6 +1882,7 @@ or click one of the badges below.
     - Embedded media picker
     - Wallpapers Export
     - Ascii Art
+    - Noise & Spectrum (median residual noise map and 2D FFT spectrum analysis)
     - Batch rename by pattern with live preview and configurable date, sequence and extension handling
     - Duplicate Finder
         - Exact copy and visually similar image detection with adjustable sensitivity

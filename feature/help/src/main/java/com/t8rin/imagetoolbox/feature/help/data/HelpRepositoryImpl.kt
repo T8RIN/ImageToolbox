@@ -265,6 +265,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
         const val MultiFrameFusion = "multi-frame-fusion"
         const val Photomosaic = "photomosaic"
         const val CompressionLab = "compression-lab"
+        const val NoiseSpectrum = "noise-spectrum"
         const val ScreenshotFraming = "screenshot-framing"
         const val EmojiKitchen = "emoji-kitchen"
         const val CodePreview = "code-preview"
@@ -3227,6 +3228,34 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                         R.string.help_tip_compression_lab_page_2_step_1,
                         R.string.help_tip_compression_lab_page_2_step_2,
                         R.string.help_tip_compression_lab_page_2_step_3
+                    )
+                )
+            )
+        ),
+        pagesTip(
+            id = TipIds.NoiseSpectrum,
+            title = R.string.help_tip_noise_spectrum_title,
+            subtitle = R.string.help_tip_noise_spectrum_subtitle,
+            icon = Icons.Outlined.FindInPage,
+            category = filesAndMetadata,
+            deepLink = Screen.NoiseSpectrum(),
+            pages = listOf(
+                page(
+                    title = R.string.help_tip_noise_spectrum_page_title,
+                    description = R.string.help_tip_noise_spectrum_description,
+                    steps = listOf(
+                        R.string.help_tip_noise_spectrum_step_1,
+                        R.string.help_tip_noise_spectrum_step_2,
+                        R.string.help_tip_noise_spectrum_step_3
+                    )
+                ),
+                page(
+                    title = R.string.help_tip_noise_spectrum_page_2_title,
+                    description = R.string.help_tip_noise_spectrum_page_2_description,
+                    steps = listOf(
+                        R.string.help_tip_noise_spectrum_page_2_step_1,
+                        R.string.help_tip_noise_spectrum_page_2_step_2,
+                        R.string.help_tip_noise_spectrum_page_2_step_3
                     )
                 )
             )

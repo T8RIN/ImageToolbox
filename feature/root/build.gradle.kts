@@ -95,4 +95,5 @@ dependencies {
     implementation(projects.feature.screenshotFraming)
     implementation(projects.feature.fractalGeneration)
     implementation(projects.feature.emojiKitchen)
+    implementation(projects.feature.noiseSpectrum)
 }
