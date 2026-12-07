@@ -98,7 +98,8 @@ fun EnhancedZoomableModalBottomSheet(
                                 .transparencyChecker()
                                 .clipToBounds()
                                 .zoomable(
-                                    zoomState = currentZoomState
+                                    zoomState = currentZoomState,
+                                    transformContent = !selectable
                                 ),
                             contentAlignment = Alignment.Center,
                             content = content

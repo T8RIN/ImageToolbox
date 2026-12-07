@@ -19,20 +19,21 @@ package com.t8rin.imagetoolbox.feature.recognize.text.presentation.components
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.absoluteOffset
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.PlatformTextStyle
@@ -40,6 +41,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.SelectAll
@@ -49,6 +52,9 @@ import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import net.engawapg.lib.zoomable.ZoomState
+import net.engawapg.lib.zoomable.rememberZoomState
+import kotlin.math.roundToInt
 
 @Composable
 internal fun OCRImageTextSheet(
@@ -57,9 +63,15 @@ internal fun OCRImageTextSheet(
     visible: Boolean,
     onDismiss: () -> Unit
 ) {
+    val imageSize = remember(bitmap) { Size(bitmap.width.toFloat(), bitmap.height.toFloat()) }
+    val zoomState = rememberZoomState(contentSize = imageSize, key = bitmap)
+    LaunchedEffect(visible, zoomState) {
+        if (visible) zoomState.reset()
+    }
     EnhancedZoomableModalBottomSheet(
         visible = visible,
         onDismiss = onDismiss,
+        zoomState = zoomState,
         selectable = true,
         title = {
             TitleItem(
@@ -82,7 +94,7 @@ internal fun OCRImageTextSheet(
                 textAlign = TextAlign.Center
             )
 
-            else -> SelectableOCRImage(bitmap, textLines)
+            else -> SelectableOCRImage(bitmap, imageSize, zoomState, textLines)
         }
     }
 }
@@ -90,50 +102,76 @@ internal fun OCRImageTextSheet(
 @Composable
 private fun SelectableOCRImage(
     bitmap: Bitmap,
+    imageSize: Size,
+    zoomState: ZoomState,
     lines: List<OCRImageTextDocument.Line>
 ) {
-    BoxWithConstraints(
-        modifier = Modifier.aspectRatio(bitmap.width / bitmap.height.toFloat()),
-        contentAlignment = AbsoluteAlignment.TopLeft
-    ) {
-        val imageWidth = maxWidth
-        val imageHeight = maxHeight
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val density = LocalDensity.current
+        val viewport = Size(maxWidth.value, maxHeight.value)
+        val scale =
+            ContentScale.Fit.computeScaleFactor(imageSize, viewport).scaleX * zoomState.scale
+        val imageWidth = (imageSize.width * scale).dp
+        val imageHeight = (imageSize.height * scale).dp
+        val imageLeft = (maxWidth - imageWidth) / 2
+        val imageTop = (maxHeight - imageHeight) / 2
 
         Picture(
             model = remember(bitmap) { bitmap.asImageBitmap() },
-            contentScale = ContentScale.FillBounds,
+            contentScale = ContentScale.Fit,
             showTransparencyChecker = false,
-            modifier = Modifier.matchParentSize()
+            modifier = Modifier
+                .matchParentSize()
+                .graphicsLayer {
+                    scaleX = zoomState.scale
+                    scaleY = zoomState.scale
+                    translationX = zoomState.offsetX
+                    translationY = zoomState.offsetY
+                }
         )
-        lines.forEach { line ->
-            val bounds = line.bounds
-            val height = imageHeight * bounds.height
-            BasicText(
-                text = line.text,
-                modifier = Modifier
-                    .absoluteOffset(
-                        x = imageWidth * bounds.left,
-                        y = imageHeight * bounds.top
+        // SelectionContainer resolves text offsets in layout coordinates, so only the image uses a layer transform.
+        Layout(
+            modifier = Modifier.matchParentSize(),
+            content = {
+                lines.forEach { line ->
+                    val height = imageHeight * line.bounds.height
+                    BasicText(
+                        text = line.text,
+                        style = TextStyle(
+                            color = Color.Transparent,
+                            fontFamily = FontFamily.SansSerif,
+                            fontSize = with(density) {
+                                (height * OCRImageTextDocument.FONT_SIZE_RATIO).toSp()
+                            },
+                            lineHeight = with(density) { height.toSp() },
+                            textDirection = line.direction,
+                            platformStyle = PlatformTextStyle(includeFontPadding = false),
+                            lineHeightStyle = LineHeightStyle(
+                                alignment = LineHeightStyle.Alignment.Center,
+                                trim = LineHeightStyle.Trim.None
+                            )
+                        ),
+                        softWrap = false,
+                        maxLines = 1
                     )
-                    .width(imageWidth * bounds.width),
-                style = TextStyle(
-                    color = Color.Transparent,
-                    fontFamily = FontFamily.SansSerif,
-                    fontSize = with(density) {
-                        (height * OCRImageTextDocument.FONT_SIZE_RATIO).toSp()
-                    },
-                    lineHeight = with(density) { height.toSp() },
-                    textDirection = line.direction,
-                    platformStyle = PlatformTextStyle(includeFontPadding = false),
-                    lineHeightStyle = LineHeightStyle(
-                        alignment = LineHeightStyle.Alignment.Center,
-                        trim = LineHeightStyle.Trim.None
+                }
+            }
+        ) { measurables, constraints ->
+            val textLines = measurables.mapIndexed { index, measurable ->
+                val width = (imageWidth * lines[index].bounds.width).roundToPx().coerceAtLeast(1)
+                measurable.measure(Constraints.fixedWidth(width))
+            }
+            layout(constraints.maxWidth, constraints.maxHeight) {
+                val left = imageLeft.toPx() + zoomState.offsetX
+                val top = imageTop.toPx() + zoomState.offsetY
+                textLines.forEachIndexed { index, textLine ->
+                    val bounds = lines[index].bounds
+                    textLine.place(
+                        x = (left + imageWidth.toPx() * bounds.left).roundToInt(),
+                        y = (top + imageHeight.toPx() * bounds.top).roundToInt()
                     )
-                ),
-                softWrap = false,
-                maxLines = 1
-            )
+                }
+            }
         }
     }
 }

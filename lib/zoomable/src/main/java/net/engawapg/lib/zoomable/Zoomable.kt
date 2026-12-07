@@ -284,6 +284,7 @@ enum class ScrollGesturePropagation {
  * @param scrollGesturePropagation specifies when scroll gestures are propagated to the parent
  * composable element.
  * @param onTap will be called when single tap is detected on the element.
+ * @param transformContent whether to apply the zoom transform to the content automatically.
  * @param onDoubleTap will be called when double tap is detected on the element. This is a suspend
  * function and called in a coroutine scope only when [zoomEnabled] is true. The default is to toggle
  * the scale between 1.0f and 5.0f with animation.
@@ -294,6 +295,7 @@ fun Modifier.zoomable(
     enableOneFingerZoom: Boolean = true,
     scrollGesturePropagation: ScrollGesturePropagation = ScrollGesturePropagation.ContentEdge,
     onTap: (position: Offset) -> Unit = {},
+    transformContent: Boolean = true,
     onDoubleTap: suspend (position: Offset) -> Unit = { position ->
         zoomState.toggleScale(
             5f,
@@ -305,6 +307,7 @@ fun Modifier.zoomable(
     zoomEnabled = zoomEnabled,
     enableOneFingerZoom = enableOneFingerZoom,
     snapBackEnabled = false,
+    transformContent = transformContent,
     scrollGesturePropagation = scrollGesturePropagation,
     onTap = onTap,
     onDoubleTap = onDoubleTap,
@@ -320,6 +323,7 @@ fun Modifier.snapBackZoomable(
     zoomEnabled = zoomEnabled,
     enableOneFingerZoom = false,
     snapBackEnabled = true,
+    transformContent = true,
     scrollGesturePropagation = ScrollGesturePropagation.NotZoomed,
     onTap = onTap,
     onDoubleTap = onDoubleTap,
@@ -330,6 +334,7 @@ private data class ZoomableElement(
     val zoomEnabled: Boolean,
     val enableOneFingerZoom: Boolean,
     val snapBackEnabled: Boolean,
+    val transformContent: Boolean,
     val scrollGesturePropagation: ScrollGesturePropagation,
     val onTap: (position: Offset) -> Unit,
     val onDoubleTap: suspend (position: Offset) -> Unit,
@@ -339,6 +344,7 @@ private data class ZoomableElement(
         zoomEnabled = zoomEnabled,
         enableOneFingerZoom = enableOneFingerZoom,
         snapBackEnabled = snapBackEnabled,
+        transformContent = transformContent,
         scrollGesturePropagation = scrollGesturePropagation,
         onTap = onTap,
         onDoubleTap = onDoubleTap,
@@ -350,6 +356,7 @@ private data class ZoomableElement(
             zoomEnabled = zoomEnabled,
             enableOneFingerZoom = enableOneFingerZoom,
             snapBackEnabled = snapBackEnabled,
+            transformContent = transformContent,
             scrollGesturePropagation = scrollGesturePropagation,
             onTap = onTap,
             onDoubleTap = onDoubleTap,
@@ -362,6 +369,7 @@ private data class ZoomableElement(
         properties["zoomEnabled"] = zoomEnabled
         properties["enableOneFingerZoom"] = enableOneFingerZoom
         properties["snapBackEnabled"] = snapBackEnabled
+        properties["transformContent"] = transformContent
         properties["scrollGesturePropagation"] = scrollGesturePropagation
         properties["onTap"] = onTap
         properties["onDoubleTap"] = onDoubleTap
@@ -373,6 +381,7 @@ private class ZoomableNode(
     var zoomEnabled: Boolean,
     var enableOneFingerZoom: Boolean,
     var snapBackEnabled: Boolean,
+    var transformContent: Boolean,
     var scrollGesturePropagation: ScrollGesturePropagation,
     var onTap: (position: Offset) -> Unit,
     var onDoubleTap: suspend (position: Offset) -> Unit,
@@ -384,6 +393,7 @@ private class ZoomableNode(
         zoomEnabled: Boolean,
         enableOneFingerZoom: Boolean,
         snapBackEnabled: Boolean,
+        transformContent: Boolean,
         scrollGesturePropagation: ScrollGesturePropagation,
         onTap: (position: Offset) -> Unit,
         onDoubleTap: suspend (position: Offset) -> Unit,
@@ -399,6 +409,7 @@ private class ZoomableNode(
         this.enableOneFingerZoom = enableOneFingerZoom
         this.scrollGesturePropagation = scrollGesturePropagation
         this.snapBackEnabled = snapBackEnabled
+        this.transformContent = transformContent
         this.onTap = onTap
         this.onDoubleTap = onDoubleTap
     }
@@ -488,11 +499,15 @@ private class ZoomableNode(
         measuredSize = IntSize(placeable.measuredWidth, placeable.measuredHeight).toSize()
         zoomState.setLayoutSize(measuredSize)
         return layout(placeable.width, placeable.height) {
-            placeable.placeWithLayer(x = 0, y = 0) {
-                scaleX = zoomState.scale
-                scaleY = zoomState.scale
-                translationX = zoomState.offsetX
-                translationY = zoomState.offsetY
+            if (transformContent) {
+                placeable.placeWithLayer(x = 0, y = 0) {
+                    scaleX = zoomState.scale
+                    scaleY = zoomState.scale
+                    translationX = zoomState.offsetX
+                    translationY = zoomState.offsetY
+                }
+            } else {
+                placeable.place(0, 0)
             }
         }
     }
