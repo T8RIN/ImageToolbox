@@ -40,7 +40,7 @@ decompose = "3.6.2"
 
 kotlin = "2.4.21"
 agp = "9.5.3"
-hilt = "2.60.1"
+hilt = "2.61"
 gms = "4.6.0"
 
 ktor = "3.6.2"
