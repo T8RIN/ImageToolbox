@@ -38,7 +38,7 @@ detekt = "1.23.8"
 detektCompose = "0.6.10"
 decompose = "3.6.2"
 
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 agp = "9.5.3"
 hilt = "2.60.1"
 gms = "4.6.0"
