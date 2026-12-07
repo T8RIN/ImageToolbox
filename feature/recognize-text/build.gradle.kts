@@ -30,5 +30,6 @@ dependencies {
     implementation(projects.feature.singleEdit)
     implementation(projects.lib.neuralTools)
     implementation(libs.tesseract)
+    implementation(libs.jsoup)
     implementation(projects.lib.cropper)
 }

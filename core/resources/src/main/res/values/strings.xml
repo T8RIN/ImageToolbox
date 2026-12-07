@@ -1553,6 +1553,8 @@
     <string name="restore_background_sub">Brush will restore the background instead of erasing</string>
     <string name="recognize_text">OCR (recognize text)</string>
     <string name="recognize_text_sub">Recognize text from given image, 120+ languages supported</string>
+    <string name="select_text">Select text</string>
+    <string name="select_text_sub">Copy text directly from the image</string>
     <string name="picture_has_no_text">Picture has no text, or app didn\'t find it</string>
     <string name="accuracy">"Accuracy: %1$s"</string>
     <string name="recognition_type">Recognition Type</string>

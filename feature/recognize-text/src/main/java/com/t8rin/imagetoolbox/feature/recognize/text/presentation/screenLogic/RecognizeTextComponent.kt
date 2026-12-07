@@ -181,6 +181,12 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     private val _recognitionData = mutableStateOf<RecognitionData?>(null)
     val recognitionData by _recognitionData
 
+    private val _imageTextPreview = mutableStateOf<ImageTextPreview?>(null)
+    internal val imageTextPreview: ImageTextPreview?
+        get() = _imageTextPreview.value?.takeIf {
+            it.filters == filtersAdded && it.hocr == recognitionData?.hocr
+        }
+
     val text: String? get() = recognitionData?.text?.takeIf { it.isNotEmpty() }
 
     private val _editedText = mutableStateOf(text)
@@ -384,6 +390,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
 
     private fun clearRecognition() {
         recognitionJob = null
+        _imageTextPreview.update { null }
         _recognitionData.update { null }
         _editedText.update { null }
     }
@@ -575,12 +582,16 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     }
 
     fun startRecognition() {
+        val type = type as? Screen.RecognizeText.Type.Extraction ?: return
+        _imageTextPreview.update { null }
         recognitionJob = componentScope.launch {
-            val type = _type.value
-            if (type !is Screen.RecognizeText.Type.Extraction) return@launch
             delay(400L)
-            _textLoadingProgress.update { 0 }
-            (previewBitmap ?: type.uri)?.readText()?.also { result ->
+            val source = previewBitmap
+            val filters = filtersAdded
+            (source ?: type.uri)?.let { image ->
+                val bitmap = image.prepareOcrImage()
+                val result = readTextFromBitmap(bitmap)
+                ensureActive()
                 when (result) {
                     is TextRecognitionResult.Error -> {
                         AppToastHost.showFailureToast(result.throwable)
@@ -597,11 +608,24 @@ class RecognizeTextComponent @AssistedInject internal constructor(
                     is TextRecognitionResult.Success -> {
                         _recognitionData.update { result.data }
                         _editedText.update { text }
+                        if (source != null && bitmap != null &&
+                            result.data.text.isNotBlank() && result.data.hocr.isNotBlank()
+                        ) {
+                            _imageTextPreview.update {
+                                ImageTextPreview(
+                                    source = source,
+                                    filters = filters,
+                                    bitmap = bitmap,
+                                    hocr = result.data.hocr
+                                )
+                            }
+                        }
                     }
                 }
             }
             _textLoadingProgress.update { -1 }
         }
+        _textLoadingProgress.update { 0 }
     }
 
     fun setRecognitionType(recognitionType: RecognitionType) {
@@ -1155,32 +1179,43 @@ class RecognizeTextComponent @AssistedInject internal constructor(
         )
     }
 
-    private suspend fun Any.readText(): TextRecognitionResult {
-        return imageTextReader.getTextFromImage(
+    private suspend fun Any.prepareOcrImage(): Bitmap? = imageGetter.getImage(this)?.let { bitmap ->
+        imageTransformer.transform(
+            transformations = getTransformations().map(CoilTransformation::asDomain),
+            image = bitmap
+        )
+    }
+
+    private suspend fun Any.readText(): TextRecognitionResult =
+        readTextFromBitmap(prepareOcrImage()).also {
+            _textLoadingProgress.update { -1 }
+        }
+
+    private suspend fun readTextFromBitmap(bitmap: Bitmap?): TextRecognitionResult =
+        imageTextReader.getTextFromImage(
             type = recognitionType,
             languageCode = selectedLanguages.joinToString("+") { it.code },
             recognitionEngine = recognitionEngine,
             paddleOCRModel = paddleOCRModel,
             segmentationMode = segmentationMode,
-            model = imageGetter.getImage(this)?.let { bitmap ->
-                imageTransformer.transform(
-                    transformations = getTransformations().map(CoilTransformation::asDomain),
-                    image = bitmap
-                )
-            },
+            model = bitmap,
             parameters = params,
             ocrEngineMode = ocrEngineMode,
             onProgress = { progress ->
                 _textLoadingProgress.update { progress }
             }
-        ).also {
-            _textLoadingProgress.update { -1 }
-        }
-    }
+        )
 
     private companion object {
         const val MAX_PREVIEW_SIZE = 3096L * 3096L * 3L
     }
+
+    internal data class ImageTextPreview(
+        val source: Bitmap,
+        val filters: List<Filter<*>>,
+        val bitmap: Bitmap,
+        val hocr: String
+    )
 
     internal data class OriginalImage(
         val uri: Uri,

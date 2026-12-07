@@ -18,12 +18,14 @@
 package com.t8rin.imagetoolbox.feature.recognize.text.presentation.components
 
 import android.net.Uri
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -35,6 +37,8 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.CameraAlt
 import com.t8rin.imagetoolbox.core.resources.icons.CropSmall
+import com.t8rin.imagetoolbox.core.resources.icons.Image
+import com.t8rin.imagetoolbox.core.resources.icons.SelectAll
 import com.t8rin.imagetoolbox.core.ui.theme.mixedContainer
 import com.t8rin.imagetoolbox.core.ui.theme.onMixedContainer
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.ImagePickerMode
@@ -46,15 +50,19 @@ import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberImagePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.controls.ImageTransformBar
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedCircularProgressIndicator
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.other.LinkPreviewList
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.feature.recognize.text.domain.RecognitionEngine
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.screenLogic.RecognizeTextComponent
 
 @Composable
 internal fun RecognizeTextControls(
     component: RecognizeTextComponent,
-    onShowCropper: () -> Unit
+    onShowCropper: () -> Unit,
+    onShowImageText: (() -> Unit)?
 ) {
     val type = component.type
     val isExtraction = type is Screen.RecognizeText.Type.Extraction
@@ -122,6 +130,37 @@ internal fun RecognizeTextControls(
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
+        val isLoading = component.isTextLoading
+        AnimatedVisibility(visible = isLoading || onShowImageText != null) {
+            PreferenceItemOverload(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 8.dp),
+                title = stringResource(R.string.select_text),
+                subtitle = stringResource(R.string.select_text_sub),
+                onClick = onShowImageText?.takeUnless { isLoading },
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                shape = ShapeDefaults.extraLarge,
+                startIcon = {
+                    Icon(
+                        imageVector = Icons.Outlined.Image,
+                        contentDescription = null
+                    )
+                },
+                endIcon = {
+                    AnimatedContent(targetState = isLoading) { loading ->
+                        if (loading) {
+                            EnhancedCircularProgressIndicator(
+                                modifier = Modifier.size(24.dp),
+                                strokeWidth = 3.dp
+                            )
+                        } else {
+                            Icon(Icons.Outlined.SelectAll, null)
+                        }
+                    }
+                }
+            )
+        }
     }
     FilterSelectionBar(
         addedFilters = component.filtersAdded,

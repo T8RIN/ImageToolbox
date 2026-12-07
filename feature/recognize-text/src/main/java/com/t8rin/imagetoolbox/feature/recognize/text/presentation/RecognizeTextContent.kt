@@ -30,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -62,6 +63,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
 import com.t8rin.imagetoolbox.core.ui.widget.sheets.ZoomModalSheet
 import com.t8rin.imagetoolbox.core.ui.widget.text.TopAppBarTitle
 import com.t8rin.imagetoolbox.core.ui.widget.utils.AutoContentBasedColors
+import com.t8rin.imagetoolbox.feature.recognize.text.presentation.components.OCRImageTextSheet
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.components.RecognizeTextButtons
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.components.RecognizeTextControls
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.components.RecognizeTextDownloadDataDialog
@@ -160,6 +162,9 @@ fun RecognizeTextContent(
         mimeType = MimeType.Txt,
         onSuccess = component::saveContentToTxt
     )
+
+    val imageTextPreview = component.imageTextPreview
+    var showImageText by remember(imageTextPreview) { mutableStateOf(false) }
 
     val originalImage = component.originalImage
     var showCropper by rememberSaveable(originalImage?.uri) { mutableStateOf(false) }
@@ -270,7 +275,10 @@ fun RecognizeTextContent(
         controls = {
             RecognizeTextControls(
                 component = component,
-                onShowCropper = { showCropper = true }
+                onShowCropper = { showCropper = true },
+                onShowImageText = if (imageTextPreview != null) {
+                    { showImageText = true }
+                } else null
             )
         },
         buttons = { actions ->
@@ -290,6 +298,15 @@ fun RecognizeTextContent(
         ).value,
         canShowScreenData = type != null
     )
+
+    if (imageTextPreview != null) {
+        OCRImageTextSheet(
+            bitmap = imageTextPreview.bitmap,
+            hocr = imageTextPreview.hocr,
+            visible = showImageText,
+            onDismiss = { showImageText = false }
+        )
+    }
 
     RecognizeTextDownloadDataDialog(component)
 

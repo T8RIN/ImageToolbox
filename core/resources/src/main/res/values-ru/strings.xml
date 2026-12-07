@@ -618,6 +618,8 @@
     <string name="available_languages">Доступные языки</string>
     <string name="recognize_text_sub">Распознайте текст с заданного изображения, поддерживается более 120 языков</string>
     <string name="download_description">Для правильной работы Tesseract OCR на ваше устройство необходимо загрузить дополнительные обучающие данные (%1$s). \n Вы хотите загрузить данные %2$s?</string>
+    <string name="select_text">Выделить текст</string>
+    <string name="select_text_sub">Копируйте текст прямо с изображения</string>
     <string name="picture_has_no_text">На изображении нет текста, или приложение не смогло его определить</string>
     <string name="restore_background_sub">Кисть будет восстанавливать стертое изображение вместо стирания</string>
     <string name="recognition_type">Тип распознавания</string>

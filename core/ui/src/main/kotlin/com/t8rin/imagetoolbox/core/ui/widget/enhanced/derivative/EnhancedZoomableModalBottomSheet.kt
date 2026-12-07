@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -73,6 +74,7 @@ fun EnhancedZoomableModalBottomSheet(
         )
     },
     title: @Composable RowScope.() -> Unit,
+    selectable: Boolean = false,
     content: @Composable BoxScope.() -> Unit
 ) {
     EnhancedModalBottomSheet(
@@ -87,19 +89,26 @@ fun EnhancedZoomableModalBottomSheet(
                 Box(
                     modifier = Modifier.weight(1f)
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = 16.dp)
-                            .clip(ShapeDefaults.extraSmall)
-                            .transparencyChecker()
-                            .clipToBounds()
-                            .zoomable(
-                                zoomState = currentZoomState
-                            ),
-                        contentAlignment = Alignment.Center,
-                        content = content
-                    )
+                    val zoomableContent: @Composable () -> Unit = {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(horizontal = 16.dp)
+                                .clip(ShapeDefaults.extraSmall)
+                                .transparencyChecker()
+                                .clipToBounds()
+                                .zoomable(
+                                    zoomState = currentZoomState
+                                ),
+                            contentAlignment = Alignment.Center,
+                            content = content
+                        )
+                    }
+                    if (selectable) {
+                        SelectionContainer(content = zoomableContent)
+                    } else {
+                        zoomableContent()
+                    }
                     ZoomBadge(
                         zoomLevel = currentZoomState.scale,
                         modifier = Modifier.align(Alignment.TopStart)
