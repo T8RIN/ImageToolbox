@@ -29,10 +29,13 @@ import android.view.WindowManager
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
+import androidx.core.content.IntentCompat
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isInvisible
+import androidx.lifecycle.lifecycleScope
 import com.t8rin.documentscanner.constants.DefaultSetting
 import com.t8rin.documentscanner.constants.DocumentScannerExtra
 import com.t8rin.documentscanner.extensions.move
@@ -48,6 +51,11 @@ import com.t8rin.documentscanner.ui.ImageCropView
 import com.t8rin.documentscanner.utils.FileUtil
 import com.t8rin.documentscanner.utils.ImageUtil
 import com.t8rin.opencv_tools.document_detector.DocumentDetector
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.opencv.android.OpenCVLoader
 import org.opencv.core.Point
 import java.io.File
@@ -93,6 +101,16 @@ class DocumentScannerActivity : AppCompatActivity() {
      * dimensions and 4 corner points)
      */
     private val documents = mutableListOf<Document>()
+    private val importedImages by lazy {
+        IntentCompat.getParcelableArrayListExtra(
+            intent,
+            DocumentScannerExtra.EXTRA_IMAGE_URIS,
+            Uri::class.java
+        ).orEmpty()
+    }
+
+    private val doneButton: DoneButton
+        get() = findViewById(R.id.complete_document_scan_button)
 
     /**
      * @property imageView container with original photo and cropper
@@ -251,9 +269,6 @@ class DocumentScannerActivity : AppCompatActivity() {
         // set click event handlers for new document button, accept and crop document button,
         // and retake document photo button
         val newPhotoButton: CircleButton = findViewById(R.id.new_photo_button)
-        val completeDocumentScanButton: DoneButton = findViewById(
-            R.id.complete_document_scan_button
-        )
         val retakePhotoButton: CircleButton = findViewById(R.id.retake_photo_button)
 
         imageView.setCropperStyle(
@@ -274,7 +289,7 @@ class DocumentScannerActivity : AppCompatActivity() {
                 containerColor = buttonContainerColor,
                 iconColor = buttonTintColor
             )
-            completeDocumentScanButton.setColors(
+            doneButton.setColors(
                 ringColor = buttonContainerColor,
                 circleColor = doneButtonContainerColor,
                 iconColor = doneButtonTintColor
@@ -285,8 +300,16 @@ class DocumentScannerActivity : AppCompatActivity() {
             )
         }
 
+        doneButton.onClick { onClickDone() }
+
+        if (importedImages.isNotEmpty()) {
+            newPhotoButton.isInvisible = true
+            retakePhotoButton.onClick { onClickCancel() }
+            openImportedImage()
+            return
+        }
+
         newPhotoButton.onClick { onClickNew() }
-        completeDocumentScanButton.onClick { onClickDone() }
         retakePhotoButton.onClick { onClickRetake() }
 
         // open camera, so user can snap document photo
@@ -330,36 +353,82 @@ class DocumentScannerActivity : AppCompatActivity() {
         updateContentSize()
     }
 
-    /**
-     * Pass in a photo of a document, and get back 4 corner points (top left, top right, bottom
-     * right, bottom left). This tries to detect document corners, but falls back to photo corners
-     * with slight margin in case we can't detect document corners.
-     *
-     * @param photo the original photo with a rectangular document
-     * @return a List of 4 OpenCV points (document corners)
-     */
-    private fun getDocumentCorners(photo: Bitmap): List<Point> {
-        val cornerPoints: List<Point>? = DocumentDetector.findDocumentCorners(photo)
+    private fun getDocumentCorners(photo: Bitmap): Quad {
+        val offset = minOf(
+            cropperOffsetWhenCornersNotFound,
+            photo.width / 10.0,
+            photo.height / 10.0
+        )
+        val (topLeft, topRight, bottomLeft, bottomRight) =
+            DocumentDetector.findDocumentCorners(photo) ?: listOf(
+                Point(0.0, 0.0).move(offset, offset),
+                Point(photo.width.toDouble(), 0.0).move(-offset, offset),
+                Point(0.0, photo.height.toDouble()).move(offset, -offset),
+                Point(photo.width.toDouble(), photo.height.toDouble()).move(-offset, -offset)
+            )
+        return Quad(topLeft, topRight, bottomRight, bottomLeft)
+    }
 
-        // if cornerPoints is null then default the corners to the photo bounds with a margin
-        return cornerPoints ?: listOf(
-            Point(0.0, 0.0).move(
-                cropperOffsetWhenCornersNotFound,
-                cropperOffsetWhenCornersNotFound
-            ),
-            Point(photo.width.toDouble(), 0.0).move(
-                -cropperOffsetWhenCornersNotFound,
-                cropperOffsetWhenCornersNotFound
-            ),
-            Point(0.0, photo.height.toDouble()).move(
-                cropperOffsetWhenCornersNotFound,
-                -cropperOffsetWhenCornersNotFound
-            ),
-            Point(photo.width.toDouble(), photo.height.toDouble()).move(
-                -cropperOffsetWhenCornersNotFound,
-                -cropperOffsetWhenCornersNotFound
+    private fun showCropper(photo: Bitmap, corners: Quad) {
+        imageView.setImagePreviewBounds(
+            photo,
+            contentWidth.takeIf { it > 0 } ?: screenWidth,
+            contentHeight.takeIf { it > 0 } ?: screenHeight
+        )
+        imageView.setImage(photo)
+        imageView.setCropper(
+            corners.mapOriginalToPreviewImageCoordinates(
+                imageView.imagePreviewBounds,
+                imageView.imagePreviewBounds.height() / photo.height
             )
         )
+    }
+
+    private fun openImportedImage() {
+        val page = documents.size
+        doneButton.isEnabled = false
+        imageView.isInvisible = true
+
+        lifecycleScope.launch {
+            var importedFile: File? = null
+            try {
+                val (photo, corners) = withContext(Dispatchers.IO) {
+                    val file = FileUtil().createImageFile(this@DocumentScannerActivity, page)
+                    importedFile = file
+                    val uri = importedImages[page]
+                    val input = checkNotNull(contentResolver.openInputStream(uri))
+                    input.use { stream -> file.outputStream().use { stream.copyTo(it) } }
+                    val bitmap = ImageUtil().getImageFromFilePath(file.absolutePath)
+                    bitmap to getDocumentCorners(bitmap)
+                }
+
+                showCropper(photo, corners)
+                document = Document(
+                    checkNotNull(importedFile).absolutePath,
+                    photo.width,
+                    photo.height,
+                    corners
+                )
+                importedFile = null
+                imageView.isInvisible = false
+                doneButton.isEnabled = true
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (exception: Throwable) {
+                finishIntentWithError("unable to read imported image: ${exception.message}")
+            } finally {
+                importedFile?.delete()
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (importedImages.isNotEmpty()) {
+            (documents + listOfNotNull(document)).forEach {
+                File(it.originalPhotoFilePath).delete()
+            }
+        }
     }
 
     /**
@@ -404,8 +473,7 @@ class DocumentScannerActivity : AppCompatActivity() {
             // get document corners by detecting them, or falling back to photo corners with
             // slight margin if we can't find the corners
             val corners = try {
-                val (topLeft, topRight, bottomLeft, bottomRight) = getDocumentCorners(photo)
-                Quad(topLeft, topRight, bottomRight, bottomLeft)
+                getDocumentCorners(photo)
             } catch (exception: Throwable) {
                 finishIntentWithError(
                     "unable to get document corners: ${exception.message}"
@@ -418,27 +486,7 @@ class DocumentScannerActivity : AppCompatActivity() {
             if (letUserAdjustCrop) {
                 // user is allowed to move corners to make corrections
                 try {
-                    // set preview image height based off of photo dimensions
-                    imageView.setImagePreviewBounds(
-                        photo,
-                        contentWidth.takeIf { it > 0 } ?: screenWidth,
-                        contentHeight.takeIf { it > 0 } ?: screenHeight
-                    )
-
-                    // display original photo, so user can adjust detected corners
-                    imageView.setImage(photo)
-
-                    // document corner points are in original image coordinates, so we need to
-                    // scale and move the points to account for blank space (caused by photo and
-                    // photo container having different aspect ratios)
-                    val cornersInImagePreviewCoordinates = corners
-                        .mapOriginalToPreviewImageCoordinates(
-                            imageView.imagePreviewBounds,
-                            imageView.imagePreviewBounds.height() / photo.height
-                        )
-
-                    // display cropper, and allow user to move corners
-                    imageView.setCropper(cornersInImagePreviewCoordinates)
+                    showCropper(photo, corners)
                 } catch (exception: Throwable) {
                     finishIntentWithError(
                         "unable get image preview ready: ${exception.message}"
@@ -521,12 +569,16 @@ class DocumentScannerActivity : AppCompatActivity() {
     }
 
     /**
-     * This gets called when a user presses the done button. Store current photo path with
-     * document corners. Then crop document using corners, and return cropped image paths
+     * Accept the current crop and advance to the next picked image, if any.
      */
     private fun onClickDone() {
         addSelectedCornersAndOriginalPhotoPathToDocuments()
-        cropDocumentAndFinishIntent()
+        if (documents.size < importedImages.size) {
+            document = null
+            openImportedImage()
+        } else {
+            cropDocumentAndFinishIntent()
+        }
     }
 
     /**
@@ -554,40 +606,49 @@ class DocumentScannerActivity : AppCompatActivity() {
      * all document photos.
      */
     private fun cropDocumentAndFinishIntent() {
-        val croppedImageResults = arrayListOf<String>()
-        for ((pageNumber, document) in documents.withIndex()) {
-            // crop document photo by using corners
-            val croppedImage: Bitmap = try {
-                ImageUtil().crop(
-                    document.originalPhotoFilePath,
-                    document.corners
+        doneButton.isEnabled = false
+        findViewById<CircleButton>(R.id.new_photo_button).isEnabled = false
+        findViewById<CircleButton>(R.id.retake_photo_button).isEnabled = false
+
+        lifecycleScope.launch {
+            val croppedFiles = mutableListOf<File>()
+            var completed = false
+            try {
+                withContext(Dispatchers.IO) {
+                    documents.forEachIndexed { page, document ->
+                        ensureActive()
+                        val croppedImage = ImageUtil().crop(
+                            document.originalPhotoFilePath,
+                            document.corners
+                        )
+                        try {
+                            val file =
+                                FileUtil().createImageFile(this@DocumentScannerActivity, page)
+                            croppedFiles.add(file)
+                            croppedImage.saveToFile(file, croppedImageQuality)
+                        } finally {
+                            croppedImage.recycle()
+                        }
+                        File(document.originalPhotoFilePath).delete()
+                    }
+                }
+
+                if (isFinishing) return@launch
+                val results = croppedFiles.mapTo(arrayListOf()) { Uri.fromFile(it).toString() }
+                setResult(
+                    RESULT_OK,
+                    Intent().putStringArrayListExtra("croppedImageResults", results)
                 )
+                completed = true
+                finish()
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (exception: Throwable) {
                 finishIntentWithError("unable to crop image: ${exception.message}")
-                return
-            }
-
-            // delete original document photo
-            File(document.originalPhotoFilePath).delete()
-
-            // save cropped document photo
-            try {
-                val croppedImageFile = FileUtil().createImageFile(this, pageNumber)
-                croppedImage.saveToFile(croppedImageFile, croppedImageQuality)
-                croppedImageResults.add(Uri.fromFile(croppedImageFile).toString())
-            } catch (exception: Throwable) {
-                finishIntentWithError(
-                    "unable to save cropped image: ${exception.message}"
-                )
+            } finally {
+                if (!completed) croppedFiles.forEach { it.delete() }
             }
         }
-
-        // return array of cropped document photo file paths
-        setResult(
-            RESULT_OK,
-            Intent().putExtra("croppedImageResults", croppedImageResults)
-        )
-        finish()
     }
 
     /**

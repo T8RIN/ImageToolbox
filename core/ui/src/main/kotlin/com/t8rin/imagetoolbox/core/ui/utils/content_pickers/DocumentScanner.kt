@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.core.ui.utils.content_pickers
 
+import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -24,7 +25,9 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.ScanResult
 
 @Stable
 @Immutable
-interface DocumentScanner : Scanner
+interface DocumentScanner : Scanner {
+    val importImages: ((List<Uri>) -> Unit)? get() = null
+}
 
 @Composable
 fun rememberDocumentScanner(

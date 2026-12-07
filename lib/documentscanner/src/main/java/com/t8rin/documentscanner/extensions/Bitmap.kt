@@ -19,9 +19,9 @@ package com.t8rin.documentscanner.extensions
 
 import android.graphics.Bitmap
 import android.util.Base64
+import androidx.core.graphics.scale
 import java.io.ByteArrayOutputStream
 import java.io.File
-import java.io.FileOutputStream
 import kotlin.math.sqrt
 
 /**
@@ -44,9 +44,9 @@ fun Bitmap.toBase64(quality: Int): String {
  * @param file the bitmap gets saved to this file
  */
 fun Bitmap.saveToFile(file: File, quality: Int) {
-    val fileOutputStream = FileOutputStream(file)
-    compress(Bitmap.CompressFormat.JPEG, quality, fileOutputStream)
-    fileOutputStream.close()
+    file.outputStream().use {
+        check(compress(Bitmap.CompressFormat.JPEG, quality, it))
+    }
 }
 
 /**
@@ -56,10 +56,5 @@ fun Bitmap.saveToFile(file: File, quality: Int) {
  */
 fun Bitmap.changeByteCountByResizing(targetBytes: Int): Bitmap {
     val scale = sqrt(targetBytes.toDouble() / byteCount.toDouble())
-    return Bitmap.createScaledBitmap(
-        this,
-        (width * scale).toInt(),
-        (height * scale).toInt(),
-        true
-    )
+    return this.scale((width * scale).toInt(), (height * scale).toInt())
 }

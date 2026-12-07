@@ -21,6 +21,7 @@ import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.provider.MediaStore
 import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -51,6 +52,12 @@ private class DocumentScannerImpl(
     private val scannerLauncher: ManagedActivityResultLauncher<Intent, ActivityResult>,
     private val requestPermissionLauncher: ManagedActivityResultLauncher<String, Boolean>
 ) : DocumentScanner {
+
+    override val importImages: (List<Uri>) -> Unit = { uris ->
+        if (uris.isNotEmpty()) {
+            scannerLauncher.launch(scanner.createDocumentScanIntent(uris))
+        }
+    }
 
     override fun scan() {
         if (ContextCompat.checkSelfPermission(

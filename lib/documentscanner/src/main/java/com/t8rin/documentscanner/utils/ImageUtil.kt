@@ -23,10 +23,10 @@ import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
-import com.t8rin.exif.ExifInterface
 import com.t8rin.documentscanner.extensions.distance
 import com.t8rin.documentscanner.extensions.toOpenCVPoint
 import com.t8rin.documentscanner.models.Quad
+import com.t8rin.exif.ExifInterface
 import org.opencv.android.Utils
 import org.opencv.core.Mat
 import org.opencv.core.MatOfPoint2f
@@ -105,10 +105,11 @@ class ImageUtil {
         // read image as matrix using OpenCV
         val image: Mat = this.getImageMatrixFromFilePath(filePath)
 
-        // convert image matrix to bitmap
-        val bitmap = createBitmap(image.cols(), image.rows())
-        Utils.matToBitmap(image, bitmap)
-        return bitmap
+        return try {
+            createBitmap(image.cols(), image.rows()).also { Utils.matToBitmap(image, it) }
+        } finally {
+            image.release()
+        }
     }
 
     /**
@@ -120,9 +121,6 @@ class ImageUtil {
      * @return bitmap with cropped and warped document
      */
     fun crop(photoFilePath: String, corners: Quad): Bitmap {
-        // read image with OpenCV
-        val image = this.getImageMatrixFromFilePath(photoFilePath)
-
         // convert top left, top right, bottom right, and bottom left document corners from
         // Android points to OpenCV points
         val tLC = corners.topLeftCorner.toOpenCVPoint()
@@ -144,27 +142,25 @@ class ImageUtil {
             Point(width, height),
             Point(0.0, height),
         )
+        val sourceCorners = MatOfPoint2f(tLC, tRC, bRC, bLC)
+        val transform = Geometry.getPerspectiveTransform(sourceCorners, croppedImage)
 
         // This crops the document out of the rest of the photo. Since the user might take a
         // skewed photo instead of a straight on photo, the document might be rotated and
         // skewed. This corrects that problem. output is an image matrix that contains the
         // corrected image after this fix.
         val output = Mat()
-        Imgproc.warpPerspective(
-            image,
-            output,
-            Geometry.getPerspectiveTransform(
-                MatOfPoint2f(tLC, tRC, bRC, bLC),
-                croppedImage
-            ),
-            Size(width, height)
-        )
-
-        // convert output image matrix to bitmap
-        val croppedBitmap = createBitmap(output.cols(), output.rows())
-        Utils.matToBitmap(output, croppedBitmap)
-
-        return croppedBitmap
+        val image = this.getImageMatrixFromFilePath(photoFilePath)
+        return try {
+            Imgproc.warpPerspective(image, output, transform, Size(width, height))
+            createBitmap(output.cols(), output.rows()).also { Utils.matToBitmap(output, it) }
+        } finally {
+            image.release()
+            output.release()
+            transform.release()
+            sourceCorners.release()
+            croppedImage.release()
+        }
     }
 
     /**

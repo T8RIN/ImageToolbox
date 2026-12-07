@@ -19,6 +19,7 @@ package com.t8rin.documentscanner
 
 import android.app.Activity
 import android.content.Intent
+import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -81,8 +82,14 @@ class DocumentScanner(
     /**
      * create intent to launch document scanner and set custom options
      */
-    fun createDocumentScanIntent(): Intent {
+    fun createDocumentScanIntent(imageUris: List<Uri> = emptyList()): Intent {
         val documentScanIntent = Intent(activity, DocumentScannerActivity::class.java)
+        if (imageUris.isNotEmpty()) {
+            documentScanIntent.putParcelableArrayListExtra(
+                DocumentScannerExtra.EXTRA_IMAGE_URIS,
+                ArrayList(imageUris)
+            )
+        }
         documentScanIntent.putExtra(
             DocumentScannerExtra.EXTRA_CROPPED_IMAGE_QUALITY,
             croppedImageQuality

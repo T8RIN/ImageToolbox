@@ -50,7 +50,6 @@ import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.Picker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberDocumentScanner
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFileCreator
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberImagePicker
-import com.t8rin.imagetoolbox.core.ui.utils.helper.ScanResult
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
 import com.t8rin.imagetoolbox.core.ui.widget.AdaptiveLayoutScreen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.BottomButtonsBlock
@@ -114,12 +113,9 @@ fun DocumentScannerContent(
         )
     }
 
-    val addImagesPicker = rememberImagePicker { uris: List<Uri> ->
-        component.addScanResult(
-            ScanResult(
-                imageUris = uris
-            )
-        )
+    val importImages = documentScanner.importImages
+    val addImagesPicker = rememberImagePicker(picker = Picker.Multiple) { uris ->
+        importImages?.invoke(uris)
     }
 
     var selectedUriForPreview by remember {
@@ -278,7 +274,7 @@ fun DocumentScannerContent(
                     )
                 },
                 showMiddleFabInRow = true,
-                middleFab = if (Flavor.isFoss()) {
+                middleFab = if (importImages != null) {
                     {
                         EnhancedFloatingActionButton(
                             onClick = addImagesPicker::pickImage,
