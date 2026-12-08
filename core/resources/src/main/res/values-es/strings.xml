@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">Algo salió mal: %1$s</string>
     <string name="size">Tamaño %1$s</string>
     <string name="loading">Cargando…</string>
@@ -56,7 +55,7 @@
     <string name="single_edit">Edición única</string>
     <string name="single_edit_sub">Modificar, redimensionar y editar una imagen</string>
     <string name="pick_color">Selector de color</string>
-    <string name="pick_color_sub">Elige el color de la imagen, cópiala o compártela</string>
+    <string name="pick_color_sub">Extraer un color de la imagen, copiarlo o compartirlo</string>
     <string name="image">Imagen</string>
     <string name="color">Color</string>
     <string name="color_copied">Color copiado</string>
@@ -99,7 +98,7 @@
     <string name="color_red">Rojo</string>
     <string name="color_green">Verde</string>
     <string name="color_blue">Azul</string>
-    <string name="clipboard_paste_invalid_color_code">El código de color aRGB no es válido.</string>
+    <string name="clipboard_paste_invalid_color_code">Pega un código de color aRGB válido</string>
     <string name="clipboard_paste_invalid_empty">Nada que pegar</string>
     <string name="cannot_change_palette_while_dynamic_colors_applied">El esquema de colores de la app no se puede cambiar mientras los colores dinámicos están activados</string>
     <string name="pick_accent_color">El tema de la aplicación se basará en el color que elijas</string>
@@ -1032,7 +1031,7 @@
     <string name="open_edit_instead_of_preview">Abrir Edición en lugar de Vista previa</string>
     <string name="delete_template_warn">Estás a punto de eliminar la plantilla de filtro seleccionada. Esta operación no se puede deshacer</string>
     <string name="added_filter_template">Añadir plantilla de filtro con nombre \"%1$s\" (%2$s)</string>
-    <string name="scan_qr_code_to_replace_content">Escanear código QR para reemplazar el contenido del campo, o escribe algo para generar un nuevo código QR</string>
+    <string name="scan_qr_code_to_replace_content">Escanear cualquier código de barras para reemplazar el contenido del campo, o escribir algo para generar uno nuevo del tipo seleccionado</string>
     <string name="tag_compression">Compresión</string>
     <string name="tag_resolution_unit">Unidad de resolución</string>
     <string name="tag_x_resolution">Resolución X</string>
@@ -1763,7 +1762,7 @@
     <string name="ssid">SSID</string>
     <string name="phone">Teléfono</string>
     <string name="message">Mensaje</string>
-    <string name="address">DIRECCIÓN</string>
+    <string name="address">Dirección</string>
     <string name="subject">Sujeto</string>
     <string name="body">Cuerpo</string>
     <string name="name">Nombre</string>
@@ -1998,6 +1997,7 @@
     <string name="vertical_border_thickness">Grosor del borde vertical</string>
     <plurals name="color_count">
         <item quantity="one">%1$s color</item>
+        <item quantity="many">%1$s colores</item>
         <item quantity="other">%1$s colores</item>
     </plurals>
     <string name="current_model_not_chunkable">El modelo actual no admite fragmentación, la imagen se procesará en las dimensiones originales, lo que puede causar un alto consumo de memoria y problemas con dispositivos de gama baja.</string>
@@ -2412,26 +2412,26 @@
     <string name="help_category_pdf_documents_sub">Cree archivos PDF, escanee documentos, páginas OCR y prepare archivos para compartir</string>
     <string name="help_category_text_data">Texto, QR y datos</string>
     <string name="help_category_text_data_sub">Reconocer texto, escanear códigos, codificar Base64, comprobar hashes y empaquetar archivos</string>
-    <string name="help_category_color_tools">herramientas de color</string>
+    <string name="help_category_color_tools">Herramientas de color</string>
     <string name="help_category_color_tools_sub">Elija colores, cree paletas, explore bibliotecas de colores y cree degradados</string>
     <string name="help_category_creative_tools">Herramientas creativas</string>
-    <string name="help_category_creative_tools_sub">Genere SVG, arte ASCII, texturas de ruido, sombreadores y elementos visuales experimentales.</string>
+    <string name="help_category_creative_tools_sub">Genera SVG, arte ASCII, texturas de ruido, sombreadores y elementos visuales experimentales</string>
     <string name="help_category_troubleshooting">Solución de problemas</string>
-    <string name="help_category_troubleshooting_sub">Solucione problemas de archivos pesados, transparencia, uso compartido, importaciones y generación de informes</string>
-    <string name="help_tip_choose_tool_title">Elija la herramienta adecuada</string>
+    <string name="help_category_troubleshooting_sub">Soluciona problemas de archivos pesados, transparencia, uso compartido, importaciones y generación de informes</string>
+    <string name="help_tip_choose_tool_title">Elige la herramienta adecuada</string>
     <string name="help_tip_choose_tool_subtitle">Utilice categorías, busque, favoritos y comparta acciones para comenzar en el lugar correcto</string>
     <string name="help_tip_choose_tool_page_title">Comience desde el mejor punto de entrada</string>
-    <string name="help_tip_choose_tool_description">Image Toolbox tiene muchas herramientas específicas y muchas de ellas se superponen a primera vista. Comience desde la tarea que desea finalizar, luego elija la herramienta que controla la parte más importante del resultado: tamaño, formato, metadatos, texto, páginas PDF, colores o diseño.</string>
+    <string name="help_tip_choose_tool_description">Image Toolbox tiene muchas herramientas específicas y muchas de ellas se superponen a primera vista. Empieza por la tarea que quieres finalizar y luego elige la herramienta que controla la parte más importante del resultado: tamaño, formato, metadatos, texto, páginas PDF, colores o diseño.</string>
     <string name="help_tip_choose_tool_step_1">Utilice la búsqueda cuando conozca el nombre de la acción, como cambiar tamaño, PDF, EXIF, OCR, QR o color.</string>
     <string name="help_tip_choose_tool_step_2">Abra una categoría cuando solo conozca el tipo de tarea y luego fije las herramientas frecuentes como favoritas.</string>
-    <string name="help_tip_choose_tool_step_3">Cuando otra aplicación comparte una imagen en Image Toolbox, seleccione la herramienta del flujo de la hoja para compartir.</string>
+    <string name="help_tip_choose_tool_step_3">Cuando otra aplicación comparta una imagen en Image Toolbox, elige la herramienta en el flujo de la hoja para compartir.</string>
     <string name="help_tip_import_save_share_title">Importar, guardar y compartir resultados</string>
-    <string name="help_tip_import_save_share_subtitle">Comprender el flujo habitual desde la selección de datos hasta la exportación del archivo editado.</string>
+    <string name="help_tip_import_save_share_subtitle">Comprende el flujo habitual desde la selección de entrada hasta la exportación del archivo editado</string>
     <string name="help_tip_import_save_share_page_title">Siga el flujo de edición común</string>
-    <string name="help_tip_import_save_share_description">La mayoría de las herramientas siguen el mismo ritmo: elija la entrada, ajuste las opciones, obtenga una vista previa y luego guarde o comparta. El detalle importante es que guardar crea un archivo de salida, mientras que compartir suele ser mejor para transferirlo rápidamente a otra aplicación.</string>
+    <string name="help_tip_import_save_share_description">La mayoría de las herramientas siguen el mismo ritmo: elige la entrada, ajusta las opciones, obtén una vista previa y luego guarda o comparte. El detalle importante es que guardar crea un archivo de salida, mientras que compartir suele ser mejor para enviarlo rápidamente a otra aplicación.</string>
     <string name="help_tip_import_save_share_step_1">Elija un archivo para herramientas de una sola imagen o varios archivos para herramientas por lotes cuando el selector lo permita.</string>
-    <string name="help_tip_import_save_share_step_2">Verifique los controles de vista previa y salida antes de guardar, especialmente las opciones de formato, calidad y nombre de archivo.</string>
-    <string name="help_tip_import_save_share_step_3">Utilice compartir para una transferencia rápida o guárdelo cuando necesite una copia persistente en la carpeta seleccionada.</string>
+    <string name="help_tip_import_save_share_step_2">Revisa los controles de vista previa y salida antes de guardar, especialmente las opciones de formato, calidad y nombre de archivo.</string>
+    <string name="help_tip_import_save_share_step_3">Usa «Compartir» para una transferencia rápida, o «Guardar» cuando necesites una copia persistente en la carpeta seleccionada.</string>
     <string name="help_tip_batch_workflow_title">Trabaja con muchas imágenes a la vez</string>
     <string name="help_tip_batch_workflow_subtitle">Las herramientas por lotes son mejores para tareas repetidas de cambio de tamaño, conversión, compresión y denominación.</string>
     <string name="help_tip_batch_workflow_page_title">Prepare un lote predecible</string>
@@ -3145,7 +3145,7 @@
     <string name="help_tip_clipboard_privacy_description">La automatización del portapapeles es conveniente, pero el texto copiado puede contener contraseñas, enlaces, direcciones, tokens o notas privadas. Trate la entrada basada en el portapapeles como una función de velocidad que debe coincidir con sus hábitos y expectativas de privacidad.</string>
     <string name="help_tip_clipboard_privacy_step_1">Desactive el uso automático del portapapeles si aparece texto privado en las herramientas de forma inesperada.</string>
     <string name="help_tip_clipboard_privacy_step_2">Utilice el guardado solo en el portapapeles cuando desee deliberadamente que el resultado evite el almacenamiento.</string>
-    <string name="help_tip_clipboard_privacy_step_3">Borre o reemplace el portapapeles después de manipular texto confidencial, datos QR o cargas útiles Base64.</string>
+    <string name="help_tip_clipboard_privacy_step_3">Desactiva «Anclaje automático» para dejar de copiar los resultados futuros. Para evitar entradas automáticas no deseadas, usa el ajuste independiente «Permitir pegado automático desde el portapapeles».</string>
     <string name="help_tip_color_formats_title">Formatos de color</string>
     <string name="help_tip_color_formats_subtitle">Comprenda los valores de color HEX, RGB, HSV, alfa y copiados antes de pegarlos en otro lugar</string>
     <string name="help_tip_color_formats_page_title">Copie el formato que espera el objetivo.</string>
@@ -4535,7 +4535,7 @@
     <string name="help_tip_raw_development_page_title">Elija un punto de partida confiable</string>
     <string name="help_tip_raw_development_description">Los archivos RAW contienen datos de sensores en lugar de una fotografía terminada, por lo que el primer renderizado depende de la configuración de revelado. El balance de blancos de la cámara, la orientación, el brillo y la vista previa integrada pueden hacer que el mismo archivo parezca muy diferente. Comience con configuraciones que revelen fielmente la imagen y luego realice correcciones creativas en el editor después de la conversión.</string>
     <string name="help_tip_raw_development_step_1">Mantenga habilitados el balance de blancos de la cámara y la orientación automática cuando desee el punto de partida más cercano a la representación prevista de la cámara.</string>
-    <string name="help_tip_raw_development_step_2">Utilice la vista previa integrada cuando la navegación rápida sea más importante que inspeccionar el resultado completo; deshabilítelo al evaluar la conversión RAW real.</string>
+    <string name="help_tip_raw_development_step_2">Elige «Personalizado» para usar multiplicadores independientes de rojo, verde, azul y segundo verde, cada uno de 0,1 a 4. Haz pequeños ajustes y compara el mismo archivo de origen.</string>
     <string name="help_tip_raw_development_step_3">Deje activado el brillo automático para una primera pasada neutra y luego utilice la compensación de exposición cuando toda la imagen necesite un cambio deliberado.</string>
     <string name="help_tip_raw_development_page_2_title">Protege los detalles y colores brillantes</string>
     <string name="help_tip_raw_development_page_2_description">Un archivo RAW a menudo contiene información destacada que un renderizado simple recorta demasiado pronto. La recuperación de luces puede preservar cielos, ventanas, metales y telas brillantes, mientras que el espacio de color de salida determina con qué amplitud se representan esos colores en la imagen convertida. Una recuperación fuerte puede cambiar los colores o crear artefactos, así que inspeccione los puntos destacados importantes con un zoom útil.</string>
@@ -5056,7 +5056,7 @@
     <string name="jxl_type_merge_sub">Combine múltiples clips JXL animados en una sola animación</string>
     <string name="animation_clips_order">Orden de los clips de animación</string>
     <string name="palette_pdf">Paleta PDF</string>
-    <string name="palette_pdf_sub">Organice los colores de la paleta y una imagen de origen opcional en una hoja de contactos PDF</string>
+    <string name="palette_pdf_sub">Organiza los colores de la paleta y una imagen de origen opcional en una hoja de contactos PDF</string>
     <string name="palette_pdf_include_image">Incluir imagen de origen</string>
     <string name="palette_pdf_include_image_sub">Coloque la imagen de origen encima de la cuadrícula de colores en la primera página.</string>
     <string name="palette_pdf_show_names">Mostrar nombres de colores</string>
@@ -5064,7 +5064,7 @@
     <string name="palette_pdf_show_filename">Mostrar nombre de archivo fuente</string>
     <string name="palette_pdf_show_filename_sub">Coloque el nombre del archivo fuente en la parte superior de cada página.</string>
     <string name="palette_pdf_show_palette_name">Mostrar nombre de la paleta</string>
-    <string name="palette_pdf_show_palette_name_sub">Coloque el nombre almacenado dentro de la paleta debajo del nombre del archivo</string>
+    <string name="palette_pdf_show_palette_name_sub">Coloca el nombre almacenado dentro de la paleta debajo del nombre del archivo</string>
     <string name="palette_pdf_selected_file">Archivo de paleta seleccionado</string>
     <string name="palette_pdf_page_margin">Márgenes de página</string>
     <string name="palette_pdf_color_spacing">Espaciado de colores</string>
@@ -5532,13 +5532,13 @@
     <string name="screenshot_framing_shadow">Sombra suave</string>
     <string name="screenshot_framing_shadow_sub">Levanta la imagen sobre el fondo.</string>
     <string name="screenshot_framing_shadow_opacity">Opacidad de las sombras</string>
-    <string name="weblate_info_sub">Puedes ayudar a traducir Image Toolbox en Weblate. Mejore las traducciones existentes o agregue su idioma para que la aplicación esté disponible para más personas.</string>
+    <string name="weblate_info_sub">Puedes ayudar a traducir Image Toolbox en Weblate. Mejora las traducciones existentes o agrega tu idioma para que la aplicación esté disponible para más personas.</string>
     <string name="understood">Entiendo</string>
     <string name="open">Abierto</string>
     <string name="dialog_position">Posición del diálogo</string>
     <string name="dialog_position_sub">Elija dónde aparecen los cuadros de diálogo en la pantalla</string>
     <string name="help_tip_gallery_search_title">Búsqueda semántica de fotografías en la Galería</string>
-    <string name="help_tip_gallery_search_subtitle">Encuentre fotos por su contenido y explore categorías automáticas. La búsqueda de nombres de archivos siempre está disponible</string>
+    <string name="help_tip_gallery_search_subtitle">Encuentra fotos por su contenido y explora categorías automáticas. La búsqueda por nombre de archivo siempre está disponible</string>
     <string name="help_tip_gallery_search_page_title">Activar la búsqueda semántica de fotografías</string>
     <string name="help_tip_gallery_search_description">La búsqueda semántica de fotografías encuentra fotografías según lo que contienen: describe objetos, personas o una escena. No es necesario agregar títulos ni etiquetas. También agrupa fotografías en categorías automáticas. Disponible en Android 8 y versiones posteriores en la herramienta Galería y cuando la fuente de la imagen está configurada en Selector integrado.</string>
     <string name="help_tip_gallery_search_step_1">Abra Configuración → Galería y active la búsqueda semántica de fotografías. También puede activarlo usando el botón Configuración de búsqueda al lado del campo de búsqueda en la Galería o el Selector integrado.</string>
@@ -5644,7 +5644,7 @@
     <string name="gallery_search_auto">Búsqueda semántica de fotografías.</string>
     <string name="gallery_search_auto_sub">Encuentre fotos según lo que contienen y explore categorías automáticas en la Galería y el Selector integrado. La primera configuración requiere una descarga de aproximadamente 227 MB.</string>
     <string name="gallery_search_queued">Esperando preparar fotos…</string>
-    <string name="gallery_search_update_queued">Esperando actualizar la búsqueda de fotos...</string>
+    <string name="gallery_search_update_queued">Esperando actualizar la búsqueda de fotos…</string>
     <string name="gallery_search_permission">Permitir el acceso a fotografías para búsqueda semántica</string>
     <string name="gallery_search_contents">Búsqueda semántica de fotografías.</string>
     <string name="gallery_search_settings">Configuración de búsqueda</string>
@@ -5654,7 +5654,7 @@
     <string name="gallery_search_downloading">Descargando archivos para análisis fotográfico…</string>
     <string name="gallery_search_indexing">Preparando fotos: %1$d de %2$d</string>
     <string name="gallery_search_indexed">Fotos preparadas: %1$d</string>
-    <string name="gallery_search_searching">Buscando contenido de fotos...</string>
+    <string name="gallery_search_searching">Buscando contenido de fotos…</string>
     <string name="gallery_search_clear">Eliminar datos de búsqueda</string>
     <string name="gallery_search_clear_description">¿Desactivar la búsqueda semántica de fotografías y eliminar los archivos descargados y los datos de búsqueda guardados? Se conservarán sus fotos, categorías y configuraciones de umbral. La búsqueda de nombres de archivos seguirá funcionando.</string>
     <string name="snap_to_grid">Ajustar a la cuadrícula</string>
@@ -5922,8 +5922,8 @@
     <string name="help_tip_exif_removal_step_1">Seleccione las imágenes para limpiar y revisar el lote antes de guardar. Utilice Editar EXIF cuando necesite inspeccionar o cambiar campos particulares.</string>
     <string name="help_tip_exif_removal_step_2">Guarde copias limpias e inspeccione un archivo exportado en el visor de metadatos. Los metadatos admitidos y el comportamiento del contenedor difieren según el formato.</string>
     <string name="help_tip_exif_removal_step_3">Verifique los nombres de los archivos y el contenido visible por separado. No sobrescriba el único original si puede necesitar la información de la cámara más adelante.</string>
-    <string name="help_tip_exif_removal_presets">Para limpiar metadatos, elija Eliminar EXIF ​​y seleccione un ajuste preestablecido como Privacidad o Solo ubicación. Utilice Personalizado para elegir campos individuales para eliminar.</string>
-    <string name="help_tip_exif_replacement_description">Para reemplazar metadatos, elija Reemplazar EXIF ​​y seleccione un perfil de cámara o edite la plantilla personalizada. En la configuración de generación puede configurar la fecha y el GPS o reutilizar los mismos valores para el lote.</string>
+    <string name="help_tip_exif_removal_presets">Para limpiar metadatos, elige «Eliminar EXIF» y selecciona un ajuste preestablecido como «Privacidad» o «Solo ubicación». Usa «Personalizado» para elegir los campos individuales que quieras eliminar.</string>
+    <string name="help_tip_exif_replacement_description">Para reemplazar metadatos, elige «Reemplazar EXIF» y selecciona un perfil de cámara o edita la plantilla personalizada. En los ajustes de generación puedes configurar la fecha y el GPS o reutilizar los mismos valores para el lote.</string>
     <string name="help_tip_exif_replacement_step">Guarde copias e inspeccione los metadatos resultantes en el visor. Verifique los nombres de archivos y el texto visible por separado antes de compartirlos.</string>
     <string name="help_tip_gallery_workflow_title">Explorar y seleccionar en la Galería</string>
     <string name="help_tip_gallery_workflow_subtitle">Utilice álbumes, vistas previas, selección y búsqueda semántica juntos</string>
@@ -6023,7 +6023,7 @@
     <string name="help_tip_ocr_page_2_step_1">Elija los idiomas presentes en la página. Los datos de idiomas adicionales no relacionados no mejoran automáticamente el reconocimiento.</string>
     <string name="help_tip_ocr_page_2_step_2">Recorta áreas no relacionadas, endereza la página y evita resaltados recortados. Un fuerte enfoque o umbralización pueden borrar trazos de letras finas.</string>
     <string name="help_tip_ocr_page_2_step_3">Revise nombres, números y saltos de línea antes de copiar o exportar. Un PDF con capacidad de búsqueda puede contener errores de reconocimiento incluso cuando su página visible parece correcta.</string>
-    <string name="help_tip_svg_ascii_page_2_title">¿Qué puede preservar la conversión de vectores?</string>
+    <string name="help_tip_svg_ascii_page_2_title">Lo que la conversión vectorial puede preservar</string>
     <string name="help_tip_svg_ascii_page_2_description">SVG describe formas en lugar de una cuadrícula de píxeles fija. Convertir una fotografía en vectores se aproxima a su apariencia; no recupera un dibujo vectorial original ni garantiza un archivo más pequeño.</string>
     <string name="help_tip_svg_ascii_page_2_step_1">Comience con una silueta clara, un logotipo o un gráfico de colores limitados cuando desee formas limpias. La textura fotográfica puede generar muchos caminos pequeños.</string>
     <string name="help_tip_svg_ascii_page_2_step_2">Equilibra el detalle con la simplicidad en los controles de conversión disponibles. Inspeccione líneas finas y pequeños agujeros en varios niveles de zoom.</string>
@@ -7521,11 +7521,11 @@
     <string name="help_tip_face_privacy_step_2">Toque Detectar rostros para marcar rostros automáticamente. Elija YuNet o UltraFace; Es posible que el detector necesite descargar su modelo la primera vez que lo use. Verifique el resultado porque la detección puede pasar por alto rostros.</string>
     <string name="help_tip_face_privacy_step_3">Dibuja manualmente las caras omitidas u otras áreas. Ajuste el radio de desenfoque o el tamaño de píxel y deshaga las marcas incorrectas. Para texto y matrículas, utilice un pincel opaco para cubrir todo el detalle.</string>
     <string name="help_tip_face_privacy_step_4">Inspeccione cada área cubierta en tamaño completo, luego guarde y comparta la copia editada. Mantenga el original separado si aún contiene información privada.</string>
-    <string name="assistant_thinking">Preparando una respuesta...</string>
+    <string name="assistant_thinking">Preparando una respuesta…</string>
     <string name="assistant_generation_timeout">La respuesta tardó demasiado. Pruebe con un modelo más pequeño o una pregunta más breve.</string>
     <string name="assistant_file_size_already_fits">El archivo ocupa %1$s bytes y ya cumple el límite de %2$s (%3$s bytes). No necesita compresión.</string>
     <string name="assistant_clarification">¿Qué quieres cambiar o saber? Añade una imagen, el nombre de una herramienta o el contexto del término.</string>
-    <string name="assistant_capabilities">Puedo explicar las herramientas y los ajustes de ImageToolbox, responder preguntas generales y buscar fotos por contenido visible, personas identificadas, exclusiones, fechas, álbum o nombre de archivo. La búsqueda requiere acceso a las fotos; buscar contenido y personas también requiere modelos de búsqueda e indexación. Explico los cambios; tú los aplicas en las herramientas.</string>
+    <string name="assistant_capabilities">- Explico cómo redimensionar, recortar, convertir y configurar ajustes.\n- Respondo preguntas generales.\n- Busco fotos por contenido y filtros.</string>
     <string name="assistant_capabilities_text">El modelo seleccionado trabaja con texto y metadatos de archivos. Elige Vision para preguntar por el contenido de una foto.</string>
     <string name="assistant_capabilities_vision">Con el modelo seleccionado puedes adjuntar una foto y preguntar por su contenido visible o posibles cambios.</string>
     <string name="assistant_scope">Ayudo con ImageToolbox: editando imágenes y archivos, eligiendo herramientas y cambiando la configuración de la aplicación.</string>
@@ -7643,7 +7643,7 @@
     <string name="style_presets_sub">Guardar o aplicar un estilo</string>
     <string name="save_style_preset">Guardar estilo</string>
     <string name="delete_style_preset">Eliminar estilo</string>
-    <string name="delete_style_preset_sub">¿Eliminar el estilo “%1$s”?</string>
+    <string name="delete_style_preset_sub">¿Eliminar el estilo «%1$s» de los estilos guardados? Tus ajustes actuales se mantendrán tal como están.</string>
     <string name="code_preview_transparent_background">fondo transparente</string>
     <string name="filter_help_adaptive_binarization">Separa la tinta y el papel bajo iluminación desigual utilizando estadísticas de brillo locales.</string>
     <string name="filter_help_agx_tone_mapping">Elimina las luces y controla la saturación con la curva de tono analítica AgX.</string>
@@ -9442,4 +9442,6 @@
     <string name="app_background_waterfall">Cascada</string>
     <string name="no_app_themes">Aún no hay temas</string>
     <string name="copy_palette_hex_sub">Copie todos los colores al portapapeles, un código HEX por línea</string>
+    <string name="select_text">Seleccionar texto</string>
+    <string name="select_text_sub">Copiar texto directamente desde la imagen</string>
 </resources>
