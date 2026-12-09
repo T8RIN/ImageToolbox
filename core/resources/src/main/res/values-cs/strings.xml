@@ -9444,4 +9444,7 @@
     <string name="app_background_waterfall">Vodopád</string>
     <string name="no_app_themes">Zatím žádná témata</string>
     <string name="copy_palette_hex_sub">Zkopírujte všechny barvy do schránky, jeden HEX kód na řádek</string>
+    <string name="select_text">Vyberte text</string>
+    <string name="select_text_sub">Zkopírujte text přímo z obrázku</string>
+    <string name="markup_reset_text_box">Obnovit velikost textového pole</string>
 </resources>

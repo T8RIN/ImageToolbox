@@ -93,7 +93,7 @@ internal fun MarkupLayersComponent.dragLayerHandle(
                     value == extent -> text
                     horizontal -> text.copy(widthRatio = value.toFloat() / canvas.width)
                     else -> text.copy(
-                        widthRatio = text.widthRatio ?: initial.width.toFloat() / canvas.width,
+                        widthRatio = text.widthRatio ?: (initial.width.toFloat() / canvas.width),
                         heightRatio = value.toFloat() / canvas.height
                     )
                 }

@@ -9442,4 +9442,7 @@
     <string name="app_background_waterfall">Cascada</string>
     <string name="no_app_themes">Encara no hi ha temes</string>
     <string name="copy_palette_hex_sub">Copieu tots els colors al porta-retalls, un codi HEX per línia</string>
+    <string name="select_text">Seleccioneu el text</string>
+    <string name="select_text_sub">Copia el text directament de la imatge</string>
+    <string name="markup_reset_text_box">Restableix la mida del quadre de text</string>
 </resources>

@@ -9442,4 +9442,7 @@
     <string name="app_background_waterfall">அருவி</string>
     <string name="no_app_themes">இதுவரை தீம்கள் இல்லை</string>
     <string name="copy_palette_hex_sub">எல்லா வண்ணங்களையும் கிளிப்போர்டுக்கு நகலெடுக்கவும், ஒரு வரிக்கு ஒரு ஹெக்ஸ் குறியீடு</string>
+    <string name="select_text">உரையைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="select_text_sub">படத்திலிருந்து நேரடியாக உரையை நகலெடுக்கவும்</string>
+    <string name="markup_reset_text_box">உரை பெட்டியின் அளவை மீட்டமைக்கவும்</string>
 </resources>

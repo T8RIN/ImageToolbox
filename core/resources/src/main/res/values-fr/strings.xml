@@ -9442,4 +9442,7 @@
     <string name="app_background_waterfall">Cascade</string>
     <string name="no_app_themes">Aucun thème pour l\'instant</string>
     <string name="copy_palette_hex_sub">Copiez toutes les couleurs dans le presse-papiers, un code HEX par ligne</string>
+    <string name="select_text">Sélectionnez le texte</string>
+    <string name="select_text_sub">Copiez le texte directement à partir de l\'image</string>
+    <string name="markup_reset_text_box">Réinitialiser la taille de la zone de texte</string>
 </resources>

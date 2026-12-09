@@ -9441,4 +9441,7 @@
     <string name="app_background_waterfall">滝</string>
     <string name="no_app_themes">まだテーマがありません</string>
     <string name="copy_palette_hex_sub">すべての色をクリップボードにコピーします (1 行に 1 進コードを 1 つずつ)</string>
+    <string name="select_text">テキストを選択</string>
+    <string name="select_text_sub">画像からテキストを直接コピーする</string>
+    <string name="markup_reset_text_box">テキストボックスのサイズをリセットする</string>
 </resources>

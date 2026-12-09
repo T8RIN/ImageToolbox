@@ -9443,4 +9443,7 @@
     <string name="app_background_waterfall">Водопад</string>
     <string name="no_app_themes">Још нема тема</string>
     <string name="copy_palette_hex_sub">Копирајте све боје у међуспремник, један ХЕКС код по реду</string>
+    <string name="select_text">Изаберите текст</string>
+    <string name="select_text_sub" />
+    <string name="markup_reset_text_box">Ресетујте величину оквира за текст</string>
 </resources>

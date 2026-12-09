@@ -9443,4 +9443,7 @@
     <string name="app_background_waterfall">Cachoeira</string>
     <string name="no_app_themes">Ainda não há temas</string>
     <string name="copy_palette_hex_sub">Copie todas as cores para a área de transferência, um código HEX por linha</string>
+    <string name="select_text">Selecione o texto</string>
+    <string name="select_text_sub">Copie o texto diretamente da imagem</string>
+    <string name="markup_reset_text_box">Redefinir tamanho da caixa de texto</string>
 </resources>

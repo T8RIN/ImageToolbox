@@ -9442,4 +9442,7 @@
     <string name="app_background_waterfall">జలపాతం</string>
     <string name="no_app_themes">ఇంకా థీమ్‌లు లేవు</string>
     <string name="copy_palette_hex_sub">క్లిప్‌బోర్డ్‌కి అన్ని రంగులను కాపీ చేయండి, ఒక్కో పంక్తికి ఒక HEX కోడ్</string>
+    <string name="select_text">వచనాన్ని ఎంచుకోండి</string>
+    <string name="select_text_sub">చిత్రం నుండి నేరుగా వచనాన్ని కాపీ చేయండి</string>
+    <string name="markup_reset_text_box">టెక్స్ట్ బాక్స్ పరిమాణాన్ని రీసెట్ చేయండి</string>
 </resources>

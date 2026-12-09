@@ -9442,4 +9442,7 @@
     <string name="app_background_waterfall">জলপ্রপাত</string>
     <string name="no_app_themes">এখনো কোনো থিম নেই</string>
     <string name="copy_palette_hex_sub">ক্লিপবোর্ডে সমস্ত রং কপি করুন, প্রতি লাইনে একটি HEX কোড</string>
+    <string name="select_text">পাঠ্য নির্বাচন করুন</string>
+    <string name="select_text_sub">ছবি থেকে সরাসরি টেক্সট কপি করুন</string>
+    <string name="markup_reset_text_box">পাঠ্য বাক্সের আকার পুনরায় সেট করুন</string>
 </resources>

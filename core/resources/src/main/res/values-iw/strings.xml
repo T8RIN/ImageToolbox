@@ -9444,4 +9444,7 @@
     <string name="app_background_waterfall">מַפַּל מַיִם</string>
     <string name="no_app_themes">עדיין אין ערכות נושא</string>
     <string name="copy_palette_hex_sub">העתק את כל הצבעים ללוח, קוד HEX אחד בכל שורה</string>
+    <string name="select_text">בחר טקסט</string>
+    <string name="select_text_sub">העתק טקסט ישירות מהתמונה</string>
+    <string name="markup_reset_text_box">אפס את גודל תיבת הטקסט</string>
 </resources>

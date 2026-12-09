@@ -9444,4 +9444,7 @@
     <string name="app_background_waterfall">Krioklys</string>
     <string name="no_app_themes">Dar nėra temų</string>
     <string name="copy_palette_hex_sub">Nukopijuokite visas spalvas į mainų sritį, po vieną HEX kodą eilutėje</string>
+    <string name="select_text">Pasirinkite tekstą</string>
+    <string name="select_text_sub">Nukopijuokite tekstą tiesiai iš paveikslėlio</string>
+    <string name="markup_reset_text_box">Iš naujo nustatyti teksto laukelio dydį</string>
 </resources>

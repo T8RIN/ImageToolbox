@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources xmlns:tools="http://schemas.android.com/tools">
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">Algo salió mal: %1$s</string>
     <string name="size">Tamaño %1$s</string>
     <string name="loading">Cargando…</string>
@@ -9444,4 +9445,5 @@
     <string name="copy_palette_hex_sub">Copie todos los colores al portapapeles, un código HEX por línea</string>
     <string name="select_text">Seleccionar texto</string>
     <string name="select_text_sub">Copiar texto directamente desde la imagen</string>
+    <string name="markup_reset_text_box">Restablecer el tamaño del cuadro de texto</string>
 </resources>
