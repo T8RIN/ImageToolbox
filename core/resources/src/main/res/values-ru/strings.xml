@@ -1523,6 +1523,7 @@
     <string name="webp_type_to_webp">Изображения в WEBP</string>
     <string name="select_webp_image_to_start">Выберите изображение WEBP, чтобы начать</string>
     <string name="default_draw_color">Цвет рисования по умолчанию</string>
+    <string name="default_paint_alpha">Прозрачность кисти по умолчанию</string>
     <string name="manage_storage_extra_types_sub">Разрешите доступ ко всем файлам для просмотра JXL, QOI и других изображений, которые не распознаются системой Android как файлы изображений. Без предоставления разрешения вы не сможете увидеть эти изображения здесь</string>
     <string name="default_draw_path_mode">Режим рисования пути по умолчанию</string>
     <string name="add_timestamp_sub">Включает добавление временной метки к имени выходного файла</string>

@@ -614,6 +614,12 @@ sealed class Setting(
     )
 
     @Serializable
+    data object DefaultDrawAlpha : Setting(
+        title = R.string.default_paint_alpha,
+        subtitle = null
+    )
+
+    @Serializable
     data object AutoHdr : Setting(
         title = R.string.auto_hdr,
         subtitle = R.string.auto_hdr_sub

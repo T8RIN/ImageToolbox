@@ -173,7 +173,7 @@ fun DrawEditOption(
         var isGradientEnabled by rememberSaveable { mutableStateOf(false) }
 
         var alpha by rememberSaveable(drawMode) {
-            mutableFloatStateOf(if (drawMode is DrawMode.Highlighter) 0.4f else 1f)
+            mutableFloatStateOf(drawMode.initialAlpha(settingsState.defaultDrawAlpha))
         }
         var showLineAngle by rememberSaveable { mutableStateOf(false) }
         var brushSoftness by rememberSaveable(drawMode, stateSaver = PtSaver) {
@@ -339,7 +339,7 @@ fun DrawEditOption(
                         )
                     }
                     AnimatedVisibility(
-                        visible = drawMode !is DrawMode.Neon && drawMode !is DrawMode.PathEffect && drawMode !is DrawMode.SpotHeal && drawMode !is DrawMode.Warp,
+                        visible = drawMode.supportsAlpha,
                         enter = fadeIn() + expandVertically(),
                         exit = fadeOut() + shrinkVertically(),
                         modifier = Modifier.fillMaxWidth()

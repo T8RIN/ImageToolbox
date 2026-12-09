@@ -229,6 +229,7 @@ internal fun Preferences.toSettingsState(
     } ?: default.switchType,
     defaultDrawLineWidth = this[DEFAULT_DRAW_LINE_WIDTH]
         ?: default.defaultDrawLineWidth,
+    defaultDrawAlpha = this[DEFAULT_DRAW_ALPHA] ?: default.defaultDrawAlpha,
     oneTimeSaveLocations = this[ONE_TIME_SAVE_LOCATIONS]?.split(", ")
         ?.mapNotNull { string ->
             OneTimeSaveLocation.fromString(string)?.takeIf {

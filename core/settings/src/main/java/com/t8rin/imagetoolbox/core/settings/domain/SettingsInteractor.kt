@@ -282,6 +282,8 @@ interface SettingsInteractor : SimpleSettingsInteractor {
 
     suspend fun setDefaultDrawLineWidth(value: Float)
 
+    suspend fun setDefaultDrawAlpha(value: Float)
+
     suspend fun toggleOpenEditInsteadOfPreview()
 
     suspend fun toggleAutoHdr()

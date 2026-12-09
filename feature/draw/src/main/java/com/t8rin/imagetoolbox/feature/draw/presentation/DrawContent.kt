@@ -186,7 +186,7 @@ fun DrawContent(
     val isRenderReady = renderedPaths == paths
 
     var alpha by rememberSaveable(component.drawBehavior, drawMode) {
-        mutableFloatStateOf(if (drawMode is DrawMode.Highlighter) 0.4f else 1f)
+        mutableFloatStateOf(drawMode.initialAlpha(settingsState.defaultDrawAlpha))
     }
 
     var brushSoftness by rememberSaveable(component.drawBehavior, drawMode, stateSaver = PtSaver) {

@@ -212,6 +212,7 @@ sealed class SettingsGroup(
             Setting.LockDrawOrientation,
             Setting.DefaultDrawLineWidth,
             Setting.DefaultDrawColor,
+            Setting.DefaultDrawAlpha,
             Setting.DefaultDrawPathMode,
             Setting.Magnifier,
             Setting.MagnifierDot,

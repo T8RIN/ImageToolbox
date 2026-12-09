@@ -65,6 +65,15 @@ sealed class DrawMode(open val ordinal: Int) {
         val previewClearToken: Long = 0L
     ) : DrawMode(9)
 
+    val supportsAlpha: Boolean
+        get() = this is Pen || this is Highlighter || this is Text || this is Image
+
+    fun initialAlpha(defaultAlpha: Float?): Float = when {
+        supportsAlpha && defaultAlpha != null -> defaultAlpha
+        this is Highlighter -> 0.4f
+        else -> 1f
+    }
+
     companion object {
         val entries by lazy {
             listOf(

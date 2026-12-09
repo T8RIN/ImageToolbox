@@ -588,6 +588,8 @@ class SettingsComponent @AssistedInject internal constructor(
 
     fun setDefaultDrawLineWidth(value: Float) = settingsScope { setDefaultDrawLineWidth(value) }
 
+    fun setDefaultDrawAlpha(value: Float) = settingsScope { setDefaultDrawAlpha(value) }
+
     fun toggleOpenEditInsteadOfPreview() = settingsScope { toggleOpenEditInsteadOfPreview() }
 
     fun toggleAutoHdr() = settingsScope {

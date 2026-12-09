@@ -204,7 +204,7 @@ internal fun DrawContentControls(
             )
         }
         AnimatedVisibility(
-            visible = drawMode !is DrawMode.Neon && drawMode !is DrawMode.PathEffect && drawMode !is DrawMode.SpotHeal && drawMode !is DrawMode.Warp,
+            visible = drawMode.supportsAlpha,
             enter = fadeIn() + expandVertically(),
             exit = fadeOut() + shrinkVertically(),
             modifier = Modifier.fillMaxWidth()

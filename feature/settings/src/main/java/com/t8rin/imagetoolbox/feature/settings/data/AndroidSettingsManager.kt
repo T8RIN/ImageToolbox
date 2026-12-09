@@ -131,6 +131,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.COPY_TO_CLIPBOARD_MODE
 import com.t8rin.imagetoolbox.feature.settings.data.keys.CROP_OVERLAY_DRAGGABLE
 import com.t8rin.imagetoolbox.feature.settings.data.keys.CUSTOM_ASPECT_RATIOS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.CUSTOM_FONTS
+import com.t8rin.imagetoolbox.feature.settings.data.keys.DEFAULT_DRAW_ALPHA
 import com.t8rin.imagetoolbox.feature.settings.data.keys.DEFAULT_DRAW_COLOR
 import com.t8rin.imagetoolbox.feature.settings.data.keys.DEFAULT_DRAW_LINE_WIDTH
 import com.t8rin.imagetoolbox.feature.settings.data.keys.DEFAULT_DRAW_PATH_MODE
@@ -1102,6 +1103,10 @@ internal class AndroidSettingsManager @Inject constructor(
 
     override suspend fun setDefaultDrawLineWidth(value: Float) = edit {
         it[DEFAULT_DRAW_LINE_WIDTH] = value
+    }
+
+    override suspend fun setDefaultDrawAlpha(value: Float) = edit {
+        it[DEFAULT_DRAW_ALPHA] = value
     }
 
     override suspend fun setOneTimeSaveLocations(

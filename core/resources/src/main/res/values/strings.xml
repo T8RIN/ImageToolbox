@@ -2518,6 +2518,7 @@
     <string name="manage_storage_extra_types">No full access to files</string>
     <string name="manage_storage_extra_types_sub">Allow all files access to see JXL, QOI and other images that are not recognized as images on Android. Without the permission Image Toolbox is unable to show those images</string>
     <string name="default_draw_color">Default Draw Color</string>
+    <string name="default_paint_alpha">Default Paint Alpha</string>
     <string name="default_draw_path_mode">Default Draw Path Mode</string>
     <string name="add_timestamp">Add Timestamp</string>
     <string name="add_timestamp_sub">Enables Timestamp adding to the output filename</string>

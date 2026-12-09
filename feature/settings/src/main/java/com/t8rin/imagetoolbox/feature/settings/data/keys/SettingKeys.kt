@@ -148,6 +148,7 @@ internal val ALLOW_COLLAPSING_SETTINGS_GROUPS =
     booleanPreferencesKey("ALLOW_COLLAPSING_SETTINGS_GROUPS")
 internal val SWITCH_TYPE = intPreferencesKey("SWITCH_TYPE")
 internal val DEFAULT_DRAW_LINE_WIDTH = floatPreferencesKey("DEFAULT_DRAW_LINE_WIDTH")
+internal val DEFAULT_DRAW_ALPHA = floatPreferencesKey("DEFAULT_DRAW_ALPHA")
 internal val ONE_TIME_SAVE_LOCATIONS = stringPreferencesKey("ONE_TIME_SAVE_LOCATIONS")
 internal val OPEN_EDIT_INSTEAD_OF_PREVIEW = booleanPreferencesKey("OPEN_EDIT_INSTEAD_OF_PREVIEW")
 internal val AUTO_HDR_ENABLED = booleanPreferencesKey("AUTO_HDR_ENABLED")

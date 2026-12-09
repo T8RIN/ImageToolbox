@@ -650,6 +650,10 @@ internal fun SettingItem(
                 DefaultDrawLineWidthSettingItem(onValueChange = component::setDefaultDrawLineWidth)
             }
 
+            Setting.DefaultDrawAlpha -> {
+                DefaultDrawAlphaSettingItem(onValueChange = component::setDefaultDrawAlpha)
+            }
+
             Setting.AutoHdr -> {
                 AutoHdrSettingItem(onClick = component::toggleAutoHdr)
             }
