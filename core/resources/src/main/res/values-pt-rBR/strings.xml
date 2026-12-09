@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">Algo deu errado: %1$s</string>
     <string name="size">Tamanho %1$s</string>
     <string name="loading">Carregando…</string>
@@ -5923,8 +5922,8 @@
     <string name="help_tip_exif_removal_step_1">Selecione as imagens a serem limpas e revise o lote antes de salvar. Use Editar EXIF quando precisar inspecionar ou alterar campos específicos.</string>
     <string name="help_tip_exif_removal_step_2">Salve cópias limpas e inspecione um arquivo exportado no visualizador de metadados. Os metadados suportados e o comportamento do contêiner diferem entre formatos.</string>
     <string name="help_tip_exif_removal_step_3">Verifique os nomes dos arquivos e o conteúdo visível separadamente. Não substitua o único original se precisar das informações da câmera posteriormente.</string>
-    <string name="help_tip_exif_removal_presets">Para limpar metadados, escolha Excluir EXIF ​​e selecione uma predefinição como Privacidade ou Apenas localização. Use Personalizado para escolher campos individuais a serem removidos.</string>
-    <string name="help_tip_exif_replacement_description">Para substituir metadados, escolha Substituir EXIF ​​e selecione um perfil de câmera ou edite o modelo personalizado. Nas configurações de geração você pode definir a data e o GPS ou reutilizar os mesmos valores para o lote.</string>
+    <string name="help_tip_exif_removal_presets">Para limpar os metadados, selecione “Excluir EXIF” e escolha uma predefinição, como “Privacidade” ou “Apenas localização”. Use a opção “Personalizado” para selecionar campos específicos a serem removidos.</string>
+    <string name="help_tip_exif_replacement_description">Para substituir os metadados, escolha “Substituir EXIF” e selecione um perfil de câmera ou edite o modelo personalizado. Nas configurações de geração, você pode definir a data e o GPS ou reutilizar os mesmos valores para o lote.</string>
     <string name="help_tip_exif_replacement_step">Salve cópias e inspecione os metadados resultantes no visualizador. Verifique os nomes dos arquivos e o texto visível separadamente antes de compartilhar.</string>
     <string name="help_tip_gallery_workflow_title">Navegue e selecione na Galeria</string>
     <string name="help_tip_gallery_workflow_subtitle">Use álbuns, visualizações, seleção e pesquisa semântica juntos</string>
