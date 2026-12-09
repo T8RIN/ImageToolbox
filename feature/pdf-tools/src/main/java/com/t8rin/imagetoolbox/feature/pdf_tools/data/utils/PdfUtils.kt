@@ -156,7 +156,7 @@ internal fun PDDocument.importPagesForCopy(sourcePages: List<PDPage>): List<PDPa
                     setItem(COSName.DEST, remapDestination(destination))
                 }
                 val action = getDictionaryObject(COSName.A) as? COSDictionary
-                if (action?.getCOSName(COSName.S) == COSName.getPDFName("GoTo")) {
+                if (action != null && action.getCOSName(COSName.S) == COSName.getPDFName("GoTo")) {
                     setItem(COSName.A, COSDictionary(action).apply {
                         setItem(COSName.D, remapDestination(action.getDictionaryObject(COSName.D)))
                     })
