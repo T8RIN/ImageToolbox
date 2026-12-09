@@ -32,6 +32,25 @@ import org.junit.Test
 class LayerSelectionFrameTest {
 
     @Test
+    fun fontSizeChangeKeepsTheMeasuredTextBox() {
+        val text = LayerType.Text.Default
+        val state = EditBoxState(
+            canvasSize = IntegerSize(400, 800),
+            contentSize = IntSize(160, 80),
+            scale = 2f
+        )
+        val resized = text.withFontSize(0.7f, state)
+        assertEquals(text.copy(size = 0.7f, widthRatio = 0.4f, heightRatio = 0.1f), resized)
+        assertEquals(text, text.withFontSize(text.size, state))
+
+        val wrapped = text.copy(widthRatio = 0.4005f)
+        assertEquals(
+            resized.copy(widthRatio = wrapped.widthRatio),
+            wrapped.withFontSize(0.7f, state)
+        )
+    }
+
+    @Test
     fun rotatedTextHasScaleCornersSeparateFromFontSizeAndRotation() {
         val layer = UiMarkupLayer(
             type = LayerType.Text.Default,

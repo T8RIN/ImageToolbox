@@ -268,7 +268,14 @@ internal fun EditLayerSheet(
                                 it.roundToTwoDigits()
                             },
                             onValueChange = {
-                                updateLayerContinuously(layer.copy(type = type.copy(size = it)))
+                                updateLayerContinuously(
+                                    layer.copy(
+                                        type = type.withFontSize(
+                                            it,
+                                            layer.state
+                                        )
+                                    )
+                                )
                             },
                             onValueChangeFinished = { _ -> finishContinuousEdit() },
                             valueRange = LayerType.Text.FontScaleRange,

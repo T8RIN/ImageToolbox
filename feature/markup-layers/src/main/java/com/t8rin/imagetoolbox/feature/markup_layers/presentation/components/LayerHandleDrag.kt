@@ -72,11 +72,13 @@ internal fun MarkupLayersComponent.dragLayerHandle(
             val initial = state.contentSize
             if (handle == LayerHandle.FontSize) {
                 val reference = minOf(canvas.width, canvas.height) * scale
+                var resizedText: LayerType.Text = text
                 return { point ->
                     val distance = start.y - point.y
                     val size =
                         (text.size + distance / reference).coerceIn(LayerType.Text.FontScaleRange)
-                    updateType(layer.id, text.copy(size = size))
+                    resizedText = resizedText.withFontSize(size, state)
+                    updateType(layer.id, resizedText)
                 }
             }
 
@@ -139,6 +141,20 @@ internal fun MarkupLayersComponent.dragLayerHandle(
             }
         }
     }
+}
+
+internal fun LayerType.Text.withFontSize(size: Float, state: EditBoxState): LayerType.Text {
+    if (size == this.size) return this
+    val box = state.contentSize
+    val canvas = state.canvasSize
+    if (box.width <= 0 || box.height <= 0 || canvas.width <= 0 || canvas.height <= 0) {
+        return copy(size = size)
+    }
+    return copy(
+        size = size,
+        widthRatio = widthRatio ?: (box.width.toFloat() / canvas.width),
+        heightRatio = heightRatio ?: (box.height.toFloat() / canvas.height)
+    )
 }
 
 internal fun UiMarkupLayer.dragShapeSide(
