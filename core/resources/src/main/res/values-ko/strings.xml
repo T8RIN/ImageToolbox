@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources>
+  -->
+
+<resources>
     <string name="pick_image">이미지 선택</string>
     <string name="width">너비 %1$s</string>
     <string name="height">높이 %1$s</string>
@@ -9443,4 +9444,5 @@
     <string name="select_text">텍스트 선택</string>
     <string name="select_text_sub">이미지에서 직접 텍스트 복사</string>
     <string name="markup_reset_text_box">텍스트 상자 크기 재설정</string>
+    <string name="default_paint_alpha">기본 페인트 알파</string>
 </resources>

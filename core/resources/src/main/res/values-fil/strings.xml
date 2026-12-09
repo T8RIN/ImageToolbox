@@ -9445,4 +9445,5 @@
     <string name="select_text">Pumili ng text</string>
     <string name="select_text_sub">Direktang kopyahin ang teksto mula sa larawan</string>
     <string name="markup_reset_text_box">I-reset ang laki ng text box</string>
+    <string name="default_paint_alpha">Default na Paint Alpha</string>
 </resources>

@@ -9444,4 +9444,5 @@
     <string name="select_text">テキストを選択</string>
     <string name="select_text_sub">画像からテキストを直接コピーする</string>
     <string name="markup_reset_text_box">テキストボックスのサイズをリセットする</string>
+    <string name="default_paint_alpha">デフォルトペイントアルファ</string>
 </resources>

@@ -9445,4 +9445,5 @@
     <string name="select_text">Välj text</string>
     <string name="select_text_sub">Kopiera text direkt från bilden</string>
     <string name="markup_reset_text_box">Återställ textrutans storlek</string>
+    <string name="default_paint_alpha">Standard Paint Alpha</string>
 </resources>

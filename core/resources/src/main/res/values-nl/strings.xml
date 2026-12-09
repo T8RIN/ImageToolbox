@@ -9445,4 +9445,5 @@
     <string name="select_text">Selecteer tekst</string>
     <string name="select_text_sub">Kopieer tekst rechtstreeks uit de afbeelding</string>
     <string name="markup_reset_text_box">Grootte van tekstvak opnieuw instellen</string>
+    <string name="default_paint_alpha">Standaard Paint Alpha</string>
 </resources>

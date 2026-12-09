@@ -9444,4 +9444,5 @@
     <string name="select_text">เลือกข้อความ</string>
     <string name="select_text_sub">คัดลอกข้อความโดยตรงจากรูปภาพ</string>
     <string name="markup_reset_text_box">รีเซ็ตขนาดกล่องข้อความ</string>
+    <string name="default_paint_alpha">เริ่มต้นสีอัลฟ่า</string>
 </resources>

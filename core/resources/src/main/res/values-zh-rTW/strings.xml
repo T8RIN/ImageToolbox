@@ -9444,4 +9444,5 @@
     <string name="select_text">選擇文字</string>
     <string name="select_text_sub">直接從圖像複製文字</string>
     <string name="markup_reset_text_box">重置文字方塊大小</string>
+    <string name="default_paint_alpha">預設繪製 Alpha</string>
 </resources>
