@@ -51,7 +51,7 @@ internal fun UiMarkupLayer.deepDuplicate(): UiMarkupLayer = UiMarkupLayer(
     )
 )
 
-internal fun UiMarkupLayer.renderCopy(): UiMarkupLayer = UiMarkupLayer(
+internal fun UiMarkupLayer.renderCopy(isActive: Boolean = false): UiMarkupLayer = UiMarkupLayer(
     id = id,
     type = type,
     visibleLineCount = visibleLineCount,
@@ -61,7 +61,7 @@ internal fun UiMarkupLayer.renderCopy(): UiMarkupLayer = UiMarkupLayer(
     isBackground = isBackground,
     groupedLayers = groupedLayers.map(UiMarkupLayer::renderCopy),
     state = state.copy(
-        isActive = false,
+        isActive = isActive,
         isInEditMode = false
     )
 )
@@ -99,6 +99,10 @@ internal data class GroupPreviewData(
 internal fun UiMarkupLayer.groupContentSize(): IntSize? = localLeafLayers()
     .combinedBounds()
     ?.toIntSize()
+
+internal fun UiMarkupLayer.visibleGroupBounds(): LayerBounds? = localLeafLayers()
+    .filter { it.state.isVisible }
+    .combinedBounds()
 
 internal fun UiMarkupLayer.canvasLeafLayers(
     canvasSize: IntegerSize = state.canvasSize,

@@ -2272,6 +2272,7 @@
     <string name="as_file">As file</string>
     <string name="save_as_file">Save as file</string>
     <string name="save_markup_project">Save project</string>
+    <string name="markup_reset_text_box">Reset text box size</string>
     <string name="save_markup_project_sub">Store layers, background and edit history in an editable project file</string>
     <string name="save_collage_project_sub">Keep the layout, original images and edit history in an editable project file</string>
     <string name="save_as_qr_code_image">Save as QR code image</string>

@@ -65,6 +65,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Percent
 import com.t8rin.imagetoolbox.core.resources.icons.Rectangle
 import com.t8rin.imagetoolbox.core.resources.icons.SkewMore
 import com.t8rin.imagetoolbox.core.resources.icons.StackSticky
+import com.t8rin.imagetoolbox.core.resources.icons.SwapHoriz
 import com.t8rin.imagetoolbox.core.resources.shapes.MaterialStarShape
 import com.t8rin.imagetoolbox.core.settings.presentation.model.toUiFont
 import com.t8rin.imagetoolbox.core.ui.theme.inverseByLuma
@@ -267,17 +268,35 @@ internal fun EditLayerSheet(
                                 it.roundToTwoDigits()
                             },
                             onValueChange = {
-                                updateLayerContinuously(
-                                    layer.copy(
-                                        type = type.copy(size = it)
-                                    )
-                                )
+                                updateLayerContinuously(layer.copy(type = type.copy(size = it)))
                             },
                             onValueChangeFinished = { _ -> finishContinuousEdit() },
-                            valueRange = 0.01f..1f,
+                            valueRange = LayerType.Text.FontScaleRange,
                             shape = ShapeDefaults.center,
                             containerColor = MaterialTheme.colorScheme.surface
                         )
+                        if (type.widthRatio != null || type.heightRatio != null) {
+                            Spacer(modifier = Modifier.height(4.dp))
+                            PreferenceItemOverload(
+                                title = stringResource(R.string.markup_reset_text_box),
+                                startIcon = {
+                                    Icon(Icons.Rounded.SwapHoriz, contentDescription = null)
+                                },
+                                onClick = {
+                                    updateLayerWithHistory(
+                                        layer.copy(
+                                            type = type.copy(
+                                                widthRatio = null,
+                                                heightRatio = null
+                                            )
+                                        )
+                                    )
+                                },
+                                shape = ShapeDefaults.center,
+                                modifier = Modifier.fillMaxWidth(),
+                                containerColor = MaterialTheme.colorScheme.surface
+                            )
+                        }
                         Spacer(modifier = Modifier.height(4.dp))
                         ColorAndGradientSelector(
                             selectionKey = layer.id,

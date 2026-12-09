@@ -52,6 +52,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.markup_layers.data.project.MarkupProjectExtension
 import com.t8rin.imagetoolbox.feature.markup_layers.data.project.isMarkupProject
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerType
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupLayer
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupLayersApplier
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupLayersParams
@@ -168,7 +169,7 @@ class MarkupLayersComponent @AssistedInject internal constructor(
         finalizePendingHistoryTransaction()
         if (!canUndo) return
 
-        val current = history.last()
+        val current = currentHistorySnapshot()
         val previous = history[history.lastIndex - 1]
 
         _history.value = history.dropLast(1)
@@ -277,6 +278,14 @@ class MarkupLayersComponent @AssistedInject internal constructor(
             layer.state.block()
             layer.coerceGroupToBounds()
         }
+    }
+
+    fun updateTextLineCount(layer: UiMarkupLayer, lineCount: Int) {
+        val index = layers.indexOfFirst { it.id == layer.id }
+        val current = layers.getOrNull(index) ?: return
+        if (current.type != layer.type) return
+
+        updateLayerAt(index, current.copy(visibleLineCount = lineCount), commitToHistory = false)
     }
 
     fun toggleLayerLock(layer: UiMarkupLayer) {
@@ -851,7 +860,7 @@ class MarkupLayersComponent @AssistedInject internal constructor(
         layers = layers.toProjectLayers(),
         lastLayers = history.dropLast(1).lastOrNull()?.projectLayers() ?: emptyList(),
         undoneLayers = redoHistory.lastOrNull()?.projectLayers() ?: emptyList(),
-        history = history.map { it.toProjectHistorySnapshot() },
+        history = (history.dropLast(1) + currentHistorySnapshot()).map { it.toProjectHistorySnapshot() },
         redoHistory = redoHistory.map { it.toProjectHistorySnapshot() }
     )
 
@@ -924,16 +933,11 @@ class MarkupLayersComponent @AssistedInject internal constructor(
         pendingHistorySnapshot = null
 
         val afterSnapshot = currentHistorySnapshot()
-        if (afterSnapshot == beforeSnapshot) return
+        if (afterSnapshot.hasSameEditsAs(beforeSnapshot)) return
 
         _history.update { states ->
-            val normalizedStates = when {
-                states.isEmpty() -> listOf(beforeSnapshot)
-                states.last() == beforeSnapshot -> states
-                else -> (states + beforeSnapshot).takeLast(MAX_HISTORY_SIZE)
-            }
-
-            (normalizedStates + afterSnapshot).takeLast(MAX_HISTORY_SIZE)
+            // The canvas may have been remeasured since the last edit.
+            (states.dropLast(1) + beforeSnapshot + afterSnapshot).takeLast(MAX_HISTORY_SIZE)
         }
         _redoHistory.value = emptyList()
         registerChanges()
@@ -962,8 +966,9 @@ class MarkupLayersComponent @AssistedInject internal constructor(
             val restoredHistory = historySnapshots
                 .ifEmpty { listOf(currentSnapshot) }
                 .let { snapshots ->
-                    if (snapshots.lastOrNull() == currentSnapshot) {
-                        snapshots
+                    val lastSnapshot = snapshots.lastOrNull()?.toProjectHistorySnapshot()
+                    if (lastSnapshot == currentSnapshot.toProjectHistorySnapshot()) {
+                        snapshots.dropLast(1) + currentSnapshot
                     } else {
                         (snapshots + currentSnapshot).takeLast(MAX_HISTORY_SIZE)
                     }
@@ -995,7 +1000,31 @@ class MarkupLayersComponent @AssistedInject internal constructor(
     private data class HistorySnapshot(
         val backgroundBehavior: BackgroundBehavior = BackgroundBehavior.None,
         val layers: List<UiMarkupLayerSnapshot> = emptyList()
-    )
+    ) {
+        fun hasSameEditsAs(other: HistorySnapshot): Boolean =
+            backgroundBehavior == other.backgroundBehavior && layers.size == other.layers.size &&
+                    layers.indices.all { index ->
+                        val layer = layers[index]
+                        val current = other.layers[index]
+                        if (layer == current) return@all true
+
+                        val state = layer.state.copy(isActive = current.state.isActive)
+
+                        // Text measurements can arrive after the resize gesture ends.
+                        val measuredState =
+                            if (layer.type is LayerType.Text && layer.groupedLayers.isEmpty()) {
+                                state.copy(
+                                    contentWidth = current.state.contentWidth,
+                                    contentHeight = current.state.contentHeight
+                                )
+                            } else state
+
+                        layer.copy(
+                            state = measuredState,
+                            visibleLineCount = current.visibleLineCount
+                        ) == current
+                    }
+    }
 
     private fun HistorySnapshot.toProjectHistorySnapshot(): MarkupProjectHistorySnapshot =
         MarkupProjectHistorySnapshot(

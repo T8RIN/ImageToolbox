@@ -286,7 +286,14 @@ internal fun MarkupLayersSideMenuColumn(
                                     type = type,
                                     groupedLayers = previewData?.layers ?: layer.groupedLayers,
                                     textFullSize = previewReferenceSize,
-                                    maxLines = layer.visibleLineCount ?: Int.MAX_VALUE,
+                                    textBoxWidth = previewContentSize?.width?.takeIf {
+                                        type is LayerType.Text && type.widthRatio != null
+                                    },
+                                    textBoxHeight = previewContentSize?.height?.takeIf {
+                                        type is LayerType.Text && type.heightRatio != null
+                                    },
+                                    maxLines = layer.visibleLineCount.takeUnless { type is LayerType.Text && type.heightRatio != null }
+                                        ?: Int.MAX_VALUE,
                                     cornerRadiusPercent = layer.uiCornerRadiusPercent()
                                 )
                             }

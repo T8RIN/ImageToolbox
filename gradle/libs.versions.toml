@@ -5,8 +5,8 @@ androidCompileSdk = "37"
 androidCompileSdkMinor = "2"
 androidCompileSdkExtension = "-"
 
-versionName = "4.3.0"
-versionCode = "283"
+versionName = "4.3.0-rc06"
+versionCode = "284"
 
 jvmTarget = "21"
 

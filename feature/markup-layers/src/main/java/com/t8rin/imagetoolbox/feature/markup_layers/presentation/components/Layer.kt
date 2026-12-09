@@ -17,29 +17,28 @@
 
 package com.t8rin.imagetoolbox.feature.markup_layers.presentation.components
 
-import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntSize
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.boxConstraints
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerType
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.UiMarkupLayer
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.canvasLeafLayers
-import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.combinedBounds
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.groupContentSize
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.renderCopy
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.uiCornerRadiusPercent
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.screenLogic.MarkupLayersComponent
-import kotlinx.coroutines.launch
 
 @Composable
 internal fun BoxWithConstraintsScope.Layer(
@@ -69,6 +68,7 @@ internal fun BoxWithConstraintsScope.Layer(
     val isInteractive = !layer.isLocked && onActivate != null
 
     EditBox(
+        modifier = if (type is LayerType.Text) Modifier.wrapContentSize(unbounded = true) else Modifier,
         state = layer.state,
         cornerRadiusPercent = cornerRadiusPercent,
         blendingMode = layer.blendingMode,
@@ -88,17 +88,28 @@ internal fun BoxWithConstraintsScope.Layer(
         },
         preserveBoundsOnCanvasResize = type is LayerType.Shape && onUpdateLayer != null,
         content = {
-            val measuredContentSize = layer.state.contentSize
+            val savedSize = layer.state.contentSize.takeIf {
+                it.width > 0 && it.height > 0 && onUpdateLayer == null
+            }
             val density = LocalDensity.current
+            val textBounds = (type as? LayerType.Text)?.boxConstraints(
+                canvasWidth = this@Layer.constraints.maxWidth,
+                canvasHeight = this@Layer.constraints.maxHeight
+            )
             val contentModifier = when {
-                measuredContentSize.width > 0 &&
-                        measuredContentSize.height > 0 &&
-                        (layer.isGroup || onUpdateLayer == null) -> Modifier.requiredSize(
-                    width = with(density) { measuredContentSize.width.toDp() },
-                    height = with(density) { measuredContentSize.height.toDp() }
+                savedSize != null -> Modifier.requiredSize(
+                    width = with(density) { savedSize.width.toDp() },
+                    height = with(density) { savedSize.height.toDp() }
                 )
 
-                layer.isGroup || type is LayerType.Text || type is LayerType.Shape -> Modifier.sizeIn(
+                textBounds != null -> with(density) {
+                    Modifier.sizeIn(
+                        maxWidth = textBounds.maxWidth.toDp(),
+                        maxHeight = textBounds.maxHeight.toDp()
+                    )
+                }
+
+                layer.isGroup || type is LayerType.Shape -> Modifier.sizeIn(
                     maxWidth = this@Layer.maxWidth,
                     maxHeight = this@Layer.maxHeight
                 )
@@ -123,6 +134,12 @@ internal fun BoxWithConstraintsScope.Layer(
                 groupedLayers = layer.groupedLayers,
                 textFullSize = referenceSizeOverride
                     ?: this@Layer.constraints.run { minOf(maxWidth, maxHeight) },
+                textBoxWidth = if (type is LayerType.Text && type.widthRatio != null) {
+                    savedSize?.width ?: textBounds?.maxWidth
+                } else null,
+                textBoxHeight = if (type is LayerType.Text && type.heightRatio != null) {
+                    savedSize?.height ?: textBounds?.maxHeight
+                } else null,
                 contentSize = renderContentSize,
                 layerScale = layer.state.scale,
                 cornerRadiusPercent = cornerRadiusPercent,
@@ -137,10 +154,7 @@ internal fun BoxWithConstraintsScope.Layer(
                         }
 
                         if (visibleLineCount > 0 && layer.visibleLineCount != visibleLineCount) {
-                            onUpdateLayer(
-                                layer.copy(visibleLineCount = visibleLineCount),
-                                false
-                            )
+                            component?.updateTextLineCount(layer, visibleLineCount)
                         }
                     }
                 } else null
@@ -169,21 +183,10 @@ private fun BoxWithConstraintsScope.GroupLayer(
     canEditLayer: Boolean
 ) {
     val density = LocalDensity.current
-    val scope = rememberCoroutineScope()
-    val tapScale = remember { Animatable(1f) }
     val parentCanvasSize = IntegerSize(
         width = constraints.maxWidth,
         height = constraints.maxHeight
     )
-    val animateGroupTap = {
-        scope.launch {
-            tapScale.stop()
-            tapScale.snapTo(1f)
-            tapScale.animateTo(0.98f)
-            tapScale.animateTo(1.02f)
-            tapScale.animateTo(1f)
-        }
-    }
     val activateGroup = if (!layer.isLocked && onActivate != null) {
         {
             if (layer.state.isActive && canEditLayer) {
@@ -195,30 +198,19 @@ private fun BoxWithConstraintsScope.GroupLayer(
     } else null
 
     val leafLayers = layer.canvasLeafLayers(canvasSize = parentCanvasSize)
-    val groupCenter = leafLayers.combinedBounds()?.center ?: Offset.Zero
-
-    leafLayers.forEach { child ->
-        val renderedChild = child.renderCopy().let { renderCopy ->
-            val displayCopy = renderCopy.withTransientGroupTapScale(
-                scaleMultiplier = tapScale.value,
-                groupCenter = groupCenter
+    Box(
+        modifier = Modifier.matchParentSize().layerTapScale(layer),
+        contentAlignment = Alignment.Center
+    ) {
+        leafLayers.forEach { child ->
+            this@GroupLayer.Layer(
+                component = null,
+                layer = child.renderCopy(isActive = layer.state.isActive),
+                onActivate = null,
+                onShowContextOptions = null,
+                onUpdateLayer = null
             )
-
-            if (layer.state.isActive) {
-                displayCopy.copy(
-                    state = displayCopy.state.copy(
-                        isActive = true
-                    )
-                )
-            } else displayCopy
         }
-        Layer(
-            component = null,
-            layer = renderedChild,
-            onActivate = null,
-            onShowContextOptions = null,
-            onUpdateLayer = null
-        )
     }
 
     if (!layer.isLocked && (activateGroup != null || onShowContextOptions != null)) {
@@ -234,14 +226,9 @@ private fun BoxWithConstraintsScope.GroupLayer(
                 ),
                 cornerRadiusPercent = child.uiCornerRadiusPercent(),
                 isInteractive = true,
-                animateOnTapWhenInactive = true,
-                showSelectionBackground = false,
-                onTap = {
-                    animateGroupTap()
-                    activateGroup?.invoke()
-                },
+                tapOwner = layer.state,
+                onTap = { activateGroup?.invoke() },
                 onLongTap = {
-                    animateGroupTap()
                     if (!layer.state.isActive) {
                         activateGroup?.invoke()
                     }
@@ -284,16 +271,11 @@ private fun BoxWithConstraintsScope.GroupLayer(
 
 private fun IntSize.isSpecified(): Boolean = width > 0 && height > 0
 
-private fun UiMarkupLayer.withTransientGroupTapScale(
-    scaleMultiplier: Float,
-    groupCenter: Offset
-): UiMarkupLayer {
-    if (scaleMultiplier == 1f || isGroup) return this
-
-    return copy(
-        state = state.copy(
-            scale = state.scale * scaleMultiplier,
-            offset = groupCenter + (state.offset - groupCenter) * scaleMultiplier
-        )
-    )
+internal fun Modifier.layerTapScale(layer: UiMarkupLayer): Modifier = drawWithContent {
+    val scale = layer.state.tapScale
+    if (scale == 1f) drawContent()
+    else {
+        val pivot = layer.selectionFrame()?.bounds?.center ?: layer.state.offset
+        scale(scale, center + pivot) { this@drawWithContent.drawContent() }
+    }
 }

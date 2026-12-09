@@ -91,7 +91,9 @@ sealed interface LayerType {
         val gradientPalette: GradientPalette? = null,
         val backgroundGradientPalette: GradientPalette? = null,
         val outlineGradientPalette: GradientPalette? = null,
-        val backgroundGradientGeometry: GradientGeometry = GradientGeometry()
+        val backgroundGradientGeometry: GradientGeometry = GradientGeometry(),
+        val widthRatio: Float? = null,
+        val heightRatio: Float? = null
     ) : LayerType {
 
         enum class Decoration {
@@ -103,6 +105,8 @@ sealed interface LayerType {
         }
 
         companion object {
+            val FontScaleRange = 0.01f..1f
+
             val Default by lazy {
                 Text(
                     color = -16777216,
@@ -156,6 +160,9 @@ sealed interface LayerType {
     ) : LayerType {
 
         companion object {
+            val SizeRatioRange = 0.05f..0.5f
+            val StrokeWidthRange = 1f..64f
+
             val Default by lazy {
                 Shape(
                     shapeMode = ShapeMode.Star(),

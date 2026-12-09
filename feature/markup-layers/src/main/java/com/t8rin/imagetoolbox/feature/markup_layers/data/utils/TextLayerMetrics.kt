@@ -22,11 +22,24 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.text.TextPaint
 import android.util.TypedValue
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.utils.toTypeface
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.DropShadow
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerType
 import kotlin.math.abs
 import kotlin.math.ceil
+import kotlin.math.roundToInt
+
+internal fun LayerType.Text.boxConstraints(canvasWidth: Int, canvasHeight: Int): Constraints =
+    Constraints.fitPrioritizingWidth(
+        minWidth = 0,
+        maxWidth = (canvasWidth * (widthRatio ?: 1f)).roundToInt().coerceIn(1, Int.MAX_VALUE - 1),
+        minHeight = 0,
+        maxHeight = (canvasHeight * (heightRatio ?: 1f)).roundToInt().coerceIn(1, Int.MAX_VALUE - 1)
+    )
+
+internal val MinTextBoxSize = 48.dp
 
 internal data class TextLayerPadding(
     val leftPx: Float,
@@ -39,6 +52,13 @@ internal data class TextLayerPadding(
 
     val verticalPx: Float
         get() = topPx + bottomPx
+
+    fun rounded(): TextLayerPadding = TextLayerPadding(
+        leftPx = leftPx.roundToInt().toFloat(),
+        topPx = topPx.roundToInt().toFloat(),
+        rightPx = rightPx.roundToInt().toFloat(),
+        bottomPx = bottomPx.roundToInt().toFloat()
+    )
 
     companion object {
         val Zero = TextLayerPadding(
@@ -61,7 +81,8 @@ internal data class TextLayerMetrics(
 internal fun Context.calculateTextLayerMetrics(
     type: LayerType.Text,
     textFullSize: Int,
-    fontScale: Float? = null
+    fontScale: Float? = null,
+    typeface: Typeface = createTextLayerTypeface(type)
 ): TextLayerMetrics {
     val displayMetrics = resources.displayMetrics
     val baseTextSize = textFullSize.coerceAtLeast(1) * type.size
@@ -76,7 +97,6 @@ internal fun Context.calculateTextLayerMetrics(
                     displayMetrics
                 )
     ).coerceAtLeast(1f)
-    val typeface = createTextLayerTypeface(type)
     val lineHeightPx = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
         textSize = fontSizePx
         hinting = Paint.HINTING_ON

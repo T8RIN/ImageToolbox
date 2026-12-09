@@ -104,6 +104,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.text.TopAppBarTitle
 import com.t8rin.imagetoolbox.core.ui.widget.utils.AutoContentBasedColors
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.BackgroundCanvasSizeControls
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.Layer
+import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.LayerResizeHandles
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.LayerSnapGuides
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.LayerSnapResult
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.MarkupLayersActions
@@ -287,19 +288,25 @@ fun MarkupLayersContent(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                Box {
+                LayerResizeHandles(
+                    component = component,
+                    activeLayer = activeLayer,
+                    canvasScale = zoomState.scale,
+                    modifier = Modifier
+                        .padding(
+                            start = WindowInsets
+                                .displayCutout
+                                .asPaddingValues()
+                                .calculateStartPadding(direction)
+                        )
+                        .padding(16.dp)
+                        .aspectRatio(canvasAspectRatio, isPortrait)
+                        .fillMaxSize()
+                        .clip(ShapeDefaults.extremeSmall)
+                ) {
                     Box(
                         modifier = Modifier
-                            .padding(
-                                start = WindowInsets
-                                    .displayCutout
-                                    .asPaddingValues()
-                                    .calculateStartPadding(direction)
-                            )
-                            .padding(16.dp)
-                            .aspectRatio(canvasAspectRatio, isPortrait)
-                            .fillMaxSize()
-                            .clip(ShapeDefaults.extremeSmall)
+                            .matchParentSize()
                             .border(
                                 width = 1.dp,
                                 color = MaterialTheme.colorScheme.outlineVariant(),

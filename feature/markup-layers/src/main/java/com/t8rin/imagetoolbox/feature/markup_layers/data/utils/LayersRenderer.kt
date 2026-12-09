@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.markup_layers.data.utils
 
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -106,7 +107,7 @@ internal class LayersRenderer @Inject constructor(
         val canvasOffsetX = (targetWidth - authorWidth * ratio) / 2f
         val canvasOffsetY = (targetHeight - authorHeight * ratio) / 2f
         val textFullSize = min(authorWidth, authorHeight).roundToInt().coerceAtLeast(1)
-        val shapeContentInsetPx = context.resources.displayMetrics.density * 4f
+        val shapeContentInsetPx = context.resources.displayMetrics.density * ShapeContentInsetDp
         val textDensity = Density(
             density = context.resources.displayMetrics.density,
             fontScale = fontScale
@@ -194,12 +195,14 @@ internal class LayersRenderer @Inject constructor(
                             val shadowRasterScale = resolveLayerShadowRasterScale(
                                 layerScale = layer.position.scale
                             )
+                            val maxLines =
+                                layer.visibleLineCount.takeIf { type.heightRatio == null }
                             val textData = textCache.getOrPut(
                                 TextLayerCacheKey(
                                     type = type,
                                     textFullSize = textFullSize,
                                     contentSize = layer.contentSize,
-                                    maxLines = layer.visibleLineCount,
+                                    maxLines = maxLines,
                                     shadowRasterScaleKey = (shadowRasterScale * 100f).roundToInt()
                                 )
                             ) {
@@ -208,7 +211,8 @@ internal class LayersRenderer @Inject constructor(
                                     textFullSize = textFullSize,
                                     contentSize = layer.contentSize,
                                     fallbackMaxTextBoxWidth = authorWidth,
-                                    maxLines = layer.visibleLineCount,
+                                    fallbackMaxTextBoxHeight = authorHeight,
+                                    maxLines = maxLines,
                                     shadowRasterScale = shadowRasterScale,
                                     density = textDensity,
                                     textMeasurer = textMeasurer
@@ -341,35 +345,61 @@ internal class LayersRenderer @Inject constructor(
         textFullSize: Int,
         contentSize: IntegerSize,
         fallbackMaxTextBoxWidth: Float,
+        fallbackMaxTextBoxHeight: Float,
         maxLines: Int?,
         shadowRasterScale: Float,
         density: Density,
         textMeasurer: TextMeasurer
     ): TextLayerRenderData {
-        val textMetrics = context.calculateTextLayerMetrics(
+        val hasTextBox = type.widthRatio != null || type.heightRatio != null
+        val metricsContext = if (
+            hasTextBox && density.fontScale != context.resources.configuration.fontScale
+        ) {
+            context.createConfigurationContext(Configuration().apply {
+                fontScale = density.fontScale
+            })
+        } else context
+        val layoutDensity = if (!hasTextBox) density else Density(metricsContext)
+        val textMetrics = metricsContext.calculateTextLayerMetrics(
             type = type,
             textFullSize = textFullSize,
-            fontScale = density.fontScale
+            fontScale = density.fontScale.takeUnless { hasTextBox }
         )
         val layoutText = type.text.ifEmpty { " " }
         val resolvedContentSize = contentSize.takeIf { it.width > 0 && it.height > 0 }
-        val maxLayoutWidth = (
-                (resolvedContentSize?.width?.toFloat() ?: fallbackMaxTextBoxWidth) -
-                        textMetrics.padding.horizontalPx
-                ).roundToInt().coerceAtLeast(1)
+        val boxBounds = type.boxConstraints(
+            fallbackMaxTextBoxWidth.roundToInt(),
+            fallbackMaxTextBoxHeight.roundToInt()
+        )
+        val fixedBoxWidth =
+            type.widthRatio?.let { resolvedContentSize?.width ?: boxBounds.maxWidth }
+        val fixedBoxHeight =
+            type.heightRatio?.let { resolvedContentSize?.height ?: boxBounds.maxHeight }
+        val minBoxSize = with(layoutDensity) { MinTextBoxSize.roundToPx() }
+        val padding = if (hasTextBox) textMetrics.padding.rounded() else textMetrics.padding
+        val boxWidth =
+            (fixedBoxWidth ?: resolvedContentSize?.width)?.toFloat() ?: fallbackMaxTextBoxWidth
+        val maxLayoutWidth = (boxWidth - padding.horizontalPx).roundToInt().coerceAtLeast(1)
+        val layoutConstraints = Constraints(
+            minWidth = if (fixedBoxWidth != null) maxLayoutWidth
+            else (minBoxSize - padding.horizontalPx.roundToInt()).coerceIn(0, maxLayoutWidth),
+            maxWidth = maxLayoutWidth,
+            maxHeight = fixedBoxHeight?.let {
+                (it - padding.verticalPx).roundToInt().coerceAtLeast(1)
+            }
+                ?: Constraints.Infinity
+        )
         val fillStyle = type.composeTextStyle(
             textMetrics = textMetrics,
-            density = density
+            density = layoutDensity
         )
         val fillLayout = textMeasurer.measure(
             text = layoutText,
             style = fillStyle,
             overflow = TextOverflow.Clip,
             maxLines = maxLines ?: Int.MAX_VALUE,
-            constraints = Constraints(
-                maxWidth = maxLayoutWidth
-            ),
-            density = density,
+            constraints = layoutConstraints,
+            density = layoutDensity,
             layoutDirection = LayoutDirection.Ltr
         )
 
@@ -389,10 +419,8 @@ internal class LayersRenderer @Inject constructor(
                 ),
                 overflow = TextOverflow.Clip,
                 maxLines = maxLines ?: Int.MAX_VALUE,
-                constraints = Constraints(
-                    maxWidth = maxLayoutWidth
-                ),
-                density = density,
+                constraints = layoutConstraints,
+                density = layoutDensity,
                 layoutDirection = LayoutDirection.Ltr
             )
         }
@@ -406,14 +434,15 @@ internal class LayersRenderer @Inject constructor(
 
         val requiredBitmapWidth = ceil(
             fillLayout.size.width +
-                    textMetrics.padding.horizontalPx
+                    padding.horizontalPx
         ).toInt().coerceAtLeast(1)
         val requiredBitmapHeight = ceil(
             fillLayout.size.height +
-                    textMetrics.padding.verticalPx
+                    padding.verticalPx
         ).toInt().coerceAtLeast(1)
-        val bitmapWidth = resolvedContentSize?.width ?: requiredBitmapWidth
-        val bitmapHeight = resolvedContentSize?.height ?: requiredBitmapHeight
+        val bitmapWidth = fixedBoxWidth ?: resolvedContentSize?.width ?: requiredBitmapWidth
+        val bitmapHeight = fixedBoxHeight ?: resolvedContentSize?.height
+        ?: requiredBitmapHeight.coerceAtLeast(minOf(minBoxSize, boxBounds.maxHeight))
 
         return TextLayerRenderData(
             width = bitmapWidth.toFloat(),
@@ -432,11 +461,12 @@ internal class LayersRenderer @Inject constructor(
                     }
                 }
             },
-            textLeft = textMetrics.padding.leftPx,
-            textTop = textMetrics.padding.topPx,
+            textLeft = padding.leftPx,
+            textTop = padding.topPx + ((bitmapHeight - padding.verticalPx - fillLayout.size.height) / 2f)
+                .roundToInt().coerceAtLeast(0),
             shadowRenderData = shadowRenderData,
             outlineLayout = outlineLayout,
-            density = density,
+            density = layoutDensity,
             fillLayout = fillLayout
         )
     }
@@ -466,6 +496,7 @@ internal class LayersRenderer @Inject constructor(
                 data.width / 2f,
                 data.height / 2f
             )
+            clipRect(destination)
             clipToRoundedBounds(
                 bounds = destination,
                 cornerRadiusPx = cornerRadiusPx(
@@ -475,25 +506,10 @@ internal class LayersRenderer @Inject constructor(
                 )
             )
 
-            if (blendingMode == BlendingMode.SrcOver && alpha >= 255) {
-                drawTextLayerContent(
-                    data = data,
-                    bounds = destination
-                )
-            } else {
-                drawBitmap(
-                    renderTextLayerBitmap(
-                        data = data,
-                        cornerRadiusPercent = cornerRadiusPercent
-                    ),
-                    null,
-                    destination,
-                    blendingMode.toPaint().apply {
-                        this.alpha = alpha
-                        isFilterBitmap = true
-                    }
-                )
+            if (blendingMode != BlendingMode.SrcOver || alpha < 255) {
+                saveLayer(destination, blendingMode.toPaint().apply { this.alpha = alpha })
             }
+            drawTextLayerContent(data = data, bounds = destination)
         }
     }
 
@@ -742,35 +758,6 @@ internal class LayersRenderer @Inject constructor(
                     )
                 )
             }
-        }
-    }
-
-    private fun renderTextLayerBitmap(
-        data: TextLayerRenderData,
-        cornerRadiusPercent: Int
-    ): Bitmap = createLayerBitmap(
-        width = data.width,
-        height = data.height
-    ) { canvas ->
-        val bounds = RectF(
-            0f,
-            0f,
-            data.width,
-            data.height
-        )
-        canvas.withSave {
-            clipToRoundedBounds(
-                bounds = bounds,
-                cornerRadiusPx = cornerRadiusPx(
-                    cornerRadiusPercent = cornerRadiusPercent,
-                    width = data.width,
-                    height = data.height
-                )
-            )
-            drawTextLayerContent(
-                data = data,
-                bounds = bounds
-            )
         }
     }
 

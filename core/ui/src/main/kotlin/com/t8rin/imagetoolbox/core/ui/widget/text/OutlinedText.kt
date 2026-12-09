@@ -68,9 +68,10 @@ fun OutlinedText(
     maxLines: Int = Int.MAX_VALUE,
     minLines: Int = 1,
     onTextLayout: ((TextLayoutResult) -> Unit)? = null,
-    style: TextStyle = LocalTextStyle.current
+    style: TextStyle = LocalTextStyle.current,
+    propagateMinConstraints: Boolean = false
 ) {
-    Box(modifier = modifier) {
+    Box(modifier = modifier, propagateMinConstraints = propagateMinConstraints) {
         outlineParams?.let { params ->
             Text(
                 text = text,

@@ -60,8 +60,7 @@ internal fun Modifier.activeLayerGestures(
         val rotationSlop = 10f
 
         var down = awaitFirstDown(
-            pass = PointerEventPass.Initial,
-            requireUnconsumed = false
+            pass = PointerEventPass.Initial
         )
         var activePointerId = down.id
 

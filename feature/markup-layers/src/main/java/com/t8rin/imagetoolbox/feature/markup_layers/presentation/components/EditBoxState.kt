@@ -17,14 +17,18 @@
 
 package com.t8rin.imagetoolbox.feature.markup_layers.presentation.components
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.util.fastCoerceIn
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
+import kotlin.coroutines.coroutineContext
 import kotlin.math.abs
 import kotlin.math.absoluteValue
 import kotlin.math.cos
@@ -74,6 +78,22 @@ class EditBoxState(
         isInEditMode = isInEditMode
     ).also { copied ->
         copied.preserveGeometryOnNextCanvasResize = preserveGeometryOnNextCanvasResize
+    }
+
+    private var tapAnimation by mutableStateOf<Animatable<Float, AnimationVector1D>?>(null)
+    internal val tapScale get() = tapAnimation?.value ?: 1f
+
+    internal suspend fun animateTap() {
+        if (coroutineContext[MotionDurationScale]?.scaleFactor == 0f) return
+        val animation = Animatable(tapScale)
+        tapAnimation = animation
+        try {
+            animation.animateTo(0.98f)
+            animation.animateTo(1.02f)
+            animation.animateTo(1f)
+        } finally {
+            if (tapAnimation === animation) tapAnimation = null
+        }
     }
 
     var isActive by mutableStateOf(isActive)
@@ -151,13 +171,7 @@ class EditBoxState(
         rotationChange: Float
     ) {
         rotation += rotationChange
-        val currentScale = scale
-        scale = coerceInteractiveScale(
-            currentScale = currentScale,
-            targetScale = currentScale * zoomChange,
-            minimumValue = SCALE_RANGE.start,
-            maximumValue = SCALE_RANGE.endInclusive
-        )
+        scale = coerceInteractiveScale(scale * zoomChange)
 
         val halfExtents = contentSize.rotatedHalfExtents(
             degrees = rotation,
@@ -407,17 +421,17 @@ class EditBoxState(
         )
     }
 
+    internal fun coerceInteractiveScale(targetScale: Float): Float {
+        val minimum = if (scale < SCALE_RANGE.start) MIN_SCALE_EPSILON else SCALE_RANGE.start
+        return targetScale.coerceIn(minimum, SCALE_RANGE.endInclusive)
+    }
+
     internal fun setScalePrecisely(
         targetScale: Float,
         cornerRadiusPercent: Int
     ) {
         val contentSize = contentSize
-        val scale = coerceInteractiveScale(
-            currentScale = this.scale,
-            targetScale = targetScale,
-            minimumValue = SCALE_RANGE.start,
-            maximumValue = SCALE_RANGE.endInclusive
-        )
+        val scale = coerceInteractiveScale(targetScale)
 
         if (contentSize.width <= 0 || contentSize.height <= 0) {
             this.scale = scale
@@ -618,28 +632,13 @@ private fun IntSize.isBoundedByCanvas(
     return width >= maxWidth - tolerancePx || height >= maxHeight - tolerancePx
 }
 
-private fun Offset.rotateBy(
+internal fun Offset.rotateBy(
     angle: Float
 ): Offset {
     val angleInRadians = ROTATION_CONST * angle
     val newX = x * cos(angleInRadians) - y * sin(angleInRadians)
     val newY = x * sin(angleInRadians) + y * cos(angleInRadians)
     return Offset(newX, newY)
-}
-
-private fun coerceInteractiveScale(
-    currentScale: Float,
-    targetScale: Float,
-    minimumValue: Float,
-    maximumValue: Float
-): Float {
-    val safeTargetScale = targetScale.coerceAtLeast(MIN_SCALE_EPSILON)
-
-    return when {
-        safeTargetScale >= minimumValue -> safeTargetScale.coerceAtMost(maximumValue)
-        currentScale < minimumValue -> safeTargetScale.coerceAtMost(maximumValue)
-        else -> minimumValue
-    }
 }
 
 private const val ROTATION_CONST = (Math.PI / 180f).toFloat()

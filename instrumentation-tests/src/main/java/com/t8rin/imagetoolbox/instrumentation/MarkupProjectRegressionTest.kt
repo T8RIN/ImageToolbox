@@ -21,23 +21,41 @@ import android.content.ContextWrapper
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
 import androidx.core.net.toUri
 import androidx.test.platform.app.InstrumentationRegistry
 import coil3.ImageLoader
+import com.arkivanov.decompose.DefaultComponentContext
+import com.arkivanov.essenty.lifecycle.LifecycleRegistry
+import com.arkivanov.essenty.lifecycle.destroy
 import com.t8rin.imagetoolbox.core.data.di.JsonModule
 import com.t8rin.imagetoolbox.core.data.json.MoshiParser
+import com.t8rin.imagetoolbox.core.data.saving.io.FileWriteable
+import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
+import com.t8rin.imagetoolbox.core.domain.saving.io.use
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.utils.createZip
 import com.t8rin.imagetoolbox.core.utils.putEntry
 import com.t8rin.imagetoolbox.feature.markup_layers.data.AndroidMarkupLayersApplier
 import com.t8rin.imagetoolbox.feature.markup_layers.data.project.MarkupMapper
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.LayersRenderer
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.MinTextBoxSize
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerPosition
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerType
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupLayer
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupProject
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupProjectHistorySnapshot
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupProjectResult
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.ProjectBackground
+import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.UiMarkupLayer
+import com.t8rin.imagetoolbox.feature.markup_layers.presentation.screenLogic.MarkupLayersComponent
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -64,6 +82,46 @@ class MarkupProjectRegressionTest {
 
     @After
     fun tearDown() = imageLoader.shutdown()
+
+    @Test
+    fun resizingTheCanvasBetweenEditsDoesNotAddAnUndoStep() = runBlocking {
+        withContext(Dispatchers.Main) {
+            val lifecycle = LifecycleRegistry()
+            try {
+                val editor = MarkupLayersComponent(
+                    componentContext = DefaultComponentContext(lifecycle),
+                    initialUri = null,
+                    onGoBack = {},
+                    onNavigate = {},
+                    dispatchersHolder = TestDispatchers,
+                    fileController = testProxy { _, _ -> null },
+                    imageCompressor = testProxy { name, _ -> error(name) },
+                    imageGetter = testProxy { name, _ -> error(name) },
+                    imageScaler = testProxy { name, _ -> error(name) },
+                    shareProvider = testProxy { name, _ -> error(name) },
+                    markupLayersApplier = applier
+                )
+                val shape = LayerType.Shape.Default
+                val layer = UiMarkupLayer(type = shape)
+                layer.state.syncCanvasGeometry(IntegerSize(800, 800), IntSize(280, 280))
+                editor.addLayer(layer)
+                editor.updateLayerAt(0, layer.copy(type = shape.copy(widthRatio = 0.4f)))
+                layer.state.syncCanvasGeometry(IntegerSize(500, 500), IntSize(200, 175))
+                editor.updateLayerAt(0, layer.copy(type = shape.copy(widthRatio = 0.5f)))
+
+                editor.undo()
+                assertEquals(shape.copy(widthRatio = 0.4f), editor.layers.single().type)
+                editor.undo()
+                assertEquals(shape, editor.layers.single().type)
+                editor.redo()
+                assertEquals(shape.copy(widthRatio = 0.4f), editor.layers.single().type)
+                editor.redo()
+                assertEquals(shape.copy(widthRatio = 0.5f), editor.layers.single().type)
+            } finally {
+                lifecycle.destroy()
+            }
+        }
+    }
 
     @Test
     fun opens420ArchiveWithItsEmbeddedBackgroundAndTextLayer() = runBlocking {
@@ -98,12 +156,156 @@ class MarkupProjectRegressionTest {
             val (backgroundLayer, textLayer) = project.layers
             assertTrue(backgroundLayer.isBackground && backgroundLayer.isLocked)
             assertEquals(background.uri, (backgroundLayer.type as LayerType.Picture.Image).imageData.toString())
-            assertEquals("Photo caption", (textLayer.type as LayerType.Text).text)
+            val text = textLayer.type as LayerType.Text
+            assertEquals("Photo caption", text.text)
+            assertNull(text.widthRatio)
+            assertNull(text.heightRatio)
             assertEquals(15f, textLayer.position.rotation, 0f)
             assertEquals(0.75f, textLayer.position.alpha, 0f)
         } finally {
             bitmap.recycle()
         }
+    }
+
+    @Test
+    fun keepsTextBoxDimensionsAndFontSizeInGroupsAndProjectHistory() = runBlocking {
+        val layer = textLayer(widthRatio = 0.35f, heightRatio = 0.4f)
+        val text = layer.type as LayerType.Text
+        val resizedText =
+            layer.copy(type = text.copy(size = 0.22f, widthRatio = 1.3f, heightRatio = 1.1f))
+        val autoSize = layer.copy(type = text.copy(widthRatio = null, heightRatio = null))
+        val group = layer.copy(groupedLayers = listOf(layer))
+        val background = ProjectBackground.Color(width = 400, height = 400, color = Color.WHITE)
+        val project = MarkupProject(
+            background = background,
+            layers = listOf(group),
+            lastLayers = emptyList(),
+            undoneLayers = emptyList(),
+            history = listOf(MarkupProjectHistorySnapshot(background, listOf(autoSize))),
+            redoHistory = listOf(MarkupProjectHistorySnapshot(background, listOf(resizedText)))
+        )
+        val archive = temporary.newFile("text-width.itp")
+        FileWriteable(archive).use { applier.saveProject(it, project) }
+
+        val result = applier.openProject(archive.toUri().toString())
+        assertTrue(result.toString(), result is MarkupProjectResult.Success)
+        val restored = (result as MarkupProjectResult.Success).project
+        assertEquals(text, restored.layers.single().groupedLayers.single().type)
+        assertEquals(autoSize.type, restored.history.single().layers.single().type)
+        assertEquals(resizedText.type, restored.redoHistory.single().layers.single().type)
+    }
+
+    @Test
+    fun exportsWrappedTextAtTheSavedWidthBeforeItHasBeenMeasuredInTheEditor() = runBlocking {
+        val background = Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888)
+        val narrow = applier.applyToImage(background, listOf(textLayer(0.35f)), fontScale = 1f)
+        val wide = applier.applyToImage(background, listOf(textLayer(0.85f)), fontScale = 1f)
+        try {
+            assertEquals(
+                140,
+                (0 until narrow.width).count { narrow.getPixel(it, 200) != Color.TRANSPARENT })
+            assertEquals(
+                340,
+                (0 until wide.width).count { wide.getPixel(it, 200) != Color.TRANSPARENT })
+            assertTrue(narrow.textRowCount() > wide.textRowCount())
+        } finally {
+            background.recycle()
+            narrow.recycle()
+            wide.recycle()
+        }
+    }
+
+    @Test
+    fun exportsTextBoxLargerThanTheCanvasAtLayerScale() = runBlocking {
+        val background = Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888)
+        val layer = textLayer(widthRatio = 1.5f, heightRatio = 1.2f)
+        val scaled = layer.copy(position = layer.position.copy(scale = 0.5f, alpha = 0.5f))
+        val result = applier.applyToImage(background, listOf(scaled), fontScale = 1f)
+        try {
+            assertEquals(300, (0 until 400).count { result.getPixel(it, 200) != Color.TRANSPARENT })
+            assertEquals(240, (0 until 400).count { result.getPixel(51, it) != Color.TRANSPARENT })
+            assertTrue(Color.alpha(result.getPixel(51, 81)) in 127..128)
+        } finally {
+            result.recycle()
+            background.recycle()
+        }
+    }
+
+    @Test
+    fun smallFontKeepsAMinimumBoxWithoutEnlargingTheGlyph() = runBlocking {
+        val background = Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888)
+        val layer = textLayer(0.5f)
+        val type = (layer.type as LayerType.Text).copy(
+            text = "A",
+            size = LayerType.Text.FontScaleRange.start,
+            widthRatio = null
+        )
+        val result =
+            applier.applyToImage(background, listOf(layer.copy(type = type)), fontScale = 1f)
+        try {
+            val minimum = with(Density(context)) { MinTextBoxSize.roundToPx() }.coerceAtMost(400)
+            assertEquals(
+                minimum,
+                (0 until 400).count { result.getPixel(it, 200) != Color.TRANSPARENT })
+            assertEquals(
+                minimum,
+                (0 until 400).count { result.getPixel(200, it) != Color.TRANSPARENT })
+            val inkRows = (0 until 400).count { y ->
+                (0 until 400).any { x ->
+                    result.getPixel(x, y).let { it != Color.WHITE && it != Color.TRANSPARENT }
+                }
+            }
+            assertTrue(inkRows in 1 until minimum / 4)
+        } finally {
+            result.recycle()
+            background.recycle()
+        }
+    }
+
+    @Test
+    fun exportsFixedTextBoxHeightWithTheSameCenteredText() = runBlocking {
+        val background = Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888)
+        val short = applier.applyToImage(background, listOf(textLayer(0.7f, 0.4f)), fontScale = 1f)
+        val tall = applier.applyToImage(background, listOf(textLayer(0.7f, 0.7f)), fontScale = 1f)
+        try {
+            assertEquals(160, (0 until 400).count { short.getPixel(61, it) != Color.TRANSPARENT })
+            assertEquals(280, (0 until 400).count { tall.getPixel(61, it) != Color.TRANSPARENT })
+            assertTrue(short.textRowCount() > 0)
+            for (y in 120 until 280) {
+                for (x in 60 until 340) assertEquals(short.getPixel(x, y), tall.getPixel(x, y))
+            }
+        } finally {
+            short.recycle()
+            tall.recycle()
+            background.recycle()
+        }
+    }
+
+    private fun textLayer(widthRatio: Float, heightRatio: Float? = null) = MarkupLayer(
+        type = LayerType.Text.Default.copy(
+            text = "Keep this text in two lines",
+            size = 0.14f,
+            backgroundColor = Color.WHITE,
+            alignment = LayerType.Text.Alignment.End,
+            widthRatio = widthRatio,
+            heightRatio = heightRatio
+        ),
+        position = LayerPosition(
+            currentCanvasSize = IntegerSize(400, 400),
+            coerceToBounds = true,
+            isVisible = true
+        )
+    )
+
+    private fun Bitmap.textRowCount(): Int {
+        var rows = 0
+        var previousRowHasText = false
+        for (y in 0 until height) {
+            val rowHasText = (0 until width).any { getPixel(it, y) == Color.BLACK }
+            if (rowHasText && !previousRowHasText) rows++
+            previousRowHasText = rowHasText
+        }
+        return rows
     }
 
     @Test

@@ -62,6 +62,8 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
+internal const val ShapeContentInsetDp = 4
+
 internal data class ShapeLayerRenderData(
     val width: Float,
     val height: Float,

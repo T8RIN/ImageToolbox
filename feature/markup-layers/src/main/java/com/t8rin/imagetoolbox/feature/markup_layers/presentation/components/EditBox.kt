@@ -17,7 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.markup_layers.presentation.components
 
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -25,7 +24,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -38,11 +36,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.toRect
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asComposePaint
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -66,8 +63,7 @@ fun BoxWithConstraintsScope.EditBox(
     cornerRadiusPercent: Int = 0,
     blendingMode: BlendingMode = BlendingMode.SrcOver,
     isInteractive: Boolean = true,
-    animateOnTapWhenInactive: Boolean = false,
-    showSelectionBackground: Boolean = true,
+    tapOwner: EditBoxState = state,
     adjustScaleOnCanvasResize: Boolean = true,
     preserveBoundsOnCanvasResize: Boolean = false,
     content: @Composable BoxScope.() -> Unit
@@ -89,8 +85,7 @@ fun BoxWithConstraintsScope.EditBox(
         cornerRadiusPercent = cornerRadiusPercent,
         blendingMode = blendingMode,
         isInteractive = isInteractive,
-        animateOnTapWhenInactive = animateOnTapWhenInactive,
-        showSelectionBackground = showSelectionBackground,
+        tapOwner = tapOwner,
         adjustScaleOnCanvasResize = adjustScaleOnCanvasResize,
         preserveBoundsOnCanvasResize = preserveBoundsOnCanvasResize,
         content = content
@@ -107,8 +102,7 @@ fun EditBox(
     cornerRadiusPercent: Int = 0,
     blendingMode: BlendingMode = BlendingMode.SrcOver,
     isInteractive: Boolean = true,
-    animateOnTapWhenInactive: Boolean = false,
-    showSelectionBackground: Boolean = true,
+    tapOwner: EditBoxState = state,
     adjustScaleOnCanvasResize: Boolean = true,
     preserveBoundsOnCanvasResize: Boolean = false,
     content: @Composable BoxScope.() -> Unit
@@ -120,19 +114,20 @@ fun EditBox(
     }
     val contentSize = measuredContentGeometry?.contentSize ?: IntSize.Zero
 
+    fun syncGeometry(geometry: MeasuredContentGeometry) {
+        state.syncCanvasGeometry(
+            canvasSize = geometry.canvasSize,
+            contentSize = geometry.contentSize,
+            cornerRadiusPercent = cornerRadiusPercent,
+            adjustScale = adjustScaleOnCanvasResize,
+            preserveBoundsPosition = preserveBoundsOnCanvasResize
+        )
+    }
+
     SideEffect {
-        if (
-            measuredContentGeometry?.canvasSize == parentSize &&
-            contentSize != IntSize.Zero
-        ) {
-            state.syncCanvasGeometry(
-                canvasSize = parentSize,
-                contentSize = contentSize,
-                cornerRadiusPercent = cornerRadiusPercent,
-                adjustScale = adjustScaleOnCanvasResize,
-                preserveBoundsPosition = preserveBoundsOnCanvasResize
-            )
-        }
+        measuredContentGeometry?.takeIf {
+            it.canvasSize == parentSize && it.contentSize != IntSize.Zero
+        }?.let(::syncGeometry)
     }
 
     var lastBoundsRecalculationGeometry by remember {
@@ -178,37 +173,27 @@ fun EditBox(
         lastBoundsRecalculationGeometry = geometry
     }
 
-    val tapScale = remember { Animatable(1f) }
-    val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
-    val animateTap = {
-        haptics.longPress()
-        scope.launch {
-            tapScale.animateTo(0.98f)
-            tapScale.animateTo(1.02f)
-            tapScale.animateTo(1f)
-        }
-    }
-
-    val borderAlpha by animateFloatAsState(if (state.isActive) 1f else 0f)
+    val selectionAlpha by animateFloatAsState(if (state.isActive) 1f else 0f)
+    val selectionColor = MaterialTheme.colorScheme.primary
     val shape = AutoCornersShape(
         animateIntAsState(cornerRadiusPercent).value
     )
-    val selectionBackgroundColor = MaterialTheme.colorScheme.primary.copy(
-        alpha = 0.2f * borderAlpha
-    )
     val interactionModifier = if (isInteractive) {
-        Modifier.pointerInput(onTap, animateTap) {
+        val scope = rememberCoroutineScope()
+        Modifier.pointerInput(onTap, onLongTap, tapOwner) {
             detectTapGestures(
                 onLongPress = onLongTap?.let {
                     {
                         it()
-                        animateTap()
+                        haptics.longPress()
+                        scope.launch { tapOwner.animateTap() }
                     }
                 }
             ) {
                 onTap()
-                if (state.isActive || animateOnTapWhenInactive) animateTap()
+                haptics.longPress()
+                if (tapOwner.isActive) scope.launch { tapOwner.animateTap() }
             }
         }
     } else {
@@ -218,26 +203,24 @@ fun EditBox(
     Box(
         modifier = modifier
             .onGloballyPositioned {
-                measuredContentGeometry = MeasuredContentGeometry(
-                    canvasSize = parentSize,
-                    contentSize = it.size
-                )
+                val geometry = MeasuredContentGeometry(parentSize, it.size)
+                measuredContentGeometry = geometry
+                if (state.canvasSize != parentSize || state.contentSize != it.size) {
+                    syncGeometry(geometry)
+                }
             }
-            .graphicsLayer(
-                scaleX = state.scale * if (state.isFlippedHorizontally) -1f else 1f,
-                scaleY = state.scale * if (state.isFlippedVertically) -1f else 1f,
-                rotationZ = state.rotation,
-                translationX = state.offset.x,
+            .graphicsLayer {
+                val scale = state.scale * state.tapScale
+                scaleX = scale * if (state.isFlippedHorizontally) -1f else 1f
+                scaleY = scale * if (state.isFlippedVertically) -1f else 1f
+                rotationZ = state.rotation
+                translationX = state.offset.x
                 translationY = state.offset.y
-            )
-            .scale(tapScale.value)
+            }
             .clip(shape)
-            .drawWithCache {
-                onDrawWithContent {
-                    if (showSelectionBackground && state.isActive && blendingMode == BlendingMode.SrcOver) {
-                        drawRect(selectionBackgroundColor)
-                    }
-                    drawContent()
+            .drawBehind {
+                if (state.isActive && blendingMode == BlendingMode.SrcOver) {
+                    drawRect(selectionColor.copy(alpha = 0.2f * selectionAlpha))
                 }
             }
             .then(interactionModifier),
@@ -252,17 +235,13 @@ fun EditBox(
         ) {
             content()
         }
-        AnimatedBorder(
-            modifier = Modifier.matchParentSize(),
-            alpha = borderAlpha,
-            scale = state.scale,
-            shape = shape
-        )
-        if (state.isActive) {
-            Surface(
-                color = Color.Transparent,
-                modifier = Modifier.matchParentSize()
-            ) { }
+        if (selectionAlpha > 0f) {
+            AnimatedBorder(
+                modifier = Modifier.matchParentSize(),
+                alpha = selectionAlpha,
+                scale = state.scale,
+                shape = shape
+            )
         }
     }
 }

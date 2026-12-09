@@ -513,7 +513,7 @@ private fun Float.coerceInSafe(
     }
 }
 
-private fun Float.normalizeForUi(): Float {
+internal fun Float.normalizeForUi(): Float {
     val normalized = this % 360f
 
     return when {

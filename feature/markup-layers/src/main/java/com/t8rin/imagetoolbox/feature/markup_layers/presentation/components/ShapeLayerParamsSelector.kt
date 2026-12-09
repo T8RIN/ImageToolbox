@@ -306,7 +306,7 @@ private fun ShapeAppearanceSection(
                     )
                 },
                 onValueChangeFinished = { _ -> onContinuousEditFinished() },
-                valueRange = 1f..64f,
+                valueRange = LayerType.Shape.StrokeWidthRange,
                 shape = if (showFillColor) ShapeDefaults.bottom else ShapeDefaults.bottom,
                 containerColor = MaterialTheme.colorScheme.surface
             )
@@ -333,7 +333,7 @@ private fun ShapeSizeSection(
             )
         },
         onValueChangeFinished = { _ -> onContinuousEditFinished() },
-        valueRange = 0.05f..0.5f,
+        valueRange = LayerType.Shape.SizeRatioRange,
         shape = ShapeDefaults.top,
         containerColor = MaterialTheme.colorScheme.surface
     )
@@ -350,7 +350,7 @@ private fun ShapeSizeSection(
             )
         },
         onValueChangeFinished = { _ -> onContinuousEditFinished() },
-        valueRange = 0.05f..0.5f,
+        valueRange = LayerType.Shape.SizeRatioRange,
         shape = ShapeDefaults.bottom,
         containerColor = MaterialTheme.colorScheme.surface
     )

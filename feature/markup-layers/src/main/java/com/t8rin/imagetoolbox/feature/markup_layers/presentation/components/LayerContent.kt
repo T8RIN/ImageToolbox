@@ -22,8 +22,13 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -51,6 +56,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.withSave
+import kotlin.math.roundToInt
 import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import coil3.toBitmap
@@ -65,11 +71,14 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.AutoCornersShape
 import com.t8rin.imagetoolbox.core.ui.widget.text.OutlineParams
 import com.t8rin.imagetoolbox.core.ui.widget.text.OutlinedText
 import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.MinTextBoxSize
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.ShapeContentInsetDp
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.buildPictureShadowRenderData
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.buildShapeShadowRenderData
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.buildTextShadowRenderData
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.calculateShadowPadding
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.calculateTextLayerMetrics
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.createTextLayerTypeface
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.drawShapeLayer
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.resolveLayerShadowRasterScale
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.resolveShapeLayerRenderData
@@ -85,6 +94,8 @@ internal fun LayerContent(
     type: LayerType,
     groupedLayers: List<UiMarkupLayer> = emptyList(),
     textFullSize: Int,
+    textBoxWidth: Int? = null,
+    textBoxHeight: Int? = null,
     contentSize: IntSize = IntSize.Zero,
     layerScale: Float = 1f,
     maxLines: Int = Int.MAX_VALUE,
@@ -110,6 +121,8 @@ internal fun LayerContent(
                 modifier = modifier,
                 type = type,
                 textFullSize = textFullSize,
+                textBoxWidth = textBoxWidth,
+                textBoxHeight = textBoxHeight,
                 layerScale = layerScale,
                 maxLines = maxLines,
                 onTextLayout = onTextLayout
@@ -162,7 +175,7 @@ private fun ShapeLayerContent(
     layerScale: Float
 ) {
     val density = LocalDensity.current
-    val shapeContentInsetPx = with(density) { 4.dp.toPx() }
+    val shapeContentInsetPx = with(density) { ShapeContentInsetDp.dp.toPx() }
     val shadowRasterScale = remember(layerScale) {
         resolveLayerShadowRasterScale(layerScale)
     }
@@ -339,6 +352,8 @@ private fun TextLayerContent(
     modifier: Modifier,
     type: LayerType.Text,
     textFullSize: Int,
+    textBoxWidth: Int?,
+    textBoxHeight: Int?,
     layerScale: Float,
     maxLines: Int = Int.MAX_VALUE,
     onTextLayout: ((TextLayoutResult) -> Unit)? = null
@@ -347,12 +362,23 @@ private fun TextLayerContent(
     val density = LocalDensity.current
     val style = LocalTextStyle.current
     val fontFamily = type.font.toUiFont().fontFamily
-    val textMetrics = remember(type, textFullSize, density) {
+    val typeface = remember(type.font, type.decorations) { createTextLayerTypeface(type) }
+    val textMetrics = remember(
+        type.size,
+        typeface,
+        type.geometricTransform,
+        type.shadow,
+        textFullSize,
+        density
+    ) {
         context.calculateTextLayerMetrics(
             type = type,
-            textFullSize = textFullSize
+            textFullSize = textFullSize,
+            typeface = typeface
         )
     }
+    val padding =
+        if (textBoxWidth != null || textBoxHeight != null) textMetrics.padding.rounded() else textMetrics.padding
     val mergedStyle = remember(
         style,
         type,
@@ -439,14 +465,24 @@ private fun TextLayerContent(
             style = mergedStyle,
             outlineParams = outlineParams,
             maxLines = maxLines,
+            propagateMinConstraints = true,
             onTextLayout = { result ->
                 textLayoutResult = result
                 onTextLayout?.invoke(result)
             },
-            modifier = Modifier
+            modifier = with(density) {
+                Modifier
+                    .then(textBoxWidth?.let { Modifier.width(it.toDp()) }
+                        ?: Modifier.widthIn(min = MinTextBoxSize))
+                    .then(textBoxHeight?.let { Modifier.height(it.toDp()) }
+                        ?: Modifier.heightIn(min = MinTextBoxSize))
+            }
                 .drawWithCache {
-                    val textLeft = textMetrics.padding.leftPx
-                    val textTop = textMetrics.padding.topPx
+                    val textLeft = padding.leftPx
+                    val innerHeight = size.height - padding.verticalPx
+                    val textTop =
+                        padding.topPx + ((innerHeight - (textLayoutResult?.size?.height ?: 0)) / 2f)
+                            .roundToInt().coerceAtLeast(0)
                     val shadow = textLayoutResult?.let {
                         buildTextShadowRenderData(
                             type = type,
@@ -481,11 +517,12 @@ private fun TextLayerContent(
                     }
                 }
                 .padding(
-                    start = with(density) { textMetrics.padding.leftPx.toDp() },
-                    top = with(density) { textMetrics.padding.topPx.toDp() },
-                    end = with(density) { textMetrics.padding.rightPx.toDp() },
-                    bottom = with(density) { textMetrics.padding.bottomPx.toDp() }
+                    start = with(density) { padding.leftPx.toDp() },
+                    top = with(density) { padding.topPx.toDp() },
+                    end = with(density) { padding.rightPx.toDp() },
+                    bottom = with(density) { padding.bottomPx.toDp() }
                 )
+                .wrapContentHeight()
         )
     }
 }
