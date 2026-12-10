@@ -22,8 +22,21 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.text.TextPaint
 import android.util.TypedValue
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextGeometricTransform
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.utils.toTypeface
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.DropShadow
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerType
@@ -109,8 +122,9 @@ internal fun Context.calculateTextLayerMetrics(
             .toFloat()
             .coerceAtLeast(fontSizePx)
     }
-    val baseHorizontalPaddingPx = baseTextSize / 10f
-    val baseVerticalPaddingPx = baseTextSize / 12f
+    val textPaddingPx = fontSizePx * type.textPadding
+    val baseHorizontalPaddingPx = baseTextSize / 10f + textPaddingPx
+    val baseVerticalPaddingPx = baseTextSize / 12f + textPaddingPx
     val shadowPadding = calculateShadowPadding(type.shadow)
     val geometricTransformPaddingPx = lineHeightPx * abs(type.geometricTransform?.skewX ?: 0f)
 
@@ -123,7 +137,7 @@ internal fun Context.calculateTextLayerMetrics(
 
     return TextLayerMetrics(
         fontSizePx = fontSizePx,
-        lineHeightPx = lineHeightPx,
+        lineHeightPx = lineHeightPx * type.lineSpacing,
         basePadding = basePadding,
         padding = TextLayerPadding(
             leftPx = basePadding.leftPx + shadowPadding.leftPx,
@@ -133,6 +147,137 @@ internal fun Context.calculateTextLayerMetrics(
         ),
         typeface = typeface
     )
+}
+
+internal val LayerType.Text.textAlign: TextAlign
+    get() = when (alignment) {
+        LayerType.Text.Alignment.Start, LayerType.Text.Alignment.Justify -> TextAlign.Start
+        LayerType.Text.Alignment.Center -> TextAlign.Center
+        LayerType.Text.Alignment.End -> TextAlign.End
+    }
+
+internal fun LayerType.Text.textDirection(
+    defaultDirection: TextDirection = TextDirection.Unspecified
+): TextDirection = if (alignment == LayerType.Text.Alignment.Justify) {
+    TextDirection.Content
+} else defaultDirection
+
+internal fun LayerType.Text.letterSpacing(
+    textMetrics: TextLayerMetrics,
+    density: Density,
+    defaultSpacing: TextUnit = 0.5.sp
+): TextUnit {
+    if (letterSpacing == 0f) return defaultSpacing
+
+    val defaultSpacingEm = when {
+        defaultSpacing.isEm -> defaultSpacing.value
+        defaultSpacing.isSp -> with(density) { defaultSpacing.toPx() } / textMetrics.fontSizePx
+        else -> 0f
+    }
+    return (defaultSpacingEm + letterSpacing).em
+}
+
+internal fun String.justifiedText(
+    wordSpacing: Float,
+    textMeasurer: TextMeasurer,
+    style: TextStyle,
+    maxWidth: Int,
+    density: Density,
+    layoutDirection: LayoutDirection
+): AnnotatedString {
+    fun measure(text: AnnotatedString) = textMeasurer.measure(
+        text = text,
+        style = style,
+        constraints = Constraints(maxWidth = maxWidth),
+        density = density,
+        layoutDirection = layoutDirection
+    )
+
+    val text = withWordSpacing(wordSpacing)
+    val layout = measure(text)
+    val lines = mutableListOf<JustifiedLine>()
+    // Android's inter-word justification clears letter spacing when drawing a justified line.
+    for (line in 0 until layout.lineCount) {
+        val end = layout.getLineEnd(line)
+        if (end !in 1 until length || this[end - 1] == '\n') continue
+
+        val extraWidth =
+            layout.size.width - (layout.getLineRight(line) - layout.getLineLeft(line)) - 1f
+        if (extraWidth <= 0f) continue
+
+        val spaces = (layout.getLineStart(line) until layout.getLineEnd(line, visibleEnd = true))
+            .filter { this[it] == ' ' }
+        val spacesWidth = spaces.sumOf { layout.getBoundingBox(it).width.toDouble() }.toFloat()
+        if (spacesWidth <= 0f) continue
+
+        lines.add(JustifiedLine(spaces, extraWidth, extraWidth / spacesWidth))
+    }
+    if (lines.isEmpty()) return text
+
+    fun stretch(fraction: Float): AnnotatedString {
+        val justifiedSpaces = mutableMapOf<Int, SpanStyle>()
+        lines.forEach { line ->
+            val style = SpanStyle(
+                textGeometricTransform = TextGeometricTransform(
+                    scaleX = wordSpacing * (1f + fraction * line.extraScale)
+                )
+            )
+            line.spaces.forEach { justifiedSpaces[it] = style }
+        }
+        return withWordSpacing(wordSpacing, justifiedSpaces)
+    }
+
+    fun keepsLineBreaks(text: AnnotatedString): Boolean {
+        val result = measure(text)
+        return result.lineCount == layout.lineCount &&
+                (0 until layout.lineCount).all { result.getLineEnd(it) == layout.getLineEnd(it) }
+    }
+
+    val justifiedText = stretch(1f)
+    if (keepsLineBreaks(justifiedText)) return justifiedText
+
+    // Span advances are rounded during shaping. Find the widest spacing that keeps the original wrapping.
+    val maxExtraWidth = lines.maxOf { it.extraWidth }
+    var min = 0f
+    var max = 1f
+    var result = text
+    repeat(8) {
+        if ((max - min) * maxExtraWidth <= 1f) return result
+        val fraction = (min + max) / 2f
+        val candidate = stretch(fraction)
+        if (keepsLineBreaks(candidate)) {
+            min = fraction
+            result = candidate
+        } else {
+            max = fraction
+        }
+    }
+    return result
+}
+
+private data class JustifiedLine(
+    val spaces: List<Int>,
+    val extraWidth: Float,
+    val extraScale: Float
+)
+
+internal fun String.withWordSpacing(
+    scale: Float,
+    justifiedSpaces: Map<Int, SpanStyle> = emptyMap()
+): AnnotatedString {
+    if (scale == 1f && justifiedSpaces.isEmpty()) return AnnotatedString(this)
+
+    val spaceStyle = SpanStyle(textGeometricTransform = TextGeometricTransform(scaleX = scale))
+    return buildAnnotatedString {
+        append(this@withWordSpacing)
+        this@withWordSpacing.forEachIndexed { index, char ->
+            val style = justifiedSpaces[index]
+                ?: spaceStyle.takeIf { scale != 1f && char.category == CharCategory.SPACE_SEPARATOR }
+            if (style != null) {
+                addStyle(style, index, index + 1)
+            }
+        }
+    }
 }
 
 internal fun createTextLayerTypeface(type: LayerType.Text): Typeface {

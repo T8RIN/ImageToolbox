@@ -93,7 +93,11 @@ sealed interface LayerType {
         val outlineGradientPalette: GradientPalette? = null,
         val backgroundGradientGeometry: GradientGeometry = GradientGeometry(),
         val widthRatio: Float? = null,
-        val heightRatio: Float? = null
+        val heightRatio: Float? = null,
+        val lineSpacing: Float = 1f,
+        val wordSpacing: Float = 1f,
+        val letterSpacing: Float = 0f,
+        val textPadding: Float = 0f
     ) : LayerType {
 
         enum class Decoration {
@@ -101,7 +105,7 @@ sealed interface LayerType {
         }
 
         enum class Alignment {
-            Start, Center, End
+            Start, Center, End, Justify
         }
 
         companion object {

@@ -9448,4 +9448,11 @@
     <string name="select_text_sub">Nukopijuokite tekstą tiesiai iš paveikslėlio</string>
     <string name="markup_reset_text_box">Iš naujo nustatyti teksto laukelio dydį</string>
     <string name="default_paint_alpha">Numatytoji dažų alfa</string>
+    <string name="text_spacing">Teksto tarpai</string>
+    <string name="line_spacing">Tarpai tarp eilučių</string>
+    <string name="word_spacing">Tarpai tarp žodžių</string>
+    <string name="letter_spacing">Tarpai tarp raidžių</string>
+    <string name="text_padding">Teksto užpildymas</string>
+    <string name="palette_export_include_names">Įtraukite spalvų pavadinimus</string>
+    <string name="palette_export_include_names_sub">Vardai išsaugomi juos palaikančiuose paletės formatuose</string>
 </resources>

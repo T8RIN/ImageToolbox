@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
@@ -38,6 +37,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -48,6 +49,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.t8rin.colors.parser.ColorNameParser
 import com.t8rin.colors.util.ColorUtil.hex
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.resources.Icons
@@ -56,6 +58,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.CopyAll
 import com.t8rin.imagetoolbox.core.resources.icons.File
 import com.t8rin.imagetoolbox.core.resources.icons.FileExport
 import com.t8rin.imagetoolbox.core.resources.icons.HashTag
+import com.t8rin.imagetoolbox.core.resources.icons.TextFields
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFileCreator
 import com.t8rin.imagetoolbox.core.ui.utils.helper.Clipboard
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.DataSelector
@@ -64,8 +67,12 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.palette.PaletteFormat
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 internal fun ColorPaletteExportButton(
@@ -84,8 +91,7 @@ internal fun ColorPaletteExportButton(
         ) {
             Icon(
                 imageVector = Icons.Rounded.FileExport,
-                contentDescription = null,
-                modifier = Modifier.size(20.dp)
+                contentDescription = null
             )
         }
     }
@@ -97,14 +103,18 @@ internal fun ColorPaletteExportSheet(
     title: String,
     colors: List<Color>,
     onDismiss: () -> Unit,
-    onSave: (Uri, String, List<Color>, PaletteFormat) -> Unit
+    onSave: (Uri, String, List<Color>, PaletteFormat, Boolean) -> Unit
 ) {
     var format by rememberSaveable { mutableStateOf(PaletteFormat.HEX_RGBA) }
+    var includeNames by rememberSaveable { mutableStateOf(false) }
     var isPickingFile by rememberSaveable { mutableStateOf(false) }
+    var isCopying by remember { mutableStateOf(false) }
+    val canExport = !isPickingFile && !isCopying
+    val scope = rememberCoroutineScope()
     val fileCreator = rememberFileCreator(
         onFailure = { isPickingFile = false },
         onSuccess = { uri ->
-            onSave(uri, title, colors, format)
+            onSave(uri, title, colors, format, includeNames)
             isPickingFile = false
             onDismiss()
         }
@@ -112,18 +122,17 @@ internal fun ColorPaletteExportSheet(
 
     EnhancedModalBottomSheet(
         visible = visible,
-        cancelable = !isPickingFile,
-        onDismiss = { if (!it && !isPickingFile) onDismiss() },
+        cancelable = canExport,
+        onDismiss = { if (!it && canExport) onDismiss() },
         title = {
             TitleItem(
                 text = title,
-                icon = Icons.Rounded.FileExport,
-                modifier = Modifier.padding(4.dp)
+                icon = Icons.Rounded.FileExport
             )
         },
         confirmButton = {
             EnhancedButton(
-                enabled = !isPickingFile,
+                enabled = canExport,
                 onClick = {
                     isPickingFile = true
                     fileCreator.make("${title}_${timestamp()}.${format.fileExtension.first()}")
@@ -137,7 +146,7 @@ internal fun ColorPaletteExportSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .enhancedVerticalScroll(rememberScrollState())
-                .padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 12.dp),
+                .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Canvas(
@@ -170,18 +179,44 @@ internal fun ColorPaletteExportSheet(
                 titleIcon = Icons.Rounded.File,
                 itemContentText = { it.name.replace('_', ' ') },
                 badgeContent = { Text(paletteExportFormats.size.toString()) },
-                enabled = !isPickingFile,
+                enabled = canExport,
+                modifier = Modifier.fillMaxWidth()
+            )
+            PreferenceRowSwitch(
+                title = stringResource(R.string.palette_export_include_names),
+                subtitle = stringResource(R.string.palette_export_include_names_sub),
+                checked = includeNames,
+                enabled = canExport,
+                startIcon = Icons.Rounded.TextFields,
+                onClick = { includeNames = it },
                 modifier = Modifier.fillMaxWidth()
             )
             PreferenceItem(
                 title = stringResource(R.string.copy),
                 subtitle = stringResource(R.string.copy_palette_hex_sub),
+                enabled = canExport,
                 startIcon = Icons.Rounded.HashTag,
                 endIcon = Icons.Outlined.CopyAll,
                 onClick = {
-                    if (!isPickingFile) {
-                        Clipboard.copy(colors.joinToString("\n") { it.hex() })
-                        onDismiss()
+                    if (canExport) {
+                        val withNames = includeNames
+                        isCopying = true
+                        scope.launch {
+                            try {
+                                val text = withContext(Dispatchers.Default) {
+                                    colors.joinToString("\n") { color ->
+                                        val hex = color.hex()
+                                        if (withNames) {
+                                            "$hex — ${ColorNameParser.parseColorName(color)}"
+                                        } else hex
+                                    }
+                                }
+                                Clipboard.copy(text)
+                                onDismiss()
+                            } finally {
+                                isCopying = false
+                            }
+                        }
                     }
                 },
                 modifier = Modifier.fillMaxWidth()

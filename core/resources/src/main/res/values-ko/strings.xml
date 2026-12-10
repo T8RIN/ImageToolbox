@@ -9445,4 +9445,11 @@
     <string name="select_text_sub">이미지에서 직접 텍스트 복사</string>
     <string name="markup_reset_text_box">텍스트 상자 크기 재설정</string>
     <string name="default_paint_alpha">기본 페인트 알파</string>
+    <string name="text_spacing">텍스트 간격</string>
+    <string name="line_spacing">줄 간격</string>
+    <string name="word_spacing">단어 간격</string>
+    <string name="letter_spacing">문자 간격</string>
+    <string name="text_padding">텍스트 패딩</string>
+    <string name="palette_export_include_names">색상 이름 포함</string>
+    <string name="palette_export_include_names_sub">이름은 이를 지원하는 팔레트 형식으로 저장됩니다.</string>
 </resources>

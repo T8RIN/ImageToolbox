@@ -9448,4 +9448,11 @@
     <string name="select_text_sub">Скапіруйце тэкст непасрэдна з выявы</string>
     <string name="markup_reset_text_box">Скінуць памер тэкставага поля</string>
     <string name="default_paint_alpha">Paint Alpha па змаўчанні</string>
+    <string name="text_spacing">Тэкставы інтэрвал</string>
+    <string name="line_spacing">Міжрадковы інтэрвал</string>
+    <string name="word_spacing">Інтэрвал паміж словамі</string>
+    <string name="letter_spacing">Інтэрвал паміж літарамі</string>
+    <string name="text_padding">Запаўненне тэксту</string>
+    <string name="palette_export_include_names">Уключыце назвы колераў</string>
+    <string name="palette_export_include_names_sub">Імёны захоўваюцца ў фарматах палітраў, якія іх падтрымліваюць</string>
 </resources>

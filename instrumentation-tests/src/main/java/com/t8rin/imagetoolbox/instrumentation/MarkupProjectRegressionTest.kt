@@ -15,21 +15,32 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
+@file:Suppress("INVISIBLE_REFERENCE")
+
 package com.t8rin.imagetoolbox.instrumentation
 
 import android.content.ContextWrapper
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.graphics.Rect
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.createFontFamilyResolver
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import androidx.test.platform.app.InstrumentationRegistry
 import coil3.ImageLoader
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.lifecycle.destroy
-import com.t8rin.imagetoolbox.core.data.di.JsonModule
 import com.t8rin.imagetoolbox.core.data.json.MoshiParser
 import com.t8rin.imagetoolbox.core.data.saving.io.FileWriteable
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
@@ -41,6 +52,8 @@ import com.t8rin.imagetoolbox.feature.markup_layers.data.AndroidMarkupLayersAppl
 import com.t8rin.imagetoolbox.feature.markup_layers.data.project.MarkupMapper
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.LayersRenderer
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.MinTextBoxSize
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.justifiedText
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.withWordSpacing
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerPosition
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerType
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupLayer
@@ -160,6 +173,10 @@ class MarkupProjectRegressionTest {
             assertEquals("Photo caption", text.text)
             assertNull(text.widthRatio)
             assertNull(text.heightRatio)
+            assertEquals(1f, text.lineSpacing, 0f)
+            assertEquals(1f, text.wordSpacing, 0f)
+            assertEquals(0f, text.letterSpacing, 0f)
+            assertEquals(0f, text.textPadding, 0f)
             assertEquals(15f, textLayer.position.rotation, 0f)
             assertEquals(0.75f, textLayer.position.alpha, 0f)
         } finally {
@@ -168,9 +185,16 @@ class MarkupProjectRegressionTest {
     }
 
     @Test
-    fun keepsTextBoxDimensionsAndFontSizeInGroupsAndProjectHistory() = runBlocking {
-        val layer = textLayer(widthRatio = 0.35f, heightRatio = 0.4f)
-        val text = layer.type as LayerType.Text
+    fun keepsTextBoxAndTypographyInGroupsAndProjectHistory() = runBlocking {
+        val defaultLayer = textLayer(widthRatio = 0.35f, heightRatio = 0.4f)
+        val text = (defaultLayer.type as LayerType.Text).copy(
+            alignment = LayerType.Text.Alignment.Justify,
+            lineSpacing = 1.65f,
+            wordSpacing = 1.25f,
+            letterSpacing = 0.08f,
+            textPadding = 0.2f
+        )
+        val layer = defaultLayer.copy(type = text)
         val resizedText =
             layer.copy(type = text.copy(size = 0.22f, widthRatio = 1.3f, heightRatio = 1.1f))
         val autoSize = layer.copy(type = text.copy(widthRatio = null, heightRatio = null))
@@ -212,6 +236,101 @@ class MarkupProjectRegressionTest {
             background.recycle()
             narrow.recycle()
             wide.recycle()
+        }
+    }
+
+    @Test
+    fun justifiesWrappedLinesWithoutLosingLetterSpacing() = runBlocking {
+        val background = Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888)
+        val layer = textLayer(0.8f)
+        val type = (layer.type as LayerType.Text).copy(
+            text = "AAA BBB CCC DDD EEE FFF",
+            size = 0.3f,
+            alignment = LayerType.Text.Alignment.Justify,
+            lineSpacing = 2.8f,
+            wordSpacing = 0.77f,
+            letterSpacing = 0.5f,
+            textPadding = 0.12f
+        )
+        val result =
+            applier.applyToImage(background, listOf(layer.copy(type = type)), fontScale = 1f)
+        try {
+            val lines = result.textLineBounds()
+            assertTrue(lines.toString(), lines.size >= 2)
+            assertTrue(lines.toString(), lines.first().right >= 332)
+            assertTrue(lines.toString(), lines.last().right < lines.first().right)
+        } finally {
+            result.recycle()
+            background.recycle()
+        }
+    }
+
+    @Test
+    fun preservesArabicLineBreaksWhenJustifying() {
+        val text =
+            "هذا مثال على تنسيق النص العربي وضبط المسافات بين السطور والكلمات داخل طبقة نصية."
+        val density = Density(1f)
+        val measurer = TextMeasurer(createFontFamilyResolver(context), density, LayoutDirection.Ltr)
+        val style = TextStyle(
+            fontSize = 66.sp,
+            letterSpacing = 0.08.em,
+            textDirection = TextDirection.Content
+        )
+        val wordSpacing = 1.68f
+        for (width in listOf(650, 830, 930, 1030)) {
+            fun lineEnds(value: AnnotatedString): List<Int> {
+                val layout =
+                    measurer.measure(value, style, constraints = Constraints(maxWidth = width))
+                return List(layout.lineCount) { layout.getLineEnd(it) }
+            }
+
+            val justified = text.justifiedText(
+                wordSpacing,
+                measurer,
+                style,
+                width,
+                density,
+                LayoutDirection.Ltr
+            )
+            assertEquals(
+                "Width $width",
+                lineEnds(text.withWordSpacing(wordSpacing)),
+                lineEnds(justified)
+            )
+        }
+    }
+
+    @Test
+    fun appliesEachSpacingControlInExport() = runBlocking {
+        val background = Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888)
+        val layer = textLayer(0.8f, 0.8f)
+        val type = (layer.type as LayerType.Text).copy(
+            text = "HH HH\nHH HH",
+            size = 0.28f,
+            alignment = LayerType.Text.Alignment.Start
+        )
+
+        suspend fun render(text: LayerType.Text): List<Rect> {
+            val bitmap =
+                applier.applyToImage(background, listOf(layer.copy(type = text)), fontScale = 1f)
+            return try {
+                bitmap.textLineBounds().also { assertEquals(2, it.size) }
+            } finally {
+                bitmap.recycle()
+            }
+        }
+
+        try {
+            val normal = render(type)
+            val spacedLines = render(type.copy(lineSpacing = 2f))
+            assertTrue(spacedLines[1].top - spacedLines[0].top > normal[1].top - normal[0].top)
+            assertTrue(render(type.copy(wordSpacing = 2f)).first().width() > normal.first().width())
+            assertTrue(
+                render(type.copy(letterSpacing = 0.2f)).first().width() > normal.first().width()
+            )
+            assertTrue(render(type.copy(textPadding = 0.5f)).first().left > normal.first().left)
+        } finally {
+            background.recycle()
         }
     }
 
@@ -297,15 +416,24 @@ class MarkupProjectRegressionTest {
         )
     )
 
-    private fun Bitmap.textRowCount(): Int {
-        var rows = 0
-        var previousRowHasText = false
+    private fun Bitmap.textRowCount(): Int = textLineBounds().size
+
+    private fun Bitmap.textLineBounds(): List<Rect> = buildList {
+        var line: Rect? = null
         for (y in 0 until height) {
-            val rowHasText = (0 until width).any { getPixel(it, y) == Color.BLACK }
-            if (rowHasText && !previousRowHasText) rows++
-            previousRowHasText = rowHasText
+            val left = (0 until width).firstOrNull { getPixel(it, y) == Color.BLACK }
+            if (left == null) {
+                line = null
+            } else {
+                val right = (left until width).last { getPixel(it, y) == Color.BLACK } + 1
+                if (line == null) {
+                    line = Rect(left, y, right, y + 1)
+                    add(line)
+                } else {
+                    line.union(left, y, right, y + 1)
+                }
+            }
         }
-        return rows
     }
 
     @Test

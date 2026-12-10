@@ -9445,4 +9445,11 @@
     <string name="select_text_sub">直接從圖像複製文字</string>
     <string name="markup_reset_text_box">重置文字方塊大小</string>
     <string name="default_paint_alpha">預設繪製 Alpha</string>
+    <string name="text_spacing">文字間距</string>
+    <string name="line_spacing">行距</string>
+    <string name="word_spacing">字間距</string>
+    <string name="letter_spacing">字母間距</string>
+    <string name="text_padding">文字填充</string>
+    <string name="palette_export_include_names">包括顏色名稱</string>
+    <string name="palette_export_include_names_sub">名稱以支援它們的調色板格式儲存</string>
 </resources>

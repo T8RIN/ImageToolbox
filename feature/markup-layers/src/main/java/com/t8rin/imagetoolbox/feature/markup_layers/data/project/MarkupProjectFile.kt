@@ -98,7 +98,11 @@ data class TextSnapshot(
     val backgroundGradientCenterY: Float = 0.5f,
     val backgroundGradientRadius: Float = 1f,
     val widthRatio: Float? = null,
-    val heightRatio: Float? = null
+    val heightRatio: Float? = null,
+    val lineSpacing: Float = 1f,
+    val wordSpacing: Float = 1f,
+    val letterSpacing: Float = 0f,
+    val textPadding: Float = 0f
 )
 
 data class PictureSnapshot(

@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -75,7 +76,8 @@ fun ExpandableItem(
     onClick: () -> Unit = {},
     onLongClick: (() -> Unit)? = null,
     expansionIconContainerColor: Color = Color.Transparent,
-    keepContentOnCollapse: Boolean = false
+    keepContentOnCollapse: Boolean = false,
+    expandedState: MutableState<Boolean>? = null
 ) {
     val scrollAnchor = rememberScrollAnchor()
     val animatedShape = shapeByInteraction(
@@ -97,7 +99,9 @@ fun ExpandableItem(
                 animationSpec = spec(10)
             )
     ) {
-        var expanded by rememberSaveable(initialState) { mutableStateOf(initialState) }
+        val state: MutableState<Boolean> =
+            expandedState ?: rememberSaveable(initialState) { mutableStateOf(initialState) }
+        var expanded by state
         val rotation by animateFloatAsState(if (expanded) 180f else 0f)
         Row(
             modifier = Modifier

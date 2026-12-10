@@ -2567,6 +2567,11 @@
     <string name="jitter">Jitter</string>
     <string name="domain_warp">Domain Warp</string>
     <string name="alignment">Alignment</string>
+    <string name="text_spacing">Text spacing</string>
+    <string name="line_spacing">Line spacing</string>
+    <string name="word_spacing">Word spacing</string>
+    <string name="letter_spacing">Letter spacing</string>
+    <string name="text_padding">Text padding</string>
     <string name="custom_filename">Custom Filename</string>
     <string name="custom_filename_sub">Select location and filename which are will be used to save current image</string>
     <string name="saved_to_custom">Saved to folder with custom name</string>
@@ -3151,6 +3156,8 @@
     <string name="color_name">Color name</string>
     <string name="palette_name">Palette name</string>
     <string name="copy_palette_hex_sub">Copy all colors to the clipboard, one HEX code per line</string>
+    <string name="palette_export_include_names">Include color names</string>
+    <string name="palette_export_include_names_sub">Names are saved in palette formats that support them</string>
     <string name="palette_format">Palette Format</string>
     <string name="import_palette">Import palette</string>
     <string name="export_palette_sub">Export generated palette to different formats</string>

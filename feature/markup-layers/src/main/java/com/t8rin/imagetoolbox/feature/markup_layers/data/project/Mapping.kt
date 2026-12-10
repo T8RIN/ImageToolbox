@@ -257,7 +257,11 @@ internal class MarkupMapper @Inject constructor(
         backgroundGradientCenterY = backgroundGradientGeometry.centerY,
         backgroundGradientRadius = backgroundGradientGeometry.radius,
         widthRatio = widthRatio,
-        heightRatio = heightRatio
+        heightRatio = heightRatio,
+        lineSpacing = lineSpacing,
+        wordSpacing = wordSpacing,
+        letterSpacing = letterSpacing,
+        textPadding = textPadding
     )
 
     private fun LayerType.toPictureSnapshot(
@@ -444,7 +448,11 @@ internal class MarkupMapper @Inject constructor(
             backgroundGradientRadius
         ),
         widthRatio = widthRatio?.takeIf { it > 0f && it.isFinite() },
-        heightRatio = heightRatio?.takeIf { it > 0f && it.isFinite() }
+        heightRatio = heightRatio?.takeIf { it > 0f && it.isFinite() },
+        lineSpacing = lineSpacing,
+        wordSpacing = wordSpacing,
+        letterSpacing = letterSpacing,
+        textPadding = textPadding
     )
 
     private fun ShapeSnapshot.toDomain(): LayerType.Shape {

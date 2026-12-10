@@ -9447,4 +9447,11 @@
     <string name="markup_reset_text_box">Ресетујте величину оквира за текст</string>
     <string name="select_text_sub">Копирајте текст директно са слике</string>
     <string name="default_paint_alpha">Подразумевано Паинт Алпха</string>
+    <string name="text_spacing">Размак између текста</string>
+    <string name="line_spacing">Размак између редова</string>
+    <string name="word_spacing">Размак између речи</string>
+    <string name="letter_spacing">Размак између слова</string>
+    <string name="text_padding">Додавање текста</string>
+    <string name="palette_export_include_names">Укључите називе боја</string>
+    <string name="palette_export_include_names_sub">Имена се чувају у форматима палета који их подржавају</string>
 </resources>

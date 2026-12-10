@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
 import com.arkivanov.decompose.ComponentContext
+import com.t8rin.colors.parser.ColorNameParser
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
@@ -37,6 +38,7 @@ import com.t8rin.palette.toPaletteColor
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
+import kotlinx.coroutines.withContext
 
 class ColorToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
@@ -68,16 +70,24 @@ class ColorToolsComponent @AssistedInject internal constructor(
         uri: Uri,
         title: String,
         colors: List<Color>,
-        format: PaletteFormat
+        format: PaletteFormat,
+        includeNames: Boolean
     ) {
         trackProgress {
+            val palette = withContext(defaultDispatcher) {
+                Palette(
+                    name = title,
+                    colors = colors.map { color ->
+                        color.toPaletteColor(
+                            name = if (includeNames) ColorNameParser.parseColorName(color) else ""
+                        )
+                    }
+                )
+            }
             fileController.writeBytes(uri.toString()) { output ->
                 output.outputStream().use { stream ->
                     format.getCoder().encode(
-                        palette = Palette(
-                            name = title,
-                            colors = colors.map { it.toPaletteColor() }
-                        ),
+                        palette = palette,
                         output = stream
                     )
                 }

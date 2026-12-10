@@ -1588,6 +1588,11 @@
     <string name="jitter">Джиттер</string>
     <string name="domain_warp">Деформация домена</string>
     <string name="alignment">Выравнивание</string>
+    <string name="text_spacing">Интервалы текста</string>
+    <string name="line_spacing">Межстрочный интервал</string>
+    <string name="word_spacing">Интервал между словами</string>
+    <string name="letter_spacing">Межбуквенный интервал</string>
+    <string name="text_padding">Отступ вокруг текста</string>
     <string name="saved_to_custom">Сохранено в папке с пользовательским именем</string>
     <string name="tone_curves">Тоновые кривые</string>
     <string name="tone_curves_sub">Применяйте профессиональные цветовые кривые к одному или нескольким изображениям</string>
@@ -2108,6 +2113,8 @@
     <string name="color_name">Название цвета</string>
     <string name="palette_name">Название палитры</string>
     <string name="copy_palette_hex_sub">Скопировать все цвета в буфер обмена, по одному HEX-коду на строку</string>
+    <string name="palette_export_include_names">Добавить названия цветов</string>
+    <string name="palette_export_include_names_sub">Названия сохраняются в форматах палитр, которые их поддерживают</string>
     <string name="palette_format">Формат палитры</string>
     <string name="export_palette_sub">Экспорт сгенерированной палитры в различные форматы</string>
     <string name="add_color_palette_sub">Добавляет новый цвет в существующую палитру</string>

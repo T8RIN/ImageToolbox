@@ -38,13 +38,11 @@ import androidx.compose.ui.text.font.FontSynthesis
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.createFontFamilyResolver
 import androidx.compose.ui.text.intl.LocaleList
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.sp
 import androidx.core.graphics.applyCanvas
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withSave
@@ -365,7 +363,6 @@ internal class LayersRenderer @Inject constructor(
             textFullSize = textFullSize,
             fontScale = density.fontScale.takeUnless { hasTextBox }
         )
-        val layoutText = type.text.ifEmpty { " " }
         val resolvedContentSize = contentSize.takeIf { it.width > 0 && it.height > 0 }
         val boxBounds = type.boxConstraints(
             fallbackMaxTextBoxWidth.roundToInt(),
@@ -393,6 +390,19 @@ internal class LayersRenderer @Inject constructor(
             textMetrics = textMetrics,
             density = layoutDensity
         )
+        val text = type.text.ifEmpty { " " }
+        val layoutText = if (type.alignment == LayerType.Text.Alignment.Justify) {
+            text.justifiedText(
+                wordSpacing = type.wordSpacing,
+                textMeasurer = textMeasurer,
+                style = fillStyle,
+                maxWidth = maxLayoutWidth,
+                density = layoutDensity,
+                layoutDirection = LayoutDirection.Ltr
+            )
+        } else {
+            text.withWordSpacing(type.wordSpacing)
+        }
         val fillLayout = textMeasurer.measure(
             text = layoutText,
             style = fillStyle,
@@ -854,7 +864,7 @@ private fun LayerType.Text.composeTextStyle(
     fontSize = with(density) { textMetrics.fontSizePx.toSp() },
     lineHeight = with(density) { textMetrics.lineHeightPx.toSp() },
     fontFamily = font.asUi().fontFamily,
-    letterSpacing = 0.5.sp,
+    letterSpacing = letterSpacing(textMetrics, density),
     fontSynthesis = FontSynthesis.All,
     textDecoration = TextDecoration.combine(
         decorations.mapNotNull {
@@ -881,11 +891,8 @@ private fun LayerType.Text.composeTextStyle(
             skewX = it.skewX
         )
     },
-    textAlign = when (alignment) {
-        LayerType.Text.Alignment.Start -> TextAlign.Start
-        LayerType.Text.Alignment.Center -> TextAlign.Center
-        LayerType.Text.Alignment.End -> TextAlign.End
-    }
+    textAlign = textAlign,
+    textDirection = textDirection()
 ).let { textStyle ->
     gradientPalette?.let { palette ->
         textStyle.copy(

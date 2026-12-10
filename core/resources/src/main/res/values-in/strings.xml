@@ -9445,4 +9445,11 @@
     <string name="select_text_sub">Salin teks langsung dari gambar</string>
     <string name="markup_reset_text_box">Setel ulang ukuran kotak teks</string>
     <string name="default_paint_alpha">Alfa Cat Default</string>
+    <string name="text_spacing">Spasi teks</string>
+    <string name="line_spacing">Spasi baris</string>
+    <string name="word_spacing">Spasi kata</string>
+    <string name="letter_spacing">Spasi huruf</string>
+    <string name="text_padding">Bantalan teks</string>
+    <string name="palette_export_include_names">Sertakan nama warna</string>
+    <string name="palette_export_include_names_sub">Nama disimpan dalam format palet yang mendukungnya</string>
 </resources>

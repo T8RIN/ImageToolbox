@@ -9446,4 +9446,11 @@
     <string name="select_text_sub">Metni doğrudan görüntüden kopyalayın</string>
     <string name="markup_reset_text_box">Metin kutusu boyutunu sıfırla</string>
     <string name="default_paint_alpha">Varsayılan Boya Alfa</string>
+    <string name="text_spacing">Metin aralığı</string>
+    <string name="line_spacing">Satır aralığı</string>
+    <string name="word_spacing">Kelime aralığı</string>
+    <string name="letter_spacing">Harf aralığı</string>
+    <string name="text_padding">Metin dolgusu</string>
+    <string name="palette_export_include_names">Renk adlarını dahil et</string>
+    <string name="palette_export_include_names_sub">Adlar, onları destekleyen palet formatlarında kaydedilir</string>
 </resources>

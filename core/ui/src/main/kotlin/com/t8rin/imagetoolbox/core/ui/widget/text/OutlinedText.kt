@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -51,7 +52,7 @@ data class OutlineParams(
 
 @Composable
 fun OutlinedText(
-    text: String,
+    text: AnnotatedString,
     outlineParams: OutlineParams?,
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
@@ -67,7 +68,7 @@ fun OutlinedText(
     softWrap: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
     minLines: Int = 1,
-    onTextLayout: ((TextLayoutResult) -> Unit)? = null,
+    onTextLayout: (TextLayoutResult) -> Unit = {},
     style: TextStyle = LocalTextStyle.current,
     propagateMinConstraints: Boolean = false
 ) {
