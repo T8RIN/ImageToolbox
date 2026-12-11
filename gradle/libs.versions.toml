@@ -44,7 +44,7 @@ hilt = "2.61"
 gms = "4.6.0"
 
 ktor = "3.6.2"
-coil = "3.6.3"
+coil = "3.7.0"
 dotlottieAndroid = "0.16.0"
 appCompat = "1.8.0"
 androidxCore = "1.19.1"
