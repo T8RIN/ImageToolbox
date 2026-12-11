@@ -9453,4 +9453,6 @@
     <string name="text_padding">Remplissage de texte</string>
     <string name="palette_export_include_names">Inclure les noms de couleurs</string>
     <string name="palette_export_include_names_sub">Les noms sont enregistrés dans des formats de palette qui les prennent en charge</string>
+    <string name="model_ram_title">RAM recommandée</string>
+    <string name="model_ram_recommended">L\'application peut planter car votre appareil dispose de moins de %1$d Go de RAM recommandés.</string>
 </resources>

@@ -9453,4 +9453,6 @@
     <string name="text_padding">टेक्स्ट पैडिंग</string>
     <string name="palette_export_include_names">रंग के नाम शामिल करें</string>
     <string name="palette_export_include_names_sub">नाम पैलेट प्रारूपों में सहेजे जाते हैं जो उनका समर्थन करते हैं</string>
+    <string name="model_ram_title">अनुशंसित रैम</string>
+    <string name="model_ram_recommended">ऐप क्रैश हो सकता है क्योंकि आपके डिवाइस में अनुशंसित %1$d जीबी से कम रैम है।</string>
 </resources>

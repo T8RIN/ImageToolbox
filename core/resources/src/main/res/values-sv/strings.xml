@@ -9453,4 +9453,6 @@
     <string name="text_padding">Textutfyllnad</string>
     <string name="palette_export_include_names">Inkludera färgnamn</string>
     <string name="palette_export_include_names_sub">Namn sparas i palettformat som stöder dem</string>
+    <string name="model_ram_title">Rekommenderat RAM</string>
+    <string name="model_ram_recommended">Appen kan krascha eftersom din enhet har mindre än de rekommenderade %1$d GB RAM.</string>
 </resources>

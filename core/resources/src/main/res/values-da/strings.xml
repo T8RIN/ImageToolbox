@@ -9453,4 +9453,6 @@
     <string name="text_padding">Tekstudfyldning</string>
     <string name="palette_export_include_names">Medtag farvenavne</string>
     <string name="palette_export_include_names_sub">Navne gemmes i paletformater, der understøtter dem</string>
+    <string name="model_ram_title">Anbefalet RAM</string>
+    <string name="model_ram_recommended">Appen kan gå ned, fordi din enhed har mindre end de anbefalede %1$d GB RAM.</string>
 </resources>

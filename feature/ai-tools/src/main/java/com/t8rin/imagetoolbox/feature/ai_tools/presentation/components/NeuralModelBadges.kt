@@ -26,7 +26,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.ui.widget.other.ModelRamBadge
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
-import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.recommendedRamGb
 
 @Composable
 internal fun NeuralModelBadges(

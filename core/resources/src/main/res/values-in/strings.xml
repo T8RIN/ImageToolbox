@@ -9452,4 +9452,6 @@
     <string name="text_padding">Bantalan teks</string>
     <string name="palette_export_include_names">Sertakan nama warna</string>
     <string name="palette_export_include_names_sub">Nama disimpan dalam format palet yang mendukungnya</string>
+    <string name="model_ram_title">RAM yang direkomendasikan</string>
+    <string name="model_ram_recommended">Aplikasi mungkin mogok karena perangkat Anda memiliki RAM kurang dari %1$d GB yang disarankan.</string>
 </resources>

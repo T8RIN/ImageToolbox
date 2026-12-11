@@ -9453,4 +9453,6 @@
     <string name="text_padding">Teksti polsterdus</string>
     <string name="palette_export_include_names">Kaasake värvide nimed</string>
     <string name="palette_export_include_names_sub">Nimed salvestatakse neid toetavates palettvormingutes</string>
+    <string name="model_ram_title">Soovitatav RAM</string>
+    <string name="model_ram_recommended">Rakendus võib kokku jooksma, kuna teie seadmel on vähem kui soovitatud %1$d GB muutmälu.</string>
 </resources>

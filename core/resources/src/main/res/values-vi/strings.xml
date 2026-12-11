@@ -9452,4 +9452,6 @@
     <string name="text_padding">Đệm văn bản</string>
     <string name="palette_export_include_names">Bao gồm tên màu</string>
     <string name="palette_export_include_names_sub">Tên được lưu ở định dạng bảng màu hỗ trợ chúng</string>
+    <string name="model_ram_title">RAM được đề xuất</string>
+    <string name="model_ram_recommended">Ứng dụng có thể gặp sự cố do thiết bị của bạn có ít hơn %1$d GB RAM được đề xuất.</string>
 </resources>

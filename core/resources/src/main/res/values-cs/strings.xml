@@ -9455,4 +9455,6 @@
     <string name="text_padding">Výplň textu</string>
     <string name="palette_export_include_names">Uveďte názvy barev</string>
     <string name="palette_export_include_names_sub">Jména jsou uložena ve formátech palet, které je podporují</string>
+    <string name="model_ram_title">Doporučená RAM</string>
+    <string name="model_ram_recommended">Aplikace může selhat, protože vaše zařízení má méně než doporučených %1$d GB paměti RAM.</string>
 </resources>

@@ -9455,4 +9455,6 @@
     <string name="text_padding">Teksto užpildymas</string>
     <string name="palette_export_include_names">Įtraukite spalvų pavadinimus</string>
     <string name="palette_export_include_names_sub">Vardai išsaugomi juos palaikančiuose paletės formatuose</string>
+    <string name="model_ram_title">Rekomenduojama RAM</string>
+    <string name="model_ram_recommended">Programa gali sugesti, nes jūsų įrenginyje yra mažiau nei rekomenduojama %1$d GB RAM.</string>
 </resources>

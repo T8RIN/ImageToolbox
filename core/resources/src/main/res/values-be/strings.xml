@@ -9455,4 +9455,6 @@
     <string name="text_padding">Запаўненне тэксту</string>
     <string name="palette_export_include_names">Уключыце назвы колераў</string>
     <string name="palette_export_include_names_sub">Імёны захоўваюцца ў фарматах палітраў, якія іх падтрымліваюць</string>
+    <string name="model_ram_title">Рэкамендуемая аператыўная памяць</string>
+    <string name="model_ram_recommended">Праграма можа выйсці з ладу, таму што ваша прылада мае менш рэкамендаванага %1$d ГБ аператыўнай памяці.</string>
 </resources>

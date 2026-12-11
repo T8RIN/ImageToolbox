@@ -70,6 +70,10 @@ internal fun NeuralModelSelectionSheet(
         mutableStateOf(emptyList())
     }
 
+    var ramFilters by rememberSaveable {
+        mutableStateOf(emptyList<Int>())
+    }
+
     var keywordFilter by rememberSaveable {
         mutableStateOf("")
     }
@@ -98,7 +102,8 @@ internal fun NeuralModelSelectionSheet(
                         )
 
                         BoxAnimatedVisibility(
-                            visible = typeFilters.isNotEmpty() || speedFilters.isNotEmpty() || keywordFilter.isNotBlank(),
+                            visible = typeFilters.isNotEmpty() || speedFilters.isNotEmpty() ||
+                                    ramFilters.isNotEmpty() || keywordFilter.isNotBlank(),
                             modifier = Modifier
                                 .size(6.dp)
                                 .align(Alignment.TopEnd)
@@ -113,9 +118,11 @@ internal fun NeuralModelSelectionSheet(
                     onDismiss = { showFilterSheet = it },
                     typeFilters = typeFilters,
                     speedFilters = speedFilters,
+                    ramFilters = ramFilters,
                     keywordFilter = keywordFilter,
                     onTypeFiltersChange = { typeFilters = it },
                     onSpeedFiltersChange = { speedFilters = it },
+                    onRamFiltersChange = { ramFilters = it },
                     onKeywordFilterChange = { keywordFilter = it }
                 )
 
@@ -134,15 +141,16 @@ internal fun NeuralModelSelectionSheet(
             )
         },
         sheetContent = {
-            val (filteredDownloadedModels, filteredNotDownloadedModels) = filteredModels(
+            val [filteredDownloadedModels, filteredNotDownloadedModels] = filteredModels(
                 downloadedModels = downloadedModels,
                 notDownloadedModels = notDownloadedModels,
                 typeFilters = typeFilters,
                 speedFilters = speedFilters,
+                ramFilters = ramFilters,
                 keywordFilter = keywordFilter
             ).value
 
-            key(typeFilters, speedFilters, keywordFilter) {
+            key(typeFilters, speedFilters, ramFilters, keywordFilter) {
                 NeuralModelsColumn(
                     selectedModel = selectedModel,
                     downloadedModels = filteredDownloadedModels,

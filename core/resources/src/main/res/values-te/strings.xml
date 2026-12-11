@@ -9453,4 +9453,6 @@
     <string name="text_padding">టెక్స్ట్ పాడింగ్</string>
     <string name="palette_export_include_names">రంగు పేర్లను చేర్చండి</string>
     <string name="palette_export_include_names_sub">పేర్లు వాటికి మద్దతు ఇచ్చే పాలెట్ ఫార్మాట్‌లలో సేవ్ చేయబడతాయి</string>
+    <string name="model_ram_title">సిఫార్సు చేసిన RAM</string>
+    <string name="model_ram_recommended">మీ పరికరం సిఫార్సు చేయబడిన %1$d GB RAM కంటే తక్కువగా ఉన్నందున అనువర్తనం క్రాష్ కావచ్చు.</string>
 </resources>

@@ -9457,4 +9457,6 @@
     <string name="text_padding">حشوة النص</string>
     <string name="palette_export_include_names">تضمين أسماء الألوان</string>
     <string name="palette_export_include_names_sub">يتم حفظ الأسماء بتنسيقات اللوحة التي تدعمها</string>
+    <string name="model_ram_title">ذاكرة الوصول العشوائي الموصى بها</string>
+    <string name="model_ram_recommended">قد يتعطل التطبيق لأن جهازك يحتوي على أقل من %1$d غيغابايت من ذاكرة الوصول العشوائي الموصى بها.</string>
 </resources>

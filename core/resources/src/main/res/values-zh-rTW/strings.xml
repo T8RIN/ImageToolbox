@@ -9452,4 +9452,6 @@
     <string name="text_padding">文字填充</string>
     <string name="palette_export_include_names">包括顏色名稱</string>
     <string name="palette_export_include_names_sub">名稱以支援它們的調色板格式儲存</string>
+    <string name="model_ram_title">推薦記憶體</string>
+    <string name="model_ram_recommended">由於您的裝置記憶體低於建議的 %1$d GB，應用程式可能會崩潰。</string>
 </resources>

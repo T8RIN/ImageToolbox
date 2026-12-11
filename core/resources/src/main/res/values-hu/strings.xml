@@ -9453,4 +9453,6 @@
     <string name="text_padding">Szöveg kitöltése</string>
     <string name="palette_export_include_names">Adja meg a színneveket</string>
     <string name="palette_export_include_names_sub">A neveket a rendszer az őket támogató palettaformátumba menti</string>
+    <string name="model_ram_title">Ajánlott RAM</string>
+    <string name="model_ram_recommended">Az alkalmazás összeomolhat, mert eszközének kevesebb, mint az ajánlott %1$d GB RAM-ja van.</string>
 </resources>

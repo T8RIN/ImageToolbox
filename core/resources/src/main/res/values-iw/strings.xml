@@ -9455,4 +9455,6 @@
     <string name="text_padding">ריפוד טקסט</string>
     <string name="palette_export_include_names">כלול שמות צבעים</string>
     <string name="palette_export_include_names_sub">שמות נשמרים בפורמטים של פלטות התומכים בהם</string>
+    <string name="model_ram_title">זיכרון RAM מומלץ</string>
+    <string name="model_ram_recommended">האפליקציה עלולה לקרוס מכיוון שהמכשיר שלך מכיל פחות מ-%1$d GB של זיכרון RAM המומלץ.</string>
 </resources>

@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources>
+  -->
+
+<resources>
     <string name="something_went_wrong">发生错误</string>
     <string name="pick_image">选择图片以开始</string>
     <string name="close">关闭</string>
@@ -9451,4 +9452,6 @@
     <string name="text_padding">文本填充</string>
     <string name="palette_export_include_names">包括颜色名称</string>
     <string name="palette_export_include_names_sub">名称以支持它们的调色板格式保存</string>
+    <string name="model_ram_title">推荐内存</string>
+    <string name="model_ram_recommended">由于您的设备内存低于建议的 %1$d GB，应用程序可能会崩溃。</string>
 </resources>

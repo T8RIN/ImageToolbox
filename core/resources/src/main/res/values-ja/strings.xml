@@ -9452,4 +9452,6 @@
     <string name="text_padding">テキストのパディング</string>
     <string name="palette_export_include_names">色の名前を含める</string>
     <string name="palette_export_include_names_sub">名前は、それをサポートするパレット形式で保存されます</string>
+    <string name="model_ram_title">推奨RAM</string>
+    <string name="model_ram_recommended">デバイスの RAM が推奨の %1$d GB 未満であるため、アプリがクラッシュする可能性があります。</string>
 </resources>

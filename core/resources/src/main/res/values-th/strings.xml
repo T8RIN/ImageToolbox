@@ -9452,4 +9452,6 @@
     <string name="text_padding">ช่องว่างภายในข้อความ</string>
     <string name="palette_export_include_names">รวมชื่อสี</string>
     <string name="palette_export_include_names_sub">ชื่อจะถูกบันทึกในรูปแบบจานสีที่รองรับ</string>
+    <string name="model_ram_title">แรมที่แนะนำ</string>
+    <string name="model_ram_recommended">แอปอาจหยุดทำงานเนื่องจากอุปกรณ์ของคุณมี RAM น้อยกว่าที่แนะนำ %1$d GB</string>
 </resources>

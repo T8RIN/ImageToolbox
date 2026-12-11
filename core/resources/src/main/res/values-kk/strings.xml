@@ -9453,4 +9453,6 @@
     <string name="text_padding">Мәтінді толтыру</string>
     <string name="palette_export_include_names">Түс атауларын қосыңыз</string>
     <string name="palette_export_include_names_sub">Атаулар оларға қолдау көрсететін палитра пішімінде сақталады</string>
+    <string name="model_ram_title">Ұсынылатын жедел жад</string>
+    <string name="model_ram_recommended">Құрылғыңызда ұсынылған %1$d ГБ жедел жадыдан аз болғандықтан қолданба істен шығуы мүмкін.</string>
 </resources>

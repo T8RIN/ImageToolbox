@@ -9453,4 +9453,6 @@
     <string name="text_padding">Farciment de text</string>
     <string name="palette_export_include_names">Inclou noms de colors</string>
     <string name="palette_export_include_names_sub">Els noms es guarden en formats de paleta compatibles</string>
+    <string name="model_ram_title">RAM recomanada</string>
+    <string name="model_ram_recommended">L\'aplicació pot fallar perquè el vostre dispositiu té menys dels %1$d GB de RAM recomanats.</string>
 </resources>

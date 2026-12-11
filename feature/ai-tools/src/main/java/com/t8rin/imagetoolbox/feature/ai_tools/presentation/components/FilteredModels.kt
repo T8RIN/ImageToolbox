@@ -32,22 +32,26 @@ internal fun filteredModels(
     notDownloadedModels: List<NeuralModel>,
     typeFilters: List<NeuralModel.Type>,
     speedFilters: List<NeuralModel.Speed>,
+    ramFilters: List<Int>,
     keywordFilter: String,
 ): State<Pair<List<NeuralModel>, List<NeuralModel>>> = remember(
     downloadedModels,
     notDownloadedModels,
     typeFilters,
     speedFilters,
+    ramFilters,
     keywordFilter
 ) {
     derivedStateOf {
         downloadedModels.filter(
             typeFilters = typeFilters,
             speedFilters = speedFilters,
+            ramFilters = ramFilters,
             keywordFilter = keywordFilter.trim()
         ) to notDownloadedModels.filter(
             typeFilters = typeFilters,
             speedFilters = speedFilters,
+            ramFilters = ramFilters,
             keywordFilter = keywordFilter.trim()
         )
     }
@@ -56,9 +60,12 @@ internal fun filteredModels(
 private fun List<NeuralModel>.filter(
     typeFilters: List<NeuralModel.Type>,
     speedFilters: List<NeuralModel.Speed>,
+    ramFilters: List<Int>,
     keywordFilter: String
 ): List<NeuralModel> {
-    return if (typeFilters.isEmpty() && speedFilters.isEmpty() && keywordFilter.isBlank()) this
+    return if (typeFilters.isEmpty() && speedFilters.isEmpty() &&
+        ramFilters.isEmpty() && keywordFilter.isBlank()
+    ) this
     else filter { model ->
         val hasType =
             typeFilters.isEmpty() || model.type == null || model.type in typeFilters
@@ -66,6 +73,7 @@ private fun List<NeuralModel>.filter(
             speedFilters.isEmpty() || model.speed == null || speedFilters.any {
                 it::class.isInstance(model.speed)
             }
+        val hasRam = ramFilters.isEmpty() || model.recommendedRamGb in ramFilters
         val hasKeyword =
             keywordFilter.isBlank()
                     || model.name.contains(keywordFilter, true)
@@ -77,6 +85,6 @@ private fun List<NeuralModel>.filter(
                     .contains(keywordFilter, true)
             } == true)
 
-        hasType && hasSpeed && hasKeyword
+        hasType && hasSpeed && hasRam && hasKeyword
     }
 }

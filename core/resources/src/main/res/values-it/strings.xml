@@ -9453,4 +9453,6 @@
     <string name="text_padding">Riempimento del testo</string>
     <string name="palette_export_include_names">Includi i nomi dei colori</string>
     <string name="palette_export_include_names_sub">I nomi vengono salvati nei formati di tavolozza che li supportano</string>
+    <string name="model_ram_title">RAM consigliata</string>
+    <string name="model_ram_recommended">L\'app potrebbe bloccarsi perché il tuo dispositivo ha meno di %1$d GB di RAM consigliati.</string>
 </resources>

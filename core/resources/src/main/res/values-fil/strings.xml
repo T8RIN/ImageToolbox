@@ -9453,4 +9453,6 @@
     <string name="text_padding">Text padding</string>
     <string name="palette_export_include_names">Isama ang mga pangalan ng kulay</string>
     <string name="palette_export_include_names_sub">Ang mga pangalan ay naka-save sa mga palette na format na sumusuporta sa kanila</string>
+    <string name="model_ram_title">Inirerekomenda ang RAM</string>
+    <string name="model_ram_recommended">Maaaring mag-crash ang app dahil mas mababa ang iyong device kaysa sa inirerekomendang %1$d GB ng RAM.</string>
 </resources>

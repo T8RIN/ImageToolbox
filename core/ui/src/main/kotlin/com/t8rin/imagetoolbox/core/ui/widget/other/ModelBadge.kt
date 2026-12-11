@@ -18,9 +18,12 @@
 package com.t8rin.imagetoolbox.core.ui.widget.other
 
 import android.app.ActivityManager
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -31,18 +34,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Memory
 import com.t8rin.imagetoolbox.core.resources.icons.WarningAmber
+import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.shapeByInteraction
 
 @Composable
 fun rememberDeviceRam(): Long {
@@ -61,15 +68,38 @@ fun Long.isBelowRecommendedRam(recommendedRamGb: Int): Boolean =
 fun ModelRamBadge(
     recommendedRamGb: Int,
     totalRam: Long,
-    selected: Boolean
+    selected: Boolean,
+    large: Boolean = false,
+    onClick: (() -> Unit)? = null
 ) {
     val lowRam = totalRam.isBelowRecommendedRam(recommendedRamGb)
 
     ModelBadge(
         text = stringResource(R.string.assistant_model_ram, recommendedRamGb),
         icon = if (lowRam) Icons.Rounded.WarningAmber else Icons.Rounded.Memory,
-        selected = selected,
-        warning = lowRam
+        containerColor = takeColorFromScheme {
+            when {
+                lowRam && large && selected -> error
+                lowRam -> errorContainer
+                large && selected -> secondary
+                large -> secondaryContainer
+                selected -> surface
+                else -> surfaceVariant
+            }
+        },
+        contentColor = takeColorFromScheme {
+            when {
+                lowRam && large && selected -> onError
+                lowRam -> onErrorContainer
+                large && selected -> onSecondary
+                large -> onSecondaryContainer
+                selected -> onSurface
+                else -> onSurfaceVariant
+            }
+        },
+        large = large,
+        compactStartPadding = 4.dp,
+        onClick = onClick
     )
 }
 
@@ -102,46 +132,86 @@ fun ModelBadge(
     text: String,
     icon: ImageVector,
     selected: Boolean,
-    warning: Boolean = false,
     onClick: (() -> Unit)? = null
 ) {
     val colors = MaterialTheme.colorScheme
-    val containerColor = when {
-        warning -> colors.errorContainer
-        selected -> colors.surface
-        else -> colors.surfaceVariant
-    }
-    val contentColor = when {
-        warning -> colors.onErrorContainer
-        selected -> colors.onSurface
-        else -> colors.onSurfaceVariant
-    }
+    ModelBadge(
+        text = text,
+        icon = icon,
+        containerColor = if (selected) colors.surface else colors.surfaceVariant,
+        contentColor = if (selected) colors.onSurface else colors.onSurfaceVariant,
+        compactStartPadding = 4.dp,
+        onClick = onClick
+    )
+}
+
+@Composable
+fun ModelBadge(
+    text: String?,
+    icon: ImageVector,
+    containerColor: Color,
+    contentColor: Color,
+    modifier: Modifier = Modifier,
+    large: Boolean = false,
+    compactStartPadding: Dp = 2.dp,
+    onClick: (() -> Unit)? = null
+) {
+    val height = if (large) 36.dp else 22.dp
+    val startPadding = if (large) 6.dp else compactStartPadding
+    val endPadding = if (large) 12.dp else 6.dp
+    val interactionSource = remember { MutableInteractionSource() }
 
     Row(
-        modifier = Modifier
-            .heightIn(min = 22.dp)
+        modifier = modifier
+            .then(if (text != null) Modifier.heightIn(min = height) else Modifier.size(height))
             .container(
                 color = containerColor,
-                shape = ShapeDefaults.circle,
+                shape = shapeByInteraction(
+                    shape = ShapeDefaults.circle,
+                    pressedShape = ShapeDefaults.pressed,
+                    interactionSource = interactionSource
+                ),
                 resultPadding = 0.dp
             )
-            .then(if (onClick != null) Modifier.hapticsClickable(onClick = onClick) else Modifier)
-            .padding(start = 4.dp, end = 6.dp),
+            .then(
+                if (onClick != null) {
+                    Modifier.hapticsClickable(
+                        indication = LocalIndication.current,
+                        interactionSource = interactionSource,
+                        onClick = onClick
+                    )
+                } else {
+                    Modifier
+                }
+            )
+            .then(
+                if (text != null) Modifier.padding(
+                    start = startPadding,
+                    end = endPadding
+                ) else Modifier
+            ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-        Box(modifier = Modifier.size(20.dp), contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier.size((height - 2.dp).coerceAtMost(24.dp)),
+            contentAlignment = Alignment.Center
+        ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
                 tint = contentColor,
-                modifier = Modifier.size(16.dp)
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(2.dp)
             )
         }
-        Text(
-            text = text,
-            color = contentColor,
-            style = MaterialTheme.typography.labelSmall
-        )
+        if (text != null) {
+            Text(
+                text = text,
+                color = contentColor,
+                style = if (large) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelSmall
+            )
+        }
     }
 }

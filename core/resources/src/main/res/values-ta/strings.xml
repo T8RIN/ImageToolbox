@@ -9453,4 +9453,6 @@
     <string name="text_padding">உரை திணிப்பு</string>
     <string name="palette_export_include_names">வண்ணப் பெயர்களைச் சேர்க்கவும்</string>
     <string name="palette_export_include_names_sub">பெயர்கள் அவற்றை ஆதரிக்கும் தட்டு வடிவங்களில் சேமிக்கப்படும்</string>
+    <string name="model_ram_title">பரிந்துரைக்கப்பட்ட ரேம்</string>
+    <string name="model_ram_recommended">உங்கள் சாதனம் பரிந்துரைக்கப்பட்ட %1$d GB RAM ஐ விடக் குறைவாக இருப்பதால் பயன்பாடு செயலிழக்கக்கூடும்.</string>
 </resources>

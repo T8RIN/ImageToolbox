@@ -9453,4 +9453,6 @@
     <string name="text_padding">Tekstin täyte</string>
     <string name="palette_export_include_names">Sisällytä värien nimet</string>
     <string name="palette_export_include_names_sub">Nimet tallennetaan niitä tukeviin palettimuotoihin</string>
+    <string name="model_ram_title">Suositeltu RAM</string>
+    <string name="model_ram_recommended">Sovellus voi kaatua, koska laitteessasi on vähemmän kuin suositeltu %1$d Gt RAM-muistia.</string>
 </resources>

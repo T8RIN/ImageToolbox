@@ -26,17 +26,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import com.t8rin.imagetoolbox.core.resources.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.toggle
 import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.toggleByClass
+import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Cancel
 import com.t8rin.imagetoolbox.core.resources.icons.FilterAlt
@@ -47,6 +48,8 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.clearFocusOnTap
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.other.ModelRamBadge
+import com.t8rin.imagetoolbox.core.ui.widget.other.rememberDeviceRam
 import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
@@ -57,11 +60,18 @@ internal fun NeuralModelFilterSheet(
     onDismiss: (Boolean) -> Unit,
     typeFilters: List<NeuralModel.Type>,
     speedFilters: List<NeuralModel.Speed>,
+    ramFilters: List<Int>,
     keywordFilter: String,
     onTypeFiltersChange: (List<NeuralModel.Type>) -> Unit,
     onSpeedFiltersChange: (List<NeuralModel.Speed>) -> Unit,
+    onRamFiltersChange: (List<Int>) -> Unit,
     onKeywordFilterChange: (String) -> Unit
 ) {
+    val ramOptions = remember {
+        NeuralModel.entries.mapNotNull(NeuralModel::recommendedRamGb).distinct().sorted()
+    }
+    val totalRam = rememberDeviceRam()
+
     EnhancedModalBottomSheet(
         visible = visible,
         onDismiss = onDismiss,
@@ -87,88 +97,38 @@ internal fun NeuralModelFilterSheet(
                 .clearFocusOnTap(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Column(
-                modifier = Modifier
-                    .container(
-                        shape = MaterialTheme.shapes.large,
-                        resultPadding = 8.dp,
-                        color = EnhancedBottomSheetDefaults.contentContainerColor
-                    ),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                TitleItem(
-                    text = stringResource(R.string.type),
-                    modifier = Modifier
-                        .padding(
-                            start = 4.dp,
-                            top = 4.dp,
-                            end = 4.dp
-                        )
-                )
-                Spacer(Modifier.height(8.dp))
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(
-                        space = 4.dp,
-                        alignment = Alignment.CenterHorizontally
-                    ),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    NeuralModel.Type.entries.forEach { type ->
-                        NeuralModelTypeBadge(
-                            type = type,
-                            isInverted = type in typeFilters,
-                            onClick = {
-                                onTypeFiltersChange(typeFilters.toggle(type))
-                            },
-                            height = 36.dp,
-                            endPadding = 12.dp,
-                            startPadding = 6.dp,
-                            style = MaterialTheme.typography.labelMedium
-                        )
-                    }
+            NeuralModelFilterGroup(title = stringResource(R.string.type)) {
+                NeuralModel.Type.entries.forEach { type ->
+                    NeuralModelTypeBadge(
+                        type = type,
+                        isInverted = type in typeFilters,
+                        onClick = { onTypeFiltersChange(typeFilters.toggle(type)) },
+                        large = true
+                    )
                 }
             }
             Spacer(Modifier.height(8.dp))
-            Column(
-                modifier = Modifier
-                    .container(
-                        shape = MaterialTheme.shapes.large,
-                        resultPadding = 8.dp,
-                        color = EnhancedBottomSheetDefaults.contentContainerColor
-                    ),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                TitleItem(
-                    text = stringResource(R.string.speed),
-                    modifier = Modifier
-                        .padding(
-                            start = 4.dp,
-                            top = 4.dp,
-                            end = 4.dp
-                        )
-                )
-                Spacer(Modifier.height(8.dp))
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(
-                        space = 4.dp,
-                        alignment = Alignment.CenterHorizontally
-                    ),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    NeuralModel.Speed.entries.forEach { speed ->
-                        NeuralModelSpeedBadge(
-                            speed = speed,
-                            isInverted = speedFilters.any { it::class.isInstance(speed) },
-                            onClick = {
-                                onSpeedFiltersChange(speedFilters.toggleByClass(speed))
-                            },
-                            height = 36.dp,
-                            endPadding = 12.dp,
-                            startPadding = 6.dp,
-                            style = MaterialTheme.typography.labelMedium,
-                            showTitle = true
-                        )
-                    }
+            NeuralModelFilterGroup(title = stringResource(R.string.speed)) {
+                NeuralModel.Speed.entries.forEach { speed ->
+                    NeuralModelSpeedBadge(
+                        speed = speed,
+                        isInverted = speedFilters.any { it::class.isInstance(speed) },
+                        onClick = { onSpeedFiltersChange(speedFilters.toggleByClass(speed)) },
+                        large = true,
+                        showTitle = true
+                    )
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            NeuralModelFilterGroup(title = stringResource(R.string.model_ram_title)) {
+                ramOptions.forEach { ram ->
+                    ModelRamBadge(
+                        recommendedRamGb = ram,
+                        totalRam = totalRam,
+                        selected = ram in ramFilters,
+                        large = true,
+                        onClick = { onRamFiltersChange(ramFilters.toggle(ram)) }
+                    )
                 }
             }
             Spacer(Modifier.height(8.dp))
@@ -199,6 +159,33 @@ internal fun NeuralModelFilterSheet(
                 },
                 maxLines = 4
             )
+        }
+    }
+}
+
+@Composable
+private fun NeuralModelFilterGroup(
+    title: String,
+    content: @Composable () -> Unit
+) {
+    Column(
+        modifier = Modifier.container(
+            shape = MaterialTheme.shapes.large,
+            resultPadding = 8.dp,
+            color = EnhancedBottomSheetDefaults.contentContainerColor
+        ),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        TitleItem(
+            text = title,
+            modifier = Modifier.padding(start = 4.dp, top = 4.dp, end = 4.dp)
+        )
+        Spacer(Modifier.height(8.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            content()
         }
     }
 }

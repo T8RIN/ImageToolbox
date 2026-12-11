@@ -9455,4 +9455,6 @@
     <string name="text_padding">Відступ тексту</string>
     <string name="palette_export_include_names">Додайте назви кольорів</string>
     <string name="palette_export_include_names_sub">Імена зберігаються у форматах палітри, які їх підтримують</string>
+    <string name="model_ram_title">Рекомендована оперативна пам\'ять</string>
+    <string name="model_ram_recommended">Програма може аварійно завершувати роботу, оскільки на вашому пристрої менше ніж рекомендовано %1$d ГБ оперативної пам’яті.</string>
 </resources>

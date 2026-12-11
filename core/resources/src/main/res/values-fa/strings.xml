@@ -9453,4 +9453,6 @@
     <string name="text_padding">پر کردن متن</string>
     <string name="palette_export_include_names">شامل نام رنگ ها</string>
     <string name="palette_export_include_names_sub">نام ها در قالب های پالتی که از آنها پشتیبانی می کنند ذخیره می شوند</string>
+    <string name="model_ram_title">رم توصیه شده</string>
+    <string name="model_ram_recommended">ممکن است برنامه خراب شود زیرا دستگاه شما کمتر از %1$d گیگابایت رم توصیه شده دارد.</string>
 </resources>

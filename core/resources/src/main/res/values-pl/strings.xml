@@ -9455,4 +9455,6 @@
     <string name="text_padding">Dopełnienie tekstu</string>
     <string name="palette_export_include_names">Dołącz nazwy kolorów</string>
     <string name="palette_export_include_names_sub">Nazwy są zapisywane w formatach palet, które je obsługują</string>
+    <string name="model_ram_title">Zalecana pamięć RAM</string>
+    <string name="model_ram_recommended">Aplikacja może ulec awarii, ponieważ na Twoim urządzeniu jest mniej niż zalecane %1$d GB pamięci RAM.</string>
 </resources>

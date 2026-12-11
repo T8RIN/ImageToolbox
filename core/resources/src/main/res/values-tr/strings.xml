@@ -9453,4 +9453,6 @@
     <string name="text_padding">Metin dolgusu</string>
     <string name="palette_export_include_names">Renk adlarını dahil et</string>
     <string name="palette_export_include_names_sub">Adlar, onları destekleyen palet formatlarında kaydedilir</string>
+    <string name="model_ram_title">Önerilen RAM</string>
+    <string name="model_ram_recommended">Cihazınızın önerilen %1$d GB RAM\'den daha az RAM\'e sahip olması nedeniyle uygulama çökebilir.</string>
 </resources>

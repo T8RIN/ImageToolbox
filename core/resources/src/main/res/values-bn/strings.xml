@@ -9453,4 +9453,6 @@
     <string name="text_padding">পাঠ্য প্যাডিং</string>
     <string name="palette_export_include_names">রঙের নাম অন্তর্ভুক্ত করুন</string>
     <string name="palette_export_include_names_sub">নামগুলি প্যালেট ফর্ম্যাটে সংরক্ষণ করা হয় যা তাদের সমর্থন করে</string>
+    <string name="model_ram_title">প্রস্তাবিত RAM</string>
+    <string name="model_ram_recommended">অ্যাপটি ক্র্যাশ হতে পারে কারণ আপনার ডিভাইসে প্রস্তাবিত %1$d GB RAM এর চেয়ে কম রয়েছে।</string>
 </resources>

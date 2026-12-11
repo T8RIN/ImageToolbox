@@ -9453,4 +9453,6 @@
     <string name="text_padding">Tekstopvulling</string>
     <string name="palette_export_include_names">Voeg kleurnamen toe</string>
     <string name="palette_export_include_names_sub">Namen worden opgeslagen in paletformaten die deze ondersteunen</string>
+    <string name="model_ram_title">Aanbevolen RAM-geheugen</string>
+    <string name="model_ram_recommended">De app kan vastlopen omdat uw apparaat minder dan de aanbevolen %1$d GB RAM heeft.</string>
 </resources>
