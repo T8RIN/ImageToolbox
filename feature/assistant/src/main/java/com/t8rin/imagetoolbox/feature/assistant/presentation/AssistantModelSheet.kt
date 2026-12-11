@@ -17,18 +17,15 @@
 
 package com.t8rin.imagetoolbox.feature.assistant.presentation
 
-import android.app.ActivityManager
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -44,12 +41,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.content.getSystemService
 import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
 import com.t8rin.imagetoolbox.core.domain.utils.humanFileSize
 import com.t8rin.imagetoolbox.core.resources.Icons
@@ -61,7 +55,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.DownloadDone
 import com.t8rin.imagetoolbox.core.resources.icons.DownloadForOffline
 import com.t8rin.imagetoolbox.core.resources.icons.File
 import com.t8rin.imagetoolbox.core.resources.icons.Link
-import com.t8rin.imagetoolbox.core.resources.icons.Memory
 import com.t8rin.imagetoolbox.core.resources.icons.Neurology
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonChecked
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonUnchecked
@@ -78,9 +71,12 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.other.ModelBadge
+import com.t8rin.imagetoolbox.core.ui.widget.other.ModelRamBadge
 import com.t8rin.imagetoolbox.core.ui.widget.other.RevealDirection
 import com.t8rin.imagetoolbox.core.ui.widget.other.RevealValue
 import com.t8rin.imagetoolbox.core.ui.widget.other.SwipeToReveal
+import com.t8rin.imagetoolbox.core.ui.widget.other.rememberDeviceRam
 import com.t8rin.imagetoolbox.core.ui.widget.other.rememberRevealState
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
@@ -95,13 +91,8 @@ internal fun AssistantModelSheet(
     onDismiss: (Boolean) -> Unit
 ) {
     var deleteModel by remember { mutableStateOf<AssistantModel?>(null) }
-    val context = LocalContext.current
-    val totalRam = remember(context) {
-        ActivityManager.MemoryInfo().apply {
-            context.getSystemService<ActivityManager>()?.getMemoryInfo(this)
-        }.totalMem
-    }
-    val (downloaded, available) = AssistantModel.entries.partition { variant ->
+    val totalRam = rememberDeviceRam()
+    val [downloaded, available] = AssistantModel.entries.partition { variant ->
         component.installations.any { it.variant == variant && it.installed }
     }
 
@@ -228,7 +219,6 @@ private fun AssistantModelItem(
             !installed && progress == null && AssistantModels.isSupported()
     val canDelete = installed && !busy && !checking && progress == null
     val selected = installed && component.selectedModel == variant
-    val lowRam = totalRam > 0 && totalRam < variant.recommendedRamGb * 1_000_000_000L
     val revealState = rememberRevealState()
     val scope = rememberCoroutineScope()
     val interactionSource = remember { MutableInteractionSource() }
@@ -369,84 +359,26 @@ private fun AssistantModelItem(
                 },
                 placeBottomContentInside = true,
                 bottomContent = {
-                    Column(
+                    FlowRow(
                         modifier = Modifier.padding(top = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            state?.downloadSize?.let { size ->
-                                AssistantModelBadge(
-                                    text = humanFileSize(size),
-                                    icon = if (installed) Icons.Rounded.File else Icons.Rounded.Cloud,
-                                    selected = selected
-                                )
-                            }
-                            AssistantModelBadge(
-                                text = stringResource(
-                                    R.string.assistant_model_ram,
-                                    variant.recommendedRamGb
-                                ),
-                                icon = Icons.Rounded.Memory,
-                                selected = selected,
-                                warning = lowRam
+                        state?.downloadSize?.let { size ->
+                            ModelBadge(
+                                text = humanFileSize(size),
+                                icon = if (installed) Icons.Rounded.File else Icons.Rounded.Cloud,
+                                selected = selected
                             )
                         }
-                        if (lowRam) {
-                            Text(
-                                text = stringResource(R.string.assistant_model_low_ram),
-                                color = MaterialTheme.colorScheme.error,
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
+                        ModelRamBadge(
+                            recommendedRamGb = variant.recommendedRamGb,
+                            totalRam = totalRam,
+                            selected = selected
+                        )
                     }
                 }
             )
         }
     )
-}
-
-@Composable
-private fun AssistantModelBadge(
-    text: String,
-    icon: ImageVector,
-    selected: Boolean,
-    warning: Boolean = false
-) {
-    val colors = MaterialTheme.colorScheme
-    val containerColor = when {
-        warning -> colors.errorContainer
-        selected -> colors.surface
-        else -> colors.surfaceVariant
-    }
-    val contentColor = when {
-        warning -> colors.onErrorContainer
-        selected -> colors.onSurface
-        else -> colors.onSurfaceVariant
-    }
-
-    Row(
-        modifier = Modifier
-            .heightIn(min = 22.dp)
-            .container(
-                color = containerColor,
-                shape = ShapeDefaults.circle,
-                resultPadding = 0.dp
-            )
-            .padding(start = 4.dp, end = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(2.dp)
-    ) {
-        Box(modifier = Modifier.size(20.dp), contentAlignment = Alignment.Center) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = contentColor,
-                modifier = Modifier.size(16.dp)
-            )
-        }
-        Text(text = text, color = contentColor, style = MaterialTheme.typography.labelSmall)
-    }
 }

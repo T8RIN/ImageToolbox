@@ -20,18 +20,19 @@ package com.t8rin.imagetoolbox.feature.erase_background.domain.model
 import com.t8rin.imagetoolbox.core.domain.utils.Flavor
 
 enum class BgModelType(
-    val title: String
+    val title: String,
+    val recommendedRamGb: Int? = null
 ) {
     MlKit("MlKit"),
-    U2NetP("U2NetP"),
-    U2Net("U2Net"),
-    RMBG("RMBG"),
-    InSPyReNet("InSPyReNet"),
-    BiRefNetTiny("BiRefNet"),
-    ISNet("ISNet"),
-    YOLO("YOLO"),
-    MODNet("MODNet"),
-    MobileSAM("MobileSAM");
+    U2NetP("U2NetP", 2),
+    U2Net("U2Net", 3),
+    RMBG("RMBG", 3),
+    InSPyReNet("InSPyReNet", 6),
+    BiRefNetTiny("BiRefNet", 8),
+    ISNet("ISNet", 4),
+    YOLO("YOLO", 4),
+    MODNet("MODNet", 2),
+    MobileSAM("MobileSAM", 4);
 
     companion object {
         val Default = if (Flavor.isFoss()) U2NetP else MlKit

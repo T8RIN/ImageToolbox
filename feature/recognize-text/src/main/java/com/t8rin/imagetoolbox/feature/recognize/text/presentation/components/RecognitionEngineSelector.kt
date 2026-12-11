@@ -17,15 +17,28 @@
 
 package com.t8rin.imagetoolbox.feature.recognize.text.presentation.components
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.other.ModelRamNotice
+import com.t8rin.imagetoolbox.core.ui.widget.other.ModelRamWarningIcon
+import com.t8rin.imagetoolbox.core.ui.widget.other.isBelowRecommendedRam
+import com.t8rin.imagetoolbox.core.ui.widget.other.rememberDeviceRam
+import com.t8rin.imagetoolbox.feature.recognize.text.domain.PaddleOCRModel
 import com.t8rin.imagetoolbox.feature.recognize.text.domain.RecognitionEngine
 
 @Composable
@@ -33,19 +46,44 @@ fun RecognitionEngineSelector(
     value: RecognitionEngine,
     onValueChange: (RecognitionEngine) -> Unit
 ) {
-    EnhancedButtonGroup(
-        modifier = Modifier
-            .fillMaxWidth()
-            .container(shape = ShapeDefaults.extraLarge),
-        items = RecognitionEngine.entries.map { stringResource(it.title) },
-        selectedIndex = RecognitionEngine.entries.indexOf(value),
-        title = stringResource(id = R.string.provider),
-        onIndexChange = {
-            onValueChange(RecognitionEngine.entries[it])
-        },
-        activeButtonColor = MaterialTheme.colorScheme.tertiaryContainer,
-        isScrollable = false
-    )
+    val totalRam = rememberDeviceRam()
+    val recommendedRamGb = value.recommendedRamGb?.takeIf(totalRam::isBelowRecommendedRam)
+    Column {
+        EnhancedButtonGroup(
+            modifier = Modifier
+                .fillMaxWidth()
+                .container(shape = ShapeDefaults.extraLarge),
+            entries = RecognitionEngine.entries,
+            value = value,
+            itemContent = { engine ->
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(engine.title),
+                        fontSize = 12.sp,
+                        maxLines = 1
+                    )
+                    if (engine.recommendedRamGb?.let(totalRam::isBelowRecommendedRam) == true) {
+                        ModelRamWarningIcon()
+                    }
+                }
+            },
+            title = stringResource(R.string.provider),
+            onValueChange = onValueChange,
+            activeButtonColor = MaterialTheme.colorScheme.tertiaryContainer,
+            isScrollable = false
+        )
+        if (recommendedRamGb != null) {
+            ModelRamNotice(
+                recommendedRamGb = recommendedRamGb,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp)
+            )
+        }
+    }
 }
 
 private inline val RecognitionEngine.title: Int
@@ -53,4 +91,11 @@ private inline val RecognitionEngine.title: Int
         RecognitionEngine.Tesseract -> R.string.tesseract
         RecognitionEngine.PaddleOCRv5 -> R.string.paddle_ocr_v5
         RecognitionEngine.PaddleOCRv6 -> R.string.paddle_ocr_v6
+    }
+
+private val RecognitionEngine.recommendedRamGb: Int?
+    get() = when (this) {
+        RecognitionEngine.Tesseract -> null
+        RecognitionEngine.PaddleOCRv5 -> PaddleOCRModel.CJK.recommendedRamGb
+        RecognitionEngine.PaddleOCRv6 -> PaddleOCRModel.UniversalV6.recommendedRamGb
     }

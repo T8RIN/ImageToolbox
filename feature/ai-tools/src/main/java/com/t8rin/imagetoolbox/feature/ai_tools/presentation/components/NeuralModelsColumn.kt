@@ -19,13 +19,11 @@ package com.t8rin.imagetoolbox.feature.ai_tools.presentation.components
 
 import android.net.Uri
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -86,6 +84,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.other.RevealDirection
 import com.t8rin.imagetoolbox.core.ui.widget.other.RevealValue
 import com.t8rin.imagetoolbox.core.ui.widget.other.SwipeToReveal
+import com.t8rin.imagetoolbox.core.ui.widget.other.rememberDeviceRam
 import com.t8rin.imagetoolbox.core.ui.widget.other.rememberRevealState
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
@@ -112,6 +111,7 @@ internal fun NeuralModelsColumn(
     val scope = rememberCoroutineScope()
 
     val listState = rememberLazyListState()
+    val totalRam = rememberDeviceRam()
 
     val filePicker = rememberFilePicker { uri: Uri ->
         val name = uri.filename().orEmpty()
@@ -122,7 +122,7 @@ internal fun NeuralModelsColumn(
         }
     }
 
-    val (importedModels, downloadedModels) = remember(downloadedModels) {
+    val [importedModels, downloadedModels] = remember(downloadedModels) {
         derivedStateOf {
             downloadedModels.partition { it.isImported }
         }
@@ -276,10 +276,10 @@ internal fun NeuralModelsColumn(
                         },
                         placeBottomContentInside = true,
                         bottomContent = {
-                            NeuralModelSizeBadge(
+                            NeuralModelBadges(
                                 model = model,
-                                isInverted = selected,
-                                modifier = Modifier.padding(top = 8.dp)
+                                totalRam = totalRam,
+                                isInverted = selected
                             )
                         }
                     )
@@ -421,31 +421,12 @@ internal fun NeuralModelsColumn(
                                 contentDescription = null
                             )
                         },
-                        bottomContent = model.type?.let { type ->
-                            {
-                                FlowRow(
-                                    modifier = Modifier.padding(top = 8.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                                ) {
-                                    NeuralModelTypeBadge(
-                                        type = type,
-                                        isInverted = selected
-                                    )
-
-                                    model.speed?.let { speed ->
-                                        NeuralModelSpeedBadge(
-                                            speed = speed,
-                                            isInverted = selected
-                                        )
-                                    }
-
-                                    NeuralModelSizeBadge(
-                                        model = model,
-                                        isInverted = selected
-                                    )
-                                }
-                            }
+                        bottomContent = {
+                            NeuralModelBadges(
+                                model = model,
+                                totalRam = totalRam,
+                                isInverted = selected
+                            )
                         }
                     )
                 },
@@ -566,35 +547,13 @@ internal fun NeuralModelsColumn(
                             }
                         },
                         placeBottomContentInside = true,
-                        bottomContent = model.type?.let { type ->
-                            {
-                                FlowRow(
-                                    modifier = Modifier.padding(top = 8.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                                ) {
-                                    NeuralModelTypeBadge(
-                                        type = type,
-                                        isInverted = false
-                                    )
-
-                                    model.speed?.let { speed ->
-                                        NeuralModelSpeedBadge(
-                                            speed = speed,
-                                            isInverted = false
-                                        )
-                                    }
-
-                                    AnimatedVisibility(
-                                        visible = downloadProgresses[model.name] == null
-                                    ) {
-                                        NeuralModelSizeBadge(
-                                            model = model,
-                                            isInverted = false
-                                        )
-                                    }
-                                }
-                            }
+                        bottomContent = {
+                            NeuralModelBadges(
+                                model = model,
+                                totalRam = totalRam,
+                                isInverted = false,
+                                showSize = downloadProgresses[model.name] == null
+                            )
                         }
                     )
                 },

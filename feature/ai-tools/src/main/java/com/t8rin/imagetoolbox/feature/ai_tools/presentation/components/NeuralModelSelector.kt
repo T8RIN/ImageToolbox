@@ -18,11 +18,7 @@
 package com.t8rin.imagetoolbox.feature.ai_tools.presentation.components
 
 import android.net.Uri
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import com.t8rin.imagetoolbox.core.resources.Icons
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,13 +29,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
+import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.MiniEdit
 import com.t8rin.imagetoolbox.core.resources.icons.Neurology
 import com.t8rin.imagetoolbox.core.ui.theme.ImageToolboxThemeForPreview
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.other.rememberDeviceRam
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 
@@ -60,6 +57,8 @@ internal fun NeuralModelSelector(
         mutableStateOf(false)
     }
 
+    val totalRam = rememberDeviceRam()
+
     PreferenceItem(
         modifier = Modifier.fillMaxWidth(),
         title = stringResource(id = R.string.active_model),
@@ -70,30 +69,13 @@ internal fun NeuralModelSelector(
         startIcon = Icons.Outlined.Neurology,
         endIcon = Icons.Rounded.MiniEdit,
         placeBottomContentInside = true,
-        bottomContent = value?.type?.let { type ->
+        bottomContent = value?.let { model ->
             {
-                FlowRow(
-                    modifier = Modifier.padding(top = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    NeuralModelTypeBadge(
-                        type = type,
-                        isInverted = null
-                    )
-
-                    value.speed?.let { speed ->
-                        NeuralModelSpeedBadge(
-                            speed = speed,
-                            isInverted = null
-                        )
-                    }
-
-                    NeuralModelSizeBadge(
-                        model = value,
-                        isInverted = false
-                    )
-                }
+                NeuralModelBadges(
+                    model = model,
+                    totalRam = totalRam,
+                    isInverted = null
+                )
             }
         }
     )

@@ -55,6 +55,10 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedCircularProgressIn
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.other.ModelRamNotice
+import com.t8rin.imagetoolbox.core.ui.widget.other.ModelRamWarningIcon
+import com.t8rin.imagetoolbox.core.ui.widget.other.isBelowRecommendedRam
+import com.t8rin.imagetoolbox.core.ui.widget.other.rememberDeviceRam
 import com.t8rin.imagetoolbox.feature.erase_background.domain.model.BgModelType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -73,6 +77,7 @@ fun AutoEraseBackgroundCard(
     val cardState = state ?: rememberAutoEraseBackgroundCardState()
     val selectedModel = cardState.selectedModel
     val downloadedModels = cardState.downloadedModels
+    val totalRam = rememberDeviceRam()
 
     LaunchedEffect(cardState) {
         cardState.checkModels()
@@ -104,6 +109,12 @@ fun AutoEraseBackgroundCard(
                             text = type.title
                         )
 
+                        if (type.recommendedRamGb?.let(totalRam::isBelowRecommendedRam) == true) {
+                            ModelRamWarningIcon(
+                                modifier = Modifier.padding(start = 4.dp)
+                            )
+                        }
+
                         if (type != BgModelType.MlKit) {
                             AnimatedVisibility(type !in downloadedModels) {
                                 cardState.downloadProgresses[type]?.let { progress ->
@@ -129,6 +140,14 @@ fun AutoEraseBackgroundCard(
                 contentPadding = PaddingValues(0.dp),
                 activeButtonColor = MaterialTheme.colorScheme.secondaryContainer
             )
+            selectedModel.recommendedRamGb?.takeIf(totalRam::isBelowRecommendedRam)?.let { ram ->
+                ModelRamNotice(
+                    recommendedRamGb = ram,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 4.dp)
+                )
+            }
             Spacer(modifier = Modifier.height(8.dp))
         }
         Row(

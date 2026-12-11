@@ -61,8 +61,11 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.other.ModelRamNotice
 import com.t8rin.imagetoolbox.core.ui.widget.other.RevealDirection
 import com.t8rin.imagetoolbox.core.ui.widget.other.SwipeToReveal
+import com.t8rin.imagetoolbox.core.ui.widget.other.isBelowRecommendedRam
+import com.t8rin.imagetoolbox.core.ui.widget.other.rememberDeviceRam
 import com.t8rin.imagetoolbox.core.ui.widget.other.rememberRevealState
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
@@ -80,9 +83,11 @@ internal fun PaddleOCRModelSelectorSheetContent(
     onValueChange: (PaddleOCRModel) -> Unit,
     onDeleteModel: (PaddleOCRModel) -> Unit
 ) {
+    val totalRam = rememberDeviceRam()
     val models = remember {
         PaddleOCRModel.entries.filterNot { it == PaddleOCRModel.UniversalV6 }
     }
+    val recommendedRamGb = models.maxOf(PaddleOCRModel::recommendedRamGb)
     val downloadedModels by remember(updateKey) {
         derivedStateOf {
             models.filter(isDownloaded)
@@ -111,7 +116,7 @@ internal fun PaddleOCRModelSelectorSheetContent(
         }
     }
 
-    AnimatedContent(targetState = isSearching to modelsForSearch.isNotEmpty()) { (searching, haveData) ->
+    AnimatedContent(targetState = isSearching to modelsForSearch.isNotEmpty()) { [searching, haveData] ->
         if (searching && !haveData) {
             Column(
                 modifier = Modifier
@@ -145,6 +150,17 @@ internal fun PaddleOCRModelSelectorSheetContent(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 flingBehavior = enhancedFlingBehavior()
             ) {
+                if (totalRam.isBelowRecommendedRam(recommendedRamGb)) {
+                    item {
+                        ModelRamNotice(
+                            recommendedRamGb = recommendedRamGb,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 4.dp)
+                        )
+                    }
+                }
+
                 val shownDownloaded = if (searching) {
                     modelsForSearch.filter(isDownloaded)
                 } else {

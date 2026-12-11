@@ -18,7 +18,8 @@
 package com.t8rin.imagetoolbox.feature.recognize.text.domain
 
 enum class PaddleOCRModel(
-    val englishName: String
+    val englishName: String,
+    val recommendedRamGb: Int = 2
 ) {
     CJK("Universal"),
     Korean("Korean"),
@@ -32,5 +33,5 @@ enum class PaddleOCRModel(
     Devanagari("Devanagari"),
     Tamil("Tamil"),
     Telugu("Telugu"),
-    UniversalV6("PaddleOCRv6")
+    UniversalV6("PaddleOCRv6", 4)
 }
