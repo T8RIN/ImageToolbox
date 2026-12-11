@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="something_went_wrong">发生错误</string>
     <string name="pick_image">选择图片以开始</string>
     <string name="close">关闭</string>
@@ -8125,7 +8124,7 @@
     <string name="arcade_orchardpile_sub">拖动瞄准，松手放下水果，相同水果会合并，两个西瓜会相互消除，不要让水果堆超过虚线</string>
     <string name="gallery_ocr">照片中的文字搜索</string>
     <string name="gallery_ocr_sub">通过标志、文档和屏幕截图中的文字查找图像。</string>
-    <string name="gallery_ocr_download_hint">首次使用时下载 228 MB。</string>
+    <string name="gallery_ocr_download_hint">首次使用将下载 228 MB。</string>
     <string name="gallery_ocr_permission">允许照片访问索引文本</string>
     <string name="gallery_ocr_progress">为照片中的文本编制索引：%1$d（共 %2$d）</string>
     <string name="gallery_ocr_pending">正在准备文本搜索…</string>
