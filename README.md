@@ -1352,6 +1352,7 @@ or click one of the badges below.
     - Placing in EXIF metadata of batch images
     - Creating searchable PDF with recognized text behind images
     - Tesseract or PaddleOCR (v5/v6)
+    - Formulas to LaTeX code
 - EXIF metadata editing/deleting
 - Loading images from internet
 - Image Stitching
@@ -1371,6 +1372,7 @@ or click one of the badges below.
     - MODNet
     - MobileSAM
   - Select objects with keep and remove points using MobileSAM
+  - Refine edges
 - Watermarking
     - Repeating Text
     - Image

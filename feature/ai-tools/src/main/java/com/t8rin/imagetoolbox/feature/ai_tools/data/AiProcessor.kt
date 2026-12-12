@@ -26,7 +26,12 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
+import android.graphics.Rect
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.scale
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
@@ -118,7 +123,7 @@ internal class AiProcessor @Inject constructor(
                         model = model,
                         disableChunking = !params.enableChunking
                     ),
-                    parallelWorkers = params.parallelWorkers
+                    parallelWorkers = if (model.fixedTileSize == null) params.parallelWorkers else 1
                 )
             }
         )
@@ -158,15 +163,37 @@ internal class AiProcessor @Inject constructor(
         source: Bitmap,
         info: ModelInfo
     ): Bitmap {
-        val workingCopy = source.copy(Bitmap.Config.ARGB_8888, true)
+        val ratio =
+            info.maxImageSide?.let { minOf(1f, it.toFloat() / maxOf(source.width, source.height)) }
+                ?: 1f
+        val workingCopy = if (ratio < 1f) source.scale(
+            (source.width * ratio).roundToInt().coerceAtLeast(1),
+            (source.height * ratio).roundToInt().coerceAtLeast(1)
+        ) else source.copy(Bitmap.Config.ARGB_8888, true)
+
         return try {
-            runModelOnBitmap(
+            val result = runModelOnBitmap(
                 session = session,
                 bitmap = workingCopy,
-                info = info
+                info = info,
+                preserveAlpha = ratio == 1f
             )
+            if (ratio == 1f) result else try {
+                val bounds = Rect(0, 0, source.width, source.height)
+                createBitmap(source.width, source.height).apply {
+                    val canvas = Canvas(this)
+                    val paint = Paint(Paint.FILTER_BITMAP_FLAG)
+                    canvas.drawBitmap(result, null, bounds, paint)
+                    if (source.hasAlpha()) {
+                        paint.xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
+                        canvas.drawBitmap(source, null, bounds, paint)
+                    }
+                }
+            } finally {
+                result.recycle()
+            }
         } finally {
-            workingCopy.recycle()
+            if (workingCopy !== source) workingCopy.recycle()
         }
     }
 
@@ -376,15 +403,16 @@ internal class AiProcessor @Inject constructor(
     private suspend fun runModelOnBitmap(
         session: OrtSession,
         bitmap: Bitmap,
-        info: ModelInfo
+        info: ModelInfo,
+        preserveAlpha: Boolean = true
     ): Bitmap = withContext(defaultDispatcher) {
         ensureActive()
 
         val sourceSize = TensorSize(bitmap.width, bitmap.height)
         val tensorSize = info.tensorSizeFor(sourceSize)
         val tensorBitmap = bitmap.fitToTensorSize(target = tensorSize)
-        val hasAlpha = bitmap.hasAlpha()
-        val alpha = if (hasAlpha) FloatArray(tensorSize.pixelCount) else null
+        val alpha =
+            if (preserveAlpha && bitmap.hasAlpha()) FloatArray(tensorSize.pixelCount) else null
         val inputFloats = tensorBitmap.bitmap.readModelInput(
             channels = info.inputChannels,
             alpha = alpha

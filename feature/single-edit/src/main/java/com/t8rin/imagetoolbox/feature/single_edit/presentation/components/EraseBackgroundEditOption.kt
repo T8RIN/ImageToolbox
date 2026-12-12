@@ -224,7 +224,7 @@ fun EraseBackgroundEditOption(
                         onClick = { isRecoveryOn = !isRecoveryOn }
                     )
                     AutoEraseBackgroundCard(
-                        onClick = { modelType ->
+                        onClick = { modelType, refineEdges ->
                             scope.launch {
                                 scaffoldState?.bottomSheetState?.partialExpand()
                             }
@@ -232,6 +232,7 @@ fun EraseBackgroundEditOption(
                             autoBackgroundRemover.removeBackgroundFromImage(
                                 image = erasedBitmap,
                                 modelType = modelType,
+                                refineEdges = refineEdges,
                                 onSuccess = {
                                     loading = false
                                     bitmapState = it

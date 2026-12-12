@@ -9501,4 +9501,19 @@
     <string name="texture_torsion_springs">Coil windings</string>
     <string name="texture_cuneiform_impressions">Wedge impressions</string>
     <string name="texture_anechoic_wedges">Anechoic wedges</string>
+    <string name="model_informative_drawings">Turns photos into line drawings.</string>
+    <string name="model_scratch_removal">Detects scratches on old photos and fills them with LaMa.</string>
+    <string name="model_nafnet_sidd">Reduces noise in photos taken with a smartphone.</string>
+    <string name="model_deh264_realplksr">Reduces compression artifacts in video frames and photos.</string>
+    <string name="latex">LaTeX</string>
+    <string name="download_latex_ocr">Download RapidLaTeXOCR to recognize formulas.</string>
+    <string name="refine_background_edges">Refine edges</string>
+    <string name="refine_background_edges_sub">Refine hair, fur and translucent edges after removing the background.</string>
+    <string name="lightglue_option">Smart matching</string>
+    <string name="lightglue_option_sub">Use ALIKED and LightGlue to match overlapping photos.</string>
+    <string name="rife_smooth_animation">Smooth animation ×2</string>
+    <string name="rife_smooth_animation_sub">Generate frames between adjacent frames while keeping the duration.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Measure the perceptual difference. Lower scores are closer to the original.</string>
+    <string name="model_download_required_sub">%1$s To use this feature, the app will download the required model (~%2$d MB) from Hugging Face</string>
 </resources>

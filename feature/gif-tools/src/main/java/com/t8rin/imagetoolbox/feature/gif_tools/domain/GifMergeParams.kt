@@ -21,8 +21,11 @@ data class GifMergeParams(
     val transitionDelayMillis: Int = 0,
     val repeatCount: Int = 0,
     val quality: Int = 50,
-    val normalizeFrameSizes: Boolean = true
-)
+    val normalizeFrameSizes: Boolean = true,
+    val interpolateFrames: Boolean = false
+) {
+    val minClipCount: Int get() = if (interpolateFrames) 1 else 2
+}
 
 data class GifMergeItem(
     val uri: String,

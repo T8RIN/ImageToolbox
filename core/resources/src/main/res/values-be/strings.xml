@@ -9457,4 +9457,19 @@
     <string name="palette_export_include_names_sub">Імёны захоўваюцца ў фарматах палітраў, якія іх падтрымліваюць</string>
     <string name="model_ram_title">Рэкамендуемая аператыўная памяць</string>
     <string name="model_ram_recommended">Праграма можа выйсці з ладу, таму што ваша прылада мае менш рэкамендаванага %1$d ГБ аператыўнай памяці.</string>
+    <string name="model_informative_drawings">Ператварае фатаграфіі ў чарцяжы.</string>
+    <string name="model_scratch_removal">Выяўляе драпіны на старых фотаздымках і запаўняе іх LaMa.</string>
+    <string name="model_nafnet_sidd">Зніжае шум на фотаздымках, зробленых смартфонам.</string>
+    <string name="model_deh264_realplksr">Памяншае артэфакты сціску ў відэакадрах і фотаздымках.</string>
+    <string name="latex">LaTeX</string>
+    <string name="download_latex_ocr">Спампуйце RapidLaTeXOCR, каб распазнаваць формулы.</string>
+    <string name="refine_background_edges">Удакладніць краю</string>
+    <string name="refine_background_edges_sub">Удакладніце валасы, мех і напаўпразрыстыя краю пасля выдалення фону.</string>
+    <string name="lightglue_option">Разумнае супастаўленне</string>
+    <string name="lightglue_option_sub">Выкарыстоўвайце ALIKED і LightGlue, каб супаставіць фатаграфіі, якія перакрываюцца.</string>
+    <string name="rife_smooth_animation">Плыўная анімацыя ×2</string>
+    <string name="rife_smooth_animation_sub">Стварайце кадры паміж суседнімі кадрамі, захоўваючы працягласць.</string>
+    <string name="lpips_distance">ЛПІПС</string>
+    <string name="lpips_distance_sub">Вымерайце розніцу ўспрымання. Больш нізкія балы бліжэй да арыгіналу.</string>
+    <string name="model_download_required_sub">%1$s Для выкарыстання гэтай функцыі праграма спампуе неабходную мадэль (~%2$d МБ) з Hugging Face</string>
 </resources>

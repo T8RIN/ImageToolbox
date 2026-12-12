@@ -24,6 +24,7 @@ interface AutoBackgroundRemover<I> {
     fun removeBackgroundFromImage(
         image: I,
         modelType: BgModelType,
+        refineEdges: Boolean = false,
         onSuccess: (I) -> Unit,
         onFailure: (Throwable) -> Unit
     )

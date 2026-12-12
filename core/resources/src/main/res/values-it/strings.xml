@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">I nomi vengono salvati nei formati di tavolozza che li supportano</string>
     <string name="model_ram_title">RAM consigliata</string>
     <string name="model_ram_recommended">L\'app potrebbe bloccarsi perché il tuo dispositivo ha meno di %1$d GB di RAM consigliati.</string>
+    <string name="model_informative_drawings">Trasforma le foto in disegni al tratto.</string>
+    <string name="model_scratch_removal">Rileva i graffi sulle vecchie foto e li riempie con LaMa.</string>
+    <string name="model_nafnet_sidd">Riduce il rumore nelle foto scattate con uno smartphone.</string>
+    <string name="model_deh264_realplksr">Riduce gli artefatti di compressione nei fotogrammi video e nelle foto.</string>
+    <string name="latex">LaTeX</string>
+    <string name="download_latex_ocr">Scarica RapidLaTeXOCR per riconoscere le formule.</string>
+    <string name="refine_background_edges">Rifinisci i bordi</string>
+    <string name="refine_background_edges_sub">Rifinisci capelli, pelliccia e bordi traslucidi dopo aver rimosso lo sfondo.</string>
+    <string name="lightglue_option">Abbinamento intelligente</string>
+    <string name="lightglue_option_sub">Utilizza QUALSIASI e LightGlue per abbinare le foto sovrapposte.</string>
+    <string name="rife_smooth_animation">Animazione fluida ×2</string>
+    <string name="rife_smooth_animation_sub">Genera fotogrammi tra fotogrammi adiacenti mantenendo la durata.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Misurare la differenza percettiva. I punteggi più bassi sono più vicini all\'originale.</string>
+    <string name="model_download_required_sub">%1$s Per utilizzare questa funzione, l\'app scaricherà il modello richiesto (~%2$d MB) da Hugging Face</string>
 </resources>

@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">Namen werden in Palettenformaten gespeichert, die sie unterstützen</string>
     <string name="model_ram_title">Empfohlener RAM</string>
     <string name="model_ram_recommended">Die App kann abstürzen, weil Ihr Gerät über weniger als die empfohlenen %1$d GB RAM verfügt.</string>
+    <string name="model_informative_drawings">Verwandelt Fotos in Strichzeichnungen.</string>
+    <string name="model_scratch_removal">Erkennt Kratzer auf alten Fotos und füllt sie mit LaMa.</string>
+    <string name="model_nafnet_sidd">Reduziert das Rauschen bei Fotos, die mit einem Smartphone aufgenommen wurden.</string>
+    <string name="model_deh264_realplksr">Reduziert Komprimierungsartefakte in Videobildern und Fotos.</string>
+    <string name="latex">Latex</string>
+    <string name="download_latex_ocr">Laden Sie RapidLaTeXOCR herunter, um Formeln zu erkennen.</string>
+    <string name="refine_background_edges">Kanten verfeinern</string>
+    <string name="refine_background_edges_sub">Verfeinern Sie Haare, Fell und durchscheinende Kanten nach dem Entfernen des Hintergrunds.</string>
+    <string name="lightglue_option">Intelligentes Matching</string>
+    <string name="lightglue_option_sub">Verwenden Sie ALIKED und LightGlue, um überlappende Fotos abzugleichen.</string>
+    <string name="rife_smooth_animation">Reibungslose Animation ×2</string>
+    <string name="rife_smooth_animation_sub">Erzeugen Sie Frames zwischen benachbarten Frames und behalten Sie dabei die Dauer bei.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Messen Sie den Wahrnehmungsunterschied. Niedrigere Werte liegen näher am Original.</string>
+    <string name="model_download_required_sub">%1$s Um diese Funktion zu nutzen, lädt die App das erforderliche Modell (~%2$d MB) von Hugging Face herunter</string>
 </resources>

@@ -66,6 +66,7 @@ internal fun RecognizeTextControls(
 ) {
     val type = component.type
     val isExtraction = type is Screen.RecognizeText.Type.Extraction
+    val isLatex = component.recognitionEngine == RecognitionEngine.LaTeX
     val imagePickerMode = localImagePickerMode(Picker.Single)
 
     val editedText = component.editedText
@@ -131,7 +132,9 @@ internal fun RecognizeTextControls(
         }
         Spacer(modifier = Modifier.height(8.dp))
         val isLoading = component.isTextLoading
-        AnimatedVisibility(visible = isLoading || onShowImageText != null) {
+        AnimatedVisibility(
+            visible = !isLatex && (isLoading || onShowImageText != null)
+        ) {
             PreferenceItemOverload(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -235,7 +238,8 @@ internal fun RecognizeTextControls(
             },
             isLoading = component.isTextLoading,
             loadingProgress = component.textLoadingProgress,
-            accuracy = component.recognitionData?.accuracy ?: 0
+            accuracy = component.recognitionData?.accuracy,
+            isLatex = isLatex
         )
     }
     Spacer(modifier = Modifier.height(8.dp))

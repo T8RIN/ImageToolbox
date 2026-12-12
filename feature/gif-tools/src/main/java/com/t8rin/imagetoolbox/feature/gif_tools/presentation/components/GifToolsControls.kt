@@ -69,6 +69,7 @@ internal fun GifToolsControls(component: GifToolsComponent) {
             Spacer(modifier = Modifier.height(8.dp))
             GifParamsSelector(
                 value = component.params,
+                rifeModel = component.rifeModel,
                 onValueChange = component::updateParams
             )
         }

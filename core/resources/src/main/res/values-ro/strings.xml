@@ -9456,4 +9456,19 @@
     <string name="palette_export_include_names_sub">Numele sunt salvate în formate de paletă care le acceptă</string>
     <string name="model_ram_title">RAM recomandată</string>
     <string name="model_ram_recommended">Aplicația se poate bloca deoarece dispozitivul dvs. are mai puțin de %1$d GB de RAM recomandată.</string>
+    <string name="model_informative_drawings">Transformă fotografiile în desene linii.</string>
+    <string name="model_scratch_removal">Detectează zgârieturi pe fotografiile vechi și le umple cu LaMa.</string>
+    <string name="model_nafnet_sidd">Reduce zgomotul în fotografiile realizate cu un smartphone.</string>
+    <string name="model_deh264_realplksr">Reduce artefactele de compresie în cadre video și fotografii.</string>
+    <string name="latex">LaTeX</string>
+    <string name="download_latex_ocr">Descărcați RapidLaTeXOCR pentru a recunoaște formulele.</string>
+    <string name="refine_background_edges">Rafinați marginile</string>
+    <string name="refine_background_edges_sub">Rafinați părul, blana și marginile translucide după îndepărtarea fundalului.</string>
+    <string name="lightglue_option">Potrivire inteligentă</string>
+    <string name="lightglue_option_sub">Utilizați ALIKED și LightGlue pentru a potrivi fotografiile suprapuse.</string>
+    <string name="rife_smooth_animation">Animație netedă ×2</string>
+    <string name="rife_smooth_animation_sub">Generați cadre între cadre adiacente păstrând în același timp durata.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Măsurați diferența de percepție. Scorurile mai mici sunt mai aproape de original.</string>
+    <string name="model_download_required_sub">%1$s Pentru a utiliza această funcție, aplicația va descărca modelul necesar (~%2$d MB) de la Hugging Face</string>
 </resources>

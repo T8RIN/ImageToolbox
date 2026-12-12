@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">Namen worden opgeslagen in paletformaten die deze ondersteunen</string>
     <string name="model_ram_title">Aanbevolen RAM-geheugen</string>
     <string name="model_ram_recommended">De app kan vastlopen omdat uw apparaat minder dan de aanbevolen %1$d GB RAM heeft.</string>
+    <string name="model_informative_drawings">Verandert foto\'s in lijntekeningen.</string>
+    <string name="model_scratch_removal">Detecteert krassen op oude foto\'s en vult deze met LaMa.</string>
+    <string name="model_nafnet_sidd">Vermindert ruis in foto\'s gemaakt met een smartphone.</string>
+    <string name="model_deh264_realplksr">Vermindert compressieartefacten in videoframes en foto\'s.</string>
+    <string name="latex">Latex</string>
+    <string name="download_latex_ocr">Download RapidLaTeXOCR om formules te herkennen.</string>
+    <string name="refine_background_edges">Randen verfijnen</string>
+    <string name="refine_background_edges_sub">Verfijn haar, vacht en doorschijnende randen na het verwijderen van de achtergrond.</string>
+    <string name="lightglue_option">Slim matchen</string>
+    <string name="lightglue_option_sub">Gebruik ALIKED en LightGlue om overlappende foto\'s te matchen.</string>
+    <string name="rife_smooth_animation">Vloeiende animatie ×2</string>
+    <string name="rife_smooth_animation_sub">Genereer frames tussen aangrenzende frames met behoud van de duur.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Meet het perceptuele verschil. Lagere scores liggen dichter bij het origineel.</string>
+    <string name="model_download_required_sub">%1$s Om deze functie te gebruiken, downloadt de app het vereiste model (~%2$d MB) van Hugging Face</string>
 </resources>

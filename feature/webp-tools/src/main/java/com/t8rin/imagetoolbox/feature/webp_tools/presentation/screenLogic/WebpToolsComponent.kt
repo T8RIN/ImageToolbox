@@ -48,11 +48,13 @@ import com.t8rin.imagetoolbox.core.domain.saving.updateProgress
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
+import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.webp_tools.domain.WebpConverter
 import com.t8rin.imagetoolbox.feature.webp_tools.domain.WebpParams
+import com.t8rin.neural_tools.animation.Rife
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -73,11 +75,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
     defaultDispatchersHolder: DispatchersHolder
 ) : BaseComponent(defaultDispatchersHolder, componentContext) {
 
-    init {
-        debounce {
-            initialType?.let(::setType)
-        }
-    }
+    val rifeModel = DownloadableModelHolder(componentScope, Rife.model)
 
     private val _type: MutableState<Screen.WebpTools.Type?> = mutableStateOf(null)
     val type by _type
@@ -123,6 +121,19 @@ class WebpToolsComponent @AssistedInject internal constructor(
     private val _mergeItems = mutableStateOf<Map<String, AnimationMergeItem>>(emptyMap())
 
     private var webpData: ByteArray? = null
+
+    init {
+        debounce {
+            initialType?.let(::setType)
+        }
+        componentScope.launch {
+            rifeModel.availability.collect {
+                if (!rifeModel.isDownloaded && mergeParams.interpolateFrames) {
+                    _mergeParams.value = mergeParams.copy(interpolateFrames = false)
+                }
+            }
+        }
+    }
 
     fun setType(type: Screen.WebpTools.Type) {
         when (type) {
@@ -782,7 +793,7 @@ class WebpToolsComponent @AssistedInject internal constructor(
             is Screen.WebpTools.Type.WebpToGif -> type.webpUris.orEmpty().isNotEmpty()
             is Screen.WebpTools.Type.WebpToApng -> type.webpUris.orEmpty().isNotEmpty()
             is Screen.WebpTools.Type.WebpToJxl -> type.webpUris.orEmpty().isNotEmpty()
-            is Screen.WebpTools.Type.MergeWebp -> type.webpUris.orEmpty().size >= 2
+            is Screen.WebpTools.Type.MergeWebp -> type.webpUris.orEmpty().size >= mergeParams.minClipCount
             is Screen.WebpTools.Type.ImageToWebp -> type.imageUris.orEmpty().isNotEmpty()
             is Screen.WebpTools.Type.WebpToImage -> (imageFrames == ImageFrames.All)
                 .or((imageFrames as? ImageFrames.ManualSelection)?.framePositions?.isNotEmpty() == true)

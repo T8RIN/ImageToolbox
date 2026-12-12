@@ -9457,4 +9457,19 @@
     <string name="palette_export_include_names_sub">שמות נשמרים בפורמטים של פלטות התומכים בהם</string>
     <string name="model_ram_title">זיכרון RAM מומלץ</string>
     <string name="model_ram_recommended">האפליקציה עלולה לקרוס מכיוון שהמכשיר שלך מכיל פחות מ-%1$d GB של זיכרון RAM המומלץ.</string>
+    <string name="model_informative_drawings">הופך תמונות לציורי קו.</string>
+    <string name="model_scratch_removal">מזהה שריטות בתמונות ישנות וממלא אותן ב-LaMa.</string>
+    <string name="model_nafnet_sidd">מפחית רעש בתמונות שצולמו בסמארטפון.</string>
+    <string name="model_deh264_realplksr">מפחית חפצי דחיסה במסגרות וידאו ותמונות.</string>
+    <string name="latex">שְׂרָף גוּמִי</string>
+    <string name="download_latex_ocr">הורד את RapidLaTeXOCR כדי לזהות נוסחאות.</string>
+    <string name="refine_background_edges">עידן קצוות</string>
+    <string name="refine_background_edges_sub">עידן שיער, פרווה וקצוות שקופים לאחר הסרת הרקע.</string>
+    <string name="lightglue_option">התאמה חכמה</string>
+    <string name="lightglue_option_sub">השתמש ב-ALIKED וב-LightGlue כדי להתאים תמונות חופפות.</string>
+    <string name="rife_smooth_animation">אנימציה חלקה ×2</string>
+    <string name="rife_smooth_animation_sub">צור מסגרות בין מסגרות סמוכות תוך שמירה על משך הזמן.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">מדוד את ההבדל התפיסתי. ציונים נמוכים יותר קרובים יותר למקור.</string>
+    <string name="model_download_required_sub">%1$s כדי להשתמש בתכונה זו, האפליקציה תוריד את הדגם הנדרש (~%2$d MB) מ- Hugging Face</string>
 </resources>

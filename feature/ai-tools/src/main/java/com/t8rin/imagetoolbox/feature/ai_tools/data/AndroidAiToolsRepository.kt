@@ -22,6 +22,7 @@ import ai.onnxruntime.OrtException
 import ai.onnxruntime.OrtSession
 import android.content.Context
 import android.graphics.Bitmap
+import android.os.Build
 import androidx.core.net.toUri
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -41,6 +42,7 @@ import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
 import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
+import com.t8rin.imagetoolbox.core.domain.saving.io.use
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
 import com.t8rin.imagetoolbox.core.domain.saving.track
 import com.t8rin.imagetoolbox.core.domain.saving.updateProgress
@@ -57,6 +59,7 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
 import com.t8rin.neural_tools.bgremover.BgRemover
 import com.t8rin.neural_tools.bgremover.GenericBackgroundRemover
+import com.t8rin.neural_tools.inpaint.ScratchRemovalProcessor
 import com.t8rin.neural_tools.inpaint.WatermarkRemoverProcessor
 import com.t8rin.neural_tools.scans.UvDocUnwarper
 import com.t8rin.neural_tools.withCancellableRunOptions
@@ -124,6 +127,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
         merge(
             modelsDir.observeHasChanges().debounce(100),
             updateFlow,
+            ScratchRemovalProcessor.isDownloaded,
             WatermarkRemoverProcessor.isDownloaded
         ).map {
             fetchDownloadedModels { files ->
@@ -158,8 +162,14 @@ internal class AndroidAiToolsRepository @Inject constructor(
     ): Flow<DownloadProgress> = channelFlow {
         ensureActive()
 
-        if (model.isWatermarkRemover) {
-            WatermarkRemoverProcessor.startDownload()
+        if (model.isWatermarkRemover || model.isScratchRemoval) {
+            val download = if (model.isScratchRemoval) {
+                ScratchRemovalProcessor.startDownload()
+            } else {
+                WatermarkRemoverProcessor.startDownload()
+            }
+
+            download
                 .onStart {
                     trySend(
                         DownloadProgress(
@@ -261,7 +271,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
         }
 
         val modelName = possibleModel?.name
-            ?: uri.toUri().filename().orEmpty().ifEmpty {
+            ?: uri.toUri().filename().orEmpty().substringAfterLast('/').ifEmpty {
                 "imported_model_($modelChecksum).onnx"
             }
 
@@ -274,21 +284,26 @@ internal class AndroidAiToolsRepository @Inject constructor(
             return@withContext SaveResult.Skipped()
         }
 
-        fileController.transferBytes(
-            fromUri = uri,
-            to = FileWriteable(
-                File(
-                    modelsDir,
-                    modelName
-                ).apply(File::createNewFile)
-            )
-        ).also {
+        val temporary = File.createTempFile("model_import_", ".tmp", modelsDir)
+        try {
+            val result = FileWriteable(temporary).use { file ->
+                fileController.transferBytes(uri, file)
+            }
+            if (result !is SaveResult.Success) return@withContext result
+            if (!temporary.renameTo(File(modelsDir, modelName))) {
+                return@withContext SaveResult.Error.Exception(
+                    IllegalStateException("Unable to import $modelName")
+                )
+            }
             selectModelForced(
-                NeuralModel.Imported(
+                NeuralModel.find(modelName) ?: NeuralModel.Imported(
                     name = modelName,
                     checksum = modelChecksum
                 )
             )
+            result
+        } finally {
+            temporary.delete()
         }
     }
 
@@ -319,19 +334,23 @@ internal class AndroidAiToolsRepository @Inject constructor(
                 }
             }
 
-            model.isWatermarkRemover -> {
+            model.isWatermarkRemover || model.isScratchRemoval -> {
+                val remove = if (model.isScratchRemoval) {
+                    ScratchRemovalProcessor::removeScratches
+                } else {
+                    WatermarkRemoverProcessor::removeWatermark
+                }
+
                 processImage {
                     withClosedSession {
                         listener.onProgress(0, 2)
                         withCancellableRunOptions(
                             onCancellation = { it?.recycle() }
                         ) { runOptions ->
-                            WatermarkRemoverProcessor.removeWatermark(
-                                image = image,
-                                onMaskFound = {
-                                    listener.onProgress(1, 2)
-                                },
-                                runOptions = runOptions
+                            remove(
+                                image,
+                                { listener.onProgress(1, 2) },
+                                runOptions
                             )
                         } ?: run {
                             listener.onError(getString(R.string.processing_failed))
@@ -530,6 +549,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
     override suspend fun deleteModel(model: NeuralModel) = withContext(ioDispatcher) {
         when {
             model.isWatermarkRemover -> WatermarkRemoverProcessor.deleteDownloadedModels()
+            model.isScratchRemoval -> ScratchRemovalProcessor.deleteDownloadedModels()
             model.isOptimizationStyleTransfer -> {
                 optimizationStyleTransferProcessor.deleteModels(model)
             }
@@ -547,6 +567,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
     override fun cleanup() {
         BgRemover.closeAll()
         WatermarkRemoverProcessor.close()
+        ScratchRemovalProcessor.close()
         styleTransferProcessor.close()
         optimizationStyleTransferProcessor.close()
         closeSession()
@@ -587,6 +608,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
                 }
                 try {
                     if (
+                        Build.HARDWARE == "ranchu" || Build.HARDWARE == "goldfish" ||
                         model?.isAiDetector == true || model?.isDocShadow == true ||
                         model?.isFaceRestoration == true || modelName == "dehazeformer_t.onnx"
                     ) {
@@ -644,20 +666,21 @@ internal class AndroidAiToolsRepository @Inject constructor(
             onGetFiles(
                 if (watermarkFile != null) files + watermarkFile else files
             )
-        }.mapNotNull {
-            val name = it.name
+        }.mapNotNull { file ->
+            val name = file.name
 
-            if (name.isNullOrEmpty() || it.length() <= 0) return@mapNotNull null
+            if (name.isNullOrEmpty() || file.length() <= 0) return@mapNotNull null
 
             if (
                 styleTransferProcessor.isModelFile(name) ||
                 optimizationStyleTransferProcessor.isModelFile(name)
             ) return@mapNotNull null
 
-            NeuralModel.find(name) ?: NeuralModel.Imported(
+            val model = NeuralModel.find(name) ?: NeuralModel.Imported(
                 name = name,
-                checksum = HashingType.SHA_256.computeFromReadable(FileReadable(it))
+                checksum = HashingType.SHA_256.computeFromReadable(FileReadable(file))
             )
+            model.takeUnless { it.isScratchRemoval && !ScratchRemovalProcessor.isDownloaded.value }
         }.let { files ->
             val withWatermark = if (WatermarkRemoverProcessor.isDownloaded.value) {
                 val watermarkModel = NeuralModel.entries.find { it.isWatermarkRemover }

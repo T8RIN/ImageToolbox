@@ -41,9 +41,11 @@ import com.t8rin.imagetoolbox.core.domain.saving.updateProgress
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
+import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.neural_tools.compare.Lpips
 import com.t8rin.opencv_tools.image_comparison.ImageDiffTool
 import com.t8rin.opencv_tools.image_comparison.model.ComparisonType
 import dagger.assisted.Assisted
@@ -93,6 +95,11 @@ class CompressionLabComponent @AssistedInject internal constructor(
     private val _targetSizeKb = mutableIntStateOf(500)
     val targetSizeKb: Int by _targetSizeKb
 
+    internal val lpipsModel = DownloadableModelHolder(componentScope, Lpips.model)
+
+    private val _measureLpips = mutableStateOf(false)
+    val measureLpips by _measureLpips
+
     private val _results = mutableStateOf<List<CompressionLabResult>>(emptyList())
     val results: List<CompressionLabResult> by _results
 
@@ -122,6 +129,11 @@ class CompressionLabComponent @AssistedInject internal constructor(
 
     init {
         resetHistory()
+        componentScope.launch {
+            lpipsModel.availability.collect { downloaded ->
+                if (!downloaded) setMeasureLpips(false)
+            }
+        }
         debounce {
             initialUri?.let { setUris(listOf(it)) }
         }
@@ -197,6 +209,15 @@ class CompressionLabComponent @AssistedInject internal constructor(
         commitHistoryFrom(beforeSnapshot)
     }
 
+    fun setMeasureLpips(enabled: Boolean) {
+        if (measureLpips == enabled) return
+        finalizePendingHistoryTransaction()
+        val beforeSnapshot = currentHistorySnapshot()
+        _measureLpips.update { enabled }
+        clearResults()
+        commitHistoryFrom(beforeSnapshot)
+    }
+
     fun setSearchMode(mode: CompressionSearchMode) {
         if (_searchMode.value == mode) return
         finalizePendingHistoryTransaction()
@@ -235,7 +256,8 @@ class CompressionLabComponent @AssistedInject internal constructor(
         searchMode = searchMode,
         manualQuality = manualQuality,
         targetQuality = targetQuality,
-        targetSizeKb = targetSizeKb
+        targetSizeKb = targetSizeKb,
+        measureLpips = measureLpips
     )
 
     override fun applyHistorySnapshot(snapshot: HistorySnapshot) {
@@ -244,6 +266,7 @@ class CompressionLabComponent @AssistedInject internal constructor(
         _manualQuality.intValue = snapshot.manualQuality
         _targetQuality.intValue = snapshot.targetQuality
         _targetSizeKb.intValue = snapshot.targetSizeKb
+        _measureLpips.value = snapshot.measureLpips && lpipsModel.isDownloaded
         clearResults()
     }
 
@@ -252,7 +275,8 @@ class CompressionLabComponent @AssistedInject internal constructor(
         val searchMode: CompressionSearchMode,
         val manualQuality: Int,
         val targetQuality: Int,
-        val targetSizeKb: Int
+        val targetSizeKb: Int,
+        val measureLpips: Boolean
     )
 
     fun runLab() {
@@ -419,6 +443,10 @@ class CompressionLabComponent @AssistedInject internal constructor(
         val failed = mutableListOf<String>()
         var firstFailure: Throwable? = null
         val metricSource = bitmap.scaleForMetrics()
+        val lpips = if (measureLpips) {
+            runSuspendCatching { Lpips.open() }.onFailure(AppToastHost::showFailureToast)
+                .getOrNull()
+        } else null
 
         try {
             selectedFormats.forEachIndexed { index, format ->
@@ -426,7 +454,8 @@ class CompressionLabComponent @AssistedInject internal constructor(
                     findCandidate(bitmap, metricSource, format).toResult(
                         source = bitmap,
                         metricSource = metricSource,
-                        format = format
+                        format = format,
+                        lpips = lpips
                     )
                 }.onSuccess { result ->
                     successful += result
@@ -440,6 +469,7 @@ class CompressionLabComponent @AssistedInject internal constructor(
                 _done.update { index + 1 }
             }
         } finally {
+            lpips?.close()
             if (metricSource !== bitmap) metricSource.recycle()
         }
 
@@ -566,7 +596,8 @@ class CompressionLabComponent @AssistedInject internal constructor(
     private suspend fun Candidate.toResult(
         source: Bitmap,
         metricSource: Bitmap,
-        format: ImageFormat
+        format: ImageFormat,
+        lpips: Lpips.Session?
     ): CompressionLabResult {
         val bitmap = imageGetter.getImage(
             data = data,
@@ -586,6 +617,7 @@ class CompressionLabComponent @AssistedInject internal constructor(
             encodingTimeMillis = encodingTimeMillis,
             ssim = ssim,
             psnr = psnr,
+            lpips = lpips?.distance(metricSource, bitmap),
             targetSatisfied = targetSatisfied
         )
     }
@@ -746,13 +778,60 @@ class CompressionLabComponent @AssistedInject internal constructor(
         val targetSatisfied: Boolean = true
     ) {
         val sizeBytes: Long get() = data.size.toLong()
+        override fun equals(other: Any?): Boolean {
+            if (this === other) return true
+            if (javaClass != other?.javaClass) return false
+
+            other as Candidate
+
+            if (qualityValue != other.qualityValue) return false
+            if (encodingTimeMillis != other.encodingTimeMillis) return false
+            if (ssim != other.ssim) return false
+            if (targetSatisfied != other.targetSatisfied) return false
+            if (quality != other.quality) return false
+            if (!data.contentEquals(other.data)) return false
+            if (sizeBytes != other.sizeBytes) return false
+
+            return true
+        }
+
+        override fun hashCode(): Int {
+            var result = qualityValue.hashCode()
+            result = 31 * result + encodingTimeMillis.hashCode()
+            result = 31 * result + ssim.hashCode()
+            result = 31 * result + targetSatisfied.hashCode()
+            result = 31 * result + quality.hashCode()
+            result = 31 * result + data.contentHashCode()
+            result = 31 * result + sizeBytes.hashCode()
+            return result
+        }
     }
 
     private data class EncodedOutput(
         val data: ByteArray,
         val width: Int,
         val height: Int
-    )
+    ) {
+        override fun equals(other: Any?): Boolean {
+            if (this === other) return true
+            if (javaClass != other?.javaClass) return false
+
+            other as EncodedOutput
+
+            if (width != other.width) return false
+            if (height != other.height) return false
+            if (!data.contentEquals(other.data)) return false
+
+            return true
+        }
+
+        override fun hashCode(): Int {
+            var result = width
+            result = 31 * result + height
+            result = 31 * result + data.contentHashCode()
+            return result
+        }
+    }
 }
 
 enum class CompressionSearchMode {
@@ -772,5 +851,6 @@ data class CompressionLabResult(
     val encodingTimeMillis: Long,
     val ssim: Double,
     val psnr: Double,
+    val lpips: Float? = null,
     val targetSatisfied: Boolean
 )

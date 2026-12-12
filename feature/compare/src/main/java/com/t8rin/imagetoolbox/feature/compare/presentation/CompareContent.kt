@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -57,6 +58,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.dialogs.LoadingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeImagePickingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedFloatingActionButton
 import com.t8rin.imagetoolbox.core.ui.widget.image.AutoFilePicker
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.DownloadablePreferenceRowSwitch
 import com.t8rin.imagetoolbox.feature.compare.presentation.components.CompareAnimationSheet
 import com.t8rin.imagetoolbox.feature.compare.presentation.components.CompareScreenContent
 import com.t8rin.imagetoolbox.feature.compare.presentation.components.CompareScreenTopAppBar
@@ -143,6 +145,8 @@ fun CompareContent(
             },
             contentWindowInsets = WindowInsets()
         ) { contentPadding ->
+            val lpipsTitle = stringResource(R.string.lpips_distance)
+            val lpipsLabel = component.lpipsScore?.let { "$lpipsTitle %.4f".format(it) }
             CompareScreenContent(
                 bitmapData = component.bitmapData,
                 compareType = component.compareType,
@@ -152,6 +156,17 @@ fun CompareContent(
                 onCompareProgressChange = component::setCompareProgress,
                 imagePicker = imagePicker,
                 isLabelsEnabled = isLabelsEnabled,
+                lpipsLabel = lpipsLabel,
+                lpipsSwitch = {
+                    DownloadablePreferenceRowSwitch(
+                        model = component.lpipsModel,
+                        title = lpipsLabel ?: lpipsTitle,
+                        subtitle = stringResource(R.string.lpips_distance_sub),
+                        checked = component.measureLpips,
+                        onClick = component::setMeasureLpips,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                },
                 pixelByPixelCompareState = component.pixelByPixelCompareState,
                 onPixelByPixelCompareStateChange = component::updatePixelByPixelCompareState,
                 createPixelByPixelTransformation = component::createPixelByPixelTransformation,

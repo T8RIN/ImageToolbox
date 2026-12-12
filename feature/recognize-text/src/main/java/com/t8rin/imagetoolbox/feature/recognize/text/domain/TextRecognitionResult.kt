@@ -26,6 +26,6 @@ sealed interface TextRecognitionResult {
 
     data class NoData(val data: List<DownloadData>) : TextRecognitionResult
 
-    data object NoPaddleData : TextRecognitionResult
+    data object NoModelData : TextRecognitionResult
 
 }

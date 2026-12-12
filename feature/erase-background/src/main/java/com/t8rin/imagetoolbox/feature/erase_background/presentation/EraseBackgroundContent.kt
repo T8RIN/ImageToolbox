@@ -390,11 +390,12 @@ fun EraseBackgroundContent(
                 )
                 AutoEraseBackgroundCard(
                     modifier = Modifier.fillMaxWidth(),
-                    onClick = { modelType ->
+                    onClick = { modelType, refineEdges ->
                         scope.launch {
                             scaffoldState.bottomSheetState.partialExpand()
                             component.autoEraseBackground(
-                                modelType = modelType
+                                modelType = modelType,
+                                refineEdges = refineEdges
                             )
                         }
                     },

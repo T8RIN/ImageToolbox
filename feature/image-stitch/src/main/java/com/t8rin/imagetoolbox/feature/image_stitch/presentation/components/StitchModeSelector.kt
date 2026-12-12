@@ -39,13 +39,16 @@ import com.t8rin.imagetoolbox.core.resources.icons.BorderBottom
 import com.t8rin.imagetoolbox.core.resources.icons.BorderLeft
 import com.t8rin.imagetoolbox.core.resources.icons.BorderRight
 import com.t8rin.imagetoolbox.core.resources.icons.BorderTop
+import com.t8rin.imagetoolbox.core.resources.icons.ImageSearch
 import com.t8rin.imagetoolbox.core.resources.icons.ScissorsSmall
 import com.t8rin.imagetoolbox.core.resources.icons.TableRows
 import com.t8rin.imagetoolbox.core.resources.icons.ViewColumn
+import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.DownloadablePreferenceRowSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
 import com.t8rin.imagetoolbox.feature.image_stitch.domain.StitchMode
 import kotlin.math.roundToInt
@@ -54,6 +57,7 @@ import kotlin.math.roundToInt
 fun StitchModeSelector(
     modifier: Modifier = Modifier,
     value: StitchMode,
+    lightGlueModel: DownloadableModelHolder,
     onValueChange: (StitchMode) -> Unit
 ) {
     Column(
@@ -142,6 +146,18 @@ fun StitchModeSelector(
         ) {
             Column {
                 Spacer(Modifier.height(8.dp))
+                DownloadablePreferenceRowSwitch(
+                    model = lightGlueModel,
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                    title = stringResource(R.string.lightglue_option),
+                    subtitle = stringResource(R.string.lightglue_option_sub),
+                    checked = value.useLightGlue,
+                    onClick = { onValueChange(value.copyWithDrops(useLightGlue = it)) },
+                    shape = ShapeDefaults.top,
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    startIcon = Icons.Outlined.ImageSearch
+                )
+                Spacer(Modifier.height(4.dp))
                 EnhancedSliderItem(
                     modifier = Modifier.padding(horizontal = 8.dp),
                     value = value.topDrop,
@@ -166,7 +182,7 @@ fun StitchModeSelector(
                         )
                     },
                     onValueChange = {},
-                    shape = ShapeDefaults.top,
+                    shape = ShapeDefaults.center,
                     containerColor = MaterialTheme.colorScheme.surface
                 )
                 Spacer(Modifier.height(4.dp))

@@ -47,6 +47,7 @@ import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.feature.apng_tools.domain.ApngConverter
 import com.t8rin.imagetoolbox.feature.apng_tools.domain.ApngParams
+import com.t8rin.neural_tools.animation.Rife
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.currentCoroutineContext
@@ -80,16 +81,16 @@ internal class AndroidApngConverter @Inject constructor(
         onProgress: () -> Unit
     ): ByteArray? = withContext(defaultDispatcher) {
         runSuspendCatching {
-            require(items.size >= 2)
+            require(items.size >= params.minClipCount)
             val clipInfo = items.map { item ->
                 val info = requireNotNull(item.uri.bytes).animationInfo()
                 require(info.frameDelaysMillis.isNotEmpty())
+                val inputFrames = info.frameDelaysMillis.size
+                val clipFrames = if (item.boomerang) inputFrames * 2 - 1 else inputFrames
                 ApngMergeClipInfo(
                     width = info.width,
                     height = info.height,
-                    frameCount = if (item.boomerang && info.frameDelaysMillis.size > 1) {
-                        info.frameDelaysMillis.size * 2 - 1
-                    } else info.frameDelaysMillis.size,
+                    frameCount = if (params.interpolateFrames) clipFrames * 2 - 1 else clipFrames,
                     frameDelaysMillis = info.frameDelaysMillis
                 )
             }
@@ -106,60 +107,91 @@ internal class AndroidApngConverter @Inject constructor(
                 setOptimiseApng(false)
             }
 
-            items.forEachIndexed { clipIndex, item ->
-                currentCoroutineContext().ensureActive()
-                val info = clipInfo[clipIndex]
-                fun writeFrame(frame: Bitmap, duration: Int, isLast: Boolean) {
-                    val placed = frame.placeOnAnimationCanvas(
-                        width = outputWidth,
-                        height = outputHeight,
-                        scaleToFit = params.normalizeFrameSizes
-                    )
-                    try {
-                        encoder.writeFrame(
-                            btm = placed,
-                            delay = (duration + if (isLast && clipIndex < items.lastIndex) {
-                                params.transitionDelayMillis.coerceAtLeast(0)
-                            } else 0).toFloat()
+            val rife = if (params.interpolateFrames) Rife.open() else null
+            try {
+                items.forEachIndexed { clipIndex, item ->
+                    currentCoroutineContext().ensureActive()
+                    val info = clipInfo[clipIndex]
+                    val transitionDelay = if (clipIndex < items.lastIndex) {
+                        params.transitionDelayMillis.coerceAtLeast(0)
+                    } else 0
+                    val frames = mutableListOf<AnimationFrame>()
+                    var pending: AnimationFrame? = null
+                    var pendingCanvas: Bitmap? = null
+                    suspend fun writeFrame(
+                        frame: AnimationFrame,
+                        isLast: Boolean,
+                        returning: Boolean = false
+                    ) {
+                        currentCoroutineContext().ensureActive()
+                        val placed = frame.bitmap.placeOnAnimationCanvas(
+                            outputWidth, outputHeight, params.normalizeFrameSizes
                         )
-                    } finally {
-                        if (placed !== frame) placed.recycle()
-                    }
-                }
-                val frames = mutableListOf<AnimationFrame>()
-                try {
-                    var frameIndex = 0
-                    ApngDecoder(context = context, uri = item.uri.toUri())
-                        .decodeAsync(defaultDispatcher) { frame ->
-                            currentCoroutineContext().ensureActive()
-                            val duration = info.frameDelaysMillis
-                                .getOrElse(frameIndex) { DEFAULT_FRAME_DELAY_MILLIS }
-                            if (item.reverse || item.boomerang) {
-                                frames += AnimationFrame(frame, duration)
-                            } else {
-                                writeFrame(
-                                    frame,
-                                    duration,
-                                    frameIndex == info.frameDelaysMillis.lastIndex
+                        val previous = pending
+                        val previousCanvas = pendingCanvas
+                        pendingCanvas = placed.takeUnless { it === frame.bitmap }
+                        try {
+                            if (rife != null && previous != null) {
+                                val midpoint = rife.interpolate(
+                                    previous.bitmap, placed, reversed = item.reverse != returning
                                 )
+                                val half = previous.durationMillis / 2
+                                try {
+                                    encoder.writeFrame(previous.bitmap, half.toFloat())
+                                    encoder.writeFrame(
+                                        midpoint,
+                                        (previous.durationMillis - half).toFloat()
+                                    )
+                                } finally {
+                                    midpoint.recycle()
+                                }
                             }
-                            frameIndex++
+                            if (rife == null || isLast) {
+                                val delay =
+                                    frame.durationMillis + if (isLast) transitionDelay else 0
+                                encoder.writeFrame(placed, delay.toFloat())
+                            } else {
+                                pending = AnimationFrame(placed, frame.durationMillis)
+                            }
+                        } finally {
+                            previousCanvas?.recycle()
                         }
-                    if (frames.isNotEmpty()) {
+                    }
+
+                    try {
+                        var frameIndex = 0
+                        ApngDecoder(context = context, uri = item.uri.toUri())
+                            .decodeAsync(defaultDispatcher) { bitmap ->
+                                val frame = AnimationFrame(
+                                    bitmap,
+                                    info.frameDelaysMillis.getOrElse(frameIndex) { DEFAULT_FRAME_DELAY_MILLIS }
+                                )
+                                if (item.reverse || item.boomerang) {
+                                    frames += frame
+                                } else {
+                                    writeFrame(
+                                        frame,
+                                        frameIndex == info.frameDelaysMillis.lastIndex
+                                    )
+                                }
+                                frameIndex++
+                            }
                         val ordered = frames.transformForMerge(item)
                         ordered.forEachIndexed { index, frame ->
-                            currentCoroutineContext().ensureActive()
                             writeFrame(
-                                frame.bitmap,
-                                frame.durationMillis,
-                                index == ordered.lastIndex
+                                frame = frame,
+                                isLast = index == ordered.lastIndex,
+                                returning = index >= frames.size
                             )
                         }
+                    } finally {
+                        pendingCanvas?.recycle()
+                        frames.forEach { it.bitmap.recycle() }
                     }
-                } finally {
-                    frames.forEach { it.bitmap.recycle() }
+                    onProgress()
                 }
-                onProgress()
+            } finally {
+                rife?.close()
             }
             encoder.writeEnd()
             output.toByteArray().withApngLoopCount(params.repeatCount)

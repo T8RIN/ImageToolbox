@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">নামগুলি প্যালেট ফর্ম্যাটে সংরক্ষণ করা হয় যা তাদের সমর্থন করে</string>
     <string name="model_ram_title">প্রস্তাবিত RAM</string>
     <string name="model_ram_recommended">অ্যাপটি ক্র্যাশ হতে পারে কারণ আপনার ডিভাইসে প্রস্তাবিত %1$d GB RAM এর চেয়ে কম রয়েছে।</string>
+    <string name="model_informative_drawings">ফটোগুলিকে লাইন অঙ্কনে পরিণত করে৷</string>
+    <string name="model_scratch_removal">পুরানো ফটোতে স্ক্র্যাচ সনাক্ত করে এবং সেগুলিকে LaMa দিয়ে পূরণ করে।</string>
+    <string name="model_nafnet_sidd">স্মার্টফোন দিয়ে তোলা ফটোতে শব্দ কমায়।</string>
+    <string name="model_deh264_realplksr">ভিডিও ফ্রেম এবং ফটোতে কম্প্রেশন আর্টিফ্যাক্ট হ্রাস করে।</string>
+    <string name="latex">ল্যাটেক্স</string>
+    <string name="download_latex_ocr">সূত্র চিনতে RapidLaTeXOCR ডাউনলোড করুন।</string>
+    <string name="refine_background_edges">প্রান্ত পরিমার্জিত করুন</string>
+    <string name="refine_background_edges_sub">পটভূমি অপসারণের পরে চুল, পশম এবং স্বচ্ছ প্রান্তগুলি পরিমার্জিত করুন।</string>
+    <string name="lightglue_option">স্মার্ট ম্যাচিং</string>
+    <string name="lightglue_option_sub">ওভারল্যাপিং ফটোগুলি মেলানোর জন্য ALIKED এবং LightGlue ব্যবহার করুন।</string>
+    <string name="rife_smooth_animation">মসৃণ অ্যানিমেশন ×2</string>
+    <string name="rife_smooth_animation_sub">সময়কাল রেখে সন্নিহিত ফ্রেমের মধ্যে ফ্রেম তৈরি করুন।</string>
+    <string name="lpips_distance">এলপিআইপিএস</string>
+    <string name="lpips_distance_sub">উপলব্ধিগত পার্থক্য পরিমাপ করুন। নিম্ন স্কোর মূলের কাছাকাছি।</string>
+    <string name="model_download_required_sub">%1$s এই বৈশিষ্ট্যটি ব্যবহার করতে, অ্যাপটি হাগিং ফেস থেকে প্রয়োজনীয় মডেল (~%2$d MB) ডাউনলোড করবে</string>
 </resources>

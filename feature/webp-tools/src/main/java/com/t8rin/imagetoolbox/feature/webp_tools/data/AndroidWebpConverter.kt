@@ -46,6 +46,7 @@ import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.feature.webp_tools.domain.WebpConverter
 import com.t8rin.imagetoolbox.feature.webp_tools.domain.WebpParams
+import com.t8rin.neural_tools.animation.Rife
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.currentCoroutineContext
@@ -78,7 +79,7 @@ internal class AndroidWebpConverter @Inject constructor(
         onProgress: () -> Unit
     ): ByteArray? = withContext(defaultDispatcher) {
         runSuspendCatching {
-            require(items.size >= 2)
+            require(items.size >= params.minClipCount)
             val quality = requireNotNull(params.quality as? Quality.Base)
             val sizes = items.map { item ->
                 requireNotNull(item.uri.bytes).webpCanvasSize()
@@ -91,6 +92,7 @@ internal class AndroidWebpConverter @Inject constructor(
                 backgroundColor = Color.Transparent.toArgb()
             )
             val retainedBitmaps = mutableListOf<Bitmap>()
+            val rife = if (params.interpolateFrames) Rife.open() else null
             try {
                 items.forEachIndexed { clipIndex, item ->
                     currentCoroutineContext().ensureActive()
@@ -100,32 +102,46 @@ internal class AndroidWebpConverter @Inject constructor(
                         sourceUri = item.uri.toUri(),
                         coroutineScope = CoroutineScope(decodingDispatcher)
                     ).frames().collect { frame ->
+                        retainedBitmaps += frame.bitmap
                         frames += AnimationFrame(
                             bitmap = frame.bitmap,
                             durationMillis = frame.duration.coerceAtLeast(MIN_FRAME_DELAY_MILLIS)
                         )
                     }
-                    val transformedFrames = frames.transformForMerge(item)
-                    transformedFrames.forEachIndexed { frameIndex, frame ->
-                        val placed = frame.bitmap.placeOnAnimationCanvas(
+                    val indices = frames.indices.toList().transformForMerge(item)
+                    val placed = frames.map { frame ->
+                        frame.bitmap.placeOnAnimationCanvas(
                             width = outputWidth,
                             height = outputHeight,
                             scaleToFit = params.normalizeFrameSizes
-                        )
-                        retainedBitmaps += frame.bitmap
-                        retainedBitmaps += placed
-                        encoder.addFrame(
-                            bitmap = placed,
-                            duration = frame.durationMillis + if (
-                                frameIndex == transformedFrames.lastIndex &&
-                                clipIndex < items.lastIndex
-                            ) params.transitionDelayMillis.coerceAtLeast(0) else 0
-                        )
+                        ).also { retainedBitmaps += it }
+                    }
+                    val midpoints = mutableMapOf<Int, Bitmap>()
+                    indices.forEachIndexed { index, from ->
+                        val duration = frames[from].durationMillis
+                        val to = indices.getOrNull(index + 1)
+                        if (rife != null && to != null && duration >= 2 * MIN_FRAME_DELAY_MILLIS) {
+                            val first = minOf(from, to)
+                            val midpoint = midpoints.getOrPut(first) {
+                                rife.interpolate(placed[first], placed[first + 1])
+                                    .also { retainedBitmaps += it }
+                            }
+                            encoder.addFrame(placed[from], duration / 2)
+                            encoder.addFrame(midpoint, duration - duration / 2)
+                        } else {
+                            encoder.addFrame(
+                                bitmap = placed[from],
+                                duration = duration + if (to == null && clipIndex < items.lastIndex) {
+                                    params.transitionDelayMillis.coerceAtLeast(0)
+                                } else 0
+                            )
+                        }
                     }
                     onProgress()
                 }
                 encoder.encode()
             } finally {
+                rife?.close()
                 retainedBitmaps.distinct().forEach(Bitmap::recycle)
             }
         }.onFailure(onFailure).getOrNull()

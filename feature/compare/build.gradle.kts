@@ -25,6 +25,7 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.feature.compare"
 
 dependencies {
+    implementation(projects.lib.neuralTools)
     implementation(projects.lib.opencvTools)
     implementation(libs.toolbox.gifConverter)
 }

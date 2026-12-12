@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">పేర్లు వాటికి మద్దతు ఇచ్చే పాలెట్ ఫార్మాట్‌లలో సేవ్ చేయబడతాయి</string>
     <string name="model_ram_title">సిఫార్సు చేసిన RAM</string>
     <string name="model_ram_recommended">మీ పరికరం సిఫార్సు చేయబడిన %1$d GB RAM కంటే తక్కువగా ఉన్నందున అనువర్తనం క్రాష్ కావచ్చు.</string>
+    <string name="model_informative_drawings">ఫోటోలను లైన్ డ్రాయింగ్‌లుగా మారుస్తుంది.</string>
+    <string name="model_scratch_removal">పాత ఫోటోలపై గీతలు గుర్తించి, వాటిని లామాతో నింపుతుంది.</string>
+    <string name="model_nafnet_sidd">స్మార్ట్‌ఫోన్‌తో తీసిన ఫోటోలలో శబ్దాన్ని తగ్గిస్తుంది.</string>
+    <string name="model_deh264_realplksr">వీడియో ఫ్రేమ్‌లు మరియు ఫోటోలలో కంప్రెషన్ కళాఖండాలను తగ్గిస్తుంది.</string>
+    <string name="latex">LaTeX</string>
+    <string name="download_latex_ocr">ఫార్ములాలను గుర్తించడానికి RapidLaTeXOCRని డౌన్‌లోడ్ చేయండి.</string>
+    <string name="refine_background_edges">అంచులను శుద్ధి చేయండి</string>
+    <string name="refine_background_edges_sub">నేపథ్యాన్ని తీసివేసిన తర్వాత జుట్టు, బొచ్చు మరియు అపారదర్శక అంచులను మెరుగుపరచండి.</string>
+    <string name="lightglue_option">స్మార్ట్ మ్యాచింగ్</string>
+    <string name="lightglue_option_sub">అతివ్యాప్తి చెందుతున్న ఫోటోలను సరిపోల్చడానికి ALIKED మరియు LightGlueని ఉపయోగించండి.</string>
+    <string name="rife_smooth_animation">స్మూత్ యానిమేషన్ ×2</string>
+    <string name="rife_smooth_animation_sub">వ్యవధిని ఉంచుతూ ప్రక్కనే ఉన్న ఫ్రేమ్‌ల మధ్య ఫ్రేమ్‌లను రూపొందించండి.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">గ్రహణ వ్యత్యాసాన్ని కొలవండి. తక్కువ స్కోర్లు అసలైన దానికి దగ్గరగా ఉంటాయి.</string>
+    <string name="model_download_required_sub">%1$s ఈ లక్షణాన్ని ఉపయోగించడానికి, యాప్ హగ్గింగ్ ఫేస్ నుండి అవసరమైన మోడల్‌ని (~%2$d MB) డౌన్‌లోడ్ చేస్తుంది</string>
 </resources>

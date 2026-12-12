@@ -62,8 +62,9 @@ interface ImageTextReader {
         model: PaddleOCRModel
     ): Boolean
 
-    fun downloadPaddleOCRModel(
-        model: PaddleOCRModel
+    fun downloadRecognitionModel(
+        engine: RecognitionEngine,
+        paddleModel: PaddleOCRModel
     ): Flow<DownloadProgress>
 
     fun deletePaddleOCRModel(

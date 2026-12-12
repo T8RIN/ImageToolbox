@@ -50,11 +50,13 @@ import com.t8rin.imagetoolbox.core.domain.saving.updateProgress
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
+import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.apng_tools.domain.ApngConverter
 import com.t8rin.imagetoolbox.feature.apng_tools.domain.ApngParams
+import com.t8rin.neural_tools.animation.Rife
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -75,11 +77,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
     defaultDispatchersHolder: DispatchersHolder
 ) : BaseComponent(defaultDispatchersHolder, componentContext) {
 
-    init {
-        debounce {
-            initialType?.let(::setType)
-        }
-    }
+    val rifeModel = DownloadableModelHolder(componentScope, Rife.model)
 
     private val _type: MutableState<Screen.ApngTools.Type?> = mutableStateOf(null)
     val type by _type
@@ -126,6 +124,19 @@ class ApngToolsComponent @AssistedInject internal constructor(
     private val _mergeItems = mutableStateOf<Map<String, AnimationMergeItem>>(emptyMap())
 
     private var _outputApngUri: String? = null
+
+    init {
+        debounce {
+            initialType?.let(::setType)
+        }
+        componentScope.launch {
+            rifeModel.availability.collect {
+                if (!rifeModel.isDownloaded && mergeParams.interpolateFrames) {
+                    _mergeParams.value = mergeParams.copy(interpolateFrames = false)
+                }
+            }
+        }
+    }
 
     fun setType(type: Screen.ApngTools.Type) {
         when (type) {
@@ -789,7 +800,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
             is Screen.ApngTools.Type.ApngToGif -> type.apngUris.orEmpty().isNotEmpty()
             is Screen.ApngTools.Type.ApngToJxl -> type.apngUris.orEmpty().isNotEmpty()
             is Screen.ApngTools.Type.ApngToWebp -> type.apngUris.orEmpty().isNotEmpty()
-            is Screen.ApngTools.Type.MergeApng -> type.apngUris.orEmpty().size >= 2
+            is Screen.ApngTools.Type.MergeApng -> type.apngUris.orEmpty().size >= mergeParams.minClipCount
             is Screen.ApngTools.Type.ImageToApng -> type.imageUris.orEmpty().isNotEmpty()
             is Screen.ApngTools.Type.ApngToImage -> (imageFrames == ImageFrames.All)
                 .or((imageFrames as? ImageFrames.ManualSelection)?.framePositions?.isNotEmpty() == true)

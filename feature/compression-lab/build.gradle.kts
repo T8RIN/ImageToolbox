@@ -25,6 +25,7 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.feature.compression_lab"
 
 dependencies {
+    implementation(projects.lib.neuralTools)
     implementation(projects.feature.compare)
     implementation(projects.lib.opencvTools)
 }

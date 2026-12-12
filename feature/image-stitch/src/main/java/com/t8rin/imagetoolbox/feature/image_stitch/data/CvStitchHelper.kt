@@ -27,9 +27,11 @@ import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.feature.image_stitch.domain.CombiningParams
 import com.t8rin.imagetoolbox.feature.image_stitch.domain.StitchMode
+import com.t8rin.neural_tools.stitch.LightGlue
 import com.t8rin.opencv_tools.utils.OpenCV
 import com.t8rin.opencv_tools.utils.toBitmap
 import com.t8rin.opencv_tools.utils.toMat
+import org.opencv.android.Utils
 import org.opencv.core.Core
 import org.opencv.core.CvType
 import org.opencv.core.Mat
@@ -47,6 +49,7 @@ import org.opencv.features.SIFT
 import org.opencv.geometry.Geometry
 import org.opencv.imgproc.Imgproc
 import javax.inject.Inject
+import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.max
@@ -71,7 +74,9 @@ internal class CvStitchHelper @Inject constructor(
         blendRadius: Int = 0
     ): Mat? {
         return if (homo) {
-            stitchHomography(mat0, mat1, diff, blendRadius)
+            val homography =
+                findHomography(source = mat1, target = mat0, diff = diff) ?: return null
+            stitchHomography(mat0, mat1, homography, blendRadius)
         } else {
             stitchPhaseCorrelate(mat0, mat1, diff)
         }
@@ -80,15 +85,9 @@ internal class CvStitchHelper @Inject constructor(
     private fun stitchHomography(
         mat0: Mat,
         mat1: Mat,
-        diff: Boolean,
+        homoMat: Mat,
         blendRadius: Int
     ): Mat? {
-        val homoMat = findHomography(
-            source = mat1,
-            target = mat0,
-            diff = diff
-        ) ?: return null
-
         val corners = arrayOf(
             Point(0.0, 0.0),
             Point(mat1.cols().toDouble(), 0.0),
@@ -112,6 +111,12 @@ internal class CvStitchHelper @Inject constructor(
         val maxY = ceil(allY.maxOrNull() ?: mat0.rows().toDouble())
         val width = (maxX - minX).toInt()
         val height = (maxY - minY).toInt()
+
+        val inputPixels = mat0.total() + mat1.total()
+        if (width <= 0 || height <= 0 || width.toLong() * height > inputPixels * 8) {
+            homoMat.release()
+            return null
+        }
 
         val offset = Mat.eye(3, 3, CvType.CV_64F)
         offset.put(0, 2, -minX)
@@ -209,21 +214,7 @@ internal class CvStitchHelper @Inject constructor(
                 sourcePoints.add(sourceKeyPointsArray[matches[0].trainIdx].pt)
                 targetPoints.add(targetKeyPointsArray[matches[0].queryIdx].pt)
             }
-            if (sourcePoints.size < 10) return null
-
-            val sourcePointsMat = MatOfPoint2f(*sourcePoints.toTypedArray())
-            val targetPointsMat = MatOfPoint2f(*targetPoints.toTypedArray())
-            val homography = Geometry.findHomography(
-                sourcePointsMat,
-                targetPointsMat,
-                Geometry.RANSAC
-            )
-            sourcePointsMat.release()
-            targetPointsMat.release()
-            return if (homography.empty()) {
-                homography.release()
-                null
-            } else homography
+            return estimateHomography(sourcePoints, targetPoints)
         } finally {
             if (diff) {
                 sourceProc.release()
@@ -235,6 +226,35 @@ internal class CvStitchHelper @Inject constructor(
             targetDescriptors.release()
             detectionMask.release()
             knnMatches.forEach(MatOfDMatch::release)
+        }
+    }
+
+    private fun findLightGlueHomography(matches: List<LightGlue.Match>): Mat? =
+        estimateHomography(
+            sourcePoints = matches.map { Point(it.sourceX.toDouble(), it.sourceY.toDouble()) },
+            targetPoints = matches.map { Point(it.targetX.toDouble(), it.targetY.toDouble()) },
+            minimumInliers = maxOf(MIN_HOMOGRAPHY_MATCHES, ceil(matches.size / 3.0).toInt())
+        )
+
+    private fun estimateHomography(
+        sourcePoints: List<Point>,
+        targetPoints: List<Point>,
+        minimumInliers: Int = 0
+    ): Mat? {
+        if (sourcePoints.size < MIN_HOMOGRAPHY_MATCHES) return null
+        val source = MatOfPoint2f(*sourcePoints.toTypedArray())
+        val target = MatOfPoint2f(*targetPoints.toTypedArray())
+        val inliers = Mat()
+        return try {
+            val matrix = Geometry.findHomography(source, target, Geometry.RANSAC, 3.0, inliers)
+            if (matrix.empty() || minimumInliers > 0 && Core.countNonZero(inliers) < minimumInliers) {
+                matrix.release()
+                null
+            } else matrix
+        } finally {
+            inliers.release()
+            source.release()
+            target.release()
         }
     }
 
@@ -316,24 +336,32 @@ internal class CvStitchHelper @Inject constructor(
         imageUris: List<String>,
         combiningParams: CombiningParams,
     ): Pair<Bitmap, ImageInfo> {
-        val result = when (combiningParams.stitchMode) {
-            is StitchMode.Screenshot -> cvScreenshotStitch(
-                uris = imageUris,
-                imageScale = combiningParams.outputScale,
-                stitchMode = combiningParams.stitchMode
-            )
+        val lightGlue = if (combiningParams.stitchMode.useLightGlue && imageUris.size > 1) {
+            LightGlue.open()
+        } else null
+        val result = lightGlue.use { matcher ->
+            when (combiningParams.stitchMode) {
+                is StitchMode.Screenshot -> cvScreenshotStitch(
+                    uris = imageUris,
+                    imageScale = combiningParams.outputScale,
+                    stitchMode = combiningParams.stitchMode,
+                    matcher = matcher
+                )
 
-            is StitchMode.Panorama -> cvPanorama(
-                uris = imageUris,
-                imageScale = combiningParams.outputScale,
-                stitchMode = combiningParams.stitchMode
-            )
+                is StitchMode.Panorama -> cvPanorama(
+                    uris = imageUris,
+                    imageScale = combiningParams.outputScale,
+                    stitchMode = combiningParams.stitchMode,
+                    matcher = matcher
+                )
 
-            else -> cvStitch(
-                uris = imageUris,
-                imageScale = combiningParams.outputScale,
-                stitchMode = combiningParams.stitchMode
-            )
+                else -> cvStitch(
+                    uris = imageUris,
+                    imageScale = combiningParams.outputScale,
+                    stitchMode = combiningParams.stitchMode,
+                    matcher = matcher
+                )
+            }
         } ?: imageUris.first().toBitmap(
             imageScale = combiningParams.outputScale,
             stitchMode = combiningParams.stitchMode
@@ -352,26 +380,42 @@ internal class CvStitchHelper @Inject constructor(
     private suspend fun cvScreenshotStitch(
         uris: List<String>,
         imageScale: Float,
-        stitchMode: StitchMode.Screenshot
+        stitchMode: StitchMode.Screenshot,
+        matcher: LightGlue.Session?
     ): Bitmap? {
         if (uris.size < 2) return null
 
         val images = mutableListOf<Mat>()
         val candidates = mutableListOf<ScreenshotStitchCandidate>()
+        val features = mutableListOf<LightGlue.Features>()
         try {
             for (uri in uris) {
-                images += uri.toBitmap(imageScale, stitchMode)?.toMat() ?: return null
+                val bitmap = uri.toBitmap(imageScale, stitchMode) ?: return null
+                images += bitmap.toMat()
+                if (matcher != null) features += matcher.extract(bitmap)
             }
             if (images.any { it.size() != images.first().size() }) return null
+
+            val matches = mutableMapOf<Pair<Int, Int>, List<LightGlue.Match>>()
+            suspend fun matchesFor(from: Int, to: Int): List<LightGlue.Match>? {
+                if (matcher == null) return null
+                return matches.getOrPut(from to to) {
+                    matches[to to from]?.map { match ->
+                        LightGlue.Match(match.targetX, match.targetY, match.sourceX, match.sourceY)
+                    } ?: matcher.match(features[from], features[to])
+                }
+            }
 
             stitchScreenshots(
                 images = images,
                 transpose = false,
+                matchesFor = ::matchesFor,
                 safeEndInsetRatio = SCREENSHOT_BOTTOM_SAFE_INSET_RATIO
             )?.let(candidates::add)
             stitchScreenshots(
                 images = images,
                 transpose = true,
+                matchesFor = ::matchesFor,
                 safeEndInsetRatio = 0.0
             )?.let(candidates::add)
 
@@ -391,9 +435,10 @@ internal class CvStitchHelper @Inject constructor(
         }
     }
 
-    private fun stitchScreenshots(
+    private suspend fun stitchScreenshots(
         images: List<Mat>,
         transpose: Boolean,
+        matchesFor: suspend (Int, Int) -> List<LightGlue.Match>?,
         safeEndInsetRatio: Double
     ): ScreenshotStitchCandidate? {
         val orientedImages = mutableListOf<Mat>()
@@ -409,6 +454,8 @@ internal class CvStitchHelper @Inject constructor(
 
             val order = findScreenshotOrder(
                 images = orientedImages,
+                transpose = transpose,
+                matchesFor = matchesFor,
                 safeEndInsetRatio = safeEndInsetRatio
             ) ?: return null
 
@@ -449,8 +496,10 @@ internal class CvStitchHelper @Inject constructor(
         }
     }
 
-    private fun findScreenshotOrder(
+    private suspend fun findScreenshotOrder(
         images: List<Mat>,
+        transpose: Boolean,
+        matchesFor: suspend (Int, Int) -> List<LightGlue.Match>?,
         safeEndInsetRatio: Double
     ): ScreenshotOrder? {
         val preparedImages = arrayOfNulls<Mat>(images.size)
@@ -463,12 +512,14 @@ internal class CvStitchHelper @Inject constructor(
             }
             val checked = Array(images.size) { BooleanArray(images.size) }
 
-            fun overlap(from: Int, to: Int): ScreenshotOverlap? {
+            suspend fun overlap(from: Int, to: Int): ScreenshotOverlap? {
                 if (!checked[from][to]) {
                     checked[from][to] = true
                     overlaps[from][to] = findScreenshotOverlap(
                         previous = images[from],
                         next = images[to],
+                        matches = matchesFor(from, to),
+                        transpose = transpose,
                         previousPrepared = prepared(from),
                         nextPrepared = prepared(to),
                         safeEndInsetRatio = safeEndInsetRatio
@@ -523,6 +574,8 @@ internal class CvStitchHelper @Inject constructor(
         next: Mat,
         previousPrepared: Mat,
         nextPrepared: Mat,
+        transpose: Boolean,
+        matches: List<LightGlue.Match>?,
         safeEndInsetRatio: Double
     ): ScreenshotOverlap? {
         if (previousPrepared.size() != nextPrepared.size()) return null
@@ -551,40 +604,60 @@ internal class CvStitchHelper @Inject constructor(
             MIN_SCREENSHOT_OVERLAP,
             (contentHeight * MIN_SCREENSHOT_OVERLAP_RATIO).roundToInt()
         )
-        val candidates = PROBE_POSITIONS.mapNotNull { position ->
-            findScreenshotOffsetCandidate(
-                previous = previousPrepared,
-                next = nextPrepared,
-                contentStart = fixedTop,
-                contentEnd = contentEnd,
-                minOffset = minOffset,
-                minOverlap = minOverlap,
-                probePosition = position
-            )
-        }
-        if (candidates.isEmpty()) return null
-
-        val best = candidates.maxWithOrNull(
-            compareBy<OffsetCandidate> { candidate ->
-                candidates.count { other ->
-                    kotlin.math.abs(candidate.offset - other.offset) <= OFFSET_CLUSTER_RADIUS
-                }
-            }.thenBy { it.score }
-        )
-            ?: return null
-        if (best.score < MIN_TEMPLATE_SCORE) return null
-
-        val overlapScore = scoreScreenshotOffset(
+        fun score(offset: Int) = scoreScreenshotOffset(
             previous = previousPrepared,
             next = nextPrepared,
             contentStart = fixedTop,
             contentEnd = contentEnd,
-            offset = best.offset
+            offset = offset
         )
-        if (overlapScore < MIN_OVERLAP_SCORE) return null
 
         val scaleY = previous.rows().toDouble() / previousPrepared.rows()
-        val originalOffset = (best.offset * scaleY).roundToInt()
+        val offset = if (matches == null) {
+            val candidates = PROBE_POSITIONS.mapNotNull { position ->
+                findScreenshotOffsetCandidate(
+                    previous = previousPrepared,
+                    next = nextPrepared,
+                    contentStart = fixedTop,
+                    contentEnd = contentEnd,
+                    minOffset = minOffset,
+                    minOverlap = minOverlap,
+                    probePosition = position
+                )
+            }
+            val best = candidates.maxWithOrNull(
+                compareBy<OffsetCandidate> { candidate ->
+                    candidates.count { other ->
+                        abs(candidate.offset - other.offset) <= OFFSET_CLUSTER_RADIUS
+                    }
+                }.thenBy { it.score }
+            )
+                ?: return null
+            if (best.score < MIN_TEMPLATE_SCORE) return null
+            best.offset
+        } else {
+            val offsets = IntArray(contentHeight - minOverlap + 1)
+            for (match in matches) {
+                val from = (if (transpose) match.sourceX else match.sourceY) / scaleY
+                val to = (if (transpose) match.targetX else match.targetY) / scaleY
+                val across =
+                    if (transpose) match.sourceY - match.targetY else match.sourceX - match.targetX
+                if (from < fixedTop || from >= contentEnd || to < fixedTop || to >= contentEnd ||
+                    abs(across / scaleY) > OFFSET_CLUSTER_RADIUS
+                ) continue
+                val shift = (from - to).roundToInt()
+                if (shift in minOffset until offsets.size) offsets[shift]++
+            }
+            val peak = offsets.indices.maxBy { offsets[it] }
+            if (offsets[peak] < 4) return null
+            val nearby = maxOf(minOffset, peak - OFFSET_CLUSTER_RADIUS)..
+                    minOf(offsets.lastIndex, peak + OFFSET_CLUSTER_RADIUS)
+            nearby.maxBy(::score)
+        }
+        val overlapScore = score(offset)
+        if (overlapScore < MIN_OVERLAP_SCORE) return null
+
+        val originalOffset = (offset * scaleY).roundToInt()
         val assemblyFixedBottom = if (fixedTop > 0 || fixedBottom > 0) {
             max(
                 fixedBottom,
@@ -756,38 +829,46 @@ internal class CvStitchHelper @Inject constructor(
     private suspend fun cvStitch(
         uris: List<String>,
         imageScale: Float,
-        stitchMode: StitchMode
+        stitchMode: StitchMode,
+        matcher: LightGlue.Session?
     ): Bitmap? {
         if (uris.size < 2) return null
 
-        var current = uris.first().toBitmap(
-            imageScale = imageScale,
-            stitchMode = stitchMode
-        )?.toMat() ?: return null
+        val first = uris.first().toBitmap(imageScale, stitchMode) ?: return null
+        var features = matcher?.extract(first)
+        var current = first.toMat()
+        try {
+            for (i in 1 until uris.size) {
+                val bitmap = uris[i].toBitmap(imageScale, stitchMode) ?: continue
+                val next = bitmap.toMat()
+                val stitched = try {
+                    if (matcher == null) {
+                        stitchBitmaps(current, next, blendRadius = stitchMode.blendRadius)
+                    } else {
+                        val matches =
+                            matcher.match(matcher.extract(bitmap), requireNotNull(features))
+                        val homography = findLightGlueHomography(matches) ?: return null
+                        stitchHomography(current, next, homography, stitchMode.blendRadius)
+                    }
+                } finally {
+                    next.release()
+                } ?: return null
+                current.release()
+                current = stitched
+                if (matcher != null && i < uris.lastIndex) {
+                    val combined = createBitmap(current.cols(), current.rows())
+                    try {
+                        Utils.matToBitmap(current, combined)
+                        features = matcher.extract(combined)
+                    } finally {
+                        combined.recycle()
+                    }
+                }
+            }
 
-        for (i in 1 until uris.size) {
-            val next = uris[i].toBitmap(
-                imageScale = imageScale,
-                stitchMode = stitchMode
-            )?.toMat() ?: continue
-
-            val stitched = stitchBitmaps(
-                mat0 = current,
-                mat1 = next,
-                blendRadius = stitchMode.blendRadius
-            )
-            current.release()
-            next.release()
-
-            stitched ?: return null
-            current = stitched
-        }
-
-        val output = if (stitchMode.cropToContent) {
-            cropToOpaqueArea(current)
-        } else current
-        return output.toBitmap().also {
-            if (output !== current) output.release()
+            val output = if (stitchMode.cropToContent) cropToOpaqueArea(current) else current
+            return output.toBitmap()
+        } finally {
             current.release()
         }
     }
@@ -795,42 +876,46 @@ internal class CvStitchHelper @Inject constructor(
     private suspend fun cvPanorama(
         uris: List<String>,
         imageScale: Float,
-        stitchMode: StitchMode.Panorama
+        stitchMode: StitchMode.Panorama,
+        matcher: LightGlue.Session?
     ): Bitmap? {
         if (uris.size < 2) return null
 
-        val images = uris.mapNotNull {
-            it.toBitmap(
-                imageScale = imageScale,
-                stitchMode = stitchMode
-            )?.toMat()
-        }
-        if (images.size != uris.size) {
-            images.forEach(Mat::release)
-            return null
-        }
-
-        val centerIndex = images.size / 2
-        val transforms = arrayOfNulls<Mat>(images.size)
+        val images = mutableListOf<Mat>()
+        val centerIndex = uris.size / 2
+        val transforms = arrayOfNulls<Mat>(uris.size)
         transforms[centerIndex] = Mat.eye(3, 3, CvType.CV_64F)
 
-        for (index in centerIndex - 1 downTo 0) {
-            val homography = findHomography(
-                source = images[index],
-                target = images[index + 1],
-                diff = true
-            ) ?: return releaseAndReturnNull(images, transforms)
-            transforms[index] = transforms[index + 1]!! * homography
-            homography.release()
-        }
-        for (index in centerIndex + 1 until images.size) {
-            val homography = findHomography(
-                source = images[index],
-                target = images[index - 1],
-                diff = true
-            ) ?: return releaseAndReturnNull(images, transforms)
-            transforms[index] = transforms[index - 1]!! * homography
-            homography.release()
+        try {
+            val features = mutableListOf<LightGlue.Features>()
+            for (uri in uris) {
+                val bitmap = uri.toBitmap(imageScale, stitchMode)
+                    ?: return releaseAndReturnNull(images, transforms)
+                images += bitmap.toMat()
+                if (matcher != null) features += matcher.extract(bitmap)
+            }
+
+            suspend fun homography(from: Int, to: Int): Mat? = if (matcher != null) {
+                findLightGlueHomography(matcher.match(features[from], features[to]))
+            } else {
+                findHomography(images[from], images[to], diff = true)
+            }
+
+            for (index in centerIndex - 1 downTo 0) {
+                val transform = homography(index, index + 1)
+                    ?: return releaseAndReturnNull(images, transforms)
+                transforms[index] = transforms[index + 1]!! * transform
+                transform.release()
+            }
+            for (index in centerIndex + 1 until images.size) {
+                val transform = homography(index, index - 1)
+                    ?: return releaseAndReturnNull(images, transforms)
+                transforms[index] = transforms[index - 1]!! * transform
+                transform.release()
+            }
+        } catch (error: Throwable) {
+            releaseAndReturnNull(images, transforms)
+            throw error
         }
 
         val transformedCorners = images.flatMapIndexed { index, image ->
@@ -874,7 +959,7 @@ internal class CvStitchHelper @Inject constructor(
             put(1, 2, -minY)
         }
         images.indices
-            .sortedByDescending { kotlin.math.abs(it - centerIndex) }
+            .sortedByDescending { abs(it - centerIndex) }
             .forEach { index ->
                 val adjustedTransform = offset * transforms[index]!!
                 val warped = Mat(canvasSize, images[index].type(), Scalar.all(0.0))
@@ -1269,6 +1354,7 @@ internal class CvStitchHelper @Inject constructor(
     )
 
     private companion object {
+        const val MIN_HOMOGRAPHY_MATCHES = 10
         const val MATCH_WIDTH = 160
         const val MATCH_HORIZONTAL_INSET_RATIO = 0.08
         const val MAX_FIXED_TOP_RATIO = 0.25

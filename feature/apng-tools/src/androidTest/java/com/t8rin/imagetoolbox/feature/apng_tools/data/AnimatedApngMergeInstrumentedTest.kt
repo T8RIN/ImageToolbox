@@ -25,9 +25,11 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.model.AnimationMergeItem
 import com.t8rin.imagetoolbox.core.domain.image.model.AnimationMergeParams
+import com.t8rin.neural_tools.animation.Rife
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import oupson.apng.decoder.ApngDecoder
@@ -44,6 +46,16 @@ class AnimatedApngMergeInstrumentedTest {
 
     @Test
     fun mergePreservesOrderTimingAndRequestedLoopCount() = runBlocking {
+        checkMerge(interpolateFrames = false)
+    }
+
+    @Test
+    fun rifeBoomerangPreservesMidpointsAndTiming() = runBlocking {
+        assumeTrue("Install RIFE before running this test", Rife.isDownloaded())
+        checkMerge(interpolateFrames = true)
+    }
+
+    private suspend fun checkMerge(interpolateFrames: Boolean) {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val durations = listOf(120, 230, 340)
         val output = ByteArrayOutputStream()
@@ -82,7 +94,8 @@ class AnimatedApngMergeInstrumentedTest {
                 ),
                 params = AnimationMergeParams(
                     transitionDelayMillis = 50,
-                    repeatCount = 4
+                    repeatCount = 4,
+                    interpolateFrames = interpolateFrames
                 ),
                 onFailure = { throw it },
                 onProgress = {}
@@ -90,10 +103,26 @@ class AnimatedApngMergeInstrumentedTest {
         )
 
         val info = parseApng(merged)
-        assertEquals(8, info.frameCount)
+        assertEquals(if (interpolateFrames) 14 else 8, info.frameCount)
         assertEquals(4, info.loopCount)
         assertEquals(
-            listOf(120, 230, 390, 340, 230, 120, 230, 340),
+            if (interpolateFrames) listOf(
+                60,
+                60,
+                115,
+                115,
+                390,
+                170,
+                170,
+                115,
+                115,
+                60,
+                60,
+                115,
+                115,
+                340
+            )
+            else listOf(120, 230, 390, 340, 230, 120, 230, 340),
             info.durations
         )
         val mergedFile =
@@ -106,6 +135,10 @@ class AnimatedApngMergeInstrumentedTest {
             ).decodeAsync(Dispatchers.Default) {
                 colors += it.getPixel(8, 8)
             }
+            if (interpolateFrames) {
+                assertEquals(colors[6], colors[12])
+                assertEquals(colors[8], colors[10])
+            }
             assertEquals(
                 listOf(
                     Color.RED,
@@ -117,7 +150,7 @@ class AnimatedApngMergeInstrumentedTest {
                     Color.GREEN,
                     Color.BLUE
                 ),
-                colors
+                if (interpolateFrames) listOf(0, 2, 4, 5, 7, 9, 11, 13).map(colors::get) else colors
             )
         } finally {
             source.delete()

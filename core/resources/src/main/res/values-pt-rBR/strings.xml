@@ -9456,4 +9456,19 @@
     <string name="palette_export_include_names_sub">Os nomes são salvos em formatos de paleta que os suportam</string>
     <string name="model_ram_title">RAM recomendada</string>
     <string name="model_ram_recommended">O aplicativo pode travar porque seu dispositivo tem menos %1$d GB de RAM do que o recomendado.</string>
+    <string name="model_informative_drawings">Transforma fotos em desenhos de linha.</string>
+    <string name="model_scratch_removal">Detecta arranhões em fotos antigas e preenche-as com LaMa.</string>
+    <string name="model_nafnet_sidd">Reduz o ruído em fotos tiradas com smartphone.</string>
+    <string name="model_deh264_realplksr">Reduz artefatos de compactação em quadros de vídeo e fotos.</string>
+    <string name="latex">Látex</string>
+    <string name="download_latex_ocr">Baixe RapidLaTeXOCR para reconhecer fórmulas.</string>
+    <string name="refine_background_edges">Refinar bordas</string>
+    <string name="refine_background_edges_sub">Refine cabelos, pelos e bordas translúcidas após remover o fundo.</string>
+    <string name="lightglue_option">Correspondência inteligente</string>
+    <string name="lightglue_option_sub">Use ALIKED e LightGlue para combinar fotos sobrepostas.</string>
+    <string name="rife_smooth_animation">Animação suave ×2</string>
+    <string name="rife_smooth_animation_sub">Gere frames entre frames adjacentes mantendo a duração.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Meça a diferença perceptiva. Pontuações mais baixas estão mais próximas do original.</string>
+    <string name="model_download_required_sub">%1$s Para usar este recurso, o aplicativo irá baixar o modelo necessário (~%2$d MB) do Hugging Face</string>
 </resources>

@@ -47,6 +47,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.DownloadablePreferenceRowSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.feature.compression_lab.presentation.screenLogic.CompressionLabComponent
 import com.t8rin.imagetoolbox.feature.compression_lab.presentation.screenLogic.CompressionLabResult
@@ -120,6 +121,16 @@ internal fun CompressionLabControls(
                 )
             }
         }
+
+        DownloadablePreferenceRowSwitch(
+            model = component.lpipsModel,
+            title = stringResource(R.string.lpips_distance),
+            subtitle = stringResource(R.string.lpips_distance_sub),
+            checked = component.measureLpips,
+            onClick = component::setMeasureLpips,
+            modifier = Modifier.fillMaxWidth(),
+            shape = ShapeDefaults.large
+        )
 
         FilledTonalButton(
             onClick = component::runLab,
@@ -195,7 +206,11 @@ private fun ResultCard(
 
     PreferenceItem(
         title = "${result.format.title} · ${humanFileSize(result.sizeBytes)}",
-        subtitle = listOfNotNull(details, targetWarning).joinToString("\n"),
+        subtitle = listOfNotNull(
+            details,
+            result.lpips?.let { "LPIPS ${String.format(locale, "%.4f", it)}" },
+            targetWarning
+        ).joinToString("\n"),
         endIcon = if (selected) {
             Icons.Rounded.RadioButtonChecked
         } else {

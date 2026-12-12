@@ -121,6 +121,8 @@ internal fun CompareScreenContent(
     isPortrait: Boolean,
     compareProgress: () -> Float,
     onCompareProgressChange: (Float) -> Unit,
+    lpipsLabel: String?,
+    lpipsSwitch: @Composable () -> Unit,
     pixelByPixelCompareState: PixelByPixelCompareState,
     onPixelByPixelCompareStateChange: (PixelByPixelCompareState) -> Unit,
     imagePicker: ImagePicker,
@@ -209,6 +211,10 @@ internal fun CompareScreenContent(
                                 .enhancedVerticalScroll(rememberScrollState())
                                 .padding(8.dp)
                         ) {
+                            if (bitmapPair.first != null && bitmapPair.second != null) {
+                                lpipsSwitch()
+                                Spacer(Modifier.height(8.dp))
+                            }
                             ColorRowSelector(
                                 value = pixelByPixelCompareState.highlightColor,
                                 onValueChange = {
@@ -281,26 +287,22 @@ internal fun CompareScreenContent(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        val firstPart =
-                            "${pixelByPixelCompareState.comparisonType} ${stringResource(R.string.score)}"
+                        val scoreLabel = buildString {
+                            append(pixelByPixelCompareState.comparisonType)
+                            append(" ${stringResource(R.string.score)}")
+                            pixelByPixelCompareState.score?.let { append(": $it") }
+                            lpipsLabel?.let { append(" · $it") }
+                        }
                         AnimatedContent(
-                            targetState = pixelByPixelCompareState.score?.let { ": $it" },
+                            targetState = scoreLabel,
                             transitionSpec = { fadeIn() togetherWith fadeOut() },
                             modifier = Modifier.weight(1f, false)
-                        ) { score ->
-                            if (score.isNullOrEmpty()) {
-                                Text(
-                                    text = firstPart,
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainerFixed
-                                )
-                            } else {
-                                Text(
-                                    text = "$firstPart$score",
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainerFixed
-                                )
-                            }
+                        ) { label ->
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onPrimaryContainerFixed
+                            )
                         }
                         AnimatedVisibility(pixelByPixelCompareState.score == null) {
                             EnhancedCircularProgressIndicator(

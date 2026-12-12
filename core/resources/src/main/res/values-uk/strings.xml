@@ -9457,4 +9457,19 @@
     <string name="palette_export_include_names_sub">Імена зберігаються у форматах палітри, які їх підтримують</string>
     <string name="model_ram_title">Рекомендована оперативна пам\'ять</string>
     <string name="model_ram_recommended">Програма може аварійно завершувати роботу, оскільки на вашому пристрої менше ніж рекомендовано %1$d ГБ оперативної пам’яті.</string>
+    <string name="model_informative_drawings">Перетворює фотографії на малюнки.</string>
+    <string name="model_scratch_removal">Виявляє подряпини на старих фотографіях і заповнює їх LaMa.</string>
+    <string name="model_nafnet_sidd">Зменшує шуми на фотографіях, зроблених смартфоном.</string>
+    <string name="model_deh264_realplksr">Зменшує артефакти стиснення у відеокадрах і фотографіях.</string>
+    <string name="latex">LaTeX</string>
+    <string name="download_latex_ocr">Завантажте RapidLaTeXOCR, щоб розпізнавати формули.</string>
+    <string name="refine_background_edges">Уточніть краї</string>
+    <string name="refine_background_edges_sub">Уточніть волосся, хутро та напівпрозорі краї після видалення фону.</string>
+    <string name="lightglue_option">Розумний підбір</string>
+    <string name="lightglue_option_sub">Використовуйте ALIKED і LightGlue, щоб зіставити фотографії, що перекриваються.</string>
+    <string name="rife_smooth_animation">Плавна анімація ×2</string>
+    <string name="rife_smooth_animation_sub">Створюйте кадри між сусідніми кадрами, зберігаючи тривалість.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Виміряйте різницю сприйняття. Нижчі бали ближчі до оригіналу.</string>
+    <string name="model_download_required_sub">%1$s Щоб скористатися цією функцією, програма завантажить необхідну модель (~%2$d МБ) із Hugging Face</string>
 </resources>

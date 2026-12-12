@@ -67,6 +67,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Timelapse
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.rememberFilename
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.widget.controls.AnimationInterpolationSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.controls.ImageReorderCarousel
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.QualitySelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
@@ -229,6 +230,14 @@ internal fun GifMergeControls(
                 }
             }
         }
+        Spacer(modifier = Modifier.height(8.dp))
+        AnimationInterpolationSwitch(
+            model = component.rifeModel,
+            checked = component.mergeParams.interpolateFrames,
+            onCheckedChange = {
+                component.updateMergeParams(component.mergeParams.copy(interpolateFrames = it))
+            }
+        )
         Spacer(modifier = Modifier.height(8.dp))
         PreferenceRowSwitch(
             title = stringResource(R.string.normalize_gif_frames),

@@ -78,10 +78,9 @@ object WatermarkRemoverProcessor : NeuralTool() {
                 runCatching { setMemoryPatternOptimization(true) }
             }
 
-            OrtEnvironment.getEnvironment().createSession(
-                modelFile.absolutePath,
-                options
-            )
+            options.use {
+                OrtEnvironment.getEnvironment().createSession(modelFile.absolutePath, it)
+            }
         }.also { sessionHolder = it }
 
     private val _isDownloaded = MutableStateFlow(modelFile.exists())
@@ -97,34 +96,7 @@ object WatermarkRemoverProcessor : NeuralTool() {
         initialValue = modelFile.exists() && LaMaProcessor.isDownloaded.value
     )
 
-    fun startDownload(): Flow<DownloadProgress> = channelFlow {
-        startWatermarkModelDownload().collect { progress ->
-            send(
-                progress.copy(
-                    currentPercent = progress.currentPercent * if (LaMaProcessor.isDownloaded.value) 1f else 0.5f,
-                    currentTotalSize = progress.currentTotalSize
-                )
-            )
-        }
-
-        if (!LaMaProcessor.isDownloaded.value) {
-            LaMaProcessor.startDownload().collect { progress ->
-                send(
-                    progress.copy(
-                        currentPercent = 0.5f + progress.currentPercent * 0.5f,
-                        currentTotalSize = progress.currentTotalSize
-                    )
-                )
-            }
-        }
-
-        send(
-            DownloadProgress(
-                currentPercent = 1f,
-                currentTotalSize = 0L
-            )
-        )
-    }.flowOn(Dispatchers.IO)
+    fun startDownload(): Flow<DownloadProgress> = startWatermarkModelDownload().withLaMa()
 
     private fun startWatermarkModelDownload(): Flow<DownloadProgress> = channelFlow {
         downloader.download(
@@ -144,18 +116,16 @@ object WatermarkRemoverProcessor : NeuralTool() {
         val mask = findWatermarkMask(
             image = image,
             runOptions = runOptions
-        )
-            ?: return null
-
-        onMaskFound()
-
-        return LaMaProcessor.inpaint(
-            image = image,
-            mask = mask,
-            runOptions = runOptions
-        )
+        ) ?: return null
+        return try {
+            onMaskFound()
+            LaMaProcessor.inpaint(image, mask, runOptions)
+        } finally {
+            mask.recycle()
+        }
     }
 
+    @Synchronized
     fun findWatermarkMask(
         image: Bitmap,
         runOptions: OrtSession.RunOptions? = null
@@ -177,7 +147,11 @@ object WatermarkRemoverProcessor : NeuralTool() {
             image
         }
 
-        val tensorImg = bitmapToWatermarkTensor(bitmap = inputImage)
+        val tensorImg = try {
+            bitmapToWatermarkTensor(inputImage)
+        } finally {
+            if (inputImage !== image) inputImage.recycle()
+        }
 
         tensorImg.use {
             val inputs = mapOf("input" to tensorImg)
@@ -189,13 +163,17 @@ object WatermarkRemoverProcessor : NeuralTool() {
                 val mask512 = outputTensorToBinaryMaskBitmap(outTensor)
 
                 if (image.width != TRAINED_SIZE || image.height != TRAINED_SIZE) {
-                    return Aire.scale(
-                        bitmap = mask512,
-                        dstWidth = image.width,
-                        dstHeight = image.height,
-                        scaleMode = ResizeFunction.Nearest,
-                        colorSpace = ScaleColorSpace.SRGB
-                    )
+                    return try {
+                        Aire.scale(
+                            bitmap = mask512,
+                            dstWidth = image.width,
+                            dstHeight = image.height,
+                            scaleMode = ResizeFunction.Nearest,
+                            colorSpace = ScaleColorSpace.SRGB
+                        )
+                    } finally {
+                        mask512.recycle()
+                    }
                 }
 
                 return mask512
@@ -300,8 +278,36 @@ object WatermarkRemoverProcessor : NeuralTool() {
         _isDownloaded.update { false }
     }
 
+    @Synchronized
     fun close() {
         sessionHolder?.close()
         sessionHolder = null
     }
 }
+
+internal fun Flow<DownloadProgress>.withLaMa(): Flow<DownloadProgress> = channelFlow {
+    this@withLaMa.collect { progress ->
+        send(
+            progress.copy(
+                currentPercent = progress.currentPercent * if (LaMaProcessor.isDownloaded.value) 1f else 0.5f
+            )
+        )
+    }
+
+    if (!LaMaProcessor.isDownloaded.value) {
+        LaMaProcessor.startDownload().collect { progress ->
+            send(
+                progress.copy(
+                    currentPercent = 0.5f + progress.currentPercent * 0.5f
+                )
+            )
+        }
+    }
+
+    send(
+        DownloadProgress(
+            currentPercent = 1f,
+            currentTotalSize = 0L
+        )
+    )
+}.flowOn(Dispatchers.IO)

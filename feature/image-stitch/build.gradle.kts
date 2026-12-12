@@ -25,6 +25,7 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.feature.image_stitch"
 
 dependencies {
+    implementation(projects.lib.neuralTools)
     implementation(projects.core.filters)
     implementation(projects.lib.opencvTools)
     implementation(libs.trickle)

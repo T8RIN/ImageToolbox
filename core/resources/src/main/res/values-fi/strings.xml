@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">Nimet tallennetaan niitä tukeviin palettimuotoihin</string>
     <string name="model_ram_title">Suositeltu RAM</string>
     <string name="model_ram_recommended">Sovellus voi kaatua, koska laitteessasi on vähemmän kuin suositeltu %1$d Gt RAM-muistia.</string>
+    <string name="model_informative_drawings">Muuttaa valokuvat viivapiirroksiksi.</string>
+    <string name="model_scratch_removal">Havaitsee naarmut vanhoista valokuvista ja täyttää ne LaMalla.</string>
+    <string name="model_nafnet_sidd">Vähentää kohinaa älypuhelimella otetuissa kuvissa.</string>
+    <string name="model_deh264_realplksr">Vähentää pakkausvirheitä videokehyksissä ja valokuvissa.</string>
+    <string name="latex">LaTeX</string>
+    <string name="download_latex_ocr">Lataa RapidLaTeXOCR tunnistaaksesi kaavat.</string>
+    <string name="refine_background_edges">Tarkenna reunat</string>
+    <string name="refine_background_edges_sub">Tarkenna hiuksia, turkkia ja läpikuultavia reunoja taustan poistamisen jälkeen.</string>
+    <string name="lightglue_option">Älykäs sovitus</string>
+    <string name="lightglue_option_sub">Käytä ALIKEDiä ja LightGluea sovittaaksesi päällekkäiset kuvat.</string>
+    <string name="rife_smooth_animation">Tasainen animaatio ×2</string>
+    <string name="rife_smooth_animation_sub">Luo kehyksiä vierekkäisten kehysten väliin säilyttäen keston.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Mittaa havaintoero. Pienemmät pisteet ovat lähempänä alkuperäistä.</string>
+    <string name="model_download_required_sub">%1$s Tämän ominaisuuden käyttämiseksi sovellus lataa vaaditun mallin (~%2$d Mt) Hugging Facesta</string>
 </resources>

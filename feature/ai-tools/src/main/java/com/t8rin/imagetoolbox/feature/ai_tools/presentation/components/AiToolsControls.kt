@@ -73,7 +73,8 @@ internal fun AiToolsControls(component: AiToolsComponent) {
     val occupiedStorageSize by component.occupiedStorageSize.collectAsStateWithLifecycle()
     val isDepthModel = selectedModel?.type == NeuralModel.Type.DEPTH
     val isModelChunkable = selectedModel?.isNonChunkable != true
-    val isChunkable = isModelChunkable && component.params.enableChunking
+    val fixedTileSize = selectedModel?.fixedTileSize
+    val isChunkable = isModelChunkable && (component.params.enableChunking || fixedTileSize != null)
 
     NeuralModelSelector(
         value = selectedModel,
@@ -207,79 +208,83 @@ internal fun AiToolsControls(component: AiToolsComponent) {
                 generateSequence(16) { it * 2 }.takeWhile { it <= 128 }.toList()
             }
 
-            OnlyAllowedSliderItem(
-                label = stringResource(id = R.string.chunk_size),
-                icon = Icons.Outlined.Cube,
-                value = component.params.chunkSize,
-                allowed = chunkPowers,
-                onValueChange = { component.updateParams { copy(chunkSize = it) } }
-            )
-            AnimatedVisibility(
-                visible = component.params.chunkSize >= 2048,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Box(
-                    contentAlignment = Alignment.Center
+            if (fixedTileSize == null) {
+                OnlyAllowedSliderItem(
+                    label = stringResource(id = R.string.chunk_size),
+                    icon = Icons.Outlined.Cube,
+                    value = component.params.chunkSize,
+                    allowed = chunkPowers,
+                    onValueChange = { component.updateParams { copy(chunkSize = it) } }
+                )
+                AnimatedVisibility(
+                    visible = component.params.chunkSize >= 2048,
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    InfoContainer(
-                        text = stringResource(R.string.large_chunk_warning),
-                        containerColor = MaterialTheme.colorScheme.errorContainer.copy(0.4f),
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer.copy(0.7f),
-                        icon = Icons.Rounded.WarningAmber,
-                        modifier = Modifier.padding(top = 8.dp)
-                    )
+                    Box(
+                        contentAlignment = Alignment.Center
+                    ) {
+                        InfoContainer(
+                            text = stringResource(R.string.large_chunk_warning),
+                            containerColor = MaterialTheme.colorScheme.errorContainer.copy(0.4f),
+                            contentColor = MaterialTheme.colorScheme.onErrorContainer.copy(0.7f),
+                            icon = Icons.Rounded.WarningAmber,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                    }
                 }
+                Spacer(Modifier.height(8.dp))
             }
-            Spacer(Modifier.height(8.dp))
             OnlyAllowedSliderItem(
                 label = stringResource(R.string.overlap_size),
                 icon = Icons.Outlined.Stacks,
                 value = component.params.overlap,
                 allowed = overlapPowers,
-                maxAllowed = component.params.chunkSize,
+                maxAllowed = fixedTileSize ?: component.params.chunkSize,
                 onValueChange = { component.updateParams { copy(overlap = it) } }
             )
-            Spacer(Modifier.height(8.dp))
+            if (fixedTileSize == null) {
+                Spacer(Modifier.height(8.dp))
 
-            val workerLimit = remember {
-                Runtime.getRuntime().availableProcessors().coerceAtLeast(1)
-            }
-            val workerOptions = remember(workerLimit) {
-                listOf(0) + (1..8)
-            }
-            val workerIndex = workerOptions.indexOf(
-                component.params.parallelWorkers.coerceIn(0, workerLimit)
-            ).coerceAtLeast(0)
+                val workerLimit = remember {
+                    Runtime.getRuntime().availableProcessors().coerceAtLeast(1)
+                }
+                val workerOptions = remember(workerLimit) {
+                    listOf(0) + (1..8).toList()
+                }
+                val workerIndex = workerOptions.indexOf(
+                    component.params.parallelWorkers.coerceIn(0, workerLimit)
+                ).coerceAtLeast(0)
 
-            val auto = stringResource(R.string.auto)
+                val auto = stringResource(R.string.auto)
 
-            EnhancedSliderItem(
-                value = workerIndex,
-                internalStateTransformation = { it.roundToInt() },
-                onValueChange = {
-                    val index = it.roundToInt().coerceIn(workerOptions.indices)
-                    component.updateParams {
-                        copy(parallelWorkers = workerOptions[index])
-                    }
-                },
-                valueRange = 0f..workerOptions.lastIndex.toFloat(),
-                steps = (workerOptions.size - 2).coerceAtLeast(0),
-                title = stringResource(R.string.parallel_workers),
-                icon = Icons.Outlined.Memory,
-                valuesPreviewMapping = remember(workerOptions, auto) {
-                    buildMap {
-                        workerOptions.forEachIndexed { index, workers ->
-                            put(
-                                key = index.toFloat(),
-                                value = if (workers == 0) auto else workers.toString()
-                            )
+                EnhancedSliderItem(
+                    value = workerIndex,
+                    internalStateTransformation = { it.roundToInt() },
+                    onValueChange = {
+                        val index = it.roundToInt().coerceIn(workerOptions.indices)
+                        component.updateParams {
+                            copy(parallelWorkers = workerOptions[index])
                         }
-                    }.toPersistentMap()
-                },
-                isAnimated = false,
-                canInputValue = false,
-                shape = ShapeDefaults.large
-            )
+                    },
+                    valueRange = 0f..workerOptions.lastIndex.toFloat(),
+                    steps = (workerOptions.size - 2).coerceAtLeast(0),
+                    title = stringResource(R.string.parallel_workers),
+                    icon = Icons.Outlined.Memory,
+                    valuesPreviewMapping = remember(workerOptions, auto) {
+                        buildMap {
+                            workerOptions.forEachIndexed { index, workers ->
+                                put(
+                                    key = index.toFloat(),
+                                    value = if (workers == 0) auto else workers.toString()
+                                )
+                            }
+                        }.toPersistentMap()
+                    },
+                    isAnimated = false,
+                    canInputValue = false,
+                    shape = ShapeDefaults.large
+                )
+            }
         }
     }
 
@@ -287,7 +292,10 @@ internal fun AiToolsControls(component: AiToolsComponent) {
 
     InfoContainer(
         text = when {
-            isChunkable -> stringResource(R.string.note_chunk_info, component.params.chunkSize)
+            isChunkable -> stringResource(
+                R.string.note_chunk_info,
+                fixedTileSize ?: component.params.chunkSize
+            )
             !isModelChunkable -> stringResource(R.string.current_model_not_chunkable)
             else -> stringResource(R.string.chunking_disabled)
         },

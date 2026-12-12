@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">பெயர்கள் அவற்றை ஆதரிக்கும் தட்டு வடிவங்களில் சேமிக்கப்படும்</string>
     <string name="model_ram_title">பரிந்துரைக்கப்பட்ட ரேம்</string>
     <string name="model_ram_recommended">உங்கள் சாதனம் பரிந்துரைக்கப்பட்ட %1$d GB RAM ஐ விடக் குறைவாக இருப்பதால் பயன்பாடு செயலிழக்கக்கூடும்.</string>
+    <string name="model_informative_drawings">புகைப்படங்களை வரி வரைபடங்களாக மாற்றுகிறது.</string>
+    <string name="model_scratch_removal">பழைய புகைப்படங்களில் கீறல்களைக் கண்டறிந்து அவற்றை லாமாவால் நிரப்புகிறது.</string>
+    <string name="model_nafnet_sidd">ஸ்மார்ட்போன் மூலம் எடுக்கப்படும் புகைப்படங்களில் சத்தத்தை குறைக்கிறது.</string>
+    <string name="model_deh264_realplksr">வீடியோ பிரேம்கள் மற்றும் புகைப்படங்களில் சுருக்க கலைப்பொருட்களைக் குறைக்கிறது.</string>
+    <string name="latex">லேடெக்ஸ்</string>
+    <string name="download_latex_ocr">சூத்திரங்களை அடையாளம் காண RapidLaTeXOCR ஐப் பதிவிறக்கவும்.</string>
+    <string name="refine_background_edges">விளிம்புகளை செம்மைப்படுத்தவும்</string>
+    <string name="refine_background_edges_sub">பின்னணியை அகற்றிய பின் முடி, ரோமங்கள் மற்றும் ஒளிஊடுருவக்கூடிய விளிம்புகளைச் செம்மைப்படுத்தவும்.</string>
+    <string name="lightglue_option">ஸ்மார்ட் பொருத்தம்</string>
+    <string name="lightglue_option_sub">ஒன்றுடன் ஒன்று படங்களுடன் பொருத்த ALIKED மற்றும் LightGlue ஐப் பயன்படுத்தவும்.</string>
+    <string name="rife_smooth_animation">மென்மையான அனிமேஷன் ×2</string>
+    <string name="rife_smooth_animation_sub">கால அளவை வைத்து அருகில் உள்ள பிரேம்களுக்கு இடையே பிரேம்களை உருவாக்கவும்.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">புலனுணர்வு வேறுபாட்டை அளவிடவும். குறைந்த மதிப்பெண்கள் அசலுக்கு நெருக்கமாக உள்ளன.</string>
+    <string name="model_download_required_sub">%1$s இந்த அம்சத்தைப் பயன்படுத்த, ஆப்ஸ் ஹக்கிங் ஃபேஸிலிருந்து தேவையான மாடலை (~%2$d MB) பதிவிறக்கும்</string>
 </resources>

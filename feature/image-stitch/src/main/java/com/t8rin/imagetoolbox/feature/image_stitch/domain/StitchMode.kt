@@ -24,6 +24,7 @@ sealed class StitchMode(val ordinal: Int) {
     open val endDrop: Int = 0
     open val cropToContent: Boolean = false
     open val blendRadius: Int = 0
+    open val useLightGlue: Boolean = false
 
     fun drops(): List<Int> = if (isAuto()) {
         listOf(
@@ -32,7 +33,8 @@ sealed class StitchMode(val ordinal: Int) {
             startDrop,
             endDrop,
             if (cropToContent) 1 else 0,
-            blendRadius
+            blendRadius,
+            if (useLightGlue) 1 else 0
         )
     } else emptyList()
 
@@ -44,7 +46,8 @@ sealed class StitchMode(val ordinal: Int) {
         startDrop: Int = this.startDrop,
         endDrop: Int = this.endDrop,
         cropToContent: Boolean = this.cropToContent,
-        blendRadius: Int = this.blendRadius
+        blendRadius: Int = this.blendRadius,
+        useLightGlue: Boolean = this.useLightGlue
     ): StitchMode = when (this) {
         is Auto -> copy(
             topDrop = topDrop,
@@ -52,7 +55,8 @@ sealed class StitchMode(val ordinal: Int) {
             startDrop = startDrop,
             endDrop = endDrop,
             cropToContent = cropToContent,
-            blendRadius = blendRadius
+            blendRadius = blendRadius,
+            useLightGlue = useLightGlue
         )
 
         is Screenshot -> copy(
@@ -61,7 +65,8 @@ sealed class StitchMode(val ordinal: Int) {
             startDrop = startDrop,
             endDrop = endDrop,
             cropToContent = cropToContent,
-            blendRadius = blendRadius
+            blendRadius = blendRadius,
+            useLightGlue = useLightGlue
         )
 
         is Panorama -> copy(
@@ -70,7 +75,8 @@ sealed class StitchMode(val ordinal: Int) {
             startDrop = startDrop,
             endDrop = endDrop,
             cropToContent = cropToContent,
-            blendRadius = blendRadius
+            blendRadius = blendRadius,
+            useLightGlue = useLightGlue
         )
 
         else -> this
@@ -82,7 +88,8 @@ sealed class StitchMode(val ordinal: Int) {
         override val startDrop: Int = 0,
         override val endDrop: Int = 0,
         override val cropToContent: Boolean = false,
-        override val blendRadius: Int = 0
+        override val blendRadius: Int = 0,
+        override val useLightGlue: Boolean = false
     ) : StitchMode(-1) {
         constructor(drops: List<Int>) : this(
             topDrop = drops.getOrNull(0) ?: 0,
@@ -90,7 +97,8 @@ sealed class StitchMode(val ordinal: Int) {
             startDrop = drops.getOrNull(2) ?: 0,
             endDrop = drops.getOrNull(3) ?: 0,
             cropToContent = drops.getOrNull(4) == 1,
-            blendRadius = drops.getOrNull(5) ?: 0
+            blendRadius = drops.getOrNull(5) ?: 0,
+            useLightGlue = drops.getOrNull(6) == 1
         )
     }
 
@@ -100,7 +108,8 @@ sealed class StitchMode(val ordinal: Int) {
         override val startDrop: Int = 0,
         override val endDrop: Int = 0,
         override val cropToContent: Boolean = false,
-        override val blendRadius: Int = 0
+        override val blendRadius: Int = 0,
+        override val useLightGlue: Boolean = false
     ) : StitchMode(5) {
         constructor(drops: List<Int>) : this(
             topDrop = drops.getOrNull(0) ?: 0,
@@ -108,7 +117,8 @@ sealed class StitchMode(val ordinal: Int) {
             startDrop = drops.getOrNull(2) ?: 0,
             endDrop = drops.getOrNull(3) ?: 0,
             cropToContent = drops.getOrNull(4) == 1,
-            blendRadius = drops.getOrNull(5) ?: 0
+            blendRadius = drops.getOrNull(5) ?: 0,
+            useLightGlue = drops.getOrNull(6) == 1
         )
     }
 
@@ -118,7 +128,8 @@ sealed class StitchMode(val ordinal: Int) {
         override val startDrop: Int = 0,
         override val endDrop: Int = 0,
         override val cropToContent: Boolean = false,
-        override val blendRadius: Int = 0
+        override val blendRadius: Int = 0,
+        override val useLightGlue: Boolean = false
     ) : StitchMode(4) {
         constructor(drops: List<Int>) : this(
             topDrop = drops.getOrNull(0) ?: 0,
@@ -126,7 +137,8 @@ sealed class StitchMode(val ordinal: Int) {
             startDrop = drops.getOrNull(2) ?: 0,
             endDrop = drops.getOrNull(3) ?: 0,
             cropToContent = drops.getOrNull(4) == 1,
-            blendRadius = drops.getOrNull(5) ?: 0
+            blendRadius = drops.getOrNull(5) ?: 0,
+            useLightGlue = drops.getOrNull(6) == 1
         )
     }
 

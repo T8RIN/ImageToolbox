@@ -363,6 +363,7 @@ class EraseBackgroundComponent @AssistedInject internal constructor(
 
     fun autoEraseBackground(
         modelType: BgModelType,
+        refineEdges: Boolean
     ) {
         componentScope.launch {
             getErasedBitmap(false)?.let { image ->
@@ -370,6 +371,7 @@ class EraseBackgroundComponent @AssistedInject internal constructor(
                 autoBackgroundRemover.removeBackgroundFromImage(
                     image = image,
                     modelType = modelType,
+                    refineEdges = refineEdges,
                     onSuccess = {
                         _bitmap.value = it
                         _paths.value = listOf()

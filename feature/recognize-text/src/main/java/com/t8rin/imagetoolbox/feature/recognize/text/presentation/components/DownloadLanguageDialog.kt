@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -35,9 +36,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
+import com.t8rin.imagetoolbox.core.domain.utils.humanFileSize
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Download
+import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.BasicEnhancedAlertDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
@@ -46,49 +50,20 @@ import com.t8rin.imagetoolbox.core.ui.widget.text.AutoSizeText
 import com.t8rin.imagetoolbox.core.utils.isNetworkAvailable
 
 @Composable
-fun DownloadLanguageDialog(
-    downloadDialogData: List<UiDownloadData>,
-    onDownloadRequest: (List<UiDownloadData>) -> Unit,
-    downloadProgress: Float,
-    dataRemaining: String,
-    onNoConnection: () -> Unit,
+internal fun DownloadLanguageDialog(
+    visible: Boolean,
+    title: Int,
+    description: String,
+    onDownloadRequest: ((DownloadProgress) -> Unit) -> Unit,
     onDismiss: () -> Unit
 ) {
-    DownloadLanguageDialog(
-        title = R.string.no_data,
-        description = R.string.download_description,
-        onDownloadRequest = {
-            onDownloadRequest(downloadDialogData)
-        },
-        downloadProgress = downloadProgress,
-        dataRemaining = dataRemaining,
-        onNoConnection = onNoConnection,
-        onDismiss = onDismiss,
-        descriptionArgs = arrayOf(
-            downloadDialogData.firstOrNull()?.type?.displayName ?: "",
-            downloadDialogData.joinToString(separator = ", ") { it.localizedName }
-        )
-    )
-}
-
-@Composable
-fun DownloadLanguageDialog(
-    title: Int,
-    description: Int,
-    onDownloadRequest: () -> Unit,
-    downloadProgress: Float,
-    dataRemaining: String,
-    onNoConnection: () -> Unit,
-    onDismiss: () -> Unit,
-    descriptionArgs: Array<Any> = emptyArray()
-) {
     val context = LocalContext.current
-    var downloadStarted by rememberSaveable(title, description) {
-        mutableStateOf(false)
-    }
+    var downloadStarted by rememberSaveable(visible) { mutableStateOf(false) }
+    var progress by rememberSaveable { mutableFloatStateOf(0f) }
+    var dataRemaining by rememberSaveable { mutableStateOf("") }
 
     EnhancedAlertDialog(
-        visible = !downloadStarted,
+        visible = visible && !downloadStarted,
         icon = {
             Icon(
                 imageVector = Icons.Rounded.Download,
@@ -96,23 +71,24 @@ fun DownloadLanguageDialog(
             )
         },
         title = { Text(stringResource(id = title)) },
-        text = {
-            Text(
-                if (descriptionArgs.isEmpty()) {
-                    stringResource(id = description)
-                } else {
-                    stringResource(id = description, *descriptionArgs)
-                }
-            )
-        },
+        text = { Text(description) },
         onDismissRequest = {},
         confirmButton = {
             EnhancedButton(
                 onClick = {
+                    if (!visible || downloadStarted) return@EnhancedButton
                     if (context.isNetworkAvailable()) {
-                        onDownloadRequest()
+                        progress = 0f
+                        dataRemaining = ""
                         downloadStarted = true
-                    } else onNoConnection()
+                        onDownloadRequest { (percent, size) ->
+                            progress = percent
+                            dataRemaining = humanFileSize(size)
+                        }
+                    } else {
+                        onDismiss()
+                        AppToastHost.showNoConnection()
+                    }
                 }
             ) {
                 Text(stringResource(R.string.download))
@@ -121,7 +97,7 @@ fun DownloadLanguageDialog(
         dismissButton = {
             EnhancedButton(
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                onClick = onDismiss
+                onClick = { if (visible && !downloadStarted) onDismiss() }
             ) {
                 Text(stringResource(R.string.close))
             }
@@ -130,11 +106,11 @@ fun DownloadLanguageDialog(
 
     BasicEnhancedAlertDialog(
         onDismissRequest = {},
-        visible = downloadStarted,
+        visible = visible && downloadStarted,
         modifier = Modifier.fillMaxSize()
     ) {
         EnhancedLoadingIndicator(
-            progress = downloadProgress,
+            progress = progress,
             loaderSize = 64.dp
         ) {
             AutoSizeText(

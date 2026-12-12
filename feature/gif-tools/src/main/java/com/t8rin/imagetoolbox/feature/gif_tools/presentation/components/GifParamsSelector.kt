@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import com.t8rin.imagetoolbox.core.resources.Icons
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -33,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
+import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Counter
 import com.t8rin.imagetoolbox.core.resources.icons.FilterFrames
@@ -40,6 +40,8 @@ import com.t8rin.imagetoolbox.core.resources.icons.Opacity
 import com.t8rin.imagetoolbox.core.resources.icons.PhotoSizeSelectLarge
 import com.t8rin.imagetoolbox.core.resources.icons.RepeatOne
 import com.t8rin.imagetoolbox.core.resources.icons.Stacks
+import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
+import com.t8rin.imagetoolbox.core.ui.widget.controls.AnimationInterpolationSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.controls.ResizeImageField
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.QualitySelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
@@ -52,6 +54,7 @@ import kotlin.math.roundToInt
 @Composable
 fun GifParamsSelector(
     value: GifParams,
+    rifeModel: DownloadableModelHolder,
     onValueChange: (GifParams) -> Unit
 ) {
     Column {
@@ -141,12 +144,13 @@ fun GifParamsSelector(
             shape = ShapeDefaults.extraLarge
         )
         Spacer(modifier = Modifier.height(8.dp))
+        val maxFps = if (value.interpolateFrames) 50 else 120
         EnhancedSliderItem(
             value = value.fps,
             icon = Icons.Outlined.FilterFrames,
             title = stringResource(id = R.string.fps),
-            valueRange = 1f..120f,
-            steps = 119,
+            valueRange = 1f..maxFps.toFloat(),
+            steps = maxFps - 1,
             internalStateTransformation = { it.roundToInt() },
             onValueChange = {
                 onValueChange(
@@ -156,6 +160,19 @@ fun GifParamsSelector(
                 )
             },
             shape = ShapeDefaults.extraLarge
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        AnimationInterpolationSwitch(
+            model = rifeModel,
+            checked = value.interpolateFrames,
+            onCheckedChange = {
+                onValueChange(
+                    value.copy(
+                        interpolateFrames = it,
+                        fps = if (it) value.fps.coerceAtMost(50) else value.fps
+                    )
+                )
+            }
         )
         Spacer(modifier = Modifier.height(8.dp))
         PreferenceRowSwitch(

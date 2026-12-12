@@ -32,8 +32,9 @@ data class NeuralModel(
     val speed: Speed?,
     val downloadSize: Long,
     val recommendedRamGb: Int?,
-    val checksum: String,
-    val aiDetectionContract: AiDetectionContract? = null
+    val checksum: String? = null,
+    val aiDetectionContract: AiDetectionContract? = null,
+    val fixedTileSize: Int? = null
 ) {
     val isStyleTransfer = type == Type.STYLE_TRANSFER
     val isOptimizationStyleTransfer = name == OPTIMIZATION_STYLE_TRANSFER_MODEL_NAME
@@ -44,12 +45,15 @@ data class NeuralModel(
     val isWatermarkRemover = name == WATERMARK_REMOVER_MODEL_NAME
     val isUvDocUnwarper = name == "uvdoc_grid.onnx"
     val isDocShadow = name == "docshadow_sd7k.onnx"
+    val isScratchRemoval = name == "scratch_detection_fp16w.onnx"
+    val isInformativeDrawing = downloadLink.contains("/informative-drawings/")
     val isAiDetector = type == Type.AI_DETECTION && aiDetectionContract != null
 
     val isNonChunkable =
         name.contains("ddcolor") || type == Type.REMOVE_BG || isWatermarkRemover ||
                 isUvDocUnwarper || isStyleTransfer || type == Type.DEPTH || isAiDetector ||
-                isDocShadow || isFaceRestoration || name == "dehazeformer_t.onnx"
+                isDocShadow || isScratchRemoval || isInformativeDrawing || isFaceRestoration ||
+                name == "dehazeformer_t.onnx"
 
     val downloadUrl: String
         get() = if (isImported) downloadLink else "$HF_ORIGIN$downloadLink"
@@ -99,6 +103,61 @@ data class NeuralModel(
 
         val entries: List<NeuralModel> by lazy {
             listOf(
+                NeuralModel(
+                    downloadLink = res("informative-drawings/contour.onnx"),
+                    title = "Informative Drawings (Contour)",
+                    description = R.string.model_informative_drawings,
+                    type = Type.ENHANCE,
+                    downloadSize = 17_186_380,
+                    recommendedRamGb = 4,
+                    speed = Speed.VeryFast(0.381f)
+                ),
+                NeuralModel(
+                    downloadLink = res("informative-drawings/anime.onnx"),
+                    title = "Informative Drawings (Anime)",
+                    description = R.string.model_informative_drawings,
+                    type = Type.ENHANCE,
+                    downloadSize = 17_186_380,
+                    recommendedRamGb = 4,
+                    speed = Speed.VeryFast(0.398f)
+                ),
+                NeuralModel(
+                    downloadLink = res("informative-drawings/opensketch.onnx"),
+                    title = "Informative Drawings (OpenSketch)",
+                    description = R.string.model_informative_drawings,
+                    type = Type.ENHANCE,
+                    downloadSize = 17_186_380,
+                    recommendedRamGb = 4,
+                    speed = Speed.VeryFast(0.365f)
+                ),
+                NeuralModel(
+                    downloadLink = res("scratch-detection/scratch_detection_fp16w.onnx"),
+                    title = "Old Photo Scratch Removal",
+                    description = R.string.model_scratch_removal,
+                    type = Type.ARTIFACTS,
+                    downloadSize = 75_378_775,
+                    recommendedRamGb = 6,
+                    speed = Speed.VeryFast(0.898f)
+                ),
+                NeuralModel(
+                    downloadLink = res("restoration/nafnet_sidd_width32.onnx"),
+                    title = "NAFNet SIDD (Width 32)",
+                    description = R.string.model_nafnet_sidd,
+                    type = Type.DENOISE,
+                    downloadSize = 117_341_957,
+                    recommendedRamGb = 4,
+                    speed = Speed.Fast(1.418f),
+                    fixedTileSize = 768
+                ),
+                NeuralModel(
+                    downloadLink = res("restoration/1xDeH264_realplksr.onnx"),
+                    title = "DeH264 (RealPLKSR)",
+                    description = R.string.model_deh264_realplksr,
+                    type = Type.ARTIFACTS,
+                    downloadSize = 29_798_760,
+                    recommendedRamGb = 4,
+                    speed = Speed.Normal(8.551f)
+                ),
                 NeuralModel(
                     downloadLink = res("gfpgan_v1.4.onnx"),
                     title = "GFPGAN v1.4",

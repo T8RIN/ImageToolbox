@@ -163,20 +163,44 @@ class FaceRestorationTest {
         source.recycle()
     }
 
+    private fun aiProcessor() = AiProcessor(
+        context,
+        KeepAliveService.EMPTY,
+        object : DispatchersHolder {
+            override val uiDispatcher = Dispatchers.Default
+            override val ioDispatcher = Dispatchers.IO
+            override val encodingDispatcher = Dispatchers.Default
+            override val decodingDispatcher = Dispatchers.Default
+            override val defaultDispatcher = Dispatchers.Default
+        },
+        testResourceManager(context)
+    )
+
+    @Test
+    fun informativeDrawingKeepsFullResolutionAlpha() = runBlocking {
+        val model = NeuralModel.find("contour.onnx")!!
+        session(model.name).use { session ->
+            val source = createBitmap(2048, 64)
+            val row = IntArray(source.width) { x -> Color.argb(x % 256, 60, 100, 140) }
+            for (y in 0 until source.height) source.setPixels(row, 0, row.size, 0, y, row.size, 1)
+
+            val result = aiProcessor().processImage(
+                session, source, model,
+                NeuralParams(strength = 65f, chunkSize = 512, overlap = 16, enableChunking = true),
+                listener
+            )!!
+            assertEquals(source.width, result.width)
+            assertEquals(source.height, result.height)
+            result.getPixels(row, 0, row.size, 0, 32, row.size, 1)
+            row.forEachIndexed { x, color -> assertEquals(x % 256, Color.alpha(color)) }
+            result.recycle()
+            source.recycle()
+        }
+    }
+
     @Test
     fun dehazeProcessesWholeImageRegardlessOfChunking() = runBlocking {
-        val processor = AiProcessor(
-            context,
-            KeepAliveService.EMPTY,
-            object : DispatchersHolder {
-                override val uiDispatcher = Dispatchers.Default
-                override val ioDispatcher = Dispatchers.IO
-                override val encodingDispatcher = Dispatchers.Default
-                override val decodingDispatcher = Dispatchers.Default
-                override val defaultDispatcher = Dispatchers.Default
-            },
-            testResourceManager(context)
-        )
+        val processor = aiProcessor()
         val source = createBitmap(321, 237)
         for (y in 0 until source.height) {
             for (x in 0 until source.width) {

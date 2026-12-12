@@ -22,11 +22,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.t8rin.imagetoolbox.core.data.image.utils.healAlpha
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
+import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.imagetoolbox.feature.erase_background.domain.AutoBackgroundRemover
 import com.t8rin.imagetoolbox.feature.erase_background.domain.AutoBackgroundRemoverBackendFactory
 import com.t8rin.imagetoolbox.feature.erase_background.domain.model.BgModelType
 import com.t8rin.neural_tools.bgremover.BgRemover
+import com.t8rin.neural_tools.bgremover.ViTMatte
 import com.t8rin.trickle.TrickleUtils
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -56,17 +58,30 @@ internal class AndroidAutoBackgroundRemover @Inject constructor(
     override fun removeBackgroundFromImage(
         image: Bitmap,
         modelType: BgModelType,
+        refineEdges: Boolean,
         onSuccess: (Bitmap) -> Unit,
         onFailure: (Throwable) -> Unit
     ) {
         appScope.launch {
-            backendFactory.create(modelType)
-                .performBackgroundRemove(image)
-                .map { it.healAlpha(image) }
-                .onSuccess(onSuccess)
-                .onFailure {
-                    onFailure(it.makeLog())
+            runSuspendCatching {
+                val cutout = backendFactory.create(modelType)
+                    .performBackgroundRemove(image)
+                    .getOrThrow()
+                try {
+                    if (refineEdges) {
+                        ViTMatte.refine(
+                            source = image,
+                            cutout = cutout
+                        )
+                    } else {
+                        null
+                    } ?: cutout.healAlpha(image)
+                } finally {
+                    if (cutout !== image) cutout.recycle()
                 }
+            }.onSuccess(onSuccess).onFailure {
+                onFailure(it.makeLog())
+            }
         }
     }
 

@@ -34,9 +34,12 @@ import com.t8rin.imagetoolbox.core.domain.saving.io.use
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifMergeItem
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifMergeParams
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifParams
+import com.t8rin.neural_tools.animation.Rife
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import java.io.File
 import java.lang.reflect.Proxy
@@ -87,6 +90,73 @@ class GifEncodingRegressionTest {
                 assertNotNull(decoder.nextFrame)
                 assertEquals(80, decoder.nextDelay)
             }
+        } finally {
+            files.forEach(File::delete)
+        }
+    }
+
+    @Test
+    fun rifeAddsMidpointsWithoutChangingGifDuration() = runBlocking {
+        assumeTrue("Install RIFE before running this test", Rife.isDownloaded())
+        try {
+            val uris = List(3) { index ->
+                val image = bitmap(64, 48, index)
+                file("rife-$index.png").also { file ->
+                    file.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                    image.recycle()
+                }.toUri().toString()
+            }
+            val params = GifParams.Default.copy(interpolateFrames = true)
+            val output = converter().createGifFromImageUris(uris, params, { throw it }, {})!!
+            val decoder = GifDecoder().apply { read(read(output)) }
+            assertEquals(3, decodes)
+            assertEquals(5, decoder.frameCount)
+            for (delay in listOf(40, 40, 40, 40, 80)) {
+                decoder.advance()
+                val frame = requireNotNull(decoder.nextFrame)
+                assertEquals(64, frame.width)
+                assertEquals(48, frame.height)
+                assertEquals(delay, decoder.nextDelay)
+            }
+        } finally {
+            files.forEach(File::delete)
+        }
+    }
+
+    @Test
+    fun rifeBoomerangRetracesTheSameMidpoint() = runBlocking {
+        assumeTrue("Install RIFE before running this test", Rife.isDownloaded())
+        try {
+            val clip = file("rife-boomerang.gif")
+            clip.outputStream().use { output ->
+                val encoder = GifEncoder().setDelay(100)
+                encoder.start(output)
+                repeat(2) { index ->
+                    val frame = bitmap(64, 48, index).apply { setHasAlpha(false) }
+                    encoder.addFrame(frame)
+                    frame.recycle()
+                }
+                encoder.finish()
+            }
+            val result = converter().mergeGifs(
+                items = listOf(GifMergeItem(clip.toUri().toString(), boomerang = true)),
+                params = GifMergeParams(interpolateFrames = true),
+                onFailure = { throw it },
+                onProgress = {}
+            )!!
+            val decoder = GifDecoder().apply { read(read(result)) }
+            assertEquals(5, decoder.frameCount)
+            val midpoints = mutableListOf<IntArray>()
+            repeat(decoder.frameCount) { index ->
+                decoder.advance()
+                val frame = requireNotNull(decoder.nextFrame)
+                if (index == 1 || index == 3) {
+                    val pixels = IntArray(frame.width * frame.height)
+                    frame.getPixels(pixels, 0, frame.width, 0, 0, frame.width, frame.height)
+                    midpoints += pixels
+                }
+            }
+            assertArrayEquals(midpoints.first(), midpoints.last())
         } finally {
             files.forEach(File::delete)
         }

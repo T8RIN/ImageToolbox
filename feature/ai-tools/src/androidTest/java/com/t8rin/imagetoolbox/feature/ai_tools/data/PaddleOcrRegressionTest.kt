@@ -18,12 +18,15 @@
 package com.t8rin.imagetoolbox.feature.ai_tools.data
 
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
 import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.neural_tools.ocr.PaddleOCR
+import com.t8rin.neural_tools.ocr.RapidLaTeXOcr
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -31,6 +34,31 @@ import org.junit.Test
 import java.io.File
 
 class PaddleOcrRegressionTest {
+
+    @Test
+    fun latexReturnsFormulaSourceAndHandlesEmptyImages() = runBlocking {
+        assumeTrue("LaTeX OCR model is required", RapidLaTeXOcr.isDownloaded())
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val fixture = File(context.filesDir, "neural-tests/Toolbox-Formula.png")
+        assumeTrue("Formula image is required", fixture.isFile)
+        val image = BitmapFactory.decodeFile(fixture.absolutePath)
+        try {
+            val formula = RapidLaTeXOcr.recognize(image)
+            val expected = listOf(
+                """\mathbf{x}^{2}+\mathbf{y}^{2}=\mathbf{z}^{2}""",
+                """\mathrm{\bf{x}}^{2}+\mathrm{\bf{y}}^{2}=\mathrm{\bf{z}}^{2}"""
+            )
+            assertTrue("Unexpected LaTeX: $formula", formula.replace(" ", "") in expected)
+        } finally {
+            image.recycle()
+        }
+        val empty = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
+        try {
+            assertEquals("", RapidLaTeXOcr.recognize(empty))
+        } finally {
+            empty.recycle()
+        }
+    }
 
     @Test
     fun recognitionSurvivesRepeatedCloseAndReopen() {

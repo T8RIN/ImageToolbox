@@ -522,7 +522,8 @@ fun ApngToolsContent(
                         onRemoveAt = component::removeMergeUriAt,
                         onUpdateItem = component::updateMergeItem,
                         onUpdateParams = component::updateMergeParams,
-                        onNavigate = component.onNavigate
+                        onNavigate = component.onNavigate,
+                        rifeModel = component.rifeModel
                     )
                 }
 

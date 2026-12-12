@@ -18,86 +18,60 @@
 package com.t8rin.imagetoolbox.feature.recognize.text.presentation.components
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import com.t8rin.imagetoolbox.core.domain.utils.humanFileSize
+import androidx.compose.ui.res.stringResource
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.feature.recognize.text.domain.RecognitionType
+import com.t8rin.imagetoolbox.core.ui.utils.helper.rememberPrevious
+import com.t8rin.imagetoolbox.feature.recognize.text.domain.RecognitionEngine
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.screenLogic.RecognizeTextComponent
 
 @Composable
 internal fun RecognizeTextDownloadDataDialog(component: RecognizeTextComponent) {
-    val downloadDialogData = component.downloadDialogData
+    val downloadData = component.downloadDialogData
+    val downloadModel = component.showModelDownloadDialog
+    val prompt = when {
+        downloadModel && component.recognitionEngine == RecognitionEngine.LaTeX ->
+            R.string.latex to stringResource(R.string.download_latex_ocr)
 
-    if (component.showPaddleDownloadDialog) {
-        var progress by rememberSaveable(Unit) {
-            mutableFloatStateOf(0f)
-        }
-        var dataRemaining by rememberSaveable(Unit) {
-            mutableStateOf("")
-        }
-        DownloadLanguageDialog(
-            title = R.string.paddle_ocr,
-            description = R.string.download_paddle_ocr_description,
-            descriptionArgs = arrayOf(component.paddleOCRModel.englishName),
-            onDownloadRequest = {
-                component.downloadPaddleData(
-                    onProgress = { (p, size) ->
-                        dataRemaining = humanFileSize(size)
-                        progress = p
-                    },
-                    onComplete = {
-                        AppToastHost.showConfetti()
-                        component.startRecognition()
-                    }
-                )
-            },
-            downloadProgress = progress,
-            dataRemaining = dataRemaining,
-            onNoConnection = {
-                component.clearPaddleDownloadDialog()
-                AppToastHost.showNoConnection()
-            },
-            onDismiss = component::clearPaddleDownloadDialog
+        downloadModel -> R.string.paddle_ocr to stringResource(
+            R.string.download_paddle_ocr_description,
+            component.paddleOCRModel.englishName
         )
-    }
 
-    if (downloadDialogData.isNotEmpty()) {
-        var progress by rememberSaveable(downloadDialogData) {
-            mutableFloatStateOf(0f)
-        }
-        var dataRemaining by rememberSaveable(downloadDialogData) {
-            mutableStateOf("")
-        }
-        DownloadLanguageDialog(
-            downloadDialogData = downloadDialogData,
-            onDownloadRequest = { downloadData ->
+        downloadData.isNotEmpty() -> R.string.no_data to stringResource(
+            R.string.download_description,
+            downloadData.first().type.displayName,
+            downloadData.joinToString(", ") { it.localizedName }
+        )
+
+        else -> null
+    }
+    val previousPrompt = rememberPrevious(prompt) { _, current -> current != null }
+    val [title, description] = prompt ?: previousPrompt ?: return
+
+    DownloadLanguageDialog(
+        visible = prompt != null,
+        title = title,
+        description = description,
+        onDownloadRequest = { onProgress ->
+            val onComplete = {
+                AppToastHost.showConfetti()
+                component.startRecognition()
+            }
+            if (downloadModel) {
+                component.downloadRecognitionModel(onProgress, onComplete)
+            } else {
                 component.downloadTrainData(
-                    type = downloadData.firstOrNull()?.type
-                        ?: RecognitionType.Standard,
-                    languageCode = downloadDialogData.joinToString(separator = "+") { it.languageCode },
-                    onProgress = { (p, size) ->
-                        dataRemaining = humanFileSize(size)
-                        progress = p
-                    },
-                    onComplete = {
-                        component.clearDownloadDialogData()
-                        AppToastHost.showConfetti()
-                        component.startRecognition()
-                    }
+                    type = downloadData.first().type,
+                    languageCode = downloadData.joinToString("+") { it.languageCode },
+                    onProgress = onProgress,
+                    onComplete = onComplete
                 )
-            },
-            downloadProgress = progress,
-            dataRemaining = dataRemaining,
-            onNoConnection = {
-                component.clearDownloadDialogData()
-                AppToastHost.showNoConnection()
-            },
-            onDismiss = component::clearDownloadDialogData
-        )
-    }
+            }
+        },
+        onDismiss = {
+            if (downloadModel) component.clearModelDownloadDialog()
+            else component.clearDownloadDialogData()
+        }
+    )
 }

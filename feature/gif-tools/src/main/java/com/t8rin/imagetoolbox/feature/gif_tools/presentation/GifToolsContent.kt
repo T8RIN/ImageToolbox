@@ -383,7 +383,7 @@ fun GifToolsContent(
 
 private val GifToolsComponent.canSave: Boolean
     get() = when (val type = type) {
-        is Screen.GifTools.Type.MergeGif -> type.gifUris.orEmpty().size >= 2
+        is Screen.GifTools.Type.MergeGif -> type.gifUris.orEmpty().size >= mergeParams.minClipCount
         is Screen.GifTools.Type.GifToApng -> type.gifUris.orEmpty().isNotEmpty()
         is Screen.GifTools.Type.GifToImage -> gifFrames == ImageFrames.All ||
                 (gifFrames as? ImageFrames.ManualSelection)?.framePositions?.isNotEmpty() == true

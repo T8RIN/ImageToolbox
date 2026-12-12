@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">नाम पैलेट प्रारूपों में सहेजे जाते हैं जो उनका समर्थन करते हैं</string>
     <string name="model_ram_title">अनुशंसित रैम</string>
     <string name="model_ram_recommended">ऐप क्रैश हो सकता है क्योंकि आपके डिवाइस में अनुशंसित %1$d जीबी से कम रैम है।</string>
+    <string name="model_informative_drawings">फ़ोटो को रेखाचित्रों में बदल देता है।</string>
+    <string name="model_scratch_removal">पुरानी तस्वीरों पर खरोंचों का पता लगाता है और उन्हें लामा से भर देता है।</string>
+    <string name="model_nafnet_sidd">स्मार्टफोन से ली गई तस्वीरों में शोर कम हो जाता है।</string>
+    <string name="model_deh264_realplksr">वीडियो फ़्रेम और फ़ोटो में संपीड़न कलाकृतियों को कम करता है।</string>
+    <string name="latex">कंडोम</string>
+    <string name="download_latex_ocr">सूत्रों को पहचानने के लिए RapidLaTeXOCR डाउनलोड करें।</string>
+    <string name="refine_background_edges">किनारों को परिष्कृत करें</string>
+    <string name="refine_background_edges_sub">पृष्ठभूमि हटाने के बाद बाल, फर और पारभासी किनारों को परिष्कृत करें।</string>
+    <string name="lightglue_option">स्मार्ट मिलान</string>
+    <string name="lightglue_option_sub">ओवरलैपिंग फ़ोटो से मिलान करने के लिए ALIKED और LightGlue का उपयोग करें।</string>
+    <string name="rife_smooth_animation">सहज एनिमेशन ×2</string>
+    <string name="rife_smooth_animation_sub">अवधि को ध्यान में रखते हुए आसन्न फ़्रेमों के बीच फ़्रेम बनाएं।</string>
+    <string name="lpips_distance">एलपीआईपीएस</string>
+    <string name="lpips_distance_sub">अवधारणात्मक अंतर को मापें. कम अंक मूल के करीब हैं।</string>
+    <string name="model_download_required_sub">%1$s इस सुविधा का उपयोग करने के लिए, ऐप हगिंग फेस से आवश्यक मॉडल (~%2$d MB) डाउनलोड करेगा</string>
 </resources>

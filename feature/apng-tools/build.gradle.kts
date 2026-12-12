@@ -25,6 +25,7 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.feature.apng_tools"
 
 dependencies {
+    implementation(projects.lib.neuralTools)
     implementation(libs.toolbox.apng)
     implementation(libs.toolbox.awebp)
     implementation(libs.toolbox.gifConverter)

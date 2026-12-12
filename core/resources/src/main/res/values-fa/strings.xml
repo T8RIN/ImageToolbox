@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">نام ها در قالب های پالتی که از آنها پشتیبانی می کنند ذخیره می شوند</string>
     <string name="model_ram_title">رم توصیه شده</string>
     <string name="model_ram_recommended">ممکن است برنامه خراب شود زیرا دستگاه شما کمتر از %1$d گیگابایت رم توصیه شده دارد.</string>
+    <string name="model_informative_drawings">عکس ها را به نقاشی های خطی تبدیل می کند.</string>
+    <string name="model_scratch_removal">خراش روی عکس های قدیمی را تشخیص می دهد و آنها را با LaMa پر می کند.</string>
+    <string name="model_nafnet_sidd">نویز در عکس های گرفته شده با گوشی هوشمند را کاهش می دهد.</string>
+    <string name="model_deh264_realplksr">آثار فشرده سازی را در فریم های ویدیویی و عکس ها کاهش می دهد.</string>
+    <string name="latex">لاتکس</string>
+    <string name="download_latex_ocr">برای تشخیص فرمول ها RapidLaTeXOCR را دانلود کنید.</string>
+    <string name="refine_background_edges">لبه ها را اصلاح کنید</string>
+    <string name="refine_background_edges_sub">مو، خز و لبه های شفاف را پس از برداشتن پس زمینه اصلاح کنید.</string>
+    <string name="lightglue_option">تطبیق هوشمند</string>
+    <string name="lightglue_option_sub">از ALIKED و LightGlue برای مطابقت با عکس‌های روی هم استفاده کنید.</string>
+    <string name="rife_smooth_animation">انیمیشن روان × 2</string>
+    <string name="rife_smooth_animation_sub">با حفظ مدت زمان، فریم هایی را بین فریم های مجاور ایجاد کنید.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">تفاوت ادراکی را اندازه گیری کنید. نمرات پایین تر به اصل نزدیک تر است.</string>
+    <string name="model_download_required_sub">%1$s برای استفاده از این ویژگی، برنامه مدل مورد نیاز (~%2$d مگابایت) را از Hugging Face دانلود می کند.</string>
 </resources>

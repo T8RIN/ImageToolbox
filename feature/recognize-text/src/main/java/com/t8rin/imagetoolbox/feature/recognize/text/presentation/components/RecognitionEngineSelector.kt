@@ -29,7 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
@@ -62,7 +61,6 @@ fun RecognitionEngineSelector(
                 ) {
                     Text(
                         text = stringResource(engine.title),
-                        fontSize = 12.sp,
                         maxLines = 1
                     )
                     if (engine.recommendedRamGb?.let(totalRam::isBelowRecommendedRam) == true) {
@@ -73,7 +71,7 @@ fun RecognitionEngineSelector(
             title = stringResource(R.string.provider),
             onValueChange = onValueChange,
             activeButtonColor = MaterialTheme.colorScheme.tertiaryContainer,
-            isScrollable = false
+            isScrollable = true
         )
         if (recommendedRamGb != null) {
             ModelRamNotice(
@@ -91,6 +89,7 @@ private inline val RecognitionEngine.title: Int
         RecognitionEngine.Tesseract -> R.string.tesseract
         RecognitionEngine.PaddleOCRv5 -> R.string.paddle_ocr_v5
         RecognitionEngine.PaddleOCRv6 -> R.string.paddle_ocr_v6
+        RecognitionEngine.LaTeX -> R.string.latex
     }
 
 private val RecognitionEngine.recommendedRamGb: Int?
@@ -98,4 +97,5 @@ private val RecognitionEngine.recommendedRamGb: Int?
         RecognitionEngine.Tesseract -> null
         RecognitionEngine.PaddleOCRv5 -> PaddleOCRModel.CJK.recommendedRamGb
         RecognitionEngine.PaddleOCRv6 -> PaddleOCRModel.UniversalV6.recommendedRamGb
+        RecognitionEngine.LaTeX -> 4
     }

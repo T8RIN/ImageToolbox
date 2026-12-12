@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">Namn sparas i palettformat som stöder dem</string>
     <string name="model_ram_title">Rekommenderat RAM</string>
     <string name="model_ram_recommended">Appen kan krascha eftersom din enhet har mindre än de rekommenderade %1$d GB RAM.</string>
+    <string name="model_informative_drawings">Förvandlar foton till linjeteckningar.</string>
+    <string name="model_scratch_removal">Upptäcker repor på gamla foton och fyller dem med LaMa.</string>
+    <string name="model_nafnet_sidd">Minskar brus i bilder tagna med en smartphone.</string>
+    <string name="model_deh264_realplksr">Minskar komprimeringsartefakter i videoramar och foton.</string>
+    <string name="latex">Latex</string>
+    <string name="download_latex_ocr">Ladda ner RapidLaTeXOCR för att känna igen formler.</string>
+    <string name="refine_background_edges">Förfina kanterna</string>
+    <string name="refine_background_edges_sub">Förfina hår, päls och genomskinliga kanter efter att ha tagit bort bakgrunden.</string>
+    <string name="lightglue_option">Smart matchning</string>
+    <string name="lightglue_option_sub">Använd ALIKED och LightGlue för att matcha överlappande bilder.</string>
+    <string name="rife_smooth_animation">Smidig animering ×2</string>
+    <string name="rife_smooth_animation_sub">Generera ramar mellan intilliggande ramar samtidigt som du behåller varaktigheten.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Mät den perceptuella skillnaden. Lägre poäng är närmare originalet.</string>
+    <string name="model_download_required_sub">%1$s För att använda den här funktionen laddar appen ner den modell som krävs (~%2$d MB) från Hugging Face</string>
 </resources>

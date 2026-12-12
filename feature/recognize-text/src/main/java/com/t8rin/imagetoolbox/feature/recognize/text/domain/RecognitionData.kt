@@ -19,7 +19,7 @@ package com.t8rin.imagetoolbox.feature.recognize.text.domain
 
 data class RecognitionData(
     val text: String,
-    val accuracy: Int,
+    val accuracy: Int?,
     val hocr: String
 ) {
     companion object {

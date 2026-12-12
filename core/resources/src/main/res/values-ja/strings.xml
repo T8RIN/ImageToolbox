@@ -9454,4 +9454,19 @@
     <string name="palette_export_include_names_sub">名前は、それをサポートするパレット形式で保存されます</string>
     <string name="model_ram_title">推奨RAM</string>
     <string name="model_ram_recommended">デバイスの RAM が推奨の %1$d GB 未満であるため、アプリがクラッシュする可能性があります。</string>
+    <string name="model_informative_drawings">写真を線画に変換します。</string>
+    <string name="model_scratch_removal">古い写真の傷を検出し、LaMa で埋めます。</string>
+    <string name="model_nafnet_sidd">スマートフォンで撮影した写真のノイズを軽減します。</string>
+    <string name="model_deh264_realplksr">ビデオフレームや写真の圧縮アーティファクトを軽減します。</string>
+    <string name="latex">ラテックス</string>
+    <string name="download_latex_ocr">数式を認識するには、RapidLaTeXOCR をダウンロードしてください。</string>
+    <string name="refine_background_edges">エッジをリファインする</string>
+    <string name="refine_background_edges_sub">背景を削除した後、髪、毛皮、半透明のエッジを微調整します。</string>
+    <string name="lightglue_option">スマートマッチング</string>
+    <string name="lightglue_option_sub">AIKED と LightGlue を使用して、重なっている写真を一致させます。</string>
+    <string name="rife_smooth_animation">滑らかなアニメーション×2</string>
+    <string name="rife_smooth_animation_sub">持続時間を維持しながら、隣接するフレームの間にフレームを生成します。</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">知覚的な違いを測定します。スコアが低いほどオリジナルに近くなります。</string>
+    <string name="model_download_required_sub">%1$s この機能を使用するには、アプリは必要なモデル (~%2$d MB) を Hugging Face からダウンロードします。</string>
 </resources>

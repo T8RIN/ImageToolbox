@@ -59,6 +59,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.other.ModelRamNotice
 import com.t8rin.imagetoolbox.core.ui.widget.other.ModelRamWarningIcon
 import com.t8rin.imagetoolbox.core.ui.widget.other.isBelowRecommendedRam
 import com.t8rin.imagetoolbox.core.ui.widget.other.rememberDeviceRam
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.DownloadablePreferenceRowSwitch
 import com.t8rin.imagetoolbox.feature.erase_background.domain.model.BgModelType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -68,7 +69,7 @@ import kotlinx.coroutines.cancel
 @Composable
 fun AutoEraseBackgroundCard(
     modifier: Modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
-    onClick: (BgModelType) -> Unit,
+    onClick: (BgModelType, Boolean) -> Unit,
     onReset: () -> Unit,
     onSelectSubject: (() -> Unit)? = null,
     isSelectingSubject: Boolean = false,
@@ -150,16 +151,28 @@ fun AutoEraseBackgroundCard(
             }
             Spacer(modifier = Modifier.height(8.dp))
         }
+        DownloadablePreferenceRowSwitch(
+            model = cardState.refineModel,
+            title = stringResource(R.string.refine_background_edges),
+            subtitle = stringResource(R.string.refine_background_edges_sub),
+            checked = cardState.refineEdges,
+            onClick = cardState::setRefineEdges,
+            modifier = Modifier.fillMaxWidth(),
+            containerColor = MaterialTheme.colorScheme.surface,
+            shape = ShapeDefaults.top
+        )
+        Spacer(Modifier.height(4.dp))
         Row(
             modifier = Modifier
                 .container(
                     resultPadding = 0.dp,
+                    shape = ShapeDefaults.bottom,
                     color = MaterialTheme.colorScheme.mixedContainer.copy(0.7f)
                 )
                 .hapticsClickable(
                     enabled = !cardState.isDownloading && !isSelectingSubject &&
                             selectedModel in downloadedModels,
-                    onClick = { onClick(selectedModel) }
+                    onClick = { onClick(selectedModel, cardState.refineEdges) }
                 )
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically

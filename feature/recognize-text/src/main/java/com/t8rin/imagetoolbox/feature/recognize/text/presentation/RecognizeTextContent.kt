@@ -176,7 +176,7 @@ fun RecognizeTextContent(
                 targetState = component.recognitionData to type
             ) { (data, type) ->
                 TopAppBarTitle(
-                    title = if (data == null) {
+                    title = if (data?.accuracy == null) {
                         when (type) {
                             null -> stringResource(R.string.recognize_text)
                             else -> stringResource(type.title)

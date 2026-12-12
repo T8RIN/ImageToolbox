@@ -32,7 +32,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.selection.SelectionContainer
-import com.t8rin.imagetoolbox.core.resources.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
@@ -49,9 +48,11 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.KeyboardArrowDown
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
@@ -66,7 +67,8 @@ internal fun OCRTextPreviewItem(
     onTextEdit: (String) -> Unit,
     isLoading: Boolean,
     loadingProgress: Int,
-    accuracy: Int
+    accuracy: Int?,
+    isLatex: Boolean
 ) {
     var expanded by rememberSaveable {
         mutableStateOf(true)
@@ -118,7 +120,8 @@ internal fun OCRTextPreviewItem(
                         verticalAlignment = Alignment.Top
                     ) {
                         Text(
-                            text = stringResource(R.string.accuracy, accuracy),
+                            text = if (isLatex) stringResource(R.string.latex)
+                            else stringResource(R.string.accuracy, accuracy ?: 0),
                             style = MaterialTheme.typography.bodyMedium,
                             textAlign = TextAlign.Start,
                             color = MaterialTheme.colorScheme.outline,
@@ -149,6 +152,11 @@ internal fun OCRTextPreviewItem(
                             fadeIn(tween(200)) togetherWith fadeOut(tween(200))
                         }
                     ) { showFull ->
+                        val textStyle = if (isLatex) {
+                            LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace)
+                        } else {
+                            LocalTextStyle.current
+                        }
                         SelectionContainer {
                             if (showFull) {
                                 BasicTextField(
@@ -156,7 +164,7 @@ internal fun OCRTextPreviewItem(
                                         ?: stringResource(R.string.picture_has_no_text),
                                     onValueChange = onTextEdit,
                                     enabled = text != null,
-                                    textStyle = LocalTextStyle.current.copy(
+                                    textStyle = textStyle.copy(
                                         color = LocalContentColor.current
                                     ),
                                     cursorBrush = SolidColor(MaterialTheme.colorScheme.primary)
@@ -166,7 +174,7 @@ internal fun OCRTextPreviewItem(
                                     text = text ?: stringResource(R.string.picture_has_no_text),
                                     maxLines = if (text == null) Int.MAX_VALUE else 3,
                                     overflow = TextOverflow.Ellipsis,
-                                    style = LocalTextStyle.current
+                                    style = textStyle
                                 )
                             }
                         }

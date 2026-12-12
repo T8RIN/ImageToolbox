@@ -9459,4 +9459,19 @@
     <string name="palette_export_include_names_sub">يتم حفظ الأسماء بتنسيقات اللوحة التي تدعمها</string>
     <string name="model_ram_title">ذاكرة الوصول العشوائي الموصى بها</string>
     <string name="model_ram_recommended">قد يتعطل التطبيق لأن جهازك يحتوي على أقل من %1$d غيغابايت من ذاكرة الوصول العشوائي الموصى بها.</string>
+    <string name="model_informative_drawings">يحول الصور إلى رسومات خطية.</string>
+    <string name="model_scratch_removal">يكتشف الخدوش على الصور القديمة ويملأها بمادة LaMa.</string>
+    <string name="model_nafnet_sidd">يقلل الضوضاء في الصور الملتقطة بالهاتف الذكي.</string>
+    <string name="model_deh264_realplksr">يقلل من آثار الضغط في إطارات الفيديو والصور.</string>
+    <string name="latex">مطاط</string>
+    <string name="download_latex_ocr">قم بتنزيل RapidLaTeXOCR للتعرف على الصيغ.</string>
+    <string name="refine_background_edges">صقل الحواف</string>
+    <string name="refine_background_edges_sub">صقل الشعر والفراء والحواف الشفافة بعد إزالة الخلفية.</string>
+    <string name="lightglue_option">مطابقة ذكية</string>
+    <string name="lightglue_option_sub">استخدم ALIKED وLightGlue لمطابقة الصور المتداخلة.</string>
+    <string name="rife_smooth_animation">الرسوم المتحركة على نحو سلس ×2</string>
+    <string name="rife_smooth_animation_sub">قم بإنشاء إطارات بين الإطارات المتجاورة مع الحفاظ على المدة.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">قياس الفرق الإدراكي. الدرجات المنخفضة أقرب إلى الأصل.</string>
+    <string name="model_download_required_sub">%1$s لاستخدام هذه الميزة، سيقوم التطبيق بتنزيل النموذج المطلوب (~%2$d ميغابايت) من Hugging Face</string>
 </resources>

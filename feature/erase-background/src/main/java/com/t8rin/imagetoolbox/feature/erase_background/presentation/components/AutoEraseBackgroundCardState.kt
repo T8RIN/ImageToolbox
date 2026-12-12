@@ -25,10 +25,12 @@ import androidx.compose.runtime.setValue
 import com.t8rin.imagetoolbox.core.domain.utils.Flavor
 import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.toggle
 import com.t8rin.imagetoolbox.core.domain.utils.throttleLatest
+import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.feature.erase_background.domain.model.BgModelType
 import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.bgremover.BgRemover
+import com.t8rin.neural_tools.bgremover.ViTMatte
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -42,6 +44,15 @@ import kotlinx.coroutines.withContext
 class AutoEraseBackgroundCardState internal constructor(
     private val scope: CoroutineScope
 ) {
+    val refineModel = DownloadableModelHolder(scope, ViTMatte.model)
+
+    private val _refineEdges = mutableStateOf(false)
+    val refineEdges by _refineEdges
+
+    fun setRefineEdges(enabled: Boolean) {
+        _refineEdges.value = enabled
+    }
+
     val models: List<BgModelType> = BgModelType.entries.let {
         if (Flavor.isFoss()) it.toggle(BgModelType.MlKit) else it
     }
@@ -62,6 +73,9 @@ class AutoEraseBackgroundCardState internal constructor(
         get() = downloadJob != null
 
     init {
+        scope.launch {
+            refineModel.availability.collect { if (!it) setRefineEdges(false) }
+        }
         scope.launch {
             BgRemover.downloadedModels.collect {
                 _downloadedModels.value = withContext(Dispatchers.IO) { readyModels() }

@@ -9457,4 +9457,19 @@
     <string name="texture_torsion_springs">Витки пружин</string>
     <string name="texture_cuneiform_impressions">Клинописные оттиски</string>
     <string name="texture_anechoic_wedges">Акустические клинья</string>
+    <string name="model_informative_drawings">Превращает фотографии в контурные рисунки.</string>
+    <string name="model_scratch_removal">Находит царапины на старых фотографиях и заполняет их с помощью LaMa.</string>
+    <string name="model_nafnet_sidd">Уменьшает шум на фотографиях со смартфона.</string>
+    <string name="model_deh264_realplksr">Уменьшает артефакты сжатия на кадрах видео и фотографиях.</string>
+    <string name="latex">LaTeX</string>
+    <string name="download_latex_ocr">Скачайте RapidLaTeXOCR, чтобы распознавать формулы.</string>
+    <string name="refine_background_edges">Уточнить края</string>
+    <string name="refine_background_edges_sub">Уточняет волосы, шерсть и полупрозрачные края после удаления фона.</string>
+    <string name="lightglue_option">Умное сопоставление</string>
+    <string name="lightglue_option_sub">Сопоставляет перекрывающиеся снимки с помощью ALIKED и LightGlue.</string>
+    <string name="rife_smooth_animation">Плавная анимация ×2</string>
+    <string name="rife_smooth_animation_sub">Добавляет промежуточные кадры, сохраняя длительность.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Оценивает визуальную разницу. Чем меньше значение, тем ближе к оригиналу.</string>
+    <string name="model_download_required_sub">%1$s Для использования этой функции приложение загрузит необходимую модель (~%2$d МБ) с Hugging Face</string>
 </resources>

@@ -20,9 +20,7 @@ package com.t8rin.imagetoolbox.feature.gif_tools.data
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Paint
 import android.graphics.PorterDuff
-import android.graphics.RectF
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.createBitmap
@@ -34,6 +32,7 @@ import com.t8rin.awebp.encoder.AnimatedWebpEncoder
 import com.t8rin.gif_converter.GifDecoder
 import com.t8rin.gif_converter.GifEncoder
 import com.t8rin.imagetoolbox.core.data.image.utils.drawBitmap
+import com.t8rin.imagetoolbox.core.data.image.utils.placeOnAnimationCanvas
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
 import com.t8rin.imagetoolbox.core.data.utils.safeConfig
 import com.t8rin.imagetoolbox.core.data.utils.toSoftware
@@ -50,6 +49,7 @@ import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifConverter
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifMergeItem
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifMergeParams
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifParams
+import com.t8rin.neural_tools.animation.Rife
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.currentCoroutineContext
@@ -128,13 +128,37 @@ internal class AndroidGifConverter @Inject constructor(
                             )
                         }
                         start(writeable.outputStream())
-                }
+                    }
                 val alphas = if (params.crossfadeCount > 1) {
                     (0..255 step (255 / params.crossfadeCount).coerceAtLeast(1))
                         .plus(255)
                         .distinct()
                         .sortedDescending()
                 } else emptyList()
+                val rife = if (params.interpolateFrames && imageUris.size > 1) Rife.open() else null
+                val delayTicks = if (rife != null) 100 / params.fps.coerceIn(1, 50) else 0
+                var pending: Bitmap? = null
+                suspend fun writeFrame(frame: Bitmap) {
+                    if (rife == null) {
+                        encoder.addFrame(frame)
+                        return
+                    }
+                    val previous = pending
+                    val width = params.size?.width ?: previous?.width ?: frame.width
+                    val height = params.size?.height ?: previous?.height ?: frame.height
+                    // Crossfade reuses its bitmap. Keep the frame on the same canvas as GifEncoder.
+                    val current = createBitmap(width, height).also {
+                        Canvas(it).drawBitmap(frame, 0f, 0f, null)
+                    }
+                    pending = current
+                    if (previous != null) {
+                        try {
+                            encoder.addInterpolatedFrame(previous, current, rife, delayTicks)
+                        } finally {
+                            previous.recycle()
+                        }
+                    }
+                }
                 var nextFrame: Bitmap? = null
                 try {
                     imageUris.forEachIndexed { index, uri ->
@@ -143,7 +167,7 @@ internal class AndroidGifConverter @Inject constructor(
                             (nextFrame ?: imageGetter.getImage(data = uri, size = params.size))!!
                                 .apply { setHasAlpha(true) }
                         nextFrame = null
-                        encoder.addFrame(frame)
+                        writeFrame(frame)
                         if (alphas.isNotEmpty()) {
                             nextFrame = imageUris.getOrNull(index + 1)?.let {
                                 imageGetter.getImage(data = it, size = params.size)
@@ -169,7 +193,7 @@ internal class AndroidGifConverter @Inject constructor(
                                         combined.eraseColor(android.graphics.Color.TRANSPARENT)
                                         combinedCanvas.drawBitmap(next)
                                         combinedCanvas.drawBitmap(faded)
-                                        encoder.addFrame(combined)
+                                        writeFrame(combined)
                                     }
                                 } finally {
                                     faded.recycle()
@@ -179,7 +203,10 @@ internal class AndroidGifConverter @Inject constructor(
                         }
                         onProgress()
                     }
+                    pending?.let { encoder.setDelay(delayTicks * 10).addFrame(it) }
                 } finally {
+                    pending?.recycle()
+                    rife?.close()
                     encoder.finish()
                 }
             }
@@ -195,7 +222,7 @@ internal class AndroidGifConverter @Inject constructor(
         onProgress: () -> Unit
     ): String? = withContext(defaultDispatcher) {
         runSuspendCatching {
-            require(items.size >= 2)
+            require(items.size >= params.minClipCount)
             val outputSize = withContext(ioDispatcher) {
                 items.map { item ->
                     val header = ByteArray(10)
@@ -222,6 +249,7 @@ internal class AndroidGifConverter @Inject constructor(
                     .setSize(outputWidth, outputHeight)
                 encoder.start(writeable.outputStream())
 
+                val rife = if (params.interpolateFrames) Rife.open() else null
                 try {
                     items.forEachIndexed { clipIndex, item ->
                         currentCoroutineContext().ensureActive()
@@ -229,68 +257,109 @@ internal class AndroidGifConverter @Inject constructor(
                             read(requireNotNull(item.uri.bytes))
                         }
                         require(decoder.frameCount > 0)
-                        suspend fun writeFrame(frame: Bitmap, duration: Int, isLast: Boolean) {
+                        val transitionDelay = if (clipIndex < items.lastIndex) {
+                            params.transitionDelayMillis.coerceAtLeast(0)
+                        } else 0
+                        val frames = mutableListOf<GifFrame>()
+                        var pending: GifFrame? = null
+                        suspend fun writeFrame(
+                            frame: GifFrame,
+                            isLast: Boolean,
+                            returning: Boolean = false
+                        ) {
                             currentCoroutineContext().ensureActive()
-                            val placed = frame.placeOnCanvas(
-                                width = outputWidth,
-                                height = outputHeight,
-                                scaleToFit = params.normalizeFrameSizes
+                            val placed = frame.bitmap.placeOnAnimationCanvas(
+                                outputWidth, outputHeight, params.normalizeFrameSizes
                             )
+                            val delay = frame.durationMillis + if (isLast) transitionDelay else 0
+                            if (rife == null) {
+                                try {
+                                    encoder.setDelay(delay).addFrame(placed)
+                                } finally {
+                                    if (placed !== frame.bitmap) placed.recycle()
+                                }
+                                return
+                            }
+
+                            // GifDecoder reuses its bitmap when advancing to the next frame.
+                            val current = if (placed === frame.bitmap) {
+                                placed.toSoftware()
+                            } else placed
+                            val previous = pending
+                            pending = GifFrame(current, frame.durationMillis)
                             try {
-                                encoder.setDelay(
-                                    duration + if (isLast && clipIndex < items.lastIndex) {
-                                        params.transitionDelayMillis.coerceAtLeast(0)
-                                    } else 0
-                                ).addFrame(placed)
+                                if (previous != null) {
+                                    encoder.addInterpolatedFrame(
+                                        before = previous.bitmap,
+                                        after = current,
+                                        rife = rife,
+                                        delayTicks = previous.durationMillis / 10,
+                                        reversed = item.reverse != returning
+                                    )
+                                }
+                                if (isLast) encoder.setDelay(delay).addFrame(current)
                             } finally {
-                                if (placed !== frame) placed.recycle()
+                                previous?.bitmap?.recycle()
                             }
                         }
-                        if (!item.reverse && !item.boomerang) {
+
+                        try {
                             repeat(decoder.frameCount) { index ->
+                                currentCoroutineContext().ensureActive()
                                 decoder.advance()
-                                decoder.nextFrame?.let { frame ->
+                                val bitmap = decoder.nextFrame ?: return@repeat
+                                val duration =
+                                    decoder.nextDelay.coerceAtLeast(MIN_FRAME_DELAY_MILLIS)
+                                if (item.reverse || item.boomerang) {
+                                    frames += GifFrame(bitmap.toSoftware(), duration)
+                                } else {
                                     writeFrame(
-                                        frame = frame,
-                                        duration = decoder.nextDelay.coerceAtLeast(
-                                            MIN_FRAME_DELAY_MILLIS
-                                        ),
-                                        isLast = index == decoder.frameCount - 1
+                                        GifFrame(bitmap, duration),
+                                        index == decoder.frameCount - 1
                                     )
                                 }
                             }
-                        } else {
-                            val frames = mutableListOf<GifFrame>()
-                            try {
-                                repeat(decoder.frameCount) {
-                                    currentCoroutineContext().ensureActive()
-                                    decoder.advance()
-                                    decoder.nextFrame?.let { frame ->
-                                        frames += GifFrame(
-                                            frame.toSoftware(),
-                                            decoder.nextDelay.coerceAtLeast(MIN_FRAME_DELAY_MILLIS)
-                                        )
-                                    }
-                                }
-                                val ordered = frames.transform(item)
-                                ordered.forEachIndexed { index, frame ->
-                                    writeFrame(
-                                        frame.bitmap,
-                                        frame.durationMillis,
-                                        index == ordered.lastIndex
-                                    )
-                                }
-                            } finally {
-                                frames.forEach { it.bitmap.recycle() }
+                            val ordered = frames.transform(item)
+                            ordered.forEachIndexed { index, frame ->
+                                writeFrame(
+                                    frame = frame,
+                                    isLast = index == ordered.lastIndex,
+                                    returning = index >= frames.size
+                                )
                             }
+                        } finally {
+                            pending?.bitmap?.recycle()
+                            frames.forEach { it.bitmap.recycle() }
                         }
                         onProgress()
                     }
                 } finally {
+                    rife?.close()
                     encoder.finish()
                 }
             }
         }.onFailure(onFailure).getOrNull()
+    }
+
+    private suspend fun GifEncoder.addInterpolatedFrame(
+        before: Bitmap,
+        after: Bitmap,
+        rife: Rife.Session,
+        delayTicks: Int,
+        reversed: Boolean = false
+    ) {
+        if (delayTicks < 2) {
+            setDelay(delayTicks * 10).addFrame(before)
+            return
+        }
+        val firstTicks = delayTicks / 2
+        val midpoint = rife.interpolate(before, after, reversed)
+        try {
+            setDelay(firstTicks * 10).addFrame(before)
+            setDelay((delayTicks - firstTicks) * 10).addFrame(midpoint)
+        } finally {
+            midpoint.recycle()
+        }
     }
 
     private data class GifFrame(
@@ -303,29 +372,6 @@ internal class AndroidGifConverter @Inject constructor(
         return if (item.boomerang && transformed.size > 1) {
             transformed + transformed.dropLast(1).reversed()
         } else transformed
-    }
-
-    private fun Bitmap.placeOnCanvas(
-        width: Int,
-        height: Int,
-        scaleToFit: Boolean
-    ): Bitmap {
-        if (this.width == width && this.height == height) return this
-        val scale = if (scaleToFit) {
-            minOf(width.toFloat() / this.width, height.toFloat() / this.height)
-        } else 1f
-        val targetWidth = this.width * scale
-        val targetHeight = this.height * scale
-        val left = (width - targetWidth) / 2f
-        val top = (height - targetHeight) / 2f
-        return createBitmap(width, height, Bitmap.Config.ARGB_8888).also { output ->
-            Canvas(output).drawBitmap(
-                this,
-                null,
-                RectF(left, top, left + targetWidth, top + targetHeight),
-                Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-            )
-        }
     }
 
     override suspend fun convertGifToJxl(

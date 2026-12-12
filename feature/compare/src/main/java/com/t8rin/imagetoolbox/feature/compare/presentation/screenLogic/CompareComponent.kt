@@ -23,6 +23,7 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.applyCanvas
 import androidx.core.net.toUri
@@ -45,9 +46,11 @@ import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.updateProgress
 import com.t8rin.imagetoolbox.core.domain.transformation.GenericTransformation
+import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
+import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.Clipboard
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.createScaledBitmap
@@ -63,6 +66,7 @@ import com.t8rin.imagetoolbox.feature.compare.presentation.components.PixelByPix
 import com.t8rin.imagetoolbox.feature.compare.presentation.components.model.CompareData
 import com.t8rin.imagetoolbox.feature.compare.presentation.components.model.CompareEntry
 import com.t8rin.imagetoolbox.feature.compare.presentation.components.model.ifNotEmpty
+import com.t8rin.neural_tools.compare.Lpips
 import com.t8rin.opencv_tools.image_comparison.ImageDiffTool
 import com.t8rin.opencv_tools.image_comparison.model.ComparisonType
 import dagger.assisted.Assisted
@@ -73,6 +77,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
@@ -87,12 +92,6 @@ class CompareComponent @AssistedInject internal constructor(
     private val shareProvider: ImageShareProvider<Bitmap>,
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext) {
-
-    init {
-        debounce {
-            initialComparableUris?.let(::updateUris)
-        }
-    }
 
     private val _compareProgress: MutableState<Float> = mutableFloatStateOf(50f)
     val compareProgress by _compareProgress
@@ -201,6 +200,50 @@ class CompareComponent @AssistedInject internal constructor(
         PixelByPixelCompareState.Default
     )
     val pixelByPixelCompareState: PixelByPixelCompareState by _pixelByPixelCompareState
+
+    internal val lpipsModel = DownloadableModelHolder(componentScope, Lpips.model)
+
+    private val _measureLpips = mutableStateOf(false)
+    internal val measureLpips by _measureLpips
+
+    private val _lpipsScore = mutableStateOf<Float?>(null)
+    internal val lpipsScore by _lpipsScore
+
+    init {
+        debounce {
+            initialComparableUris?.let(::updateUris)
+        }
+        componentScope.launch {
+            lpipsModel.availability.collectLatest { downloaded ->
+                if (downloaded) {
+                    snapshotFlow {
+                        bitmapData.takeIf { measureLpips && compareType == CompareType.PixelByPixel }
+                    }.collectLatest(::calculateLpips)
+                } else {
+                    setMeasureLpips(false)
+                }
+            }
+        }
+    }
+
+    internal fun setMeasureLpips(enabled: Boolean) {
+        _measureLpips.value = enabled
+        if (!enabled) _lpipsScore.value = null
+    }
+
+    private suspend fun calculateLpips(data: CompareData?) {
+        _lpipsScore.value = null
+        data?.ifNotEmpty { first, second ->
+            runSuspendCatching {
+                withContext(defaultDispatcher) {
+                    Lpips.open().use { it.distance(first.image, second.image) }
+                }
+            }.onSuccess { _lpipsScore.value = it }.onFailure {
+                setMeasureLpips(false)
+                AppToastHost.showFailureToast(it)
+            }
+        }
+    }
 
     fun updatePixelByPixelCompareState(state: PixelByPixelCompareState) {
         _pixelByPixelCompareState.update {

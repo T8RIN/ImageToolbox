@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">Nimed salvestatakse neid toetavates palettvormingutes</string>
     <string name="model_ram_title">Soovitatav RAM</string>
     <string name="model_ram_recommended">Rakendus võib kokku jooksma, kuna teie seadmel on vähem kui soovitatud %1$d GB muutmälu.</string>
+    <string name="model_informative_drawings">Muudab fotod joonjoonistusteks.</string>
+    <string name="model_scratch_removal">Tuvastab vanadel fotodel kriimustused ja täidab need LaMa-ga.</string>
+    <string name="model_nafnet_sidd">Vähendab nutitelefoniga tehtud fotodel müra.</string>
+    <string name="model_deh264_realplksr">Vähendab tihendusartefakte videokaadritel ja fotodel.</string>
+    <string name="latex">LaTeX</string>
+    <string name="download_latex_ocr">Valemite tuvastamiseks laadige alla RapidLaTeXOCR.</string>
+    <string name="refine_background_edges">Viimistlege servi</string>
+    <string name="refine_background_edges_sub">Viimistlege juukseid, karusnahku ja poolläbipaistvaid servi pärast tausta eemaldamist.</string>
+    <string name="lightglue_option">Nutikas sobitamine</string>
+    <string name="lightglue_option_sub">Kasutage kattuvate fotode sobitamiseks ALIKED ja LightGlue.</string>
+    <string name="rife_smooth_animation">Sujuv animatsioon ×2</string>
+    <string name="rife_smooth_animation_sub">Looge külgnevate kaadrite vahel kaadreid, säilitades samal ajal kestuse.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Mõõtke taju erinevust. Madalamad hinded on originaalile lähemal.</string>
+    <string name="model_download_required_sub">%1$s Selle funktsiooni kasutamiseks laadib rakendus Hugging Face\'ist alla vajaliku mudeli (~%2$d MB)</string>
 </resources>

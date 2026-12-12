@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">Adlar, onları destekleyen palet formatlarında kaydedilir</string>
     <string name="model_ram_title">Önerilen RAM</string>
     <string name="model_ram_recommended">Cihazınızın önerilen %1$d GB RAM\'den daha az RAM\'e sahip olması nedeniyle uygulama çökebilir.</string>
+    <string name="model_informative_drawings">Fotoğrafları çizgi çizimlere dönüştürür.</string>
+    <string name="model_scratch_removal">Eski fotoğraflardaki çizikleri tespit eder ve bunları LaMa ile doldurur.</string>
+    <string name="model_nafnet_sidd">Akıllı telefonla çekilen fotoğraflardaki gürültüyü azaltır.</string>
+    <string name="model_deh264_realplksr">Video kareleri ve fotoğraflardaki sıkıştırma bozulmalarını azaltır.</string>
+    <string name="latex">Lateks</string>
+    <string name="download_latex_ocr">Formülleri tanımak için RapidLaTeXOCR\'ı indirin.</string>
+    <string name="refine_background_edges">Kenarları hassaslaştır</string>
+    <string name="refine_background_edges_sub">Arka planı kaldırdıktan sonra saçları, kürkleri ve yarı saydam kenarları iyileştirin.</string>
+    <string name="lightglue_option">Akıllı eşleştirme</string>
+    <string name="lightglue_option_sub">Çakışan fotoğrafları eşleştirmek için ALIKED ve LightGlue kullanın.</string>
+    <string name="rife_smooth_animation">Akıcı animasyon ×2</string>
+    <string name="rife_smooth_animation_sub">Süreyi koruyarak bitişik kareler arasında kareler oluşturun.</string>
+    <string name="lpips_distance">LPIPS\'ler</string>
+    <string name="lpips_distance_sub">Algısal farkı ölçün. Düşük puanlar orijinale daha yakındır.</string>
+    <string name="model_download_required_sub">%1$s Bu özelliği kullanmak için uygulama Hugging Face\'ten gerekli modeli (~%2$d MB) indirecek</string>
 </resources>

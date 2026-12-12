@@ -9454,4 +9454,19 @@
     <string name="palette_export_include_names_sub">Tên được lưu ở định dạng bảng màu hỗ trợ chúng</string>
     <string name="model_ram_title">RAM được đề xuất</string>
     <string name="model_ram_recommended">Ứng dụng có thể gặp sự cố do thiết bị của bạn có ít hơn %1$d GB RAM được đề xuất.</string>
+    <string name="model_informative_drawings">Biến ảnh thành bản vẽ đường nét.</string>
+    <string name="model_scratch_removal">Phát hiện vết xước trên ảnh cũ và lấp đầy chúng bằng LaMa.</string>
+    <string name="model_nafnet_sidd">Giảm nhiễu trong ảnh chụp bằng điện thoại thông minh.</string>
+    <string name="model_deh264_realplksr">Giảm hiện tượng nén trong khung hình video và ảnh.</string>
+    <string name="latex">Mủ cao su</string>
+    <string name="download_latex_ocr">Tải RapidLaTeXOCR để nhận dạng công thức.</string>
+    <string name="refine_background_edges">Tinh chỉnh các cạnh</string>
+    <string name="refine_background_edges_sub">Tinh chỉnh tóc, lông và các cạnh mờ sau khi xóa nền.</string>
+    <string name="lightglue_option">Kết hợp thông minh</string>
+    <string name="lightglue_option_sub">Sử dụng ALIKED và LightGlue để khớp các ảnh chồng chéo.</string>
+    <string name="rife_smooth_animation">Hoạt hình mượt mà ×2</string>
+    <string name="rife_smooth_animation_sub">Tạo khung giữa các khung liền kề trong khi vẫn giữ nguyên thời lượng.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Đo lường sự khác biệt về nhận thức Điểm thấp hơn gần với bản gốc hơn.</string>
+    <string name="model_download_required_sub">%1$s Để sử dụng tính năng này, ứng dụng sẽ tải xuống mẫu được yêu cầu (~%2$d MB) từ Ôm mặt</string>
 </resources>

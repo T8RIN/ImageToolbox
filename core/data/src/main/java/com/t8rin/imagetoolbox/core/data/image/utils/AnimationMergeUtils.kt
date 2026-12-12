@@ -29,7 +29,7 @@ data class AnimationFrame(
     val durationMillis: Int
 )
 
-fun List<AnimationFrame>.transformForMerge(item: AnimationMergeItem): List<AnimationFrame> {
+fun <T> List<T>.transformForMerge(item: AnimationMergeItem): List<T> {
     val transformed = if (item.reverse) reversed() else this
     return if (item.boomerang && transformed.size > 1) {
         transformed + transformed.dropLast(1).reversed()

@@ -9457,4 +9457,19 @@
     <string name="palette_export_include_names_sub">Nazwy są zapisywane w formatach palet, które je obsługują</string>
     <string name="model_ram_title">Zalecana pamięć RAM</string>
     <string name="model_ram_recommended">Aplikacja może ulec awarii, ponieważ na Twoim urządzeniu jest mniej niż zalecane %1$d GB pamięci RAM.</string>
+    <string name="model_informative_drawings">Zamienia zdjęcia w rysunki liniowe.</string>
+    <string name="model_scratch_removal">Wykrywa rysy na starych zdjęciach i wypełnia je LaMa.</string>
+    <string name="model_nafnet_sidd">Redukuje szumy na zdjęciach robionych smartfonem.</string>
+    <string name="model_deh264_realplksr">Redukuje artefakty kompresji w klatkach wideo i zdjęciach.</string>
+    <string name="latex">Lateks</string>
+    <string name="download_latex_ocr">Pobierz RapidLaTeXOCR, aby rozpoznawać formuły.</string>
+    <string name="refine_background_edges">Popraw krawędzie</string>
+    <string name="refine_background_edges_sub">Popraw włosy, futro i przezroczyste krawędzie po usunięciu tła.</string>
+    <string name="lightglue_option">Inteligentne dopasowanie</string>
+    <string name="lightglue_option_sub">Użyj ALIKED i LightGlue, aby dopasować nakładające się zdjęcia.</string>
+    <string name="rife_smooth_animation">Płynna animacja ×2</string>
+    <string name="rife_smooth_animation_sub">Generuj klatki pomiędzy sąsiednimi klatkami, zachowując czas trwania.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Zmierz różnicę w postrzeganiu. Niższe wyniki są bliższe oryginałowi.</string>
+    <string name="model_download_required_sub">%1$s Aby skorzystać z tej funkcji, aplikacja pobierze wymagany model (~%2$d MB) z Hugging Face</string>
 </resources>

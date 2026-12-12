@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">Les noms sont enregistrés dans des formats de palette qui les prennent en charge</string>
     <string name="model_ram_title">RAM recommandée</string>
     <string name="model_ram_recommended">L\'application peut planter car votre appareil dispose de moins de %1$d Go de RAM recommandés.</string>
+    <string name="model_informative_drawings">Transforme les photos en dessins au trait.</string>
+    <string name="model_scratch_removal">Détecte les rayures sur les vieilles photos et les remplit de LaMa.</string>
+    <string name="model_nafnet_sidd">Réduit le bruit des photos prises avec un smartphone.</string>
+    <string name="model_deh264_realplksr">Réduit les artefacts de compression dans les images vidéo et les photos.</string>
+    <string name="latex">Latex</string>
+    <string name="download_latex_ocr">Téléchargez RapidLaTeXOCR pour reconnaître les formules.</string>
+    <string name="refine_background_edges">Affiner les bords</string>
+    <string name="refine_background_edges_sub">Affinez les cheveux, la fourrure et les bords translucides après avoir retiré l\'arrière-plan.</string>
+    <string name="lightglue_option">Correspondance intelligente</string>
+    <string name="lightglue_option_sub">Utilisez ALIKED et LightGlue pour faire correspondre les photos qui se chevauchent.</string>
+    <string name="rife_smooth_animation">Animation fluide ×2</string>
+    <string name="rife_smooth_animation_sub">Générez des images entre des images adjacentes tout en conservant la durée.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Mesurez la différence de perception. Les scores inférieurs sont plus proches de l\'original.</string>
+    <string name="model_download_required_sub">%1$s Pour utiliser cette fonctionnalité, l\'application téléchargera le modèle requis (~%2$d Mo) depuis Hugging Face.</string>
 </resources>

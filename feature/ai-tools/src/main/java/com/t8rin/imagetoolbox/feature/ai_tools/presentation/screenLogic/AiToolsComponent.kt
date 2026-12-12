@@ -220,7 +220,11 @@ class AiToolsComponent @AssistedInject internal constructor(
         componentScope.launch {
             _isImageLoading.update { true }
 
-            when (val result = aiToolsRepository.importModel(uri.toString())) {
+            val result = runSuspendCatching {
+                aiToolsRepository.importModel(uri.toString())
+            }.getOrElse { SaveResult.Error.Exception(it) }
+
+            when (result) {
                 is SaveResult.Skipped -> {
                     AppToastHost.showToast(
                         message = getString(R.string.model_already_downloaded),

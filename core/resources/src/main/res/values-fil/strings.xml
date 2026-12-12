@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">Ang mga pangalan ay naka-save sa mga palette na format na sumusuporta sa kanila</string>
     <string name="model_ram_title">Inirerekomenda ang RAM</string>
     <string name="model_ram_recommended">Maaaring mag-crash ang app dahil mas mababa ang iyong device kaysa sa inirerekomendang %1$d GB ng RAM.</string>
+    <string name="model_informative_drawings">Ginagawang line drawing ang mga larawan.</string>
+    <string name="model_scratch_removal">Nakikita ang mga gasgas sa mga lumang larawan at pinupuno ang mga ito ng LaMa.</string>
+    <string name="model_nafnet_sidd">Binabawasan ang ingay sa mga larawang kinunan gamit ang isang smartphone.</string>
+    <string name="model_deh264_realplksr">Binabawasan ang mga artifact ng compression sa mga video frame at larawan.</string>
+    <string name="latex">LaTeX</string>
+    <string name="download_latex_ocr">I-download ang RapidLaTeXOCR para makilala ang mga formula.</string>
+    <string name="refine_background_edges">Pinuhin ang mga gilid</string>
+    <string name="refine_background_edges_sub">Pinuhin ang buhok, balahibo at translucent na mga gilid pagkatapos alisin ang background.</string>
+    <string name="lightglue_option">Smart matching</string>
+    <string name="lightglue_option_sub">Gumamit ng ALIKED at LightGlue upang tumugma sa mga magkakapatong na larawan.</string>
+    <string name="rife_smooth_animation">Makinis na animation ×2</string>
+    <string name="rife_smooth_animation_sub">Bumuo ng mga frame sa pagitan ng mga katabing frame habang pinapanatili ang tagal.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Sukatin ang perceptual difference. Ang mas mababang mga marka ay mas malapit sa orihinal.</string>
+    <string name="model_download_required_sub">%1$s Upang magamit ang feature na ito, ida-download ng app ang kinakailangang modelo (~%2$d MB) mula sa Hugging Face</string>
 </resources>

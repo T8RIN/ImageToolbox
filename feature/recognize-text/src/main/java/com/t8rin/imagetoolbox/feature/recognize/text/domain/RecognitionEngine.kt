@@ -20,5 +20,6 @@ package com.t8rin.imagetoolbox.feature.recognize.text.domain
 enum class RecognitionEngine {
     Tesseract,
     PaddleOCRv5,
-    PaddleOCRv6
+    PaddleOCRv6,
+    LaTeX
 }

@@ -29,6 +29,7 @@ import com.t8rin.imagetoolbox.core.domain.image.ShareProvider
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadManager
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
 import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
+import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.createZip
 import com.t8rin.imagetoolbox.core.utils.putEntry
@@ -45,6 +46,7 @@ import com.t8rin.imagetoolbox.feature.recognize.text.domain.TessConstants
 import com.t8rin.imagetoolbox.feature.recognize.text.domain.TessParams
 import com.t8rin.imagetoolbox.feature.recognize.text.domain.TextRecognitionResult
 import com.t8rin.neural_tools.ocr.PaddleOCR
+import com.t8rin.neural_tools.ocr.RapidLaTeXOcr
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.map
@@ -96,6 +98,19 @@ internal class AndroidImageTextReader @Inject constructor(
 
         val image = model as? Bitmap ?: (imageGetter.getImage(model) ?: return@withContext empty)
 
+        if (recognitionEngine == RecognitionEngine.LaTeX) {
+            if (!RapidLaTeXOcr.isDownloaded()) return@withContext TextRecognitionResult.NoModelData
+            return@withContext runSuspendCatching {
+                TextRecognitionResult.Success(
+                    RecognitionData(
+                        text = RapidLaTeXOcr.recognize(image),
+                        accuracy = null,
+                        hocr = ""
+                    )
+                )
+            }.getOrElse { TextRecognitionResult.Error(it) }
+        }
+
         if (recognitionEngine == RecognitionEngine.PaddleOCRv5 || recognitionEngine == RecognitionEngine.PaddleOCRv6) {
             return@withContext runCatching {
                 PaddleOCR.recognize(
@@ -109,7 +124,7 @@ internal class AndroidImageTextReader @Inject constructor(
                             hocr = result.hocr
                         )
                     )
-                } ?: TextRecognitionResult.NoPaddleData
+                } ?: TextRecognitionResult.NoModelData
             }.getOrElse {
                 TextRecognitionResult.Error(it)
             }
@@ -151,11 +166,9 @@ internal class AndroidImageTextReader @Inject constructor(
                 parameters.tessParamList.forEach { param ->
                     setVariable(param.key, param.stringValue)
                 }
-                runCatching {
-                    parameters.tessCustomParams.trim().removePrefix("--").split("--").forEach { s ->
-                        val (key, value) = s.trim().split(" ").filter { it.isNotEmpty() }
-                        setVariable(key, value)
-                    }
+                parameters.tessCustomParams.split("--").forEach { param ->
+                    val parts = param.trim().split(' ', limit = 2)
+                    if (parts.size == 2) setVariable(parts[0], parts[1].trimStart())
                 }
 
                 setImage(image.copy(Bitmap.Config.ARGB_8888, false))
@@ -194,9 +207,16 @@ internal class AndroidImageTextReader @Inject constructor(
         model: PaddleOCRModel
     ): Boolean = PaddleOCR.isModelDownloaded(model.toNeural())
 
-    override fun downloadPaddleOCRModel(
-        model: PaddleOCRModel
-    ) = PaddleOCR.startDownload(model.toNeural()).map {
+    override fun downloadRecognitionModel(
+        engine: RecognitionEngine,
+        paddleModel: PaddleOCRModel
+    ) = when (engine) {
+        RecognitionEngine.LaTeX -> RapidLaTeXOcr.startDownload()
+        RecognitionEngine.PaddleOCRv5, RecognitionEngine.PaddleOCRv6 ->
+            PaddleOCR.startDownload(engine.toPaddleModel(paddleModel))
+
+        RecognitionEngine.Tesseract -> error("Tesseract uses language training data")
+    }.map {
         DownloadProgress(
             currentPercent = it.currentPercent,
             currentTotalSize = it.currentTotalSize
@@ -327,7 +347,7 @@ internal class AndroidImageTextReader @Inject constructor(
                     languageCode = lang
                 ).absolutePath,
                 onProgress = ::trySend,
-                onFinish = { close() }
+                onFinish = { close(it) }
             )
         }.collect { progress ->
             onProgress(progress)

@@ -228,6 +228,20 @@ class ImageScalingTest {
         )
     }
 
+    @Test
+    fun automaticModesKeepFeatureMatchingWhenSaved() {
+        for (mode in listOf(StitchMode.Auto(), StitchMode.Screenshot(), StitchMode.Panorama())) {
+            val selected = mode.copyWithDrops(useLightGlue = true).copyWithDrops(topDrop = 17)
+            val saved = CombiningParams(stitchMode = selected).toSavable()
+            assertEquals(selected, saved.toParams().stitchMode)
+            val previous = saved.copy(stitchMode = saved.stitchMode.substringBeforeLast('_'))
+            assertEquals(
+                selected.copyWithDrops(useLightGlue = false),
+                previous.toParams().stitchMode
+            )
+        }
+    }
+
     private fun combiner(
         getter: ImageGetter<Bitmap>,
         scaler: ImageScaler<Bitmap>

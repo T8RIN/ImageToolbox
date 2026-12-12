@@ -47,6 +47,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.updateProgress
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
+import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
@@ -54,6 +55,7 @@ import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifConverter
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifMergeItem
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifMergeParams
 import com.t8rin.imagetoolbox.feature.gif_tools.domain.GifParams
+import com.t8rin.neural_tools.animation.Rife
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -74,11 +76,7 @@ class GifToolsComponent @AssistedInject internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext) {
 
-    init {
-        debounce {
-            initialType?.let(::setType)
-        }
-    }
+    val rifeModel = DownloadableModelHolder(componentScope, Rife.model)
 
     private val _type: MutableState<Screen.GifTools.Type?> = mutableStateOf(null)
     val type by _type
@@ -120,6 +118,23 @@ class GifToolsComponent @AssistedInject internal constructor(
 
     private val _webpQuality: MutableState<Quality.Base> = mutableStateOf(Quality.Base())
     val webpQuality by _webpQuality
+
+    init {
+        debounce {
+            initialType?.let(::setType)
+        }
+        componentScope.launch {
+            rifeModel.availability.collect {
+                if (!rifeModel.isDownloaded) {
+                    if (params.interpolateFrames) _params.value =
+                        params.copy(interpolateFrames = false)
+                    if (mergeParams.interpolateFrames) {
+                        _mergeParams.value = mergeParams.copy(interpolateFrames = false)
+                    }
+                }
+            }
+        }
+    }
 
     fun setType(type: Screen.GifTools.Type) {
         when (type) {

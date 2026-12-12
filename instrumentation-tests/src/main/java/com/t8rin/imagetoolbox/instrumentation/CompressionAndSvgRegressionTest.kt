@@ -39,6 +39,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayInputStream
@@ -97,6 +98,12 @@ class CompressionAndSvgRegressionTest {
                 },
                 testProxy { _, _ -> "image.jpg" }, TestDispatchers
             ).apply {
+                setMeasureLpips(true)
+                undo()
+                assertFalse(measureLpips)
+                redo()
+                assertTrue(measureLpips)
+                setMeasureLpips(false)
                 CompressionLabComponent.DefaultFormats.drop(1).forEach(::toggleFormat)
                 setSearchMode(CompressionSearchMode.TargetSize)
                 setTargetSizeKb(12)

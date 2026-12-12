@@ -273,15 +273,15 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     private val _downloadDialogData = mutableStateOf<List<UiDownloadData>>(emptyList())
     val downloadDialogData by _downloadDialogData
 
-    private val _showPaddleDownloadDialog = mutableStateOf(false)
-    val showPaddleDownloadDialog by _showPaddleDownloadDialog
+    private val _showModelDownloadDialog = mutableStateOf(false)
+    val showModelDownloadDialog by _showModelDownloadDialog
 
     fun clearDownloadDialogData() {
         _downloadDialogData.update { emptyList() }
     }
 
-    fun clearPaddleDownloadDialog() {
-        _showPaddleDownloadDialog.update { false }
+    fun clearModelDownloadDialog() {
+        _showModelDownloadDialog.update { false }
     }
 
     fun showSelectionTypeSheet(uris: List<Uri>) {
@@ -401,6 +401,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
         recognitionJob = componentScope.launch {
             delay(400)
             _isSaving.update { true }
+            _done.update { 0 }
             when (type) {
                 is Screen.RecognizeText.Type.WriteToFile -> {
                     val txtString = StringBuilder()
@@ -443,7 +444,8 @@ class RecognizeTextComponent @AssistedInject internal constructor(
                         }.getOrNull()?.let { data ->
                             val txtString = when (val result = data.image.readText()) {
                                 is TextRecognitionResult.Error -> {
-                                    result.throwable.message ?: ""
+                                    results.add(SaveResult.Error.Exception(result.throwable))
+                                    return@let
                                 }
 
                                 is TextRecognitionResult.NoData -> {
@@ -451,8 +453,8 @@ class RecognizeTextComponent @AssistedInject internal constructor(
                                     return@launch
                                 }
 
-                                is TextRecognitionResult.NoPaddleData -> {
-                                    _showPaddleDownloadDialog.update { true }
+                                is TextRecognitionResult.NoModelData -> {
+                                    _showModelDownloadDialog.update { true }
                                     return@launch
                                 }
 
@@ -480,8 +482,8 @@ class RecognizeTextComponent @AssistedInject internal constructor(
                                     oneTimeSaveLocationUri = oneTimeSaveLocationUri
                                 )
                             )
-                            _done.update { it + 1 }
                         }
+                        _done.update { it + 1 }
                     }
 
                     parseSaveResults(results.onSuccess(::registerSave))
@@ -601,8 +603,8 @@ class RecognizeTextComponent @AssistedInject internal constructor(
                         _downloadDialogData.update { result.data.map(DownloadData::toUi) }
                     }
 
-                    is TextRecognitionResult.NoPaddleData -> {
-                        _showPaddleDownloadDialog.update { true }
+                    is TextRecognitionResult.NoModelData -> {
+                        _showModelDownloadDialog.update { true }
                     }
 
                     is TextRecognitionResult.Success -> {
@@ -671,25 +673,21 @@ class RecognizeTextComponent @AssistedInject internal constructor(
         }
     }
 
-    fun downloadPaddleData(
+    fun downloadRecognitionModel(
         onProgress: (DownloadProgress) -> Unit,
         onComplete: () -> Unit
     ) {
         componentScope.launch {
             runSuspendCatching {
-                imageTextReader.downloadPaddleOCRModel(paddleOCRModel).collect { progress ->
-                    onProgress(
-                        DownloadProgress(
-                            currentPercent = progress.currentPercent,
-                            currentTotalSize = progress.currentTotalSize
-                        )
-                    )
-                }
+                imageTextReader.downloadRecognitionModel(recognitionEngine, paddleOCRModel)
+                    .collect(onProgress)
             }.onSuccess {
-                _paddleOCRModelsUpdateKey.update { it + 1 }
+                if (recognitionEngine != RecognitionEngine.LaTeX) {
+                    _paddleOCRModelsUpdateKey.update { it + 1 }
+                }
                 onComplete()
-            }.also {
-                clearPaddleDownloadDialog()
+            }.onFailure(AppToastHost::showFailureToast).also {
+                clearModelDownloadDialog()
             }
         }
     }
@@ -703,21 +701,26 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     ) {
         componentScope.launch {
             downloadMutex.withLock {
-                imageTextReader.downloadTrainingData(
-                    type = type,
-                    languageCode = languageCode,
-                    onProgress = onProgress
-                )
-                loadLanguages {
-                    settingsManager.setInitialOCRLanguageCodes(
-                        selectedLanguages.filter {
-                            it.downloaded.isNotEmpty()
-                        }.map { it.code }.ifEmpty {
-                            listOf(OCRLanguage.Default.code)
-                        }
+                runSuspendCatching {
+                    imageTextReader.downloadTrainingData(
+                        type = type,
+                        languageCode = languageCode,
+                        onProgress = onProgress
                     )
+                }.onSuccess {
+                    loadLanguages {
+                        settingsManager.setInitialOCRLanguageCodes(
+                            selectedLanguages.filter {
+                                it.downloaded.isNotEmpty()
+                            }.map { it.code }.ifEmpty {
+                                listOf(OCRLanguage.Default.code)
+                            }
+                        )
+                    }
+                    onComplete()
+                }.onFailure(AppToastHost::showFailureToast).also {
+                    clearDownloadDialogData()
                 }
-                onComplete()
             }
         }
     }
@@ -892,6 +895,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
         recognitionJob = componentScope.launch {
             delay(400)
             _isSaving.update { true }
+            _done.update { 0 }
             when (type) {
                 is Screen.RecognizeText.Type.WriteToFile -> {
                     val txtString = StringBuilder()
@@ -925,6 +929,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
 
                 is Screen.RecognizeText.Type.WriteToMetadata -> {
                     val cachedUris = mutableListOf<String>()
+                    val errors = mutableListOf<SaveResult.Error>()
 
                     _left.update { uris.size }
 
@@ -935,7 +940,8 @@ class RecognizeTextComponent @AssistedInject internal constructor(
                             data.image.readText().also { result ->
                                 val txtString = when (result) {
                                     is TextRecognitionResult.Error -> {
-                                        result.throwable.message ?: ""
+                                        errors.add(SaveResult.Error.Exception(result.throwable))
+                                        return@also
                                     }
 
                                     is TextRecognitionResult.NoData -> {
@@ -943,8 +949,8 @@ class RecognizeTextComponent @AssistedInject internal constructor(
                                         return@launch
                                     }
 
-                                    is TextRecognitionResult.NoPaddleData -> {
-                                        _showPaddleDownloadDialog.update { true }
+                                    is TextRecognitionResult.NoModelData -> {
+                                        _showModelDownloadDialog.update { true }
                                         return@launch
                                     }
 
@@ -984,11 +990,12 @@ class RecognizeTextComponent @AssistedInject internal constructor(
                                     cachedUris.add(uri)
                                 }
 
-                                _done.update { it + 1 }
                             }
                         }
+                        _done.update { it + 1 }
                     }
 
+                    if (errors.isNotEmpty()) parseSaveResults(errors)
                     shareProvider.shareUris(cachedUris)
                 }
 
@@ -1037,8 +1044,8 @@ class RecognizeTextComponent @AssistedInject internal constructor(
                 return false
             }
 
-            is TextRecognitionResult.NoPaddleData -> {
-                _showPaddleDownloadDialog.update { true }
+            is TextRecognitionResult.NoModelData -> {
+                _showModelDownloadDialog.update { true }
                 return false
             }
 
@@ -1046,8 +1053,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
                 builder.apply {
                     append("${done + 1} - ")
                     append("[${filenameCreator.getFilename(uri.toString())}]")
-                    append(" ")
-                    append(getString(R.string.accuracy, data.accuracy))
+                    data.accuracy?.let { append(" ").append(getString(R.string.accuracy, it)) }
                     append("\n\n")
                     append(data.text.ifEmpty { getString(R.string.picture_has_no_text) })
                     append("\n\n")
@@ -1150,15 +1156,18 @@ class RecognizeTextComponent @AssistedInject internal constructor(
 
         uris.forEachIndexed { index, uri ->
             val data = when (val result = uri.readText()) {
-                is TextRecognitionResult.Error -> return null
+                is TextRecognitionResult.Error -> {
+                    AppToastHost.showFailureToast(result.throwable)
+                    return null
+                }
 
                 is TextRecognitionResult.NoData -> {
                     onRequestDownload(result.data)
                     return null
                 }
 
-                is TextRecognitionResult.NoPaddleData -> {
-                    _showPaddleDownloadDialog.update { true }
+                is TextRecognitionResult.NoModelData -> {
+                    _showModelDownloadDialog.update { true }
                     return null
                 }
 

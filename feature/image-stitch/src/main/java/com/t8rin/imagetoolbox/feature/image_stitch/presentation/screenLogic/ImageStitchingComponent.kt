@@ -23,6 +23,7 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshotFlow
 import androidx.core.net.toUri
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
@@ -43,6 +44,7 @@ import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.domain.utils.update
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
+import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
@@ -55,11 +57,13 @@ import com.t8rin.imagetoolbox.feature.image_stitch.domain.StitchMode
 import com.t8rin.imagetoolbox.feature.image_stitch.domain.toParams
 import com.t8rin.imagetoolbox.feature.image_stitch.domain.toSavable
 import com.t8rin.imagetoolbox.feature.image_stitch.presentation.screenLogic.ImageStitchingComponent.HistorySnapshot
+import com.t8rin.neural_tools.stitch.LightGlue
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.merge
 
 class ImageStitchingComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
@@ -76,6 +80,8 @@ class ImageStitchingComponent @AssistedInject internal constructor(
     dispatchersHolder = dispatchersHolder,
     componentContext = componentContext
 ) {
+
+    val lightGlueModel = DownloadableModelHolder(componentScope, LightGlue.model)
 
     private val _imageSize: MutableState<IntegerSize> = mutableStateOf(IntegerSize(0, 0))
     val imageSize by _imageSize
@@ -96,7 +102,13 @@ class ImageStitchingComponent @AssistedInject internal constructor(
         scope = componentScope,
         initial = CombiningParams().toSavable()
     )
-    val combiningParams: CombiningParams get() = _combiningParams.get().toParams()
+    val combiningParams: CombiningParams
+        get() {
+            val params = _combiningParams.get().toParams()
+            return if (params.stitchMode.useLightGlue && !lightGlueModel.isDownloaded) {
+                params.copy(stitchMode = params.stitchMode.copyWithDrops(useLightGlue = false))
+            } else params
+        }
 
     private val _imageByteSize: MutableState<Long?> = mutableStateOf(null)
     val imageByteSize by _imageByteSize
@@ -107,6 +119,19 @@ class ImageStitchingComponent @AssistedInject internal constructor(
     init {
         debounce {
             initialUris?.let(::updateUris)
+        }
+        componentScope.launch {
+            merge(
+                lightGlueModel.availability,
+                snapshotFlow { _combiningParams.get().toParams().stitchMode.useLightGlue }
+            ).collect {
+                if (!lightGlueModel.isDownloaded && _combiningParams.get()
+                        .toParams().stitchMode.useLightGlue
+                ) {
+                    _combiningParams.set(combiningParams.toSavable())
+                    calculatePreview(true)
+                }
+            }
         }
     }
 

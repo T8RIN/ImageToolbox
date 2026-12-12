@@ -9456,4 +9456,19 @@
     <string name="palette_export_include_names_sub">Имена се чувају у форматима палета који их подржавају</string>
     <string name="model_ram_title">Препоручена РАМ меморија</string>
     <string name="model_ram_recommended">Апликација може да се сруши јер ваш уређај има мање од препоручених %1$d ГБ РАМ-а.</string>
+    <string name="model_informative_drawings">Претвара фотографије у линијске цртеже.</string>
+    <string name="model_scratch_removal">Открива огреботине на старим фотографијама и попуњава их ЛаМа.</string>
+    <string name="model_nafnet_sidd">Смањује шум на фотографијама снимљеним паметним телефоном.</string>
+    <string name="model_deh264_realplksr">Смањује артефакте компресије у видео оквирима и фотографијама.</string>
+    <string name="latex">ЛаТеКс</string>
+    <string name="download_latex_ocr">Преузмите РапидЛаТеКСОЦР да бисте препознали формуле.</string>
+    <string name="refine_background_edges">Пречистите ивице</string>
+    <string name="refine_background_edges_sub">Пречистите косу, крзно и прозирне ивице након уклањања позадине.</string>
+    <string name="lightglue_option">Паметно подударање</string>
+    <string name="lightglue_option_sub">Користите АЛИКЕД и ЛигхтГлуе да бисте ускладили фотографије које се преклапају.</string>
+    <string name="rife_smooth_animation">Глатка анимација ×2</string>
+    <string name="rife_smooth_animation_sub">Генеришите оквире између суседних кадрова уз задржавање трајања.</string>
+    <string name="lpips_distance">ЛПИПС</string>
+    <string name="lpips_distance_sub">Измерите разлику у перцепцији. Нижи резултати су ближи оригиналу.</string>
+    <string name="model_download_required_sub">%1$s Да би користила ову функцију, апликација ће преузети потребни модел (~%2$d МБ) са Хуггинг Фаце-а</string>
 </resources>

@@ -40,6 +40,7 @@ internal class ModelInfo(
 
     val inputName: String = inputTensor.name
     val inputChannels: Int = inputTensor.channels
+    val maxImageSide = 1024.takeIf { model.isInformativeDrawing }
     val isScuNet = model.name.startsWith("scunet_")
     val outputChannels: Int = session.outputInfo
         .firstImageTensor()
@@ -49,7 +50,7 @@ internal class ModelInfo(
     val expectedWidth: Int? = inputTensor.width
     val expectedHeight: Int? = inputTensor.height
     val isScuNetColor = model.name.startsWith("scunet_color")
-    val isNonChunkable = model.isNonChunkable || disableChunking
+    val isNonChunkable = model.isNonChunkable || (disableChunking && model.fixedTileSize == null)
 
     val minSpatialSize = spatialSizeMap.entries.find {
         model.name.contains(it.key)
@@ -61,6 +62,7 @@ internal class ModelInfo(
 
     val tileLimit = run {
         if (isNonChunkable) return@run Int.MAX_VALUE
+        model.fixedTileSize?.let { return@run it }
 
         val chunkSize = if (isScuNet) {
             minOf(chunkSize, 256)

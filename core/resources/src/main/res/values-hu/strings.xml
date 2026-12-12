@@ -9455,4 +9455,19 @@
     <string name="palette_export_include_names_sub">A neveket a rendszer az őket támogató palettaformátumba menti</string>
     <string name="model_ram_title">Ajánlott RAM</string>
     <string name="model_ram_recommended">Az alkalmazás összeomolhat, mert eszközének kevesebb, mint az ajánlott %1$d GB RAM-ja van.</string>
+    <string name="model_informative_drawings">A fényképeket vonalas rajzokká alakítja.</string>
+    <string name="model_scratch_removal">Érzékeli a karcolásokat a régi fényképeken, és feltölti őket LaMa-val.</string>
+    <string name="model_nafnet_sidd">Csökkenti a zajt az okostelefonnal készített fényképeken.</string>
+    <string name="model_deh264_realplksr">Csökkenti a tömörítési műtermékeket a videókockákban és a fényképekben.</string>
+    <string name="latex">Latex</string>
+    <string name="download_latex_ocr">Töltse le a RapidLaTeXOCR-t a képletek felismeréséhez.</string>
+    <string name="refine_background_edges">Finomítsa az éleket</string>
+    <string name="refine_background_edges_sub">A háttér eltávolítása után finomítsa a hajat, a szőrzetet és az áttetsző széleket.</string>
+    <string name="lightglue_option">Intelligens párosítás</string>
+    <string name="lightglue_option_sub">Használja az ALIKED-et és a LightGlue-t az átfedő fotók párosításához.</string>
+    <string name="rife_smooth_animation">Sima animáció ×2</string>
+    <string name="rife_smooth_animation_sub">Képkockákat generál a szomszédos képkockák között, miközben megtartja az időtartamot.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Mérje meg az észlelési különbséget. Az alacsonyabb pontszámok közelebb állnak az eredetihez.</string>
+    <string name="model_download_required_sub">%1$s A funkció használatához az alkalmazás letölti a szükséges modellt (~%2$d MB) a Hugging Face webhelyről</string>
 </resources>

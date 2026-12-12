@@ -231,6 +231,7 @@ fun ImageStitchingContent(
                 )
                 StitchModeSelector(
                     value = stitchMode,
+                    lightGlueModel = component.lightGlueModel,
                     onValueChange = component::setStitchMode
                 )
                 AnimatedVisibility(

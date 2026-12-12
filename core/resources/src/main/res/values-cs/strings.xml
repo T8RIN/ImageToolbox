@@ -9457,4 +9457,19 @@
     <string name="palette_export_include_names_sub">Jména jsou uložena ve formátech palet, které je podporují</string>
     <string name="model_ram_title">Doporučená RAM</string>
     <string name="model_ram_recommended">Aplikace může selhat, protože vaše zařízení má méně než doporučených %1$d GB paměti RAM.</string>
+    <string name="model_informative_drawings">Promění fotografie na perokresby.</string>
+    <string name="model_scratch_removal">Detekuje škrábance na starých fotografiích a vyplní je LaMa.</string>
+    <string name="model_nafnet_sidd">Snižuje šum na fotografiích pořízených chytrým telefonem.</string>
+    <string name="model_deh264_realplksr">Snižuje kompresní artefakty ve snímcích videa a fotografií.</string>
+    <string name="latex">Latex</string>
+    <string name="download_latex_ocr">Stáhněte si RapidLaTeXOCR pro rozpoznávání vzorců.</string>
+    <string name="refine_background_edges">Upřesněte okraje</string>
+    <string name="refine_background_edges_sub">Upravte vlasy, srst a průsvitné okraje po odstranění pozadí.</string>
+    <string name="lightglue_option">Inteligentní párování</string>
+    <string name="lightglue_option_sub">Použijte ALIKED a LightGlue pro spárování překrývajících se fotografií.</string>
+    <string name="rife_smooth_animation">Plynulá animace ×2</string>
+    <string name="rife_smooth_animation_sub">Generujte snímky mezi sousedními snímky při zachování doby trvání.</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="lpips_distance_sub">Změřte rozdíl ve vnímání. Nižší skóre se blíží originálu.</string>
+    <string name="model_download_required_sub">%1$s Chcete-li použít tuto funkci, aplikace stáhne požadovaný model (~%2$d MB) z Hugging Face</string>
 </resources>

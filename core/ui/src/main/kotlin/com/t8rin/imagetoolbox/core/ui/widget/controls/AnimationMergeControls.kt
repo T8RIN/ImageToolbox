@@ -64,6 +64,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Repeat
 import com.t8rin.imagetoolbox.core.resources.icons.RepeatOne
 import com.t8rin.imagetoolbox.core.resources.icons.RotateLeft
 import com.t8rin.imagetoolbox.core.resources.icons.Timelapse
+import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.rememberFilename
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
@@ -73,6 +74,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.DownloadablePreferenceRowSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.core.utils.appContext
@@ -93,7 +95,8 @@ fun AnimationMergeControls(
     onRemoveAt: (Int) -> Unit,
     onUpdateItem: (Uri, Boolean?, Boolean?) -> Unit,
     onUpdateParams: (AnimationMergeParams) -> Unit,
-    onNavigate: (Screen) -> Unit
+    onNavigate: (Screen) -> Unit,
+    rifeModel: DownloadableModelHolder? = null
 ) {
     val addPicker = rememberFilePicker(
         mimeType = mimeType,
@@ -187,7 +190,9 @@ fun AnimationMergeControls(
                     AnimatedVisibility(visible = expanded, modifier = Modifier.fillMaxWidth()) {
                         Column(
                             verticalArrangement = Arrangement.spacedBy(4.dp),
-                            modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 12.dp)
                         ) {
                             PreferenceRowSwitch(
                                 title = stringResource(R.string.reverse),
@@ -215,6 +220,14 @@ fun AnimationMergeControls(
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
+        rifeModel?.let {
+            AnimationInterpolationSwitch(
+                model = it,
+                checked = params.interpolateFrames,
+                onCheckedChange = { checked -> onUpdateParams(params.copy(interpolateFrames = checked)) }
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+        }
         PreferenceRowSwitch(
             title = stringResource(R.string.normalize_gif_frames),
             subtitle = stringResource(R.string.normalize_gif_frames_sub),
@@ -258,4 +271,22 @@ fun AnimationMergeControls(
             shape = ShapeDefaults.extraLarge
         )
     }
+}
+
+@Composable
+fun AnimationInterpolationSwitch(
+    model: DownloadableModelHolder,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit
+) {
+    DownloadablePreferenceRowSwitch(
+        model = model,
+        title = stringResource(R.string.rife_smooth_animation),
+        subtitle = stringResource(R.string.rife_smooth_animation_sub),
+        startIcon = Icons.Outlined.Timelapse,
+        checked = checked,
+        onClick = onCheckedChange,
+        shape = ShapeDefaults.extraLarge,
+        modifier = Modifier.fillMaxWidth()
+    )
 }
