@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="zoom">Priblíženie obrázka</string>
     <string name="smth_went_wrong">Niečo sa pokazilo: %1$s</string>
     <string name="size">Veľkosť %1$s</string>
@@ -9457,12 +9456,9 @@
     <string name="palette_export_include_names_sub">Názvy sú uložené vo formátoch paliet, ktoré ich podporujú</string>
     <string name="model_ram_title">Odporúčaná RAM</string>
     <string name="model_ram_recommended">Aplikácia môže zlyhať, pretože vaše zariadenie má menej ako odporúčaných %1$d GB pamäte RAM.</string>
-    <string name="model_informative_drawings" />
     <string name="model_scratch_removal">Detekuje škrabance na starých fotografiách a vypĺňa ich LaMa.</string>
-    <string name="model_nafnet_sidd" />
     <string name="model_deh264_realplksr">Znižuje kompresné artefakty vo videách a fotografiách.</string>
     <string name="latex">LaTeX</string>
-    <string name="download_latex_ocr" />
     <string name="refine_background_edges">Upravte okraje</string>
     <string name="refine_background_edges_sub">Upravte vlasy, kožušinu a priesvitné okraje po odstránení pozadia.</string>
     <string name="lightglue_option">Inteligentné párovanie</string>
@@ -9470,6 +9466,5 @@
     <string name="rife_smooth_animation">Plynulá animácia ×2</string>
     <string name="rife_smooth_animation_sub">Generujte snímky medzi susednými snímkami pri zachovaní trvania.</string>
     <string name="lpips_distance">LPIPS</string>
-    <string name="lpips_distance_sub" />
     <string name="model_download_required_sub">%1$s Ak chcete použiť túto funkciu, aplikácia stiahne požadovaný model (~%2$d MB) z Hugging Face</string>
 </resources>

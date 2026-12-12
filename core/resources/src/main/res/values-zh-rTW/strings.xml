@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="size">大小 %1$s</string>
     <string name="loading">載入中…</string>
     <string name="no_exif">沒有發現 EXIF 資料</string>
@@ -9455,18 +9454,10 @@
     <string name="model_ram_title">推薦記憶體</string>
     <string name="model_ram_recommended">由於您的裝置記憶體低於建議的 %1$d GB，應用程式可能會崩潰。</string>
     <string name="model_informative_drawings">將照片變成線條圖。</string>
-    <string name="model_scratch_removal" />
-    <string name="model_nafnet_sidd" />
     <string name="model_deh264_realplksr">減少視訊畫面和照片中的壓縮偽影。</string>
     <string name="latex">乳膠</string>
     <string name="download_latex_ocr">下載 RapidLaTeXOCR 來辨識公式。</string>
-    <string name="refine_background_edges" />
-    <string name="refine_background_edges_sub" />
     <string name="lightglue_option">智慧匹配</string>
-    <string name="lightglue_option_sub" />
-    <string name="rife_smooth_animation" />
-    <string name="rife_smooth_animation_sub" />
-    <string name="lpips_distance" />
     <string name="lpips_distance_sub">测量感知差异。分數越低，越接近原始分數。</string>
     <string name="model_download_required_sub">%1$s 要使用此功能，應用程式將下載所需的模型（〜%2$d MB) 來自擁抱的臉</string>
 </resources>
