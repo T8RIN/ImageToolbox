@@ -9459,7 +9459,7 @@
     <string name="model_nafnet_sidd">减少用智能手机拍摄的照片中的噪点。</string>
     <string name="model_deh264_realplksr">减少视频帧和照片中的压缩伪影。</string>
     <string name="latex">乳胶</string>
-    <string name="download_latex_ocr">下载 RapidLaTeXOCR 来识别公式。</string>
+    <string name="download_latex_ocr">下载 Pix2Text INT8 来识别公式。</string>
     <string name="refine_background_edges">细化边缘</string>
     <string name="refine_background_edges_sub">去除背景后细化头发、毛皮和半透明边缘。</string>
     <string name="lightglue_option">智能匹配</string>

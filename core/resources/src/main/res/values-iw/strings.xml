@@ -9462,7 +9462,7 @@
     <string name="model_nafnet_sidd">מפחית רעש בתמונות שצולמו בסמארטפון.</string>
     <string name="model_deh264_realplksr">מפחית חפצי דחיסה במסגרות וידאו ותמונות.</string>
     <string name="latex">שְׂרָף גוּמִי</string>
-    <string name="download_latex_ocr">הורד את RapidLaTeXOCR כדי לזהות נוסחאות.</string>
+    <string name="download_latex_ocr">הורד את Pix2Text INT8 כדי לזהות נוסחאות.</string>
     <string name="refine_background_edges">עידן קצוות</string>
     <string name="refine_background_edges_sub">עידן שיער, פרווה וקצוות שקופים לאחר הסרת הרקע.</string>
     <string name="lightglue_option">התאמה חכמה</string>

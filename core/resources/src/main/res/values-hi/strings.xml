@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">स्मार्टफोन से ली गई तस्वीरों में शोर कम हो जाता है।</string>
     <string name="model_deh264_realplksr">वीडियो फ़्रेम और फ़ोटो में संपीड़न कलाकृतियों को कम करता है।</string>
     <string name="latex">कंडोम</string>
-    <string name="download_latex_ocr">सूत्रों को पहचानने के लिए RapidLaTeXOCR डाउनलोड करें।</string>
+    <string name="download_latex_ocr">सूत्रों को पहचानने के लिए Pix2Text INT8 डाउनलोड करें।</string>
     <string name="refine_background_edges">किनारों को परिष्कृत करें</string>
     <string name="refine_background_edges_sub">पृष्ठभूमि हटाने के बाद बाल, फर और पारभासी किनारों को परिष्कृत करें।</string>
     <string name="lightglue_option">स्मार्ट मिलान</string>

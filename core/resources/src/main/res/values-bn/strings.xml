@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">স্মার্টফোন দিয়ে তোলা ফটোতে শব্দ কমায়।</string>
     <string name="model_deh264_realplksr">ভিডিও ফ্রেম এবং ফটোতে কম্প্রেশন আর্টিফ্যাক্ট হ্রাস করে।</string>
     <string name="latex">ল্যাটেক্স</string>
-    <string name="download_latex_ocr">সূত্র চিনতে RapidLaTeXOCR ডাউনলোড করুন।</string>
+    <string name="download_latex_ocr">সূত্র চিনতে Pix2Text INT8 ডাউনলোড করুন।</string>
     <string name="refine_background_edges">প্রান্ত পরিমার্জিত করুন</string>
     <string name="refine_background_edges_sub">পটভূমি অপসারণের পরে চুল, পশম এবং স্বচ্ছ প্রান্তগুলি পরিমার্জিত করুন।</string>
     <string name="lightglue_option">স্মার্ট ম্যাচিং</string>

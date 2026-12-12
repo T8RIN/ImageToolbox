@@ -9462,7 +9462,7 @@
     <string name="model_nafnet_sidd">Snižuje šum na fotografiích pořízených chytrým telefonem.</string>
     <string name="model_deh264_realplksr">Snižuje kompresní artefakty ve snímcích videa a fotografií.</string>
     <string name="latex">Latex</string>
-    <string name="download_latex_ocr">Stáhněte si RapidLaTeXOCR pro rozpoznávání vzorců.</string>
+    <string name="download_latex_ocr">Stáhněte si Pix2Text INT8 pro rozpoznávání vzorců.</string>
     <string name="refine_background_edges">Upřesněte okraje</string>
     <string name="refine_background_edges_sub">Upravte vlasy, srst a průsvitné okraje po odstranění pozadí.</string>
     <string name="lightglue_option">Inteligentní párování</string>

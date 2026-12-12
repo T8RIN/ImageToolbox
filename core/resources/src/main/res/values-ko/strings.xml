@@ -9459,7 +9459,7 @@
     <string name="model_nafnet_sidd">스마트폰으로 촬영한 사진의 노이즈를 줄입니다.</string>
     <string name="model_deh264_realplksr">비디오 프레임과 사진의 압축 아티팩트를 줄입니다.</string>
     <string name="latex">유액</string>
-    <string name="download_latex_ocr">공식을 인식하려면 RapidLaTeXOCR을 다운로드하세요.</string>
+    <string name="download_latex_ocr">공식을 인식하려면 Pix2Text INT8을 다운로드하세요.</string>
     <string name="refine_background_edges">가장자리 다듬기</string>
     <string name="refine_background_edges_sub">배경을 제거한 후 머리카락, 털, 반투명 가장자리를 다듬습니다.</string>
     <string name="lightglue_option">스마트 매칭</string>

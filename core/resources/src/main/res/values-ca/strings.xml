@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">Redueix el soroll a les fotos fetes amb un telèfon intel·ligent.</string>
     <string name="model_deh264_realplksr">Redueix els artefactes de compressió en fotogrames de vídeo i fotos.</string>
     <string name="latex">LaTeX</string>
-    <string name="download_latex_ocr">Baixeu RapidLaTeXOCR per reconèixer fórmules.</string>
+    <string name="download_latex_ocr">Baixeu Pix2Text INT8 per reconèixer fórmules.</string>
     <string name="refine_background_edges">Refina les vores</string>
     <string name="refine_background_edges_sub">Refina el cabell, la pell i les vores translúcides després d\'eliminar el fons.</string>
     <string name="lightglue_option">Coincidència intel·ligent</string>

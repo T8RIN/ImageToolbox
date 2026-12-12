@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">Akıllı telefonla çekilen fotoğraflardaki gürültüyü azaltır.</string>
     <string name="model_deh264_realplksr">Video kareleri ve fotoğraflardaki sıkıştırma bozulmalarını azaltır.</string>
     <string name="latex">Lateks</string>
-    <string name="download_latex_ocr">Formülleri tanımak için RapidLaTeXOCR\'ı indirin.</string>
+    <string name="download_latex_ocr">Formülleri tanımak için Pix2Text INT8\'i indirin.</string>
     <string name="refine_background_edges">Kenarları hassaslaştır</string>
     <string name="refine_background_edges_sub">Arka planı kaldırdıktan sonra saçları, kürkleri ve yarı saydam kenarları iyileştirin.</string>
     <string name="lightglue_option">Akıllı eşleştirme</string>

@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">ஸ்மார்ட்போன் மூலம் எடுக்கப்படும் புகைப்படங்களில் சத்தத்தை குறைக்கிறது.</string>
     <string name="model_deh264_realplksr">வீடியோ பிரேம்கள் மற்றும் புகைப்படங்களில் சுருக்க கலைப்பொருட்களைக் குறைக்கிறது.</string>
     <string name="latex">லேடெக்ஸ்</string>
-    <string name="download_latex_ocr">சூத்திரங்களை அடையாளம் காண RapidLaTeXOCR ஐப் பதிவிறக்கவும்.</string>
+    <string name="download_latex_ocr">சூத்திரங்களை அடையாளம் காண Pix2Text INT8 ஐப் பதிவிறக்கவும்.</string>
     <string name="refine_background_edges">விளிம்புகளை செம்மைப்படுத்தவும்</string>
     <string name="refine_background_edges_sub">பின்னணியை அகற்றிய பின் முடி, ரோமங்கள் மற்றும் ஒளிஊடுருவக்கூடிய விளிம்புகளைச் செம்மைப்படுத்தவும்.</string>
     <string name="lightglue_option">ஸ்மார்ட் பொருத்தம்</string>

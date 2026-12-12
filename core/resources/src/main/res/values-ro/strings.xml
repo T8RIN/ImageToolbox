@@ -9461,7 +9461,7 @@
     <string name="model_nafnet_sidd">Reduce zgomotul în fotografiile realizate cu un smartphone.</string>
     <string name="model_deh264_realplksr">Reduce artefactele de compresie în cadre video și fotografii.</string>
     <string name="latex">LaTeX</string>
-    <string name="download_latex_ocr">Descărcați RapidLaTeXOCR pentru a recunoaște formulele.</string>
+    <string name="download_latex_ocr">Descărcați Pix2Text INT8 pentru a recunoaște formulele.</string>
     <string name="refine_background_edges">Rafinați marginile</string>
     <string name="refine_background_edges_sub">Rafinați părul, blana și marginile translucide după îndepărtarea fundalului.</string>
     <string name="lightglue_option">Potrivire inteligentă</string>

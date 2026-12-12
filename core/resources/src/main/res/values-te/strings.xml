@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">స్మార్ట్‌ఫోన్‌తో తీసిన ఫోటోలలో శబ్దాన్ని తగ్గిస్తుంది.</string>
     <string name="model_deh264_realplksr">వీడియో ఫ్రేమ్‌లు మరియు ఫోటోలలో కంప్రెషన్ కళాఖండాలను తగ్గిస్తుంది.</string>
     <string name="latex">LaTeX</string>
-    <string name="download_latex_ocr">ఫార్ములాలను గుర్తించడానికి RapidLaTeXOCRని డౌన్‌లోడ్ చేయండి.</string>
+    <string name="download_latex_ocr">ఫార్ములాలను గుర్తించడానికి Pix2Text INT8ని డౌన్‌లోడ్ చేయండి.</string>
     <string name="refine_background_edges">అంచులను శుద్ధి చేయండి</string>
     <string name="refine_background_edges_sub">నేపథ్యాన్ని తీసివేసిన తర్వాత జుట్టు, బొచ్చు మరియు అపారదర్శక అంచులను మెరుగుపరచండి.</string>
     <string name="lightglue_option">స్మార్ట్ మ్యాచింగ్</string>

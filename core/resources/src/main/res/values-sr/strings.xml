@@ -9461,7 +9461,7 @@
     <string name="model_nafnet_sidd">Смањује шум на фотографијама снимљеним паметним телефоном.</string>
     <string name="model_deh264_realplksr">Смањује артефакте компресије у видео оквирима и фотографијама.</string>
     <string name="latex">ЛаТеКс</string>
-    <string name="download_latex_ocr">Преузмите РапидЛаТеКСОЦР да бисте препознали формуле.</string>
+    <string name="download_latex_ocr">Преузмите Pix2Text INT8 да бисте препознали формуле.</string>
     <string name="refine_background_edges">Пречистите ивице</string>
     <string name="refine_background_edges_sub">Пречистите косу, крзно и прозирне ивице након уклањања позадине.</string>
     <string name="lightglue_option">Паметно подударање</string>

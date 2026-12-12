@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">Смартфонмен түсірілген фотосуреттердегі шуды азайтады.</string>
     <string name="model_deh264_realplksr">Бейне кадрлар мен фотосуреттердегі қысу артефактілерін азайтады.</string>
     <string name="latex">LaTeX</string>
-    <string name="download_latex_ocr">Формулаларды тану үшін RapidLaTeXOCR жүктеп алыңыз.</string>
+    <string name="download_latex_ocr">Формулаларды тану үшін Pix2Text INT8 жүктеп алыңыз.</string>
     <string name="refine_background_edges">Жиектерді нақтылау</string>
     <string name="refine_background_edges_sub">Фонды алып тастағаннан кейін шашты, жүнді және мөлдір жиектерді тазартыңыз.</string>
     <string name="lightglue_option">Ақылды сәйкестік</string>

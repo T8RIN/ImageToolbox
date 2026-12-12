@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">Minskar brus i bilder tagna med en smartphone.</string>
     <string name="model_deh264_realplksr">Minskar komprimeringsartefakter i videoramar och foton.</string>
     <string name="latex">Latex</string>
-    <string name="download_latex_ocr">Ladda ner RapidLaTeXOCR för att känna igen formler.</string>
+    <string name="download_latex_ocr">Ladda ner Pix2Text INT8 för att känna igen formler.</string>
     <string name="refine_background_edges">Förfina kanterna</string>
     <string name="refine_background_edges_sub">Förfina hår, päls och genomskinliga kanter efter att ha tagit bort bakgrunden.</string>
     <string name="lightglue_option">Smart matchning</string>

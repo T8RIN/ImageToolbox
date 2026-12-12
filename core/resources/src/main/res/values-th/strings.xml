@@ -9459,7 +9459,7 @@
     <string name="model_nafnet_sidd">ลดจุดรบกวนในภาพที่ถ่ายด้วยสมาร์ทโฟน</string>
     <string name="model_deh264_realplksr">ลดการบีบอัดสิ่งประดิษฐ์ในเฟรมวิดีโอและภาพถ่าย</string>
     <string name="latex">ลาเท็กซ์</string>
-    <string name="download_latex_ocr">ดาวน์โหลด RapidLaTeXOCR เพื่อจดจำสูตร</string>
+    <string name="download_latex_ocr">ดาวน์โหลด Pix2Text INT8 เพื่อจดจำสูตร</string>
     <string name="refine_background_edges">ปรับแต่งขอบ</string>
     <string name="refine_background_edges_sub">ปรับแต่งเส้นผม ขน และขอบโปร่งแสงหลังจากลบพื้นหลังออก</string>
     <string name="lightglue_option">การจับคู่อัจฉริยะ</string>

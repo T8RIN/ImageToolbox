@@ -9461,7 +9461,7 @@
     <string name="model_nafnet_sidd">Reduz o ruído em fotos tiradas com smartphone.</string>
     <string name="model_deh264_realplksr">Reduz artefatos de compactação em quadros de vídeo e fotos.</string>
     <string name="latex">Látex</string>
-    <string name="download_latex_ocr">Baixe RapidLaTeXOCR para reconhecer fórmulas.</string>
+    <string name="download_latex_ocr">Baixe Pix2Text INT8 para reconhecer fórmulas.</string>
     <string name="refine_background_edges">Refinar bordas</string>
     <string name="refine_background_edges_sub">Refine cabelos, pelos e bordas translúcidas após remover o fundo.</string>
     <string name="lightglue_option">Correspondência inteligente</string>

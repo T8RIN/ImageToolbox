@@ -9464,7 +9464,7 @@
     <string name="model_nafnet_sidd">يقلل الضوضاء في الصور الملتقطة بالهاتف الذكي.</string>
     <string name="model_deh264_realplksr">يقلل من آثار الضغط في إطارات الفيديو والصور.</string>
     <string name="latex">مطاط</string>
-    <string name="download_latex_ocr">قم بتنزيل RapidLaTeXOCR للتعرف على الصيغ.</string>
+    <string name="download_latex_ocr">قم بتنزيل Pix2Text INT8 للتعرف على الصيغ.</string>
     <string name="refine_background_edges">صقل الحواف</string>
     <string name="refine_background_edges_sub">صقل الشعر والفراء والحواف الشفافة بعد إزالة الخلفية.</string>
     <string name="lightglue_option">مطابقة ذكية</string>

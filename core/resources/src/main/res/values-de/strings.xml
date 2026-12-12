@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">Reduziert das Rauschen bei Fotos, die mit einem Smartphone aufgenommen wurden.</string>
     <string name="model_deh264_realplksr">Reduziert Komprimierungsartefakte in Videobildern und Fotos.</string>
     <string name="latex">Latex</string>
-    <string name="download_latex_ocr">Laden Sie RapidLaTeXOCR herunter, um Formeln zu erkennen.</string>
+    <string name="download_latex_ocr">Laden Sie Pix2Text INT8 herunter, um Formeln zu erkennen.</string>
     <string name="refine_background_edges">Kanten verfeinern</string>
     <string name="refine_background_edges_sub">Verfeinern Sie Haare, Fell und durchscheinende Kanten nach dem Entfernen des Hintergrunds.</string>
     <string name="lightglue_option">Intelligentes Matching</string>

@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">Reducerer støj på billeder taget med en smartphone.</string>
     <string name="model_deh264_realplksr">Reducerer kompressionsartefakter i videorammer og fotos.</string>
     <string name="latex">LaTeX</string>
-    <string name="download_latex_ocr">Download RapidLaTeXOCR for at genkende formler.</string>
+    <string name="download_latex_ocr">Download Pix2Text INT8 for at genkende formler.</string>
     <string name="refine_background_edges">Forfin kanterne</string>
     <string name="refine_background_edges_sub">Forfin hår, pels og gennemskinnelige kanter efter at have fjernet baggrunden.</string>
     <string name="lightglue_option">Smart matchning</string>

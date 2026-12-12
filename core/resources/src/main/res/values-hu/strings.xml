@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">Csökkenti a zajt az okostelefonnal készített fényképeken.</string>
     <string name="model_deh264_realplksr">Csökkenti a tömörítési műtermékeket a videókockákban és a fényképekben.</string>
     <string name="latex">Latex</string>
-    <string name="download_latex_ocr">Töltse le a RapidLaTeXOCR-t a képletek felismeréséhez.</string>
+    <string name="download_latex_ocr">Töltse le a Pix2Text INT8-at a képletek felismeréséhez.</string>
     <string name="refine_background_edges">Finomítsa az éleket</string>
     <string name="refine_background_edges_sub">A háttér eltávolítása után finomítsa a hajat, a szőrzetet és az áttetsző széleket.</string>
     <string name="lightglue_option">Intelligens párosítás</string>

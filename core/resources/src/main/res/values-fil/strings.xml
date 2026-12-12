@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">Binabawasan ang ingay sa mga larawang kinunan gamit ang isang smartphone.</string>
     <string name="model_deh264_realplksr">Binabawasan ang mga artifact ng compression sa mga video frame at larawan.</string>
     <string name="latex">LaTeX</string>
-    <string name="download_latex_ocr">I-download ang RapidLaTeXOCR para makilala ang mga formula.</string>
+    <string name="download_latex_ocr">I-download ang Pix2Text INT8 para makilala ang mga formula.</string>
     <string name="refine_background_edges">Pinuhin ang mga gilid</string>
     <string name="refine_background_edges_sub">Pinuhin ang buhok, balahibo at translucent na mga gilid pagkatapos alisin ang background.</string>
     <string name="lightglue_option">Smart matching</string>

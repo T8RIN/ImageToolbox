@@ -9462,7 +9462,7 @@
     <string name="model_nafnet_sidd">Redukuje szumy na zdjęciach robionych smartfonem.</string>
     <string name="model_deh264_realplksr">Redukuje artefakty kompresji w klatkach wideo i zdjęciach.</string>
     <string name="latex">Lateks</string>
-    <string name="download_latex_ocr">Pobierz RapidLaTeXOCR, aby rozpoznawać formuły.</string>
+    <string name="download_latex_ocr">Pobierz Pix2Text INT8, aby rozpoznawać formuły.</string>
     <string name="refine_background_edges">Popraw krawędzie</string>
     <string name="refine_background_edges_sub">Popraw włosy, futro i przezroczyste krawędzie po usunięciu tła.</string>
     <string name="lightglue_option">Inteligentne dopasowanie</string>

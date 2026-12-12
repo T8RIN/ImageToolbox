@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">Vähendab nutitelefoniga tehtud fotodel müra.</string>
     <string name="model_deh264_realplksr">Vähendab tihendusartefakte videokaadritel ja fotodel.</string>
     <string name="latex">LaTeX</string>
-    <string name="download_latex_ocr">Valemite tuvastamiseks laadige alla RapidLaTeXOCR.</string>
+    <string name="download_latex_ocr">Valemite tuvastamiseks laadige alla Pix2Text INT8.</string>
     <string name="refine_background_edges">Viimistlege servi</string>
     <string name="refine_background_edges_sub">Viimistlege juukseid, karusnahku ja poolläbipaistvaid servi pärast tausta eemaldamist.</string>
     <string name="lightglue_option">Nutikas sobitamine</string>

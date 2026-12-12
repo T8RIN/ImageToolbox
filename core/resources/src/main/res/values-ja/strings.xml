@@ -9459,7 +9459,7 @@
     <string name="model_nafnet_sidd">スマートフォンで撮影した写真のノイズを軽減します。</string>
     <string name="model_deh264_realplksr">ビデオフレームや写真の圧縮アーティファクトを軽減します。</string>
     <string name="latex">ラテックス</string>
-    <string name="download_latex_ocr">数式を認識するには、RapidLaTeXOCR をダウンロードしてください。</string>
+    <string name="download_latex_ocr">数式を認識するには、Pix2Text INT8 をダウンロードしてください。</string>
     <string name="refine_background_edges">エッジをリファインする</string>
     <string name="refine_background_edges_sub">背景を削除した後、髪、毛皮、半透明のエッジを微調整します。</string>
     <string name="lightglue_option">スマートマッチング</string>

@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">Vermindert ruis in foto\'s gemaakt met een smartphone.</string>
     <string name="model_deh264_realplksr">Vermindert compressieartefacten in videoframes en foto\'s.</string>
     <string name="latex">Latex</string>
-    <string name="download_latex_ocr">Download RapidLaTeXOCR om formules te herkennen.</string>
+    <string name="download_latex_ocr">Download Pix2Text INT8 om formules te herkennen.</string>
     <string name="refine_background_edges">Randen verfijnen</string>
     <string name="refine_background_edges_sub">Verfijn haar, vacht en doorschijnende randen na het verwijderen van de achtergrond.</string>
     <string name="lightglue_option">Slim matchen</string>

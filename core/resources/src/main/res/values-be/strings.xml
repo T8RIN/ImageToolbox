@@ -9462,7 +9462,7 @@
     <string name="model_nafnet_sidd">Зніжае шум на фотаздымках, зробленых смартфонам.</string>
     <string name="model_deh264_realplksr">Памяншае артэфакты сціску ў відэакадрах і фотаздымках.</string>
     <string name="latex">LaTeX</string>
-    <string name="download_latex_ocr">Спампуйце RapidLaTeXOCR, каб распазнаваць формулы.</string>
+    <string name="download_latex_ocr">Спампуйце Pix2Text INT8, каб распазнаваць формулы.</string>
     <string name="refine_background_edges">Удакладніць краю</string>
     <string name="refine_background_edges_sub">Удакладніце валасы, мех і напаўпразрыстыя краю пасля выдалення фону.</string>
     <string name="lightglue_option">Разумнае супастаўленне</string>

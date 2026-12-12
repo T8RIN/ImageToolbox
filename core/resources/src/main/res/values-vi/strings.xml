@@ -9459,7 +9459,7 @@
     <string name="model_nafnet_sidd">Giảm nhiễu trong ảnh chụp bằng điện thoại thông minh.</string>
     <string name="model_deh264_realplksr">Giảm hiện tượng nén trong khung hình video và ảnh.</string>
     <string name="latex">Mủ cao su</string>
-    <string name="download_latex_ocr">Tải RapidLaTeXOCR để nhận dạng công thức.</string>
+    <string name="download_latex_ocr">Tải Pix2Text INT8 để nhận dạng công thức.</string>
     <string name="refine_background_edges">Tinh chỉnh các cạnh</string>
     <string name="refine_background_edges_sub">Tinh chỉnh tóc, lông và các cạnh mờ sau khi xóa nền.</string>
     <string name="lightglue_option">Kết hợp thông minh</string>

@@ -9456,7 +9456,7 @@
     <string name="model_informative_drawings">將照片變成線條圖。</string>
     <string name="model_deh264_realplksr">減少視訊畫面和照片中的壓縮偽影。</string>
     <string name="latex">乳膠</string>
-    <string name="download_latex_ocr">下載 RapidLaTeXOCR 來辨識公式。</string>
+    <string name="download_latex_ocr">下載 Pix2Text INT8 來辨識公式。</string>
     <string name="lightglue_option">智慧匹配</string>
     <string name="lpips_distance_sub">测量感知差异。分數越低，越接近原始分數。</string>
     <string name="model_download_required_sub">%1$s 要使用此功能，應用程式將下載所需的模型（〜%2$d MB) 來自擁抱的臉</string>

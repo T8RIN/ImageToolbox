@@ -9462,7 +9462,7 @@
     <string name="model_nafnet_sidd">Sumažina triukšmą nuotraukose, darytose išmaniuoju telefonu.</string>
     <string name="model_deh264_realplksr">Sumažina suspaudimo artefaktus vaizdo kadruose ir nuotraukose.</string>
     <string name="latex">LaTeX</string>
-    <string name="download_latex_ocr">Atsisiųskite RapidLaTeXOCR, kad atpažintumėte formules.</string>
+    <string name="download_latex_ocr">Atsisiųskite Pix2Text INT8, kad atpažintumėte formules.</string>
     <string name="refine_background_edges">Patikslinkite kraštus</string>
     <string name="refine_background_edges_sub">Pašalinę foną patobulinkite plaukus, kailį ir peršviečiamus kraštus.</string>
     <string name="lightglue_option">Protingas suderinimas</string>

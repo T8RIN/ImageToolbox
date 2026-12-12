@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">Vähentää kohinaa älypuhelimella otetuissa kuvissa.</string>
     <string name="model_deh264_realplksr">Vähentää pakkausvirheitä videokehyksissä ja valokuvissa.</string>
     <string name="latex">LaTeX</string>
-    <string name="download_latex_ocr">Lataa RapidLaTeXOCR tunnistaaksesi kaavat.</string>
+    <string name="download_latex_ocr">Lataa Pix2Text INT8 tunnistaaksesi kaavat.</string>
     <string name="refine_background_edges">Tarkenna reunat</string>
     <string name="refine_background_edges_sub">Tarkenna hiuksia, turkkia ja läpikuultavia reunoja taustan poistamisen jälkeen.</string>
     <string name="lightglue_option">Älykäs sovitus</string>

@@ -9459,7 +9459,7 @@
     <string name="model_nafnet_sidd">Mengurangi noise pada foto yang diambil dengan smartphone.</string>
     <string name="model_deh264_realplksr">Mengurangi artefak kompresi dalam bingkai video dan foto.</string>
     <string name="latex">Getah</string>
-    <string name="download_latex_ocr">Unduh RapidLaTeXOCR untuk mengenali rumus.</string>
+    <string name="download_latex_ocr">Unduh Pix2Text INT8 untuk mengenali rumus.</string>
     <string name="refine_background_edges">Sempurnakan tepinya</string>
     <string name="refine_background_edges_sub">Perbaiki rambut, bulu, dan tepian tembus pandang setelah menghilangkan latar belakang.</string>
     <string name="lightglue_option">Pencocokan cerdas</string>

@@ -9460,7 +9460,7 @@
     <string name="model_nafnet_sidd">نویز در عکس های گرفته شده با گوشی هوشمند را کاهش می دهد.</string>
     <string name="model_deh264_realplksr">آثار فشرده سازی را در فریم های ویدیویی و عکس ها کاهش می دهد.</string>
     <string name="latex">لاتکس</string>
-    <string name="download_latex_ocr">برای تشخیص فرمول ها RapidLaTeXOCR را دانلود کنید.</string>
+    <string name="download_latex_ocr">برای تشخیص فرمول ها Pix2Text INT8 را دانلود کنید.</string>
     <string name="refine_background_edges">لبه ها را اصلاح کنید</string>
     <string name="refine_background_edges_sub">مو، خز و لبه های شفاف را پس از برداشتن پس زمینه اصلاح کنید.</string>
     <string name="lightglue_option">تطبیق هوشمند</string>
