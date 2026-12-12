@@ -17,52 +17,31 @@
 
 package com.t8rin.imagetoolbox.feature.media_picker.data.utils
 
-import android.icu.text.SimpleDateFormat
-import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.utils.getString
-import com.t8rin.imagetoolbox.feature.media_picker.domain.model.DEFAULT_DATE_FORMAT
-import com.t8rin.imagetoolbox.feature.media_picker.domain.model.EXTENDED_DATE_FORMAT
-import com.t8rin.imagetoolbox.feature.media_picker.domain.model.WEEKLY_DATE_FORMAT
-import java.util.Calendar
+import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaDateGroup
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-fun Long.getDate(
-    format: String = DEFAULT_DATE_FORMAT,
-    weeklyFormat: String = WEEKLY_DATE_FORMAT,
-    extendedFormat: String = EXTENDED_DATE_FORMAT,
-    stringToday: String = getString(R.string.header_today),
-    stringYesterday: String = getString(R.string.header_yesterday)
-): String {
-    val currentDate = Calendar.getInstance(Locale.getDefault()).apply {
-        timeInMillis = System.currentTimeMillis()
+internal class MediaDateLabels(
+    private val todayLabel: String,
+    private val yesterdayLabel: String,
+    private val today: LocalDate = LocalDate.now(),
+    private val locale: Locale = Locale.getDefault()
+) {
+    private val year = DateTimeFormatter.ofPattern("yyyy", locale)
+    private val month = DateTimeFormatter.ofPattern("LLLL yyyy", locale)
+    private val weekday = DateTimeFormatter.ofPattern("EEEE", locale)
+    private val day = DateTimeFormatter.ofPattern("EEE, d MMMM", locale)
+    private val fullDate = DateTimeFormatter.ofPattern("EEE, d MMMM yyyy", locale)
+
+    fun format(date: LocalDate, group: MediaDateGroup): String = when (group) {
+        MediaDateGroup.Year -> date.format(year)
+        MediaDateGroup.Month -> date.format(month)
+        else -> when (today.toEpochDay() - date.toEpochDay()) {
+            0L -> todayLabel
+            1L -> yesterdayLabel
+            in 2L..5L -> date.format(weekday)
+            else -> date.format(if (today.year == date.year) day else fullDate)
+        }.replaceFirstChar { it.titlecase(locale) }
     }
-
-    val mediaDate = Calendar.getInstance(Locale.getDefault()).apply {
-        timeInMillis = this@getDate * 1000L
-    }
-
-    val daysDifference =
-        (System.currentTimeMillis() - mediaDate.timeInMillis) / (1000 * 60 * 60 * 24)
-
-    return when (daysDifference.toInt()) {
-        0 -> if (currentDate.get(Calendar.DATE) != mediaDate.get(Calendar.DATE)) {
-            stringYesterday
-        } else {
-            stringToday
-        }
-
-        1 -> stringYesterday
-
-        else -> {
-            if (daysDifference.toInt() in 2..5) {
-                SimpleDateFormat(weeklyFormat, Locale.getDefault())
-            } else {
-                if (currentDate.get(Calendar.YEAR) > mediaDate.get(Calendar.YEAR)) {
-                    SimpleDateFormat(extendedFormat, Locale.getDefault())
-                } else {
-                    SimpleDateFormat(format, Locale.getDefault())
-                }
-            }.format(mediaDate.time)
-        }
-    }.replaceFirstChar { it.titlecase(Locale.getDefault()) }
 }

@@ -51,6 +51,7 @@ internal fun RecognizeTextDownloadDataDialog(component: RecognizeTextComponent) 
 
     DownloadLanguageDialog(
         visible = prompt != null,
+        canCancelDownload = downloadModel,
         title = title,
         description = description,
         onDownloadRequest = { onProgress ->

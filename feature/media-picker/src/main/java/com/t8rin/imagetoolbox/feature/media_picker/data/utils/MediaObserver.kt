@@ -17,129 +17,59 @@
 
 package com.t8rin.imagetoolbox.feature.media_picker.data.utils
 
-import android.content.ContentResolver
 import android.content.ContentUris
 import android.content.Context
 import android.database.ContentObserver
 import android.database.Cursor
-import android.database.MergeCursor
 import android.net.Uri
 import android.os.Build
-import android.os.Bundle
 import android.provider.MediaStore
-import com.t8rin.imagetoolbox.feature.media_picker.domain.model.Album
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.Media
-import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaOrder
-import com.t8rin.imagetoolbox.feature.media_picker.domain.model.OrderType
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.awaitClose
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.launch
-import kotlin.coroutines.CoroutineContext
-import kotlin.io.path.Path
-import kotlin.io.path.extension
 
-/**
- * Register an observer class that gets callbacks when data identified by a given content URI
- * changes.
- */
-fun Context.contentFlowObserver(
-    uris: Array<Uri>,
-    coroutineContext: CoroutineContext
-) = callbackFlow {
-    var observerJob: Job? = null
+internal fun Context.contentFlowObserver(uris: Array<Uri>) = callbackFlow {
     val observer = object : ContentObserver(null) {
         override fun onChange(selfChange: Boolean) {
-            observerJob?.cancel()
-            observerJob = launch(coroutineContext) {
-                send(false)
-            }
+            trySend(false)
         }
     }
     for (uri in uris) {
         contentResolver.registerContentObserver(uri, true, observer)
     }
-    // trigger first.
-    observerJob = launch(coroutineContext) {
-        send(true)
-    }
+    trySend(true)
     awaitClose {
         contentResolver.unregisterContentObserver(observer)
     }
 }.conflate().onEach { if (!it) delay(1000) }
-
-suspend fun ContentResolver.getMedia(
-    mediaQuery: Query = Query.MediaQuery(),
-    fileQuery: Query = Query.MediaQuery(),
-    mediaOrder: MediaOrder = MediaOrder.Date(OrderType.Descending)
-): List<Media> {
-    return coroutineScope {
-        val media = mutableListOf<Media>()
-        query(mediaQuery, fileQuery).use { cursor ->
-            while (cursor.moveToNext()) {
-                try {
-                    media.add(cursor.getMediaFromCursor())
-                } catch (e: Throwable) {
-                    e.printStackTrace()
-                }
-            }
-        }
-
-        mediaOrder.sortMedia(media.distinctBy(Media::uri))
-    }
-}
-
 
 fun Cursor.getMediaFromCursor(): Media {
     val id: Long =
         getLong(getColumnIndexOrThrow(MediaStore.MediaColumns._ID))
     val path: String =
         getString(getColumnIndexOrThrow(MediaStore.MediaColumns.DATA))
-    val relativePath: String =
-        getString(
-            getColumnIndexOrThrow(
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    MediaStore.MediaColumns.RELATIVE_PATH
-                } else MediaStore.MediaColumns.DATA
-            )
-        )
+    val relativePath = getOptionalString(MediaStore.MediaColumns.RELATIVE_PATH) ?: path
     val title: String =
         getString(getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME))
     val albumID: Long =
         getLong(getColumnIndexOrThrow(MediaStore.MediaColumns.BUCKET_ID))
-    val albumLabel: String = try {
-        getString(
-            getColumnIndexOrThrow(
-                MediaStore.MediaColumns.BUCKET_DISPLAY_NAME
-            )
-        )
-    } catch (_: Throwable) {
-        Build.MODEL
-    }
-    val takenTimestamp: Long? = try {
-        getLong(getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_TAKEN))
-    } catch (_: Throwable) {
-        null
-    }
+    val albumLabel = getOptionalString(MediaStore.MediaColumns.BUCKET_DISPLAY_NAME) ?: Build.MODEL
+    val takenTimestamp = getOptionalLong(MediaStore.MediaColumns.DATE_TAKEN)
     val modifiedTimestamp: Long =
         getLong(getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_MODIFIED))
 
-    val expiryTimestamp: Long? = try {
-        getLong(getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_EXPIRES))
-    } catch (_: Throwable) {
-        null
-    }
+    val expiryTimestamp = getOptionalLong(MediaStore.MediaColumns.DATE_EXPIRES)
     val width: Int? = getPositiveIntOrNull(MediaStore.MediaColumns.WIDTH)
     val height: Int? = getPositiveIntOrNull(MediaStore.MediaColumns.HEIGHT)
 
-    val mimeType = SUPPORTED_FILES[Path(path).extension.lowercase()]?.first
+    val customFormat = SUPPORTED_FILES[path.substringAfterLast('.', "").lowercase()]
+    val mimeType = customFormat?.first
         ?: getString(getColumnIndexOrThrow(MediaStore.MediaColumns.MIME_TYPE)).orEmpty()
 
-    val uri = mediaStoreItemUri(id, mimeType, path)
+    val uri = mediaStoreItemUri(id, mimeType, customFormat != null)
 
     return Media(
         id = id,
@@ -166,16 +96,16 @@ fun Cursor.getMediaFromCursor(): Media {
 private fun Cursor.getOptionalLong(column: String): Long? =
     getColumnIndex(column).takeIf { it != -1 && !isNull(it) }?.let(::getLong)
 
-private fun Cursor.getOptionalInt(column: String): Int =
+internal fun Cursor.getOptionalInt(column: String): Int =
     getColumnIndex(column).takeIf { it >= 0 && !isNull(it) }?.let(::getInt) ?: 0
 
-private fun Cursor.getOptionalString(column: String): String? =
+internal fun Cursor.getOptionalString(column: String): String? =
     getColumnIndex(column).takeIf { it >= 0 && !isNull(it) }?.let(::getString)
 
-fun Cursor.mediaStoreItemUri(id: Long, mimeType: String, path: String): Uri {
+internal fun Cursor.mediaStoreItemUri(id: Long, mimeType: String, customFormat: Boolean): Uri {
     val volume = getOptionalString(MediaStore.MediaColumns.VOLUME_NAME) ?: "external"
     val collection = when {
-        Path(path).extension.lowercase() in SUPPORTED_FILES -> MediaStore.Files.getContentUri(volume)
+        customFormat -> MediaStore.Files.getContentUri(volume)
         mimeType.startsWith("image/") -> MediaStore.Images.Media.getContentUri(volume)
         mimeType.startsWith("video/") -> MediaStore.Video.Media.getContentUri(volume)
         else -> MediaStore.Files.getContentUri(volume)
@@ -183,81 +113,7 @@ fun Cursor.mediaStoreItemUri(id: Long, mimeType: String, path: String): Uri {
     return ContentUris.withAppendedId(collection, id)
 }
 
-fun Query.forAlbum(albumId: Long = Album.ALL_ID): Query {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return this
-    val args = bundle?.deepCopy() ?: Bundle()
-    args.putInt(
-        MediaStore.QUERY_ARG_MATCH_TRASHED,
-        if (albumId == Album.TRASH_ID) MediaStore.MATCH_ONLY else MediaStore.MATCH_EXCLUDE
-    )
-    if (albumId == Album.FAVORITES_ID) {
-        val selection = args.getString(ContentResolver.QUERY_ARG_SQL_SELECTION)
-        args.putString(
-            ContentResolver.QUERY_ARG_SQL_SELECTION,
-            listOfNotNull(selection?.let { "($it)" }, "${MediaStore.MediaColumns.IS_FAVORITE}=1")
-                .joinToString(" AND ")
-        )
-    }
-    return copy(bundle = args)
-}
-
 private fun Cursor.getPositiveIntOrNull(column: String): Int? = runCatching {
     val index = getColumnIndex(column)
     if (index != -1 && !isNull(index)) getInt(index).takeIf { it > 0 } else null
 }.getOrNull()
-
-suspend fun ContentResolver.query(
-    mediaQuery: Query,
-    fileQuery: Query
-): Cursor = coroutineScope {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        MergeCursor(
-            arrayOf(
-                query(
-                    MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
-                    mediaQuery.projection,
-                    mediaQuery.bundle,
-                    null
-                ),
-                query(
-                    MediaStore.Files.getContentUri("external"),
-                    fileQuery.projection,
-                    fileQuery.bundle,
-                    null
-                ),
-                query(
-                    MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
-                    mediaQuery.projection,
-                    mediaQuery.bundle,
-                    null
-                )
-            )
-        )
-    } else {
-        MergeCursor(
-            arrayOf(
-                query(
-                    MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
-                    mediaQuery.projection,
-                    null,
-                    null,
-                    null
-                ),
-                query(
-                    MediaStore.Files.getContentUri("external"),
-                    fileQuery.projection,
-                    null,
-                    null,
-                    null
-                ),
-                query(
-                    MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
-                    mediaQuery.projection,
-                    null,
-                    null,
-                    null
-                )
-            )
-        )
-    }
-}

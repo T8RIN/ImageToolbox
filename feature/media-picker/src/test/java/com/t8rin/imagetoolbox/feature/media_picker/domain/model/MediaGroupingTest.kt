@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.media_picker.domain.model
 
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
@@ -210,6 +211,36 @@ class MediaGroupingTest {
             2,
             items.filterIsInstance<MediaItem.MediaViewItem>().map { it.key }.distinct().size
         )
+    }
+
+    @Test
+    fun favoriteChangeReusesUnchangedTilesAndUpdatesOnlyOnce() {
+        val items = listOf(media(1), media(2, "2026-01-02T00:00:00Z"))
+        val state = MediaState(
+            media = items,
+            mappedMedia = items.groupMedia(MediaDisplaySettings(), utc) { _, _ -> "Day" }
+        )
+        var calls = 0
+        val updated = state.updateMedia(items.first().uri) {
+            calls++
+            it.copy(isFavorite = true)
+        }
+
+        assertEquals(1, calls)
+        assertSame(state.mappedMedia[0], updated.mappedMedia[0])
+        assertSame(state.mappedMedia[1], updated.mappedMedia[1])
+        assertSame(updated.media.first(), (updated.mappedMedia[3] as MediaItem.MediaViewItem).media)
+        assertSame(updated, updated.updateMedia("missing") { error("Unknown URI") })
+    }
+
+    @Test
+    fun photoPickerMatchesMimeSubtypeOrFilenameWithoutInspectingContentIds() {
+        val png = AllowedMedia.Photos("png")
+        assertTrue(png.matches("image/png", "image"))
+        assertTrue(png.matches("application/octet-stream", "IMG.PNG"))
+        assertTrue(!png.matches("image/jpeg", "folder.png.jpg"))
+        assertTrue(AllowedMedia.Photos("jpeg").matches("image/jpeg", "photo.jpg"))
+        assertTrue(AllowedMedia.Photos("*").matches("image/jxl", "photo.jxl"))
     }
 
     private fun media(

@@ -136,7 +136,7 @@ internal class AndroidGifConverter @Inject constructor(
                         .sortedDescending()
                 } else emptyList()
                 val rife = if (params.interpolateFrames && imageUris.size > 1) Rife.open() else null
-                val delayTicks = if (rife != null) 100 / params.fps.coerceIn(1, 50) else 0
+                var frameIndex = 0
                 var pending: Bitmap? = null
                 suspend fun writeFrame(frame: Bitmap) {
                     if (rife == null) {
@@ -153,7 +153,9 @@ internal class AndroidGifConverter @Inject constructor(
                     pending = current
                     if (previous != null) {
                         try {
-                            encoder.addInterpolatedFrame(previous, current, rife, delayTicks)
+                            encoder.addInterpolatedFrame(
+                                previous, current, rife, params.interpolatedDelayTicks(frameIndex++)
+                            )
                         } finally {
                             previous.recycle()
                         }
@@ -203,7 +205,10 @@ internal class AndroidGifConverter @Inject constructor(
                         }
                         onProgress()
                     }
-                    pending?.let { encoder.setDelay(delayTicks * 10).addFrame(it) }
+                    pending?.let {
+                        encoder.setDelay(params.interpolatedDelayTicks(frameIndex) * 10)
+                            .addFrame(it)
+                    }
                 } finally {
                     pending?.recycle()
                     rife?.close()

@@ -443,6 +443,7 @@ class CompressionLabComponent @AssistedInject internal constructor(
         val failed = mutableListOf<String>()
         var firstFailure: Throwable? = null
         val metricSource = bitmap.scaleForMetrics()
+        var lpipsFailed = false
         val lpips = if (measureLpips) {
             runSuspendCatching { Lpips.open() }.onFailure(AppToastHost::showFailureToast)
                 .getOrNull()
@@ -454,9 +455,16 @@ class CompressionLabComponent @AssistedInject internal constructor(
                     findCandidate(bitmap, metricSource, format).toResult(
                         source = bitmap,
                         metricSource = metricSource,
-                        format = format,
-                        lpips = lpips
-                    )
+                        format = format
+                    ) { candidate ->
+                        if (lpips == null || lpipsFailed) null else {
+                            runSuspendCatching { lpips.distance(metricSource, candidate) }
+                                .onFailure {
+                                    lpipsFailed = true
+                                    AppToastHost.showFailureToast(it)
+                                }.getOrNull()
+                        }
+                    }
                 }.onSuccess { result ->
                     successful += result
                     registerChanges()
@@ -597,7 +605,7 @@ class CompressionLabComponent @AssistedInject internal constructor(
         source: Bitmap,
         metricSource: Bitmap,
         format: ImageFormat,
-        lpips: Lpips.Session?
+        measureDistance: suspend (Bitmap) -> Float?
     ): CompressionLabResult {
         val bitmap = imageGetter.getImage(
             data = data,
@@ -617,7 +625,7 @@ class CompressionLabComponent @AssistedInject internal constructor(
             encodingTimeMillis = encodingTimeMillis,
             ssim = ssim,
             psnr = psnr,
-            lpips = lpips?.distance(metricSource, bitmap),
+            lpips = measureDistance(bitmap),
             targetSatisfied = targetSatisfied
         )
     }

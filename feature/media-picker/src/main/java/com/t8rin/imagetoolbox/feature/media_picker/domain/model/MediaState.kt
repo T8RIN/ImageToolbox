@@ -29,16 +29,25 @@ fun MediaState.updateMedia(uri: String, transform: (Media) -> Media?): MediaStat
     updateMedia(setOf(uri), transform)
 
 fun MediaState.updateMedia(uris: Set<String>, transform: (Media) -> Media?): MediaState {
-    fun Media.updated() = if (uri in uris) transform(this) else this
+    if (uris.isEmpty()) return this
+    val changes = mutableMapOf<String, Media?>()
+    val updated = media.mapNotNullTo(ArrayList(media.size)) { item ->
+        if (item.uri in uris) transform(item).also { changes[item.uri] = it } else item
+    }
+    if (changes.isEmpty()) return this
 
     return copy(
-        media = media.mapNotNull { it.updated() },
-        mappedMedia = mappedMedia.mapNotNull { item ->
+        media = updated,
+        mappedMedia = mappedMedia.mapNotNullTo(ArrayList(mappedMedia.size)) { item ->
             when (item) {
-                is MediaItem.Header -> item.data.mapNotNull { it.updated() }
-                    .takeIf { it.isNotEmpty() }?.let { item.copy(data = it) }
+                is MediaItem.Header -> if (item.data.none { it.uri in uris }) item else {
+                    val data = item.data.mapNotNull { changes.getOrDefault(it.uri, it) }
+                    if (data.isEmpty()) null else item.copy(data = data)
+                }
 
-                is MediaItem.MediaViewItem -> item.media.updated()?.let { item.copy(media = it) }
+                is MediaItem.MediaViewItem -> if (item.media.uri !in uris) item else {
+                    changes[item.media.uri]?.let { item.copy(media = it) }
+                }
             }
         }
     )

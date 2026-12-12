@@ -111,7 +111,7 @@ class GifEncodingRegressionTest {
             val decoder = GifDecoder().apply { read(read(output)) }
             assertEquals(3, decodes)
             assertEquals(5, decoder.frameCount)
-            for (delay in listOf(40, 40, 40, 40, 80)) {
+            for (delay in listOf(40, 40, 40, 50, 80)) {
                 decoder.advance()
                 val frame = requireNotNull(decoder.nextFrame)
                 assertEquals(64, frame.width)

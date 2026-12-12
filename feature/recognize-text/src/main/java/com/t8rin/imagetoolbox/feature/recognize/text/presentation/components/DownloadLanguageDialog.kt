@@ -17,7 +17,10 @@
 
 package com.t8rin.imagetoolbox.feature.recognize.text.presentation.components
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
@@ -29,6 +32,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -52,6 +56,7 @@ import com.t8rin.imagetoolbox.core.utils.isNetworkAvailable
 @Composable
 internal fun DownloadLanguageDialog(
     visible: Boolean,
+    canCancelDownload: Boolean,
     title: Int,
     description: String,
     onDownloadRequest: ((DownloadProgress) -> Unit) -> Unit,
@@ -105,25 +110,38 @@ internal fun DownloadLanguageDialog(
     )
 
     BasicEnhancedAlertDialog(
-        onDismissRequest = {},
+        onDismissRequest = { if (visible && canCancelDownload) onDismiss() },
+        dismissOnClickOutside = false,
         visible = visible && downloadStarted,
         modifier = Modifier.fillMaxSize()
     ) {
-        EnhancedLoadingIndicator(
-            progress = progress,
-            loaderSize = 64.dp
+        Column(
+            modifier = Modifier.align(Alignment.Center),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            AutoSizeText(
-                text = dataRemaining,
-                maxLines = 1,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.width(it * 0.8f),
-                textAlign = TextAlign.Center,
-                style = LocalTextStyle.current.copy(
-                    fontSize = 12.sp,
-                    lineHeight = 12.sp
-                )
-            )
+            Box(Modifier.size(108.dp)) {
+                EnhancedLoadingIndicator(
+                    progress = progress,
+                    loaderSize = 64.dp
+                ) {
+                    AutoSizeText(
+                        text = dataRemaining,
+                        maxLines = 1,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.width(it * 0.8f),
+                        textAlign = TextAlign.Center,
+                        style = LocalTextStyle.current.copy(
+                            fontSize = 12.sp,
+                            lineHeight = 12.sp
+                        )
+                    )
+                }
+            }
+            if (canCancelDownload) {
+                EnhancedButton(onClick = onDismiss) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
         }
     }
 }

@@ -141,11 +141,8 @@ internal class AndroidShareProvider @Inject constructor(
                 onComplete()
             }.onFailure {
                 val newUri = cacheData(
-                    writeData = {
-                        UriReadable(
-                            uri = uri.toUri(),
-                            context = context
-                        ).copyTo(it)
+                    writeData = { output ->
+                        UriReadable(uri.toUri(), context).use { it.copyTo(output) }
                     },
                     filename = filenameCreator.get()
                         .constructRandomFilename(

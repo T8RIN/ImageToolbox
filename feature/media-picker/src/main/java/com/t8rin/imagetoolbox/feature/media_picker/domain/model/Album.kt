@@ -28,12 +28,6 @@ data class Album(
     val isPinned: Boolean = false,
 ) {
 
-    val volume: String =
-        pathToThumbnail.substringBeforeLast("/").removeSuffix(relativePath.removeSuffix("/"))
-
-    val isOnSdcard: Boolean =
-        volume.lowercase().matches(".*[0-9a-f]{4}-[0-9a-f]{4}".toRegex())
-
     companion object {
 
         const val ALL_ID = -1L

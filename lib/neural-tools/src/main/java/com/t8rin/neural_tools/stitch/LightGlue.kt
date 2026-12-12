@@ -30,6 +30,7 @@ import com.t8rin.neural_tools.imageTensor
 import com.t8rin.neural_tools.openImageSession
 import com.t8rin.neural_tools.rgbPlanes
 import com.t8rin.neural_tools.runCancellable
+import java.nio.LongBuffer
 
 object LightGlue {
     private const val ALIKED = "aliked-n16rot-top1k-640.onnx"
@@ -69,7 +70,26 @@ object LightGlue {
         internal val normalizedPoints: FloatArray,
         internal val imagePoints: FloatArray,
         internal val descriptors: FloatArray
-    )
+    ) {
+        internal fun matchesWith(target: Features, pairs: LongBuffer): List<Match> =
+            buildList(pairs.remaining() / 2) {
+                val sourceCount = imagePoints.size / 2
+                val targetCount = target.imagePoints.size / 2
+                while (pairs.remaining() >= 2) {
+                    val from = pairs.get()
+                    val to = pairs.get()
+                    if (from < 0 || from >= sourceCount || to < 0 || to >= targetCount) continue
+                    val i = from.toInt() * 2
+                    val j = to.toInt() * 2
+                    add(
+                        Match(
+                            imagePoints[i], imagePoints[i + 1],
+                            target.imagePoints[j], target.imagePoints[j + 1]
+                        )
+                    )
+                }
+            }
+    }
 
     class Session internal constructor(
         private val aliked: OrtSession,
@@ -106,7 +126,9 @@ object LightGlue {
                         val normY = keypoints[2 * index + 1]
                         val x = ((normX + 1) * (SIZE - 1) / 2 - left) / scale
                         val y = ((normY + 1) * (SIZE - 1) / 2 - top) / scale
-                        if (x < 0 || y < 0 || x >= image.width || y >= image.height) continue
+                        if (!x.isFinite() || !y.isFinite() ||
+                            x < 0 || y < 0 || x >= image.width || y >= image.height
+                        ) continue
                         normalized[used * 2] = normX
                         normalized[used * 2 + 1] = normY
                         imagePoints[used * 2] = x
@@ -115,6 +137,7 @@ object LightGlue {
                         descriptorData.get(descriptors, used * 128, 128)
                         used++
                     }
+                    if (used == count) return Features(normalized, imagePoints, descriptors)
                     Features(
                         normalized.copyOf(used * 2),
                         imagePoints.copyOf(used * 2),
@@ -146,14 +169,7 @@ object LightGlue {
                                 )
                             ).use { result ->
                                 val matches = (result[0] as OnnxTensor).longBuffer
-                                List(matches.remaining() / 2) {
-                                    val first = matches.get().toInt() * 2
-                                    val second = matches.get().toInt() * 2
-                                    Match(
-                                        source.imagePoints[first], source.imagePoints[first + 1],
-                                        target.imagePoints[second], target.imagePoints[second + 1]
-                                    )
-                                }
+                                source.matchesWith(target, matches)
                             }
                         }
                     }

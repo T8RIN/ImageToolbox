@@ -13,7 +13,9 @@
  *
  * You should have received a copy of the Apache License
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
- */package com.t8rin.neural_tools
+ */
+
+package com.t8rin.neural_tools
 
 import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
@@ -42,26 +44,39 @@ internal fun imageTensor(values: FloatArray, vararg shape: Int): OnnxTensor =
         shape.map(Int::toLong).toLongArray()
     )
 
-internal suspend fun Bitmap.rgbPlanes(background: Int = Color.BLACK): FloatArray {
-    val size = width * height
+internal suspend fun Bitmap.rgbPlanes(): FloatArray =
+    FloatArray(width * height * 3).also { writeRgbPlanes(it) }
+
+internal suspend fun Bitmap.writeRgbPlanes(
+    result: FloatArray,
+    offset: Int = 0,
+    background: Int = Color.BLACK,
+    rowStride: Int = width,
+    planeSize: Int = rowStride * height,
+    signed: Boolean = false
+) {
+    require(rowStride >= width && planeSize >= rowStride * height)
+    require(offset >= 0 && result.size - offset >= 3 * planeSize)
     val pixels = IntArray(width)
-    val result = FloatArray(size * 3)
     val job = currentCoroutineContext()
+    val backgroundRed = Color.red(background)
+    val backgroundGreen = Color.green(background)
+    val backgroundBlue = Color.blue(background)
     for (y in 0 until height) {
         job.ensureActive()
         getPixels(pixels, 0, width, 0, y, width, 1)
+        val start = offset + y * rowStride
         for (x in pixels.indices) {
             val color = pixels[x]
-            val opacity = Color.alpha(color) / 255f
+            val opacity = (color ushr 24) / 255f
             val transparency = 1f - opacity
-            val index = y * width + x
-            result[index] =
-                (Color.red(color) * opacity + Color.red(background) * transparency) / 255f
-            result[size + index] =
-                (Color.green(color) * opacity + Color.green(background) * transparency) / 255f
-            result[2 * size + index] =
-                (Color.blue(color) * opacity + Color.blue(background) * transparency) / 255f
+            val red = (((color ushr 16) and 255) * opacity + backgroundRed * transparency) / 255f
+            val green = (((color ushr 8) and 255) * opacity + backgroundGreen * transparency) / 255f
+            val blue = ((color and 255) * opacity + backgroundBlue * transparency) / 255f
+            val index = start + x
+            result[index] = if (signed) red * 2f - 1f else red
+            result[planeSize + index] = if (signed) green * 2f - 1f else green
+            result[2 * planeSize + index] = if (signed) blue * 2f - 1f else blue
         }
     }
-    return result
 }

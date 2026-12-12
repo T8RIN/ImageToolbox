@@ -30,8 +30,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.t8rin.imagetoolbox.core.data.image.utils.healAlpha
 import com.t8rin.imagetoolbox.core.data.saving.io.FileReadable
-import com.t8rin.imagetoolbox.core.data.saving.io.FileWriteable
-import com.t8rin.imagetoolbox.core.data.saving.io.UriReadable
+import com.t8rin.imagetoolbox.core.data.saving.io.StreamWriteable
 import com.t8rin.imagetoolbox.core.data.utils.computeFromReadable
 import com.t8rin.imagetoolbox.core.data.utils.observeHasChanges
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
@@ -85,6 +84,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.security.DigestOutputStream
+import java.security.MessageDigest
 import javax.inject.Inject
 
 internal class AndroidAiToolsRepository @Inject constructor(
@@ -260,47 +261,30 @@ internal class AndroidAiToolsRepository @Inject constructor(
     override suspend fun importModel(
         uri: String
     ): SaveResult = withContext(ioDispatcher) {
-        val modelToImport = UriReadable(
-            uri = uri.toUri(),
-            context = context
-        )
-        val modelChecksum = HashingType.SHA_256.computeFromReadable(modelToImport)
-
-        val possibleModel = NeuralModel.entries.find {
-            it.checksum == modelChecksum
-        }
-
-        val modelName = possibleModel?.name
-            ?: uri.toUri().filename().orEmpty().substringAfterLast('/').ifEmpty {
-                "imported_model_($modelChecksum).onnx"
-            }
-
-        val alreadyDownloaded = downloadedModels.value.find {
-            it.checksum == modelChecksum
-        }
-
-        if (alreadyDownloaded != null) {
-            selectModelForced(alreadyDownloaded)
-            return@withContext SaveResult.Skipped()
-        }
-
         val temporary = File.createTempFile("model_import_", ".tmp", modelsDir)
         try {
-            val result = FileWriteable(temporary).use { file ->
-                fileController.transferBytes(uri, file)
-            }
+            val digest = MessageDigest.getInstance(HashingType.SHA_256.digest)
+            val output = DigestOutputStream(temporary.outputStream().buffered(), digest)
+            val result = StreamWriteable(output).use { fileController.transferBytes(uri, it) }
             if (result !is SaveResult.Success) return@withContext result
-            if (!temporary.renameTo(File(modelsDir, modelName))) {
+            ensureActive()
+            val checksum = digest.digest().toHexString()
+            val model = NeuralModel.forImport(uri.toUri().filename(), checksum, temporary.length())
+            val existing = downloadedModels.value.find {
+                it.checksum == checksum || (!model.isImported && it.name == model.name)
+            }
+            if (existing != null) {
+                selectModelForced(existing)
+                return@withContext SaveResult.Skipped()
+            }
+
+            if (!temporary.renameTo(model.file)) {
                 return@withContext SaveResult.Error.Exception(
-                    IllegalStateException("Unable to import $modelName")
+                    IllegalStateException("Unable to import ${model.name}")
                 )
             }
-            selectModelForced(
-                NeuralModel.find(modelName) ?: NeuralModel.Imported(
-                    name = modelName,
-                    checksum = modelChecksum
-                )
-            )
+            if (model.isScratchRemoval) ScratchRemovalProcessor.checkModel()
+            selectModelForced(model)
             result
         } finally {
             temporary.delete()

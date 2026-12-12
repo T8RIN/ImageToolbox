@@ -34,8 +34,9 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.SemanticSearchSettings
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.core.utils.makeLog
-import com.t8rin.imagetoolbox.feature.media_picker.data.utils.getDate
+import com.t8rin.imagetoolbox.feature.media_picker.data.utils.MediaDateLabels
 import com.t8rin.imagetoolbox.feature.media_picker.domain.GalleryIndexScheduler
 import com.t8rin.imagetoolbox.feature.media_picker.domain.GalleryOcrRepository
 import com.t8rin.imagetoolbox.feature.media_picker.domain.MediaActionsManager
@@ -76,6 +77,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
@@ -87,9 +89,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 class MediaPickerComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
@@ -133,7 +132,7 @@ class MediaPickerComponent @AssistedInject internal constructor(
     val semanticSearchPreviewMedia = mediaRetriever.getMediaByType(AllowedMedia.Photos(null))
         .map { result ->
             MediaState(
-                media = result.getOrNull()?.distinctBy { it.id }.orEmpty(),
+                media = result.getOrNull().orEmpty(),
                 error = result.exceptionOrNull()?.message.orEmpty(),
                 isLoading = false
             )
@@ -482,7 +481,6 @@ class MediaPickerComponent @AssistedInject internal constructor(
         _selectedSemanticCategory.value = null
         this.selectedAlbumId = albumId
         getMedia(albumId, allowedMedia)
-        getAlbums(allowedMedia)
     }
 
     private var allowedMedia: AllowedMedia = AllowedMedia.Photos(null)
@@ -595,14 +593,13 @@ class MediaPickerComponent @AssistedInject internal constructor(
             }
         }
         sourceMediaState.value = sourceMediaState.value.updateMedia(uris, transform)
-        _mediaState.value = _mediaState.value.updateMedia(uris, transform)
+        val previous = _mediaState.value
+        val updated = previous.updateMedia(uris, transform)
+        _mediaState.value = updated
         _filteredMediaState.update {
-            it.copy(
-                mediaState = it.mediaState.updateMedia(
-                    uris,
-                    transform
-                )
-            )
+            val filtered = if (it.mediaState === previous) updated
+            else it.mediaState.updateMedia(uris, transform)
+            it.copy(mediaState = filtered)
         }
         if (action == MediaAction.Favorite || action == MediaAction.Unfavorite) {
             selectedMedia.indices.forEach { index ->
@@ -715,19 +712,16 @@ class MediaPickerComponent @AssistedInject internal constructor(
                 .flowOn(defaultDispatcher)
                 .collectLatest { result ->
                     if (isMediaActionRunning) return@collectLatest
-                    val (data, updatedMedia) = withContext(defaultDispatcher) {
-                        val media = result.getOrNull().orEmpty()
-                        val extension = (allowedMedia as? AllowedMedia.Photos)?.ext
-                        val filtered = if (extension != null && extension != "*") {
-                            media.filter { it.uri.endsWith(extension) }
-                        } else {
-                            media
-                        }.distinctBy(Media::uri)
-                        filtered to filtered.associateBy(Media::uri)
-                    }
-                    if (isMediaActionRunning) return@collectLatest
-                    selectedMedia.indices.forEach { index ->
-                        updatedMedia[selectedMedia[index].uri]?.let { selectedMedia[index] = it }
+                    val data = result.getOrNull().orEmpty()
+                    if (selectedMedia.isNotEmpty()) {
+                        val updatedMedia =
+                            withContext(defaultDispatcher) { data.associateBy(Media::uri) }
+                        if (isMediaActionRunning) return@collectLatest
+                        selectedMedia.indices.forEach { index ->
+                            updatedMedia[selectedMedia[index].uri]?.let {
+                                selectedMedia[index] = it
+                            }
+                        }
                     }
 
                     val error = if (result.isFailure) result.exceptionOrNull()?.message
@@ -753,27 +747,16 @@ class MediaPickerComponent @AssistedInject internal constructor(
         this.searchKeyword.value = keyword
     }
 
-    private fun List<Media>.mapMedia(
-        settings: MediaDisplaySettings
-    ) = groupMedia(settings) { timestamp, group ->
-        when (group) {
-            MediaDateGroup.Year -> SimpleDateFormat("yyyy", Locale.getDefault())
-                .format(Date(timestamp * 1000))
-
-            MediaDateGroup.Month -> SimpleDateFormat("LLLL yyyy", Locale.getDefault())
-                .format(Date(timestamp * 1000))
-
-            else -> timestamp.getDate()
-        }
-    }
-
     private fun MediaState.withMappedMedia(
         settings: MediaDisplaySettings
     ): MediaState {
-        val mapped = media.mapMedia(settings)
+        val labels by lazy(LazyThreadSafetyMode.NONE) {
+            MediaDateLabels(getString(R.string.header_today), getString(R.string.header_yesterday))
+        }
+        val mapped = media.groupMedia(settings) { date, group -> labels.format(date, group) }
         return copy(
             media = if (settings.dateGroup == MediaDateGroup.None) media else {
-                mapped.filterIsInstance<MediaItem.MediaViewItem>().map { it.media }
+                mapped.mapNotNullTo(ArrayList(media.size)) { (it as? MediaItem.MediaViewItem)?.media }
             },
             mappedMedia = mapped
         )
@@ -845,9 +828,20 @@ class MediaPickerComponent @AssistedInject internal constructor(
             ) { state, order -> state to order }
                 .mapLatest { (state, order) ->
                     withContext(ioDispatcher) {
-                        state.copy(media = order.sortMedia(state.media)) to order
+                        SortedMedia(state, state.copy(media = order.sortMedia(state.media)), order)
                     }
                 }
+            val displayedMedia = combine(sortedMediaState, _displaySettings) { sorted, settings ->
+                sorted to settings
+            }.mapLatest { (sorted, settings) ->
+                if (sorted.order != settings.mediaOrder) return@mapLatest null
+                val mapped =
+                    withContext(defaultDispatcher) { sorted.state.withMappedMedia(settings) }
+                if (sorted.source !== sourceMediaState.value) return@mapLatest null
+                _mediaState.value = mapped
+                DisplayedMedia(sorted.source, sorted.state, mapped, settings)
+            }.filterNotNull()
+
             val semanticRequest = combine(
                 _isSemanticSearchEnabled,
                 semanticSearchState,
@@ -897,16 +891,13 @@ class MediaPickerComponent @AssistedInject internal constructor(
                     revision.takeIf { image == null && !keyword.isFilenameOnlyQuery() })
             }.distinctUntilChanged()
             combine(
-                sortedMediaState,
-                _displaySettings,
+                displayedMedia,
                 searchInput,
                 semanticRequest,
                 selectedCategory
-            ) { state, settings, input, semantic, category ->
+            ) { display, input, semantic, category ->
                 SearchRequest(
-                    state.first,
-                    state.second,
-                    settings,
+                    display,
                     input.first,
                     semantic,
                     category,
@@ -916,8 +907,11 @@ class MediaPickerComponent @AssistedInject internal constructor(
             }.onCompletion {
                 _isSearchingContent.value = false
             }.collectLatest { request ->
-                val (state, order, settings, keyword, semantic, selection, image, ocrEnabled) = request
-                fun isCurrentFilter() = keyword == searchKeyword.value &&
+                val (display, keyword, semantic, selection, image, ocrEnabled) = request
+                val (source, state, mapped, settings) = display
+                fun isCurrentFilter() = source === sourceMediaState.value &&
+                        settings == _displaySettings.value &&
+                        keyword == searchKeyword.value &&
                         image == _semanticSearchImage.value &&
                         selection.id == _selectedSemanticCategory.value
 
@@ -935,9 +929,6 @@ class MediaPickerComponent @AssistedInject internal constructor(
                         (image != null || !keyword.isFilenameOnlyQuery()) && state.error.isEmpty()
                 val canSearchOcr = !inTrash && ocrEnabled &&
                         categoryScope.value.allowedMedia != AllowedMedia.Videos
-                if (order != settings.mediaOrder) return@collectLatest
-                val mapped = withContext(ioDispatcher) { state.withMappedMedia(settings) }
-                _mediaState.emit(mapped)
                 if (!isCurrentFilter()) return@collectLatest
                 if (enabled && selection.id != null && category == null) {
                     if (selection.isLoading) {
@@ -954,12 +945,16 @@ class MediaPickerComponent @AssistedInject internal constructor(
                     return@collectLatest
                 }
                 if ((canSearchSemantic || canSearchOcr) && state.isLoading) return@collectLatest
-                val searchState = withContext(ioDispatcher) {
-                    if (category != null && enabled) {
+                if (image == null && keyword.isBlank() && category == null) {
+                    publishResults(mapped)
+                    return@collectLatest
+                }
+                val searchState = if (category != null && enabled) {
+                    withContext(defaultDispatcher) {
                         val categoryUris = category.media.mapTo(hashSetOf(), Media::uri)
                         state.copy(media = state.media.filter { it.uri in categoryUris })
-                    } else state
-                }
+                    }
+                } else state
                 _isSearchingContent.value = canSearchSemantic || canSearchOcr
                 try {
                     val textMatches = withContext(ioDispatcher) {
@@ -994,14 +989,11 @@ class MediaPickerComponent @AssistedInject internal constructor(
                     }
                     if (!canSearchSemantic) {
                         val filtered = withContext(ioDispatcher) {
-                            if (image == null && keyword.isBlank() && searchState === state) mapped else {
-                                searchState.copy(media = textMatches).withMappedMedia(settings)
-                            }
+                            searchState.copy(media = textMatches).withMappedMedia(settings)
                         }
                         publishResults(filtered)
                     } else {
                         val searchSettings = settings.copy(dateGroup = MediaDateGroup.None)
-                        val source = sourceMediaState.value
 
                         try {
                             delay(350)
@@ -1025,17 +1017,18 @@ class MediaPickerComponent @AssistedInject internal constructor(
                                 ).withMappedMedia(searchSettings)
                             }
                             currentCoroutineContext().ensureActive()
-                            if (source != sourceMediaState.value || !_isSemanticSearchEnabled.value) return@collectLatest
+                            if (!_isSemanticSearchEnabled.value) return@collectLatest
                             publishResults(filtered)
                         } catch (e: CancellationException) {
                             throw e
                         } catch (e: Exception) {
                             if (!isCurrentFilter()) return@collectLatest
                             AppToastHost.showFailureToast(e)
-                            publishResults(
+                            val fallback = withContext(defaultDispatcher) {
                                 searchState.copy(media = textMatches)
                                     .withMappedMedia(searchSettings)
-                            )
+                            }
+                            publishResults(fallback)
                         }
                     }
                 } finally {
@@ -1067,10 +1060,21 @@ class MediaPickerComponent @AssistedInject internal constructor(
         val category: String? = null
     )
 
-    private data class SearchRequest(
+    private data class SortedMedia(
+        val source: MediaState,
         val state: MediaState,
-        val order: MediaOrder,
-        val settings: MediaDisplaySettings,
+        val order: MediaOrder
+    )
+
+    private data class DisplayedMedia(
+        val source: MediaState,
+        val state: MediaState,
+        val mapped: MediaState,
+        val settings: MediaDisplaySettings
+    )
+
+    private data class SearchRequest(
+        val display: DisplayedMedia,
         val keyword: String,
         val semantic: SemanticSearchRequest,
         val category: CategorySelection,

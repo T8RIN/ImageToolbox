@@ -280,7 +280,10 @@ class RecognizeTextComponent @AssistedInject internal constructor(
         _downloadDialogData.update { emptyList() }
     }
 
+    private var modelDownloadJob: Job? by smartJob()
+
     fun clearModelDownloadDialog() {
+        modelDownloadJob = null
         _showModelDownloadDialog.update { false }
     }
 
@@ -642,6 +645,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     fun setRecognitionEngine(recognitionEngine: RecognitionEngine) {
         if (_recognitionEngine.value == recognitionEngine) return
 
+        clearModelDownloadDialog()
         _recognitionEngine.update { recognitionEngine }
         componentScope.launch {
             settingsManager.setInitialOcrEngine(recognitionEngine.ordinal)
@@ -652,6 +656,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     }
 
     fun setPaddleOCRModel(model: PaddleOCRModel) {
+        clearModelDownloadDialog()
         _paddleOCRModel.update { model }
         componentScope.launch {
             settingsManager.setInitialPaddleOcrModel(model.ordinal)
@@ -677,18 +682,19 @@ class RecognizeTextComponent @AssistedInject internal constructor(
         onProgress: (DownloadProgress) -> Unit,
         onComplete: () -> Unit
     ) {
-        componentScope.launch {
+        val engine = recognitionEngine
+        val model = paddleOCRModel
+        modelDownloadJob = componentScope.launch {
             runSuspendCatching {
-                imageTextReader.downloadRecognitionModel(recognitionEngine, paddleOCRModel)
-                    .collect(onProgress)
+                imageTextReader.downloadRecognitionModel(engine, model).collect(onProgress)
             }.onSuccess {
-                if (recognitionEngine != RecognitionEngine.LaTeX) {
+                ensureActive()
+                if (engine != RecognitionEngine.LaTeX) {
                     _paddleOCRModelsUpdateKey.update { it + 1 }
                 }
                 onComplete()
-            }.onFailure(AppToastHost::showFailureToast).also {
-                clearModelDownloadDialog()
-            }
+            }.onFailure(AppToastHost::showFailureToast)
+            _showModelDownloadDialog.update { false }
         }
     }
 

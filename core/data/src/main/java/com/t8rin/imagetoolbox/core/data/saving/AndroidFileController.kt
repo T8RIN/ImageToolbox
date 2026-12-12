@@ -22,6 +22,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.media.MediaScannerConnection
 import android.net.Uri
+import android.os.ParcelFileDescriptor
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
 import androidx.datastore.core.DataStore
@@ -71,6 +72,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.CopyToClipboardMode
 import com.t8rin.imagetoolbox.core.settings.domain.model.FilenameBehavior
 import com.t8rin.imagetoolbox.core.settings.domain.model.OneTimeSaveLocation
 import com.t8rin.imagetoolbox.core.utils.UriReplacements
+import com.t8rin.imagetoolbox.core.utils.distinctUris
 import com.t8rin.imagetoolbox.core.utils.fileSize
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getPath
@@ -88,7 +90,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileDescriptor
-import java.io.FileOutputStream
 import javax.inject.Inject
 import kotlin.reflect.KClass
 
@@ -154,6 +155,18 @@ internal class AndroidFileController @Inject constructor(
         return result
     }
 
+    private fun publishToClipboard(uri: Uri?, mode: CopyToClipboardMode.Enabled) {
+        val clipboard = context.getSystemService<ClipboardManager>()
+        if (uri == null || clipboard == null) {
+            if (mode is CopyToClipboardMode.Enabled.WithoutSaving) {
+                throw SaveException(getString(R.string.error_while_saving))
+            }
+            return
+        }
+        @Suppress("UsePropertyAccessSyntax")
+        clipboard.setPrimaryClip(ClipData.newUri(context.contentResolver, "IMAGE", uri))
+    }
+
     private suspend fun saveImpl(
         saveTarget: SaveTarget,
         keepOriginalMetadata: Boolean,
@@ -170,22 +183,27 @@ internal class AndroidFileController @Inject constructor(
         val imageSaveTarget = saveTarget as? ImageSaveTarget
         val readFromUri = imageSaveTarget?.readFromUriInsteadOfData == true
         val clearExistingMetadata = imageSaveTarget == null || readFromUri
-        val data = if (readFromUri) {
-            readBytes(saveTarget.originalUri)
-        } else {
-            saveTarget.data
-        }
-
         val savingPath = oneTimeSaveLocationUri?.getPath(context) ?: defaultSavingPath
 
         runSuspendCatching {
-            if (settingsState.copyToClipboardMode is CopyToClipboardMode.Enabled) {
-                val clipboardManager = context.getSystemService<ClipboardManager>()
+            val originalUri = UriReplacements.resolve(saveTarget.originalUri.toUri())
+            val clipboardMode = settingsState.copyToClipboardMode
+            val overwrite = allowOverwrite && originalUri != Uri.EMPTY &&
+                    settingsState.filenameBehavior is FilenameBehavior.Overwrite
+            val replacement = imageSaveTarget?.metadata?.takeIf {
+                overwrite && replaceExif && readFromUri
+            }
+            val needsBytes = replacement == null || clipboardMode is CopyToClipboardMode.Enabled
+            val data = if (readFromUri && needsBytes) {
+                UriReadable(originalUri, context).use { it.readBytes() }
+            } else saveTarget.data
 
-                shareProvider.cacheByteArray(
+            if (clipboardMode is CopyToClipboardMode.Enabled) {
+                val cached = shareProvider.cacheByteArray(
                     byteArray = data,
                     filename = filenameCreator.constructRandomFilename(saveTarget.extension)
-                )?.toUri()?.let { uri ->
+                )?.toUri()
+                cached?.let { uri ->
                     if (saveTarget is ImageSaveTarget) {
                         copyMetadata(
                             initialExif = saveTarget.metadata.takeUnless { clearExif },
@@ -198,28 +216,20 @@ internal class AndroidFileController @Inject constructor(
                             clearExistingMetadata = clearExistingMetadata
                         )
                     }
-                    @Suppress("UsePropertyAccessSyntax")
-                    clipboardManager?.setPrimaryClip(
-                        ClipData.newUri(
-                            context.contentResolver,
-                            "IMAGE",
-                            uri
-                        )
+                }
+                publishToClipboard(cached, clipboardMode)
+                if (clipboardMode is CopyToClipboardMode.Enabled.WithoutSaving) {
+                    return@withContext SaveResult.Success(
+                        message = getString(R.string.copied),
+                        savingPath = savingPath,
+                        savedBytes = data.size.toLong()
                     )
                 }
             }
 
-            if (settingsState.copyToClipboardMode is CopyToClipboardMode.Enabled.WithoutSaving) {
-                return@withContext SaveResult.Success(
-                    message = getString(R.string.copied),
-                    savingPath = savingPath,
-                    savedBytes = data.size.toLong()
-                )
-            }
-
-            val originalUri = UriReplacements.resolve(saveTarget.originalUri.toUri())
-
-            if (saveTarget is ImageSaveTarget && saveTarget.canSkipIfLarger && settingsState.allowSkipIfLarger) {
+            if (replacement == null && imageSaveTarget?.canSkipIfLarger == true &&
+                settingsState.allowSkipIfLarger
+            ) {
                 val originalSize = originalUri.fileSize()
                 val newSize = data.size
 
@@ -228,26 +238,14 @@ internal class AndroidFileController @Inject constructor(
                 }
             }
 
-            if (
-                allowOverwrite
-                && originalUri != Uri.EMPTY
-                && settingsState.filenameBehavior is FilenameBehavior.Overwrite
-            ) {
-                val providedMetadata = (saveTarget as? ImageSaveTarget)
-                    ?.metadata
-                    ?.takeUnless { clearExif }
+            if (overwrite) {
+                val providedMetadata = imageSaveTarget?.metadata?.takeUnless { clearExif }
                 val targetMetadata = if (shouldKeepMetadata) {
                     readMetadata(originalUri.toString()) ?: providedMetadata
                 } else {
                     providedMetadata
                 }
-                val replacement = providedMetadata?.takeIf {
-                    replaceExif && saveTarget.readFromUriInsteadOfData == true
-                }
-
                 val parcel = runCatching {
-                    if (originalUri == Uri.EMPTY) throw IllegalStateException()
-
                     context.openFileDescriptor(
                         uri = originalUri,
                         mode = if (replacement != null) FileMode.ReadWrite else FileMode.WriteTruncate
@@ -261,40 +259,36 @@ internal class AndroidFileController @Inject constructor(
                     )
                 }
 
-                parcel.use {
-                    if (replacement != null) {
-                        replacement.replaceAttributes(parcel.fileDescriptor)
-                    } else {
-                        FileOutputStream(parcel.fileDescriptor).use { out ->
-                            out.write(data)
-
-                            copyMetadata(
-                                initialExif = targetMetadata,
-                                fileUri = originalUri,
-                                keepOriginalMetadata = shouldKeepMetadata,
-                                originalUri = originalUri,
-                                imageSaveTarget = imageSaveTarget,
-                                replaceExif = replaceExif,
-                                clearExistingMetadata = clearExistingMetadata
-                            )
-                        }
-                    }
-
-                    imageLoader.apply {
-                        memoryCache?.remove(originalUri.toString())
-                        diskCache?.remove(originalUri.toString())
-                    }
-
-                    return@withContext SaveResult.Success(
-                        message = getString(
-                            R.string.saved_to_original,
-                            originalUri.filename(context).toString()
-                        ),
-                        isOverwritten = true,
-                        savingPath = savingPath,
-                        savedBytes = data.size.toLong()
+                if (replacement != null) {
+                    parcel.use { replacement.replaceAttributes(it.fileDescriptor) }
+                } else {
+                    ParcelFileDescriptor.AutoCloseOutputStream(parcel).use { it.write(data) }
+                    copyMetadata(
+                        initialExif = targetMetadata,
+                        fileUri = originalUri,
+                        keepOriginalMetadata = shouldKeepMetadata,
+                        originalUri = originalUri,
+                        imageSaveTarget = imageSaveTarget,
+                        replaceExif = replaceExif,
+                        clearExistingMetadata = clearExistingMetadata
                     )
                 }
+
+                imageLoader.apply {
+                    memoryCache?.remove(originalUri.toString())
+                    diskCache?.remove(originalUri.toString())
+                }
+
+                return@withContext SaveResult.Success(
+                    message = getString(
+                        R.string.saved_to_original,
+                        originalUri.filename(context).toString()
+                    ),
+                    isOverwritten = true,
+                    savingPath = savingPath,
+                    savedBytes = if (replacement == null) data.size.toLong()
+                    else originalUri.fileSize() ?: 0L
+                )
             } else {
                 val documentFile: DocumentFile?
                 val treeUri = (oneTimeSaveLocationUri ?: settingsState.saveFolderUri).takeIf {
@@ -529,13 +523,13 @@ internal class AndroidFileController @Inject constructor(
         }
 
         runSuspendCatching {
-            if (settingsState.copyToClipboardMode is CopyToClipboardMode.Enabled) {
-                val clipboardManager = context.getSystemService<ClipboardManager>()
-
-                shareProvider.cacheData(
+            val clipboardMode = settingsState.copyToClipboardMode
+            if (clipboardMode is CopyToClipboardMode.Enabled) {
+                val cached = shareProvider.cacheData(
                     filename = filenameCreator.constructRandomFilename(saveTarget.extension),
                     writeData = ::copySourceTo
-                )?.toUri()?.let { uri ->
+                )?.toUri()
+                cached?.let { uri ->
                     if (saveTarget is ImageSaveTarget) {
                         copyMetadata(
                             initialExif = saveTarget.metadata.takeUnless { settingsState.isAlwaysClearExif },
@@ -545,23 +539,15 @@ internal class AndroidFileController @Inject constructor(
                             imageSaveTarget = saveTarget
                         )
                     }
-                    @Suppress("UsePropertyAccessSyntax")
-                    clipboardManager?.setPrimaryClip(
-                        ClipData.newUri(
-                            context.contentResolver,
-                            "IMAGE",
-                            uri
-                        )
+                }
+                publishToClipboard(cached, clipboardMode)
+                if (clipboardMode is CopyToClipboardMode.Enabled.WithoutSaving) {
+                    return@withContext SaveResult.Success(
+                        message = getString(R.string.copied),
+                        savingPath = savingPath,
+                        savedBytes = sourceSize
                     )
                 }
-            }
-
-            if (settingsState.copyToClipboardMode is CopyToClipboardMode.Enabled.WithoutSaving) {
-                return@withContext SaveResult.Success(
-                    message = getString(R.string.copied),
-                    savingPath = savingPath,
-                    savedBytes = sourceSize
-                )
             }
 
             val originalUri = UriReplacements.resolve(saveTarget.originalUri.toUri())
@@ -575,8 +561,11 @@ internal class AndroidFileController @Inject constructor(
             }
 
             if (settingsState.filenameBehavior is FilenameBehavior.Overwrite) {
-                if (resolvedSourceUri == originalUri) {
-                    throw IllegalArgumentException("Source and destination URI must be different")
+                require(
+                    resolvedSourceUri != originalUri &&
+                            listOf(resolvedSourceUri, originalUri).distinctUris().size == 2
+                ) {
+                    "Source and destination must be different files"
                 }
 
                 val providedMetadata = (saveTarget as? ImageSaveTarget)
@@ -588,50 +577,46 @@ internal class AndroidFileController @Inject constructor(
                     providedMetadata
                 }
 
-                val parcel = runCatching {
-                    if (originalUri == Uri.EMPTY) throw IllegalStateException()
+                // Opening the destination in truncate mode destroys its previous contents.
+                UriReadable(resolvedSourceUri, context).use { source ->
+                    val parcel = runCatching {
+                        if (originalUri == Uri.EMPTY) return@runCatching null
+                        context.openFileDescriptor(originalUri, FileMode.WriteTruncate)
+                    }.getOrNull()
 
-                    context.openFileDescriptor(
-                        uri = originalUri,
-                        mode = FileMode.WriteTruncate
-                    )
-                }.getOrNull()
-
-                if (parcel == null) {
-                    settingsManager.setImagePickerMode(FILE_EXPLORER_PICKER_MODE)
-                    return@withContext SaveResult.Error.Exception(
-                        Throwable(getString(R.string.overwrite_file_requirements))
-                    )
-                }
-
-                parcel.use {
-                    FileOutputStream(parcel.fileDescriptor).use { out ->
-                        copySourceTo(StreamWriteable(out))
-
-                        copyMetadata(
-                            initialExif = targetMetadata,
-                            fileUri = originalUri,
-                            keepOriginalMetadata = shouldKeepMetadata,
-                            originalUri = originalUri,
-                            imageSaveTarget = saveTarget as? ImageSaveTarget
+                    if (parcel == null) {
+                        settingsManager.setImagePickerMode(FILE_EXPLORER_PICKER_MODE)
+                        return@withContext SaveResult.Error.Exception(
+                            Throwable(getString(R.string.overwrite_file_requirements))
                         )
                     }
 
-                    imageLoader.apply {
-                        memoryCache?.remove(originalUri.toString())
-                        diskCache?.remove(originalUri.toString())
+                    ParcelFileDescriptor.AutoCloseOutputStream(parcel).use { out ->
+                        source.copyTo(StreamWriteable(out))
                     }
-
-                    return@withContext SaveResult.Success(
-                        message = getString(
-                            R.string.saved_to_original,
-                            originalUri.filename(context).toString()
-                        ),
-                        isOverwritten = true,
-                        savingPath = savingPath,
-                        savedBytes = originalUri.fileSize() ?: sourceSize
-                    )
                 }
+                copyMetadata(
+                    initialExif = targetMetadata,
+                    fileUri = originalUri,
+                    keepOriginalMetadata = shouldKeepMetadata,
+                    originalUri = originalUri,
+                    imageSaveTarget = saveTarget as? ImageSaveTarget
+                )
+
+                imageLoader.apply {
+                    memoryCache?.remove(originalUri.toString())
+                    diskCache?.remove(originalUri.toString())
+                }
+
+                return@withContext SaveResult.Success(
+                    message = getString(
+                        R.string.saved_to_original,
+                        originalUri.filename(context).toString()
+                    ),
+                    isOverwritten = true,
+                    savingPath = savingPath,
+                    savedBytes = originalUri.fileSize() ?: sourceSize
+                )
             } else {
                 val documentFile: DocumentFile?
                 val treeUri = (oneTimeSaveLocationUri ?: settingsState.saveFolderUri).takeIf {

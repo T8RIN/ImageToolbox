@@ -118,6 +118,9 @@ internal class ModelFiles(
                         )
                         currentCoroutineContext().ensureActive()
                         check(isValid(model, temporary)) { "Invalid model: ${model.name}" }
+                        if (model.inputs.isNotEmpty() || model.outputs.isNotEmpty()) {
+                            validateSession(model, temporary)
+                        }
                         currentCoroutineContext().ensureActive()
                         check(temporary.renameTo(destination)) { "Cannot install model: ${model.name}" }
                         updateMissingSize()
@@ -152,12 +155,7 @@ internal class ModelFiles(
                 require(missing.isEmpty()) { "Missing model files: ${missing.joinToString { it.name }}" }
                 imported.forEach { (model, temporary) ->
                     currentCoroutineContext().ensureActive()
-                    openImageSession(temporary).use { session ->
-                        check(
-                            (model.inputs.isEmpty() || session.inputNames == model.inputs) &&
-                                    (model.outputs.isEmpty() || session.outputNames.toList() == model.outputs)
-                        ) { "This is not a compatible ${model.name} model" }
-                    }
+                    validateSession(model, temporary)
                 }
                 currentCoroutineContext().ensureActive()
                 imported.forEach { (model, temporary) ->
@@ -167,6 +165,15 @@ internal class ModelFiles(
                 files.forEach(::discardTemporaryFile)
                 updateMissingSize()
             }
+        }
+    }
+
+    private fun validateSession(model: Model, file: File) {
+        openImageSession(file).use { session ->
+            check(
+                (model.inputs.isEmpty() || session.inputNames == model.inputs) &&
+                        (model.outputs.isEmpty() || session.outputNames.toList() == model.outputs)
+            ) { "This is not a compatible ${model.name} model" }
         }
     }
 

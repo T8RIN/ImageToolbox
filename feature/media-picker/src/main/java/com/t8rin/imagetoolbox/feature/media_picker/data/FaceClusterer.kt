@@ -27,6 +27,7 @@ internal object FaceClusterer {
     const val VERSION = 1
     const val MIN_FACE_QUALITY = 0.002f
     private const val NEIGHBORS = 8
+    private const val MIN_MARGIN = 0.05f
 
     class Face(
         val id: Long,
@@ -77,14 +78,15 @@ internal object FaceClusterer {
         mediaAssertions: List<MediaAssertion>
     ): Result {
         val rejected = hashSetOf<Long>()
+        val byPhoto = faceAssertions.groupBy(FaceAssertion::mediaId)
+        val excludedPeople =
+            mediaAssertions.groupBy(MediaAssertion::mediaId, MediaAssertion::personId)
         val usable = faces.sortedBy(Face::id).filter { face ->
             val quality = (face.right - face.left).coerceAtLeast(0f) *
                     (face.bottom - face.top).coerceAtLeast(0f) * face.confidence
-            val excludedPhoto = mediaAssertions.any {
-                it.mediaId == face.mediaId && it.personId == face.personId
-            }
-            val excludedFace = faceAssertions.any {
-                !it.include && it.personId == face.personId && it.mediaId == face.mediaId &&
+            val excludedPhoto = face.personId in excludedPeople[face.mediaId].orEmpty()
+            val excludedFace = byPhoto[face.mediaId].orEmpty().any {
+                !it.include && it.personId == face.personId &&
                         overlap(face, it.left, it.top, it.right, it.bottom) >= 0.5f
             }
             val valid = face.embedding.size == 512 && face.embedding.all(Float::isFinite) &&
@@ -97,18 +99,13 @@ internal object FaceClusterer {
         val excluded = Array(usable.size) { hashSetOf<String>() }
         val claims = Array(usable.size) { hashSetOf<String>() }
         usable.forEachIndexed { index, face ->
-            mediaAssertions.filter { it.mediaId == face.mediaId }
-                .forEach { excluded[index] += it.personId }
-            faceAssertions.filter {
-                it.mediaId == face.mediaId && overlap(
-                    face,
-                    it.left,
-                    it.top,
-                    it.right,
-                    it.bottom
-                ) >= 0.5f
-            }.forEach {
-                if (it.include) pins[index] += it.personId else excluded[index] += it.personId
+            excludedPeople[face.mediaId]?.let { excluded[index].addAll(it) }
+            byPhoto[face.mediaId]?.forEach { assertion ->
+                with(assertion) {
+                    if (overlap(face, left, top, right, bottom) >= 0.5f) {
+                        if (include) pins[index] += personId else excluded[index] += personId
+                    }
+                }
             }
             pins[index].removeAll(excluded[index])
             claims[index] += pins[index]
@@ -223,14 +220,14 @@ internal object FaceClusterer {
         val components = mutableListOf<MutableList<Int>>()
         members.filter { it.isNotEmpty() }.forEach { group ->
             val center = centroid(group)
-            val stable = group.filter {
+            val (stable, outliers) = group.partition {
                 pins[it].isNotEmpty() || cosine(
                     usable[it].embedding,
                     center
                 ) >= 0.4f
             }
             if (stable.isNotEmpty()) components += stable.toMutableList()
-            group.filterNot(stable::contains).forEach { components += mutableListOf(it) }
+            outliers.forEach { components += mutableListOf(it) }
         }
         val representatives = components.filter { it.size > 1 }.map { group ->
             Triple(group, centroid(group), group.maxOf { thresholds[it] })
@@ -241,24 +238,30 @@ internal object FaceClusterer {
                 yield()
             }
             val index = single.single()
-            val matches = representatives.mapNotNull candidate@{ (group, center, threshold) ->
-                if (!canJoin(single, group)) return@candidate null
-                Triple(
-                    group,
-                    cosine(usable[index].embedding, center),
-                    maxOf(thresholds[index], threshold)
-                )
-            }.sortedByDescending { it.second }
-            val best = matches.firstOrNull() ?: return@mapIndexedNotNull null
-            if (best.second < best.third ||
-                (matches.size > 1 && best.second - matches[1].second < 0.05f)
-            ) {
+            var bestGroup: MutableList<Int>? = null
+            var bestScore = Float.NEGATIVE_INFINITY
+            var secondScore = Float.NEGATIVE_INFINITY
+            var required = thresholds[index]
+            for ((group, center, threshold) in representatives) {
+                val score = cosine(usable[index].embedding, center)
+                // A close runner-up still counts even when below its own acceptance threshold.
+                if (score <= secondScore || thresholds[index] - score >= MIN_MARGIN) continue
+                if (!canJoin(single, group)) continue
+                if (score > bestScore) {
+                    secondScore = bestScore
+                    bestScore = score
+                    bestGroup = group
+                    required = maxOf(thresholds[index], threshold)
+                } else secondScore = score
+            }
+            val group = bestGroup ?: return@mapIndexedNotNull null
+            if (bestScore < required || bestScore - secondScore < MIN_MARGIN) {
                 return@mapIndexedNotNull null
             }
-            val support = best.first.asSequence().filter {
-                cosine(usable[index].embedding, usable[it].embedding) >= best.third
+            val support = group.asSequence().filter {
+                cosine(usable[index].embedding, usable[it].embedding) >= required
             }.map { usable[it].mediaId }.distinct().take(2).count()
-            if (support < 2) null else Triple(single, best.first, best.second)
+            if (support < 2) null else Triple(single, group, bestScore)
         }.sortedWith(
             compareByDescending<Triple<MutableList<Int>, MutableList<Int>, Float>> { it.third }
                 .thenBy { usable[it.first.single()].id }

@@ -110,7 +110,8 @@ data class NeuralModel(
                     type = Type.ENHANCE,
                     downloadSize = 17_186_380,
                     recommendedRamGb = 4,
-                    speed = Speed.VeryFast(0.381f)
+                    speed = Speed.VeryFast(0.381f),
+                    checksum = "9df955e182ca2e0db0e057b526ebcd4d193893a69db181dfe959f168088e92a4"
                 ),
                 NeuralModel(
                     downloadLink = res("informative-drawings/anime.onnx"),
@@ -119,7 +120,8 @@ data class NeuralModel(
                     type = Type.ENHANCE,
                     downloadSize = 17_186_380,
                     recommendedRamGb = 4,
-                    speed = Speed.VeryFast(0.398f)
+                    speed = Speed.VeryFast(0.398f),
+                    checksum = "9daeef2fb44139d8e6158f60665ff795e6999ca5ce9de68d82bf1f5b6301e189"
                 ),
                 NeuralModel(
                     downloadLink = res("informative-drawings/opensketch.onnx"),
@@ -128,7 +130,8 @@ data class NeuralModel(
                     type = Type.ENHANCE,
                     downloadSize = 17_186_380,
                     recommendedRamGb = 4,
-                    speed = Speed.VeryFast(0.365f)
+                    speed = Speed.VeryFast(0.365f),
+                    checksum = "01cfab3bf44026567300bfbd0c1af5ee2d01ce0b1ce10aa3d89806c9904cde3d"
                 ),
                 NeuralModel(
                     downloadLink = res("scratch-detection/scratch_detection_fp16w.onnx"),
@@ -137,7 +140,8 @@ data class NeuralModel(
                     type = Type.ARTIFACTS,
                     downloadSize = 75_378_775,
                     recommendedRamGb = 6,
-                    speed = Speed.VeryFast(0.898f)
+                    speed = Speed.VeryFast(0.898f),
+                    checksum = "842a7bb191664c3746a635f5a0b9734098d2558712d047e902ef8d39abb96541"
                 ),
                 NeuralModel(
                     downloadLink = res("restoration/nafnet_sidd_width32.onnx"),
@@ -147,7 +151,8 @@ data class NeuralModel(
                     downloadSize = 117_341_957,
                     recommendedRamGb = 4,
                     speed = Speed.Fast(1.418f),
-                    fixedTileSize = 768
+                    fixedTileSize = 768,
+                    checksum = "8b437280db2f9f0ef5c733fa0fec70fc10012a62d19dac24a25b80ec8c529230"
                 ),
                 NeuralModel(
                     downloadLink = res("restoration/1xDeH264_realplksr.onnx"),
@@ -156,7 +161,8 @@ data class NeuralModel(
                     type = Type.ARTIFACTS,
                     downloadSize = 29_798_760,
                     recommendedRamGb = 4,
-                    speed = Speed.Normal(8.551f)
+                    speed = Speed.Normal(8.551f),
+                    checksum = "bc9ab61efc31df692b5b3ebcf58075631e47944ae2de7fd3e1e3d3d930448b16"
                 ),
                 NeuralModel(
                     downloadLink = res("gfpgan_v1.4.onnx"),
@@ -1595,6 +1601,23 @@ data class NeuralModel(
 
         fun find(name: String?): NeuralModel? = entries.find { model ->
             model.name.equals(name, true)
+        }
+
+        internal fun forImport(filename: String?, checksum: String, size: Long): NeuralModel {
+            require(size > 0) { "Empty model file" }
+            entries.find { it.checksum == checksum }?.let { return it }
+            val name = filename.orEmpty().substringAfterLast('/').substringAfterLast('\\')
+            val known = find(name)
+            if (known != null) {
+                require(known.checksum.isNullOrBlank() && known.downloadSize == size) {
+                    "File does not match ${known.name}"
+                }
+                return known
+            }
+            val safeName = name.takeUnless {
+                it.isBlank() || it == "." || it == ".." || it.endsWith(".tmp")
+            } ?: "imported_model_($checksum).onnx"
+            return Imported(safeName, checksum)
         }
 
         fun Imported(

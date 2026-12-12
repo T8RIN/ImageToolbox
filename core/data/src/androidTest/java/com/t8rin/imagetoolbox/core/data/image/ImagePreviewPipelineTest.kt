@@ -295,6 +295,50 @@ class ImagePreviewPipelineTest {
     }
 
     @Test
+    fun fitWithSolidBackgroundSkipsBlurAndKeepsTheSelectedAnchor() = runBlocking {
+        val source = createBitmap(8, 4).apply { eraseColor(Color.BLUE) }
+        try {
+            val fitted = realScaler.scaleImage(
+                image = source,
+                width = 8,
+                height = 8,
+                resizeType = ResizeType.Fit(
+                    canvasColor = Color.RED,
+                    position = Position.BottomRight
+                )
+            )
+            try {
+                assertEquals(8, fitted.height)
+                assertEquals(Color.RED, fitted[0, 3])
+                assertEquals(Color.BLUE, fitted[0, 4])
+                assertEquals(Color.BLUE, fitted[7, 7])
+            } finally {
+                if (fitted !== source) fitted.recycle()
+            }
+        } finally {
+            source.recycle()
+        }
+    }
+
+    @Test
+    fun fitAndCropFillTransparencyEvenWhenDimensionsMatch() = runBlocking {
+        val source = createBitmap(4, 4).apply { eraseColor(Color.TRANSPARENT) }
+        try {
+            for (type in listOf(ResizeType.Fit(Color.RED), ResizeType.CenterCrop(Color.RED))) {
+                val result = realScaler.scaleImage(source, 4, 4, type)
+                try {
+                    assertEquals(Color.RED, result[0, 0])
+                    assertEquals(Color.TRANSPARENT, source[0, 0])
+                } finally {
+                    if (result !== source) result.recycle()
+                }
+            }
+        } finally {
+            source.recycle()
+        }
+    }
+
+    @Test
     fun centerCropKeepsThePixelsAtTheSelectedAnchor() = runBlocking {
         val source = createBitmap(8, 6, hasAlpha = false)
         try {

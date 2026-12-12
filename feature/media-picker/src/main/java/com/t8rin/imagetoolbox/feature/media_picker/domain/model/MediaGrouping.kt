@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.media_picker.domain.model
 
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
 
@@ -82,46 +83,47 @@ data class MediaDisplaySettings(
 fun List<Media>.groupMedia(
     settings: MediaDisplaySettings,
     zoneId: ZoneId = ZoneId.systemDefault(),
-    dateLabel: (Long, MediaDateGroup) -> String
+    dateLabel: (LocalDate, MediaDateGroup) -> String
 ): List<MediaItem> {
-    fun List<Media>.items() = map {
-        MediaItem.MediaViewItem("media_${it.uri}", it)
+    fun Media.item() = MediaItem.MediaViewItem("media_$uri", this)
+    if (settings.dateGroup == MediaDateGroup.None) return map { it.item() }
+
+    fun <K : Comparable<K>> grouped(
+        keyOf: (Media) -> K,
+        label: (K) -> String
+    ): List<MediaItem> {
+        val groups = groupBy(keyOf)
+        val keys = if (settings.groupOrder == OrderType.Descending) {
+            groups.keys.sortedDescending()
+        } else groups.keys.sorted()
+        val result = ArrayList<MediaItem>(size + groups.size)
+        for (key in keys) {
+            val media = groups.getValue(key)
+            result += MediaItem.Header("header_${settings.grouping}_$key", label(key), media)
+            media.mapTo(result) { it.item() }
+        }
+        return result
     }
 
-    if (settings.dateGroup == MediaDateGroup.None) return items()
-
-    val groups = groupBy { media ->
-        when (settings.grouping) {
-            MediaGrouping.DateModified, MediaGrouping.DateTaken -> {
-                val timestamp = if (settings.grouping == MediaGrouping.DateTaken) {
-                    media.dateTakenSeconds
-                } else media.timestamp
-                val date = Instant.ofEpochSecond(timestamp).atZone(zoneId).toLocalDate()
-                when (settings.dateGroup) {
-                    MediaDateGroup.Year -> date.withDayOfYear(1)
-                    MediaDateGroup.Month -> date.withDayOfMonth(1)
-                    else -> date
-                }.toString()
-            }
-
-            MediaGrouping.MimeType -> media.mimeType.lowercase(Locale.ROOT)
-            MediaGrouping.Extension -> media.fileExtension.lowercase(Locale.ROOT)
-        }
-    }.toSortedMap()
-
-    val entries = if (settings.groupOrder == OrderType.Descending) {
-        groups.entries.reversed()
-    } else groups.entries.toList()
-
-    return entries.flatMap { (key, media) ->
-        val first = media.first()
-        val title = when (settings.grouping) {
-            MediaGrouping.DateModified -> dateLabel(first.timestamp, settings.dateGroup)
-            MediaGrouping.DateTaken -> dateLabel(first.dateTakenSeconds, settings.dateGroup)
-            else -> key
-        }
-        listOf(MediaItem.Header("header_${settings.grouping}_$key", title, media)) + media.items()
+    when (settings.grouping) {
+        MediaGrouping.MimeType -> return grouped({ it.mimeType.lowercase(Locale.ROOT) }) { it }
+        MediaGrouping.Extension -> return grouped({ it.fileExtension.lowercase(Locale.ROOT) }) { it }
+        else -> Unit
     }
+
+    val rules = zoneId.rules
+    return grouped({ media ->
+        val timestamp = if (settings.grouping == MediaGrouping.DateTaken) {
+            media.dateTakenSeconds
+        } else media.timestamp
+        val offset = rules.getOffset(Instant.ofEpochSecond(timestamp))
+        val date = LocalDate.ofEpochDay(Math.floorDiv(timestamp + offset.totalSeconds, 86_400L))
+        when (settings.dateGroup) {
+            MediaDateGroup.Year -> date.withDayOfYear(1)
+            MediaDateGroup.Month -> date.withDayOfMonth(1)
+            else -> date
+        }
+    }) { date -> dateLabel(date, settings.dateGroup) }
 }
 
 val Media.dateTakenSeconds: Long

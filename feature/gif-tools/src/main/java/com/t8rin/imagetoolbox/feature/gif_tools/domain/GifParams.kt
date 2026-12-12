@@ -29,6 +29,13 @@ data class GifParams(
     val crossfadeCount: Int,
     val interpolateFrames: Boolean = false
 ) {
+    // GIF stores hundredths of a second. Round frame boundaries to avoid cumulative drift.
+    internal fun interpolatedDelayTicks(frameIndex: Int): Int {
+        val rate = fps.coerceIn(1, 50)
+        val start = frameIndex * 100L + rate / 2
+        return ((start + 100) / rate - start / rate).toInt()
+    }
+
     companion object {
         val Default by lazy {
             GifParams(

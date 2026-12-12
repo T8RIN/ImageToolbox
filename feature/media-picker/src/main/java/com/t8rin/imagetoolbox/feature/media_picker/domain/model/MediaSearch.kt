@@ -19,30 +19,43 @@ package com.t8rin.imagetoolbox.feature.media_picker.domain.model
 
 internal fun String.isFilenameOnlyQuery() = isBlank() || startsWith("*") || endsWith("*")
 
-internal fun List<Media>.searchByName(query: String): List<Media> =
-    if (query.isBlank()) this else filter { it.label.matchesSearchQuery(query) }
+internal fun List<Media>.searchByName(query: String): List<Media> {
+    if (query.isBlank()) return this
+    val matches = nameMatcher(query)
+    return filter { matches(it.label) }
+}
 
 internal fun List<Media>.searchByPeople(
     query: String,
     categories: List<SemanticSearchCategoryResult>
 ): List<Media> {
     if (query.isBlank()) return emptyList()
+    val matches = nameMatcher(query)
     val uris = categories.asSequence().filter {
         val person = it.category as? SemanticSearchCategory.Person
-        person != null && !person.hidden && person.name.isNotBlank() && person.name.matchesSearchQuery(
-            query
-        )
+        person != null && !person.hidden && person.name.isNotBlank() && matches(person.name)
     }.flatMap { it.media.asSequence() }.mapTo(hashSetOf(), Media::uri)
-    return filter { it.uri in uris }.distinctBy(Media::uri)
+    if (uris.isEmpty()) return emptyList()
+    return filter { uris.remove(it.uri) }
 }
 
-private fun String.matchesSearchQuery(query: String): Boolean = when {
-    query.startsWith("*") -> endsWith(query.drop(1), true)
-    query.endsWith("*") -> startsWith(query.dropLast(1), true)
-    else -> contains(query, true)
+private fun nameMatcher(query: String): (String) -> Boolean {
+    if (query.startsWith('*')) {
+        val suffix = query.drop(1)
+        return { it.endsWith(suffix, ignoreCase = true) }
+    }
+    if (query.endsWith('*')) {
+        val prefix = query.dropLast(1)
+        return { it.startsWith(prefix, ignoreCase = true) }
+    }
+    return { it.contains(query, ignoreCase = true) }
 }
 
 internal fun mergeMediaSearchResults(
     nameMatches: List<Media>,
     contentMatches: List<Media>
-): List<Media> = (nameMatches + contentMatches).distinctBy(Media::uri)
+): List<Media> = buildList(nameMatches.size + contentMatches.size) {
+    val seen = HashSet<String>(nameMatches.size + contentMatches.size)
+    nameMatches.filterTo(this) { seen.add(it.uri) }
+    contentMatches.filterTo(this) { seen.add(it.uri) }
+}

@@ -59,8 +59,9 @@ object Rife {
             val width = (before.width * ratio).roundToInt().coerceAtLeast(1)
             val height = (before.height * ratio).roundToInt().coerceAtLeast(1)
             val first = before.scale(width, height)
-            val second = after.scale(width, height)
+            var second = after
             try {
+                second = after.scale(width, height)
                 val rgb = predict(first.rgbPlanes(), second.rgbPlanes(), width, height)
                 val firstAlpha = first.alphaPlanes()
                 val secondAlpha = second.alphaPlanes()
@@ -118,12 +119,12 @@ object Rife {
                             "img1" to second,
                             "timestep" to time
                         )
-                    )
-                        .use { result ->
-                            FloatArray(width * height * 3).also {
-                                (result[0] as OnnxTensor).floatBuffer.get(it)
-                            }
-                        }
+                    ).use { result ->
+                        // ONNX Runtime returns an independent copy of the tensor data.
+                        val output = (result[0] as OnnxTensor).floatBuffer
+                        if (output.hasArray() && output.arrayOffset() == 0) output.array()
+                        else FloatArray(output.remaining()).also { output.get(it) }
+                    }
                 }
             }
         }

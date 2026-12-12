@@ -27,8 +27,8 @@ import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
 import com.t8rin.neural_tools.ModelFiles
 import com.t8rin.neural_tools.imageTensor
 import com.t8rin.neural_tools.openImageSession
-import com.t8rin.neural_tools.rgbPlanes
 import com.t8rin.neural_tools.runCancellable
+import com.t8rin.neural_tools.writeRgbPlanes
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import org.opencv.android.OpenCVLoader
@@ -67,28 +67,22 @@ object ViTMatte {
         }
         if (matte.none { it == 0.5f }) return null
 
-        val scaledSource = source.scale(width, height)
-        val colors = try {
-            scaledSource.rgbPlanes()
-        } finally {
-            if (scaledSource !== source) scaledSource.recycle()
-        }
         val inputWidth = (width + 31) / 32 * 32
         val inputHeight = (height + 31) / 32 * 32
         val size = inputWidth * inputHeight
         val input = FloatArray(size * 4)
+        val scaledSource = source.scale(width, height)
+        try {
+            scaledSource.writeRgbPlanes(
+                input, rowStride = inputWidth, planeSize = size, signed = true
+            )
+        } finally {
+            if (scaledSource !== source) scaledSource.recycle()
+        }
         val job = currentCoroutineContext()
         for (y in 0 until height) {
             job.ensureActive()
-            for (x in 0 until width) {
-                val index = y * inputWidth + x
-                val pixel = y * width + x
-                for (channel in 0..2) {
-                    input[channel * size + index] =
-                        colors[channel * width * height + pixel] * 2f - 1f
-                }
-                input[3 * size + index] = matte[pixel]
-            }
+            matte.copyInto(input, 3 * size + y * inputWidth, y * width, (y + 1) * width)
         }
         val alphaPixels = openImageSession(model.file(MODEL)).use { session ->
             imageTensor(input, 1, 4, inputHeight, inputWidth).use { tensor ->

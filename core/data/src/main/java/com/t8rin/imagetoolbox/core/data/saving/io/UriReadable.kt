@@ -21,6 +21,7 @@ import android.content.Context
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import io.ktor.utils.io.charsets.Charset
+import java.io.FileNotFoundException
 import java.io.FileOutputStream
 
 
@@ -28,7 +29,8 @@ class UriReadable(
     private val uri: Uri,
     private val context: Context
 ) : StreamReadable by StreamReadable(
-    inputStream = context.contentResolver.openInputStream(uri) ?: ByteArray(0).inputStream()
+    inputStream = context.contentResolver.openInputStream(uri)
+        ?: throw FileNotFoundException("Content provider returned no input stream")
 )
 
 class UriWriteable private constructor(

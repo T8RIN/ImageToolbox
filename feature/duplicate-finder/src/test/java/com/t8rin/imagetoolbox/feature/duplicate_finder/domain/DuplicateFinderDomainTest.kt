@@ -309,6 +309,21 @@ class DuplicateFinderDomainTest {
         }
     }
 
+    @Test
+    fun hashMatchesStillRespectAspectRatioAndFirstCompatibleGroup() = runBlocking {
+        val square = item("a", "1", 0L)
+        val wide = item("b", "2", 0L, width = 200)
+        val tall = item("c", "3", 1L, height = 200)
+        val later = item("d", "4", 3L)
+        val bridge = item("e", "5", 1L)
+        val groups =
+            DuplicateGrouping.regroup(listOf(square, wide, tall, later, bridge), sensitivity = 1)
+
+        assertEquals(listOf(listOf("a", "e"), listOf("b", "c")), groups.map { group ->
+            group.items.map(DuplicateItem::uri)
+        })
+    }
+
     private fun ascendingPixels(): IntArray = IntArray(DHash.PIXEL_COUNT) { index ->
         index % DHash.WIDTH
     }

@@ -106,7 +106,7 @@ private class DownloadableModelHolderImpl(
     }
 
     private fun launchModelJob(block: suspend () -> Unit) {
-        if (job?.isActive == true) return
+        if (job?.isCompleted == false) return
         job = scope.launch {
             isBusy = true
             try {

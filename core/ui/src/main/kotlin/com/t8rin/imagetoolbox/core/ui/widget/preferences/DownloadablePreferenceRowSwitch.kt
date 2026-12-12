@@ -200,7 +200,7 @@ fun DownloadablePreferenceRowSwitch(
                 subtitle = if (installed) subtitle else stringResource(
                     R.string.model_download_required_sub,
                     subtitle,
-                    (model.totalSize / 1_000_000.0).roundToInt()
+                    (bytes / 1_000_000.0).roundToInt().coerceAtLeast(1)
                 ),
                 checked = checked && installed,
                 onClick = { enabled ->

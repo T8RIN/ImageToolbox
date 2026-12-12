@@ -27,8 +27,8 @@ import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
 import com.t8rin.neural_tools.ModelFiles
 import com.t8rin.neural_tools.imageTensor
 import com.t8rin.neural_tools.openImageSession
-import com.t8rin.neural_tools.rgbPlanes
 import com.t8rin.neural_tools.runCancellable
+import com.t8rin.neural_tools.writeRgbPlanes
 
 object Lpips {
     private const val MODEL = "lpips_alexnet_v01.onnx"
@@ -70,7 +70,7 @@ object Lpips {
                     source, null, RectF(left, top, left + width, top + height),
                     Paint(Paint.FILTER_BITMAP_FLAG)
                 )
-                sample.rgbPlanes(Color.WHITE).copyInto(input, offset)
+                sample.writeRgbPlanes(input, offset, Color.WHITE)
             } finally {
                 sample.recycle()
             }

@@ -23,9 +23,10 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Typeface
 import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.neural_tools.ocr.PaddleOCR
-import com.t8rin.neural_tools.ocr.RapidLaTeXOcr
+import com.t8rin.neural_tools.ocr.Pix2TextOcr
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -37,13 +38,13 @@ class PaddleOcrRegressionTest {
 
     @Test
     fun latexReturnsFormulaSourceAndHandlesEmptyImages() = runBlocking {
-        assumeTrue("LaTeX OCR model is required", RapidLaTeXOcr.isDownloaded())
+        assumeTrue("LaTeX OCR model is required", Pix2TextOcr.isDownloaded())
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val fixture = File(context.filesDir, "neural-tests/Toolbox-Formula.png")
         assumeTrue("Formula image is required", fixture.isFile)
         val image = BitmapFactory.decodeFile(fixture.absolutePath)
         try {
-            val formula = RapidLaTeXOcr.recognize(image)
+            val formula = Pix2TextOcr.recognize(image)
             val expected = listOf(
                 """\mathbf{x}^{2}+\mathbf{y}^{2}=\mathbf{z}^{2}""",
                 """\mathrm{\bf{x}}^{2}+\mathrm{\bf{y}}^{2}=\mathrm{\bf{z}}^{2}"""
@@ -54,9 +55,31 @@ class PaddleOcrRegressionTest {
         }
         val empty = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
         try {
-            assertEquals("", RapidLaTeXOcr.recognize(empty))
+            assertEquals("", Pix2TextOcr.recognize(empty))
         } finally {
             empty.recycle()
+        }
+    }
+
+    @Test
+    fun latexRecognizesWhiteTextOnDarkAndTransparentBackgrounds() = runBlocking {
+        assumeTrue("LaTeX OCR model is required", Pix2TextOcr.isDownloaded())
+        val image = Bitmap.createBitmap(384, 112, Bitmap.Config.ARGB_8888)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.WHITE
+            textSize = 64f
+            typeface = Typeface.SERIF
+        }
+        val expected = listOf("a+b=c", """\textbf{a}+\textbf{b}=\textbf{c}""")
+        try {
+            for (background in listOf(Color.BLACK, Color.TRANSPARENT)) {
+                image.eraseColor(background)
+                Canvas(image).drawText("a + b = c", 40f, 76f, paint)
+                val formula = Pix2TextOcr.recognize(image)
+                assertTrue("Unexpected LaTeX: $formula", formula.replace(" ", "") in expected)
+            }
+        } finally {
+            image.recycle()
         }
     }
 

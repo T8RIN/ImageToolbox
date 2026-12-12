@@ -18,298 +18,166 @@
 package com.t8rin.imagetoolbox.feature.media_picker.data.utils
 
 import android.content.ContentResolver
+import android.database.Cursor
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
-import androidx.annotation.RequiresApi
+import android.provider.MediaStore.MediaColumns
 import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.Album
+import com.t8rin.imagetoolbox.feature.media_picker.domain.model.AllowedMedia
+import com.t8rin.imagetoolbox.feature.media_picker.domain.model.Media
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaOrder
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.OrderType
-import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 
-@RequiresApi(26)
-sealed class Query(
-    var projection: Array<String>,
-    var bundle: Bundle? = null
-) {
-    class MediaQuery : Query(
-        projection = listOfNotNull(
-            MediaStore.MediaColumns._ID,
-            MediaStore.MediaColumns.DATA,
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                MediaStore.MediaColumns.RELATIVE_PATH
-            } else MediaStore.MediaColumns.DATA,
-            MediaStore.MediaColumns.DISPLAY_NAME,
-            MediaStore.MediaColumns.SIZE,
-            MediaStore.MediaColumns.BUCKET_ID,
-            MediaStore.MediaColumns.DATE_MODIFIED,
-            MediaStore.MediaColumns.DATE_TAKEN,
-            MediaStore.MediaColumns.BUCKET_DISPLAY_NAME,
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                MediaStore.MediaColumns.DURATION
-            } else null,
-            MediaStore.MediaColumns.MIME_TYPE,
-            MediaStore.MediaColumns.WIDTH,
-            MediaStore.MediaColumns.HEIGHT
-        ).plus(actionProjection).toTypedArray(),
-    )
-
-    class PhotoQuery : Query(
-        projection = listOfNotNull(
-            MediaStore.MediaColumns._ID,
-            MediaStore.MediaColumns.DATA,
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                MediaStore.MediaColumns.RELATIVE_PATH
-            } else MediaStore.MediaColumns.DATA,
-            MediaStore.MediaColumns.DISPLAY_NAME,
-            MediaStore.MediaColumns.SIZE,
-            MediaStore.MediaColumns.BUCKET_ID,
-            MediaStore.MediaColumns.DATE_MODIFIED,
-            MediaStore.MediaColumns.DATE_TAKEN,
-            MediaStore.MediaColumns.BUCKET_DISPLAY_NAME,
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                MediaStore.MediaColumns.DURATION
-            } else null,
-            MediaStore.MediaColumns.MIME_TYPE,
-            MediaStore.MediaColumns.WIDTH,
-            MediaStore.MediaColumns.HEIGHT
-        ).plus(actionProjection).toTypedArray(),
-        bundle = defaultBundle.deepCopy().apply {
-            putString(
-                ContentResolver.QUERY_ARG_SQL_SELECTION,
-                MediaStore.MediaColumns.MIME_TYPE + " like ?"
-            )
-            putStringArray(
-                ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS,
-                arrayOf("image%")
-            )
-        }
-    )
-
-    class VideoQuery : Query(
-        projection = listOfNotNull(
-            MediaStore.MediaColumns._ID,
-            MediaStore.MediaColumns.DATA,
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                MediaStore.MediaColumns.RELATIVE_PATH
-            } else MediaStore.MediaColumns.DATA,
-            MediaStore.MediaColumns.DISPLAY_NAME,
-            MediaStore.MediaColumns.SIZE,
-            MediaStore.MediaColumns.BUCKET_ID,
-            MediaStore.MediaColumns.DATE_MODIFIED,
-            MediaStore.MediaColumns.BUCKET_DISPLAY_NAME,
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                MediaStore.MediaColumns.DURATION
-            } else null,
-            MediaStore.MediaColumns.MIME_TYPE,
-            MediaStore.MediaColumns.ORIENTATION,
-            MediaStore.MediaColumns.WIDTH,
-            MediaStore.MediaColumns.HEIGHT
-        ).plus(actionProjection).toTypedArray(),
-        bundle = defaultBundle.deepCopy().apply {
-            putString(
-                ContentResolver.QUERY_ARG_SQL_SELECTION,
-                MediaStore.MediaColumns.MIME_TYPE + " LIKE ?"
-            )
-            putStringArray(
-                ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS,
-                arrayOf("video%")
-            )
-        }
-    )
-
-    class AlbumQuery : Query(
-        projection = arrayOf(
-            MediaStore.MediaColumns.BUCKET_ID,
-            MediaStore.MediaColumns.BUCKET_DISPLAY_NAME,
-            MediaStore.MediaColumns.DISPLAY_NAME,
-            MediaStore.MediaColumns.DATA,
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                MediaStore.MediaColumns.RELATIVE_PATH
-            } else MediaStore.MediaColumns.DATA,
-            MediaStore.MediaColumns._ID,
-            MediaStore.MediaColumns.MIME_TYPE,
-            MediaStore.MediaColumns.DATE_MODIFIED,
-            MediaStore.MediaColumns.DATE_TAKEN
-        ).plus(actionProjection)
-    )
-
-    class FileQuery(fileExtensions: List<String>) : Query(
-        projection = listOfNotNull(
-            MediaStore.MediaColumns._ID,
-            MediaStore.MediaColumns.DATA,
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                MediaStore.MediaColumns.RELATIVE_PATH
-            } else MediaStore.MediaColumns.DATA,
-            MediaStore.MediaColumns.DISPLAY_NAME,
-            MediaStore.MediaColumns.SIZE,
-            MediaStore.MediaColumns.BUCKET_ID,
-            MediaStore.MediaColumns.DATE_MODIFIED,
-            MediaStore.MediaColumns.DATE_TAKEN,
-            MediaStore.MediaColumns.BUCKET_DISPLAY_NAME,
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                MediaStore.MediaColumns.DURATION
-            } else null,
-            MediaStore.MediaColumns.MIME_TYPE,
-            MediaStore.MediaColumns.WIDTH,
-            MediaStore.MediaColumns.HEIGHT
-        ).plus(actionProjection).toTypedArray(),
-        bundle = defaultBundle.deepCopy().apply {
-            putString(
-                ContentResolver.QUERY_ARG_SQL_SELECTION,
-                fileExtensions.indices.asSequence().map { "${MediaStore.MediaColumns.DATA} like ?" }
-                    .joinToString(" OR ").ifEmpty { "0" }
-            )
-            putStringArray(
-                ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS,
-                fileExtensions.toTypedArray()
-            )
-        }
-    )
-
-    fun copy(
-        projection: Array<String> = this.projection,
-        bundle: Bundle? = this.bundle,
-    ): Query {
-        this.projection = projection
-        this.bundle = bundle
-        return this
+private val albumColumns = buildList {
+    add(MediaColumns._ID)
+    add(MediaColumns.BUCKET_ID)
+    add(MediaColumns.BUCKET_DISPLAY_NAME)
+    add(MediaColumns.DATA)
+    add(MediaColumns.DISPLAY_NAME)
+    add(MediaColumns.MIME_TYPE)
+    add(MediaColumns.DATE_MODIFIED)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        add(MediaColumns.RELATIVE_PATH)
+        add(MediaColumns.VOLUME_NAME)
     }
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) add(MediaColumns.IS_FAVORITE)
+}.toTypedArray()
 
-    companion object {
-        private val actionProjection: List<String>
-            get() = buildList {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    add(MediaStore.MediaColumns.VOLUME_NAME)
+private val mediaColumns = albumColumns + buildList {
+    add(MediaColumns.SIZE)
+    add(MediaColumns.DATE_TAKEN)
+    add(MediaColumns.WIDTH)
+    add(MediaColumns.HEIGHT)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        add(MediaColumns.IS_TRASHED)
+        add(MediaColumns.DATE_EXPIRES)
+        add(MediaColumns.GENERATION_MODIFIED)
+    }
+}
+
+private suspend fun ContentResolver.forEachMediaRow(
+    allowedMedia: AllowedMedia,
+    albumId: Long,
+    projection: Array<String>,
+    read: Cursor.() -> Unit
+) {
+    val context = currentCoroutineContext()
+    fun readCollection(uri: Uri, extensions: List<String> = emptyList()) {
+        context.ensureActive()
+        val clauses = mutableListOf<String>()
+        val args = mutableListOf<String>()
+        if (extensions.isNotEmpty()) {
+            clauses += extensions.joinToString(" OR ", "(", ")") { "${MediaColumns.DATA} LIKE ?" }
+            args.addAll(extensions)
+        }
+        when (albumId) {
+            Album.ALL_ID, Album.TRASH_ID -> Unit
+            Album.FAVORITES_ID -> clauses += "${MediaColumns.IS_FAVORITE}=1"
+            else -> {
+                clauses += "${MediaColumns.BUCKET_ID}=?"
+                args += albumId.toString()
+            }
+        }
+        val selection = clauses.joinToString(" AND ").ifEmpty { null }
+        val cursor = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val bundle = Bundle().apply {
+                if (selection != null) {
+                    putString(ContentResolver.QUERY_ARG_SQL_SELECTION, selection)
+                    putStringArray(
+                        ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS,
+                        args.toTypedArray()
+                    )
                 }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    add(MediaStore.MediaColumns.IS_FAVORITE)
-                    add(MediaStore.MediaColumns.IS_TRASHED)
-                    add(MediaStore.MediaColumns.DATE_EXPIRES)
-                    add(MediaStore.MediaColumns.GENERATION_MODIFIED)
-                }
-            }
-
-        val defaultBundle = Bundle().apply {
-            putStringArray(
-                ContentResolver.QUERY_ARG_SORT_COLUMNS,
-                arrayOf(MediaStore.MediaColumns.DATE_MODIFIED)
-            )
-            putInt(
-                ContentResolver.QUERY_ARG_SQL_SORT_ORDER,
-                ContentResolver.QUERY_SORT_DIRECTION_DESCENDING
-            )
-        }
-    }
-
-}
-
-@RequiresApi(26)
-private fun Query.copyAsAlbum(): Query {
-    val bundle = this.bundle ?: Bundle()
-
-    return this.copy(
-        bundle = bundle.apply {
-            putInt(
-                ContentResolver.QUERY_ARG_SORT_DIRECTION,
-                ContentResolver.QUERY_SORT_DIRECTION_DESCENDING
-            )
-            putStringArray(
-                ContentResolver.QUERY_ARG_SORT_COLUMNS,
-                arrayOf(MediaStore.MediaColumns.DATE_MODIFIED)
-            )
-        }
-    )
-}
-
-@RequiresApi(26)
-suspend fun ContentResolver.getAlbums(
-    query: Query = Query.AlbumQuery(),
-    fileQuery: Query = Query.AlbumQuery(),
-    mediaOrder: MediaOrder = MediaOrder.Date(OrderType.Descending)
-): List<Album> = coroutineScope {
-    val timeStart = System.currentTimeMillis()
-    val albums = mutableListOf<Album>()
-    val seen = hashSetOf<String>()
-    var favorites = Album.Favorites
-    val albumQuery = query.copyAsAlbum()
-    val albumFileQuery = fileQuery.copyAsAlbum()
-
-    query(
-        mediaQuery = albumQuery,
-        fileQuery = albumFileQuery
-    ).use {
-        with(it) {
-            while (moveToNext()) {
-                runCatching {
-                    val albumId =
-                        getLong(getColumnIndexOrThrow(MediaStore.MediaColumns.BUCKET_ID))
-                    val id = getLong(getColumnIndexOrThrow(MediaStore.MediaColumns._ID))
-                    val label: String? = try {
-                        getString(
-                            getColumnIndexOrThrow(
-                                MediaStore.MediaColumns.BUCKET_DISPLAY_NAME
-                            )
-                        )
-                    } catch (_: Throwable) {
-                        Build.MODEL
-                    }
-                    val thumbnailPath =
-                        getString(getColumnIndexOrThrow(MediaStore.MediaColumns.DATA))
-                    val thumbnailRelativePath =
-                        getString(
-                            getColumnIndexOrThrow(
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                                    MediaStore.MediaColumns.RELATIVE_PATH
-                                } else MediaStore.MediaColumns.DATA
-                            )
-                        )
-                    val thumbnailDate =
-                        getLong(getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_MODIFIED))
-                    val mimeType =
-                        getString(getColumnIndexOrThrow(MediaStore.MediaColumns.MIME_TYPE))
-                    val contentUri = mediaStoreItemUri(id, mimeType.orEmpty(), thumbnailPath)
-                    if (!seen.add(contentUri.toString())) continue
-                    val album = Album(
-                        id = albumId,
-                        label = label ?: Build.MODEL,
-                        uri = contentUri.toString(),
-                        pathToThumbnail = thumbnailPath,
-                        relativePath = thumbnailRelativePath,
-                        timestamp = thumbnailDate,
-                        count = 1
+                    putInt(
+                        MediaStore.QUERY_ARG_MATCH_TRASHED,
+                        if (albumId == Album.TRASH_ID) MediaStore.MATCH_ONLY else MediaStore.MATCH_EXCLUDE
                     )
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
-                        getColumnIndex(MediaStore.MediaColumns.IS_FAVORITE).let { index ->
-                            index >= 0 && getInt(index) == 1
-                        }
-                    ) {
-                        favorites =
-                            if (favorites.count == 0L || thumbnailDate > favorites.timestamp) {
-                                album.copy(
-                                    id = Album.FAVORITES_ID,
-                                    label = Album.Favorites.label,
-                                    count = favorites.count + 1
-                                )
-                            } else favorites.copy(count = favorites.count + 1)
-                    }
-                    val currentAlbum = albums.find { a -> a.id == albumId }
-                    if (currentAlbum == null)
-                        albums.add(album)
-                    else {
-                        val i = albums.indexOf(currentAlbum)
-                        albums[i] = albums[i].let { a -> a.copy(count = a.count + 1) }
-                        if (albums[i].timestamp <= thumbnailDate) {
-                            albums[i] = album.copy(count = albums[i].count)
-                        }
-                    }
+                }
+            }
+            query(uri, projection, bundle, null)
+        } else {
+            query(uri, projection, selection, args.toTypedArray(), null)
+        }
+        cursor?.use {
+            while (it.moveToNext()) {
+                context.ensureActive()
+                try {
+                    it.read()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: RuntimeException) {
+                    e.makeLog("MediaStore")
                 }
             }
         }
     }
 
-    (listOfNotNull(favorites.takeIf { it.count > 0 }) + mediaOrder.sortAlbums(albums)).also {
-        "Album parsing took: ${System.currentTimeMillis() - timeStart}ms".makeLog()
+    if (allowedMedia !is AllowedMedia.Videos) {
+        readCollection(MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
     }
+    val extensions = getSupportedFileSequence(allowedMedia).toList()
+    if (extensions.isNotEmpty()) {
+        readCollection(MediaStore.Files.getContentUri("external"), extensions)
+    }
+    if (allowedMedia !is AllowedMedia.Photos) {
+        readCollection(MediaStore.Video.Media.EXTERNAL_CONTENT_URI)
+    }
+}
+
+internal suspend fun ContentResolver.getMedia(
+    allowedMedia: AllowedMedia,
+    albumId: Long
+): List<Media> {
+    val media = mutableListOf<Media>()
+    val seen = hashSetOf<String>()
+    forEachMediaRow(allowedMedia, albumId, mediaColumns) {
+        val item = getMediaFromCursor()
+        if (allowedMedia is AllowedMedia.Photos && !allowedMedia.matches(
+                item.mimeType,
+                item.label
+            )
+        ) {
+            return@forEachMediaRow
+        }
+        if (seen.add(item.uri)) media.add(item)
+    }
+    return MediaOrder.Date(OrderType.Descending).sortMedia(media)
+}
+
+internal suspend fun ContentResolver.getAlbums(
+    allowedMedia: AllowedMedia,
+    albumId: Long = Album.ALL_ID
+): List<Album> {
+    val albums = AlbumAccumulator()
+    forEachMediaRow(allowedMedia, albumId, albumColumns) {
+        val id = getLong(getColumnIndexOrThrow(MediaColumns._ID))
+        val path = getString(getColumnIndexOrThrow(MediaColumns.DATA)) ?: return@forEachMediaRow
+        val customFormat = SUPPORTED_FILES[path.substringAfterLast('.', "").lowercase()]
+        val mimeType = customFormat?.first
+            ?: getString(getColumnIndexOrThrow(MediaColumns.MIME_TYPE)).orEmpty()
+        if (allowedMedia is AllowedMedia.Photos && allowedMedia.hasExtension) {
+            val label = getString(getColumnIndexOrThrow(MediaColumns.DISPLAY_NAME)).orEmpty()
+            if (!allowedMedia.matches(mimeType, label)) return@forEachMediaRow
+        }
+        albums.add(
+            album = Album(
+                id = getLong(getColumnIndexOrThrow(MediaColumns.BUCKET_ID)),
+                label = getString(getColumnIndexOrThrow(MediaColumns.BUCKET_DISPLAY_NAME))
+                    ?: Build.MODEL,
+                uri = mediaStoreItemUri(id, mimeType, customFormat != null).toString(),
+                pathToThumbnail = path,
+                relativePath = getOptionalString(MediaColumns.RELATIVE_PATH) ?: path,
+                timestamp = getLong(getColumnIndexOrThrow(MediaColumns.DATE_MODIFIED))
+            ),
+            isFavorite = getOptionalInt(MediaColumns.IS_FAVORITE) == 1
+        )
+    }
+    return albums.result(MediaOrder.Date(OrderType.Descending))
 }

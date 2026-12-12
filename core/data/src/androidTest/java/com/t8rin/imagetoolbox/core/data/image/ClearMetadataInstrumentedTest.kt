@@ -435,6 +435,30 @@ class ClearMetadataInstrumentedTest {
         }
 
     @Test
+    fun movingAnUnavailableSourceDoesNotTruncateTheOriginal() =
+        withFileController { files, settings ->
+            val original = jpegFile()
+            val bytes = original.readBytes()
+            settings.setCopyToClipboardMode(CopyToClipboardMode.Disabled)
+            settings.enableOverwrite()
+            withTimeout(5_000) {
+                settings.settingsState.first {
+                    it.copyToClipboardMode == CopyToClipboardMode.Disabled &&
+                            it.filenameBehavior is FilenameBehavior.Overwrite
+                }
+            }
+
+            val result = files.move(
+                sourceUri = Uri.fromFile(File(directory, "missing.jpg")).toString(),
+                saveTarget = original.saveTarget(original.readMetadata()),
+                keepOriginalMetadata = false
+            )
+
+            assertTrue(result.toString(), result is SaveResult.Error)
+            assertArrayEquals(bytes, original.readBytes())
+        }
+
+    @Test
     fun overwritingWithResizedJpegKeepsOriginalExif() =
         withFileController { files, settings ->
             val source = jpegFile().also(::addMetadata)

@@ -41,6 +41,9 @@ import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaAction
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaActionResult
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaDateGroup
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaDisplaySettings
+import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaItem
+import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaOrder
+import com.t8rin.imagetoolbox.feature.media_picker.domain.model.OrderType
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.SemanticSearchState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
@@ -269,6 +272,35 @@ class MediaPickerActionsInstrumentedTest {
         assertEquals(Album.ALL_ID, component.selectedAlbumId)
         assertFalse(component.albumsState.value.albums.any { it.id == Album.TRASH_ID })
         assertTrue(component.selectedMedia.isEmpty())
+    }
+
+    @Test
+    fun searchKeepsLatestSortAndResetRestoresGroupedResults() = runBlocking {
+        val items = List(120) { photo(it + 1) }
+        val component = component(items, Album.ALL_ID)
+        val ascending = MediaDisplaySettings(
+            dateGroup = MediaDateGroup.None,
+            mediaOrder = MediaOrder.Date(OrderType.Ascending)
+        )
+        withContext(Dispatchers.Main) {
+            component.filterMedia("photo_9*", false)
+            component.updateDisplaySettings(ascending)
+            component.filterMedia("photo_1*", false)
+        }
+        val expected = items.filter { it.label.startsWith("photo_1") }
+        await {
+            val result = component.filteredMediaState.value
+            result.keyword == "photo_1*" && result.mediaState.media == expected
+        }
+        withContext(Dispatchers.Main) {
+            component.updateDisplaySettings(MediaDisplaySettings())
+            component.filterMedia("", true)
+        }
+        await {
+            val result = component.filteredMediaState.value
+            result.keyword.isEmpty() && result.mediaState.media == items.asReversed() &&
+                    result.mediaState.mappedMedia.firstOrNull() is MediaItem.Header
+        }
     }
 
     private suspend fun component(

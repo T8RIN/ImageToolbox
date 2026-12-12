@@ -22,8 +22,8 @@ import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateIte
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateKeepStrategy
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateScanMode
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateType
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlin.coroutines.coroutineContext
 import kotlin.math.abs
 import kotlin.math.max
 
@@ -49,7 +49,7 @@ data object DuplicateGrouping {
         keepStrategy: DuplicateKeepStrategy = DuplicateKeepStrategy.BestQuality,
         scanMode: DuplicateScanMode = DuplicateScanMode.ExactAndSimilar
     ): List<DuplicateGroup> {
-        coroutineContext.ensureActive()
+        currentCoroutineContext().ensureActive()
         val orderedItems = items.sortedWith(
             compareBy<DuplicateItem> { it.sourceIndex }.thenBy { it.uri }
         )
@@ -58,17 +58,16 @@ data object DuplicateGrouping {
             .values
             .filter { it.size > 1 }
             .map { createGroup(DuplicateType.Exact, it, keepStrategy) }
-        val exactUris = exactGroups
-            .flatMapTo(mutableSetOf()) { group -> group.items.map(DuplicateItem::uri) }
-        val similarGroups = if (scanMode == DuplicateScanMode.ExactAndSimilar) {
-            groupSimilar(
-                items = orderedItems.filterNot { it.uri in exactUris },
-                sensitivity = normalizeSensitivity(sensitivity),
-                keepStrategy = keepStrategy
-            )
-        } else emptyList()
+        if (scanMode != DuplicateScanMode.ExactAndSimilar) return exactGroups
 
-        return exactGroups + similarGroups
+        val exactUris = buildSet {
+            exactGroups.forEach { group -> group.items.mapTo(this, DuplicateItem::uri) }
+        }
+        return exactGroups + groupSimilar(
+            items = orderedItems.filterNot { it.uri in exactUris },
+            sensitivity = normalizeSensitivity(sensitivity),
+            keepStrategy = keepStrategy
+        )
     }
 
     fun updateRecommendations(
@@ -106,15 +105,29 @@ data object DuplicateGrouping {
     ): List<DuplicateGroup> {
         val clusters = mutableListOf<MutableList<DuplicateItem>>()
 
-        items.forEach { candidate ->
-            coroutineContext.ensureActive()
-            val target = clusters.firstOrNull { cluster ->
-                cluster.all { existing ->
-                    aspectRatiosAreCompatible(candidate, existing) &&
-                            DHash.hammingDistance(candidate.dHash, existing.dHash) <= sensitivity
+        // Every member must match the first item. Reject distant clusters before walking their lists.
+        val firstHashes = LongArray(items.size)
+        for (candidate in items) {
+            currentCoroutineContext().ensureActive()
+            var target: MutableList<DuplicateItem>? = null
+            for (index in clusters.indices) {
+                if (DHash.hammingDistance(
+                        candidate.dHash,
+                        firstHashes[index]
+                    ) > sensitivity
+                ) continue
+                val cluster = clusters[index]
+                val matches = cluster.all { existing ->
+                    DHash.hammingDistance(candidate.dHash, existing.dHash) <= sensitivity &&
+                            aspectRatiosAreCompatible(candidate, existing)
+                }
+                if (matches) {
+                    target = cluster
+                    break
                 }
             }
             if (target == null) {
+                firstHashes[clusters.size] = candidate.dHash
                 clusters += mutableListOf(candidate)
             } else {
                 target += candidate
@@ -154,7 +167,8 @@ data object DuplicateGrouping {
     ): Boolean {
         val firstRatio = first.aspectRatio
         val secondRatio = second.aspectRatio
-        return firstRatio <= 0.0 || secondRatio <= 0.0 || abs(firstRatio - secondRatio) / max(firstRatio, secondRatio) <= RATIO_TOLERANCE
+        return firstRatio <= 0.0 || secondRatio <= 0.0 ||
+                abs(firstRatio - secondRatio) / max(firstRatio, secondRatio) <= RATIO_TOLERANCE
     }
 
     private fun DuplicateKeepStrategy.comparator(): Comparator<DuplicateItem> = when (this) {

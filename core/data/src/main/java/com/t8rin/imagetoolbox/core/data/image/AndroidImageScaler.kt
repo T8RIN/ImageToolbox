@@ -130,19 +130,20 @@ internal class AndroidImageScaler @Inject constructor(
         image: Bitmap?
     ): Bitmap? = withContext(defaultDispatcher) {
         if (image == null) return@withContext null
-        if (canShow(image.width * image.height * 4)) return@withContext image
+        var width = image.width
+        var height = image.height
+        val bytesPerPixel = if (SDK_INT >= Build.VERSION_CODES.O &&
+            image.config == Bitmap.Config.RGBA_F16
+        ) 8 else 4
+        val byteLimit = 3096L * 3096 * 3
+        if (width.toLong() * height * bytesPerPixel < byteLimit) return@withContext image
 
-        var (height, width) = image.run { height to width }
+        do {
+            height = (height * 0.85f).roundToInt().coerceAtLeast(1)
+            width = (width * 0.85f).roundToInt().coerceAtLeast(1)
+        } while (width.toLong() * height * bytesPerPixel >= byteLimit)
 
-        var iterations = 0
-        while (!canShow(size = height * width * 4)) {
-            height = (height * 0.85f).roundToInt()
-            width = (width * 0.85f).roundToInt()
-            iterations++
-        }
-
-        if (iterations == 0) image
-        else scaleImage(
+        scaleImage(
             image = image,
             height = height,
             width = width,
@@ -150,35 +151,21 @@ internal class AndroidImageScaler @Inject constructor(
         )
     }
 
-    private fun canShow(size: Int): Boolean {
-        return size < 3096 * 3096 * 3
-    }
-
     private suspend fun Bitmap.fitResize(
         targetWidth: Int,
         targetHeight: Int,
         imageScaleMode: ImageScaleMode
     ): Bitmap {
-        val aspectRatio = width.toFloat() / height.toFloat()
-        val targetAspectRatio = targetWidth.toFloat() / targetHeight.toFloat()
-
-        val finalWidth: Int
-        val finalHeight: Int
-
-        if (aspectRatio > targetAspectRatio) {
-            // Image is wider than the target aspect ratio
-            finalWidth = targetWidth
-            finalHeight = (targetWidth / aspectRatio).toInt()
-        } else {
-            // Image is taller than or equal to the target aspect ratio
-            finalWidth = (targetHeight * aspectRatio).toInt()
-            finalHeight = targetHeight
-        }
+        val fitWidth = width.toLong() * targetHeight >= height.toLong() * targetWidth
+        val finalWidth =
+            if (fitWidth) targetWidth else (targetHeight.toLong() * width / height).toInt()
+        val finalHeight =
+            if (fitWidth) (targetWidth.toLong() * height / width).toInt() else targetHeight
 
         return createScaledBitmap(
             image = this,
-            width = finalWidth,
-            height = finalHeight,
+            width = finalWidth.coerceAtLeast(1),
+            height = finalHeight.coerceAtLeast(1),
             imageScaleMode = imageScaleMode
         )
     }
@@ -189,74 +176,11 @@ internal class AndroidImageScaler @Inject constructor(
         targetHeight: Int,
         imageScaleMode: ImageScaleMode
     ): Bitmap = withContext(defaultDispatcher) {
-        if (targetWidth == image.width && targetHeight == image.height) {
-            return@withContext image
-        }
-
-        val originalWidth: Int
-        val originalHeight: Int
-
-        val aspect = image.aspectRatio
-        val originalAspect = image.aspectRatio
-
-        if (abs(aspect - originalAspect) > 0.001f) {
-            originalWidth = image.height
-            originalHeight = image.width
-        } else {
-            originalWidth = image.width
-            originalHeight = image.height
-        }
-
-        val drawImage = image.fitResize(
-            targetWidth = targetWidth,
-            targetHeight = targetHeight,
-            imageScaleMode = imageScaleMode
+        val fitted = image.fitResize(targetWidth, targetHeight, imageScaleMode)
+        fitted.drawOnBackground(
+            targetWidth, targetHeight, position, canvasColor, blurRadius, imageScaleMode,
+            image.width, image.height
         )
-
-        val blurredBitmap = imageTransformer.transform(
-            image = drawImage.let { bitmap ->
-                val xScale: Float = targetWidth.toFloat() / originalWidth
-                val yScale: Float = targetHeight.toFloat() / originalHeight
-                val scale = xScale.coerceAtLeast(yScale)
-                createScaledBitmap(
-                    image = bitmap,
-                    width = (scale * originalWidth).toInt(),
-                    height = (scale * originalHeight).toInt(),
-                    imageScaleMode = imageScaleMode
-                )
-            },
-            transformations = listOf(
-                filterProvider.filterToTransformation(
-                    createFilter<Filter.NativeStackBlur.Value, Filter.NativeStackBlur>(
-                        FilterValues.nativeStackBlur(
-                            blurRadius.toFloat() / 1000 * max(
-                                targetWidth,
-                                targetHeight
-                            )
-                        )
-                    )
-                )
-            )
-        )
-
-        drawImage.cropOpaqueTo(targetWidth, targetHeight, position)?.let { return@withContext it }
-
-        drawImage.createCompatibleBitmap(targetWidth, targetHeight)
-            .applyCanvas {
-                drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR)
-                canvasColor?.let {
-                    drawColor(it)
-                } ?: blurredBitmap?.let {
-                    drawBitmap(
-                        bitmap = blurredBitmap,
-                        position = Position.Center
-                    )
-                }
-                drawBitmap(
-                    bitmap = drawImage,
-                    position = position
-                )
-            }
     }
 
     private suspend fun ResizeType.CenterCrop.performCenterCrop(
@@ -265,32 +189,12 @@ internal class AndroidImageScaler @Inject constructor(
         targetHeight: Int,
         imageScaleMode: ImageScaleMode
     ): Bitmap = withContext(defaultDispatcher) {
-        val originalSize = if (!originalSize.isDefined()) {
-            IntegerSize(
-                width = image.width,
-                height = image.height
-            )
-        } else {
-            originalSize
-        } * scaleFactor
-
-        if (targetWidth == originalSize.width && targetHeight == originalSize.height) {
-            return@withContext image
-        }
-
-        val unscaledWidth: Int
-        val unscaledHeight: Int
-
-        val aspect = image.aspectRatio
-        val originalAspect = originalSize.aspectRatio
-
-        if (abs(aspect - originalAspect) > 0.001f) {
-            unscaledWidth = originalSize.height
-            unscaledHeight = originalSize.width
-        } else {
-            unscaledWidth = originalSize.width
-            unscaledHeight = originalSize.height
-        }
+        val source =
+            if (originalSize.isDefined()) originalSize else IntegerSize(image.width, image.height)
+        val rotated = abs(image.aspectRatio - source.aspectRatio) > 0.001f
+        val scaled = source * scaleFactor
+        val unscaledWidth = (if (rotated) scaled.height else scaled.width).coerceAtLeast(1)
+        val unscaledHeight = (if (rotated) scaled.width else scaled.height).coerceAtLeast(1)
 
         val upscaleFactor = if (upscaleToFitCanvas) {
             max(
@@ -308,52 +212,50 @@ internal class AndroidImageScaler @Inject constructor(
             imageScaleMode = imageScaleMode
         )
 
-        drawImage.cropOpaqueTo(targetWidth, targetHeight, position)?.let { return@withContext it }
+        drawImage.drawOnBackground(
+            targetWidth, targetHeight, position, canvasColor, blurRadius, imageScaleMode
+        )
+    }
 
-        val blurredBitmap = if (canvasColor == null) {
+    private suspend fun Bitmap.drawOnBackground(
+        targetWidth: Int,
+        targetHeight: Int,
+        position: Position,
+        canvasColor: Int?,
+        blurRadius: Int,
+        imageScaleMode: ImageScaleMode,
+        sourceWidth: Int = width,
+        sourceHeight: Int = height
+    ): Bitmap {
+        if (width == targetWidth && height == targetHeight && canvasColor == Color.TRANSPARENT) {
+            return this
+        }
+        cropOpaqueTo(targetWidth, targetHeight, position)?.let { return it }
+
+        val background = if (canvasColor == null) {
+            val scale =
+                max(targetWidth.toFloat() / sourceWidth, targetHeight.toFloat() / sourceHeight)
+            val scaled = createScaledBitmap(
+                image = this,
+                width = (scale * sourceWidth).toInt().coerceAtLeast(targetWidth),
+                height = (scale * sourceHeight).toInt().coerceAtLeast(targetHeight),
+                imageScaleMode = imageScaleMode
+            )
+            val blur = createFilter<Filter.NativeStackBlur.Value, Filter.NativeStackBlur>(
+                FilterValues.nativeStackBlur(blurRadius / 1000f * max(targetWidth, targetHeight))
+            )
             imageTransformer.transform(
-                image = drawImage.let { bitmap ->
-                    val xScale: Float = targetWidth.toFloat() / originalWidth
-                    val yScale: Float = targetHeight.toFloat() / originalHeight
-                    val scale = xScale.coerceAtLeast(yScale)
-                    createScaledBitmap(
-                        image = bitmap,
-                        width = (scale * originalWidth).toInt(),
-                        height = (scale * originalHeight).toInt(),
-                        imageScaleMode = imageScaleMode
-                    )
-                },
-                transformations = listOf(
-                    filterProvider.filterToTransformation(
-                        createFilter<Filter.NativeStackBlur.Value, Filter.NativeStackBlur>(
-                            FilterValues.nativeStackBlur(
-                                blurRadius.toFloat() / 1000 * max(
-                                    targetWidth,
-                                    targetHeight
-                                )
-                            )
-                        )
-                    )
-                )
+                image = scaled,
+                transformations = listOf(filterProvider.filterToTransformation(blur))
             )
         } else null
 
-        drawImage.createCompatibleBitmap(targetWidth, targetHeight)
-            .applyCanvas {
-                drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR)
-                canvasColor?.let {
-                    drawColor(it)
-                } ?: blurredBitmap?.let {
-                    drawBitmap(
-                        bitmap = blurredBitmap,
-                        position = Position.Center
-                    )
-                }
-                drawBitmap(
-                    bitmap = drawImage,
-                    position = position
-                )
-            }
+        return createCompatibleBitmap(targetWidth, targetHeight).applyCanvas {
+            drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR)
+            if (canvasColor != null) drawColor(canvasColor)
+            else if (background != null) drawBitmap(bitmap = background, position = Position.Center)
+            drawBitmap(bitmap = this@drawOnBackground, position = position)
+        }
     }
 
     private fun Bitmap.cropOpaqueTo(width: Int, height: Int, position: Position): Bitmap? {
@@ -371,6 +273,7 @@ internal class AndroidImageScaler @Inject constructor(
             Position.CenterLeft, Position.Center, Position.CenterRight -> (dy / 2f).roundToInt()
             Position.BottomLeft, Position.BottomCenter, Position.BottomRight -> dy
         }
+        if (dx == 0 && dy == 0) return this
         return Bitmap.createBitmap(this, left, top, width, height)
     }
 
@@ -563,71 +466,29 @@ internal class AndroidImageScaler @Inject constructor(
         resizeAnchor: ResizeAnchor,
         imageScaleMode: ImageScaleMode
     ): Bitmap = withContext(defaultDispatcher) {
-        val max = max(width, height)
-
-        val scaleByWidth = suspend {
-            val aspectRatio = image.aspectRatio
-            createScaledBitmap(
-                image = image,
-                width = width,
-                height = (width / aspectRatio).toInt(),
-                imageScaleMode = imageScaleMode
-            )
+        val scaleByWidth = when (resizeAnchor) {
+            ResizeAnchor.Max -> width >= height
+            ResizeAnchor.Min -> width < height
+            ResizeAnchor.Width -> true
+            ResizeAnchor.Height -> false
+            ResizeAnchor.ShortSide -> image.width <= image.height
+            ResizeAnchor.LongSide -> image.width >= image.height
+            ResizeAnchor.Default -> image.width > image.height
         }
-
-        val scaleByHeight = suspend {
-            val aspectRatio = image.aspectRatio
-            createScaledBitmap(
-                image = image,
-                width = (height * aspectRatio).toInt(),
-                height = height,
-                imageScaleMode = imageScaleMode
-            )
+        val target = when {
+            resizeAnchor == ResizeAnchor.Default -> max(width, height)
+            scaleByWidth -> width
+            else -> height
         }
+        val scaledWidth = if (scaleByWidth) target else (target * image.aspectRatio).toInt()
+        val scaledHeight = if (scaleByWidth) (target / image.aspectRatio).toInt() else target
 
-        when (resizeAnchor) {
-            ResizeAnchor.Max -> {
-                if (width >= height) {
-                    scaleByWidth()
-                } else scaleByHeight()
-            }
-
-            ResizeAnchor.Min -> {
-                if (width >= height) {
-                    scaleByHeight()
-                } else scaleByWidth()
-            }
-
-            ResizeAnchor.Width -> scaleByWidth()
-
-            ResizeAnchor.Height -> scaleByHeight()
-
-            ResizeAnchor.ShortSide -> {
-                if (image.width <= image.height) {
-                    scaleByWidth()
-                } else scaleByHeight()
-            }
-
-            ResizeAnchor.LongSide -> {
-                if (image.width >= image.height) {
-                    scaleByWidth()
-                } else scaleByHeight()
-            }
-
-            ResizeAnchor.Default -> {
-                runSuspendCatching {
-                    if (image.height >= image.width) {
-                        val aspectRatio = image.aspectRatio
-                        val targetWidth = (max * aspectRatio).toInt()
-                        createScaledBitmap(image, targetWidth, max, imageScaleMode)
-                    } else {
-                        val aspectRatio = 1f / image.aspectRatio
-                        val targetHeight = (max * aspectRatio).toInt()
-                        createScaledBitmap(image, max, targetHeight, imageScaleMode)
-                    }
-                }.getOrNull() ?: image
-            }
-        }
+        createScaledBitmap(
+            image = image,
+            width = scaledWidth.coerceAtLeast(1),
+            height = scaledHeight.coerceAtLeast(1),
+            imageScaleMode = imageScaleMode
+        )
     }
 
 }

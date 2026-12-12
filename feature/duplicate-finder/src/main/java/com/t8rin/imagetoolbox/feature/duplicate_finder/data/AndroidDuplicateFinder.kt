@@ -69,10 +69,7 @@ internal class AndroidDuplicateFinder @Inject constructor(
         scanMode: DuplicateScanMode,
         onProgress: (DuplicateAnalysisProgress) -> Unit
     ): DuplicateAnalysisResult = withContext(defaultDispatcher) {
-        val targetUris = uris
-            .map(String::toUri)
-            .distinctUris()
-            .map(Uri::toString)
+        val targetUris = uris.map(String::toUri).distinctUris()
         val items = mutableListOf<DuplicateItem>()
         val errors = mutableListOf<DuplicateAnalysisError>()
         var processed = 0
@@ -91,28 +88,20 @@ internal class AndroidDuplicateFinder @Inject constructor(
         targetUris.forEachIndexed { sourceIndex, uri ->
             ensureActive()
             try {
-                val item = readImage(
-                    uri = uri.toUri(),
-                    sourceIndex = sourceIndex,
-                    calculatePerceptualHash = scanMode == DuplicateScanMode.ExactAndSimilar
-                )
-
-                require(item.sha256.isNotBlank()) { "SHA-256 must not be empty" }
-
-                items += item.copy(
+                items += readImage(
                     uri = uri,
                     sourceIndex = sourceIndex,
-                    distance = null
+                    calculatePerceptualHash = scanMode == DuplicateScanMode.ExactAndSimilar
                 )
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (throwable: Throwable) {
                 ensureActive()
                 errors += DuplicateAnalysisError(
-                    uri = uri,
+                    uri = uri.toString(),
                     message = throwable.makeLog("findDuplicates").message
                         ?: throwable::class.simpleName
-                        ?: getString(R.string.unable_to_decode_image, uri.toUri().path().orEmpty())
+                        ?: getString(R.string.unable_to_decode_image, uri.path().orEmpty())
                 )
             }
             processed++

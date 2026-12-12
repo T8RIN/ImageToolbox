@@ -46,7 +46,7 @@ import com.t8rin.imagetoolbox.feature.recognize.text.domain.TessConstants
 import com.t8rin.imagetoolbox.feature.recognize.text.domain.TessParams
 import com.t8rin.imagetoolbox.feature.recognize.text.domain.TextRecognitionResult
 import com.t8rin.neural_tools.ocr.PaddleOCR
-import com.t8rin.neural_tools.ocr.RapidLaTeXOcr
+import com.t8rin.neural_tools.ocr.Pix2TextOcr
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.map
@@ -99,11 +99,11 @@ internal class AndroidImageTextReader @Inject constructor(
         val image = model as? Bitmap ?: (imageGetter.getImage(model) ?: return@withContext empty)
 
         if (recognitionEngine == RecognitionEngine.LaTeX) {
-            if (!RapidLaTeXOcr.isDownloaded()) return@withContext TextRecognitionResult.NoModelData
+            if (!Pix2TextOcr.isDownloaded()) return@withContext TextRecognitionResult.NoModelData
             return@withContext runSuspendCatching {
                 TextRecognitionResult.Success(
                     RecognitionData(
-                        text = RapidLaTeXOcr.recognize(image),
+                        text = Pix2TextOcr.recognize(image),
                         accuracy = null,
                         hocr = ""
                     )
@@ -211,7 +211,7 @@ internal class AndroidImageTextReader @Inject constructor(
         engine: RecognitionEngine,
         paddleModel: PaddleOCRModel
     ) = when (engine) {
-        RecognitionEngine.LaTeX -> RapidLaTeXOcr.startDownload()
+        RecognitionEngine.LaTeX -> Pix2TextOcr.startDownload()
         RecognitionEngine.PaddleOCRv5, RecognitionEngine.PaddleOCRv6 ->
             PaddleOCR.startDownload(engine.toPaddleModel(paddleModel))
 

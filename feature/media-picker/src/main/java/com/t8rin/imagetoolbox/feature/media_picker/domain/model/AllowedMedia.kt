@@ -1,6 +1,6 @@
 /*
  * ImageToolbox is an image editor for android
- * Copyright (c) 2024 T8RIN (Malik Mukhametzyanov)
+ * Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,7 +18,16 @@
 package com.t8rin.imagetoolbox.feature.media_picker.domain.model
 
 sealed class AllowedMedia {
-    data class Photos(val ext: String?) : AllowedMedia()
+    data class Photos(val ext: String?) : AllowedMedia() {
+        internal val hasExtension = !ext.isNullOrBlank() && ext != "*"
+        private val mime = "image/$ext"
+        private val suffix = ".$ext"
+
+        internal fun matches(mimeType: String, label: String): Boolean =
+            !hasExtension || mimeType.equals(mime, ignoreCase = true) ||
+                    label.endsWith(suffix, ignoreCase = true)
+    }
+
     data object Videos : AllowedMedia()
     data object Both : AllowedMedia()
 }
