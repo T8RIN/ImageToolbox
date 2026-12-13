@@ -5,8 +5,8 @@ androidCompileSdk = "37"
 androidCompileSdkMinor = "2"
 androidCompileSdkExtension = "-"
 
-versionName = "4.3.0-rc07"
-versionCode = "285"
+versionName = "4.3.0"
+versionCode = "286"
 
 jvmTarget = "21"
 
@@ -98,7 +98,7 @@ materialKolor = "5.0.1"
 palette = "1.1.0"
 kotlinxSerializationJson = "1.13.0"
 
-firebaseBom = "35.2.0"
+firebaseBom = "35.3.0"
 firebaseCrashlyticsGradle = "3.0.8"
 junit = "4.13.2"
 coilResvg = "1.2.0"
