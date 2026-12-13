@@ -51,11 +51,7 @@ internal class PolarTransformFilter(
 
         override val parameters = structuredParameters {
             Value::settings.gmic(
-                gmicSelection(
-                    R.string.gmic_param_preset,
-                    "CustomTransform",
-                    listOf("CustomTransform", "InverseRadius", "SwapRadiusAngle")
-                ),
+                gmicSelection(R.string.gmic_param_preset, PolarTransformPreset.CustomTransform),
                 gmicNumber(R.string.center_x, 50, 0f..100f),
                 gmicNumber(R.string.center_y, 50, 0f..100f),
                 gmicSelection(
@@ -68,11 +64,7 @@ internal class PolarTransformFilter(
                     "a",
                     listOf("a", "-a", "r*2*pi/R", "a + r/R")
                 ),
-                gmicSelection(
-                    R.string.gmic_param_boundary,
-                    "Mirror",
-                    listOf("Transparent", "Nearest", "Periodic", "Mirror")
-                )
+                gmicSelection(R.string.gmic_param_boundary, GmicBoundary.Mirror)
             )
         }
     }

@@ -59,26 +59,16 @@ internal class RandomDeformationsFilter(
                 gmicNumber(R.string.amplitude, 5, 0f..50f),
                 gmicSelection(
                     R.string.gmic_param_interpolation,
-                    "Linear",
-                    listOf("NoneOption", "Linear", "Bicubic")
+                    RandomDeformationsInterpolation.Linear
                 ),
                 gmicNumber(R.string.gmic_param_matrix_density, 10, 1f..100f),
                 gmicSelection(
                     R.string.gmic_param_matrix_interpolation,
-                    "Bicubic",
-                    listOf("Linear", "Bicubic")
+                    RandomDeformationsMatrixInterpolation.Bicubic
                 ),
-                gmicSelection(
-                    R.string.gmic_param_mode,
-                    "Noise",
-                    listOf("Noise", "SpreadNoise")
-                ),
+                gmicSelection(R.string.gmic_param_mode, RandomDeformationsMode.Noise),
                 gmicNumber(R.string.gmic_param_character, 0, -100f..100f),
-                gmicSelection(
-                    R.string.gmic_param_boundary,
-                    "Neumann",
-                    listOf("Dirichlet", "Neumann", "Periodic", "Mirror")
-                )
+                gmicSelection(R.string.gmic_param_boundary, RandomDeformationsBoundary.Neumann)
             )
         }
     }

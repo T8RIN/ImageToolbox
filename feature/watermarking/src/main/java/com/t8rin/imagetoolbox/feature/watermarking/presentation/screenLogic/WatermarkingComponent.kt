@@ -308,25 +308,17 @@ class WatermarkingComponent @AssistedInject internal constructor(
 
     fun setQuality(quality: Quality) {
         if (_quality.value != quality) {
-            beginPendingHistoryTransaction()
-            _quality.update { quality }
-            registerChanges()
-            schedulePendingHistoryCommit()
+            updateWithHistory {
+                _quality.update { quality }
+            }
         }
     }
 
     fun setImageFormat(imageFormat: ImageFormat) {
         if (_imageFormat.value != imageFormat) {
-            if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-                finalizePendingHistoryTransaction()
+            updateWithHistory(isFormatChange = true) {
+                _imageFormat.update { imageFormat }
             }
-            beginPendingHistoryTransaction(
-                mode = PendingHistoryMode.FormatChange,
-                commitDelayMillis = formatHistoryTransactionDebounce
-            )
-            _imageFormat.update { imageFormat }
-            registerChanges()
-            schedulePendingHistoryCommit()
         }
     }
 

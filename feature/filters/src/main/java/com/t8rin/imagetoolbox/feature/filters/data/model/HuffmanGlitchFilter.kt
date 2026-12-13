@@ -53,31 +53,10 @@ internal class HuffmanGlitchFilter(
         override val parameters = structuredParameters {
             Value::settings.gmic(
                 gmicNumber(R.string.gmic_param_noise_level, 30, 0f..100f),
-                gmicSelection(
-                    R.string.gmic_param_split_mode,
-                    "None",
-                    listOf("None", "HorizontalBlocks", "VerticalBlocks", "Patches")
-                ),
+                gmicSelection(R.string.gmic_param_split_mode, HuffmanSplitMode.None),
                 gmicInteger(R.string.block_size, 25, 0f..100f),
                 gmicNumber(R.string.gmic_param_patch_overlap, 0, 0f..50f),
-                gmicSelection(
-                    R.string.tag_color_space,
-                    "Rgb",
-                    listOf(
-                        "Rgb",
-                        "Cmyk",
-                        "Hcy",
-                        "Hsi",
-                        "Hsl",
-                        "Hsv",
-                        "Jzazbz",
-                        "Lab",
-                        "Lch",
-                        "OkLab",
-                        "YCbCr",
-                        "Yiq"
-                    )
-                ),
+                gmicSelection(R.string.tag_color_space, HuffmanColorSpace.Rgb),
                 gmicInteger(R.string.gmic_param_quantization, 0, 0f..64f),
                 gmicSeed(R.string.seed, 0, 0f..65536f)
             )

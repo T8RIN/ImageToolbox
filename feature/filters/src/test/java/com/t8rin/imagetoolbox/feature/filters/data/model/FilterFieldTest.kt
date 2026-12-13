@@ -17,8 +17,9 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
-import com.t8rin.imagetoolbox.core.domain.utils.NEAREST_ODD_ROUNDING
+import com.t8rin.gmic.filters.GmicBoundary
 import com.t8rin.imagetoolbox.core.domain.model.OffsetModel
+import com.t8rin.imagetoolbox.core.domain.utils.NEAREST_ODD_ROUNDING
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.GmicParameterInfo
 import com.t8rin.imagetoolbox.core.resources.R
@@ -42,6 +43,15 @@ class FilterFieldTest {
         val seed = gmicSeed(R.string.amount, 0, 0f..100f).control as GmicParameterInfo.Number
         assertFalse(ordinary.isSeed)
         assertTrue(seed.isSeed)
+    }
+
+    @Test
+    fun gmicSelectionKeepsBoundaryNamesAndOrder() {
+        val field = gmicSelection(R.string.gmic_param_boundary, GmicBoundary.Mirror)
+        val selection = field.control as GmicParameterInfo.Selection
+
+        assertEquals("Mirror", field.default)
+        assertEquals(listOf("Transparent", "Nearest", "Periodic", "Mirror"), selection.entries)
     }
 
     @Test

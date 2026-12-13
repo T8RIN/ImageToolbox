@@ -61,21 +61,9 @@ internal class CircleTransformFilter(
                 gmicNumber(R.string.gmic_param_radius_point_y, 50, 0f..100f),
                 gmicNumber(R.string.gmic_param_x_scale, -2, -16f..16f),
                 gmicNumber(R.string.gmic_param_y_scale, -2, -16f..16f),
-                gmicSelection(
-                    R.string.texture_symmetry,
-                    "None",
-                    listOf("None", "Inside", "Outside")
-                ),
-                gmicSelection(
-                    R.string.gmic_param_interpolation,
-                    "Linear",
-                    listOf("NearestNeighbor", "Linear")
-                ),
-                gmicSelection(
-                    R.string.gmic_param_boundary,
-                    "Mirror",
-                    listOf("Transparent", "Nearest", "Periodic", "Mirror")
-                )
+                gmicSelection(R.string.texture_symmetry, CircleTransformSymmetry.None),
+                gmicSelection(R.string.gmic_param_interpolation, GmicInterpolation.Linear),
+                gmicSelection(R.string.gmic_param_boundary, GmicBoundary.Mirror)
             )
         }
     }

@@ -67,16 +67,7 @@ internal class FilamentsFilter(
                 gmicToggle(R.string.gmic_param_throw_from_above, true),
                 gmicToggle(R.string.gmic_param_throw_from_below, true),
                 gmicNumber(R.string.opacity, 50, 0f..100f),
-                gmicSelection(
-                    R.string.gmic_param_color_mode,
-                    "WhiteOnBlack",
-                    listOf(
-                        "WhiteOnBlack",
-                        "BlackOnWhite",
-                        "WhiteOnTransparent",
-                        "BlackOnTransparent"
-                    )
-                )
+                gmicSelection(R.string.gmic_param_color_mode, FilamentColorMode.WhiteOnBlack)
             )
         }
     }

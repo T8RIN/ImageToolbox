@@ -68,12 +68,8 @@ internal class ToneEnhanceFilter(
                 gmicNumber(R.string.gmic_param_recovery_boost, 0.6f, 0f..1f),
                 gmicNumber(R.string.gmic_param_recovery_smoothness, 0.2f, 0f..2f),
                 gmicInteger(R.string.gmic_param_detail_mask_smoothness, 3, 0f..20f),
-                gmicSelection(
-                    R.string.gmic_param_channel,
-                    "YCbCr",
-                    listOf("Hsi", "Hsv", "Lab", "LinearRgb", "Rgb", "YCbCr")
-                ),
-                gmicSelection(R.string.values, "Cut", listOf("Cut", "Normalize")),
+                gmicSelection(R.string.gmic_param_channel, ToneEnhanceChannel.YCbCr),
+                gmicSelection(R.string.values, ToneEnhanceValues.Cut),
                 gmicToggle(R.string.gmic_param_color_median, false)
             )
         }

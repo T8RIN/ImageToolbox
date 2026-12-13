@@ -57,49 +57,8 @@ internal class ConstrainedSharpenFilter(
                 gmicNumber(R.string.threshold, 1, 0f..50f),
                 gmicInteger(R.string.gmic_param_constraint_radius, 5, 0f..10f),
                 gmicNumber(R.string.gmic_param_overshoot, 0, 0f..50f),
-                gmicSelection(
-                    R.string.gmic_param_channel,
-                    "Luminance",
-                    listOf(
-                        "All",
-                        "Rgba",
-                        "Rgb",
-                        "Red",
-                        "Green",
-                        "Blue",
-                        "Alpha",
-                        "LinearRgb",
-                        "LinearRed",
-                        "LinearGreen",
-                        "LinearBlue",
-                        "Luminance",
-                        "Chrominance",
-                        "BlueChrominance",
-                        "RedChrominance",
-                        "GreenChrominance",
-                        "LabLightness",
-                        "LabChrominance",
-                        "LabA",
-                        "LabB",
-                        "LchChrominance",
-                        "LchChroma",
-                        "LchHue",
-                        "HsvHue",
-                        "HsvSaturation",
-                        "HsvValue",
-                        "HsiIntensity",
-                        "HslLightness",
-                        "Cyan",
-                        "Magenta",
-                        "Yellow",
-                        "Key"
-                    )
-                ),
-                gmicSelection(
-                    R.string.gmic_param_value_action,
-                    "Cut",
-                    listOf("NoneOption", "Cut", "Normalize")
-                )
+                gmicSelection(R.string.gmic_param_channel, ConstrainedSharpenChannel.Luminance),
+                gmicSelection(R.string.gmic_param_value_action, ConstrainedSharpenValueAction.Cut)
             )
         }
     }

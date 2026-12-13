@@ -371,40 +371,32 @@ class ResizeAndConvertComponent @AssistedInject internal constructor(
         ) return
 
         if (currentQuality != coercedQuality) {
-            beginPendingHistoryTransaction()
-            _imageInfo.update {
-                it.copy(quality = coercedQuality)
+            updateWithHistory {
+                _imageInfo.update {
+                    it.copy(quality = coercedQuality)
+                }
+                debouncedImageCalculation {
+                    checkBitmapAndUpdate()
+                }
             }
-            debouncedImageCalculation {
-                checkBitmapAndUpdate()
-            }
-            registerChanges()
-            schedulePendingHistoryCommit()
         }
     }
 
     fun setImageFormat(imageFormat: ImageFormat) {
         if (imageInfo.imageFormat != imageFormat) {
-            if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-                finalizePendingHistoryTransaction()
+            updateWithHistory(isFormatChange = true) {
+                _imageInfo.update {
+                    it.copy(
+                        imageFormat = imageFormat,
+                        quality = it.quality.coerceIn(imageFormat)
+                    )
+                }
+                debouncedImageCalculation {
+                    checkBitmapAndUpdate(
+                        resetPreset = _presetSelected.value == Preset.Telegram && imageFormat != ImageFormat.Png.Lossless
+                    )
+                }
             }
-            beginPendingHistoryTransaction(
-                mode = PendingHistoryMode.FormatChange,
-                commitDelayMillis = formatHistoryTransactionDebounce
-            )
-            _imageInfo.update {
-                it.copy(
-                    imageFormat = imageFormat,
-                    quality = it.quality.coerceIn(imageFormat)
-                )
-            }
-            debouncedImageCalculation {
-                checkBitmapAndUpdate(
-                    resetPreset = _presetSelected.value == Preset.Telegram && imageFormat != ImageFormat.Png.Lossless
-                )
-            }
-            registerChanges()
-            schedulePendingHistoryCommit()
         }
     }
 

@@ -59,9 +59,9 @@ internal class CrtPhosphorsFilter(
 
         override val parameters = structuredParameters {
             Value::settings.gmic(
-                gmicSelection(R.string.type, "Stripes", listOf("Stripes", "Triad", "SlotMask")),
+                gmicSelection(R.string.type, CrtPhosphorType.Stripes),
                 gmicInteger(R.string.gmic_param_upscale_factor, 4, 1f..8f),
-                gmicSelection(R.string.gmic_param_precision, "Low", listOf("Low", "High")),
+                gmicSelection(R.string.gmic_param_precision, CrtPrecision.Low),
                 gmicNumber(R.string.gmic_param_smoothness, 0, 0f..10f),
                 gmicInteger(R.string.gmic_param_neighborhood_size, 4, 1f..16f),
                 gmicNumber(R.string.gmic_param_stride, 50, 0f..100f),

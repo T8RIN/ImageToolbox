@@ -116,19 +116,12 @@ class LimitsResizeComponent @AssistedInject internal constructor(
 
     fun setImageFormat(imageFormat: ImageFormat) {
         if (_imageInfo.value.imageFormat != imageFormat) {
-            if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-                finalizePendingHistoryTransaction()
+            updateWithHistory(isFormatChange = true) {
+                _imageInfo.value = _imageInfo.value.copy(
+                    imageFormat = imageFormat,
+                    quality = imageInfo.quality.coerceIn(imageFormat)
+                )
             }
-            beginPendingHistoryTransaction(
-                mode = PendingHistoryMode.FormatChange,
-                commitDelayMillis = formatHistoryTransactionDebounce
-            )
-            _imageInfo.value = _imageInfo.value.copy(
-                imageFormat = imageFormat,
-                quality = imageInfo.quality.coerceIn(imageFormat)
-            )
-            registerChanges()
-            schedulePendingHistoryCommit()
         }
     }
 
@@ -346,10 +339,9 @@ class LimitsResizeComponent @AssistedInject internal constructor(
     fun setQuality(quality: Quality) {
         val coercedQuality = quality.coerceIn(imageInfo.imageFormat)
         if (_imageInfo.value.quality != coercedQuality) {
-            beginPendingHistoryTransaction()
-            _imageInfo.value = _imageInfo.value.copy(quality = coercedQuality)
-            registerChanges()
-            schedulePendingHistoryCommit()
+            updateWithHistory {
+                _imageInfo.value = _imageInfo.value.copy(quality = coercedQuality)
+            }
         }
     }
 

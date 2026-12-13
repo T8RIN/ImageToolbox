@@ -65,8 +65,7 @@ internal class ChannelProcessingFilter(
                 gmicNumber(R.string.gmic_param_smoothness, 0, 0f..10f),
                 gmicSelection(
                     R.string.gmic_param_value_action,
-                    "NoneOption",
-                    listOf("NoneOption", "Cut", "CutAndNormalize", "Normalize", "Threshold")
+                    ChannelProcessingValueAction.NoneOption
                 ),
                 gmicNumber(R.string.gmic_param_low_value, 0, 0f..100f),
                 gmicNumber(R.string.gmic_param_high_value, 100, 0f..100f),
@@ -75,63 +74,10 @@ internal class ChannelProcessingFilter(
                 gmicToggle(R.string.gmic_param_negation, false),
                 gmicSelection(
                     R.string.gmic_param_tones_range,
-                    "Midtones",
-                    listOf("AllTones", "Shadows", "Midtones", "Highlights")
+                    ChannelProcessingTonesRange.Midtones
                 ),
                 gmicNumber(R.string.gmic_param_tones_smoothness, 2, 0f..10f),
-                gmicSelection(
-                    R.string.gmic_param_channel,
-                    "Luminance",
-                    listOf(
-                        "All",
-                        "Rgba",
-                        "Rgb",
-                        "Red",
-                        "Green",
-                        "Blue",
-                        "Alpha",
-                        "LinearRgb",
-                        "LinearRed",
-                        "LinearGreen",
-                        "LinearBlue",
-                        "YCbCr",
-                        "Luminance",
-                        "Chrominance",
-                        "BlueChrominance",
-                        "RedChrominance",
-                        "GreenChrominance",
-                        "Lab",
-                        "LabLightness",
-                        "LabChrominance",
-                        "LabA",
-                        "LabB",
-                        "Lch",
-                        "LchChrominance",
-                        "LchChroma",
-                        "LchHue",
-                        "Hsv",
-                        "HsvHue",
-                        "HsvSaturation",
-                        "HsvValue",
-                        "Hsi",
-                        "HsiIntensity",
-                        "Hsl",
-                        "HslLightness",
-                        "Cmyk",
-                        "Cmy",
-                        "Cyan",
-                        "Magenta",
-                        "Yellow",
-                        "Key",
-                        "Yiq",
-                        "YiqLuma",
-                        "YiqChrominance",
-                        "Ryb",
-                        "RybRed",
-                        "RybYellow",
-                        "RybBlue"
-                    )
-                )
+                gmicSelection(R.string.gmic_param_channel, GmicChannel.Luminance)
             )
         }
     }

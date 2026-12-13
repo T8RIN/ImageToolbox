@@ -55,23 +55,8 @@ internal class MirroredArrayFilter(
                 gmicInteger(R.string.iterations, 1, 1f..10f),
                 gmicNumber(R.string.gmic_param_x_offset, 0, 0f..100f),
                 gmicNumber(R.string.gmic_param_y_offset, 0, 0f..100f),
-                gmicSelection(
-                    R.string.gmic_param_mode,
-                    "BothAxes",
-                    listOf("XAxis", "YAxis", "BothAxes", "DoubleBothAxes")
-                ),
-                gmicSelection(
-                    R.string.gmic_param_initialization,
-                    "Original",
-                    listOf(
-                        "Original",
-                        "MirrorX",
-                        "MirrorY",
-                        "Rotate90",
-                        "Rotate180",
-                        "Rotate270"
-                    )
-                ),
+                gmicSelection(R.string.gmic_param_mode, MirroredArrayMode.BothAxes),
+                gmicSelection(R.string.gmic_param_initialization, ArrayInitialization.Original),
                 gmicToggle(R.string.gmic_param_expand_size, false),
                 gmicInteger(R.string.crop, 0, 0f..100f)
             )

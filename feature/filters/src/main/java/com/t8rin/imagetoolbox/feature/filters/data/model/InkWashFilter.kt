@@ -59,11 +59,7 @@ internal class InkWashFilter(
                 gmicNumber(R.string.gmic_param_smoother_sharpness, 0.5f, 0f..2f),
                 gmicNumber(R.string.gmic_param_edge_protection, 0.54f, 0f..1f),
                 gmicNumber(R.string.softness, 2.25f, 0f..10f),
-                gmicSelection(
-                    R.string.contrast,
-                    "None",
-                    listOf("None", "Automatic", "AutomaticWithContrastMask", "Manual")
-                ),
+                gmicSelection(R.string.contrast, InkWashContrast.None),
                 gmicNumber(R.string.gmic_param_local_normalization_amplitude, 2, 0f..60f),
                 gmicNumber(R.string.gmic_param_local_normalization_size, 6, 0f..64f),
                 gmicNumber(R.string.gmic_param_neighborhood_smoothness, 5, 0f..40f),

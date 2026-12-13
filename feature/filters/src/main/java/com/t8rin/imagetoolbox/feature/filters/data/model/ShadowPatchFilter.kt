@@ -47,59 +47,7 @@ internal class ShadowPatchFilter(
         override val parameters = structuredParameters {
             Value::settings.gmic(
                 gmicNumber(R.string.opacity, 0.7f, 0f..1f),
-                gmicSelection(
-                    R.string.gmic_param_channel,
-                    "All",
-                    listOf(
-                        "All",
-                        "Rgba",
-                        "Rgb",
-                        "Red",
-                        "Green",
-                        "Blue",
-                        "Alpha",
-                        "LinearRgb",
-                        "LinearRed",
-                        "LinearGreen",
-                        "LinearBlue",
-                        "YCbCr",
-                        "Luminance",
-                        "Chrominance",
-                        "BlueChrominance",
-                        "RedChrominance",
-                        "GreenChrominance",
-                        "Lab",
-                        "LabLightness",
-                        "LabChrominance",
-                        "LabA",
-                        "LabB",
-                        "Lch",
-                        "LchChrominance",
-                        "LchChroma",
-                        "LchHue",
-                        "Hsv",
-                        "HsvHue",
-                        "HsvSaturation",
-                        "HsvValue",
-                        "Hsi",
-                        "HsiIntensity",
-                        "Hsl",
-                        "HslLightness",
-                        "Cmyk",
-                        "Cmy",
-                        "Cyan",
-                        "Magenta",
-                        "Yellow",
-                        "Key",
-                        "Yiq",
-                        "YiqLuma",
-                        "YiqChrominance",
-                        "Ryb",
-                        "RybRed",
-                        "RybYellow",
-                        "RybBlue"
-                    )
-                )
+                gmicSelection(R.string.gmic_param_channel, GmicChannel.All)
             )
         }
     }

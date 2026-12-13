@@ -747,6 +747,29 @@ class MediaPickerComponent @AssistedInject internal constructor(
         this.searchKeyword.value = keyword
     }
 
+    private suspend fun SearchRequest.searchByText(
+        media: List<Media>,
+        includeOcr: Boolean
+    ): List<Media> {
+        if (image != null) return emptyList()
+
+        var matches = media.searchByName(keyword)
+        if (includeOcr) {
+            val recognized = runSuspendCatching {
+                galleryOcrRepository.search(keyword, media)
+            }.onFailure(AppToastHost::showFailureToast).getOrDefault(emptyList())
+
+            matches = mergeMediaSearchResults(matches, recognized)
+        }
+        if (semantic.enabled && !keyword.isFilenameOnlyQuery() && semantic.settings.groupPeople) {
+            matches = mergeMediaSearchResults(
+                nameMatches = media.searchByPeople(keyword, category.namedPeople),
+                contentMatches = matches
+            )
+        }
+        return matches
+    }
+
     private fun MediaState.withMappedMedia(
         settings: MediaDisplaySettings
     ): MediaState {
@@ -762,280 +785,257 @@ class MediaPickerComponent @AssistedInject internal constructor(
         )
     }
 
-    init {
-        componentScope.launch {
-            combine(
-                sourceMediaState,
-                _isSemanticSearchEnabled,
-                semanticSearchState.map {
-                    CategoryIndexState(
-                        modelsReady = it.modelsReady,
-                        hasIndexedImages = it.indexedImages > 0,
-                        indexRevision = it.indexRevision,
-                        faceModelsReady = it.faceModelsReady
-                    )
-                }.distinctUntilChanged(),
-                semanticSearchSettings.map { it.forCategories() }.distinctUntilChanged(),
-                categoryScope
-            ) { media, enabled, index, settings, scope ->
-                CategoryRequest(media, enabled, index, settings, scope)
-            }.collectLatest { [media, enabled, index, settings, scope] ->
+    private suspend fun collectSemanticCategories() {
+        combine(
+            sourceMediaState,
+            _isSemanticSearchEnabled,
+            semanticSearchState.map {
+                CategoryIndexState(
+                    modelsReady = it.modelsReady,
+                    hasIndexedImages = it.indexedImages > 0,
+                    indexRevision = it.indexRevision,
+                    faceModelsReady = it.faceModelsReady
+                )
+            }.distinctUntilChanged(),
+            semanticSearchSettings.map { it.forCategories() }.distinctUntilChanged(),
+            categoryScope
+        ) { media, enabled, index, settings, scope ->
+            CategoryRequest(media, enabled, index, settings, scope)
+        }.collectLatest { [media, enabled, index, settings, scope] ->
+            if (scope != categoryScope.value || media != sourceMediaState.value ||
+                enabled != _isSemanticSearchEnabled.value
+            ) return@collectLatest
+            if (!settings.groupPeople) _showPeopleGroups.value = false
+            if (!enabled || scope.albumId == Album.TRASH_ID || !index.modelsReady || !index.hasIndexedImages) {
+                _showPeopleGroups.value = false
+                _semanticSearchCategories.value = emptyList()
+                readyCategoryScope = null
+                _selectedSemanticCategory.value = null
+                _isSemanticSearchCategoriesLoading.value = false
+                return@collectLatest
+            }
+            prepareSemanticCategories(scope, settings)
+            if (media.isLoading || media.isRefreshing) return@collectLatest
+            if (media.error.isNotEmpty()) {
+                _isSemanticSearchCategoriesLoading.value = false
+                return@collectLatest
+            }
+            try {
+                _isSemanticSearchCategoriesLoading.value = readyCategoryScope != scope
+                if (readyCategoryScope == scope) delay(500)
+                val categories = semanticSearchRepository.categories(media.media, settings)
+                currentCoroutineContext().ensureActive()
                 if (scope != categoryScope.value || media != sourceMediaState.value ||
-                    enabled != _isSemanticSearchEnabled.value
+                    !_isSemanticSearchEnabled.value
                 ) return@collectLatest
-                if (!settings.groupPeople) _showPeopleGroups.value = false
-                if (!enabled || scope.albumId == Album.TRASH_ID || !index.modelsReady || !index.hasIndexedImages) {
-                    _showPeopleGroups.value = false
-                    _semanticSearchCategories.value = emptyList()
-                    readyCategoryScope = null
-                    _selectedSemanticCategory.value = null
-                    _isSemanticSearchCategoriesLoading.value = false
-                    return@collectLatest
+                semanticSearchRepository.cacheCategories(
+                    albumId = scope.albumId,
+                    allowedMedia = scope.allowedMedia,
+                    settings = settings,
+                    categories = categories
+                )
+                updateSemanticCategories(scope, categories)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _isSemanticSearchCategoriesLoading.value = false
+                AppToastHost.showFailureToast(e)
+            }
+        }
+    }
+
+    private suspend fun collectSearchResults() {
+        val sortedMediaState = combine(
+            sourceMediaState,
+            _displaySettings.map { it.mediaOrder }.distinctUntilChanged()
+        ) { state, order -> state to order }
+            .mapLatest { [state, order] ->
+                withContext(ioDispatcher) {
+                    SortedMedia(state, state.copy(media = order.sortMedia(state.media)), order)
                 }
-                prepareSemanticCategories(scope, settings)
-                if (media.isLoading || media.isRefreshing) return@collectLatest
-                if (media.error.isNotEmpty()) {
-                    _isSemanticSearchCategoriesLoading.value = false
-                    return@collectLatest
+            }
+        val displayedMedia = combine(sortedMediaState, _displaySettings) { sorted, settings ->
+            sorted to settings
+        }.mapLatest { [sorted, settings] ->
+            if (sorted.order != settings.mediaOrder) return@mapLatest null
+            val mapped =
+                withContext(defaultDispatcher) { sorted.state.withMappedMedia(settings) }
+            if (sorted.source !== sourceMediaState.value) return@mapLatest null
+            _mediaState.value = mapped
+            DisplayedMedia(sorted.source, sorted.state, mapped, settings)
+        }.filterNotNull()
+
+        val semanticRequest = combine(
+            _isSemanticSearchEnabled,
+            semanticSearchState,
+            semanticSearchRevision,
+            semanticSearchSettings.map {
+                it.copy(categoryThresholds = emptyMap(), customCategories = emptyList())
+            }.distinctUntilChanged()
+        ) { enabled, state, revision, settings ->
+            SemanticSearchRequest(
+                enabled = enabled,
+                modelsReady = state.modelsReady,
+                isDownloading = state.isDownloading,
+                revision = revision,
+                indexedBatch = state.processedImages / 32,
+                isIndexing = state.isIndexing,
+                settings = settings
+            )
+        }.distinctUntilChanged()
+        val selectedCategory = combine(
+            _selectedSemanticCategory,
+            _semanticSearchCategories,
+            _isSemanticSearchCategoriesLoading
+        ) { id, categories, isLoading ->
+            val result = categories.firstOrNull { it.category.id == id }
+            CategorySelection(
+                id = id,
+                result = result,
+                isLoading = id != null && result == null && isLoading,
+                namedPeople = categories.filter {
+                    val person = it.category as? SemanticSearchCategory.Person
+                    person != null && !person.hidden && person.name.isNotBlank()
                 }
-                try {
-                    _isSemanticSearchCategoriesLoading.value = readyCategoryScope != scope
-                    if (readyCategoryScope == scope) delay(500)
-                    val categories = semanticSearchRepository.categories(media.media, settings)
-                    currentCoroutineContext().ensureActive()
-                    if (scope != categoryScope.value || media != sourceMediaState.value ||
-                        !_isSemanticSearchEnabled.value
-                    ) return@collectLatest
-                    semanticSearchRepository.cacheCategories(
-                        albumId = scope.albumId,
-                        allowedMedia = scope.allowedMedia,
-                        settings = settings,
-                        categories = categories
+            )
+        }.distinctUntilChanged()
+        val ocrSearch = combine(
+            settingsManager.settingsState.map { it.isGalleryOcrEnabled }.distinctUntilChanged(),
+            galleryOcrRepository.state.map { it.indexRevision }.distinctUntilChanged()
+        ) { enabled, revision -> revision.takeIf { enabled } }.distinctUntilChanged()
+        val searchInput = combine(
+            searchKeyword,
+            _semanticSearchImage,
+            ocrSearch
+        ) { keyword, image, revision ->
+            Triple(
+                keyword,
+                image,
+                revision.takeIf { image == null && !keyword.isFilenameOnlyQuery() }
+            )
+        }.distinctUntilChanged()
+        combine(
+            displayedMedia,
+            searchInput,
+            semanticRequest,
+            selectedCategory
+        ) { display, [keyword, image, revision], semantic, category ->
+            SearchRequest(
+                display = display,
+                keyword = keyword,
+                semantic = semantic,
+                category = category,
+                image = image,
+                ocrEnabled = revision != null
+            )
+        }.onCompletion {
+            _isSearchingContent.value = false
+        }.collectLatest(::applySearch)
+    }
+
+    private suspend fun applySearch(request: SearchRequest) {
+        val [display, keyword, semantic, selection, image, ocrEnabled] = request
+        val [source, state, mapped, settings] = display
+        fun isCurrentFilter() = source === sourceMediaState.value &&
+                settings == _displaySettings.value &&
+                keyword == searchKeyword.value &&
+                image == _semanticSearchImage.value &&
+                selection.id == _selectedSemanticCategory.value
+
+        fun publishResults(results: MediaState) {
+            if (isCurrentFilter()) {
+                _filteredMediaState.value =
+                    FilteredMediaState(results, keyword, image, selection.id)
+            }
+        }
+
+        val category = selection.result
+        val [enabled, modelsReady, isDownloading] = semantic
+        val inTrash = selectedAlbumId == Album.TRASH_ID
+        val canSearchSemantic = !inTrash && enabled && modelsReady && !isDownloading &&
+                (image != null || !keyword.isFilenameOnlyQuery()) && state.error.isEmpty()
+        val canSearchOcr = !inTrash && ocrEnabled &&
+                categoryScope.value.allowedMedia != AllowedMedia.Videos
+        if (!isCurrentFilter()) return
+        if (enabled && selection.id != null && category == null) {
+            if (selection.isLoading) {
+                _filteredMediaState.update {
+                    it.copy(mediaState = it.mediaState.copy(isLoading = true))
+                }
+            } else {
+                _selectedSemanticCategory.value = null
+            }
+            return
+        }
+        if ((canSearchSemantic || canSearchOcr) && state.isLoading) return
+        if (image == null && keyword.isBlank() && category == null) {
+            publishResults(mapped)
+            return
+        }
+        val searchState = if (category != null && enabled) {
+            withContext(defaultDispatcher) {
+                val categoryUris = category.media.mapTo(hashSetOf(), Media::uri)
+                state.copy(media = state.media.filter { it.uri in categoryUris })
+            }
+        } else state
+        _isSearchingContent.value = canSearchSemantic || canSearchOcr
+        try {
+            val textMatches = withContext(ioDispatcher) {
+                request.searchByText(searchState.media, canSearchOcr)
+            }
+            if (!canSearchSemantic) {
+                val filtered = withContext(ioDispatcher) {
+                    searchState.copy(media = textMatches).withMappedMedia(settings)
+                }
+                publishResults(filtered)
+                return
+            }
+
+            val searchSettings = settings.copy(dateGroup = MediaDateGroup.None)
+
+            try {
+                delay(350)
+                val results = if (image == null) {
+                    semanticSearchRepository.search(
+                        query = keyword,
+                        media = searchState.media,
+                        minimumSimilarity = semantic.settings.textThreshold
                     )
-                    updateSemanticCategories(scope, categories)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    _isSemanticSearchCategoriesLoading.value = false
-                    AppToastHost.showFailureToast(e)
+                } else {
+                    semanticSearchRepository.searchByImage(
+                        uri = image,
+                        media = searchState.media,
+                        minimumSimilarity = semantic.settings.imageThreshold,
+                        groupPeople = semantic.settings.groupPeople
+                    )
                 }
+                val filtered = withContext(ioDispatcher) {
+                    searchState.copy(
+                        media = mergeMediaSearchResults(textMatches, results)
+                    ).withMappedMedia(searchSettings)
+                }
+                currentCoroutineContext().ensureActive()
+                if (!_isSemanticSearchEnabled.value) return
+                publishResults(filtered)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (!isCurrentFilter()) return
+                AppToastHost.showFailureToast(e)
+                val fallback = withContext(defaultDispatcher) {
+                    searchState.copy(media = textMatches)
+                        .withMappedMedia(searchSettings)
+                }
+                publishResults(fallback)
             }
+        } finally {
+            _isSearchingContent.value = false
         }
-        componentScope.launch {
-            val sortedMediaState = combine(
-                sourceMediaState,
-                _displaySettings.map { it.mediaOrder }.distinctUntilChanged()
-            ) { state, order -> state to order }
-                .mapLatest { [state, order] ->
-                    withContext(ioDispatcher) {
-                        SortedMedia(state, state.copy(media = order.sortMedia(state.media)), order)
-                    }
-                }
-            val displayedMedia = combine(sortedMediaState, _displaySettings) { sorted, settings ->
-                sorted to settings
-            }.mapLatest { [sorted, settings] ->
-                if (sorted.order != settings.mediaOrder) return@mapLatest null
-                val mapped =
-                    withContext(defaultDispatcher) { sorted.state.withMappedMedia(settings) }
-                if (sorted.source !== sourceMediaState.value) return@mapLatest null
-                _mediaState.value = mapped
-                DisplayedMedia(sorted.source, sorted.state, mapped, settings)
-            }.filterNotNull()
+    }
 
-            val semanticRequest = combine(
-                _isSemanticSearchEnabled,
-                semanticSearchState,
-                semanticSearchRevision,
-                semanticSearchSettings.map {
-                    it.copy(categoryThresholds = emptyMap(), customCategories = emptyList())
-                }.distinctUntilChanged()
-            ) { enabled, state, revision, settings ->
-                SemanticSearchRequest(
-                    enabled = enabled,
-                    modelsReady = state.modelsReady,
-                    isDownloading = state.isDownloading,
-                    revision = revision,
-                    indexedBatch = state.processedImages / 32,
-                    isIndexing = state.isIndexing,
-                    settings = settings
-                )
-            }.distinctUntilChanged()
-            val selectedCategory = combine(
-                _selectedSemanticCategory,
-                _semanticSearchCategories,
-                _isSemanticSearchCategoriesLoading
-            ) { id, categories, isLoading ->
-                val result = categories.firstOrNull { it.category.id == id }
-                CategorySelection(
-                    id = id,
-                    result = result,
-                    isLoading = id != null && result == null && isLoading,
-                    namedPeople = categories.filter {
-                        val person = it.category as? SemanticSearchCategory.Person
-                        person != null && !person.hidden && person.name.isNotBlank()
-                    }
-                )
-            }.distinctUntilChanged()
-            val ocrSearch = combine(
-                settingsManager.settingsState.map { it.isGalleryOcrEnabled }.distinctUntilChanged(),
-                galleryOcrRepository.state.map { it.indexRevision }.distinctUntilChanged()
-            ) { enabled, revision -> revision.takeIf { enabled } }.distinctUntilChanged()
-            val searchInput = combine(
-                searchKeyword,
-                _semanticSearchImage,
-                ocrSearch
-            ) { keyword, image, revision ->
-                Triple(
-                    keyword,
-                    image,
-                    revision.takeIf { image == null && !keyword.isFilenameOnlyQuery() })
-            }.distinctUntilChanged()
-            combine(
-                displayedMedia,
-                searchInput,
-                semanticRequest,
-                selectedCategory
-            ) { display, input, semantic, category ->
-                SearchRequest(
-                    display,
-                    input.first,
-                    semantic,
-                    category,
-                    input.second,
-                    input.third != null
-                )
-            }.onCompletion {
-                _isSearchingContent.value = false
-            }.collectLatest { request ->
-                val [display, keyword, semantic, selection, image, ocrEnabled] = request
-                val [source, state, mapped, settings] = display
-                fun isCurrentFilter() = source === sourceMediaState.value &&
-                        settings == _displaySettings.value &&
-                        keyword == searchKeyword.value &&
-                        image == _semanticSearchImage.value &&
-                        selection.id == _selectedSemanticCategory.value
-
-                fun publishResults(results: MediaState) {
-                    if (isCurrentFilter()) {
-                        _filteredMediaState.value =
-                            FilteredMediaState(results, keyword, image, selection.id)
-                    }
-                }
-
-                val category = selection.result
-                val [enabled, modelsReady, isDownloading] = semantic
-                val inTrash = selectedAlbumId == Album.TRASH_ID
-                val canSearchSemantic = !inTrash && enabled && modelsReady && !isDownloading &&
-                        (image != null || !keyword.isFilenameOnlyQuery()) && state.error.isEmpty()
-                val canSearchOcr = !inTrash && ocrEnabled &&
-                        categoryScope.value.allowedMedia != AllowedMedia.Videos
-                if (!isCurrentFilter()) return@collectLatest
-                if (enabled && selection.id != null && category == null) {
-                    if (selection.isLoading) {
-                        _filteredMediaState.update {
-                            it.copy(
-                                mediaState = it.mediaState.copy(
-                                    isLoading = true
-                                )
-                            )
-                        }
-                    } else {
-                        _selectedSemanticCategory.value = null
-                    }
-                    return@collectLatest
-                }
-                if ((canSearchSemantic || canSearchOcr) && state.isLoading) return@collectLatest
-                if (image == null && keyword.isBlank() && category == null) {
-                    publishResults(mapped)
-                    return@collectLatest
-                }
-                val searchState = if (category != null && enabled) {
-                    withContext(defaultDispatcher) {
-                        val categoryUris = category.media.mapTo(hashSetOf(), Media::uri)
-                        state.copy(media = state.media.filter { it.uri in categoryUris })
-                    }
-                } else state
-                _isSearchingContent.value = canSearchSemantic || canSearchOcr
-                try {
-                    val textMatches = withContext(ioDispatcher) {
-                        if (image == null) {
-                            val filenames = searchState.media.searchByName(keyword)
-                            val matches = if (canSearchOcr) {
-                                val recognized = runSuspendCatching {
-                                    galleryOcrRepository.search(keyword, searchState.media)
-                                }.onFailure(AppToastHost::showFailureToast)
-                                    .getOrDefault(emptyList())
-
-                                mergeMediaSearchResults(
-                                    nameMatches = filenames,
-                                    contentMatches = recognized
-                                )
-                            } else filenames
-
-                            if (enabled && !keyword.isFilenameOnlyQuery() && semantic.settings.groupPeople) {
-                                mergeMediaSearchResults(
-                                    nameMatches = searchState.media.searchByPeople(
-                                        keyword,
-                                        selection.namedPeople
-                                    ),
-                                    contentMatches = matches
-                                )
-                            } else {
-                                matches
-                            }
-                        } else {
-                            emptyList()
-                        }
-                    }
-                    if (!canSearchSemantic) {
-                        val filtered = withContext(ioDispatcher) {
-                            searchState.copy(media = textMatches).withMappedMedia(settings)
-                        }
-                        publishResults(filtered)
-                    } else {
-                        val searchSettings = settings.copy(dateGroup = MediaDateGroup.None)
-
-                        try {
-                            delay(350)
-                            val results = if (image == null) {
-                                semanticSearchRepository.search(
-                                    query = keyword,
-                                    media = searchState.media,
-                                    minimumSimilarity = semantic.settings.textThreshold
-                                )
-                            } else {
-                                semanticSearchRepository.searchByImage(
-                                    uri = image,
-                                    media = searchState.media,
-                                    minimumSimilarity = semantic.settings.imageThreshold,
-                                    groupPeople = semantic.settings.groupPeople
-                                )
-                            }
-                            val filtered = withContext(ioDispatcher) {
-                                searchState.copy(
-                                    media = mergeMediaSearchResults(textMatches, results)
-                                ).withMappedMedia(searchSettings)
-                            }
-                            currentCoroutineContext().ensureActive()
-                            if (!_isSemanticSearchEnabled.value) return@collectLatest
-                            publishResults(filtered)
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (e: Exception) {
-                            if (!isCurrentFilter()) return@collectLatest
-                            AppToastHost.showFailureToast(e)
-                            val fallback = withContext(defaultDispatcher) {
-                                searchState.copy(media = textMatches)
-                                    .withMappedMedia(searchSettings)
-                            }
-                            publishResults(fallback)
-                        }
-                    }
-                } finally {
-                    _isSearchingContent.value = false
-                }
-            }
-        }
+    init {
+        componentScope.launch { collectSemanticCategories() }
+        componentScope.launch { collectSearchResults() }
         runSemanticSearchOperation(semanticSearchRepository::refresh)
         if (settingsState.rememberGalleryDisplaySettings) {
             _displaySettings.value = MediaDisplaySettings.fromString(

@@ -6805,6 +6805,8 @@
     <string name="help_tip_setting_default_draw_color_description">The default draw color is the starting color for drawing controls.</string>
     <string name="help_tip_setting_default_draw_color_step_1">Open Default Draw Color and select a color in the picker.</string>
     <string name="help_tip_setting_default_draw_color_step_2">Check it on a new drawing; changing the current tool’s color remains available for individual strokes.</string>
+    <string name="help_tip_setting_default_draw_alpha_description">Sets the initial opacity for brushes that support it.</string>
+    <string name="help_tip_setting_default_draw_alpha_step">Drag the slider left for translucent strokes or all the way right for opaque strokes.</string>
     <string name="help_tip_setting_default_draw_path_mode_description">The default path mode selects the drawing behavior initially offered by drawing tools.</string>
     <string name="help_tip_setting_default_draw_path_mode_step_1">Select a mode from Default Draw Path Mode.</string>
     <string name="help_tip_setting_default_draw_path_mode_step_2">Open a drawing tool and confirm the active mode; switch modes there when a different mark or shape is needed.</string>
@@ -8327,6 +8329,7 @@
     <string name="emoji_kitchen_favorites_empty">No bookmarks</string>
     <string name="help_tip_setting_gallery_columns_description">Choose how many columns appear in Gallery and Embedded Picker. More columns show smaller thumbnails.</string>
     <string name="help_tip_setting_gallery_columns_step">Open Settings → Gallery → Columns Count. Choose Auto to fit the screen or a fixed count from 1 to 20.</string>
+    <string name="help_tip_setting_auto_hdr_step">Turn on Automatic HDR in Settings → Gallery, then open a photo with a gain map. This only changes how the photo is displayed.</string>
     <string name="help_tip_setting_gallery_file_size_step">Open Settings → Gallery and toggle Show file size. This changes thumbnail labels without changing or compressing the files.</string>
     <string name="help_tip_setting_gallery_file_extension_step">Open Settings → Gallery and toggle Show file format. This changes thumbnail labels without renaming or converting the files.</string>
     <string name="help_tip_setting_remember_preview_layout_step">Open Settings → Behavior and turn on Remember Preview Layout. Adjust the preview height or pin it in a tool; the next tool will reuse that layout.</string>

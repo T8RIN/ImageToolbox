@@ -137,13 +137,7 @@ class ImageStitchingComponent @AssistedInject internal constructor(
 
     fun setImageFormat(imageFormat: ImageFormat) {
         if (_imageInfo.value.imageFormat != imageFormat) {
-            if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-                finalizePendingHistoryTransaction()
-            }
-            beginPendingHistoryTransaction(
-                mode = PendingHistoryMode.FormatChange,
-                commitDelayMillis = formatHistoryTransactionDebounce
-            )
+            beginPendingHistoryTransaction(isFormatChange = true)
             _imageInfo.update { it.copy(imageFormat = imageFormat) }
             registerChanges()
             calculatePreview(true)
@@ -441,10 +435,9 @@ class ImageStitchingComponent @AssistedInject internal constructor(
 
     private fun updateCombiningParams(params: CombiningParams) {
         if (combiningParams != params) {
-            beginPendingHistoryTransaction()
-            _combiningParams.update { params.toSavable() }
-            registerChanges()
-            schedulePendingHistoryCommit()
+            updateWithHistory {
+                _combiningParams.update { params.toSavable() }
+            }
         }
     }
 

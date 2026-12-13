@@ -53,8 +53,7 @@ internal class TargetColorSpotFilter(
                 gmicColor(R.string.target_color, -22746),
                 gmicSelection(
                     R.string.gmic_param_chromaticity_range,
-                    "Wide",
-                    listOf("Global", "Wide", "Narrow")
+                    TargetColorSpotChromaticityRange.Wide
                 )
             )
         }

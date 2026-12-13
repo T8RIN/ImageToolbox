@@ -69,11 +69,7 @@ internal class EngraveFilter(
                 gmicNumber(R.string.hue, 0, -180f..180f),
                 gmicNumber(R.string.saturation, 0, -100f..100f),
                 gmicNumber(R.string.gmic_param_lightness, 0, -100f..100f),
-                gmicSelection(
-                    R.string.antialias,
-                    "X1_5",
-                    listOf("Disabled", "X1_5", "X2", "X3")
-                )
+                gmicSelection(R.string.antialias, EngraveAntialiasing.X1_5)
             )
         }
     }

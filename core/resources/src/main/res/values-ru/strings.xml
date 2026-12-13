@@ -6776,6 +6776,8 @@
     <string name="help_tip_setting_default_draw_color_description">Цвет рисования по умолчанию задаёт начальный цвет кисти.</string>
     <string name="help_tip_setting_default_draw_color_step_1">Откройте Цвет рисования по умолчанию и выберите цвет.</string>
     <string name="help_tip_setting_default_draw_color_step_2">Проверьте его в новом рисунке. В самом инструменте цвет можно менять для отдельных штрихов.</string>
+    <string name="help_tip_setting_default_draw_alpha_description">Задаёт начальную прозрачность для кистей, которые её поддерживают.</string>
+    <string name="help_tip_setting_default_draw_alpha_step">Сдвиньте ползунок влево для полупрозрачных штрихов или до конца вправо для непрозрачных.</string>
     <string name="help_tip_setting_default_draw_path_mode_description">Режим рисования по умолчанию задаёт начальный способ построения штрихов или фигур.</string>
     <string name="help_tip_setting_default_draw_path_mode_step_1">Выберите вариант в Режиме рисования по умолчанию.</string>
     <string name="help_tip_setting_default_draw_path_mode_step_2">Откройте инструмент рисования и проверьте текущий режим. Для другого штриха или фигуры смените его в инструменте.</string>
@@ -8283,6 +8285,7 @@
     <string name="emoji_kitchen_favorites_empty">Нет закладок</string>
     <string name="help_tip_setting_gallery_columns_description">Выберите число колонок в галерее и встроенном выборе изображений. Чем больше колонок, тем меньше миниатюры.</string>
     <string name="help_tip_setting_gallery_columns_step">Откройте Настройки → Галерея → Количество столбцов. Выберите Авто для подстройки под экран или задайте число от 1 до 20.</string>
+    <string name="help_tip_setting_auto_hdr_step">В разделе «Настройки → Галерея» включите «Автоматический HDR» и откройте фото с картой усиления. Изменится только отображение снимка.</string>
     <string name="help_tip_setting_gallery_file_size_step">Откройте Настройки → Галерея и переключите «Показывать размер файла». Меняются только подписи миниатюр, файлы не изменяются и не сжимаются.</string>
     <string name="help_tip_setting_gallery_file_extension_step">Откройте Настройки → Галерея и переключите «Показывать формат файла». Меняются только подписи миниатюр, файлы не переименовываются и не конвертируются.</string>
     <string name="help_tip_setting_remember_preview_layout_step">Откройте Настройки → Поведение и включите «Запоминать вид превью». Измените высоту превью или закрепите его в инструменте; следующий инструмент откроется с таким же видом.</string>

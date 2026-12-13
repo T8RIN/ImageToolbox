@@ -55,11 +55,7 @@ internal class LensDistortionFilter(
                 gmicNumber(R.string.gmic_param_zoom, 0, -4f..4f),
                 gmicNumber(R.string.center_x, 50, 0f..100f),
                 gmicNumber(R.string.center_y, 50, 0f..100f),
-                gmicSelection(
-                    R.string.gmic_param_boundary,
-                    "Transparent",
-                    listOf("Transparent", "Nearest", "Periodic", "Mirror")
-                )
+                gmicSelection(R.string.gmic_param_boundary, GmicBoundary.Transparent)
             )
         }
     }

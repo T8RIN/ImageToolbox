@@ -176,7 +176,9 @@ class HtmlImageParserTest {
                 try {
                     client.use {
                         val reader = it.getInputStream().bufferedReader()
-                        while (!reader.readLine().isNullOrEmpty()) Unit
+                        while (!reader.readLine().isNullOrEmpty()) {
+                            // Skip request headers.
+                        }
                         requests.incrementAndGet()
                         val output = it.getOutputStream()
                         output.write("HTTP/1.1 $status\r\nContent-Type: $contentType\r\nContent-Length: ${body.size}\r\nConnection: close\r\n\r\n".toByteArray())

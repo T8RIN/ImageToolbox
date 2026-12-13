@@ -228,25 +228,31 @@ class CompressionLabComponent @AssistedInject internal constructor(
     }
 
     fun setManualQuality(value: Int) {
-        if (manualQuality == value.coerceIn(0, 100)) return
+        val quality = value.coerceIn(0, 100)
+        if (manualQuality == quality) return
+
         beginPendingHistoryTransaction()
-        _manualQuality.update { value.coerceIn(0, 100) }
+        _manualQuality.update { quality }
         clearResults()
         schedulePendingHistoryCommit()
     }
 
     fun setTargetQuality(value: Int) {
-        if (targetQuality == value.coerceIn(1, 100)) return
+        val quality = value.coerceIn(1, 100)
+        if (targetQuality == quality) return
+
         beginPendingHistoryTransaction()
-        _targetQuality.update { value.coerceIn(1, 100) }
+        _targetQuality.update { quality }
         clearResults()
         schedulePendingHistoryCommit()
     }
 
     fun setTargetSizeKb(value: Int) {
-        if (targetSizeKb == value.coerceIn(1, 100_000)) return
+        val size = value.coerceIn(1, 100_000)
+        if (targetSizeKb == size) return
+
         beginPendingHistoryTransaction()
-        _targetSizeKb.update { value.coerceIn(1, 100_000) }
+        _targetSizeKb.update { size }
         clearResults()
         schedulePendingHistoryCommit()
     }
@@ -331,39 +337,14 @@ class CompressionLabComponent @AssistedInject internal constructor(
         }
     }
 
-    fun shareResults() {
-        val profile = selectedResult ?: return
-        val inputUris = uris
-        if (inputUris.isEmpty()) return
-
-        savingJob = trackProgress {
-            _isSaving.update { true }
-            _done.update { 0 }
-            val cachedUris = mutableListOf<String>()
-            var firstFailure: Throwable? = null
-
-            inputUris.forEachIndexed { index, uri ->
-                runSuspendCatching {
-                    cacheWithProfile(uri, profile).toString()
-                }.onSuccess { cachedUri ->
-                    cachedUris += cachedUri
-                }.onFailure {
-                    if (firstFailure == null) firstFailure = it
-                }
-                _done.update { index + 1 }
-                updateProgress(done = done, total = inputUris.size)
-            }
-
-            firstFailure?.let(AppToastHost::showFailureToast)
-            if (cachedUris.isNotEmpty()) {
-                shareProvider.shareUris(cachedUris)
-                AppToastHost.showConfetti()
-            }
-            _isSaving.update { false }
+    fun shareResults() = cacheResults { uris ->
+        if (uris.isNotEmpty()) {
+            shareProvider.shareUris(uris.map(Uri::toString))
+            AppToastHost.showConfetti()
         }
     }
 
-    fun cacheResults(onComplete: (List<Uri>) -> Unit) {
+    fun cacheResults(onComplete: suspend (List<Uri>) -> Unit) {
         val profile = selectedResult ?: return
         val inputUris = uris
         if (inputUris.isEmpty()) return
@@ -453,7 +434,6 @@ class CompressionLabComponent @AssistedInject internal constructor(
             selectedFormats.forEachIndexed { index, format ->
                 runSuspendCatching {
                     findCandidate(bitmap, metricSource, format).toResult(
-                        source = bitmap,
                         metricSource = metricSource,
                         format = format
                     ) { candidate ->
@@ -595,20 +575,19 @@ class CompressionLabComponent @AssistedInject internal constructor(
         return Candidate(
             qualityValue = qualityValue,
             quality = quality,
-            data = data,
+            output = EncodedOutput(data, source.width, source.height),
             encodingTimeMillis = encodingTimeMillis,
             ssim = ssim
         )
     }
 
     private suspend fun Candidate.toResult(
-        source: Bitmap,
         metricSource: Bitmap,
         format: ImageFormat,
         measureDistance: suspend (Bitmap) -> Float?
     ): CompressionLabResult {
         val bitmap = imageGetter.getImage(
-            data = data,
+            data = output.data,
             size = MetricMaxSize
         ) ?: error("Unable to decode ${format.title} result")
 
@@ -618,9 +597,9 @@ class CompressionLabComponent @AssistedInject internal constructor(
             format = format,
             qualityValue = qualityValue,
             quality = quality,
-            uri = cacheEncoded(data, format),
-            width = source.width,
-            height = source.height,
+            uri = cacheEncoded(output.data, format),
+            width = output.width,
+            height = output.height,
             sizeBytes = sizeBytes,
             encodingTimeMillis = encodingTimeMillis,
             ssim = ssim,
@@ -780,66 +759,19 @@ class CompressionLabComponent @AssistedInject internal constructor(
     private data class Candidate(
         val qualityValue: Int?,
         val quality: Quality,
-        val data: ByteArray,
+        val output: EncodedOutput,
         val encodingTimeMillis: Long,
         val ssim: Double? = null,
         val targetSatisfied: Boolean = true
     ) {
-        val sizeBytes: Long get() = data.size.toLong()
-        override fun equals(other: Any?): Boolean {
-            if (this === other) return true
-            if (javaClass != other?.javaClass) return false
-
-            other as Candidate
-
-            if (qualityValue != other.qualityValue) return false
-            if (encodingTimeMillis != other.encodingTimeMillis) return false
-            if (ssim != other.ssim) return false
-            if (targetSatisfied != other.targetSatisfied) return false
-            if (quality != other.quality) return false
-            if (!data.contentEquals(other.data)) return false
-            if (sizeBytes != other.sizeBytes) return false
-
-            return true
-        }
-
-        override fun hashCode(): Int {
-            var result = qualityValue.hashCode()
-            result = 31 * result + encodingTimeMillis.hashCode()
-            result = 31 * result + ssim.hashCode()
-            result = 31 * result + targetSatisfied.hashCode()
-            result = 31 * result + quality.hashCode()
-            result = 31 * result + data.contentHashCode()
-            result = 31 * result + sizeBytes.hashCode()
-            return result
-        }
+        val sizeBytes: Long get() = output.data.size.toLong()
     }
 
-    private data class EncodedOutput(
+    private class EncodedOutput(
         val data: ByteArray,
         val width: Int,
         val height: Int
-    ) {
-        override fun equals(other: Any?): Boolean {
-            if (this === other) return true
-            if (javaClass != other?.javaClass) return false
-
-            other as EncodedOutput
-
-            if (width != other.width) return false
-            if (height != other.height) return false
-            if (!data.contentEquals(other.data)) return false
-
-            return true
-        }
-
-        override fun hashCode(): Int {
-            var result = width
-            result = 31 * result + height
-            result = 31 * result + data.contentHashCode()
-            return result
-        }
-    }
+    )
 }
 
 enum class CompressionSearchMode {

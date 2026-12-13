@@ -17,8 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.ascii_art.presentation.screenLogic
 
-import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
-import com.t8rin.imagetoolbox.core.filters.presentation.model.createUiFilter
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.compose.runtime.MutableState
@@ -29,7 +27,9 @@ import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
 import com.t8rin.imagetoolbox.core.filters.domain.FilterProvider
+import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.copy
+import com.t8rin.imagetoolbox.core.filters.presentation.model.createUiFilter
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.settings.presentation.model.asFontType
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
@@ -108,23 +108,21 @@ class AsciiArtComponent @AssistedInject internal constructor(
 
     fun setGradient(gradient: String) {
         if (asciiParams.gradient != gradient) {
-            beginPendingHistoryTransaction()
-            _asciiParams.update {
-                it.copy(gradient = gradient)
+            updateWithHistory {
+                _asciiParams.update {
+                    it.copy(gradient = gradient)
+                }
             }
-            registerChanges()
-            schedulePendingHistoryCommit()
         }
     }
 
     fun setFontSize(fontSize: Float) {
         if (asciiParams.fontSize != fontSize) {
-            beginPendingHistoryTransaction()
-            _asciiParams.update {
-                it.copy(fontSize = fontSize)
+            updateWithHistory {
+                _asciiParams.update {
+                    it.copy(fontSize = fontSize)
+                }
             }
-            registerChanges()
-            schedulePendingHistoryCommit()
         }
     }
 

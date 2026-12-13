@@ -68,11 +68,7 @@ internal class BlurredFrameFilter(
                 gmicNumber(R.string.gmic_param_roundness, 0, 0f..1f),
                 gmicToggle(R.string.color_balance, false),
                 gmicColor(R.string.gmic_param_balance_color, -8355712),
-                gmicSelection(
-                    R.string.gmic_param_normalization,
-                    "None",
-                    listOf("None", "Stretch", "Equalize")
-                ),
+                gmicSelection(R.string.gmic_param_normalization, FrameNormalization.None),
                 gmicNumber(R.string.outline_size, 5, 0f..50f),
                 gmicColor(R.string.outline_color, -1),
                 gmicNumber(R.string.gmic_param_x_shadow, 2, -10f..10f),

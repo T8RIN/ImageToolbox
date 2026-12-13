@@ -52,11 +52,7 @@ internal class TaquinFilter(
             Value::settings.gmic(
                 gmicInteger(R.string.gmic_param_x_tiles, 7, 1f..20f),
                 gmicInteger(R.string.gmic_param_y_tiles, 7, 1f..20f),
-                gmicSelection(
-                    R.string.gmic_param_removed_tile,
-                    "None",
-                    listOf("None", "First", "Last", "Random")
-                ),
+                gmicSelection(R.string.gmic_param_removed_tile, RemovedTaquinTile.None),
                 gmicNumber(R.string.gmic_param_relief, 50, 0f..255f),
                 gmicNumber(R.string.border_thickness, 5, 0f..100f),
                 gmicInteger(R.string.gmic_param_border_outline, 0, 0f..16f),

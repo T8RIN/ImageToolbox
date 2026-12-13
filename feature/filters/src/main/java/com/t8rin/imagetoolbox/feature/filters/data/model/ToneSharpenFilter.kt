@@ -49,11 +49,7 @@ internal class ToneSharpenFilter(
             Value::settings.gmic(
                 gmicNumber(R.string.amount, 1.2f, 0f..4f),
                 gmicInteger(R.string.center, 128, 0f..255f),
-                gmicSelection(
-                    R.string.gmic_param_value_action,
-                    "NormalizeLuma",
-                    listOf("Cut", "NormalizeLuma")
-                )
+                gmicSelection(R.string.gmic_param_value_action, SharpenValueAction.NormalizeLuma)
             )
         }
     }

@@ -49,64 +49,8 @@ internal class EqualizeLightFilter(
         override val parameters = structuredParameters {
             Value::settings.gmic(
                 gmicNumber(R.string.amount, 88, 0f..100f),
-                gmicSelection(
-                    R.string.gmic_param_mode,
-                    "PreserveCovariance",
-                    listOf("PreserveRange", "PreserveCovariance")
-                ),
-                gmicSelection(
-                    R.string.gmic_param_channel,
-                    "Luminance",
-                    listOf(
-                        "All",
-                        "Rgba",
-                        "Rgb",
-                        "Red",
-                        "Green",
-                        "Blue",
-                        "Alpha",
-                        "LinearRgb",
-                        "LinearRed",
-                        "LinearGreen",
-                        "LinearBlue",
-                        "YCbCr",
-                        "Luminance",
-                        "Chrominance",
-                        "BlueChrominance",
-                        "RedChrominance",
-                        "GreenChrominance",
-                        "Lab",
-                        "LabLightness",
-                        "LabChrominance",
-                        "LabA",
-                        "LabB",
-                        "Lch",
-                        "LchChrominance",
-                        "LchChroma",
-                        "LchHue",
-                        "Hsv",
-                        "HsvHue",
-                        "HsvSaturation",
-                        "HsvValue",
-                        "Hsi",
-                        "HsiIntensity",
-                        "Hsl",
-                        "HslLightness",
-                        "Cmyk",
-                        "Cmy",
-                        "Cyan",
-                        "Magenta",
-                        "Yellow",
-                        "Key",
-                        "Yiq",
-                        "YiqLuma",
-                        "YiqChrominance",
-                        "Ryb",
-                        "RybRed",
-                        "RybYellow",
-                        "RybBlue"
-                    )
-                )
+                gmicSelection(R.string.gmic_param_mode, EqualizeLightMode.PreserveCovariance),
+                gmicSelection(R.string.gmic_param_channel, GmicChannel.Luminance)
             )
         }
     }

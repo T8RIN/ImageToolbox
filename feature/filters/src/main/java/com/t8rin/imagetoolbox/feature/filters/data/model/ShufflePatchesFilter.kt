@@ -51,15 +51,10 @@ internal class ShufflePatchesFilter(
 
         override val parameters = structuredParameters {
             Value::settings.gmic(
-                gmicSelection(
-                    R.string.gmic_param_mode,
-                    "Shuffle",
-                    listOf("Shuffle", "Rotate", "ShuffleAndRotate")
-                ),
+                gmicSelection(R.string.gmic_param_mode, PatchShuffleMode.Shuffle),
                 gmicSelection(
                     R.string.raw_highlight_recovery_reconstruct,
-                    "Colors",
-                    listOf("Colors", "Gradients", "Laplacians")
+                    PatchReconstruction.Colors
                 ),
                 gmicInteger(R.string.gmic_param_patch_size, 64, 4f..512f),
                 gmicNumber(R.string.gmic_param_overlap, 0, 0f..50f),

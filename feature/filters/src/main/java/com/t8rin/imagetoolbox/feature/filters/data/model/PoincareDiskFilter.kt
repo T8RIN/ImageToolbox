@@ -66,13 +66,9 @@ internal class PoincareDiskFilter(
                 gmicNumber(R.string.just_size, 100, 0f..200f),
                 gmicInteger(R.string.iterations, 20, 0f..40f),
                 gmicNumber(R.string.angle, 0, -180f..180f),
-                gmicSelection(
-                    R.string.gmic_param_tiling,
-                    "Polygonal",
-                    listOf("Triangular", "Polygonal")
-                ),
+                gmicSelection(R.string.gmic_param_tiling, PoincareTiling.Polygonal),
                 gmicToggle(R.string.antialias, true),
-                gmicSelection(R.string.fill, "Image", listOf("Binary", "Image")),
+                gmicSelection(R.string.fill, PoincareFilling.Image),
                 gmicNumber(R.string.gmic_param_x_shift, 50, 0f..100f),
                 gmicNumber(R.string.gmic_param_y_shift, 50, 0f..100f),
                 gmicNumber(R.string.zoom, 0, -10f..10f),

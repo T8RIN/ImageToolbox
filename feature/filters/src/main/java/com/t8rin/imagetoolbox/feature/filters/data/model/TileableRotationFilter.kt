@@ -49,11 +49,7 @@ internal class TileableRotationFilter(
             Value::settings.gmic(
                 gmicNumber(R.string.angle, 45, 0f..360f),
                 gmicInteger(R.string.gmic_param_maximum_size_factor, 8, 0f..20f),
-                gmicSelection(
-                    R.string.gmic_param_array_mode,
-                    "None",
-                    listOf("None", "XAxis", "YAxis", "BothAxes", "DoubleBothAxes")
-                )
+                gmicSelection(R.string.gmic_param_array_mode, TileableArrayMode.None)
             )
         }
     }

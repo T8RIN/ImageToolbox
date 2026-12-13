@@ -55,17 +55,7 @@ internal class HoughSketchFilter(
                 gmicInteger(R.string.radius, 5, 0f..30f),
                 gmicNumber(R.string.threshold, 70, 0f..100f),
                 gmicNumber(R.string.opacity, 0.35f, 0f..1f),
-                gmicSelection(
-                    R.string.gmic_param_color_model,
-                    "ColorOnWhite",
-                    listOf(
-                        "BlackOnWhite",
-                        "WhiteOnBlack",
-                        "BlackOnTransparentWhite",
-                        "WhiteOnTransparentBlack",
-                        "ColorOnWhite"
-                    )
-                )
+                gmicSelection(R.string.gmic_param_color_model, HoughSketchColorModel.ColorOnWhite)
             )
         }
     }

@@ -342,10 +342,10 @@ fun BottomButtonsBlock(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 val middle = @Composable {
-                    middleFab?.let {
+                    if (middleFab != null) {
                         Spacer(Modifier.height(spacing))
                         ProvideFABType(EnhancedFloatingActionButtonType.SecondaryVertical) {
-                            it()
+                            middleFab()
                         }
                     }
                 }
@@ -433,9 +433,9 @@ fun BottomButtonsBlock(
                 showContainer = buttonsCount > 1
             ) {
                 val middle = @Composable {
-                    middleFab?.let {
+                    if (middleFab != null) {
                         ProvideFABType(EnhancedFloatingActionButtonType.SecondaryHorizontal) {
-                            Column(content = it)
+                            Column(content = middleFab)
                         }
                     }
                 }

@@ -47,11 +47,7 @@ internal class BoostChromaticityFilter(
         override val parameters = structuredParameters {
             Value::settings.gmic(
                 gmicNumber(R.string.amplitude, 75, 0f..100f),
-                gmicSelection(
-                    R.string.gmic_param_color_space,
-                    "LabMixed",
-                    listOf("YCbCrDistinct", "YCbCrMixed", "LabDistinct", "LabMixed")
-                )
+                gmicSelection(R.string.gmic_param_color_space, BoostChromaticityColorSpace.LabMixed)
             )
         }
     }

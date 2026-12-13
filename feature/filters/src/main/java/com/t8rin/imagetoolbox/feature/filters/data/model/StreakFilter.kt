@@ -51,8 +51,7 @@ internal class StreakFilter(
                 gmicNumber(R.string.angle, 0, 0f..360f),
                 gmicSelection(
                     R.string.gmic_param_propagation,
-                    "BidirectionalSmooth",
-                    listOf("Backward", "Forward", "BidirectionalSharp", "BidirectionalSmooth")
+                    StreakPropagation.BidirectionalSmooth
                 )
             )
         }

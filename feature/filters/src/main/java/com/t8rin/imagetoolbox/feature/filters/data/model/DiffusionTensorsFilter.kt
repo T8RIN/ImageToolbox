@@ -54,11 +54,7 @@ internal class DiffusionTensorsFilter(
             Value::settings.gmic(
                 gmicNumber(R.string.resolution, 10, 0f..20f),
                 gmicNumber(R.string.just_size, 5, 0f..16f),
-                gmicSelection(
-                    R.string.gmic_param_color_mode,
-                    "Color",
-                    listOf("Monochrome", "Grayscale", "Orientation", "Color")
-                ),
+                gmicSelection(R.string.gmic_param_color_mode, TensorColorMode.Color),
                 gmicInteger(R.string.gmic_param_outline, 1, 0f..16f),
                 gmicNumber(R.string.tag_sharpness, 0.15f, 0f..1f),
                 gmicNumber(R.string.texture_anisotropy, 1, 0f..1f),

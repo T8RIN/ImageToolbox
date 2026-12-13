@@ -114,6 +114,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Gradient
 import com.t8rin.imagetoolbox.core.resources.icons.GridOn
 import com.t8rin.imagetoolbox.core.resources.icons.HandshakeAlt
 import com.t8rin.imagetoolbox.core.resources.icons.HashTag
+import com.t8rin.imagetoolbox.core.resources.icons.HdrOn
 import com.t8rin.imagetoolbox.core.resources.icons.Help
 import com.t8rin.imagetoolbox.core.resources.icons.Highlight
 import com.t8rin.imagetoolbox.core.resources.icons.History
@@ -161,6 +162,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Neurology
 import com.t8rin.imagetoolbox.core.resources.icons.NextPlan
 import com.t8rin.imagetoolbox.core.resources.icons.NoiseAlt
 import com.t8rin.imagetoolbox.core.resources.icons.Numeric
+import com.t8rin.imagetoolbox.core.resources.icons.Opacity
 import com.t8rin.imagetoolbox.core.resources.icons.Palette
 import com.t8rin.imagetoolbox.core.resources.icons.PaletteBox
 import com.t8rin.imagetoolbox.core.resources.icons.PaletteSwatch
@@ -5155,6 +5157,17 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             )
         ),
         tip(
+            id = "setting-default-draw-alpha",
+            title = R.string.default_paint_alpha,
+            subtitle = R.string.help_tip_setting_default_draw_alpha_description,
+            icon = Icons.Rounded.Opacity,
+            category = imageEditing,
+            deepLink = Screen.Settings(targetSetting = Setting.DefaultDrawAlpha),
+            pageTitle = R.string.default_paint_alpha,
+            description = R.string.help_tip_setting_default_draw_alpha_description,
+            steps = listOf(R.string.help_tip_setting_default_draw_alpha_step)
+        ),
+        tip(
             id = "setting-default-draw-path-mode",
             title = R.string.default_draw_path_mode,
             subtitle = R.string.help_tip_setting_default_draw_path_mode_description,
@@ -5948,6 +5961,17 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             pageTitle = R.string.columns_count,
             description = R.string.help_tip_setting_gallery_columns_description,
             steps = listOf(R.string.help_tip_setting_gallery_columns_step)
+        ),
+        tip(
+            id = "setting-auto-hdr",
+            title = R.string.auto_hdr,
+            subtitle = R.string.auto_hdr_sub,
+            icon = Icons.Outlined.HdrOn,
+            category = customization,
+            deepLink = Screen.Settings(targetSetting = Setting.AutoHdr),
+            pageTitle = R.string.auto_hdr,
+            description = R.string.auto_hdr_sub,
+            steps = listOf(R.string.help_tip_setting_auto_hdr_step)
         ),
         tip(
             id = "setting-gallery-file-size",

@@ -65,7 +65,7 @@ internal class MarkerDrawingFilter(
                 gmicNumber(R.string.gmic_param_smoothness, 0.5f, 0f..5f),
                 gmicNumber(R.string.gmic_param_coherence, 3, 0f..16f),
                 gmicInteger(R.string.iterations, 3, 1f..64f),
-                gmicSelection(R.string.gmic_param_background, "Color", listOf("Blur", "Color")),
+                gmicSelection(R.string.gmic_param_background, MarkerBackground.Color),
                 gmicNumber(R.string.gmic_param_background_blur, 20, 0f..128f),
                 gmicColor(R.string.background_color, -1)
             )

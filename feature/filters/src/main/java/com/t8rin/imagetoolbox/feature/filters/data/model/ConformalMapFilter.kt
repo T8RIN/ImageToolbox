@@ -55,21 +55,7 @@ internal class ConformalMapFilter(
 
         override val parameters = structuredParameters {
             Value::settings.gmic(
-                gmicSelection(
-                    R.string.gmic_param_mapping,
-                    "Dipole",
-                    listOf(
-                        "Identity",
-                        "Mobius",
-                        "Cosine",
-                        "Sine",
-                        "Tangent",
-                        "Exponential",
-                        "Logarithm",
-                        "Dipole",
-                        "Star"
-                    )
-                ),
+                gmicSelection(R.string.gmic_param_mapping, ConformalMapping.Dipole),
                 gmicNumber(R.string.gmic_param_exponent_real, 1, -16f..16f),
                 gmicNumber(R.string.gmic_param_exponent_imaginary, 0, -16f..16f),
                 gmicNumber(R.string.zoom, 0, -4f..4f),
@@ -77,11 +63,7 @@ internal class ConformalMapFilter(
                 gmicNumber(R.string.aspect_ratio, 0, -1f..1f),
                 gmicNumber(R.string.gmic_param_x_shift, 0, -5f..5f),
                 gmicNumber(R.string.gmic_param_y_shift, 0, -5f..5f),
-                gmicSelection(
-                    R.string.gmic_param_boundary,
-                    "Mirror",
-                    listOf("Transparent", "Nearest", "Periodic", "Mirror")
-                ),
+                gmicSelection(R.string.gmic_param_boundary, GmicBoundary.Mirror),
                 gmicInteger(R.string.antialias, 0, 0f..3f)
             )
         }

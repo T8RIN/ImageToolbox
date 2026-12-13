@@ -113,13 +113,7 @@ class ImageStackingComponent @AssistedInject internal constructor(
 
     fun setImageFormat(imageFormat: ImageFormat) {
         if (_imageInfo.value.imageFormat != imageFormat) {
-            if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-                finalizePendingHistoryTransaction()
-            }
-            beginPendingHistoryTransaction(
-                mode = PendingHistoryMode.FormatChange,
-                commitDelayMillis = formatHistoryTransactionDebounce
-            )
+            beginPendingHistoryTransaction(isFormatChange = true)
             _imageInfo.value = _imageInfo.value.copy(imageFormat = imageFormat)
             registerChanges()
             calculatePreview(reuseImage = true)

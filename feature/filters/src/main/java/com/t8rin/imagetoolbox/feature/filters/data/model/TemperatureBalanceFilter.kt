@@ -53,8 +53,7 @@ internal class TemperatureBalanceFilter(
                 gmicNumber(R.string.color, 1.15f, 0f..2f),
                 gmicSelection(
                     R.string.texture_lighting,
-                    "AutomaticScanAllHues",
-                    listOf("Automatic", "AutomaticScanAllHues", "StandardNoScan")
+                    TemperatureBalanceLighting.AutomaticScanAllHues
                 )
             )
         }

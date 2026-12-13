@@ -66,28 +66,7 @@ internal class BlackAndWhiteFilmFilter(
 
         override val parameters = structuredParameters {
             Value::settings.gmic(
-                gmicSelection(
-                    R.string.gmic_param_film_type,
-                    "KodakTriX",
-                    listOf(
-                        "Manual",
-                        "Agfa200X",
-                        "Agfapan25",
-                        "Agfapan100",
-                        "Agfapan400",
-                        "IlfordDelta100",
-                        "IlfordDelta400",
-                        "IlfordDelta3200",
-                        "IlfordFp4",
-                        "IlfordHp4",
-                        "IlfordPanF",
-                        "IlfordSfx",
-                        "IlfordXp2Super",
-                        "KodakTmax100",
-                        "KodakTmax400",
-                        "KodakTriX"
-                    )
-                ),
+                gmicSelection(R.string.gmic_param_film_type, BlackAndWhiteFilmType.KodakTriX),
                 gmicNumber(R.string.gmic_param_red_level, 0.299f, 0f..1f),
                 gmicNumber(R.string.gmic_param_red_smoothness, 0, 0f..10f),
                 gmicNumber(R.string.gmic_param_green_level, 0.587f, 0f..1f),
@@ -104,11 +83,7 @@ internal class BlackAndWhiteFilmFilter(
                 gmicNumber(R.string.gmic_param_grain_highlights, 5, 0f..200f),
                 gmicNumber(R.string.gmic_param_grain_tone_fading, 2, 0f..10f),
                 gmicNumber(R.string.gmic_param_grain_scale, 0.8f, 0f..3f),
-                gmicSelection(
-                    R.string.gmic_param_grain_type,
-                    "Gaussian",
-                    listOf("Gaussian", "Uniform", "SaltAndPepper", "Poisson")
-                ),
+                gmicSelection(R.string.gmic_param_grain_type, BlackAndWhiteFilmGrainType.Gaussian),
                 gmicNumber(R.string.gmic_param_local_contrast, 8, 0f..60f),
                 gmicInteger(R.string.radius, 16, 1f..512f),
                 gmicNumber(R.string.gmic_param_contrast_smoothness, 4, 0f..10f)

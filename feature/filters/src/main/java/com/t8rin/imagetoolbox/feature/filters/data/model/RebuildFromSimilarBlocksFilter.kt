@@ -51,7 +51,7 @@ internal class RebuildFromSimilarBlocksFilter(
                 gmicNumber(R.string.block_size, 5, 2f..50f),
                 gmicNumber(R.string.gmic_param_regularization, 10, 0f..20f),
                 gmicNumber(R.string.gmic_param_luminance, 0.75f, 0f..3f),
-                gmicSelection(R.string.gmic_param_norm, "L2", listOf("L1", "L2"))
+                gmicSelection(R.string.gmic_param_norm, SimilarBlockNorm.L2)
             )
         }
     }

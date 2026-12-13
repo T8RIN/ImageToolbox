@@ -48,15 +48,11 @@ internal class BreaksFilter(
 
         override val parameters = structuredParameters {
             Value::settings.gmic(
-                gmicSelection(R.string.type, "Flat", listOf("Flat", "Relief")),
+                gmicSelection(R.string.type, BreaksType.Flat),
                 gmicNumber(R.string.amplitude, 30, 0f..300f),
                 gmicNumber(R.string.frequency, 30, 0f..100f),
                 gmicNumber(R.string.gmic_param_smoothness, 0.5f, 0f..10f),
-                gmicSelection(
-                    R.string.gmic_param_boundary,
-                    "Mirror",
-                    listOf("Transparent", "Nearest", "Periodic", "Mirror")
-                )
+                gmicSelection(R.string.gmic_param_boundary, GmicBoundary.Mirror)
             )
         }
     }

@@ -47,7 +47,7 @@ internal class IsophotesFilter(
             Value::settings.gmic(
                 gmicInteger(R.string.levels, 8, 1f..256f),
                 gmicNumber(R.string.gmic_param_smoothness, 4, 0f..10f),
-                gmicSelection(R.string.fill, "Colors", listOf("Transparent", "Colors"))
+                gmicSelection(R.string.fill, IsophoteFilling.Colors)
             )
         }
     }

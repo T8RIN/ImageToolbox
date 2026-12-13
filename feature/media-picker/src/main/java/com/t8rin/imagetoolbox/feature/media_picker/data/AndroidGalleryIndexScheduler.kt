@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.media_picker.data
 
 import android.app.ActivityManager
+import android.app.NotificationManager
 import android.app.job.JobScheduler
 import android.content.Context
 import android.os.Build
@@ -35,6 +36,7 @@ import androidx.work.await
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.saving.FailureNotifier
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
+import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.utils.makeLog
@@ -86,6 +88,17 @@ internal class AndroidGalleryIndexScheduler @Inject constructor(
                 true
             )
         ) return
+
+        val startedAt = System.currentTimeMillis()
+        appScope.launch {
+            val manager = context.getSystemService<NotificationManager>() ?: return@launch
+            for (item in manager.activeNotifications) {
+                if (item.postTime >= startedAt) continue
+                if (GalleryIndex.entries.any { it.channelId == item.notification.channelId }) {
+                    manager.cancel(item.tag, item.id)
+                }
+            }
+        }
 
         for (index in GalleryIndex.entries) {
             appScope.launch {
@@ -380,10 +393,14 @@ internal class AndroidGalleryIndexScheduler @Inject constructor(
 
 }
 
-internal enum class GalleryIndex(val tag: String) {
-    Semantic("gallery-index-semantic"),
-    Faces("gallery-index-faces"),
-    Ocr("gallery-index-ocr");
+internal enum class GalleryIndex(
+    val tag: String,
+    val channelId: String,
+    val title: Int
+) {
+    Semantic("gallery-index-semantic", "semantic_search_channel", R.string.gallery_search_auto),
+    Faces("gallery-index-faces", "gallery_faces_channel", R.string.gallery_people_grouping),
+    Ocr("gallery-index-ocr", "gallery_ocr_channel", R.string.gallery_ocr);
 
     fun isEnabled(settings: SettingsState) = when (this) {
         Semantic -> settings.isSemanticSearchEnabled

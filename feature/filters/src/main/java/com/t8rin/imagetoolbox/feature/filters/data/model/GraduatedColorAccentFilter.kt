@@ -53,14 +53,9 @@ internal class GraduatedColorAccentFilter(
                 gmicNumber(R.string.amplitude, 2.5f, 0f..5f),
                 gmicSelection(
                     R.string.gmic_param_maximum_value,
-                    "FromInput",
-                    listOf("FromInput", "FromReferenceColor", "MaximumAllowed")
+                    GraduatedColorAccentMaximumValue.FromInput
                 ),
-                gmicSelection(
-                    R.string.gmic_param_channel,
-                    "Saturation",
-                    listOf("Saturation", "Lightness")
-                )
+                gmicSelection(R.string.gmic_param_channel, GraduatedColorAccentChannel.Saturation)
             )
         }
     }

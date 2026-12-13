@@ -49,11 +49,7 @@ internal class GradientSharpenFilter(
             Value::settings.gmic(
                 gmicNumber(R.string.amount, 0.8f, 0f..2f),
                 gmicNumber(R.string.scale, 1.4f, 0.1f..2f),
-                gmicSelection(
-                    R.string.gmic_param_value_action,
-                    "NormalizeLuma",
-                    listOf("Cut", "NormalizeLuma")
-                )
+                gmicSelection(R.string.gmic_param_value_action, SharpenValueAction.NormalizeLuma)
             )
         }
     }

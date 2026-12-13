@@ -45,11 +45,9 @@ abstract class BaseHistoryComponent<Snapshot>(
     private var pendingHistorySnapshot: Snapshot? = null
     private var pendingHistoryJob: Job? = null
     private var pendingHistoryDelayMillis: Long = historyTransactionDebounce
+    private var pendingFormatChange = false
 
     private val _hasPendingHistoryTransaction = mutableStateOf(false)
-
-    protected var pendingHistoryMode: PendingHistoryMode? = null
-        private set
 
     val canUndo: Boolean
         get() = history.size > 1 || (
@@ -165,18 +163,28 @@ abstract class BaseHistoryComponent<Snapshot>(
         }
     }
 
-    protected fun beginPendingHistoryTransaction(
-        mode: PendingHistoryMode? = null,
-        commitDelayMillis: Long = historyTransactionDebounce
+    protected inline fun updateWithHistory(
+        isFormatChange: Boolean = false,
+        action: () -> Unit
     ) {
+        beginPendingHistoryTransaction(isFormatChange)
+        action()
+        registerChanges()
+        schedulePendingHistoryCommit()
+    }
+
+    protected fun beginPendingHistoryTransaction(isFormatChange: Boolean = false) {
+        if (isFormatChange && !pendingFormatChange) {
+            finalizePendingHistoryTransaction()
+        }
         if (pendingHistorySnapshot == null) {
             pendingHistorySnapshot = currentHistorySnapshot()
-            pendingHistoryMode = mode
+            pendingFormatChange = isFormatChange
             _hasPendingHistoryTransaction.value = true
-        } else if (mode != null) {
-            pendingHistoryMode = mode
         }
-        pendingHistoryDelayMillis = commitDelayMillis
+        pendingHistoryDelayMillis = if (isFormatChange) {
+            formatHistoryTransactionDebounce
+        } else historyTransactionDebounce
     }
 
     protected fun schedulePendingHistoryCommit() {
@@ -192,22 +200,14 @@ abstract class BaseHistoryComponent<Snapshot>(
         pendingHistoryJob?.cancel()
         pendingHistoryJob = componentScope.launch {
             delay(pendingHistoryDelayMillis)
-            val beforeSnapshot = pendingHistorySnapshot
-            pendingHistorySnapshot = null
             pendingHistoryJob = null
-            pendingHistoryMode = null
-            _hasPendingHistoryTransaction.value = false
-            beforeSnapshot?.let(::commitHistoryFrom)
+            finalizePendingHistoryTransaction()
         }
     }
 
     protected fun finalizePendingHistoryTransaction() {
-        pendingHistoryJob?.cancel()
-        pendingHistoryJob = null
         val beforeSnapshot = pendingHistorySnapshot
-        pendingHistorySnapshot = null
-        pendingHistoryMode = null
-        _hasPendingHistoryTransaction.value = false
+        cancelPendingHistoryTransaction()
         beforeSnapshot?.let(::commitHistoryFrom)
     }
 
@@ -215,7 +215,7 @@ abstract class BaseHistoryComponent<Snapshot>(
         pendingHistoryJob?.cancel()
         pendingHistoryJob = null
         pendingHistorySnapshot = null
-        pendingHistoryMode = null
+        pendingFormatChange = false
         _hasPendingHistoryTransaction.value = false
     }
 
@@ -225,9 +225,5 @@ abstract class BaseHistoryComponent<Snapshot>(
         isEmpty() -> listOf(snapshot)
         hasSameUndoState(last(), snapshot) -> dropLast(1) + snapshot
         else -> this + snapshot
-    }
-
-    enum class PendingHistoryMode {
-        FormatChange
     }
 }
