@@ -29,6 +29,7 @@ import android.graphics.Shader
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.imagetoolbox.core.domain.model.ColorModel
+import com.t8rin.imagetoolbox.core.domain.model.GradientGeometry
 import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.model.pt
@@ -48,6 +49,31 @@ import kotlin.math.sqrt
 
 @RunWith(AndroidJUnit4::class)
 class DrawGradientTest {
+
+    @Test
+    fun changingAndClearingAnOutlinedFillPreservesTheShape() {
+        val geometry = GradientGeometry(angle = 45f)
+        listOf(
+            DrawPathMode.OutlinedOval(),
+            DrawPathMode.OutlinedTriangle(),
+            DrawPathMode.OutlinedRect(cornerRadius = 12f),
+            DrawPathMode.OutlinedPolygon(vertices = 6),
+            DrawPathMode.OutlinedStar(vertices = 8, innerRadiusRatio = 0.3f)
+        ).forEach { mode ->
+            val gradient = mode.updateOutlined(fillGradientPalette = GradientPalette.Turbo)
+                .updateOutlinedGradientGeometry(geometry)
+            assertEquals(GradientPalette.Turbo, gradient.outlinedFillGradientPalette)
+            assertEquals(geometry, gradient.outlinedFillGradientGeometry)
+
+            val solid = gradient.updateOutlined(androidx.compose.ui.graphics.Color.Red)
+            assertEquals(Color.RED, solid.outlinedFillColor?.colorInt)
+            assertEquals(null, solid.outlinedFillGradientPalette)
+            assertEquals(geometry, solid.outlinedFillGradientGeometry)
+            val cleared = solid.updateOutlined(null)
+                .updateOutlinedGradientGeometry(GradientGeometry())
+            assertEquals(mode, cleared)
+        }
+    }
 
     @Test
     fun gradientIsAvailableOnlyForNativeLineStyles() {

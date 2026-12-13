@@ -36,7 +36,6 @@ import com.t8rin.colors.util.roundToTwoDigits
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.SquareFoot
-import com.t8rin.imagetoolbox.core.ui.utils.helper.toColor
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
@@ -45,8 +44,6 @@ import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.innerRa
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.isRegular
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.isStar
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.rotationDegrees
-import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.updateOutlined
-import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.updateOutlinedGradientGeometry
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.updateStar
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.vertices
 import kotlin.math.roundToInt
@@ -69,24 +66,10 @@ internal fun StarParamsSelector(
                 exit = fadeOut() + shrinkVertically()
             ) {
                 OutlinedFillColorSelector(
-                    value = value.outlinedFillColor?.toColor(),
-                    gradientPalette = value.outlinedFillGradientPalette,
-                    gradientGeometry = value.outlinedFillGradientGeometry,
-                    onGradientGeometryChange = {
-                        onValueChange(value.updateOutlinedGradientGeometry(it))
-                    },
-                    onGradientPaletteChange = {
-                        onValueChange(value.updateOutlined(fillGradientPalette = it))
-                    },
-                    onValueChange = {
-                        onValueChange(value.updateOutlined(it))
-                    },
-                    shape = ShapeDefaults.top,
-                    modifier = Modifier
-                        .padding(bottom = 4.dp)
-                        .fillMaxWidth()
-                        .padding(horizontal = 8.dp),
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    value = value,
+                    onValueChange = onValueChange,
+                    modifier = Modifier.padding(bottom = 4.dp),
+                    shape = ShapeDefaults.top
                 )
             }
             EnhancedSliderItem(

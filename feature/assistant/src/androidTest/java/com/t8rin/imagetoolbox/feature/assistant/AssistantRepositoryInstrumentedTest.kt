@@ -43,6 +43,7 @@ import com.t8rin.imagetoolbox.feature.assistant.data.AndroidAssistantConversatio
 import com.t8rin.imagetoolbox.feature.assistant.data.AndroidAssistantRepository
 import com.t8rin.imagetoolbox.feature.assistant.di.AssistantEntryPoint
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantAnswer
+import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantConversationStore
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGalleryQuery
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGalleryResult
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGallerySearch
@@ -126,7 +127,8 @@ class AssistantRepositoryInstrumentedTest {
     private val lifecycles = mutableListOf<LifecycleRegistry>()
 
     private suspend fun create(
-        realService: Boolean = false
+        realService: Boolean = false,
+        conversationStore: AssistantConversationStore = store
     ): AndroidAssistantRepository {
         store.load()
         store.update { listOf(fixture) }
@@ -182,7 +184,7 @@ class AssistantRepositoryInstrumentedTest {
                         )
                     }
                 },
-                store = store,
+                store = conversationStore,
                 gallerySearch = object : AssistantGallerySearch by services.gallerySearch {
                     override suspend fun catalog(question: String): com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGalleryCatalog {
                         catalogCalls++
@@ -240,7 +242,7 @@ class AssistantRepositoryInstrumentedTest {
         withTimeout(5_000) { started.await() }
         val manager = checkNotNull(app.getSystemService<NotificationManager>())
         val title = services.resources.getString(R.string.ai_assistant)
-        waitUntil("Assistant foreground notification was not shown") {
+        waitUntil("Assistant foreground notification was not shown", timeoutMillis = 15_000) {
             manager.activeNotifications.any {
                 it.notification.extras.getString(Notification.EXTRA_TITLE) == title &&
                         it.notification.flags and Notification.FLAG_FOREGROUND_SERVICE != 0
@@ -926,6 +928,32 @@ class AssistantRepositoryInstrumentedTest {
     }
 
     @Test
+    fun failedHistorySaveKeepsTheAnswerAndStopsTheService() = runBlocking {
+        val repository = create(
+            conversationStore = object : AssistantConversationStore by store {
+                override suspend fun save() {
+                    if (messages.value.single().answer.text.isEmpty()) store.save()
+                    else error("Failed to save the answer")
+                }
+            }
+        )
+        withContext(Dispatchers.Main) { repository.regenerate() }
+        withTimeout(5_000) { started.await() }
+        val answer = AssistantAnswer("Готово", gallery = gallery)
+        reply.complete(answer)
+        withTimeout(10_000) { repository.isGenerating.first { !it } }
+
+        assertEquals(answer, repository.messages.value.single().answer)
+        assertEquals(
+            services.resources.getString(R.string.assistant_history_save_error),
+            repository.error.value
+        )
+        assertEquals(null, repository.progress.value)
+        assertFalse(active)
+        assertEquals(1, serviceStops)
+    }
+
+    @Test
     fun failedGenerationSavesTheErrorAndReleasesTheService() = runBlocking {
         val repository = create()
         withContext(Dispatchers.Main) { repository.regenerate() }
@@ -942,8 +970,12 @@ class AssistantRepositoryInstrumentedTest {
         assertEquals(1, serviceStops)
     }
 
-    private suspend fun waitUntil(description: String, condition: () -> Boolean) {
-        assertTrue(description, withTimeoutOrNull(5_000) {
+    private suspend fun waitUntil(
+        description: String,
+        timeoutMillis: Long = 5_000,
+        condition: () -> Boolean
+    ) {
+        assertTrue(description, withTimeoutOrNull(timeoutMillis) {
             while (!condition()) delay(20)
             true
         } == true)

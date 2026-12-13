@@ -68,7 +68,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.Stylus
 import com.t8rin.imagetoolbox.core.resources.icons.Terminal
 import com.t8rin.imagetoolbox.core.resources.icons.Texture
 import com.t8rin.imagetoolbox.core.settings.domain.model.FontPackFont.Category
-import com.t8rin.imagetoolbox.core.settings.domain.model.FontPackFont.Script
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBottomSheetDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedChip
@@ -86,14 +85,8 @@ import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 internal fun FontFilterSheet(
     visible: Boolean,
     onDismiss: () -> Unit,
-    categories: List<Category>,
-    onCategoriesChange: (List<Category>) -> Unit,
-    scripts: List<Script>,
-    onScriptsChange: (List<Script>) -> Unit,
-    favoritesOnly: Boolean,
-    onFavoritesOnlyChange: (Boolean) -> Unit,
-    keyword: String,
-    onKeywordChange: (String) -> Unit
+    value: FontFilter,
+    onValueChange: (FontFilter) -> Unit
 ) {
     EnhancedModalBottomSheet(
         visible = visible,
@@ -124,23 +117,25 @@ internal fun FontFilterSheet(
                 FontGroupChip(
                     title = stringResource(R.string.favorite),
                     icon = Icons.Outlined.Bookmark,
-                    selected = favoritesOnly,
-                    onClick = { onFavoritesOnlyChange(!favoritesOnly) }
+                    selected = value.favoritesOnly,
+                    onClick = { onValueChange(value.copy(favoritesOnly = !value.favoritesOnly)) }
                 )
                 Category.entries.forEach { category ->
                     FontGroupChip(
                         title = stringResource(category.titleRes),
                         icon = category.icon,
-                        selected = category in categories,
-                        onClick = { onCategoriesChange(categories.toggle(category)) }
+                        selected = category in value.categories,
+                        onClick = {
+                            onValueChange(value.copy(categories = value.categories.toggle(category)))
+                        }
                     )
                 }
             }
             FontFilterGroup(title = stringResource(R.string.font_full_coverage)) {
                 fontScriptLabels.forEach { [script, label] ->
                     EnhancedChip(
-                        selected = script in scripts,
-                        onClick = { onScriptsChange(scripts.toggle(script)) },
+                        selected = script in value.scripts,
+                        onClick = { onValueChange(value.copy(scripts = value.scripts.toggle(script))) },
                         selectedColor = MaterialTheme.colorScheme.secondary,
                         contentPadding = PaddingValues(horizontal = 8.dp),
                         shape = ShapeDefaults.circle
@@ -150,8 +145,8 @@ internal fun FontFilterSheet(
                 }
             }
             RoundedTextField(
-                value = keyword,
-                onValueChange = onKeywordChange,
+                value = value.query,
+                onValueChange = { onValueChange(value.copy(query = it)) },
                 label = stringResource(R.string.keyword),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { onDismiss() }),
@@ -164,8 +159,8 @@ internal fun FontFilterSheet(
                     ),
                 startIcon = Icons.Outlined.Search,
                 endIcon = {
-                    AnimatedVisibility(keyword.isNotEmpty()) {
-                        EnhancedIconButton(onClick = { onKeywordChange("") }) {
+                    AnimatedVisibility(value.query.isNotEmpty()) {
+                        EnhancedIconButton(onClick = { onValueChange(value.copy(query = "")) }) {
                             Icon(
                                 imageVector = Icons.Outlined.Cancel,
                                 contentDescription = null

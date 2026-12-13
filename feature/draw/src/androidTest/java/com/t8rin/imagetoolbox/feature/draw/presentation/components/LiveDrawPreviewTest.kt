@@ -76,6 +76,16 @@ class LiveDrawPreviewTest {
         }
     }
 
+    private fun LiveDrawTestActivity.updateBrush(change: LiveDrawTestActivity.() -> Unit) {
+        val applied = CountDownLatch(1)
+        instrumentation.runOnMainSync {
+            onSettingsApplied = applied::countDown
+            change()
+        }
+        assertTrue("Brush settings were not applied", applied.await(5, TimeUnit.SECONDS))
+        instrumentation.waitForIdleSync()
+    }
+
     private fun event(activity: LiveDrawTestActivity, action: Int, x: Float, y: Float, down: Long) {
         val bounds = activity.bounds
         val event = MotionEvent.obtain(
@@ -198,15 +208,12 @@ class LiveDrawPreviewTest {
             for (step in 1..16) {
                 event(activity, MotionEvent.ACTION_MOVE, .1f + step * .05f, .45f, down)
             }
-            SystemClock.sleep(200)
-            val first = activity.frame!!.copy(Bitmap.Config.ARGB_8888, false)
-            val x = first.width / 4
-            val y = (first.height * .45f).toInt()
-            val before = first.getPixel(x, y)
-            assertTrue(
-                "The first highlighter segment is missing",
-                before != android.graphics.Color.WHITE
-            )
+            val x = activity.frame!!.width / 4
+            val y = (activity.frame!!.height * .45f).toInt()
+            await("The first highlighter segment is missing") {
+                activity.frame!!.getPixel(x, y) != android.graphics.Color.WHITE
+            }
+            val before = activity.frame!!.getPixel(x, y)
             for (step in 1..7) {
                 event(activity, MotionEvent.ACTION_MOVE, .9f, .45f + step * .05f, down)
             }
@@ -219,7 +226,13 @@ class LiveDrawPreviewTest {
                     down
                 )
             }
-            SystemClock.sleep(200)
+            await("The highlighter did not cross the first segment") {
+                val frame = activity.frame!!
+                frame.getPixel(
+                    frame.width / 5,
+                    (frame.height * .1875f).toInt()
+                ) != android.graphics.Color.WHITE
+            }
             assertEquals(
                 "Live crossing recoloured untouched ink",
                 before,
@@ -243,7 +256,6 @@ class LiveDrawPreviewTest {
             await("Redo changed the crossing") {
                 activity.ready && activity.readyPaths == paths && finished.sameAs(activity.frame)
             }
-            first.recycle()
             finished.recycle()
         }
 
@@ -425,13 +437,12 @@ class LiveDrawPreviewTest {
     @Test
     fun drawingAnotherTranslucentGradientDoesNotDuplicateThePreviousStroke() =
         withDrawer { activity ->
-            instrumentation.runOnMainSync {
-                activity.mode = DrawMode.Pen
-                activity.gradient = GradientPalette.SoftRainbow
-                activity.alpha = .4f
-                activity.softness = 8.pt
+            activity.updateBrush {
+                mode = DrawMode.Pen
+                gradient = GradientPalette.SoftRainbow
+                alpha = .4f
+                softness = 8.pt
             }
-            SystemClock.sleep(300)
             fun stroke(y: Float, inspect: (() -> Unit)? = null) {
                 val down = SystemClock.uptimeMillis()
                 event(activity, MotionEvent.ACTION_DOWN, .15f, y, down)
@@ -463,13 +474,12 @@ class LiveDrawPreviewTest {
 
     @Test
     fun switchingBrushAndWidthNeverRepaintsACompletedGradient() = withDrawer { activity ->
-        instrumentation.runOnMainSync {
-            activity.mode = DrawMode.Pen
-            activity.gradient = GradientPalette.SoftRainbow
-            activity.alpha = .4f
-            activity.softness = 8.pt
+        activity.updateBrush {
+            mode = DrawMode.Pen
+            gradient = GradientPalette.SoftRainbow
+            alpha = .4f
+            softness = 8.pt
         }
-        SystemClock.sleep(300)
         val down = SystemClock.uptimeMillis()
         event(activity, MotionEvent.ACTION_DOWN, .15f, .25f, down)
         for (step in 1..12) event(activity, MotionEvent.ACTION_MOVE, .15f + step * .05f, .25f, down)
@@ -483,10 +493,11 @@ class LiveDrawPreviewTest {
             }
         }
         for (mode in DrawMode.entries) {
-            instrumentation.runOnMainSync { activity.mode = mode; activity.width = 130.pt }
-            SystemClock.sleep(150)
-            instrumentation.runOnMainSync { activity.width = 20.pt }
-            SystemClock.sleep(150)
+            activity.updateBrush {
+                this.mode = mode
+                width = 130.pt
+            }
+            activity.updateBrush { width = 20.pt }
         }
         activity.observeFrame = null
         assertTrue("Changing tools repainted completed ink: $differences", differences.isEmpty())
@@ -500,8 +511,11 @@ class LiveDrawPreviewTest {
             }
         }
         for (size in listOf(208.dp, 256.dp, 224.dp, 256.dp)) {
+            val previousWidth = activity.frame!!.width
             instrumentation.runOnMainSync { activity.viewport = size }
-            SystemClock.sleep(300)
+            await("Drawer did not resize to $size") {
+                activity.ready && activity.frame!!.width != previousWidth
+            }
         }
         activity.observeFrame = null
         assertTrue("Resizing displayed a stale stroke: $differences", differences.isEmpty())
@@ -512,11 +526,10 @@ class LiveDrawPreviewTest {
 
     @Test
     fun changingBrushSettingsCannotKeepTheDiscardedLiveStrokeOnScreen() = withDrawer { activity ->
-        instrumentation.runOnMainSync {
-            activity.mode = DrawMode.Pen
-            activity.gradient = GradientPalette.SoftRainbow
+        activity.updateBrush {
+            mode = DrawMode.Pen
+            gradient = GradientPalette.SoftRainbow
         }
-        SystemClock.sleep(300)
         val down = SystemClock.uptimeMillis()
         event(activity, MotionEvent.ACTION_DOWN, .15f, .5f, down)
         try {
@@ -710,11 +723,10 @@ class LiveDrawPreviewTest {
     fun rotationRetainsHealingAndUndoRedoHistory() = withDrawer { initial ->
         var activity = initial
         fun stroke(mode: DrawMode, y: Float) {
-            instrumentation.runOnMainSync {
-                activity.mode = mode
-                activity.gradient = GradientPalette.SoftRainbow.takeIf { mode is DrawMode.Pen }
+            activity.updateBrush {
+                this.mode = mode
+                gradient = GradientPalette.SoftRainbow.takeIf { mode is DrawMode.Pen }
             }
-            SystemClock.sleep(250)
             val count = activity.paths.size
             val down = SystemClock.uptimeMillis()
             event(activity, MotionEvent.ACTION_DOWN, .15f, y, down)
@@ -820,21 +832,19 @@ class LiveDrawPreviewTest {
                 event(activity, MotionEvent.ACTION_UP, .8f, y, down)
                 await("Gradient did not commit") { activity.ready && activity.readyPaths?.size == count + 1 }
             }
-            instrumentation.runOnMainSync {
-                activity.gradient = GradientPalette.SoftRainbow
-                activity.gradientLength = .25f
+            activity.updateBrush {
+                gradient = GradientPalette.SoftRainbow
+                gradientLength = .25f
             }
-            SystemClock.sleep(200)
             stroke(.25f)
             val first = activity.frame!!.copy(Bitmap.Config.ARGB_8888, false)
-            instrumentation.runOnMainSync {
-                activity.gradient = GradientPalette.Custom(
+            activity.updateBrush {
+                gradient = GradientPalette.Custom(
                     listOf(0x40FF4500, 0xCF39DDFF.toInt(), 0x805522FF.toInt()).map(::ColorModel)
                 )
-                activity.gradientLength = .1f
-                activity.gradientMirrored = true
+                gradientLength = .1f
+                gradientMirrored = true
             }
-            SystemClock.sleep(200)
             assertTrue("Changing length repainted existing ink", first.sameAs(activity.frame))
             stroke(.7f)
             val paths = activity.paths

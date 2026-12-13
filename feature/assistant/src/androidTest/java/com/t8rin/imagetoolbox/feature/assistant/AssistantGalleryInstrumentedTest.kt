@@ -23,6 +23,7 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Environment
 import android.provider.MediaStore
+import androidx.compose.runtime.snapshotFlow
 import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -64,7 +65,6 @@ import com.t8rin.neural_tools.assistant.AssistantModels
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
@@ -628,7 +628,7 @@ class AssistantGalleryInstrumentedTest {
             }
             withContext(Dispatchers.Main) {
                 withTimeout(30_000) {
-                    while (component.isLoading || component.isCheckingModels) delay(20)
+                    snapshotFlow { component.isLoading || component.isCheckingModels }.first { !it }
                 }
                 assertTrue(component.send("Найди файл $name"))
                 lifecycle.destroy()
@@ -637,12 +637,12 @@ class AssistantGalleryInstrumentedTest {
                     DefaultComponentContext(lifecycle), Screen.Assistant(), {},
                     { destinations.trySend(it) })
                 assertTrue(component.isGenerating)
-                withTimeout(60_000) { while (component.isGenerating) delay(20) }
+                withTimeout(60_000) { snapshotFlow { component.isGenerating }.first { !it } }
                 val first = component.messages.last()
                 assertEquals(first.toString(), 1, first.answer.gallery?.total)
                 assertEquals(name, first.answer.gallery!!.photos.single().name)
                 assertTrue(component.send("Из этих только из альбома AssistantGalleryTest"))
-                withTimeout(60_000) { while (component.isGenerating) delay(20) }
+                withTimeout(60_000) { snapshotFlow { component.isGenerating }.first { !it } }
                 val refined = component.messages.last()
                 assertEquals(refined.toString(), 1, refined.answer.gallery?.total)
                 assertEquals(name, refined.answer.gallery!!.query.filename)

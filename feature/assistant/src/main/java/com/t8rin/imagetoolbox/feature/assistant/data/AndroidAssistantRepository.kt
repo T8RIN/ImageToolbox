@@ -173,85 +173,102 @@ internal class AndroidAssistantRepository @Inject constructor(
             return false
         }
 
-        if (!_isGenerating.compareAndSet(
-                expect = false,
-                update = true
-            )
-        ) return false
+        if (!_isGenerating.compareAndSet(false, true)) return false
 
         _error.value = null
         _progress.value = AssistantRepository.Progress.PreparingModel
         releaseRequested = false
-        generation = appScope.launch(uiDispatcher, start = CoroutineStart.LAZY) {
-            val id = store.nextMessageId()
-            var releaseModel = false
+        val job = appScope.launch(uiDispatcher, start = CoroutineStart.LAZY) {
             try {
-                store.update {
-                    it.filterNot { message -> message.id == replaceMessageId } + AssistantMessage(
-                        id,
-                        request.query,
-                        AssistantAnswer(""),
-                        context,
-                        variant.id
-                    )
-                }
-                keepAliveService.updateOrStart(
-                    title = resources.getString(R.string.ai_assistant),
-                    description = resources.getString(R.string.assistant_thinking)
+                generateReply(
+                    request = request.copy(context = context),
+                    variant = variant,
+                    replaceMessageId = replaceMessageId,
+                    galleryAction = galleryAction
                 )
-                persistConversation()
-                releaseJob?.join()
-                val answer = if (galleryAction != null) {
-                    _progress.value = AssistantRepository.Progress.FindingPhotos
-                    galleryAction()
-                } else {
-                    withAssistantReplyTimeout(
-                        firstTextTimeoutMillis = if (variant == AssistantModel.Max || variant == AssistantModel.VisionMax) MAX_FIRST_TEXT_TIMEOUT_MS else FIRST_TEXT_TIMEOUT_MS
-                    ) { onText ->
-                        AnswerGeneration(variant, id, request.copy(context = context), onText).run()
-                    }
-                }
-                updateMessage(id) { it.copy(answer = answer, error = null) }
-            } catch (_: TimeoutCancellationException) {
-                releaseModel = true
-                makeLog(tag = "AssistantRequest", data = "model=${variant.id} stopped=timeout")
-                updateMessage(id) {
-                    it.copy(error = resources.getString(R.string.assistant_generation_timeout))
-                }
-            } catch (cancelled: CancellationException) {
-                releaseModel = true
-                throw cancelled
-            } catch (failure: Exception) {
-                failure.makeLog()
-                val error = when (failure) {
-                    is AssistantModels.InputTooLongException -> R.string.assistant_input_too_long
-                    is ImageLoadException -> R.string.assistant_image_load_error
-                    else -> {
-                        releaseModel = true
-                        R.string.assistant_generation_error
-                    }
-                }
-                updateMessage(id) { it.copy(error = resources.getString(error)) }
             } finally {
-                withContext(NonCancellable) {
-                    try {
-                        persistConversation()
-                    } finally {
-                        try {
-                            if (releaseRequested || releaseModel) models.release()
-                        } finally {
-                            keepAliveService.stop()
-                        }
-                    }
-                }
+                keepAliveService.stop()
             }
         }
-        generation?.invokeOnCompletion {
+        generation = job
+        job.invokeOnCompletion {
+            generation = null
             _progress.value = null
             _isGenerating.value = false
         }
-        generation?.start()
+        job.start()
         return true
+    }
+
+    private suspend fun generateReply(
+        request: AssistantRequest,
+        variant: AssistantModel,
+        replaceMessageId: Long?,
+        galleryAction: (suspend () -> AssistantAnswer)?
+    ) {
+        val id = store.nextMessageId()
+        var releaseModel = false
+        try {
+            store.update {
+                it.filterNot { message -> message.id == replaceMessageId } + AssistantMessage(
+                    id,
+                    request.query,
+                    AssistantAnswer(""),
+                    request.context,
+                    variant.id
+                )
+            }
+            keepAliveService.updateOrStart(
+                title = resources.getString(R.string.ai_assistant),
+                description = resources.getString(R.string.assistant_thinking)
+            )
+            persistConversation()
+            releaseJob?.join()
+            val answer = if (galleryAction != null) {
+                _progress.value = AssistantRepository.Progress.FindingPhotos
+                galleryAction()
+            } else {
+                withAssistantReplyTimeout(
+                    firstTextTimeoutMillis = when (variant) {
+                        AssistantModel.Max, AssistantModel.VisionMax -> MAX_FIRST_TEXT_TIMEOUT_MS
+                        else -> FIRST_TEXT_TIMEOUT_MS
+                    }
+                ) { onText ->
+                    AnswerGeneration(variant, id, request, onText).run()
+                }
+            }
+            updateMessage(id) { it.copy(answer = answer, error = null) }
+        } catch (_: TimeoutCancellationException) {
+            releaseModel = true
+            makeLog(tag = "AssistantRequest", data = "model=${variant.id} stopped=timeout")
+            updateMessage(id) {
+                it.copy(error = resources.getString(R.string.assistant_generation_timeout))
+            }
+        } catch (cancelled: CancellationException) {
+            releaseModel = true
+            throw cancelled
+        } catch (failure: Exception) {
+            failure.makeLog()
+            val error = when (failure) {
+                is AssistantModels.InputTooLongException -> R.string.assistant_input_too_long
+                is ImageLoadException -> R.string.assistant_image_load_error
+                else -> {
+                    releaseModel = true
+                    R.string.assistant_generation_error
+                }
+            }
+            updateMessage(id) { it.copy(error = resources.getString(error)) }
+        } finally {
+            finishGeneration(releaseModel)
+        }
+    }
+
+    private suspend fun finishGeneration(releaseModel: Boolean) = withContext(NonCancellable) {
+        try {
+            persistConversation()
+        } finally {
+            if (releaseRequested || releaseModel) models.release()
+        }
     }
 
     private inner class AnswerGeneration(

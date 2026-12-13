@@ -325,6 +325,8 @@ class MediaPickerGridTest {
         val columns = mutableIntStateOf(4)
         val selected = mutableStateListOf<Media>()
         lateinit var grid: LazyGridState
+        lateinit var scope: CoroutineScope
+        val laidOut = CountDownLatch(1)
         ActivityScenario.launch(ComponentActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
                 activity.setContent {
@@ -333,7 +335,11 @@ class MediaPickerGridTest {
                         mapSettings = { it.copy(galleryColumns = columns.intValue) }
                     ) {
                         grid = rememberLazyGridState(initialFirstVisibleItemIndex = 801)
-                        Box(Modifier.fillMaxSize()) {
+                        scope = rememberCoroutineScope()
+                        Box(
+                            Modifier
+                                .fillMaxSize()
+                                .onGloballyPositioned { laidOut.countDown() }) {
                             MediaPickerGrid(
                                 albumId = 1, state = state, gridState = grid,
                                 isSelectionOfAll = true, selectedMedia = selected,
@@ -345,28 +351,40 @@ class MediaPickerGridTest {
                     }
                 }
             }
-            SystemClock.sleep(1000)
-            for (selectionSize in listOf(0, 1, 1700)) {
+            assertTrue(laidOut.await(10, TimeUnit.SECONDS))
+
+            fun select(items: List<Media>) {
+                val scrolled = CountDownLatch(1)
                 scenario.onActivity {
                     selected.clear()
-                    selected.addAll(
-                        if (selectionSize == 1) listOf(media[800]) else media.take(
-                            selectionSize
-                        )
-                    )
-                    grid.requestScrollToItem(801)
+                    selected.addAll(items)
+                    scope.launch {
+                        grid.scrollToItem(801)
+                        withFrameNanos { }
+                        scrolled.countDown()
+                    }
                 }
-                SystemClock.sleep(500)
+                assertTrue(scrolled.await(5, TimeUnit.SECONDS))
+            }
+
+            for (selectionSize in listOf(0, 1, 1700)) {
+                select(if (selectionSize == 1) listOf(media[800]) else media.take(selectionSize))
                 for (count in (0..20) + (19 downTo 0)) {
-                    scenario.onActivity { columns.intValue = count }
-                    SystemClock.sleep(100)
-                    val idleStart = SystemClock.uptimeMillis()
+                    val frame = CountDownLatch(1)
+                    scenario.onActivity {
+                        columns.intValue = count
+                        scope.launch {
+                            repeat(3) { withFrameNanos { } }
+                            frame.countDown()
+                        }
+                    }
+                    assertTrue(
+                        "Grid stalled at $count columns with $selectionSize selected",
+                        frame.await(5, TimeUnit.SECONDS)
+                    )
                     scenario.onActivity {
                         val visible = grid.layoutInfo.visibleItemsInfo.filter { it.index > 0 }
-                        assertTrue(
-                            "Grid did not settle at $count columns with $selectionSize selected",
-                            SystemClock.uptimeMillis() - idleStart < 5_000
-                        )
+                        assertTrue(visible.isNotEmpty())
                         visible.forEach {
                             assertTrue(
                                 "Non-square item ${it.index}: ${it.size}",
@@ -377,12 +395,7 @@ class MediaPickerGridTest {
                     }
                 }
             }
-            scenario.onActivity {
-                selected.clear()
-                selected.addAll(media.subList(800, 850))
-                grid.requestScrollToItem(801)
-            }
-            SystemClock.sleep(500)
+            select(media.subList(800, 850))
             var activity: ComponentActivity? = null
             scenario.onActivity { activity = it }
             repeat(2) {

@@ -23,13 +23,11 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,13 +60,11 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -84,7 +80,6 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -111,7 +106,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.Search
 import com.t8rin.imagetoolbox.core.resources.icons.SearchOff
 import com.t8rin.imagetoolbox.core.settings.domain.model.DomainFontFamily
 import com.t8rin.imagetoolbox.core.settings.domain.model.FontPackFont.Category
-import com.t8rin.imagetoolbox.core.settings.domain.model.FontPackFont.Script
 import com.t8rin.imagetoolbox.core.settings.presentation.model.UiFontFamily
 import com.t8rin.imagetoolbox.core.settings.presentation.model.toUiFont
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalFontLibrary
@@ -180,117 +174,60 @@ fun PickFontFamilySheet(
     val customFonts = UiFontFamily.customEntries
     val packFonts = LocalFontLibrary.current?.fonts?.collectAsState()?.value.orEmpty()
     val metadata = remember(packFonts) { packFonts.associateBy { it.filePath } }
-    var data by remember { mutableStateOf(fonts) }
-    LaunchedEffect(fonts) {
-        data = fonts
-    }
-    var dragStartOrder by remember { mutableStateOf(fonts) }
+    var orderedFonts by remember(fonts) { mutableStateOf(fonts) }
+    var dragStartOrder by remember(fonts) { mutableStateOf(fonts) }
     var openCount by rememberSaveable { mutableIntStateOf(0) }
     var wasVisible by rememberSaveable { mutableStateOf(visible) }
     LaunchedEffect(visible) {
         if (visible && !wasVisible) openCount++
         wasVisible = visible
     }
-    var searching by rememberSaveable(openCount) { mutableStateOf(false) }
-    var search by rememberSaveable(openCount) { mutableStateOf("") }
+    var mode by rememberSaveable(openCount) { mutableStateOf(FontPickerMode.Browse) }
+    val arranging = mode == FontPickerMode.Arrange
+    val searching = mode == FontPickerMode.Search
+    var filter by rememberSaveable(openCount, stateSaver = FontFilter.Saver) {
+        mutableStateOf(FontFilter())
+    }
+
+    fun closeSearch() {
+        filter = filter.copy(query = "")
+        mode = FontPickerMode.Browse
+    }
+
     val defaultPreview = stringResource(R.string.alphabet_and_numbers)
     var previewText by rememberSaveable { mutableStateOf(defaultPreview) }
-    var arranging by rememberSaveable(openCount) { mutableStateOf(false) }
-    var expandedGroups by rememberSaveable(openCount) {
-        mutableStateOf(emptyMap<String, String?>())
-    }
     var showFilters by rememberSaveable(openCount) { mutableStateOf(false) }
-    var categories by rememberSaveable(openCount) { mutableStateOf(emptyList<Category>()) }
-    var scripts by rememberSaveable(openCount) { mutableStateOf(emptyList<Script>()) }
-    var favoritesOnly by rememberSaveable(openCount) { mutableStateOf(false) }
     val canFilter = settings.fontPackEnabled && packFonts.isNotEmpty()
-    val keyword = search.trim()
-    val filtering =
-        canFilter && (keyword.isNotEmpty() || categories.isNotEmpty() || scripts.isNotEmpty() || favoritesOnly)
-    val filteredFonts = remember(
-        data,
-        filtering,
-        keyword,
-        categories,
-        scripts,
-        favoritesOnly,
-        settings.favoriteFonts,
-        metadata
-    ) {
-        if (!filtering) data else data.filter { font ->
-            if (!font.name.orEmpty().contains(keyword, ignoreCase = true)) return@filter false
-            if (favoritesOnly && font.key !in settings.favoriteFonts) return@filter false
-            val entry = metadata[font.key] ?: return@filter !favoritesOnly ||
-                    (categories.isEmpty() && scripts.isEmpty())
-            (categories.isEmpty() || entry.category in categories) &&
-                    scripts.all { (entry.coverage[it] ?: 0f) >= 100f }
-        }
+    val filtering = canFilter && filter.isActive
+    val filteredFonts =
+        remember(orderedFonts, canFilter, filter, settings.favoriteFonts, metadata) {
+            if (filtering) filter.applyTo(
+                orderedFonts,
+                settings.favoriteFonts,
+                metadata
+            ) else orderedFonts
     }
     val browseState = rememberLazyListState()
-    val density = LocalDensity.current
-    val previewHeight = with(density) { 144.dp.roundToPx() }
-    val collapsingGroups = remember(openCount) {
-        mutableStateMapOf<String, FontGroupCollapse>()
-    }
+    val groups = rememberFontGroupState(browseState, openCount)
     val searchState = rememberLazyListState()
     val orderState = rememberLazyListState()
 
-    LaunchedEffect(search) {
+    LaunchedEffect(filter.query) {
         searchState.scrollToItem(0)
     }
 
-    LaunchedEffect(keyword.takeIf { canFilter }, categories, scripts, favoritesOnly) {
+    LaunchedEffect(filter.takeIf { canFilter }) {
         browseState.scrollToItem(0)
     }
 
-    fun animateGroup(key: String, headerKey: String, entries: List<UiFontFamily>) {
-        val layout = browseState.layoutInfo
-        val header = layout.visibleItemsInfo.firstOrNull { it.key == headerKey }
-        val collapse = collapsingGroups[key] ?: run {
-            val rows = layout.visibleItemsInfo.filter { row ->
-                header != null && row.index > header.index && row.index <= header.index + entries.size
-            }
-            val first = rows.firstOrNull()
-            if (first == null) {
-                expandedGroups = expandedGroups - key
-                return
-            }
-            if (header != null && first.index > header.index + 1) {
-                browseState.requestScrollToItem(header.index + 1, -first.offset)
-            }
-            FontGroupCollapse(rows.map { it.key }.toSet()).also { collapsingGroups[key] = it }
-        }
-        val closing = collapse.progress.targetValue != 0f
-        scope.launch {
-            collapse.progress.animateTo(if (closing) 0f else 1f, tween(220))
-            if (closing) {
-                expandedGroups = expandedGroups - key
-                withFrameNanos { }
-            } else {
-                val visible = browseState.layoutInfo.visibleItemsInfo
-                val group = visible.firstOrNull { it.key == headerKey }
-                val anchor = visible.firstOrNull {
-                    it.index == browseState.firstVisibleItemIndex && it.key in collapse.visibleKeys
-                }
-                if (group != null && anchor != null) {
-                    val index = entries.indexOfFirst { it.key == anchor.key }
-                    if (index >= 0) {
-                        browseState.requestScrollToItem(group.index + 1 + index, -anchor.offset)
-                    }
-                }
-            }
-            collapsingGroups.remove(key)
-        }
-    }
-
     val reorderable = rememberReorderableLazyListState(orderState) { from, to ->
-        val fromIndex = data.indexOfFirst { it.key == from.key }
-        val toIndex = data.indexOfFirst { it.key == to.key }
+        val fromIndex = orderedFonts.indexOfFirst { it.key == from.key }
+        val toIndex = orderedFonts.indexOfFirst { it.key == to.key }
         if (fromIndex > 0 && toIndex > 0 && fromIndex != toIndex &&
             (from.key in settings.favoriteFonts) == (to.key in settings.favoriteFonts)
         ) {
             haptics.press()
-            data = data.toMutableList().apply { add(toIndex, removeAt(fromIndex)) }
+            orderedFonts = orderedFonts.toMutableList().apply { add(toIndex, removeAt(fromIndex)) }
         }
     }
     EnhancedModalBottomSheet(
@@ -299,7 +236,7 @@ fun PickFontFamilySheet(
         visible = visible,
         onDismiss = { if (!it) onDismiss() },
         sheetContent = {
-            BackHandler(enabled = arranging) { arranging = false }
+            BackHandler(enabled = arranging) { mode = FontPickerMode.Browse }
             AnimatedVisibility(visible = !arranging) {
                 RoundedTextField(
                     value = previewText,
@@ -317,20 +254,22 @@ fun PickFontFamilySheet(
                 )
             }
             AnimatedContent(
-                targetState = arranging to searching,
+                targetState = mode,
                 transitionSpec = { fadeIn() togetherWith fadeOut() using SizeTransform(clip = false) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .animateContentSizeNoClip()
-            ) { [isArranging, isSearching] ->
-                val listState = when {
-                    isArranging -> orderState
-                    isSearching -> searchState
-                    else -> browseState
+            ) { currentMode ->
+                val isArranging = currentMode == FontPickerMode.Arrange
+                val isSearching = currentMode == FontPickerMode.Search
+                val listState = when (currentMode) {
+                    FontPickerMode.Arrange -> orderState
+                    FontPickerMode.Search -> searchState
+                    FontPickerMode.Browse -> browseState
                 }
                 val itemSpacing = if (listState == browseState) 8.dp else 0.dp
                 val itemPadding = Modifier.padding(bottom = itemSpacing)
-                val animateItems = listState != browseState || collapsingGroups.isEmpty()
+                val animateItems = listState != browseState || groups.collapsing.isEmpty()
                 val containerColor = EnhancedBottomSheetDefaults.containerColor
                 val showFade = !isArranging && listState.canScrollBackward
                 val fadeThroughContent = showFade && containerColor.alpha < 1f &&
@@ -447,7 +386,7 @@ fun PickFontFamilySheet(
                                     if (animateItems) Modifier.animateItem() else Modifier
                                 ),
                                 onDisabled = {
-                                    search = ""
+                                    filter = filter.copy(query = "")
                                     if (
                                         selectedFont is UiFontFamily.Custom
                                         && metadata.containsKey(selectedFont.filePath)
@@ -461,7 +400,7 @@ fun PickFontFamilySheet(
                     fun fontItems(
                         entries: List<UiFontFamily>,
                         showSource: Boolean = false,
-                        collapse: FontGroupCollapse? = null
+                        collapse: FontGroupState.Collapse? = null
                     ) {
                         items(items = entries, key = { it.key }, contentType = { "font" }) { font ->
                             if (isArranging && font != UiFontFamily.System) {
@@ -498,12 +437,14 @@ fun PickFontFamilySheet(
                                             .scale(animateFloatAsState(if (dragging) 1.03f else 1f).value)
                                             .longPressDraggableHandle(
                                                 onDragStarted = {
-                                                    dragStartOrder = data
+                                                    dragStartOrder = orderedFonts
                                                     haptics.longPress()
                                                 },
                                                 onDragStopped = {
-                                                    if (data != dragStartOrder) {
-                                                        scope.launch { interactor.setFontOrder(data.map { it.key }) }
+                                                    if (orderedFonts != dragStartOrder) {
+                                                        scope.launch {
+                                                            interactor.setFontOrder(orderedFonts.map { it.key })
+                                                        }
                                                     }
                                                 }
                                             )
@@ -560,12 +501,12 @@ fun PickFontFamilySheet(
                     ) {
                         if (entries.isEmpty()) return
                         val headerKey = "font_group_$key"
-                        val expanded = key in expandedGroups
-                        val collapse = collapsingGroups[key]
+                        val expanded = key in groups.expanded
+                        val collapse = groups.collapsing[key]
                         val selected = selectedFont in entries
 
                         val firstIndex = if (expanded) {
-                            val firstKey = expandedGroups[key]
+                            val firstKey = groups.expanded[key]
                             entries.indexOfFirst { it.key == firstKey }
                         } else -1
 
@@ -589,25 +530,13 @@ fun PickFontFamilySheet(
                                     .then(EnhancedBottomSheetDefaults.containerBackground)
                                     .padding(horizontal = 16.dp),
                                 onClick = {
-                                    if (expanded) {
-                                        animateGroup(key, headerKey, groupEntries)
-                                    } else {
-                                        val selectedKey = selectedFont.key.takeIf { selected }
-                                        expandedGroups = expandedGroups + (key to selectedKey)
-                                        val layout = browseState.layoutInfo
-                                        val header =
-                                            layout.visibleItemsInfo.firstOrNull { it.key == headerKey }
-                                        if (header != null) {
-                                            val spaceBelow =
-                                                layout.viewportEndOffset - header.offset - header.size
-                                            val viewportSpace = layout.viewportEndOffset -
-                                                    layout.viewportStartOffset - header.size
-                                            val scroll =
-                                                minOf(previewHeight, viewportSpace) - spaceBelow
-                                            if (scroll > 0) scope.launch {
-                                                browseState.animateScrollBy(scroll.toFloat())
-                                            }
-                                        }
+                                    scope.launch {
+                                        groups.toggle(
+                                            key = key,
+                                            headerKey = headerKey,
+                                            entries = groupEntries,
+                                            selectedKey = selectedFont.key.takeIf { selected }
+                                        )
                                     }
                                 }
                             )
@@ -623,17 +552,17 @@ fun PickFontFamilySheet(
                     }
                     when {
                         isArranging -> {
-                            fontItems(data.filterNot { it == UiFontFamily.System })
+                            fontItems(orderedFonts.filterNot { it == UiFontFamily.System })
                         }
 
-                        isSearching || canFilter && (keyword.isNotEmpty() || favoritesOnly) -> {
-                            val results = if (isSearching) data.filter {
-                                it.name.orEmpty().contains(keyword, ignoreCase = true)
+                        isSearching || canFilter && filter.showResults -> {
+                            val results = if (isSearching) orderedFonts.filter {
+                                it.name.orEmpty().contains(filter.keyword, ignoreCase = true)
                             } else filteredFonts
                             if (results.isEmpty()) item(key = "empty_search") {
                                 FontSearchEmptyState(itemPadding.animateItem())
                             }
-                            fontItems(results, showSource = canFilter && favoritesOnly)
+                            fontItems(results, showSource = canFilter && filter.favoritesOnly)
                         }
 
                         else -> {
@@ -671,15 +600,16 @@ fun PickFontFamilySheet(
                                     )
                                 }
                             }
+                            val byCategory = filteredFonts.groupBy { font ->
+                                if (font == UiFontFamily.System || font.key in settings.favoriteFonts) null
+                                else metadata[font.key]?.category
+                            }
                             Category.entries.forEach { category ->
                                 fontGroup(
                                     key = category.name,
                                     title = category.titleRes,
                                     icon = category.icon,
-                                    entries = filteredFonts.filter {
-                                        it != UiFontFamily.System && it.key !in settings.favoriteFonts &&
-                                                metadata[it.key]?.category == category
-                                    }
+                                    entries = byCategory[category].orEmpty()
                                 )
                             }
                         }
@@ -691,24 +621,16 @@ fun PickFontFamilySheet(
         title = {
             AnimatedContent(targetState = searching) { isSearching ->
                 if (isSearching) {
-                    BackHandler {
-                        search = ""
-                        searching = false
-                    }
+                    BackHandler(onBack = ::closeSearch)
                     RoundedTextField(
-                        value = search,
-                        onValueChange = { search = it },
+                        value = filter.query,
+                        onValueChange = { filter = filter.copy(query = it) },
                         hint = { Text(stringResource(R.string.search_here)) },
                         maxLines = 1,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         shape = ShapeDefaults.circle,
                         startIcon = {
-                            EnhancedIconButton(
-                                onClick = {
-                                    search = ""
-                                    searching = false
-                                }
-                            ) {
+                            EnhancedIconButton(onClick = ::closeSearch) {
                                 Icon(
                                     imageVector = Icons.Rounded.ArrowBack,
                                     contentDescription = null
@@ -716,8 +638,8 @@ fun PickFontFamilySheet(
                             }
                         },
                         endIcon = {
-                            if (search.isNotEmpty()) {
-                                EnhancedIconButton(onClick = { search = "" }) {
+                            if (filter.query.isNotEmpty()) {
+                                EnhancedIconButton(onClick = { filter = filter.copy(query = "") }) {
                                     Icon(
                                         imageVector = Icons.Rounded.Close,
                                         contentDescription = null
@@ -734,7 +656,10 @@ fun PickFontFamilySheet(
                         )
                         Spacer(Modifier.weight(1f))
                         EnhancedIconButton(
-                            onClick = { arranging = !arranging },
+                            onClick = {
+                                mode =
+                                    if (arranging) FontPickerMode.Browse else FontPickerMode.Arrange
+                            },
                             containerColor = if (arranging) MaterialTheme.colorScheme.primary
                             else MaterialTheme.colorScheme.secondaryContainer.copy(0.5f),
                             contentColor = if (arranging) MaterialTheme.colorScheme.onPrimary
@@ -748,7 +673,8 @@ fun PickFontFamilySheet(
                         AnimatedVisibility(visible = !arranging) {
                             EnhancedIconButton(
                                 onClick = {
-                                    if (canFilter) showFilters = true else searching = true
+                                    if (canFilter) showFilters = true else mode =
+                                        FontPickerMode.Search
                                 },
                                 containerColor = MaterialTheme.colorScheme.tertiaryContainer
                             ) {
@@ -775,7 +701,9 @@ fun PickFontFamilySheet(
                             }
                         }
                         EnhancedButton(
-                            onClick = { if (arranging) arranging = false else onDismiss() },
+                            onClick = {
+                                if (arranging) mode = FontPickerMode.Browse else onDismiss()
+                            },
                             containerColor = MaterialTheme.colorScheme.secondaryContainer
                         ) {
                             AnimatedContent(targetState = arranging) { isArranging ->
@@ -791,22 +719,15 @@ fun PickFontFamilySheet(
         FontFilterSheet(
             visible = visible && showFilters,
             onDismiss = { showFilters = false },
-            categories = categories,
-            onCategoriesChange = { categories = it },
-            scripts = scripts,
-            onScriptsChange = { scripts = it },
-            favoritesOnly = favoritesOnly,
-            onFavoritesOnlyChange = { favoritesOnly = it },
-            keyword = search,
-            onKeywordChange = { search = it }
+            value = filter,
+            onValueChange = { filter = it }
         )
     }
 }
 
-private class FontGroupCollapse(
-    val visibleKeys: Set<Any>,
-    val progress: Animatable<Float, AnimationVector1D> = Animatable(1f)
-)
+private enum class FontPickerMode {
+    Browse, Search, Arrange
+}
 
 private fun LazyListLayoutInfo.pinnedFontGroup() = visibleItemsInfo.firstOrNull {
     it.contentType == "group" && it.offset <= viewportStartOffset
