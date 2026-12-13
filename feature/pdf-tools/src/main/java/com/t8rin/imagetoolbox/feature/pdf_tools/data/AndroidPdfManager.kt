@@ -56,6 +56,7 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.defaultFont
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.getAllImages
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.getPageSafe
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.importPagesForCopy
+import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.importPagesForSplit
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.metadata
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.orAll
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.pageIndices
@@ -482,7 +483,7 @@ internal class AndroidPdfManager @Inject constructor(
             createPdf { newDoc ->
                 newDoc.document.version = document.version
 
-                newDoc.importPagesForCopy(pages.orAll(document).map(document::getPageSafe))
+                newDoc.importPagesForSplit(pages.orAll(document).map(document::getPageSafe))
 
                 newDoc.save(
                     filename = tempName(
@@ -1164,7 +1165,7 @@ internal class AndroidPdfManager @Inject constructor(
                             createPdf { newDoc ->
                                 newDoc.document.version = document.version
 
-                                newDoc.importPagesForCopy(pages.map(document::getPageSafe))
+                                newDoc.importPagesForSplit(pages.map(document::getPageSafe))
 
                                 zip.putEntry(
                                     name = "${prefix}_${index++}.pdf",

@@ -32,12 +32,15 @@ import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMetadata
 import com.t8rin.trickle.colorProfile
 import com.tom_roush.harmony.awt.AWTColor
+import com.tom_roush.pdfbox.contentstream.operator.Operator
+import com.tom_roush.pdfbox.contentstream.operator.OperatorName
 import com.tom_roush.pdfbox.cos.COSArray
 import com.tom_roush.pdfbox.cos.COSBase
 import com.tom_roush.pdfbox.cos.COSDictionary
 import com.tom_roush.pdfbox.cos.COSName
 import com.tom_roush.pdfbox.cos.COSNull
 import com.tom_roush.pdfbox.io.MemoryUsageSetting
+import com.tom_roush.pdfbox.pdfparser.PDFStreamParser
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDDocumentInformation
 import com.tom_roush.pdfbox.pdmodel.PDPage
@@ -124,6 +127,48 @@ internal fun PDDocument.getPageSafe(index: Int): PDPage = getPage(
         maximumValue = numberOfPages - 1
     )
 )
+
+internal fun PDDocument.importPagesForSplit(sourcePages: List<PDPage>) {
+    importPagesForCopy(sourcePages).forEach { it.removeUnusedXObjects() }
+}
+
+private fun PDPage.removeUnusedXObjects() {
+    val dictionary = resources?.cosObject ?: return
+    val objects = dictionary.getCOSDictionary(COSName.XOBJECT) ?: return
+    if (objects.size() == 0) return
+    val fonts = dictionary.getCOSDictionary(COSName.FONT)
+    fonts?.keySet()?.forEach { name ->
+        if (fonts.getCOSDictionary(name)?.getCOSName(COSName.SUBTYPE) == COSName.TYPE3) return
+    }
+
+    val used = COSDictionary()
+    try {
+        val parser = PDFStreamParser(this)
+        var previous: Any? = null
+        while (true) {
+            val token = parser.parseNextToken() ?: break
+            if (token is Operator && token.name == OperatorName.DRAW_OBJECT) {
+                val name = previous as? COSName ?: return
+                val obj = objects.getCOSDictionary(name) ?: return
+                // Forms without their own resources can draw other objects from this page.
+                if (obj.getCOSName(COSName.SUBTYPE) == COSName.FORM &&
+                    obj.getCOSDictionary(COSName.RESOURCES) == null
+                ) {
+                    return
+                }
+                used.setItem(name, objects.getItem(name))
+            }
+            previous = token
+        }
+    } catch (_: Exception) {
+        return
+    }
+
+    if (used.size() == objects.size()) return
+    resources = PDResources(COSDictionary(dictionary).apply {
+        setItem(COSName.XOBJECT, used)
+    })
+}
 
 internal fun PDDocument.importPagesForCopy(sourcePages: List<PDPage>): List<PDPage> {
     val importedPages = sourcePages.map { source ->
