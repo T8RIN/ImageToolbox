@@ -19,7 +19,7 @@ package com.t8rin.imagetoolbox.core.data.resource
 
 import android.content.Context
 import android.content.res.Configuration
-import androidx.annotation.StringRes
+import android.util.LruCache
 import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
 import com.t8rin.imagetoolbox.core.resources.getPackedString
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -29,6 +29,8 @@ import javax.inject.Inject
 internal class AndroidResourceManager @Inject constructor(
     @ApplicationContext private val context: Context
 ) : ResourceManager {
+
+    private val localizedContexts = LruCache<String, Context>(4)
 
     override fun getString(
         resId: Int
@@ -42,35 +44,16 @@ internal class AndroidResourceManager @Inject constructor(
     override fun getStringLocalized(
         resId: Int,
         language: String
-    ): String = context.getStringLocalized(
-        resId = resId,
-        locale = Locale.forLanguageTag(language)
-    )
+    ): String = localizedContext(language).getPackedString(resId)
 
     override fun getStringLocalized(
         resId: Int,
         language: String,
         vararg formatArgs: Any
-    ): String = context.getStringLocalized(
-        resId = resId,
-        locale = Locale.forLanguageTag(language),
-        formatArgs = formatArgs
-    )
+    ): String = localizedContext(language).getPackedString(resId, *formatArgs)
 
-    private fun Context.getStringLocalized(
-        @StringRes
-        resId: Int,
-        locale: Locale,
-    ): String = createConfigurationContext(
-        Configuration(resources.configuration).apply { setLocale(locale) }
-    ).getPackedString(resId)
-
-    private fun Context.getStringLocalized(
-        @StringRes
-        resId: Int,
-        locale: Locale,
-        vararg formatArgs: Any
-    ): String = createConfigurationContext(
-        Configuration(resources.configuration).apply { setLocale(locale) }
-    ).getPackedString(resId, *formatArgs)
+    private fun localizedContext(language: String): Context =
+        localizedContexts[language] ?: context.createConfigurationContext(
+            Configuration().apply { setLocale(Locale.forLanguageTag(language)) }
+        ).also { localizedContexts.put(language, it) }
 }

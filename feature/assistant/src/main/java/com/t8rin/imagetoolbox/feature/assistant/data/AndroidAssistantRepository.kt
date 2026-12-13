@@ -37,16 +37,19 @@ import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantCommand
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantConversationStore
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantFileSizePlan
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGalleryCatalog
+import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGalleryQuery
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGallerySearch
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantHelpSelection
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantImageReply
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantInterpretation
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantKnowledge
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantMessage
+import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantReference
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantRepository
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantRequest
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantScreenContext
 import com.t8rin.imagetoolbox.feature.assistant.domain.assistantCommandPrompt
+import com.t8rin.imagetoolbox.feature.assistant.domain.assistantGeneralPrompt
 import com.t8rin.imagetoolbox.feature.assistant.domain.assistantHelpReplyPrompt
 import com.t8rin.imagetoolbox.feature.assistant.domain.assistantImagePrompt
 import com.t8rin.imagetoolbox.feature.assistant.domain.assistantInterpretationPrompt
@@ -205,7 +208,7 @@ internal class AndroidAssistantRepository @Inject constructor(
                     withAssistantReplyTimeout(
                         firstTextTimeoutMillis = if (variant == AssistantModel.Max || variant == AssistantModel.VisionMax) MAX_FIRST_TEXT_TIMEOUT_MS else FIRST_TEXT_TIMEOUT_MS
                     ) { onText ->
-                        generateAnswer(variant, id, request.copy(context = context), onText)
+                        AnswerGeneration(variant, id, request.copy(context = context), onText).run()
                     }
                 }
                 updateMessage(id) { it.copy(answer = answer, error = null) }
@@ -251,17 +254,79 @@ internal class AndroidAssistantRepository @Inject constructor(
         return true
     }
 
-    private suspend fun generateAnswer(
-        variant: AssistantModel,
-        id: Long,
-        originalRequest: AssistantRequest,
-        onText: () -> Unit
-    ): AssistantAnswer {
-        val started = System.nanoTime()
-        val referenceDate = LocalDate.now()
-        var passes = 0
-        var firstTextMs: Long? = null
-        suspend fun <T> stage(name: String, action: suspend () -> T): T {
+    private inner class AnswerGeneration(
+        private val variant: AssistantModel,
+        private val id: Long,
+        private val originalRequest: AssistantRequest,
+        private val onText: () -> Unit
+    ) {
+        private val started = System.nanoTime()
+        private val referenceDate = LocalDate.now()
+        private val smallModel =
+            variant == AssistantModel.Lite || variant == AssistantModel.VisionLite
+        private val answerTokens = AssistantModels.MAX_OUTPUT_TOKENS
+        private val output = StringBuilder()
+        private var retrieved = AssistantAnswer("")
+        private var lastUpdate = 0L
+        private var passes = 0
+        private var firstTextMs: Long? = null
+
+        suspend fun run(): AssistantAnswer {
+            stage("prepare") { models.prepare(variant) }
+            _progress.value =
+                if (originalRequest.context.selectedUris.isNotEmpty() && variant.supportsVision) {
+                    AssistantRepository.Progress.ReadingImage
+                } else AssistantRepository.Progress.Interpreting
+            val images = stage("images") { loadImages(variant, originalRequest.context) }
+            val files = stage("fileInfo") { withFileInfo(originalRequest.context) }
+            val request = originalRequest.copy(
+                query = originalRequest.query.ifBlank {
+                    resources.getString(
+                        if (images.isNotEmpty()) R.string.assistant_vision_photo_prompt
+                        else R.string.assistant_photo_prompt
+                    )
+                },
+                context = files.context
+            )
+            updateMessage(id) { it.copy(context = request.context) }
+            val history = messages.value.dropLast(1)
+                .filter {
+                    it.error == null && !it.answer.isScopeNotice && !AssistantCommand.isInternalReply(
+                        it.answer.text
+                    )
+                }.takeLast(2)
+            val inputLanguage =
+                stage("language") { knowledge.detectLanguage(request.copy(language = null)) }
+            val language = request.language?.takeIf(String::isNotBlank) ?: inputLanguage
+            ?: history.asReversed().firstNotNullOfOrNull {
+                knowledge.detectLanguage(AssistantRequest(it.question))
+                    ?: knowledge.detectLanguage(AssistantRequest(it.answer.text))
+            }
+            val localized = request.copy(language = language)
+            val fileSize =
+                files.sizes.singleOrNull()?.takeIf { request.context.selectedUris.size == 1 }
+
+            return try {
+                val answer = if (images.isNotEmpty() || originalRequest.query.isBlank()) {
+                    imageAnswer(localized, history, images, fileSize)
+                } else {
+                    textAnswer(localized, history, fileSize)
+                }
+                if (firstTextMs == null && answer.text.isNotBlank()) {
+                    firstTextMs = elapsedMs()
+                }
+                answer
+            } finally {
+                makeLog(
+                    tag = "AssistantRequest",
+                    data = "model=${variant.id} passes=$passes firstTextMs=$firstTextMs totalMs=${elapsedMs()}"
+                )
+            }
+        }
+
+        private fun elapsedMs() = (System.nanoTime() - started) / 1_000_000
+
+        private suspend fun <T> stage(name: String, action: suspend () -> T): T {
             val start = System.nanoTime()
             return try {
                 action()
@@ -273,84 +338,54 @@ internal class AndroidAssistantRepository @Inject constructor(
             }
         }
 
-        stage("prepare") { models.prepare(variant) }
-        _progress.value =
-            if (originalRequest.context.selectedUris.isNotEmpty() && variant.supportsVision) {
-                AssistantRepository.Progress.ReadingImage
-            } else AssistantRepository.Progress.Interpreting
-        val images = stage("images") { loadImages(variant, originalRequest.context) }
-        val files = stage("fileInfo") { withFileInfo(originalRequest.context) }
-        val request = originalRequest.copy(
-            query = originalRequest.query.ifBlank {
-                resources.getString(if (images.isNotEmpty()) R.string.assistant_vision_photo_prompt else R.string.assistant_photo_prompt)
-            },
-            context = files.context
-        )
-        updateMessage(id) { it.copy(context = request.context) }
-        val history = messages.value.dropLast(1)
-            .filter {
-                it.error == null && !it.answer.isScopeNotice && !AssistantCommand.isInternalReply(it.answer.text)
-            }.takeLast(2)
-        val inputLanguage =
-            stage("language") { knowledge.detectLanguage(request.copy(language = null)) }
-        val language = request.language?.takeIf(String::isNotBlank) ?: inputLanguage
-        ?: history.asReversed().firstNotNullOfOrNull {
-            knowledge.detectLanguage(AssistantRequest(it.question))
-                ?: knowledge.detectLanguage(AssistantRequest(it.answer.text))
-        }
-        val localized = request.copy(language = language)
-        var retrieved = AssistantAnswer("")
-        val output = StringBuilder()
-        var lastUpdate = 0L
-        val answerTokens = AssistantModels.MAX_OUTPUT_TOKENS
-        suspend fun generate(
+        private suspend fun generateText(
             prompt: String,
             grammar: String? = null,
             tokens: Int = answerTokens,
-            stream: Boolean = true,
-            thinking: Boolean = false,
+            images: List<Bitmap> = emptyList(),
             sample: Boolean = false,
-            includeImage: Boolean = true,
-            preview: ((String) -> String)? = null
+            preview: ((String) -> String)? = AssistantCommand::visibleText
         ): String {
             passes++
             output.clear()
             var lastText = ""
+            val references = if (preview == null) emptyList() else {
+                retrieved.references.distinctBy { it.tipId }
+            }
             return stage("generation$passes") {
                 models.generate(
                     variant = variant,
                     prompt = prompt,
-                    images = if (includeImage) images else emptyList(),
+                    images = images,
                     maxOutputTokens = tokens,
                     repetitionPenalty = if (sample) 1.05 else 1.0,
                     stopOnRepetition = grammar == null,
                     responseGrammar = grammar,
-                    thinking = thinking,
                     sample = sample
                 ) { token ->
+                    if (preview == null) return@generate
                     output.append(token)
-                    if (stream || preview != null) {
-                        val text = preview?.invoke(output.toString())
-                            ?: AssistantCommand.visibleText(output.toString())
-                        if (text.isNotBlank() && text != lastText) {
-                            lastText = text
-                            onText()
-                        }
-                        if (text.isNotBlank() && firstTextMs == null) {
-                            firstTextMs = (System.nanoTime() - started) / 1_000_000
-                            _progress.value = AssistantRepository.Progress.Answering
-                        }
-                        val now = System.nanoTime()
-                        if (text.isNotBlank() && now - lastUpdate >= STREAM_UPDATE_INTERVAL_NS) {
-                            lastUpdate = now
-                            withContext(uiDispatcher) {
-                                updateMessage(id) {
-                                    it.copy(
-                                        answer = retrieved.copy(
-                                            text = text,
-                                            references = retrieved.references.distinctBy { reference -> reference.tipId })
+                    val text = preview(output.toString())
+                    if (text.isBlank()) return@generate
+                    if (text != lastText) {
+                        lastText = text
+                        onText()
+                    }
+                    if (firstTextMs == null) {
+                        firstTextMs = elapsedMs()
+                        _progress.value = AssistantRepository.Progress.Answering
+                    }
+                    val now = System.nanoTime()
+                    if (now - lastUpdate >= STREAM_UPDATE_INTERVAL_NS) {
+                        lastUpdate = now
+                        withContext(uiDispatcher) {
+                            updateMessage(id) {
+                                it.copy(
+                                    answer = retrieved.copy(
+                                        text = text,
+                                        references = references
                                     )
-                                }
+                                )
                             }
                         }
                     }
@@ -358,17 +393,24 @@ internal class AndroidAssistantRepository @Inject constructor(
             }.trim()
         }
 
-        suspend fun localizeFact(
+        private fun needsTranslation(
+            target: Locale,
+            answer: AssistantAnswer,
+            english: AssistantAnswer
+        ) = target.language.isNotBlank() && target.language != Locale.ENGLISH.language &&
+                answer.text == english.text
+
+        private suspend fun localizeFact(
             answer: AssistantAnswer,
             english: AssistantAnswer,
-            targetLanguage: String? = language
+            targetLanguage: String?
         ): AssistantAnswer {
-            val target = Locale.forLanguageTag(targetLanguage ?: "")
-            if (target.language.isBlank() || target.language == Locale.ENGLISH.language || answer.text != english.text) return answer
+            val target = Locale.forLanguageTag(targetLanguage.orEmpty())
+            if (!needsTranslation(target, answer, english)) return answer
             retrieved = answer
             _progress.value = AssistantRepository.Progress.Answering
             val text = AssistantCommand.visibleText(
-                generate(
+                generateText(
                     assistantPrompt(
                         grounding = "Translate the supplied factual text into ${
                             target.getDisplayLanguage(
@@ -380,313 +422,324 @@ internal class AndroidAssistantRepository @Inject constructor(
                         hasImage = false,
                         model = variant
                     ),
-                    tokens = 192,
-                    includeImage = false
+                    tokens = 192
                 )
             ).trim()
             check(text.isNotEmpty()) { "Assistant returned no translation" }
             return answer.copy(text = text)
         }
 
-        suspend fun clarification(request: AssistantRequest): AssistantAnswer {
-            val answer = localizeFact(
-                knowledge.clarification(request),
-                knowledge.clarification(request.copy(language = "en")), request.language
-            )
-            if (firstTextMs == null) firstTextMs = (System.nanoTime() - started) / 1_000_000
-            return answer
-        }
+        private suspend fun clarification(request: AssistantRequest) = localizeFact(
+            knowledge.clarification(request),
+            knowledge.clarification(request.copy(language = "en")),
+            request.language
+        )
 
-        suspend fun fileSizeAnswer(): AssistantAnswer? {
-            val actualBytes = files.sizes.singleOrNull()
-                ?.takeIf { localized.context.selectedUris.size == 1 }
-            if (actualBytes == null && variant != AssistantModel.Lite && variant != AssistantModel.VisionLite) return null
+        private suspend fun fileSizeAnswer(
+            request: AssistantRequest,
+            actualBytes: Long?
+        ): AssistantAnswer? {
+            if (actualBytes == null && !smallModel) return null
             val sizeTool =
                 retrieved.tools.firstOrNull { knowledge.resolveTool(it) is Screen.WeightResize }
                     ?: return null
-            val amounts = AssistantFileSizePlan.amounts(localized).takeIf { it.isNotEmpty() }
+            val amounts = AssistantFileSizePlan.amounts(request).takeIf { it.isNotEmpty() }
                 ?: return null
             _progress.value = AssistantRepository.Progress.Interpreting
             val plan = try {
-                AssistantFileSizePlan.parse(
-                    generate(
-                        AssistantFileSizePlan.prompt(localized, variant),
-                        grammar = AssistantFileSizePlan.grammar(amounts),
-                        tokens = 64,
-                        stream = false,
-                        includeImage = false
-                    ), amounts
+                val response = generateText(
+                    AssistantFileSizePlan.prompt(request, variant),
+                    grammar = AssistantFileSizePlan.grammar(amounts),
+                    tokens = 64,
+                    preview = null
                 )
+                AssistantFileSizePlan.parse(response, amounts)
             } catch (failure: IllegalArgumentException) {
                 failure.makeLog()
                 null
             } ?: return null
             val limitBytes = plan.bytes
             if (actualBytes != null && actualBytes <= limitBytes) {
-                val answer = localizeFact(
-                    knowledge.fileSizeFits(localized, actualBytes, limitBytes, plan.label),
+                return localizeFact(
+                    knowledge.fileSizeFits(request, actualBytes, limitBytes, plan.label),
                     knowledge.fileSizeFits(
-                        localized.copy(language = "en"),
+                        request.copy(language = "en"),
                         actualBytes,
                         limitBytes,
                         plan.label
-                    )
+                    ),
+                    request.language
                 )
-                if (firstTextMs == null) firstTextMs = (System.nanoTime() - started) / 1_000_000
-                return answer
             }
             val reference = retrieved.references.firstOrNull { it.tipId == sizeTool.helpTipId }
                 ?: return null
             val source = localizeFact(
-                knowledge.documentation(localized, reference.copy(pageIndex = 0), workflow = true),
+                knowledge.documentation(request, reference.copy(pageIndex = 0), workflow = true),
                 knowledge.documentation(
-                    localized.copy(language = "en"),
+                    request.copy(language = "en"),
                     reference.copy(pageIndex = 0),
                     workflow = true
-                )
+                ),
+                request.language
             )
             val maximum = limitBytes.toBigDecimal().divide(1024.toBigDecimal()).stripTrailingZeros()
                 .toPlainString()
-            val label = resources.getStringLocalized(R.string.max_bytes, language.orEmpty())
-            if (firstTextMs == null) firstTextMs = (System.nanoTime() - started) / 1_000_000
+            val label = resources.getStringLocalized(R.string.max_bytes, request.language.orEmpty())
             return source.copy(text = "$label: $maximum\n\n${source.text}")
         }
-        try {
-            if (images.isNotEmpty() || originalRequest.query.isBlank()) {
-                _progress.value = AssistantRepository.Progress.FindingHelp
-                retrieved =
-                    stage("help") {
-                        knowledge.retrieve(
-                            localized.copy(query = originalRequest.query),
-                            queries = listOf(originalRequest.query).filter(String::isNotBlank),
-                            minimumCoverage = 0.75
-                        )
-                    }
-                val hasImage = images.isNotEmpty()
-                fileSizeAnswer()?.let { return it }
-                val grounding =
-                    knowledge.grounding(
-                        localized,
-                        retrieved,
-                        variant,
-                        hasImage = hasImage,
-                        includeToolGuide = true
-                    )
-                val description =
-                    hasImage && retrieved.references.isEmpty() && retrieved.tools.isEmpty() && retrieved.settings.isEmpty()
-                val liteImage = description && variant == AssistantModel.VisionLite
-                val prompt = if (liteImage) {
-                    AssistantImageReply.prompt(localized, knowledge.context(localized), variant)
-                } else if (description) {
-                    assistantImagePrompt(localized, grounding, history, variant)
-                } else assistantReplyPrompt(
-                    localized,
+
+        private suspend fun imageAnswer(
+            request: AssistantRequest,
+            history: List<AssistantMessage>,
+            images: List<Bitmap>,
+            fileSize: Long?
+        ): AssistantAnswer {
+            _progress.value = AssistantRepository.Progress.FindingHelp
+            retrieved = stage("help") {
+                knowledge.retrieve(
+                    request.copy(query = originalRequest.query),
+                    queries = listOf(originalRequest.query).filter(String::isNotBlank),
+                    minimumCoverage = 0.75
+                )
+            }
+            fileSizeAnswer(request, fileSize)?.let { return it }
+
+            val hasImage = images.isNotEmpty()
+            val description = hasImage && !hasHelp()
+            val liteImage = description && variant == AssistantModel.VisionLite
+            val prompt = if (liteImage) {
+                AssistantImageReply.prompt(request, knowledge.context(request), variant)
+            } else {
+                val grounding = knowledge.grounding(
+                    request,
+                    retrieved,
+                    variant,
+                    hasImage = hasImage,
+                    includeToolGuide = true
+                )
+                if (description) assistantImagePrompt(request, grounding, history, variant)
+                else assistantReplyPrompt(
+                    request,
                     grounding,
                     history,
                     hasImage = hasImage,
                     model = variant
                 )
-                _progress.value = if (hasImage) AssistantRepository.Progress.ReadingImage
-                else AssistantRepository.Progress.Answering
-                val completed = generate(
-                    prompt,
-                    tokens = if (liteImage) 192 else answerTokens,
-                    stream = true,
-                    sample = false
+            }
+            _progress.value = if (hasImage) AssistantRepository.Progress.ReadingImage
+            else AssistantRepository.Progress.Answering
+
+            val completed = generateText(
+                prompt = prompt,
+                images = images,
+                tokens = if (liteImage) 192 else answerTokens
+            )
+            val text = if (liteImage) AssistantImageReply.parse(completed)
+            else AssistantCommand.visibleText(completed).trim()
+            return reply(text)
+        }
+
+        private fun hasHelp() = retrieved.references.isNotEmpty() ||
+                retrieved.tools.isNotEmpty() || retrieved.settings.isNotEmpty()
+
+        private fun reply(text: String, helpQuery: String? = retrieved.helpQuery): AssistantAnswer {
+            check(text.isNotEmpty()) { "Assistant returned no user-facing answer" }
+            return retrieved.copy(text = text, helpQuery = helpQuery)
+        }
+
+        private suspend fun documentationTopic(
+            request: AssistantRequest,
+            history: List<AssistantMessage>
+        ): String? {
+            val previous =
+                history.lastOrNull { it.answer.references.isNotEmpty() }?.answer ?: return null
+            return stage("historyTopic") {
+                val source = knowledge.retrieve(
+                    request.copy(language = "en"),
+                    sources = previous.references.map { it.tipId }
                 )
-                val text = if (liteImage) AssistantImageReply.parse(completed)
-                else AssistantCommand.visibleText(completed).trim()
-                if (firstTextMs == null && text.isNotBlank()) firstTextMs =
-                    (System.nanoTime() - started) / 1_000_000
-                check(text.isNotEmpty()) { "Assistant returned no user-facing answer" }
-                return retrieved.copy(text = text)
+                buildList {
+                    previous.helpQuery?.let { add("Resolved operation: $it") }
+                    source.references.mapTo(this) { it.title }
+                    source.tools.mapTo(this) { it.title }
+                    source.settings.mapTo(this) { it.title }
+                }.distinct().joinToString("; ")
             }
+        }
+
+        private suspend fun textAnswer(
+            request: AssistantRequest,
+            history: List<AssistantMessage>,
+            fileSize: Long?
+        ): AssistantAnswer {
             val current = gallerySearch.currentQuery()
-            val resolved = localized
-            val previousHelp =
-                history.asReversed().firstOrNull { it.answer.references.isNotEmpty() }?.answer
-            val previousDocumentation = previousHelp?.references.orEmpty()
-            val documentationTopic =
-                previousDocumentation.takeIf { it.isNotEmpty() }?.let { references ->
-                stage("historyTopic") {
-                    val source = knowledge.retrieve(
-                        localized.copy(language = "en"),
-                        sources = references.map { it.tipId })
-                    (listOfNotNull(previousHelp?.helpQuery?.let { "Resolved operation: $it" }) +
-                            source.references.map { it.title } + source.tools.map { it.title } + source.settings.map { it.title })
-                        .distinct().joinToString("; ")
-                }
-            }
-            val capabilities = knowledge.capabilities(localized, variant)
-            val englishCapabilities =
-                knowledge.capabilities(localized.copy(language = "en"), variant)
-            val factualReplies = buildMap {
-                val target = Locale.forLanguageTag(localized.language.orEmpty())
-                if (target.language.isBlank() || target.language == Locale.ENGLISH.language || capabilities.text != englishCapabilities.text) {
+            val topic = documentationTopic(request, history)
+            val capabilities = knowledge.capabilities(request, variant)
+            val english = knowledge.capabilities(request.copy(language = "en"), variant)
+            val replies = buildMap {
+                val target = Locale.forLanguageTag(request.language.orEmpty())
+                if (!needsTranslation(target, capabilities, english)) {
                     put("assistant_capabilities", capabilities.text)
                 }
-                put("list_image_export_formats", knowledge.formats(localized, false).text)
-                put("list_transparent_export_formats", knowledge.formats(localized, true).text)
+                put("list_image_export_formats", knowledge.formats(request, false).text)
+                put("list_transparent_export_formats", knowledge.formats(request, true).text)
             }
-            val interpreted = generate(
+            val interpreted = generateText(
                 assistantInterpretationPrompt(
-                    resolved,
+                    request,
                     current,
                     variant,
-                    documentationTopic = documentationTopic,
+                    documentationTopic = topic,
                     originalQuestion = request.query,
-                    context = knowledge.context(localized),
+                    context = knowledge.context(request),
                     history = history
                 ),
-                grammar = AssistantInterpretation.grammar(variant, factualReplies),
+                grammar = AssistantInterpretation.grammar(variant, replies),
                 tokens = 512,
-                stream = false,
                 preview = AssistantInterpretation::replyText
             )
             val interpretation = try {
                 AssistantInterpretation.parse(interpreted)
             } catch (failure: IllegalArgumentException) {
                 failure.makeLog()
-                return clarification(localized)
+                return clarification(request)
             }
             makeLog(
                 tag = "AssistantRequest",
                 data = "model=${variant.id} intent=${interpretation::class.simpleName} definition=${(interpretation as? AssistantInterpretation.Help)?.subject != null}"
             )
-            if (interpretation == AssistantInterpretation.NextPage) {
-                _progress.value = AssistantRepository.Progress.FindingPhotos
-                val answer = stage("morePhotos") { moreGalleryPhotos(localized.language) }
-                if (answer.text.isNotBlank()) firstTextMs =
-                    (System.nanoTime() - started) / 1_000_000
-                return answer
-            }
-            if (interpretation == AssistantInterpretation.Clarify) return clarification(localized)
-            if (interpretation is AssistantInterpretation.Formats) {
-                if (firstTextMs == null) firstTextMs = (System.nanoTime() - started) / 1_000_000
-                return knowledge.formats(localized, interpretation.alpha)
-            }
-            if (interpretation == AssistantInterpretation.Capabilities) {
-                factualReplies["assistant_capabilities"]?.let { text ->
-                    check(AssistantInterpretation.replyText(interpreted) == text)
-                    return capabilities
+            return when (interpretation) {
+                AssistantInterpretation.NextPage -> {
+                    _progress.value = AssistantRepository.Progress.FindingPhotos
+                    stage("morePhotos") { moreGalleryPhotos(request.language) }
                 }
-                val answer = localizeFact(
-                    capabilities,
-                    englishCapabilities
+
+                AssistantInterpretation.Clarify -> clarification(request)
+                is AssistantInterpretation.Formats -> knowledge.formats(
+                    request,
+                    interpretation.alpha
                 )
-                if (firstTextMs == null) firstTextMs = (System.nanoTime() - started) / 1_000_000
-                return answer
-            }
-            if (interpretation == AssistantInterpretation.Answer) {
-                val replyRequest = localized
-                val grounding =
-                    "You are the assistant in ImageToolbox. Answer the latest question directly and briefly using established facts. Follow the requested format. Use Markdown paragraphs and lists, plain equations without LaTeX. If a subject or term is unclear, ask a specific clarification instead of inventing context. For an unfamiliar technical term, ask where it was used rather than guessing its meaning. " +
-                            if (replyRequest.context.selectedUris.isEmpty()) "" else
-                                "Only measured file metadata is available; you cannot see image pixels. Choose Vision for depicted content.\n${
-                                    knowledge.context(
-                                        replyRequest
-                                    )
-                                }"
-                val text = AssistantCommand.visibleText(
-                    generate(
-                        assistantPrompt(
-                        grounding = grounding +
-                                "\nActual previous conversation: ${if (history.isEmpty()) "none" else "provided below"}. Attached files: ${replyRequest.context.selectedUris.size}. " +
-                                "If this actual context and the request do not identify a subject, ask one specific clarification before advice. The app identity does not supply a missing subject. " +
-                                "\nReply in ${
-                                    replyRequest.language?.let {
-                                        Locale.forLanguageTag(
-                                            it
-                                        ).getDisplayLanguage(Locale.ENGLISH)
-                                    } ?: "the user's language"
-                                }, unless explicitly requested otherwise.",
-                        history = history.takeLast(1),
-                        question = replyRequest.query,
-                        hasImage = false,
-                        model = variant,
-                        historyAnswerLimit = 1536
-                    ),
-                    sample = variant != AssistantModel.Lite && variant != AssistantModel.VisionLite,
-                    tokens = if (variant == AssistantModel.Lite) 192 else answerTokens
-                )).trim()
-                check(text.isNotEmpty()) { "Assistant returned no user-facing answer" }
-                return retrieved.copy(text = text)
-            }
-            if (interpretation is AssistantInterpretation.Help) {
-                _progress.value = AssistantRepository.Progress.FindingHelp
-                val smallModel =
-                    variant == AssistantModel.Lite || variant == AssistantModel.VisionLite
-                retrieved = stage("help") {
-                    if (interpretation.subject != null) knowledge.retrieve(
-                        localized.copy(query = interpretation.subject),
-                        queries = listOf(interpretation.query),
-                        definition = true
-                    ) else knowledge.retrieve(
-                        localized, queries = listOf(interpretation.query),
-                        candidateLimit = 3.takeIf { smallModel })
-                }
-                if (interpretation.subject != null &&
-                    !retrieved.documentsSubject(localized, interpretation.subject)
-                ) return clarification(localized)
-                if (retrieved.references.isEmpty() && retrieved.tools.isEmpty() && retrieved.settings.isEmpty()) {
-                    return clarification(localized)
-                }
-                if (interpretation.subject == null) {
-                    val reference = if (smallModel && retrieved.references.size > 1) {
-                        stage("helpSelection") {
-                            AssistantHelpSelection.parse(
-                                generate(
-                                    AssistantHelpSelection.prompt(
-                                        localized,
-                                        interpretation.query,
-                                        retrieved.references,
-                                        variant
-                                    ),
-                                    grammar = AssistantHelpSelection.grammar(retrieved.references.size),
-                                    tokens = 8,
-                                    stream = false
-                                ), retrieved.references
-                            )
-                        }
-                    } else retrieved.references.firstOrNull()
-                    if (smallModel && reference != null) retrieved = stage("helpSource") {
-                        knowledge.documentation(localized, reference, workflow = true)
+
+                AssistantInterpretation.Capabilities -> {
+                    replies["assistant_capabilities"]?.let {
+                        check(AssistantInterpretation.replyText(interpreted) == it)
                     }
-                    fileSizeAnswer()?.let { return it.copy(helpQuery = interpretation.query) }
-                    reference?.let { reference ->
-                        if (!smallModel) retrieved = stage("helpSource") {
-                            knowledge.documentation(localized, reference, workflow = true)
-                        }
-                        if (smallModel) {
-                            val answer = localizeFact(
-                                retrieved,
-                                knowledge.documentation(
-                                    localized.copy(language = "en"),
-                                    reference,
-                                    workflow = true
-                                )
-                            )
-                            if (firstTextMs == null) firstTextMs =
-                                (System.nanoTime() - started) / 1_000_000
-                            return answer.copy(helpQuery = interpretation.query)
-                        }
-                        retrieved = retrieved.copy(text = "")
-                    }
+                    localizeFact(capabilities, english, request.language)
                 }
-                _progress.value = AssistantRepository.Progress.Answering
-                val text = AssistantCommand.visibleText(
-                    generate(
-                        assistantHelpReplyPrompt(
-                            localized, retrieved, knowledge.context(localized), history, variant,
-                            definition = interpretation.subject != null
-                        ),
-                        tokens = if (variant == AssistantModel.Lite) 192 else answerTokens
+
+                AssistantInterpretation.Answer -> generalAnswer(request, history)
+                is AssistantInterpretation.Help -> helpAnswer(
+                    request,
+                    history,
+                    interpretation,
+                    fileSize
+                )
+
+                AssistantInterpretation.Search -> photoAnswer(request, current, interpreted)
+            }
+        }
+
+        private suspend fun generalAnswer(
+            request: AssistantRequest,
+            history: List<AssistantMessage>
+        ): AssistantAnswer {
+            val completed = generateText(
+                prompt = assistantGeneralPrompt(
+                    request = request,
+                    history = history,
+                    model = variant,
+                    context = if (request.context.selectedUris.isEmpty()) "" else knowledge.context(
+                        request
                     )
-                ).trim()
-                check(text.isNotEmpty()) { "Assistant returned no user-facing answer" }
-                return retrieved.copy(text = text, helpQuery = interpretation.query)
+                ),
+                sample = !smallModel,
+                tokens = if (variant == AssistantModel.Lite) 192 else answerTokens
+            )
+            return reply(AssistantCommand.visibleText(completed).trim())
+        }
+
+        private suspend fun selectReference(
+            request: AssistantRequest,
+            query: String
+        ): AssistantReference? {
+            val references = retrieved.references
+            if (!smallModel || references.size <= 1) return references.firstOrNull()
+
+            return stage("helpSelection") {
+                val selected = generateText(
+                    prompt = AssistantHelpSelection.prompt(request, query, references, variant),
+                    grammar = AssistantHelpSelection.grammar(references.size),
+                    tokens = 8,
+                    preview = null
+                )
+                AssistantHelpSelection.parse(selected, references)
             }
-            val photoRequest = localized
+        }
+
+        private suspend fun helpAnswer(
+            request: AssistantRequest,
+            history: List<AssistantMessage>,
+            help: AssistantInterpretation.Help,
+            fileSize: Long?
+        ): AssistantAnswer {
+            _progress.value = AssistantRepository.Progress.FindingHelp
+            val subject = help.subject
+            retrieved = stage("help") {
+                if (subject != null) knowledge.retrieve(
+                    request.copy(query = subject),
+                    queries = listOf(help.query),
+                    definition = true
+                ) else knowledge.retrieve(
+                    request,
+                    queries = listOf(help.query),
+                    candidateLimit = 3.takeIf { smallModel }
+                )
+            }
+            if (!hasHelp()) return clarification(request)
+            if (subject != null && !retrieved.documentsSubject(request, subject)) {
+                return clarification(request)
+            }
+
+            if (subject == null) {
+                val reference = selectReference(request, help.query)
+                if (smallModel && reference != null) retrieved = stage("helpSource") {
+                    knowledge.documentation(request, reference, workflow = true)
+                }
+                fileSizeAnswer(request, fileSize)?.let { return it.copy(helpQuery = help.query) }
+                if (reference != null) {
+                    if (smallModel) {
+                        val english = knowledge.documentation(
+                            request.copy(language = "en"),
+                            reference,
+                            workflow = true
+                        )
+                        return localizeFact(
+                            retrieved,
+                            english,
+                            request.language
+                        ).copy(helpQuery = help.query)
+                    }
+                    retrieved = stage("helpSource") {
+                        knowledge.documentation(request, reference, workflow = true)
+                    }.copy(text = "")
+                }
+            }
+            _progress.value = AssistantRepository.Progress.Answering
+            val completed = generateText(
+                prompt = assistantHelpReplyPrompt(
+                    request, retrieved, knowledge.context(request), history, variant,
+                    definition = subject != null
+                ),
+                tokens = if (variant == AssistantModel.Lite) 192 else answerTokens
+            )
+            return reply(AssistantCommand.visibleText(completed).trim(), help.query)
+        }
+
+        private suspend fun photoAnswer(
+            request: AssistantRequest,
+            current: AssistantGalleryQuery?,
+            interpreted: String
+        ): AssistantAnswer {
             _progress.value = AssistantRepository.Progress.FindingPhotos
             val catalog = stage("catalog") {
                 try {
@@ -703,9 +756,9 @@ internal class AndroidAssistantRepository @Inject constructor(
                     AssistantGalleryCatalog()
                 }
             }
-            val completed = generate(
+            val completed = generateText(
                 assistantCommandPrompt(
-                    photoRequest,
+                    request,
                     current,
                     catalog,
                     variant,
@@ -716,11 +769,11 @@ internal class AndroidAssistantRepository @Inject constructor(
                     current,
                     catalog,
                     request.query,
-                    localized.language,
+                    request.language,
                     model = variant
                 ),
                 tokens = 256,
-                stream = false
+                preview = null
             )
             val command = try {
                 AssistantCommand.parse(completed, current, request.query, referenceDate)
@@ -728,31 +781,19 @@ internal class AndroidAssistantRepository @Inject constructor(
                 throw cancelled
             } catch (failure: Exception) {
                 failure.makeLog()
-                firstTextMs = (System.nanoTime() - started) / 1_000_000
                 return AssistantAnswer(resources.getString(R.string.assistant_gallery_parse_error))
             }
-            val answer = when (command) {
+            return when (command) {
                 AssistantCommand.Action.MorePhotos -> stage("morePhotos") {
-                    moreGalleryPhotos(
-                        localized.language
-                    )
+                    moreGalleryPhotos(request.language)
                 }
 
                 is AssistantCommand.Action.SearchPhotos -> stage("photos") {
-                    gallerySearch.search(command.query, command.mode, id, localized.language)
+                    gallerySearch.search(command.query, command.mode, id, request.language)
                 }
 
                 is AssistantCommand.Action.Answer -> AssistantAnswer(command.text)
             }
-            if (firstTextMs == null && answer.text.isNotBlank()) firstTextMs =
-                (System.nanoTime() - started) / 1_000_000
-            return answer
-
-        } finally {
-            makeLog(
-                tag = "AssistantRequest",
-                data = "model=${variant.id} passes=$passes firstTextMs=$firstTextMs totalMs=${(System.nanoTime() - started) / 1_000_000}"
-            )
         }
     }
 

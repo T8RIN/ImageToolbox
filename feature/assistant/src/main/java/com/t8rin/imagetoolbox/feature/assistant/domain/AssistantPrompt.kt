@@ -765,6 +765,30 @@ internal fun assistantCommandPrompt(
     )
 }
 
+internal fun assistantGeneralPrompt(
+    request: AssistantRequest,
+    history: List<AssistantMessage>,
+    model: AssistantModel,
+    context: String
+): String = assistantPrompt(
+    grounding = buildString {
+        append("You are the assistant in ImageToolbox. Answer the latest question directly and briefly using established facts. Follow the requested format. Use Markdown paragraphs and lists, plain equations without LaTeX. If a subject or term is unclear, ask a specific clarification instead of inventing context. For an unfamiliar technical term, ask where it was used rather than guessing its meaning. ")
+        if (request.context.selectedUris.isNotEmpty()) {
+            append("Only measured file metadata is available; you cannot see image pixels. Choose Vision for depicted content.\n")
+            append(context)
+        }
+        append("\nActual previous conversation: ${if (history.isEmpty()) "none" else "provided below"}. ")
+        append("Attached files: ${request.context.selectedUris.size}. ")
+        append("If this actual context and the request do not identify a subject, ask one specific clarification before advice. The app identity does not supply a missing subject. ")
+        append("\nReply in ${request.language?.let(::languageName) ?: "the user's language"}, unless explicitly requested otherwise.")
+    },
+    history = history.takeLast(1),
+    question = request.query,
+    hasImage = false,
+    model = model,
+    historyAnswerLimit = 1536
+)
+
 internal fun assistantImagePrompt(
     request: AssistantRequest,
     grounding: String,

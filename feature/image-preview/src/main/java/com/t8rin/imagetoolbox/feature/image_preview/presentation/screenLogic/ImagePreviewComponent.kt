@@ -88,12 +88,7 @@ class ImagePreviewComponent @AssistedInject internal constructor(
     fun getSelectedUris(): List<Uri>? {
         val targetUris = uris ?: return null
 
-        val positions = imageFrames.getFramePositions(targetUris.size)
-
-        return targetUris.mapIndexedNotNull { index, uri ->
-            if (index + 1 in positions) uri
-            else null
-        }
+        return imageFrames.selectFrom(targetUris)
     }
 
     fun removeUri(

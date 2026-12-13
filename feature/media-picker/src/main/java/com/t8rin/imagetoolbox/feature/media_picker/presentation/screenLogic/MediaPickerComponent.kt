@@ -71,6 +71,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
@@ -770,6 +771,24 @@ class MediaPickerComponent @AssistedInject internal constructor(
         return matches
     }
 
+    private suspend fun SearchRequest.searchByContent(media: List<Media>): List<Media> {
+        val settings = semantic.settings
+        return if (image == null) {
+            semanticSearchRepository.search(
+                query = keyword,
+                media = media,
+                minimumSimilarity = settings.textThreshold
+            )
+        } else {
+            semanticSearchRepository.searchByImage(
+                uri = image,
+                media = media,
+                minimumSimilarity = settings.imageThreshold,
+                groupPeople = settings.groupPeople
+            )
+        }
+    }
+
     private fun MediaState.withMappedMedia(
         settings: MediaDisplaySettings
     ): MediaState {
@@ -798,10 +817,9 @@ class MediaPickerComponent @AssistedInject internal constructor(
                 )
             }.distinctUntilChanged(),
             semanticSearchSettings.map { it.forCategories() }.distinctUntilChanged(),
-            categoryScope
-        ) { media, enabled, index, settings, scope ->
-            CategoryRequest(media, enabled, index, settings, scope)
-        }.collectLatest { [media, enabled, index, settings, scope] ->
+            categoryScope,
+            transform = ::CategoryRequest
+        ).collectLatest { [media, enabled, index, settings, scope] ->
             if (scope != categoryScope.value || media != sourceMediaState.value ||
                 enabled != _isSemanticSearchEnabled.value
             ) return@collectLatest
@@ -844,7 +862,7 @@ class MediaPickerComponent @AssistedInject internal constructor(
         }
     }
 
-    private suspend fun collectSearchResults() {
+    private fun displayedMedia(): Flow<DisplayedMedia> {
         val sortedMediaState = combine(
             sourceMediaState,
             _displaySettings.map { it.mediaOrder }.distinctUntilChanged()
@@ -854,7 +872,7 @@ class MediaPickerComponent @AssistedInject internal constructor(
                     SortedMedia(state, state.copy(media = order.sortMedia(state.media)), order)
                 }
             }
-        val displayedMedia = combine(sortedMediaState, _displaySettings) { sorted, settings ->
+        return combine(sortedMediaState, _displaySettings) { sorted, settings ->
             sorted to settings
         }.mapLatest { [sorted, settings] ->
             if (sorted.order != settings.mediaOrder) return@mapLatest null
@@ -864,7 +882,9 @@ class MediaPickerComponent @AssistedInject internal constructor(
             _mediaState.value = mapped
             DisplayedMedia(sorted.source, sorted.state, mapped, settings)
         }.filterNotNull()
+    }
 
+    private suspend fun collectSearchResults() {
         val semanticRequest = combine(
             _isSemanticSearchEnabled,
             semanticSearchState,
@@ -915,7 +935,7 @@ class MediaPickerComponent @AssistedInject internal constructor(
             )
         }.distinctUntilChanged()
         combine(
-            displayedMedia,
+            displayedMedia(),
             searchInput,
             semanticRequest,
             selectedCategory
@@ -995,20 +1015,7 @@ class MediaPickerComponent @AssistedInject internal constructor(
 
             try {
                 delay(350)
-                val results = if (image == null) {
-                    semanticSearchRepository.search(
-                        query = keyword,
-                        media = searchState.media,
-                        minimumSimilarity = semantic.settings.textThreshold
-                    )
-                } else {
-                    semanticSearchRepository.searchByImage(
-                        uri = image,
-                        media = searchState.media,
-                        minimumSimilarity = semantic.settings.imageThreshold,
-                        groupPeople = semantic.settings.groupPeople
-                    )
-                }
+                val results = request.searchByContent(searchState.media)
                 val filtered = withContext(ioDispatcher) {
                     searchState.copy(
                         media = mergeMediaSearchResults(textMatches, results)

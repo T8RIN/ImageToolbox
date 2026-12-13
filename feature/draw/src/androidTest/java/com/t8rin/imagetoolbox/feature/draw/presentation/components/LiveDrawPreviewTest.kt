@@ -17,15 +17,18 @@
 
 package com.t8rin.imagetoolbox.feature.draw.presentation.components
 
-import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.graphics.Bitmap
 import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.MotionEvent
-import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.isPopup
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.v2.runAndroidComposeUiTest
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -33,6 +36,7 @@ import com.t8rin.imagetoolbox.core.domain.model.ColorModel
 import com.t8rin.imagetoolbox.core.domain.model.GradientFill
 import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
 import com.t8rin.imagetoolbox.core.domain.model.pt
+import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawMode
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.applySpotHeal
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.combineSpotHealPaths
@@ -55,15 +59,16 @@ class LiveDrawPreviewTest {
         assertTrue(message, condition())
     }
 
+    private val LiveDrawTestActivity.isDrawerReady: Boolean
+        get() = hasWindowFocus() && ready && bounds.width > 0 && frame != null
+
     private fun withDrawer(test: (LiveDrawTestActivity) -> Unit) {
         val activity = instrumentation.startActivitySync(
             Intent(instrumentation.targetContext, LiveDrawTestActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         ) as LiveDrawTestActivity
         try {
-            await("Drawer did not initialize") {
-                activity.hasWindowFocus() && activity.ready && activity.bounds.width > 0 && activity.frame != null
-            }
+            await("Drawer did not initialize") { activity.isDrawerReady }
             instrumentation.waitForIdleSync()
             test(activity)
         } finally {
@@ -82,18 +87,39 @@ class LiveDrawPreviewTest {
         SystemClock.sleep(40)
     }
 
-    private fun cancelHealing(manual: Boolean) = withDrawer { activity ->
+    private fun cancelHealing(
+        manual: Boolean
+    ) = runAndroidComposeUiTest<LiveDrawTestActivity> {
+        val activity = checkNotNull(activity)
+        waitUntil("Drawer did not initialize", 10_000) { activity.isDrawerReady }
+
         fun stroke(y: Float) {
             val down = SystemClock.uptimeMillis()
             event(activity, MotionEvent.ACTION_DOWN, .2f, y, down)
+            mainClock.advanceTimeByFrame()
             for (step in 1..8) {
                 event(activity, MotionEvent.ACTION_MOVE, .2f + step * .075f, y, down)
+                mainClock.advanceTimeByFrame()
             }
             event(activity, MotionEvent.ACTION_UP, .8f, y, down)
         }
 
+        fun heal(y: Float) {
+            stroke(y)
+            if (manual) {
+                waitUntil("Manual mask did not finish", 10_000) {
+                    activity.ready && activity.paths.lastOrNull()?.isPendingSpotHeal == true
+                }
+                runOnIdle {
+                    activity.paths = activity.paths.applySpotHeal(DrawMode.SpotHeal())
+                }
+            }
+        }
+
         stroke(.3f)
-        await("Initial drawing did not finish") { activity.ready && activity.readyPaths?.size == 1 }
+        waitUntil("Initial drawing did not finish", 10_000) {
+            activity.ready && activity.readyPaths?.size == 1
+        }
         val original = activity.frame!!.copy(Bitmap.Config.ARGB_8888, false)
         val prefix = activity.paths
         val entered = CountDownLatch(1)
@@ -108,67 +134,29 @@ class LiveDrawPreviewTest {
             }
         }
         try {
-            instrumentation.runOnMainSync {
+            runOnIdle {
                 activity.mode = DrawMode.SpotHeal()
                 activity.manualHealing = manual
             }
-            instrumentation.waitForIdleSync()
-            stroke(.7f)
-            if (manual) {
-                await("Manual mask did not finish") {
-                    activity.ready && activity.paths.lastOrNull()?.isPendingSpotHeal == true
-                }
-                instrumentation.runOnMainSync {
-                    activity.paths = activity.paths.applySpotHeal(DrawMode.SpotHeal())
-                }
-            }
-            assertTrue("Healing did not start", entered.await(5, TimeUnit.SECONDS))
-            SystemClock.sleep(300)
+            waitForIdle()
+            heal(.7f)
+            waitUntil("Healing did not start", 5_000) { entered.count == 0L }
+            onAllNodes(isPopup()).assertCountEquals(1)
             instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
-            val cancel = activity.getString(com.t8rin.imagetoolbox.core.resources.R.string.cancel)
-            val automation = instrumentation.uiAutomation
-            automation.serviceInfo = automation.serviceInfo.apply {
-                flags = flags or AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
-            }
-            fun findCancel(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
-                node ?: return null
-                if (node.isVisibleToUser && node.text?.toString() == cancel) return node
-                for (index in 0 until node.childCount) {
-                    findCancel(node.getChild(index))?.let { return it }
-                }
-                return null
-            }
-
-            fun cancelButton() = automation.windows.firstNotNullOfOrNull { findCancel(it.root) }
-            await("Cancel confirmation did not appear") { cancelButton() != null }
-            var button = checkNotNull(cancelButton())
-            while (!button.isClickable && button.parent != null) button = button.parent
-            assertTrue(
-                "Cancel button did not respond",
-                button.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-            )
-            await("Cancel did not remove the active heal") { activity.paths == prefix }
-            await("Cancel did not restore the drawing while healing was still running") {
+            val cancel = activity.getString(R.string.cancel)
+            onNodeWithText(cancel).performClick()
+            onAllNodes(isPopup()).assertCountEquals(0)
+            waitUntil(
+                "Cancel did not restore the drawing while healing was still running",
+                10_000
+            ) {
                 activity.ready && activity.readyPaths == prefix && original.sameAs(activity.frame)
             }
-            SystemClock.sleep(600)
-            assertEquals(
-                "The native operation finished before cancellation was checked",
-                1L,
-                release.count
-            )
+            assertEquals("Cancelled operation is no longer running", 1L, finished.count)
             activity.beforeFiltering = null
             assertEquals(prefix, activity.paths)
-            stroke(.5f)
-            if (manual) {
-                await("New mask did not finish") {
-                    activity.ready && activity.paths.lastOrNull()?.isPendingSpotHeal == true
-                }
-                instrumentation.runOnMainSync {
-                    activity.paths = activity.paths.applySpotHeal(DrawMode.SpotHeal())
-                }
-            }
-            await("A new heal could not be applied after cancellation") {
+            heal(.5f)
+            waitUntil("A new heal could not be applied after cancellation", 10_000) {
                 activity.ready && activity.readyPaths?.size == 2 && activity.frame!!.let {
                     it.getPixel(it.width / 2, it.height / 2) == android.graphics.Color.CYAN
                 }
@@ -176,7 +164,7 @@ class LiveDrawPreviewTest {
             val healed = activity.frame!!.copy(Bitmap.Config.ARGB_8888, false)
             release.countDown()
             assertTrue("Cancelled operation did not finish", finished.await(5, TimeUnit.SECONDS))
-            SystemClock.sleep(300)
+            waitForIdle()
             assertTrue(
                 "Cancelled healing appeared after it finished",
                 healed.sameAs(activity.frame)

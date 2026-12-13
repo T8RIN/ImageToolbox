@@ -429,20 +429,21 @@ internal fun PeopleGroupSettings(
         wasVisible = visible
     }
 
-    suspend fun saveChanges(): Boolean = component.savePerson(
-        id = person.personId,
-        name = name,
-        threshold = threshold,
-        cover = person.faces.firstOrNull { it.id == coverFaceId }?.uri,
-        restoreExcluded = restoreExcluded,
-        excludedFaces = excludedFaces.toSet(),
-        coverFaceId = coverFaceId
-    )
-
-    fun save(action: suspend () -> Boolean) {
+    fun save(afterSave: suspend () -> Boolean = { true }) {
         focusManager.clearFocus()
-        component.savePersonSettings(action)
+        component.savePersonSettings {
+            component.savePerson(
+                id = person.personId,
+                name = name,
+                threshold = threshold,
+                cover = person.faces.firstOrNull { it.id == coverFaceId }?.uri,
+                restoreExcluded = restoreExcluded,
+                excludedFaces = excludedFaces.toSet(),
+                coverFaceId = coverFaceId
+            ) && afterSave()
+        }
     }
+
     EnhancedModalBottomSheet(
         visible = visible,
         cancelable = !saving,
@@ -462,9 +463,7 @@ internal fun PeopleGroupSettings(
         confirmButton = {
             EnhancedButton(
                 enabled = !saving,
-                onClick = {
-                    save { saveChanges() }
-                }
+                onClick = { save() }
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Text(
@@ -572,12 +571,12 @@ internal fun PeopleGroupSettings(
                 startIcon = if (person.hidden) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff,
                 enabled = !saving,
                 onClick = {
-                    focusManager.clearFocus()
                     if (person.hidden) {
-                        save {
-                            saveChanges() && component.setPersonHidden(person.personId, false)
-                        }
-                    } else showHideConfirmation = true
+                        save { component.setPersonHidden(person.personId, false) }
+                    } else {
+                        focusManager.clearFocus()
+                        showHideConfirmation = true
+                    }
                 },
                 modifier = Modifier.fillMaxWidth()
             )
@@ -589,9 +588,7 @@ internal fun PeopleGroupSettings(
         enabled = !saving,
         onDismiss = { merging = false },
         onMerge = { sources ->
-            save {
-                saveChanges() && component.mergePeople(sources, person.personId)
-            }
+            save { component.mergePeople(sources, person.personId) }
         }
     )
     EnhancedAlertDialog(
@@ -611,9 +608,7 @@ internal fun PeopleGroupSettings(
             EnhancedButton(
                 onClick = {
                     showHideConfirmation = false
-                    save {
-                        saveChanges() && component.setPersonHidden(person.personId, true)
-                    }
+                    save { component.setPersonHidden(person.personId, true) }
                 }
             ) {
                 Text(stringResource(R.string.gallery_people_hide))

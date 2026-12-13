@@ -258,6 +258,8 @@ class ApngToolsComponent @AssistedInject internal constructor(
             _done.value = 0
             when (val type = _type.value) {
                 is Screen.ApngTools.Type.ApngToImage -> {
+                    val selected = (imageFrames as? ImageFrames.ManualSelection)
+                        ?.framePositions?.toHashSet()
                     val results = mutableListOf<SaveResult>()
                     type.apngUri?.toString()?.also { apngUri ->
                         _left.value = 0
@@ -268,11 +270,12 @@ class ApngToolsComponent @AssistedInject internal constructor(
                         ).onCompletion {
                             parseSaveResults(results.onSuccess(::registerSave))
                         }.collect { uri ->
-                            imageGetter.getImage(
-                                data = uri,
-                                originalSize = true
-                            )?.let { localBitmap ->
-                                if ((done + 1) in imageFrames.getFramePositions(convertedImageUris.size + 10)) {
+                            val position = done + 1
+                            if (selected == null || position in selected) {
+                                imageGetter.getImage(
+                                    data = uri,
+                                    originalSize = true
+                                )?.let { localBitmap ->
                                     val imageInfo = ImageInfo(
                                         imageFormat = imageFormat,
                                         width = localBitmap.width,
@@ -284,25 +287,20 @@ class ApngToolsComponent @AssistedInject internal constructor(
                                             saveTarget = ImageSaveTarget(
                                                 imageInfo = imageInfo,
                                                 originalUri = uri,
-                                                sequenceNumber = _done.value + 1,
+                                                sequenceNumber = position,
                                                 data = imageCompressor.compressAndTransform(
                                                     image = localBitmap,
-                                                    imageInfo = ImageInfo(
-                                                        imageFormat = imageFormat,
-                                                        quality = params.quality,
-                                                        width = localBitmap.width,
-                                                        height = localBitmap.height
-                                                    )
+                                                    imageInfo = imageInfo.copy(quality = params.quality)
                                                 )
                                             ),
                                             keepOriginalMetadata = false,
                                             oneTimeSaveLocationUri = oneTimeSaveLocationUri
                                         )
                                     )
-                                }
-                            } ?: results.add(
-                                SaveResult.Error.Exception(Throwable())
-                            )
+                                } ?: results.add(
+                                    SaveResult.Error.Exception(Throwable())
+                                )
+                            }
                             _done.value++
                         }
                     }
@@ -632,8 +630,9 @@ class ApngToolsComponent @AssistedInject internal constructor(
 
     fun performSharing() {
         cacheImages { uris ->
+            if (uris.isEmpty()) return@cacheImages
             componentScope.launch {
-                shareProvider.shareUris(uris.map { it.toString() })
+                shareProvider.shareUris(uris.map(Uri::toString))
                 AppToastHost.showConfetti()
             }
         }
@@ -672,11 +671,7 @@ class ApngToolsComponent @AssistedInject internal constructor(
             when (val type = _type.value) {
                 is Screen.ApngTools.Type.ApngToImage -> {
                     _left.value = -1
-                    val positions =
-                        imageFrames.getFramePositions(convertedImageUris.size).map { it - 1 }
-                    val uris = convertedImageUris.filterIndexed { index, _ ->
-                        index in positions
-                    }
+                    val uris = imageFrames.selectFrom(convertedImageUris)
                     onComplete(uris.map { it.toUri() })
                 }
 

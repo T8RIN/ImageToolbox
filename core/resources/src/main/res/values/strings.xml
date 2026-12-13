@@ -426,6 +426,7 @@
     <string name="help_tip_raw_development_page_title">Choose a reliable starting point</string>
     <string name="help_tip_raw_development_description">White balance controls the color balance of developed RAW data. Embedded Preview must be disabled to use it and the other development controls.</string>
     <string name="help_tip_raw_development_step_1">Choose Camera to use the recorded balance, Auto for automatic estimation, or Daylight for that fixed balance. Compare a neutral area in the result.</string>
+    <string name="help_tip_raw_development_dng">You can also open DNG files that use JPEG XL compression. Turn off Embedded Preview to adjust the RAW data, then compare the result with the camera preview.</string>
     <string name="help_tip_raw_development_step_2">Choose Custom for independent red, green, blue and second-green multipliers, each from 0.1 to 4. Use small adjustments and compare the same source file.</string>
     <string name="help_tip_raw_development_step_3">Set exposure, output color space and orientation separately. Embedded Preview uses the camera’s prepared image and makes these development settings unavailable.</string>
     <string name="help_tip_raw_development_page_2_title">Protect bright detail and color</string>
@@ -457,6 +458,7 @@
     <string name="help_tip_background_edges_page_title">Make cutouts look intentional</string>
     <string name="help_tip_background_edges_description">Automatic masks often look good at a glance but reveal problems on bright, dark, or patterned backgrounds. Edge cleanup is the difference between a quick cutout and a reusable sticker, logo, or product image.</string>
     <string name="help_tip_background_edges_step_1">Preview the result against contrasting backgrounds to reveal halos and missing edge detail.</string>
+    <string name="help_tip_background_edges_vitmatte">After automatic removal, enable Refine edges to run ViTMatte on hair, fur or translucent edges. Compare the outline against both light and dark backgrounds.</string>
     <string name="help_tip_background_edges_step_2">Use restore for hair, corners, and transparent objects before erasing surrounding leftovers.</string>
     <string name="help_tip_background_edges_step_3">Export a small test on the final background color when the cutout will be placed into a design.</string>
     <string name="help_tip_draw_watermark_title">Draw, mark up, and watermark</string>
@@ -471,6 +473,7 @@
     <string name="help_tip_watermark_readability_page_title">Protect the image without hiding it</string>
     <string name="help_tip_watermark_readability_description">A watermark that looks good on one image may disappear on another. Size, opacity, contrast, placement, and repetition should be chosen for the whole batch, not only the first preview.</string>
     <string name="help_tip_watermark_readability_step_1">Test the mark on the brightest and darkest images in the batch before exporting all files.</string>
+    <string name="help_tip_watermark_filename">To label a batch, enter {filename} in a text watermark or a text stamp. Each photo gets its own name without the extension. For example, IMG_1042.jpg becomes IMG_1042.</string>
     <string name="help_tip_watermark_readability_step_2">Use lower opacity for large repeated marks and stronger contrast for small corner marks.</string>
     <string name="help_tip_watermark_readability_step_3">Keep important faces, text, and product details clear unless the mark is meant to prevent reuse.</string>
     <string name="help_tip_draw_defaults_title">Draw defaults</string>
@@ -526,6 +529,7 @@
     <string name="help_tip_export_icc_hdr_step_1">For wide-gamut photos, choose an export option that preserves the color profile, such as AV1 AVIF, HEIC, TIFF, MozJPEG or Jpegli.</string>
     <string name="help_tip_export_icc_hdr_step_2">On Android 14 and later, supported resizing and export can retain an attached HDR gain map. Try AV1 AVIF, compatible HEIC or Jixel.</string>
     <string name="help_tip_export_icc_hdr_step_3">Check the saved copy in an HDR-capable, color-managed viewer. Encoders that use the same file extension can preserve different image data.</string>
+    <string name="help_tip_export_icc_hdr_details">Open the image details for the original and the saved copy. Compare Color space and, when available, the HDR gain map details.</string>
     <string name="help_tip_audio_cover_extractor_title">Extract audio covers</string>
     <string name="help_tip_audio_cover_extractor_subtitle">Save embedded album art or available media frames from audio files as PNG images</string>
     <string name="help_tip_audio_cover_extractor_page_title">Pull artwork out of audio files</string>
@@ -639,6 +643,7 @@
     <string name="help_tip_compare_preview_step_1">Open Compare when you want to inspect two versions side by side.</string>
     <string name="help_tip_compare_preview_step_2">Zoom into edges, text, gradients, and transparent regions where problems are easiest to miss.</string>
     <string name="help_tip_compare_preview_step_3">If the output is too heavy or blurry, return to the previous tool and adjust quality or format.</string>
+    <string name="help_tip_compare_lpips">In Pixel By Pixel mode, turn on LPIPS and download the model when prompted. A smaller value means the two images look more alike. Zoom in to see where the differences are.</string>
     <string name="help_tip_pdf_hub_title">Use the PDF tools hub</string>
     <string name="help_tip_pdf_hub_subtitle">Merge, split, rotate, remove pages, compress, protect, OCR, and watermark PDF files</string>
     <string name="help_tip_pdf_hub_page_title">Choose a PDF operation</string>
@@ -671,7 +676,9 @@
     <string name="help_tip_document_scanner_page_title">Capture readable pages</string>
     <string name="help_tip_document_scanner_description">Document scanning works best with flat pages, good lighting, and corrected perspective. A clean scan before OCR or PDF export saves time because text recognition and compression both depend on page quality.</string>
     <string name="help_tip_document_scanner_step_1">Place the document on a contrasting surface with enough light and minimal shadows.</string>
+    <string name="help_tip_document_scanner_local">If the Google Play services scanner is unavailable, the app uses its built-in scanner. Allow camera access to take a new photo or import an existing one from the gallery.</string>
     <string name="help_tip_document_scanner_step_2">Adjust detected corners or crop manually so the page fills the frame cleanly.</string>
+    <string name="help_tip_document_scanner_import">For pages already in your gallery, import the photos together. Adjust the four corners on each page in turn, keeping the text inside the outline.</string>
     <string name="help_tip_document_scanner_step_3">Export as images or PDF, then run OCR if you need selectable text.</string>
     <string name="help_tip_scan_cleanup_title">Clean up scans</string>
     <string name="help_tip_scan_cleanup_subtitle">Improve paper edges, shadows, contrast, rotation, and readability before PDF or OCR</string>
@@ -847,6 +854,7 @@
     <string name="help_tip_gradients_description">Gradient tools are useful when you need a generated image instead of editing an existing one. They can become clean backgrounds, placeholders, wallpapers, masks, or simple assets for external design tools.</string>
     <string name="help_tip_gradients_step_1">Choose the gradient type and set the important colors first.</string>
     <string name="help_tip_gradients_step_2">Adjust direction, stops, smoothness, and output size for the target use case.</string>
+    <string name="help_tip_gradients_favorites">In the gradient palette editor, tap the bookmark to keep a gradient in Favorites. Drag favorites to reorder them. Applied gradients also appear in Recently used.</string>
     <string name="help_tip_gradients_step_3">Export in a format that matches the destination, usually PNG for clean generated graphics.</string>
     <string name="help_tip_mesh_gradients_collection_title">Use mesh gradient collections</string>
     <string name="help_tip_mesh_gradients_collection_subtitle">Download available mesh gradient resources and share selected images</string>
@@ -877,6 +885,7 @@
     <string name="help_tip_setting_hugging_face_host_step_1">Open Settings → Behavior → Hugging Face Host and enter the mirror host, for example hf-mirror.com. Confirm and try the download again.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Use Reset in the host dialog to download from huggingface.co again.</string>
     <string name="help_tip_ai_models_step_1">Read the model description before downloading; choose the model that names your actual problem, such as compression, noise, halftone, blur, or background removal.</string>
+    <string name="help_tip_ai_models_ram">Check the recommended RAM on the model card. If your device has less memory, try a lighter model or a smaller image first.</string>
     <string name="help_tip_ai_models_step_2">Start with a smaller or more specific model when testing a new image type, then compare with heavier models only if the result is not good enough.</string>
     <string name="help_tip_ai_models_step_3">Keep only models you really use, because downloaded and imported models can take noticeable storage space.</string>
     <string name="help_tip_ai_models_page_2_title">Understand model families</string>
@@ -932,6 +941,7 @@
     <string name="help_tip_noise_generation_description">Noise generation creates new images from parameters, so small changes can produce very different results. It is useful for textures, masks, overlays, placeholders, or testing compression with detailed patterns.</string>
     <string name="help_tip_noise_generation_step_1">Choose a noise type and output size before tuning fine details.</string>
     <string name="help_tip_noise_generation_step_2">Adjust scale, intensity, colors, or seed until the pattern fits the target use.</string>
+    <string name="help_tip_noise_generation_shuffle">Tap Shuffle beside the seed to try another pattern with the same settings. To repeat a result, keep the same seed and turn off randomization after saving.</string>
     <string name="help_tip_noise_generation_step_3">Save useful results and write down the parameters if you need to recreate the texture later.</string>
     <string name="help_tip_generated_asset_resolution_title">Generated asset resolution</string>
     <string name="help_tip_generated_asset_resolution_subtitle">Pick output size before generating gradients, noise, wallpapers, SVG-like art, or textures</string>
@@ -5960,6 +5970,7 @@
     <string name="gallery_ocr_search_hint">File name or text</string>
     <string name="help_tip_gallery_ocr_setup">Turn on text search, allow access to photos, and let the app download the models and index your images.</string>
     <string name="help_tip_gallery_ocr_query">Open the gallery and enter a word or phrase that appears in the image.</string>
+    <string name="help_tip_gallery_ocr_progress">If a photo is missing, check the album, the active category and the indexing progress in Search settings. Use IMG* for names starting with IMG or *.png for names ending in .png. Remove the asterisk to search the text in photos.</string>
     <string name="help_tip_gallery_ocr_assistant">In Assistant, ask for a specific inscription or for photos with any text. You can combine this with an album or date range.</string>
     <string name="gallery_search_content_hint">File name, description or text</string>
     <string name="gallery_search_auto">Semantic photo search</string>
@@ -6044,6 +6055,7 @@
     <string name="help_tip_gallery_search_people_title">Group photos by person</string>
     <string name="help_tip_gallery_search_people_description">Turn on Group people in Semantic photo search settings. After the one-time model download, faces are grouped during background photo preparation. Open People groups beside the automatic categories. The list follows the selected album. Recognition can make mistakes.</string>
     <string name="help_tip_gallery_search_people_step_1">Tap a photo to open the group. Tap Add name or the existing name to edit it. Above the photos, tap the group name to return to all groups or hold it for settings. To merge groups manually, open Merge, select other groups of the same person and tap Apply. With Group people on, enter a saved name in the main search to find that person’s photos in the selected album.</string>
+    <string name="help_tip_gallery_people_threshold">If a group mixes different people, open its settings and increase Face similarity. If one person appears in several groups, lower it. Save to update the group.</string>
     <string name="help_tip_gallery_search_people_step_2">In Faces in group, tap a face to choose the cover. The trash button excludes only that face. The photo stays in the group if it contains another face from the same group. Tap the restore button on a dimmed face to undo its exclusion. Turn on Restore excluded faces to return previously excluded faces. Tap Save to apply your edits; closing the editor cancels them.</string>
     <string name="help_tip_gallery_search_people_step_3">Hide group removes a group from the main list. Open Hidden groups above the grid to browse them without scrolling through the other groups. To restore one, tap its name or hold the card, then tap Restore group. Your current edits are saved before hiding, restoring or merging the group.</string>
     <string name="help_tip_gallery_search_people_step_4">With Group people on, photo search and custom categories with reference photos also compare faces. This helps find a person in different surroundings or clothing. Turning grouping off keeps its data. Deleting search data removes people groups and their settings; original photos are kept.</string>
@@ -6121,6 +6133,7 @@
     <string name="help_tip_stitching_modes_page_title">Choose how images join</string>
     <string name="help_tip_stitching_modes_description">Use Image Stitching to combine photos side by side horizontally or place them one below another vertically. Manual horizontal, vertical and grid layouts do not require overlap or shared detail. Only Panorama and Screenshot matching modes need overlapping content between neighboring images.</string>
     <string name="help_tip_stitching_modes_step_1">Choose images in reading order and reorder them before fine tuning. For screenshots, keep a recognizable overlap between captures.</string>
+    <string name="help_tip_stitching_lightglue">For overlapping photos or screenshots, choose Auto, Panorama or Screenshot and enable Smart matching. ALIKED and LightGlue use details common to adjacent images. Keep a visible overlap between shots.</string>
     <string name="help_tip_stitching_modes_step_2">Use a strip or grid when exact order matters more than automatic alignment. Choose the scale direction and alignment to handle different sizes.</string>
     <string name="help_tip_stitching_modes_step_3">If automatic joining fails, remove an unrelated frame or choose a manual layout. Repeated patterns and moving subjects can confuse matching.</string>
     <string name="help_tip_stitching_modes_page_2_title">Spacing, seams, and output size</string>
@@ -6162,6 +6175,7 @@
     <string name="help_tip_compression_lab_description">Compression Lab compares candidate formats on a selected reference image. Quality numbers are encoder-specific: JPEG 85 and another codec at 85 do not promise the same fidelity or file size.</string>
     <string name="help_tip_compression_lab_step_1">Select source images, choose the reference, and enable the formats you want to compare. Run comparison after changing the selection or strategy.</string>
     <string name="help_tip_compression_lab_step_2">Fixed quality uses the chosen encoder quality. Smallest at quality searches for a smaller file meeting the SSIM target. Best under size searches within the byte budget.</string>
+    <string name="help_tip_compression_lpips">Turn on LPIPS before running the comparison. Among files of similar size, a lower LPIPS score means the result looks closer to the original. Check small text and fine lines in the preview.</string>
     <string name="help_tip_compression_lab_step_3">If a target cannot be reached, the result is marked accordingly. Lossless or fixed-setting encoders may not expose a useful quality range.</string>
     <string name="help_tip_compression_lab_page_2_title">Interpret results before export</string>
     <string name="help_tip_compression_lab_page_2_description">SSIM measures structural similarity and PSNR measures pixel error against the source. Larger values generally mean closer reconstruction, but neither score replaces looking at text, faces, gradients, or transparent edges.</string>
@@ -6184,6 +6198,7 @@
     <string name="help_tip_code_preview_step_1">Paste a focused example and choose the language and syntax theme. Remove private values from the text before sharing the image.</string>
     <string name="help_tip_code_preview_step_2">Set font size and line wrapping. Without wrapping, one long line can make the entire output unusually wide.</string>
     <string name="help_tip_code_preview_step_3">Toggle line numbers, file name, and decorative window buttons according to the context. These labels become part of the image.</string>
+    <string name="help_tip_code_preview_history">Use Undo and Redo to compare changes to the preview.</string>
     <string name="help_tip_code_preview_page_2_title">Canvas, shadow, and export</string>
     <string name="help_tip_code_preview_page_2_description">Inner padding separates code from the window border; outer padding separates the window from the canvas. Window and canvas corner radii are independent.</string>
     <string name="help_tip_code_preview_page_2_step_1">Choose the background colors and adjust rotation or shadow only after the code is readable. Leave enough outer space for a rotated card.</string>
@@ -6208,6 +6223,7 @@
     <string name="help_tip_color_tools_description">Color Tools collects several views of the selected color: numeric information, mixing, harmonies, shades, and a histogram tool. A numeric color needs its color model to be meaningful; a HEX value is not an HSV triplet.</string>
     <string name="help_tip_color_tools_step_1">Choose the reference color and inspect its values. When copying a value elsewhere, check the expected model and whether alpha is included.</string>
     <string name="help_tip_color_tools_step_2">Use harmonies for related or contrasting colors and shades for lighter or darker variants. Judge the colors together on the intended background.</string>
+    <string name="help_tip_color_tools_export">Expand color harmonies or mixing and tap the export button. Choose a palette format and save the file, or tap Copy to get the HEX values.</string>
     <string name="help_tip_color_tools_step_3">Pin the selected color if you want to keep it visible while scrolling through the tools. Use Pick color from image for a reference sampled from a photograph.</string>
     <string name="help_tip_palette_pdf_title">Export a palette as a PDF</string>
     <string name="help_tip_palette_pdf_subtitle">Make a printable color sheet from an image or a palette file</string>
@@ -6263,6 +6279,7 @@
     <string name="help_tip_drawing_workflow_page_title">Make useful annotations</string>
     <string name="help_tip_drawing_workflow_description">Use Draw to annotate a screenshot or photo. Choose an arrow path to point at a detail, or Text mode to add a caption. Set the text and its font in the drawing controls; the interface font setting does not change text rendered into an image.</string>
     <string name="help_tip_drawing_workflow_step_1">Open Draw and select the image. Choose an arrow in the path controls for a pointer, or Text in the drawing modes for a caption. Set a readable line width, text and font before placing the marks.</string>
+    <string name="help_tip_drawing_gradient_lines">To draw a multicolor dashed line, choose a gradient for the stroke and select Dashed or Dot Dashed in line styles. For Dashed, adjust the dash size.</string>
     <string name="help_tip_drawing_workflow_step_2">Use a color that remains distinguishable over both light and dark parts of the image. Avoid hiding the detail you are explaining.</string>
     <string name="help_tip_drawing_workflow_step_3">Use undo while refining individual marks. For a reusable composition with editable text and layers, choose Markup Layers instead.</string>
     <string name="help_tip_drawing_workflow_step_4">Choose output format and quality after editing. Default line width, color, path mode, magnifier, and orientation lock are available in drawing settings.</string>
@@ -6373,6 +6390,8 @@
     <string name="help_tip_markup_projects_page_2_title">Editable project versus final image</string>
     <string name="help_tip_markup_projects_page_2_description">A markup project retains the composition for later editing, while a rendered image records the visible result. Keeping both makes later text or layout changes much easier.</string>
     <string name="help_tip_markup_projects_page_2_step_1">Arrange layers intentionally and check the selected layer before changing position, size, or text. Higher layers can hide content below.</string>
+    <string name="help_tip_markup_layer_handles">Select a layer and drag its handles to resize or rotate it. Drag inside the layer to move it.</string>
+    <string name="help_tip_markup_text_spacing">For a text layer, adjust letter spacing, word spacing and line spacing. Use Justify to align a paragraph to both edges of the text box.</string>
     <string name="help_tip_markup_projects_page_2_step_2">Keep required source assets available and save the editable project before making a flattened export.</string>
     <string name="help_tip_markup_projects_page_2_step_3">Inspect the exported image at the intended size. A screenshot of the editor is not equivalent to rendering the composition.</string>
     <string name="help_tip_ocr_page_2_title">Recognition is an estimate</string>
@@ -6567,10 +6586,12 @@
     <string name="help_tip_gif_from_images_description">To build a GIF from several photos, choose Images to GIF. GIF uses a limited color palette. Change FPS (frames per second) to change the delay between frames: higher FPS means a shorter delay. Extra crossfade frames smooth transitions and increase the frame count.</string>
     <string name="help_tip_gif_from_images_step_1">Select images, then reorder, add or remove them in the frame carousel.</string>
     <string name="help_tip_gif_from_images_step_2">Set output dimensions or use the first frame’s size. Set FPS, repeat count and quality. If earlier images remain visible behind later ones, enable Don’t stack frames; add crossfade frames only when a blended transition is wanted.</string>
+    <string name="help_tip_gif_from_images_rife">To smooth motion between photos in Images to GIF, enable Smooth animation ×2 and download RIFE. It generates intermediate frames and keeps the duration. For a slideshow of unrelated photos, use a crossfade instead.</string>
     <string name="help_tip_gif_from_images_step_3">Save and play the result in its destination app; large dimensions and many frames increase memory use.</string>
     <string name="help_tip_gif_merge_clips_description">Merging appends complete animation clips into a single GIF. Clip order, reverse playback and boomerang are set before export; this does not place animations side by side.</string>
     <string name="help_tip_gif_merge_clips_step_1">Choose at least two GIF files and arrange them in the clip list. Set Reverse or Boomerang for individual clips when needed.</string>
     <string name="help_tip_gif_merge_clips_step_2">Normalize frame size to fit clips to the largest dimensions, or turn normalization off to keep original scale. Set the pause between clips and repeat count.</string>
+    <string name="help_tip_animation_rife">For smoother motion, enable Smooth animation ×2 and download RIFE. It inserts intermediate frames without changing the duration. Check scene cuts in the result and turn it off if you see double edges.</string>
     <string name="help_tip_gif_merge_clips_step_3">Save the animation and check each join: a pause, reversed clip or extra return sequence changes the overall duration.</string>
     <string name="help_tip_gif_to_apng_description">APNG stores full-color animated frames with alpha. Converting to it preserves the available decoded pixels but cannot restore colors or transparency already lost in the source.</string>
     <string name="help_tip_gif_to_apng_step_1">Choose the dedicated GIF to APNG mode and add the source animations. Several selected files are conversions, not a merge.</string>
@@ -6676,6 +6697,12 @@
     <string name="help_tip_ocr_extract_preview_step_1">Choose an image or use the camera, then crop unnecessary background and straighten the text.</string>
     <string name="help_tip_ocr_extract_preview_step_2">Select the recognition provider and its language data or model. Download missing data before working offline; use the available recognition settings for that provider.</string>
     <string name="help_tip_ocr_extract_preview_step_3">Run recognition and proofread numbers, names and line breaks before copying or sharing the text.</string>
+    <string name="help_tip_ocr_select_text">To copy just a few words, tap Select text and highlight them on the image. If a line is cut off, tap the crop button, include the whole line and run recognition again.</string>
+    <string name="help_tip_ocr_latex_title">Recognize a formula as LaTeX</string>
+    <string name="help_tip_ocr_latex_description">Copy a formula from a photo or screenshot with Pix2Text INT8</string>
+    <string name="help_tip_ocr_latex_step_1">Open the image in Recognize Text. Crop it to one formula, leaving space around fractions, exponents and subscripts.</string>
+    <string name="help_tip_ocr_latex_step_2">Choose LaTeX as the recognition engine. Download Pix2Text INT8 the first time, then start recognition.</string>
+    <string name="help_tip_ocr_latex_step_3">Check the brackets, signs and indices before copying the LaTeX code. Use the crop button to select another formula on the same page.</string>
     <string name="help_tip_ocr_batch_text_file_description">Write to file processes multiple images and combines recognized text into one text document. It is useful for a set of scanned pages, but the output does not preserve the original page layout.</string>
     <string name="help_tip_ocr_batch_text_file_step_1">Choose the page images and check the list before processing. Remove files that should not contribute to the text.</string>
     <string name="help_tip_ocr_batch_text_file_step_2">Choose the OCR provider and its required languages or model, then download missing data if requested.</string>
@@ -7691,8 +7718,14 @@
     <string name="help_tip_ai_cleanup_subtitle">SCUNet, FBCNN and models for specific defects</string>
     <string name="help_tip_ai_cleanup_description">Noise, JPEG blocks, motion blur, banding and halftone patterns are different problems. A model trained for one of them can damage useful detail when applied to another. Start with one correction, then judge whether another is needed.</string>
     <string name="help_tip_ai_cleanup_step_1">For JPEG blocks try FBCNN or a DeJPEG model. For grain try SCUNet or a denoising model; match Color and Grayscale variants to the image.</string>
+    <string name="help_tip_ai_cleanup_models">For noise in phone photos, try NAFNet SIDD (Width 32). For compression artifacts in a frame taken from a video, try DeH264 (RealPLKSR).</string>
     <string name="help_tip_ai_cleanup_step_2">For blur, rain, halftone or banding, read the specific model description instead of using a general upscaler. FBCNN exposes a strength control for comparing gentler and stronger cleanup.</string>
     <string name="help_tip_ai_cleanup_step_3">Check text, hair, fine patterns and skin at normal viewing size. Avoid repeatedly denoising the same saved image when it starts to lose texture.</string>
+    <string name="help_tip_ai_scratches_title">Remove scratches from old photos</string>
+    <string name="help_tip_ai_scratches_description">Find scratches automatically and fill them with LaMa</string>
+    <string name="help_tip_ai_scratches_step_1">Open the scan in AI Tools and choose Old Photo Scratch Removal. Download the required models.</string>
+    <string name="help_tip_ai_scratches_step_2">Run a preview. The model detects scratches and LaMa fills those areas using the surrounding image.</string>
+    <string name="help_tip_ai_scratches_step_3">Zoom in on faces, hair and handwriting. If fine lines disappear, open the original in Draw → Heal Spot and paint over just the scratches.</string>
     <string name="help_tip_ai_colorization_title">Colorize a black-and-white photo</string>
     <string name="help_tip_ai_colorization_subtitle">DDColor, DDColor Tiny and DDColor Artistic</string>
     <string name="help_tip_ai_colorization_description">Colorizers predict plausible colors from grayscale contents. They cannot recover the original colors with certainty: clothing, objects and skin tones may differ from the real scene.</string>
@@ -7717,6 +7750,11 @@
     <string name="help_tip_ai_document_cleanup_step_1">Use Document Scanner or Crop to isolate the page. Try UVDOC Grid when the paper is curved rather than simply rotated.</string>
     <string name="help_tip_ai_document_cleanup_step_2">Try DocShadow SD7K for shadows crossing text or uneven lighting. Check fine letters, tables and pale markings in the preview before saving.</string>
     <string name="help_tip_ai_document_cleanup_step_3">Pass the cleaned image to Recognize Text or Images to PDF. If the source is blurred or cropped, retake it rather than expecting cleanup to recreate missing text.</string>
+    <string name="help_tip_ai_line_art_title">Line art with Informative Drawings</string>
+    <string name="help_tip_ai_line_art_description">Turn a photo into a drawing with Contour, Anime or OpenSketch</string>
+    <string name="help_tip_ai_line_art_step_1">Open the photo in AI Tools and search for Informative Drawings. Start with Contour.</string>
+    <string name="help_tip_ai_line_art_step_2">Preview the same photo with Anime or OpenSketch to compare how the models trace edges and fine details.</string>
+    <string name="help_tip_ai_line_art_step_3">If the background adds too many lines, crop the original around the subject and run the selected model again.</string>
     <string name="help_tip_ai_style_transfer_title">Neural style transfer</string>
     <string name="help_tip_ai_style_transfer_subtitle">Arbitrary Style Transfer, MicroAST, AesFA and VGG19 Optimization</string>
     <string name="help_tip_ai_style_transfer_description">A separate style reference guides the textures and painterly appearance of each selected source image. Choose a style-transfer model and the reference image before previewing the result. Written image-generation prompts are not used.</string>
@@ -7744,6 +7782,7 @@
     <string name="help_tip_ai_inpainting_subtitle">Paint the area to fill and compare it with the surrounding image</string>
     <string name="help_tip_ai_inpainting_description">In Draw, Spot Heal can use downloaded LaMa inpainting instead of the OpenCV method. It fills a painted area using its surroundings. The result is generated content and cannot reveal what was originally behind an object.</string>
     <string name="help_tip_ai_inpainting_step_1">Open Draw → Spot Heal, enable generative inpainting and download LaMa if prompted. Paint the unwanted object with a small margin around its edge.</string>
+    <string name="help_tip_ai_inpainting_manual">For several spots, turn on Apply manually, mark the areas with the brush and tap Apply once to fill them together.</string>
     <string name="help_tip_ai_inpainting_step_2">Inspect repeated patterns, lines and nearby subjects. Undo and refine the mask if the fill distorts them; smaller, separate repairs are often easier to control.</string>
     <string name="help_tip_ai_inpainting_step_3">LaMa settings let you limit processing resolution and choose worker threads. In AI Tools, Watermark Remover combines automatic mark detection with LaMa; always inspect what its mask removed.</string>
     <string name="help_tip_ai_gallery_title">Find photos using AI</string>

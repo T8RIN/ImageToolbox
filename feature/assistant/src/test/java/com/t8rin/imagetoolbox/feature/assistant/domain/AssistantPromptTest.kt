@@ -249,6 +249,40 @@ class AssistantPromptTest {
     }
 
     @Test
+    fun generalAnswerUsesOnlyTheLastTurnAndMeasuredFileDetails() {
+        val request = AssistantRequest(
+            query = "What size is the file?",
+            language = "en",
+            context = AssistantScreenContext(selectedUris = listOf("content://private/photo"))
+        )
+        val prompt = assistantGeneralPrompt(
+            request = request,
+            history = listOf(
+                AssistantMessage(
+                    id = 1,
+                    question = "First turn",
+                    answer = AssistantAnswer("Old reply"),
+                    context = AssistantScreenContext()
+                ),
+                AssistantMessage(
+                    id = 2,
+                    question = "Last turn",
+                    answer = AssistantAnswer("Last reply"),
+                    context = AssistantScreenContext()
+                )
+            ),
+            model = AssistantModel.VisionLite,
+            context = "File size 423 KB"
+        )
+        assertTrue(prompt.contains(request.query))
+        assertTrue(prompt.contains("Last reply"))
+        assertTrue(prompt.contains("File size 423 KB"))
+        assertFalse(prompt.contains("Old reply"))
+        assertFalse(prompt.contains("content://private/photo"))
+        assertFalse(prompt.contains("<|image_pad|>"))
+    }
+
+    @Test
     fun earlierAttachmentsDoNotBecomeCurrentImagesOrExposeTheirUris() {
         val prompt = assistantPrompt(
             grounding = "Help with ImageToolbox.",

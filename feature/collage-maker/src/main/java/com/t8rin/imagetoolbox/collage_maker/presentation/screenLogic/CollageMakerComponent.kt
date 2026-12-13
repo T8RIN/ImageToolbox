@@ -126,9 +126,9 @@ class CollageMakerComponent @AssistedInject internal constructor(
         savedLibrary.set(library.copy(styles = library.styles.filterNot { it.name == name }))
     }
 
-    fun applyStyle(style: CollageStyle, includeLayout: Boolean) {
-        beginPendingHistoryTransaction()
-        if (includeLayout && style.imageCount == uris.orEmpty().size) {
+    fun applyStyle(style: CollageStyle, includeLayout: Boolean) = updateWithHistory {
+        val imageCount = uris.orEmpty().size
+        if (includeLayout && style.imageCount == imageCount) {
             style.layoutId?.let { id ->
                 CollageLayoutStore.getLayout(
                     layoutId = id,
@@ -140,13 +140,11 @@ class CollageMakerComponent @AssistedInject internal constructor(
                 }
             }
         }
-        val updated = style.applyTo(params, uris.orEmpty().size)
+        val updated = style.applyTo(params, imageCount)
         resetChangedFit(updated.slotStyles)
         updateParams(updated)
         _backgroundColor.value = Color(style.backgroundColor)
         backgroundGradient = style.gradient
-        registerChanges()
-        schedulePendingHistoryCommit()
     }
 
     fun slotStyle(index: Int): CollageSlotStyle = params.slotStyles.getOrNull(index)
@@ -182,18 +180,20 @@ class CollageMakerComponent @AssistedInject internal constructor(
     }
 
     private fun resetChangedFit(styles: List<CollageSlotStyle>) {
-        val changed = styles.indices.filter { slotStyle(it).fit != styles[it].fit }
-        if (changed.isEmpty()) return
-        _collageState.value = collageState?.let { state ->
-            state.copy(
-                images = state.images.map {
-                    if (it.index in changed) it.copy(
-                        matrixValues = emptyList(),
-                        userAllowedEmptySpace = styles[it.index].fit
-                    ) else it
-                }
-            )
+        val state = collageState ?: return
+        val changed = styles.indices.filterTo(mutableSetOf()) {
+            slotStyle(it).fit != styles[it].fit
         }
+        if (changed.isEmpty()) return
+
+        _collageState.value = state.copy(
+            images = state.images.map { image ->
+                if (image.index in changed) image.copy(
+                    matrixValues = emptyList(),
+                    userAllowedEmptySpace = styles[image.index].fit
+                ) else image
+            }
+        )
     }
 
     fun setShadowRadius(value: Float) = updateDecoration(
@@ -523,29 +523,22 @@ class CollageMakerComponent @AssistedInject internal constructor(
         val current = _uris.value ?: return
         if (index !in current.indices || current[index] == uri) return
 
-        beginPendingHistoryTransaction()
-        _uris.update { current ->
-            val list = current?.toMutableList() ?: return@update current
-            if (index in list.indices) {
-                list[index] = uri
-                list
-            } else current
+        updateWithHistory {
+            _uris.value = current.toMutableList().apply { set(index, uri) }
+            _collageState.update { state ->
+                state?.copy(
+                    images = state.images.map { image ->
+                        if (image.index == index) {
+                            image.copy(
+                                uri = uri.toString(),
+                                matrixValues = emptyList(),
+                                userAllowedEmptySpace = false
+                            )
+                        } else image
+                    }
+                )
+            }
         }
-        _collageState.update { state ->
-            state?.copy(
-                images = state.images.map { image ->
-                    if (image.index == index) {
-                        image.copy(
-                            uri = uri.toString(),
-                            matrixValues = emptyList(),
-                            userAllowedEmptySpace = false
-                        )
-                    } else image
-                }
-            )
-        }
-        registerChanges()
-        schedulePendingHistoryCommit()
     }
 
     fun addImages(uris: List<Uri>) {
@@ -560,32 +553,30 @@ class CollageMakerComponent @AssistedInject internal constructor(
             )
             return
         }
-        val updated = current + uris
-
-        finalizePendingHistoryTransaction()
-        beginPendingHistoryTransaction()
-        _uris.update { updated }
-        _collageState.update { null }
-        pendingLayoutCorrectionImageCount = updated.size
-        registerChanges()
+        updateImages(current + uris)
     }
 
     fun removeImageAt(index: Int) {
         val current = _uris.value ?: return
         if (index !in current.indices) return
-        val updated = current.toMutableList().apply {
-            removeAt(index)
-        }
 
-        finalizePendingHistoryTransaction()
-        beginPendingHistoryTransaction()
-        updateParams(
-            params.copy(
-                slotStyles = current.indices.filter { it != index }.map(::slotStyle),
-                slotBorderGradients = current.indices.filter { it != index }
-                    .map(::slotBorderGradient)
+        val remaining = current.indices.filter { it != index }
+        updateImages(
+            updated = remaining.map(current::get),
+            updatedParams = params.copy(
+                slotStyles = remaining.map(::slotStyle),
+                slotBorderGradients = remaining.map(::slotBorderGradient)
             )
         )
+    }
+
+    private fun updateImages(
+        updated: List<Uri>,
+        updatedParams: CollageParams? = null
+    ) {
+        finalizePendingHistoryTransaction()
+        beginPendingHistoryTransaction()
+        updatedParams?.let(::updateParams)
         _uris.update { updated }
         _collageState.update { null }
         pendingLayoutCorrectionImageCount = updated.size.takeIf { it > 0 }

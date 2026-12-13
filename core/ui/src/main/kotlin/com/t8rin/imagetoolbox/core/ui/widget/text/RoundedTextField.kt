@@ -76,7 +76,6 @@ import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.animateContentSizeNoClip
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
 @Composable
@@ -86,12 +85,22 @@ fun rememberTextFieldState(
 ): TextFieldState {
     val state = remember { TextFieldState(value) }
     val onChange by rememberUpdatedState(onValueChange)
+    var lastText by remember { mutableStateOf(value) }
 
     LaunchedEffect(value) {
-        if (state.text.toString() != value) {
+        if (value != lastText) {
+            lastText = value
             state.setTextAndPlaceCursorAtEnd(value)
         }
-        snapshotFlow { state.text.toString() }.drop(1).collect { onChange(it) }
+    }
+
+    LaunchedEffect(state) {
+        snapshotFlow { state.text.toString() }.collect { text ->
+            if (text != lastText) {
+                lastText = text
+                onChange(text)
+            }
+        }
     }
 
     return state

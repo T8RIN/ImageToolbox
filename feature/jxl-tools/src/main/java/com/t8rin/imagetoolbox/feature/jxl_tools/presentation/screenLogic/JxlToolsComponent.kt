@@ -564,6 +564,14 @@ class JxlToolsComponent @AssistedInject internal constructor(
         _isSaving.value = false
     }
 
+    private suspend fun shareResults(results: List<String?>) {
+        val uris = results.filterNotNull()
+        if (uris.isNotEmpty()) {
+            shareProvider.shareUris(uris)
+            AppToastHost.showConfetti()
+        }
+    }
+
     fun performSharing() {
         savingJob = trackProgress {
             _isSaving.value = true
@@ -594,8 +602,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                         )
                     }
 
-                    shareProvider.shareUris(results.filterNotNull())
-                    AppToastHost.showConfetti()
+                    shareResults(results)
                 }
 
                 is Screen.JxlTools.Type.JxlToJpeg -> {
@@ -622,19 +629,16 @@ class JxlToolsComponent @AssistedInject internal constructor(
                         )
                     }
 
-                    shareProvider.shareUris(results.filterNotNull())
-                    AppToastHost.showConfetti()
+                    shareResults(results)
                 }
 
                 is Screen.JxlTools.Type.JxlToImage -> {
                     _left.value = -1
-                    val positions =
-                        imageFrames.getFramePositions(convertedImageUris.size).map { it - 1 }
-                    val uris = convertedImageUris.filterIndexed { index, _ ->
-                        index in positions
+                    val uris = imageFrames.selectFrom(convertedImageUris)
+                    if (uris.isNotEmpty()) {
+                        shareProvider.shareUris(uris)
+                        AppToastHost.showConfetti()
                     }
-                    shareProvider.shareUris(uris)
-                    AppToastHost.showConfetti()
                 }
 
                 is Screen.JxlTools.Type.ImageToJxl -> {
@@ -683,8 +687,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                         _done.update { it + 1 }
                         updateProgress(done = done, total = left)
                     }
-                    shareProvider.shareUris(results.filterNotNull())
-                    AppToastHost.showConfetti()
+                    shareResults(results)
                 }
 
                 is Screen.JxlTools.Type.JxlToApng -> {
@@ -702,8 +705,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                         _done.update { it + 1 }
                         updateProgress(done = done, total = left)
                     }
-                    shareProvider.shareUris(results.filterNotNull())
-                    AppToastHost.showConfetti()
+                    shareResults(results)
                 }
 
                 is Screen.JxlTools.Type.JxlToWebp -> {
@@ -724,8 +726,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
                         _done.update { it + 1 }
                         updateProgress(done = done, total = left)
                     }
-                    shareProvider.shareUris(results.filterNotNull())
-                    AppToastHost.showConfetti()
+                    shareResults(results)
                 }
 
                 is Screen.JxlTools.Type.MergeJxl -> {

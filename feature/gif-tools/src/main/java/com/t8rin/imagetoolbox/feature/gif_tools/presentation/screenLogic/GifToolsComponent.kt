@@ -686,13 +686,11 @@ class GifToolsComponent @AssistedInject internal constructor(
 
                 is Screen.GifTools.Type.GifToImage -> {
                     _left.value = -1
-                    val positions =
-                        gifFrames.getFramePositions(convertedImageUris.size).map { it - 1 }
-                    val uris = convertedImageUris.filterIndexed { index, _ ->
-                        index in positions
+                    val uris = gifFrames.selectFrom(convertedImageUris)
+                    if (uris.isNotEmpty()) {
+                        shareProvider.shareUris(uris)
+                        AppToastHost.showConfetti()
                     }
-                    shareProvider.shareUris(uris)
-                    AppToastHost.showConfetti()
                 }
 
                 is Screen.GifTools.Type.ImageToGif -> {

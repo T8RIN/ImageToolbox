@@ -551,7 +551,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Bolt,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Compress(),
-            pageTitle = R.string.compress_pdf,
             description = R.string.help_tip_pdf_compression_description,
             steps = listOf(
                 R.string.help_tip_pdf_compression_step_1,
@@ -566,7 +565,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.BubbleDelete,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.RemoveAnnotations(),
-            pageTitle = R.string.remove_annotations,
             description = R.string.help_tip_pdf_annotation_cleanup_description,
             steps = listOf(
                 R.string.help_tip_pdf_annotation_cleanup_step_1,
@@ -581,7 +579,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ExifEdit,
             category = filesAndMetadata,
             deepLink = Screen.EditExif(),
-            pageTitle = R.string.edit_exif,
             description = R.string.help_tip_metadata_editing_description,
             steps = listOf(
                 R.string.help_tip_metadata_editing_step_1,
@@ -596,7 +593,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Speed,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.CacheAutoClearLimit),
-            pageTitle = R.string.cache_auto_clear_limit,
             description = R.string.help_tip_cache_cleanup_description,
             steps = listOf(
                 R.string.help_tip_cache_cleanup_step_1,
@@ -656,7 +652,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.PaletteBox,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.AppThemes),
-            pageTitle = R.string.app_themes,
             description = R.string.help_tip_setting_app_themes_description,
             steps = listOf(
                 R.string.help_tip_setting_app_themes_step_1,
@@ -671,7 +666,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Texture,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.AppBackground),
-            pageTitle = R.string.app_background,
             description = R.string.help_tip_setting_app_background_description,
             steps = listOf(
                 R.string.help_tip_setting_app_background_step_1,
@@ -890,6 +884,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_gallery_search_people_description,
                     steps = listOf(
                         R.string.help_tip_gallery_search_people_step_1,
+                        R.string.help_tip_gallery_people_threshold,
                         R.string.help_tip_gallery_search_people_step_2,
                         R.string.help_tip_gallery_search_people_step_3,
                         R.string.help_tip_gallery_search_people_step_4,
@@ -941,11 +936,10 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.TextSearch,
             category = gettingStarted,
             deepLink = Screen.Settings(targetSetting = Setting.GalleryOcr),
-            pageTitle = R.string.gallery_ocr,
-            description = R.string.gallery_ocr_sub,
             steps = listOf(
                 R.string.help_tip_gallery_ocr_setup,
                 R.string.help_tip_gallery_ocr_query,
+                R.string.help_tip_gallery_ocr_progress,
                 R.string.help_tip_gallery_ocr_assistant
             )
         ),
@@ -956,8 +950,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ImageSearch,
             category = gettingStarted,
             deepLink = Screen.Settings(targetSetting = Setting.UseGalleryStyleSelection),
-            pageTitle = R.string.gallery_style_selection,
-            description = R.string.gallery_style_selection_sub,
             steps = listOf(R.string.help_tip_gallery_style_selection)
         ),
         tip(
@@ -967,7 +959,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ImagesMode,
             category = gettingStarted,
             deepLink = Screen.Settings(targetSetting = Setting.RememberGalleryDisplaySettings),
-            pageTitle = R.string.remember_gallery_display_settings,
             description = R.string.help_tip_setting_remember_gallery_display_settings_description,
             steps = listOf(
                 R.string.help_tip_setting_remember_gallery_display_settings_step_1,
@@ -996,8 +987,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.StadiaController,
             category = gettingStarted,
             deepLink = Screen.ArcadeGames(),
-            pageTitle = R.string.arcade_games,
-            description = R.string.arcade_games_sub,
             steps = listOf(
                 R.string.help_tip_arcade_games,
                 R.string.help_tip_arcade_catalog,
@@ -1011,8 +1000,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.StadiaController,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ShowLoadingGameButton),
-            pageTitle = R.string.show_loading_game_button,
-            description = R.string.show_loading_game_button_sub,
             steps = listOf(
                 R.string.help_tip_loading_games,
                 R.string.help_tip_loading_game_choice
@@ -1447,6 +1434,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_raw_development_description,
                     steps = listOf(
                         R.string.help_tip_raw_development_step_1,
+                        R.string.help_tip_raw_development_dng,
                         R.string.help_tip_raw_development_step_2,
                         R.string.help_tip_raw_development_step_3
                     )
@@ -1525,6 +1513,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             description = R.string.help_tip_background_edges_description,
             steps = listOf(
                 R.string.help_tip_background_edges_step_1,
+                R.string.help_tip_background_edges_vitmatte,
                 R.string.help_tip_background_edges_step_2,
                 R.string.help_tip_background_edges_step_3
             )
@@ -1570,6 +1559,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             description = R.string.help_tip_watermark_readability_description,
             steps = listOf(
                 R.string.help_tip_watermark_readability_step_1,
+                R.string.help_tip_watermark_filename,
                 R.string.help_tip_watermark_readability_step_2,
                 R.string.help_tip_watermark_readability_step_3
             )
@@ -1611,8 +1601,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Collage,
             category = imageEditing,
             deepLink = Screen.CollageMaker(),
-            pageTitle = R.string.help_tip_collage_project_title,
-            description = R.string.collage_maker_sub,
             steps = listOf(
                 R.string.help_tip_collage_layout,
                 R.string.help_tip_collage_slots,
@@ -1688,12 +1676,11 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Palette,
             category = imageFormats,
             deepLink = Screen.FormatConversion(),
-            pageTitle = R.string.help_tip_export_icc_hdr_title,
-            description = R.string.help_tip_export_icc_hdr_description,
             steps = listOf(
                 R.string.help_tip_export_icc_hdr_step_1,
                 R.string.help_tip_export_icc_hdr_step_2,
-                R.string.help_tip_export_icc_hdr_step_3
+                R.string.help_tip_export_icc_hdr_step_3,
+                R.string.help_tip_export_icc_hdr_details
             )
         ),
         tip(
@@ -1945,7 +1932,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             steps = listOf(
                 R.string.help_tip_compare_preview_step_1,
                 R.string.help_tip_compare_preview_step_2,
-                R.string.help_tip_compare_preview_step_3
+                R.string.help_tip_compare_preview_step_3,
+                R.string.help_tip_compare_lpips
             )
         ),
         tip(
@@ -1970,7 +1958,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.BatchPrediction,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools,
-            pageTitle = R.string.help_tip_pdf_batch_title,
             description = R.string.help_tip_pdf_batch_description,
             steps = listOf(
                 R.string.help_tip_pdf_batch_step_1,
@@ -2032,7 +2019,9 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             description = R.string.help_tip_document_scanner_description,
             steps = listOf(
                 R.string.help_tip_document_scanner_step_1,
+                R.string.help_tip_document_scanner_local,
                 R.string.help_tip_document_scanner_step_2,
+                R.string.help_tip_document_scanner_import,
                 R.string.help_tip_document_scanner_step_3
             )
         ),
@@ -2447,6 +2436,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             steps = listOf(
                 R.string.help_tip_gradients_step_1,
                 R.string.help_tip_gradients_step_2,
+                R.string.help_tip_gradients_favorites,
                 R.string.help_tip_gradients_step_3
             )
         ),
@@ -2508,6 +2498,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_ai_models_description,
                     steps = listOf(
                         R.string.help_tip_ai_models_step_1,
+                        R.string.help_tip_ai_models_ram,
                         R.string.help_tip_ai_models_step_2,
                         R.string.help_tip_ai_models_step_3
                     )
@@ -2530,8 +2521,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Huggingface,
             category = aiTools,
             deepLink = Screen.Settings(targetSetting = Setting.HuggingFaceHost),
-            pageTitle = R.string.hugging_face_host,
-            description = R.string.help_tip_setting_hugging_face_host_description,
             steps = listOf(
                 R.string.help_tip_setting_hugging_face_host_step_1,
                 R.string.help_tip_setting_hugging_face_host_step_2
@@ -2609,8 +2598,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ImageSearch,
             category = aiTools,
             deepLink = Screen.Assistant(),
-            pageTitle = R.string.help_tip_assistant_gallery_title,
-            description = R.string.help_tip_assistant_gallery_description,
             steps = listOf(
                 R.string.help_tip_assistant_gallery_setup,
                 R.string.help_tip_assistant_gallery_refine,
@@ -2662,7 +2649,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Neurology,
             category = aiTools,
             deepLink = Screen.Assistant(),
-            pageTitle = R.string.help_tip_assistant_images_title,
             description = R.string.help_tip_assistant_images_description,
             steps = listOf(
                 R.string.help_tip_assistant_images_step_1,
@@ -2677,7 +2663,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Neurology,
             category = aiTools,
             deepLink = Screen.Assistant(),
-            pageTitle = R.string.help_tip_assistant_downloads_title,
             description = R.string.help_tip_assistant_downloads_description,
             steps = listOf(
                 R.string.help_tip_assistant_downloads_step_1,
@@ -2692,7 +2677,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Neurology,
             category = aiTools,
             deepLink = Screen.AiTools(),
-            pageTitle = R.string.help_tip_ai_upscaling_title,
             description = R.string.help_tip_ai_upscaling_description,
             steps = listOf(
                 R.string.help_tip_ai_upscaling_step_1,
@@ -2707,12 +2691,25 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Neurology,
             category = aiTools,
             deepLink = Screen.AiTools(),
-            pageTitle = R.string.help_tip_ai_cleanup_title,
             description = R.string.help_tip_ai_cleanup_description,
             steps = listOf(
                 R.string.help_tip_ai_cleanup_step_1,
+                R.string.help_tip_ai_cleanup_models,
                 R.string.help_tip_ai_cleanup_step_2,
                 R.string.help_tip_ai_cleanup_step_3
+            )
+        ),
+        tip(
+            id = "ai-scratches",
+            title = R.string.help_tip_ai_scratches_title,
+            subtitle = R.string.help_tip_ai_scratches_description,
+            icon = Icons.Outlined.Neurology,
+            category = aiTools,
+            deepLink = Screen.AiTools(),
+            steps = listOf(
+                R.string.help_tip_ai_scratches_step_1,
+                R.string.help_tip_ai_scratches_step_2,
+                R.string.help_tip_ai_scratches_step_3
             )
         ),
         tip(
@@ -2722,7 +2719,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Neurology,
             category = aiTools,
             deepLink = Screen.AiTools(),
-            pageTitle = R.string.help_tip_ai_colorization_title,
             description = R.string.help_tip_ai_colorization_description,
             steps = listOf(
                 R.string.help_tip_ai_colorization_step_1,
@@ -2737,7 +2733,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Neurology,
             category = aiTools,
             deepLink = Screen.AiTools(),
-            pageTitle = R.string.help_tip_ai_face_restoration_title,
             description = R.string.help_tip_ai_face_restoration_description,
             steps = listOf(
                 R.string.help_tip_ai_face_restoration_step_1,
@@ -2752,7 +2747,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Neurology,
             category = aiTools,
             deepLink = Screen.AiTools(),
-            pageTitle = R.string.help_tip_ai_dehaze_title,
             description = R.string.help_tip_ai_dehaze_description,
             steps = listOf(
                 R.string.help_tip_ai_dehaze_step_1,
@@ -2767,12 +2761,24 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Neurology,
             category = aiTools,
             deepLink = Screen.AiTools(),
-            pageTitle = R.string.help_tip_ai_document_cleanup_title,
             description = R.string.help_tip_ai_document_cleanup_description,
             steps = listOf(
                 R.string.help_tip_ai_document_cleanup_step_1,
                 R.string.help_tip_ai_document_cleanup_step_2,
                 R.string.help_tip_ai_document_cleanup_step_3
+            )
+        ),
+        tip(
+            id = "ai-line-art",
+            title = R.string.help_tip_ai_line_art_title,
+            subtitle = R.string.help_tip_ai_line_art_description,
+            icon = Icons.Outlined.Neurology,
+            category = aiTools,
+            deepLink = Screen.AiTools(),
+            steps = listOf(
+                R.string.help_tip_ai_line_art_step_1,
+                R.string.help_tip_ai_line_art_step_2,
+                R.string.help_tip_ai_line_art_step_3
             )
         ),
         tip(
@@ -2782,7 +2788,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Neurology,
             category = aiTools,
             deepLink = Screen.AiTools(),
-            pageTitle = R.string.help_tip_ai_style_transfer_title,
             description = R.string.help_tip_ai_style_transfer_description,
             steps = listOf(
                 R.string.help_tip_ai_style_transfer_step_1,
@@ -2825,7 +2830,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Neurology,
             category = aiTools,
             deepLink = Screen.EraseBackground(),
-            pageTitle = R.string.help_tip_ai_background_models_title,
             description = R.string.help_tip_ai_background_models_description,
             steps = listOf(
                 R.string.help_tip_ai_background_models_step_1,
@@ -2840,10 +2844,10 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Neurology,
             category = aiTools,
             deepLink = Screen.Draw(),
-            pageTitle = R.string.help_tip_ai_inpainting_title,
             description = R.string.help_tip_ai_inpainting_description,
             steps = listOf(
                 R.string.help_tip_ai_inpainting_step_1,
+                R.string.help_tip_ai_inpainting_manual,
                 R.string.help_tip_ai_inpainting_step_2,
                 R.string.help_tip_ai_inpainting_step_3
             )
@@ -2855,7 +2859,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.TextSearch,
             category = aiTools,
             deepLink = Screen.RecognizeText(),
-            pageTitle = R.string.help_tip_ai_ocr_title,
             description = R.string.help_tip_ai_ocr_description,
             steps = listOf(
                 R.string.help_tip_ai_ocr_step_1,
@@ -2870,7 +2873,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Neurology,
             category = aiTools,
             deepLink = Screen.Gallery,
-            pageTitle = R.string.help_tip_ai_gallery_title,
             description = R.string.help_tip_ai_gallery_description,
             steps = listOf(
                 R.string.help_tip_ai_gallery_step_1,
@@ -2885,7 +2887,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Help,
             category = gettingStarted,
             deepLink = Screen.UsageStatistics,
-            pageTitle = R.string.help_tip_usage_statistics_title,
             description = R.string.help_tip_usage_statistics_description,
             steps = listOf(
                 R.string.help_tip_usage_statistics_step_1,
@@ -2900,7 +2901,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Help,
             category = gettingStarted,
             deepLink = Screen.LibrariesInfo,
-            pageTitle = R.string.help_tip_libraries_licenses_title,
             description = R.string.help_tip_libraries_licenses_description,
             steps = listOf(
                 R.string.help_tip_libraries_licenses_step_1,
@@ -2958,7 +2958,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.RebaseEdit,
             category = creativeTools,
             deepLink = Screen.SvgEditor(),
-            pageTitle = R.string.svg_editor,
             description = R.string.help_tip_svg_editor_description,
             steps = listOf(
                 R.string.help_tip_svg_editor_step_1,
@@ -3006,6 +3005,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             steps = listOf(
                 R.string.help_tip_noise_generation_step_1,
                 R.string.help_tip_noise_generation_step_2,
+                R.string.help_tip_noise_generation_shuffle,
                 R.string.help_tip_noise_generation_step_3
             )
         ),
@@ -3060,6 +3060,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_markup_projects_page_2_description,
                     steps = listOf(
                         R.string.help_tip_markup_projects_page_2_step_1,
+                        R.string.help_tip_markup_text_spacing,
+                        R.string.help_tip_markup_layer_handles,
                         R.string.help_tip_markup_projects_page_2_step_2,
                         R.string.help_tip_markup_projects_page_2_step_3
                     )
@@ -3122,6 +3124,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_stitching_modes_description,
                     steps = listOf(
                         R.string.help_tip_stitching_modes_step_1,
+                        R.string.help_tip_stitching_lightglue,
                         R.string.help_tip_stitching_modes_step_2,
                         R.string.help_tip_stitching_modes_step_3
                     )
@@ -3219,6 +3222,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     steps = listOf(
                         R.string.help_tip_compression_lab_step_1,
                         R.string.help_tip_compression_lab_step_2,
+                        R.string.help_tip_compression_lpips,
                         R.string.help_tip_compression_lab_step_3
                     )
                 ),
@@ -3288,7 +3292,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     steps = listOf(
                         R.string.help_tip_code_preview_step_1,
                         R.string.help_tip_code_preview_step_2,
-                        R.string.help_tip_code_preview_step_3
+                        R.string.help_tip_code_preview_step_3,
+                        R.string.help_tip_code_preview_history
                     )
                 ),
                 page(
@@ -3345,6 +3350,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     steps = listOf(
                         R.string.help_tip_color_tools_step_1,
                         R.string.help_tip_color_tools_step_2,
+                        R.string.help_tip_color_tools_export,
                         R.string.help_tip_color_tools_step_3
                     )
                 )
@@ -3472,7 +3478,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             category = imageEditing,
             deepLink = Screen.Draw(),
             isCompleteWorkflow = true,
-            pageTitle = R.string.help_tip_face_privacy_title,
             description = R.string.help_tip_face_privacy_description,
             steps = listOf(
                 R.string.help_tip_face_privacy_step_1,
@@ -3494,6 +3499,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_drawing_workflow_description,
                     steps = listOf(
                         R.string.help_tip_drawing_workflow_step_1,
+                        R.string.help_tip_drawing_gradient_lines,
                         R.string.help_tip_drawing_workflow_step_2,
                         R.string.help_tip_drawing_workflow_step_3,
                         R.string.help_tip_drawing_workflow_step_4
@@ -3528,7 +3534,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ExifEdit,
             category = filesAndMetadata,
             deepLink = Screen.DeleteExif(),
-            pageTitle = R.string.replace_exif,
             description = R.string.help_tip_exif_replacement_description,
             steps = listOf(R.string.help_tip_exif_replacement_step),
             isCompleteWorkflow = true
@@ -3852,7 +3857,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.ImageCombine,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Merge(),
-            pageTitle = R.string.merge_pdf,
             description = R.string.help_tip_pdf_merge_description,
             steps = listOf(
                 R.string.help_tip_pdf_merge_step_1,
@@ -3867,7 +3871,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.SplitAlt,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Split(),
-            pageTitle = R.string.split_pdf,
             description = R.string.help_tip_pdf_split_selection_description,
             steps = listOf(
                 R.string.help_tip_pdf_split_selection_step_1,
@@ -3882,7 +3885,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.DeleteSweep,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.RemovePages(),
-            pageTitle = R.string.remove_pages_pdf,
             description = R.string.help_tip_pdf_remove_pages_description,
             steps = listOf(
                 R.string.help_tip_pdf_remove_pages_step_1,
@@ -3897,7 +3899,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.SwapVerticalCircle,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Rearrange(),
-            pageTitle = R.string.rearrange_pdf,
             description = R.string.help_tip_pdf_rearrange_description,
             steps = listOf(
                 R.string.help_tip_pdf_rearrange_step_1,
@@ -3912,7 +3913,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Rotate90Cw,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Rotate(),
-            pageTitle = R.string.rotate_pdf,
             description = R.string.help_tip_pdf_rotate_pages_description,
             steps = listOf(
                 R.string.help_tip_pdf_rotate_pages_step_1,
@@ -3927,7 +3927,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.CropSmall,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Crop(),
-            pageTitle = R.string.crop_pdf,
             description = R.string.help_tip_pdf_crop_pages_description,
             steps = listOf(
                 R.string.help_tip_pdf_crop_pages_step_1,
@@ -3942,7 +3941,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Counter,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.PageNumbers(),
-            pageTitle = R.string.page_numbers,
             description = R.string.help_tip_pdf_page_numbers_description,
             steps = listOf(
                 R.string.help_tip_pdf_page_numbers_step_1,
@@ -3957,7 +3955,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.WatermarkAlt,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Watermark(),
-            pageTitle = R.string.watermark_pdf,
             description = R.string.help_tip_pdf_text_watermark_description,
             steps = listOf(
                 R.string.help_tip_pdf_text_watermark_step_1,
@@ -3972,7 +3969,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Stylus,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Signature(),
-            pageTitle = R.string.signature,
             description = R.string.help_tip_pdf_visible_signature_description,
             steps = listOf(
                 R.string.help_tip_pdf_visible_signature_step_1,
@@ -3987,7 +3983,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ShieldLock,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Protect(),
-            pageTitle = R.string.protect_pdf,
             description = R.string.help_tip_pdf_password_protection_description,
             steps = listOf(
                 R.string.help_tip_pdf_password_protection_step_1,
@@ -4002,7 +3997,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.KeyVariant,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Unlock(),
-            pageTitle = R.string.unlock_pdf,
             description = R.string.help_tip_pdf_unlock_password_description,
             steps = listOf(
                 R.string.help_tip_pdf_unlock_password_step_1,
@@ -4017,7 +4011,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.FilterBAndW,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Grayscale(),
-            pageTitle = R.string.grayscale,
             description = R.string.help_tip_pdf_grayscale_images_description,
             steps = listOf(
                 R.string.help_tip_pdf_grayscale_images_step_1,
@@ -4032,7 +4025,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Build,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Repair(),
-            pageTitle = R.string.repair_pdf,
             description = R.string.help_tip_pdf_repair_structure_description,
             steps = listOf(
                 R.string.help_tip_pdf_repair_structure_step_1,
@@ -4047,7 +4039,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Panorama,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Flatten(),
-            pageTitle = R.string.flatten_pdf,
             description = R.string.help_tip_pdf_flatten_pages_description,
             steps = listOf(
                 R.string.help_tip_pdf_flatten_pages_step_1,
@@ -4062,7 +4053,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.FolderZip,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.ZipConvert(),
-            pageTitle = R.string.zip_pdf,
             description = R.string.help_tip_pdf_split_zip_description,
             steps = listOf(
                 R.string.help_tip_pdf_split_zip_step_1,
@@ -4077,7 +4067,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Manga,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.ComicToPdf(),
-            pageTitle = R.string.comic_to_pdf,
             description = R.string.help_tip_pdf_comic_archive_description,
             steps = listOf(
                 R.string.help_tip_pdf_comic_archive_step_1,
@@ -4092,7 +4081,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Print,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Print(),
-            pageTitle = R.string.print_pdf,
             description = R.string.help_tip_pdf_print_layout_description,
             steps = listOf(
                 R.string.help_tip_pdf_print_layout_step_1,
@@ -4107,7 +4095,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Preview,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.Preview(),
-            pageTitle = R.string.preview_pdf,
             description = R.string.help_tip_pdf_preview_search_description,
             steps = listOf(
                 R.string.help_tip_pdf_preview_search_step_1,
@@ -4122,7 +4109,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.FindInPage,
             category = pdfAndDocuments,
             deepLink = Screen.PdfTools.OCR(),
-            pageTitle = R.string.pdf_to_text,
             description = R.string.help_tip_pdf_text_extraction_description,
             steps = listOf(
                 R.string.help_tip_pdf_text_extraction_step_1,
@@ -4137,7 +4123,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.GifTools.Type.GifToImage().icon,
             category = filesAndMetadata,
             deepLink = Screen.GifTools(type = Screen.GifTools.Type.GifToImage()),
-            pageTitle = R.string.gif_type_to_image,
             description = R.string.help_tip_gif_extract_frames_description,
             steps = listOf(
                 R.string.help_tip_gif_extract_frames_step_1,
@@ -4152,11 +4137,11 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.GifTools.Type.ImageToGif().icon,
             category = filesAndMetadata,
             deepLink = Screen.GifTools(type = Screen.GifTools.Type.ImageToGif()),
-            pageTitle = R.string.gif_type_to_gif,
             description = R.string.help_tip_gif_from_images_description,
             steps = listOf(
                 R.string.help_tip_gif_from_images_step_1,
                 R.string.help_tip_gif_from_images_step_2,
+                R.string.help_tip_gif_from_images_rife,
                 R.string.help_tip_gif_from_images_step_3
             )
         ),
@@ -4167,11 +4152,11 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.GifTools.Type.MergeGif().icon,
             category = filesAndMetadata,
             deepLink = Screen.GifTools(type = Screen.GifTools.Type.MergeGif()),
-            pageTitle = R.string.gif_type_merge,
             description = R.string.help_tip_gif_merge_clips_description,
             steps = listOf(
                 R.string.help_tip_gif_merge_clips_step_1,
                 R.string.help_tip_gif_merge_clips_step_2,
+                R.string.help_tip_animation_rife,
                 R.string.help_tip_gif_merge_clips_step_3
             )
         ),
@@ -4182,7 +4167,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.GifTools.Type.GifToApng().icon,
             category = filesAndMetadata,
             deepLink = Screen.GifTools(type = Screen.GifTools.Type.GifToApng()),
-            pageTitle = R.string.gif_type_to_apng,
             description = R.string.help_tip_gif_to_apng_description,
             steps = listOf(
                 R.string.help_tip_gif_to_apng_step_1,
@@ -4197,7 +4181,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.GifTools.Type.GifToWebp().icon,
             category = filesAndMetadata,
             deepLink = Screen.GifTools(type = Screen.GifTools.Type.GifToWebp()),
-            pageTitle = R.string.gif_type_to_webp,
             description = R.string.help_tip_gif_to_webp_description,
             steps = listOf(
                 R.string.help_tip_gif_to_webp_step_1,
@@ -4212,7 +4195,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.GifTools.Type.GifToJxl().icon,
             category = filesAndMetadata,
             deepLink = Screen.GifTools(type = Screen.GifTools.Type.GifToJxl()),
-            pageTitle = R.string.gif_type_to_jxl,
             description = R.string.help_tip_gif_to_jxl_description,
             steps = listOf(
                 R.string.help_tip_gif_to_jxl_step_1,
@@ -4227,7 +4209,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.ApngTools.Type.ApngToImage().icon,
             category = filesAndMetadata,
             deepLink = Screen.ApngTools(type = Screen.ApngTools.Type.ApngToImage()),
-            pageTitle = R.string.apng_type_to_image,
             description = R.string.help_tip_apng_extract_frames_description,
             steps = listOf(
                 R.string.help_tip_apng_extract_frames_step_1,
@@ -4242,7 +4223,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.ApngTools.Type.ImageToApng().icon,
             category = filesAndMetadata,
             deepLink = Screen.ApngTools(type = Screen.ApngTools.Type.ImageToApng()),
-            pageTitle = R.string.apng_type_to_apng,
             description = R.string.help_tip_apng_from_images_description,
             steps = listOf(
                 R.string.help_tip_apng_from_images_step_1,
@@ -4257,11 +4237,11 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.ApngTools.Type.MergeApng().icon,
             category = filesAndMetadata,
             deepLink = Screen.ApngTools(type = Screen.ApngTools.Type.MergeApng()),
-            pageTitle = R.string.apng_type_merge,
             description = R.string.help_tip_apng_merge_clips_description,
             steps = listOf(
                 R.string.help_tip_apng_merge_clips_step_1,
                 R.string.help_tip_apng_merge_clips_step_2,
+                R.string.help_tip_animation_rife,
                 R.string.help_tip_apng_merge_clips_step_3
             )
         ),
@@ -4272,7 +4252,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.ApngTools.Type.ApngToGif().icon,
             category = filesAndMetadata,
             deepLink = Screen.ApngTools(type = Screen.ApngTools.Type.ApngToGif()),
-            pageTitle = R.string.apng_type_to_gif,
             description = R.string.help_tip_apng_to_gif_description,
             steps = listOf(
                 R.string.help_tip_apng_to_gif_step_1,
@@ -4287,7 +4266,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.ApngTools.Type.ApngToWebp().icon,
             category = filesAndMetadata,
             deepLink = Screen.ApngTools(type = Screen.ApngTools.Type.ApngToWebp()),
-            pageTitle = R.string.apng_type_to_webp,
             description = R.string.help_tip_apng_to_webp_description,
             steps = listOf(
                 R.string.help_tip_apng_to_webp_step_1,
@@ -4302,7 +4280,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.ApngTools.Type.ApngToJxl().icon,
             category = filesAndMetadata,
             deepLink = Screen.ApngTools(type = Screen.ApngTools.Type.ApngToJxl()),
-            pageTitle = R.string.apng_type_to_jxl,
             description = R.string.help_tip_apng_to_jxl_description,
             steps = listOf(
                 R.string.help_tip_apng_to_jxl_step_1,
@@ -4317,7 +4294,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.WebpTools.Type.WebpToImage().icon,
             category = filesAndMetadata,
             deepLink = Screen.WebpTools(type = Screen.WebpTools.Type.WebpToImage()),
-            pageTitle = R.string.webp_type_to_image,
             description = R.string.help_tip_webp_extract_frames_description,
             steps = listOf(
                 R.string.help_tip_webp_extract_frames_step_1,
@@ -4332,7 +4308,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.WebpTools.Type.ImageToWebp().icon,
             category = filesAndMetadata,
             deepLink = Screen.WebpTools(type = Screen.WebpTools.Type.ImageToWebp()),
-            pageTitle = R.string.webp_type_to_webp,
             description = R.string.help_tip_webp_from_images_description,
             steps = listOf(
                 R.string.help_tip_webp_from_images_step_1,
@@ -4347,11 +4322,11 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.WebpTools.Type.MergeWebp().icon,
             category = filesAndMetadata,
             deepLink = Screen.WebpTools(type = Screen.WebpTools.Type.MergeWebp()),
-            pageTitle = R.string.webp_type_merge,
             description = R.string.help_tip_webp_merge_clips_description,
             steps = listOf(
                 R.string.help_tip_webp_merge_clips_step_1,
                 R.string.help_tip_webp_merge_clips_step_2,
+                R.string.help_tip_animation_rife,
                 R.string.help_tip_webp_merge_clips_step_3
             )
         ),
@@ -4362,7 +4337,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.WebpTools.Type.WebpToGif().icon,
             category = filesAndMetadata,
             deepLink = Screen.WebpTools(type = Screen.WebpTools.Type.WebpToGif()),
-            pageTitle = R.string.webp_type_to_gif,
             description = R.string.help_tip_webp_to_gif_description,
             steps = listOf(
                 R.string.help_tip_webp_to_gif_step_1,
@@ -4377,7 +4351,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.WebpTools.Type.WebpToApng().icon,
             category = filesAndMetadata,
             deepLink = Screen.WebpTools(type = Screen.WebpTools.Type.WebpToApng()),
-            pageTitle = R.string.webp_type_to_apng,
             description = R.string.help_tip_webp_to_apng_description,
             steps = listOf(
                 R.string.help_tip_webp_to_apng_step_1,
@@ -4392,7 +4365,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.WebpTools.Type.WebpToJxl().icon,
             category = filesAndMetadata,
             deepLink = Screen.WebpTools(type = Screen.WebpTools.Type.WebpToJxl()),
-            pageTitle = R.string.webp_type_to_jxl,
             description = R.string.help_tip_webp_to_jxl_description,
             steps = listOf(
                 R.string.help_tip_webp_to_jxl_step_1,
@@ -4407,7 +4379,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.JxlTools.Type.JxlToImage().icon,
             category = filesAndMetadata,
             deepLink = Screen.JxlTools(type = Screen.JxlTools.Type.JxlToImage()),
-            pageTitle = R.string.jxl_type_to_images,
             description = R.string.help_tip_jxl_extract_frames_description,
             steps = listOf(
                 R.string.help_tip_jxl_extract_frames_step_1,
@@ -4422,7 +4393,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.JxlTools.Type.ImageToJxl().icon,
             category = filesAndMetadata,
             deepLink = Screen.JxlTools(type = Screen.JxlTools.Type.ImageToJxl()),
-            pageTitle = R.string.jxl_type_to_jxl,
             description = R.string.help_tip_jxl_from_images_description,
             steps = listOf(
                 R.string.help_tip_jxl_from_images_step_1,
@@ -4437,7 +4407,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.JxlTools.Type.MergeJxl().icon,
             category = filesAndMetadata,
             deepLink = Screen.JxlTools(type = Screen.JxlTools.Type.MergeJxl()),
-            pageTitle = R.string.jxl_type_merge,
             description = R.string.help_tip_jxl_merge_clips_description,
             steps = listOf(
                 R.string.help_tip_jxl_merge_clips_step_1,
@@ -4452,7 +4421,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.JxlTools.Type.JxlToGif().icon,
             category = filesAndMetadata,
             deepLink = Screen.JxlTools(type = Screen.JxlTools.Type.JxlToGif()),
-            pageTitle = R.string.jxl_type_to_gif,
             description = R.string.help_tip_jxl_to_gif_description,
             steps = listOf(
                 R.string.help_tip_jxl_to_gif_step_1,
@@ -4467,7 +4435,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.JxlTools.Type.JxlToApng().icon,
             category = filesAndMetadata,
             deepLink = Screen.JxlTools(type = Screen.JxlTools.Type.JxlToApng()),
-            pageTitle = R.string.jxl_type_to_apng,
             description = R.string.help_tip_jxl_to_apng_description,
             steps = listOf(
                 R.string.help_tip_jxl_to_apng_step_1,
@@ -4482,7 +4449,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.JxlTools.Type.JxlToWebp().icon,
             category = filesAndMetadata,
             deepLink = Screen.JxlTools(type = Screen.JxlTools.Type.JxlToWebp()),
-            pageTitle = R.string.jxl_type_to_webp,
             description = R.string.help_tip_jxl_to_webp_description,
             steps = listOf(
                 R.string.help_tip_jxl_to_webp_step_1,
@@ -4497,7 +4463,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.JxlTools.Type.JpegToJxl().icon,
             category = filesAndMetadata,
             deepLink = Screen.JxlTools(type = Screen.JxlTools.Type.JpegToJxl()),
-            pageTitle = R.string.jpeg_type_to_jxl,
             description = R.string.help_tip_jpeg_to_jxl_reconstruction_description,
             steps = listOf(
                 R.string.help_tip_jpeg_to_jxl_reconstruction_step_1,
@@ -4512,7 +4477,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.JxlTools.Type.JxlToJpeg().icon,
             category = filesAndMetadata,
             deepLink = Screen.JxlTools(type = Screen.JxlTools.Type.JxlToJpeg()),
-            pageTitle = R.string.jxl_type_to_jpeg,
             description = R.string.help_tip_jxl_to_jpeg_reconstruction_description,
             steps = listOf(
                 R.string.help_tip_jxl_to_jpeg_reconstruction_step_1,
@@ -4527,7 +4491,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.Filter.Type.Basic().icon,
             category = imageEditing,
             deepLink = Screen.Filter(type = Screen.Filter.Type.Basic()),
-            pageTitle = R.string.full_filter,
             description = R.string.help_tip_filters_whole_images_description,
             steps = listOf(
                 R.string.help_tip_filters_whole_images_step_1,
@@ -4542,7 +4505,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.Filter.Type.Masking().icon,
             category = imageEditing,
             deepLink = Screen.Filter(type = Screen.Filter.Type.Masking()),
-            pageTitle = R.string.mask_filter,
             description = R.string.help_tip_filters_local_masks_description,
             steps = listOf(
                 R.string.help_tip_filters_local_masks_step_1,
@@ -4557,12 +4519,25 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.RecognizeText.Type.Extraction().icon,
             category = textAndData,
             deepLink = Screen.RecognizeText(type = Screen.RecognizeText.Type.Extraction()),
-            pageTitle = R.string.recognize_text,
             description = R.string.help_tip_ocr_extract_preview_description,
             steps = listOf(
                 R.string.help_tip_ocr_extract_preview_step_1,
                 R.string.help_tip_ocr_extract_preview_step_2,
-                R.string.help_tip_ocr_extract_preview_step_3
+                R.string.help_tip_ocr_extract_preview_step_3,
+                R.string.help_tip_ocr_select_text
+            )
+        ),
+        tip(
+            id = "ocr-latex",
+            title = R.string.help_tip_ocr_latex_title,
+            subtitle = R.string.help_tip_ocr_latex_description,
+            icon = Screen.RecognizeText.Type.Extraction().icon,
+            category = textAndData,
+            deepLink = Screen.RecognizeText(type = Screen.RecognizeText.Type.Extraction()),
+            steps = listOf(
+                R.string.help_tip_ocr_latex_step_1,
+                R.string.help_tip_ocr_latex_step_2,
+                R.string.help_tip_ocr_latex_step_3
             )
         ),
         tip(
@@ -4572,7 +4547,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.RecognizeText.Type.WriteToFile().icon,
             category = textAndData,
             deepLink = Screen.RecognizeText(type = Screen.RecognizeText.Type.WriteToFile()),
-            pageTitle = R.string.ocr_write_to_file,
             description = R.string.help_tip_ocr_batch_text_file_description,
             steps = listOf(
                 R.string.help_tip_ocr_batch_text_file_step_1,
@@ -4587,7 +4561,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Screen.RecognizeText.Type.WriteToMetadata().icon,
             category = textAndData,
             deepLink = Screen.RecognizeText(type = Screen.RecognizeText.Type.WriteToMetadata()),
-            pageTitle = R.string.ocr_write_to_metadata,
             description = R.string.help_tip_ocr_image_metadata_description,
             steps = listOf(
                 R.string.help_tip_ocr_image_metadata_step_1,
@@ -4602,7 +4575,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Forum,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.Author),
-            pageTitle = R.string.app_developer,
             description = R.string.help_tip_setting_author_description,
             steps = listOf(
                 R.string.help_tip_setting_author_step_1,
@@ -4616,7 +4588,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.MobileShare,
             category = troubleshooting,
             deepLink = Screen.Settings(targetSetting = Setting.SendLogs),
-            pageTitle = R.string.send_logs,
             description = R.string.help_tip_setting_send_logs_description,
             steps = listOf(
                 R.string.help_tip_setting_send_logs_step_1,
@@ -4630,7 +4601,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.VolunteerActivism,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.Donate),
-            pageTitle = R.string.donation,
             description = R.string.help_tip_setting_donate_description,
             steps = listOf(
                 R.string.help_tip_setting_donate_step_1,
@@ -4644,7 +4614,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.FormatColorFill,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.DynamicColors),
-            pageTitle = R.string.dynamic_colors,
             description = R.string.help_tip_setting_dynamic_colors_description,
             steps = listOf(
                 R.string.help_tip_setting_dynamic_colors_step_1,
@@ -4658,7 +4627,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Brightness4,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.AmoledMode),
-            pageTitle = R.string.amoled_mode,
             description = R.string.help_tip_setting_amoled_mode_description,
             steps = listOf(
                 R.string.help_tip_setting_amoled_mode_step_1,
@@ -4673,7 +4641,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.FormatShapes,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.IconShape),
-            pageTitle = R.string.icon_shape,
             description = R.string.help_tip_setting_icon_shape_description,
             steps = listOf(
                 R.string.help_tip_setting_icon_shape_step_1,
@@ -4687,7 +4654,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.WaterDrop,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.AllowImageMonet),
-            pageTitle = R.string.allow_image_monet,
             description = R.string.help_tip_setting_allow_image_monet_description,
             steps = listOf(
                 R.string.help_tip_setting_allow_image_monet_step_1,
@@ -4701,8 +4667,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.BorderStyle,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.BorderThickness),
-            pageTitle = R.string.border_thickness,
-            description = R.string.help_tip_setting_border_thickness_description,
             steps = listOf(
                 R.string.help_tip_setting_border_thickness_step_1,
                 R.string.help_tip_setting_border_thickness_step_2
@@ -4715,8 +4679,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Title,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.MainScreenTitle),
-            pageTitle = R.string.main_screen_title,
-            description = R.string.help_tip_setting_main_screen_title_description,
             steps = listOf(
                 R.string.help_tip_setting_main_screen_title_step_1,
                 R.string.help_tip_setting_main_screen_title_step_2
@@ -4729,8 +4691,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ToggleOn,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.SwitchType),
-            pageTitle = R.string.switch_type,
-            description = R.string.help_tip_setting_switch_type_description,
             steps = listOf(
                 R.string.help_tip_setting_switch_type_step_1,
                 R.string.help_tip_setting_switch_type_step_2
@@ -4743,8 +4703,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Slider,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.SliderType),
-            pageTitle = R.string.slider_type,
-            description = R.string.help_tip_setting_slider_type_description,
             steps = listOf(
                 R.string.help_tip_setting_slider_type_step_1,
                 R.string.help_tip_setting_slider_type_step_2
@@ -4757,8 +4715,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.RoundedCorner,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ShapeType),
-            pageTitle = R.string.shapes_type,
-            description = R.string.help_tip_setting_shape_type_description,
             steps = listOf(
                 R.string.help_tip_setting_shape_type_step_1,
                 R.string.help_tip_setting_shape_type_step_2
@@ -4771,8 +4727,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Percent,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.CornersSize),
-            pageTitle = R.string.corners_size,
-            description = R.string.help_tip_setting_corners_size_description,
             steps = listOf(
                 R.string.help_tip_setting_corners_size_step_1,
                 R.string.help_tip_setting_corners_size_step_2
@@ -4785,8 +4739,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Timelapse,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ShapeByInteractionThrottle),
-            pageTitle = R.string.shape_by_interaction_throttle,
-            description = R.string.help_tip_setting_shape_by_interaction_throttle_description,
             steps = listOf(
                 R.string.help_tip_setting_shape_by_interaction_throttle_step_1,
                 R.string.help_tip_setting_shape_by_interaction_throttle_step_2
@@ -4799,8 +4751,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Animation,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.FlingType),
-            pageTitle = R.string.fling_type,
-            description = R.string.help_tip_setting_fling_type_description,
             steps = listOf(
                 R.string.help_tip_setting_fling_type_step_1,
                 R.string.help_tip_setting_fling_type_step_2
@@ -4813,8 +4763,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.SwipeVertical,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.OverscrollType),
-            pageTitle = R.string.overscroll_type,
-            description = R.string.help_tip_setting_overscroll_type_description,
             steps = listOf(
                 R.string.help_tip_setting_overscroll_type_step_1,
                 R.string.help_tip_setting_overscroll_type_step_2
@@ -4827,8 +4775,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.DragHandle,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.DragHandleWidth),
-            pageTitle = R.string.drag_handle_width,
-            description = R.string.help_tip_setting_drag_handle_width_description,
             steps = listOf(
                 R.string.help_tip_setting_drag_handle_width_step_1,
                 R.string.help_tip_setting_drag_handle_width_step_2
@@ -4841,7 +4787,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Place,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.DialogPosition),
-            pageTitle = R.string.dialog_position,
             description = R.string.help_tip_setting_dialog_position_description,
             steps = listOf(
                 R.string.help_tip_setting_dialog_position_step_1,
@@ -4855,7 +4800,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.PictureInPictureCenter,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.CenterAlignDialogButtons),
-            pageTitle = R.string.center_align_dialog_buttons,
             description = R.string.help_tip_setting_center_align_dialog_buttons_description,
             steps = listOf(
                 R.string.help_tip_setting_center_align_dialog_buttons_step_1,
@@ -4869,8 +4813,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.AlignVerticalCenter,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.FabAlignment),
-            pageTitle = R.string.fab_alignment,
-            description = R.string.help_tip_setting_fab_alignment_description,
             steps = listOf(
                 R.string.help_tip_setting_fab_alignment_step_1,
                 R.string.help_tip_setting_fab_alignment_step_2
@@ -4883,8 +4825,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Routine,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.NightMode),
-            pageTitle = R.string.night_mode,
-            description = R.string.help_tip_setting_night_mode_description,
             steps = listOf(
                 R.string.help_tip_setting_night_mode_step_1,
                 R.string.help_tip_setting_night_mode_step_2
@@ -4897,7 +4837,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ViewComfy,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ContainerShadows),
-            pageTitle = R.string.containers_shadow,
             description = R.string.help_tip_setting_container_shadows_description,
             steps = listOf(
                 R.string.help_tip_setting_container_shadows_step_1,
@@ -4911,7 +4850,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.HorizontalSplit,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.AppBarShadows),
-            pageTitle = R.string.app_bars_shadow,
             description = R.string.help_tip_setting_app_bar_shadows_description,
             steps = listOf(
                 R.string.help_tip_setting_app_bar_shadows_step_1,
@@ -4925,7 +4863,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Gamepad,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ButtonShadows),
-            pageTitle = R.string.buttons_shadow,
             description = R.string.help_tip_setting_button_shadows_description,
             steps = listOf(
                 R.string.help_tip_setting_button_shadows_step_1,
@@ -4939,7 +4876,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.FabCorner,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.FABShadows),
-            pageTitle = R.string.fabs_shadow,
             description = R.string.help_tip_setting_f_a_b_shadows_description,
             steps = listOf(
                 R.string.help_tip_setting_f_a_b_shadows_step_1,
@@ -4953,7 +4889,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ToggleOff,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.SwitchShadows),
-            pageTitle = R.string.switches_shadow,
             description = R.string.help_tip_setting_switch_shadows_description,
             steps = listOf(
                 R.string.help_tip_setting_switch_shadows_step_1,
@@ -4967,7 +4902,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Slider,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.SliderShadows),
-            pageTitle = R.string.sliders_shadow,
             description = R.string.help_tip_setting_slider_shadows_description,
             steps = listOf(
                 R.string.help_tip_setting_slider_shadows_step_1,
@@ -4981,8 +4915,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Language,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ChangeLanguage),
-            pageTitle = R.string.language,
-            description = R.string.help_tip_setting_change_language_description,
             steps = listOf(
                 R.string.help_tip_setting_change_language_step_1,
                 R.string.help_tip_setting_change_language_step_2
@@ -4995,8 +4927,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.TextFields,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.FontScale),
-            pageTitle = R.string.font_scale,
-            description = R.string.help_tip_setting_font_scale_description,
             steps = listOf(
                 R.string.help_tip_setting_font_scale_step_1,
                 R.string.help_tip_setting_font_scale_step_2
@@ -5009,7 +4939,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.History,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ShowToolsHistory),
-            pageTitle = R.string.show_recent_tools,
             description = R.string.help_tip_setting_show_tools_history_description,
             steps = listOf(
                 R.string.help_tip_setting_show_tools_history_step_1,
@@ -5023,7 +4952,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.LayersSearchOutline,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ScreenSearch),
-            pageTitle = R.string.search_option,
             description = R.string.help_tip_setting_screen_search_description,
             steps = listOf(
                 R.string.help_tip_setting_screen_search_step_1,
@@ -5037,7 +4965,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Lightbulb,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ShowHelpTipsButton),
-            pageTitle = R.string.show_help_tips_button,
             description = R.string.help_tip_setting_show_help_tips_button_description,
             steps = listOf(
                 R.string.help_tip_setting_show_help_tips_button_step_1,
@@ -5051,7 +4978,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.BatchPrediction,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.GroupOptions),
-            pageTitle = R.string.group_tools_by_type,
             description = R.string.help_tip_setting_group_options_description,
             steps = listOf(
                 R.string.help_tip_setting_group_options_step_1,
@@ -5065,7 +4991,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Bookmark,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.FavoriteToolsInGroupedMode),
-            pageTitle = R.string.favorite_tools_in_grouped_mode,
             description = R.string.help_tip_setting_favorite_tools_in_grouped_mode_description,
             steps = listOf(
                 R.string.help_tip_setting_favorite_tools_in_grouped_mode_step_1,
@@ -5079,7 +5004,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.LastPage,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ShowFavoriteAsLast),
-            pageTitle = R.string.show_favorite_as_last,
             description = R.string.help_tip_setting_show_favorite_as_last_description,
             steps = listOf(
                 R.string.help_tip_setting_show_favorite_as_last_step_1,
@@ -5093,7 +5017,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.HashTag,
             category = gettingStarted,
             deepLink = Screen.Settings(targetSetting = Setting.Presets),
-            pageTitle = R.string.presets,
             description = R.string.help_tip_setting_presets_description,
             steps = listOf(
                 R.string.help_tip_setting_presets_step_1,
@@ -5107,8 +5030,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ShineDiamond,
             category = gettingStarted,
             deepLink = Screen.Settings(targetSetting = Setting.DefaultQuality),
-            pageTitle = R.string.quality,
-            description = R.string.help_tip_setting_default_quality_description,
             steps = listOf(
                 R.string.help_tip_setting_default_quality_step_1,
                 R.string.help_tip_setting_default_quality_step_2
@@ -5121,7 +5042,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.TextSticky,
             category = creativeTools,
             deepLink = Screen.Settings(targetSetting = Setting.MarkupLayerTextDefaults),
-            pageTitle = R.string.markup_layers,
             description = R.string.help_tip_setting_markup_layer_text_defaults_description,
             steps = listOf(
                 R.string.help_tip_setting_markup_layer_text_defaults_step_1,
@@ -5135,7 +5055,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.MobileRotateLock,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.LockDrawOrientation),
-            pageTitle = R.string.lock_draw_orientation,
             description = R.string.help_tip_setting_lock_draw_orientation_description,
             steps = listOf(
                 R.string.help_tip_setting_lock_draw_orientation_step_1,
@@ -5149,8 +5068,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.BrushColor,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.DefaultDrawColor),
-            pageTitle = R.string.default_draw_color,
-            description = R.string.help_tip_setting_default_draw_color_description,
             steps = listOf(
                 R.string.help_tip_setting_default_draw_color_step_1,
                 R.string.help_tip_setting_default_draw_color_step_2
@@ -5163,8 +5080,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Opacity,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.DefaultDrawAlpha),
-            pageTitle = R.string.default_paint_alpha,
-            description = R.string.help_tip_setting_default_draw_alpha_description,
             steps = listOf(R.string.help_tip_setting_default_draw_alpha_step)
         ),
         tip(
@@ -5174,8 +5089,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.TouchApp,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.DefaultDrawPathMode),
-            pageTitle = R.string.default_draw_path_mode,
-            description = R.string.help_tip_setting_default_draw_path_mode_description,
             steps = listOf(
                 R.string.help_tip_setting_default_draw_path_mode_step_1,
                 R.string.help_tip_setting_default_draw_path_mode_step_2
@@ -5188,7 +5101,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ZoomIn,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.Magnifier),
-            pageTitle = R.string.magnifier,
             description = R.string.help_tip_setting_magnifier_description,
             steps = listOf(
                 R.string.help_tip_setting_magnifier_step_1,
@@ -5202,7 +5114,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ZoomIn,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.MagnifierDot),
-            pageTitle = R.string.magnifier_dot,
             description = R.string.help_tip_setting_magnifier_dot_description,
             steps = listOf(
                 R.string.help_tip_setting_magnifier_dot_step_1,
@@ -5216,8 +5127,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Preview,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.OpaqueImageViewerBackground),
-            pageTitle = R.string.opaque_image_viewer_background,
-            description = R.string.opaque_image_viewer_background_sub,
             steps = listOf(
                 R.string.help_tip_setting_opaque_viewer_step_1,
                 R.string.help_tip_setting_opaque_viewer_step_2
@@ -5230,7 +5139,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.FilterFrames,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.DrawBitmapBorder),
-            pageTitle = R.string.draw_bitmap_border,
             description = R.string.help_tip_setting_draw_bitmap_border_description,
             steps = listOf(
                 R.string.help_tip_setting_draw_bitmap_border_step_1,
@@ -5244,7 +5152,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.DataSaverOff,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.ExifWidgetInitialState),
-            pageTitle = R.string.force_exif_widget_initial_value,
             description = R.string.help_tip_setting_exif_widget_initial_state_description,
             steps = listOf(
                 R.string.help_tip_setting_exif_widget_initial_state_step_1,
@@ -5258,7 +5165,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.AccessTime,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.KeepDateTime),
-            pageTitle = R.string.keep_date_time,
             description = R.string.help_tip_setting_keep_date_time_description,
             steps = listOf(
                 R.string.help_tip_setting_keep_date_time_step_1,
@@ -5272,7 +5178,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Info,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.AddImageToolboxMetadata),
-            pageTitle = R.string.add_imagetoolbox_metadata,
             description = R.string.help_tip_setting_add_image_toolbox_metadata_description,
             steps = listOf(
                 R.string.help_tip_setting_add_image_toolbox_metadata_step_1,
@@ -5286,7 +5191,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Delete,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.DeleteOriginalsAfterSave),
-            pageTitle = R.string.delete_originals_after_save,
             description = R.string.help_tip_setting_delete_originals_after_save_description,
             steps = listOf(
                 R.string.help_tip_setting_delete_originals_after_save_step_1,
@@ -5300,8 +5204,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Filled.Prefix,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.FilenamePrefix),
-            pageTitle = R.string.prefix,
-            description = R.string.help_tip_setting_filename_prefix_description,
             steps = listOf(
                 R.string.help_tip_setting_filename_prefix_step_1,
                 R.string.help_tip_setting_filename_prefix_step_2
@@ -5314,8 +5216,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Filled.Suffix,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.FilenameSuffix),
-            pageTitle = R.string.suffix,
-            description = R.string.help_tip_setting_filename_suffix_description,
             steps = listOf(
                 R.string.help_tip_setting_filename_suffix_step_1,
                 R.string.help_tip_setting_filename_suffix_step_2
@@ -5328,7 +5228,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ScaleUnbalanced,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.AddFileSize),
-            pageTitle = R.string.add_file_size,
             description = R.string.help_tip_setting_add_file_size_description,
             steps = listOf(
                 R.string.help_tip_setting_add_file_size_step_1,
@@ -5342,7 +5241,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Difference,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.AddOriginalFilename),
-            pageTitle = R.string.add_original_filename,
             description = R.string.help_tip_setting_add_original_filename_description,
             steps = listOf(
                 R.string.help_tip_setting_add_original_filename_step_1,
@@ -5356,7 +5254,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Filled.Numeric,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.ReplaceSequenceNumber),
-            pageTitle = R.string.replace_sequence_number,
             description = R.string.help_tip_setting_replace_sequence_number_description,
             steps = listOf(
                 R.string.help_tip_setting_replace_sequence_number_step_1,
@@ -5370,7 +5267,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Timer,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.AddTimestampToFilename),
-            pageTitle = R.string.add_timestamp,
             description = R.string.help_tip_setting_add_timestamp_to_filename_description,
             steps = listOf(
                 R.string.help_tip_setting_add_timestamp_to_filename_step_1,
@@ -5384,7 +5280,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.FormatParagraph,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.UseFormattedFilenameTimestamp),
-            pageTitle = R.string.formatted_timestamp,
             description = R.string.help_tip_setting_use_formatted_filename_timestamp_description,
             steps = listOf(
                 R.string.help_tip_setting_use_formatted_filename_timestamp_step_1,
@@ -5398,7 +5293,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.LabelPercent,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.AddPresetToFilename),
-            pageTitle = R.string.add_preset_to_filename,
             description = R.string.help_tip_setting_add_preset_to_filename_description,
             steps = listOf(
                 R.string.help_tip_setting_add_preset_to_filename_step_1,
@@ -5412,7 +5306,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.FitScreen,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.AddImageScaleModeToFilename),
-            pageTitle = R.string.add_image_scale_mode_to_filename,
             description = R.string.help_tip_setting_add_image_scale_mode_to_filename_description,
             steps = listOf(
                 R.string.help_tip_setting_add_image_scale_mode_to_filename_step_1,
@@ -5426,7 +5319,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.HashTag,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.ChecksumAsFilename),
-            pageTitle = R.string.checksum_as_filename,
             description = R.string.help_tip_setting_checksum_as_filename_description,
             steps = listOf(
                 R.string.help_tip_setting_checksum_as_filename_step_1,
@@ -5440,7 +5332,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Symbol,
             category = filesAndMetadata,
             deepLink = Screen.Settings(targetSetting = Setting.RandomizeFilename),
-            pageTitle = R.string.randomize_filename,
             description = R.string.help_tip_setting_randomize_filename_description,
             steps = listOf(
                 R.string.help_tip_setting_randomize_filename_step_1,
@@ -5454,7 +5345,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Memory,
             category = troubleshooting,
             deepLink = Screen.Settings(targetSetting = Setting.ClearCache),
-            pageTitle = R.string.cache,
             description = R.string.help_tip_setting_clear_cache_description,
             steps = listOf(
                 R.string.help_tip_setting_clear_cache_step_1,
@@ -5468,7 +5358,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.AutoDelete,
             category = troubleshooting,
             deepLink = Screen.Settings(targetSetting = Setting.AutoCacheClear),
-            pageTitle = R.string.auto_cache_clearing,
             description = R.string.help_tip_setting_auto_cache_clear_description,
             steps = listOf(
                 R.string.help_tip_setting_auto_cache_clear_step_1,
@@ -5482,7 +5371,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.AvTimer,
             category = troubleshooting,
             deepLink = Screen.Settings(targetSetting = Setting.CacheAutoClearInterval),
-            pageTitle = R.string.cache_auto_clear_interval,
             description = R.string.help_tip_setting_cache_auto_clear_interval_description,
             steps = listOf(
                 R.string.help_tip_setting_cache_auto_clear_interval_step_1,
@@ -5496,7 +5384,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.DownloadFile,
             category = gettingStarted,
             deepLink = Screen.Settings(targetSetting = Setting.Restore),
-            pageTitle = R.string.restore,
             description = R.string.help_tip_setting_restore_description,
             steps = listOf(
                 R.string.help_tip_setting_restore_step_1,
@@ -5510,7 +5397,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.RestartAlt,
             category = gettingStarted,
             deepLink = Screen.Settings(targetSetting = Setting.Reset),
-            pageTitle = R.string.reset,
             description = R.string.help_tip_setting_reset_description,
             steps = listOf(
                 R.string.help_tip_setting_reset_step_1,
@@ -5524,7 +5410,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Crashlytics,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.Crashlytics),
-            pageTitle = R.string.crashlytics,
             description = R.string.help_tip_setting_crashlytics_description,
             steps = listOf(
                 R.string.help_tip_setting_crashlytics_step_1,
@@ -5538,7 +5423,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Analytics,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.Analytics),
-            pageTitle = R.string.analytics,
             description = R.string.help_tip_setting_analytics_description,
             steps = listOf(
                 R.string.help_tip_setting_analytics_step_1,
@@ -5552,7 +5436,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ReleaseAlert,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.AutoCheckUpdates),
-            pageTitle = R.string.check_updates,
             description = R.string.help_tip_setting_auto_check_updates_description,
             steps = listOf(
                 R.string.help_tip_setting_auto_check_updates_step_1,
@@ -5566,7 +5449,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Beta,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.AllowBetas),
-            pageTitle = R.string.allow_betas,
             description = R.string.help_tip_setting_allow_betas_description,
             steps = listOf(
                 R.string.help_tip_setting_allow_betas_step_1,
@@ -5580,7 +5462,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.SyncArrowDown,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.CheckUpdatesButton),
-            pageTitle = R.string.check_updates,
             description = R.string.help_tip_setting_check_updates_button_description,
             steps = listOf(
                 R.string.help_tip_setting_check_updates_button_step_1,
@@ -5594,7 +5475,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Verified,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.CurrentVersionCode),
-            pageTitle = R.string.app_name,
             description = R.string.help_tip_setting_current_version_code_description,
             steps = listOf(
                 R.string.help_tip_setting_current_version_code_step_1,
@@ -5608,7 +5488,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.FinanceMode,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.AppUsageStatistics),
-            pageTitle = R.string.usage_statistics,
             description = R.string.help_tip_setting_app_usage_statistics_description,
             steps = listOf(
                 R.string.help_tip_setting_app_usage_statistics_step_1,
@@ -5622,7 +5501,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Book2,
             category = troubleshooting,
             deepLink = Screen.Settings(targetSetting = Setting.AppLogs),
-            pageTitle = R.string.app_logs,
             description = R.string.help_tip_setting_app_logs_description,
             steps = listOf(
                 R.string.help_tip_setting_app_logs_step_1,
@@ -5636,7 +5514,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.License,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.OpenSourceLicenses),
-            pageTitle = R.string.open_source_licenses,
             description = R.string.help_tip_setting_open_source_licenses_description,
             steps = listOf(
                 R.string.help_tip_setting_open_source_licenses_step_1,
@@ -5650,7 +5527,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Translate,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.HelpTranslate),
-            pageTitle = R.string.help_translate,
             description = R.string.help_tip_setting_help_translate_description,
             steps = listOf(
                 R.string.help_tip_setting_help_translate_step_1,
@@ -5664,7 +5540,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.BugReport,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.IssueTracker),
-            pageTitle = R.string.issue_tracker,
             description = R.string.help_tip_setting_issue_tracker_description,
             steps = listOf(
                 R.string.help_tip_setting_issue_tracker_step_1,
@@ -5678,7 +5553,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.HandshakeAlt,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.FreeSoftwarePartner),
-            pageTitle = R.string.free_software_partner,
             description = R.string.help_tip_setting_free_software_partner_description,
             steps = listOf(
                 R.string.help_tip_setting_free_software_partner_step_1,
@@ -5692,7 +5566,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Telegram,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.TelegramGroup),
-            pageTitle = R.string.tg_chat,
             description = R.string.help_tip_setting_telegram_group_description,
             steps = listOf(
                 R.string.help_tip_setting_telegram_group_step_1,
@@ -5706,7 +5579,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.RssFeed,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.TelegramChannel),
-            pageTitle = R.string.ci_channel,
             description = R.string.help_tip_setting_telegram_channel_description,
             steps = listOf(
                 R.string.help_tip_setting_telegram_channel_step_1,
@@ -5720,7 +5592,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Github,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.SourceCode),
-            pageTitle = R.string.check_source_code,
             description = R.string.help_tip_setting_source_code_description,
             steps = listOf(
                 R.string.help_tip_setting_source_code_step_1,
@@ -5734,7 +5605,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.TwoTone.Lightbulb,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.HelpTips),
-            pageTitle = R.string.help_tips,
             description = R.string.help_tip_setting_help_tips_description,
             steps = listOf(
                 R.string.help_tip_setting_help_tips_step_1,
@@ -5748,7 +5618,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.TwoTone.BugReport,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.DebugMenu),
-            pageTitle = R.string.debug_menu,
             description = R.string.help_tip_setting_debug_menu_description,
             steps = listOf(
                 R.string.help_tip_setting_debug_menu_step_1,
@@ -5762,7 +5631,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.SaveAs,
             category = textAndData,
             deepLink = Screen.Settings(targetSetting = Setting.AutoPinClipboardOnlyClip),
-            pageTitle = R.string.only_clip,
             description = R.string.help_tip_setting_auto_pin_clipboard_only_clip_description,
             steps = listOf(
                 R.string.help_tip_setting_auto_pin_clipboard_only_clip_step_1,
@@ -5776,8 +5644,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Exercise,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.VibrationStrength),
-            pageTitle = R.string.vibration_strength,
-            description = R.string.help_tip_setting_vibration_strength_description,
             steps = listOf(
                 R.string.help_tip_setting_vibration_strength_step_1,
                 R.string.help_tip_setting_vibration_strength_step_2
@@ -5790,8 +5656,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.BrightnessHigh,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.BrightnessEnforcement),
-            pageTitle = R.string.brightness_enforcement,
-            description = R.string.help_tip_setting_brightness_enforcement_description,
             steps = listOf(
                 R.string.help_tip_setting_brightness_enforcement_step_1,
                 R.string.help_tip_setting_brightness_enforcement_step_2
@@ -5804,8 +5668,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.TelevisionAmbientLight,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.SystemBarsVisibility),
-            pageTitle = R.string.system_bars_visibility,
-            description = R.string.help_tip_setting_system_bars_visibility_description,
             steps = listOf(
                 R.string.help_tip_setting_system_bars_visibility_step_1,
                 R.string.help_tip_setting_system_bars_visibility_step_2
@@ -5818,7 +5680,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.SwipeVertical,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ShowSystemBarsBySwipe),
-            pageTitle = R.string.show_system_bars_by_swipe,
             description = R.string.help_tip_setting_show_system_bars_by_swipe_description,
             steps = listOf(
                 R.string.help_tip_setting_show_system_bars_by_swipe_step_1,
@@ -5832,7 +5693,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Cool,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.Emoji),
-            pageTitle = R.string.emoji,
             description = R.string.help_tip_setting_emoji_description,
             steps = listOf(
                 R.string.help_tip_setting_emoji_step_1,
@@ -5846,8 +5706,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.EmojiMultiple,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.EmojisCount),
-            pageTitle = R.string.emojis_count,
-            description = R.string.help_tip_setting_emojis_count_description,
             steps = listOf(
                 R.string.help_tip_setting_emojis_count_step_1,
                 R.string.help_tip_setting_emojis_count_step_2
@@ -5860,7 +5718,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.MotionMode,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.UseAnimatedEmojis),
-            pageTitle = R.string.animated_emojis,
             description = R.string.help_tip_setting_use_animated_emojis_description,
             steps = listOf(
                 R.string.help_tip_setting_use_animated_emojis_step_1,
@@ -5874,7 +5731,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Casino,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.UseRandomEmojis),
-            pageTitle = R.string.random_emojis,
             description = R.string.help_tip_setting_use_random_emojis_description,
             steps = listOf(
                 R.string.help_tip_setting_use_random_emojis_step_1,
@@ -5888,7 +5744,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Celebration,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.Confetti),
-            pageTitle = R.string.confetti,
             description = R.string.help_tip_setting_confetti_description,
             steps = listOf(
                 R.string.help_tip_setting_confetti_step_1,
@@ -5902,8 +5757,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Palette,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ConfettiHarmonizer),
-            pageTitle = R.string.harmonization_color,
-            description = R.string.help_tip_setting_confetti_harmonizer_description,
             steps = listOf(
                 R.string.help_tip_setting_confetti_harmonizer_step_1,
                 R.string.help_tip_setting_confetti_harmonizer_step_2
@@ -5916,8 +5769,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Exercise,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ConfettiHarmonizationLevel),
-            pageTitle = R.string.harmonization_level,
-            description = R.string.help_tip_setting_confetti_harmonization_level_description,
             steps = listOf(
                 R.string.help_tip_setting_confetti_harmonization_level_step_1,
                 R.string.help_tip_setting_confetti_harmonization_level_step_2
@@ -5930,8 +5781,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Emergency,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ConfettiType),
-            pageTitle = R.string.confetti_type,
-            description = R.string.help_tip_setting_confetti_type_description,
             steps = listOf(
                 R.string.help_tip_setting_confetti_type_step_1,
                 R.string.help_tip_setting_confetti_type_step_2
@@ -5944,7 +5793,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.DoorBack,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ReturnToExternalAppAfterSave),
-            pageTitle = R.string.return_to_external_app_after_save,
             description = R.string.help_tip_setting_return_to_external_app_after_save_description,
             steps = listOf(
                 R.string.help_tip_setting_return_to_external_app_after_save_step_1,
@@ -5958,8 +5806,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.ViewColumn,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.GalleryColumns),
-            pageTitle = R.string.columns_count,
-            description = R.string.help_tip_setting_gallery_columns_description,
             steps = listOf(R.string.help_tip_setting_gallery_columns_step)
         ),
         tip(
@@ -5969,8 +5815,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.HdrOn,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.AutoHdr),
-            pageTitle = R.string.auto_hdr,
-            description = R.string.auto_hdr_sub,
             steps = listOf(R.string.help_tip_setting_auto_hdr_step)
         ),
         tip(
@@ -5980,8 +5824,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Description,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ShowGalleryFileSize),
-            pageTitle = R.string.gallery_show_file_size,
-            description = R.string.gallery_show_file_size_sub,
             steps = listOf(R.string.help_tip_setting_gallery_file_size_step)
         ),
         tip(
@@ -5991,8 +5833,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Description,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ShowGalleryFileExtension),
-            pageTitle = R.string.gallery_show_file_extension,
-            description = R.string.gallery_show_file_extension_sub,
             steps = listOf(R.string.help_tip_setting_gallery_file_extension_step)
         ),
         tip(
@@ -6002,8 +5842,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Image,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.RememberImageHeaderState),
-            pageTitle = R.string.remember_image_header_state,
-            description = R.string.remember_image_header_state_sub,
             steps = listOf(R.string.help_tip_setting_remember_preview_layout_step)
         ),
         tip(
@@ -6013,7 +5851,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.MobileLandscape,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ShowSettingsInLandscape),
-            pageTitle = R.string.show_settings_in_landscape,
             description = R.string.help_tip_setting_show_settings_in_landscape_description,
             steps = listOf(
                 R.string.help_tip_setting_show_settings_in_landscape_step_1,
@@ -6027,7 +5864,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.SettingsTimelapse,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.FastSettingsSide),
-            pageTitle = R.string.fast_settings_side,
             description = R.string.help_tip_setting_fast_settings_side_description,
             steps = listOf(
                 R.string.help_tip_setting_fast_settings_side_step_1,
@@ -6041,7 +5877,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Neurology,
             category = gettingStarted,
             deepLink = Screen.Settings(targetSetting = Setting.AiAssistant),
-            pageTitle = R.string.ai_assistant,
             description = R.string.help_tip_setting_ai_assistant_description,
             steps = listOf(
                 R.string.help_tip_setting_ai_assistant_step_1,
@@ -6056,8 +5891,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Snowflake,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.SnowfallMode),
-            pageTitle = R.string.snowfall_mode,
-            description = R.string.help_tip_setting_snowfall_mode_description,
             steps = listOf(
                 R.string.help_tip_setting_snowfall_mode_step_1,
                 R.string.help_tip_setting_snowfall_mode_step_2
@@ -6070,7 +5903,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Link,
             category = textAndData,
             deepLink = Screen.Settings(targetSetting = Setting.EnableLinksPreview),
-            pageTitle = R.string.links_preview,
             description = R.string.help_tip_setting_enable_links_preview_description,
             steps = listOf(
                 R.string.help_tip_setting_enable_links_preview_step_1,
@@ -6084,7 +5916,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.SwipeDown,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.EnableSheetGestures),
-            pageTitle = R.string.sheet_gestures,
             description = R.string.help_tip_setting_enable_sheet_gestures_description,
             steps = listOf(
                 R.string.help_tip_setting_enable_sheet_gestures_step_1,
@@ -6098,7 +5929,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.TiltArrowDown,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.SheetNestedScroll),
-            pageTitle = R.string.sheet_nested_scroll,
             description = R.string.help_tip_setting_sheet_nested_scroll_description,
             steps = listOf(
                 R.string.help_tip_setting_sheet_nested_scroll_step_1,
@@ -6112,7 +5942,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Preview,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.RawUseEmbeddedPreview),
-            pageTitle = R.string.raw_use_embedded_preview,
             description = R.string.help_tip_setting_raw_use_embedded_preview_description,
             steps = listOf(
                 R.string.help_tip_setting_raw_use_embedded_preview_step_1,
@@ -6126,8 +5955,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Palette,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.RawOutputColorSpace),
-            pageTitle = R.string.raw_output_color_space,
-            description = R.string.help_tip_setting_raw_output_color_space_description,
             steps = listOf(
                 R.string.help_tip_setting_raw_output_color_space_step_1,
                 R.string.help_tip_setting_raw_output_color_space_step_2
@@ -6140,8 +5967,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Highlight,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.RawHighlightRecovery),
-            pageTitle = R.string.raw_highlight_recovery,
-            description = R.string.help_tip_setting_raw_highlight_recovery_description,
             steps = listOf(
                 R.string.help_tip_setting_raw_highlight_recovery_step_1,
                 R.string.help_tip_setting_raw_highlight_recovery_step_2
@@ -6154,8 +5979,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.LightMode,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.RawExposureCompensation),
-            pageTitle = R.string.raw_exposure_compensation,
-            description = R.string.help_tip_setting_raw_exposure_compensation_description,
             steps = listOf(
                 R.string.help_tip_setting_raw_exposure_compensation_step_1,
                 R.string.help_tip_setting_raw_exposure_compensation_step_2
@@ -6168,8 +5991,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.Contrast,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.RawHighlightPreservation),
-            pageTitle = R.string.raw_highlight_preservation,
-            description = R.string.help_tip_setting_raw_highlight_preservation_description,
             steps = listOf(
                 R.string.help_tip_setting_raw_highlight_preservation_step_1,
                 R.string.help_tip_setting_raw_highlight_preservation_step_2
@@ -6182,7 +6003,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.BrightnessAuto,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.RawAutoBrightness),
-            pageTitle = R.string.raw_auto_brightness,
             description = R.string.help_tip_setting_raw_auto_brightness_description,
             steps = listOf(
                 R.string.help_tip_setting_raw_auto_brightness_step_1,
@@ -6196,7 +6016,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.QualityHigh,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.RawDemosaicQuality),
-            pageTitle = R.string.raw_demosaic_quality,
             description = R.string.help_tip_setting_raw_demosaic_quality_description,
             steps = listOf(
                 R.string.help_tip_setting_raw_demosaic_quality_step_1,
@@ -6210,7 +6029,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.PhotoSizeSelectSmall,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.RawHalfSize),
-            pageTitle = R.string.raw_half_size,
             description = R.string.help_tip_setting_raw_half_size_description,
             steps = listOf(
                 R.string.help_tip_setting_raw_half_size_step_1,
@@ -6224,7 +6042,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Rounded.ScreenRotationAlt,
             category = imageEditing,
             deepLink = Screen.Settings(targetSetting = Setting.RawApplyOrientation),
-            pageTitle = R.string.raw_apply_orientation,
             description = R.string.help_tip_setting_raw_apply_orientation_description,
             steps = listOf(
                 R.string.help_tip_setting_raw_apply_orientation_step_1,
@@ -6238,7 +6055,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.AutoFixHigh,
             category = imageEditing,
             deepLink = Screen.Filter(type = Screen.Filter.Type.Basic(filterKey = "opacity")),
-            pageTitle = R.string.help_tip_image_opacity_title,
             description = R.string.help_tip_image_opacity_description,
             steps = listOf(
                 R.string.help_tip_image_opacity_step_1,
@@ -6253,7 +6069,6 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             icon = Icons.Outlined.Shadow,
             category = customization,
             deepLink = Screen.Settings(targetSetting = Setting.ContainerShadows),
-            pageTitle = R.string.help_tip_interface_shadows_title,
             description = R.string.help_tip_interface_shadows_description,
             steps = listOf(
                 R.string.help_tip_interface_shadows_step_1,
@@ -6303,8 +6118,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
         @StringRes subtitle: Int,
         icon: ImageVector,
         category: HelpCategory,
-        @StringRes pageTitle: Int,
-        @StringRes description: Int,
+        @StringRes pageTitle: Int = title,
+        @StringRes description: Int = subtitle,
         steps: List<Int>,
         deepLink: Screen? = null,
         isCompleteWorkflow: Boolean = false

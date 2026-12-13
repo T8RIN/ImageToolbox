@@ -560,8 +560,9 @@ class AiToolsComponent @AssistedInject internal constructor(
 
     fun shareBitmaps() {
         cacheImages { uris ->
+            if (uris.isEmpty()) return@cacheImages
             componentScope.launch {
-                shareProvider.shareUris(uris.map { it.toString() })
+                shareProvider.shareUris(uris.map(Uri::toString))
                 AppToastHost.showConfetti()
             }
         }

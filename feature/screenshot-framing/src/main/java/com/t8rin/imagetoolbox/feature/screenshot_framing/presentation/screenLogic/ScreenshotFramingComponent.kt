@@ -354,8 +354,10 @@ class ScreenshotFramingComponent @AssistedInject internal constructor(
 
     fun shareBitmaps() {
         cacheImages { uris ->
-            shareProvider.shareUris(uris.map(Uri::toString))
-            AppToastHost.showConfetti()
+            if (uris.isNotEmpty()) {
+                shareProvider.shareUris(uris.map(Uri::toString))
+                AppToastHost.showConfetti()
+            }
         }
     }
 

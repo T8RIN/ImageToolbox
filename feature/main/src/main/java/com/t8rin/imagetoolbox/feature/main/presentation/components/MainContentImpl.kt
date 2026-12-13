@@ -340,7 +340,7 @@ internal fun MainContentImpl(
                         if (it) blockTopBarScroll = true
                         onReorderDragStateChange(it)
                     },
-                    lastUsedTools = lastUsedTools
+                    lastUsedTools = if (screenSearchKeyword.isEmpty()) lastUsedTools else emptyList()
                 )
             }
         }

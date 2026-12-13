@@ -118,17 +118,14 @@ fun ImagesPreviewWithSelection(
 ) {
     val state = rememberLazyGridState()
 
-    val getUris: () -> Set<Int> = {
-        val indexes = imageFrames
-            .getFramePositions(imageUris.size)
-            .map { it - 1 }
-        imageUris.mapIndexedNotNull { index, _ ->
-            if (index in indexes) index + 1
-            else null
-        }.toSet()
-    }
-    val selectedItems by remember(imageUris, imageFrames) {
-        mutableStateOf(getUris())
+    val selectedItems = remember(imageUris.size, imageFrames) {
+        when (imageFrames) {
+            ImageFrames.All -> (1..imageUris.size).toSet()
+            is ImageFrames.ManualSelection -> imageFrames.framePositions
+                .filter { it in 1..imageUris.size }
+                .sorted()
+                .toSet()
+        }
     }
     val privateSelectedItems = remember {
         mutableStateOf(selectedItems)

@@ -42,6 +42,7 @@ class HelpResourcesInstrumentedTest {
 
     @Test
     fun selectsTranslationsAndFallsBackToEnglish() {
+        val resources = context.entryPoint<AssistantEntryPoint>().resources
         listOf(
             "ru" to "Выберите правильный инструмент",
             "en" to "Choose the right tool",
@@ -54,6 +55,11 @@ class HelpResourcesInstrumentedTest {
                 language,
                 title,
                 localizedContext(language).getPackedString(R.string.help_tip_choose_tool_title)
+            )
+            assertEquals(
+                language,
+                title,
+                resources.getStringLocalized(R.string.help_tip_choose_tool_title, language)
             )
         }
     }
@@ -101,12 +107,22 @@ class HelpResourcesInstrumentedTest {
 
     @Test
     fun preservesFormattingOfRegularStrings() {
+        val manager = context.entryPoint<AssistantEntryPoint>().resources
         listOf("en", "ru").forEach { language ->
             val localizedContext = localizedContext(language)
             val resources = localizedContext.resources
             assertEquals(
                 resources.getString(R.string.download_description, "12 MB", "Tesseract"),
                 localizedContext.getPackedString(R.string.download_description, "12 MB", "Tesseract")
+            )
+            assertEquals(
+                resources.getString(R.string.download_description, "12 MB", "Tesseract"),
+                manager.getStringLocalized(
+                    R.string.download_description,
+                    language,
+                    "12 MB",
+                    "Tesseract"
+                )
             )
         }
     }

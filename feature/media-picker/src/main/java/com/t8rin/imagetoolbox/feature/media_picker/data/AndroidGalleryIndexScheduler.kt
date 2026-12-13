@@ -55,7 +55,6 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
@@ -103,7 +102,6 @@ internal class AndroidGalleryIndexScheduler @Inject constructor(
         for (index in GalleryIndex.entries) {
             appScope.launch {
                 workManager.getWorkInfosByTagFlow(index.tag)
-                    .onEach { work -> logWork(index.name, work) }
                     .map { work -> work.any { !it.state.isFinished && it.state != WorkInfo.State.RUNNING } }
                     .distinctUntilChanged()
                     .collect { queued ->
