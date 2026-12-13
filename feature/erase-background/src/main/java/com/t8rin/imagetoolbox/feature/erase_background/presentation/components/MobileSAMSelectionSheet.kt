@@ -47,6 +47,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
@@ -57,6 +58,7 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.AutoFixHigh
 import com.t8rin.imagetoolbox.core.resources.icons.Undo
+import com.t8rin.imagetoolbox.core.ui.utils.helper.Default
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedCircularProgressIndicator
@@ -243,6 +245,7 @@ private fun MobileSAMSelectionPreview(
                 .onSizeChanged { previewSize = it }
         ) {
             Image(
+                filterQuality = FilterQuality.Default,
                 bitmap = remember(state.previewSource) {
                     state.previewSource.asImageBitmap()
                 },
@@ -252,6 +255,7 @@ private fun MobileSAMSelectionPreview(
                 modifier = Modifier.fillMaxSize()
             )
             Image(
+                filterQuality = FilterQuality.Default,
                 bitmap = remember(state.preview) {
                     state.preview.asImageBitmap()
                 },

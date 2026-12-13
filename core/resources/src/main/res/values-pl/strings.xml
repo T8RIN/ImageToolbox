@@ -9516,4 +9516,6 @@
     <string name="help_tip_ai_line_art_step_3" />
     <string name="help_tip_ai_inpainting_manual" />
     <string name="help_tip_setting_auto_hdr_step" />
+    <string name="image_smoothing">Wygładzanie obrazu</string>
+    <string name="image_smoothing_sub">Gładkie krawędzie pikseli podczas powiększania i skalowania obrazów</string>
 </resources>

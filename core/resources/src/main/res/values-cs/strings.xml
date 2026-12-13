@@ -9516,4 +9516,6 @@
     <string name="help_tip_ai_line_art_step_3">Pokud pozadí přidává příliš mnoho čar, ořízněte originál kolem předmětu a znovu spusťte vybraný model.</string>
     <string name="help_tip_ai_inpainting_manual">U několika míst zapněte Aplikovat ručně, označte oblasti štětcem a jedním klepnutím na Použít je vyplňte dohromady.</string>
     <string name="help_tip_setting_auto_hdr_step">Zapněte Automatické HDR v Nastavení → Galerie a poté otevřete fotografii s mapou zisku. Tím se změní pouze způsob zobrazení fotografie.</string>
+    <string name="image_smoothing">Vyhlazení obrazu</string>
+    <string name="image_smoothing_sub">Hladké okraje pixelů při přibližování nebo změně měřítka obrázků</string>
 </resources>

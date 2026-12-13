@@ -9518,4 +9518,6 @@
     <string name="help_tip_ai_line_art_step_3">إذا كانت الخلفية تضيف الكثير من الأسطر، فقم بقص الأصل حول الموضوع وتشغيل النموذج المحدد مرة أخرى.</string>
     <string name="help_tip_ai_inpainting_manual">بالنسبة لعدة أماكن، قم بتشغيل \"تطبيق\" يدويًا، وحدد المناطق بالفرشاة، ثم انقر فوق \"تطبيق\" مرة واحدة لملئها معًا.</string>
     <string name="help_tip_setting_auto_hdr_step">قم بتشغيل HDR التلقائي في الإعدادات → المعرض، ثم افتح صورة بخريطة الكسب. هذا يغير فقط كيفية عرض الصورة.</string>
+    <string name="image_smoothing">تجانس الصورة</string>
+    <string name="image_smoothing_sub">حواف بكسل ناعمة عند تكبير الصور أو تغيير حجمها</string>
 </resources>

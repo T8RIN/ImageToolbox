@@ -658,6 +658,12 @@ internal fun SettingItem(
                 AutoHdrSettingItem(onClick = component::toggleAutoHdr)
             }
 
+            Setting.ImageSmoothing -> {
+                ImageSmoothingSettingItem(
+                    onClick = component::toggleImageSmoothing
+                )
+            }
+
             Setting.OpaqueImageViewerBackground -> {
                 OpaqueImageViewerBackgroundSettingItem(
                     onClick = component::toggleUseOpaqueImageViewerBackground

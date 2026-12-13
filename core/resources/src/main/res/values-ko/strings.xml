@@ -9513,4 +9513,6 @@
     <string name="help_tip_ai_line_art_step_3">배경에 선이 너무 많이 추가된 경우에는 피사체 주위로 원본을 자르고 선택한 모델을 다시 실행하세요.</string>
     <string name="help_tip_ai_inpainting_manual">여러 지점의 경우 수동 적용을 켜고 브러시로 영역을 표시한 다음 적용을 한 번 탭하여 함께 채웁니다.</string>
     <string name="help_tip_setting_auto_hdr_step">설정 → 갤러리에서 자동 HDR을 켠 다음 게인 맵이 있는 사진을 엽니다. 이는 사진이 표시되는 방식만 변경합니다.</string>
+    <string name="image_smoothing">이미지 스무딩</string>
+    <string name="image_smoothing_sub">이미지를 확대하거나 크기를 조정할 때 픽셀 가장자리를 부드럽게 합니다.</string>
 </resources>

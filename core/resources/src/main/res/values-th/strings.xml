@@ -9513,4 +9513,6 @@
     <string name="help_tip_ai_line_art_step_3">หากพื้นหลังเพิ่มเส้นมากเกินไป ให้ครอบตัดต้นฉบับรอบๆ วัตถุแล้วเรียกใช้โมเดลที่เลือกอีกครั้ง</string>
     <string name="help_tip_ai_inpainting_manual">สำหรับหลายจุด ให้เปิดใช้ด้วยตนเอง ทำเครื่องหมายบริเวณนั้นด้วยแปรง แล้วแตะใช้หนึ่งครั้งเพื่อเติมให้ทั่วกัน</string>
     <string name="help_tip_setting_auto_hdr_step">เปิด HDR อัตโนมัติในการตั้งค่า → แกลเลอรี่ จากนั้นเปิดภาพถ่ายที่มีแผนที่ขยาย สิ่งนี้จะเปลี่ยนวิธีการแสดงภาพถ่ายเท่านั้น</string>
+    <string name="image_smoothing">การปรับภาพให้เรียบ</string>
+    <string name="image_smoothing_sub">ขอบพิกเซลเรียบเมื่อซูมเข้าหรือปรับขนาดภาพ</string>
 </resources>

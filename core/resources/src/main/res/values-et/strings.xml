@@ -9514,4 +9514,6 @@
     <string name="help_tip_ai_line_art_step_3">Kui taust lisab liiga palju jooni, kärpige originaali objekti ümber ja käivitage valitud mudel uuesti.</string>
     <string name="help_tip_ai_inpainting_manual">Mitme koha puhul lülitage sisse Rakenda käsitsi, märkige alad pintsliga ja puudutage nende koos täitmiseks üks kord Rakenda.</string>
     <string name="help_tip_setting_auto_hdr_step">Lülitage automaatne HDR sisse menüüs Seaded → Galerii, seejärel avage võimenduskaardiga foto. See muudab ainult seda, kuidas fotot kuvatakse.</string>
+    <string name="image_smoothing">Pildi silumine</string>
+    <string name="image_smoothing_sub">Siledad pikslite servad piltide sissesuumimisel või skaleerimisel</string>
 </resources>

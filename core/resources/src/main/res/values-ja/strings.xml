@@ -9513,4 +9513,6 @@
     <string name="help_tip_ai_line_art_step_3">背景に追加される線が多すぎる場合は、被写体の周囲でオリジナルをトリミングし、選択したモデルを再度実行します。</string>
     <string name="help_tip_ai_inpainting_manual" />
     <string name="help_tip_setting_auto_hdr_step" />
+    <string name="image_smoothing">画像の平滑化</string>
+    <string name="image_smoothing_sub">画像をズームインまたはスケーリングする際のピクセルエッジを滑らかにする</string>
 </resources>

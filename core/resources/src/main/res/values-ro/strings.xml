@@ -9515,4 +9515,6 @@
     <string name="help_tip_ai_line_art_step_3">Dacă fundalul adaugă prea multe linii, decupați originalul în jurul subiectului și rulați din nou modelul selectat.</string>
     <string name="help_tip_ai_inpainting_manual">Pentru mai multe locuri, activați Aplicați manual, marcați zonele cu pensula și atingeți Aplicați o dată pentru a le umple.</string>
     <string name="help_tip_setting_auto_hdr_step">Activați HDR automat în Setări → Galerie, apoi deschideți o fotografie cu o hartă de câștig. Acest lucru schimbă doar modul în care este afișată fotografia.</string>
+    <string name="image_smoothing">Netezirea imaginii</string>
+    <string name="image_smoothing_sub">Marginile netede ale pixelilor la mărirea sau scalarea imaginilor</string>
 </resources>

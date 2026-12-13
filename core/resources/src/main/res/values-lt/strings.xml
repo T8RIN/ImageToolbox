@@ -9516,4 +9516,6 @@
     <string name="help_tip_ai_line_art_step_3" />
     <string name="help_tip_ai_inpainting_manual" />
     <string name="help_tip_setting_auto_hdr_step" />
+    <string name="image_smoothing">Vaizdo išlyginimas</string>
+    <string name="image_smoothing_sub">Lygios pikselių briaunos priartinant arba keičiant vaizdus</string>
 </resources>

@@ -20,6 +20,7 @@ package com.t8rin.cropper.draw
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -32,6 +33,7 @@ import kotlin.math.roundToInt
 internal fun ImageDrawCanvas(
     modifier: Modifier,
     imageBitmap: ImageBitmap,
+    filterQuality: FilterQuality,
     imageWidth: Int,
     imageHeight: Int
 ) {
@@ -42,6 +44,7 @@ internal fun ImageDrawCanvas(
 
         drawImage(
             image = imageBitmap,
+            filterQuality = filterQuality,
             srcSize = IntSize(imageBitmap.width, imageBitmap.height),
             dstSize = IntSize(imageWidth, imageHeight),
             dstOffset = IntOffset(

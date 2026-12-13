@@ -47,6 +47,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -60,6 +61,7 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.icons.Flip
 import com.t8rin.imagetoolbox.core.resources.icons.Rotate90Ccw
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.utils.helper.Default
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.transparencyChecker
 import com.t8rin.imagetoolbox.core.ui.widget.other.ZoomBadge
 import com.t8rin.opencv_tools.free_corners_crop.compose.FreeCornersCropper
@@ -168,6 +170,7 @@ fun Cropper(
                         }
                         val bmp = remember(bitmap) { bitmap.asImageBitmap() }
                         ImageCropper(
+                            filterQuality = FilterQuality.Default,
                             backgroundModifier = Modifier.transparencyChecker(),
                             imageBitmap = bmp,
                             sourceImageUri = imageUri,
@@ -209,6 +212,7 @@ fun Cropper(
                             mutableFloatStateOf(1f)
                         }
                         FreeCornersCropper(
+                            filterQuality = FilterQuality.Default,
                             bitmap = bitmap,
                             sourceImageUri = imageUri,
                             sourceImageSize = imageSize,

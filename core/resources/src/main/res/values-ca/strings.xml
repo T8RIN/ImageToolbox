@@ -9514,4 +9514,6 @@
     <string name="help_tip_ai_line_art_step_3">Si el fons afegeix massa línies, retalla l\'original al voltant del tema i torna a executar el model seleccionat.</string>
     <string name="help_tip_ai_inpainting_manual">Per a diversos punts, activeu Aplica manualment, marqueu les àrees amb el pinzell i toqueu Aplica una vegada per omplir-les.</string>
     <string name="help_tip_setting_auto_hdr_step">Activeu l\'HDR automàtic a Configuració → Galeria i, a continuació, obriu una foto amb un mapa de guany. Això només canvia com es mostra la foto.</string>
+    <string name="image_smoothing">Suavització de la imatge</string>
+    <string name="image_smoothing_sub">Vores de píxels suaus quan s\'amplia o s\'escala imatges</string>
 </resources>

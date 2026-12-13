@@ -9514,4 +9514,6 @@
     <string name="help_tip_ai_line_art_step_3">Hvis baggrunden tilføjer for mange linjer, skal du beskære originalen omkring motivet og køre den valgte model igen.</string>
     <string name="help_tip_ai_inpainting_manual">For flere pletter skal du aktivere Anvend manuelt, markere områderne med penslen og trykke på Anvend én gang for at fylde dem sammen.</string>
     <string name="help_tip_setting_auto_hdr_step">Slå Automatisk HDR til i Indstillinger → Galleri, og åbn derefter et billede med et forstærkningskort. Dette ændrer kun, hvordan billedet vises.</string>
+    <string name="image_smoothing">Billedudjævning</string>
+    <string name="image_smoothing_sub">Glatte pixelkanter, når du zoomer ind eller skalerer billeder</string>
 </resources>

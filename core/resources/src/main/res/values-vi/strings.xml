@@ -9513,4 +9513,6 @@
     <string name="help_tip_ai_line_art_step_3">Nếu nền thêm quá nhiều đường nét, hãy cắt bản gốc xung quanh chủ thể và chạy lại mô hình đã chọn.</string>
     <string name="help_tip_ai_inpainting_manual">Đối với một số điểm, hãy bật Áp dụng thủ công, đánh dấu các khu vực bằng cọ và nhấn Áp dụng một lần để tô chúng lại với nhau.</string>
     <string name="help_tip_setting_auto_hdr_step">Bật HDR tự động trong Cài đặt → Thư viện, sau đó mở ảnh có bản đồ khuếch đại. Điều này chỉ thay đổi cách hiển thị ảnh.</string>
+    <string name="image_smoothing">Làm mịn hình ảnh</string>
+    <string name="image_smoothing_sub">Các cạnh pixel mượt mà khi phóng to hoặc chia tỷ lệ hình ảnh</string>
 </resources>

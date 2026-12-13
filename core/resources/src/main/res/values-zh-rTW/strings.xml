@@ -9513,4 +9513,6 @@
     <string name="rife_smooth_animation">流暢的動畫×2</string>
     <string name="rife_smooth_animation_sub">在相鄰幀之間產生幀，同時保持持續時間。</string>
     <string name="lpips_distance">LPIPS</string>
+    <string name="image_smoothing">影像平滑</string>
+    <string name="image_smoothing_sub">放大或縮放影像時平滑像素邊緣</string>
 </resources>

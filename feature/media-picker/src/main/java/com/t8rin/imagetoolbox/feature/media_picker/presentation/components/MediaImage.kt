@@ -81,6 +81,7 @@ import com.t8rin.imagetoolbox.core.resources.utils.compositeOverSafe
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.White
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
+import com.t8rin.imagetoolbox.core.ui.utils.helper.Default
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.MediaCheckBox
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.longPress
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
@@ -227,6 +228,7 @@ fun MediaImage(
     ) {
         if (compact) {
             AsyncImage(
+                filterQuality = FilterQuality.Default,
                 model = model,
                 contentDescription = null,
                 modifier = Modifier
@@ -269,7 +271,6 @@ fun MediaImage(
                 },
                 onError = { isImageError = true },
                 error = { MediaThumbnailError() },
-                filterQuality = FilterQuality.High,
                 shimmerEnabled = thumbnailCacheKey == null
             )
         }

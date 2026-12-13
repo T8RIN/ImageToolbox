@@ -9513,4 +9513,6 @@
     <string name="help_tip_ai_line_art_step_3">如果背景添加了太多线条，请裁剪主题周围的原件，然后再次运行所选模型。</string>
     <string name="help_tip_ai_inpainting_manual">对于多个点，手动打开“应用”，用画笔标记区域，然后点击“应用”一次将它们填充在一起。</string>
     <string name="help_tip_setting_auto_hdr_step">在“设置”→“图库”中打开“自动 HDR”，然后打开带有增益图的照片。这只会改变照片的显示方式。</string>
+    <string name="image_smoothing">图像平滑</string>
+    <string name="image_smoothing_sub">放大或缩放图像时平滑像素边缘</string>
 </resources>

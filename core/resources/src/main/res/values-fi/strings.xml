@@ -9514,4 +9514,6 @@
     <string name="help_tip_ai_line_art_step_3">Jos tausta lisää liikaa viivoja, rajaa alkuperäinen kohteen ympäriltä ja suorita valittu malli uudelleen.</string>
     <string name="help_tip_ai_inpainting_manual">Ota käyttöön useita kohtia varten Käytä manuaalisesti, merkitse alueet siveltimellä ja napauta Käytä kerran täyttääksesi ne yhteen.</string>
     <string name="help_tip_setting_auto_hdr_step">Ota automaattinen HDR käyttöön kohdassa Asetukset → Galleria ja avaa sitten valokuva, jossa on vahvistuskartta. Tämä muuttaa vain valokuvan näyttötapaa.</string>
+    <string name="image_smoothing">Kuvan tasoitus</string>
+    <string name="image_smoothing_sub">Tasaiset pikselin reunat lähennettäessä tai skaalattaessa kuvia</string>
 </resources>

@@ -9514,4 +9514,6 @@
     <string name="help_tip_ai_line_art_step_3">اگر پس‌زمینه خطوط زیادی اضافه می‌کند، نسخه اصلی را در اطراف سوژه برش دهید و مدل انتخاب شده را دوباره اجرا کنید.</string>
     <string name="help_tip_ai_inpainting_manual">برای چندین نقطه، Apply manually را روشن کنید، قسمت‌ها را با قلم مو علامت بزنید و یک بار روی Apply ضربه بزنید تا با هم پر شوند.</string>
     <string name="help_tip_setting_auto_hdr_step">HDR خودکار را در تنظیمات → گالری روشن کنید، سپس یک عکس را با نقشه افزایش باز کنید. این فقط نحوه نمایش عکس را تغییر می دهد.</string>
+    <string name="image_smoothing">صاف کردن تصویر</string>
+    <string name="image_smoothing_sub">لبه‌های پیکسل صاف هنگام بزرگ‌نمایی یا بزرگ‌نمایی تصاویر</string>
 </resources>

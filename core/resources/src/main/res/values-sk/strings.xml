@@ -9516,4 +9516,6 @@
     <string name="model_nafnet_sidd" />
     <string name="download_latex_ocr" />
     <string name="lpips_distance_sub" />
+    <string name="image_smoothing">Vyhladenie obrazu</string>
+    <string name="image_smoothing_sub">Hladké okraje pixelov pri priblížení alebo zmene mierky obrázkov</string>
 </resources>

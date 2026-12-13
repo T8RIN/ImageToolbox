@@ -40,7 +40,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -200,8 +199,7 @@ private fun SkippedImageItem(
             model = uri,
             modifier = Modifier.size(68.dp),
             shape = ShapeDefaults.mini,
-            contentDescription = filename,
-            filterQuality = FilterQuality.High
+            contentDescription = filename
         )
         Spacer(Modifier.width(12.dp))
         Column(

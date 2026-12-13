@@ -9514,4 +9514,6 @@
     <string name="help_tip_ai_line_art_step_3">Arka planda çok fazla çizgi varsa orijinali konunun etrafından kırpın ve seçilen modeli yeniden çalıştırın.</string>
     <string name="help_tip_ai_inpainting_manual">Birkaç nokta için Manuel olarak Uygula\'yı açın, alanları fırçayla işaretleyin ve bunları birlikte doldurmak için Uygula\'ya bir kez dokunun.</string>
     <string name="help_tip_setting_auto_hdr_step">Ayarlar → Galeri\'de Otomatik HDR\'yi açın, ardından kazanç haritası içeren bir fotoğraf açın. Bu yalnızca fotoğrafın görüntülenme biçimini değiştirir.</string>
+    <string name="image_smoothing">Görüntü yumuşatma</string>
+    <string name="image_smoothing_sub">Görüntüleri yakınlaştırırken veya ölçeklendirirken düzgün piksel kenarları</string>
 </resources>

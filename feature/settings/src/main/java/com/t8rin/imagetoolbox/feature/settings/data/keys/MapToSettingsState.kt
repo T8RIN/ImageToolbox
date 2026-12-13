@@ -242,6 +242,7 @@ internal fun Preferences.toSettingsState(
     openEditInsteadOfPreview = this[OPEN_EDIT_INSTEAD_OF_PREVIEW]
         ?: default.openEditInsteadOfPreview,
     autoHdrEnabled = this[AUTO_HDR_ENABLED] ?: default.autoHdrEnabled,
+    imageSmoothing = this[IMAGE_SMOOTHING] ?: default.imageSmoothing,
     useOpaqueImageViewerBackground = this[USE_OPAQUE_IMAGE_VIEWER_BACKGROUND]
         ?: default.useOpaqueImageViewerBackground,
     canEnterPresetsByTextField = this[CAN_ENTER_PRESETS_BY_TEXT_FIELD]
