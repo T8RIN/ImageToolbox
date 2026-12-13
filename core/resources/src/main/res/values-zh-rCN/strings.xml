@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="something_went_wrong">发生错误</string>
     <string name="pick_image">选择图片以开始</string>
     <string name="close">关闭</string>
@@ -9469,4 +9468,6 @@
     <string name="lpips_distance">LPIPS</string>
     <string name="lpips_distance_sub">测量感知差异。分数越低，越接近原始分数。</string>
     <string name="model_download_required_sub">%1$s 要使用此功能，应用程序将从 Hugging Face 下载所需的模型 (~%2$d MB)</string>
+    <string name="google_play_services">Google Play 服务</string>
+    <string name="play_services_unavailable">Google Play 模块无法加载。部分功能可能不可用。你仍可使用内置扫描仪扫描文档。</string>
 </resources>
