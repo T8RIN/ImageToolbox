@@ -406,20 +406,12 @@ class CompareComponent @AssistedInject internal constructor(
     ): Bitmap = overlay.copy(overlay.safeConfig, true)
         .apply { setHasAlpha(true) }
         .applyCanvas {
-            runCatching {
-                val image = createScaledBitmap(
-                    width = width,
-                    height = height
-                )
+            val split = (width * percent / 100).roundToInt().coerceIn(0, width)
+            if (split == 0) return@applyCanvas
 
-                drawBitmap(
-                    Bitmap.createBitmap(
-                        image, 0, 0,
-                        (image.width * percent / 100).roundToInt(),
-                        image.height
-                    )
-                )
-            }
+            val image = createScaledBitmap(width, height)
+            clipRect(0, 0, split, height)
+            drawBitmap(image)
         }
 
     private fun getOverlappedImage(): Bitmap? {

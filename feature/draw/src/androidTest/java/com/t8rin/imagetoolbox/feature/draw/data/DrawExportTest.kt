@@ -41,6 +41,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.lang.reflect.InvocationHandler
 import java.lang.reflect.Proxy
 
 @RunWith(AndroidJUnit4::class)
@@ -133,18 +134,14 @@ class DrawExportTest {
         }
         val combined = checkNotNull(spots.combineSpotHealPaths(DrawMode.SpotHeal()))
         var calls = 0
-        val transformer = Proxy.newProxyInstance(
-            ImageTransformer::class.java.classLoader, arrayOf(ImageTransformer::class.java)
-        ) { _, method, args ->
+        val transformer = dependency<ImageTransformer<Bitmap>> { _, method, args ->
             assertEquals("transform", method.name)
             calls++
             val input = args!![0] as Bitmap
             Bitmap.createBitmap(input.width, input.height, Bitmap.Config.ARGB_8888)
                 .apply { eraseColor(android.graphics.Color.CYAN) }
-        } as ImageTransformer<Bitmap>
-        val provider = Proxy.newProxyInstance(
-            FilterProvider::class.java.classLoader, arrayOf(FilterProvider::class.java)
-        ) { _, method, args ->
+        }
+        val provider = dependency<FilterProvider<Bitmap>> { _, method, args ->
             assertEquals("filterToTransformation", method.name)
             val filter = args!![0] as Filter.SpotHeal
             val mask = filter.value.mask.data as Bitmap
@@ -153,7 +150,7 @@ class DrawExportTest {
             assertEquals(android.graphics.Color.WHITE, mask.getPixel(200, 300))
             assertEquals(android.graphics.Color.BLACK, mask.getPixel(200, 200))
             unusedDependency<Transformation<Bitmap>>()
-        } as FilterProvider<Bitmap>
+        }
         val applier = AndroidImageDrawApplier(
             InstrumentationRegistry.getInstrumentation().targetContext,
             transformer, unusedDependency(), provider
@@ -217,7 +214,10 @@ class DrawExportTest {
         source.recycle()
     }
 
-    private inline fun <reified T> unusedDependency(): T = Proxy.newProxyInstance(
-        T::class.java.classLoader, arrayOf(T::class.java)
-    ) { _, method, _ -> error("Unexpected dependency call: ${method.name}") } as T
+    private inline fun <reified T> dependency(handler: InvocationHandler): T =
+        Proxy.newProxyInstance(T::class.java.classLoader, arrayOf(T::class.java), handler) as T
+
+    private inline fun <reified T> unusedDependency(): T = dependency { _, method, _ ->
+        error("Unexpected dependency call: ${method.name}")
+    }
 }

@@ -20,7 +20,6 @@ package com.t8rin.imagetoolbox.feature.recognize.text.presentation.components
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.rememberPrevious
 import com.t8rin.imagetoolbox.feature.recognize.text.domain.RecognitionEngine
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.screenLogic.RecognizeTextComponent
@@ -51,28 +50,10 @@ internal fun RecognizeTextDownloadDataDialog(component: RecognizeTextComponent) 
 
     DownloadLanguageDialog(
         visible = prompt != null,
-        canCancelDownload = downloadModel,
+        progress = component.downloadProgress,
         title = title,
         description = description,
-        onDownloadRequest = { onProgress ->
-            val onComplete = {
-                AppToastHost.showConfetti()
-                component.startRecognition()
-            }
-            if (downloadModel) {
-                component.downloadRecognitionModel(onProgress, onComplete)
-            } else {
-                component.downloadTrainData(
-                    type = downloadData.first().type,
-                    languageCode = downloadData.joinToString("+") { it.languageCode },
-                    onProgress = onProgress,
-                    onComplete = onComplete
-                )
-            }
-        },
-        onDismiss = {
-            if (downloadModel) component.clearModelDownloadDialog()
-            else component.clearDownloadDialogData()
-        }
+        onDownloadRequest = component::downloadRecognitionData,
+        onDismiss = component::cancelDownload
     )
 }

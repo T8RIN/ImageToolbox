@@ -92,8 +92,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlin.math.roundToInt
 import coil3.transform.Transformation as CoilTransformation
 
@@ -276,14 +274,19 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     private val _showModelDownloadDialog = mutableStateOf(false)
     val showModelDownloadDialog by _showModelDownloadDialog
 
-    fun clearDownloadDialogData() {
-        _downloadDialogData.update { emptyList() }
+    private val _downloadProgress = mutableStateOf<DownloadProgress?>(null)
+    val downloadProgress by _downloadProgress
+
+    private var downloadJob: Job? by smartJob()
+
+    fun cancelDownload() {
+        downloadJob = null
+        clearDownloadDialog()
     }
 
-    private var modelDownloadJob: Job? by smartJob()
-
-    fun clearModelDownloadDialog() {
-        modelDownloadJob = null
+    private fun clearDownloadDialog() {
+        _downloadProgress.update { null }
+        _downloadDialogData.update { emptyList() }
         _showModelDownloadDialog.update { false }
     }
 
@@ -645,7 +648,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     fun setRecognitionEngine(recognitionEngine: RecognitionEngine) {
         if (_recognitionEngine.value == recognitionEngine) return
 
-        clearModelDownloadDialog()
+        cancelDownload()
         _recognitionEngine.update { recognitionEngine }
         componentScope.launch {
             settingsManager.setInitialOcrEngine(recognitionEngine.ordinal)
@@ -656,7 +659,7 @@ class RecognizeTextComponent @AssistedInject internal constructor(
     }
 
     fun setPaddleOCRModel(model: PaddleOCRModel) {
-        clearModelDownloadDialog()
+        cancelDownload()
         _paddleOCRModel.update { model }
         componentScope.launch {
             settingsManager.setInitialPaddleOcrModel(model.ordinal)
@@ -678,42 +681,35 @@ class RecognizeTextComponent @AssistedInject internal constructor(
         }
     }
 
-    fun downloadRecognitionModel(
-        onProgress: (DownloadProgress) -> Unit,
-        onComplete: () -> Unit
-    ) {
+    fun downloadRecognitionData() {
+        if (downloadJob?.isActive == true) return
+
+        val languages = downloadDialogData
+        val downloadModel = showModelDownloadDialog
+        if (!downloadModel && languages.isEmpty()) return
+
         val engine = recognitionEngine
         val model = paddleOCRModel
-        modelDownloadJob = componentScope.launch {
-            runSuspendCatching {
-                imageTextReader.downloadRecognitionModel(engine, model).collect(onProgress)
-            }.onSuccess {
-                ensureActive()
-                if (engine != RecognitionEngine.LaTeX) {
-                    _paddleOCRModelsUpdateKey.update { it + 1 }
-                }
-                onComplete()
-            }.onFailure(AppToastHost::showFailureToast)
-            _showModelDownloadDialog.update { false }
-        }
-    }
 
-    private val downloadMutex = Mutex()
-    fun downloadTrainData(
-        type: RecognitionType,
-        languageCode: String,
-        onProgress: (DownloadProgress) -> Unit,
-        onComplete: () -> Unit
-    ) {
-        componentScope.launch {
-            downloadMutex.withLock {
-                runSuspendCatching {
+        downloadJob = componentScope.launch {
+            _downloadProgress.update { DownloadProgress(0f, 0L) }
+            val onProgress: (DownloadProgress) -> Unit = { progress ->
+                _downloadProgress.update { progress }
+            }
+            runSuspendCatching {
+                if (downloadModel) {
+                    imageTextReader.downloadRecognitionModel(engine, model).collect(onProgress)
+                    ensureActive()
+                    if (engine != RecognitionEngine.LaTeX) {
+                        _paddleOCRModelsUpdateKey.update { it + 1 }
+                    }
+                } else {
                     imageTextReader.downloadTrainingData(
-                        type = type,
-                        languageCode = languageCode,
+                        type = languages.first().type,
+                        languageCode = languages.joinToString("+") { it.languageCode },
                         onProgress = onProgress
                     )
-                }.onSuccess {
+                    ensureActive()
                     loadLanguages {
                         settingsManager.setInitialOCRLanguageCodes(
                             selectedLanguages.filter {
@@ -723,11 +719,12 @@ class RecognizeTextComponent @AssistedInject internal constructor(
                             }
                         )
                     }
-                    onComplete()
-                }.onFailure(AppToastHost::showFailureToast).also {
-                    clearDownloadDialogData()
                 }
-            }
+            }.onSuccess {
+                AppToastHost.showConfetti()
+                startRecognition()
+            }.onFailure(AppToastHost::showFailureToast)
+            clearDownloadDialog()
         }
     }
 

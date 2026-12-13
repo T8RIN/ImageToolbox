@@ -27,6 +27,7 @@ import com.awxkee.aire.ResizeFunction
 import com.awxkee.aire.ScaleColorSpace
 import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.NeuralTool
+import com.t8rin.neural_tools.openImageSession
 import com.t8rin.neural_tools.runWithOptions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -69,18 +70,13 @@ object WatermarkRemoverProcessor : NeuralTool() {
     private var sessionHolder: OrtSession? = null
 
     private val session: OrtSession
-        get() = sessionHolder ?: run {
-            val options = OrtSession.SessionOptions().apply {
-                runCatching { addCUDA() }
-                runCatching { setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT) }
-                runCatching { setInterOpNumThreads(8) }
-                runCatching { setIntraOpNumThreads(8) }
-                runCatching { setMemoryPatternOptimization(true) }
-            }
-
-            options.use {
-                OrtEnvironment.getEnvironment().createSession(modelFile.absolutePath, it)
-            }
+        get() = sessionHolder ?: openImageSession(
+            file = modelFile,
+            intraOpThreads = 8,
+            interOpThreads = 8
+        ) {
+            setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
+            setMemoryPatternOptimization(true)
         }.also { sessionHolder = it }
 
     private val _isDownloaded = MutableStateFlow(modelFile.exists())

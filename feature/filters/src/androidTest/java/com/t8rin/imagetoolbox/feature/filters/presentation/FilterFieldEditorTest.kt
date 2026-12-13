@@ -44,6 +44,7 @@ import com.t8rin.imagetoolbox.feature.filters.presentation.components.FilterFiel
 import com.t8rin.imagetoolbox.feature.filters.presentation.components.requireFieldEditors
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -137,7 +138,7 @@ class FilterFieldEditorTest {
             SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)
         )
         slider.performSemanticsAction(SemanticsActions.SetProgress) {
-            it(0.5f)
+            assertTrue(it(0.5f))
         }
         compose.runOnIdle {
             assertEquals(0.5f, amount, 0.001f)

@@ -480,13 +480,16 @@ internal class AndroidImageScaler @Inject constructor(
             scaleByWidth -> width
             else -> height
         }
-        val scaledWidth = if (scaleByWidth) target else (target * image.aspectRatio).toInt()
-        val scaledHeight = if (scaleByWidth) (target / image.aspectRatio).toInt() else target
+        val otherSide = if (scaleByWidth) {
+            target.toLong() * image.height / image.width
+        } else {
+            target.toLong() * image.width / image.height
+        }.coerceIn(1L, Int.MAX_VALUE.toLong()).toInt()
 
         createScaledBitmap(
             image = image,
-            width = scaledWidth.coerceAtLeast(1),
-            height = scaledHeight.coerceAtLeast(1),
+            width = if (scaleByWidth) target else otherSide,
+            height = if (scaleByWidth) otherSide else target,
             imageScaleMode = imageScaleMode
         )
     }

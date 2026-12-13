@@ -384,7 +384,11 @@ class OriginalFolderSavingInstrumentedTest {
 
     private fun shell(command: String) {
         instrumentation.uiAutomation.executeShellCommand(command).use { descriptor ->
-            ParcelFileDescriptor.AutoCloseInputStream(descriptor).use { it.readBytes() }
+            val output =
+                ParcelFileDescriptor.AutoCloseInputStream(descriptor).bufferedReader().use {
+                    it.readText()
+                }
+            check(output.isBlank()) { output }
         }
     }
 }

@@ -22,6 +22,7 @@ import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Shader
+import android.os.Build
 import android.os.Debug
 import android.os.SystemClock
 import android.util.Log
@@ -47,8 +48,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
+import androidx.core.net.toUri
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
+import coil3.annotation.DelicateCoilApi
 import com.t8rin.imagetoolbox.core.ui.theme.ImageToolboxThemeForPreview
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.Media
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaItem
@@ -58,12 +61,44 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 class MediaPickerGridTest {
+
+    @get:Rule
+    val images =
+        TemporaryFolder(InstrumentationRegistry.getInstrumentation().targetContext.cacheDir)
+
+    private fun createMedia(count: Int): List<Media> {
+        val bitmap = Bitmap.createBitmap(32, 32, Bitmap.Config.ARGB_8888)
+        val bytes = ByteArrayOutputStream().use {
+            check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+            it.toByteArray()
+        }
+        bitmap.recycle()
+
+        return List(count) { index ->
+            val file = images.newFile("$index.png").apply { writeBytes(bytes) }
+            Media(
+                id = index.toLong(),
+                label = file.name,
+                uri = file.toUri().toString(),
+                path = file.path,
+                relativePath = "",
+                albumID = 1,
+                albumLabel = "",
+                timestamp = 1,
+                mimeType = "image/png",
+                size = file.length()
+            )
+        }
+    }
 
     @Test
     fun scrollTenColumns() = scroll(10)
@@ -74,13 +109,7 @@ class MediaPickerGridTest {
     @Test
     fun longPressAndDragSelectsRangeFromEmptyGallerySelection() {
         val columns = 4
-        val media = List(80) { index ->
-            Media(
-                id = index.toLong(), label = "$index.png", uri = "file:///missing-$index.png",
-                path = "", relativePath = "", albumID = 1, albumLabel = "", timestamp = 1,
-                mimeType = "image/png", size = 0
-            )
-        }
+        val media = createMedia(80)
         val items = media.map { MediaItem.MediaViewItem(it.id.toString(), it) }
         val state = MediaState(
             media = media,
@@ -197,12 +226,7 @@ class MediaPickerGridTest {
 
     @Test
     fun replacingSelectionWithoutChangingItsSizeUpdatesTheHeaderAndDragSelection() {
-        val first = Media(
-            id = 1, label = "first", uri = "file:///missing-first.png", path = "",
-            relativePath = "", albumID = 1, albumLabel = "", timestamp = 1,
-            mimeType = "image/png", size = 0
-        )
-        val second = first.copy(id = 2, label = "second", uri = "file:///missing-second.png")
+        val [first, second] = createMedia(2)
         val selected = mutableStateListOf(first)
         val state = MediaState(
             media = listOf(first, second),
@@ -284,13 +308,7 @@ class MediaPickerGridTest {
 
     @Test
     fun zoomWithVisibleSelectionKeepsCellsSquareAndSelectionStable() {
-        val media = List(1700) { index ->
-            Media(
-                id = index.toLong(), label = "$index", uri = "file:///missing-$index.png",
-                path = "", relativePath = "", albumID = 1, albumLabel = "", timestamp = 1,
-                mimeType = "image/png", size = 0
-            )
-        }
+        val media = createMedia(1700)
         val state = MediaState(
             media = media,
             mappedMedia = listOf(MediaItem.Header("header_day", "Day", media)) +
@@ -395,6 +413,7 @@ class MediaPickerGridTest {
     }
 
     @Test
+    @OptIn(DelicateCoilApi::class)
     fun repeatedPinchLoadsLargePhotosWithoutErrors() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val originalLoader = coil3.SingletonImageLoader.get(context)
@@ -417,7 +436,7 @@ class MediaPickerGridTest {
                 0xff4488cc.toInt(), 0xffcc8844.toInt(), Shader.TileMode.CLAMP
             )
         })
-        val bytes = java.io.ByteArrayOutputStream().use {
+        val bytes = ByteArrayOutputStream().use {
             bitmap.compress(Bitmap.CompressFormat.JPEG, 95, it)
             it.toByteArray()
         }
@@ -559,15 +578,21 @@ class MediaPickerGridTest {
             })
         }
 
-        fun encode(format: Bitmap.CompressFormat) = java.io.ByteArrayOutputStream().use {
+        fun encode(format: Bitmap.CompressFormat) = ByteArrayOutputStream().use {
             bitmap.compress(format, 90, it)
             it.toByteArray()
         }
 
+        val webpFormat = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            Bitmap.CompressFormat.WEBP_LOSSY
+        } else {
+            @Suppress("DEPRECATION")
+            Bitmap.CompressFormat.WEBP
+        }
         val fixtures = listOf(
             Triple("jpg", "image/jpeg", encode(Bitmap.CompressFormat.JPEG)),
             Triple("png", "image/png", encode(Bitmap.CompressFormat.PNG)),
-            Triple("webp", "image/webp", encode(Bitmap.CompressFormat.WEBP))
+            Triple("webp", "image/webp", encode(webpFormat))
         ) + context.assets.list("svg/emotions").orEmpty().take(40).map { name ->
             Triple(
                 "svg", "image/svg+xml",

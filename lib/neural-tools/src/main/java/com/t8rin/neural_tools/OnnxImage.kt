@@ -28,12 +28,18 @@ import kotlinx.coroutines.ensureActive
 import java.io.File
 import java.nio.FloatBuffer
 
-internal fun openImageSession(file: File): OrtSession = OrtSession.SessionOptions().use { options ->
-    options.setIntraOpNumThreads(4)
-    options.setInterOpNumThreads(1)
+internal fun openImageSession(
+    file: File,
+    intraOpThreads: Int = 4,
+    interOpThreads: Int = 1,
+    configure: OrtSession.SessionOptions.() -> Unit = {}
+): OrtSession = OrtSession.SessionOptions().use { options ->
+    options.setIntraOpNumThreads(intraOpThreads)
+    options.setInterOpNumThreads(interOpThreads)
     if (Build.HARDWARE == "ranchu" || Build.HARDWARE == "goldfish") {
         options.addConfigEntry("mlas.disable_kleidiai", "1")
     }
+    options.configure()
     OrtEnvironment.getEnvironment().createSession(file.absolutePath, options)
 }
 

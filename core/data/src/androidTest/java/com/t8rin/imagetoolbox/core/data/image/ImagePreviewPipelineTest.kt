@@ -49,6 +49,7 @@ import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageScaleMode
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
+import com.t8rin.imagetoolbox.core.domain.image.model.ResizeAnchor
 import com.t8rin.imagetoolbox.core.domain.image.model.ResizeType
 import com.t8rin.imagetoolbox.core.domain.model.Position
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
@@ -288,6 +289,39 @@ class ImagePreviewPipelineTest {
                 assertTrue(!source.hasAlpha())
             } finally {
                 if (flattened !== source) flattened.recycle()
+            }
+        } finally {
+            source.recycle()
+        }
+    }
+
+    @Test
+    fun flexibleResizeKeepsExactProportionsForEachAnchor() = runBlocking {
+        val source = createBitmap(1080, 900)
+        try {
+            for (anchor in ResizeAnchor.entries) {
+                val result = realScaler.scaleImage(
+                    image = source,
+                    width = 540,
+                    height = 300,
+                    resizeType = ResizeType.Flexible(anchor)
+                )
+                try {
+                    when (anchor) {
+                        ResizeAnchor.Default, ResizeAnchor.Max,
+                        ResizeAnchor.Width, ResizeAnchor.LongSide -> {
+                            assertEquals(anchor.name, 540, result.width)
+                            assertEquals(anchor.name, 450, result.height)
+                        }
+
+                        ResizeAnchor.Min, ResizeAnchor.Height, ResizeAnchor.ShortSide -> {
+                            assertEquals(anchor.name, 360, result.width)
+                            assertEquals(anchor.name, 300, result.height)
+                        }
+                    }
+                } finally {
+                    if (result !== source) result.recycle()
+                }
             }
         } finally {
             source.recycle()

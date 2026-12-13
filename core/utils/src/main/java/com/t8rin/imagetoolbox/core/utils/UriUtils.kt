@@ -180,25 +180,23 @@ fun Uri.mimeType(
 }
 
 fun Uri.fileSize(): Long? = tryExtractOriginal().run {
-    if (this.scheme == "content") {
-        runCatching {
-            appContext.contentResolver
-                .query(this, arrayOf(OpenableColumns.SIZE), null, null, null, null)
-                .use { cursor ->
-                    if (cursor != null && cursor.moveToFirst()) {
-                        val sizeIndex: Int = cursor.getColumnIndex(OpenableColumns.SIZE)
-                        if (sizeIndex >= 0 && !cursor.isNull(sizeIndex)) {
-                            return cursor.getLong(sizeIndex)
-                        }
-                    }
-                }
+    runCatching {
+        if (scheme != ContentResolver.SCHEME_CONTENT) return@runCatching toFile().length()
+
+        appContext.contentResolver.query(
+            this,
+            arrayOf(OpenableColumns.SIZE),
+            null,
+            null,
+            null
+        )?.use { cursor ->
+            if (!cursor.moveToFirst()) return@use null
+
+            cursor.getColumnIndex(OpenableColumns.SIZE)
+                .takeIf { it >= 0 && !cursor.isNull(it) }
+                ?.let(cursor::getLong)
         }
-    } else {
-        runCatching {
-            return this.toFile().length()
-        }
-    }
-    return null
+    }.getOrNull()
 }
 
 fun Uri.imageSize(): IntegerSize? = tryExtractOriginal().run {

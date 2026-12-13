@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.recognize.text.presentation.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -71,7 +72,7 @@ fun RecognitionEngineSelector(
             title = stringResource(R.string.provider),
             onValueChange = onValueChange,
             activeButtonColor = MaterialTheme.colorScheme.tertiaryContainer,
-            isScrollable = true
+            buttonContentPadding = PaddingValues(horizontal = 10.dp)
         )
         if (recommendedRamGb != null) {
             ModelRamNotice(

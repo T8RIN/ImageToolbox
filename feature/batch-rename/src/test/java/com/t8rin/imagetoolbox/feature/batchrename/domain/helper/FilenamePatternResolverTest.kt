@@ -72,9 +72,9 @@ class FilenamePatternResolverTest {
             file = file.copy(width = width, height = height)
         )
 
-        assertEquals("16x9-landscape-2.07", geometry(1920, 1080))
-        assertEquals("9x16-portrait-2.07", geometry(1080, 1920))
-        assertEquals("1x1-square-0.64", geometry(800, 800))
+        assertEquals("16x9-landscape-%.2f".format(2.07), geometry(1920, 1080))
+        assertEquals("9x16-portrait-%.2f".format(2.07), geometry(1080, 1920))
+        assertEquals("1x1-square-%.2f".format(0.64), geometry(800, 800))
         assertEquals("--", geometry(1080, null))
         assertEquals(
             "16x9-\\g{ratio}-\\g{unknown}",

@@ -27,13 +27,13 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
 import android.net.Uri
-import android.os.Build
 import android.system.Os
 import android.util.Log
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.NeuralTool
+import com.t8rin.neural_tools.openImageSession
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -81,21 +81,13 @@ object LaMaProcessor : NeuralTool() {
     private var sessionHolder: OrtSession? = null
     private var sessionThreads = 4
     private val session: OrtSession
-        get() = sessionHolder ?: run {
-            val options = OrtSession.SessionOptions().apply {
-                if (Build.HARDWARE == "ranchu" || Build.HARDWARE == "goldfish") {
-                    addConfigEntry("mlas.disable_kleidiai", "1")
-                }
-                runCatching { addCUDA() }
-                runCatching { setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT) }
-                runCatching { setInterOpNumThreads(1) }
-                runCatching { setIntraOpNumThreads(sessionThreads) }
-                runCatching { addConfigEntry("session.dynamic_block_base", "4") }
-                runCatching { setMemoryPatternOptimization(true) }
-            }
-            options.use {
-                OrtEnvironment.getEnvironment().createSession(modelFile.absolutePath, it)
-            }
+        get() = sessionHolder ?: openImageSession(
+            file = modelFile,
+            intraOpThreads = sessionThreads
+        ) {
+            addConfigEntry("session.dynamic_block_base", "4")
+            setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
+            setMemoryPatternOptimization(true)
         }.also { sessionHolder = it }
 
     private val _isDownloaded = MutableStateFlow(modelFile.exists() && modelFile.length() > 0L)

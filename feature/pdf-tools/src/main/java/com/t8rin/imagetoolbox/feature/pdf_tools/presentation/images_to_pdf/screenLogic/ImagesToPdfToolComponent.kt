@@ -92,12 +92,10 @@ class ImagesToPdfToolComponent @AssistedInject internal constructor(
     }
 
     fun removeAt(index: Int) {
-        runCatching {
-            _uris.update {
-                it?.toMutableList()?.apply { removeAt(index) }
-            }
-            registerChanges()
-        }
+        val current = uris ?: return
+        if (index !in current.indices) return
+
+        setUris(current.toMutableList().apply { removeAt(index) })
     }
 
     fun setScaleDirection(value: ImageScaleDirection) {

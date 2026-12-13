@@ -1,3 +1,20 @@
+/*
+ * ImageToolbox is an image editor for android
+ * Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * You should have received a copy of the Apache License
+ * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+ */
+
 package io.github.alexzhirkevich.qrose.options
 
 import androidx.compose.runtime.Immutable
@@ -180,28 +197,26 @@ private class Random(
     private val random: Random
 ) : QrBrush {
 
-    private val _probabilities = mutableListOf<Pair<ClosedFloatingPointRange<Float>, Color>>()
-
-    init {
+    private val ranges = buildList {
         require(probabilities.isNotEmpty()) {
             "Random color list can't be empty"
         }
-        (listOf(0f) + probabilities.map { it.first }).reduceIndexed { index, sum, i ->
-            _probabilities.add(sum..(sum + i) to probabilities[index - 1].second)
-            sum + i
+        var start = 0f
+        probabilities.forEach { [weight, _] ->
+            add(start..(start + weight))
+            start += weight
         }
     }
-
 
     override val mode: QrBrushMode = Separate
 
     override fun brush(size: Float, neighbors: Neighbors): Brush {
-        val random = random.nextFloat() * _probabilities.last().first.endInclusive
+        val random = random.nextFloat() * ranges.last().endInclusive
 
-        val idx = _probabilities.binarySearch {
+        val idx = ranges.binarySearch {
             when {
-                random < it.first.start -> 1
-                random > it.first.endInclusive -> -1
+                random < it.start -> 1
+                random > it.endInclusive -> -1
                 else -> 0
             }
         }

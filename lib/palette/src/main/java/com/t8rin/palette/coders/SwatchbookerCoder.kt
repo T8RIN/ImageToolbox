@@ -101,10 +101,7 @@ class SwatchbookerCoder : PaletteCoder {
                 if (nodeStack.isNotEmpty()) nodeStack.removeAt(nodeStack.size - 1)
                 return
             }
-            nodeStack.lastOrNull() ?: run {
-                if (nodeStack.isNotEmpty()) nodeStack.removeAt(nodeStack.size - 1)
-                return
-            }
+            if (nodeStack.isEmpty()) return
             val content = currentChars.toString().trim()
             when {
                 elementName.equals("dc:title", ignoreCase = true) -> {

@@ -42,7 +42,7 @@ internal class BytesReader(inputStream: InputStream) {
      * Read a specified number of bytes
      */
     fun readData(count: Int): ByteArray {
-        if (position + count > data.size) {
+        if (count < 0 || count > data.size - position) {
             throw java.io.EOFException("Unexpected end of stream")
         }
         val result = data.copyOfRange(position, position + count)

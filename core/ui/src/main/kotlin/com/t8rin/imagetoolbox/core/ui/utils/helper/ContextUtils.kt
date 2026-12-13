@@ -187,15 +187,14 @@ object ContextUtils {
         validInstallers: List<String>,
     ): Boolean = validInstallers.contains(getInstallerPackageName(packageName))
 
-    private fun Context.getInstallerPackageName(packageName: String): String? {
-        runCatching {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-                return packageManager.getInstallSourceInfo(packageName).installingPackageName
+    private fun Context.getInstallerPackageName(packageName: String): String? = runCatching {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            packageManager.getInstallSourceInfo(packageName).installingPackageName
+        } else {
             @Suppress("DEPRECATION")
-            return packageManager.getInstallerPackageName(packageName)
+            packageManager.getInstallerPackageName(packageName)
         }
-        return null
-    }
+    }.getOrNull()
 
     @Composable
     fun rememberFilename(uri: Uri): String? {

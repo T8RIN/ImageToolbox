@@ -284,6 +284,28 @@ class PaletteCoderCompatibilityTest {
     }
 
     @Test
+    fun `affinity decoder keeps colors without a preamble or complete names`() {
+        val coder = AFPaletteCoder()
+        val palette = Palette(
+            name = "Example",
+            colors = listOf(
+                PaletteColor.rgb(1.0, 0.0, 0.0, name = "Red"),
+                PaletteColor.rgb(0.0, 0.0, 1.0, name = "Blue")
+            )
+        )
+        val encoded = coder.encode(palette)
+        val decoded = coder.decode(encoded.copyOfRange(8, encoded.size - 1))
+
+        assertEquals("Example", decoded.name)
+        assertEquals(2, decoded.colors.size)
+        assertEquals("Red", decoded.colors.first().name)
+        assertEquals(
+            palette.colors.map(PaletteColor::toArgb),
+            decoded.colors.map(PaletteColor::toArgb)
+        )
+    }
+
+    @Test
     fun `android colors xml decoder reads plain resources`() {
         val xml = """
             <?xml version="1.0" encoding="utf-8"?>

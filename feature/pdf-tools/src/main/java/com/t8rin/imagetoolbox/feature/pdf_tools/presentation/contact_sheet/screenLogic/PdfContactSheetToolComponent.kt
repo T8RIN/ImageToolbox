@@ -84,9 +84,10 @@ class PdfContactSheetToolComponent @AssistedInject internal constructor(
     }
 
     fun removeAt(index: Int) {
-        runCatching {
-            setUris(uris?.toMutableList()?.apply { removeAt(index) })
-        }
+        val current = uris ?: return
+        if (index !in current.indices) return
+
+        setUris(current.toMutableList().apply { removeAt(index) })
     }
 
     fun updateParams(params: PdfContactSheetParams) {

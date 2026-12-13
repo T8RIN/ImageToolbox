@@ -305,7 +305,7 @@ class MediaPickerActionsInstrumentedTest {
 
     private suspend fun component(
         items: List<Media>,
-        albumId: Long,
+        selectedAlbumId: Long,
         actions: Actions = Actions()
     ): MediaPickerComponent {
         val retriever = object : MediaRetriever {
@@ -332,8 +332,8 @@ class MediaPickerActionsInstrumentedTest {
 
             override fun invalidate() = Unit
             override fun getAlbumsWithType(allowedMedia: AllowedMedia) = albums
-            override fun mediaFlowWithType(id: Long, allowedMedia: AllowedMedia) = flow {
-                if (id == albumId) emit(Result.success(items))
+            override fun mediaFlowWithType(albumId: Long, allowedMedia: AllowedMedia) = flow {
+                if (albumId == selectedAlbumId) emit(Result.success(items))
                 awaitCancellation()
             }
 
@@ -378,7 +378,7 @@ class MediaPickerActionsInstrumentedTest {
             ).also {
                 it.updateDisplaySettings(MediaDisplaySettings(dateGroup = MediaDateGroup.None))
                 it.init(AllowedMedia.Photos(null))
-                it.getAlbum(albumId)
+                it.getAlbum(selectedAlbumId)
                 it.selectedMedia.addAll(items)
             }
         }
@@ -388,7 +388,7 @@ class MediaPickerActionsInstrumentedTest {
                     .toSet() == items.map(Media::uri).toSet()
             }
         }
-        withTimeout(5_000) { component.albumsState.first { state -> state.albums.any { it.id == albumId } } }
+        withTimeout(5_000) { component.albumsState.first { state -> state.albums.any { it.id == selectedAlbumId } } }
         return component
     }
 

@@ -52,8 +52,9 @@ class PaintShopProPaletteCoder : PaletteCoder {
             throw PaletteCoderException.InvalidFormat()
         }
 
-        // Get color count
-        lines[2].toIntOrNull() ?: throw PaletteCoderException.InvalidFormat()
+        if (lines[2].toIntOrNull() == null) {
+            throw PaletteCoderException.InvalidFormat()
+        }
 
         val result = Palette.Builder()
         var currentName = ""

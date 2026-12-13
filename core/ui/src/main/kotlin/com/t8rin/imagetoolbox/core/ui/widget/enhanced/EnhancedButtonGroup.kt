@@ -167,7 +167,8 @@ fun <T : Any> EnhancedButtonGroup(
     activeButtonColor: Color = MaterialTheme.colorScheme.secondary,
     isScrollable: Boolean = true,
     contentPadding: PaddingValues = DefaultContentPadding,
-    useClassFinding: Boolean = false
+    useClassFinding: Boolean = false,
+    buttonContentPadding: PaddingValues = ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight)
 ) {
     EnhancedButtonGroup(
         modifier = modifier,
@@ -204,7 +205,8 @@ fun <T : Any> EnhancedButtonGroup(
         inactiveButtonColor = inactiveButtonColor,
         activeButtonColor = activeButtonColor,
         isScrollable = isScrollable,
-        contentPadding = contentPadding
+        contentPadding = contentPadding,
+        buttonContentPadding = buttonContentPadding
     )
 }
 
@@ -220,7 +222,8 @@ fun EnhancedButtonGroup(
     inactiveButtonColor: Color = MaterialTheme.colorScheme.surface,
     activeButtonColor: Color = MaterialTheme.colorScheme.secondary,
     isScrollable: Boolean = true,
-    contentPadding: PaddingValues = DefaultContentPadding
+    contentPadding: PaddingValues = DefaultContentPadding,
+    buttonContentPadding: PaddingValues = ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight)
 ) {
     EnhancedButtonGroup(
         modifier = modifier,
@@ -233,7 +236,8 @@ fun EnhancedButtonGroup(
         inactiveButtonColor = inactiveButtonColor,
         activeButtonColor = activeButtonColor,
         isScrollable = isScrollable,
-        contentPadding = contentPadding
+        contentPadding = contentPadding,
+        buttonContentPadding = buttonContentPadding
     )
 }
 
@@ -300,7 +304,8 @@ fun EnhancedButtonGroup(
     inactiveButtonColor: Color = MaterialTheme.colorScheme.surface,
     activeButtonColor: Color = MaterialTheme.colorScheme.secondary,
     isScrollable: Boolean = true,
-    contentPadding: PaddingValues = DefaultContentPadding
+    contentPadding: PaddingValues = DefaultContentPadding,
+    buttonContentPadding: PaddingValues = ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight)
 ) {
     val settingsState = LocalSettingsState.current
     val scrollAnchor = rememberScrollAnchor()
@@ -368,6 +373,7 @@ fun EnhancedButtonGroup(
                             }
                         ) {
                             EnhancedToggleButton(
+                                contentPadding = buttonContentPadding,
                                 enabled = enabled,
                                 onCheckedChange = {
                                     scrollAnchor?.activate()
