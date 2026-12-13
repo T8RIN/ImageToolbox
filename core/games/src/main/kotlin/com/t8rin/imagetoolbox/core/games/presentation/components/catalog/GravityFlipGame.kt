@@ -169,14 +169,14 @@ internal data object GravityFlipGame : ArcadeGameDefinition {
                         index++
                     }
                 }
-                for ((x, width, depth, ceiling, _, broken, kind) in run.obstacles) {
+                for ([x, width, depth, ceiling, _, broken, kind] in run.obstacles) {
                     if (broken) continue
                     val ranges = when (kind) {
                         1 -> listOf(0.38f to 0.62f)
                         2 -> listOf(0f to depth, 1f - depth to 1f)
                         else -> if (ceiling) listOf(0f to depth) else listOf(1f - depth to 1f)
                     }
-                    for ((start, end) in ranges) {
+                    for ([start, end] in ranges) {
                         val y = top + span * start
                         val h = span * (end - start)
                         val ink = if (kind == 2) style.hazardColor else style.obstacleColor
@@ -236,7 +236,7 @@ internal data object GravityFlipGame : ArcadeGameDefinition {
                         }
                     }
                 }
-                for ((x, y, value) in run.beacons) {
+                for ([x, y, value] in run.beacons) {
                     val center = Offset(x = x, y = top + y * span)
                     val path = Path().apply {
                         moveTo(center.x, center.y - 6f)

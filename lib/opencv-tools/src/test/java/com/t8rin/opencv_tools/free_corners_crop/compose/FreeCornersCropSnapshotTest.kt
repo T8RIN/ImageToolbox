@@ -173,7 +173,7 @@ class FreeCornersCropSnapshotTest {
             0.0001f
         )
         initialSnapshot.normalizedPoints.zip(capturedInLandscape.normalizedPoints)
-            .forEach { (expected, actual) -> assertOffsetEquals(expected, actual) }
+            .forEach { [expected, actual] -> assertOffsetEquals(expected, actual) }
         assertTrue(landscape.points.all { isInside(landscapeViewport, it) })
     }
 
@@ -197,7 +197,7 @@ class FreeCornersCropSnapshotTest {
             Rect(460f, 90f, 1460f, 840f) to Rect(16f, 16f, 1904f, 1064f)
         )
 
-        layouts.forEach { (imageBounds, viewportBounds) ->
+        layouts.forEach { [imageBounds, viewportBounds] ->
             val restored = requireNotNull(
                 restoreFreeCornersCropSnapshot(
                     snapshot = snapshot,
@@ -215,7 +215,7 @@ class FreeCornersCropSnapshotTest {
                     viewportBounds = viewportBounds
                 )
             )
-            expectedPoints.zip(snapshot.normalizedPoints).forEach { (expected, actual) ->
+            expectedPoints.zip(snapshot.normalizedPoints).forEach { [expected, actual] ->
                 assertOffsetEquals(expected, actual)
             }
         }

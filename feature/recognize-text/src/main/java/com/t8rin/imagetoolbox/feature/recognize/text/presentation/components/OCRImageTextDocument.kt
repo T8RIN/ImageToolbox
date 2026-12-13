@@ -50,8 +50,8 @@ internal object OCRImageTextDocument {
             val line = element.closest(".ocr_line, .ocrx_line, .ocr_header")
             (line ?: element) to Word(bounds, text)
         }.groupBy(
-            keySelector = { (line, _) -> line },
-            valueTransform = { (_, word) -> word }
+            keySelector = { [line, _] -> line },
+            valueTransform = { [_, word] -> word }
         ).values.map { words ->
             val bounds = Rect(
                 left = words.minOf { it.bounds.left },

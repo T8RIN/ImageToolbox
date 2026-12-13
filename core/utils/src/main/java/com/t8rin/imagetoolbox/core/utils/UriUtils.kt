@@ -97,7 +97,7 @@ fun Uri.lastModified(): Long? = tryExtractOriginal().run {
                         MediaStore.MediaColumns.DATE_MODIFIED to 1000L
                     )
 
-                    val millis = columns.firstNotNullOfOrNull { (column, multiplier) ->
+                    val millis = columns.firstNotNullOfOrNull { [column, multiplier] ->
                         val index = cursor.getColumnIndex(column)
                         if (index >= 0 && !cursor.isNull(index)) {
                             cursor.getLong(index).takeIf { it > 0 }?.times(multiplier)

@@ -78,7 +78,7 @@ private fun AiDetectionResultItem(
     onOpen: () -> Unit
 ) {
     val probability = result.result.aiProbability
-    val (verdict, verdictColor) = when (result.result.verdict) {
+    val [verdict, verdictColor] = when (result.result.verdict) {
         AiDetectionResult.Verdict.LikelyAi -> {
             stringResource(R.string.ai_detector_likely_ai) to MaterialTheme.colorScheme.error
         }

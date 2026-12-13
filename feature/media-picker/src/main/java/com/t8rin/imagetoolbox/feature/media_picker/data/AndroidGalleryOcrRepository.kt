@@ -101,7 +101,7 @@ internal class AndroidGalleryOcrRepository @Inject constructor(
                 try {
                     var remaining = pending.size
                     if (pending.isNotEmpty()) GalleryOcr(models).use { ocr ->
-                        for ((position, item) in pending.withIndex()) {
+                        for ([position, item] in pending.withIndex()) {
                             currentCoroutineContext().ensureActive()
                             if (shouldYield()) return@withContext true
                             if (!context.hasSemanticSearchPermission()) {

@@ -531,7 +531,7 @@ class ImageCropperStateTest {
             IntSize(1920, 1080) to IntSize(810, 1080)
         )
 
-        layouts.forEach { (containerSize, drawAreaSize) ->
+        layouts.forEach { [containerSize, drawAreaSize] ->
             val restored = requireNotNull(
                 calculateRestoreGeometry(
                     snapshot = snapshot,

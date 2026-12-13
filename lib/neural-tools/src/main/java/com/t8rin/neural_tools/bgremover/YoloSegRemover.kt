@@ -64,7 +64,7 @@ internal object YoloSegRemover : GenericBackgroundRemover(
             )
         )
 
-        val (det, proto) = tensor.use {
+        val [det, proto] = tensor.use {
             val inputs = mapOf(session.inputNames.first() to tensor)
             session.runWithOptions(inputs, runOptions).use { outputs ->
                 @Suppress("UNCHECKED_CAST")

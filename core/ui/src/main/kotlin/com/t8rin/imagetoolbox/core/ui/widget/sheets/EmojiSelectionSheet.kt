@@ -103,7 +103,7 @@ fun EmojiSelectionSheet(
     val emojiWithCategories = Emoji.allIconsCategorized
     val allEmojis = Emoji.allIcons
     val emojiIndices = remember(allEmojis) {
-        allEmojis.withIndex().associate { (index, emoji) ->
+        allEmojis.withIndex().associate { [index, emoji] ->
             emoji to index
         }
     }
@@ -194,17 +194,17 @@ fun EmojiSelectionSheet(
             val columns = ((availableWidth + horizontalSpacing) / (buttonSize + horizontalSpacing))
                 .toInt().coerceAtLeast(1)
             val emojiRows = remember(emojiWithCategories, columns) {
-                emojiWithCategories.associate { (title, _, emojis) ->
+                emojiWithCategories.associate { [title, _, emojis] ->
                     title to emojis.chunked(columns)
                 }
             }
 
             LaunchedEffect(visible, scrollToEmoji, emojiRows, expandedCategories) {
                 if (!visible) return@LaunchedEffect
-                val (index, animate) = scrollToEmoji ?: return@LaunchedEffect
+                val [index, animate] = scrollToEmoji ?: return@LaunchedEffect
                 val emoji = allEmojis.getOrNull(index) ?: return@LaunchedEffect
                 var itemIndex = 0
-                for ((title, _, emojis) in emojiWithCategories) {
+                for ([title, _, emojis] in emojiWithCategories) {
                     val expanded = title in expandedCategories
                     val emojiIndex = emojis.indexOf(emoji)
                     if (emojiIndex >= 0) {
@@ -257,7 +257,7 @@ fun EmojiSelectionSheet(
                     contentPadding = contentPadding,
                     flingBehavior = enhancedFlingBehavior()
                 ) {
-                    emojiWithCategories.forEach { (title, icon, _) ->
+                    emojiWithCategories.forEach { [title, icon, _] ->
                         val expanded = title in expandedCategories
                         item(
                             key = title,

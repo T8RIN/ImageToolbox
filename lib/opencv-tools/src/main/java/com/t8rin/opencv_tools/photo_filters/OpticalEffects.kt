@@ -278,7 +278,7 @@ object OpticalEffects {
         val gain = intensity.coerceIn(0f, 5f)
         val pixels = ByteArray(rgb.cols() * 3)
         val halo = FloatArray(rgb.cols())
-        for ((channel, response) in responses.withIndex()) {
+        for ([channel, response] in responses.withIndex()) {
             checkpoint()
             work {
                 val resized = resize(response, rgb.cols(), rgb.rows(), Imgproc.INTER_LINEAR)

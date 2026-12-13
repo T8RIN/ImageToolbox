@@ -69,7 +69,7 @@ internal fun AppThemesSettingItem(
     val haptics = LocalHapticFeedback.current
     val state = rememberAppThemeListState(themes.themes, themes.selectedId)
     val reorderScroll = rememberReorderScroll(state)
-    val (order, reorderableState) = rememberAppThemeOrder(state, themes.themes, reorderScroll)
+    val [order, reorderableState] = rememberAppThemeOrder(state, themes.themes, reorderScroll)
     val items by order
     var dragStartOrder by remember { mutableStateOf(items) }
     PreferenceRow(

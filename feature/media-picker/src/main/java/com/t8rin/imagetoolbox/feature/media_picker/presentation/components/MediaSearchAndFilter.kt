@@ -289,7 +289,7 @@ internal fun MediaSearchAndFilter(
                         listOf(
                             Icons.Outlined.ViewComfy to R.string.gallery_grouping,
                             Icons.Outlined.SwapVerticalCircle to R.string.sorting
-                        ).forEachIndexed { index, (icon, title) ->
+                        ).forEachIndexed { index, [icon, title] ->
                             val selected = pagerState.currentPage == index
                             val color by animateColorAsState(
                                 if (selected) MaterialTheme.colorScheme.primary
@@ -439,7 +439,7 @@ private fun MediaSortingOptions(
             R.string.shuffle to MediaOrder.Random(order)
         )
     }
-    items.forEachIndexed { index, (title, item) ->
+    items.forEachIndexed { index, [title, item] ->
         val selected = mediaOrder::class == item::class
         PreferenceItem(
             title = stringResource(title),

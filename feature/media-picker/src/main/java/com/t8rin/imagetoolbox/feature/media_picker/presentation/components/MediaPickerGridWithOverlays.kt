@@ -189,7 +189,7 @@ internal fun MediaPickerGridWithOverlays(
         }
     }
 
-    val (filteredMediaState, appliedKeyword, appliedImage, appliedCategory) =
+    val [filteredMediaState, appliedKeyword, appliedImage, appliedCategory] =
         component.filteredMediaState.collectAsState().value
     val displaySettings by component.displaySettings.collectAsStateWithLifecycle()
     val selectedCategory by component.selectedSemanticCategory.collectAsStateWithLifecycle()

@@ -95,8 +95,8 @@ internal fun FailedPdfSavesSheet(
         ) {
             itemsIndexed(
                 items = failures,
-                key = { _, (uri) -> uri.toString() }
-            ) { index, (uri, reason) ->
+                key = { _, [uri] -> uri.toString() }
+            ) { index, [uri, reason] ->
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

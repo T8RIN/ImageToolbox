@@ -41,7 +41,7 @@ class OnnxOutputTest {
                     longArrayOf(1, channels.toLong(), 7, 11),
                     fp16
                 ).use { tensor ->
-                    val (actual, count) = extractOutputArray(tensor, channels, 7, 11)
+                    val [actual, count] = extractOutputArray(tensor, channels, 7, 11)
                     assertEquals(channels, count)
                     assertArrayEquals(input, actual, 0f)
                     assertArrayEquals(referenceOutput(tensor, channels, 7, 11), actual, 0f)

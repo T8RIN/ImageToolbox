@@ -703,7 +703,7 @@ internal class FramePhotoLayout(
 
     suspend fun createImage(outputScaleRatio: Float): Bitmap {
         mItemImageViews.forEach(FrameImageView::finishTransform)
-        val (outputWidth, outputHeight) = outputDimensions(outputScaleRatio)
+        val [outputWidth, outputHeight] = outputDimensions(outputScaleRatio)
         val decorationScale =
             min(outputWidth, outputHeight).toFloat() / min(mViewWidth, mViewHeight)
         val effect = transition.takeIf { transitionsEnabled }
@@ -737,13 +737,13 @@ internal class FramePhotoLayout(
                 if (effect != null && frames.size > 1) {
                     val masks = CollageTransitionMasks(
                         outputWidth, outputHeight,
-                        frames.map { (metrics, _, image) ->
+                        frames.map { [metrics, _, image] ->
                             metrics.placeOutline(image.outline(metrics.width, metrics.height))
                         },
                         widthPercent, effect, slotStyles = styles
                     )
                     try {
-                        frames.forEachIndexed { index, (metrics, sourceSize, image) ->
+                        frames.forEachIndexed { index, [metrics, sourceSize, image] ->
                             currentCoroutineContext().ensureActive()
                             masks.masks[index]?.let {
                                 image.draw(
@@ -756,7 +756,7 @@ internal class FramePhotoLayout(
                     } finally {
                         masks.release()
                     }
-                    frames.forEach { (metrics, _, image) ->
+                    frames.forEach { [metrics, _, image] ->
                         canvas.withTranslation(
                             metrics.leftMargin.toFloat(),
                             metrics.topMargin.toFloat()
@@ -764,7 +764,7 @@ internal class FramePhotoLayout(
                             image.drawBorder(this)
                         }
                     }
-                    frames.asReversed().forEach { (metrics, _, image) ->
+                    frames.asReversed().forEach { [metrics, _, image] ->
                         canvas.withTranslation(
                             metrics.leftMargin.toFloat(),
                             metrics.topMargin.toFloat()
@@ -795,7 +795,7 @@ internal class FramePhotoLayout(
                         shader
                     )
                 }
-                for ((metrics, _, image) in frames) {
+                for ([metrics, _, image] in frames) {
                     currentCoroutineContext().ensureActive()
                     canvas.withTranslation(
                         metrics.leftMargin.toFloat(),
@@ -804,7 +804,7 @@ internal class FramePhotoLayout(
                         image.drawShadow(this)
                     }
                 }
-                for ((metrics, sourceSize, image) in frames) {
+                for ([metrics, sourceSize, image] in frames) {
                     currentCoroutineContext().ensureActive()
                     val save = canvas.save()
                     try {
@@ -1134,7 +1134,7 @@ internal class FramePhotoLayout(
         }
 
         fun apply(frame: TransitionFrame) {
-            val (bitmap, masks) = frame
+            val [bitmap, masks] = frame
             if (revision == maskRevision) transitionMasks = masks else masks.release()
             // During a drag, show each completed sample and start the next at the latest width.
             if (canRefreshTransition && scene == sceneRevision &&
@@ -1206,7 +1206,7 @@ internal class FramePhotoLayout(
         drawable.setBounds(-half, -half, half, half)
         val originalAlpha = drawable.alpha
         drawable.alpha = (originalAlpha * alpha).roundToInt()
-        handlesFor(view.photoItem.index).forEach { (handle, bounds) ->
+        handlesFor(view.photoItem.index).forEach { [handle, bounds] ->
             canvas.withTranslation(bounds.centerX, bounds.centerY) {
                 canvas.rotate(handle.getAngle() + 90f)
                 val scale = bounds.diameter / diameter * (.85f + .15f * alpha)
@@ -1262,9 +1262,9 @@ internal class FramePhotoLayout(
     fun startHandleDragAt(x: Float, y: Float): Boolean {
         if (draggingFrame) return false
         val index = selectedItemIndex ?: return false
-        val nearest = handlesFor(index).filter { (_, bounds) ->
+        val nearest = handlesFor(index).filter { [_, bounds] ->
             kotlin.math.hypot(x - bounds.centerX, y - bounds.centerY) <= bounds.touchRadius
-        }.minByOrNull { (_, bounds) ->
+        }.minByOrNull { [_, bounds] ->
             kotlin.math.hypot(x - bounds.centerX, y - bounds.centerY)
         } ?: return false
         mItemImageViews.forEach(FrameImageView::finishTransform)

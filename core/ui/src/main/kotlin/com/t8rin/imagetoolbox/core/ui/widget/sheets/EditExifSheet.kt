@@ -164,7 +164,7 @@ fun EditExifSheet(
                     itemsIndexed(
                         items = data,
                         key = { _, t -> t.first.key }
-                    ) { index, (tag, value) ->
+                    ) { index, [tag, value] ->
                         val isReadOnly = tag !in MetadataTag.commonWritableEntries
 
                         Column(

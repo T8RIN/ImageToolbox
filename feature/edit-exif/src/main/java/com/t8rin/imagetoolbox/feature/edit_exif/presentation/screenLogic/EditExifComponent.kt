@@ -116,7 +116,7 @@ class EditExifComponent @AssistedInject internal constructor(
         _uri.update { uri }
         _exif.update { null }
         debouncedImageCalculation(delay = 0) {
-            val (metadata, imageInfo) = withContext(ioDispatcher) {
+            val [metadata, imageInfo] = withContext(ioDispatcher) {
                 val size = uri.imageSize()
                 fileController.readMetadata(uri.toString()) to ImageInfo(
                     width = size?.width ?: 0,

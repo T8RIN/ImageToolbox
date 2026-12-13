@@ -34,7 +34,7 @@ class ProceduralCollageLayoutsTest {
         assertEquals(6000, CollageLayoutStore.layoutCount)
         assertEquals(0, CollageLayoutStore.getLayoutCount(0))
         assertEquals(0, CollageLayoutStore.getLayoutCount(101))
-        layouts.forEach { (count, entries) ->
+        layouts.forEach { [count, entries] ->
             assertEquals(entries, ProceduralCollageLayouts.generate(count))
             assertEquals(
                 CollageLayoutStore.counts[count - 1] + entries.size,
@@ -48,8 +48,8 @@ class ProceduralCollageLayoutsTest {
 
     @Test
     fun everySlotHasUsableAreaAndStaysInsideTheCanvas() {
-        layouts.forEach { (count, entries) ->
-            entries.forEach { (id, design) ->
+        layouts.forEach { [count, entries] ->
+            entries.forEach { [id, design] ->
                 assertTrue(id, design.isValid())
                 design.slots.forEach { slot ->
                     assertTrue("$id area=${slot.area}", slot.area > .12f / count)
@@ -62,7 +62,7 @@ class ProceduralCollageLayoutsTest {
 
     @Test
     fun partitionsCoverTheCanvasAndSlotsDoNotOverlap() {
-        layouts.forEach { (count, entries) ->
+        layouts.forEach { [count, entries] ->
             entries.values.forEachIndexed { variant, design ->
                 val fillsCanvas = count > 1 && variant in listOf(0, 1, 2, 4, 6, 8, 10)
                 if (fillsCanvas) {

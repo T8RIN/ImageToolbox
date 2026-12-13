@@ -440,7 +440,7 @@ private class LightCyclesRun : ArcadeRun() {
                 rows / 2 * columns + columns - 3,
                 rows / 2 * columns + 2
             )
-            for ((dx, dy) in shape) {
+            for ([dx, dy] in shape) {
                 val px = x + dx
                 val py = y + dy
                 if (px in 1 until columns - 1 && py in 1 until rows - 1 && starts.none {
@@ -455,7 +455,7 @@ private class LightCyclesRun : ArcadeRun() {
             Triple(rows / 2 * columns + columns - 3, 3, round >= 5),
             Triple(rows / 2 * columns + 2, 1, round >= 10)
         )
-        for ((position, direction, enabled) in starts) if (enabled) {
+        for ([position, direction, enabled] in starts) if (enabled) {
             val cycle = LightCycle(position = position, previous = position, direction = direction)
             cycle.trail += position
             cycle.path.moveTo(position % columns + 0.5f, position / columns + 0.5f)
@@ -565,7 +565,7 @@ private class LightCyclesRun : ArcadeRun() {
         cycles.drop(1).filter { it.alive }.forEach { it.direction = choose(it) }
         val destinations = cycles.map { if (it.alive) next(it.position, it.direction) else -1 }
         val heads = cycles.filter { it.alive }.map { it.position }.toSet()
-        for ((index, cycle) in cycles.withIndex()) {
+        for ([index, cycle] in cycles.withIndex()) {
             if (!cycle.alive) continue
             val destination = destinations[index]
             cycle.path.lineTo(cycle.position % columns + 0.5f, cycle.position / columns + 0.5f)
@@ -591,7 +591,7 @@ private class LightCyclesRun : ArcadeRun() {
                 if (index > 0) score += 25
             }
         }
-        for ((index, cycle) in cycles.withIndex()) if (cycle.alive) {
+        for ([index, cycle] in cycles.withIndex()) if (cycle.alive) {
             cycle.position = destinations[index]
             board[cycle.position] = index + 1
             cycle.trail += cycle.position

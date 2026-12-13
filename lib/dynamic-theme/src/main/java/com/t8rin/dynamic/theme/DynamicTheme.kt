@@ -206,7 +206,7 @@ fun ColorTupleItem(
     contentPadding: PaddingValues = PaddingValues(8.dp),
     content: (@Composable BoxScope.() -> Unit)? = null
 ) {
-    val (primary, secondary, tertiary) = remember(colorTuple) {
+    val [primary, secondary, tertiary] = remember(colorTuple) {
         derivedStateOf {
             colorTuple.run {
                 Triple(

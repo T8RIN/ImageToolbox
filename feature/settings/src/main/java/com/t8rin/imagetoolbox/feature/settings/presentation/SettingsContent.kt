@@ -271,7 +271,7 @@ fun SettingsContent(
     LaunchedEffect(targetSetting, settings, selectedGroup, useCategorizedSettings) {
         targetSetting ?: return@LaunchedEffect
         if (useCategorizedSettings && selectedGroup == null && settings == null) return@LaunchedEffect
-        val index = settings?.indexOfFirst { (_, setting) ->
+        val index = settings?.indexOfFirst { [_, setting] ->
             setting == targetSetting
         } ?: selectedGroup?.settingsList?.indexOf(targetSetting)
         ?: initialSettingGroups.indexOfFirst { group ->
@@ -324,7 +324,7 @@ fun SettingsContent(
                 title = {
                     AnimatedContent(
                         targetState = showSearch to selectedGroup?.titleId
-                    ) { (searching, groupTitle) ->
+                    ) { [searching, groupTitle] ->
                         if (!searching) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
@@ -353,7 +353,7 @@ fun SettingsContent(
                     AnimatedContent(
                         targetState = showSearch to searchKeyword.isNotEmpty(),
                         transitionSpec = { fadeIn() + scaleIn() togetherWith fadeOut() + scaleOut() }
-                    ) { (searching, hasSearchKey) ->
+                    ) { [searching, hasSearchKey] ->
                         EnhancedIconButton(
                             onClick = {
                                 if (!showSearch) {
@@ -622,7 +622,7 @@ fun SettingsContent(
                         itemsIndexed(
                             items = settingsAnimated,
                             key = { _, v -> v.hashCode() }
-                        ) { index, (group, setting) ->
+                        ) { index, [group, setting] ->
                             SearchableSettingItem(
                                 modifier = if (setting == targetSetting) targetModifier else Modifier,
                                 shape = ShapeDefaults.byIndex(

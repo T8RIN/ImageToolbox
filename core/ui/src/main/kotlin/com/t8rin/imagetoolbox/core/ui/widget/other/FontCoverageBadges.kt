@@ -75,14 +75,14 @@ internal fun FontCoverageBadges(
                     if (selected) onPrimary else onPrimaryContainer
                 }
             )
-            if (coverage.isNotEmpty()) fontScriptLabels.sortedBy { (script, _) ->
+            if (coverage.isNotEmpty()) fontScriptLabels.sortedBy { [script, _] ->
                 val percent = coverage[script] ?: 0f
                 when {
                     percent >= 100f -> 0
                     percent > 0f -> 1
                     else -> 2
                 }
-            }.forEach { (script, label) ->
+            }.forEach { [script, label] ->
                 val percent = coverage[script] ?: 0f
                 if (percent >= 50f || script in listOf(Script.Latin, Script.Cyrillic, Script.Han)) {
                     val supported = percent >= 100f

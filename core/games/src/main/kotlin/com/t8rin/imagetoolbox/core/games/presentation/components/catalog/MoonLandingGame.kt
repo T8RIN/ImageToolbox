@@ -158,7 +158,7 @@ internal data object MoonLandingGame : ArcadeGameDefinition {
                                 height = 2f
                             )
                         }
-                        for ((left, width, y, multiplier) in run.pads) {
+                        for ([left, width, y, multiplier] in run.pads) {
                             val padY = run.top + y * run.span
                             val padX = left * run.worldWidth
                             val padWidth = width * run.worldWidth
@@ -382,7 +382,7 @@ internal data object MoonLandingGame : ArcadeGameDefinition {
                     "↓ ${(run.vy * 100f).toInt()}" to (abs(run.vy) <= run.landingSpeed),
                     "∠ ${(run.angle * 180f / PI.toFloat()).toInt()}°" to (abs(run.angle) <= 0.22f)
                 )
-                readings.forEachIndexed { index, (text, safe) ->
+                readings.forEachIndexed { index, [text, safe] ->
                     drawText(
                         measurer.measure(
                             text,
@@ -439,7 +439,7 @@ private fun DrawScope.drawLunarSky(style: ArcadeStyle, width: Float, height: Flo
             stars[index + 1],
             0.6f
         )
-        for ((index, point) in stars.withIndex()) {
+        for ([index, point] in stars.withIndex()) {
             val ink = style.detailColor.copy(alpha = if (index == 1) 0.36f else 0.22f)
             pixelRect(ink, point.x, point.y, 1f, if (index == 1) 3f else 1f)
             if (index == 1) pixelRect(ink, point.x - 1f, point.y + 1f, 3f, 1f)
@@ -537,7 +537,7 @@ private class MoonLandingRun : ArcadeRun() {
         ) <= 0.22f
 
     override fun isValid(): Boolean = super.isValid() &&
-            terrain.size >= 2 && terrain.zipWithNext().all { (a, b) -> a.x < b.x }
+            terrain.size >= 2 && terrain.zipWithNext().all { [a, b] -> a.x < b.x }
 
     override fun reset() {
         round = 1
@@ -592,7 +592,7 @@ private class MoonLandingRun : ArcadeRun() {
                 x = x, y = 0.66f + Random.nextFloat() * 0.29f
             )
         }
-        for ((left, width, y) in pads) {
+        for ([left, width, y] in pads) {
             terrain += Offset(x = left, y = y)
             terrain += Offset(x = left + width, y = y)
         }

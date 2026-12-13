@@ -29,7 +29,7 @@ import com.t8rin.imagetoolbox.feature.gradient_maker.presentation.screenLogic.Gr
 internal fun GradientMakerAppColorSchemeHandler(component: GradientMakerComponent) {
     AutoContentBasedColors(
         model = Triple(component.brush, component.meshPoints, component.selectedUri),
-        selector = { (_, _, uri) ->
+        selector = { [_, _, uri] ->
             component.createGradientBitmap(
                 data = uri,
                 integerSize = IntegerSize(1000, 1000)

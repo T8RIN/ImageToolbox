@@ -94,7 +94,7 @@ private fun ByteBuffer.ignorablePrimaryProperties(
             }
         }
     }
-    return primary.mapValues { (property, isEssential) -> !isEssential && property !in otherItems }
+    return primary.mapValues { [property, isEssential] -> !isEssential && property !in otherItems }
 }
 
 @RequiresApi(Build.VERSION_CODES.O)

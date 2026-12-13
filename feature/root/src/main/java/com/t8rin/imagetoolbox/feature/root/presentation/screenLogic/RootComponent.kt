@@ -280,7 +280,7 @@ class RootComponent @AssistedInject internal constructor(
     ) = withContext(defaultDispatcher) {
         "start updates check".makeLog("checkForUpdates")
         runCatching {
-            val (tag, changelog) = client
+            val [tag, changelog] = client
                 .get(APP_CHANGELOG).bodyAsChannel().toInputStream()
                 .use { it.parseChangelog() }
 

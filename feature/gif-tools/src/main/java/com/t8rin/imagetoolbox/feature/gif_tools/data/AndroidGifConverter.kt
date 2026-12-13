@@ -85,7 +85,7 @@ internal class AndroidGifConverter @Inject constructor(
         gifUri = gifUri,
         imageFrames = imageFrames,
         onGetFramesCount = onGetFramesCount
-    ).mapNotNull { (frame) ->
+    ).mapNotNull { [frame] ->
         imageShareProvider.cacheImage(
             image = frame,
             imageInfo = ImageInfo(
@@ -417,7 +417,7 @@ internal class AndroidGifConverter @Inject constructor(
                     gifUri = uri,
                     imageFrames = ImageFrames.All,
                     onGetFramesCount = {}
-                ).collect { (frame, duration) ->
+                ).collect { [frame, duration] ->
                     encoder.addFrame(
                         bitmap = frame.copy(frame.safeConfig, false),
                         duration = duration

@@ -377,7 +377,7 @@ class SwipeableV2State<T>(
                 val endOffset = requireOffset()
                 val endState = anchors
                     .entries
-                    .firstOrNull { (_, anchorOffset) -> abs(anchorOffset - endOffset) < 0.5f }
+                    .firstOrNull { [_, anchorOffset] -> abs(anchorOffset - endOffset) < 0.5f }
                     ?.key
                 this.currentValue = endState ?: currentValue
             }
@@ -667,14 +667,14 @@ private fun <T> Map<T, Float>.closestAnchor(
     searchUpwards: Boolean = false
 ): T {
     require(isNotEmpty()) { "The anchors were empty when trying to find the closest anchor" }
-    return minBy { (_, anchor) ->
+    return minBy { [_, anchor] ->
         val delta = if (searchUpwards) anchor - offset else offset - anchor
         if (delta < 0) Float.POSITIVE_INFINITY else delta
     }.key
 }
 
-private fun <T> Map<T, Float>.minOrNull() = minOfOrNull { (_, offset) -> offset }
-private fun <T> Map<T, Float>.maxOrNull() = maxOfOrNull { (_, offset) -> offset }
+private fun <T> Map<T, Float>.minOrNull() = minOfOrNull { [_, offset] -> offset }
+private fun <T> Map<T, Float>.maxOrNull() = maxOfOrNull { [_, offset] -> offset }
 private fun <T> Map<T, Float>.requireAnchor(value: T) = requireNotNull(this[value]) {
     "Required anchor $value was not found in anchors. Current anchors: ${this.toMap()}"
 }

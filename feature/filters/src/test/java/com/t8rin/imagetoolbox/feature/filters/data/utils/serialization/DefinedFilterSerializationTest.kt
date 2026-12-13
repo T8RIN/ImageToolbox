@@ -91,7 +91,7 @@ class DefinedFilterSerializationTest {
                 "$uiPrefix.UiBrightnessFilter:Float:0.3"
 
         val template = saved.toTemplateFiltersList().single()
-        val (helix, bokeh, brightness) = template.filters
+        val [helix, bokeh, brightness] = template.filters
 
         assertEquals("Analog", template.name)
         assertTrue(helix is UiHelixWavesFilter)
@@ -198,7 +198,7 @@ class DefinedFilterSerializationTest {
             Triple("DropShadow", "DropShadowParams", "-13408615\$-11.5\$17.5\$23.5"),
             Triple("TornEdge", "TornEdgeParams", "21\$31\$41\$false\$true\$false\$true")
         )
-        for ((name, oldParams, payload) in samples) {
+        for ([name, oldParams, payload] in samples) {
             val keys = listOf("$uiPrefix.Ui${name}Filter", "$transformationPrefix.${name}Filter")
             val saved = keys.joinToString(",") { "$it:$oldParams:$payload" }
             val restored = saved.toFiltersList(includeValue = true)

@@ -151,7 +151,7 @@ internal data object RacerGame : ArcadeGameDefinition {
                         y += 42f
                     }
                 }
-                for ((lane, y, kind) in run.traffic) {
+                for ([lane, y, kind] in run.traffic) {
                     racingCar(
                         style = style,
                         x = run.laneX(lane = lane.toFloat()),

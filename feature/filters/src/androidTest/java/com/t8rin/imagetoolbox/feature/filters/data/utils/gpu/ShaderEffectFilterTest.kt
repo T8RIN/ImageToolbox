@@ -51,7 +51,7 @@ class ShaderEffectFilterTest {
 
     @Test
     fun allShadersRenderAtDefaultAndExtremeValuesWithoutLosingAlpha() = runBlocking {
-        for ((width, height) in listOf(48 to 32, 32 to 48, 33 to 33)) {
+        for ([width, height] in listOf(48 to 32, 32 to 48, 33 to 33)) {
             val source = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).apply {
                 eraseColor(Color.argb(128, 80, 120, 160))
             }
@@ -151,7 +151,7 @@ class ShaderEffectFilterTest {
     private fun extreme(filter: UiFilter<*>, upper: Boolean): Filter.ParameterValue {
         val parameters = parameters(filter)
         val values = encodedFields(filter).toMutableMap()
-        parameters.fields.forEach { (property, field) ->
+        parameters.fields.forEach { [property, field] ->
             val range = field.info.valueRange
             val end = if (upper) range.endInclusive else range.start
             when (field) {
@@ -166,7 +166,7 @@ class ShaderEffectFilterTest {
     private fun withFields(filter: UiFilter<*>, settings: String): Filter.ParameterValue {
         val fields = encodedFields(filter).toMutableMap()
         settings.split(';').forEach { setting ->
-            val (name, value) = setting.split('=', limit = 2)
+            val [name, value] = setting.split('=', limit = 2)
             if (name in fields) fields[name] = value
         }
         return restoreParams(filter, fields)
@@ -178,7 +178,7 @@ class ShaderEffectFilterTest {
 
     @Suppress("UNCHECKED_CAST")
     private fun encodedFields(filter: UiFilter<*>): Map<String, String?> =
-        parameters(filter).fields.map { (property, field) ->
+        parameters(filter).fields.map { [property, field] ->
             property.name to (field as FilterField<Any?>).encodeValue(
                 property.get(filter.value as Filter.ParameterValue)
             )

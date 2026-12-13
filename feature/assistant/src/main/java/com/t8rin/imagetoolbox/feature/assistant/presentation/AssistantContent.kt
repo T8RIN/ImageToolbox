@@ -64,7 +64,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.foundation.text.input.maxLengthReject
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -472,7 +472,7 @@ private fun AssistantComposer(
         }
         BasicTextField(
             state = input,
-            inputTransformation = InputTransformation.maxLength(AssistantComponent.MAX_QUERY_LENGTH),
+            inputTransformation = InputTransformation.maxLengthReject(AssistantComponent.MAX_QUERY_LENGTH),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 12.dp)

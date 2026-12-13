@@ -119,7 +119,7 @@ private fun DataOutputStream.writeValue(value: Any?) {
             value.entries
                 .map { filterCacheKey(it.key) to it }
                 .sortedBy { it.first }
-                .forEach { (_, entry) ->
+                .forEach { [_, entry] ->
                     writeValue(entry.key)
                     writeValue(entry.value)
                 }

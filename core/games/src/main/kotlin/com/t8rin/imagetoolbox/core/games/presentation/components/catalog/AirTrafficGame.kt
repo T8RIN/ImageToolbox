@@ -584,7 +584,7 @@ private class AirTrafficRun : ArcadeRun() {
         if (traffic.any { (it.point - plane.point).getDistance() < 60f }) return false
         val route = forecast(plane)
         return traffic.all { other ->
-            forecast(other).zip(route).all { (a, b) -> (a - b).getDistance() >= 34f }
+            forecast(other).zip(route).all { [a, b] -> (a - b).getDistance() >= 34f }
         }
     }
 

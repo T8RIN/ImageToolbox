@@ -128,7 +128,7 @@ class SvgEditorComponent @AssistedInject internal constructor(
                     AppToastHost.showFailureToast(R.string.failed_to_open)
                     return@onSuccess
                 }
-                val (text, name) = document
+                val [text, name] = document
                 setDocument(text, name)
             }.onFailure(AppToastHost::showFailureToast)
             _isImageLoading.update { false }

@@ -167,7 +167,7 @@ internal object PixelationTool {
             }
             var max: Int? = null
             var dominantRGB: Int? = null
-            for ((key, value) in colorCounter) {
+            for ([key, value] in colorCounter) {
                 if (max == null || value > max) {
                     max = value
                     dominantRGB = key

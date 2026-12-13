@@ -47,7 +47,7 @@ class GradientBackgroundTest {
             )
         }
         layout.build(160, 80)
-        for ((width, height) in listOf(160 to 80, 80 to 160)) {
+        for ([width, height] in listOf(160 to 80, 80 to 160)) {
             layout.outputAspectRatio = width.toFloat() / height
             layout.resize(width, height)
             layout.layout(0, 0, width, height)

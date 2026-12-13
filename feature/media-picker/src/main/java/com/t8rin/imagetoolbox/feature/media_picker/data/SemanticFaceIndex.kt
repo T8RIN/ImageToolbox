@@ -284,7 +284,7 @@ internal class SemanticFaceIndex(context: Context) : SQLiteOpenHelper(
             for (face in faces) {
                 require(face.vector.size == 512 && face.vector.all(Float::isFinite))
                 val group = groups.map { it to similarity(it.vector, face.vector) }
-                    .filter { (group, score) -> score >= group.threshold }
+                    .filter { [group, score] -> score >= group.threshold }
                     .maxByOrNull { it.second }?.first
                 val position = FacePosition(media.id, face.bounds)
                 val person = links.firstOrNull { it.second.matches(position) }?.first ?: group?.id
@@ -405,7 +405,7 @@ internal class SemanticFaceIndex(context: Context) : SQLiteOpenHelper(
                 )
             }
         }
-        faceExclusions().forEach { (person, positions) ->
+        faceExclusions().forEach { [person, positions] ->
             positions.forEach { position ->
                 val bounds = position.bounds
                 pins += FaceClusterer.FaceAssertion(
@@ -450,7 +450,7 @@ internal class SemanticFaceIndex(context: Context) : SQLiteOpenHelper(
                     )
                 }
             }
-            result.resolved.forEach { (id, component) -> assign(id.toLong(), component) }
+            result.resolved.forEach { [id, component] -> assign(id.toLong(), component) }
             result.fresh.forEach { component ->
                 val id = db.insertOrThrow("people", null, ContentValues().apply { put("name", "") })
                 assign(id, component)

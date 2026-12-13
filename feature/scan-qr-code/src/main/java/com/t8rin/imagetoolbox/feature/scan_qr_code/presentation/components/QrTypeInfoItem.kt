@@ -132,7 +132,7 @@ private fun QrInfoItem(
         Column(
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            qrInfo.data.forEachIndexed { index, (icon, text, canCopy) ->
+            qrInfo.data.forEachIndexed { index, [icon, text, canCopy] ->
                 val interactionSource = remember(index) { MutableInteractionSource() }
 
                 val shape = shapeByInteraction(

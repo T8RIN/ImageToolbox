@@ -129,8 +129,8 @@ internal fun <T> StylePresetsSheet(
 
             itemsIndexed(
                 items = styles,
-                key = { _, (name, _) -> "StylePreset:$name" }
-            ) { index, (name, style) ->
+                key = { _, [name, _] -> "StylePreset:$name" }
+            ) { index, [name, style] ->
                 StylePresetItem(
                     name = name,
                     subtitle = summary(style),

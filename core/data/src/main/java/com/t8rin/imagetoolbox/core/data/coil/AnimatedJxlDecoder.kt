@@ -205,7 +205,7 @@ private fun ByteArray.hasGainmapBox(): Boolean {
 private fun Pair<Int, Int>.flexibleResize(
     max: Int
 ): Pair<Int, Int> {
-    val (width, height) = this
+    val [width, height] = this
 
     if (max <= 0) return this
 

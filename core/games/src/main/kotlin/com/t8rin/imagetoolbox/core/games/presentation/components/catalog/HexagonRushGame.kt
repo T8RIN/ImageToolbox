@@ -141,7 +141,7 @@ internal data object HexagonRushGame : ArcadeGameDefinition {
                     style = Stroke(width = 1f)
                 )
                 for (wall in run.walls) {
-                    val (radius, gap, passed) = wall
+                    val [radius, gap, passed] = wall
                     for (side in 0..5) {
                         if ((side - gap + 6) % 6 < wall.opening) continue
                         val a = side * PI.toFloat() / 3f + run.rotation

@@ -346,12 +346,12 @@ internal fun CipherControls(component: CipherComponent) {
         Spacer(Modifier.height(24.dp))
         AnimatedContent(
             targetState = component.isEncrypt to component.isEncryptedFile,
-            contentKey = { (isEncrypt, isEncryptedFile) ->
+            contentKey = { [isEncrypt, isEncryptedFile] ->
                 if (isEncryptedFile == true) isEncrypt to isEncryptedFile
                 else isEncryptedFile
             },
             modifier = Modifier.fillMaxWidth()
-        ) { (isEncrypt, isEncryptedFile) ->
+        ) { [isEncrypt, isEncryptedFile] ->
             when {
                 isEncrypt || isEncryptedFile == false -> DataSelector(
                     modifier = Modifier,

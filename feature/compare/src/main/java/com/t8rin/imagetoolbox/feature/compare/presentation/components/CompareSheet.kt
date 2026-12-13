@@ -59,7 +59,7 @@ fun CompareSheet(
                 )
             }
         ) {
-            data.let { (b, a) ->
+            data.let { [b, a] ->
                 val before = remember(data) { b?.asImageBitmap() }
                 val after = remember(data) { a?.asImageBitmap() }
                 if (before != null && after != null) {

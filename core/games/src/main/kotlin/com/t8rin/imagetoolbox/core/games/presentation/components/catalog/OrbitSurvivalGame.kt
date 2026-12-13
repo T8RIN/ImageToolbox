@@ -98,7 +98,7 @@ internal data object OrbitSurvivalGame : ArcadeGameDefinition {
                     for (gate in run.gates) {
                         rotate(degrees = gate.angle * 180f / PI.toFloat(), pivot = center) {
                             if (gate.kind < 3) {
-                                for ((left, right) in run.segments(gate.kind)) {
+                                for ([left, right] in run.segments(gate.kind)) {
                                     val point =
                                         Offset(
                                             x = center.x + left * radius,
@@ -400,7 +400,7 @@ private class OrbitSurvivalRun : ArcadeRun() {
                 val relative = angle - gate.angle
                 val x = cos(relative) * side
                 val y = sin(relative) * side
-                val hit = if (gate.kind < 3) segments(gate.kind).any { (left, right) ->
+                val hit = if (gate.kind < 3) segments(gate.kind).any { [left, right] ->
                     val dx = x - x.coerceIn(left, right)
                     val dy = y - y.coerceIn(gate.y, gate.y + 0.22f)
                     dx * dx + dy * dy < dotSize * dotSize

@@ -120,8 +120,8 @@ fun BottomButtonsBlock(
         transitionSpec = {
             fadeIn() + slideInVertically { it / 2 } togetherWith fadeOut() + slideOutVertically { it / 2 }
         }
-    ) { (isEmptyState, layout, isHaveNoDataContent) ->
-        val (portrait, floating) = layout
+    ) { [isEmptyState, layout, isHaveNoDataContent] ->
+        val [portrait, floating] = layout
         if (isEmptyState) {
             val cutout = WindowInsets.displayCutout.only(
                 WindowInsetsSides.Horizontal
@@ -269,7 +269,7 @@ fun BottomButtonsBlock(
                             AnimatedContent(
                                 targetState = primaryButtonIcon to primaryButtonText,
                                 transitionSpec = { fadeIn() + scaleIn() togetherWith fadeOut() + scaleOut() }
-                            ) { (icon, text) ->
+                            ) { [icon, text] ->
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.Center
@@ -403,7 +403,7 @@ fun BottomButtonsBlock(
                         AnimatedContent(
                             targetState = primaryButtonIcon to primaryButtonText,
                             transitionSpec = { fadeIn() + scaleIn() togetherWith fadeOut() + scaleOut() }
-                        ) { (icon, text) ->
+                        ) { [icon, text] ->
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.Center
@@ -490,7 +490,7 @@ fun BottomButtonsBlock(
                         AnimatedContent(
                             targetState = primaryButtonIcon to primaryButtonText,
                             transitionSpec = { fadeIn() + scaleIn() togetherWith fadeOut() + scaleOut() }
-                        ) { (icon, text) ->
+                        ) { [icon, text] ->
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.Center

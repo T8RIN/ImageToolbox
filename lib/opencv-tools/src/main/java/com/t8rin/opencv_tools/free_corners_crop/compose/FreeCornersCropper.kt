@@ -446,7 +446,7 @@ fun FreeCornersCropper(
         val pointScales = List(drawPoints.size) {
             animateFloatAsState(if (it == selectedCornerIndex) 1.4f else 1f)
         }
-        val edgeScales = edgeIndices.map { (firstIndex, secondIndex) ->
+        val edgeScales = edgeIndices.map { [firstIndex, secondIndex] ->
             animateFloatAsState(
                 if (selectedEdge?.firstIndex == firstIndex &&
                     selectedEdge.secondIndex == secondIndex
@@ -728,10 +728,10 @@ fun FreeCornersCropper(
         ) {
             if (drawPoints.size != CROP_POINTS_COUNT) return@Canvas
 
-            val (x, y) = drawPoints[0]
-            val (x1, y1) = drawPoints[1]
-            val (x2, y2) = drawPoints[2]
-            val (x3, y3) = drawPoints[3]
+            val [x, y] = drawPoints[0]
+            val [x1, y1] = drawPoints[1]
+            val [x2, y2] = drawPoints[2]
+            val [x3, y3] = drawPoints[3]
 
             val framePath = Path().apply {
                 moveTo(x, y)
@@ -763,7 +763,7 @@ fun FreeCornersCropper(
                 style = Stroke(frameStrokeWidthPx)
             )
 
-            edgeIndices.forEachIndexed { index, (firstIndex, secondIndex) ->
+            edgeIndices.forEachIndexed { index, [firstIndex, secondIndex] ->
                 val firstPoint = drawPoints[firstIndex]
                 val secondPoint = drawPoints[secondIndex]
                 val edgeVector = secondPoint - firstPoint
@@ -1116,7 +1116,7 @@ private fun findDragTarget(
     if (touchedStrictCornerIndex != null) return DragTarget.Corner(touchedStrictCornerIndex)
 
     val touchedEdge = edgeIndices
-        .mapNotNull { (firstIndex, secondIndex) ->
+        .mapNotNull { [firstIndex, secondIndex] ->
             val firstPoint = points.getOrNull(firstIndex) ?: return@mapNotNull null
             val secondPoint = points.getOrNull(secondIndex) ?: return@mapNotNull null
             val edgeTouch = touchPosition.edgeTouch(firstPoint, secondPoint)

@@ -133,7 +133,7 @@ internal fun PDDocument.importPagesForCopy(sourcePages: List<PDPage>): List<PDPa
             }
         }
     }
-    val pageMapping = sourcePages.zip(importedPages).associate { (source, imported) ->
+    val pageMapping = sourcePages.zip(importedPages).associate { [source, imported] ->
         source.cosObject to imported.cosObject
     }
 
@@ -148,7 +148,7 @@ internal fun PDDocument.importPagesForCopy(sourcePages: List<PDPage>): List<PDPa
         }
     }
 
-    sourcePages.zip(importedPages).forEach { (source, imported) ->
+    sourcePages.zip(importedPages).forEach { [source, imported] ->
         imported.annotations = source.annotations.map { annotation ->
             val dictionary = COSDictionary(annotation.cosObject).apply {
                 removeItem(COSName.P)

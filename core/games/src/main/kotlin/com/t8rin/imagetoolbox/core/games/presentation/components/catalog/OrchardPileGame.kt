@@ -187,7 +187,7 @@ internal data object OrchardPileGame : ArcadeGameDefinition {
                             color = style.accentColor
                         )
 
-                        for ((index, _) in OrchardKind.entries.withIndex()) {
+                        for ([index, _] in OrchardKind.entries.withIndex()) {
                             val radius = 4.6f + index * 0.22f
                             orchardFruit(
                                 fruits[index],

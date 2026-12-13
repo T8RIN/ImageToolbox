@@ -138,7 +138,7 @@ class AssistantComponent @AssistedInject internal constructor(
         }
         componentScope.launch {
             settings.settingsState.map { it.isAiAssistantEnabled to it.aiAssistantModel }
-                .distinctUntilChanged().collect { (isEnabled, model) ->
+                .distinctUntilChanged().collect { [isEnabled, model] ->
                     val changedModel = selectedModel != model
                     _enabled.value = isEnabled
                     _selectedModel.value = model

@@ -256,7 +256,7 @@ fun Color.toRGB(): String {
 }
 
 fun rgbToColor(rgb: String): Color? = runCatching {
-    val (r, g, b) = rgb.split(",").map { it.trim().toInt() }
+    val [r, g, b] = rgb.split(",").map { it.trim().toInt() }
     Color(r / 255f, g / 255f, b / 255f)
 }.getOrNull()
 
@@ -267,7 +267,7 @@ fun Color.toHSVString(): String {
 }
 
 fun hsvToColor(hsv: String): Color? = runCatching {
-    val (h, s, v) = hsv.split(",")
+    val [h, s, v] = hsv.split(",")
         .map { it.trim().toInt() }
     val colorInt = AndroidColor.HSVToColor(floatArrayOf(h.toFloat(), s / 100f, v / 100f))
     Color(colorInt)
@@ -280,7 +280,7 @@ fun Color.toHSL(): String {
 }
 
 fun hslToColor(hsl: String): Color? = runCatching {
-    val (h, s, l) = hsl.split(",")
+    val [h, s, l] = hsl.split(",")
         .map { it.trim().toInt() }
     val colorInt = ColorUtils.HSLToColor(floatArrayOf(h.toFloat(), s / 100f, l / 100f))
     Color(colorInt)
@@ -295,7 +295,7 @@ fun Color.toCMYK(): String {
 }
 
 fun cmykToColor(cmyk: String): Color? = runCatching {
-    val (c, m, y, k) = cmyk.split(",").map { it.trim().toInt() / 100f }
+    val [c, m, y, k] = cmyk.split(",").map { it.trim().toInt() / 100f }
     val r = 255 * (1 - c) * (1 - k)
     val g = 255 * (1 - m) * (1 - k)
     val b = 255 * (1 - y) * (1 - k)

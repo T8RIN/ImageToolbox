@@ -480,7 +480,7 @@ internal enum class ExifReplacementPreset(private val camera: Camera? = null) {
 
                 ExifLocation.Manual -> settings.coordinates
             }
-            coordinates?.let { (latitude, longitude) ->
+            coordinates?.let { [latitude, longitude] ->
                 put(MetadataTag.GpsLatitude, latitude.toDms())
                 put(MetadataTag.GpsLatitudeRef, if (latitude < 0) "S" else "N")
                 put(MetadataTag.GpsLongitude, longitude.toDms())

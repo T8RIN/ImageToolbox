@@ -123,7 +123,7 @@ class AndroidAssistantGallerySearch @Inject constructor(
                 mediaRetriever.getAlbumsWithType(AllowedMedia.Photos(null)).first().getOrThrow()
                     .map { it.label }
             val photos = media()
-            val names = visiblePeople(photos).map { (person, _) -> person.name }.distinct()
+            val names = visiblePeople(photos).map { [person, _] -> person.name }.distinct()
             val files = if (question.isBlank()) emptyList() else photos.asSequence()
                 .map { it.label }
                 .filter { question.contains(it, ignoreCase = true) }.take(10).toList()
@@ -190,7 +190,7 @@ class AndroidAssistantGallerySearch @Inject constructor(
 
     private suspend fun visiblePeople(media: List<Media>) = semantic.people(media).map {
         (it.category as SemanticSearchCategory.Person) to it.media
-    }.filter { (person, photos) ->
+    }.filter { [person, photos] ->
         !person.hidden && person.name.isNotBlank() && photos.isNotEmpty()
     }
 
@@ -237,17 +237,17 @@ class AndroidAssistantGallerySearch @Inject constructor(
                     visiblePeople(available)
                 } else emptyList()
                 for (name in (query.people + query.excludedPeople).distinct()) {
-                    val exact = groups.filter { (person, _) -> person.name.equals(name, true) }
+                    val exact = groups.filter { [person, _] -> person.name.equals(name, true) }
                     val matching = exact.ifEmpty {
-                        groups.filter { (person, _) -> person.name.contains(name, true) }
+                        groups.filter { [person, _] -> person.name.contains(name, true) }
                     }
                     val selected = current.chosenPeople[name]
                     val resolved = if (selected != null) {
-                        matching.find { (person, _) -> person.personId == selected }
+                        matching.find { [person, _] -> person.personId == selected }
                     } else matching.singleOrNull()
                     if (resolved == null) {
                         if (matching.size > 1 && selected == null) {
-                            val choices = matching.map { (person, _) ->
+                            val choices = matching.map { [person, _] ->
                                 AssistantGalleryPerson(
                                     person.personId,
                                     person.name,

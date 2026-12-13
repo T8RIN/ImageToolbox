@@ -87,7 +87,7 @@ class ImageProcessingRegressionTest {
     @Test
     fun splittingPreservesOrderUnevenBordersAndReleasesOwnedCells() = runBlocking {
         val image = pixels(7, 5)
-        for ((rows, columns) in listOf(2 to 3, 1 to 3, 2 to 1, 20 to 20)) {
+        for ([rows, columns] in listOf(2 to 3, 1 to 3, 2 to 1, 20 to 20)) {
             val cells = mutableListOf<Bitmap>()
             val pixels = mutableListOf<IntArray>()
             val sizes = mutableListOf<Pair<Int, Int>>()
@@ -201,7 +201,7 @@ class ImageProcessingRegressionTest {
         val calls = mutableListOf<ImageInfo>()
         val scaler =
             scaler(calls) { if (it.quality.qualityValue == 97 || it.quality.qualityValue < 40) 900 else 3000 }
-        val (bytes, info) = requireNotNull(
+        val [bytes, info] = requireNotNull(
             scaler.scaleByMaxBytes(
                 image,
                 ImageFormat.Jpg,

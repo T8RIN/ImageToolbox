@@ -127,7 +127,7 @@ internal class AndroidImageDrawApplier @Inject constructor(
                     if (gradient == null) drawColor(color)
                 }
 
-                pathPaints.forEach { (nonScaledPath, nonScaledStroke, radius, drawColor, isErasing, drawMode, size, drawPathMode, drawLineStyle, gradientPalette, gradientLength, isGradientMirrored, gradientGeometry) ->
+                pathPaints.forEach { [nonScaledPath, nonScaledStroke, radius, drawColor, isErasing, drawMode, size, drawPathMode, drawLineStyle, gradientPalette, gradientLength, isGradientMirrored, gradientGeometry] ->
                     val stroke = drawPathMode.convertStrokeWidth(
                         strokeWidth = nonScaledStroke,
                         canvasSize = canvasSize
@@ -389,7 +389,7 @@ internal class AndroidImageDrawApplier @Inject constructor(
                 data = shaderSourceUri
             )?.asImageBitmap()?.let { bmp -> ImageShader(bmp) }
 
-            pathPaints.forEach { (nonScaledPath, stroke, radius, _, isRecoveryOn, _, size, mode) ->
+            pathPaints.forEach { [nonScaledPath, stroke, radius, _, isRecoveryOn, _, size, mode] ->
                 val path = nonScaledPath.scaleToFitCanvas(
                     currentSize = canvasSize,
                     oldSize = size

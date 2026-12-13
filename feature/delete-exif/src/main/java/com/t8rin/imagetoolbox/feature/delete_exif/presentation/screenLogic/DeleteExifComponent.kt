@@ -126,7 +126,7 @@ class DeleteExifComponent @AssistedInject internal constructor(
         key = "ExifTemplates"
     )
     internal val templates get() = savedTemplates.tagsByName.toList()
-    internal val customTemplate get() = customTags.mapKeys { (tag, _) -> tag.key }
+    internal val customTemplate get() = customTags.mapKeys { [tag, _] -> tag.key }
     internal val canSave
         get() = when {
             !replaceExif -> true
@@ -297,7 +297,7 @@ class DeleteExifComponent @AssistedInject internal constructor(
         replacement: Metadata?
     ): ImageSaveTarget {
         val originalUri = uri.toString()
-        val (imageInfo, metadata) = if (replacement == null) {
+        val [imageInfo, metadata] = if (replacement == null) {
             val imageData = imageGetter.getImage(originalUri)
                 ?: error(getString(R.string.failed_to_open))
             imageData.imageInfo to imageData.metadata?.clearAttributes(tagsToRemove)

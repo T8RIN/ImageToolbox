@@ -426,7 +426,7 @@ class WatermarkingComponent @AssistedInject internal constructor(
                     imageFormat = imageFormat,
                     quality = quality
                 )
-            }?.let { (image, imageInfo) ->
+            }?.let { [image, imageInfo] ->
                 shareProvider.cacheImage(
                     image = image,
                     imageInfo = imageInfo.copy(originalUri = selectedUri.toString())
@@ -457,7 +457,7 @@ class WatermarkingComponent @AssistedInject internal constructor(
                         imageFormat = imageFormat,
                         quality = quality
                     )
-                }?.let { (image, imageInfo) ->
+                }?.let { [image, imageInfo] ->
                     shareProvider.cacheImage(
                         image = image,
                         imageInfo = imageInfo.copy(originalUri = uri.toString())

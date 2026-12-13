@@ -181,13 +181,13 @@ private fun Canvas.drawConstellations(edges: Path, width: Float, shortSide: Floa
                 paint.color = 0x95dceaff.toInt()
                 drawCircle(pos[0], pos[1], radius, paint)
             }
-            for ((i, star) in chart.stars.withIndex()) {
+            for ([i, star] in chart.stars.withIndex()) {
                 locate(star.x, star.y)
                 points[i * 2] = pos[0]
                 points[i * 2 + 1] = pos[1]
             }
             route.rewind()
-            for ((i, node) in chart.route.withIndex()) {
+            for ([i, node] in chart.route.withIndex()) {
                 if (i == 0) route.moveTo(points[node * 2], points[node * 2 + 1])
                 else route.lineTo(points[node * 2], points[node * 2 + 1])
             }

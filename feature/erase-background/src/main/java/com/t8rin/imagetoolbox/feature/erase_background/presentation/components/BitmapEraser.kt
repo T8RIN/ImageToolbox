@@ -241,7 +241,7 @@ fun BitmapEraser(
                         paint = imagePaint
                     )
 
-                    paths.forEach { (nonScaledPath, stroke, radius, _, isRecoveryOn, _, size, drawPathMode) ->
+                    paths.forEach { [nonScaledPath, stroke, radius, _, isRecoveryOn, _, size, drawPathMode] ->
                         val path by remember(nonScaledPath, size, canvasSize) {
                             derivedStateOf {
                                 nonScaledPath.scaleToFitCanvas(

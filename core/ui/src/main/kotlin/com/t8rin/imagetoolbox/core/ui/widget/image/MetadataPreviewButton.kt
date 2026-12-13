@@ -380,7 +380,7 @@ fun MetadataPreviewButton(
 
                     itemsIndexed(
                         details,
-                        key = { _, (name) -> name }) { index, (name, value, icon) ->
+                        key = { _, [name] -> name }) { index, [name, value, icon] ->
                         ValueField(
                             modifier = Modifier.animateItem(),
                             title = stringResource(name),
@@ -414,7 +414,7 @@ fun MetadataPreviewButton(
                                             verticalArrangement = Arrangement.spacedBy(4.dp),
                                             modifier = Modifier.padding(horizontal = 8.dp)
                                         ) {
-                                            tagMap.forEachIndexed { index, (tag, value) ->
+                                            tagMap.forEachIndexed { index, [tag, value] ->
                                                 ValueField(
                                                     title = tag.localizedName,
                                                     value = value,

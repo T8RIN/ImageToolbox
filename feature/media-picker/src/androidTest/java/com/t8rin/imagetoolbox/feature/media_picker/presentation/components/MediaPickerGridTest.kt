@@ -577,7 +577,7 @@ class MediaPickerGridTest {
         bitmap.recycle()
         try {
             val media = List(2400) { index ->
-                val (extension, mime, bytes) = fixtures[index % fixtures.size]
+                val [extension, mime, bytes] = fixtures[index % fixtures.size]
                 val file = File(directory, "$index.$extension").apply { writeBytes(bytes) }
                 Media(
                     id = index.toLong(),

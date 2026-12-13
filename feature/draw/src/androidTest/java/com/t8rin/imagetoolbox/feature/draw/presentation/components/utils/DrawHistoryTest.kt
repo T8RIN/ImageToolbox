@@ -114,7 +114,7 @@ class DrawHistoryTest {
             stroke().copy(gradientPalette = GradientPalette.SoftRainbow),
             stroke().copy(isErasing = true, gradientPalette = GradientPalette.SoftRainbow)
         )
-        for ((i, first) in brushes.withIndex()) for ((j, brush) in brushes.withIndex()) {
+        for ([i, first] in brushes.withIndex()) for ([j, brush] in brushes.withIndex()) {
             val second = brush.copy(path = path(true))
             val cache = history()
             val before = cache.render(listOf(first))

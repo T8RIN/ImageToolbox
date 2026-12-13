@@ -747,7 +747,7 @@ internal class PhotoFilterCurvesControl @JvmOverloads constructor(
                     curve to curveColor(curveValue.activeEditorType, index)
                 }.filter {
                     it.first != activeCurvesValue && !it.first.isDefault
-                }.forEach { (curve, color) ->
+                }.forEach { [curve, color] ->
                     paintNotActiveCurve.color = Color(color).copy(0.7f).toArgb()
                     val originalAlpha = paintNotActiveCurve.alpha
                     paintNotActiveCurve.alpha = transitionedAlpha(originalAlpha)

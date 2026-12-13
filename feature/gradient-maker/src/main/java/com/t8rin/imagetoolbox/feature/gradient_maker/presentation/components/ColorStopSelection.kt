@@ -93,7 +93,7 @@ fun ColorStopSelection(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.padding(8.dp)
             ) {
-                colorStops.forEachIndexed { index, (value, color) ->
+                colorStops.forEachIndexed { index, [value, color] ->
                     ColorStopSelectionItem(
                         value = value,
                         color = color,

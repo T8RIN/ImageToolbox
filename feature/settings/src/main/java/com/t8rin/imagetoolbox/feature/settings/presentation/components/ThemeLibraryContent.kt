@@ -111,7 +111,7 @@ internal fun ThemeLibraryContent(component: ThemeLibraryComponent) {
     }
 
     val reorderScroll = rememberReorderScroll(listState)
-    val (order, reorderableState) = rememberAppThemeOrder(listState, filteredThemes, reorderScroll)
+    val [order, reorderableState] = rememberAppThemeOrder(listState, filteredThemes, reorderScroll)
     val orderedThemes by order
     var dragStartOrder by remember { mutableStateOf(orderedThemes) }
 

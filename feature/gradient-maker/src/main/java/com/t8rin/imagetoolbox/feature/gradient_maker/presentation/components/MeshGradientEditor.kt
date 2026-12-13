@@ -82,7 +82,7 @@ internal fun MeshGradientEditor(
             )
             .tappable { tapOffset ->
                 val tappedPoint = state.points.flatten()
-                    .firstOrNull { (offset, _) ->
+                    .firstOrNull { [offset, _] ->
                         Offset(offset.x * size.width, offset.y * size.height).getDistance(
                             tapOffset
                         ) < 60f
@@ -105,7 +105,7 @@ internal fun MeshGradientEditor(
                             detectDragGestures(
                                 onDragStart = { startOffset ->
                                     val tappedPoint = state.points.flatten()
-                                        .firstOrNull { (offset, _) ->
+                                        .firstOrNull { [offset, _] ->
                                             Offset(
                                                 offset.x * size.width,
                                                 offset.y * size.height
@@ -120,7 +120,7 @@ internal fun MeshGradientEditor(
                                     }
                                 },
                                 onDrag = { _, dragAmount ->
-                                    selectedPoint.value?.let { (oldOffset, color) ->
+                                    selectedPoint.value?.let { [oldOffset, color] ->
                                         val newOffset = Offset(
                                             ((oldOffset.x * size.width + dragAmount.x) / size.width).coerceIn(
                                                 0f,
@@ -143,7 +143,7 @@ internal fun MeshGradientEditor(
                     } else Modifier
                 )
         ) {
-            state.points.flatten().forEach { (offset, color) ->
+            state.points.flatten().forEach { [offset, color] ->
                 val scaledOffset = Offset(offset.x * size.width, offset.y * size.height)
                 val isSelected = selectedPoint.value?.first == offset
                 val inverseColor = color.inverseByLuma()
@@ -195,7 +195,7 @@ internal fun MeshGradientEditor(
             onDismiss = { showColorPicker.value = false },
             color = selectedPoint.value?.second,
             onColorSelected = { newColor ->
-                selectedPoint.value?.let { (offset) ->
+                selectedPoint.value?.let { [offset] ->
                     onPointColorChange(offset, newColor)
                     selectedPoint.value = offset to newColor
                 }

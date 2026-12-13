@@ -51,7 +51,7 @@ class KotlinPaletteCoder : PaletteCoder {
                 val hexValue = match.groupValues[2]
                 val value = hexValue.toLongOrNull(16) ?: return@forEach
 
-                val (r, g, b, a) = if (hexValue.length == 8) {
+                val [r, g, b, a] = if (hexValue.length == 8) {
                     // AARRGGBB
                     val aVal = ((value shr 24) and 0xFF) / 255.0
                     val rVal = ((value shr 16) and 0xFF) / 255.0

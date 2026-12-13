@@ -363,7 +363,7 @@ fun ApngToolsContent(
         imagePreview = {
             AnimatedContent(
                 targetState = component.isLoading to component.type
-            ) { (loading, type) ->
+            ) { [loading, type] ->
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = if (loading) {

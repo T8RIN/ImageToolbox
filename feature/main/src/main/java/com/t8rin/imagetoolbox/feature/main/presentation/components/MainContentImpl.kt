@@ -232,8 +232,8 @@ internal fun MainContentImpl(
                             )
                         ),
                         transitionSpec = { fadeIn() togetherWith fadeOut() }
-                    ) { (groupOptionsByTypes, showFavorite, favoriteState) ->
-                        val (showFavoriteAsLast, searching) = favoriteState
+                    ) { [groupOptionsByTypes, showFavorite, favoriteState] ->
+                        val [showFavoriteAsLast, searching] = favoriteState
 
                         Box(Modifier.appBackgroundBehind(), propagateMinConstraints = true) {
                             if (groupOptionsByTypes && !searching) {
@@ -289,7 +289,7 @@ internal fun MainContentImpl(
                             third = settingsState.showFavoriteAsLast
                         ),
                         transitionSpec = { fadeIn() togetherWith fadeOut() }
-                    ) { (groupOptionsByTypes, showFavorite, showFavoriteAsLast) ->
+                    ) { [groupOptionsByTypes, showFavorite, showFavoriteAsLast] ->
                         if (groupOptionsByTypes) {
                             MainNavigationRail(
                                 selectedIndex = selectedNavigationItem,

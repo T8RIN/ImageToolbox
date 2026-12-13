@@ -479,7 +479,7 @@ class AssistantGenerationInstrumentedTest {
             }
         }
         try {
-            val (fraction, bytes) = withTimeout(180_000) { partial.await() }
+            val [fraction, bytes] = withTimeout(180_000) { partial.await() }
             report.put("cancelledAtFraction", fraction).put("partialTemporaryBytes", bytes)
             val observed = observer.states.value.single { it.variant == variant }
             assertEquals(AssistantModels.Phase.Downloading, observed.phase)
@@ -594,7 +594,7 @@ class AssistantGenerationInstrumentedTest {
             )
             assertTrue(otherModels.installations().filter { it.variant in standardModels }
                 .all { it.installed })
-            directories.forEach { (variant, directory) ->
+            directories.forEach { [variant, directory] ->
                 val target = directory.resolve("tokenizer_config.json")
                 val original = target.readBytes()
                 val originalModified = target.lastModified()
@@ -689,7 +689,7 @@ class AssistantGenerationInstrumentedTest {
             val requests = AssistantApplicationFixtures.requests
             val retrieval = JSONArray()
             report.put("requestPreparation", retrieval)
-            val answers = requests.map { (name, request) ->
+            val answers = requests.map { [name, request] ->
                 val started = System.nanoTime()
                 knowledge.retrieve(request).also {
                     retrieval.put(
@@ -698,7 +698,7 @@ class AssistantGenerationInstrumentedTest {
                     )
                 }
             }
-            val prompts = requests.mapIndexed { index, (_, request) ->
+            val prompts = requests.mapIndexed { index, [_, request] ->
                 val started = System.nanoTime()
                 AssistantApplicationFixtures.prompt(
                     knowledge.grounding(request, answers[index], variant),
@@ -760,7 +760,7 @@ class AssistantGenerationInstrumentedTest {
                     AssistantAnswer(""), record
                 )
             }
-            requests.forEachIndexed { index, (name, request) ->
+            requests.forEachIndexed { index, [name, request] ->
                 when (index) {
                     2 -> {
                         verifyCancellation(models, variant, prompts[index], native = true)
@@ -1100,7 +1100,7 @@ class AssistantGenerationInstrumentedTest {
                                 1 to true,
                                 2 to false
                             ) else listOf(1 to false, 1 to true)
-                        for ((beams, fastForward) in strategies) {
+                        for ([beams, fastForward] in strategies) {
                             val record =
                                 JSONObject().put("question", request.query).put("beams", beams)
                                     .put("fastForward", fastForward)

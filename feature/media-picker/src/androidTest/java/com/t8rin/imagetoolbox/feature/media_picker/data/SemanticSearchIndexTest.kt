@@ -155,7 +155,7 @@ class SemanticSearchIndexTest {
         val rankedMedia = List(1205) { position ->
             media(position.toLong() + 1) to (position * 37 % 1205)
         }
-        rankedMedia.forEach { (item, rank) -> index.put(item, embedding(0.21f + rank / 1600f)) }
+        rankedMedia.forEach { [item, rank] -> index.put(item, embedding(0.21f + rank / 1600f)) }
 
         val candidates = rankedMedia.map { it.first }
         val expected = rankedMedia.filter { 0.21f + it.second / 1600f >= minimumSimilarity }

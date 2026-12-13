@@ -111,7 +111,7 @@ internal class SemanticSearchIndex(
                 matches.getValue(category).add(item.value)
             }
         }
-        return matches.map { (category, images) ->
+        return matches.map { [category, images] ->
             SemanticSearchCategoryResult(category, images)
         }
     }

@@ -218,7 +218,7 @@ fun ImagePreviewContent(
                             AnimatedContent(
                                 targetState = (!isCanSelectAll && !isCanClear) to selectedUris.isEmpty(),
                                 modifier = Modifier.size(40.dp)
-                            ) { (notSelection, haveUris) ->
+                            ) { [notSelection, haveUris] ->
                                 if (notSelection && haveUris) {
                                     TopAppBarEmoji()
                                 } else if (haveUris) {

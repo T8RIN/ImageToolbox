@@ -779,7 +779,7 @@ class MediaPickerComponent @AssistedInject internal constructor(
                 categoryScope
             ) { media, enabled, index, settings, scope ->
                 CategoryRequest(media, enabled, index, settings, scope)
-            }.collectLatest { (media, enabled, index, settings, scope) ->
+            }.collectLatest { [media, enabled, index, settings, scope] ->
                 if (scope != categoryScope.value || media != sourceMediaState.value ||
                     enabled != _isSemanticSearchEnabled.value
                 ) return@collectLatest
@@ -826,14 +826,14 @@ class MediaPickerComponent @AssistedInject internal constructor(
                 sourceMediaState,
                 _displaySettings.map { it.mediaOrder }.distinctUntilChanged()
             ) { state, order -> state to order }
-                .mapLatest { (state, order) ->
+                .mapLatest { [state, order] ->
                     withContext(ioDispatcher) {
                         SortedMedia(state, state.copy(media = order.sortMedia(state.media)), order)
                     }
                 }
             val displayedMedia = combine(sortedMediaState, _displaySettings) { sorted, settings ->
                 sorted to settings
-            }.mapLatest { (sorted, settings) ->
+            }.mapLatest { [sorted, settings] ->
                 if (sorted.order != settings.mediaOrder) return@mapLatest null
                 val mapped =
                     withContext(defaultDispatcher) { sorted.state.withMappedMedia(settings) }
@@ -907,8 +907,8 @@ class MediaPickerComponent @AssistedInject internal constructor(
             }.onCompletion {
                 _isSearchingContent.value = false
             }.collectLatest { request ->
-                val (display, keyword, semantic, selection, image, ocrEnabled) = request
-                val (source, state, mapped, settings) = display
+                val [display, keyword, semantic, selection, image, ocrEnabled] = request
+                val [source, state, mapped, settings] = display
                 fun isCurrentFilter() = source === sourceMediaState.value &&
                         settings == _displaySettings.value &&
                         keyword == searchKeyword.value &&
@@ -923,7 +923,7 @@ class MediaPickerComponent @AssistedInject internal constructor(
                 }
 
                 val category = selection.result
-                val (enabled, modelsReady, isDownloading) = semantic
+                val [enabled, modelsReady, isDownloading] = semantic
                 val inTrash = selectedAlbumId == Album.TRASH_ID
                 val canSearchSemantic = !inTrash && enabled && modelsReady && !isDownloading &&
                         (image != null || !keyword.isFilenameOnlyQuery()) && state.error.isEmpty()

@@ -42,7 +42,7 @@ fun FadeSide.getPaint(
 
     val gradientStart = l * (1f - strength.coerceAtLeast(0.001f))
 
-    val (x1, y1, x2, y2) = when (this) {
+    val [x1, y1, x2, y2] = when (this) {
         FadeSide.Start -> {
             arrayOf(
                 gradientStart, h / 2,

@@ -83,7 +83,7 @@ internal class StoredParameterValues(
             values.toSortedMap().entries.joinToString(
                 separator = "|",
                 prefix = PREFIX
-            ) { (name, value) ->
+            ) { [name, value] ->
                 "$name=${value?.let { Base64.UrlSafe.encode(it.encodeToByteArray()) } ?: "~"}"
             }
     }

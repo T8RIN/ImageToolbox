@@ -42,7 +42,7 @@ import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -73,7 +73,7 @@ class TransparencyCheckerTest {
                     surface = Color(0.2f, 0.6f, 0.4f, colorSpace = ColorSpaces.DisplayP3)
                 )
             ).flatMap { colors ->
-                listOf(10.dp to 10.dp, 5.5.dp to 7.25.dp, 0.dp to 10.dp).map { (width, height) ->
+                listOf(10.dp to 10.dp, 5.5.dp to 7.25.dp, 0.dp to 10.dp).map { [width, height] ->
                     Case(density, colors, width, height)
                 }
             }
@@ -117,7 +117,7 @@ class TransparencyCheckerTest {
                 }
             }
         }
-        for ((index, case) in cases.withIndex()) {
+        for ([index, case] in cases.withIndex()) {
             compose.runOnIdle {
                 current.value = case
                 reference.value = false

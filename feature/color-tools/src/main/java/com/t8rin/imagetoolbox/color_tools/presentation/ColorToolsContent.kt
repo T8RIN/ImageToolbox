@@ -87,7 +87,7 @@ fun ColorToolsContent(
     }
 
     LaunchedEffect(colorPagerSelection) {
-        val (colors, index) = colorPagerSelection ?: return@LaunchedEffect
+        val [colors, index] = colorPagerSelection ?: return@LaunchedEffect
         colorPagerColors = withContext(Dispatchers.Default) {
             colors.map { color ->
                 ensureActive()

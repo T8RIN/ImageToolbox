@@ -148,7 +148,7 @@ class ACOPaletteCoder : PaletteCoder {
             writer.writeUInt16(allColors.size.toUShort(), ByteOrder.BIG_ENDIAN)
 
             allColors.forEach { color ->
-                val (c0, c1, c2, c3, acoModel) = when (color.colorSpace) {
+                val [c0, c1, c2, c3, acoModel] = when (color.colorSpace) {
                     ColorSpace.RGB -> {
                         val rgb = color.toRgb()
                         Quad(
@@ -218,7 +218,7 @@ class ACOPaletteCoder : PaletteCoder {
         val x = c * (1 - abs((h * 6) % 2 - 1))
         val m = b - c
 
-        val (r, g, bl) = when {
+        val [r, g, bl] = when {
             h < 1.0 / 6 -> Triple(c, x, 0.0)
             h < 2.0 / 6 -> Triple(x, c, 0.0)
             h < 3.0 / 6 -> Triple(0.0, c, x)

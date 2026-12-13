@@ -60,7 +60,7 @@ fun ImageContainer(
                 }
             }.value,
             transitionSpec = { fadeIn() togetherWith fadeOut() using SizeTransform(false) }
-        ) { (bmp, loading, showOrig) ->
+        ) { [bmp, loading, showOrig] ->
             Box(
                 modifier = modifier,
                 contentAlignment = Alignment.Center
@@ -106,7 +106,7 @@ fun ImageContainer(
                 }
             }.value,
             transitionSpec = { fadeIn() togetherWith fadeOut() using SizeTransform(false) }
-        ) { (loading, showOrig) ->
+        ) { [loading, showOrig] ->
             Box(
                 modifier = modifier,
                 contentAlignment = Alignment.Center

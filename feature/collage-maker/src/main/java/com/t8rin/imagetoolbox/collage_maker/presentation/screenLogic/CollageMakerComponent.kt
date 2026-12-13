@@ -763,7 +763,7 @@ class CollageMakerComponent @AssistedInject internal constructor(
             uris = if (beforeUris.size == before.images.size) beforeUris else currentUris,
             collageState = before
         )
-        swappedImages?.let { (first, second) ->
+        swappedImages?.let { [first, second] ->
             updateParams(params.swapPhotos(first, second, after.images.size))
         }
         _collageState.update { after }

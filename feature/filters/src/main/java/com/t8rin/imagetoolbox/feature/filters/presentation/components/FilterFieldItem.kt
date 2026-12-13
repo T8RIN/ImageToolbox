@@ -48,7 +48,7 @@ private val fieldEditors: Map<KProperty1<*, *>, FieldEditor<*>> = listOf<FieldEd
 ).associateBy { it.property }
 
 internal fun requireFieldEditors(parameters: StructuredParameters<*>) {
-    val missing = parameters.fields.filter { (property, field) ->
+    val missing = parameters.fields.filter { [property, field] ->
         !field.hasEditor && property !in fieldEditors
     }.keys
     require(missing.isEmpty()) {

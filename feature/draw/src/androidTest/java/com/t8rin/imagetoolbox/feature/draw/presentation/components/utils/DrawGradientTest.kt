@@ -149,12 +149,12 @@ class DrawGradientTest {
                 for (count in listOf(2, 3, 4, 5, 6, 4, 6)) {
                     val path = Path().apply {
                         moveTo(points[0].first, points[0].second)
-                        for ((x, y) in points.take(count).drop(1)) lineTo(x, y)
+                        for ([x, y] in points.take(count).drop(1)) lineTo(x, y)
                     }
                     val actual = bitmap(size)
                     val expected = bitmap(size)
                     val fresh = GradientStrokeCache()
-                    for ((target, renderer) in listOf(actual to cache, expected to fresh)) {
+                    for ([target, renderer] in listOf(actual to cache, expected to fresh)) {
                         Canvas(target).drawPathWithGradient(
                             path, brush, palette, false, IntegerSize(size, size),
                             cache = renderer, gradientLength = .25f, isGradientMirrored = true
@@ -409,8 +409,8 @@ class DrawGradientTest {
         val gallery = Bitmap.createBitmap(768, 768, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(gallery)
         canvas.drawColor(Color.rgb(245, 245, 245))
-        for ((row, softness) in listOf(0f, 6f, 16f).withIndex()) {
-            for ((column, path) in listOf(curl(), Path().apply {
+        for ([row, softness] in listOf(0f, 6f, 16f).withIndex()) {
+            for ([column, path] in listOf(curl(), Path().apply {
                 moveTo(40f, 60f); lineTo(190f, 60f); lineTo(70f, 190f); lineTo(210f, 190f)
             }, Path().apply {
                 moveTo(30f, 130f)
@@ -779,7 +779,7 @@ class DrawGradientTest {
                 path, paint(), palette, false, IntegerSize(240, SIZE),
                 gradientLength = .25f, isGradientMirrored = true
             )
-            for ((index, stop) in palette.colors.withIndex()) {
+            for ([index, stop] in palette.colors.withIndex()) {
                 val distance = index * 60 / palette.colors.lastIndex
                 for (x in listOf(16 + distance, 136 - distance, 136 + distance)) {
                     val actual = image.getPixel(x, 128)
@@ -831,7 +831,7 @@ class DrawGradientTest {
             path, paint().apply { style = Paint.Style.FILL }, palette, true,
             IntegerSize(SIZE, SIZE), gradientLength = .25f, isGradientMirrored = true
         )
-        for ((turn, expected) in listOf(
+        for ([turn, expected] in listOf(
             63 to palette.colors.last().colorInt,
             191 to palette.colors.first().colorInt
         )) {
@@ -918,7 +918,7 @@ class DrawGradientTest {
     fun changingGradientSettingsInvalidatesOnlyTheLiveColourCache() {
         val cache = GradientStrokeCache()
         try {
-            for ((length, mirrored) in listOf(
+            for ([length, mirrored] in listOf(
                 .25f to false,
                 .25f to true,
                 .25f to false,
@@ -929,7 +929,7 @@ class DrawGradientTest {
                 val cached = bitmap()
                 val fresh = bitmap()
                 val freshCache = GradientStrokeCache()
-                for ((image, renderer) in listOf(cached to cache, fresh to freshCache)) {
+                for ([image, renderer] in listOf(cached to cache, fresh to freshCache)) {
                     Canvas(image).drawPathWithGradient(
                         curl(),
                         paint(),
@@ -996,7 +996,7 @@ class DrawGradientTest {
                     val actual = bitmap()
                     val expected = bitmap()
                     val fresh = GradientStrokeCache()
-                    for ((image, renderer) in listOf(actual to cache, expected to fresh)) {
+                    for ([image, renderer] in listOf(actual to cache, expected to fresh)) {
                         Canvas(image).drawPathWithGradient(
                             path, paint(), palette, false, IntegerSize(SIZE, SIZE),
                             cache = renderer, gradientLength = .1f, isGradientMirrored = mirror
@@ -1020,7 +1020,7 @@ class DrawGradientTest {
     fun gradientLengthDoesNotChangeStrokeCoverage() {
         for (softness in listOf(0f, 12f)) {
             val original = render(curl(), softness = softness)
-            for ((length, mirrored) in listOf(
+            for ([length, mirrored] in listOf(
                 .1f to false,
                 .1f to true,
                 .25f to true,

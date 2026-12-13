@@ -440,7 +440,7 @@ private class TextDetector(
     ) {
         val originalWidth = bitmap.width
         val originalHeight = bitmap.height
-        val (inputTensor, resizedWidth, resizedHeight) = preprocessImage(bitmap)
+        val [inputTensor, resizedWidth, resizedHeight] = preprocessImage(bitmap)
         inputTensor.use {
             session.run(mapOf("x" to inputTensor)).use { output ->
                 postprocessDetection(
@@ -456,7 +456,7 @@ private class TextDetector(
     }
 
     private fun preprocessImage(bitmap: Bitmap): Triple<OnnxTensor, Int, Int> {
-        val (resizedWidth, resizedHeight) = calculateResizeDimensions(bitmap.width, bitmap.height)
+        val [resizedWidth, resizedHeight] = calculateResizeDimensions(bitmap.width, bitmap.height)
         val resizedBitmap = bitmap.scale(resizedWidth, resizedHeight)
         val inputArray = FloatArray(3 * resizedHeight * resizedWidth)
         val pixels = IntArray(resizedWidth * resizedHeight)
@@ -569,7 +569,7 @@ private class TextDetector(
                 visited[y][x] = true
 
                 while (stack.isNotEmpty()) {
-                    val (cx, cy) = stack.removeLast()
+                    val [cx, cy] = stack.removeLast()
                     points.add(PointF(cx.toFloat(), cy.toFloat()))
 
                     for (dy in -1..1) {

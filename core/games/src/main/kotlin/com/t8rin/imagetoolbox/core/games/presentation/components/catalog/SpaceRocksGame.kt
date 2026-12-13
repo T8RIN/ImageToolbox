@@ -84,7 +84,7 @@ internal data object SpaceRocksGame : ArcadeGameDefinition {
                 onRelease = run::stopInput
             ) {
                 drawSpaceBackground(style, run.width, run.height, run.distance)
-                for ((x, y, _, _, radius, spin) in run.rocks) {
+                for ([x, y, _, _, radius, spin] in run.rocks) {
                     pixelAsteroid(
                         color = style.obstacleColor,
                         ink = style.overlayColor.copy(alpha = 1f),
@@ -135,7 +135,7 @@ internal data object SpaceRocksGame : ArcadeGameDefinition {
                     )
                 }
                 for (invader in run.invaders) {
-                    val (x, y, _, cooldown) = invader
+                    val [x, y, _, cooldown] = invader
                     if (invader.elite) {
                         pixelRect(style.hazardColor.copy(alpha = 0.2f), x - 23f, y - 16f, 46f, 32f)
                         pixelRect(
@@ -185,7 +185,7 @@ internal data object SpaceRocksGame : ArcadeGameDefinition {
                         )
                     }
                 }
-                for ((x, y, vx, vy) in run.enemyShots) {
+                for ([x, y, vx, vy] in run.enemyShots) {
                     val point = Offset(x = x, y = y)
                     val tail = Offset(x = vx, y = vy) * 0.06f
                     drawLine(
@@ -202,7 +202,7 @@ internal data object SpaceRocksGame : ArcadeGameDefinition {
                         height = 6f
                     )
                 }
-                for ((x, y) in run.shots) {
+                for ([x, y] in run.shots) {
                     pixelRect(
                         color = style.accentColor.copy(alpha = 0.2f),
                         x = x - 2f,

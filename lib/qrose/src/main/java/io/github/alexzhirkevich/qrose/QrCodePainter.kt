@@ -238,7 +238,7 @@ class QrCodePainter(
 
                 prepareLogo(pixelSize)
 
-                val (dark, light) = createMainElements(pixelSize)
+                val [dark, light] = createMainElements(pixelSize)
 
                 if (shouldSeparateDarkPixels || shouldSeparateLightPixels) {
                     drawSeparatePixels(pixelSize)

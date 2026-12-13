@@ -304,7 +304,7 @@ internal fun FilterSelectionCubeLutBottomContent(
                         itemsIndexed(
                             items = data,
                             key = { _, d -> d.name + d.uri }
-                        ) { index, (uri, name) ->
+                        ) { index, [uri, name] ->
                             PreferenceItemOverload(
                                 title = remember(name) {
                                     name.removeSuffix(".cube")

@@ -431,7 +431,7 @@ class SemanticFaceIndexTest {
     fun similarGroupsRespectScoreOrderVisibilityAndPhotosWithSeveralPeople() = runBlocking {
         val images = (1L..6L).map(::media)
         index.replace(images[0], listOf(face(1, 0f), face(4, 20f)))
-        listOf(2L to 50f, 3L to 64f, 5L to 10f, 6L to 40f).forEach { (id, angle) ->
+        listOf(2L to 50f, 3L to 64f, 5L to 10f, 6L to 40f).forEach { [id, angle] ->
             index.replace(images[(id - 1).toInt()], listOf(face(id, angle)))
         }
         val ids = (1L..6L).associateWith(::separateFace)
@@ -518,7 +518,7 @@ class SemanticFaceIndexTest {
 
     @Test
     fun excludingOneFaceKeepsThePhotoAndOtherFacesInTheGroup() = runBlocking {
-        val (image, person) = groupedFacesInOnePhoto()
+        val [image, person] = groupedFacesInOnePhoto()
         val correct = person.faces.first { it.thumbnail.endsWith("/1.webp") }
         val wrong = person.faces.first { it.thumbnail.endsWith("/2.webp") }
         assertEquals(2, person.faces.size)
@@ -547,7 +547,7 @@ class SemanticFaceIndexTest {
 
     @Test
     fun faceExclusionsAndCoverSurviveNewUuidsAndShiftedDetectionBounds() = runBlocking {
-        val (image, person) = groupedFacesInOnePhoto()
+        val [image, person] = groupedFacesInOnePhoto()
         val wrong = person.faces.first { it.thumbnail.endsWith("/1.webp") }
         val correct = person.faces.first { it.thumbnail.endsWith("/2.webp") }
         index.updatePerson(
@@ -588,7 +588,7 @@ class SemanticFaceIndexTest {
 
     @Test
     fun mergeTransfersFaceExclusionsAndOverridesTheRejectedPair() = runBlocking {
-        val (image, person) = groupedFacesInOnePhoto()
+        val [image, person] = groupedFacesInOnePhoto()
         val wrong = person.faces.first { it.thumbnail.endsWith("/2.webp") }
         index.updatePerson(
             id = person.personId,
@@ -620,7 +620,7 @@ class SemanticFaceIndexTest {
 
     @Test
     fun failedFaceExclusionSaveRollsBackCoverFieldsAndRestoredFaces() = runBlocking {
-        val (image, person) = groupedFacesInOnePhoto()
+        val [image, person] = groupedFacesInOnePhoto()
         val first = person.faces.first { it.thumbnail.endsWith("/1.webp") }
         val second = person.faces.first { it.thumbnail.endsWith("/2.webp") }
         index.updatePerson(
@@ -657,7 +657,7 @@ class SemanticFaceIndexTest {
 
     @Test
     fun upgradingVersionTwoPreservesManualLinksAndPhotoExclusions() = runBlocking {
-        val (image, person) = groupedFacesInOnePhoto()
+        val [image, person] = groupedFacesInOnePhoto()
         reopen()
         val second = media(2)
         index.replace(second, listOf(face(3, 0f)))
@@ -681,7 +681,7 @@ class SemanticFaceIndexTest {
 
     @Test
     fun restoringAllExcludedFacesKeepsTheGroupIdentityAndSelectedCover() = runBlocking {
-        val (image, person) = groupedFacesInOnePhoto()
+        val [image, person] = groupedFacesInOnePhoto()
         val cover = person.faces.first { it.thumbnail.endsWith("/2.webp") }
         index.updatePerson(
             id = person.personId,

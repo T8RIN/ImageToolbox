@@ -717,7 +717,7 @@ class ClearMetadataInstrumentedTest {
                     0xe1 to ("http://ns.adobe.com/xmp/extension/" + 0.toChar() + PRIVATE_DATA).toByteArray(),
                     0xed to ("Photoshop 3.0" + 0.toChar() + PRIVATE_DATA).toByteArray(),
                     0xfe to PRIVATE_DATA.toByteArray()
-                ).forEach { (marker, payload) ->
+                ).forEach { [marker, payload] ->
                     writeByte(0xff)
                     writeByte(marker)
                     writeShort(payload.size + 2)

@@ -523,7 +523,7 @@ fun QrCode(
             if (type.isSquare && type != BarcodeType.DATA_MATRIX) width else width / heightRatio
         ).value
 
-        val (bg, fg) = defaultQrColors()
+        val [bg, fg] = defaultQrColors()
 
         val backgroundColor = qrParams.backgroundColor ?: bg
 

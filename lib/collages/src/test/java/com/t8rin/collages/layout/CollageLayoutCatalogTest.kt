@@ -114,7 +114,7 @@ class CollageLayoutCatalogTest {
                         val points = shapes[index].jsonArray.map { it.jsonPrimitive.float }
                         assertEquals(id, 0, points.size % 2)
                         val polygon =
-                            CollageSlot(points.chunked(2).map { (x, y) -> CollagePoint(x, y) })
+                            CollageSlot(points.chunked(2).map { [x, y] -> CollagePoint(x, y) })
                         assertTrue(id, CollageDesign(listOf(polygon)).isValid())
                     }
                     slot["mask"]?.jsonPrimitive?.int?.let { assertTrue(id, it in masks.indices) }

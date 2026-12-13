@@ -120,10 +120,10 @@ internal fun CompareAnimationSheet(
             ) {
                 value = null
                 value = withContext(Dispatchers.Default) {
-                    val (width, height) = CompareAnimationParams.outputSize(
+                    val [width, height] = CompareAnimationParams.outputSize(
                         before.width, before.height, previewSize
                     )
-                    val (afterWidth, afterHeight) = CompareAnimationParams.outputSize(
+                    val [afterWidth, afterHeight] = CompareAnimationParams.outputSize(
                         after.width, after.height, previewSize
                     )
                     CompareAnimationRenderer(

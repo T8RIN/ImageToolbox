@@ -192,7 +192,7 @@ fun EnhancedSliderItem(
                     if (isAnimated) {
                         AnimatedContent(
                             targetState = valueRange to steps
-                        ) { (valueRange, steps) ->
+                        ) { [valueRange, steps] ->
                             nonAnimated(valueRange, steps)
                         }
                     } else {

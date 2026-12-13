@@ -155,7 +155,7 @@ class AssistantKnowledgeInstrumentedTest {
                 "make image background transparent",
                 Screen.EraseBackground()
             )
-        ).forEach { (question, query, destination) ->
+        ).forEach { [question, query, destination] ->
             val answer = knowledge.retrieve(AssistantRequest(question), queries = listOf(query))
             val first = answer.references.firstOrNull()
             assertEquals(
@@ -246,7 +246,7 @@ class AssistantKnowledgeInstrumentedTest {
                 Screen.EditExif().simpleName
             ),
             "checksums" to setOf(Screen.ChecksumTools().simpleName)
-        ).forEach { (question, tools) ->
+        ).forEach { [question, tools] ->
             val answer = knowledge.retrieve(AssistantRequest(question))
             assertTrue("$question: $answer", answer.tools.any { it.key in tools })
             assertTrue(question, answer.references.isNotEmpty())
@@ -501,7 +501,7 @@ class AssistantKnowledgeInstrumentedTest {
 
     @Test
     fun groundingKeepsTheSourceFactsForKnownGenerationRequests() = runBlocking {
-        AssistantApplicationFixtures.requests.forEach { (name, request) ->
+        AssistantApplicationFixtures.requests.forEach { [name, request] ->
             val facts = when (name) {
                 "ru_open_background", "en_open_background" -> listOf(
                     R.string.help_tip_background_remover_description,
@@ -597,7 +597,7 @@ class AssistantKnowledgeInstrumentedTest {
         listOf(
             "как сжать фото" to "ru",
             "How can I compress a photo?" to "en"
-        ).forEach { (query, language) ->
+        ).forEach { [query, language] ->
             val request = AssistantRequest(query, language = language)
             val answer = knowledge.retrieve(request, listOf("image file size compression"))
             val grounding = knowledge.grounding(request, answer)
@@ -671,7 +671,7 @@ class AssistantKnowledgeInstrumentedTest {
             "Как отключить удаление исходных файлов после сохранения?" to "ru",
             "Where can I turn off deleting original files after saving?" to "en",
             "How do I disable deleting original files after saving?" to "en"
-        ).forEach { (query, language) ->
+        ).forEach { [query, language] ->
             val request = AssistantRequest(query, language = language)
             val answer = knowledge.retrieve(request)
             assertEquals(query, listOf(setting.key()), answer.settings.map { it.key })
@@ -719,7 +719,7 @@ class AssistantKnowledgeInstrumentedTest {
         listOf(
             "choose-tool" to Screen.Main,
             "logs-feedback" to Screen.AppLogs
-        ).forEach { (id, screen) ->
+        ).forEach { [id, screen] ->
             val tip = checkNotNull(services.helpRepository.getTip(id))
             assertEquals(screen, tip.deepLink)
             val page = tip.pages.first()
@@ -817,7 +817,7 @@ class AssistantKnowledgeInstrumentedTest {
             ),
             "audio/mpeg" to listOf(Screen.AudioCoverExtractor()),
             "application/zip" to listOf(Screen.ArchiveTools())
-        ).forEach { (mime, expected) ->
+        ).forEach { [mime, expected] ->
             listOf("en", "ru").forEach { language ->
                 val request = AssistantRequest(
                     query = "",
@@ -923,7 +923,7 @@ class AssistantKnowledgeInstrumentedTest {
             Triple("How do I remove haze with DehazeFormer-T?", "ai-dehaze", "en"),
             Triple("Как убрать тени с документа через DocShadow?", "ai-document-cleanup", "ru"),
             Triple("How do I use VGG19 style transfer?", "ai-style-transfer", "en")
-        ).forEach { (query, tipId, language) ->
+        ).forEach { [query, tipId, language] ->
             val answer = knowledge.retrieve(AssistantRequest(query, language = language))
             assertTrue(
                 "$query: ${answer.references.map { it.tipId }}",
@@ -946,7 +946,7 @@ class AssistantKnowledgeInstrumentedTest {
                 "edit individual EXIF tag",
                 "metadata-editing"
             )
-        ).forEach { (query, goal, tipId) ->
+        ).forEach { [query, goal, tipId] ->
             val answer = knowledge.retrieve(AssistantRequest(query), queries = listOf(goal))
             assertTrue(
                 "$query: ${answer.references.map { it.tipId }}",
@@ -1031,7 +1031,7 @@ class AssistantKnowledgeInstrumentedTest {
             "Why is the cache limit disabled?" to Setting.CacheAutoClearLimit
         )
         val failures = mutableListOf<String>()
-        toolQuestions.forEach { (query, goal, screen) ->
+        toolQuestions.forEach { [query, goal, screen] ->
             val answer = knowledge.retrieve(AssistantRequest(query), queries = listOf(goal))
             if (answer.tools.none { it.key == screen.simpleName } || answer.references.none {
                     services.helpRepository.getTip(it.tipId)?.deepLink?.simpleName == screen.simpleName
@@ -1039,7 +1039,7 @@ class AssistantKnowledgeInstrumentedTest {
                 failures.add("$query: ${answer.tools}, ${answer.references.map { it.tipId }}")
             }
         }
-        settingQuestions.forEach { (query, setting) ->
+        settingQuestions.forEach { [query, setting] ->
             val request = AssistantRequest(query)
             val sources = services.helpRepository.tips.filter {
                 (it.deepLink as? Screen.Settings)?.targetSetting == setting
@@ -1074,7 +1074,7 @@ class AssistantKnowledgeInstrumentedTest {
                 "GIF to images extract frames",
                 "gif-extract-frames"
             )
-        ).forEach { (question, query, expected) ->
+        ).forEach { [question, query, expected] ->
             val request = AssistantRequest(question)
             val answer = knowledge.retrieve(request, queries = listOf(query))
             assertEquals(question, expected, answer.references.firstOrNull()?.tipId)
@@ -1100,7 +1100,7 @@ class AssistantKnowledgeInstrumentedTest {
                     Screen.RecognizeText.Type.WriteToSearchablePdf().title,
                     if (language == "ru") "Как выбрать язык распознавания?" else "How do I choose the recognition language?"
                 )
-            ).forEach { (screen, modeTitle, query) ->
+            ).forEach { [screen, modeTitle, query] ->
                 val mode = services.resources.getStringLocalized(modeTitle, language)
                 val request = AssistantRequest(
                     query,
@@ -1145,7 +1145,7 @@ class AssistantKnowledgeInstrumentedTest {
                 "automatic cache clearing",
                 Setting.AutoCacheClear
             )
-        ).forEach { (query, goal, setting) ->
+        ).forEach { [query, goal, setting] ->
             val answer =
                 knowledge.retrieve(AssistantRequest(query, context), queries = listOf(goal))
             assertTrue("$query: $answer", answer.settings.any { it.key == setting.key() })
@@ -1248,7 +1248,7 @@ class AssistantKnowledgeInstrumentedTest {
         listOf(
             "ru" to "Как изменить прозрачность у фото?",
             "en" to "How do I change a photo's opacity?"
-        ).forEach { (language, query) ->
+        ).forEach { [language, query] ->
             val request = AssistantRequest(query, language = language)
             val answer = knowledge.retrieve(request)
             assertTrue("$query: $answer", answer.settings.isEmpty())
@@ -1322,7 +1322,7 @@ class AssistantKnowledgeInstrumentedTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val filters = UiFilter.groups.flatMap { it.filters(canAddTemplates = true) }
             .associateBy { context.resources.getResourceEntryName(it.title) }
-        filters.forEach { (key, filter) ->
+        filters.forEach { [key, filter] ->
             val tip = services.helpRepository.getTip("filter-$key")
             assertTrue("Missing filter help: $key", tip != null)
             assertEquals(
@@ -1366,7 +1366,7 @@ class AssistantKnowledgeInstrumentedTest {
         listOf(
             "ru" to "Что делает этот фильтр?",
             "en" to "What does this filter do?"
-        ).forEach { (language, query) ->
+        ).forEach { [language, query] ->
             val request = AssistantRequest(
                 query,
                 AssistantScreenContext(
@@ -1408,7 +1408,7 @@ class AssistantKnowledgeInstrumentedTest {
                 "palette_transfer",
                 "palette_transfer_variant"
             )
-        ).forEach { (query, expectedKeys) ->
+        ).forEach { [query, expectedKeys] ->
             val request = AssistantRequest(query)
             val answer = knowledge.retrieve(request)
             val tool = answer.tools.firstOrNull { it.filterKey in expectedKeys }
@@ -1440,7 +1440,7 @@ class AssistantKnowledgeInstrumentedTest {
                     Screen.Filter(Screen.Filter.Type.Basic(filterKey = "vignette")),
             "What do radius and sigma do in Gaussian blur?" to
                     Screen.Filter(Screen.Filter.Type.Basic(filterKey = "gaussian_blur"))
-        ).forEach { (query, destination) ->
+        ).forEach { [query, destination] ->
             val request = AssistantRequest(query)
             val answer = knowledge.retrieve(request)
             assertTrue(

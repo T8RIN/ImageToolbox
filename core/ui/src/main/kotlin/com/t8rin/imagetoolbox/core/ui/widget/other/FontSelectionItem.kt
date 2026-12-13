@@ -59,7 +59,7 @@ fun FontSelectionItem(
     arranging: Boolean = false,
     reorderBadge: (@Composable () -> Unit)? = null
 ) {
-    val (_, name, isVariable) = font
+    val [_, name, isVariable] = font
     ProvideTypography(font) {
         PreferenceItemOverload(
             onClick = onClick,

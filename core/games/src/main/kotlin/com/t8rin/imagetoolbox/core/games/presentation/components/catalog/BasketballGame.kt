@@ -208,7 +208,7 @@ internal data object BasketballGame : ArcadeGameDefinition {
                             )
                         }
                     }
-                    for ((from, to) in hoop.walls()) {
+                    for ([from, to] in hoop.walls()) {
                         drawLine(color, run.project(from), run.project(to), 5f * unit)
                         drawLine(
                             style.playerDetailColor.copy(alpha = 0.45f), run.project(from),
@@ -551,7 +551,7 @@ private data class BasketballHoop(
                 3 -> listOf(entry + 1.05f to entry + 2.09f, entry + 4.19f to entry + 5.23f)
                 else -> listOf(entry + 2.36f to entry + 3.93f)
             }
-            for ((from, to) in ranges) {
+            for ([from, to] in ranges) {
                 val steps = ceil((to - from) / 0.26f).toInt()
                 val radius = halfWidth + 34f
                 for (step in 0 until steps) {
@@ -934,7 +934,7 @@ private class BasketballRun : ArcadeRun() {
                 val motion = if (index == 0) Offset.Zero else hoop.speedAt(now)
                 contact(center - tangent * hoop.halfWidth, 1.5f, motion, 0.68f, true)
                 contact(center + tangent * hoop.halfWidth, 1.5f, motion, 0.68f, true)
-                for ((from, to) in hoop.walls(center, angle)) contact(
+                for ([from, to] in hoop.walls(center, angle)) contact(
                     closest(
                         flight.point,
                         from,

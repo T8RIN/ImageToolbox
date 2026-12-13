@@ -316,7 +316,7 @@ fun AppLogsContent(
             AnimatedContent(
                 targetState = isLoading to noMatches,
                 modifier = Modifier.fillMaxSize()
-            ) { (isLoading, noMatches) ->
+            ) { [isLoading, noMatches] ->
                 if (isLoading) {
                     Box(
                         modifier = Modifier

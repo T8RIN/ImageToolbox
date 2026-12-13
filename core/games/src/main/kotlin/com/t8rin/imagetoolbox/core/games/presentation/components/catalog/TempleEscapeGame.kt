@@ -251,7 +251,7 @@ internal data object TempleEscapeGame : ArcadeGameDefinition {
                             }
                         }
                     }
-                    for ((index, side) in run.traps) {
+                    for ([index, side] in run.traps) {
                         val point = run.point(index = index)
                         val active = run.trapActive(index = index)
                         val warning = run.trapWarning(index = index)
@@ -737,7 +737,7 @@ private class TempleEscapeRun : ArcadeRun() {
         position = top * columns + entry
         val chambers = mutableListOf<Pair<Int, Int>>()
         for (height in heights) {
-            val (board, opening) = generateRoom(height = height + 1, entry = entry)
+            val [board, opening] = generateRoom(height = height + 1, entry = entry)
             top -= height
             board.copyInto(destination = walls, destinationOffset = top * columns)
             chambers += top to top + height
@@ -768,7 +768,7 @@ private class TempleEscapeRun : ArcadeRun() {
         if (round >= 3) bonuses.drop(3).firstOrNull { pickups[it] == 0 }?.let { pickups[it] = 4 }
         if (round >= 2) pickups.indices.filter { route[it] && it != shield && it != exit && pickups[it] == 1 }
             .maxByOrNull { it / columns }?.let { pickups[it] = 5 }
-        for ((top, bottom) in chambers.drop(1)) {
+        for ([top, bottom] in chambers.drop(1)) {
             val hazards = stops.filter {
                 it / columns in top + 2 until bottom - 1 && it != shield && it != exit && !route[it]
             }
@@ -1033,7 +1033,7 @@ private class TempleEscapeRun : ArcadeRun() {
             val point = guardPosition(guard = it)
             abs(playerX - point.x) < 0.65f && abs(playerY - point.y) < 0.6f
         }
-        val hit = guard >= 0 || traps.any { (index) ->
+        val hit = guard >= 0 || traps.any { [index] ->
             trapActive(index = index) && abs(playerX - index % columns - 0.5f) < 0.6f &&
                     abs(playerY - index / columns - 0.5f) < 0.6f
         }

@@ -33,7 +33,7 @@ internal abstract class ShaderEffectFilter<T : Any>(
 }
 
 internal fun <T : Filter.ParameterValue> StructuredParameters<T>.uniforms(value: T): List<ShaderUniform> =
-    fields.map { (property, field) ->
+    fields.map { [property, field] ->
         val raw = property.get(value)
         when (raw) {
             is Float -> {

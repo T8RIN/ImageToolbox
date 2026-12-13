@@ -30,7 +30,7 @@ class GradientFillTest {
             GradientLine(200f, 50f, 0f, 50f),
             GradientLine(100f, 100f, 100f, 0f)
         )
-        for ((index, line) in expected.withIndex()) {
+        for ([index, line] in expected.withIndex()) {
             val actual = GradientFill(angle = index * 90f).lineFor(200f, 100f)
             assertEquals(line.startX, actual.startX, 0.001f)
             assertEquals(line.startY, actual.startY, 0.001f)

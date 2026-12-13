@@ -174,7 +174,7 @@ fun RecognizeTextContent(
         title = {
             AnimatedContent(
                 targetState = component.recognitionData to type
-            ) { (data, type) ->
+            ) { [data, type] ->
                 TopAppBarTitle(
                     title = if (data?.accuracy == null) {
                         when (type) {

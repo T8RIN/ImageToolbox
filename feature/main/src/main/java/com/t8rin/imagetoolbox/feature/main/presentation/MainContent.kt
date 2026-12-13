@@ -121,7 +121,7 @@ fun MainContent(
                             AnimatedContent(
                                 targetState = !isSheetSlideable to showSettingsSearch,
                                 transitionSpec = { fadeIn() + scaleIn() togetherWith fadeOut() + scaleOut() }
-                            ) { (expanded, searching) ->
+                            ) { [expanded, searching] ->
                                 if (searching) {
                                     EnhancedIconButton(onClick = onCloseSearch) {
                                         Icon(

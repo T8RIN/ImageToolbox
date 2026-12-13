@@ -196,7 +196,7 @@ internal class AndroidJxlConverter @Inject constructor(
                 return@withContext null
             }
 
-            val (quality, compressionOption) = if (params.isLossy) {
+            val [quality, compressionOption] = if (params.isLossy) {
                 jxlQuality.qualityValue.coerceIn(0, 99) to JxlCompressionOption.LOSSY
             } else 100 to JxlCompressionOption.LOSSLESS
 

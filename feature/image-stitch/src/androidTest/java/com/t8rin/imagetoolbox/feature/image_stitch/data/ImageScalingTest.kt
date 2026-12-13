@@ -62,7 +62,7 @@ class ImageScalingTest {
         val combiner = combiner(getter, scaler)
 
         for (mode in listOf(StitchMode.Vertical, StitchMode.Horizontal)) {
-            val (result, info) = combiner.combineImages(
+            val [result, info] = combiner.combineImages(
                 imageUris = listOf("large", "small"),
                 combiningParams = CombiningParams(
                     stitchMode = mode,
@@ -85,7 +85,7 @@ class ImageScalingTest {
             result.recycle()
         }
 
-        val (withoutUpscaling, info) = combiner.combineImages(
+        val [withoutUpscaling, info] = combiner.combineImages(
             imageUris = listOf("large", "small"),
             combiningParams = CombiningParams(
                 stitchMode = StitchMode.Vertical,
@@ -111,7 +111,7 @@ class ImageScalingTest {
             check(name == "scaleImage")
             Bitmap.createScaledBitmap(args[0] as Bitmap, args[1] as Int, args[2] as Int, false)
         }
-        val (result, info) = combiner(getter, scaler).combineImages(
+        val [result, info] = combiner(getter, scaler).combineImages(
             imageUris = List(48) { "image-$it" },
             combiningParams = CombiningParams(
                 stitchMode = StitchMode.Vertical,
@@ -164,7 +164,7 @@ class ImageScalingTest {
                 IntegerSize(36, 10)
             )
         )
-        for ((mode, sizes) in expectedSizes) {
+        for ([mode, sizes] in expectedSizes) {
             for (direction in ImageScaleDirection.entries) {
                 val params = CombiningParams(
                     stitchMode = mode,
@@ -174,7 +174,7 @@ class ImageScalingTest {
                 val uris = listOf("large", "square", "wide")
                 val expectedSize = sizes[direction.ordinal]
                 assertEquals(expectedSize, combiner.calculateCombinedImageDimensions(uris, params))
-                val (result, info) = combiner.combineImages(uris, params, {})
+                val [result, info] = combiner.combineImages(uris, params, {})
                 assertEquals("Width in $mode with $direction", expectedSize.width, info.width)
                 assertEquals("Height in $mode with $direction", expectedSize.height, info.height)
                 result.recycle()

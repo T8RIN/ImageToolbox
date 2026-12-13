@@ -99,7 +99,7 @@ private class BouncyCastleWorkaroundProvider(
     bouncyCastleProvider.info
 ) {
     init {
-        for ((key, value) in bouncyCastleProvider.entries) {
+        for ([key, value] in bouncyCastleProvider.entries) {
             put(key.toString(), value.toString())
         }
     }

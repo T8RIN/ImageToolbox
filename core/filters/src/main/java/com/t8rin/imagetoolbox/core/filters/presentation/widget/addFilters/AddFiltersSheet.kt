@@ -225,7 +225,7 @@ fun AddFiltersSheet(
                         ) {
                             val scope = rememberCoroutineScope()
 
-                            tabs.forEachIndexed { index, (icon, title) ->
+                            tabs.forEachIndexed { index, [icon, title] ->
                                 val selected = pagerState.currentPage == index
                                 val color by animateColorAsState(
                                     if (selected) {

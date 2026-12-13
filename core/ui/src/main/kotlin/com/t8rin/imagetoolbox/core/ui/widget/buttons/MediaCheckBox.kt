@@ -128,7 +128,7 @@ fun MediaCheckBox(
                         fadeIn() + scaleIn() togetherWith fadeOut() + scaleOut()
                     }
                 }
-            ) { (checked, icon, index) ->
+            ) { [checked, icon, index] ->
                 MediaCheckBoxContent(
                     modifier = modifier,
                     isChecked = checked,

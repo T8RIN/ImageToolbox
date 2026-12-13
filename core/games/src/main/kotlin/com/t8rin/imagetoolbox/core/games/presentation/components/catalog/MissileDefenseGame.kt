@@ -136,7 +136,7 @@ internal data object MissileDefenseGame : ArcadeGameDefinition {
                     }
                 }
                 for (missile in run.missiles) {
-                    val (x, y, start) = missile
+                    val [x, y, start] = missile
                     val point = Offset(x = x, y = y)
                     drawLine(
                         color = style.hazardColor.copy(alpha = 0.4f),
@@ -158,7 +158,7 @@ internal data object MissileDefenseGame : ArcadeGameDefinition {
                         style.hazardColor, point + Offset(side * 5f, -5f), point, 1.5f
                     )
                 }
-                for ((x, y, targetX, targetY) in run.shots) {
+                for ([x, y, targetX, targetY] in run.shots) {
                     val point = Offset(x = x, y = y)
                     drawLine(
                         color = style.playerColor.copy(alpha = 0.5f),

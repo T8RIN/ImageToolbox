@@ -50,8 +50,8 @@ class CompareAnimationParamsTest {
         }
         val outward = (500..2000 step 50).map(params::positionAt)
         val inward = (2500..4000 step 50).map(params::positionAt)
-        assertTrue(outward.zipWithNext().all { (first, second) -> first <= second })
-        assertTrue(inward.zipWithNext().all { (first, second) -> first >= second })
+        assertTrue(outward.zipWithNext().all { [first, second] -> first <= second })
+        assertTrue(inward.zipWithNext().all { [first, second] -> first >= second })
     }
 
     @Test

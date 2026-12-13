@@ -33,7 +33,7 @@ class HexVisualTransformationTest {
             Triple("ab12cd34", false, "#AB12CD34"),
             Triple("ab12cd34", true, "#ab12CD34")
         )
-        for ((text, useAlpha, expected) in cases) {
+        for ([text, useAlpha, expected] in cases) {
             val transformed = HexVisualTransformation(useAlpha).filter(AnnotatedString(text))
             val output = transformed.text
             val mapping = transformed.offsetMapping

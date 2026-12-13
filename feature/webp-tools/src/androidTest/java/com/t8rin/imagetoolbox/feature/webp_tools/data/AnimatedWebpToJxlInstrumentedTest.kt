@@ -167,7 +167,7 @@ class AnimatedWebpToJxlInstrumentedTest {
             loopCount = 2,
             backgroundColor = Color.TRANSPARENT
         )
-        colors.zip(durations).forEach { (color, duration) ->
+        colors.zip(durations).forEach { [color, duration] ->
             webpEncoder.addFrame(
                 bitmap = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888).apply {
                     eraseColor(color)

@@ -44,7 +44,7 @@ internal fun UriWithHashItem(
     uriWithHash: UriWithHash,
     onCopyText: (String) -> Unit
 ) {
-    val (uri, checksum) = uriWithHash
+    val [uri, checksum] = uriWithHash
 
     val filename = rememberFilename(uri) ?: stringResource(R.string.filename)
 

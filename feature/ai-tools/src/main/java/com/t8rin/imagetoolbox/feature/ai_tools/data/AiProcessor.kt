@@ -438,7 +438,7 @@ internal class AiProcessor @Inject constructor(
 
             session.runCancellable(tensors).use { result ->
                 val modelOutputSize = tensorSize.scaledBy(info.scaleFactor)
-                val (outputFloats, actualChannels) = extractOutputArray(
+                val [outputFloats, actualChannels] = extractOutputArray(
                     output = result[0] as OnnxTensor,
                     channels = info.outputChannels,
                     h = modelOutputSize.height,

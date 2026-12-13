@@ -119,7 +119,7 @@ data class PathHelper(
                 arrowSize: Float = 3f,
                 arrowAngle: Double = 150.0
             ) {
-                val (preLastPoint, lastPoint) = PathMeasure().apply {
+                val [preLastPoint, lastPoint] = PathMeasure().apply {
                     setPath(drawPath, false)
                 }.let {
                     Pair(
@@ -132,8 +132,8 @@ data class PathHelper(
                 val arrowVector = lastPoint - preLastPoint
 
                 fun drawArrow() {
-                    val (rx1, ry1) = arrowVector.rotate(arrowAngle)
-                    val (rx2, ry2) = arrowVector.rotate(360 - arrowAngle)
+                    val [rx1, ry1] = arrowVector.rotate(arrowAngle)
+                    val [rx2, ry2] = arrowVector.rotate(360 - arrowAngle)
 
                     drawPath.apply {
                         relativeLineTo(rx1, ry1)
@@ -155,7 +155,7 @@ data class PathHelper(
                 arrowSize: Float = 3f,
                 arrowAngle: Double = 150.0
             ) {
-                val (firstPoint, secondPoint) = PathMeasure().apply {
+                val [firstPoint, secondPoint] = PathMeasure().apply {
                     setPath(drawPath, false)
                 }.let {
                     Pair(
@@ -168,8 +168,8 @@ data class PathHelper(
                 val arrowVector = firstPoint - secondPoint
 
                 fun drawArrow() {
-                    val (rx1, ry1) = arrowVector.rotate(arrowAngle)
-                    val (rx2, ry2) = arrowVector.rotate(360 - arrowAngle)
+                    val [rx1, ry1] = arrowVector.rotate(arrowAngle)
+                    val [rx2, ry2] = arrowVector.rotate(360 - arrowAngle)
 
                     drawPath.apply {
                         moveTo(firstPoint.x, firstPoint.y)

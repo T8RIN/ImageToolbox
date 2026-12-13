@@ -84,8 +84,8 @@ class Exif31MetadataInstrumentedTest {
                 .saveAttributes()
 
             val metadata = file.openMetadata()
-            UTF8_EXISTING_TAG_VALUES.forEach { (tag, value) -> metadata[tag] = value }
-            EXIF_31_VALUES.forEach { (tag, value) -> metadata[tag] = value }
+            UTF8_EXISTING_TAG_VALUES.forEach { [tag, value] -> metadata[tag] = value }
+            EXIF_31_VALUES.forEach { [tag, value] -> metadata[tag] = value }
             // A caller may set an older value afterwards. saveAttributes() must
             // restore the mandatory Exif 3.x wire version before serialization.
             metadata[MetadataTag.ExifVersion] = "0232"
@@ -95,7 +95,7 @@ class Exif31MetadataInstrumentedTest {
             val reopenedFile = reopenedFileExif.toMetadata()
             val reopenedStream = file.openStreamMetadata()
 
-            (UTF8_EXISTING_TAG_VALUES + EXIF_31_VALUES).forEach { (tag, expected) ->
+            (UTF8_EXISTING_TAG_VALUES + EXIF_31_VALUES).forEach { [tag, expected] ->
                 assertEquals("$assetName/File/${tag.key}", expected, reopenedFile[tag])
                 assertEquals("$assetName/InputStream/${tag.key}", expected, reopenedStream[tag])
             }

@@ -175,7 +175,7 @@ class SimilarImageSearchInstrumentedTest {
             }
         }
         SemanticSearchIndex(context).use { index ->
-            media.zip(embeddings).forEach { (image, embedding) -> index.put(image, embedding) }
+            media.zip(embeddings).forEach { [image, embedding] -> index.put(image, embedding) }
         }
         val descriptions = listOf("красный квадрат", "a blue square")
         val thresholds = ClipImageSearch.openTextEncoder().use { encoder ->

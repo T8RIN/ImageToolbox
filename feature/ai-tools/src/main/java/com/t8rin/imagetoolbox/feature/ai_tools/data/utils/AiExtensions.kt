@@ -147,7 +147,7 @@ internal fun appendControlInputs(
 ) {
     val env = OrtEnvironment.getEnvironment()
 
-    info.inputInfoMap.forEach { (name, nodeInfo) ->
+    info.inputInfoMap.forEach { [name, nodeInfo] ->
         if (name == info.inputName) return@forEach
 
         val tensorInfo = nodeInfo.info as? TensorInfo ?: return@forEach

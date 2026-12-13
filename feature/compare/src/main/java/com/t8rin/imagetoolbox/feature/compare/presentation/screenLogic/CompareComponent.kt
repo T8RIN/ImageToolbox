@@ -128,7 +128,7 @@ class CompareComponent @AssistedInject internal constructor(
             _isImageLoading.value = true
             _animationProgress.value = 0f
             try {
-                val (width, height) = CompareAnimationParams.outputSize(
+                val [width, height] = CompareAnimationParams.outputSize(
                     width = before.width,
                     height = before.height,
                     maxSize = params.maxSize

@@ -95,7 +95,7 @@ internal class ArcadeGameProcessor : SymbolProcessorProvider {
                     writer.appendLine("import $PACKAGE.model.ArcadeGameDefinition")
                     writer.appendLine()
                     writer.appendLine("internal val registeredArcadeGames: Map<String, ArcadeGameDefinition> = mapOf(")
-                    games.forEach { (name, reference) ->
+                    games.forEach { [name, reference] ->
                         writer.appendLine("    \"$name\" to $reference,")
                     }
                     writer.appendLine(")")

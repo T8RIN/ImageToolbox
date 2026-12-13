@@ -322,7 +322,7 @@ fun PickFontFamilySheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .animateContentSizeNoClip()
-            ) { (isArranging, isSearching) ->
+            ) { [isArranging, isSearching] ->
                 val listState = when {
                     isArranging -> orderState
                     isSearching -> searchState
@@ -474,7 +474,7 @@ fun PickFontFamilySheet(
                                         arranging = true,
                                         reorderBadge = {
                                             val category = metadata[font.key]?.category
-                                            val (label, icon) = when {
+                                            val [label, icon] = when {
                                                 font.key in settings.favoriteFonts ->
                                                     R.string.favorite to Icons.Outlined.Bookmark
 

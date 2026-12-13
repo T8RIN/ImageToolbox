@@ -1326,7 +1326,7 @@ private fun Screen?.assistantScreen(
     selectedUris = uris.orEmpty().filter { it != Uri.EMPTY }.distinct(),
     parameters = buildMap {
         this@assistantScreen?.let { put("toolKey", it.simpleName) }
-        parameters.forEach { (key, value) ->
+        parameters.forEach { [key, value] ->
             value?.let { put(key, it.toString()) }
         }
     }

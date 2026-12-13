@@ -116,7 +116,7 @@ internal data object Game2048 : ArcadeGameDefinition {
                     scale: Float = 1f
                 ) {
                     if (value == 0 || scale <= 0f) return
-                    val (color, ink) = when (value) {
+                    val [color, ink] = when (value) {
                         2 -> lerp(
                             style.playerDetailColor,
                             style.obstacleColor,

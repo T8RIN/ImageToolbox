@@ -88,7 +88,7 @@ import kotlin.math.roundToInt
 @Composable
 internal fun ScanQrCodeControls(component: ScanQrCodeComponent) {
     val params by rememberUpdatedState(component.params)
-    val (defaultQrBackground, defaultQrForeground) = defaultQrColors()
+    val [defaultQrBackground, defaultQrForeground] = defaultQrColors()
 
     LinkPreviewList(
         text = params.content.raw,

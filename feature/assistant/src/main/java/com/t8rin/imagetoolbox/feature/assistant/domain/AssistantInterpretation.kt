@@ -68,7 +68,7 @@ internal sealed interface AssistantInterpretation {
                         put("subject", """{"type":"string","minLength":1,"maxLength":160}""")
                     }
                 }
-                val properties = fields.entries.joinToString(",") { (name, schema) ->
+                val properties = fields.entries.joinToString(",") { [name, schema] ->
                     "${Json.encodeToString(name)}:$schema"
                 }
                 val reply = replies[action]

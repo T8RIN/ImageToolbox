@@ -170,7 +170,7 @@ internal data object BrickBreakerGame : ArcadeGameDefinition {
                         6f
                     )
                 }
-                for ((x, y) in run.lasers) {
+                for ([x, y] in run.lasers) {
                     pixelRect(style.accentColor.copy(alpha = 0.2f), x - 3f, y - 5f, 6f, 14f)
                     pixelRect(style.accentColor, x - 1f, y - 5f, 2f, 10f)
                     pixelRect(style.playerDetailColor, x - 1f, y - 5f, 2f, 3f)
@@ -196,7 +196,7 @@ internal data object BrickBreakerGame : ArcadeGameDefinition {
                     pixelCircle(style.accentColor, run.ballRadius, Offset(ball.x, ball.y))
                     pixelCircle(style.playerDetailColor, 1.5f, Offset(ball.x - 1f, ball.y - 1.5f))
                 }
-                for ((x, y, kind) in run.gifts) {
+                for ([x, y, kind] in run.gifts) {
                     pixelPanel(
                         color = style.accentColor,
                         ink = style.playerDetailColor,

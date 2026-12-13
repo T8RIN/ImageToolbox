@@ -81,7 +81,7 @@ dependencies {
     api(projects.lib.snowfall)
     implementation(projects.lib.cropper)
     implementation(projects.lib.palette)
-    implementation(libs.toolbox.histogram)
+    api(libs.toolbox.histogram)
 
     api(libs.reorderable)
 

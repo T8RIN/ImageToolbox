@@ -56,8 +56,8 @@ internal class AndroidImageCutter @Inject constructor(
         params: CutParams
     ): Bitmap = withContext(defaultDispatcher) {
         runSuspendCatching {
-            val (verticalStart, verticalEnd) = params.vertical.toCutBounds(image.width)
-            val (horizontalStart, horizontalEnd) = params.horizontal.toCutBounds(image.height)
+            val [verticalStart, verticalEnd] = params.vertical.toCutBounds(image.width)
+            val [horizontalStart, horizontalEnd] = params.horizontal.toCutBounds(image.height)
 
             image.cutAndMerge(
                 verticalStart = verticalStart,
@@ -81,7 +81,7 @@ internal class AndroidImageCutter @Inject constructor(
             }
             ?: return null to null
 
-        val (start, end) = bounds
+        val [start, end] = bounds
 
         return if (start in 0..size && end in 0..size && start < end) {
             start to end
@@ -100,8 +100,8 @@ internal class AndroidImageCutter @Inject constructor(
     ): Bitmap {
         val columns = cutRanges(width, verticalStart, verticalEnd, inverseVertical)
         val rows = cutRanges(height, horizontalStart, horizontalEnd, inverseHorizontal)
-        val outputWidth = columns.sumOf { (start, end) -> end - start }
-        val outputHeight = rows.sumOf { (start, end) -> end - start }
+        val outputWidth = columns.sumOf { [start, end] -> end - start }
+        val outputHeight = rows.sumOf { [start, end] -> end - start }
         if (outputWidth == width && outputHeight == height) return this
 
         val source = this
@@ -110,9 +110,9 @@ internal class AndroidImageCutter @Inject constructor(
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         return createBitmap(outputWidth, outputHeight, safeConfig).applyCanvas {
             var y = 0
-            for ((top, bottom) in rows) {
+            for ([top, bottom] in rows) {
                 var x = 0
-                for ((left, right) in columns) {
+                for ([left, right] in columns) {
                     sourceRect.set(left, top, right, bottom)
                     targetRect.set(x, y, x + right - left, y + bottom - top)
                     drawBitmap(source, sourceRect, targetRect, paint)

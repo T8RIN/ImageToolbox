@@ -49,7 +49,7 @@ class HelpResourcesInstrumentedTest {
             "zh-TW" to "選擇正確的工具",
             "zu" to "Choose the right tool",
             "ru" to "Выберите правильный инструмент"
-        ).forEach { (language, title) ->
+        ).forEach { [language, title] ->
             assertEquals(
                 language,
                 title,

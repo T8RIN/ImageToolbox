@@ -465,7 +465,7 @@ private fun String.toCustomAspectRatio(): DomainAspectRatio.Custom? {
     val proportions = split(":").mapNotNull(String::toFloatOrNull)
     if (proportions.size != 2) return null
 
-    val (width, height) = proportions
+    val [width, height] = proportions
     if (!width.isValidAspectRatioProportion() || !height.isValidAspectRatioProportion()) {
         return null
     }

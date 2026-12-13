@@ -21,7 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -42,9 +42,9 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedHorizontalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
 import com.t8rin.imagetoolbox.core.ui.widget.text.isKeyboardVisibleAsState
+import com.t8rin.imagetoolbox.core.ui.widget.text.rememberTextFieldState
 import kotlinx.coroutines.delay
 
 @Composable
@@ -55,7 +55,7 @@ fun SearchBar(
     val windowInfo = LocalWindowInfo.current
     val focusRequester = remember { FocusRequester() }
     val localFocusManager = LocalFocusManager.current
-    val state = rememberScrollState()
+    val scrollState = rememberScrollState()
 
     val isKeyboardVisible by isKeyboardVisibleAsState()
     var isKeyboardWasVisible by rememberSaveable {
@@ -86,17 +86,14 @@ fun SearchBar(
     BasicTextField(
         modifier = Modifier
             .fillMaxWidth()
-            .fadingEdges(state)
-            .enhancedHorizontalScroll(state)
+            .fadingEdges(scrollState)
             .focusRequester(focusRequester),
-        value = searchString,
+        state = rememberTextFieldState(searchString, onValueChange),
+        scrollState = scrollState,
         textStyle = LocalTextStyle.current.copy(color = MaterialTheme.colorScheme.onBackground),
-        keyboardActions = KeyboardActions(
-            onDone = { localFocusManager.clearFocus() }
-        ),
-        singleLine = true,
-        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-        onValueChange = onValueChange
+        onKeyboardAction = { localFocusManager.clearFocus() },
+        lineLimits = TextFieldLineLimits.SingleLine,
+        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary)
     )
     if (searchString.isEmpty()) {
         Text(

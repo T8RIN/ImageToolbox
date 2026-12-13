@@ -123,7 +123,7 @@ class StandardHeifStreamingInstrumentedTest {
         )
 
         file.openMetadata().apply {
-            expected.forEach { (tag, value) -> this[tag] = value }
+            expected.forEach { [tag, value] -> this[tag] = value }
         }.saveAttributes()
 
         return expected
@@ -134,7 +134,7 @@ class StandardHeifStreamingInstrumentedTest {
         metadata: Metadata,
         expected: Map<MetadataTag, String>
     ) {
-        expected.forEach { (tag, value) ->
+        expected.forEach { [tag, value] ->
             assertEquals("$source: ${tag.key}", value, metadata[tag])
         }
     }

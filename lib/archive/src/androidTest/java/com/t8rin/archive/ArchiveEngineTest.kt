@@ -119,7 +119,7 @@ class ArchiveEngineTest {
                     archive.outputStream().use { output ->
                         ArchiveEngine.create(
                             format = format,
-                            sources = expected.map { (name, bytes) ->
+                            sources = expected.map { [name, bytes] ->
                                 ArchiveSource(
                                     name = name,
                                     size = bytes.size.toLong(),
@@ -162,7 +162,7 @@ class ArchiveEngineTest {
                         )
                     }
                     assertEquals(expected.keys, extracted.keys)
-                    expected.forEach { (name, bytes) ->
+                    expected.forEach { [name, bytes] ->
                         assertArrayEquals(bytes, extracted[name])
                     }
                 } catch (throwable: Throwable) {

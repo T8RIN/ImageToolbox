@@ -80,7 +80,7 @@ internal data object RiverHopGame : ArcadeGameDefinition {
             ) {
                 val cell = run.cell
                 val left = run.left
-                for ((index, kind, speed, length, period, offset, coin) in run.lanes) {
+                for ([index, kind, speed, length, period, offset, coin] in run.lanes) {
                     val y = run.screenY(index.toFloat()) - cell / 2f
                     if (y < -cell || y > run.height) continue
                     val tint = when (kind) {
@@ -728,7 +728,7 @@ private class RiverHopRun : ArcadeRun() {
                 remaining = 8f
             }
         }
-        if (hopTime == 0f) queuedHop?.let { (dx, dy) ->
+        if (hopTime == 0f) queuedHop?.let { [dx, dy] ->
             queuedHop = null
             hop(dx, dy)
         }

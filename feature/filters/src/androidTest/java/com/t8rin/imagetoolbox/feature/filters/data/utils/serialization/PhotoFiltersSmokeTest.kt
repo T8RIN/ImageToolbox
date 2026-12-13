@@ -120,7 +120,7 @@ class PhotoFiltersSmokeTest {
         }
         assertEquals(41, filters.size)
         assertEquals(41, filters.map { provider.filterToTransformation(it).cacheKey }.toSet().size)
-        for ((width, height) in listOf(135 to 97, 1 to 3, 8 to 8)) {
+        for ([width, height] in listOf(135 to 97, 1 to 3, 8 to 8)) {
             val input = diagnostic(width, height)
             val size = IntegerSize(width, height)
             for (filter in filters) {

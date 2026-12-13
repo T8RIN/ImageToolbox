@@ -192,7 +192,7 @@ internal class AndroidGalleryIndexScheduler @Inject constructor(
                 add("androidx.work.systemjobscheduler" to scheduler.forNamespace("androidx.work.systemjobscheduler"))
             }
         }
-        for ((namespace, jobs) in schedulers) {
+        for ([namespace, jobs] in schedulers) {
             for (job in jobs.allPendingJobs.filter {
                 it.service.className == "androidx.work.impl.background.systemjob.SystemJobService"
             }) {

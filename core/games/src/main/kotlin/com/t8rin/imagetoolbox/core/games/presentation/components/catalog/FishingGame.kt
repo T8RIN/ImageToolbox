@@ -229,7 +229,7 @@ internal data object FishingGame : ArcadeGameDefinition {
                         }
                     }
                 }
-                for ((x, row, kind, direction) in run.fish) fish(
+                for ([x, row, kind, direction] in run.fish) fish(
                     point = Offset(x = x, y = run.fishY(row)),
                     kind = kind,
                     direction = direction

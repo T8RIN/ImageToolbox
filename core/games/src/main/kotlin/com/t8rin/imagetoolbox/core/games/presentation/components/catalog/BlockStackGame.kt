@@ -223,7 +223,7 @@ internal data object BlockStackGame : ArcadeGameDefinition {
                     }
                     if (run.clearing.isEmpty()) {
                         val ghostY = run.landingY()
-                        for ((x, y) in run.cells()) {
+                        for ([x, y] in run.cells()) {
                             if (ghostY + y >= 0) {
                                 block(
                                     point = origin + Offset(
@@ -251,7 +251,7 @@ internal data object BlockStackGame : ArcadeGameDefinition {
                 val left = preview.minOf { it.x }
                 val top = preview.minOf { it.y }
                 val previewHeight = (preview.maxOf { it.y } - top + 1) * previewCell
-                for ((x, y) in preview) {
+                for ([x, y] in preview) {
                     block(
                         point = Offset(
                             x = 14f + (x - left) * previewCell,
@@ -275,7 +275,7 @@ internal data object BlockStackGame : ArcadeGameDefinition {
                     size = holdSize,
                     style = Stroke(1.5f)
                 )
-                for ((x, y) in listOf(
+                for ([x, y] in listOf(
                     holdLeft - 1f to 3f,
                     holdLeft + 58f to 3f,
                     holdLeft - 1f to run.topInset - 6f,
@@ -290,7 +290,7 @@ internal data object BlockStackGame : ArcadeGameDefinition {
                     val top = shape.minOf { it.y }
                     val shapeWidth = (shape.maxOf { it.x } - left + 1) * previewCell
                     val shapeHeight = (shape.maxOf { it.y } - top + 1) * previewCell
-                    for ((x, y) in shape) block(
+                    for ([x, y] in shape) block(
                         point = Offset(
                             holdLeft + (60f - shapeWidth) / 2f + (x - left) * previewCell,
                             (run.topInset - shapeHeight) / 2f + (y - top) * previewCell
@@ -351,7 +351,7 @@ private fun DrawScope.drawBlockStackBackground(style: ArcadeStyle, width: Float,
         val left = (index + 0.32f) * width / count
         val top = height * (0.12f + (index * 37 % 73) / 100f)
         val unit = 8f + index % 2
-        for ((x, y) in shapes[index % shapes.size]) {
+        for ([x, y] in shapes[index % shapes.size]) {
             val point = Offset(left + x * unit, top + y * unit)
             drawRect(
                 style.detailColor.copy(alpha = 0.025f),
@@ -658,7 +658,7 @@ private class BlockStackRun : ArcadeRun() {
             y = y + 1,
             rotation = rotation
         )
-        for ((dx, dy) in listOf(0 to 0) + kicks) {
+        for ([dx, dy] in listOf(0 to 0) + kicks) {
             if (fits(
                     x = x + dx,
                     y = y + dy,
@@ -778,7 +778,7 @@ private class BlockStackRun : ArcadeRun() {
             return
         }
         val spin = piece == Tetromino.T && lastRotation &&
-                listOf(-1 to -1, 1 to -1, -1 to 1, 1 to 1).count { (dx, dy) ->
+                listOf(-1 to -1, 1 to -1, -1 to 1, 1 to 1).count { [dx, dy] ->
                     val column = x + 1 + dx
                     val row = y + 1 + dy
                     column !in 0 until BlockStackColumns || row !in 0 until BlockStackRows ||

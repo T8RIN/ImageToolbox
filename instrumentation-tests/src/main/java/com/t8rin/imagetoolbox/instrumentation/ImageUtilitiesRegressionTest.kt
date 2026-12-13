@@ -96,7 +96,7 @@ class ImageUtilitiesRegressionTest {
             }
             result.recycle()
         }
-        for ((width, height) in listOf(1 to 1, 1 to 20, 20 to 1)) {
+        for ([width, height] in listOf(1 to 1, 1 to 20, 20 to 1)) {
             val tiny = pixels(width, height)
             val side = if (width == 1) MirrorSide.LeftToRight else MirrorSide.TopToBottom
             assertSame(

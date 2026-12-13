@@ -21,7 +21,7 @@ import android.graphics.pdf.PdfDocument
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.test.platform.app.InstrumentationRegistry

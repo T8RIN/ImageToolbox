@@ -178,7 +178,7 @@ class ScreenshotService : Service() {
             screenshotChannel
                 .receiveAsFlow()
                 .debounce(500.milliseconds)
-                .collectLatest { (intent, output) ->
+                .collectLatest { [intent, output] ->
                     val bitmap = autoBackgroundRemover.trimEmptyParts(output)
 
                     val resultBitmap = createBitmap(

@@ -29,7 +29,7 @@ internal fun List<Uri>.withReorderKeys(
     previous: List<ReorderableUri> = emptyList()
 ): List<ReorderableUri> {
     val available = previous.groupBy(ReorderableUri::uri)
-        .mapValues { (_, items) -> ArrayDeque(items) }
+        .mapValues { [_, items] -> ArrayDeque(items) }
     return map { uri ->
         available[uri]?.removeFirstOrNull() ?: ReorderableUri(uri)
     }

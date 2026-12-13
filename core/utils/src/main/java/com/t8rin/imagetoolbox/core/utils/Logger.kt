@@ -49,7 +49,7 @@ data object Logger {
     }
 
     fun makeLog(log: Log, throwable: Throwable? = null) {
-        val (tag, message, level) = log
+        val [tag, message, level] = log
 
         if (throwable != null && (level == Level.Error || level is Level.Assert)) {
             reportError(throwable)

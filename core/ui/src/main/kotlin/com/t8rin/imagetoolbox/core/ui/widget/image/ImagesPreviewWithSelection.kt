@@ -465,7 +465,7 @@ private fun ImageItem(
             transitionSpec = {
                 fadeIn() + scaleIn() togetherWith fadeOut() + scaleOut()
             }
-        ) { (selected, isSelectionMode) ->
+        ) { [selected, isSelectionMode] ->
             if (isSelectionMode) {
                 if (selected) {
                     Icon(

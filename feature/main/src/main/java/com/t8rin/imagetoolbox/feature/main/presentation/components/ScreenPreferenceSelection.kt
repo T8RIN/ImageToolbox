@@ -150,7 +150,7 @@ internal fun RowScope.ScreenPreferenceSelection(
         transitionSpec = {
             fadeIn() togetherWith fadeOut()
         }
-    ) { (hasScreens, isSearching, noFavorites) ->
+    ) { [hasScreens, isSearching, noFavorites] ->
         val clipboardData by rememberClipboardData()
         val allowAutoPaste = settingsState.allowAutoClipboardPaste
         val showClipButton = hasScreens &&
@@ -269,7 +269,7 @@ internal fun RowScope.ScreenPreferenceSelection(
                                 items(
                                     items = data.value,
                                     key = { it.first }
-                                ) { (key, screen) ->
+                                ) { [key, screen] ->
                                     ReorderableItem(
                                         state = state,
                                         key = key,

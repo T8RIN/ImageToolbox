@@ -60,6 +60,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedLoadingIndicator
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.animateContentSizeNoClip
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.text.rememberTextFieldState
 
 @Composable
 internal fun OCRTextPreviewItem(
@@ -160,9 +161,10 @@ internal fun OCRTextPreviewItem(
                         SelectionContainer {
                             if (showFull) {
                                 BasicTextField(
-                                    value = text
-                                        ?: stringResource(R.string.picture_has_no_text),
-                                    onValueChange = onTextEdit,
+                                    state = rememberTextFieldState(
+                                        value = text ?: stringResource(R.string.picture_has_no_text),
+                                        onValueChange = onTextEdit
+                                    ),
                                     enabled = text != null,
                                     textStyle = textStyle.copy(
                                         color = LocalContentColor.current

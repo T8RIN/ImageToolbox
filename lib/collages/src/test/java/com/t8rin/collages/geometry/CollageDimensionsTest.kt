@@ -31,7 +31,7 @@ class CollageDimensionsTest {
 
     @Test
     fun outputRespectsMemoryAndEdgeLimits() {
-        val (width, height) = collageOutputDimensions(20000, 2f, 1f, 8_000_000)
+        val [width, height] = collageOutputDimensions(20000, 2f, 1f, 8_000_000)
         assertTrue(width <= 8192 && height <= 8192)
         assertTrue(width.toLong() * height <= 8_000_000)
         assertEquals(2f, width.toFloat() / height, 0.001f)

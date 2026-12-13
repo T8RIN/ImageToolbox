@@ -101,7 +101,7 @@ fun VerticalFastScroller(
         if (scrollByItemIndex) {
             var lastRequestedIndex = -1
             snapshotFlow { fastScrollerState.targetItemIndex to fastScrollerState.isDragging }
-                .collect { (index, dragging) ->
+                .collect { [index, dragging] ->
                     if (index < 0 && dragging) {
                         state.stopScroll()
                     } else if (index >= 0 && index != lastRequestedIndex) {

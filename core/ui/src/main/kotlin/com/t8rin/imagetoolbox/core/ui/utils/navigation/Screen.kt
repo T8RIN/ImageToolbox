@@ -43,6 +43,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Webp
 import com.t8rin.imagetoolbox.core.settings.presentation.model.Setting
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import android.net.Uri as AndroidUri
 
 @Serializable
 @Stable
@@ -359,7 +360,7 @@ sealed class Screen(
         val options: List<Screen> by lazy { options(null) }
 
         fun options(
-            uris: List<Uri>?,
+            uris: List<AndroidUri>?,
             includeAllModes: Boolean = false
         ): List<Screen> = buildList {
             val count = uris?.size ?: 0

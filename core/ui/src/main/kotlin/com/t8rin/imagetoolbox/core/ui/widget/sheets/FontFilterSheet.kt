@@ -137,7 +137,7 @@ internal fun FontFilterSheet(
                 }
             }
             FontFilterGroup(title = stringResource(R.string.font_full_coverage)) {
-                fontScriptLabels.forEach { (script, label) ->
+                fontScriptLabels.forEach { [script, label] ->
                     EnhancedChip(
                         selected = script in scripts,
                         onClick = { onScriptsChange(scripts.toggle(script)) },

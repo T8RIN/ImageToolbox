@@ -244,7 +244,7 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
                     content.width.toLong()
                 )
             )
-            TARGET_INPUT_NAMES.zip(targetData).forEach { (name, target) ->
+            TARGET_INPUT_NAMES.zip(targetData).forEach { [name, target] ->
                 inputTensors[name] = OnnxTensor.createTensor(
                     environment,
                     target.data.toDirectFloatBuffer(),

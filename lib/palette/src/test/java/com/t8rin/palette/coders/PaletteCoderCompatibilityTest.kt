@@ -65,7 +65,7 @@ class PaletteCoderCompatibilityTest {
 
         assertTrue(
             failures.isEmpty(),
-            failures.joinToString(",\n") { (format, error) ->
+            failures.joinToString(",\n") { [format, error] ->
                 "$format: ${error::class.simpleName}: ${error.message}"
             }
         )
@@ -119,7 +119,7 @@ class PaletteCoderCompatibilityTest {
 
         assertTrue(
             failures.isEmpty(),
-            failures.joinToString(",\n") { (format, error) ->
+            failures.joinToString(",\n") { [format, error] ->
                 "$format: ${error::class.simpleName}: ${error.message}"
             }
         )
@@ -327,7 +327,7 @@ class PaletteCoderCompatibilityTest {
     private fun zipOf(vararg entries: Pair<String, ByteArray>): ByteArray {
         val output = java.io.ByteArrayOutputStream()
         ZipOutputStream(output).use { zipOutputStream ->
-            entries.forEachIndexed { index, (name, data) ->
+            entries.forEachIndexed { index, [name, data] ->
                 val entry = ZipEntry(name)
                 if (index == 0 && name == "mimetype") {
                     val crc = CRC32().apply { update(data) }

@@ -151,7 +151,7 @@ class CompareAnimationRendererTest {
         val expected = createBitmap(201, 103)
         val renderer = CompareAnimationRenderer(before, after, 201, 103, "Before", "After")
         try {
-            for ((vertical, labels) in listOf(
+            for ([vertical, labels] in listOf(
                 false to false,
                 true to false,
                 false to true,
@@ -234,7 +234,7 @@ class CompareAnimationRendererTest {
         }
         try {
             val params = CompareAnimationParams(durationSeconds = 2, showLabels = false)
-            val (width, height) = CompareAnimationParams.outputSize(4000, 2600, params.maxSize)
+            val [width, height] = CompareAnimationParams.outputSize(4000, 2600, params.maxSize)
             val output = ByteArrayOutputStream()
             CompareAnimationRenderer(images[0], images[1], width, height, "Before", "After")
                 .writeGif(output, params) { _, _ -> }

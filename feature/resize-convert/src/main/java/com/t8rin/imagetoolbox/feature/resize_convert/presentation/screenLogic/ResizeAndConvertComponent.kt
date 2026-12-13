@@ -721,7 +721,7 @@ class ResizeAndConvertComponent @AssistedInject internal constructor(
                         currentInfo = it
                     )
                 }
-            }?.let { (image, imageInfo) ->
+            }?.let { [image, imageInfo] ->
                 shareProvider.cacheImage(
                     image = image,
                     imageInfo = imageInfo.copy(originalUri = selectedUri.toString())
@@ -751,7 +751,7 @@ class ResizeAndConvertComponent @AssistedInject internal constructor(
                             currentInfo = it
                         )
                     }
-                }?.let { (image, imageInfo) ->
+                }?.let { [image, imageInfo] ->
                     shareProvider.cacheImage(
                         image = image,
                         imageInfo = imageInfo.copy(originalUri = uri.toString())

@@ -253,7 +253,7 @@ internal fun MarkupLayersSideMenu(
 
                                         AnimatedContent(
                                             targetState = (component.groupingSelectionCount >= 2) to (activeLayer?.isGroup == true && !component.isGroupingSelectionMode)
-                                        ) { (canGroupLayers, canUngroupLayer) ->
+                                        ) { [canGroupLayers, canUngroupLayer] ->
                                             if (canGroupLayers) {
                                                 EnhancedIconButton(
                                                     onClick = component::groupSelectedLayers,

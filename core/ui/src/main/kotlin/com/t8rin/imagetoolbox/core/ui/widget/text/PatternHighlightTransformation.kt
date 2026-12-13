@@ -44,7 +44,7 @@ data class PatternHighlightTransformation(
         val annotated = buildAnnotatedString {
             append(text)
 
-            mapping.forEach { (re, color) ->
+            mapping.forEach { [re, color] ->
                 re.findAll(text).forEach { match ->
                     addStyle(
                         style = SpanStyle(

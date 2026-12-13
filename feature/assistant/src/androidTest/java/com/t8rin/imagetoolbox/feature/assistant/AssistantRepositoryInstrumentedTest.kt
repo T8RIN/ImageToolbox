@@ -512,7 +512,7 @@ class AssistantRepositoryInstrumentedTest {
                 settingsState.value = settingsState.value.copy(aiAssistantModel = state.variant)
                 val repository = create()
                 val component = component(repository)
-                requests.forEachIndexed { index, (question, tools) ->
+                requests.forEachIndexed { index, [question, tools] ->
                     if (selectedCases != null && index !in selectedCases) return@forEachIndexed
                     val started = System.nanoTime()
                     withContext(Dispatchers.Main) {

@@ -144,7 +144,7 @@ internal fun AsciiParamsItem(
             Value::isGrayscale
         )
         properties.take(if (isForText) 2 else properties.size).forEachIndexed { index, property ->
-            val (title, valueRange, roundTo) = filter.parameterInfo(property)
+            val [title, valueRange, roundTo] = filter.parameterInfo(property)
             when (property) {
                 Value::gradient -> {
                     Column(
@@ -188,8 +188,8 @@ internal fun AsciiParamsItem(
                                     transitionSpec = {
                                         slideInHorizontally { it / 2 } + fadeIn() togetherWith slideOutHorizontally { it / 2 } + fadeOut()
                                     },
-                                    contentKey = { (g, d, c) -> (g in d) to (g in c) },
-                                ) { (gradient, default, custom) ->
+                                    contentKey = { [g, d, c] -> (g in d) to (g in c) },
+                                ) { [gradient, default, custom] ->
                                     if (gradient.length > 1 && gradient !in default) {
                                         val saved = gradient in custom
 

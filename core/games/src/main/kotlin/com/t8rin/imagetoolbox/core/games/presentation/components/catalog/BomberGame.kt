@@ -191,7 +191,7 @@ internal data object BomberGame : ArcadeGameDefinition {
                             }
                         }
                     }
-                    for ((index, kind) in run.items) {
+                    for ([index, kind] in run.items) {
                         val p = run.center(index)
                         pixelCircle(
                             color = style.accentColor.copy(alpha = 0.18f),
@@ -260,7 +260,7 @@ internal data object BomberGame : ArcadeGameDefinition {
                             )
                         }
                     }
-                    for ((position, fuse) in run.bombs) {
+                    for ([position, fuse] in run.bombs) {
                         val p = run.center(position)
                         val pulse =
                             if (fuse < 0.8f) 1f + sin(fuse * 32f) * 0.08f else 1f
@@ -319,7 +319,7 @@ internal data object BomberGame : ArcadeGameDefinition {
                             style = Stroke(width = 1f)
                         )
                     }
-                    for ((index, life) in run.blasts) {
+                    for ([index, life] in run.blasts) {
                         val p = run.center(index)
                         val r = cell * (0.3f + life * 0.5f)
                         pixelRect(

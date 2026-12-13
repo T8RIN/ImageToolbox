@@ -363,10 +363,10 @@ internal fun AppBackgroundLayer(
     // so a recycled layout node can never point back to the layer that contains it.
     Spacer(modifier.drawWithCache {
         if (size.isEmpty()) return@drawWithCache onDrawBehind {}
-        val prepared = layers.map { (weight, prepare) -> weight to prepare() }
+        val prepared = layers.map { [weight, prepare] -> weight to prepare() }
         onDrawBehind {
             var total = 0f
-            prepared.forEach { (weight, layer) ->
+            prepared.forEach { [weight, layer] ->
                 val alpha = weight.value
                 if (alpha > 0f) {
                     total += alpha

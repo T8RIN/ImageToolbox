@@ -187,7 +187,7 @@ internal data object MazeChaserGame : ArcadeGameDefinition {
                             )
                         }
                     }
-                    for ((index, enemy) in run.enemies.withIndex()) {
+                    for ([index, enemy] in run.enemies.withIndex()) {
                         if (enemy.cooldown > 0f) continue
                         val point = run.enemyPoint(enemy)
                         val r = cell * 0.35f
@@ -623,7 +623,7 @@ private class MazeChaserRun : ArcadeRun() {
             previous = player
             if (destination >= 0) player = destination
         }
-        for ((index, enemy) in enemies.withIndex()) {
+        for ([index, enemy] in enemies.withIndex()) {
             if (enemy.cooldown > 0f) {
                 enemy.cooldown -= seconds
                 continue

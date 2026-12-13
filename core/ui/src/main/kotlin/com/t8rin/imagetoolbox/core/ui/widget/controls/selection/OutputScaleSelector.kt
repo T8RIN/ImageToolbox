@@ -69,7 +69,7 @@ fun OutputScaleSelector(
         shape = ShapeDefaults.extraLarge
     ) {
         if (outputSize != null) {
-            val (width, height) = outputSize
+            val [width, height] = outputSize
             Row(
                 modifier = Modifier
                     .padding(4.dp)
@@ -82,7 +82,7 @@ fun OutputScaleSelector(
                 listOf(
                     stringResource(R.string.width, "") to width,
                     stringResource(R.string.height, "") to height
-                ).forEachIndexed { index, (title, value) ->
+                ).forEachIndexed { index, [title, value] ->
                     if (index > 0) Spacer(Modifier.width(8.dp))
                     Column(
                         modifier = Modifier

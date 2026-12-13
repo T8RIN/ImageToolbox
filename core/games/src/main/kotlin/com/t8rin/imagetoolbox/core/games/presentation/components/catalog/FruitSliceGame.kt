@@ -143,7 +143,7 @@ internal data object FruitSliceGame : ArcadeGameDefinition {
                         )
                     }
                 }
-                for ((point, kind, life, radius) in run.stains) {
+                for ([point, kind, life, radius] in run.stains) {
                     val color = fruitColor(style, kind).copy(alpha = minOf(life, 1f) * 0.14f)
                     pixelCircle(color, radius, point)
                     repeat(5) { index ->
@@ -155,7 +155,7 @@ internal data object FruitSliceGame : ArcadeGameDefinition {
                     }
                 }
                 for (fruit in run.fruits) {
-                    val (x1, y1, _, _, bomb, kind, angle, _, delay) = fruit
+                    val [x1, y1, _, _, bomb, kind, angle, _, delay] = fruit
                     if (delay > 0f) continue
                     rotate(degrees = angle, pivot = Offset(x = x1, y = y1)) {
                         val x = x1 - 18f
@@ -244,7 +244,7 @@ internal data object FruitSliceGame : ArcadeGameDefinition {
                         )
                     }
                 }
-                for ((x, y, _, _, life, angle, kind, cut, side, spin, size1) in run.pieces) {
+                for ([x, y, _, _, life, angle, kind, cut, side, spin, size1] in run.pieces) {
                     val center = Offset(x, y)
                     rotate(angle + (0.8f - life) * spin, center) {
                         rotate(cut, center) {
@@ -274,7 +274,7 @@ internal data object FruitSliceGame : ArcadeGameDefinition {
                         }
                     }
                 }
-                for ((point, radius, life) in run.blasts) {
+                for ([point, radius, life] in run.blasts) {
                     val progress = 1f - life / 0.35f
                     val color = Color(0xFFFFB657).sliceColor(style.playerColor)
                     repeat(12) { index ->
@@ -287,7 +287,7 @@ internal data object FruitSliceGame : ArcadeGameDefinition {
                         )
                     }
                 }
-                for ((point, amount, combo, life) in run.rewards) {
+                for ([point, amount, combo, life] in run.rewards) {
                     val text = textMeasurer.measure(
                         text = if (combo) "×$amount" else "+$amount",
                         style = rewardStyle
@@ -302,7 +302,7 @@ internal data object FruitSliceGame : ArcadeGameDefinition {
                     scope = this,
                     color = style.accentColor
                 )
-                for ((start, end, life) in run.trail) {
+                for ([start, end, life] in run.trail) {
                     drawLine(
                         color = style.playerColor.copy(alpha = life * 0.15f),
                         start = start,
@@ -319,7 +319,7 @@ internal data object FruitSliceGame : ArcadeGameDefinition {
                     )
                 }
                 val powers = listOf(run.freeze, run.doublePoints, run.frenzy)
-                for ((index, remaining) in powers.withIndex()) {
+                for ([index, remaining] in powers.withIndex()) {
                     if (remaining <= 0f) continue
                     val kind = SliceFreeze + index
                     val color = slicePowerColor(style, kind)

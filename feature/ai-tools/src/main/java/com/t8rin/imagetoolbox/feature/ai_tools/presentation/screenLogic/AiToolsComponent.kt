@@ -350,7 +350,7 @@ class AiToolsComponent @AssistedInject internal constructor(
             val results = mutableListOf<SaveResult>()
             uris?.forEach { uri ->
                 runSuspendCatching {
-                    val (image, imageInfo) = imageGetter.getImage(uri.toString())
+                    val [image, imageInfo] = imageGetter.getImage(uri.toString())
                         ?: return@runSuspendCatching null
 
                     aiToolsRepository.processImage(
@@ -369,7 +369,7 @@ class AiToolsComponent @AssistedInject internal constructor(
                     results.add(
                         SaveResult.Error.Exception(it)
                     )
-                }.getOrNull()?.let { (image, imageInfo) ->
+                }.getOrNull()?.let { [image, imageInfo] ->
                     results.add(
                         fileController.save(
                             ImageSaveTarget(
@@ -458,7 +458,7 @@ class AiToolsComponent @AssistedInject internal constructor(
         try {
             uris?.forEach { uri ->
                 runSuspendCatching {
-                    val (image, imageInfo) = imageGetter.getImage(uri.toString())
+                    val [image, imageInfo] = imageGetter.getImage(uri.toString())
                         ?: return@runSuspendCatching null
 
                     aiToolsRepository.processImage(
@@ -474,7 +474,7 @@ class AiToolsComponent @AssistedInject internal constructor(
                         )
                     }
                 }.onFailure(AppToastHost::showFailureToast)
-                    .getOrNull()?.let { (image, imageInfo) ->
+                    .getOrNull()?.let { [image, imageInfo] ->
                         shareProvider.cacheImage(
                             image = image,
                             imageInfo = imageInfo
@@ -527,8 +527,8 @@ class AiToolsComponent @AssistedInject internal constructor(
 
             parseSaveResults(results.onSuccess(::registerSave))
             _previewResults.value = previews.zip(results)
-                .filterNot { (_, result) -> result is SaveResult.Success }
-                .map { (preview, _) -> preview }
+                .filterNot { [_, result] -> result is SaveResult.Success }
+                .map { [preview, _] -> preview }
             _saveProgress.update { null }
         }
     }

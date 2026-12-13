@@ -37,7 +37,7 @@ import android.graphics.Color as AndroidColor
 fun Color.applyHarmony(
     type: HarmonyType
 ): List<Color> {
-    val (h, s, v) = toHSV()
+    val [h, s, v] = toHSV()
     return when (type) {
         HarmonyType.COMPLEMENTARY -> listOf(
             hsvToColor(h, s, v),

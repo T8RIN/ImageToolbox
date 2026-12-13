@@ -66,7 +66,7 @@ class OpenCVProcessingTest {
 
     @Test
     fun copyMoveKeepsImagesSmallerThanItsBlockSize() = runBlocking {
-        for ((width, height) in listOf(1 to 1, 15 to 22, 22 to 15)) {
+        for ([width, height] in listOf(1 to 1, 15 to 22, 22 to 15)) {
             val source = image(width, height)
             try {
                 val result = ImageForensics.detectCopyMove(source)
@@ -130,7 +130,7 @@ class OpenCVProcessingTest {
         }
         try {
             for (backward in listOf(false, true)) {
-                for ((width, height) in listOf(1 to 1, 1 to 27, 29 to 1, 43 to 37)) {
+                for ([width, height] in listOf(1 to 1, 1 to 27, 29 to 1, 43 to 37)) {
                     val result =
                         SeamCarver.carve(source, width, height, useBackwardEnergy = backward)
                     try {

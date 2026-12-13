@@ -100,7 +100,7 @@ internal class AndroidImageCombiner @Inject constructor(
             includeBackground: Boolean = true
         ): Pair<Bitmap, ImageInfo> {
             val imageSpacing = combiningParams.spacingFor(isHorizontal)
-            val (size, images) = calculateCombinedImageDimensionsAndBitmaps(
+            val [size, images] = calculateCombinedImageDimensionsAndBitmaps(
                 imageUris = imagesUris,
                 isHorizontal = isHorizontal,
                 scaleDirection = combiningParams.scaleDirection,
@@ -479,7 +479,7 @@ internal class AndroidImageCombiner @Inject constructor(
                 outputScale = scale
             ),
             onProgress = {}
-        ).let { (image, imageInfo) ->
+        ).let { [image, imageInfo] ->
             val imageSize = if (isAutoStitch) {
                 IntegerSize(
                     width = (imageInfo.width / scale).roundToInt(),

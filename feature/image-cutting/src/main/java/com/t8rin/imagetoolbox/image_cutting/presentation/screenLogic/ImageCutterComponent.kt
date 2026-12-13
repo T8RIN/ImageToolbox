@@ -287,7 +287,7 @@ class ImageCutterComponent @AssistedInject internal constructor(
                     quality = quality,
                     imageFormat = imageFormat
                 )
-            }?.let { (image, imageInfo) ->
+            }?.let { [image, imageInfo] ->
                 shareProvider.cacheImage(
                     image = image,
                     imageInfo = imageInfo.copy(originalUri = selectedUri.toString())
@@ -318,7 +318,7 @@ class ImageCutterComponent @AssistedInject internal constructor(
                         quality = quality,
                         imageFormat = imageFormat
                     )
-                }?.let { (image, imageInfo) ->
+                }?.let { [image, imageInfo] ->
                     shareProvider.cacheImage(
                         image = image,
                         imageInfo = imageInfo.copy(originalUri = uri.toString())

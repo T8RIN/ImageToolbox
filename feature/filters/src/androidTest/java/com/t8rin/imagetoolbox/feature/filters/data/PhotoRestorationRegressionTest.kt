@@ -47,7 +47,7 @@ class PhotoRestorationRegressionTest {
 
     @Test
     fun poissonBoundaryHandlingPreservesConstantOddAndOneDimensionalImages() = runBlocking {
-        for ((width, height) in listOf(1 to 1, 1 to 19, 17 to 1, 17 to 23)) {
+        for ([width, height] in listOf(1 to 1, 1 to 19, 17 to 1, 17 to 23)) {
             val color = Color.rgb(44, 100, 177)
             val input = bitmap(width, height, color)
             val output = GradientDomainToneMapping.apply(input, compression = 0.85f, detail = 1.6f)
@@ -97,7 +97,7 @@ class PhotoRestorationRegressionTest {
 
     @Test
     fun despillRecoveryIsNeutralAndPreservesLuminance() = runBlocking {
-        for ((selected, color) in listOf(0 to Color.GREEN, 1 to Color.BLUE)) {
+        for ([selected, color] in listOf(0 to Color.GREEN, 1 to Color.BLUE)) {
             val input = bitmap(3, 1, color)
             val output =
                 ColorSpillSuppression.apply(input, color = selected, tolerance = 0f, recovery = 1f)
@@ -115,7 +115,7 @@ class PhotoRestorationRegressionTest {
 
     @Test
     fun despillRecoveryDoesNotReverseTheDominantChannel() = runBlocking {
-        for ((selected, color) in listOf(
+        for ([selected, color] in listOf(
             0 to Color.rgb(48, 200, 73),
             1 to Color.rgb(48, 73, 200)
         )) {
@@ -146,7 +146,7 @@ class PhotoRestorationRegressionTest {
 
     @Test
     fun underwaterPriorHandlesTinyAndTransparentInputs() = runBlocking {
-        for ((width, height) in listOf(1 to 1, 1 to 17, 19 to 1, 17 to 13)) {
+        for ([width, height] in listOf(1 to 1, 1 to 17, 19 to 1, 17 to 13)) {
             val input = bitmap(width, height, Color.argb(173, 28, 112, 170))
             val original = input.getPixel(0, 0)
             val output = UnderwaterRestoration.apply(

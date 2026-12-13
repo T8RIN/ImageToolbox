@@ -52,7 +52,7 @@ class DefaultPdfFontTest {
                 )
                 val cmap = font.unicodeCmapLookup
 
-                (samples + localizedAppText() + commonCharacters() + cjkCoverage).flatMap { (group, text) ->
+                (samples + localizedAppText() + commonCharacters() + cjkCoverage).flatMap { [group, text] ->
                     text.codePoints()
                         .distinct()
                         .filter { !Character.isWhitespace(it) && !Character.isISOControl(it) }

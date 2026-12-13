@@ -126,7 +126,7 @@ internal fun ColorShading(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    palettes.forEach { (title, colors) ->
+                    palettes.forEach { [title, colors] ->
                         Column(
                             modifier = Modifier.weight(1f),
                             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -168,7 +168,7 @@ internal fun ColorShading(
         title = { Text(stringResource(R.string.export)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                palettes.forEachIndexed { index, (title, colors) ->
+                palettes.forEachIndexed { index, [title, colors] ->
                     PreferenceItemOverload(
                         modifier = Modifier.fillMaxWidth(),
                         resultModifier = Modifier.padding(

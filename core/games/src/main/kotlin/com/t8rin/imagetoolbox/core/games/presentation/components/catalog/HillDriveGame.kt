@@ -298,7 +298,7 @@ private fun DrawScope.drawHillDriveSprite(
 ) {
     translate(x, y) {
         scale(pixelSize, Offset.Zero) {
-            for ((color, sprite) in layers) {
+            for ([color, sprite] in layers) {
                 drawArcadeSprite(sprite, colors[color], 0f, 0f)
             }
         }

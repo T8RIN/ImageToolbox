@@ -100,7 +100,7 @@ internal object AssistantCommand {
                 val personChanges = raw["people"]?.takeUnless { it == JsonNull }
                 require(personChanges == null || personChanges is JsonObject)
                 require(mode == AssistantGallerySearch.Mode.New || current != null)
-                val (from, to) = dates(raw["date"], referenceDate)
+                val [from, to] = dates(raw["date"], referenceDate)
                 val sceneValue = raw["scene"]?.jsonPrimitive
                 require(sceneValue == null || sceneValue == JsonNull || sceneValue.isString || sceneValue.booleanOrNull != null)
                 val filename = raw["filename"]?.jsonPrimitive?.contentOrNull?.takeIf {
@@ -134,7 +134,7 @@ internal object AssistantCommand {
                 require(includedAlbums.size <= 1)
                 val album =
                     (rawAlbum as? JsonPrimitive)?.contentOrNull ?: includedAlbums.singleOrNull()
-                val removedAlbum = albumChanges.any { (name, role) ->
+                val removedAlbum = albumChanges.any { [name, role] ->
                     role == AssistantPhotoPlan.PersonRole.Remove && name.equals(
                         current?.album,
                         true
@@ -264,7 +264,7 @@ internal object AssistantCommand {
         fun match(name: String, exact: Boolean): Boolean {
             val terms = AssistantSearchIndex.tokens(name)
             return terms.isNotEmpty() && words.windowed(terms.size).any { phrase ->
-                phrase.zip(terms).all { (word, term) ->
+                phrase.zip(terms).all { [word, term] ->
                     word == term || !exact && word.length >= term.length && AssistantSearchIndex.matches(
                         word,
                         term,
@@ -416,7 +416,7 @@ internal object AssistantCommand {
             "scene" to (fields["scene"]?.takeUnless { it == JsonNull }?.let {
                 if (copySource && AssistantPhotoPlan.Filter.Scene !in clear) JsonPrimitive(true) else it
             } ?: if (copySource) JsonPrimitive(false) else JsonNull)
-        ).filter { (key, value) -> value != null && (key == "scene" || value != JsonNull) }
+        ).filter { [key, value] -> value != null && (key == "scene" || value != JsonNull) }
             .mapValues { requireNotNull(it.value) }.let(::JsonObject).toString()
     }
 
@@ -490,7 +490,7 @@ internal object AssistantCommand {
         val absolute = if (years.isEmpty()) emptyList() else buildList {
             add("""{"type":"string","pattern":"^($year)-[0-9]{2}-[0-9]{2}$"}""")
             listOf("month" to "($year)-[0-9]{2}", "year" to "($year)")
-                .forEach { (unit, pattern) -> add("""{"type":"object","properties":{"unit":{"const":"$unit"},"value":{"type":"string","pattern":"^$pattern$"}},"required":["unit","value"],"additionalProperties":false}""") }
+                .forEach { [unit, pattern] -> add("""{"type":"object","properties":{"unit":{"const":"$unit"},"value":{"type":"string","pattern":"^$pattern$"}},"required":["unit","value"],"additionalProperties":false}""") }
             add("""{"type":"object","properties":{"from":$date,"to":$date},"required":["from","to"],"additionalProperties":false}""")
         }
         val relative =

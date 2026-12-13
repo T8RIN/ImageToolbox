@@ -195,7 +195,7 @@ class ImageStitchingComponent @AssistedInject internal constructor(
                     onGetByteCount = {
                         _imageByteSize.value = it
                     },
-                    onGetPreview = { (image, size) ->
+                    onGetPreview = { [image, size] ->
                         _previewBitmap.value = image
                         _imageSize.value = size
                         previousParams = combiningParams
@@ -227,7 +227,7 @@ class ImageStitchingComponent @AssistedInject internal constructor(
                         total = uris.orEmpty().size
                     )
                 }
-            ).let { (image, info) ->
+            ).let { [image, info] ->
                 val imageInfo = info.copy(
                     quality = imageInfo.quality,
                     imageFormat = imageInfo.imageFormat
@@ -274,7 +274,7 @@ class ImageStitchingComponent @AssistedInject internal constructor(
                         imageFormat = imageInfo.imageFormat
                     )
                 )
-            }.let { (image, imageInfo) ->
+            }.let { [image, imageInfo] ->
                 shareProvider.shareImage(
                     image = image,
                     imageInfo = imageInfo,
@@ -417,7 +417,7 @@ class ImageStitchingComponent @AssistedInject internal constructor(
                         imageFormat = imageInfo.imageFormat
                     )
                 )
-            }.let { (image, imageInfo) ->
+            }.let { [image, imageInfo] ->
                 shareProvider.cacheImage(
                     image = image,
                     imageInfo = imageInfo

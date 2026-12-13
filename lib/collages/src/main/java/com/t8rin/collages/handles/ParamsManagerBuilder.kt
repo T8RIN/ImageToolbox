@@ -121,18 +121,18 @@ internal class ParamsManagerBuilder(
         val valuesArray = paramValues.toFloatArray()
         val itemUpdateArray = ArrayList<ItemUpdate?>(maxItemIndex).apply {
             repeat(maxItemIndex) { add(null) }
-            for ((i, upd) in itemUpdates) if (i in 0 until maxItemIndex) this[i] = upd
+            for ([i, upd] in itemUpdates) if (i in 0 until maxItemIndex) this[i] = upd
         }
         val itemHandlesArray = ArrayList<List<Handle>>(maxItemIndex).apply {
             repeat(maxItemIndex) { add(emptyList()) }
-            for ((i, hs) in itemHandles) if (i in 0 until maxItemIndex) this[i] = hs
+            for ([i, hs] in itemHandles) if (i in 0 until maxItemIndex) this[i] = hs
         }
         val itemsByIndex = ArrayList<PhotoItem?>(maxItemIndex).apply {
             repeat(maxItemIndex) { add(null) }
             for (it in items) if (it.index in 0 until maxItemIndex) this[it.index] = it
         }
         val dependents: Array<IntArray> = Array(paramValues.size) { intArrayOf() }
-        for ((p, set) in paramToItems) {
+        for ([p, set] in paramToItems) {
             dependents[p] = set.sorted().toIntArray()
         }
 

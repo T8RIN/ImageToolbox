@@ -145,7 +145,7 @@ internal fun ArcadeField(
                                         secondaryTouches[change.id] =
                                             change.position to change.uptimeMillis
                                     } else {
-                                        secondaryTouches[change.id]?.let { (position, time) ->
+                                        secondaryTouches[change.id]?.let { [position, time] ->
                                             if ((change.position - position).getDistance() > viewConfiguration.touchSlop) {
                                                 secondaryTouches.remove(change.id)
                                             } else if (!change.pressed) {

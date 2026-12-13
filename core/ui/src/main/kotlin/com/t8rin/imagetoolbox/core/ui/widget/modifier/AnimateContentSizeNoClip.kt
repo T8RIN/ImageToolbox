@@ -188,7 +188,7 @@ private class SizeAnimationModifierNode(
                 measurable.measure(targetConstraints(constraints))
             }
         val measuredSize = IntSize(placeable.width, placeable.height)
-        val (width, height) =
+        val [width, height] =
             if (isLookingAhead) {
                 lookaheadSize = measuredSize
                 measuredSize

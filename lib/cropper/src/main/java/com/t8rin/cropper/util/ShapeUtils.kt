@@ -144,7 +144,7 @@ fun buildOutline(
     density: Density
 ): Pair<Offset, Outline> {
 
-    val (shapeSize, offset) = calculateSizeAndOffsetFromAspectRatio(aspectRatio, coefficient, size)
+    val [shapeSize, offset] = calculateSizeAndOffsetFromAspectRatio(aspectRatio, coefficient, size)
 
     val outline = shape.createOutline(
         size = shapeSize,

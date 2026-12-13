@@ -529,7 +529,7 @@ internal class AndroidSemanticSearchRepository @Inject constructor(
                         }
                     }
                     SemanticSearchClassifier(
-                        categoryEmbeddings = descriptions.mapValues { (_, queries) ->
+                        categoryEmbeddings = descriptions.mapValues { [_, queries] ->
                             queries.map(categoryEmbeddings::getValue)
                         },
                         backgroundEmbeddings = backgrounds.map(categoryEmbeddings::getValue),

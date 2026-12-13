@@ -141,7 +141,7 @@ internal fun MediaPeopleOverview(
                 val person = first.category as SemanticSearchCategory.Person
                 person.similarPeople.filterKeys {
                     it > person.personId && (person.personId to it) !in resolvedPairs
-                }.forEach { (id, score) ->
+                }.forEach { [id, score] ->
                     available[id]?.let { second ->
                         val other = second.category as SemanticSearchCategory.Person
                         val keepFirst = when {

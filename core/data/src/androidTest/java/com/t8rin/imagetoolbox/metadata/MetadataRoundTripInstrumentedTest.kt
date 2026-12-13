@@ -105,7 +105,7 @@ class MetadataRoundTripInstrumentedTest {
             }
 
             val metadata = file.openMetadata()
-            original.forEach { (tag, value) ->
+            original.forEach { [tag, value] ->
                 if (value != null) metadata[tag] = value
             }
             metadata.saveAttributes()
@@ -114,7 +114,7 @@ class MetadataRoundTripInstrumentedTest {
             val fromStream = file.openStreamMetadata().readEveryEntry()
             val failures = mutableListOf<String>()
 
-            original.forEach { (tag, expected) ->
+            original.forEach { [tag, expected] ->
                 if (expected == null) return@forEach
 
                 compareExistingValue(
@@ -215,7 +215,7 @@ class MetadataRoundTripInstrumentedTest {
             check(remainingAfterClear.isEmpty()) {
                 buildString {
                     appendLine("$assetName was not clean before writing custom tags:")
-                    remainingAfterClear.forEach { (tag, value) ->
+                    remainingAfterClear.forEach { [tag, value] ->
                         appendLine("  ${tag.key}=${value.quoted()}")
                     }
                 }

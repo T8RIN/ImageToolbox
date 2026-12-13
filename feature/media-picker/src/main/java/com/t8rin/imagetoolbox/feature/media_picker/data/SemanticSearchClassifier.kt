@@ -33,11 +33,11 @@ internal class SemanticSearchClassifier(
     fun classify(embedding: FloatArray): List<SemanticSearchCategory> {
         val backgroundScore = backgroundEmbeddings.maxOfOrNull { it.similarity(embedding) }
             ?: Float.NEGATIVE_INFINITY
-        val scores = categoryEmbeddings.mapValues { (_, descriptions) ->
+        val scores = categoryEmbeddings.mapValues { [_, descriptions] ->
             descriptions.maxOfOrNull { it.similarity(embedding) } ?: Float.NEGATIVE_INFINITY
         }
         val animalScore = scores[SemanticSearchCategory.BuiltIn.Animals] ?: Float.NEGATIVE_INFINITY
-        return scores.mapNotNull { (category, score) ->
+        return scores.mapNotNull { [category, score] ->
             val defaultThreshold = (category as? SemanticSearchCategory.BuiltIn)?.defaultThreshold
                 ?: 0.26f
             val minimum = thresholds[category.id]?.takeIf(Float::isFinite)?.coerceIn(0.15f, 0.8f)

@@ -66,7 +66,7 @@ internal fun LineAngleIndicator(
             }
         )
     }
-    val (indicatorWidth, indicatorHeight) = size
+    val [indicatorWidth, indicatorHeight] = size
 
     val offset by remember(
         density,

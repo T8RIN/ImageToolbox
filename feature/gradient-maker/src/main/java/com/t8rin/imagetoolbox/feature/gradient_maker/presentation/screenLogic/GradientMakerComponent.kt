@@ -510,7 +510,7 @@ class GradientMakerComponent @AssistedInject internal constructor(
                     .iterator()
 
                 meshGradientState.points.replaceAll { row ->
-                    row.map { (offset, _) ->
+                    row.map { [offset, _] ->
                         offset to colors.next()
                     }
                 }

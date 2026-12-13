@@ -184,11 +184,11 @@ class DrawExportTest {
             source.setPixel(23, y, android.graphics.Color.BLACK)
         }
         source.setPixel(15, 15, android.graphics.Color.RED)
-        for ((sx, sy) in listOf(0 to 0, 10 to 10, 15 to 15, 8 to 8)) {
+        for ([sx, sy] in listOf(0 to 0, 10 to 10, 15 to 15, 8 to 8)) {
             val visited = mutableSetOf(sx to sy)
             val pending = ArrayDeque<Pair<Int, Int>>().apply { add(sx to sy) }
             while (pending.isNotEmpty()) {
-                val (x, y) = pending.removeFirst()
+                val [x, y] = pending.removeFirst()
                 for (next in listOf(x - 1 to y, x + 1 to y, x to y - 1, x to y + 1)) {
                     if (next.first in 0..31 && next.second in 0..31 && next !in visited &&
                         source.getPixel(next.first, next.second) == source.getPixel(sx, sy)

@@ -136,7 +136,7 @@ internal class AndroidAssistantRepository @Inject constructor(
         appScope.launch(uiDispatcher) {
             var model = selectedModel
             settings.settingsState.map { it.isAiAssistantEnabled to it.aiAssistantModel }
-                .distinctUntilChanged().collect { (isEnabled, variant) ->
+                .distinctUntilChanged().collect { [isEnabled, variant] ->
                     if (!isEnabled || model != variant) {
                         stop()
                         releaseWhenIdle()

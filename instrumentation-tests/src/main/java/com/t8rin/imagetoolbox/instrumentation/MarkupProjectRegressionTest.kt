@@ -28,6 +28,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.createFontFamilyResolver
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
@@ -41,6 +42,7 @@ import coil3.ImageLoader
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.lifecycle.destroy
+import com.t8rin.imagetoolbox.core.data.di.JsonModule
 import com.t8rin.imagetoolbox.core.data.json.MoshiParser
 import com.t8rin.imagetoolbox.core.data.saving.io.FileWriteable
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
@@ -166,7 +168,7 @@ class MarkupProjectRegressionTest {
             }
 
             assertEquals(2, project.layers.size)
-            val (backgroundLayer, textLayer) = project.layers
+            val [backgroundLayer, textLayer] = project.layers
             assertTrue(backgroundLayer.isBackground && backgroundLayer.isLocked)
             assertEquals(background.uri, (backgroundLayer.type as LayerType.Picture.Image).imageData.toString())
             val text = textLayer.type as LayerType.Text
@@ -270,7 +272,12 @@ class MarkupProjectRegressionTest {
         val text =
             "هذا مثال على تنسيق النص العربي وضبط المسافات بين السطور والكلمات داخل طبقة نصية."
         val density = Density(1f)
-        val measurer = TextMeasurer(createFontFamilyResolver(context), density, LayoutDirection.Ltr)
+        val measurer = TextMeasurer(
+            defaultFontFamilyResolver = createFontFamilyResolver(context),
+            defaultDensity = density,
+            defaultLayoutDirection = LayoutDirection.Ltr,
+            defaultLocaleList = LocaleList("ar")
+        )
         val style = TextStyle(
             fontSize = 66.sp,
             letterSpacing = 0.08.em,

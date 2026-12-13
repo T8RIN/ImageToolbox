@@ -260,7 +260,7 @@ fun ImageExportProfileSelector(
                                     )
                             ) {
                                 builtInProfiles.groupBy { it.platform }
-                                    .forEach { (platform, items) ->
+                                    .forEach { [platform, items] ->
                                         TitleItem(
                                             icon = platform.icon,
                                             text = platform.name,

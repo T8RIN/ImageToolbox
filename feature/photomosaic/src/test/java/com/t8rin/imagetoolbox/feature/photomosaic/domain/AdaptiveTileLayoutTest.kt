@@ -39,11 +39,11 @@ class AdaptiveTileLayoutTest {
             val sorted = row.sortedBy { it.left }
             assertEquals(0f, sorted.first().left, DELTA)
             assertEquals(width.toFloat(), sorted.last().right, DELTA)
-            sorted.zipWithNext().forEach { (first, second) ->
+            sorted.zipWithNext().forEach { [first, second] ->
                 assertEquals(first.right, second.left, DELTA)
             }
         }
-        rows.values.zipWithNext().forEach { (first, second) ->
+        rows.values.zipWithNext().forEach { [first, second] ->
             assertEquals(first.first().bottom, second.first().top, DELTA)
         }
         assertTrue(rows.values.last().first().bottom >= height)

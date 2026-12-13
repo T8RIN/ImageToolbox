@@ -32,7 +32,7 @@ internal fun collageHandleBounds(
     diameter: Float,
     touchRadius: Float,
     scale: Float
-): List<CollageHandleBounds> = positions.mapIndexed { index, (x, y) ->
+): List<CollageHandleBounds> = positions.mapIndexed { index, [x, y] ->
     val nearest = positions.indices.filter { it != index }.minOfOrNull {
         hypot(positions[it].first - x, positions[it].second - y)
     } ?: Float.POSITIVE_INFINITY

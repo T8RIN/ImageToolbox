@@ -131,7 +131,7 @@ internal fun CollageTransitionSelector(
             val height by animateDpAsState(rowHeight * rows + 6.dp * (rows - 1) + 20.dp)
             LaunchedEffect(expanded) {
                 if (expanded) return@LaunchedEffect
-                val (index, offset) = collapsedPosition ?: return@LaunchedEffect
+                val [index, offset] = collapsedPosition ?: return@LaunchedEffect
                 // Restoring before the single row is measured uses the old three-lane indices.
                 snapshotFlow { state.layoutInfo.visibleItemsInfo }.first { items ->
                     items.isNotEmpty() && items.all { it.lane == 0 }

@@ -57,7 +57,7 @@ class CollageTransitionGeometryTest {
     @Test
     fun catalogDiagonalsZigzagsAndCircularCutoutsHaveNoBackgroundSeams() =
         runBlocking(Dispatchers.Main) {
-            for ((count, id) in listOf(
+            for ([count, id] in listOf(
                 2 to "collage_2_11", 2 to "collage_2_4",
                 3 to "collage_3_3", 3 to "collage_3_1"
             )) {
@@ -76,7 +76,7 @@ class CollageTransitionGeometryTest {
                         "collage_3_3" -> listOf(.375f to .375f, .625f to .625f, .5f to .1f)
                         else -> listOf(.5f to if (id == "collage_2_4") .4286f else .5f)
                     }
-                    for ((x, y) in joins) {
+                    for ([x, y] in joins) {
                         val color =
                             bitmap.getPixel((x * bitmap.width).toInt(), (y * bitmap.height).toInt())
                         assertTrue(
@@ -177,7 +177,7 @@ class CollageTransitionGeometryTest {
         val source = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
         try {
             val canvas = Canvas(output)
-            for ((index, color) in listOf(Color.RED, Color.BLUE, Color.GREEN).withIndex()) {
+            for ([index, color] in listOf(Color.RED, Color.BLUE, Color.GREEN).withIndex()) {
                 source.eraseColor(color)
                 masks.masks[index]!!.draw(canvas, source, Matrix(), false)
             }
@@ -229,7 +229,7 @@ class CollageTransitionGeometryTest {
         val source = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
         try {
             val canvas = Canvas(output)
-            for ((index, color) in listOf(Color.RED, Color.BLUE).withIndex()) {
+            for ([index, color] in listOf(Color.RED, Color.BLUE).withIndex()) {
                 source.eraseColor(color)
                 masks.masks[index]!!.draw(canvas, source, Matrix(), false)
             }
@@ -266,7 +266,7 @@ class CollageTransitionGeometryTest {
         val source = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
         try {
             val canvas = Canvas(output)
-            for ((index, color) in listOf(Color.RED, Color.BLUE).withIndex()) {
+            for ([index, color] in listOf(Color.RED, Color.BLUE).withIndex()) {
                 source.eraseColor(color)
                 masks.masks[index]!!.draw(canvas, source, Matrix(), false)
             }
@@ -387,7 +387,7 @@ class CollageTransitionGeometryTest {
         CollageLayoutStore.load(count)
         val items = checkNotNull(CollageLayoutStore.getLayout(id)?.layout).photoItemList
         val side = 389
-        for ((index, item) in items.withIndex()) {
+        for ([index, item] in items.withIndex()) {
             val source = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
             val color = listOf(Color.RED, Color.BLUE, Color.GREEN, Color.YELLOW)[index]
             if (textured) {

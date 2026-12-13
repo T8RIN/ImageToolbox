@@ -66,7 +66,7 @@ fun NightModeSettingItemGroup(
                 Icons.Outlined.SettingsSuggest,
                 NightMode.System
             ),
-        ).forEachIndexed { index, (title, icon, nightMode) ->
+        ).forEachIndexed { index, [title, icon, nightMode] ->
             val selected = nightMode == value
             val itemShape = settingsGroupItemShape(index = index, size = 3, shape = shape)
             PreferenceItem(

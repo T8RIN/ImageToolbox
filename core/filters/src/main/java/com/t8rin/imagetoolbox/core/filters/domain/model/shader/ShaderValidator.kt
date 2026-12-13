@@ -267,8 +267,8 @@ data object ShaderValidator {
         samplerUniforms: List<Pair<String, String>>
     ) {
         samplerUniforms
-            .filterNot { (_, samplerName) -> samplerName == INPUT_TEXTURE_NAME }
-            .forEach { (samplerType, samplerName) ->
+            .filterNot { [_, samplerName] -> samplerName == INPUT_TEXTURE_NAME }
+            .forEach { [samplerType, samplerName] ->
                 add(
                     ShaderValidationError.ExtraInputTexture(samplerType, samplerName)
                 )
@@ -341,7 +341,7 @@ data object ShaderValidator {
             val trimmed = statement.trim()
             val uniform = trimmed.readDeclaration("uniform")
             if (uniform != null) {
-                val (type, names) = uniform
+                val [type, names] = uniform
                 names.forEach { name ->
                     uniformTypes[name] = type
                     if (type in SAMPLER_TYPES) {
@@ -352,7 +352,7 @@ data object ShaderValidator {
 
             val varying = trimmed.readDeclaration("varying")
             if (varying != null) {
-                val (type, names) = varying
+                val [type, names] = varying
                 if (type == "vec2" && TEXTURE_COORDINATE_NAME in names) {
                     hasTextureCoordinateVarying = true
                 }

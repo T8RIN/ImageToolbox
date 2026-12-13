@@ -243,8 +243,8 @@ private class PointData(
     }
 
     private fun generateInterpolatedOffsets() {
-        for ((y, element) in points.withIndex()) {
-            for ((x, element1) in element.withIndex()) {
+        for ([y, element] in points.withIndex()) {
+            for ([x, element1] in element.withIndex()) {
                 this[x * stepsX, y * stepsY] = element1.first
                 this[x * stepsX, y * stepsY] = element1.second
 

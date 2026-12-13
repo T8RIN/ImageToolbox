@@ -128,7 +128,7 @@ internal fun ColumnScope.CompareWithUrisPage(
     AnimatedContent(
         targetState = page.uris.isNotEmpty() to isFilesLoading,
         modifier = Modifier.padding(vertical = 4.dp)
-    ) { (isNotEmpty, isLoading) ->
+    ) { [isNotEmpty, isLoading] ->
         if (isLoading) {
             Box(
                 modifier = Modifier.fillMaxWidth(),

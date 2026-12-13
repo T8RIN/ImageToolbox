@@ -132,7 +132,7 @@ internal fun RecognizeLanguageSelectorSheetContent(
 
             AnimatedContent(
                 targetState = isSearching to languagesForSearch.isNotEmpty()
-            ) { (searching, haveData) ->
+            ) { [searching, haveData] ->
                 if (searching) {
                     if (haveData) {
                         OCRLanguageColumnForSearch(

@@ -193,7 +193,7 @@ internal data object BubblePopGame : ArcadeGameDefinition {
                             kind = run.next[column]
                         )
                     }
-                    for ((point, life) in run.bursts) {
+                    for ([point, life] in run.bursts) {
                         pixelCircle(
                             color = style.accentColor.copy(alpha = life * 2f),
                             radius = cell * (0.7f - life * 0.5f),

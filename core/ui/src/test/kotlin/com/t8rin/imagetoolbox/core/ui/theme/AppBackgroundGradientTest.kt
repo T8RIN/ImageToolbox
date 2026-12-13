@@ -41,7 +41,7 @@ class AppBackgroundGradientTest {
         assertTrue(shades.last() < (medium.last().colorInt and 255))
         assertTrue(shades.first() in 20..60)
         assertTrue(shades.last() in 195..235)
-        assertTrue(shades.zipWithNext().all { (left, right) -> left <= right })
+        assertTrue(shades.zipWithNext().all { [left, right] -> left <= right })
         assertTrue(shades[shades.size / 2] in 127..128)
     }
 

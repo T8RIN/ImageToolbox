@@ -132,7 +132,7 @@ internal object PerspectiveDetector : OpenCV() {
                 masks = masks
             )
 
-            masks.forEach { (mask, sourceBonus) ->
+            masks.forEach { [mask, sourceBonus] ->
                 ensureActive()
                 collectCandidates(
                     mask = mask,
@@ -149,7 +149,7 @@ internal object PerspectiveDetector : OpenCV() {
             gray.release()
             blurred.release()
             kernel.release()
-            masks.forEach { (mask) -> mask.release() }
+            masks.forEach { [mask] -> mask.release() }
         }
 
         candidates.maxByOrNull(Candidate::score)?.points

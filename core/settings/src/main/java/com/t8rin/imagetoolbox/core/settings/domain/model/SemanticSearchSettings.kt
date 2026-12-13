@@ -29,9 +29,9 @@ data class SemanticSearchSettings(
             ?.coerceIn(TextThresholdRange) ?: DefaultTextThreshold,
         imageThreshold = imageThreshold.takeIf(Float::isFinite)
             ?.coerceIn(ImageThresholdRange) ?: DefaultImageThreshold,
-        categoryThresholds = categoryThresholds.filter { (id, threshold) ->
+        categoryThresholds = categoryThresholds.filter { [id, threshold] ->
             id.isNotBlank() && threshold.isFinite()
-        }.mapValues { (_, threshold) ->
+        }.mapValues { [_, threshold] ->
             threshold.coerceIn(TextThresholdRange)
         },
         customCategories = customCategories.map {

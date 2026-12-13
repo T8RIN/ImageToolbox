@@ -87,7 +87,7 @@ fun ColorPicker(
     var alpha by remember { mutableFloatStateOf(1f) }
 
     LaunchedEffect(selectedColor) {
-        val (h, s, v) = ColorUtil.colorToHSV(selectedColor)
+        val [h, s, v] = ColorUtil.colorToHSV(selectedColor)
         hue = h
         saturation = s
         value = v

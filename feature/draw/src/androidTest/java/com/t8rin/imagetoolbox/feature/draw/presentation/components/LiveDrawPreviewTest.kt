@@ -560,7 +560,7 @@ class LiveDrawPreviewTest {
             activity.manualHealing = true
         }
         instrumentation.waitForIdleSync()
-        for ((index, y) in listOf(.3f, .7f).withIndex()) {
+        for ([index, y] in listOf(.3f, .7f).withIndex()) {
             val down = SystemClock.uptimeMillis()
             event(activity, MotionEvent.ACTION_DOWN, .2f, y, down)
             for (step in 1..8) {
@@ -775,7 +775,7 @@ class LiveDrawPreviewTest {
             }
             assertEquals("Undo/redo recalculated SpotHeal", calls, activity.filterCalls)
             if (!rotated.sameAs(activity.frame)) {
-                for ((name, frame) in listOf("rotated" to rotated, "redo" to activity.frame!!)) {
+                for ([name, frame] in listOf("rotated" to rotated, "redo" to activity.frame!!)) {
                     File(activity.getExternalFilesDir(null), "rotation-$name.png").outputStream()
                         .use {
                             frame.compress(Bitmap.CompressFormat.PNG, 100, it)

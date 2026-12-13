@@ -70,7 +70,7 @@ internal class GalleryOcrRouter(
                 (offset until offset + parts.size).sumOf { probabilities[it][label] } / parts.size
             }
             offset += parts.size
-            val (best, second) = labels.indices.sortedByDescending(mean::get)
+            val [best, second] = labels.indices.sortedByDescending(mean::get)
             Classification(labels[best], mean[best], mean[best] - mean[second])
         }
         val hint = classifications.filter { it.canRoute() }

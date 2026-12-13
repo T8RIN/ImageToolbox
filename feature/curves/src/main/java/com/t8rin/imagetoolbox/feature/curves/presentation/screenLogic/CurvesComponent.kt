@@ -334,7 +334,7 @@ class CurvesComponent @AssistedInject internal constructor(
             uris.orEmpty().forEach { uri ->
                 runSuspendCatching {
                     renderFullImage(uri.toString())
-                }.getOrNull()?.let { (image, info) ->
+                }.getOrNull()?.let { [image, info] ->
                     results += fileController.save(
                         saveTarget = ImageSaveTarget(
                             imageInfo = info,
@@ -388,7 +388,7 @@ class CurvesComponent @AssistedInject internal constructor(
         val uri = selectedUri?.toString() ?: return
         savingJob = trackProgress {
             _isSaving.value = true
-            renderFullImage(uri)?.let { (image, info) ->
+            renderFullImage(uri)?.let { [image, info] ->
                 shareProvider.cacheImage(
                     image = image,
                     imageInfo = info
@@ -404,7 +404,7 @@ class CurvesComponent @AssistedInject internal constructor(
             _done.value = 0
             val cachedUris = mutableListOf<Uri>()
             uris.orEmpty().forEach { uri ->
-                renderFullImage(uri.toString())?.let { (image, info) ->
+                renderFullImage(uri.toString())?.let { [image, info] ->
                     shareProvider.cacheImage(
                         image = image,
                         imageInfo = info

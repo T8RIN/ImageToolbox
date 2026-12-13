@@ -128,7 +128,7 @@ internal class AndroidCryptographyManager @Inject constructor(
         data: ByteArray,
         password: String
     ): ByteArray = runCatching {
-        val (header, headerSize) = EncryptedFileHeader.decode(data)
+        val [header, headerSize] = EncryptedFileHeader.decode(data)
         val type = CipherType.fromString(header.cipher)
             ?: CipherType.getInstance(header.cipher)
         val cipher = type.toVersionedCipher(

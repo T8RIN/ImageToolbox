@@ -76,7 +76,7 @@ internal fun HelpListContent(
         AnimatedContent(
             targetState = searchKeyword.isBlank() to filteredTips.isNotEmpty(),
             modifier = Modifier.fillMaxSize()
-        ) { (isSearchEmpty, haveData) ->
+        ) { [isSearchEmpty, haveData] ->
             if (isSearchEmpty) {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),

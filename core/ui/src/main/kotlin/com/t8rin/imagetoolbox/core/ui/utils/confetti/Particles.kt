@@ -183,11 +183,11 @@ class Particles(
             colors = defaultColors.mapToPrimary(primary),
             emitter = Emitter(duration = 200, TimeUnit.MILLISECONDS).max(100)
         ).let { party ->
-            val (x1, y1) = Random.nextDouble(0.0, 0.3) to Random.nextDouble(0.0, 0.5)
-            val (x2, y2) = Random.nextDouble(0.0, 0.3) to Random.nextDouble(0.5, 1.0)
-            val (x3, y3) = Random.nextDouble(0.3, 0.7) to Random.nextDouble(0.0, 1.0)
-            val (x4, y4) = Random.nextDouble(0.7, 1.0) to Random.nextDouble(0.0, 0.5)
-            val (x5, y5) = Random.nextDouble(0.7, 1.0) to Random.nextDouble(0.5, 1.0)
+            val [x1, y1] = Random.nextDouble(0.0, 0.3) to Random.nextDouble(0.0, 0.5)
+            val [x2, y2] = Random.nextDouble(0.0, 0.3) to Random.nextDouble(0.5, 1.0)
+            val [x3, y3] = Random.nextDouble(0.3, 0.7) to Random.nextDouble(0.0, 1.0)
+            val [x4, y4] = Random.nextDouble(0.7, 1.0) to Random.nextDouble(0.0, 0.5)
+            val [x5, y5] = Random.nextDouble(0.7, 1.0) to Random.nextDouble(0.5, 1.0)
 
             listOf(
                 party.copy(

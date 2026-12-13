@@ -83,8 +83,8 @@ data class Line(
             return newX to newY
         }
 
-        val (newStartX, newStartY) = rotatePoint(startX, startY)
-        val (newEndX, newEndY) = rotatePoint(endX, endY)
+        val [newStartX, newStartY] = rotatePoint(startX, startY)
+        val [newEndX, newEndY] = rotatePoint(endX, endY)
 
         return copy(startX = newStartX, startY = newStartY, endX = newEndX, endY = newEndY)
     }

@@ -181,7 +181,7 @@ internal object SettingsBackup {
             file to destination
         }.toList()
 
-        files.forEach { (file, destination) ->
+        files.forEach { [file, destination] ->
             currentCoroutineContext().ensureActive()
             if (file.isDirectory) {
                 check(destination.mkdirs() || destination.isDirectory)

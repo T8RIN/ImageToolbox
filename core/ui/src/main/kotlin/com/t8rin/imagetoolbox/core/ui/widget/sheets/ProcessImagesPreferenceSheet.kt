@@ -136,7 +136,7 @@ fun ProcessImagesPreferenceSheet(
         initialValue = emptyList()
     )
 
-    val (rawScreenList, hiddenScreenList) = uris.screenList(extraDataType).value
+    val [rawScreenList, hiddenScreenList] = uris.screenList(extraDataType).value
     val sheetTitle = remember(extraDataType, uris.size) {
         appContext.processImagesSheetTitle(
             extraDataType = extraDataType,

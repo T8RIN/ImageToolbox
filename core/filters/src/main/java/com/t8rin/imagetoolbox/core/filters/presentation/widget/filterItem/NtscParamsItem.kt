@@ -721,7 +721,7 @@ private fun NtscParamSlider(
     containerColor: Color = Color.Unspecified,
     onValueChange: (Float) -> Unit
 ) {
-    val (title, valueRange, roundTo) = info
+    val [title, valueRange, roundTo] = info
     EnhancedSliderItem(
         enabled = !previewOnly,
         value = value,

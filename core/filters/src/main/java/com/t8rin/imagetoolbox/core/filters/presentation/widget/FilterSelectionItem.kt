@@ -146,7 +146,7 @@ internal fun FilterSelectionItem(
                             (fadeIn() + scaleIn(initialScale = 0.85f))
                                 .togetherWith(fadeOut() + scaleOut(targetScale = 0.85f))
                         }
-                    ) { (isInFavorite, isFavPage) ->
+                    ) { [isInFavorite, isFavPage] ->
                         val icon = remember(isInFavorite, isFavPage) {
                             when {
                                 isFavPage && isInFavorite -> Icons.Rounded.BookmarkRemove

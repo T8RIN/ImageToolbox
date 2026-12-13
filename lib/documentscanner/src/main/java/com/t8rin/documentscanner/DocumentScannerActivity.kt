@@ -359,7 +359,7 @@ class DocumentScannerActivity : AppCompatActivity() {
             photo.width / 10.0,
             photo.height / 10.0
         )
-        val (topLeft, topRight, bottomLeft, bottomRight) =
+        val [topLeft, topRight, bottomLeft, bottomRight] =
             DocumentDetector.findDocumentCorners(photo) ?: listOf(
                 Point(0.0, 0.0).move(offset, offset),
                 Point(photo.width.toDouble(), 0.0).move(-offset, offset),
@@ -392,7 +392,7 @@ class DocumentScannerActivity : AppCompatActivity() {
         lifecycleScope.launch {
             var importedFile: File? = null
             try {
-                val (photo, corners) = withContext(Dispatchers.IO) {
+                val [photo, corners] = withContext(Dispatchers.IO) {
                     val file = FileUtil().createImageFile(this@DocumentScannerActivity, page)
                     importedFile = file
                     val uri = importedImages[page]

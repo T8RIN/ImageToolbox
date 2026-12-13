@@ -999,7 +999,7 @@ class FiltersComponent @AssistedInject internal constructor(
                         transformations = _basicFilterState.value.filters.map {
                             filterProvider.filterToTransformation(it)
                         }
-                    )?.let { (image, sourceImageInfo) ->
+                    )?.let { [image, sourceImageInfo] ->
                         shareProvider.cacheImage(
                             image = image,
                             imageInfo = sourceImageInfo.copy(
@@ -1069,7 +1069,7 @@ class FiltersComponent @AssistedInject internal constructor(
                             transformations = _basicFilterState.value.filters.map {
                                 filterProvider.filterToTransformation(it)
                             }
-                        )?.let { (image, sourceImageInfo) ->
+                        )?.let { [image, sourceImageInfo] ->
                             shareProvider.cacheImage(
                                 image = image,
                                 imageInfo = sourceImageInfo.copy(

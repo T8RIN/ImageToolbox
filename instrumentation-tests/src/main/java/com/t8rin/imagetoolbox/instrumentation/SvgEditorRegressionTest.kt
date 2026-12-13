@@ -187,7 +187,7 @@ class SvgEditorRegressionTest {
                 checkPreview(Color.BLUE)
                 withContext(Dispatchers.Main) { component.shareSvg() }
                 await { shared.isCompleted && !component.isSaving }
-                val (filename, bytes) = shared.await()
+                val [filename, bytes] = shared.await()
                 assertEquals(input.name, filename)
                 assertArrayEquals(edited.toByteArray(Charsets.UTF_16), bytes)
                 assertTrue(component.haveChanges)

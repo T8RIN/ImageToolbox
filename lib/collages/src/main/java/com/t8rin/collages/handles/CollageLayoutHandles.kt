@@ -44,9 +44,9 @@ internal fun CollageLayout.withRectangularHandles(): CollageLayout {
             val right = if (item.shape == null) 1f else coordinate(item.bound.right)
             val bottom = if (item.shape == null) 1f else coordinate(item.bound.bottom)
             val corners = setOf(left to top, right to top, right to bottom, left to bottom)
-            !points.containsAll(corners) || points.any { (x, y) ->
+            !points.containsAll(corners) || points.any { [x, y] ->
                 (x != left && x != right) && (y != top && y != bottom)
-            } || (points + points.first()).zipWithNext().any { (a, b) ->
+            } || (points + points.first()).zipWithNext().any { [a, b] ->
                 a.first != b.first && a.second != b.second
             }
         }) return this
@@ -99,6 +99,6 @@ internal fun CollageLayout.withRectangularHandles(): CollageLayout {
             }
         )
     }
-    val (manager, photoItems) = builder.build()
+    val [manager, photoItems] = builder.build()
     return copy(paramsManager = manager, photoItemList = photoItems)
 }

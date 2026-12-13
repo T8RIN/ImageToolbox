@@ -229,7 +229,7 @@ private class BouncyCastleWorkaroundProvider(
     bouncyCastleProvider.info
 ) {
     init {
-        bouncyCastleProvider.entries.forEach { (key, value) ->
+        bouncyCastleProvider.entries.forEach { [key, value] ->
             put(key.toString(), value.toString())
         }
     }

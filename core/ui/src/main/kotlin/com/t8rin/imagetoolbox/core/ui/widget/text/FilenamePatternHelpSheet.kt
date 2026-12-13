@@ -141,7 +141,7 @@ private fun PatternExamples(examples: List<Pair<String, String>>) {
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
         val maxResultWidth = maxWidth / 2
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            examples.forEachIndexed { index, (pattern, result) ->
+            examples.forEachIndexed { index, [pattern, result] ->
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

@@ -266,7 +266,7 @@ fun interface LogMapper {
 
     companion object {
         val Default by lazy {
-            LogMapper { (tag, message, level) ->
+            LogMapper { [tag, message, level] ->
                 "${timestamp("dd-MM-yyyy HH:mm:ss")} ($tag) [$level]: $message"
             }
         }

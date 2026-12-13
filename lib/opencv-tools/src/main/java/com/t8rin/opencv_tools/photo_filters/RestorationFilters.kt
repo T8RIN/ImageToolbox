@@ -115,7 +115,7 @@ object RestorationFilters {
         val sigma = (radius.coerceIn(1f, 30f) * rgb.referenceScale()).coerceAtLeast(0.75)
         val stride = (sigma * 0.65).roundToInt().coerceAtLeast(1)
         val offsets = (-2..2).flatMap { y -> (-2..2).map { x -> x * stride to y * stride } }
-        val spatialWeights = offsets.map { (x, y) ->
+        val spatialWeights = offsets.map { [x, y] ->
             exp(-(x * x + y * y) / (2.0 * sigma * sigma)).toFloat()
         }
         val rangeSigma = sensitivity.coerceIn(0.01f, 0.5f) * 255f
@@ -139,7 +139,7 @@ object RestorationFilters {
                     var green = 0f
                     var blue = 0f
                     for (i in offsets.indices) {
-                        val (dx, dy) = offsets[i]
+                        val [dx, dy] = offsets[i]
                         val index = ((y + dy).coerceIn(0, height - 1) * width + (x + dx).coerceIn(
                             0,
                             width - 1

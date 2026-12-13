@@ -407,7 +407,7 @@ class ColorCurvesFilterInstrumentedTest {
                 .toList()
                 .chunked(2)
                 .zipWithNext()
-                .all { (first, second) -> first[0] < second[0] }
+                .all { [first, second] -> first[0] < second[0] }
         )
         assertTrue(
             interpolated
@@ -443,7 +443,7 @@ class ColorCurvesFilterInstrumentedTest {
                 .toList()
                 .chunked(2)
                 .zipWithNext()
-                .all { (first, second) -> first[0] < second[0] }
+                .all { [first, second] -> first[0] < second[0] }
         )
         assertTrue(
             interpolated

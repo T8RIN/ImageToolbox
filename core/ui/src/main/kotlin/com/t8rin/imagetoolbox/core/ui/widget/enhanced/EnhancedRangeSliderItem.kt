@@ -155,7 +155,7 @@ fun EnhancedRangeSliderItem(
                             valueRange,
                             steps
                         )
-                    ) { (valueRange, steps) ->
+                    ) { [valueRange, steps] ->
                         EnhancedRangeSlider(
                             modifier = if (isCompactLayout) {
                                 Modifier.padding(

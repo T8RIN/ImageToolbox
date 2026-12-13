@@ -53,7 +53,7 @@ class FilenamePatternResolverTest {
             "camel" to "летнийRoadTripФото",
             "pascal" to "ЛетнийRoadTripФото"
         )
-        names.forEach { (style, name) ->
+        names.forEach { [style, name] ->
             assertEquals(name, resolve("\\o{$style}", file = source))
         }
     }
@@ -100,7 +100,7 @@ class FilenamePatternResolverTest {
             "base58" to listOf("123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"),
             "[ЖЯЖ7]" to listOf("ЖЯ7")
         )
-        profiles.forEach { (profile, groups) ->
+        profiles.forEach { [profile, groups] ->
             val alphabet = groups.joinToString("")
             for (length in listOf(1, groups.size, 12).distinct()) {
                 val name = resolve("\\r{$length:$profile}")
@@ -115,7 +115,7 @@ class FilenamePatternResolverTest {
 
     @Test
     fun repeatedBareRandomTokensKeepTheSameFourDigits() {
-        val (first, second, explicit) = resolve("\\r-\\r-\\r{9}").split('-')
+        val [first, second, explicit] = resolve("\\r-\\r-\\r{9}").split('-')
         assertTrue(first.matches(Regex("[0-9]{4}")))
         assertEquals(first, second)
         assertTrue(explicit.matches(Regex("[0-9]{9}")))

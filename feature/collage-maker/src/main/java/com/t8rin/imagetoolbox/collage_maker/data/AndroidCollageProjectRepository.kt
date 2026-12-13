@@ -69,7 +69,7 @@ internal class AndroidCollageProjectRepository @Inject constructor(
         destination.outputStream().createZip { zip ->
             zip.setLevel(Deflater.NO_COMPRESSION)
             zip.putEntry(ProjectEntry) { it.write(json.encodeToByteArray()) }
-            assets.forEach { (asset, index) ->
+            assets.forEach { [asset, index] ->
                 val uri = asset.toUri()
                 val extension = uri.filename(context)?.substringAfterLast('.', "")
                     ?.takeIf(ImageExtension::matches)

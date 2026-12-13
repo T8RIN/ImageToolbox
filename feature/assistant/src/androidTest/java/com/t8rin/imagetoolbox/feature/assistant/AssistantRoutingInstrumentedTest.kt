@@ -136,7 +136,7 @@ class AssistantRoutingInstrumentedTest {
                         com.t8rin.imagetoolbox.feature.assistant.domain.AssistantInterpretation.Search,
                 "Hello" to
                         com.t8rin.imagetoolbox.feature.assistant.domain.AssistantInterpretation.Answer
-            ).forEach { (question, expected) ->
+            ).forEach { [question, expected] ->
                 val output = runtime.generate(
                     AssistantModel.Lite,
                     com.t8rin.imagetoolbox.feature.assistant.domain.assistantInterpretationPrompt(

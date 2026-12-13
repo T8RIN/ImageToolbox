@@ -299,7 +299,7 @@ private fun GeneratedExifSheet(
             }
             itemsIndexed(
                 tags.entries.toList(),
-                key = { _, (tag, _) -> tag.key }) { index, (tag, value) ->
+                key = { _, [tag, _] -> tag.key }) { index, [tag, value] ->
                 PreferenceItem(
                     title = tag.localizedName,
                     subtitle = value,

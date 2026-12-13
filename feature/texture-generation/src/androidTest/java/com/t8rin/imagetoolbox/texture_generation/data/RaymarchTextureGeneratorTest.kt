@@ -40,7 +40,7 @@ class RaymarchTextureGeneratorTest {
     fun everySceneRendersGeometryAndPreservesOutputDimensions() {
         for (type in TextureFilterType.entries.filter { it.isRaymarch }) {
             val params = TextureParams.Default.withDefaultsFor(type)
-            for ((width, height) in listOf(64 to 48, 33 to 49)) {
+            for ([width, height] in listOf(64 to 48, 33 to 49)) {
                 val result = generateRaymarchTexture(width, height, params, context)
                 assertEquals(width, result.width)
                 assertEquals(height, result.height)

@@ -47,7 +47,7 @@ fun GradientSizeSelector(
             shape = ShapeDefaults.extraLarge
         )
     ) {
-        val (width, height) = value
+        val [width, height] = value
         RoundedTextField(
             value = width.takeIf { it != 0 }?.toString() ?: "",
             onValueChange = {

@@ -109,7 +109,7 @@ internal class AndroidEmojiKitchenRepository @Inject constructor(
                     var failure: Exception? = null
                     for (candidate in candidates) {
                         coroutineContext.ensureActive()
-                        val (opened, collection) = try {
+                        val [opened, collection] = try {
                             val opened = EmojiKitchenIndex.open(candidate, cache)
                             try {
                                 opened to opened.collection()
@@ -473,9 +473,9 @@ internal class AndroidEmojiKitchenRepository @Inject constructor(
         var total = files.sumOf { it.second }
         if (total <= MAX_CACHE_SIZE) return
         val protected = setOfNotNull(selectedImage, protectedUri)
-        val oldestFirst = files.map { (file, size) -> Triple(file, size, file.lastModified()) }
+        val oldestFirst = files.map { [file, size] -> Triple(file, size, file.lastModified()) }
             .sortedBy { it.third }
-        for ((file, size) in oldestFirst) {
+        for ([file, size] in oldestFirst) {
             if (total <= MAX_CACHE_SIZE) break
             if (file.toUri().toString() in protected) continue
             if (file.delete()) total -= size

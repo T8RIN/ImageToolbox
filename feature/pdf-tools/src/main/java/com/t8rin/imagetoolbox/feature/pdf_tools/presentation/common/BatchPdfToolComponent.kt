@@ -131,7 +131,7 @@ abstract class BatchPdfToolComponent internal constructor(
         dismissFailedSaves()
         doSharing(
             action = {
-                val (folder, path) = withContext(ioDispatcher) {
+                val [folder, path] = withContext(ioDispatcher) {
                     val path = uri.uiPath(uri.toString())
                     val folder = DocumentFile.fromTreeUri(appContext, uri)
                         ?: error(getString(R.string.no_such_directory, path))
@@ -142,7 +142,7 @@ abstract class BatchPdfToolComponent internal constructor(
                     onFailure = { _, error -> SaveResult.Error.Exception(error) },
                     action = { saveInFolder(folder, it, path) }
                 )
-                val failures = pdfs.zip(results).mapNotNull { (pdf, result) ->
+                val failures = pdfs.zip(results).mapNotNull { [pdf, result] ->
                     val reason = when (result) {
                         SaveResult.Error.MissingPermissions -> getString(R.string.no_permissions)
                         is SaveResult.Error.Exception -> result.throwable.localizedMessage

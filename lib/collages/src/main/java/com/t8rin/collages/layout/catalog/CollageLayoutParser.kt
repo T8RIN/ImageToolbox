@@ -66,7 +66,7 @@ internal fun CollageLayoutDefinition.parseCollageLayout(
             }
         )
     }
-    val (manager, photoItems) = builder.build()
+    val [manager, photoItems] = builder.build()
     return layout.copy(paramsManager = manager, photoItemList = photoItems)
 }
 

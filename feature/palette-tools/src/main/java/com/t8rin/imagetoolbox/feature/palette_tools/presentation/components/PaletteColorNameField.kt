@@ -23,6 +23,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -44,6 +45,7 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.theme.inverse
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextFieldColors
+import com.t8rin.imagetoolbox.core.ui.widget.text.rememberTextFieldState
 
 
 @Composable
@@ -62,8 +64,7 @@ internal fun PaletteColorNameField(
         mutableStateOf(false)
     }
     BasicTextField(
-        value = value,
-        onValueChange = onValueChange,
+        state = rememberTextFieldState(value, onValueChange),
         textStyle = LocalTextStyle.current.copy(
             fontSize = 17.sp,
             fontWeight = FontWeight.Bold,
@@ -94,22 +95,23 @@ internal fun PaletteColorNameField(
                 shape = shape
             )
             .onFocusChanged { isFocused = it.isFocused },
-        maxLines = 3,
-        cursorBrush = SolidColor(colors.focusedIndicatorColor)
-    ) { inner ->
-        Box(
-            modifier = Modifier.padding(
-                horizontal = 16.dp,
-                vertical = 8.dp
-            )
-        ) {
-            inner()
-            if (value.isEmpty()) {
-                Text(
-                    text = stringResource(id = R.string.color_name),
-                    color = MaterialTheme.colorScheme.outline
+        lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 3),
+        cursorBrush = SolidColor(colors.focusedIndicatorColor),
+        decorator = { inner ->
+            Box(
+                modifier = Modifier.padding(
+                    horizontal = 16.dp,
+                    vertical = 8.dp
                 )
+            ) {
+                inner()
+                if (value.isEmpty()) {
+                    Text(
+                        text = stringResource(id = R.string.color_name),
+                        color = MaterialTheme.colorScheme.outline
+                    )
+                }
             }
         }
-    }
+    )
 }

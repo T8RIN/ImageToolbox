@@ -112,7 +112,7 @@ internal fun ChecksumToolsTabs(
                         MaterialTheme.colorScheme.primary
                     } else MaterialTheme.colorScheme.onSurface
                 )
-                val (icon, textRes) = when (index) {
+                val [icon, textRes] = when (index) {
                     0 -> Icons.Rounded.Calculate to R.string.calculate
                     1 -> Icons.Rounded.TextFields to R.string.text_hash
                     2 -> Icons.Rounded.CompareArrows to R.string.compare

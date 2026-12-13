@@ -266,7 +266,7 @@ internal class CollageTransitionMasks(
             if (!gaps.isEmpty) {
                 outline.op(gaps, Path.Op.UNION)
                 if (hardEdgesOnly) {
-                    for ((index, join) in joins.withIndex()) {
+                    for ([index, join] in joins.withIndex()) {
                         if (join == null) continue
                         val part = Path()
                         stroke.getFillPath(join, part)
@@ -421,12 +421,12 @@ private data class TransitionSeam(val transition: CollageTransition, val band: F
     fun collectGlass(result: MutableList<GlassBand>) {
         if (transition != CollageTransition.LiquidGlass || band <= 0f) return
         if (!edges.isEmpty) result.add(GlassBand(edges, band))
-        for ((clip, path) in clipped) result.add(GlassBand(path, band, clip))
+        for ([clip, path] in clipped) result.add(GlassBand(path, band, clip))
     }
 
     fun draw(bitmap: Bitmap) {
         applyCollageTransitionEffect(bitmap, transition, edges, band)
-        for ((clip, path) in clipped) applyCollageTransitionEffect(
+        for ([clip, path] in clipped) applyCollageTransitionEffect(
             bitmap,
             transition,
             path,

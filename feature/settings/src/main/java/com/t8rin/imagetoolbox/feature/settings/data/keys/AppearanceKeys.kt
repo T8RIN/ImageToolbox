@@ -92,7 +92,7 @@ internal object AppearanceKeys {
         val preferences = mutablePreferencesOf()
         write(preferences, appearance, jsonParser)
         return JSONObject().apply {
-            preferences.asMap().forEach { (key, value) -> put(key.name, value) }
+            preferences.asMap().forEach { [key, value] -> put(key.name, value) }
         }
     }
 

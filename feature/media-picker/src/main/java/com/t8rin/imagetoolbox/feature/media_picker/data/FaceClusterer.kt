@@ -220,7 +220,7 @@ internal object FaceClusterer {
         val components = mutableListOf<MutableList<Int>>()
         members.filter { it.isNotEmpty() }.forEach { group ->
             val center = centroid(group)
-            val (stable, outliers) = group.partition {
+            val [stable, outliers] = group.partition {
                 pins[it].isNotEmpty() || cosine(
                     usable[it].embedding,
                     center
@@ -242,7 +242,7 @@ internal object FaceClusterer {
             var bestScore = Float.NEGATIVE_INFINITY
             var secondScore = Float.NEGATIVE_INFINITY
             var required = thresholds[index]
-            for ((group, center, threshold) in representatives) {
+            for ([group, center, threshold] in representatives) {
                 val score = cosine(usable[index].embedding, center)
                 // A close runner-up still counts even when below its own acceptance threshold.
                 if (score <= secondScore || thresholds[index] - score >= MIN_MARGIN) continue
@@ -266,7 +266,7 @@ internal object FaceClusterer {
             compareByDescending<Triple<MutableList<Int>, MutableList<Int>, Float>> { it.third }
                 .thenBy { usable[it.first.single()].id }
         )
-        attachments.forEach { (single, group) ->
+        attachments.forEach { [single, group] ->
             if (canJoin(single, group)) {
                 group += single
                 single.clear()

@@ -226,19 +226,19 @@ internal class FilterDefinitionGenerator(
                     .singleOrNull { it.simpleName.asString() == "Value" } ?: return@mapNotNull null
                 filter.simpleName.asString() to value
             }.sortedBy { it.first }.toList()
-        val values = filters.mapNotNull { (name, declaration) ->
+        val values = filters.mapNotNull { [name, declaration] ->
             val fields = parameterFields(declaration, "Filter.$name.Value", "FilterValues")
                 ?: return@mapNotNull null
             name to fields
         }
-        values.filter { it.second.isNotEmpty() }.forEach { (name, fields) ->
+        values.filter { it.second.isNotEmpty() }.forEach { [name, fields] ->
             write(Dependencies(false, source), PARAMS_PACKAGE, "${name}Params") {
                 appendValueModel("${name}Params", "$DOMAIN_PACKAGE.Filter.$name.Value", fields)
             }
         }
         write(Dependencies(false, source), DOMAIN_PACKAGE, "FilterValues") {
             appendLine("object FilterValues {")
-            values.forEachIndexed { index, (name, fields) ->
+            values.forEachIndexed { index, [name, fields] ->
                 if (index > 0) appendLine()
                 val type = "Filter.$name.Value"
                 val factory = factoryPrefix.replace(name) { it.value.lowercase() }
@@ -255,7 +255,7 @@ internal class FilterDefinitionGenerator(
                 }
             }
             appendLine("}")
-            values.filter { it.second.isNotEmpty() }.forEach { (name, fields) ->
+            values.filter { it.second.isNotEmpty() }.forEach { [name, fields] ->
                 val type = "Filter.$name.Value"
                 val factory = factoryPrefix.replace(name) { it.value.lowercase() }
                 appendLine()

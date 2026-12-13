@@ -100,7 +100,7 @@ internal fun BoxScope.SettingsOpenButton(
 
     val direction = LocalLayoutDirection.current
     val paddingValues = WindowInsets.safeDrawing.asPaddingValues()
-    val (startPadding, endPadding) = remember(paddingValues, direction) {
+    val [startPadding, endPadding] = remember(paddingValues, direction) {
         derivedStateOf {
             paddingValues.calculateStartPadding(direction) to paddingValues.calculateEndPadding(
                 direction

@@ -56,7 +56,7 @@ private class PatternTextureFilter(private val params: TextureParams) : GPUImage
         val p = params.patternParams
         fun scalar(name: String, value: Float) =
             setFloat(GLES20.glGetUniformLocation(program, name), value)
-        type.resolve(p.values).forEach { (name, value) -> scalar(name, value) }
+        type.resolve(p.values).forEach { [name, value] -> scalar(name, value) }
         scalar("frequency", frequency)
         when (type.placement) {
             PatternPlacement.Canvas -> {

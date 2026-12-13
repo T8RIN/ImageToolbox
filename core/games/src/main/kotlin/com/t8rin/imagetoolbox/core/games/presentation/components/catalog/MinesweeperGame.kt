@@ -378,8 +378,8 @@ private class MinesweeperRun : ArcadeRun() {
                     changed = true
                 }
             }
-            constraints.forEach { (cells, mines) -> deduce(cells, mines) }
-            if (!changed) for ((small, count) in constraints) for ((large, total) in constraints) {
+            constraints.forEach { [cells, mines] -> deduce(cells, mines) }
+            if (!changed) for ([small, count] in constraints) for ([large, total] in constraints) {
                 if (small.size < large.size && large.containsAll(small)) deduce(
                     large - small,
                     total - count

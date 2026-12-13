@@ -1113,7 +1113,7 @@ private fun Metadata.replaceAttributes(
         if (orientation in ExifInterface.ORIENTATION_FLIP_HORIZONTAL..ExifInterface.ORIENTATION_ROTATE_270) {
             setAttribute(ExifInterface.TAG_ORIENTATION, orientation.toString())
         }
-        this@replaceAttributes.toMap().forEach { (tag, value) ->
+        this@replaceAttributes.toMap().forEach { [tag, value] ->
             setAttribute(tag.key, value)
         }
         saveAttributes()
@@ -1129,7 +1129,7 @@ private fun Metadata.copyTo(destination: Metadata, clearExistingMetadata: Boolea
 
     val attributes = toMap()
     if (attributes.isEmpty()) return
-    attributes.forEach { (tag, value) -> destination[tag] = value }
+    attributes.forEach { [tag, value] -> destination[tag] = value }
     destination.saveAttributes()
 }
 

@@ -73,7 +73,7 @@ class AssistantSearchIndex<T>(
         val words = analyze(text)
         val terms = analyze(title)
         return terms.isNotEmpty() && words.windowed(terms.size).any { phrase ->
-            phrase.zip(terms).all { (word, term) ->
+            phrase.zip(terms).all { [word, term] ->
                 word == term || stemmerConstructor == null && matches(word, term)
             }
         }
@@ -188,7 +188,7 @@ class AssistantSearchIndex<T>(
             if (matched == 0 || matchedWeight < effectiveQueryWeight * minimumCoverage) return@mapNotNull null
             val coverage = (matchedWeight / effectiveQueryWeight).coerceAtMost(1.0)
             score *= coverage * coverage
-            terms.zipWithNext().forEach { (first, second) ->
+            terms.zipWithNext().forEach { [first, second] ->
                 val pair = "$first $second"
                 val weight =
                     inverseFrequencies.getValue(first) + inverseFrequencies.getValue(second)

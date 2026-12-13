@@ -260,7 +260,7 @@ class CorelXMLPaletteCoder : PaletteCoder {
             result.append("<color")
             if (color.name.isNotEmpty()) result.append(" name=\"${color.name.xmlEscaped()}\"")
 
-            val (cs, tints) = when (color.colorSpace) {
+            val [cs, tints] = when (color.colorSpace) {
                 ColorSpace.CMYK -> {
                     "CMYK" to color.colorComponents.joinToString(",") { "%.6f".format(locale, it) }
                 }

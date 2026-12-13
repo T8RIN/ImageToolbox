@@ -352,7 +352,7 @@ class ImagePreviewPipelineTest {
                 Position.Center to (2 to 1),
                 Position.BottomRight to (4 to 2)
             )
-            for ((position, offset) in offsets) {
+            for ([position, offset] in offsets) {
                 val cropped = realScaler.scaleImage(
                     image = source,
                     width = 4,
@@ -362,7 +362,7 @@ class ImagePreviewPipelineTest {
                 try {
                     assertEquals(4, cropped.width)
                     assertEquals(4, cropped.height)
-                    val (left, top) = offset
+                    val [left, top] = offset
                     for (y in 0 until cropped.height) {
                         for (x in 0 until cropped.width) {
                             assertEquals("$position ($x, $y)", source[x + left, y + top], cropped[x, y])

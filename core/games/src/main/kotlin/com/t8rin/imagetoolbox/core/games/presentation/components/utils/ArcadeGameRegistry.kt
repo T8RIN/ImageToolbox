@@ -27,7 +27,7 @@ object ArcadeGameRegistry {
             { it.value.order },
             { it.key }
         )
-    ).map { (name, definition) ->
+    ).map { [name, definition] ->
         ArcadeGame(
             name = name,
             title = definition.title,

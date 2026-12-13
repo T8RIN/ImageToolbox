@@ -115,7 +115,7 @@ fun ImageWithConstraints(
         val bitmapWidth = imageBitmap.width
         val bitmapHeight = imageBitmap.height
 
-        val (boxWidth: Int, boxHeight: Int) = getParentSize(bitmapWidth, bitmapHeight)
+        val [boxWidth: Int, boxHeight: Int] = getParentSize(bitmapWidth, bitmapHeight)
 
         // Src is Bitmap, Dst is the container(Image) that Bitmap will be displayed
         val srcSize = Size(bitmapWidth.toFloat(), bitmapHeight.toFloat())

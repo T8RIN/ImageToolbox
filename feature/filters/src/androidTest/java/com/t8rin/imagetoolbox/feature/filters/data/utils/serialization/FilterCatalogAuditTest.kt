@@ -68,14 +68,14 @@ class FilterCatalogAuditTest {
                     }
                 }.associateBy { it.getString("transformTemplate").substringBefore(':') }
             }
-        val currentKeys = groups.map { (_, ui) ->
+        val currentKeys = groups.map { [_, ui] ->
             listOf(provider.filterToTransformation(ui) as Filter<*>)
                 .toDatastoreString(true).substringBefore(':')
         }.toSet()
         assertTrue("A released filter disappeared", currentKeys.containsAll(legacy.keys))
         val snapshot = File(context.cacheDir, "filters-$phase.jsonl")
         java.io.FileOutputStream(snapshot, start > 0).bufferedWriter().use { writer ->
-            groups.subList(start, stop).forEachIndexed { localIndex, (group, ui) ->
+            groups.subList(start, stop).forEachIndexed { localIndex, [group, ui] ->
                 val index = start + localIndex
                 val bitmapTransformation = provider.filterToTransformation(ui)
                 val transformation = bitmapTransformation as Filter<*>

@@ -55,7 +55,7 @@ fun <T : Any> TopAppBarTitle(
             ),
             transitionSpec = { fadeIn() togetherWith fadeOut() },
             modifier = Modifier.marquee()
-        ) { (inp, loading, size) ->
+        ) { [inp, loading, size] ->
             if (loading) {
                 Text(
                     stringResource(R.string.loading)
@@ -125,7 +125,7 @@ fun <T : Any> TopAppBarTitle(
             targetState = input to isLoading,
             transitionSpec = { fadeIn() togetherWith fadeOut() },
             modifier = Modifier.marquee()
-        ) { (inp, loading) ->
+        ) { [inp, loading] ->
             if (loading) {
                 Text(
                     stringResource(R.string.loading)

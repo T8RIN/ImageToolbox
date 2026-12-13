@@ -227,7 +227,7 @@ fun ClickableActionIcon(
     )
 
     val morph = remember(shapesType) {
-        val (start, end) = when (shapesType) {
+        val [start, end] = when (shapesType) {
             is ShapeType.Cut -> MaterialShapes.Gem to MaterialShapes.Diamond
             is ShapeType.Wavy -> MaterialShapes.Cookie12Sided to MaterialShapes.Clover4Leaf
             is ShapeType.Scoop -> MaterialShapes.Clover8Leaf to MaterialShapes.Bun

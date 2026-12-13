@@ -88,7 +88,7 @@ internal fun AddMaskSheetBitmapPreview(
                     .surfaceContainer
                     .copy(0.8f)
             )
-    ) { (imageBitmap, preview, loading) ->
+    ) { [imageBitmap, preview, loading] ->
         if (loading || imageBitmap == null) {
             Box(
                 modifier = Modifier

@@ -320,7 +320,7 @@ fun Collage(
                 }
                 LaunchedEffect(view, images, ratio, outputScaleRatio) {
                     view?.outputDimensions(outputScaleRatio)
-                        ?.let { (w, h) -> outputSizeChanged?.invoke(w, h) }
+                        ?.let { [w, h] -> outputSizeChanged?.invoke(w, h) }
                 }
             }
         }

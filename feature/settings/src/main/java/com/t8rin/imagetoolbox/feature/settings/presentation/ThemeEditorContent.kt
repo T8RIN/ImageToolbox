@@ -37,6 +37,9 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
@@ -63,9 +66,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -148,9 +149,7 @@ private fun ThemeEditorContentImpl(
     val theme = component.theme
     val isPortrait by isPortraitOrientationAsState()
     var editingName by rememberSaveable { mutableStateOf(false) }
-    var editedName by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(TextFieldValue())
-    }
+    val editedName = rememberTextFieldState()
     var showNameDialog by rememberSaveable { mutableStateOf(false) }
     var dialogName by rememberSaveable { mutableStateOf("") }
     var showExitDialog by rememberSaveable { mutableStateOf(false) }
@@ -170,24 +169,21 @@ private fun ThemeEditorContentImpl(
                     focusRequester.requestFocus()
                 }
                 BasicTextField(
-                    value = editedName,
-                    onValueChange = { editedName = it },
+                    state = editedName,
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focusRequester),
                     textStyle = LocalTextStyle.current.copy(color = LocalContentColor.current),
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                    singleLine = true,
+                    lineLimits = TextFieldLineLimits.SingleLine,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(
-                        onDone = {
-                            val name = editedName.text.trim()
-                            if (name.isNotEmpty()) {
-                                closeNameEditor()
-                                if (name != theme.name) component.rename(name)
-                            }
+                    onKeyboardAction = {
+                        val name = editedName.text.toString().trim()
+                        if (name.isNotEmpty()) {
+                            closeNameEditor()
+                            if (name != theme.name) component.rename(name)
                         }
-                    )
+                    }
                 )
             } else {
                 Text(
@@ -195,10 +191,7 @@ private fun ThemeEditorContentImpl(
                     modifier = if (theme == null) Modifier else Modifier.clickable(
                         enabled = !component.isBusy
                     ) {
-                        editedName = TextFieldValue(
-                            theme.name,
-                            selection = TextRange(theme.name.length)
-                        )
+                        editedName.setTextAndPlaceCursorAtEnd(theme.name)
                         editingName = true
                     },
                     maxLines = 1,

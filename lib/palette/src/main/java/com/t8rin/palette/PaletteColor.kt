@@ -237,7 +237,7 @@ data class PaletteColor(
             val x = c * (1 - kotlin.math.abs((h * 6) % 2 - 1))
             val m = b - c
 
-            val (r, g, bl) = when {
+            val [r, g, bl] = when {
                 h < 1.0 / 6 -> Triple(c, x, 0.0)
                 h < 2.0 / 6 -> Triple(x, c, 0.0)
                 h < 3.0 / 6 -> Triple(0.0, c, x)
@@ -279,7 +279,7 @@ data class PaletteColor(
             val x = c * (1 - kotlin.math.abs((h * 6) % 2 - 1))
             val m = l - c / 2
 
-            val (r, g, b) = when {
+            val [r, g, b] = when {
                 h < 1.0 / 6 -> Triple(c, x, 0.0)
                 h < 2.0 / 6 -> Triple(x, c, 0.0)
                 h < 3.0 / 6 -> Triple(0.0, c, x)

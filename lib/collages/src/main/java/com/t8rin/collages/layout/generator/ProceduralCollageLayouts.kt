@@ -369,7 +369,7 @@ internal object ProceduralCollageLayouts {
             val inner = sqrt(used.toDouble() / count)
             used += sizes[ring + 1]
             val outer = sqrt(used.toDouble() / count)
-            cuts.zipWithNext().forEach { (start, end) ->
+            cuts.zipWithNext().forEach { [start, end] ->
                 val arc = angles.filter { it in start..end }
                 slots.add(CollageSlot(arc.map { polar(outer, it) } +
                         arc.asReversed().map { polar(inner, it) }))

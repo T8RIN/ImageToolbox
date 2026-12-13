@@ -233,7 +233,7 @@ class WeightResizeComponent @AssistedInject internal constructor(
                     results.add(
                         SaveResult.Error.Exception(it)
                     )
-                }.onSuccess { (bitmap) ->
+                }.onSuccess { [bitmap] ->
                     runSuspendCatching {
                         if (handMode) {
                             imageScaler.scaleByMaxBytes(
@@ -260,7 +260,7 @@ class WeightResizeComponent @AssistedInject internal constructor(
                         if (it == null && !saveIfSmaller) {
                             results.add(SaveResult.Skipped(uri.toString()))
                         }
-                    }.getOrNull()?.let { (data, imageInfo) ->
+                    }.getOrNull()?.let { [data, imageInfo] ->
 
                         results.add(
                             fileController.save(
@@ -372,7 +372,7 @@ class WeightResizeComponent @AssistedInject internal constructor(
                                 saveIfSmaller = saveIfSmaller
                             )
                         }
-                    }?.let { (data, imageInfo) ->
+                    }?.let { [data, imageInfo] ->
                         imageGetter.getImage(data)!! to imageInfo
                     }
                 },
@@ -458,7 +458,7 @@ class WeightResizeComponent @AssistedInject internal constructor(
                     }
                 }?.let { scaled ->
                     scaled.first to scaled.second.copy(imageFormat = imageFormat)
-                }?.let { (image, imageInfo) ->
+                }?.let { [image, imageInfo] ->
                     shareProvider.cacheByteArray(
                         byteArray = image,
                         filename = filenameCreator.constructImageFilename(
@@ -508,7 +508,7 @@ class WeightResizeComponent @AssistedInject internal constructor(
                     }
                 }?.let { scaled ->
                     scaled.first to scaled.second.copy(imageFormat = imageFormat)
-                }?.let { (image, imageInfo) ->
+                }?.let { [image, imageInfo] ->
                     shareProvider.cacheByteArray(
                         byteArray = image,
                         filename = filenameCreator.constructImageFilename(

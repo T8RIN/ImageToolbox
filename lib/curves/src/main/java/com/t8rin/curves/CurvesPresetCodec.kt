@@ -158,13 +158,13 @@ data object CurvesPresetCodec {
                 input to output
             }
         }
-        val scale = if (rawCurves.flatten().any { (x, y) -> x > 255 || y > 255 }) {
+        val scale = if (rawCurves.flatten().any { [x, y] -> x > 255 || y > 255 }) {
             UShort.MAX_VALUE.toFloat()
         } else {
             LightroomPointScale
         }
         val curves = rawCurves.take(RgbCurveCount).map { curve ->
-            curve.flatMap { (input, output) -> listOf(input / scale, output / scale) }
+            curve.flatMap { [input, output] -> listOf(input / scale, output / scale) }
         }
         return stateWithRgbCurves(curves)
     }

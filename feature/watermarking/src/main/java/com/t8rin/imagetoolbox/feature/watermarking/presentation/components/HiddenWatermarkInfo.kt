@@ -61,7 +61,7 @@ internal fun HiddenWatermarkInfo(
         modifier = Modifier
             .fillMaxWidth()
             .animateContentSizeNoClip()
-    ) { (loading, hidden) ->
+    ) { [loading, hidden] ->
         if (loading) {
             HiddenWatermarkLoadingCard()
         } else {

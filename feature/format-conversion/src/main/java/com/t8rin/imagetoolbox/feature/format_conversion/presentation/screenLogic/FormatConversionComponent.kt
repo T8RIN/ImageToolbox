@@ -438,7 +438,7 @@ class FormatConversionComponent @AssistedInject internal constructor(
                         originalSize = IntegerSize(bmp.width, bmp.height)
                     )
                 }
-            }?.let { (image, imageInfo) ->
+            }?.let { [image, imageInfo] ->
                 shareProvider.cacheImage(
                     image = image,
                     imageInfo = imageInfo.copy(originalUri = selectedUri.toString())
@@ -469,7 +469,7 @@ class FormatConversionComponent @AssistedInject internal constructor(
                             originalSize = IntegerSize(bmp.width, bmp.height)
                         )
                     }
-                }?.let { (image, imageInfo) ->
+                }?.let { [image, imageInfo] ->
                     shareProvider.cacheImage(
                         image = image,
                         imageInfo = imageInfo.copy(originalUri = it.toString())

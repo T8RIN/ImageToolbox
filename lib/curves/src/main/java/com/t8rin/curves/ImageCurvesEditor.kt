@@ -1328,7 +1328,7 @@ private fun CurvesControls(
     val items = activeEditorType.channelNames.indices.map { channel ->
         channel to curveChannelColor(activeEditorType, channel, colors)
     }
-    val curveButton: @Composable (Pair<Int, Color>) -> Unit = { (type, color) ->
+    val curveButton: @Composable (Pair<Int, Color>) -> Unit = { [type, color] ->
         CurveSelectionButton(
             selected = activeCurveType == type,
             color = color,

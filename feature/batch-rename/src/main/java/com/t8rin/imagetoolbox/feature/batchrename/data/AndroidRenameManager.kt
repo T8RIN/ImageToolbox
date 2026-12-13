@@ -126,7 +126,7 @@ internal class AndroidRenameManager @Inject constructor(
                 result.onSuccess { finalUri ->
                     renamed += target to finalUri
                 }.onFailure { cause ->
-                    renamed.asReversed().forEach { (completed, finalUri) ->
+                    renamed.asReversed().forEach { [completed, finalUri] ->
                         runCatching { renameOne(finalUri, completed.file.originalName) }
                     }
                     return@withContext result.permissionResult(target.file.uri.toUri())
@@ -178,7 +178,7 @@ internal class AndroidRenameManager @Inject constructor(
                 renamed += item to finalUri
             }.onFailure { cause ->
                 var rollbackFailed = false
-                val finalizedRollback = renamed.mapNotNull { (completed, finalUri) ->
+                val finalizedRollback = renamed.mapNotNull { [completed, finalUri] ->
                     runCatching {
                         val extension = completed.originalName.substringAfterLast(
                             delimiter = '.',
@@ -197,7 +197,7 @@ internal class AndroidRenameManager @Inject constructor(
                         renameOne(pending.temporaryUri, pending.originalName)
                     }.isFailure || rollbackFailed
                 }
-                finalizedRollback.asReversed().forEach { (completed, rollbackUri) ->
+                finalizedRollback.asReversed().forEach { [completed, rollbackUri] ->
                     rollbackFailed = runCatching {
                         renameOne(rollbackUri, completed.originalName)
                     }.isFailure || rollbackFailed

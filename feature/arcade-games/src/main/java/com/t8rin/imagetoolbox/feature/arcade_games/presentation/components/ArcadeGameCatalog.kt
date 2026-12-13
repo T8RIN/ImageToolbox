@@ -93,7 +93,7 @@ internal fun ArcadeGameCatalog(
     val favorites = settings.favoriteArcadeGames
     val order = settings.arcadeGameOrder
     val orderedGames = remember(order, favorites) {
-        val (favoriteGames, otherGames) = ArcadeGameRegistry.orderedGames(order)
+        val [favoriteGames, otherGames] = ArcadeGameRegistry.orderedGames(order)
             .partition { it.name in favorites }
         favoriteGames + otherGames
     }
@@ -108,7 +108,7 @@ internal fun ArcadeGameCatalog(
             haptics.press()
         }
         }
-    val (favoriteReorderState, otherReorderState) = key(favorites) {
+    val [favoriteReorderState, otherReorderState] = key(favorites) {
         rememberReorderableLazyStaggeredGridState(gridState, onMove = onMove) to
                 rememberReorderableLazyStaggeredGridState(gridState, onMove = onMove)
     }

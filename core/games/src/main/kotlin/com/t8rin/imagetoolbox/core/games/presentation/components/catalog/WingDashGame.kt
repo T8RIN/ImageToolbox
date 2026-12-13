@@ -69,7 +69,7 @@ internal data object WingDashGame : ArcadeGameDefinition {
                 onPress = { run.flap() }
             ) {
                 drawFlappyBackground(run, style)
-                for ((x, center1, gap) in run.pipes) {
+                for ([x, center1, gap] in run.pipes) {
                     val top = center1 - gap / 2
                     val bottom = center1 + gap / 2
                     pixelRect(

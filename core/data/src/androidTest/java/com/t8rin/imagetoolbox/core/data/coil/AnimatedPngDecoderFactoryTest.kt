@@ -59,7 +59,7 @@ class AnimatedPngDecoderFactoryTest {
         val signature = "89504e470d0a1a0a".decodeHex()
         fun png(vararg chunks: Pair<String, ByteArray>) = Buffer().apply {
             write(signature)
-            chunks.forEach { (type, data) ->
+            chunks.forEach { [type, data] ->
                 writeInt(data.size)
                 writeUtf8(type)
                 write(data)
@@ -79,7 +79,7 @@ class AnimatedPngDecoderFactoryTest {
                 png(header, "tEXt" to ByteArray(70_000), "acTL" to ByteArray(8), image) to true,
                 Buffer().write(signature).writeInt(Int.MAX_VALUE).writeUtf8("tEXt")
                     .readByteArray() to true
-            ).forEach { (bytes, animated) ->
+            ).forEach { [bytes, animated] ->
                 ImageSource(Buffer().write(bytes), FileSystem.SYSTEM).use { source ->
                     val decoder = AnimatedPngDecoderFactory.create(
                         SourceFetchResult(source, "image/png", DataSource.MEMORY),

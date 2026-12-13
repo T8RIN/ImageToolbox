@@ -439,7 +439,7 @@ private class TraceAndClaimRun : ArcadeRun() {
 
     override fun isValid(): Boolean = super.isValid() &&
             riders.size == TraceRiders && player.active &&
-            riders.withIndex().all { (index, rider) ->
+            riders.withIndex().all { [index, rider] ->
                 rider.id == index + 1 && rider.point.isFinite &&
                         rider.angle.isFinite() && rider.curve.isFinite() &&
                         rider.home?.isFinite != false && rider.target?.isFinite != false &&
@@ -463,7 +463,7 @@ private class TraceAndClaimRun : ArcadeRun() {
         elapsed += seconds
         val step = speed * seconds
         dead.fill(false)
-        for ((index, rider) in riders.withIndex()) {
+        for ([index, rider] in riders.withIndex()) {
             if (!rider.active) continue
             positions[index] = if (rider === player) {
                 traceInside(rider.point + heading * step)
@@ -473,10 +473,10 @@ private class TraceAndClaimRun : ArcadeRun() {
         }
 
         var cut = 0
-        for ((index, rider) in riders.withIndex()) {
+        for ([index, rider] in riders.withIndex()) {
             if (!rider.active) continue
             val point = positions[index]
-            for ((other, opponent) in riders.withIndex()) {
+            for ([other, opponent] in riders.withIndex()) {
                 if (other == index || !opponent.active) continue
                 if (opponent.trailNear(point, TraceTrailWidth / 2f + 0.78f)) {
                     dead[other] = true
@@ -497,7 +497,7 @@ private class TraceAndClaimRun : ArcadeRun() {
             finish()
             return
         }
-        for ((index, rider) in riders.withIndex()) {
+        for ([index, rider] in riders.withIndex()) {
             if (!dead[index]) continue
             rider.clearTrail()
             rider.active = false
@@ -506,7 +506,7 @@ private class TraceAndClaimRun : ArcadeRun() {
             rider.respawn = 1.6f + Random.nextFloat() * 1.8f
             if (rider.id == cut) score += 30
         }
-        for ((index, rider) in riders.withIndex()) {
+        for ([index, rider] in riders.withIndex()) {
             if (rider.active) move(rider, positions[index])
         }
 
@@ -639,7 +639,7 @@ private class TraceAndClaimRun : ArcadeRun() {
             score += points
             scoreRemainder = gain - points
         }
-        for ((index, opponent) in riders.withIndex()) opponent.land = otherLands[index]
+        for ([index, opponent] in riders.withIndex()) opponent.land = otherLands[index]
         rider.land = next
         if (rider === player) {
             val reached = (progress * 4f).toInt()
@@ -934,7 +934,7 @@ private fun Path.traceContours(): List<TraceContour> {
     } while (measure.nextContour())
 
     contours.sortByDescending { it.area }
-    for ((index, contour) in contours.withIndex()) {
+    for ([index, contour] in contours.withIndex()) {
         for (outer in index - 1 downTo 0) {
             val candidate = contours[outer]
             if (contour.inside(candidate)) {

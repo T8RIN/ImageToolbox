@@ -406,7 +406,7 @@ class LimitsResizeComponent @AssistedInject internal constructor(
                     width = it.width,
                     height = it.height
                 )
-            }?.let { (image, imageInfo) ->
+            }?.let { [image, imageInfo] ->
                 shareProvider.cacheImage(
                     image = image,
                     imageInfo = imageInfo.copy(originalUri = selectedUri.toString())
@@ -441,7 +441,7 @@ class LimitsResizeComponent @AssistedInject internal constructor(
                         width = it.width,
                         height = it.height
                     )
-                }?.let { (image, imageInfo) ->
+                }?.let { [image, imageInfo] ->
                     shareProvider.cacheImage(
                         image = image,
                         imageInfo = imageInfo.copy(originalUri = uri.toString())

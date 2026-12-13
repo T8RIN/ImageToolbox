@@ -80,7 +80,7 @@ class OpenCVUtilsTest {
     @Test
     fun resizingKeepsTopLeftAlignmentAndTransparentPadding() {
         assertTrue(OpenCVLoader.initLocal())
-        for ((width, height) in listOf(12 to 6, 6 to 12, 300 to 1, 1 to 300)) {
+        for ([width, height] in listOf(12 to 6, 6 to 12, 300 to 1, 1 to 300)) {
             val color = Scalar(21.0, 42.0, 63.0, 84.0)
             val source = Mat(height, width, CvType.CV_8UC4, color)
             try {

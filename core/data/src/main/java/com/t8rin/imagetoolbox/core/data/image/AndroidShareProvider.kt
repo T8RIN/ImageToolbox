@@ -73,7 +73,7 @@ internal class AndroidShareProvider @Inject constructor(
         onProgressChange: (Int) -> Unit
     ) = withContext(ioDispatcher) {
         val cachedUris = uris.mapIndexedNotNull { index, uri ->
-            imageLoader(uri)?.let { (image, imageInfo) ->
+            imageLoader(uri)?.let { [image, imageInfo] ->
                 cacheImage(
                     image = image,
                     imageInfo = imageInfo

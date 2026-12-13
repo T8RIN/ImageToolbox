@@ -191,7 +191,7 @@ object CollageLayoutStore {
     ) {
         val layouts by lazy {
             entries.values.map { CollageType(it.parseCollageLayout(masks, shapes)) } +
-                    generated.map { (id, design) -> CollageType(design.toLayout(id)) }
+                    generated.map { [id, design] -> CollageType(design.toLayout(id)) }
         }
     }
 }

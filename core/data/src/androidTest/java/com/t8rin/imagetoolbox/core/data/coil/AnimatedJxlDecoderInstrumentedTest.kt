@@ -115,7 +115,7 @@ class AnimatedJxlDecoderInstrumentedTest {
                 Triple(Size(16, 16), Precision.INEXACT, 16 to 8),
                 Triple(Size(64, 64), Precision.INEXACT, 32 to 16),
                 Triple(Size(64, 64), Precision.EXACT, 64 to 32)
-            ).forEach { (size, precision, expected) ->
+            ).forEach { [size, precision, expected] ->
                 val result = loader.execute(
                     ImageRequest.Builder(context)
                         .data(animation())
@@ -160,7 +160,7 @@ class AnimatedJxlDecoderInstrumentedTest {
             for (lossless in listOf(true, false)) {
                 val encoded = JxlBackend(isJixel = true, isLossless = lossless)
                     .compress(source, Quality.Jxl(qualityValue = 85))
-                for ((size, expected) in listOf(
+                for ([size, expected] in listOf(
                     Size.ORIGINAL to (64 to 48),
                     Size(32, 24) to (32 to 24)
                 )) {

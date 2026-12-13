@@ -287,7 +287,7 @@ class AssistantMaxModelInstrumentedTest {
                         report.put("tokenizerInitSeconds", secondsSince(tokenizerStarted))
                         val tokenCounts = JSONObject()
                         report.put("promptTokens", tokenCounts)
-                        prompts.forEach { (name, input) ->
+                        prompts.forEach { [name, input] ->
                             tokenizer.encode(input).use { tokens ->
                                 counts[name] = tokens.getSequence(0).size
                                 tokenCounts.put(name, counts.getValue(name))

@@ -127,7 +127,7 @@ internal data object RicochetGame : ArcadeGameDefinition {
                     }
                 }
                 for (brick in run.bricks) {
-                    val (column, row, health) = brick
+                    val [column, row, health] = brick
                     val point = run.origin + Offset(
                         x = column * cell + 2f,
                         y = (row - run.shift) * rowHeight + 2f
@@ -246,7 +246,7 @@ internal data object RicochetGame : ArcadeGameDefinition {
                         )
                     }
                 }
-                for ((x, y, vx, vy) in run.balls) {
+                for ([x, y, vx, vy] in run.balls) {
                     drawLine(
                         color = style.playerColor.copy(alpha = 0.2f),
                         start = Offset(x = x - vx * 0.025f, y = y - vy * 0.025f),

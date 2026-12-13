@@ -93,7 +93,7 @@ fun CipherContent(
                 AnimatedContent(
                     targetState = component.uri to component.isEncrypt,
                     transitionSpec = { fadeIn() togetherWith fadeOut() }
-                ) { (uri, isEncrypt) ->
+                ) { [uri, isEncrypt] ->
                     Text(
                         if (uri == null) {
                             stringResource(R.string.cipher)

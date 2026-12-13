@@ -334,7 +334,7 @@ class MediaGridBenchmark {
                 Triple("jpg", "image/jpeg", Bitmap.CompressFormat.JPEG),
                 Triple("png", "image/png", Bitmap.CompressFormat.PNG),
                 Triple("webp", "image/webp", Bitmap.CompressFormat.WEBP)
-            ).map { (extension, mime, format) ->
+            ).map { [extension, mime, format] ->
                 Triple(extension, mime, ByteArrayOutputStream().use {
                     check(bitmap.compress(format, 90, it))
                     it.toByteArray()
@@ -353,7 +353,7 @@ class MediaGridBenchmark {
         val today = System.currentTimeMillis() / 86_400_000 * 86_400_000
         val paths = mutableListOf<String>()
         repeat(2_400) { index ->
-            val (extension, mime, bytes) = fixtures[index % fixtures.size]
+            val [extension, mime, bytes] = fixtures[index % fixtures.size]
             val date = today - (if (index < 700) index / 100 else 7) * 86_400_000L
             val uri = checkNotNull(
                 context.contentResolver.insert(

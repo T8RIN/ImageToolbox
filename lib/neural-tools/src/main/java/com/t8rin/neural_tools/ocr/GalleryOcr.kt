@@ -126,7 +126,7 @@ class GalleryOcr(private val models: GalleryOcrModels) : Closeable {
             val groups = routes.indices.groupBy { routes[it].profile }.entries
                 .sortedByDescending { it.value.size }
             partial = partial || groups.size > config.maxProfiles
-            for ((profile, indices) in groups.take(config.maxProfiles)) {
+            for ([profile, indices] in groups.take(config.maxProfiles)) {
                 if (remaining() <= 0) {
                     partial = true
                     break

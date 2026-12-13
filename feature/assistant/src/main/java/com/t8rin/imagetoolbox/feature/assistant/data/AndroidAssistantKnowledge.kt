@@ -722,7 +722,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
                         screen.searchText { string(it, language) }
                     )
                 }, language),
-                AssistantSearchIndex(settings.map { (key, setting) ->
+                AssistantSearchIndex(settings.map { [key, setting] ->
                     AssistantSearchIndex.Document(
                         key, string(setting.title, language),
                         listOfNotNull(
@@ -767,7 +767,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
                 it.subtitle?.let { subtitle -> add(string(subtitle, language)) }
             }
             if (context.selectedUris.isNotEmpty()) add("Files: ${context.selectedUris.size}")
-            context.parameters.filter { (key, value) ->
+            context.parameters.filter { [key, value] ->
                 key.matches(Regex("[A-Za-z][A-Za-z0-9_]{0,39}")) &&
                         !Regex(
                             "uri|path|filename|private",
@@ -777,7 +777,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
                             "(?:content|file|https?)://|(?:^|\\s)/",
                             RegexOption.IGNORE_CASE
                         ).containsMatchIn(value)
-            }.entries.take(MAX_CONTEXT_PARAMETERS).forEach { (key, value) ->
+            }.entries.take(MAX_CONTEXT_PARAMETERS).forEach { [key, value] ->
                 val limit = when (key) {
                     "selectedImageInfo" -> 400
                     "filterNames" -> 160

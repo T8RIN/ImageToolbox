@@ -1394,7 +1394,7 @@ internal class AndroidPdfManager @Inject constructor(
                 val source = page.cropBox
                 val scaleX = targetWidth / source.width
                 val scaleY = targetHeight / source.height
-                val (contentScaleX, contentScaleY) = when (params.mode) {
+                val [contentScaleX, contentScaleY] = when (params.mode) {
                     PdfPageResizeMode.Fit -> min(scaleX, scaleY).let { it to it }
                     PdfPageResizeMode.Fill -> max(scaleX, scaleY).let { it to it }
                     PdfPageResizeMode.Stretch -> scaleX to scaleY

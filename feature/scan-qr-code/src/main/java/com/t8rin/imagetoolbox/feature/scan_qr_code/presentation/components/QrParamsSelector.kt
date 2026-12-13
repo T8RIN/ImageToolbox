@@ -111,7 +111,7 @@ internal fun QrParamsSelector(
         Column(
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            val (bg, fg) = defaultQrColors()
+            val [bg, fg] = defaultQrColors()
 
             ColorRowSelector(
                 value = value.foregroundColor ?: fg,

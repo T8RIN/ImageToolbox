@@ -127,7 +127,7 @@ class CollageTransitionTest {
         val width = 1920
         val height = 1152
         val center = width / 2
-        val slots = listOf(0 to center, center to width).map { (left, right) ->
+        val slots = listOf(0 to center, center to width).map { [left, right] ->
             Path().apply {
                 addRect(left.toFloat(), 0f, right.toFloat(), height.toFloat(), Path.Direction.CW)
             }
@@ -225,8 +225,8 @@ class CollageTransitionTest {
     @Test
     fun pearlsCoverAllTwelveSharedEdgesOfTheNinePhotoGrid() = runBlocking(Dispatchers.Main) {
         val stops = listOf(0f, .25f, .75f, 1f)
-        val bounds = stops.zipWithNext().flatMap { (top, bottom) ->
-            stops.zipWithNext().map { (left, right) -> RectF(left, top, right, bottom) }
+        val bounds = stops.zipWithNext().flatMap { [top, bottom] ->
+            stops.zipWithNext().map { [left, right] -> RectF(left, top, right, bottom) }
         }
         val layout =
             createLayout(sourceSize = 192, colors = List(9) { Color.BLACK }, bounds = bounds)
@@ -387,7 +387,7 @@ class CollageTransitionTest {
             held.recycle()
             touch(MotionEvent.ACTION_UP, 31f)
 
-            for ((start, end, action) in listOf(
+            for ([start, end, action] in listOf(
                 Triple(30f, 75f, MotionEvent.ACTION_UP),
                 Triple(75f, 30f, MotionEvent.ACTION_CANCEL)
             )) {
@@ -485,7 +485,7 @@ class CollageTransitionTest {
                 assertTrue(initial.layoutParams != moved.layoutParams)
                 assertTrue(
                     initial.images.zip(moved.images)
-                        .all { (a, b) -> a.matrixValues != b.matrixValues })
+                        .all { [a, b] -> a.matrixValues != b.matrixValues })
 
                 val reset = moved.resetPositions()
                 layout.restoreState(reset)
@@ -572,7 +572,7 @@ class CollageTransitionTest {
             val blended = layout.preview()
             val blendedExport = layout.createImage(1f)
             try {
-                for ((baseline, result) in listOf(plain to blended, plainExport to blendedExport)) {
+                for ([baseline, result] in listOf(plain to blended, plainExport to blendedExport)) {
                     val colors = mutableSetOf<Int>()
                     for (y in 4 until baseline.height - 4 step 7) {
                         for (x in 4 until baseline.width - 4 step 7) {
@@ -611,7 +611,7 @@ class CollageTransitionTest {
         val blended = layout.preview()
         val blendedExport = layout.createImage(1f)
         try {
-            for ((before, after) in listOf(plain to blended, plainExport to blendedExport)) {
+            for ([before, after] in listOf(plain to blended, plainExport to blendedExport)) {
                 val middle = before.width / 2
                 assertEquals(Color.GREEN, before.getPixel(middle, before.height / 2))
                 assertTrue(Color.green(after.getPixel(middle, after.height / 2)) < 180)
@@ -916,7 +916,7 @@ class CollageTransitionTest {
                 val export = layout.createImage(1f)
                 try {
                     assertTrue("$transition differs in export", preview.sameAs(export))
-                    previews.forEach { (previous, bitmap) ->
+                    previews.forEach { [previous, bitmap] ->
                         assertFalse(
                             "$transition looks identical to $previous",
                             preview.sameAs(bitmap)

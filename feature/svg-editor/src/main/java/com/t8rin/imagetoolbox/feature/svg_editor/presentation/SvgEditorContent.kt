@@ -143,10 +143,10 @@ fun SvgEditorContent(component: SvgEditorComponent) {
         imagePreview = {
             AnimatedContent(
                 targetState = component.previewBitmap to (component.previewError != null),
-                contentKey = { (bitmap, isError) -> (bitmap != null) to isError },
+                contentKey = { [bitmap, isError] -> (bitmap != null) to isError },
                 contentAlignment = Alignment.Center,
                 transitionSpec = { fadeIn() togetherWith fadeOut() }
-            ) { (bitmap, isError) ->
+            ) { [bitmap, isError] ->
                 if (isError) ImageViewerError()
                 else SimplePicture(bitmap = bitmap)
             }

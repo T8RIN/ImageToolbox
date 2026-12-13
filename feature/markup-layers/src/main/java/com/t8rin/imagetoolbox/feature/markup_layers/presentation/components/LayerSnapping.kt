@@ -149,7 +149,7 @@ internal fun BoxScope.LayerSnapGuides(
                 Offset(0f, position) to Offset(size.width, position)
             }
         )
-        guides.forEach { (start, end) ->
+        guides.forEach { [start, end] ->
             drawLine(colorScheme.primary, start, end, 3.dp.toPx())
             drawLine(
                 color = colorScheme.primaryContainer,

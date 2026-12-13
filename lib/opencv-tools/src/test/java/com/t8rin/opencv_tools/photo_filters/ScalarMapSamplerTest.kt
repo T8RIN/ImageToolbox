@@ -25,7 +25,7 @@ class ScalarMapSamplerTest {
 
     @Test
     fun singletonAndConstantMapsRemainConstant() {
-        for ((width, height) in listOf(1 to 1, 1 to 7, 9 to 1, 7 to 11)) {
+        for ([width, height] in listOf(1 to 1, 1 to 7, 9 to 1, 7 to 11)) {
             val sampler = ScalarMapSampler(FloatArray(width * height) { 0.375f }, width, height)
             val row = FloatArray(17)
             for (y in 0 until 23) {

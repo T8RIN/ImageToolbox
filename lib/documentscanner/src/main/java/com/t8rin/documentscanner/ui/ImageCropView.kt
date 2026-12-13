@@ -291,7 +291,7 @@ class ImageCropView(context: Context, attrs: AttributeSet) : AppCompatImageView(
     private fun findDragTarget(touchPoint: PointF): CropperDragTarget {
         val touchRadius = resources.getDimension(R.dimen.cropper_corner_radius) * 2f
         val touchedCorner = quad!!.corners
-            .mapNotNull { (corner, point) ->
+            .mapNotNull { [corner, point] ->
                 val distance = point.distance(touchPoint)
                 if (distance <= touchRadius) {
                     corner to distance
@@ -303,7 +303,7 @@ class ImageCropView(context: Context, attrs: AttributeSet) : AppCompatImageView(
         if (touchedCorner != null) return CropperDragTarget.Corner(touchedCorner)
 
         val touchedEdge = cropperEdges
-            .mapNotNull { (firstCorner, secondCorner) ->
+            .mapNotNull { [firstCorner, secondCorner] ->
                 val firstPoint = quad!!.corners[firstCorner] ?: return@mapNotNull null
                 val secondPoint = quad!!.corners[secondCorner] ?: return@mapNotNull null
                 val distance = touchPoint.closestPointOnSegment(firstPoint, secondPoint)

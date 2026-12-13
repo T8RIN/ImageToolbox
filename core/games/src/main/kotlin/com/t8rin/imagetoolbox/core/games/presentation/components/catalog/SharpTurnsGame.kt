@@ -80,7 +80,7 @@ internal data object SharpTurnsGame : ArcadeGameDefinition {
                 val tint = lerp(style.playerColor, style.accentColor, run.tint)
 
                 for (index in run.visibleTiles.reversed()) {
-                    val (x, y, hasGem, span) = run.tiles[index]
+                    val [x, y, hasGem, span] = run.tiles[index]
                     val half = run.tileWidth * span / 2f
                     val depth = half / 2f
                     val point = run.project(x.toFloat(), y.toFloat())

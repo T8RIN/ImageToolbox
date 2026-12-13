@@ -44,7 +44,7 @@ internal data class ImageTensor(
 
             fun Long.positiveDimension(): Int? = takeIf { it > 0L }?.toInt()
 
-            for ((name, nodeInfo) in this) {
+            for ([name, nodeInfo] in this) {
                 val tensorInfo = nodeInfo.info as? TensorInfo ?: continue
                 val shape = tensorInfo.shape
                 if (!tensorInfo.isImageFloatTensor(shape)) continue

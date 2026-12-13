@@ -90,7 +90,7 @@ class GradientBackgroundTest {
                 centerX = 0.25f, centerY = 0.75f
             )
         )) {
-            val (actual, info) = combiner.combineImages(
+            val [actual, info] = combiner.combineImages(
                 uris,
                 CombiningParams(
                     stitchMode = mode,
@@ -124,7 +124,7 @@ class GradientBackgroundTest {
             backgroundForNoAlphaImageFormats = ColorModel(Color.BLUE)
         )
         val gradient = GradientFill(palette)
-        val (flattened, _) = combiner.combineImages(
+        val [flattened, _] = combiner.combineImages(
             uris.take(2),
             CombiningParams(
                 stitchMode = StitchMode.Grid.Horizontal(2),

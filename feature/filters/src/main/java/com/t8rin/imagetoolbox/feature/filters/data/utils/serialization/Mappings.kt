@@ -61,14 +61,14 @@ internal fun Pair<String, String>.fromPair(): Any? {
         name == "FilterValueWrapper{ColorModel}" -> ColorModel(value.toInt())
 
         "${Pair::class.simpleName}{" in name -> {
-            val (firstType, secondType) = name.getTypeFromBraces().parts(2)
-            val (firstPart, secondPart) = value.parts(2)
+            val [firstType, secondType] = name.getTypeFromBraces().parts(2)
+            val [firstPart, secondPart] = value.parts(2)
             firstPart.fromPart(firstType) to secondPart.fromPart(secondType)
         }
 
         "${Triple::class.simpleName}{" in name -> {
-            val (firstType, secondType, thirdType) = name.getTypeFromBraces().parts(3)
-            val (firstPart, secondPart, thirdPart) = value.parts(3)
+            val [firstType, secondType, thirdType] = name.getTypeFromBraces().parts(3)
+            val [firstPart, secondPart, thirdPart] = value.parts(3)
             Triple(
                 firstPart.fromPart(firstType),
                 secondPart.fromPart(secondType),
@@ -77,8 +77,8 @@ internal fun Pair<String, String>.fromPair(): Any? {
         }
 
         "${Quad::class.simpleName}{" in name -> {
-            val (firstType, secondType, thirdType, fourthType) = name.getTypeFromBraces().parts(4)
-            val (firstPart, secondPart, thirdPart, fourthPart) = value.parts(4)
+            val [firstType, secondType, thirdType, fourthType] = name.getTypeFromBraces().parts(4)
+            val [firstPart, secondPart, thirdPart, fourthPart] = value.parts(4)
             Quad(
                 firstPart.fromPart(firstType),
                 secondPart.fromPart(secondType),
@@ -88,7 +88,7 @@ internal fun Pair<String, String>.fromPair(): Any? {
         }
 
         name == IntegerSize::class.simpleName -> {
-            val (width, height) = value.parts(2)
+            val [width, height] = value.parts(2)
 
             IntegerSize(
                 width = width.toInt(),

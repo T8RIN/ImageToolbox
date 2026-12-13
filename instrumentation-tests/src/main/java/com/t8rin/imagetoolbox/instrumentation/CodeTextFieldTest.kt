@@ -17,13 +17,14 @@
 
 package com.t8rin.imagetoolbox.instrumentation
 
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.test.performTextReplacement
@@ -32,6 +33,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.settings.presentation.model.toUiState
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.widget.text.CodeTextField
+import com.t8rin.imagetoolbox.core.ui.widget.text.rememberTextFieldState
 import com.t8rin.imagetoolbox.feature.code_preview.presentation.model.CodeLanguage
 import com.t8rin.imagetoolbox.feature.code_preview.presentation.model.CodePreviewParams
 import org.junit.Assert.assertEquals
@@ -42,6 +44,32 @@ class CodeTextFieldTest {
 
     @get:Rule
     val compose = createComposeRule()
+
+    @Test
+    fun editingTextPreservesTheCursorAndOnlyReportsUserChanges() {
+        var value by mutableStateOf("ac")
+        val edits = mutableListOf<String>()
+        compose.setContent {
+            BasicTextField(
+                state = rememberTextFieldState(value) {
+                    value = it
+                    edits += it
+                }
+            )
+        }
+
+        val field = compose.onNode(hasSetTextAction())
+        field.performTextInputSelection(TextRange(1))
+        field.performTextInput("b")
+        field.performTextInput("d")
+        field.assertTextEquals("abdc")
+        compose.runOnIdle { value = "новый текст" }
+        field.assertTextEquals("новый текст")
+        field.performTextInput("!")
+        compose.runOnIdle {
+            assertEquals(listOf("abc", "abdc", "новый текст!"), edits)
+        }
+    }
 
     @Test
     fun changingHighlightLanguageKeepsTheSourceAndSelection() {

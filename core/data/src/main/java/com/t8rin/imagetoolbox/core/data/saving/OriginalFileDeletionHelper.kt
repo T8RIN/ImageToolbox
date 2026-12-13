@@ -471,7 +471,7 @@ internal class OriginalFileDeletionHelper @Inject constructor(
         val documentId = runCatching {
             DocumentsContract.getDocumentId(this)
         }.getOrNull() ?: return null
-        val (type, idString) = documentId.split(':', limit = 2).takeIf {
+        val [type, idString] = documentId.split(':', limit = 2).takeIf {
             it.size == 2
         } ?: return null
         val id = idString.toLongOrNull() ?: return null
@@ -543,7 +543,7 @@ private class SaveDeleteBatch(
             pending--
             takeResult()
         }
-        result?.let { (deleted, failed) -> onResult(deleted, failed) }
+        result?.let { [deleted, failed] -> onResult(deleted, failed) }
     }
 
     fun finish() {
@@ -551,7 +551,7 @@ private class SaveDeleteBatch(
             finished = true
             takeResult()
         }
-        result?.let { (deleted, failed) -> onResult(deleted, failed) }
+        result?.let { [deleted, failed] -> onResult(deleted, failed) }
     }
 
     private fun takeResult(): Pair<Int, Int>? =

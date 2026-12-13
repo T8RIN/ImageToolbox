@@ -126,7 +126,7 @@ internal suspend fun <T> CoroutineWorker.indexWithProgress(
         var lastProgress: GalleryIndexProgress? = null
         try {
             progress.distinctUntilChanged().combine(appVisible, ::Pair).conflate()
-                .collect { (current, visible) ->
+                .collect { [current, visible] ->
                     val canStart = !foreground.get() &&
                             (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || visible)
                     val started = canStart && !couldStart &&

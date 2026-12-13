@@ -84,7 +84,7 @@ internal data object DoodleHopperGame : ArcadeGameDefinition {
             ) {
                 drawDoodleBackground(style, run.width, run.height)
                 for (platform in run.platforms) {
-                    val (_, centerX, height, width, kind, _, _, _, _, falling) = platform
+                    val [_, centerX, height, width, kind, _, _, _, _, falling] = platform
                     val y = run.height - height + run.camera +
                             if (kind == PlatformKind.SingleUse) 0f else falling * falling * 280f
                     val x = centerX - width / 2
@@ -309,7 +309,7 @@ internal data object DoodleHopperGame : ArcadeGameDefinition {
                         )
                     }
                 }
-                for ((x, y) in run.bullets) {
+                for ([x, y] in run.bullets) {
                     pixelRect(
                         color = style.playerColor,
                         x = x - 2,
@@ -318,7 +318,7 @@ internal data object DoodleHopperGame : ArcadeGameDefinition {
                         height = 7f
                     )
                 }
-                for ((centerX, height, kind, _, _, _, _, _, hitTime) in run.monsters) {
+                for ([centerX, height, kind, _, _, _, _, _, hitTime] in run.monsters) {
                     val sprite = when (kind) {
                         MonsterKind.Flyer -> FlyingMonster
                         MonsterKind.Jumper -> JumpingMonster
@@ -347,7 +347,7 @@ internal data object DoodleHopperGame : ArcadeGameDefinition {
                         y = y
                     )
                 }
-                for ((x, height, time) in run.bursts) {
+                for ([x, height, time] in run.bursts) {
                     val spread = time * 65f
                     val color = style.accentColor.copy(alpha = (1 - time / 0.3f).coerceIn(0f, 1f))
                     for (direction in listOf(-1f, 1f)) {

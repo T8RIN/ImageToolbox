@@ -158,7 +158,7 @@ internal fun LauncherScreenSelector(
         items(
             items = data.value,
             key = { it.first }
-        ) { (key, screen) ->
+        ) { [key, screen] ->
             ReorderableItem(
                 state = state,
                 key = key,

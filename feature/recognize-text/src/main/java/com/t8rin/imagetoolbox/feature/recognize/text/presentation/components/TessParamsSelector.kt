@@ -78,7 +78,7 @@ fun TessParamsSelector(
             ) {
                 val size = params.tessParamList.size
 
-                params.tessParamList.forEachIndexed { index, (key, paramValue) ->
+                params.tessParamList.forEachIndexed { index, [key, paramValue] ->
                     if (paramValue is Int) {
                         EnhancedSliderItem(
                             value = paramValue,

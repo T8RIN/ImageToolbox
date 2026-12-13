@@ -158,7 +158,7 @@ internal data object TimberChopGame : ArcadeGameDefinition {
                             }
                         }
                     }
-                    for ((x, y, _, _, spin, age) in run.chips) {
+                    for ([x, y, _, _, spin, age] in run.chips) {
                         rotate(degrees = spin * age, pivot = Offset(x = x, y = y)) {
                             pixelRect(
                                 color = style.obstacleColor,

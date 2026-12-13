@@ -153,12 +153,12 @@ internal class ModelFiles(
                 require(imported.size == files.size) { "The same model file was selected twice" }
                 val missing = models.filter { it !in imported && !isValid(it, file(it.name)) }
                 require(missing.isEmpty()) { "Missing model files: ${missing.joinToString { it.name }}" }
-                imported.forEach { (model, temporary) ->
+                imported.forEach { [model, temporary] ->
                     currentCoroutineContext().ensureActive()
                     validateSession(model, temporary)
                 }
                 currentCoroutineContext().ensureActive()
-                imported.forEach { (model, temporary) ->
+                imported.forEach { [model, temporary] ->
                     check(temporary.renameTo(file(model.name))) { "Cannot install model: ${model.name}" }
                 }
             } finally {

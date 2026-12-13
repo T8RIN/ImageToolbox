@@ -293,7 +293,7 @@ internal fun DrawScope.pixelAsteroid(
                         0f
                     )
                     drawPath(AsteroidFacet, lerp(color, ink, 0.2f))
-                    for ((point, r) in listOf(
+                    for ([point, r] in listOf(
                         Offset(16f, 17f) to 5f,
                         Offset(32f, 28f) to 4f,
                         Offset(17f, 35f) to 2f

@@ -95,8 +95,8 @@ private fun getLayoutCorners(
         return LayoutCorners()
     }
 
-    val (cornerRadius, screenWidth, screenHeight) = screenInfo
-    val (left, top, right, bottom) = positionOnScreen
+    val [cornerRadius, screenWidth, screenHeight] = screenInfo
+    val [left, top, right, bottom] = positionOnScreen
 
     val topLeft = getLayoutCorner(
         radius = cornerRadius.topLeft,
@@ -151,7 +151,7 @@ private fun getBoundsOnScreen(
 ): Rect {
     val rootViewLeftTopOnScreen = IntArray(2)
     rootView.getLocationOnScreen(rootViewLeftTopOnScreen)
-    val (rootViewLeftOnScreen, rootViewTopOnScreen) = rootViewLeftTopOnScreen
+    val [rootViewLeftOnScreen, rootViewTopOnScreen] = rootViewLeftTopOnScreen
 
     return Rect(
         left = rootViewLeftOnScreen + boundsInRoot.left,

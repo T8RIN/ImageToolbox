@@ -21,7 +21,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 
 fun Color.toColorBlind(type: ColorBlindType): Color {
-    val (r, g, b) = listOf(this.red, this.green, this.blue)
+    val [r, g, b] = listOf(this.red, this.green, this.blue)
     val newColor = when (type) {
         ColorBlindType.Protanomaly -> {
             val matrix = listOf(

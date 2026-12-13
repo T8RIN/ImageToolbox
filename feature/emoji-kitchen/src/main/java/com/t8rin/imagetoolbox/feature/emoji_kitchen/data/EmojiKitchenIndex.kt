@@ -450,7 +450,7 @@ internal class EmojiKitchenIndex private constructor(
                                                 "Invalid emoji combination"
                                             }
                                             val pair = listOf(first, second).sorted()
-                                            for ((path, date, latest) in variants) {
+                                            for ([path, date, latest] in variants) {
                                                 variantInsert.bindString(1, pair[0])
                                                 variantInsert.bindString(2, pair[1])
                                                 variantInsert.bindString(3, path)

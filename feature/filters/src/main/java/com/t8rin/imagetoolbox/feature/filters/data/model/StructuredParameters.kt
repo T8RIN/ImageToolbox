@@ -53,7 +53,7 @@ internal class StructuredParameters<T : Filter.ParameterValue>(
 
     fun encode(value: T): String? {
         if (!isSerializable) return null
-        val values = fields.map { (property, field) ->
+        val values = fields.map { [property, field] ->
             val current = property.get(value)
             property.name to if (current == null) null else field.encode(current) ?: return null
         }.toMap()
@@ -61,7 +61,7 @@ internal class StructuredParameters<T : Filter.ParameterValue>(
     }
 
     fun cacheKey(value: T): String = filterCacheKey(
-        fields.map { (property, field) ->
+        fields.map { [property, field] ->
             property.name to field.cache(property.get(value))
         }.toMap()
     )
