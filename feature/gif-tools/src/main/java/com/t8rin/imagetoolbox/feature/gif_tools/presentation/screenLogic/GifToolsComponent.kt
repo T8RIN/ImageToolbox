@@ -658,6 +658,9 @@ class GifToolsComponent @AssistedInject internal constructor(
         registerChanges()
     }
 
+    val selectedImageUris: List<String>
+        get() = gifFrames.selectFrom(convertedImageUris)
+
     fun performSharing() {
         savingJob = trackProgress {
             _isSaving.value = true
@@ -686,7 +689,7 @@ class GifToolsComponent @AssistedInject internal constructor(
 
                 is Screen.GifTools.Type.GifToImage -> {
                     _left.value = -1
-                    val uris = gifFrames.selectFrom(convertedImageUris)
+                    val uris = selectedImageUris
                     if (uris.isNotEmpty()) {
                         shareProvider.shareUris(uris)
                         AppToastHost.showConfetti()

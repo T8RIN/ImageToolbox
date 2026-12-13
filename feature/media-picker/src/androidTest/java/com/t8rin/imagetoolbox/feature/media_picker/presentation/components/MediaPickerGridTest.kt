@@ -48,6 +48,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.test.v2.runAndroidComposeUiTest
+import androidx.compose.ui.unit.center
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toOffset
 import androidx.core.net.toUri
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
@@ -56,6 +60,7 @@ import com.t8rin.imagetoolbox.core.ui.theme.ImageToolboxThemeForPreview
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.Media
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaItem
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaState
+import com.t8rin.imagetoolbox.feature.media_picker.domain.model.isHeaderKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -98,6 +103,29 @@ class MediaPickerGridTest {
                 size = file.length()
             )
         }
+    }
+
+    private fun ComponentActivity.touch(action: Int, point: Offset, downTime: Long) {
+        val event = MotionEvent.obtain(
+            downTime, SystemClock.uptimeMillis(), action, point.x, point.y, 0
+        )
+        try {
+            event.source = InputDevice.SOURCE_TOUCHSCREEN
+            dispatchTouchEvent(event)
+        } finally {
+            event.recycle()
+        }
+    }
+
+    private fun ComponentActivity.tap(point: Offset) {
+        val downTime = SystemClock.uptimeMillis()
+        touch(MotionEvent.ACTION_DOWN, point, downTime)
+        touch(MotionEvent.ACTION_UP, point, downTime)
+    }
+
+    private fun LazyGridState.itemCenter(key: String): Offset {
+        val item = layoutInfo.visibleItemsInfo.first { it.key == key }
+        return (item.offset + item.size.center).toOffset()
     }
 
     @Test
@@ -164,21 +192,13 @@ class MediaPickerGridTest {
             fun touch(action: Int, position: (ComponentActivity) -> Offset) {
                 scenario.onActivity { activity ->
                     val point = gridPosition + position(activity)
-                    val time = SystemClock.uptimeMillis()
-                    if (action == MotionEvent.ACTION_DOWN) downTime = time
-                    val event = MotionEvent.obtain(downTime, time, action, point.x, point.y, 0)
-                    try {
-                        event.source = InputDevice.SOURCE_TOUCHSCREEN
-                        activity.dispatchTouchEvent(event)
-                    } finally {
-                        event.recycle()
-                    }
+                    if (action == MotionEvent.ACTION_DOWN) downTime = SystemClock.uptimeMillis()
+                    activity.touch(action, point, downTime)
                 }
             }
 
             fun touchItem(action: Int, index: Int) = touch(action) {
-                val item = grid.layoutInfo.visibleItemsInfo.first { it.key == items[index].key }
-                Offset(item.offset.x + item.size.width / 2f, item.offset.y + item.size.height / 2f)
+                grid.itemCenter(items[index].key)
             }
 
             fun longPress(index: Int) {
@@ -191,11 +211,17 @@ class MediaPickerGridTest {
             touchItem(MotionEvent.ACTION_MOVE, 6)
             scenario.onActivity { assertEquals(media.subList(1, 7), selected.toList()) }
             touchItem(MotionEvent.ACTION_MOVE, 2)
-            touchItem(MotionEvent.ACTION_UP, 2)
-            scenario.onActivity { assertEquals(media.subList(1, 3), selected.toList()) }
+            scenario.onActivity { activity ->
+                activity.touch(
+                    action = MotionEvent.ACTION_UP,
+                    point = gridPosition + grid.itemCenter(items[2].key),
+                    downTime = downTime
+                )
+                assertEquals(media.subList(1, 3), selected.toList())
+                activity.tap(gridPosition + grid.itemCenter(items[6].key))
+                assertEquals(listOf(media[1], media[2], media[6]), selected.toList())
+            }
 
-            touchItem(MotionEvent.ACTION_DOWN, 6)
-            touchItem(MotionEvent.ACTION_UP, 6)
             longPress(1)
             touchItem(MotionEvent.ACTION_MOVE, 7)
             scenario.onActivity { assertEquals(media.subList(1, 8).toSet(), selected.toSet()) }
@@ -225,86 +251,67 @@ class MediaPickerGridTest {
     }
 
     @Test
-    fun replacingSelectionWithoutChangingItsSizeUpdatesTheHeaderAndDragSelection() {
-        val [first, second] = createMedia(2)
-        val selected = mutableStateListOf(first)
-        val state = MediaState(
-            media = listOf(first, second),
-            mappedMedia = listOf(
-                MediaItem.Header("header_first", "First", listOf(first)),
-                MediaItem.MediaViewItem("first", first),
-                MediaItem.MediaViewItem("second", second)
-            ),
-            isLoading = false
-        )
-        lateinit var grid: LazyGridState
-        ActivityScenario.launch(ComponentActivity::class.java).use { scenario ->
-            scenario.onActivity { activity ->
-                activity.setContent {
-                    ImageToolboxThemeForPreview(
-                        false,
-                        mapSettings = { it.copy(galleryColumns = 10) }) {
-                        grid = rememberLazyGridState()
-                        Box(Modifier.fillMaxSize()) {
-                            MediaPickerGrid(
-                                albumId = 1, state = state, gridState = grid,
-                                isSelectionOfAll = true, selectedMedia = selected,
-                                allowMultiple = true, isGalleryMode = false,
-                                isButtonVisible = false, useDateTaken = false,
-                                onRequestManagePermission = {}, isManagePermissionAllowed = true
-                            )
-                        }
-                    }
-                }
-            }
-            SystemClock.sleep(500)
-            scenario.onActivity { selected[0] = second }
-            SystemClock.sleep(300)
-
-            fun tap(index: Int) {
-                var x = 0f
-                var y = 0f
-                scenario.onActivity { activity ->
-                    val item = grid.layoutInfo.visibleItemsInfo.first { it.index == index }
-                    val location = IntArray(2)
-                    activity.findViewById<android.view.View>(android.R.id.content)
-                        .getLocationOnScreen(location)
-                    x = location[0] + item.offset.x + if (index == 0) 60f else item.size.width / 2f
-                    y = location[1] + item.offset.y + item.size.height / 2f
-                }
-                val time = SystemClock.uptimeMillis()
-                listOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP)
-                    .forEachIndexed { index, action ->
-                        val event = MotionEvent.obtain(
-                            time,
-                            time + index * 50L,
-                            action,
-                            x,
-                            y,
-                            0
+    fun replacingSelectionWithoutChangingItsSizeUpdatesTheHeaderAndDragSelection() =
+        runAndroidComposeUiTest<ComponentActivity> {
+            val [first, second] = createMedia(2)
+            val selected = mutableStateListOf(first)
+            val state = MediaState(
+                media = listOf(first, second),
+                mappedMedia = listOf(
+                    MediaItem.Header("header_first", "First", listOf(first)),
+                    MediaItem.MediaViewItem("first", first),
+                    MediaItem.MediaViewItem("second", second)
+                ),
+                isLoading = false
+            )
+            lateinit var grid: LazyGridState
+            var gridPosition = Offset.Zero
+            setContent {
+                ImageToolboxThemeForPreview(
+                    false,
+                    mapSettings = { it.copy(galleryColumns = 10) }
+                ) {
+                    grid = rememberLazyGridState()
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .onGloballyPositioned { gridPosition = it.positionInWindow() }
+                    ) {
+                        MediaPickerGrid(
+                            albumId = 1, state = state, gridState = grid,
+                            isSelectionOfAll = true, selectedMedia = selected,
+                            allowMultiple = true, isGalleryMode = false,
+                            isButtonVisible = false, useDateTaken = false,
+                            onRequestManagePermission = {}, isManagePermissionAllowed = true
                         )
-                        try {
-                            scenario.onActivity { it.dispatchTouchEvent(event) }
-                        } finally {
-                            event.recycle()
-                        }
                     }
-                SystemClock.sleep(300)
+                }
             }
 
-            tap(0)
-            scenario.onActivity {
-                assertEquals(
-                    listOf(second, first),
-                    selected.toList()
-                )
+            fun tap(key: String) {
+                val center = grid.itemCenter(key)
+                val point = if (key.isHeaderKey) {
+                    center.copy(x = with(density) { 24.dp.toPx() })
+                } else center
+                checkNotNull(activity).tap(gridPosition + point)
             }
-            tap(0)
-            scenario.onActivity { assertEquals(listOf(second), selected.toList()) }
-            tap(2)
-            scenario.onActivity { assertTrue(selected.isEmpty()) }
+
+            runOnIdle { selected[0] = second }
+            runOnIdle { tap("header_first") }
+            runOnIdle {
+                assertEquals(listOf(second, first), selected.toList())
+                tap("header_first")
+                assertEquals(listOf(second), selected.toList())
+                tap("second")
+            }
+            runOnIdle {
+                assertEquals(emptyList<Media>(), selected.toList())
+                tap("first")
+                assertEquals(listOf(first), selected.toList())
+                tap("header_first")
+            }
+            runOnIdle { assertEquals(emptyList<Media>(), selected.toList()) }
         }
-    }
 
     @Test
     fun zoomWithVisibleSelectionKeepsCellsSquareAndSelectionStable() {

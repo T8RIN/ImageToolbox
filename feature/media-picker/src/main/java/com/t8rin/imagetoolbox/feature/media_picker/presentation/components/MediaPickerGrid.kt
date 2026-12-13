@@ -76,8 +76,6 @@ import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaAction
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaItem
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaState
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.isHeaderKey
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
@@ -119,6 +117,17 @@ internal fun BoxScope.MediaPickerGrid(
         }
     }
 
+    fun onHeaderClick(items: List<Media>) {
+        val selected = selectedMedia.mapTo(hashSetOf(), Media::uri)
+        val missing = items.filterNot { it.uri in selected }
+        if (missing.isEmpty()) {
+            val uris = items.mapTo(hashSetOf(), Media::uri)
+            selectedMedia.removeAll { it.uri in uris }
+        } else {
+            selectedMedia.addAll(missing)
+        }
+    }
+
     val layoutDirection = LocalLayoutDirection.current
     val selection = selectedMedia.toList()
     val selectionIndices = remember(selection) {
@@ -128,25 +137,9 @@ internal fun BoxScope.MediaPickerGrid(
             }
         }
     }
-    val privateSelection = remember {
-        mutableStateOf(emptySet<Int>())
-    }
 
-    LaunchedEffect(state.mappedMedia, isSelectionOfAll, selectionIndices) {
-        if (isSelectionOfAll) {
-            privateSelection.value = if (selectionIndices.isEmpty()) emptySet() else {
-                withContext(Dispatchers.Default) {
-                    buildSet {
-                        state.mappedMedia.forEachIndexed { index, item ->
-                            if (item is MediaItem.MediaViewItem && item.media.uri in selectionIndices) {
-                                add(index)
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+    fun mediaAt(index: Int) =
+        (state.mappedMedia.getOrNull(index) as? MediaItem.MediaViewItem)?.media
 
     val cutout = WindowInsets.displayCutout.asPaddingValues()
     val navBar = WindowInsets.navigationBars.asPaddingValues()
@@ -267,23 +260,29 @@ internal fun BoxScope.MediaPickerGrid(
                     },
                     lazyGridState = gridState,
                     isVertical = true,
-                    selectedItems = privateSelection,
-                    onSelectionChange = { indices ->
-                        val media = indices.mapNotNull {
-                            (state.mappedMedia.getOrNull(it) as? MediaItem.MediaViewItem)?.media
+                    selection = { selectedMedia.associateBy(Media::uri) },
+                    onSelectionChange = { initial, range ->
+                        val media = buildList {
+                            addAll(initial.values)
+                            for (index in range) {
+                                val item = mediaAt(index) ?: continue
+                                if (item.uri !in initial) add(item)
+                            }
                         }
-                        selectedMedia.clear()
-                        selectedMedia.addAll(media)
+                        if (media != selectedMedia.toList()) {
+                            selectedMedia.clear()
+                            selectedMedia.addAll(media)
+                        }
                     },
-                    onLongTap = {
+                    onTap = { index ->
+                        if (!previewOnTap) mediaAt(index)?.let(onMediaClick)
+                    },
+                    onLongTap = { index ->
                         if (!useGalleryStyleSelection && selectedMedia.isEmpty()) {
-                            imagePreviewUri =
-                                (state.mappedMedia.getOrNull(it + 1) as? MediaItem.MediaViewItem)
-                                    ?.media?.uri
+                            imagePreviewUri = mediaAt(index)?.uri
                         }
                     },
-                    shouldHandleLongTap = useGalleryStyleSelection || selectedMedia.isNotEmpty(),
-                    tapEnabled = !previewOnTap
+                    shouldHandleLongTap = useGalleryStyleSelection || selectedMedia.isNotEmpty()
                 ),
             columns = MediaGridCells(animatedColumns),
             horizontalArrangement = MediaGridArrangement,
@@ -331,12 +330,7 @@ internal fun BoxScope.MediaPickerGrid(
                             ) {
                                 {
                                     hapticFeedback.longPress()
-                                    if (isChecked) {
-                                        val uris = item.data.mapTo(hashSetOf(), Media::uri)
-                                        selectedMedia.removeAll { it.uri in uris }
-                                    } else {
-                                        selectedMedia.addAll(item.data.filterNot { it.uri in selectionIndices })
-                                    }
+                                    onHeaderClick(item.data)
                                 }
                             } else null
                         )

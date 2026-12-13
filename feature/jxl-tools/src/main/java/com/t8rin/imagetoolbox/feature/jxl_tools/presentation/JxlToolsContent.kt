@@ -28,6 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
@@ -40,6 +41,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.AdaptiveLayoutScreen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.ShareButton
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.ExitWithoutSavingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.LoadingDialog
+import com.t8rin.imagetoolbox.core.ui.widget.sheets.ProcessImagesPreferenceSheet
 import com.t8rin.imagetoolbox.core.ui.widget.text.TopAppBarTitle
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.core.utils.isJxl
@@ -238,9 +240,19 @@ fun JxlToolsContent(
         },
         actions = {
             if (component.type is Screen.JxlTools.Type.JxlToImage) {
+                var editSheetData by remember {
+                    mutableStateOf(listOf<Uri>())
+                }
                 ShareButton(
-                    enabled = !component.isLoading && component.type != null,
-                    onShare = component::performSharing
+                    enabled = !component.isLoading && component.canSave,
+                    onShare = component::performSharing,
+                    onEdit = { editSheetData = component.selectedImageUris.map { it.toUri() } }
+                )
+                ProcessImagesPreferenceSheet(
+                    uris = editSheetData,
+                    visible = editSheetData.isNotEmpty(),
+                    onDismiss = { editSheetData = emptyList() },
+                    onNavigate = component.onNavigate
                 )
             }
         },

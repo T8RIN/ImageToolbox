@@ -572,6 +572,9 @@ class JxlToolsComponent @AssistedInject internal constructor(
         }
     }
 
+    val selectedImageUris: List<String>
+        get() = imageFrames.selectFrom(convertedImageUris)
+
     fun performSharing() {
         savingJob = trackProgress {
             _isSaving.value = true
@@ -634,7 +637,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
 
                 is Screen.JxlTools.Type.JxlToImage -> {
                     _left.value = -1
-                    val uris = imageFrames.selectFrom(convertedImageUris)
+                    val uris = selectedImageUris
                     if (uris.isNotEmpty()) {
                         shareProvider.shareUris(uris)
                         AppToastHost.showConfetti()
@@ -908,13 +911,7 @@ class JxlToolsComponent @AssistedInject internal constructor(
 
     val canSave: Boolean
         get() = when (val type = type) {
-            is Screen.JxlTools.Type.JxlToImage -> (imageFrames == ImageFrames.All)
-                .or(
-                    (imageFrames as? ImageFrames.ManualSelection)
-                        ?.framePositions
-                        ?.isNotEmpty() == true
-                )
-
+            is Screen.JxlTools.Type.JxlToImage -> imageFrames.isNotEmpty()
             is Screen.JxlTools.Type.JpegToJxl -> type.jpegImageUris.orEmpty().isNotEmpty()
             is Screen.JxlTools.Type.JxlToJpeg -> type.jxlImageUris.orEmpty().isNotEmpty()
             is Screen.JxlTools.Type.ImageToJxl -> type.imageUris.orEmpty().isNotEmpty()

@@ -137,8 +137,41 @@ fun ImagesPreviewWithSelection(
         }
     }
 
+    val selection = if (isPortrait || enableSelection) privateSelectedItems else {
+        remember { mutableStateOf(emptySet<Int>()) }
+    }
+
+    fun updateSelection(items: Set<Int>) {
+        if (selection.value == items) return
+        selection.value = items
+        onFrameSelectionChange(ImageFrames.ManualSelection(items.toList()))
+    }
+
+    val gridModifier = Modifier
+        .fillMaxSize()
+        .dragHandler(
+            key = enableSelection to imageUris,
+            lazyGridState = state,
+            isVertical = !isPortrait,
+            selection = { selection.value },
+            onSelectionChange = { initial, range ->
+                updateSelection(initial + range)
+            },
+            onTap = { key ->
+                if (isSelectionMode) {
+                    val items = selection.value
+                    updateSelection(if (key in items) items - key else items + key)
+                }
+                onItemClick(key - 1)
+            },
+            onLongTap = { key ->
+                if (isPortrait || enableSelection) onItemLongClick(key - 1)
+                else onItemClick(key - 1)
+            }
+        )
+
     val screenWidth = LocalScreenSize.current.width
-    val gridModifier = modifier ?: if (isPortrait) {
+    val boxModifier = modifier ?: if (isPortrait) {
         Modifier.height(
             (130.dp * imageUris.size).coerceAtMost(420.dp)
         )
@@ -166,25 +199,12 @@ fun ImagesPreviewWithSelection(
         } else Modifier
     )
 
-    Box(modifier = gridModifier) {
+    Box(modifier = boxModifier) {
         if (isPortrait) {
             LazyHorizontalGrid(
                 rows = GridCells.Adaptive(horizontalCellSize),
                 state = state,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .dragHandler(
-                        key = enableSelection to imageUris,
-                        lazyGridState = state,
-                        isVertical = false,
-                        selectedItems = privateSelectedItems,
-                        onSelectionChange = {
-                            onFrameSelectionChange(ImageFrames.ManualSelection(it.toList()))
-                        },
-                        tapEnabled = isSelectionMode,
-                        onTap = onItemClick,
-                        onLongTap = onItemLongClick
-                    ),
+                modifier = gridModifier,
                 verticalArrangement = Arrangement.spacedBy(
                     space = spacing,
                     alignment = if (isContentAlignToCenter) Alignment.CenterVertically
@@ -244,26 +264,7 @@ fun ImagesPreviewWithSelection(
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(verticalCellSize),
                 state = state,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .dragHandler(
-                        key = enableSelection to imageUris,
-                        lazyGridState = state,
-                        isVertical = true,
-                        selectedItems = if (enableSelection) {
-                            privateSelectedItems
-                        } else {
-                            remember { mutableStateOf(emptySet()) }
-                        },
-                        onSelectionChange = {
-                            onFrameSelectionChange(ImageFrames.ManualSelection(it.toList()))
-                        },
-                        tapEnabled = isSelectionMode,
-                        onTap = onItemClick,
-                        onLongTap = {
-                            if (enableSelection) onItemLongClick(it) else onItemClick(it)
-                        }
-                    ),
+                modifier = gridModifier,
                 verticalArrangement = Arrangement.spacedBy(
                     space = spacing,
                     alignment = if (isContentAlignToCenter) Alignment.CenterVertically

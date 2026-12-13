@@ -15,6 +15,8 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+
 buildscript {
     repositories {
         gradlePluginPortal()
@@ -39,6 +41,10 @@ buildscript {
 }
 
 allprojects {
+    tasks.withType<KotlinCompile>().configureEach {
+        compilerOptions.freeCompilerArgs.add("-Xreturn-value-checker=disable")
+    }
+
     configurations.configureEach {
         resolutionStrategy.dependencySubstitution {
             substitute(module("com.caverock:androidsvg-aar:1.4"))

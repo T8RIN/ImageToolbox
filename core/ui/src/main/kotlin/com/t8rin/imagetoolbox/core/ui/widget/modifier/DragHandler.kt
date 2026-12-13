@@ -25,7 +25,6 @@ import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.lazy.grid.LazyGridItemInfo
 import androidx.compose.foundation.lazy.grid.LazyGridState
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
@@ -44,7 +43,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import androidx.compose.ui.unit.toIntRect
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
-import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.longPress
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -59,27 +57,26 @@ import kotlinx.coroutines.launch
 Pass keys in the "[key]-index" format or provide itemIndex for stable keys.
  **/
 @SuppressLint("UnnecessaryComposedModifier")
-fun Modifier.dragHandler(
+fun <T : Any> Modifier.dragHandler(
     key: Any?,
     isVertical: Boolean,
     lazyGridState: LazyGridState,
-    selectedItems: MutableState<Set<Int>>,
-    onSelectionChange: (Set<Int>) -> Unit = {},
+    selection: () -> T,
+    onSelectionChange: (T, IntRange) -> Unit,
     enabled: Boolean = true,
     onTap: (Int) -> Unit = {},
     onLongTap: (Int) -> Unit = {},
     shouldHandleLongTap: Boolean = true,
-    tapEnabled: Boolean = true,
     itemIndex: (LazyGridItemInfo) -> Int? = {
         it.key.toString().takeLastWhile { char -> char != '-' }.toIntOrNull()
     }
 ): Modifier = this.composed {
     val haptics = LocalHapticFeedback.current
     val currentItemIndex by rememberUpdatedState(itemIndex)
+    val currentSelection by rememberUpdatedState(selection)
     val currentOnSelectionChange by rememberUpdatedState(onSelectionChange)
     val currentOnTap by rememberUpdatedState(onTap)
     val currentOnLongTap by rememberUpdatedState(onLongTap)
-    val shouldSelectOnTap by rememberUpdatedState(tapEnabled)
     val shouldSelectOnLongTap by rememberUpdatedState(shouldHandleLongTap)
     val isRtl = !isVertical && LocalLayoutDirection.current == LayoutDirection.Rtl
 
@@ -97,14 +94,8 @@ fun Modifier.dragHandler(
                             currentItemIndex
                         )
                         ?.let { key ->
-                            if (shouldSelectOnTap) {
-                                val newItems = selectedItems.update {
-                                    if (key in it) it - key else it + key
-                                }
-                                currentOnSelectionChange(newItems)
-                            }
                             haptics.longPress()
-                            currentOnTap(key - 1)
+                            currentOnTap(key)
                         }
                 }
             }
@@ -114,8 +105,8 @@ fun Modifier.dragHandler(
                 coroutineScope {
                     var initialKey: Int? = null
                     var currentKey: Int? = null
-                    var initialSelection = emptySet<Int>()
-                    var dragPosition: Offset?
+                    var initialSelection: T? = null
+                    var dragPosition = Offset.Zero
                     var autoScrollSpeed = 0f
                     var autoScrollJob: Job? = null
 
@@ -126,21 +117,35 @@ fun Modifier.dragHandler(
                         if (currentKey == key) return
                         currentKey = key
 
-                        val newItems = initialSelection + (minOf(initial, key)..maxOf(initial, key))
-                        if (selectedItems.value != newItems) {
-                            selectedItems.value = newItems
-                            currentOnSelectionChange(newItems)
+                        currentOnSelectionChange(
+                            initialSelection ?: return,
+                            minOf(initial, key)..maxOf(initial, key)
+                        )
+                    }
+
+                    fun updateAutoScroll(speed: Float) {
+                        autoScrollSpeed = speed
+                        if (speed == 0f) {
+                            autoScrollJob?.cancel()
+                            autoScrollJob = null
+                        } else if (autoScrollJob == null) {
+                            autoScrollJob = launch {
+                                while (isActive) {
+                                    lazyGridState.scroll(MutatePriority.PreventUserInput) {
+                                        scrollBy(autoScrollSpeed)
+                                    }
+                                    updateSelection(dragPosition)
+                                    delay(10)
+                                }
+                            }
                         }
                     }
 
                     fun stopDrag() {
                         initialKey = null
                         currentKey = null
-                        initialSelection = emptySet()
-                        dragPosition = null
-                        autoScrollSpeed = 0f
-                        autoScrollJob?.cancel()
-                        autoScrollJob = null
+                        initialSelection = null
+                        updateAutoScroll(0f)
                     }
 
                     detectDragGesturesAfterLongPressInInitialPass(
@@ -154,29 +159,12 @@ fun Modifier.dragHandler(
                             if (shouldSelectOnLongTap) {
                                 initialKey = key
                                 currentKey = key
-                                initialSelection = selectedItems.value
-                                dragPosition = position
-                                if (key !in initialSelection) {
-                                    val newItems = initialSelection + key
-                                    selectedItems.value = newItems
-                                    currentOnSelectionChange(newItems)
-                                }
-
-                                autoScrollJob = launch {
-                                    lazyGridState.scroll(MutatePriority.PreventUserInput) {
-                                        while (isActive) {
-                                            val speed = autoScrollSpeed
-                                            if (speed != 0f) {
-                                                scrollBy(speed)
-                                                dragPosition?.let(::updateSelection)
-                                            }
-                                            delay(10)
-                                        }
-                                    }
-                                }
+                                val selected = currentSelection()
+                                initialSelection = selected
+                                currentOnSelectionChange(selected, key..key)
                             }
                             haptics.longPress()
-                            currentOnLongTap(key - 1)
+                            currentOnLongTap(key)
                             true
                         },
                         onDragCancel = ::stopDrag,
@@ -196,13 +184,14 @@ fun Modifier.dragHandler(
                                 val distFromTop = if (isVertical) {
                                     position.y
                                 } else position.x
-                                autoScrollSpeed = when {
+                                val speed = when {
                                     distFromBottom < autoScrollThreshold -> autoScrollThreshold - distFromBottom
                                     distFromTop < autoScrollThreshold -> -(autoScrollThreshold - distFromTop)
                                     else -> 0f
                                 }
 
                                 updateSelection(position)
+                                updateAutoScroll(speed)
                             }
                         }
                     )
