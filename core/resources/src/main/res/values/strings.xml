@@ -2226,6 +2226,8 @@
     <string name="open_edit_instead_of_preview_sub">When you select image to open (preview) in ImageToolbox, edit selection sheet will be opened instead of previewing</string>
     <string name="document_scanner">Document Scanner</string>
     <string name="document_scanner_sub">Scan documents and create PDF or separate images from them</string>
+    <string name="google_play_services">Google Play services</string>
+    <string name="play_services_unavailable">A Google Play module couldn’t load. Some features may be unavailable. You can still scan documents with the built-in scanner.</string>
     <string name="click_to_start_scanning">Click to start scanning</string>
     <string name="start_scanning">Start Scanning</string>
     <string name="save_as_pdf">Save As Pdf</string>

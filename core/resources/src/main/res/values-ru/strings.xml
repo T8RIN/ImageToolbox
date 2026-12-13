@@ -1247,6 +1247,8 @@
     <string name="open_edit_instead_of_preview_sub">Когда вы выбираете изображение для открытия (предварительного просмотра) в ImageToolbox, вместо предварительного просмотра откроется лист редактирования выбора</string>
     <string name="document_scanner">Сканер документов</string>
     <string name="document_scanner_sub">Сканируйте документы и создавайте из них PDF или отдельные изображения</string>
+    <string name="google_play_services">Сервисы Google Play</string>
+    <string name="play_services_unavailable">Не удалось загрузить модуль Google Play. Некоторые функции могут быть недоступны. Для документов будет использоваться встроенный сканер.</string>
     <string name="click_to_start_scanning">Нажмите, чтобы начать сканирование</string>
     <string name="start_scanning">Начать сканирование</string>
     <string name="save_as_pdf">Сохранить как PDF</string>

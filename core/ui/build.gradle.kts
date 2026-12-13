@@ -104,8 +104,9 @@ dependencies {
     "marketImplementation"(libs.app.update)
     "marketImplementation"(libs.app.update.ktx)
 
+    "marketImplementation"(libs.kotlinx.coroutines.play.services)
     "marketImplementation"(libs.mlkit.document.scanner)
-    "fossImplementation"(projects.lib.documentscanner)
+    implementation(projects.lib.documentscanner)
 
     "marketImplementation"(libs.quickie.bundled)
     "fossImplementation"(libs.quickie.foss)

@@ -38,7 +38,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
-import com.t8rin.imagetoolbox.core.domain.utils.Flavor
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.AddPhotoAlt
@@ -88,20 +87,22 @@ fun DocumentScannerContent(
         onSuccess = component::savePdfTo
     )
 
+    var addingPages by rememberSaveable { mutableStateOf(false) }
     val documentScanner = rememberDocumentScanner {
-        if (Flavor.isFoss()) {
+        if (addingPages || it.pdfUri == null) {
             component.addScanResult(it)
         } else {
             component.parseScanResult(it)
         }
     }
 
-    val additionalDocumentScanner = rememberDocumentScanner {
-        component.addScanResult(it)
+    val startScan = {
+        addingPages = false
+        documentScanner.scan()
     }
 
     AutoFilePicker(
-        onAutoPick = documentScanner::scan,
+        onAutoPick = startScan,
         isPickedAlready = false
     )
 
@@ -128,8 +129,11 @@ fun DocumentScannerContent(
             uris = component.uris,
             isPortrait = true,
             onRemoveUri = component::removeImageUri,
-            onAddUris = additionalDocumentScanner::scan,
-            isAddUrisVisible = !Flavor.isFoss(),
+            onAddUris = {
+                addingPages = true
+                documentScanner.scan()
+            },
+            isAddUrisVisible = importImages == null,
             onClickUri = { uri ->
                 selectedUriForPreview = uri
             }
@@ -162,7 +166,7 @@ fun DocumentScannerContent(
         addHorizontalCutoutPaddingIfNoPreview = false,
         noDataControls = {
             FileNotPickedWidget(
-                onPickFile = documentScanner::scan,
+                onPickFile = startScan,
                 text = stringResource(R.string.click_to_start_scanning)
             )
         },
@@ -258,7 +262,7 @@ fun DocumentScannerContent(
             }
             BottomButtonsBlock(
                 isNoData = component.uris.isEmpty(),
-                onSecondaryButtonClick = documentScanner::scan,
+                onSecondaryButtonClick = startScan,
                 secondaryButtonIcon = Icons.Rounded.DocumentScanner,
                 secondaryButtonText = stringResource(R.string.start_scanning),
                 onPrimaryButtonClick = {

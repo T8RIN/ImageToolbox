@@ -152,18 +152,19 @@ class DocumentScannerActivityTest {
                 instrumentation.targetContext,
                 DocumentScannerActivity::class.java
             )
-            ActivityScenario.launchActivityForResult<DocumentScannerActivity>(intent).use { scanner ->
-                val result = scanner.result
+            ActivityScenario.launchActivityForResult<DocumentScannerActivity>(intent)
+                .use { scanner ->
+                    val result = scanner.result
 
-                assertEquals(1, camera.hits)
-                assertEquals(Activity.RESULT_OK, result.resultCode)
-                assertTrue(
-                    result.resultData.getStringExtra("error")
-                        .orEmpty()
-                        .contains("unable to read captured image: Unable to decode image")
-                )
-                assertNull(result.resultData.getStringArrayListExtra("croppedImageResults"))
-            }
+                    assertEquals(1, camera.hits)
+                    assertEquals(Activity.RESULT_OK, result.resultCode)
+                    assertTrue(
+                        result.resultData.getStringExtra("error")
+                            .orEmpty()
+                            .contains("unable to read captured image: Unable to decode image")
+                    )
+                    assertNull(result.resultData.getStringArrayListExtra("croppedImageResults"))
+                }
         } finally {
             instrumentation.removeMonitor(camera)
         }
