@@ -251,34 +251,26 @@ class FormatConversionComponent @AssistedInject internal constructor(
     fun setQuality(quality: Quality) {
         val coercedQuality = quality.coerceIn(imageInfo.imageFormat)
         if (_imageInfo.value.quality != coercedQuality) {
-            beginPendingHistoryTransaction()
-            _imageInfo.value = _imageInfo.value.copy(quality = coercedQuality)
-            debouncedImageCalculation {
-                checkBitmapAndUpdate()
+            updateWithHistory {
+                _imageInfo.value = _imageInfo.value.copy(quality = coercedQuality)
+                debouncedImageCalculation {
+                    checkBitmapAndUpdate()
+                }
             }
-            registerChanges()
-            schedulePendingHistoryCommit()
         }
     }
 
     fun setImageFormat(imageFormat: ImageFormat) {
         if (_imageInfo.value.imageFormat != imageFormat) {
-            if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-                finalizePendingHistoryTransaction()
+            updateWithHistory(isFormatChange = true) {
+                _imageInfo.value = _imageInfo.value.copy(
+                    imageFormat = imageFormat,
+                    quality = imageInfo.quality.coerceIn(imageFormat)
+                )
+                debouncedImageCalculation {
+                    checkBitmapAndUpdate()
+                }
             }
-            beginPendingHistoryTransaction(
-                mode = PendingHistoryMode.FormatChange,
-                commitDelayMillis = formatHistoryTransactionDebounce
-            )
-            _imageInfo.value = _imageInfo.value.copy(
-                imageFormat = imageFormat,
-                quality = imageInfo.quality.coerceIn(imageFormat)
-            )
-            debouncedImageCalculation {
-                checkBitmapAndUpdate()
-            }
-            registerChanges()
-            schedulePendingHistoryCommit()
         }
     }
 

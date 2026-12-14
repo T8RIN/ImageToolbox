@@ -166,6 +166,27 @@ class AssistantKnowledgeInstrumentedTest {
     }
 
     @Test
+    fun modelNamesFindTheWorkflowThatUsesThem() = runBlocking {
+        val failures = mutableListOf<String>()
+        listOf(
+            "Как распознать формулу LaTeX?" to "ocr-latex",
+            "Pix2Text INT8" to "ocr-latex",
+            "Как убрать царапины со старого фото?" to "ai-scratches",
+            "Informative Drawings" to "ai-line-art",
+            "Изображения в GIF с RIFE" to "gif-from-images",
+            "LightGlue" to "stitching-modes",
+            "ViTMatte" to "background-edges",
+            "Compare images with LPIPS" to "compare-preview",
+            "LPIPS в лаборатории сжатия" to "compression-lab"
+        ).forEach { [query, tipId] ->
+            val answer = knowledge.retrieve(AssistantRequest(query), queries = listOf(query))
+            val ids = answer.references.map { it.tipId }
+            if (tipId !in ids) failures.add("$query -> $ids")
+        }
+        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    @Test
     fun transparencyFactsComeFromTheActualExportCapabilities() = runBlocking {
         val request =
             AssistantRequest("Which image formats preserve transparency?", language = "en")

@@ -17,15 +17,18 @@
 
 package com.t8rin.imagetoolbox.feature.draw.presentation.components
 
-import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.graphics.Bitmap
 import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.MotionEvent
-import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.isPopup
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.v2.runAndroidComposeUiTest
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -33,6 +36,7 @@ import com.t8rin.imagetoolbox.core.domain.model.ColorModel
 import com.t8rin.imagetoolbox.core.domain.model.GradientFill
 import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
 import com.t8rin.imagetoolbox.core.domain.model.pt
+import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawMode
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.applySpotHeal
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.combineSpotHealPaths
@@ -55,20 +59,31 @@ class LiveDrawPreviewTest {
         assertTrue(message, condition())
     }
 
+    private val LiveDrawTestActivity.isDrawerReady: Boolean
+        get() = hasWindowFocus() && ready && bounds.width > 0 && frame != null
+
     private fun withDrawer(test: (LiveDrawTestActivity) -> Unit) {
         val activity = instrumentation.startActivitySync(
             Intent(instrumentation.targetContext, LiveDrawTestActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         ) as LiveDrawTestActivity
         try {
-            await("Drawer did not initialize") {
-                activity.hasWindowFocus() && activity.ready && activity.bounds.width > 0 && activity.frame != null
-            }
+            await("Drawer did not initialize") { activity.isDrawerReady }
             instrumentation.waitForIdleSync()
             test(activity)
         } finally {
             instrumentation.runOnMainSync { LiveDrawTestActivity.current?.finish() }
         }
+    }
+
+    private fun LiveDrawTestActivity.updateBrush(change: LiveDrawTestActivity.() -> Unit) {
+        val applied = CountDownLatch(1)
+        instrumentation.runOnMainSync {
+            onSettingsApplied = applied::countDown
+            change()
+        }
+        assertTrue("Brush settings were not applied", applied.await(5, TimeUnit.SECONDS))
+        instrumentation.waitForIdleSync()
     }
 
     private fun event(activity: LiveDrawTestActivity, action: Int, x: Float, y: Float, down: Long) {
@@ -82,18 +97,39 @@ class LiveDrawPreviewTest {
         SystemClock.sleep(40)
     }
 
-    private fun cancelHealing(manual: Boolean) = withDrawer { activity ->
+    private fun cancelHealing(
+        manual: Boolean
+    ) = runAndroidComposeUiTest<LiveDrawTestActivity> {
+        val activity = checkNotNull(activity)
+        waitUntil("Drawer did not initialize", 10_000) { activity.isDrawerReady }
+
         fun stroke(y: Float) {
             val down = SystemClock.uptimeMillis()
             event(activity, MotionEvent.ACTION_DOWN, .2f, y, down)
+            mainClock.advanceTimeByFrame()
             for (step in 1..8) {
                 event(activity, MotionEvent.ACTION_MOVE, .2f + step * .075f, y, down)
+                mainClock.advanceTimeByFrame()
             }
             event(activity, MotionEvent.ACTION_UP, .8f, y, down)
         }
 
+        fun heal(y: Float) {
+            stroke(y)
+            if (manual) {
+                waitUntil("Manual mask did not finish", 10_000) {
+                    activity.ready && activity.paths.lastOrNull()?.isPendingSpotHeal == true
+                }
+                runOnIdle {
+                    activity.paths = activity.paths.applySpotHeal(DrawMode.SpotHeal())
+                }
+            }
+        }
+
         stroke(.3f)
-        await("Initial drawing did not finish") { activity.ready && activity.readyPaths?.size == 1 }
+        waitUntil("Initial drawing did not finish", 10_000) {
+            activity.ready && activity.readyPaths?.size == 1
+        }
         val original = activity.frame!!.copy(Bitmap.Config.ARGB_8888, false)
         val prefix = activity.paths
         val entered = CountDownLatch(1)
@@ -108,67 +144,29 @@ class LiveDrawPreviewTest {
             }
         }
         try {
-            instrumentation.runOnMainSync {
+            runOnIdle {
                 activity.mode = DrawMode.SpotHeal()
                 activity.manualHealing = manual
             }
-            instrumentation.waitForIdleSync()
-            stroke(.7f)
-            if (manual) {
-                await("Manual mask did not finish") {
-                    activity.ready && activity.paths.lastOrNull()?.isPendingSpotHeal == true
-                }
-                instrumentation.runOnMainSync {
-                    activity.paths = activity.paths.applySpotHeal(DrawMode.SpotHeal())
-                }
-            }
-            assertTrue("Healing did not start", entered.await(5, TimeUnit.SECONDS))
-            SystemClock.sleep(300)
+            waitForIdle()
+            heal(.7f)
+            waitUntil("Healing did not start", 5_000) { entered.count == 0L }
+            onAllNodes(isPopup()).assertCountEquals(1)
             instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
-            val cancel = activity.getString(com.t8rin.imagetoolbox.core.resources.R.string.cancel)
-            val automation = instrumentation.uiAutomation
-            automation.serviceInfo = automation.serviceInfo.apply {
-                flags = flags or AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
-            }
-            fun findCancel(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
-                node ?: return null
-                if (node.isVisibleToUser && node.text?.toString() == cancel) return node
-                for (index in 0 until node.childCount) {
-                    findCancel(node.getChild(index))?.let { return it }
-                }
-                return null
-            }
-
-            fun cancelButton() = automation.windows.firstNotNullOfOrNull { findCancel(it.root) }
-            await("Cancel confirmation did not appear") { cancelButton() != null }
-            var button = checkNotNull(cancelButton())
-            while (!button.isClickable && button.parent != null) button = button.parent
-            assertTrue(
-                "Cancel button did not respond",
-                button.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-            )
-            await("Cancel did not remove the active heal") { activity.paths == prefix }
-            await("Cancel did not restore the drawing while healing was still running") {
+            val cancel = activity.getString(R.string.cancel)
+            onNodeWithText(cancel).performClick()
+            onAllNodes(isPopup()).assertCountEquals(0)
+            waitUntil(
+                "Cancel did not restore the drawing while healing was still running",
+                10_000
+            ) {
                 activity.ready && activity.readyPaths == prefix && original.sameAs(activity.frame)
             }
-            SystemClock.sleep(600)
-            assertEquals(
-                "The native operation finished before cancellation was checked",
-                1L,
-                release.count
-            )
+            assertEquals("Cancelled operation is no longer running", 1L, finished.count)
             activity.beforeFiltering = null
             assertEquals(prefix, activity.paths)
-            stroke(.5f)
-            if (manual) {
-                await("New mask did not finish") {
-                    activity.ready && activity.paths.lastOrNull()?.isPendingSpotHeal == true
-                }
-                instrumentation.runOnMainSync {
-                    activity.paths = activity.paths.applySpotHeal(DrawMode.SpotHeal())
-                }
-            }
-            await("A new heal could not be applied after cancellation") {
+            heal(.5f)
+            waitUntil("A new heal could not be applied after cancellation", 10_000) {
                 activity.ready && activity.readyPaths?.size == 2 && activity.frame!!.let {
                     it.getPixel(it.width / 2, it.height / 2) == android.graphics.Color.CYAN
                 }
@@ -176,7 +174,7 @@ class LiveDrawPreviewTest {
             val healed = activity.frame!!.copy(Bitmap.Config.ARGB_8888, false)
             release.countDown()
             assertTrue("Cancelled operation did not finish", finished.await(5, TimeUnit.SECONDS))
-            SystemClock.sleep(300)
+            waitForIdle()
             assertTrue(
                 "Cancelled healing appeared after it finished",
                 healed.sameAs(activity.frame)
@@ -210,15 +208,12 @@ class LiveDrawPreviewTest {
             for (step in 1..16) {
                 event(activity, MotionEvent.ACTION_MOVE, .1f + step * .05f, .45f, down)
             }
-            SystemClock.sleep(200)
-            val first = activity.frame!!.copy(Bitmap.Config.ARGB_8888, false)
-            val x = first.width / 4
-            val y = (first.height * .45f).toInt()
-            val before = first.getPixel(x, y)
-            assertTrue(
-                "The first highlighter segment is missing",
-                before != android.graphics.Color.WHITE
-            )
+            val x = activity.frame!!.width / 4
+            val y = (activity.frame!!.height * .45f).toInt()
+            await("The first highlighter segment is missing") {
+                activity.frame!!.getPixel(x, y) != android.graphics.Color.WHITE
+            }
+            val before = activity.frame!!.getPixel(x, y)
             for (step in 1..7) {
                 event(activity, MotionEvent.ACTION_MOVE, .9f, .45f + step * .05f, down)
             }
@@ -231,7 +226,13 @@ class LiveDrawPreviewTest {
                     down
                 )
             }
-            SystemClock.sleep(200)
+            await("The highlighter did not cross the first segment") {
+                val frame = activity.frame!!
+                frame.getPixel(
+                    frame.width / 5,
+                    (frame.height * .1875f).toInt()
+                ) != android.graphics.Color.WHITE
+            }
             assertEquals(
                 "Live crossing recoloured untouched ink",
                 before,
@@ -255,7 +256,6 @@ class LiveDrawPreviewTest {
             await("Redo changed the crossing") {
                 activity.ready && activity.readyPaths == paths && finished.sameAs(activity.frame)
             }
-            first.recycle()
             finished.recycle()
         }
 
@@ -437,13 +437,12 @@ class LiveDrawPreviewTest {
     @Test
     fun drawingAnotherTranslucentGradientDoesNotDuplicateThePreviousStroke() =
         withDrawer { activity ->
-            instrumentation.runOnMainSync {
-                activity.mode = DrawMode.Pen
-                activity.gradient = GradientPalette.SoftRainbow
-                activity.alpha = .4f
-                activity.softness = 8.pt
+            activity.updateBrush {
+                mode = DrawMode.Pen
+                gradient = GradientPalette.SoftRainbow
+                alpha = .4f
+                softness = 8.pt
             }
-            SystemClock.sleep(300)
             fun stroke(y: Float, inspect: (() -> Unit)? = null) {
                 val down = SystemClock.uptimeMillis()
                 event(activity, MotionEvent.ACTION_DOWN, .15f, y, down)
@@ -475,13 +474,12 @@ class LiveDrawPreviewTest {
 
     @Test
     fun switchingBrushAndWidthNeverRepaintsACompletedGradient() = withDrawer { activity ->
-        instrumentation.runOnMainSync {
-            activity.mode = DrawMode.Pen
-            activity.gradient = GradientPalette.SoftRainbow
-            activity.alpha = .4f
-            activity.softness = 8.pt
+        activity.updateBrush {
+            mode = DrawMode.Pen
+            gradient = GradientPalette.SoftRainbow
+            alpha = .4f
+            softness = 8.pt
         }
-        SystemClock.sleep(300)
         val down = SystemClock.uptimeMillis()
         event(activity, MotionEvent.ACTION_DOWN, .15f, .25f, down)
         for (step in 1..12) event(activity, MotionEvent.ACTION_MOVE, .15f + step * .05f, .25f, down)
@@ -495,10 +493,11 @@ class LiveDrawPreviewTest {
             }
         }
         for (mode in DrawMode.entries) {
-            instrumentation.runOnMainSync { activity.mode = mode; activity.width = 130.pt }
-            SystemClock.sleep(150)
-            instrumentation.runOnMainSync { activity.width = 20.pt }
-            SystemClock.sleep(150)
+            activity.updateBrush {
+                this.mode = mode
+                width = 130.pt
+            }
+            activity.updateBrush { width = 20.pt }
         }
         activity.observeFrame = null
         assertTrue("Changing tools repainted completed ink: $differences", differences.isEmpty())
@@ -512,8 +511,11 @@ class LiveDrawPreviewTest {
             }
         }
         for (size in listOf(208.dp, 256.dp, 224.dp, 256.dp)) {
+            val previousWidth = activity.frame!!.width
             instrumentation.runOnMainSync { activity.viewport = size }
-            SystemClock.sleep(300)
+            await("Drawer did not resize to $size") {
+                activity.ready && activity.frame!!.width != previousWidth
+            }
         }
         activity.observeFrame = null
         assertTrue("Resizing displayed a stale stroke: $differences", differences.isEmpty())
@@ -524,11 +526,10 @@ class LiveDrawPreviewTest {
 
     @Test
     fun changingBrushSettingsCannotKeepTheDiscardedLiveStrokeOnScreen() = withDrawer { activity ->
-        instrumentation.runOnMainSync {
-            activity.mode = DrawMode.Pen
-            activity.gradient = GradientPalette.SoftRainbow
+        activity.updateBrush {
+            mode = DrawMode.Pen
+            gradient = GradientPalette.SoftRainbow
         }
-        SystemClock.sleep(300)
         val down = SystemClock.uptimeMillis()
         event(activity, MotionEvent.ACTION_DOWN, .15f, .5f, down)
         try {
@@ -722,11 +723,10 @@ class LiveDrawPreviewTest {
     fun rotationRetainsHealingAndUndoRedoHistory() = withDrawer { initial ->
         var activity = initial
         fun stroke(mode: DrawMode, y: Float) {
-            instrumentation.runOnMainSync {
-                activity.mode = mode
-                activity.gradient = GradientPalette.SoftRainbow.takeIf { mode is DrawMode.Pen }
+            activity.updateBrush {
+                this.mode = mode
+                gradient = GradientPalette.SoftRainbow.takeIf { mode is DrawMode.Pen }
             }
-            SystemClock.sleep(250)
             val count = activity.paths.size
             val down = SystemClock.uptimeMillis()
             event(activity, MotionEvent.ACTION_DOWN, .15f, y, down)
@@ -832,21 +832,19 @@ class LiveDrawPreviewTest {
                 event(activity, MotionEvent.ACTION_UP, .8f, y, down)
                 await("Gradient did not commit") { activity.ready && activity.readyPaths?.size == count + 1 }
             }
-            instrumentation.runOnMainSync {
-                activity.gradient = GradientPalette.SoftRainbow
-                activity.gradientLength = .25f
+            activity.updateBrush {
+                gradient = GradientPalette.SoftRainbow
+                gradientLength = .25f
             }
-            SystemClock.sleep(200)
             stroke(.25f)
             val first = activity.frame!!.copy(Bitmap.Config.ARGB_8888, false)
-            instrumentation.runOnMainSync {
-                activity.gradient = GradientPalette.Custom(
+            activity.updateBrush {
+                gradient = GradientPalette.Custom(
                     listOf(0x40FF4500, 0xCF39DDFF.toInt(), 0x805522FF.toInt()).map(::ColorModel)
                 )
-                activity.gradientLength = .1f
-                activity.gradientMirrored = true
+                gradientLength = .1f
+                gradientMirrored = true
             }
-            SystemClock.sleep(200)
             assertTrue("Changing length repainted existing ink", first.sameAs(activity.frame))
             stroke(.7f)
             val paths = activity.paths

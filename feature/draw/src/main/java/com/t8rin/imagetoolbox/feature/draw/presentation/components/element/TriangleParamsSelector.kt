@@ -24,18 +24,11 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.t8rin.imagetoolbox.core.ui.utils.helper.toColor
-import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawPathMode
-import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.updateOutlined
-import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.updateOutlinedGradientGeometry
 
 @Composable
 internal fun TriangleParamsSelector(
@@ -50,23 +43,8 @@ internal fun TriangleParamsSelector(
     ) {
         Column {
             OutlinedFillColorSelector(
-                value = value.outlinedFillColor?.toColor(),
-                gradientPalette = value.outlinedFillGradientPalette,
-                gradientGeometry = value.outlinedFillGradientGeometry,
-                onGradientGeometryChange = {
-                    onValueChange(value.updateOutlinedGradientGeometry(it))
-                },
-                onGradientPaletteChange = {
-                    onValueChange(value.updateOutlined(fillGradientPalette = it))
-                },
-                onValueChange = {
-                    onValueChange(value.updateOutlined(it))
-                },
-                shape = ShapeDefaults.default,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp),
-                containerColor = MaterialTheme.colorScheme.surface,
+                value = value,
+                onValueChange = onValueChange
             )
             Spacer(Modifier.height(8.dp))
         }

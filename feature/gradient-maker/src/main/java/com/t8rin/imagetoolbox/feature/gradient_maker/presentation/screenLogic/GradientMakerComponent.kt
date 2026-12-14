@@ -394,13 +394,7 @@ class GradientMakerComponent @AssistedInject internal constructor(
 
     fun setImageFormat(imageFormat: ImageFormat) {
         if (_imageFormat.value != imageFormat) {
-            if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-                finalizePendingHistoryTransaction()
-            }
-            updateWithHistory(
-                mode = PendingHistoryMode.FormatChange,
-                commitDelayMillis = formatHistoryTransactionDebounce
-            ) {
+            updateWithHistory(isFormatChange = true) {
                 _imageFormat.update { imageFormat }
             }
         }
@@ -837,20 +831,6 @@ class GradientMakerComponent @AssistedInject internal constructor(
 
     fun setShowOriginal(value: Boolean) {
         _showOriginal.update { value }
-    }
-
-    private fun updateWithHistory(
-        mode: PendingHistoryMode? = null,
-        commitDelayMillis: Long = historyTransactionDebounce,
-        action: () -> Unit
-    ) {
-        beginPendingHistoryTransaction(
-            mode = mode,
-            commitDelayMillis = commitDelayMillis
-        )
-        action()
-        registerChanges()
-        schedulePendingHistoryCommit()
     }
 
     override fun currentHistorySnapshot(): HistorySnapshot = HistorySnapshot(

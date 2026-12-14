@@ -288,6 +288,8 @@ interface SettingsInteractor : SimpleSettingsInteractor {
 
     suspend fun toggleAutoHdr()
 
+    suspend fun toggleImageSmoothing()
+
     suspend fun toggleUseOpaqueImageViewerBackground()
 
     suspend fun toggleCanEnterPresetsByTextField()

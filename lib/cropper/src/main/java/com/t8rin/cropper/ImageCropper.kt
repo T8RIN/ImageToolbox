@@ -111,7 +111,6 @@ fun ImageCropper(
         modifier = modifier.clipToBounds(),
         contentScale = resolvedCropProperties.contentScale,
         contentDescription = contentDescription,
-        filterQuality = filterQuality,
         imageBitmap = imageBitmap,
         drawImage = false
     ) {
@@ -352,6 +351,7 @@ fun ImageCropper(
         ImageCropper(
             modifier = imageModifier,
             imageBitmap = imageBitmap,
+            filterQuality = filterQuality,
             containerWidth = containerWidth,
             containerHeight = containerHeight,
             imageWidthPx = imageWidthPx,
@@ -373,6 +373,7 @@ fun ImageCropper(
 private fun ImageCropper(
     modifier: Modifier,
     imageBitmap: ImageBitmap,
+    filterQuality: FilterQuality,
     containerWidth: Dp,
     containerHeight: Dp,
     imageWidthPx: Int,
@@ -398,6 +399,7 @@ private fun ImageCropper(
             ImageCropperImpl(
                 modifier = modifier,
                 imageBitmap = imageBitmap,
+                filterQuality = filterQuality,
                 containerWidth = containerWidth,
                 containerHeight = containerHeight,
                 imageWidthPx = imageWidthPx,
@@ -419,6 +421,7 @@ private fun ImageCropper(
 private fun ImageCropperImpl(
     modifier: Modifier,
     imageBitmap: ImageBitmap,
+    filterQuality: FilterQuality,
     containerWidth: Dp,
     containerHeight: Dp,
     imageWidthPx: Int,
@@ -439,6 +442,7 @@ private fun ImageCropperImpl(
         ImageDrawCanvas(
             modifier = modifier,
             imageBitmap = imageBitmap,
+            filterQuality = filterQuality,
             imageWidth = imageWidthPx,
             imageHeight = imageHeightPx
         )

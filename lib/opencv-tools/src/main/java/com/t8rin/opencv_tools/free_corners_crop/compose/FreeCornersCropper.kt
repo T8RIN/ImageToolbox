@@ -51,6 +51,7 @@ import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
@@ -97,6 +98,7 @@ fun FreeCornersCropper(
     state: FreeCornersCropperState = rememberFreeCornersCropperState(),
     onTransformationCommitted: () -> Unit = {},
     modifier: Modifier = Modifier,
+    filterQuality: FilterQuality = FilterQuality.Low,
     showMagnifier: Boolean = true,
     handlesSize: Dp = 8.dp,
     frameStrokeWidth: Dp = 1.2.dp,
@@ -497,6 +499,7 @@ fun FreeCornersCropper(
 
         Image(
             bitmap = imageBitmap,
+            filterQuality = filterQuality,
             contentDescription = null,
             modifier = Modifier
                 .padding(internalPaddingDp)

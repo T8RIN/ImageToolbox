@@ -227,26 +227,22 @@ class ArchiveToolsComponent @AssistedInject internal constructor(
         if (format == this.format) return
         if (!format.supportsMultipleFiles && uris.size > 1) return
         _format.update { format }
-        if (!canProtectWithPassword) {
-            _protectWithPassword.update { false }
-            _passphrase.update { "" }
-        }
-        registerChanges()
+        onCompressionChanged()
     }
 
     fun setZipCompressionMethod(method: ZipCompressionMethod) {
         if (method == zipCompressionMethod) return
         _zipCompressionMethod.update { method }
-        if (!canProtectWithPassword) {
-            _protectWithPassword.update { false }
-            _passphrase.update { "" }
-        }
-        registerChanges()
+        onCompressionChanged()
     }
 
     fun setSevenZipCompressionMethod(method: SevenZipCompressionMethod) {
         if (method == sevenZipCompressionMethod) return
         _sevenZipCompressionMethod.update { method }
+        onCompressionChanged()
+    }
+
+    private fun onCompressionChanged() {
         if (!canProtectWithPassword) {
             _protectWithPassword.update { false }
             _passphrase.update { "" }

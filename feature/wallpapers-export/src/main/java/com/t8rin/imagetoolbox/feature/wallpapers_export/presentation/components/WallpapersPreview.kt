@@ -59,6 +59,7 @@ import com.t8rin.imagetoolbox.core.ui.theme.White
 import com.t8rin.imagetoolbox.core.ui.theme.mixedContainer
 import com.t8rin.imagetoolbox.core.ui.theme.onMixedContainer
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
+import com.t8rin.imagetoolbox.core.ui.utils.helper.Default
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.MediaCheckBox
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
@@ -170,7 +171,7 @@ private fun RowScope.WallpaperItem(
                             )
                             .clip(ShapeDefaults.small)
                             .hapticsClickable(onClick = onClick),
-                        filterQuality = FilterQuality.None,
+                        filterQuality = FilterQuality.Default,
                         contentScale = ContentScale.Crop
                     )
 

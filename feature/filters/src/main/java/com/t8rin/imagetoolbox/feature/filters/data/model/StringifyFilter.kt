@@ -55,11 +55,7 @@ internal class StringifyFilter(
                 gmicInteger(R.string.gmic_param_smoothness, 2, 0f..10f),
                 gmicInteger(R.string.levels, 32, 2f..64f),
                 gmicNumber(R.string.gmic_param_sampling_rate, 20, 0f..100f),
-                gmicSelection(
-                    R.string.gmic_param_link,
-                    "ThreePoints",
-                    listOf("TwoPoints", "ThreePoints", "FourPoints", "AllPoints")
-                ),
+                gmicSelection(R.string.gmic_param_link, StringLink.ThreePoints),
                 gmicNumber(R.string.offset, 100, 0f..100f),
                 gmicInteger(R.string.threshold, 32, 0f..1024f),
                 gmicNumber(R.string.opacity, 20, 0f..100f),

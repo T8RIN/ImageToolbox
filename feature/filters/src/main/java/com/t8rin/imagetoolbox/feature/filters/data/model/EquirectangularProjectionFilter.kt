@@ -45,11 +45,7 @@ internal class EquirectangularProjectionFilter(
 
         override val parameters = structuredParameters {
             Value::settings.gmic(
-                gmicSelection(
-                    R.string.gmic_param_mode,
-                    "NadirZenith",
-                    listOf("NadirZenith", "Equirectangular")
-                )
+                gmicSelection(R.string.gmic_param_mode, PanoramaProjection.NadirZenith)
             )
         }
     }

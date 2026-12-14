@@ -179,63 +179,52 @@ class NoiseGenerationComponent @AssistedInject internal constructor(
 
     fun setImageFormat(imageFormat: ImageFormat) {
         if (_imageFormat.value != imageFormat) {
-            if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-                finalizePendingHistoryTransaction()
+            updateWithHistory(isFormatChange = true) {
+                _imageFormat.update { imageFormat }
             }
-            beginPendingHistoryTransaction(
-                mode = PendingHistoryMode.FormatChange,
-                commitDelayMillis = formatHistoryTransactionDebounce
-            )
-            _imageFormat.update { imageFormat }
-            registerChanges()
-            schedulePendingHistoryCommit()
         }
     }
 
     fun setQuality(quality: Quality) {
         if (_quality.value != quality) {
-            beginPendingHistoryTransaction()
-            _quality.update { quality }
-            registerChanges()
-            schedulePendingHistoryCommit()
+            updateWithHistory {
+                _quality.update { quality }
+            }
         }
     }
 
     fun updateParams(params: NoiseParams) {
         if (_noiseParams.value != params) {
-            beginPendingHistoryTransaction()
-            _noiseParams.update(
-                onValueChanged = ::updatePreview,
-                transform = { params }
-            )
-            registerChanges()
-            schedulePendingHistoryCommit()
+            updateWithHistory {
+                _noiseParams.update(
+                    onValueChanged = ::updatePreview,
+                    transform = { params }
+                )
+            }
         }
     }
 
     fun setNoiseWidth(width: Int) {
         val coercedWidth = width.coerceAtMost(8192)
         if (_noiseSize.value.width != coercedWidth) {
-            beginPendingHistoryTransaction()
-            _noiseSize.update(
-                onValueChanged = ::updatePreview,
-                transform = { it.copy(width = coercedWidth) }
-            )
-            registerChanges()
-            schedulePendingHistoryCommit()
+            updateWithHistory {
+                _noiseSize.update(
+                    onValueChanged = ::updatePreview,
+                    transform = { it.copy(width = coercedWidth) }
+                )
+            }
         }
     }
 
     fun setNoiseHeight(height: Int) {
         val coercedHeight = height.coerceAtMost(8192)
         if (_noiseSize.value.height != coercedHeight) {
-            beginPendingHistoryTransaction()
-            _noiseSize.update(
-                onValueChanged = ::updatePreview,
-                transform = { it.copy(height = coercedHeight) }
-            )
-            registerChanges()
-            schedulePendingHistoryCommit()
+            updateWithHistory {
+                _noiseSize.update(
+                    onValueChanged = ::updatePreview,
+                    transform = { it.copy(height = coercedHeight) }
+                )
+            }
         }
     }
 

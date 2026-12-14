@@ -50,11 +50,7 @@ internal class QuadtreeFilter(
 
         override val parameters = structuredParameters {
             Value::settings.gmic(
-                gmicSelection(
-                    R.string.gmic_param_mode,
-                    "Squares",
-                    listOf("Squares", "Sierpinski", "EllipsePainting")
-                ),
+                gmicSelection(R.string.gmic_param_mode, QuadtreeMode.Squares),
                 gmicInteger(R.string.gmic_param_precision, 1024, 2f..4096f),
                 gmicNumber(R.string.gmic_param_homogeneity, 0.5f, 0f..2f),
                 gmicInteger(R.string.gmic_param_outline, 0, 0f..4f),

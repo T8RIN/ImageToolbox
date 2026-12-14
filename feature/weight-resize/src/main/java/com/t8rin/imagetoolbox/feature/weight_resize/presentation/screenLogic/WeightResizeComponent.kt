@@ -137,17 +137,10 @@ class WeightResizeComponent @AssistedInject internal constructor(
 
     fun setImageFormat(imageFormat: ImageFormat) {
         if (_imageFormat.value != imageFormat) {
-            if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-                finalizePendingHistoryTransaction()
+            updateWithHistory(isFormatChange = true) {
+                _imageFormat.value = imageFormat
+                updateImageSize()
             }
-            beginPendingHistoryTransaction(
-                mode = PendingHistoryMode.FormatChange,
-                commitDelayMillis = formatHistoryTransactionDebounce
-            )
-            _imageFormat.value = imageFormat
-            updateImageSize()
-            registerChanges()
-            schedulePendingHistoryCommit()
         }
     }
 

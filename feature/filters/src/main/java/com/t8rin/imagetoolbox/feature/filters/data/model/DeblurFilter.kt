@@ -58,74 +58,10 @@ internal class DeblurFilter(
                 gmicNumber(R.string.gmic_param_smoothness, 0.1f, 0f..10f),
                 gmicSelection(
                     R.string.gmic_param_regularization,
-                    "MeanCurvature",
-                    listOf("Tikhonov", "MeanCurvature", "TotalVariation")
+                    DeblurRegularization.MeanCurvature
                 ),
-                gmicSelection(
-                    R.string.gmic_param_channel,
-                    "All",
-                    listOf(
-                        "All",
-                        "Rgba",
-                        "Rgb",
-                        "Red",
-                        "Green",
-                        "Blue",
-                        "Alpha",
-                        "LinearRgb",
-                        "LinearRed",
-                        "LinearGreen",
-                        "LinearBlue",
-                        "YCbCr",
-                        "Luminance",
-                        "Chrominance",
-                        "BlueChrominance",
-                        "RedChrominance",
-                        "GreenChrominance",
-                        "Lab",
-                        "LabLightness",
-                        "LabChrominance",
-                        "LabA",
-                        "LabB",
-                        "Lch",
-                        "LchChrominance",
-                        "LchChroma",
-                        "LchHue",
-                        "Hsv",
-                        "HsvHue",
-                        "HsvSaturation",
-                        "HsvValue",
-                        "Hsi",
-                        "HsiIntensity",
-                        "Hsl",
-                        "HslLightness",
-                        "Cmyk",
-                        "Cmy",
-                        "Cyan",
-                        "Magenta",
-                        "Yellow",
-                        "Key",
-                        "Yiq",
-                        "YiqLuma",
-                        "YiqChrominance",
-                        "Ryb",
-                        "RybRed",
-                        "RybYellow",
-                        "RybBlue"
-                    )
-                ),
-                gmicSelection(
-                    R.string.gmic_param_parallelism,
-                    "Auto",
-                    listOf(
-                        "Auto",
-                        "OneThread",
-                        "TwoThreads",
-                        "FourThreads",
-                        "EightThreads",
-                        "SixteenThreads"
-                    )
-                ),
+                gmicSelection(R.string.gmic_param_channel, GmicChannel.All),
+                gmicSelection(R.string.gmic_param_parallelism, GmicParallelism.Auto),
                 gmicInteger(R.string.gmic_param_spatial_overlap, 24, 0f..256f)
             )
         }

@@ -59,16 +59,8 @@ internal class FadedArrayFilter(
                 gmicNumber(R.string.gmic_param_y_offset, 0, 0f..100f),
                 gmicNumber(R.string.gmic_param_fade_start, 80, 1f..100f),
                 gmicNumber(R.string.gmic_param_fade_end, 90, 1f..100f),
-                gmicSelection(
-                    R.string.tile_mode_mirror,
-                    "None",
-                    listOf("None", "XAxis", "YAxis", "BothAxes")
-                ),
-                gmicSelection(
-                    R.string.gmic_param_sizing,
-                    "Shrink",
-                    listOf("Shrink", "Expand", "Repeat")
-                )
+                gmicSelection(R.string.tile_mode_mirror, ArrayMirror.None),
+                gmicSelection(R.string.gmic_param_sizing, ArraySizing.Shrink)
             )
         }
     }

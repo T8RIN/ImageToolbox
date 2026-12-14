@@ -53,11 +53,7 @@ internal class RetinexFilter(
             Value::settings.gmic(
                 gmicNumber(R.string.strength, 75, 0f..100f),
                 gmicNumber(R.string.offset, 16, 1f..256f),
-                gmicSelection(
-                    R.string.tag_color_space,
-                    "Hsv",
-                    listOf("Hsi", "Hsv", "Lab", "LinearRgb", "Rgb", "YCbCr")
-                ),
+                gmicSelection(R.string.tag_color_space, RetinexColorSpace.Hsv),
                 gmicNumber(R.string.gmic_param_min_cut, 1, 0f..100f),
                 gmicNumber(R.string.gmic_param_max_cut, 1, 0f..100f),
                 gmicNumber(R.string.gmic_param_regularization, 5, 0f..32f),

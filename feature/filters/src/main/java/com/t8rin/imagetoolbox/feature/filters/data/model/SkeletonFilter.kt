@@ -44,11 +44,7 @@ internal class SkeletonFilter(
 
         override val parameters = structuredParameters {
             Value::settings.gmic(
-                gmicSelection(
-                    R.string.gmic_param_method,
-                    "Distance",
-                    listOf("Distance", "Thinning")
-                ),
+                gmicSelection(R.string.gmic_param_method, SkeletonMethod.Distance),
                 gmicNumber(R.string.gmic_param_smoothness, 0, 0f..10f)
             )
         }

@@ -18,7 +18,10 @@
 package com.t8rin.imagetoolbox.instrumentation
 
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -68,6 +71,24 @@ class CodeTextFieldTest {
         field.performTextInput("!")
         compose.runOnIdle {
             assertEquals(listOf("abc", "abdc", "новый текст!"), edits)
+        }
+    }
+
+    @Test
+    fun nextEditIsKeptWhileThePreviousValueIsBeingApplied() {
+        var value by mutableStateOf("")
+        lateinit var state: TextFieldState
+        compose.setContent {
+            state = rememberTextFieldState(value) { value = it }
+            if (value == "lo") {
+                SideEffect { state.setTextAndPlaceCursorAtEnd("logs") }
+            }
+        }
+
+        compose.runOnIdle { state.setTextAndPlaceCursorAtEnd("lo") }
+        compose.runOnIdle {
+            assertEquals("logs", state.text.toString())
+            assertEquals("logs", value)
         }
     }
 

@@ -19,12 +19,53 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.data.utils
 
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
+import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
+import com.tom_roush.pdfbox.pdmodel.PDResources
 import com.tom_roush.pdfbox.pdmodel.common.PDStream
+import com.tom_roush.pdfbox.pdmodel.graphics.color.PDDeviceGray
+import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.ByteArrayOutputStream
 
 class PdfUtilsTest {
+
+    @Test
+    fun `split keeps only images drawn on selected pages with shared resources`() {
+        val output = ByteArrayOutputStream()
+        PDDocument().use { source ->
+            val shared = PDResources()
+            repeat(3) { index ->
+                val page = PDPage().apply { resources = shared }
+                source.addPage(page)
+                val image = PDImageXObject(
+                    source,
+                    byteArrayOf(index.toByte()).inputStream(),
+                    null,
+                    1,
+                    1,
+                    8,
+                    PDDeviceGray.INSTANCE
+                )
+                PDPageContentStream(source, page).use { it.drawImage(image, 0f, 0f) }
+            }
+            PDDocument().use { target ->
+                target.importPagesForSplit(listOf(source.getPage(0), source.getPage(2)))
+                target.save(output)
+            }
+            assertEquals(3, shared.xObjectNames.count())
+        }
+
+        PDDocument.load(output.toByteArray()).use { result ->
+            assertEquals(2, result.numberOfPages)
+            result.pages.forEachIndexed { index, page ->
+                val name = page.resources.xObjectNames.single()
+                val image = page.resources.getXObject(name) as PDImageXObject
+                assertEquals(index * 2, image.createInputStream().use { it.read() })
+            }
+        }
+    }
 
     @Test
     fun `appended page content resets inherited graphics state`() {

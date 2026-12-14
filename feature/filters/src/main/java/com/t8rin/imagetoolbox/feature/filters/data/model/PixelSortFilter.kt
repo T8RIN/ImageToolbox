@@ -52,34 +52,10 @@ internal class PixelSortFilter(
 
         override val parameters = structuredParameters {
             Value::settings.gmic(
-                gmicSelection(R.string.order, "Increasing", listOf("Decreasing", "Increasing")),
-                gmicSelection(
-                    R.string.gmic_param_axis,
-                    "X",
-                    listOf("X", "Y", "XThenY", "YThenX")
-                ),
-                gmicSelection(
-                    R.string.gmic_param_criterion,
-                    "Red",
-                    listOf(
-                        "Red",
-                        "Green",
-                        "Blue",
-                        "Intensity",
-                        "Luminance",
-                        "Lightness",
-                        "Hue",
-                        "Saturation",
-                        "Minimum",
-                        "Maximum",
-                        "Random"
-                    )
-                ),
-                gmicSelection(
-                    R.string.mask,
-                    "Criterion",
-                    listOf("Criterion", "Contours", "Random")
-                ),
+                gmicSelection(R.string.order, PixelSortOrder.Increasing),
+                gmicSelection(R.string.gmic_param_axis, PixelSortAxis.X),
+                gmicSelection(R.string.gmic_param_criterion, PixelSortCriterion.Red),
+                gmicSelection(R.string.mask, PixelSortMask.Criterion),
                 gmicNumber(R.string.gmic_param_lower_threshold, 0, 0f..100f),
                 gmicNumber(R.string.gmic_param_upper_threshold, 100, 0f..100f),
                 gmicNumber(R.string.softness, 0, 0f..5f),

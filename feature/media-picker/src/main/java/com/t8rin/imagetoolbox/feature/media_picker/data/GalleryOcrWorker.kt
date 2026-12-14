@@ -39,12 +39,7 @@ internal class GalleryOcrWorker(
 
         dependencies.scheduler().runIndex(GalleryIndex.Ocr) {
             indexWithProgress(
-                notification = GalleryIndexNotification(
-                    context = applicationContext,
-                    channelId = "gallery_ocr_channel",
-                    workId = id,
-                    title = R.string.gallery_ocr
-                ),
+                index = GalleryIndex.Ocr,
                 progress = repository.state.filter { it.isIndexing }.map {
                     GalleryIndexProgress(
                         processed = it.processedImages,

@@ -33,6 +33,7 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -47,7 +48,10 @@ import com.t8rin.fastscroller.VerticalFastScroller
 import com.t8rin.fastscroller.rememberFastScrollerState
 import com.t8rin.imagetoolbox.core.ui.theme.ImageToolboxThemeForPreview
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -59,7 +63,7 @@ import kotlin.math.roundToInt
 class MediaFastScrollerTest {
 
     @Test
-    fun widerTouchTargetKeepsThumbThinAndDoesNotCaptureTouchesOutsideIt() {
+    fun widerTouchTargetKeepsThumbThinAndDoesNotCaptureTouchesOutsideIt() = runBlocking {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val density = instrumentation.targetContext.resources.displayMetrics.density
         lateinit var grid: LazyGridState
@@ -110,7 +114,7 @@ class MediaFastScrollerTest {
                 }
             }
             assertTrue(scrolled.await(5, TimeUnit.SECONDS))
-            SystemClock.sleep(250)
+            withTimeout(5_000) { snapshotFlow { scroller.isVisible }.first { it } }
             var center = 0f
             scenario.onActivity {
                 assertTrue(scroller.isVisible)
@@ -150,11 +154,10 @@ class MediaFastScrollerTest {
                 screenshot.recycle()
             }
             touch(MotionEvent.ACTION_MOVE, bounds.right - 40 * density, center + 200 * density)
-            SystemClock.sleep(150)
-            scenario.onActivity { assertTrue(grid.firstVisibleItemIndex > before + 100) }
+            withTimeout(5_000) { snapshotFlow { grid.firstVisibleItemIndex }.first { it > before + 100 } }
             touch(MotionEvent.ACTION_UP, bounds.right - 40 * density, center + 200 * density)
             scenario.onActivity { assertFalse(scroller.isDragging) }
-            SystemClock.sleep(1_200)
+            withTimeout(5_000) { snapshotFlow { scroller.isVisible }.first { !it } }
             scenario.onActivity {
                 assertFalse(scroller.isVisible)
                 center = bounds.top + scroller.thumbCenter

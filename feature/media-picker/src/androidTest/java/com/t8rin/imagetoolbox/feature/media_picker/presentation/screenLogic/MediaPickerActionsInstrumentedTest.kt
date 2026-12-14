@@ -44,6 +44,8 @@ import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaDisplaySett
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaItem
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.MediaOrder
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.OrderType
+import com.t8rin.imagetoolbox.feature.media_picker.domain.model.SemanticSearchCategory
+import com.t8rin.imagetoolbox.feature.media_picker.domain.model.SemanticSearchCategoryResult
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.SemanticSearchState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
@@ -288,25 +290,61 @@ class MediaPickerActionsInstrumentedTest {
             component.filterMedia("photo_1*", false)
         }
         val expected = items.filter { it.label.startsWith("photo_1") }
-        await {
-            val result = component.filteredMediaState.value
-            result.keyword == "photo_1*" && result.mediaState.media == expected
+        withTimeout(5_000) {
+            component.filteredMediaState.first {
+                it.keyword == "photo_1*" && it.mediaState.media == expected
+            }
         }
         withContext(Dispatchers.Main) {
             component.updateDisplaySettings(MediaDisplaySettings())
             component.filterMedia("", true)
         }
-        await {
-            val result = component.filteredMediaState.value
-            result.keyword.isEmpty() && result.mediaState.media == items.asReversed() &&
-                    result.mediaState.mappedMedia.firstOrNull() is MediaItem.Header
+        val result = withTimeout(5_000) {
+            component.filteredMediaState.first { it.keyword.isEmpty() && !it.mediaState.isLoading }
         }
+        assertEquals(items.asReversed(), result.mediaState.media)
+        assertTrue(result.mediaState.mappedMedia.firstOrNull() is MediaItem.Header)
+    }
+
+    @Test
+    fun removingTheSelectedCategoryRestoresAllFilenameMatches() = runBlocking {
+        val items = List(12) { photo(it + 1) }
+        val index = MutableStateFlow(SemanticSearchState(modelsReady = true, indexedImages = 12))
+        val category = SemanticSearchCategory.BuiltIn.Nature
+        val result = SemanticSearchCategoryResult(category, items.take(2))
+        val component = component(items, Album.ALL_ID, index = index) {
+            if (index.value.indexRevision == 0L) listOf(result) else emptyList()
+        }
+        withTimeout(5_000) { component.semanticSearchCategories.first { result in it } }
+        withContext(Dispatchers.Main) {
+            component.selectSemanticCategory(category.id)
+            component.filterMedia("photo_1*", false)
+        }
+        withTimeout(5_000) {
+            component.filteredMediaState.first {
+                it.category == category.id && it.keyword == "photo_1*" &&
+                        !it.mediaState.isLoading && it.mediaState.media == listOf(items.first())
+            }
+        }
+
+        index.value = index.value.copy(indexRevision = 1)
+        val expected = items.asReversed().filter { it.label.startsWith("photo_1") }
+        withTimeout(5_000) {
+            component.filteredMediaState.first {
+                it.category == null && it.keyword == "photo_1*" &&
+                        !it.mediaState.isLoading && it.mediaState.media == expected
+            }
+        }
+        assertFalse(component.isSemanticSearchCategoriesLoading.value)
+        assertFalse(component.isSearchingContent.value)
     }
 
     private suspend fun component(
         items: List<Media>,
         selectedAlbumId: Long,
-        actions: Actions = Actions()
+        actions: Actions = Actions(),
+        index: MutableStateFlow<SemanticSearchState> = MutableStateFlow(SemanticSearchState()),
+        categories: () -> List<SemanticSearchCategoryResult> = { emptyList() }
     ): MediaPickerComponent {
         val retriever = object : MediaRetriever {
             private val albums = MutableStateFlow(Result.success(buildList {
@@ -351,15 +389,18 @@ class MediaPickerActionsInstrumentedTest {
                 isGalleryMode = false,
                 settingsManager = dependency<SettingsManager> { name, args ->
                     check(name == "getSettingsState")
-                    val settings = SettingsState.Default.copy(isSemanticSearchEnabled = false)
+                    val settings =
+                        SettingsState.Default.copy(isSemanticSearchEnabled = index.value.modelsReady)
                     if (args.isEmpty()) MutableStateFlow(settings) else settings
                 },
                 mediaRetriever = retriever,
                 mediaActionsManager = actions,
                 semanticSearchRepository = dependency<SemanticSearchRepository> { name, _ ->
                     when (name) {
-                        "getState" -> MutableStateFlow(SemanticSearchState())
-                        "refresh" -> Unit
+                        "getState" -> index
+                        "getCachedCategories" -> null
+                        "categories" -> categories()
+                        "refresh", "cacheCategories" -> Unit
                         else -> error(name)
                     }
                 },

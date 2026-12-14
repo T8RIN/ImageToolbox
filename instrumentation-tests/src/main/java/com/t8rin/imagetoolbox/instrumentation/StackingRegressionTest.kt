@@ -93,6 +93,32 @@ class StackingRegressionTest {
     }
 
     @Test
+    fun formatChangesAndQualityShareOneUndoStepAfterEarlierEdits() = runBlocking {
+        val component = component()
+        withContext(Dispatchers.Main) {
+            component.updateUris(uris)
+            val initial = component.imageInfo
+            component.setQuality(Quality.Base(70))
+            component.setImageFormat(ImageFormat.Jpg)
+            component.setQuality(Quality.Base(85))
+            component.setImageFormat(ImageFormat.Webp.Lossy)
+
+            component.undo()
+            assertEquals(initial.imageFormat, component.imageInfo.imageFormat)
+            assertEquals(Quality.Base(70), component.imageInfo.quality)
+
+            component.undo()
+            assertEquals(initial.quality, component.imageInfo.quality)
+            assertFalse(component.canUndo)
+
+            component.redo()
+            component.redo()
+            assertEquals(ImageFormat.Webp.Lossy, component.imageInfo.imageFormat)
+            assertEquals(Quality.Base(85), component.imageInfo.quality)
+        }
+    }
+
+    @Test
     fun encodingChangesReuseRenderButContentAndSettingsChangesInvalidateIt() = runBlocking {
         val component = component()
         withContext(Dispatchers.Main) { component.updateUris(uris) }
@@ -182,7 +208,6 @@ class StackingRegressionTest {
                 previews += args[1] as ImageInfo
                 (args[3] as (Int) -> Unit)(12345)
                 (args[4] as (Bitmap?) -> Unit)(source)
-                Unit
             },
             settingsManager = testProxy { name, _ ->
                 check(name == "getSettingsState")

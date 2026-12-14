@@ -35,6 +35,8 @@ import com.t8rin.imagetoolbox.feature.help.presentation.components.HelpState
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import java.util.Locale
 
 class HelpComponent @AssistedInject internal constructor(
@@ -101,45 +103,37 @@ class HelpComponent @AssistedInject internal constructor(
 
     fun updateIsSearching(isSearching: Boolean) {
         _isSearching.value = isSearching
-        if (!isSearching) {
-            clearSearch()
-        }
+        if (!isSearching) updateSearch("")
     }
 
     fun updateSearch(keyword: String) {
         _searchKeyword.value = keyword
-
         if (keyword.isBlank()) {
-            updateFilteredTips()
+            cancelImageLoading()
+            _filteredTips.value = baseTips
             return
         }
 
-        debouncedImageCalculation(
-            delay = 350,
-            action = { updateFilteredTips() }
-        )
-    }
-
-    private fun clearSearch() {
-        updateSearch("")
-    }
-
-    private fun updateFilteredTips() {
-        val keyword = searchKeyword.trim()
-
-        _filteredTips.value = if (keyword.isBlank()) {
-            baseTips
-        } else {
-            val words = keyword.split(Regex("\\s+"))
-            baseTips.filter { it.matchesSearch(words) }
+        debouncedImageCalculation(delay = 350) {
+            val words = keyword.trim().split(Regex("\\s+"))
+            val tips = baseTips.filter {
+                currentCoroutineContext().ensureActive()
+                it.matchesSearch(words)
+            }
+            if (keyword == searchKeyword) _filteredTips.value = tips
         }
     }
 
     private fun HelpTip.matchesSearch(words: List<String>): Boolean {
-        val resources = buildList {
-            addAll(listOf(title, subtitle, category.title, category.subtitle))
+        val resources = buildSet {
+            add(title)
+            add(subtitle)
+            add(category.title)
+            add(category.subtitle)
             pages.forEach { page ->
-                addAll(listOf(page.title, page.description) + page.steps)
+                add(page.title)
+                add(page.description)
+                addAll(page.steps)
             }
             (deepLink as? Screen.Settings)?.targetSetting?.let { setting ->
                 add(setting.title)
@@ -149,7 +143,7 @@ class HelpComponent @AssistedInject internal constructor(
                 }
             }
         }
-        val text = resources.distinct().joinToString(" ") {
+        val text = resources.joinToString(" ") {
             getString(it) + " " + getStringLocalized(it, Locale.ENGLISH.language)
         } + " " + deepLink?.searchText(::getString).orEmpty() + " " +
                 deepLink?.searchText { getStringLocalized(it, Locale.ENGLISH.language) }.orEmpty()

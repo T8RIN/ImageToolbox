@@ -34,15 +34,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.colors.util.roundToTwoDigits
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.ui.utils.helper.toColor
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawPathMode
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.cornerRadius
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.isRect
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.rotationDegrees
-import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.updateOutlined
-import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.updateOutlinedGradientGeometry
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.updateRect
 import kotlin.math.roundToInt
 
@@ -64,24 +61,10 @@ internal fun RectParamsSelector(
                 exit = fadeOut() + shrinkVertically()
             ) {
                 OutlinedFillColorSelector(
-                    value = value.outlinedFillColor?.toColor(),
-                    gradientPalette = value.outlinedFillGradientPalette,
-                    gradientGeometry = value.outlinedFillGradientGeometry,
-                    onGradientGeometryChange = {
-                        onValueChange(value.updateOutlinedGradientGeometry(it))
-                    },
-                    onGradientPaletteChange = {
-                        onValueChange(value.updateOutlined(fillGradientPalette = it))
-                    },
-                    onValueChange = {
-                        onValueChange(value.updateOutlined(it))
-                    },
-                    shape = ShapeDefaults.top,
-                    modifier = Modifier
-                        .padding(bottom = 4.dp)
-                        .fillMaxWidth()
-                        .padding(horizontal = 8.dp),
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    value = value,
+                    onValueChange = onValueChange,
+                    modifier = Modifier.padding(bottom = 4.dp),
+                    shape = ShapeDefaults.top
                 )
             }
             EnhancedSliderItem(

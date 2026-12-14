@@ -106,10 +106,9 @@ class ImageCutterComponent @AssistedInject internal constructor(
 
     fun updateParams(cutParams: CutParams) {
         if (_params.value != cutParams) {
-            beginPendingHistoryTransaction()
-            _params.update { cutParams }
-            registerChanges()
-            schedulePendingHistoryCommit()
+            updateWithHistory {
+                _params.update { cutParams }
+            }
         }
     }
 
@@ -150,25 +149,17 @@ class ImageCutterComponent @AssistedInject internal constructor(
 
     fun setQuality(quality: Quality) {
         if (_quality.value != quality) {
-            beginPendingHistoryTransaction()
-            _quality.value = quality
-            registerChanges()
-            schedulePendingHistoryCommit()
+            updateWithHistory {
+                _quality.value = quality
+            }
         }
     }
 
     fun setImageFormat(imageFormat: ImageFormat) {
         if (_imageFormat.value != imageFormat) {
-            if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-                finalizePendingHistoryTransaction()
+            updateWithHistory(isFormatChange = true) {
+                _imageFormat.value = imageFormat
             }
-            beginPendingHistoryTransaction(
-                mode = PendingHistoryMode.FormatChange,
-                commitDelayMillis = formatHistoryTransactionDebounce
-            )
-            _imageFormat.value = imageFormat
-            registerChanges()
-            schedulePendingHistoryCommit()
         }
     }
 

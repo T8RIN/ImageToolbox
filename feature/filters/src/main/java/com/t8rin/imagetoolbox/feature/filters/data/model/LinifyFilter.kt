@@ -53,11 +53,7 @@ internal class LinifyFilter(
                 gmicNumber(R.string.resolution, 40, 0f..100f),
                 gmicNumber(R.string.opacity, 10, 0f..30f),
                 gmicInteger(R.string.gmic_param_line_precision, 24, 1f..128f),
-                gmicSelection(
-                    R.string.gmic_param_color_mode,
-                    "Subtractive",
-                    listOf("Subtractive", "Additive")
-                )
+                gmicSelection(R.string.gmic_param_color_mode, LinifyColorMode.Subtractive)
             )
         }
     }

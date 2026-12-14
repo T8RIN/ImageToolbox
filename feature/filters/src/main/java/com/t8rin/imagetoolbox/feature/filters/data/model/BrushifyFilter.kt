@@ -61,21 +61,7 @@ internal class BrushifyFilter(
 
         override val parameters = structuredParameters {
             Value::settings.gmic(
-                gmicSelection(
-                    R.string.shape,
-                    "Ellipse",
-                    listOf(
-                        "Rectangle",
-                        "Diamond",
-                        "Pentagon",
-                        "Hexagon",
-                        "Octagon",
-                        "Ellipse",
-                        "Gaussian",
-                        "Star",
-                        "Heart"
-                    )
-                ),
+                gmicSelection(R.string.shape, BrushShape.Ellipse),
                 gmicNumber(R.string.gmic_param_ratio, 0.25f, 0f..1f),
                 gmicInteger(R.string.gmic_param_number_of_sizes, 4, 1f..16f),
                 gmicInteger(R.string.gmic_param_maximal_size, 64, 1f..128f),
@@ -83,11 +69,7 @@ internal class BrushifyFilter(
                 gmicInteger(R.string.orientation, 12, 1f..24f),
                 gmicNumber(R.string.fuzziness, 0, 0f..10f),
                 gmicNumber(R.string.gmic_param_smoothness, 2, 0f..10f),
-                gmicSelection(
-                    R.string.light,
-                    "Full",
-                    listOf("None", "Flat", "Darken", "Lighten", "Full")
-                ),
+                gmicSelection(R.string.light, BrushLight.Full),
                 gmicNumber(R.string.strength, 0.2f, 0f..1f),
                 gmicNumber(R.string.opacity, 0.5f, 0f..1f),
                 gmicNumber(R.string.density, 30, 0f..100f),

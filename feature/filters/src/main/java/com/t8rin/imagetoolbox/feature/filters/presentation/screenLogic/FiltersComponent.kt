@@ -267,20 +267,13 @@ class FiltersComponent @AssistedInject internal constructor(
 
     fun setImageFormat(imageFormat: ImageFormat) {
         if (_imageInfo.value.imageFormat == imageFormat) return
-        if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-            finalizePendingHistoryTransaction()
+        updateWithHistory(isFormatChange = true) {
+            _imageInfo.value = _imageInfo.value.copy(
+                imageFormat = imageFormat,
+                quality = imageInfo.quality.coerceIn(imageFormat)
+            )
+            updatePreview()
         }
-        beginPendingHistoryTransaction(
-            mode = PendingHistoryMode.FormatChange,
-            commitDelayMillis = formatHistoryTransactionDebounce
-        )
-        _imageInfo.value = _imageInfo.value.copy(
-            imageFormat = imageFormat,
-            quality = imageInfo.quality.coerceIn(imageFormat)
-        )
-        updatePreview()
-        registerChanges()
-        schedulePendingHistoryCommit()
     }
 
     fun setBasicFilter(uris: List<Uri>?) {
@@ -769,12 +762,11 @@ class FiltersComponent @AssistedInject internal constructor(
     fun setQuality(quality: Quality) {
         val coercedQuality = quality.coerceIn(imageInfo.imageFormat)
         if (_imageInfo.value.quality == coercedQuality) return
-        beginPendingHistoryTransaction()
-        _imageInfo.update(onValueChanged = ::updatePreview) {
-            it.copy(quality = coercedQuality)
+        updateWithHistory {
+            _imageInfo.update(onValueChanged = ::updatePreview) {
+                it.copy(quality = coercedQuality)
+            }
         }
-        registerChanges()
-        schedulePendingHistoryCommit()
     }
 
     private fun updatePreview() {

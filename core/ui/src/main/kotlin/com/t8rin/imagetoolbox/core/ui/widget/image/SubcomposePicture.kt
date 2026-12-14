@@ -64,6 +64,7 @@ import coil3.toBitmap
 import coil3.transform.Transformation
 import com.t8rin.imagetoolbox.core.domain.transformation.GenericTransformation
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.findActivity
+import com.t8rin.imagetoolbox.core.ui.utils.helper.Default
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toCoil
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shimmer
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.transparencyChecker
@@ -92,7 +93,7 @@ fun SubcomposePicture(
     colorFilter: ColorFilter? = if (model is ImageVector) {
         ColorFilter.tint(LocalContentColor.current)
     } else null,
-    filterQuality: FilterQuality = FilterQuality.None,
+    filterQuality: FilterQuality = FilterQuality.Default,
     shimmerEnabled: Boolean = true,
     crossfadeEnabled: Boolean = true,
     allowHardware: Boolean = true,

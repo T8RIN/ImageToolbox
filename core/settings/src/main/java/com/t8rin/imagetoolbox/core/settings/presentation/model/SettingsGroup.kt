@@ -429,6 +429,7 @@ sealed class SettingsGroup(
             Setting.SnowfallMode,
             Setting.EnableLinksPreview,
             Setting.GeneratePreviews,
+            Setting.ImageSmoothing,
             Setting.RememberImageHeaderState,
             Setting.EnableSheetGestures,
             Setting.SheetNestedScroll,

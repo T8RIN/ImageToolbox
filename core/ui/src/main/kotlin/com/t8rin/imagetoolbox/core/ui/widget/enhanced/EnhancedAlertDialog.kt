@@ -18,9 +18,11 @@
 package com.t8rin.imagetoolbox.core.ui.widget.enhanced
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -47,14 +49,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
@@ -170,22 +168,15 @@ fun BasicEnhancedAlertDialog(
     dismissOnClickOutside: Boolean = true,
     content: @Composable BoxScope.() -> Unit
 ) {
-    var visibleAnimated by remember { mutableStateOf(false) }
+    val visibility = remember { MutableTransitionState(false) }
+    visibility.targetState = visible
 
-    var scale by remember {
-        mutableFloatStateOf(1f)
-    }
-    val animatedScale by animateFloatAsState(scale)
+    if (visible || !visibility.isIdle) {
+        var scale by remember { mutableFloatStateOf(1f) }
+        val animatedScale by animateFloatAsState(scale)
 
-    LaunchedEffect(visible) {
-        if (visible) {
-            scale = 1f
-            visibleAnimated = true
-        }
-    }
-
-    if (visibleAnimated) {
         FullscreenPopupForPreview(placeAboveAll = placeAboveAll) {
+            val transition = rememberTransition(visibility)
             val position = LocalSettingsState.current.dialogPosition
             val bias = animateFloatAsState(
                 targetValue = when (position) {
@@ -211,10 +202,8 @@ fun BasicEnhancedAlertDialog(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                var animateIn by rememberSaveable { mutableStateOf(false) }
-                LaunchedEffect(Unit) { animateIn = true }
-                AnimatedVisibility(
-                    visible = animateIn && visible,
+                transition.AnimatedVisibility(
+                    visible = { it },
                     enter = fadeIn(),
                     exit = fadeOut(),
                 ) {
@@ -229,8 +218,8 @@ fun BasicEnhancedAlertDialog(
                             .fillMaxSize()
                     )
                 }
-                AnimatedVisibility(
-                    visible = animateIn && visible,
+                transition.AnimatedVisibility(
+                    visible = { it },
                     enter = fadeIn(tween(300)) + scaleIn(
                         initialScale = .8f,
                         animationSpec = spring(
@@ -256,12 +245,6 @@ fun BasicEnhancedAlertDialog(
                         contentAlignment = Alignment.Center,
                         content = content
                     )
-                }
-            }
-
-            DisposableEffect(Unit) {
-                onDispose {
-                    visibleAnimated = false
                 }
             }
 

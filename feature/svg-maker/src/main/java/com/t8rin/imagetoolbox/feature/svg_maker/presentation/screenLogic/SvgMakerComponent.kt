@@ -223,10 +223,9 @@ class SvgMakerComponent @AssistedInject internal constructor(
 
     fun updateParams(newParams: SvgParams) {
         if (_params.value != newParams) {
-            beginPendingHistoryTransaction()
-            _params.update { newParams }
-            registerChanges()
-            schedulePendingHistoryCommit()
+            updateWithHistory {
+                _params.update { newParams }
+            }
         }
     }
 

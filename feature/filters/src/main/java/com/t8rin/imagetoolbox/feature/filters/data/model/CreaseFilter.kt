@@ -47,11 +47,7 @@ internal class CreaseFilter(
             Value::settings.gmic(
                 gmicNumber(R.string.amplitude, 30, 0f..300f),
                 gmicNumber(R.string.frequency, 10, 0f..100f),
-                gmicSelection(
-                    R.string.gmic_param_boundary,
-                    "Mirror",
-                    listOf("Transparent", "Nearest", "Periodic", "Mirror")
-                )
+                gmicSelection(R.string.gmic_param_boundary, GmicBoundary.Mirror)
             )
         }
     }

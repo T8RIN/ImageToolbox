@@ -52,26 +52,10 @@ internal class CubeFrameFilter(
                 gmicNumber(R.string.texture_depth, 3, 0f..30f),
                 gmicNumber(R.string.center_x, 50, 0f..100f),
                 gmicNumber(R.string.center_y, 50, 0f..100f),
-                gmicSelection(
-                    R.string.gmic_param_left_orientation,
-                    "Normal",
-                    listOf("Normal", "MirrorX", "MirrorY", "MirrorXY")
-                ),
-                gmicSelection(
-                    R.string.gmic_param_right_orientation,
-                    "Normal",
-                    listOf("Normal", "MirrorX", "MirrorY", "MirrorXY")
-                ),
-                gmicSelection(
-                    R.string.gmic_param_upper_orientation,
-                    "Normal",
-                    listOf("Normal", "MirrorX", "MirrorY", "MirrorXY")
-                ),
-                gmicSelection(
-                    R.string.gmic_param_lower_orientation,
-                    "Normal",
-                    listOf("Normal", "MirrorX", "MirrorY", "MirrorXY")
-                )
+                gmicSelection(R.string.gmic_param_left_orientation, CubeFaceOrientation.Normal),
+                gmicSelection(R.string.gmic_param_right_orientation, CubeFaceOrientation.Normal),
+                gmicSelection(R.string.gmic_param_upper_orientation, CubeFaceOrientation.Normal),
+                gmicSelection(R.string.gmic_param_lower_orientation, CubeFaceOrientation.Normal)
             )
         }
     }

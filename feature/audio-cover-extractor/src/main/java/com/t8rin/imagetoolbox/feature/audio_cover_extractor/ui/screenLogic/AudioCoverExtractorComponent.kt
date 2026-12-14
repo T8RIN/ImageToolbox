@@ -151,8 +151,9 @@ class AudioCoverExtractorComponent @AssistedInject constructor(
 
     fun performSharing(onComplete: () -> Unit) {
         cacheImages { uris ->
+            if (uris.isEmpty()) return@cacheImages
             componentScope.launch {
-                shareProvider.shareUris(uris.map { it.toString() })
+                shareProvider.shareUris(uris.map(Uri::toString))
                 onComplete()
             }
         }

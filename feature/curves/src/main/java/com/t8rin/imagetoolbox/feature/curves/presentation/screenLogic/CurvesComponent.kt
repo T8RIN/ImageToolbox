@@ -194,21 +194,14 @@ class CurvesComponent @AssistedInject internal constructor(
     fun setImageFormat(imageFormat: ImageFormat) {
         if (imageInfo.imageFormat == imageFormat) return
 
-        if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-            finalizePendingHistoryTransaction()
+        updateWithHistory(isFormatChange = true) {
+            _imageInfo.update {
+                it.copy(
+                    imageFormat = imageFormat,
+                    quality = it.quality.coerceIn(imageFormat)
+                )
+            }
         }
-        beginPendingHistoryTransaction(
-            mode = PendingHistoryMode.FormatChange,
-            commitDelayMillis = formatHistoryTransactionDebounce
-        )
-        _imageInfo.update {
-            it.copy(
-                imageFormat = imageFormat,
-                quality = it.quality.coerceIn(imageFormat)
-            )
-        }
-        registerChanges()
-        schedulePendingHistoryCommit()
     }
 
     fun setKeepExif(keepExif: Boolean) {

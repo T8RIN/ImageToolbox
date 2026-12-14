@@ -111,37 +111,25 @@ class MultiFrameFusionComponent @AssistedInject internal constructor(
     }
 
     fun addUris(uris: List<Uri>) {
-        val updated = (this.uris + uris)
-            .distinct()
-            .take(FusionParams.MAX_IMAGES)
+        updateUris(this.uris + uris)
+    }
+
+    fun removeImageAt(index: Int) {
+        if (index !in uris.indices) return
+        updateUris(uris.toMutableList().apply { removeAt(index) })
+    }
+
+    fun reorderUris(uris: List<Uri>) {
+        updateUris(uris)
+    }
+
+    private fun updateUris(uris: List<Uri>) {
+        val updated = uris.distinct().take(FusionParams.MAX_IMAGES)
         if (updated == this.uris) return
 
         finalizePendingHistoryTransaction()
         val before = currentHistorySnapshot()
         _uris.update { updated }
-        _previewBitmap.update { null }
-        commitHistoryFrom(before)
-        calculatePreview()
-    }
-
-    fun removeImageAt(index: Int) {
-        if (index !in uris.indices) return
-
-        finalizePendingHistoryTransaction()
-        val before = currentHistorySnapshot()
-        _uris.update { it.toMutableList().apply { removeAt(index) } }
-        _previewBitmap.update { null }
-        commitHistoryFrom(before)
-        calculatePreview()
-    }
-
-    fun reorderUris(uris: List<Uri>) {
-        val reordered = uris.distinct().take(FusionParams.MAX_IMAGES)
-        if (reordered == this.uris) return
-
-        finalizePendingHistoryTransaction()
-        val before = currentHistorySnapshot()
-        _uris.update { reordered }
         _previewBitmap.update { null }
         commitHistoryFrom(before)
         calculatePreview()
@@ -161,25 +149,17 @@ class MultiFrameFusionComponent @AssistedInject internal constructor(
     fun setImageFormat(value: ImageFormat) {
         if (value == imageFormat) return
 
-        if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-            finalizePendingHistoryTransaction()
+        updateWithHistory(isFormatChange = true) {
+            _imageFormat.update { value }
         }
-        beginPendingHistoryTransaction(
-            mode = PendingHistoryMode.FormatChange,
-            commitDelayMillis = formatHistoryTransactionDebounce
-        )
-        _imageFormat.update { value }
-        registerChanges()
-        schedulePendingHistoryCommit()
     }
 
     fun setQuality(value: Quality) {
         if (value == quality) return
 
-        beginPendingHistoryTransaction()
-        _quality.update { value }
-        registerChanges()
-        schedulePendingHistoryCommit()
+        updateWithHistory {
+            _quality.update { value }
+        }
     }
 
     private fun calculatePreview() {

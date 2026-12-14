@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -108,6 +109,8 @@ class LiveDrawTestActivity : ComponentActivity() {
     @Volatile
     var observeFrame: ((Bitmap) -> Unit)? = null
 
+    var onSettingsApplied: (() -> Unit)? = null
+
     @Volatile
     var beforeFiltering: (() -> Unit)? = null
 
@@ -126,6 +129,10 @@ class LiveDrawTestActivity : ComponentActivity() {
             CompositionLocalProvider(LocalSettingsState provides settings) {
                 MaterialTheme {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        SideEffect {
+                            onSettingsApplied?.invoke()
+                            onSettingsApplied = null
+                        }
                         val displayedPaths = paths.filterNot { it.isPendingSpotHeal }
                         BitmapDrawer(
                             imageBitmap = state.image,

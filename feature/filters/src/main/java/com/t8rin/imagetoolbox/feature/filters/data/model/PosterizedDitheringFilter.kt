@@ -60,15 +60,7 @@ internal class PosterizedDitheringFilter(
                 gmicNumber(R.string.gmic_param_smooth_colors, 1, 0f..30f),
                 gmicSelection(
                     R.string.gmic_param_mixer_mode,
-                    "ColorDoping",
-                    listOf(
-                        "ColorDoping",
-                        "Darken",
-                        "SoftLight",
-                        "GrainMerge",
-                        "Multiply",
-                        "Value"
-                    )
+                    PosterizedDitheringMixerMode.ColorDoping
                 ),
                 gmicNumber(R.string.gmic_param_color_intensity, 1, 0f..1f)
             )

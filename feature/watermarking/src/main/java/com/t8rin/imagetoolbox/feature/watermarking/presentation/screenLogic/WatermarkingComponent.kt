@@ -225,7 +225,8 @@ class WatermarkingComponent @AssistedInject internal constructor(
     }
 
     private fun WatermarkParams.resolveFilenamePlaceholder(data: Any): WatermarkParams {
-        val text = when (val type = watermarkingType) {
+        val type = watermarkingType
+        val text = when (type) {
             is WatermarkingType.Text -> type.text
             is WatermarkingType.Stamp.Text -> type.text
             else -> return this
@@ -242,21 +243,13 @@ class WatermarkingComponent @AssistedInject internal constructor(
             ?.takeIf(String::isNotEmpty)
             ?: return this
 
-        return when (val type = watermarkingType) {
-            is WatermarkingType.Text -> copy(
-                watermarkingType = type.copy(
-                    text = type.text.replace(FILENAME_PLACEHOLDER, filename)
-                )
-            )
-
-            is WatermarkingType.Stamp.Text -> copy(
-                watermarkingType = type.copy(
-                    text = type.text.replace(FILENAME_PLACEHOLDER, filename)
-                )
-            )
-
-            else -> this
-        }
+        val resolved = text.replace(FILENAME_PLACEHOLDER, filename)
+        return copy(
+            watermarkingType = when (type) {
+                is WatermarkingType.Text -> type.copy(text = resolved)
+                is WatermarkingType.Stamp.Text -> type.copy(text = resolved)
+            }
+        )
     }
 
     fun shareBitmaps() {
@@ -308,25 +301,17 @@ class WatermarkingComponent @AssistedInject internal constructor(
 
     fun setQuality(quality: Quality) {
         if (_quality.value != quality) {
-            beginPendingHistoryTransaction()
-            _quality.update { quality }
-            registerChanges()
-            schedulePendingHistoryCommit()
+            updateWithHistory {
+                _quality.update { quality }
+            }
         }
     }
 
     fun setImageFormat(imageFormat: ImageFormat) {
         if (_imageFormat.value != imageFormat) {
-            if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-                finalizePendingHistoryTransaction()
+            updateWithHistory(isFormatChange = true) {
+                _imageFormat.update { imageFormat }
             }
-            beginPendingHistoryTransaction(
-                mode = PendingHistoryMode.FormatChange,
-                commitDelayMillis = formatHistoryTransactionDebounce
-            )
-            _imageFormat.update { imageFormat }
-            registerChanges()
-            schedulePendingHistoryCommit()
         }
     }
 

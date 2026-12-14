@@ -23,9 +23,12 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.text.KeyboardOptions
 import com.t8rin.imagetoolbox.core.resources.Icons
 import androidx.compose.material3.BottomAppBar
@@ -77,6 +80,7 @@ internal fun SearchableBottomBar(
 ) {
     BottomAppBar(
         containerColor = BottomAppBarDefaults.containerColor.toAmoled(),
+        windowInsets = BottomAppBarDefaults.windowInsets.union(WindowInsets.ime),
         modifier = Modifier.drawHorizontalStroke(top = true),
         actions = {
             if (!searching) {

@@ -117,6 +117,7 @@ private class AndroidClipboardManager {
 
     fun getClip(): ClipEntry? = clipboardManager.primaryClip?.let(::ClipEntry)
 
+    @Suppress("UsePropertyAccessSyntax")
     fun setClip(clipEntry: ClipEntry?) {
         if (clipEntry == null) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {

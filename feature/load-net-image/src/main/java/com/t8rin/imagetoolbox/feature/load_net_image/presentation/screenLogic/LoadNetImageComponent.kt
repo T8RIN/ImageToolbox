@@ -121,37 +121,35 @@ class LoadNetImageComponent @AssistedInject internal constructor(
             _isSaving.update { true }
 
             val results = mutableListOf<SaveResult>()
-            val positions = imageFrames.getFramePositions(parsedImages.size)
+            val selected = imageFrames.selectFrom(parsedImages)
 
             _done.value = 0
-            _left.value = positions.size
+            _left.value = selected.size
 
-            parsedImages.forEachIndexed { index, url ->
-                if ((index + 1) in positions) {
-                    imageGetter.getImage(data = url)?.let { bitmap ->
-                        fileController.save(
-                            saveTarget = ImageSaveTarget(
-                                imageInfo = ImageInfo(
-                                    width = bitmap.width,
-                                    height = bitmap.height,
-                                    imageFormat = ImageFormat.Png.Lossless
-                                ),
-                                originalUri = "",
-                                sequenceNumber = null,
-                                data = imageCompressor.compress(
-                                    image = bitmap,
-                                    imageFormat = ImageFormat.Png.Lossless,
-                                    quality = Quality.Base(100)
-                                )
+            selected.forEach { url ->
+                imageGetter.getImage(data = url)?.let { bitmap ->
+                    fileController.save(
+                        saveTarget = ImageSaveTarget(
+                            imageInfo = ImageInfo(
+                                width = bitmap.width,
+                                height = bitmap.height,
+                                imageFormat = ImageFormat.Png.Lossless
                             ),
-                            keepOriginalMetadata = false,
-                            oneTimeSaveLocationUri = oneTimeSaveLocationUri
-                        )
-                    }?.let(results::add) ?: results.add(
-                        SaveResult.Error.Exception(Throwable())
+                            originalUri = "",
+                            sequenceNumber = null,
+                            data = imageCompressor.compress(
+                                image = bitmap,
+                                imageFormat = ImageFormat.Png.Lossless,
+                                quality = Quality.Base(100)
+                            )
+                        ),
+                        keepOriginalMetadata = false,
+                        oneTimeSaveLocationUri = oneTimeSaveLocationUri
                     )
-                    _done.value++
-                }
+                }?.let(results::add) ?: results.add(
+                    SaveResult.Error.Exception(Throwable())
+                )
+                _done.value++
             }
             parseSaveResults(results.onSuccess(::registerSave))
             _isSaving.update { false }
@@ -160,8 +158,9 @@ class LoadNetImageComponent @AssistedInject internal constructor(
 
     fun performSharing() {
         cacheImages { uris ->
+            if (uris.isEmpty()) return@cacheImages
             componentScope.launch {
-                shareProvider.shareUris(uris.map { it.toString() })
+                shareProvider.shareUris(uris.map(Uri::toString))
                 AppToastHost.showConfetti()
             }
         }
@@ -175,15 +174,10 @@ class LoadNetImageComponent @AssistedInject internal constructor(
         savingJob = trackProgress {
             _isSaving.value = true
 
-            val positions =
-                imageFrames.getFramePositions(parsedImages.size).map { it - 1 }
-
+            val uris = imageFrames.selectFrom(parsedImages)
             _done.value = 0
-            _left.value = positions.size
+            _left.value = uris.size
 
-            val uris = parsedImages.filterIndexed { index, _ ->
-                index in positions
-            }
             onComplete(
                 uris.mapNotNull {
                     val image = imageGetter.getImage(data = it) ?: return@mapNotNull null

@@ -64,6 +64,7 @@ import coil3.request.transformations
 import coil3.transform.Transformation
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.findActivity
+import com.t8rin.imagetoolbox.core.ui.utils.helper.Default
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shimmer
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.transparencyChecker
 
@@ -88,7 +89,7 @@ fun Picture(
     colorFilter: ColorFilter? = if (model is ImageVector) {
         ColorFilter.tint(LocalContentColor.current)
     } else null,
-    filterQuality: FilterQuality = FilterQuality.None,
+    filterQuality: FilterQuality = FilterQuality.Default,
     shimmerEnabled: Boolean = true,
     crossfadeEnabled: Boolean = true,
     allowHardware: Boolean = true,

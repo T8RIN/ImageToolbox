@@ -51,6 +51,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.isFinite
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
@@ -92,6 +93,7 @@ fun ImageColorDetector(
     color: Color,
     panEnabled: Boolean = false,
     imageBitmap: ImageBitmap,
+    filterQuality: FilterQuality = FilterQuality.Low,
     isMagnifierEnabled: Boolean,
     boxModifier: Modifier = Modifier,
     onColorChange: (Color) -> Unit,
@@ -147,7 +149,8 @@ fun ImageColorDetector(
     ) {
         ImageWithConstraints(
             modifier = modifier,
-            imageBitmap = imageBitmap
+            imageBitmap = imageBitmap,
+            filterQuality = filterQuality
         ) {
 
             val density = LocalDensity.current.density

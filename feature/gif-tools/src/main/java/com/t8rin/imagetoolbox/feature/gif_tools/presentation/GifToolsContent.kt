@@ -28,7 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.t8rin.imagetoolbox.core.domain.image.model.ImageFrames
+import androidx.core.net.toUri
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
@@ -47,6 +47,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.dialogs.ExitWithoutSavingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.LoadingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeImagePickingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeSaveLocationSelectionDialog
+import com.t8rin.imagetoolbox.core.ui.widget.sheets.ProcessImagesPreferenceSheet
 import com.t8rin.imagetoolbox.core.ui.widget.text.TopAppBarTitle
 import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.core.utils.isGif
@@ -253,9 +254,21 @@ fun GifToolsContent(
             GifToolsTopAppBarActions(component)
         },
         actions = {
+            var editSheetData by remember {
+                mutableStateOf(listOf<Uri>())
+            }
             ShareButton(
                 enabled = !component.isLoading && component.canSave,
-                onShare = component::performSharing
+                onShare = component::performSharing,
+                onEdit = if (component.type is Screen.GifTools.Type.GifToImage) {
+                    { editSheetData = component.selectedImageUris.map { it.toUri() } }
+                } else null
+            )
+            ProcessImagesPreferenceSheet(
+                uris = editSheetData,
+                visible = editSheetData.isNotEmpty(),
+                onDismiss = { editSheetData = emptyList() },
+                onNavigate = component.onNavigate
             )
         },
         imagePreview = {
@@ -385,9 +398,7 @@ private val GifToolsComponent.canSave: Boolean
     get() = when (val type = type) {
         is Screen.GifTools.Type.MergeGif -> type.gifUris.orEmpty().size >= mergeParams.minClipCount
         is Screen.GifTools.Type.GifToApng -> type.gifUris.orEmpty().isNotEmpty()
-        is Screen.GifTools.Type.GifToImage -> gifFrames == ImageFrames.All ||
-                (gifFrames as? ImageFrames.ManualSelection)?.framePositions?.isNotEmpty() == true
-
+        is Screen.GifTools.Type.GifToImage -> gifFrames.isNotEmpty()
         null -> false
         else -> true
     }

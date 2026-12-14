@@ -73,21 +73,9 @@ internal class DrosteFilter(
                 gmicNumber(R.string.gmic_param_y_shift, 0, -100f..100f),
                 gmicNumber(R.string.angle, 0, 0f..360f),
                 gmicNumber(R.string.zoom, 1, 0.1f..5f),
-                gmicSelection(
-                    R.string.tile_mode_mirror,
-                    "None",
-                    listOf("None", "XAxis", "YAxis", "BothAxes")
-                ),
-                gmicSelection(
-                    R.string.gmic_param_boundary,
-                    "Nearest",
-                    listOf("Transparent", "Nearest", "Periodic", "Mirror")
-                ),
-                gmicSelection(
-                    R.string.draw_mode,
-                    "Replace",
-                    listOf("Replace", "ReplaceSharpest", "Behind", "Below")
-                )
+                gmicSelection(R.string.tile_mode_mirror, DrosteMirror.None),
+                gmicSelection(R.string.gmic_param_boundary, GmicBoundary.Nearest),
+                gmicSelection(R.string.draw_mode, DrosteDrawingMode.Replace)
             )
         }
     }

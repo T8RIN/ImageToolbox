@@ -59,69 +59,9 @@ internal class RodiliusFilter(
                 gmicInteger(R.string.orientation, 5, 2f..36f),
                 gmicNumber(R.string.offset, 30, 0f..180f),
                 gmicInteger(R.string.gmic_param_smoothness, 0, 0f..5f),
-                gmicSelection(
-                    R.string.gmic_param_color_mode,
-                    "Lighter",
-                    listOf("Darker", "Lighter")
-                ),
-                gmicSelection(
-                    R.string.gmic_param_channel,
-                    "All",
-                    listOf(
-                        "All",
-                        "Rgba",
-                        "Rgb",
-                        "Red",
-                        "Green",
-                        "Blue",
-                        "Alpha",
-                        "LinearRgb",
-                        "LinearRed",
-                        "LinearGreen",
-                        "LinearBlue",
-                        "YCbCr",
-                        "Luminance",
-                        "Chrominance",
-                        "BlueChrominance",
-                        "RedChrominance",
-                        "GreenChrominance",
-                        "Lab",
-                        "LabLightness",
-                        "LabChrominance",
-                        "LabA",
-                        "LabB",
-                        "Lch",
-                        "LchChrominance",
-                        "LchChroma",
-                        "LchHue",
-                        "Hsv",
-                        "HsvHue",
-                        "HsvSaturation",
-                        "HsvValue",
-                        "Hsi",
-                        "HsiIntensity",
-                        "Hsl",
-                        "HslLightness",
-                        "Cmyk",
-                        "Cmy",
-                        "Cyan",
-                        "Magenta",
-                        "Yellow",
-                        "Key",
-                        "Yiq",
-                        "YiqLuma",
-                        "YiqChrominance",
-                        "Ryb",
-                        "RybRed",
-                        "RybYellow",
-                        "RybBlue"
-                    )
-                ),
-                gmicSelection(
-                    R.string.gmic_param_value_action,
-                    "None",
-                    listOf("None", "Cut", "Normalize")
-                )
+                gmicSelection(R.string.gmic_param_color_mode, RodiliusColorMode.Lighter),
+                gmicSelection(R.string.gmic_param_channel, GmicChannel.All),
+                gmicSelection(R.string.gmic_param_value_action, GmicValueAction.None)
             )
         }
     }

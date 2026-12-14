@@ -626,6 +626,12 @@ sealed class Setting(
     )
 
     @Serializable
+    data object ImageSmoothing : Setting(
+        title = R.string.image_smoothing,
+        subtitle = R.string.image_smoothing_sub
+    )
+
+    @Serializable
     data object OpaqueImageViewerBackground : Setting(
         title = R.string.opaque_image_viewer_background,
         subtitle = R.string.opaque_image_viewer_background_sub

@@ -22,6 +22,7 @@ import com.t8rin.imagetoolbox.core.filters.domain.model.FilterParam
 import com.t8rin.imagetoolbox.core.filters.domain.model.GmicParameterInfo
 import com.t8rin.imagetoolbox.core.filters.domain.model.params.GmicFilterParams
 import java.math.BigDecimal
+import kotlin.enums.enumEntries
 import kotlin.io.encoding.Base64
 
 internal class GmicParameters(
@@ -90,6 +91,11 @@ internal fun gmicSeed(
 
 internal fun gmicToggle(@StringRes title: Int, default: Boolean): GmicField =
     GmicField(default.toString(), GmicParameterInfo.Toggle(title))
+
+internal inline fun <reified T : Enum<T>> gmicSelection(
+    @StringRes title: Int,
+    default: T
+): GmicField = gmicSelection(title, default.name, enumEntries<T>().map { it.name })
 
 internal fun gmicSelection(
     @StringRes title: Int,

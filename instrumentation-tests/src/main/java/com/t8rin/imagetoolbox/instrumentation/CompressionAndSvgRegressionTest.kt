@@ -53,6 +53,7 @@ class CompressionAndSvgRegressionTest {
         val image = pixels(256, 256)
         val lifecycle = LifecycleRegistry()
         val cached = ConcurrentHashMap<String, ByteArray>()
+        var shared: List<*>? = null
         val encodes = AtomicInteger()
         val reads = AtomicInteger()
         val saves = mutableListOf<ImageSaveTarget>()
@@ -91,18 +92,30 @@ class CompressionAndSvgRegressionTest {
                     }
                 },
                 testProxy { name, args ->
-                    check(name == "cacheByteArray")
-                    val uri = "file:///cache-${cached.size}.jpg"
-                    cached[uri] = args[0] as ByteArray
-                    uri
+                    when (name) {
+                        "cacheByteArray" -> {
+                            val uri = "file:///cache-${cached.size}.jpg"
+                            cached[uri] = args[0] as ByteArray
+                            uri
+                        }
+
+                        "shareUris" -> {
+                            shared = args[0] as List<*>
+                        }
+
+                        else -> error("Unexpected share operation: $name")
+                    }
                 },
                 testProxy { _, _ -> "image.jpg" }, TestDispatchers
             ).apply {
                 setMeasureLpips(true)
+                assertTrue(measureLpips)
                 undo()
                 assertFalse(measureLpips)
+                assertTrue(canRedo)
                 redo()
-                assertTrue(measureLpips)
+                assertFalse(canRedo)
+                assertEquals(lpipsModel.isDownloaded, measureLpips)
                 setMeasureLpips(false)
                 CompressionLabComponent.DefaultFormats.drop(1).forEach(::toggleFormat)
                 setSearchMode(CompressionSearchMode.TargetSize)
@@ -125,11 +138,17 @@ class CompressionAndSvgRegressionTest {
             assertEquals(1, reads.get())
             assertArrayEquals(bytes, saves[0].data)
             assertArrayEquals(bytes, saves[1].data)
-            var shared: List<Uri>? = null
-            withContext(Dispatchers.Main) { component.cacheResults { shared = it } }
-            await { shared != null }
-            assertEquals(profile.uri, requireNotNull(shared).first())
+            var cachedUris: List<Uri>? = null
+            withContext(Dispatchers.Main) { component.cacheResults { cachedUris = it } }
+            await { cachedUris != null && !component.isSaving }
+            assertEquals(profile.uri, requireNotNull(cachedUris).first())
             assertEquals(2, cached.size)
+
+            withContext(Dispatchers.Main) { component.shareResults() }
+            await { shared != null && !component.isSaving }
+            assertEquals(listOf(profile.uri.toString(), "file:///cache-2.jpg"), shared)
+            assertEquals(3, cached.size)
+
             for (mode in listOf(
                 CompressionSearchMode.TargetQuality,
                 CompressionSearchMode.Manual

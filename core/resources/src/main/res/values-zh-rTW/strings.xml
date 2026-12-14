@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources xmlns:tools="http://schemas.android.com/tools">
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="size">大小 %1$s</string>
     <string name="loading">載入中…</string>
     <string name="no_exif">沒有發現 EXIF 資料</string>
@@ -9460,4 +9461,58 @@
     <string name="lightglue_option">智慧匹配</string>
     <string name="lpips_distance_sub">测量感知差异。分數越低，越接近原始分數。</string>
     <string name="model_download_required_sub">%1$s 要使用此功能，應用程式將下載所需的模型（〜%2$d MB) 來自擁抱的臉</string>
+    <string name="help_tip_raw_development_dng">您也可以開啟使用 JPEG XL 壓縮的 DNG 檔案。關閉嵌入預覽以調整 RAW 數據，然後將結果與相機預覽進行比較。</string>
+    <string name="help_tip_background_edges_vitmatte">自動移除後，啟用「優化邊緣」以在頭髮、毛皮或半透明邊緣上運行 ViTMatte。將輪廓與淺色和深色背景進行比較。</string>
+    <string name="help_tip_watermark_filename">若要標記批次，請在文字浮水印或文字圖章中輸入 {filename}。每張照片都有自己的名稱，不含副檔名。例如，IMG_1042.jpg 變成 IMG_1042。</string>
+    <string name="help_tip_export_icc_hdr_details">開啟原件和儲存的副本的影像詳細資料。比較色彩空間以及 HDR 增益圖詳細資訊（如果可用）。</string>
+    <string name="help_tip_compare_lpips">在逐像素模式下，開啟 LPIPS 並在出現提示時下載模型。值越小意味著兩個影像看起來更相似。放大看看差異在哪裡。</string>
+    <string name="help_tip_document_scanner_local">如果 Google Play 服務掃描器無法使用，該應用程式將使用其內建掃描器。允許相機存取以拍攝新照片或從圖庫匯入現有照片。</string>
+    <string name="help_tip_document_scanner_import">對於圖庫中已有的頁面，將照片一起匯入。依序調整每頁的四個角，使文字保持在輪廓內。</string>
+    <string name="help_tip_gradients_favorites">在漸層調色盤編輯器中，點選書籤可將漸層保留在收藏夾中。拖曳收藏夾以重新排序。應用的漸變也出現在「最近使用」。</string>
+    <string name="help_tip_ai_models_ram">檢查型號卡上建議的 RAM。如果您的裝置記憶體較少，請先嘗試較輕的型號或較小的影像。</string>
+    <string name="help_tip_noise_generation_shuffle">點擊種子旁邊的隨機播放以嘗試具有相同設定的另一種模式。若要重複結果，請保留相同的種子並在儲存後關閉隨機化。</string>
+    <string name="google_play_services">Google Play 服務</string>
+    <string name="play_services_unavailable">Google Play 模組無法載入。某些功能可能無法使用。您仍然可以使用內建掃描器掃描文件。</string>
+    <string name="help_tip_gallery_ocr_progress">如果照片遺失，請檢查相簿、活動類別以及搜尋設定中的索引進度。對於以 IMG 開頭的名稱使用 IMG*，以 .png 結尾的名稱使用 *.png。刪除星號即可搜尋照片中的文字。</string>
+    <string name="help_tip_gallery_people_threshold">如果一個群體混合了不同的人，請打開其設定並增加臉部相似度。如果一個人出現在多個組中，則降低該值。儲存以更新群組。</string>
+    <string name="help_tip_stitching_lightglue">對於重疊的照片或螢幕截圖，請選擇自動、全景或螢幕截圖並啟用智慧匹配。 ALIKED 和 LightGlue 使用鄰近影像共有的細節。保持鏡頭之間可見的重疊。</string>
+    <string name="help_tip_compression_lpips">在運行比較之前打開 LPIPS。在大小相似的檔案中，LPIPS 分數較低意味著結果看起來更接近原始檔案。在預覽中檢查小文字和細線條。</string>
+    <string name="help_tip_code_preview_history">使用撤銷和重做來比較預覽的變更。</string>
+    <string name="help_tip_color_tools_export">展開顏色和諧或混合，然後點擊匯出按鈕。選擇調色板格式並儲存文件，或點擊複製以取得十六進位值。</string>
+    <string name="help_tip_drawing_gradient_lines">若要繪製多色虛線，請為筆畫選擇漸變，然後在線條樣式中選擇虛線或點虛線。對於虛線，調整虛線大小。</string>
+    <string name="help_tip_markup_layer_handles">選擇一個圖層並拖曳其手柄以調整其大小或旋轉它。在圖層內部拖曳以移動它。</string>
+    <string name="help_tip_markup_text_spacing">對於文字圖層，調整字母間距、字間距和行間距。使用對齊將段落與文字方塊的兩側對齊。</string>
+    <string name="help_tip_gif_from_images_rife">若要平滑影像到 GIF 中照片之間的運動，請啟用平滑動畫 ×2 並下載 RIFE。它會產生中間幀並保留持續時間。對於不相關照片的幻燈片，請使用交叉淡入淡出。</string>
+    <string name="help_tip_animation_rife">為了使運動更平滑，請啟用平滑動畫 ×2 並下載 RIFE。它插入中間幀而不改變持續時間。檢查結果中的場景剪切，如果看到雙邊緣，請將其關閉。</string>
+    <string name="help_tip_ocr_select_text">要僅複製幾個單詞，請點擊選擇文字並在圖像上突出顯示它們。如果一條線被切斷，請點擊裁剪按鈕，包括整條線並再次運行識別。</string>
+    <string name="help_tip_ocr_latex_title">將公式識別為 LaTeX</string>
+    <string name="help_tip_ocr_latex_description">使用 Pix2Text INT8 從照片或螢幕截圖複製公式</string>
+    <string name="help_tip_ocr_latex_step_1">在識別文字中開啟圖像。將其裁剪為一個公式，在分數、指數和下標周圍留出空間。</string>
+    <string name="help_tip_ocr_latex_step_2">選擇 LaTeX 作為識別引擎。第一次下載Pix2Text INT8，然後開始辨識。</string>
+    <string name="help_tip_ocr_latex_step_3">在複製 LaTeX 程式碼之前檢查括號、符號和索引。使用裁切按鈕選擇同一頁面上的另一個公式。</string>
+    <string name="help_tip_setting_default_draw_alpha_description">設定支援它的畫筆的初始不透明度。</string>
+    <string name="help_tip_setting_default_draw_alpha_step">向左拖曳滑桿可實現半透明筆劃，向右拖曳滑桿可實現不透明筆觸。</string>
+    <string name="help_tip_ai_cleanup_models">對於手機照片中的雜訊，請嘗試 NAFNet SIDD（寬度 32）。對於視訊畫面中的壓縮偽影，請嘗試 DeH264 (RealPLKSR)。</string>
+    <string name="help_tip_ai_scratches_title">去除舊照片上的刮痕</string>
+    <string name="help_tip_ai_scratches_description">自動尋找刮痕並用 LaMa 填充</string>
+    <string name="help_tip_ai_scratches_step_1">在 AI Tools 中開啟掃描，然後選擇舊照片刮痕去除。下載所需的模型。</string>
+    <string name="help_tip_ai_scratches_step_2">運行預覽。此模型可偵測刮痕，LaMa 使用周圍影像填充這些區域。</string>
+    <string name="help_tip_ai_scratches_step_3">放大臉部、頭髮和筆跡。如果細紋消失，請在「繪圖」→「修復污點」中開啟原件，然後僅在刮痕上繪畫。</string>
+    <string name="help_tip_ai_line_art_title">線條藝術與資訊豐富的圖畫</string>
+    <string name="help_tip_ai_line_art_description">使用 Contour、Anime 或 OpenSketch 將照片變成繪圖</string>
+    <string name="help_tip_ai_line_art_step_1">在 AI 工具中開啟照片並蒐索資訊繪圖。從輪廓開始。</string>
+    <string name="help_tip_ai_line_art_step_2">使用 Anime 或 OpenSketch 預覽同一張照片，以比較模型如何追蹤邊緣和精細細節。</string>
+    <string name="help_tip_ai_line_art_step_3">如果背景添加了太多線條，請裁剪主題周圍的原件，然後再次執行所選模型。</string>
+    <string name="help_tip_ai_inpainting_manual">對於多個點，手動打開“應用”，用畫筆標記區域，然後點擊“應用”一次將它們填充在一起。</string>
+    <string name="help_tip_setting_auto_hdr_step">在“設定”→“圖庫”中開啟“自動 HDR”，然後開啟帶有增益圖的照片。這只會改變照片的顯示方式。</string>
+    <string name="model_scratch_removal">偵測舊照片上的刮痕並用 LaMa 填充它們。</string>
+    <string name="model_nafnet_sidd">減少用智慧型手機拍攝的照片中的雜訊。</string>
+    <string name="refine_background_edges">細化邊緣</string>
+    <string name="refine_background_edges_sub">去除背景後細化頭髮、毛皮和半透明邊緣。</string>
+    <string name="lightglue_option_sub">使用 ALIKED 和 LightGlue 來搭配重疊的照片。</string>
+    <string name="rife_smooth_animation">流暢的動畫×2</string>
+    <string name="rife_smooth_animation_sub">在相鄰幀之間產生幀，同時保持持續時間。</string>
+    <string name="lpips_distance">LPIPS</string>
+    <string name="image_smoothing">影像平滑</string>
+    <string name="image_smoothing_sub">放大或縮放影像時平滑像素邊緣</string>
 </resources>

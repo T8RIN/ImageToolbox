@@ -53,12 +53,7 @@ internal class SemanticSearchWorker(
             val media = dependencies.mediaRetriever().getMediaByType(AllowedMedia.Photos(null))
                 .first().getOrThrow()
             indexWithProgress(
-                notification = GalleryIndexNotification(
-                    context = applicationContext,
-                    channelId = "semantic_search_channel",
-                    workId = id,
-                    title = R.string.gallery_search_auto
-                ),
+                index = GalleryIndex.Semantic,
                 progress = repository.state.filter { it.isIndexing }.map {
                     GalleryIndexProgress(
                         processed = it.processedImages,
@@ -88,12 +83,7 @@ internal class FaceGroupingWorker(
             val media = dependencies.mediaRetriever().getMediaByType(AllowedMedia.Photos(null))
                 .first().getOrThrow()
             indexWithProgress(
-                notification = GalleryIndexNotification(
-                    context = applicationContext,
-                    channelId = "gallery_faces_channel",
-                    workId = id,
-                    title = R.string.gallery_people_grouping
-                ),
+                index = GalleryIndex.Faces,
                 progress = repository.state.filter { it.isFacesIndexing }.map {
                     GalleryIndexProgress(
                         processed = it.processedFaceImages,

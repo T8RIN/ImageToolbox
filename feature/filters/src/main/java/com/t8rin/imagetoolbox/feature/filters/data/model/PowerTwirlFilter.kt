@@ -57,12 +57,8 @@ internal class PowerTwirlFilter(
                 gmicNumber(R.string.center_x, 50, 0f..100f),
                 gmicNumber(R.string.center_y, 50, 0f..100f),
                 gmicNumber(R.string.gmic_param_power, 1, -20f..20f),
-                gmicSelection(
-                    R.string.gmic_param_boundary,
-                    "Mirror",
-                    listOf("Transparent", "Nearest", "Periodic", "Mirror")
-                ),
-                gmicSelection(R.string.gmic_param_mode, "Polar", listOf("Polar", "Cartesian"))
+                gmicSelection(R.string.gmic_param_boundary, GmicBoundary.Mirror),
+                gmicSelection(R.string.gmic_param_mode, PowerTwirlMode.Polar)
             )
         }
     }

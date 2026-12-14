@@ -596,6 +596,10 @@ class SettingsComponent @AssistedInject internal constructor(
         toggleAutoHdr()
     }
 
+    fun toggleImageSmoothing() = settingsScope {
+        toggleImageSmoothing()
+    }
+
     fun toggleUseOpaqueImageViewerBackground() = settingsScope {
         toggleUseOpaqueImageViewerBackground()
     }

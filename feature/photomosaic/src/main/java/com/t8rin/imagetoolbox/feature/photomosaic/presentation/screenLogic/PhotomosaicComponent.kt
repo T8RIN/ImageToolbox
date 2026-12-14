@@ -159,7 +159,7 @@ class PhotomosaicComponent @AssistedInject internal constructor(
     }
 
     fun addTileUris(uris: List<Uri>) {
-        setTileUris((tileUris + uris).distinct())
+        setTileUris(tileUris + uris)
     }
 
     fun removeTileAt(index: Int) {
@@ -190,25 +190,17 @@ class PhotomosaicComponent @AssistedInject internal constructor(
     fun setImageFormat(value: ImageFormat) {
         if (value == imageFormat) return
 
-        if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-            finalizePendingHistoryTransaction()
+        updateWithHistory(isFormatChange = true) {
+            _imageFormat.update { value }
         }
-        beginPendingHistoryTransaction(
-            mode = PendingHistoryMode.FormatChange,
-            commitDelayMillis = formatHistoryTransactionDebounce
-        )
-        _imageFormat.update { value }
-        registerChanges()
-        schedulePendingHistoryCommit()
     }
 
     fun setQuality(value: Quality) {
         if (value == quality) return
 
-        beginPendingHistoryTransaction()
-        _quality.update { value }
-        registerChanges()
-        schedulePendingHistoryCommit()
+        updateWithHistory {
+            _quality.update { value }
+        }
     }
 
     private fun calculatePreview() {

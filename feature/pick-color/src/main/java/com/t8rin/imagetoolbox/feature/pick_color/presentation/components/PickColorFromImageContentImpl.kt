@@ -48,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -58,6 +59,7 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.AddPhotoAlt
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.ui.utils.helper.Default
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedFloatingActionButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImageNotPickedWidget
@@ -91,6 +93,7 @@ internal fun PickColorFromImageContentImpl(
                     targetState = it
                 ) { bitmap ->
                     ImageColorDetector(
+                        filterQuality = FilterQuality.Default,
                         panEnabled = panEnabled,
                         imageBitmap = bitmap.asImageBitmap(),
                         color = color,
@@ -124,6 +127,7 @@ internal fun PickColorFromImageContentImpl(
                             ) { bitmap ->
                                 val direction = LocalLayoutDirection.current
                                 ImageColorDetector(
+                                    filterQuality = FilterQuality.Default,
                                     panEnabled = panEnabled,
                                     imageBitmap = bitmap.asImageBitmap(),
                                     color = color,

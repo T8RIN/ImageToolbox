@@ -163,13 +163,12 @@ class FractalGenerationComponent @AssistedInject internal constructor(
             specifiedOutputSize == constrainedSpecifiedOutputSize
         ) return
 
-        beginPendingHistoryTransaction()
-        _params.update { normalized }
-        _outputSize.update { constrainedOutputSize }
-        _specifiedOutputSize.update { constrainedSpecifiedOutputSize }
-        updatePreview()
-        registerChanges()
-        schedulePendingHistoryCommit()
+        updateWithHistory {
+            _params.update { normalized }
+            _outputSize.update { constrainedOutputSize }
+            _specifiedOutputSize.update { constrainedSpecifiedOutputSize }
+            updatePreview()
+        }
     }
 
     fun setFormula(formula: FractalFormula) {
@@ -236,25 +235,17 @@ class FractalGenerationComponent @AssistedInject internal constructor(
 
     fun setImageFormat(value: ImageFormat) {
         if (imageFormat != value) {
-            if (pendingHistoryMode != PendingHistoryMode.FormatChange) {
-                finalizePendingHistoryTransaction()
+            updateWithHistory(isFormatChange = true) {
+                _imageFormat.update { value }
             }
-            beginPendingHistoryTransaction(
-                mode = PendingHistoryMode.FormatChange,
-                commitDelayMillis = formatHistoryTransactionDebounce
-            )
-            _imageFormat.update { value }
-            registerChanges()
-            schedulePendingHistoryCommit()
         }
     }
 
     fun setQuality(value: Quality) {
         if (quality != value) {
-            beginPendingHistoryTransaction()
-            _quality.update { value }
-            registerChanges()
-            schedulePendingHistoryCommit()
+            updateWithHistory {
+                _quality.update { value }
+            }
         }
     }
 
@@ -360,10 +351,9 @@ class FractalGenerationComponent @AssistedInject internal constructor(
         val resetParams = params.resetView()
         if (params == resetParams) return
 
-        beginPendingHistoryTransaction()
-        _params.update { resetParams }
-        registerChanges()
-        schedulePendingHistoryCommit()
+        updateWithHistory {
+            _params.update { resetParams }
+        }
         updatePreview(delay = 0L)
     }
 

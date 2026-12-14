@@ -50,7 +50,7 @@ internal class RichardsonLucySharpenFilter(
             Value::settings.gmic(
                 gmicNumber(R.string.sigma, 1, 0.5f..10f),
                 gmicInteger(R.string.iterations, 10, 1f..100f),
-                gmicSelection(R.string.blur, "Gaussian", listOf("Exponential", "Gaussian")),
+                gmicSelection(R.string.blur, DeconvolutionBlur.Gaussian),
                 gmicToggle(R.string.gmic_param_cut_values, true)
             )
         }

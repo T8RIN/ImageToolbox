@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -175,6 +176,7 @@ fun EnhancedModalBottomSheet(
                         .drawHorizontalStroke(true, autoElevation = 6.dp)
                         .surfaceBackground(EnhancedBottomSheetDefaults.barContainerColor)
                         .navigationBarsPadding()
+                        .imePadding()
                         .padding(8.dp)
                         .then(
                             if (enableBottomContentWeight) Modifier.padding(end = 12.dp)

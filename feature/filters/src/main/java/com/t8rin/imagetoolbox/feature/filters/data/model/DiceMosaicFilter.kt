@@ -49,11 +49,7 @@ internal class DiceMosaicFilter(
             Value::settings.gmic(
                 gmicNumber(R.string.resolution, 2, 1f..10f),
                 gmicInteger(R.string.just_size, 24, 8f..64f),
-                gmicSelection(
-                    R.string.gmic_param_color_model,
-                    "WhiteDice",
-                    listOf("BlackDice", "WhiteDice", "ColoredNumbers", "ColoredSides")
-                )
+                gmicSelection(R.string.gmic_param_color_model, DiceColorModel.WhiteDice)
             )
         }
     }

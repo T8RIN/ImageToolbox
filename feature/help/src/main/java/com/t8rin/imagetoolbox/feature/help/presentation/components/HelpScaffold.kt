@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -138,7 +139,7 @@ internal fun HelpScaffold(
                                 .drawHorizontalStroke(true)
                                 .surfaceBackground(MaterialTheme.colorScheme.surfaceContainer)
                                 .pointerInput(Unit) { detectTapGestures { } }
-                                .windowInsetsPadding(insets)
+                                .windowInsetsPadding(insets.union(WindowInsets.ime))
                                 .padding(16.dp)
                         ) {
                             ProvideTextStyle(value = MaterialTheme.typography.bodyLarge) {

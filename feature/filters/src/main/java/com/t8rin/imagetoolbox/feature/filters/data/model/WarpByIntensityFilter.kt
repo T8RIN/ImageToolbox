@@ -59,69 +59,9 @@ internal class WarpByIntensityFilter(
                 gmicNumber(R.string.gmic_param_x_offset, 128, 0f..255f),
                 gmicNumber(R.string.gmic_param_y_offset, 128, 0f..255f),
                 gmicToggle(R.string.gmic_param_correlated_channels, false),
-                gmicSelection(
-                    R.string.gmic_param_interpolation,
-                    "Linear",
-                    listOf("NearestNeighbor", "Linear")
-                ),
-                gmicSelection(
-                    R.string.gmic_param_boundary,
-                    "Mirror",
-                    listOf("Transparent", "Nearest", "Periodic", "Mirror")
-                ),
-                gmicSelection(
-                    R.string.gmic_param_channel,
-                    "All",
-                    listOf(
-                        "All",
-                        "Rgba",
-                        "Rgb",
-                        "Red",
-                        "Green",
-                        "Blue",
-                        "Alpha",
-                        "LinearRgb",
-                        "LinearRed",
-                        "LinearGreen",
-                        "LinearBlue",
-                        "YCbCr",
-                        "Luminance",
-                        "Chrominance",
-                        "BlueChrominance",
-                        "RedChrominance",
-                        "GreenChrominance",
-                        "Lab",
-                        "LabLightness",
-                        "LabChrominance",
-                        "LabA",
-                        "LabB",
-                        "Lch",
-                        "LchChrominance",
-                        "LchChroma",
-                        "LchHue",
-                        "Hsv",
-                        "HsvHue",
-                        "HsvSaturation",
-                        "HsvValue",
-                        "Hsi",
-                        "HsiIntensity",
-                        "Hsl",
-                        "HslLightness",
-                        "Cmyk",
-                        "Cmy",
-                        "Cyan",
-                        "Magenta",
-                        "Yellow",
-                        "Key",
-                        "Yiq",
-                        "YiqLuma",
-                        "YiqChrominance",
-                        "Ryb",
-                        "RybRed",
-                        "RybYellow",
-                        "RybBlue"
-                    )
-                )
+                gmicSelection(R.string.gmic_param_interpolation, GmicInterpolation.Linear),
+                gmicSelection(R.string.gmic_param_boundary, GmicBoundary.Mirror),
+                gmicSelection(R.string.gmic_param_channel, GmicChannel.All)
             )
         }
     }

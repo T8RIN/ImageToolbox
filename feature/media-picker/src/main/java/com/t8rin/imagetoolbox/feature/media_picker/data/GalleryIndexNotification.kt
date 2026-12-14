@@ -50,18 +50,17 @@ import java.util.concurrent.atomic.AtomicBoolean
 @SuppressLint("NewApi") //Embedded picker is >= 26 by default
 internal class GalleryIndexNotification(
     private val context: Context,
-    private val channelId: String,
-    workId: UUID,
-    private val title: Int
+    private val index: GalleryIndex,
+    workId: UUID
 ) {
 
     private val id = workId.hashCode().takeIf { it != 0 } ?: 1900
     private val manager = context.getSystemService<NotificationManager>()
 
     private val builder by lazy {
-        val name = context.getString(title)
+        val name = context.getString(index.title)
         manager?.createNotificationChannel(
-            NotificationChannel(channelId, name, NotificationManager.IMPORTANCE_LOW).apply {
+            NotificationChannel(index.channelId, name, NotificationManager.IMPORTANCE_LOW).apply {
                 setSound(null, null)
                 enableVibration(false)
             }
@@ -76,7 +75,7 @@ internal class GalleryIndexNotification(
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 )
             }
-        NotificationCompat.Builder(context, channelId)
+        NotificationCompat.Builder(context, index.channelId)
             .setContentTitle(name)
             .setSmallIcon(R.drawable.ic_notification_icon)
             .setOngoing(true)
@@ -113,10 +112,11 @@ internal class GalleryIndexNotification(
 internal data class GalleryIndexProgress(val processed: Int, val total: Int, val text: Int)
 
 internal suspend fun <T> CoroutineWorker.indexWithProgress(
-    notification: GalleryIndexNotification,
+    index: GalleryIndex,
     progress: Flow<GalleryIndexProgress>,
-    index: suspend (isForeground: () -> Boolean) -> T
+    action: suspend (isForeground: () -> Boolean) -> T
 ): T = coroutineScope {
+    val notification = GalleryIndexNotification(applicationContext, index, id)
     val foreground = AtomicBoolean()
     val appVisible = ProcessLifecycleOwner.get().lifecycle.currentStateFlow
         .map { it.isAtLeast(Lifecycle.State.STARTED) }
@@ -127,6 +127,8 @@ internal suspend fun <T> CoroutineWorker.indexWithProgress(
         try {
             progress.distinctUntilChanged().combine(appVisible, ::Pair).conflate()
                 .collect { [current, visible] ->
+                    if (isStopped) return@collect
+
                     val canStart = !foreground.get() &&
                             (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || visible)
                     val started = canStart && !couldStart &&
@@ -139,11 +141,11 @@ internal suspend fun <T> CoroutineWorker.indexWithProgress(
                     delay(1_000)
                 }
         } finally {
-            if (!foreground.get()) notification.dismiss()
+            notification.dismiss()
         }
     }
     try {
-        index(foreground::get)
+        action(foreground::get)
     } finally {
         updates.cancelAndJoin()
     }

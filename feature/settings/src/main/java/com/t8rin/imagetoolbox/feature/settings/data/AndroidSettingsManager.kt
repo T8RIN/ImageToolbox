@@ -186,6 +186,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.IMAGE_HEADER_ZOOM_RESET
 import com.t8rin.imagetoolbox.feature.settings.data.keys.IMAGE_PICKER_MODE
 import com.t8rin.imagetoolbox.feature.settings.data.keys.IMAGE_SCALE_COLOR_SPACE
 import com.t8rin.imagetoolbox.feature.settings.data.keys.IMAGE_SCALE_MODE
+import com.t8rin.imagetoolbox.feature.settings.data.keys.IMAGE_SMOOTHING
 import com.t8rin.imagetoolbox.feature.settings.data.keys.INITIAL_OCR_CODES
 import com.t8rin.imagetoolbox.feature.settings.data.keys.INITIAL_OCR_ENGINE
 import com.t8rin.imagetoolbox.feature.settings.data.keys.INITIAL_OCR_MODE
@@ -1156,6 +1157,11 @@ internal class AndroidSettingsManager @Inject constructor(
     override suspend fun toggleAutoHdr() = toggle(
         key = AUTO_HDR_ENABLED,
         defaultValue = default.autoHdrEnabled
+    )
+
+    override suspend fun toggleImageSmoothing() = toggle(
+        key = IMAGE_SMOOTHING,
+        defaultValue = default.imageSmoothing
     )
 
     override suspend fun toggleUseOpaqueImageViewerBackground() = toggle(

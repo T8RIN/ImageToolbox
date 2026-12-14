@@ -56,18 +56,10 @@ internal class CrtScanlinesFilter(
             Value::settings.gmic(
                 gmicInteger(R.string.gmic_param_upscale_factor, 4, 1f..16f),
                 gmicInteger(R.string.gmic_param_neighborhood_size, 16, 8f..64f),
-                gmicSelection(
-                    R.string.gmic_param_bloom_shape,
-                    "Triangular",
-                    listOf("Square", "Triangular", "Sine", "Gaussian")
-                ),
+                gmicSelection(R.string.gmic_param_bloom_shape, CrtWindowShape.Triangular),
                 gmicNumber(R.string.threshold, 0, -1f..1f),
                 gmicToggle(R.string.gmic_param_use_luma_for_bloom, true),
-                gmicSelection(
-                    R.string.gmic_param_fuzz_shape,
-                    "Triangular",
-                    listOf("Square", "Triangular", "Sine", "Gaussian")
-                ),
+                gmicSelection(R.string.gmic_param_fuzz_shape, CrtWindowShape.Triangular),
                 gmicToggle(R.string.gmic_param_normalize_image, false)
             )
         }

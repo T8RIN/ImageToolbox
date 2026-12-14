@@ -53,71 +53,11 @@ internal class RandomShadeStripesFilter(
         override val parameters = structuredParameters {
             Value::settings.gmic(
                 gmicNumber(R.string.frequency, 30, 1f..100f),
-                gmicSelection(
-                    R.string.orientation,
-                    "Vertical",
-                    listOf("Horizontal", "Vertical")
-                ),
+                gmicSelection(R.string.orientation, StripeOrientation.Vertical),
                 gmicNumber(R.string.texture_darkness, 0.8f, 0f..3f),
                 gmicNumber(R.string.gmic_param_lightness, 1.3f, 0f..3f),
-                gmicSelection(
-                    R.string.gmic_param_channel,
-                    "All",
-                    listOf(
-                        "All",
-                        "Rgba",
-                        "Rgb",
-                        "Red",
-                        "Green",
-                        "Blue",
-                        "Alpha",
-                        "LinearRgb",
-                        "LinearRed",
-                        "LinearGreen",
-                        "LinearBlue",
-                        "YCbCr",
-                        "Luminance",
-                        "Chrominance",
-                        "BlueChrominance",
-                        "RedChrominance",
-                        "GreenChrominance",
-                        "Lab",
-                        "LabLightness",
-                        "LabChrominance",
-                        "LabA",
-                        "LabB",
-                        "Lch",
-                        "LchChrominance",
-                        "LchChroma",
-                        "LchHue",
-                        "Hsv",
-                        "HsvHue",
-                        "HsvSaturation",
-                        "HsvValue",
-                        "Hsi",
-                        "HsiIntensity",
-                        "Hsl",
-                        "HslLightness",
-                        "Cmyk",
-                        "Cmy",
-                        "Cyan",
-                        "Magenta",
-                        "Yellow",
-                        "Key",
-                        "Yiq",
-                        "YiqLuma",
-                        "YiqChrominance",
-                        "Ryb",
-                        "RybRed",
-                        "RybYellow",
-                        "RybBlue"
-                    )
-                ),
-                gmicSelection(
-                    R.string.gmic_param_value_action,
-                    "None",
-                    listOf("None", "Cut", "Normalize")
-                )
+                gmicSelection(R.string.gmic_param_channel, GmicChannel.All),
+                gmicSelection(R.string.gmic_param_value_action, GmicValueAction.None)
             )
         }
     }
