@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">問題が発生しました: %1$s</string>
     <string name="check_source_code_sub">最新のアップデートを入手し、問題を議論するなど</string>
     <string name="color_red">赤</string>
@@ -9494,25 +9493,8 @@
     <string name="help_tip_animation_rife">よりスムーズな動きを実現するには、スムーズ アニメーション × 2 を有効にして、RIFE をダウンロードしてください。期間を変更せずに中間フレームを挿入します。結果のシーン カットを確認し、二重エッジが見られる場合はオフにします。</string>
     <string name="help_tip_ocr_select_text">いくつかの単語だけをコピーするには、「テキストを選択」をタップして画像上で強調表示します。線が途切れた場合は、切り抜きボタンをタップし、線全体を含めて再度認識を実行します。</string>
     <string name="help_tip_ocr_latex_title">数式をLaTeXとして認識する</string>
-    <string name="help_tip_ocr_latex_description" />
-    <string name="help_tip_ocr_latex_step_1" />
-    <string name="help_tip_ocr_latex_step_2" />
-    <string name="help_tip_ocr_latex_step_3" />
-    <string name="help_tip_setting_default_draw_alpha_description" />
-    <string name="help_tip_setting_default_draw_alpha_step" />
-    <string name="help_tip_ai_cleanup_models" />
-    <string name="help_tip_ai_scratches_title" />
-    <string name="help_tip_ai_scratches_description" />
-    <string name="help_tip_ai_scratches_step_1" />
-    <string name="help_tip_ai_scratches_step_2" />
-    <string name="help_tip_ai_scratches_step_3" />
-    <string name="help_tip_ai_line_art_title" />
-    <string name="help_tip_ai_line_art_description" />
     <string name="help_tip_ai_line_art_step_1">AI ツールで写真を開き、Informative Drawings を検索します。輪郭から始めます。</string>
-    <string name="help_tip_ai_line_art_step_2" />
     <string name="help_tip_ai_line_art_step_3">背景に追加される線が多すぎる場合は、被写体の周囲でオリジナルをトリミングし、選択したモデルを再度実行します。</string>
-    <string name="help_tip_ai_inpainting_manual" />
-    <string name="help_tip_setting_auto_hdr_step" />
     <string name="image_smoothing">画像の平滑化</string>
     <string name="image_smoothing_sub">画像をズームインまたはスケーリングする際のピクセルエッジを滑らかにする</string>
 </resources>

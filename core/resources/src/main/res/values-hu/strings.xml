@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="sharpen">Élesítés</string>
     <string name="palette">Paletta</string>
     <string name="size">Méret%1$s</string>
@@ -9482,38 +9481,21 @@
     <string name="help_tip_noise_generation_shuffle">Érintse meg a Shuffle elemet a mag mellett, hogy kipróbáljon egy másik mintát ugyanazokkal a beállításokkal. Az eredmény megismétléséhez tartsa meg ugyanazt a magot, és a mentés után kapcsolja ki a véletlenszerűsítést.</string>
     <string name="google_play_services">Google Play szolgáltatások</string>
     <string name="play_services_unavailable">A Google Play modult nem sikerült betölteni. Előfordulhat, hogy egyes funkciók nem érhetők el. A beépített szkennerrel továbbra is beolvashat dokumentumokat.</string>
-    <string name="help_tip_gallery_ocr_progress" />
     <string name="help_tip_gallery_people_threshold">Ha egy csoport különböző személyeket tartalmaz, nyissa meg a beállításait, és növelje az Arcok hasonlóságát. Ha egy személy több csoportban jelenik meg, engedje le. Mentse a csoport frissítéséhez.</string>
     <string name="help_tip_stitching_lightglue">Átfedő fotók vagy képernyőképek esetén válassza az Automatikus, Panoráma vagy Képernyőkép lehetőséget, és engedélyezze az Intelligens egyezést. Az ALIKED és a LightGlue a szomszédos képekre jellemző részleteket használ. Tartson látható átfedést a felvételek között.</string>
     <string name="help_tip_compression_lpips">Az összehasonlítás futtatása előtt kapcsolja be az LPIPS-t. A hasonló méretű fájlok közül az alacsonyabb LPIPS pontszám azt jelenti, hogy az eredmény közelebb áll az eredetihez. Ellenőrizze a kis szöveget és a finom vonalakat az előnézetben.</string>
-    <string name="help_tip_code_preview_history" />
-    <string name="help_tip_color_tools_export" />
     <string name="help_tip_drawing_gradient_lines">Többszínű szaggatott vonal rajzolásához válasszon egy színátmenetet a körvonalhoz, és válassza ki a Szaggatott vagy a Pont szaggatott vonalstílusokat. Szaggatott mód esetén állítsa be a kötőjel méretét.</string>
     <string name="help_tip_markup_layer_handles">Válasszon ki egy réteget, és húzza el a fogantyúit az átméretezéshez vagy elforgatáshoz. Húzza a réteg belsejébe az áthelyezéshez.</string>
     <string name="help_tip_markup_text_spacing">Szövegréteg esetén állítsa be a betűközt, a szóközt és a sorközt. Az Igazítás használatával igazíthat egy bekezdést a szövegmező mindkét széléhez.</string>
     <string name="help_tip_gif_from_images_rife">A képek közötti mozgás simításához GIF formátumban engedélyezze a Sima animáció ×2 funkciót, és töltse le a RIFE alkalmazást. Közbenső képkockákat generál és megtartja az időtartamot. A nem kapcsolódó fotók diavetítéséhez használjon inkább keresztfényezést.</string>
     <string name="help_tip_animation_rife">A simább mozgás érdekében engedélyezze a Sima animáció ×2 funkciót, és töltse le a RIFE alkalmazást. Közbenső képkockákat szúr be az időtartam megváltoztatása nélkül. Ellenőrizze a jelenet kivágásait az eredményben, és kapcsolja ki, ha dupla éleket lát.</string>
     <string name="help_tip_ocr_select_text">Csak néhány szó másolásához érintse meg a Szöveg kiválasztása elemet, és jelölje ki őket a képen. Ha egy vonal le van vágva, érintse meg a Kivágás gombot, foglalja bele a teljes sort, és futtassa újra a felismerést.</string>
-    <string name="help_tip_ocr_latex_title" />
     <string name="help_tip_ocr_latex_description">Másoljon képletet fényképről vagy képernyőképről a Pix2Text INT8 segítségével</string>
     <string name="help_tip_ocr_latex_step_1">Nyissa meg a képet a Szöveg felismerésében. Vágja le egyetlen képletre, és hagyjon helyet a törtek, kitevők és alsó indexek körül.</string>
     <string name="help_tip_ocr_latex_step_2">Válassza a LaTeX-et felismerő motornak. Töltse le először a Pix2Text INT8-at, majd indítsa el a felismerést.</string>
     <string name="help_tip_ocr_latex_step_3">A LaTeX kód másolása előtt ellenőrizze a zárójeleket, jeleket és indexeket. A Kivágás gombbal válasszon másik képletet ugyanazon az oldalon.</string>
     <string name="help_tip_setting_default_draw_alpha_description">Beállítja az ezt támogató ecsetek kezdeti átlátszatlanságát.</string>
     <string name="help_tip_setting_default_draw_alpha_step">Húzza a csúszkát balra az áttetsző vonásokhoz, vagy teljesen jobbra az átlátszatlan vonásokhoz.</string>
-    <string name="help_tip_ai_cleanup_models" />
-    <string name="help_tip_ai_scratches_title" />
-    <string name="help_tip_ai_scratches_description" />
-    <string name="help_tip_ai_scratches_step_1" />
-    <string name="help_tip_ai_scratches_step_2" />
-    <string name="help_tip_ai_scratches_step_3" />
-    <string name="help_tip_ai_line_art_title" />
-    <string name="help_tip_ai_line_art_description" />
-    <string name="help_tip_ai_line_art_step_1" />
-    <string name="help_tip_ai_line_art_step_2" />
-    <string name="help_tip_ai_line_art_step_3" />
-    <string name="help_tip_ai_inpainting_manual" />
-    <string name="help_tip_setting_auto_hdr_step" />
     <string name="image_smoothing">Képsimítás</string>
     <string name="image_smoothing_sub">Sima pixelélek nagyításkor vagy képek méretezésekor</string>
 </resources>

@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="stay">ठहरें</string>
     <string name="close">बंद करें</string>
     <string name="reset_image">छवि रीसेट करें</string>
@@ -9488,32 +9487,6 @@
     <string name="help_tip_compression_lpips">तुलना चलाने से पहले एलपीआईपीएस चालू करें। समान आकार की फ़ाइलों में, कम एलपीआईपीएस स्कोर का मतलब है कि परिणाम मूल के करीब दिखता है। पूर्वावलोकन में छोटे पाठ और बारीक पंक्तियों की जाँच करें।</string>
     <string name="help_tip_code_preview_history">पूर्वावलोकन में परिवर्तनों की तुलना करने के लिए पूर्ववत करें और फिर से करें का उपयोग करें।</string>
     <string name="help_tip_color_tools_export">रंग सामंजस्य या मिश्रण का विस्तार करें और निर्यात बटन पर टैप करें। एक पैलेट प्रारूप चुनें और फ़ाइल को सहेजें, या HEX मान प्राप्त करने के लिए कॉपी पर टैप करें।</string>
-    <string name="help_tip_drawing_gradient_lines" />
-    <string name="help_tip_markup_layer_handles" />
-    <string name="help_tip_markup_text_spacing" />
-    <string name="help_tip_gif_from_images_rife" />
-    <string name="help_tip_animation_rife" />
-    <string name="help_tip_ocr_select_text" />
-    <string name="help_tip_ocr_latex_title" />
-    <string name="help_tip_ocr_latex_description" />
-    <string name="help_tip_ocr_latex_step_1" />
-    <string name="help_tip_ocr_latex_step_2" />
-    <string name="help_tip_ocr_latex_step_3" />
-    <string name="help_tip_setting_default_draw_alpha_description" />
-    <string name="help_tip_setting_default_draw_alpha_step" />
-    <string name="help_tip_ai_cleanup_models" />
-    <string name="help_tip_ai_scratches_title" />
-    <string name="help_tip_ai_scratches_description" />
-    <string name="help_tip_ai_scratches_step_1" />
-    <string name="help_tip_ai_scratches_step_2" />
-    <string name="help_tip_ai_scratches_step_3" />
-    <string name="help_tip_ai_line_art_title" />
-    <string name="help_tip_ai_line_art_description" />
-    <string name="help_tip_ai_line_art_step_1" />
-    <string name="help_tip_ai_line_art_step_2" />
-    <string name="help_tip_ai_line_art_step_3" />
-    <string name="help_tip_ai_inpainting_manual" />
-    <string name="help_tip_setting_auto_hdr_step" />
     <string name="image_smoothing">छवि चौरसाई</string>
     <string name="image_smoothing_sub">छवियों को ज़ूम इन या स्केल करते समय पिक्सेल किनारों को चिकना करें</string>
 </resources>
