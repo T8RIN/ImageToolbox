@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="size">Rozmiar %1$s</string>
     <string name="width">Szerokość %1$s</string>
     <string name="loading">Ładowanie…</string>
@@ -9479,8 +9478,6 @@
     <string name="help_tip_compare_lpips">W trybie Pixel By Pixel włącz LPIPS i pobierz model, gdy pojawi się monit. Mniejsza wartość oznacza, że ​​oba obrazy są bardziej podobne. Powiększ, aby zobaczyć, gdzie są różnice.</string>
     <string name="help_tip_document_scanner_local">Jeśli skaner usług Google Play jest niedostępny, aplikacja korzysta z wbudowanego skanera. Zezwól na dostęp aparatu, aby zrobić nowe zdjęcie lub zaimportować istniejące z galerii.</string>
     <string name="help_tip_document_scanner_import">W przypadku stron znajdujących się już w Twojej galerii zaimportuj zdjęcia razem. Dostosuj kolejno cztery rogi każdej strony, utrzymując tekst wewnątrz konturu.</string>
-    <string name="help_tip_gradients_favorites" />
-    <string name="help_tip_ai_models_ram" />
     <string name="help_tip_noise_generation_shuffle">Kliknij opcję Losuj obok materiału siewnego, aby wypróbować inny wzór z tymi samymi ustawieniami. Aby powtórzyć wynik, zachowaj ten sam wynik i wyłącz randomizację po zapisaniu.</string>
     <string name="google_play_services">Usługi Google Play</string>
     <string name="play_services_unavailable">Nie można załadować modułu Google Play. Niektóre funkcje mogą być niedostępne. Nadal możesz skanować dokumenty za pomocą wbudowanego skanera.</string>
@@ -9490,32 +9487,6 @@
     <string name="help_tip_compression_lpips">Włącz LPIPS przed uruchomieniem porównania. Wśród plików o podobnym rozmiarze niższy wynik LPIPS oznacza, że ​​wynik jest bliższy oryginałowi. Sprawdź mały tekst i cienkie linie w podglądzie.</string>
     <string name="help_tip_code_preview_history">Użyj opcji Cofnij i Ponów, aby porównać zmiany z podglądem.</string>
     <string name="help_tip_color_tools_export">Rozwiń harmonie kolorów lub miksowanie i dotknij przycisku eksportu. Wybierz format palety i zapisz plik lub dotknij Kopiuj, aby uzyskać wartości szesnastkowe.</string>
-    <string name="help_tip_drawing_gradient_lines" />
-    <string name="help_tip_markup_layer_handles" />
-    <string name="help_tip_markup_text_spacing" />
-    <string name="help_tip_gif_from_images_rife" />
-    <string name="help_tip_animation_rife" />
-    <string name="help_tip_ocr_select_text" />
-    <string name="help_tip_ocr_latex_title" />
-    <string name="help_tip_ocr_latex_description" />
-    <string name="help_tip_ocr_latex_step_1" />
-    <string name="help_tip_ocr_latex_step_2" />
-    <string name="help_tip_ocr_latex_step_3" />
-    <string name="help_tip_setting_default_draw_alpha_description" />
-    <string name="help_tip_setting_default_draw_alpha_step" />
-    <string name="help_tip_ai_cleanup_models" />
-    <string name="help_tip_ai_scratches_title" />
-    <string name="help_tip_ai_scratches_description" />
-    <string name="help_tip_ai_scratches_step_1" />
-    <string name="help_tip_ai_scratches_step_2" />
-    <string name="help_tip_ai_scratches_step_3" />
-    <string name="help_tip_ai_line_art_title" />
-    <string name="help_tip_ai_line_art_description" />
-    <string name="help_tip_ai_line_art_step_1" />
-    <string name="help_tip_ai_line_art_step_2" />
-    <string name="help_tip_ai_line_art_step_3" />
-    <string name="help_tip_ai_inpainting_manual" />
-    <string name="help_tip_setting_auto_hdr_step" />
     <string name="image_smoothing">Wygładzanie obrazu</string>
     <string name="image_smoothing_sub">Gładkie krawędzie pikseli podczas powiększania i skalowania obrazów</string>
 </resources>

@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="smth_went_wrong">Quelque chose s\'est mal passé: %1$s</string>
     <string name="size">Dimension %1$s</string>
     <string name="loading">Chargement…</string>
@@ -9472,48 +9471,9 @@
     <string name="model_download_required_sub">%1$s Pour utiliser cette fonctionnalité, l\'application téléchargera le modèle requis (~%2$d Mo) depuis Hugging Face.</string>
     <string name="help_tip_raw_development_dng">Vous pouvez également ouvrir des fichiers DNG utilisant la compression JPEG XL. Désactivez l\'aperçu intégré pour ajuster les données RAW, puis comparez le résultat avec l\'aperçu de l\'appareil photo.</string>
     <string name="help_tip_background_edges_vitmatte">Après la suppression automatique, activez Affiner les bords pour exécuter ViTMatte sur les cheveux, la fourrure ou les bords translucides. Comparez le contour avec des arrière-plans clairs et sombres.</string>
-    <string name="help_tip_watermark_filename" />
     <string name="help_tip_export_icc_hdr_details">Ouvrez les détails de l\'image pour l\'original et la copie enregistrée. Comparez l\'espace colorimétrique et, le cas échéant, les détails de la carte de gain HDR.</string>
-    <string name="help_tip_compare_lpips" />
     <string name="help_tip_document_scanner_local">Si le scanner des services Google Play n\'est pas disponible, l\'application utilise son scanner intégré. Autorisez l\'accès à l\'appareil photo pour prendre une nouvelle photo ou importer une photo existante depuis la galerie.</string>
     <string name="help_tip_document_scanner_import">Pour les pages déjà présentes dans votre galerie, importez les photos ensemble. Ajustez tour à tour les quatre coins de chaque page, en gardant le texte à l’intérieur du contour.</string>
-    <string name="help_tip_gradients_favorites" />
-    <string name="help_tip_ai_models_ram" />
-    <string name="help_tip_noise_generation_shuffle" />
-    <string name="google_play_services" />
-    <string name="play_services_unavailable" />
-    <string name="help_tip_gallery_ocr_progress" />
-    <string name="help_tip_gallery_people_threshold" />
-    <string name="help_tip_stitching_lightglue" />
-    <string name="help_tip_compression_lpips" />
-    <string name="help_tip_code_preview_history" />
-    <string name="help_tip_color_tools_export" />
-    <string name="help_tip_drawing_gradient_lines" />
-    <string name="help_tip_markup_layer_handles" />
-    <string name="help_tip_markup_text_spacing" />
-    <string name="help_tip_gif_from_images_rife" />
-    <string name="help_tip_animation_rife" />
-    <string name="help_tip_ocr_select_text" />
-    <string name="help_tip_ocr_latex_title" />
-    <string name="help_tip_ocr_latex_description" />
-    <string name="help_tip_ocr_latex_step_1" />
-    <string name="help_tip_ocr_latex_step_2" />
-    <string name="help_tip_ocr_latex_step_3" />
-    <string name="help_tip_setting_default_draw_alpha_description" />
-    <string name="help_tip_setting_default_draw_alpha_step" />
-    <string name="help_tip_ai_cleanup_models" />
-    <string name="help_tip_ai_scratches_title" />
-    <string name="help_tip_ai_scratches_description" />
-    <string name="help_tip_ai_scratches_step_1" />
-    <string name="help_tip_ai_scratches_step_2" />
-    <string name="help_tip_ai_scratches_step_3" />
-    <string name="help_tip_ai_line_art_title" />
-    <string name="help_tip_ai_line_art_description" />
-    <string name="help_tip_ai_line_art_step_1" />
-    <string name="help_tip_ai_line_art_step_2" />
-    <string name="help_tip_ai_line_art_step_3" />
-    <string name="help_tip_ai_inpainting_manual" />
-    <string name="help_tip_setting_auto_hdr_step" />
     <string name="image_smoothing">Lissage des images</string>
     <string name="image_smoothing_sub">Bords de pixels lisses lors du zoom avant ou de la mise à l\'échelle des images</string>
 </resources>

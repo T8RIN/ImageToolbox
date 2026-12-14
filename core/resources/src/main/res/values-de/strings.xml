@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="size">Größe %1$s</string>
     <string name="height">Höhe %1$s</string>
     <string name="quality">Qualität</string>
@@ -9493,7 +9492,6 @@
     <string name="help_tip_markup_text_spacing">Passen Sie für eine Textebene den Buchstabenabstand, den Wortabstand und den Zeilenabstand an. Mit „Ausrichten“ können Sie einen Absatz an beiden Rändern des Textfelds ausrichten.</string>
     <string name="help_tip_gif_from_images_rife">Um Bewegungen zwischen Fotos in „Bilder zu GIF“ zu glätten, aktivieren Sie „Animation glätten“ ×2 und laden Sie RIFE herunter. Es generiert Zwischenbilder und behält die Dauer bei. Für eine Diashow mit nicht zusammenhängenden Fotos verwenden Sie stattdessen eine Überblendung.</string>
     <string name="help_tip_animation_rife">Für flüssigere Bewegungen aktivieren Sie Smooth Animation ×2 und laden Sie RIFE herunter. Es fügt Zwischenbilder ein, ohne die Dauer zu ändern. Überprüfen Sie die Szenenschnitte im Ergebnis und schalten Sie sie aus, wenn Sie Doppelkanten sehen.</string>
-    <string name="help_tip_ocr_select_text" />
     <string name="help_tip_ocr_latex_title">Erkennen Sie eine Formel als LaTeX</string>
     <string name="help_tip_ocr_latex_description">Kopieren Sie mit Pix2Text INT8 eine Formel aus einem Foto oder Screenshot</string>
     <string name="help_tip_ocr_latex_step_1">Öffnen Sie das Bild in „Text erkennen“. Schneiden Sie es auf eine Formel zu und lassen Sie Platz um Brüche, Exponenten und Indizes.</string>
@@ -9504,16 +9502,6 @@
     <string name="help_tip_ai_cleanup_models">Versuchen Sie bei Rauschen in Telefonfotos NAFNet SIDD (Breite 32). Bei Komprimierungsartefakten in einem Frame aus einem Video versuchen Sie es mit DeH264 (RealPLKSR).</string>
     <string name="help_tip_ai_scratches_title">Entfernen Sie Kratzer von alten Fotos</string>
     <string name="help_tip_ai_scratches_description">Finde Kratzer automatisch und fülle sie mit LaMa</string>
-    <string name="help_tip_ai_scratches_step_1" />
-    <string name="help_tip_ai_scratches_step_2" />
-    <string name="help_tip_ai_scratches_step_3" />
-    <string name="help_tip_ai_line_art_title" />
-    <string name="help_tip_ai_line_art_description" />
-    <string name="help_tip_ai_line_art_step_1" />
-    <string name="help_tip_ai_line_art_step_2" />
-    <string name="help_tip_ai_line_art_step_3" />
-    <string name="help_tip_ai_inpainting_manual" />
-    <string name="help_tip_setting_auto_hdr_step" />
     <string name="image_smoothing">Bildglättung</string>
     <string name="image_smoothing_sub">Glatte Pixelkanten beim Vergrößern oder Skalieren von Bildern</string>
 </resources>

@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="size">Laki %1$s</string>
     <string name="loading">Ikinakarga…</string>
     <string name="pick_image">Pumili ng larawan para magsimula</string>
@@ -9482,38 +9481,7 @@
     <string name="help_tip_noise_generation_shuffle">I-tap ang Shuffle sa tabi ng seed para sumubok ng isa pang pattern na may parehong mga setting. Upang ulitin ang isang resulta, panatilihin ang parehong binhi at i-off ang randomization pagkatapos i-save.</string>
     <string name="google_play_services">Mga serbisyo ng Google Play</string>
     <string name="play_services_unavailable">Hindi ma-load ang isang module ng Google Play. Maaaring hindi available ang ilang feature. Maaari mo pa ring i-scan ang mga dokumento gamit ang built-in na scanner.</string>
-    <string name="help_tip_gallery_ocr_progress" />
     <string name="help_tip_gallery_people_threshold">Kung maghalo ang isang grupo ng iba\'t ibang tao, buksan ang mga setting nito at dagdagan ang pagkakatulad ng Mukha. Kung lumilitaw ang isang tao sa ilang grupo, ibaba ito. I-save para i-update ang grupo.</string>
-    <string name="help_tip_stitching_lightglue" />
-    <string name="help_tip_compression_lpips" />
-    <string name="help_tip_code_preview_history" />
-    <string name="help_tip_color_tools_export" />
-    <string name="help_tip_drawing_gradient_lines" />
-    <string name="help_tip_markup_layer_handles" />
-    <string name="help_tip_markup_text_spacing" />
-    <string name="help_tip_gif_from_images_rife" />
-    <string name="help_tip_animation_rife" />
-    <string name="help_tip_ocr_select_text" />
-    <string name="help_tip_ocr_latex_title" />
-    <string name="help_tip_ocr_latex_description" />
-    <string name="help_tip_ocr_latex_step_1" />
-    <string name="help_tip_ocr_latex_step_2" />
-    <string name="help_tip_ocr_latex_step_3" />
-    <string name="help_tip_setting_default_draw_alpha_description" />
-    <string name="help_tip_setting_default_draw_alpha_step" />
-    <string name="help_tip_ai_cleanup_models" />
-    <string name="help_tip_ai_scratches_title" />
-    <string name="help_tip_ai_scratches_description" />
-    <string name="help_tip_ai_scratches_step_1" />
-    <string name="help_tip_ai_scratches_step_2" />
-    <string name="help_tip_ai_scratches_step_3" />
-    <string name="help_tip_ai_line_art_title" />
-    <string name="help_tip_ai_line_art_description" />
-    <string name="help_tip_ai_line_art_step_1" />
-    <string name="help_tip_ai_line_art_step_2" />
-    <string name="help_tip_ai_line_art_step_3" />
-    <string name="help_tip_ai_inpainting_manual" />
-    <string name="help_tip_setting_auto_hdr_step" />
     <string name="image_smoothing">Pagpapakinis ng imahe</string>
     <string name="image_smoothing_sub">Makinis na mga gilid ng pixel kapag nag-zoom in o nag-scale ng mga larawan</string>
 </resources>
