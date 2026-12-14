@@ -37,11 +37,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.font.FontWeight
@@ -157,7 +156,7 @@ private fun EnhancedLoadingIndicatorContainer(
     content: @Composable BoxWithConstraintsScope.() -> Unit
 ) {
     val infiniteTransition = rememberInfiniteTransition()
-    val rotation by infiniteTransition.animateFloat(
+    val rotation = infiniteTransition.animateFloat(
         initialValue = 0f,
         targetValue = 360f,
         animationSpec = infiniteRepeatable(
@@ -184,7 +183,7 @@ private fun EnhancedLoadingIndicatorContainer(
         Spacer(
             modifier = Modifier
                 .size(minHeight)
-                .rotate(rotation)
+                .graphicsLayer { rotationZ = rotation.value }
                 .then(
                     if (borderWidth <= 0.dp && settingsState.drawContainerShadows && !LocalInspectionMode.current) {
                         Modifier.rsBlurShadow(
