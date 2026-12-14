@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">Algo salió mal: %1$s</string>
     <string name="size">Tamaño %1$s</string>
     <string name="loading">Cargando…</string>
@@ -9497,24 +9496,8 @@
     <string name="help_tip_ocr_select_text">Para copiar solo unas pocas palabras, toque Seleccionar texto y resáltelos en la imagen. Si se corta una línea, toque el botón de recorte, incluya toda la línea y ejecute el reconocimiento nuevamente.</string>
     <string name="help_tip_ocr_latex_title">Reconocer una fórmula como LaTeX</string>
     <string name="help_tip_ocr_latex_description">Copia una fórmula de una foto o captura de pantalla con Pix2Text INT8</string>
-    <string name="help_tip_ocr_latex_step_1" />
-    <string name="help_tip_ocr_latex_step_2" />
-    <string name="help_tip_ocr_latex_step_3" />
-    <string name="help_tip_setting_default_draw_alpha_description" />
     <string name="help_tip_setting_default_draw_alpha_step">Arrastre el control deslizante hacia la izquierda para trazos translúcidos o completamente hacia la derecha para trazos opacos.</string>
-    <string name="help_tip_ai_cleanup_models" />
     <string name="help_tip_ai_scratches_title">Eliminar rayones de fotos antiguas</string>
-    <string name="help_tip_ai_scratches_description" />
-    <string name="help_tip_ai_scratches_step_1" />
-    <string name="help_tip_ai_scratches_step_2" />
-    <string name="help_tip_ai_scratches_step_3" />
-    <string name="help_tip_ai_line_art_title" />
-    <string name="help_tip_ai_line_art_description" />
-    <string name="help_tip_ai_line_art_step_1" />
-    <string name="help_tip_ai_line_art_step_2" />
-    <string name="help_tip_ai_line_art_step_3" />
-    <string name="help_tip_ai_inpainting_manual" />
-    <string name="help_tip_setting_auto_hdr_step" />
     <string name="image_smoothing">Suavizado de imagen</string>
     <string name="image_smoothing_sub">Bordes de píxeles suaves al acercar o escalar imágenes</string>
 </resources>

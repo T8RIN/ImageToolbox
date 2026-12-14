@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="exception">חריג</string>
     <string name="edit_exif">ערוך EXIF</string>
     <string name="save">שמור</string>
@@ -9472,50 +9471,9 @@
     <string name="lpips_distance">LPIPS</string>
     <string name="lpips_distance_sub">מדוד את ההבדל התפיסתי. ציונים נמוכים יותר קרובים יותר למקור.</string>
     <string name="model_download_required_sub">%1$s כדי להשתמש בתכונה זו, האפליקציה תוריד את הדגם הנדרש (~%2$d MB) מ- Hugging Face</string>
-    <string name="help_tip_raw_development_dng" />
-    <string name="help_tip_background_edges_vitmatte" />
-    <string name="help_tip_watermark_filename" />
-    <string name="help_tip_export_icc_hdr_details" />
-    <string name="help_tip_compare_lpips" />
-    <string name="help_tip_document_scanner_local" />
-    <string name="help_tip_document_scanner_import" />
-    <string name="help_tip_gradients_favorites" />
-    <string name="help_tip_ai_models_ram" />
-    <string name="help_tip_noise_generation_shuffle" />
-    <string name="google_play_services" />
-    <string name="play_services_unavailable" />
-    <string name="help_tip_gallery_ocr_progress" />
-    <string name="help_tip_gallery_people_threshold" />
-    <string name="help_tip_stitching_lightglue" />
     <string name="help_tip_compression_lpips">הפעל את LPIPS לפני הפעלת ההשוואה. בין קבצים בגודל דומה, ציון LPIPS נמוך יותר אומר שהתוצאה נראית קרובה יותר למקור. בדוק טקסט קטן וקווים עדינים בתצוגה המקדימה.</string>
-    <string name="help_tip_code_preview_history" />
     <string name="help_tip_color_tools_export">הרחב הרמוניות צבע או ערבוב והקש על לחצן הייצוא. בחר פורמט של לוח ושמור את הקובץ, או הקש על העתק כדי לקבל את ערכי HEX.</string>
     <string name="help_tip_drawing_gradient_lines">כדי לצייר קו מקווקו רב-צבעוני, בחר שיפוע עבור הקו ובחר מקווקו או נקודה מקווקו בסגנונות קו. עבור מקווקו, התאם את גודל המקף.</string>
-    <string name="help_tip_markup_layer_handles" />
-    <string name="help_tip_markup_text_spacing" />
-    <string name="help_tip_gif_from_images_rife" />
-    <string name="help_tip_animation_rife" />
-    <string name="help_tip_ocr_select_text" />
-    <string name="help_tip_ocr_latex_title" />
-    <string name="help_tip_ocr_latex_description" />
-    <string name="help_tip_ocr_latex_step_1" />
-    <string name="help_tip_ocr_latex_step_2" />
-    <string name="help_tip_ocr_latex_step_3" />
-    <string name="help_tip_setting_default_draw_alpha_description" />
-    <string name="help_tip_setting_default_draw_alpha_step" />
-    <string name="help_tip_ai_cleanup_models" />
-    <string name="help_tip_ai_scratches_title" />
-    <string name="help_tip_ai_scratches_description" />
-    <string name="help_tip_ai_scratches_step_1" />
-    <string name="help_tip_ai_scratches_step_2" />
-    <string name="help_tip_ai_scratches_step_3" />
-    <string name="help_tip_ai_line_art_title" />
-    <string name="help_tip_ai_line_art_description" />
-    <string name="help_tip_ai_line_art_step_1" />
-    <string name="help_tip_ai_line_art_step_2" />
-    <string name="help_tip_ai_line_art_step_3" />
-    <string name="help_tip_ai_inpainting_manual" />
-    <string name="help_tip_setting_auto_hdr_step" />
     <string name="image_smoothing">החלקת תמונה</string>
     <string name="image_smoothing_sub">קצוות פיקסל חלקים בעת התקרבות או שינוי קנה המידה של תמונות</string>
 </resources>
