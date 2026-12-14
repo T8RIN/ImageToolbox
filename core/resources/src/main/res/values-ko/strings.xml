@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="pick_image">이미지 선택</string>
     <string name="width">너비 %1$s</string>
     <string name="height">높이 %1$s</string>
@@ -4336,7 +4335,7 @@
     <string name="gmic_param_pre_normalize">사전 정규화</string>
     <string name="gmic_param_precision">정도</string>
     <string name="gmic_param_primary_angle">기본 각도</string>
-    <string name="gmic_param_primary_attenuation_decay">1차 감쇠 감쇠</string>
+    <string name="gmic_param_primary_attenuation_decay">1차 감쇠 강도</string>
     <string name="gmic_param_primary_center_attenuation">기본 센터 감쇠</string>
     <string name="gmic_param_primary_radius">기본 반경</string>
     <string name="gmic_param_primary_smoothness">기본 매끄러움</string>
@@ -4365,7 +4364,7 @@
     <string name="gmic_param_scale_variation">스케일 변화</string>
     <string name="gmic_param_second_offset">두 번째 오프셋</string>
     <string name="gmic_param_second_size">두 번째 크기</string>
-    <string name="gmic_param_secondary_attenuation_decay">2차 감쇠 감쇠</string>
+    <string name="gmic_param_secondary_attenuation_decay">2차 감쇠 강도</string>
     <string name="gmic_param_secondary_center_attenuation">2차 중심 감쇠</string>
     <string name="gmic_param_secondary_smoothness">2차 매끄러움</string>
     <string name="gmic_param_secondary_type">보조 유형</string>
@@ -5921,8 +5920,8 @@
     <string name="help_tip_exif_removal_step_1">정리할 이미지를 선택하고 저장하기 전에 배치를 검토합니다. 대신 특정 필드를 검사하거나 변경해야 할 경우 EXIF 편집을 사용하세요.</string>
     <string name="help_tip_exif_removal_step_2">정리된 복사본을 저장하고 메타데이터 뷰어에서 내보낸 파일을 검사하세요. 지원되는 메타데이터 및 컨테이너 동작은 형식에 따라 다릅니다.</string>
     <string name="help_tip_exif_removal_step_3">파일 이름과 표시되는 콘텐츠를 별도로 확인하세요. 나중에 카메라 정보가 필요할 수 있으므로 유일한 원본을 덮어쓰지 마십시오.</string>
-    <string name="help_tip_exif_removal_presets">메타데이터를 정리하려면 EXIF ​​삭제를 선택하고 개인 정보 보호 또는 위치 전용과 같은 사전 설정을 선택합니다. 제거할 개별 필드를 선택하려면 사용자 정의를 사용하세요.</string>
-    <string name="help_tip_exif_replacement_description">메타데이터를 교체하려면 EXIF ​​교체를 선택하고 카메라 프로필을 선택하거나 사용자 정의 템플릿을 편집하세요. 생성 설정에서 날짜와 GPS를 설정하거나 배치에 동일한 값을 재사용할 수 있습니다.</string>
+    <string name="help_tip_exif_removal_presets">메타데이터를 정리하려면 EXIF 삭제를 선택하고 개인 정보 보호 또는 위치 전용과 같은 사전 설정을 선택합니다. 제거할 개별 필드를 선택하려면 사용자 정의를 사용하세요.</string>
+    <string name="help_tip_exif_replacement_description">메타데이터를 교체하려면 EXIF 교체를 선택하고 카메라 프로필을 선택하거나 사용자 정의 템플릿을 편집하세요. 생성 설정에서 날짜와 GPS를 설정하거나 배치에 동일한 값을 재사용할 수 있습니다.</string>
     <string name="help_tip_exif_replacement_step">복사본을 저장하고 뷰어에서 결과 메타데이터를 검사합니다. 공유하기 전에 파일 이름과 표시되는 텍스트를 별도로 확인하세요.</string>
     <string name="help_tip_gallery_workflow_title">갤러리에서 탐색 및 선택</string>
     <string name="help_tip_gallery_workflow_subtitle">앨범, 미리보기, 선택, 의미 검색을 함께 사용하세요.</string>
@@ -8130,7 +8129,7 @@
     <string name="gallery_ocr_disabled">사진에서 텍스트 검색을 켜면 사진에 포함된 단어로 이미지를 찾을 수 있습니다.</string>
     <string name="gallery_ocr_search_hint">파일 이름 또는 텍스트</string>
     <string name="gallery_search_content_hint">파일 이름, 설명 또는 텍스트</string>
-    <string name="gallery_faces_queued">얼굴 준비를 기다리는 중...</string>
+    <string name="gallery_faces_queued">얼굴 준비를 기다리는 중…</string>
     <string name="help_tip_gallery_search_query_types">동일한 필드는 파일 이름을 검색하고 활성화된 경우 텍스트 및 사진 콘텐츠를 인식합니다. 읽을 수 있는 텍스트를 찾으려면 표지판에 있는 단어를 입력하고, 시각적으로 관련된 사진을 찾으려면 장면을 설명하세요.</string>
     <string name="help_tip_gallery_search_index_progress">검색 설정을 열어 각 기능 옆의 진행 상황을 확인하세요. 사진이 인덱싱되는 동안 알림이 허용되면 진행 상황도 알림에 표시됩니다. 모델 다운로드를 취소하려면 다운로드 표시를 탭하세요.</string>
     <string name="help_tip_gallery_search_resume_index">오류로 인해 준비가 중단된 경우 사진 액세스 및 여유 공간을 확인하세요. 모델을 다운로드하려면 인터넷 접속도 필요합니다. 영향을 받는 기능을 껐다가 다시 켜서 준비를 재개하십시오.</string>
@@ -8143,7 +8142,7 @@
     <string name="help_tip_collage_transitions">콜라주 컨트롤에서 전환과 너비를 선택하세요. 사진의 슬롯 설정에서 콜라주 전환 사용을 끄면 해당 슬롯에 다른 효과를 설정할 수 있습니다.</string>
     <string name="help_tip_collage_styles">저장된 스타일에 스타일을 저장하세요. 모든 것을 적용하면 사진 개수가 일치할 때 레이아웃과 구분선이 복원됩니다. 스타일은 현재 레이아웃만 유지하고 슬롯 순서에 따라 모양을 적용합니다.</string>
     <string name="help_tip_collage_project">소스 사진, 레이아웃 및 편집 기록을 편집 가능한 파일에 보관하려면 프로젝트 저장을 사용하세요. 나중에 계속하려면 콜라주 메이커에서 프로젝트 열기를 선택하세요.</string>
-    <string name="help_tip_save_original_folder_subfolders">중첩된 폴더의 사진을 처리할 때 각 출력은 자체 소스 옆에 표시됩니다. 소스 없이 생성된 이미지는 일반 저장 위치를 ​​사용합니다.</string>
+    <string name="help_tip_save_original_folder_subfolders">중첩된 폴더의 사진을 처리할 때 각 출력은 자체 소스 옆에 표시됩니다. 소스 없이 생성된 이미지는 일반 저장 위치를 사용합니다.</string>
     <string name="help_tip_tool_arrangement_main_screen">도구의 순서를 변경하려면 메인 화면에서 직접 도구를 드래그하세요. 카테고리 내의 순서는 그룹 해제된 목록과 별도로 저장됩니다.</string>
     <string name="help_tip_tool_arrangement_drag">검색을 닫고 정리하고 싶은 목록이나 카테고리를 엽니다. 도구를 터치하고 드래그하여 이동하세요.</string>
     <string name="help_tip_tool_arrangement_settings">설정에서 도구를 정렬하려면 유형별 도구 그룹화를 끄고 순서를 열고 행을 제자리로 드래그하세요.</string>
@@ -8194,7 +8193,7 @@
     <string name="texture_rim_width">림 폭</string>
     <string name="texture_inset">삽입</string>
     <string name="texture_inlay_width">인레이 폭</string>
-    <string name="texture_tile_radius">타일 ​​반경</string>
+    <string name="texture_tile_radius">타일 반경</string>
     <string name="texture_star_radius">별 반경</string>
     <string name="texture_ribbon_width">리본폭</string>
     <string name="texture_highlight_width">하이라이트 너비</string>
@@ -8238,7 +8237,7 @@
     <string name="texture_chevron_height">쉐브론 높이</string>
     <string name="texture_fan_density">팬 밀도</string>
     <string name="texture_ribs">갈비 살</string>
-    <string name="texture_tile_density">타일 ​​밀도</string>
+    <string name="texture_tile_density">타일 밀도</string>
     <string name="texture_grout_width">그라우트 폭</string>
     <string name="texture_rosette_density">로제트 밀도</string>
     <string name="texture_fan_width">팬 폭</string>
@@ -8463,7 +8462,7 @@
     <string name="filename_pattern_help_orientation">이미지가 높이보다 넓을 때 방향은 가로 방향을 제공합니다. 키가 큰 이미지는 초상화를 제공하고 동일한 크기는 정사각형을 제공합니다. 이 단어는 항상 영어 소문자로 작성됩니다.</string>
     <string name="filename_pattern_help_megapixels">너비(픽셀)에 높이를 곱하고 100만으로 나눕니다. mp는 결과를 소수점 이하 두 자리로 반올림하고 후행 0을 삭제하고 소수점을 사용합니다. 결과는 단위가 없는 숫자입니다.</string>
     <string name="filename_pattern_help_sequence">\\c{start:step:padding}에서 첫 번째 파일이 시작되고 각 후속 파일이 단계를 추가합니다. 음수 단계는 카운트다운되고 0 단계는 동일한 숫자를 반복합니다. 빈 시작 또는 단계의 기본값은 1입니다. 선택적 패딩은 선택한 너비에 도달하기 위해 앞에 0을 추가합니다. 시작 10과 단계 2에서 파일 14는 10 + 13 × 2 = 36을 얻습니다.</string>
-    <string name="filename_pattern_help_sequence_number">\\c는 1부터 시작하는 각 파일의 위치를 ​​제공합니다. 중괄호 안의 단일 숫자는 최소 너비를 설정합니다. 더 짧은 숫자는 왼쪽에 0이 채워집니다. 이미 너비를 충족하거나 초과하는 숫자는 전체로 표시됩니다.</string>
+    <string name="filename_pattern_help_sequence_number">\\c는 1부터 시작하는 각 파일의 위치를 제공합니다. 중괄호 안의 단일 숫자는 최소 너비를 설정합니다. 더 짧은 숫자는 왼쪽에 0이 채워집니다. 이미 너비를 충족하거나 초과하는 숫자는 전체로 표시됩니다.</string>
     <string name="filename_pattern_help_size">b는 정확한 바이트 수를 제공합니다. kb는 1,024로, mb는 1,048,576으로 나눕니다. 둘 다 장치의 소수 구분 기호를 사용하여 소수점 한 자리로 반올림됩니다. 이 세 가지 형식은 숫자만 제공하므로 단위를 별도로 추가할 수 있습니다.</string>
     <string name="filename_pattern_help_size_auto">\\z는 소스 파일의 크기에 따라 단위를 선택하고 숫자 뒤에 포함합니다. 1,024바이트보다 작은 파일은 B를 사용합니다. 더 큰 크기는 kB, MB 이상의 단위를 사용합니다. \\Z는 단위를 대문자로 만듭니다.</string>
     <string name="filename_pattern_help_random">\\r은 10진수 4자리를 생성합니다. 중괄호 안의 길이는 문자 수를 설정하고 콜론 뒤의 선택적 이름은 알파벳을 선택합니다. 길이가 0이면 빈 문자열이 제공됩니다. 최대값은 500자입니다. 패턴이 반복되는 경우에도 각 명시적 길이는 새 샘플을 생성합니다.</string>
@@ -9212,7 +9211,7 @@
     <string name="texture_param_plate_bevel">플레이트 베벨</string>
     <string name="texture_param_cabochon_size">카보션 크기</string>
     <string name="texture_param_vein_strength">정맥 강도</string>
-    <string name="texture_param_tile_bevel">타일 ​​베벨</string>
+    <string name="texture_param_tile_bevel">타일 베벨</string>
     <string name="texture_param_glaze_mottling">유약 얼룩</string>
     <string name="texture_param_vacuum_channels">진공 채널</string>
     <string name="texture_param_corner_radius">코너 반경</string>
