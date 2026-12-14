@@ -297,9 +297,12 @@ internal class AndroidRenameManager @Inject constructor(
             val values = ContentValues(1).apply {
                 put(MediaStore.MediaColumns.DISPLAY_NAME, newName)
             }
-            contentResolver.update(uri, values, null, null)
+            val itemUri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                uri.toMediaStoreItemUri() ?: uri
+            } else uri
+            contentResolver.update(itemUri, values, null, null)
                 .takeIf { it > 0 }
-                ?.let { uri }
+                ?.let { itemUri }
                 ?: error("The content provider did not rename the file")
         }
 
@@ -398,8 +401,19 @@ internal class AndroidRenameManager @Inject constructor(
 
     @RequiresApi(Build.VERSION_CODES.Q)
     private fun Uri.toMediaStoreItemUri(): Uri? {
-        if (authority == MediaStore.AUTHORITY && lastPathSegment?.toLongOrNull() != null) {
-            return this
+        if (authority == MediaStore.AUTHORITY) {
+            val id = lastPathSegment?.toLongOrNull() ?: return null
+            val segments = pathSegments
+            if (segments.size != 3 || segments[1] != "file") return this
+
+            val volume = segments.first()
+            val collection = when (contentResolver.getType(this)?.substringBefore('/')) {
+                "image" -> MediaStore.Images.Media.getContentUri(volume)
+                "video" -> MediaStore.Video.Media.getContentUri(volume)
+                "audio" -> MediaStore.Audio.Media.getContentUri(volume)
+                else -> return null
+            }
+            return ContentUris.withAppendedId(collection, id)
         }
         if (authority != MEDIA_DOCUMENTS_AUTHORITY) return null
 
@@ -413,7 +427,7 @@ internal class AndroidRenameManager @Inject constructor(
             "image" -> MediaStore.Images.Media.EXTERNAL_CONTENT_URI
             "video" -> MediaStore.Video.Media.EXTERNAL_CONTENT_URI
             "audio" -> MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
-            else -> MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL)
+            else -> return null
         }
         return ContentUris.withAppendedId(collection, id)
     }
