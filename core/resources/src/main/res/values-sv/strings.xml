@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">Något gick fel: %1$s</string>
     <string name="size">Storlek %1$s</string>
     <string name="loading">Laddar…</string>
@@ -9470,4 +9469,6 @@
     <string name="lpips_distance">LPIPS</string>
     <string name="lpips_distance_sub">Mät den perceptuella skillnaden. Lägre poäng är närmare originalet.</string>
     <string name="model_download_required_sub">%1$s För att använda den här funktionen laddar appen ner den modell som krävs (~%2$d MB) från Hugging Face</string>
+    <string name="google_play_services">Google Play tjänster</string>
+    <string name="play_services_unavailable">En Google Play-modul kunde inte läsas in. Vissa funktioner kan vara otillgängliga. Du kan fortfarande skanna dokument med den inbyggda skannern.</string>
 </resources>
