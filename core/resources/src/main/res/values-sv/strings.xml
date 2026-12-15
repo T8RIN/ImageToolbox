@@ -10117,4 +10117,6 @@
     <string name="model_download_required_sub">%1$s För att använda den här funktionen laddar appen ner den modell som krävs (~%2$d MB) från Hugging Face</string>
     <string name="image_smoothing">Bildutjämning</string>
     <string name="image_smoothing_sub">Jämna pixelkanter när du zoomar in eller skalar bilder</string>
+    <string name="google_play_services">Google Play tjänster</string>
+    <string name="play_services_unavailable">En Google Play-modul kunde inte läsas in. Vissa funktioner kan vara otillgängliga. Du kan fortfarande skanna dokument med den inbyggda skannern.</string>
 </resources>
