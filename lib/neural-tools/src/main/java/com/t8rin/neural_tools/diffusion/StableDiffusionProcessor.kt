@@ -168,6 +168,8 @@ object StableDiffusionProcessor {
                 // Start halfway through Lightning's four steps to retain the surrounding colors.
                 model == DiffusionModel.SdxlLightning -> 50
                 model == DiffusionModel.SdxlInpainting -> 100
+                // With full-size BrushNet tiles, let the model continue detail beyond the edge.
+                powerPaint && maxOf(w, h) > model.tileSize -> OUTPAINT_STRENGTH
                 params.prompt.isNotBlank() -> OUTPAINT_STRENGTH
                 else -> DiffusionParams.DEFAULT_STRENGTH
             },

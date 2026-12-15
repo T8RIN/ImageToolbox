@@ -58,8 +58,6 @@ import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeImagePickingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeSaveLocationSelectionDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBadge
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedFloatingActionButton
-import com.t8rin.imagetoolbox.core.ui.widget.image.AutoFilePicker
-import com.t8rin.imagetoolbox.core.ui.widget.image.ImageNotPickedWidget
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImagePager
 import com.t8rin.imagetoolbox.core.ui.widget.image.UrisPreview
 import com.t8rin.imagetoolbox.core.ui.widget.image.urisPreview
@@ -70,6 +68,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiDetectionResults
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiToolsControls
+import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiToolsNoDataControls
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiToolsResultCompareSheet
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiToolsResultsPreview
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.NeuralSaveProgressDialog
@@ -86,11 +85,6 @@ fun AiToolsContent(
     }
 
     val pickImage = imagePicker::pickImage
-
-    AutoFilePicker(
-        onAutoPick = pickImage,
-        isPickedAlready = !component.initialUris.isNullOrEmpty()
-    )
 
     var showExitDialog by rememberSaveable { mutableStateOf(false) }
     var showPreviewExitDialog by rememberSaveable { mutableStateOf(false) }
@@ -113,10 +107,21 @@ fun AiToolsContent(
     }
 
     val selectedModel by component.selectedModel.collectAsStateWithLifecycle()
-    val canProcess = selectedModel != null && (
-            selectedModel?.isStyleTransfer != true || component.styleUri != null
-            )
-    val isAiDetectionMode by component.isAiDetectionMode.collectAsStateWithLifecycle()
+    val isGenerator = component.isGenerator
+    val modelCount = remember(isGenerator) {
+        if (isGenerator) NeuralModel.entries.count { it.canGenerate }
+        else NeuralModel.entries.size
+    }
+    val hasInput = !component.uris.isNullOrEmpty()
+    val canProcess = when {
+        selectedModel == null -> false
+        isGenerator -> component.diffusion.canGenerate
+        !hasInput -> false
+        selectedModel?.diffusion != null -> component.diffusion.margins.isValid
+        selectedModel?.isStyleTransfer == true -> component.styleUri != null
+        else -> true
+    }
+    val isAiDetectionMode = selectedModel?.isAiDetector == true
 
     val resultsMode = when {
         component.aiDetectionResults.isNotEmpty() -> ResultsMode.AiDetection
@@ -131,7 +136,7 @@ fun AiToolsContent(
             resultsMode == ResultsMode.AiDetection -> component.clearAiDetectionResults()
             isPreviewMode -> showPreviewExitDialog = true
             component.haveChanges -> showExitDialog = true
-            else -> component.onGoBack()
+            else -> component.goBack()
         }
     }
 
@@ -148,9 +153,12 @@ fun AiToolsContent(
     ) { currentResultsMode ->
         val resultsVisible = currentResultsMode != ResultsMode.None
         val processedImagesVisible = currentResultsMode == ResultsMode.ProcessedImages
+        val isNoData = !hasInput && !isGenerator && !resultsVisible
+        val showGenerateButton = isGenerator && !resultsVisible
         val aiDetectionResultsVisible = currentResultsMode == ResultsMode.AiDetection
+        val showImagePreview = !resultsVisible && hasInput && !isGenerator
         AdaptiveLayoutScreen(
-            shouldDisableBackHandler = !component.haveChanges && !resultsVisible,
+            shouldDisableBackHandler = isNoData && !component.haveChanges,
             title = {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -161,7 +169,7 @@ fun AiToolsContent(
                     )
                     EnhancedBadge(
                         content = {
-                            Text(NeuralModel.entries.size.toString())
+                            Text(modelCount.toString())
                         },
                         containerColor = MaterialTheme.colorScheme.tertiary,
                         contentColor = MaterialTheme.colorScheme.onTertiary,
@@ -176,7 +184,7 @@ fun AiToolsContent(
             },
             onGoBack = onBack,
             actions = {
-                if (!isAiDetectionMode) {
+                if (!isAiDetectionMode && (processedImagesVisible || canProcess && !isGenerator)) {
                     var editSheetData by remember {
                         mutableStateOf(listOf<Uri>())
                     }
@@ -216,37 +224,37 @@ fun AiToolsContent(
                     onNavigate = component.onNavigate
                 )
             },
-            placeImagePreview = !resultsVisible,
+            placeImagePreview = showImagePreview,
+            portraitTopPadding = if (showImagePreview) 0.dp else 20.dp,
             controls = {
                 when (currentResultsMode) {
                     ResultsMode.ProcessedImages -> {
                         AiToolsResultsPreview(
                             results = component.previewResults,
                             onCompare = {
-                                compareUris = it.originalUri to it.cachedUri
+                                if (it.originalUri == null) previewUri = it.cachedUri
+                                else compareUris = it.originalUri to it.cachedUri
                             },
-                            onRemove = component::removePreviewResult,
-                            modifier = if (isPortrait) {
-                                Modifier.padding(top = 20.dp)
-                            } else Modifier
+                            onRemove = component::removePreviewResult
                         )
                     }
 
                     ResultsMode.AiDetection -> {
                         AiDetectionResults(
                             results = component.aiDetectionResults,
-                            onOpen = { uri -> previewUri = uri },
-                            modifier = if (isPortrait) {
-                                Modifier.padding(top = 20.dp)
-                            } else Modifier
+                            onOpen = { uri -> previewUri = uri }
                         )
                     }
 
                     ResultsMode.None -> AiToolsControls(component = component)
                 }
             },
+            enableNoDataScroll = false,
             noDataControls = {
-                ImageNotPickedWidget(onPickImage = pickImage)
+                AiToolsNoDataControls(
+                    onPickImage = pickImage,
+                    onGenerate = component::openGenerator
+                )
             },
             buttons = { actions ->
                 if (!aiDetectionResultsVisible) {
@@ -262,27 +270,32 @@ fun AiToolsContent(
                         saveBitmaps
                     }
                     BottomButtonsBlock(
-                        isNoData = component.uris.isNullOrEmpty() && !resultsVisible,
-                        isPrimaryButtonVisible = canProcess || resultsVisible,
-                        isSecondaryButtonVisible = !resultsVisible,
+                        isNoData = isNoData,
+                        showNullDataButtonAsContainer = true,
+                        drawBothStrokes = true,
+                        isPrimaryButtonVisible = showGenerateButton || canProcess || resultsVisible,
+                        isPrimaryButtonEnabled = !showGenerateButton || canProcess,
+                        isSecondaryButtonVisible = !resultsVisible && !isGenerator,
                         onSecondaryButtonClick = pickImage,
                         onPrimaryButtonClick = {
-                            if (isAiDetectionMode) component.detectAiImages()
+                            if (showGenerateButton) component.generateToPreview()
+                            else if (isAiDetectionMode) component.detectAiImages()
                             else save(null)
                         },
-                        onPrimaryButtonLongClick = if (isAiDetectionMode) null else {
+                        onPrimaryButtonLongClick = if (isAiDetectionMode || showGenerateButton) null else {
                             { showFolderSelectionDialog = true }
                         },
-                        primaryButtonIcon = if (isAiDetectionMode) {
+                        primaryButtonIcon = if (showGenerateButton) {
+                            Icons.Rounded.Preview
+                        } else if (isAiDetectionMode) {
                             Icons.Outlined.ImageSearch
                         } else Icons.Rounded.Save,
-                        primaryButtonText = if (isAiDetectionMode) {
+                        primaryButtonText = if (showGenerateButton) {
+                            stringResource(R.string.create)
+                        } else if (isAiDetectionMode) {
                             stringResource(R.string.ai_detector_analyze)
                         } else "",
-                        middleFab = if (
-                            !component.uris.isNullOrEmpty() && canProcess &&
-                            !resultsVisible && !isAiDetectionMode
-                        ) {
+                        middleFab = if (showImagePreview && canProcess && !isAiDetectionMode) {
                             {
                                 EnhancedFloatingActionButton(
                                     onClick = component::processToPreview,
@@ -320,11 +333,11 @@ fun AiToolsContent(
                 }
             },
             topAppBarPersistentActions = {
-                if (component.uris.isNullOrEmpty() || resultsVisible) {
+                if (!hasInput || resultsVisible) {
                     TopAppBarEmoji()
                 }
             },
-            canShowScreenData = !component.uris.isNullOrEmpty() || resultsVisible
+            canShowScreenData = !isNoData
         )
     }
 
@@ -336,7 +349,7 @@ fun AiToolsContent(
     ImagePager(
         visible = previewUri != null,
         selectedUri = previewUri,
-        uris = component.aiDetectionResults.map { it.uri },
+        uris = component.aiDetectionResults.map { it.uri } + component.previewResults.map { it.cachedUri },
         onNavigate = component.onNavigate,
         onUriSelected = { previewUri = it },
         onShare = { context.shareUris(listOf(it)) },
@@ -353,7 +366,7 @@ fun AiToolsContent(
     )
 
     ExitWithoutSavingDialog(
-        onExit = component.onGoBack,
+        onExit = component::goBack,
         onDismiss = { showExitDialog = false },
         visible = showExitDialog
     )

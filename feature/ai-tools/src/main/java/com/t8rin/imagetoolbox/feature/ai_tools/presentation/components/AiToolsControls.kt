@@ -18,20 +18,14 @@
 package com.t8rin.imagetoolbox.feature.ai_tools.presentation.components
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -45,7 +39,6 @@ import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormatGroup
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Cube
-import com.t8rin.imagetoolbox.core.resources.icons.Delete
 import com.t8rin.imagetoolbox.core.resources.icons.Exercise
 import com.t8rin.imagetoolbox.core.resources.icons.Memory
 import com.t8rin.imagetoolbox.core.resources.icons.Stacks
@@ -54,15 +47,12 @@ import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ImageFormatSelec
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ImageSelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.derivative.OnlyAllowedSliderItem
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
-import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
-import com.t8rin.imagetoolbox.core.ui.widget.modifier.shapeByInteraction
-import com.t8rin.imagetoolbox.core.ui.widget.other.BoxAnimatedVisibility
 import com.t8rin.imagetoolbox.core.ui.widget.other.InfoContainer
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.DownloadablePreferenceRowSwitch
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.screenLogic.AiToolsComponent
-import kotlinx.collections.immutable.toPersistentMap
+import kotlinx.collections.immutable.persistentMapOf
 import kotlin.math.roundToInt
 
 @Composable
@@ -71,13 +61,17 @@ internal fun AiToolsControls(component: AiToolsComponent) {
     val downloadedModels by component.downloadedModels.collectAsStateWithLifecycle()
     val notDownloadedModels by component.notDownloadedModels.collectAsStateWithLifecycle()
     val occupiedStorageSize by component.occupiedStorageSize.collectAsStateWithLifecycle()
+    val params = component.params
+    val isGenerator = component.isGenerator
+    val isDiffusion = isGenerator || selectedModel?.diffusion != null
     val isDepthModel = selectedModel?.type == NeuralModel.Type.DEPTH
-    val isModelChunkable = selectedModel?.isNonChunkable != true
+    val isModelChunkable = !isGenerator && selectedModel?.isNonChunkable != true
     val fixedTileSize = selectedModel?.fixedTileSize
-    val isChunkable = isModelChunkable && (component.params.enableChunking || fixedTileSize != null)
+    val isChunkable = isModelChunkable && (params.enableChunking || fixedTileSize != null)
 
     NeuralModelSelector(
         value = selectedModel,
+        isGenerator = isGenerator,
         onSelectModel = component::selectModel,
         onDownloadModel = component::downloadModel,
         onDeleteModel = component::deleteModel,
@@ -89,7 +83,30 @@ internal fun AiToolsControls(component: AiToolsComponent) {
         onCancelDownload = component::cancelDownload
     )
 
-    if (component.isAiDetectionMode.collectAsStateWithLifecycle().value) {
+    if (isDiffusion) {
+        Spacer(Modifier.height(8.dp))
+        if (!isGenerator && selectedModel?.diffusion?.supportsPowerPaint == true) {
+            DownloadablePreferenceRowSwitch(
+                model = component.powerPaintModel,
+                title = component.powerPaintModel.name,
+                subtitle = stringResource(R.string.model_power_paint),
+                checked = params.diffusion.powerPaint,
+                onClick = component::setPowerPaint,
+                modifier = Modifier.fillMaxWidth(),
+                shape = ShapeDefaults.large
+            )
+            Spacer(Modifier.height(8.dp))
+        }
+        DiffusionControls(
+            model = selectedModel,
+            value = params.diffusion,
+            isGenerator = isGenerator,
+            onSourceChange = component::updateGenerationSource,
+            onValueChange = component::updateDiffusion
+        )
+    }
+
+    if (selectedModel?.isAiDetector == true) {
         Spacer(Modifier.height(8.dp))
         InfoContainer(
             text = stringResource(R.string.ai_detector_disclaimer),
@@ -120,52 +137,12 @@ internal fun AiToolsControls(component: AiToolsComponent) {
             modifier = Modifier.padding(top = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Row(
-                modifier = Modifier.height(intrinsicSize = IntrinsicSize.Max)
-            ) {
-                ImageSelector(
-                    value = component.customDepthMapUri,
-                    onValueChange = component::updateCustomDepthMapUri,
-                    title = stringResource(R.string.custom_depth_map),
-                    subtitle = stringResource(R.string.custom_depth_map_sub),
-                    modifier = Modifier
-                        .fillMaxHeight()
-                        .weight(1f),
-                    shape = ShapeDefaults.extraLarge
-                )
-                BoxAnimatedVisibility(visible = component.customDepthMapUri != null) {
-                    val interactionSource = remember { MutableInteractionSource() }
-
-                    Box(
-                        modifier = Modifier
-                            .fillMaxHeight()
-                            .padding(start = 8.dp)
-                            .container(
-                                color = MaterialTheme.colorScheme.errorContainer,
-                                resultPadding = 0.dp,
-                                shape = shapeByInteraction(
-                                    shape = ShapeDefaults.default,
-                                    pressedShape = ShapeDefaults.pressed,
-                                    interactionSource = interactionSource
-                                )
-                            )
-                            .hapticsClickable(
-                                interactionSource = interactionSource,
-                                indication = LocalIndication.current
-                            ) {
-                                component.updateCustomDepthMapUri(null)
-                            }
-                            .padding(horizontal = 8.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Delete,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onErrorContainer
-                        )
-                    }
-                }
-            }
+            OptionalImageSelector(
+                value = component.customDepthMapUri,
+                onValueChange = component::updateCustomDepthMapUri,
+                title = stringResource(R.string.custom_depth_map),
+                subtitle = stringResource(R.string.custom_depth_map_sub)
+            )
             DepthParamsSelector(
                 value = component.depthParams,
                 onValueChange = { updated ->
@@ -180,7 +157,7 @@ internal fun AiToolsControls(component: AiToolsComponent) {
         modifier = Modifier.fillMaxWidth()
     ) {
         EnhancedSliderItem(
-            value = component.params.strength,
+            value = params.strength,
             internalStateTransformation = { it.roundToInt() },
             steps = 100,
             valueRange = 0f..100f,
@@ -212,12 +189,12 @@ internal fun AiToolsControls(component: AiToolsComponent) {
                 OnlyAllowedSliderItem(
                     label = stringResource(id = R.string.chunk_size),
                     icon = Icons.Outlined.Cube,
-                    value = component.params.chunkSize,
+                    value = params.chunkSize,
                     allowed = chunkPowers,
                     onValueChange = { component.updateParams { copy(chunkSize = it) } }
                 )
                 AnimatedVisibility(
-                    visible = component.params.chunkSize >= 2048,
+                    visible = params.chunkSize >= 2048,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Box(
@@ -237,64 +214,44 @@ internal fun AiToolsControls(component: AiToolsComponent) {
             OnlyAllowedSliderItem(
                 label = stringResource(R.string.overlap_size),
                 icon = Icons.Outlined.Stacks,
-                value = component.params.overlap,
+                value = params.overlap,
                 allowed = overlapPowers,
-                maxAllowed = fixedTileSize ?: component.params.chunkSize,
+                maxAllowed = fixedTileSize ?: params.chunkSize,
                 onValueChange = { component.updateParams { copy(overlap = it) } }
             )
-            if (fixedTileSize == null) {
-                Spacer(Modifier.height(8.dp))
-
-                val workerLimit = remember {
-                    Runtime.getRuntime().availableProcessors().coerceAtLeast(1)
-                }
-                val workerOptions = remember(workerLimit) {
-                    listOf(0) + (1..8).toList()
-                }
-                val workerIndex = workerOptions.indexOf(
-                    component.params.parallelWorkers.coerceIn(0, workerLimit)
-                ).coerceAtLeast(0)
-
-                val auto = stringResource(R.string.auto)
-
-                EnhancedSliderItem(
-                    value = workerIndex,
-                    internalStateTransformation = { it.roundToInt() },
-                    onValueChange = {
-                        val index = it.roundToInt().coerceIn(workerOptions.indices)
-                        component.updateParams {
-                            copy(parallelWorkers = workerOptions[index])
-                        }
-                    },
-                    valueRange = 0f..workerOptions.lastIndex.toFloat(),
-                    steps = (workerOptions.size - 2).coerceAtLeast(0),
-                    title = stringResource(R.string.parallel_workers),
-                    icon = Icons.Outlined.Memory,
-                    valuesPreviewMapping = remember(workerOptions, auto) {
-                        buildMap {
-                            workerOptions.forEachIndexed { index, workers ->
-                                put(
-                                    key = index.toFloat(),
-                                    value = if (workers == 0) auto else workers.toString()
-                                )
-                            }
-                        }.toPersistentMap()
-                    },
-                    isAnimated = false,
-                    canInputValue = false,
-                    shape = ShapeDefaults.large
-                )
-            }
         }
+    }
+    if ((isChunkable && fixedTileSize == null) || isDiffusion) {
+        Spacer(Modifier.height(8.dp))
+        val workerLimit = remember {
+            Runtime.getRuntime().availableProcessors().coerceAtLeast(1)
+        }
+        val auto = stringResource(R.string.auto)
+        EnhancedSliderItem(
+            value = params.parallelWorkers.coerceIn(0, workerLimit),
+            internalStateTransformation = { it.roundToInt() },
+            onValueChange = {
+                component.updateParams { copy(parallelWorkers = it.roundToInt()) }
+            },
+            valueRange = 0f..8f,
+            steps = 7,
+            title = stringResource(R.string.parallel_workers),
+            icon = Icons.Outlined.Memory,
+            valuesPreviewMapping = remember(auto) { persistentMapOf(0f to auto) },
+            isAnimated = false,
+            canInputValue = false,
+            shape = ShapeDefaults.large
+        )
     }
 
     Spacer(Modifier.height(8.dp))
 
     InfoContainer(
         text = when {
+            isDiffusion -> stringResource(R.string.sd_note)
             isChunkable -> stringResource(
                 R.string.note_chunk_info,
-                fixedTileSize ?: component.params.chunkSize
+                fixedTileSize ?: params.chunkSize
             )
             !isModelChunkable -> stringResource(R.string.current_model_not_chunkable)
             else -> stringResource(R.string.chunking_disabled)

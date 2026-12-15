@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -50,6 +51,7 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 @Composable
 internal fun NeuralModelSelectionSheet(
     visible: Boolean,
+    isGenerator: Boolean,
     onDismiss: (Boolean) -> Unit,
     selectedModel: NeuralModel?,
     onSelectModel: (NeuralModel) -> Unit,
@@ -89,42 +91,44 @@ internal fun NeuralModelSelectionSheet(
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                EnhancedIconButton(
-                    onClick = {
-                        showFilterSheet = true
-                    },
-                    containerColor = MaterialTheme.colorScheme.tertiaryContainer
-                ) {
-                    Box {
-                        Icon(
-                            imageVector = Icons.Rounded.FilterAlt,
-                            contentDescription = "more"
-                        )
+                if (!isGenerator) {
+                    EnhancedIconButton(
+                        onClick = {
+                            showFilterSheet = true
+                        },
+                        containerColor = MaterialTheme.colorScheme.tertiaryContainer
+                    ) {
+                        Box {
+                            Icon(
+                                imageVector = Icons.Rounded.FilterAlt,
+                                contentDescription = "more"
+                            )
 
-                        BoxAnimatedVisibility(
-                            visible = typeFilters.isNotEmpty() || speedFilters.isNotEmpty() ||
-                                    ramFilters.isNotEmpty() || keywordFilter.isNotBlank(),
-                            modifier = Modifier
-                                .size(6.dp)
-                                .align(Alignment.TopEnd)
-                        ) {
-                            EnhancedBadge()
+                            BoxAnimatedVisibility(
+                                visible = typeFilters.isNotEmpty() || speedFilters.isNotEmpty() ||
+                                        ramFilters.isNotEmpty() || keywordFilter.isNotBlank(),
+                                modifier = Modifier
+                                    .size(6.dp)
+                                    .align(Alignment.TopEnd)
+                            ) {
+                                EnhancedBadge()
+                            }
                         }
                     }
-                }
 
-                NeuralModelFilterSheet(
-                    visible = showFilterSheet,
-                    onDismiss = { showFilterSheet = it },
-                    typeFilters = typeFilters,
-                    speedFilters = speedFilters,
-                    ramFilters = ramFilters,
-                    keywordFilter = keywordFilter,
-                    onTypeFiltersChange = { typeFilters = it },
-                    onSpeedFiltersChange = { speedFilters = it },
-                    onRamFiltersChange = { ramFilters = it },
-                    onKeywordFilterChange = { keywordFilter = it }
-                )
+                    NeuralModelFilterSheet(
+                        visible = showFilterSheet,
+                        onDismiss = { showFilterSheet = it },
+                        typeFilters = typeFilters,
+                        speedFilters = speedFilters,
+                        ramFilters = ramFilters,
+                        keywordFilter = keywordFilter,
+                        onTypeFiltersChange = { typeFilters = it },
+                        onSpeedFiltersChange = { speedFilters = it },
+                        onRamFiltersChange = { ramFilters = it },
+                        onKeywordFilterChange = { keywordFilter = it }
+                    )
+                }
 
                 EnhancedButton(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -141,7 +145,12 @@ internal fun NeuralModelSelectionSheet(
             )
         },
         sheetContent = {
-            val [filteredDownloadedModels, filteredNotDownloadedModels] = filteredModels(
+            val [filteredDownloadedModels, filteredNotDownloadedModels] = if (isGenerator) {
+                remember(downloadedModels, notDownloadedModels) {
+                    downloadedModels.filter { it.canGenerate } to
+                            notDownloadedModels.filter { it.canGenerate }
+                }
+            } else filteredModels(
                 downloadedModels = downloadedModels,
                 notDownloadedModels = notDownloadedModels,
                 typeFilters = typeFilters,
@@ -153,6 +162,7 @@ internal fun NeuralModelSelectionSheet(
             key(typeFilters, speedFilters, ramFilters, keywordFilter) {
                 NeuralModelsColumn(
                     selectedModel = selectedModel,
+                    isGenerator = isGenerator,
                     downloadedModels = filteredDownloadedModels,
                     notDownloadedModels = filteredNotDownloadedModels,
                     onSelectModel = onSelectModel,
@@ -160,7 +170,11 @@ internal fun NeuralModelSelectionSheet(
                     onDeleteModel = onDeleteModel,
                     onImportModel = onImportModel,
                     downloadProgresses = downloadProgresses,
-                    occupiedStorageSize = occupiedStorageSize,
+                    occupiedStorageSize = if (isGenerator) {
+                        remember(filteredDownloadedModels) {
+                            filteredDownloadedModels.sumOf { it.installedSize ?: 0L }
+                        }
+                    } else occupiedStorageSize,
                     onCancelDownload = onCancelDownload
                 )
             }

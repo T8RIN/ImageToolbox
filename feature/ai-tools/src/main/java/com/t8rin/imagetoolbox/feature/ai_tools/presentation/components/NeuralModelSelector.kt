@@ -43,6 +43,7 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 @Composable
 internal fun NeuralModelSelector(
     value: NeuralModel?,
+    isGenerator: Boolean,
     onSelectModel: (NeuralModel) -> Unit,
     onDownloadModel: (NeuralModel) -> Unit,
     onDeleteModel: (NeuralModel) -> Unit,
@@ -82,6 +83,7 @@ internal fun NeuralModelSelector(
 
     NeuralModelSelectionSheet(
         visible = showSelectionSheet,
+        isGenerator = isGenerator,
         onDismiss = { showSelectionSheet = it },
         selectedModel = value,
         onSelectModel = onSelectModel,
@@ -104,6 +106,7 @@ private fun Preview() = ImageToolboxThemeForPreview(
 ) {
     NeuralModelSelector(
         value = NeuralModel.entries.first(),
+        isGenerator = false,
         onSelectModel = {},
         onDownloadModel = {},
         onDeleteModel = {},

@@ -98,6 +98,7 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun NeuralModelsColumn(
     selectedModel: NeuralModel?,
+    isGenerator: Boolean,
     downloadedModels: List<NeuralModel>,
     notDownloadedModels: List<NeuralModel>,
     onSelectModel: (NeuralModel) -> Unit,
@@ -114,11 +115,12 @@ internal fun NeuralModelsColumn(
     val totalRam = rememberDeviceRam()
 
     val filePicker = rememberFilePicker { uri: Uri ->
-        val name = uri.filename().orEmpty()
-        if (name.endsWith(".onnx") || name.endsWith(".ort")) {
-            onImportModel(uri)
-        } else {
-            AppToastHost.showFailureToast(R.string.only_onnx_models)
+        val extension = uri.filename()?.substringAfterLast('.')?.lowercase()
+        when {
+            extension == "zip" -> onImportModel(uri)
+            isGenerator -> AppToastHost.showFailureToast(R.string.only_sd_models)
+            extension == "onnx" || extension == "ort" -> onImportModel(uri)
+            else -> AppToastHost.showFailureToast(R.string.only_onnx_models)
         }
     }
 
@@ -177,7 +179,9 @@ internal fun NeuralModelsColumn(
         item {
             PreferenceItem(
                 title = stringResource(R.string.import_model),
-                subtitle = stringResource(R.string.import_model_sub),
+                subtitle = stringResource(
+                    if (isGenerator) R.string.only_sd_models else R.string.import_model_sub
+                ),
                 onClick = filePicker::pickFile,
                 startIcon = Icons.Rounded.ModelTraining,
                 containerColor = EnhancedBottomSheetDefaults.contentContainerColor,
