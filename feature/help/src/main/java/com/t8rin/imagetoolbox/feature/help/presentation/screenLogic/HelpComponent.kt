@@ -130,6 +130,7 @@ class HelpComponent @AssistedInject internal constructor(
             add(subtitle)
             add(category.title)
             add(category.subtitle)
+            addAll(searchKeywords)
             pages.forEach { page ->
                 add(page.title)
                 add(page.description)
@@ -148,7 +149,12 @@ class HelpComponent @AssistedInject internal constructor(
         } + " " + deepLink?.searchText(::getString).orEmpty() + " " +
                 deepLink?.searchText { getStringLocalized(it, Locale.ENGLISH.language) }.orEmpty()
 
-        return words.all { text.contains(it, ignoreCase = true) }
+        return words.all {
+            text.contains(it, ignoreCase = true) || titleOverride?.contains(
+                it,
+                ignoreCase = true
+            ) == true
+        }
     }
 
     @AssistedFactory

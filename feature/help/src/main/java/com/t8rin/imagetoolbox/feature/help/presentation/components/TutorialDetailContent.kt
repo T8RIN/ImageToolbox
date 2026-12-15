@@ -33,8 +33,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.resources.icons.OpenInNew
+import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
@@ -46,7 +46,7 @@ internal fun TutorialDetailContent(
     onGoBack: () -> Unit,
     onNavigate: (Screen) -> Unit
 ) {
-    val title = packedStringResource(tip.title)
+    val title = tip.titleOverride ?: packedStringResource(tip.title)
     HelpScaffold(
         title = title,
         onGoBack = onGoBack
@@ -63,7 +63,9 @@ internal fun TutorialDetailContent(
             ) { page ->
                 TutorialPageItem(
                     page = page,
-                    showTitle = !packedStringResource(page.title).equals(title, ignoreCase = true)
+                    showTitle = tip.pages.size > 1 && !packedStringResource(page.title).equals(
+                        title, ignoreCase = true
+                    )
                 )
             }
             tip.deepLink?.let { screen ->

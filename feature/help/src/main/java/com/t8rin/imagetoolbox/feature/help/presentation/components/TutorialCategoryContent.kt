@@ -70,7 +70,7 @@ internal fun TutorialCategoryContent(
                         key = { _, tip -> tip.id }
                     ) { index, tip ->
                         PreferenceItem(
-                            title = packedStringResource(tip.title),
+                            title = tip.titleOverride ?: packedStringResource(tip.title),
                             subtitle = packedStringResource(tip.subtitle),
                             startIcon = tip.icon as? ImageVector,
                             shape = ShapeDefaults.byIndex(index, filteredTips.size),

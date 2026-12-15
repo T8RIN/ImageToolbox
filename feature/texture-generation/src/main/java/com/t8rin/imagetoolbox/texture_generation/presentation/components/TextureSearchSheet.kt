@@ -27,6 +27,7 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -69,8 +70,8 @@ import com.t8rin.imagetoolbox.core.resources.icons.BookmarkRemove
 import com.t8rin.imagetoolbox.core.resources.icons.Close
 import com.t8rin.imagetoolbox.core.resources.icons.SearchOff
 import com.t8rin.imagetoolbox.core.resources.packedStringResource
-import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalResourceManager
+import com.t8rin.imagetoolbox.core.ui.widget.dialogs.HelpIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
@@ -222,32 +223,25 @@ internal fun TextureSearchSheet(
                                 )
                             },
                             endIcon = {
-                                EnhancedIconButton(
-                                    onClick = { onToggleFavorite(type) },
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
                                     modifier = Modifier.offset(8.dp)
                                 ) {
-                                    val isFavorite = type in favoriteTextureTypes
-                                    Icon(
-                                        imageVector = if (isFavorite) {
-                                            Icons.Rounded.BookmarkRemove
-                                        } else {
-                                            Icons.Outlined.Bookmark
-                                        },
-                                        contentDescription = stringResource(R.string.favorite),
-                                        tint = takeColorFromScheme {
-                                            if (isFavorite) {
-                                                if (type == value.textureFilterType) {
-                                                    onPrimaryContainer
-                                                } else {
-                                                    primary
-                                                }
-                                            } else if (type == value.textureFilterType) {
-                                                onTertiaryContainer.copy(alpha = 0.65f)
-                                            } else {
-                                                onSurface.copy(alpha = 0.35f)
-                                            }
-                                        }
+                                    HelpIconButton(
+                                        title = type.titleRes(),
+                                        description = type.helpDescription
                                     )
+                                    EnhancedIconButton(onClick = { onToggleFavorite(type) }) {
+                                        val isFavorite = type in favoriteTextureTypes
+                                        Icon(
+                                            imageVector = if (isFavorite) {
+                                                Icons.Rounded.BookmarkRemove
+                                            } else {
+                                                Icons.Outlined.Bookmark
+                                            },
+                                            contentDescription = stringResource(R.string.favorite)
+                                        )
+                                    }
                                 }
                             },
                             shape = ShapeDefaults.byIndex(index, filteredTypes.size),

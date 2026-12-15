@@ -33,4 +33,7 @@ dependencies {
     implementation(projects.feature.help)
     implementation(projects.core.filters)
     implementation(projects.lib.neuralTools)
+
+    androidTestImplementation(projects.feature.aiTools)
+    androidTestImplementation(projects.feature.textureGeneration)
 }

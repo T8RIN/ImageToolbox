@@ -26,4 +26,6 @@ android.namespace = "com.t8rin.imagetoolbox.feature.help"
 
 dependencies {
     implementation(projects.core.filters)
+    implementation(projects.feature.aiTools)
+    implementation(projects.feature.textureGeneration)
 }

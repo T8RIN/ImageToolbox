@@ -37,8 +37,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.resources.icons.Lightbulb
+import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
@@ -154,7 +154,7 @@ internal fun HelpListContent(
                         key = { _, tip -> tip.id }
                     ) { index, tip ->
                         PreferenceItem(
-                            title = packedStringResource(tip.title),
+                            title = tip.titleOverride ?: packedStringResource(tip.title),
                             subtitle = packedStringResource(tip.subtitle),
                             startIcon = tip.icon as? ImageVector,
                             shape = ShapeDefaults.byIndex(index, filteredTips.size),

@@ -561,3 +561,6 @@ internal val TextureFilterType.category: TextureCategory
         TextureFilterType.SonicBoom,
         TextureFilterType.Stereonet -> TextureCategory.Science
     }
+
+val TextureFilterType.categoryTitle: Int
+    get() = category.titleRes
