@@ -115,11 +115,12 @@ class HelpComponent @AssistedInject internal constructor(
         }
 
         debouncedImageCalculation(delay = 350) {
-            val words = keyword.trim().split(Regex("\\s+"))
+            val query = keyword.trim()
+            val words = query.split(Regex("\\s+"))
             val tips = baseTips.filter {
                 currentCoroutineContext().ensureActive()
                 it.matchesSearch(words)
-            }
+            }.sortedByDescending { it.titleOverride.equals(query, ignoreCase = true) }
             if (keyword == searchKeyword) _filteredTips.value = tips
         }
     }

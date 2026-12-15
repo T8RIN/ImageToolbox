@@ -37,6 +37,7 @@ import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantTool
 import com.t8rin.imagetoolbox.texture_generation.domain.model.TextureFilterType
 import com.t8rin.imagetoolbox.texture_generation.presentation.components.parameterTitles
 import com.t8rin.imagetoolbox.texture_generation.presentation.components.titleRes
+import com.t8rin.neural_tools.ocr.PaddleOCR
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject
@@ -1380,13 +1381,49 @@ class AssistantKnowledgeInstrumentedTest {
         val repository = services.helpRepository
         val category = checkNotNull(repository.getCategory("ai-models"))
         val tips = repository.getTipsForCategory(category)
-        assertEquals(NeuralModel.entries.size, tips.map { it.id }.distinct().size)
+        assertEquals(tips.size, tips.distinctBy { it.id }.size)
         NeuralModel.entries.forEach { model ->
             val tip = checkNotNull(repository.getTip("model-${model.name}"))
             assertEquals(category, tip.category)
             assertEquals(model.title, tip.titleOverride)
             assertEquals(model.description, tip.pages.single().description)
             assertEquals(Screen.AiTools(), tip.deepLink)
+        }
+    }
+
+    @Test
+    fun modelsOutsideAiToolsHaveCardsInTheirOwnTools() {
+        val repository = services.helpRepository
+        val category = checkNotNull(repository.getCategory("ai-models"))
+        val tips = repository.getTipsForCategory(category)
+        val ocr = Screen.RecognizeText(type = Screen.RecognizeText.Type.Extraction())
+        val models = buildMap {
+            put("LaMa", Screen.Draw())
+            put("ALIKED", Screen.ImageStitching())
+            put("LightGlue", Screen.ImageStitching())
+            put("MobileSAM", Screen.EraseBackground())
+            put("ViTMatte", Screen.EraseBackground())
+            put("LPIPS", Screen.Compare())
+            put("RIFE", Screen.GifTools(type = Screen.GifTools.Type.ImageToGif()))
+            put("UltraFace", Screen.Draw())
+            put("YuNet", Screen.Draw())
+            put("ArcFace", Screen.Gallery)
+            put("CLIP", Screen.Gallery)
+            put("DistilBERT", Screen.Gallery)
+            put("PP-OCRv5", Screen.Gallery)
+            put("script-line", Screen.Gallery)
+            put("Pix2Text", ocr)
+            put("Tesseract", ocr)
+            AssistantModel.entries.forEach { put(it.displayName, Screen.Assistant()) }
+        }
+        models.forEach { [name, screen] ->
+            val tip = tips.single { it.titleOverride?.contains(name, ignoreCase = true) == true }
+            assertEquals(name, screen, tip.deepLink)
+        }
+        PaddleOCR.Model.entries.forEach { variant ->
+            val tip = tips.single { it.id == "model-PaddleOCR-${variant.name}" }
+            assertTrue(tip.titleOverride.orEmpty().contains(variant.title))
+            assertEquals(ocr, tip.deepLink)
         }
     }
 

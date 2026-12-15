@@ -28,4 +28,5 @@ dependencies {
     implementation(projects.core.filters)
     implementation(projects.feature.aiTools)
     implementation(projects.feature.textureGeneration)
+    implementation(projects.lib.neuralTools)
 }

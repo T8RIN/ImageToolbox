@@ -57,6 +57,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedFloatingActionButt
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.drawHorizontalStroke
+import com.t8rin.imagetoolbox.core.ui.widget.text.DisableSoftInputAdjustment
 import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 
 @Composable
@@ -79,6 +80,8 @@ internal fun ArcadeCatalogActions(
         modifier = modifier.fillMaxWidth()
     ) { isSearching ->
         if (isSearching) {
+            DisableSoftInputAdjustment()
+
             Box(
                 modifier = Modifier
                     .fillMaxWidth()

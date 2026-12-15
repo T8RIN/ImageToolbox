@@ -21,6 +21,8 @@ package com.t8rin.imagetoolbox.feature.help.data
 
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
+import com.t8rin.imagetoolbox.core.domain.utils.Flavor
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.resources.Book2
 import com.t8rin.imagetoolbox.core.resources.Icons
@@ -265,6 +267,7 @@ import com.t8rin.imagetoolbox.texture_generation.presentation.components.categor
 import com.t8rin.imagetoolbox.texture_generation.presentation.components.helpDescription
 import com.t8rin.imagetoolbox.texture_generation.presentation.components.parameterTitles
 import com.t8rin.imagetoolbox.texture_generation.presentation.components.titleRes
+import com.t8rin.neural_tools.ocr.PaddleOCR
 import javax.inject.Inject
 
 internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
@@ -6266,7 +6269,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                 steps = emptyList()
             )
         }
-    ).filter { tip ->
+    ).plus(toolModelTips()).filter { tip ->
         val setting = (tip.deepLink as? Screen.Settings)?.targetSetting
         setting == null || SettingsGroup.entries.any { setting in it.settingsList }
     }
@@ -6281,6 +6284,115 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
 
     override fun getCategory(categoryKey: String): HelpCategory? = categories.firstOrNull {
         it.key == categoryKey
+    }
+
+    private fun toolModelTips() = buildList {
+        fun model(
+            id: String,
+            title: String,
+            @StringRes description: Int,
+            screen: Screen
+        ) {
+            add(
+                tip(
+                    id = "model-$id",
+                    title = screen.title,
+                    subtitle = screen.title,
+                    description = description,
+                    titleOverride = title,
+                    icon = screen.icon ?: Icons.Outlined.Neurology,
+                    category = aiModels,
+                    deepLink = screen,
+                    steps = emptyList()
+                )
+            )
+        }
+
+        model("LaMa", "LaMa", R.string.help_tip_model_lama, Screen.Draw())
+        model("ALIKED", "ALIKED", R.string.help_tip_model_aliked, Screen.ImageStitching())
+        model("LightGlue", "LightGlue", R.string.help_tip_model_lightglue, Screen.ImageStitching())
+        model("LPIPS", "LPIPS AlexNet", R.string.help_tip_compare_lpips, Screen.Compare())
+        model(
+            "RIFE",
+            "RIFE v4.9",
+            R.string.help_tip_gif_from_images_rife,
+            Screen.GifTools(type = Screen.GifTools.Type.ImageToGif())
+        )
+
+        val background = Screen.EraseBackground()
+        model("MobileSAM", "MobileSAM", R.string.help_tip_ai_background_models_step_2, background)
+        model("ViTMatte", "ViTMatte Small", R.string.help_tip_background_edges_vitmatte, background)
+        if (!Flavor.isFoss()) {
+            model(
+                "MLKitSubject",
+                "ML Kit Subject Segmentation",
+                R.string.help_tip_model_subject,
+                background
+            )
+            model(
+                "MLKitSelfie",
+                "ML Kit Selfie Segmentation",
+                R.string.help_tip_model_selfie,
+                background
+            )
+        }
+
+        model("YuNet", "YuNet", R.string.help_tip_model_yunet, Screen.Draw())
+        model("UltraFace", "UltraFace RFB-320", R.string.help_tip_model_ultraface, Screen.Draw())
+        model("ArcFace", "ArcFace", R.string.help_tip_model_arcface, Screen.Gallery)
+        model("CLIP", "CLIP ViT-B/32", R.string.help_tip_model_clip, Screen.Gallery)
+        model(
+            "DistilBERT",
+            "Multilingual DistilBERT",
+            R.string.help_tip_model_distilbert,
+            Screen.Gallery
+        )
+        model("PPOCR", "PP-OCRv5 Mobile Det", R.string.help_tip_model_ppocr, Screen.Gallery)
+        model(
+            "ScriptLine",
+            "OCR Kit · script-line",
+            R.string.help_tip_model_script_line,
+            Screen.Gallery
+        )
+
+        val ocr = Screen.RecognizeText(type = Screen.RecognizeText.Type.Extraction())
+        model("Tesseract", "Tesseract", R.string.help_tip_ai_ocr_step_1, ocr)
+        model("Pix2Text", "Pix2Text INT8", R.string.help_tip_model_pix2text, ocr)
+        PaddleOCR.Model.entries.forEach { variant ->
+            val description = when (variant) {
+                PaddleOCR.Model.CJK -> R.string.help_tip_model_cjk
+                PaddleOCR.Model.Korean -> R.string.help_tip_model_korean
+                PaddleOCR.Model.Latin -> R.string.help_tip_model_latin
+                PaddleOCR.Model.EastSlavic -> R.string.help_tip_model_east_slavic
+                PaddleOCR.Model.Thai -> R.string.help_tip_model_thai
+                PaddleOCR.Model.Greek -> R.string.help_tip_model_greek
+                PaddleOCR.Model.English -> R.string.help_tip_model_english
+                PaddleOCR.Model.Cyrillic -> R.string.help_tip_model_cyrillic
+                PaddleOCR.Model.Arabic -> R.string.help_tip_model_arabic
+                PaddleOCR.Model.Devanagari -> R.string.help_tip_model_devanagari
+                PaddleOCR.Model.Tamil -> R.string.help_tip_model_tamil
+                PaddleOCR.Model.Telugu -> R.string.help_tip_model_telugu
+                PaddleOCR.Model.UniversalV6 -> R.string.help_tip_ai_ocr_step_3
+            }
+            val title = when (variant) {
+                PaddleOCR.Model.UniversalV6 -> "PaddleOCRv6 · Universal"
+                PaddleOCR.Model.CJK -> "PaddleOCRv5 · Universal (CJK)"
+                else -> "PaddleOCRv5 · ${variant.title}"
+            }
+            model("PaddleOCR-${variant.name}", title, description, ocr)
+        }
+
+        AssistantModel.entries.forEach { variant ->
+            val description = when (variant) {
+                AssistantModel.Lite -> R.string.help_tip_assistant_models_step_1
+                AssistantModel.Advanced -> R.string.help_tip_assistant_models_step_2
+                AssistantModel.Max -> R.string.help_tip_assistant_models_step_3
+                AssistantModel.VisionLite -> R.string.help_tip_assistant_models_page_2_step_1
+                AssistantModel.VisionAdvanced -> R.string.help_tip_assistant_models_page_2_step_2
+                AssistantModel.VisionMax -> R.string.help_tip_assistant_models_page_2_step_3
+            }
+            model("assistant-${variant.id}", variant.displayName, description, Screen.Assistant())
+        }
     }
 
     private fun tip(

@@ -18,8 +18,6 @@
 package com.t8rin.imagetoolbox.feature.assistant.presentation
 
 import android.content.res.Configuration
-import android.view.WindowManager
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -73,7 +71,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -135,9 +132,11 @@ import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
+import com.t8rin.imagetoolbox.core.ui.widget.text.DisableSoftInputAdjustment
 import com.t8rin.imagetoolbox.core.ui.widget.text.isKeyboardVisibleAsState
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
 import com.t8rin.imagetoolbox.feature.assistant.presentation.components.AssistantMessageContent
+import com.t8rin.imagetoolbox.feature.assistant.presentation.components.AssistantModelSheet
 import com.t8rin.imagetoolbox.feature.assistant.presentation.screenLogic.AssistantComponent
 import com.t8rin.neural_tools.assistant.AssistantModels
 import kotlinx.coroutines.flow.drop
@@ -178,19 +177,7 @@ fun AssistantContent(component: AssistantComponent) {
             !LocalSettingsState.current.isAiAssistantSetupComplete &&
             component.installations.none { it.installed }
     val hideTopBar = !showSetup && isLandscape && keyboardVisible
-    val window = LocalActivity.current?.window
-    DisposableEffect(window) {
-        val previousMode = window?.attributes?.softInputMode?.let {
-            // Android keeps the current adjustment when restoring an unspecified mode.
-            if (it and WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST == 0) {
-                it or WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN
-            } else it
-        }
-        window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
-        onDispose {
-            previousMode?.let { window.setSoftInputMode(it) }
-        }
-    }
+    DisableSoftInputAdjustment()
     val picker = rememberImagePicker(
         picker = if (component.selectedModel.supportsVision) Picker.Single else Picker.Multiple
     ) { uris ->
