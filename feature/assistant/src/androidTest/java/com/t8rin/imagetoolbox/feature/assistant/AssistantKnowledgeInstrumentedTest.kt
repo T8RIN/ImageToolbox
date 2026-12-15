@@ -27,12 +27,17 @@ import com.t8rin.imagetoolbox.core.settings.presentation.model.Setting
 import com.t8rin.imagetoolbox.core.settings.presentation.model.SettingsGroup
 import com.t8rin.imagetoolbox.core.settings.presentation.model.key
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.assistant.di.AssistantEntryPoint
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantAnswer
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantReference
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantRequest
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantScreenContext
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantTool
+import com.t8rin.imagetoolbox.texture_generation.domain.model.TextureFilterType
+import com.t8rin.imagetoolbox.texture_generation.presentation.components.parameterTitles
+import com.t8rin.imagetoolbox.texture_generation.presentation.components.titleRes
+import com.t8rin.neural_tools.ocr.PaddleOCR
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject
@@ -1339,6 +1344,90 @@ class AssistantKnowledgeInstrumentedTest {
     }
 
     @Test
+    fun everyTextureHasLocalizedControlsAndOpensItsPreset() {
+        val repository = services.helpRepository
+        val category = checkNotNull(repository.getCategory("textures"))
+        val cards = repository.getTipsForCategory(category)
+        assertEquals(TextureFilterType.entries.size, cards.size)
+        val descriptions = listOf("en", "ru").associateWith { mutableSetOf<String>() }
+        TextureFilterType.entries.forEach { type ->
+            val card = checkNotNull(repository.getTip("texture-${type.name}"))
+            assertEquals(category, card.category)
+            assertEquals(type.titleRes(), card.title)
+            assertEquals(Screen.TextureGeneration(preset = type.name), card.deepLink)
+            val controls = card.searchKeywords
+            assertEquals(type.parameterTitles(), controls)
+            assertTrue(type.name, controls.isNotEmpty())
+            val page = card.pages.single()
+            val ids = controls + listOf(card.title, card.subtitle, page.description) + page.steps
+            descriptions.forEach { (language, seen) ->
+                val description = services.resources.getStringLocalized(page.description, language)
+                assertTrue(
+                    "Duplicate texture description for $type/$language",
+                    seen.add(description)
+                )
+                ids.forEach {
+                    assertTrue(
+                        "$type/$language/$it",
+                        services.resources.getStringLocalized(it, language).isNotBlank()
+                    )
+                }
+            }
+        }
+    }
+
+    @Test
+    fun everyNeuralModelHasItsOwnHelpCard() {
+        val repository = services.helpRepository
+        val category = checkNotNull(repository.getCategory("ai-models"))
+        val tips = repository.getTipsForCategory(category)
+        assertEquals(tips.size, tips.distinctBy { it.id }.size)
+        NeuralModel.entries.forEach { model ->
+            val tip = checkNotNull(repository.getTip("model-${model.name}"))
+            assertEquals(category, tip.category)
+            assertEquals(model.title, tip.titleOverride)
+            assertEquals(model.description, tip.pages.single().description)
+            assertEquals(Screen.AiTools(), tip.deepLink)
+        }
+    }
+
+    @Test
+    fun modelsOutsideAiToolsHaveCardsInTheirOwnTools() {
+        val repository = services.helpRepository
+        val category = checkNotNull(repository.getCategory("ai-models"))
+        val tips = repository.getTipsForCategory(category)
+        val ocr = Screen.RecognizeText(type = Screen.RecognizeText.Type.Extraction())
+        val models = buildMap {
+            put("LaMa", Screen.Draw())
+            put("ALIKED", Screen.ImageStitching())
+            put("LightGlue", Screen.ImageStitching())
+            put("MobileSAM", Screen.EraseBackground())
+            put("ViTMatte", Screen.EraseBackground())
+            put("LPIPS", Screen.Compare())
+            put("RIFE", Screen.GifTools(type = Screen.GifTools.Type.ImageToGif()))
+            put("UltraFace", Screen.Draw())
+            put("YuNet", Screen.Draw())
+            put("ArcFace", Screen.Gallery)
+            put("CLIP", Screen.Gallery)
+            put("DistilBERT", Screen.Gallery)
+            put("PP-OCRv5", Screen.Gallery)
+            put("script-line", Screen.Gallery)
+            put("Pix2Text", ocr)
+            put("Tesseract", ocr)
+            AssistantModel.entries.forEach { put(it.displayName, Screen.Assistant()) }
+        }
+        models.forEach { [name, screen] ->
+            val tip = tips.single { it.titleOverride?.contains(name, ignoreCase = true) == true }
+            assertEquals(name, screen, tip.deepLink)
+        }
+        PaddleOCR.Model.entries.forEach { variant ->
+            val tip = tips.single { it.id == "model-PaddleOCR-${variant.name}" }
+            assertTrue(tip.titleOverride.orEmpty().contains(variant.title))
+            assertEquals(ocr, tip.deepLink)
+        }
+    }
+
+    @Test
     fun everyFilterHasLocalizedHelpForItsConfiguredDestination() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val filters = UiFilter.groups.flatMap { it.filters(canAddTemplates = true) }
@@ -1351,6 +1440,10 @@ class AssistantKnowledgeInstrumentedTest {
                 Screen.Filter(Screen.Filter.Type.Basic(filterKey = key)),
                 checkNotNull(tip).deepLink
             )
+            filter.schema.parameters?.controls?.forEach { control ->
+                control.title?.let { assertTrue(key, it in tip.searchKeywords) }
+                assertTrue(key, tip.searchKeywords.containsAll(control.options))
+            }
             listOf("ru", "en").forEach { language ->
                 val title = services.resources.getStringLocalized(filter.title, language)
                 assertTrue("$key/$language", tip.pages.any { page ->

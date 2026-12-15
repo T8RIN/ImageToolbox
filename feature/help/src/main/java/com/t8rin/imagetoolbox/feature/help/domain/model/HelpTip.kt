@@ -27,5 +27,7 @@ data class HelpTip(
     val category: HelpCategory,
     val pages: List<HelpPage>,
     val deepLink: Screen? = null,
-    val isCompleteWorkflow: Boolean = false
+    val isCompleteWorkflow: Boolean = false,
+    val titleOverride: String? = null,
+    val searchKeywords: List<Int> = emptyList()
 )

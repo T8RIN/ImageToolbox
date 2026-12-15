@@ -96,12 +96,7 @@ internal fun RaymarchParams(
             range = 0.25f..2.5f,
             onValueChange = { onValueChange(value.copy(raymarchParams = params.copy(size = it))) }
         )
-        if (value.textureFilterType !in setOf(
-                TextureFilterType.Sphere3D, TextureFilterType.Cube3D,
-                TextureFilterType.CubeStair3D, TextureFilterType.CubeOctahedron3D,
-                TextureFilterType.EmptiedCube3D
-            )
-        ) {
+        if (value.textureFilterType.hasThickness) {
             FloatParam(
                 value = params.thickness,
                 title = packedStringResource(R.string.texture_thickness),
@@ -109,13 +104,7 @@ internal fun RaymarchParams(
                 onValueChange = { onValueChange(value.copy(raymarchParams = params.copy(thickness = it))) }
             )
         }
-        if (value.textureFilterType in setOf(
-                TextureFilterType.Cube3D, TextureFilterType.CubeStair3D,
-                TextureFilterType.EmptiedCube3D, TextureFilterType.MobiusTorus3D,
-                TextureFilterType.TorusGem3D, TextureFilterType.CubeOctahedron3D,
-                TextureFilterType.InfiniteStructure3D
-            )
-        ) {
+        if (value.textureFilterType.hasRoundness) {
             FloatParam(
                 value = params.roundness,
                 title = packedStringResource(R.string.texture_roundness),
@@ -211,3 +200,18 @@ internal fun RaymarchParams(
         }
     }
 }
+
+internal val TextureFilterType.hasThickness: Boolean
+    get() = this !in setOf(
+        TextureFilterType.Sphere3D, TextureFilterType.Cube3D,
+        TextureFilterType.CubeStair3D, TextureFilterType.CubeOctahedron3D,
+        TextureFilterType.EmptiedCube3D
+    )
+
+internal val TextureFilterType.hasRoundness: Boolean
+    get() = this in setOf(
+        TextureFilterType.Cube3D, TextureFilterType.CubeStair3D,
+        TextureFilterType.EmptiedCube3D, TextureFilterType.MobiusTorus3D,
+        TextureFilterType.TorusGem3D, TextureFilterType.CubeOctahedron3D,
+        TextureFilterType.InfiniteStructure3D
+    )

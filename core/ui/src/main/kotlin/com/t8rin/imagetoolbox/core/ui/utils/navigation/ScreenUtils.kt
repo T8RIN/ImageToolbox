@@ -582,7 +582,7 @@ private object ScreenConstantsImpl : ScreenConstants {
                     CodePreview,
                     ScreenshotFraming(),
                     NoiseGeneration,
-                    TextureGeneration,
+                    TextureGeneration(),
                     FractalGeneration,
                 ),
                 title = R.string.create,

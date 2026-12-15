@@ -135,7 +135,7 @@ internal fun <T : Enum<T>> EnumParam(
 
 private fun String.toReadableName(): String = replace(Regex("([a-z])([A-Z])"), "$1 $2")
 
-internal fun TextureFilterType.titleRes(): Int = when (this) {
+fun TextureFilterType.titleRes(): Int = when (this) {
     TextureFilterType.RandomTriangles -> R.string.texture_pattern_random_triangles
     TextureFilterType.HexCubePattern -> R.string.texture_pattern_hex_cube_pattern
     TextureFilterType.SquareLooper -> R.string.texture_pattern_square_looper

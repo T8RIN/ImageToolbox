@@ -76,6 +76,7 @@ import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsS
 import com.t8rin.imagetoolbox.core.ui.theme.blend
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
+import com.t8rin.imagetoolbox.core.ui.widget.dialogs.HelpDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedDropdownMenu
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
@@ -107,8 +108,9 @@ fun <T : Any> FilterItem(
     additionalContent: @Composable (() -> Unit)? = null
 ) {
     var showHelp by rememberSaveable(filter.title) { mutableStateOf(false) }
-    FilterHelpDialog(
-        filter = filter,
+    HelpDialog(
+        title = filter.title,
+        description = filter.helpDescription,
         visible = showHelp,
         onDismiss = { showHelp = false }
     )

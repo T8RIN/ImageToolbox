@@ -94,6 +94,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.clearFocusOnTap
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.drawHorizontalStroke
 import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
+import com.t8rin.imagetoolbox.core.ui.widget.text.DisableSoftInputAdjustment
 import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
 import com.t8rin.imagetoolbox.presentation.app_logs.components.LogLineItem
@@ -163,6 +164,8 @@ fun AppLogsContent(
                 modifier = Modifier.fillMaxWidth()
             ) { isSearch ->
                 if (isSearch) {
+                    DisableSoftInputAdjustment()
+
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()

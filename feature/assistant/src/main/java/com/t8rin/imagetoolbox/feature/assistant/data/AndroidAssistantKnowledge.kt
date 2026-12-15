@@ -685,6 +685,9 @@ internal class AndroidAssistantKnowledge @Inject constructor(
     private fun index(language: String): Index = synchronized(indices) {
         indices.getOrPut(language) {
             val help = helpRepository.tips.flatMap { tip ->
+                if (tip.category.title == R.string.help_category_ai_models ||
+                    tip.category.title == R.string.help_category_textures
+                ) return@flatMap emptyList()
                 val pageResources =
                     tip.pages.flatMap { listOf(it.title, it.description) + it.steps }
                 val destination = tip.deepLink

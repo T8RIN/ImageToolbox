@@ -95,6 +95,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.clearFocusOnTap
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.drawHorizontalStroke
 import com.t8rin.imagetoolbox.core.ui.widget.other.ColorWithNameItem
 import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
+import com.t8rin.imagetoolbox.core.ui.widget.text.DisableSoftInputAdjustment
 import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 import com.t8rin.imagetoolbox.core.ui.widget.text.isKeyboardVisibleAsState
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
@@ -163,6 +164,8 @@ fun ColorLibraryContent(
                 modifier = Modifier.fillMaxWidth()
             ) { isSearch ->
                 if (isSearch) {
+                    DisableSoftInputAdjustment()
+
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()

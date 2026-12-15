@@ -1333,7 +1333,9 @@ sealed class Screen(
     )
 
     @Serializable
-    data object TextureGeneration : Screen(
+    data class TextureGeneration(
+        val preset: String? = null
+    ) : Screen(
         id = 69,
         title = R.string.texture_generation,
         subtitle = R.string.texture_generation_sub
