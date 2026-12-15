@@ -1,0 +1,363 @@
+/*
+ * ImageToolbox is an image editor for android
+ * Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * You should have received a copy of the Apache License
+ * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+ */
+
+package com.t8rin.neural_tools.diffusion
+
+import ai.onnxruntime.OnnxTensor
+import ai.onnxruntime.OrtEnvironment
+import ai.onnxruntime.OrtSession
+import android.util.LruCache
+import com.t8rin.neural_tools.openImageSession
+import com.t8rin.neural_tools.runCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import java.io.File
+import java.nio.FloatBuffer
+import java.nio.IntBuffer
+import java.nio.LongBuffer
+import java.util.Random
+
+internal class DiffusionPipeline(
+    private val directory: File,
+    private val model: DiffusionModel,
+    private val threads: Int,
+    private val brush: File?
+) {
+    val powerPaint = brush != null || model == DiffusionModel.PowerPaint
+
+    private val environment = OrtEnvironment.getEnvironment()
+    private val lightning = model == DiffusionModel.SdxlLightning
+    private val vaeScale = if (model.isSdxl) 0.13025f else 0.18215f
+
+    // Release each graph before opening the next one. External weights are relative to model.onnx.
+    private suspend fun <T> session(name: String, block: suspend (OrtSession) -> T): T {
+        currentCoroutineContext().ensureActive()
+        val processors = Runtime.getRuntime().availableProcessors()
+        val graph = when (name) {
+            "brush_encoder" -> requireNotNull(brush).resolve("brush_encoder/model.onnx")
+            "unet" if brush != null -> {
+                // Both weight files are relative to the graph. Only stage the small graph.
+                brush.resolve("unet/${model.id}.onnx").copyTo(
+                    target = directory.resolveSibling("brush.onnx"),
+                    overwrite = true
+                )
+            }
+            else -> directory.resolve("$name/model.onnx")
+        }
+        try {
+            return openImageSession(
+                file = graph,
+                intraOpThreads = (threads.takeIf { it > 0 } ?: 4).coerceAtMost(processors)
+            ) {
+                setOptimizationLevel(OrtSession.SessionOptions.OptLevel.BASIC_OPT)
+            }.use { block(it) }
+        } finally {
+            if (brush != null && name == "unet") graph.delete()
+        }
+    }
+
+    private fun tensor(data: FloatArray, vararg shape: Long): OnnxTensor =
+        OnnxTensor.createTensor(environment, FloatBuffer.wrap(data), shape)
+
+    private fun OnnxTensor.values(): FloatArray {
+        val buffer = floatBuffer
+        return FloatArray(buffer.remaining()).also { buffer.get(it) }
+    }
+
+    private suspend fun OrtSession.predict(vararg inputs: Pair<String, OnnxTensor>): FloatArray {
+        currentCoroutineContext().ensureActive()
+        return runCancellable(mapOf(*inputs)).use { (it[0] as OnnxTensor).values() }
+    }
+
+    private class Embedding(
+        val hidden: FloatArray,
+        val pooled: FloatArray? = null,
+        val brush: FloatArray? = null
+    )
+
+    private suspend fun encodeSdxl(ids: LongArray): Embedding {
+        val tokens = IntArray(ids.size) { ids[it].toInt() }
+        val shape = longArrayOf(1, 77)
+        val first = session("text_encoder") { encoder ->
+            OnnxTensor.createTensor(environment, IntBuffer.wrap(tokens), shape).use {
+                encoder.predict("input_ids" to it)
+            }
+        }
+        // The second CLIP encoder pads with zero after the end token.
+        tokens.fill(0, tokens.indexOf(49407) + 1)
+        return session("text_encoder_2") { encoder ->
+            OnnxTensor.createTensor(environment, IntBuffer.wrap(tokens), shape).use { input ->
+                encoder.runCancellable(mapOf("input_ids" to input)).use {
+                    val second = (it[0] as OnnxTensor).values()
+                    val hidden = FloatArray(77 * 2048)
+                    repeat(77) { i ->
+                        first.copyInto(hidden, i * 2048, i * 768, (i + 1) * 768)
+                        second.copyInto(hidden, i * 2048 + 768, i * 1280, (i + 1) * 1280)
+                    }
+                    Embedding(hidden, (it[1] as OnnxTensor).values())
+                }
+            }
+        }
+    }
+
+    private suspend fun encodeText(params: DiffusionParams): Pair<Embedding, Embedding?> {
+        val brushNet = brush != null
+        val useGuidance =
+            !lightning && params.guidance != 1f && params.prompt != params.negativePrompt
+        val positiveKey = TextKey(model, params.prompt, brushNet, false)
+        val negativeKey = TextKey(model, params.negativePrompt, brushNet, powerPaint)
+        val positive = textCache.get(positiveKey)
+        val negative = if (useGuidance) textCache.get(negativeKey) else null
+        if (positive != null && (!useGuidance || negative != null)) return positive to negative
+
+        val tokenizer = ClipBpeTokenizer(directory.resolve("tokenizer"))
+        if (model.isSdxl) {
+            suspend fun encode(key: TextKey) = encodeSdxl(tokenizer.encode(key.prompt))
+                .also { textCache.put(key, it) }
+
+            val prompt = positive ?: encode(positiveKey)
+            val excluded = if (useGuidance) negative ?: encode(negativeKey) else null
+            return prompt to excluded
+        }
+
+        // Each task occupies ten CLIP vectors, in context, shape, object order.
+        val task = if (powerPaint) 49408..49417 else IntRange.EMPTY
+        val excludedTask = if (powerPaint) 49428..49437 else IntRange.EMPTY
+        val promptIds = if (brushNet) {
+            tokenizer.encode("${params.prompt} empty scene")
+        } else tokenizer.encode(params.prompt, task)
+        val negativeIds = if (useGuidance && negative == null) {
+            tokenizer.encode(params.negativePrompt, if (brushNet) IntRange.EMPTY else excludedTask)
+        } else null
+
+        suspend fun OrtSession.encode(ids: LongArray) = OnnxTensor.createTensor(
+            environment, LongBuffer.wrap(ids), longArrayOf(1, 77)
+        ).use { predict("input_ids" to it) }
+
+        val [hidden, negativeHidden] = session("text_encoder") { encoder ->
+            val hidden = positive?.hidden ?: encoder.encode(promptIds)
+            hidden to negativeIds?.let { encoder.encode(it) }
+        }
+        // The separate BrushNet encoder only needs the learned task, independent of the prompt.
+        val [brush, negativeBrush] = if (brushNet) {
+            session("brush_encoder") { encoder ->
+                val brush = positive?.brush ?: encoder.encode(tokenizer.encode("", task))
+                brush to negativeIds?.let { encoder.encode(tokenizer.encode("", excludedTask)) }
+            }
+        } else null to null
+
+        val prompt =
+            positive ?: Embedding(hidden, brush = brush).also { textCache.put(positiveKey, it) }
+        val excluded = negative ?: negativeHidden?.let {
+            Embedding(it, brush = negativeBrush).also { value -> textCache.put(negativeKey, value) }
+        }
+        return prompt to excluded
+    }
+
+    private suspend fun OrtSession.denoise(
+        input: OnnxTensor,
+        time: OnnxTensor,
+        text: Embedding,
+        tile: DiffusionTile
+    ): FloatArray {
+        val channels = if (model.isSdxl) 2048L else 768L
+        return tensor(text.hidden, 1, 77, channels).use { hidden ->
+            val inputs = arrayOf(
+                "sample" to input,
+                "timestep" to time,
+                "encoder_hidden_states" to hidden
+            )
+            when {
+                text.pooled != null -> {
+                    val ratio = 1024f / maxOf(tile.height, tile.width)
+                    val h = tile.height * ratio
+                    val w = tile.width * ratio
+                    tensor(text.pooled, 1, 1280).use { features ->
+                        tensor(floatArrayOf(h, w, 0f, 0f, h, w), 1, 6).use { size ->
+                            predict(*inputs, "text_embeds" to features, "time_ids" to size)
+                        }
+                    }
+                }
+
+                text.brush != null -> tensor(text.brush, 1, 77, 768).use {
+                    predict(*inputs, "brushnet_hidden_states" to it)
+                }
+
+                else -> predict(*inputs)
+            }
+        }
+    }
+
+    private class Window(
+        val tile: DiffusionTile,
+        val mask: FloatArray
+    ) {
+        val noise = FloatArray(tile.area * 4)
+        val latent = FloatArray(noise.size)
+        var original: FloatArray? = null
+        var context: FloatArray? = null
+    }
+
+    suspend fun run(
+        params: DiffusionParams,
+        tiles: List<DiffusionTile>,
+        mask: (DiffusionTile) -> FloatArray?,
+        pixels: ((DiffusionTile) -> FloatArray)?,
+        strength: Int? = null,
+        outpaint: Boolean = false,
+        onProgress: (Int, Int) -> Unit,
+        onResult: suspend (DiffusionTile, FloatArray) -> Unit
+    ) {
+        val windows = tiles.mapNotNull { tile ->
+            currentCoroutineContext().ensureActive()
+            mask(tile)?.let { Window(tile, it) }
+        }
+        if (windows.isEmpty()) return
+
+        // Four trailing Euler steps in normalized latent space use the same deterministic update.
+        val scheduler = DdimScheduler(model, params)
+        val startStep = strength?.let(scheduler::startStep) ?: 0
+        val total = (scheduler.steps - startStep) * windows.size
+        onProgress(0, total)
+        val random = params.seed?.let { Random(it.toLong()) } ?: Random()
+        val canvas = DiffusionCanvas(windows.map { it.tile })
+        for (i in canvas.values.indices) canvas.values[i] = random.nextGaussian().toFloat()
+        for (window in windows) {
+            canvas.read(window.tile, window.noise)
+            if (strength == null) window.noise.copyInto(window.latent)
+        }
+
+        val [positive, negative] = encodeText(params)
+        val channels = if (brush == null) model.channels else 9
+        // BrushNet needs to see lines crossing the edge. Mask a cell if its center
+        // is outside the photo (two cells of overlap plus half a cell over a four-cell ramp).
+        val threshold = when {
+            params.prompt.isNotBlank() -> 0f
+            brush != null -> 2.5f / 4f
+            powerPaint -> 0.25f
+            else -> 0.5f
+        }
+        val blank = if (channels == 9 || pixels != null) {
+            session("vae_encoder") { encoder ->
+                suspend fun encode(tile: DiffusionTile, input: FloatArray): FloatArray =
+                    tensor(input, 1, 3, tile.height.toLong(), tile.width.toLong()).use {
+                        // The first four channels contain the mean, followed by the log variance.
+                        val moments = encoder.predict("sample" to it)
+                        FloatArray(tile.area * 4) { i -> moments[i] * vaeScale }
+                    }
+
+                if (pixels != null) {
+                    for (window in windows) {
+                        val tile = window.tile
+                        val input = pixels(tile)
+                        val original = encode(tile, input)
+                        window.original = original
+                        scheduler.addNoise(startStep, original, window.noise, window.latent)
+                        if (outpaint && channels == 9) {
+                            val fill = if (brush != null) -1f else 0f
+                            val area = tile.width * tile.height
+                            for (y in 0 until tile.height) {
+                                for (x in 0 until tile.width) {
+                                    val index = y / VAE_FACTOR * tile.columns + x / VAE_FACTOR
+                                    if (window.mask[index] <= threshold) continue
+                                    val i = y * tile.width + x
+                                    input[i] = fill
+                                    input[i + area] = fill
+                                    input[i + area * 2] = fill
+                                }
+                            }
+                            window.context = encode(tile, input)
+                        }
+                    }
+                }
+                if (!outpaint && model == DiffusionModel.RealVis) {
+                    // RealVis expects four extra image channels even with a full mask.
+                    val tile = windows.first().tile
+                    encode(tile, FloatArray(3 * tile.width * tile.height))
+                } else null
+            }
+        } else null
+
+        session("unet") { unet ->
+            var completed = 0
+            for (step in startStep until scheduler.steps) {
+                tensor(floatArrayOf(scheduler.timestep(step).toFloat())).use { time ->
+                    for (window in windows) {
+                        val tile = window.tile
+                        val sample = FloatArray(channels * tile.area)
+                        window.latent.copyInto(sample)
+                        window.context?.let {
+                            // The inpaint graph needs a binary mask. Only the scheduler uses the feather.
+                            for (i in window.mask.indices) {
+                                if (window.mask[i] > threshold) sample[tile.area * 4 + i] = 1f
+                            }
+                            it.copyInto(sample, tile.area * 5)
+                        }
+                        if (blank != null) {
+                            sample.fill(1f, tile.area * 4, tile.area * 5)
+                            blank.copyInto(sample, tile.area * 5)
+                        }
+                        tensor(
+                            sample, 1, channels.toLong(), tile.rows.toLong(), tile.columns.toLong()
+                        ).use { input ->
+                            val conditional = unet.denoise(input, time, positive, tile)
+                            scheduler.advance(
+                                index = step,
+                                latent = window.latent,
+                                positive = conditional,
+                                negative = negative?.let { unet.denoise(input, time, it, tile) }
+                                    ?: conditional,
+                                guidance = params.guidance,
+                                original = window.original,
+                                noise = window.noise,
+                                mask = window.mask
+                            )
+                        }
+                        onProgress(++completed, total)
+                    }
+                }
+                if (windows.size > 1) {
+                    canvas.beginStep()
+                    for (window in windows) canvas.write(window.tile, window.latent)
+                    for (window in windows) canvas.read(window.tile, window.latent)
+                }
+            }
+        }
+
+        session("vae_decoder") { decoder ->
+            for (window in windows) {
+                val tile = window.tile
+                val latent = window.latent
+                for (i in latent.indices) latent[i] /= vaeScale
+                tensor(latent, 1, 4, tile.rows.toLong(), tile.columns.toLong()).use {
+                    onResult(tile, decoder.predict("latent_sample" to it))
+                }
+            }
+        }
+    }
+
+    private data class TextKey(
+        val model: DiffusionModel,
+        val prompt: String,
+        val brushNet: Boolean,
+        val excludedTask: Boolean
+    )
+
+    private companion object {
+        val textCache = LruCache<TextKey, Embedding>(2)
+    }
+}

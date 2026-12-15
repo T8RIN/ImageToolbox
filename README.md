@@ -1578,6 +1578,12 @@ or click one of the badges below.
     - Scans
     - Style Transfer
     - AI detection
+    - Stable Diffusion 1.5 and SDXL
+        - Text-to-image generation
+        - Image-to-image generation
+        - Outpainting
+        - PowerPaint v1 and SDXL Inpainting
+        - Optional PowerPaint v2.1 add-on
   - Depth (14 models and 13 depth-aware effects)
     - Depth maps, masks and cutouts
     - Lens and background blur
@@ -1740,6 +1746,20 @@ or click one of the badges below.
         * Depth Anything 3 Large (FP32)
         * Depth Anything 3 Mono Large (Q4)
         * Depth Anything 3 Mono Large (FP32)
+    * Diffusion
+        * Realistic Vision 5.1 Inpainting
+        * epiCRealism
+        * DreamShaper 8
+        * Anything V5
+        * AbsoluteReality 1.8.1
+        * ChilloutMix Ni
+        * QteaMix Omega
+        * CuteYukiMix Kemiaomiao
+        * SDXL-Lightning 4-step
+        * PowerPaint v1
+        * SDXL Inpainting 0.1
+        * PowerPaint v2.1 (BrushNet add-on for SD 1.5)
+        * Marqo NSFW Image Detection 384 (Market downloads)
     * Inpainting
         * LaMa Inpainting (Spot Healing, Old Photo Scratch Removal, Watermark Remover)
     * Selection and matting

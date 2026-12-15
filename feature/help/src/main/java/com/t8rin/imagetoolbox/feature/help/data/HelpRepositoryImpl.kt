@@ -2913,6 +2913,22 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             )
         ),
         tip(
+            id = "ai-diffusion",
+            title = R.string.help_tip_ai_diffusion_title,
+            subtitle = R.string.help_tip_ai_diffusion_subtitle,
+            icon = Icons.Outlined.Neurology,
+            category = aiTools,
+            deepLink = Screen.AiTools(),
+            description = R.string.help_tip_ai_diffusion_description,
+            steps = buildList {
+                add(R.string.help_tip_ai_diffusion_step_1)
+                add(R.string.help_tip_ai_diffusion_source)
+                add(R.string.help_tip_ai_diffusion_step_2)
+                add(R.string.help_tip_ai_diffusion_step_3)
+                if (!Flavor.isFoss()) add(R.string.help_tip_ai_diffusion_market)
+            }
+        ),
+        tip(
             id = "ai-inpainting",
             title = R.string.help_tip_ai_inpainting_title,
             subtitle = R.string.help_tip_ai_inpainting_subtitle,

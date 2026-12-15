@@ -17,6 +17,10 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.domain.model
 
+import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
+import com.t8rin.neural_tools.diffusion.DiffusionParams
+import com.t8rin.neural_tools.diffusion.OutpaintMargins
+
 data class NeuralParams(
     val strength: Float,
     val chunkSize: Int,
@@ -25,8 +29,23 @@ data class NeuralParams(
     val parallelWorkers: Int = 0,
     val auxiliaryImage: String? = null,
     val customDepthMap: String? = null,
-    val depthParams: DepthParams = DepthParams.Default
+    val depthParams: DepthParams = DepthParams.Default,
+    val diffusion: DiffusionOptions = DiffusionOptions()
 )
+
+data class DiffusionOptions(
+    val params: DiffusionParams = DiffusionParams(),
+    val size: IntegerSize = DiffusionParams.DefaultSize,
+    val margins: OutpaintMargins = OutpaintMargins(),
+    val powerPaint: Boolean = false,
+    val sourceUri: String? = null,
+    val strength: Int = DiffusionParams.DEFAULT_STRENGTH
+) {
+    val canGenerate: Boolean
+        get() = (sourceUri != null || params.prompt.isNotBlank()) &&
+                size.width in 1..DiffusionParams.MAX_SIZE &&
+                size.height in 1..DiffusionParams.MAX_SIZE
+}
 
 data class SavableNeuralParams(
     val strength: Float,

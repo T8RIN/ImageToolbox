@@ -909,7 +909,12 @@ class AssistantKnowledgeInstrumentedTest {
             "assistant-workflow", "assistant-models", "assistant-images", "assistant-downloads",
             "ai-upscaling", "ai-cleanup", "ai-colorization", "ai-face-restoration", "ai-dehaze",
             "ai-document-cleanup", "ai-style-transfer", "ai-detection", "ai-background-models",
-            "ai-inpainting", "ai-ocr", "ai-gallery", "depth-effects", "ai-parameters"
+            "ai-inpainting",
+            "ai-diffusion",
+            "ai-ocr",
+            "ai-gallery",
+            "depth-effects",
+            "ai-parameters"
         ).map { checkNotNull(services.helpRepository.getTip(it)) }
         listOf("en", "ru").forEach { language ->
             fun text(ids: List<Int>) = ids.joinToString(" ") {
@@ -925,7 +930,7 @@ class AssistantKnowledgeInstrumentedTest {
             listOf(
                 "GFPGAN", "DehazeFormer-T", "DocShadow", "UVDOC", "LaMa", "DDColor",
                 "SCUNet", "FBCNN", "MicroAST", "AesFA", "VGG19", "Depth Anything 3", "Mirage",
-                "PaddleOCR v6"
+                "PaddleOCR v6", "RealVis 5.1", "epiCRealism", "DreamShaper 8", "Anything V5"
             ).forEach { name -> assertTrue("$language: $name", content.contains(name)) }
             guides.forEach { guide ->
                 assertEquals(guide.id, "ai-tools", guide.category.key)
