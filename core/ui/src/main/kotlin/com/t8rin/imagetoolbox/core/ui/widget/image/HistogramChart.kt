@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.core.ui.widget.image
 
 import android.graphics.Bitmap
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -49,10 +50,19 @@ fun RowScope.ImageViewerHistogram(
     modifier: Modifier = Modifier
 ) {
     val shape = RoundedCornerShape(2.dp)
-    ImageViewerPreview(preview, shape)
+
+    ImageViewerPreview(
+        preview = preview,
+        shape = shape
+    )
+
     Box(
         modifier = Modifier
-            .padding(start = if (preview?.zoomed == true) 8.dp else 16.dp)
+            .padding(
+                start = animateDpAsState(
+                    if (preview?.zoomed == true) 8.dp else 16.dp
+                ).value
+            )
             .size(90.dp, 50.dp)
     ) {
         val currentModel by produceState<Any?>(null, model) {
