@@ -10161,4 +10161,14 @@
     <string name="desqueeze">Purista</string>
     <string name="scale_vertically">Skaalaa pystysuunnassa</string>
     <string name="filter_help_desqueeze">Palauttaa anamorfisella objektiivilla otettujen valokuvien mittasuhteet. Aseta asteikko objektiivin puristuskertoimelle. Oletusarvoisesti 1,6× venyttää leveyttä 60 %. Ota \"Skaalaa pystysuunnassa\" käyttöön, jos haluat skaalata korkeutta.</string>
+    <string name="compact_settings">Kompaktit asetukset</string>
+    <string name="compact_settings_sub">Yhdistä liittyvät asetukset harvempiin ryhmiin</string>
+    <string name="appearance">Ulkonäkö</string>
+    <string name="interface_elements">Käyttöliittymän elementit</string>
+    <string name="display_and_text">Näyttö ja teksti</string>
+    <string name="editor">Toimittaja</string>
+    <string name="raw_and_exif">RAW &amp; EXIF</string>
+    <string name="saving">Tallennetaan</string>
+    <string name="more_behavior">Lisää käyttäytymistä</string>
+    <string name="maintenance">Huolto</string>
 </resources>

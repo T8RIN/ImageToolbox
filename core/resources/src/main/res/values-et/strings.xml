@@ -10161,4 +10161,14 @@
     <string name="desqueeze">Suruge maha</string>
     <string name="scale_vertically">Skaala vertikaalselt</string>
     <string name="filter_help_desqueeze">Taastab anamorfse objektiiviga tehtud fotode proportsioonid. Seadke skaala objektiivi pigistustegurile. Vaikimisi venitab 1,6× laiust 60%. Selle asemel kõrguse skaleerimiseks lülitage sisse valik „Skaala vertikaalselt”.</string>
+    <string name="compact_settings">Kompaktsed sätted</string>
+    <string name="compact_settings_sub">Ühendage seotud seaded vähematesse rühmadesse</string>
+    <string name="appearance">Välimus</string>
+    <string name="interface_elements">Liidese elemendid</string>
+    <string name="display_and_text">Ekraan ja tekst</string>
+    <string name="editor">Toimetaja</string>
+    <string name="raw_and_exif">RAW &amp; EXIF</string>
+    <string name="saving">Salvestamine</string>
+    <string name="more_behavior">Rohkem käitumist</string>
+    <string name="maintenance">Hooldus</string>
 </resources>

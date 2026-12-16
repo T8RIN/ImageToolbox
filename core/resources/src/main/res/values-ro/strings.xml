@@ -10162,4 +10162,14 @@
     <string name="desqueeze">Strângeți</string>
     <string name="scale_vertically">Scala pe verticală</string>
     <string name="filter_help_desqueeze">Restabilește proporțiile fotografiilor realizate cu un obiectiv anamorfic. Setați scala la factorul de strângere a lentilei. În mod implicit, 1,6× extinde lățimea cu 60%. Activați „Scalare pe verticală” pentru a scala înălțimea.</string>
+    <string name="compact_settings">Setări compacte</string>
+    <string name="compact_settings_sub">Combinați setările asociate în mai puține grupuri</string>
+    <string name="appearance">Aspect</string>
+    <string name="interface_elements">Elemente de interfață</string>
+    <string name="display_and_text">Afișare și text</string>
+    <string name="editor">Editor</string>
+    <string name="raw_and_exif">RAW &amp; EXIF</string>
+    <string name="saving">Economisire</string>
+    <string name="more_behavior">Mai mult comportament</string>
+    <string name="maintenance">Întreţinere</string>
 </resources>

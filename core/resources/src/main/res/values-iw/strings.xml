@@ -10163,4 +10163,14 @@
     <string name="desqueeze">סחיטה</string>
     <string name="scale_vertically">קנה מידה אנכית</string>
     <string name="filter_help_desqueeze">משחזר את הפרופורציות של תמונות שצולמו בעדשה אנמורפית. הגדר את קנה המידה לגורם לחיצת העדשה. כברירת מחדל, 1.6× מותח את הרוחב ב-60%. הפעל את \"קנה מידה אנכי\" כדי להתאים את הגובה במקום זאת.</string>
+    <string name="compact_settings">הגדרות קומפקטיות</string>
+    <string name="compact_settings_sub">שלב הגדרות קשורות לתוך פחות קבוצות</string>
+    <string name="appearance">הוֹפָעָה</string>
+    <string name="interface_elements">רכיבי ממשק</string>
+    <string name="display_and_text">תצוגה וטקסט</string>
+    <string name="editor">עוֹרֵך</string>
+    <string name="raw_and_exif">RAW &amp; EXIF</string>
+    <string name="saving">חִסָכוֹן</string>
+    <string name="more_behavior">יותר התנהגות</string>
+    <string name="maintenance">תַחזוּקָה</string>
 </resources>

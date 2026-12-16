@@ -10163,4 +10163,14 @@
     <string name="desqueeze">Išspausti</string>
     <string name="scale_vertically">Mastelį vertikaliai</string>
     <string name="filter_help_desqueeze">Atkuria nuotraukų, darytų anamorfiniu objektyvu, proporcijas. Nustatykite objektyvo suspaudimo koeficientą. Pagal numatytuosius nustatymus 1,6 × plotis pailgėja 60%. Įjunkite „Mastelį vertikaliai“, kad pakeistumėte aukštį.</string>
+    <string name="compact_settings">Kompaktiški nustatymai</string>
+    <string name="compact_settings_sub">Sujunkite susijusius nustatymus į mažiau grupių</string>
+    <string name="appearance">Išvaizda</string>
+    <string name="interface_elements">Sąsajos elementai</string>
+    <string name="display_and_text">Ekranas ir tekstas</string>
+    <string name="editor">redaktorius</string>
+    <string name="raw_and_exif">RAW ir EXIF</string>
+    <string name="saving">Išsaugomas</string>
+    <string name="more_behavior">Daugiau elgesio</string>
+    <string name="maintenance">Priežiūra</string>
 </resources>

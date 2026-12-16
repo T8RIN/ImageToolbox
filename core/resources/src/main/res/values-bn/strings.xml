@@ -10161,4 +10161,14 @@
     <string name="desqueeze">ডিসকুইজ</string>
     <string name="scale_vertically">উল্লম্বভাবে স্কেল করুন</string>
     <string name="filter_help_desqueeze">অ্যানামরফিক লেন্স দিয়ে তোলা ফটোগুলির অনুপাত পুনরুদ্ধার করে। লেন্স স্কুইজ ফ্যাক্টরে স্কেল সেট করুন। ডিফল্টরূপে, 1.6× প্রস্থ 60% প্রসারিত করে। পরিবর্তে উচ্চতা স্কেল করতে \"উল্লম্বভাবে স্কেল\" চালু করুন।</string>
+    <string name="compact_settings">কমপ্যাক্ট সেটিংস</string>
+    <string name="compact_settings_sub">কম গোষ্ঠীতে সম্পর্কিত সেটিংস একত্রিত করুন</string>
+    <string name="appearance">চেহারা</string>
+    <string name="interface_elements">ইন্টারফেস উপাদান</string>
+    <string name="display_and_text">প্রদর্শন এবং পাঠ্য</string>
+    <string name="editor">সম্পাদক</string>
+    <string name="raw_and_exif">RAW এবং EXIF</string>
+    <string name="saving">সংরক্ষণ</string>
+    <string name="more_behavior">আরও আচরণ</string>
+    <string name="maintenance">রক্ষণাবেক্ষণ</string>
 </resources>

@@ -10161,4 +10161,14 @@
     <string name="desqueeze">Sıkıştırmayı</string>
     <string name="scale_vertically">Dikey olarak ölçeklendir</string>
     <string name="filter_help_desqueeze">Anamorfik lensle çekilen fotoğrafların oranlarını geri yükler. Ölçeği lens sıkma faktörüne ayarlayın. Varsayılan olarak 1,6× genişliği %60 oranında uzatır. Bunun yerine yüksekliği ölçeklendirmek için \"Dikey olarak ölçeklendir\" seçeneğini açın.</string>
+    <string name="compact_settings">Kompakt ayarlar</string>
+    <string name="compact_settings_sub">İlgili ayarları daha az grupta birleştirin</string>
+    <string name="appearance">Dış görünüş</string>
+    <string name="interface_elements">Arayüz elemanları</string>
+    <string name="display_and_text">Ekran ve metin</string>
+    <string name="editor">Editör</string>
+    <string name="raw_and_exif">HAM &amp; EXIF</string>
+    <string name="saving">Kaydediliyor</string>
+    <string name="more_behavior">Daha fazla davranış</string>
+    <string name="maintenance">Bakım</string>
 </resources>

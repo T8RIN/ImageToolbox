@@ -10160,4 +10160,14 @@
     <string name="desqueeze">解压</string>
     <string name="scale_vertically">垂直缩放</string>
     <string name="filter_help_desqueeze">恢复使用变形镜头拍摄的照片的比例。将比例设置为镜头挤压系数。默认情况下，1.6× 将宽度拉伸 60%。打开“垂直缩放”来缩放高度。</string>
+    <string name="compact_settings">紧凑的设置</string>
+    <string name="compact_settings_sub">将相关设置合并为更少的组</string>
+    <string name="appearance">外貌</string>
+    <string name="interface_elements">界面元素</string>
+    <string name="display_and_text">显示和文字</string>
+    <string name="editor">编辑</string>
+    <string name="raw_and_exif">原始数据和 EXIF</string>
+    <string name="saving">保存</string>
+    <string name="more_behavior">更多行为</string>
+    <string name="maintenance">维护</string>
 </resources>

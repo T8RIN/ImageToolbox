@@ -10161,4 +10161,14 @@
     <string name="desqueeze">Ausdrücken</string>
     <string name="scale_vertically">Vertikal skalieren</string>
     <string name="filter_help_desqueeze">Stellt die Proportionen von Fotos wieder her, die mit einem anamorphotischen Objektiv aufgenommen wurden. Stellen Sie die Skala auf den Linsenquetschungsfaktor ein. Standardmäßig streckt 1,6× die Breite um 60 %. Aktivieren Sie „Vertikal skalieren“, um stattdessen die Höhe zu skalieren.</string>
+    <string name="compact_settings">Kompakte Einstellungen</string>
+    <string name="compact_settings_sub">Fassen Sie verwandte Einstellungen in weniger Gruppen zusammen</string>
+    <string name="appearance">Aussehen</string>
+    <string name="interface_elements">Schnittstellenelemente</string>
+    <string name="display_and_text">Anzeige &amp; Text</string>
+    <string name="editor">Editor</string>
+    <string name="raw_and_exif">RAW &amp; EXIF</string>
+    <string name="saving">Sparen</string>
+    <string name="more_behavior">Mehr Verhalten</string>
+    <string name="maintenance">Wartung</string>
 </resources>

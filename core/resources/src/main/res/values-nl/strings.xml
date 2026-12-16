@@ -10161,4 +10161,14 @@
     <string name="desqueeze">Knijp</string>
     <string name="scale_vertically">Verticaal schalen</string>
     <string name="filter_help_desqueeze">Herstelt de verhoudingen van foto\'s gemaakt met een anamorfe lens. Stel de schaal in op de lensknijpfactor. Standaard rekt 1,6× de breedte met 60% uit. Schakel \'Verticaal schalen\' in om in plaats daarvan de hoogte te schalen.</string>
+    <string name="compact_settings">Compacte instellingen</string>
+    <string name="compact_settings_sub">Combineer gerelateerde instellingen in minder groepen</string>
+    <string name="appearance">Verschijning</string>
+    <string name="interface_elements">Interface-elementen</string>
+    <string name="display_and_text">Weergave &amp; tekst</string>
+    <string name="editor">Editor</string>
+    <string name="raw_and_exif">RAW &amp; EXIF</string>
+    <string name="saving">Besparing</string>
+    <string name="more_behavior">Meer gedrag</string>
+    <string name="maintenance">Onderhoud</string>
 </resources>

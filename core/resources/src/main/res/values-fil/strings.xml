@@ -10161,4 +10161,14 @@
     <string name="desqueeze">Desqueeze</string>
     <string name="scale_vertically">I-scale nang patayo</string>
     <string name="filter_help_desqueeze">Ibinabalik ang mga proporsyon ng mga larawang kinunan gamit ang isang anamorphic lens. Itakda ang sukat sa lens squeeze factor. Bilang default, ang 1.6x ay umaabot sa lapad ng 60%. I-on ang \"I-scale nang patayo\" para sukatin na lang ang taas.</string>
+    <string name="compact_settings">Mga compact na setting</string>
+    <string name="compact_settings_sub">Pagsamahin ang mga kaugnay na setting sa mas kaunting grupo</string>
+    <string name="appearance">Hitsura</string>
+    <string name="interface_elements">Mga elemento ng interface</string>
+    <string name="display_and_text">Display at text</string>
+    <string name="editor">Editor</string>
+    <string name="raw_and_exif">RAW at EXIF</string>
+    <string name="saving">Nagtitipid</string>
+    <string name="more_behavior">Higit pang pag-uugali</string>
+    <string name="maintenance">Pagpapanatili</string>
 </resources>

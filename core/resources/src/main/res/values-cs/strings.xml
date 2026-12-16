@@ -10163,4 +10163,14 @@
     <string name="desqueeze">Vymáčkněte</string>
     <string name="scale_vertically">Měřítko vertikálně</string>
     <string name="filter_help_desqueeze">Obnovuje proporce fotografií pořízených anamorfním objektivem. Nastavte měřítko na faktor sevření objektivu. Ve výchozím nastavení 1,6× roztáhne šířku o 60 %. Chcete-li místo toho změnit měřítko výšky, zapněte možnost „Svislé měřítko“.</string>
+    <string name="compact_settings">Kompaktní nastavení</string>
+    <string name="compact_settings_sub">Spojte související nastavení do menšího počtu skupin</string>
+    <string name="appearance">Vzhled</string>
+    <string name="interface_elements">Prvky rozhraní</string>
+    <string name="display_and_text">Displej a text</string>
+    <string name="editor">Editor</string>
+    <string name="raw_and_exif">RAW &amp; EXIF</string>
+    <string name="saving">Ukládání</string>
+    <string name="more_behavior">Více chování</string>
+    <string name="maintenance">Údržba</string>
 </resources>

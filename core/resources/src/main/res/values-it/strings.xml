@@ -10161,4 +10161,14 @@
     <string name="desqueeze">Decomprimere</string>
     <string name="scale_vertically">Scala verticalmente</string>
     <string name="filter_help_desqueeze">Ripristina le proporzioni delle foto scattate con una lente anamorfica. Impostare la scala sul fattore di compressione della lente. Per impostazione predefinita, 1,6× allunga la larghezza del 60%. Attiva invece \"Scala verticalmente\" per ridimensionare l\'altezza.</string>
+    <string name="compact_settings">Impostazioni compatte</string>
+    <string name="compact_settings_sub">Combina le impostazioni correlate in meno gruppi</string>
+    <string name="appearance">Aspetto</string>
+    <string name="interface_elements">Elementi dell\'interfaccia</string>
+    <string name="display_and_text">Visualizzazione e testo</string>
+    <string name="editor">Editore</string>
+    <string name="raw_and_exif">RAW ed EXIF</string>
+    <string name="saving">Risparmio</string>
+    <string name="more_behavior">Più comportamento</string>
+    <string name="maintenance">Manutenzione</string>
 </resources>

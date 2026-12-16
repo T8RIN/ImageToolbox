@@ -10161,4 +10161,14 @@
     <string name="desqueeze">Kläm ut</string>
     <string name="scale_vertically">Skala vertikalt</string>
     <string name="filter_help_desqueeze">Återställer proportionerna för foton tagna med en anamorfisk lins. Ställ in skalan på linsens squeeze-faktor. Som standard sträcker 1,6× bredden med 60 %. Aktivera \"Skala vertikalt\" för att skala höjden istället.</string>
+    <string name="compact_settings">Kompakta inställningar</string>
+    <string name="compact_settings_sub">Kombinera relaterade inställningar till färre grupper</string>
+    <string name="appearance">Utseende</string>
+    <string name="interface_elements">Gränssnittselement</string>
+    <string name="display_and_text">Display &amp; text</string>
+    <string name="editor">Redaktör</string>
+    <string name="raw_and_exif">RAW &amp; EXIF</string>
+    <string name="saving">Sparande</string>
+    <string name="more_behavior">Mer beteende</string>
+    <string name="maintenance">Underhåll</string>
 </resources>

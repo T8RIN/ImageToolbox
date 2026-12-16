@@ -10160,4 +10160,14 @@
     <string name="desqueeze">압착 해제</string>
     <string name="scale_vertically">수직으로 크기 조정</string>
     <string name="filter_help_desqueeze">아나모픽 렌즈로 촬영한 사진의 비율을 복원합니다. 눈금을 렌즈 압착 계수로 설정합니다. 기본적으로 1.6×는 너비를 60% 늘립니다. 대신 높이를 조정하려면 \"수직 크기 조정\"을 켜십시오.</string>
+    <string name="compact_settings">컴팩트 설정</string>
+    <string name="compact_settings_sub">관련 설정을 더 적은 수의 그룹으로 결합</string>
+    <string name="appearance">모습</string>
+    <string name="interface_elements">인터페이스 요소</string>
+    <string name="display_and_text">디스플레이 및 텍스트</string>
+    <string name="editor">편집자</string>
+    <string name="raw_and_exif">RAW 및 EXIF</string>
+    <string name="saving">절약</string>
+    <string name="more_behavior">더 많은 행동</string>
+    <string name="maintenance">유지</string>
 </resources>

@@ -10161,4 +10161,14 @@
     <string name="desqueeze">فشردن</string>
     <string name="scale_vertically">مقیاس عمودی</string>
     <string name="filter_help_desqueeze">نسبت عکس های گرفته شده با لنز آنامورفیک را بازیابی می کند. مقیاس را روی ضریب فشار لنز تنظیم کنید. به طور پیش فرض، 1.6× عرض را 60٪ افزایش می دهد. به جای آن، «مقیاس عمودی» را روشن کنید تا ارتفاع را تغییر دهید.</string>
+    <string name="compact_settings">تنظیمات فشرده</string>
+    <string name="compact_settings_sub">تنظیمات مرتبط را در گروه های کمتری ترکیب کنید</string>
+    <string name="appearance">ظاهر</string>
+    <string name="interface_elements">عناصر رابط</string>
+    <string name="display_and_text">نمایش و متن</string>
+    <string name="editor">ویرایشگر</string>
+    <string name="raw_and_exif">RAW و EXIF</string>
+    <string name="saving">صرفه جویی</string>
+    <string name="more_behavior">رفتار بیشتر</string>
+    <string name="maintenance">تعمیر و نگهداری</string>
 </resources>

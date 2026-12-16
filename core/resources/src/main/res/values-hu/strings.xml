@@ -10161,4 +10161,14 @@
     <string name="desqueeze">Lenyomni</string>
     <string name="scale_vertically">Méretezés függőlegesen</string>
     <string name="filter_help_desqueeze">Visszaállítja az anamorf objektívvel készült fényképek arányait. Állítsa be a skálát a lencsenyomás tényezőjére. Alapértelmezés szerint az 1,6× 60%-kal megnyújtja a szélességet. A magasság skálázásához kapcsolja be a „Függőleges méretezés” funkciót.</string>
+    <string name="compact_settings">Kompakt beállítások</string>
+    <string name="compact_settings_sub">Kevesebb csoportba egyesítse a kapcsolódó beállításokat</string>
+    <string name="appearance">Megjelenés</string>
+    <string name="interface_elements">Interfész elemek</string>
+    <string name="display_and_text">Megjelenítés és szöveg</string>
+    <string name="editor">Szerkesztő</string>
+    <string name="raw_and_exif">RAW és EXIF</string>
+    <string name="saving">Megtakarítás</string>
+    <string name="more_behavior">Több viselkedés</string>
+    <string name="maintenance">Karbantartás</string>
 </resources>

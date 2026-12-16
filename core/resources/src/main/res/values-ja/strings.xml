@@ -10160,4 +10160,14 @@
     <string name="desqueeze">デスクイズ</string>
     <string name="scale_vertically">垂直方向に拡大縮小する</string>
     <string name="filter_help_desqueeze">アナモルフィック レンズで撮影した写真の比率を復元します。スケールをレンズの絞り係数に設定します。デフォルトでは、1.6 倍で幅が 60% 伸びます。代わりに高さを拡大縮小するには、「垂直方向に拡大縮小」をオンにします。</string>
+    <string name="compact_settings">コンパクトな設定</string>
+    <string name="compact_settings_sub">関連する設定を少数のグループに結合します</string>
+    <string name="appearance">外観</string>
+    <string name="interface_elements">インターフェース要素</string>
+    <string name="display_and_text">表示とテキスト</string>
+    <string name="editor">エディタ</string>
+    <string name="raw_and_exif">RAW と EXIF</string>
+    <string name="saving">保存</string>
+    <string name="more_behavior">さらなる行動</string>
+    <string name="maintenance">メンテナンス</string>
 </resources>

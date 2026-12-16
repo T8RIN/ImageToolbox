@@ -10163,4 +10163,14 @@
     <string name="desqueeze">Віджати</string>
     <string name="scale_vertically">Масштаб по вертикалі</string>
     <string name="filter_help_desqueeze">Відновлює пропорції фотографій, зроблених за допомогою анаморфотного об’єктива. Встановіть шкалу на коефіцієнт стискання лінзи. За замовчуванням 1,6× розтягує ширину на 60%. Щоб масштабувати висоту, увімкніть «Масштабувати по вертикалі».</string>
+    <string name="compact_settings">Компактні настройки</string>
+    <string name="compact_settings_sub">Об’єднайте пов’язані налаштування в меншу кількість груп</string>
+    <string name="appearance">Зовнішній вигляд</string>
+    <string name="interface_elements">Елементи інтерфейсу</string>
+    <string name="display_and_text">Дисплей і текст</string>
+    <string name="editor">редактор</string>
+    <string name="raw_and_exif">RAW і EXIF</string>
+    <string name="saving">Збереження</string>
+    <string name="more_behavior">Більше поведінки</string>
+    <string name="maintenance">Технічне обслуговування</string>
 </resources>

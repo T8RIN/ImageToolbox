@@ -10163,4 +10163,14 @@
     <string name="desqueeze">Адціскаць</string>
     <string name="scale_vertically">Маштаб па вертыкалі</string>
     <string name="filter_help_desqueeze">Аднаўляе прапорцыі фатаграфій, зробленых анаморфным аб\'ектывам. Усталюйце шкалу на каэфіцыент сціску лінзы. Па змаўчанні 1,6× пашырае шырыню на 60%. Уключыце «Маштаб па вертыкалі», каб замест гэтага маштабаваць вышыню.</string>
+    <string name="compact_settings">Кампактныя налады</string>
+    <string name="compact_settings_sub">Аб\'яднайце звязаныя налады ў меншую колькасць груп</string>
+    <string name="appearance">Знешні выгляд</string>
+    <string name="interface_elements">Элементы інтэрфейсу</string>
+    <string name="display_and_text">Дысплей і тэкст</string>
+    <string name="editor">Рэдактар</string>
+    <string name="raw_and_exif">RAW і EXIF</string>
+    <string name="saving">Захаванне</string>
+    <string name="more_behavior">Больш паводзін</string>
+    <string name="maintenance">Тэхнічнае абслугоўванне</string>
 </resources>

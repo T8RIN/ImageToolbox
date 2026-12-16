@@ -10161,4 +10161,14 @@
     <string name="desqueeze">డీస్క్వీజ్</string>
     <string name="scale_vertically">నిలువుగా స్కేల్ చేయండి</string>
     <string name="filter_help_desqueeze">అనామోర్ఫిక్ లెన్స్‌తో తీసిన ఫోటోల నిష్పత్తిని పునరుద్ధరిస్తుంది. లెన్స్ స్క్వీజ్ ఫ్యాక్టర్‌కు స్కేల్‌ని సెట్ చేయండి. డిఫాల్ట్‌గా, 1.6× వెడల్పును 60% విస్తరించింది. బదులుగా ఎత్తును స్కేల్ చేయడానికి \"నిలువుగా స్కేల్ చేయి\"ని ఆన్ చేయండి.</string>
+    <string name="compact_settings">కాంపాక్ట్ సెట్టింగులు</string>
+    <string name="compact_settings_sub">సంబంధిత సెట్టింగ్‌లను తక్కువ సమూహాలలో కలపండి</string>
+    <string name="appearance">స్వరూపం</string>
+    <string name="interface_elements">ఇంటర్ఫేస్ అంశాలు</string>
+    <string name="display_and_text">ప్రదర్శన &amp; వచనం</string>
+    <string name="editor">ఎడిటర్</string>
+    <string name="raw_and_exif">రా &amp; ఎక్సిఫ్</string>
+    <string name="saving">పొదుపు చేస్తోంది</string>
+    <string name="more_behavior">మరింత ప్రవర్తన</string>
+    <string name="maintenance">నిర్వహణ</string>
 </resources>

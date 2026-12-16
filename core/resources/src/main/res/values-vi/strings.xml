@@ -10160,4 +10160,14 @@
     <string name="desqueeze">vắt</string>
     <string name="scale_vertically">Chia tỷ lệ theo chiều dọc</string>
     <string name="filter_help_desqueeze">Khôi phục tỷ lệ ảnh được chụp bằng ống kính biến dạng. Đặt tỷ lệ cho hệ số nén ống kính. Theo mặc định, 1,6× kéo dài chiều rộng thêm 60%. Thay vào đó, hãy bật “Tỷ lệ theo chiều dọc” để chia tỷ lệ chiều cao.</string>
+    <string name="compact_settings">Cài đặt nhỏ gọn</string>
+    <string name="compact_settings_sub">Kết hợp các cài đặt liên quan thành ít nhóm hơn</string>
+    <string name="appearance">Vẻ bề ngoài</string>
+    <string name="interface_elements">Các thành phần giao diện</string>
+    <string name="display_and_text">Hiển thị &amp; văn bản</string>
+    <string name="editor">Biên tập viên</string>
+    <string name="raw_and_exif">NGUYÊN &amp; EXIF</string>
+    <string name="saving">Đang lưu</string>
+    <string name="more_behavior">Thêm hành vi</string>
+    <string name="maintenance">BẢO TRÌ</string>
 </resources>

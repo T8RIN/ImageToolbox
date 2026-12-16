@@ -10162,4 +10162,14 @@
     <string name="desqueeze">Desapertar</string>
     <string name="scale_vertically">Dimensionar verticalmente</string>
     <string name="filter_help_desqueeze">Restaura as proporções das fotos tiradas com lentes anamórficas. Defina a escala para o fator de compressão da lente. Por padrão, 1,6× amplia a largura em 60%. Ative “Escala verticalmente” para dimensionar a altura.</string>
+    <string name="compact_settings">Configurações compactas</string>
+    <string name="compact_settings_sub">Combine configurações relacionadas em menos grupos</string>
+    <string name="appearance">Aparência</string>
+    <string name="interface_elements">Elementos de interface</string>
+    <string name="display_and_text">Exibição e texto</string>
+    <string name="editor">Editor</string>
+    <string name="raw_and_exif">CRU E EXIF</string>
+    <string name="saving">Salvando</string>
+    <string name="more_behavior">Mais comportamento</string>
+    <string name="maintenance">Manutenção</string>
 </resources>

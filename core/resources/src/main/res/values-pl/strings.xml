@@ -10163,4 +10163,14 @@
     <string name="desqueeze">Wyciśnij</string>
     <string name="scale_vertically">Skaluj w pionie</string>
     <string name="filter_help_desqueeze">Przywraca proporcje zdjęć zrobionych obiektywem anamorficznym. Ustaw skalę na współczynnik ściśnięcia obiektywu. Domyślnie 1,6× rozciąga szerokość o 60%. Włącz opcję „Skaluj w pionie”, aby zamiast tego skalować wysokość.</string>
+    <string name="compact_settings">Kompaktowe ustawienia</string>
+    <string name="compact_settings_sub">Połącz powiązane ustawienia w mniejszą liczbę grup</string>
+    <string name="appearance">Wygląd</string>
+    <string name="interface_elements">Elementy interfejsu</string>
+    <string name="display_and_text">Wyświetlacz i tekst</string>
+    <string name="editor">Redaktor</string>
+    <string name="raw_and_exif">RAW i EXIF</string>
+    <string name="saving">Oszczędność</string>
+    <string name="more_behavior">Więcej zachowań</string>
+    <string name="maintenance">Konserwacja</string>
 </resources>

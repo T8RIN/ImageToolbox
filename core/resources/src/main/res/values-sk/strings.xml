@@ -10163,4 +10163,14 @@
     <string name="desqueeze">Vyžmýkať</string>
     <string name="scale_vertically">Vertikálna mierka</string>
     <string name="filter_help_desqueeze">Obnovuje proporcie fotografií nasnímaných anamorfickým objektívom. Nastavte mierku na faktor stlačenia šošovky. Štandardne 1,6× roztiahne šírku o 60 %. Ak chcete namiesto toho zmeniť mierku výšky, zapnite možnosť Zmeniť zvisle.</string>
+    <string name="compact_settings">Kompaktné nastavenia</string>
+    <string name="compact_settings_sub">Skombinujte súvisiace nastavenia do menšieho počtu skupín</string>
+    <string name="appearance">Vzhľad</string>
+    <string name="interface_elements">Prvky rozhrania</string>
+    <string name="display_and_text">Displej a text</string>
+    <string name="editor">redaktor</string>
+    <string name="raw_and_exif">RAW &amp; EXIF</string>
+    <string name="saving">Ukladanie</string>
+    <string name="more_behavior">Viac správania</string>
+    <string name="maintenance">Údržba</string>
 </resources>

@@ -10160,4 +10160,14 @@
     <string name="desqueeze">Peras</string>
     <string name="scale_vertically">Skala secara vertikal</string>
     <string name="filter_help_desqueeze">Mengembalikan proporsi foto yang diambil dengan lensa anamorphic. Atur skala ke faktor tekanan lensa. Secara default, 1,6× merenggangkan lebar sebesar 60%. Aktifkan “Skalakan secara vertikal” untuk menskalakan ketinggian.</string>
+    <string name="compact_settings">Pengaturan ringkas</string>
+    <string name="compact_settings_sub">Gabungkan pengaturan terkait ke dalam kelompok yang lebih sedikit</string>
+    <string name="appearance">Penampilan</string>
+    <string name="interface_elements">Elemen antarmuka</string>
+    <string name="display_and_text">Tampilan &amp; teks</string>
+    <string name="editor">Editor</string>
+    <string name="raw_and_exif">MENTAH &amp; EXIF</string>
+    <string name="saving">Penghematan</string>
+    <string name="more_behavior">Lebih banyak perilaku</string>
+    <string name="maintenance">Pemeliharaan</string>
 </resources>

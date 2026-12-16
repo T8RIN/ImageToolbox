@@ -10161,4 +10161,14 @@
     <string name="desqueeze">Klem ud</string>
     <string name="scale_vertically">Skaler lodret</string>
     <string name="filter_help_desqueeze">Gendanner proportionerne af billeder taget med en anamorf linse. Indstil skalaen til linseklemmefaktoren. Som standard strækker 1,6× bredden med 60 %. Slå \"Skaler lodret\" til for at skalere højden i stedet.</string>
+    <string name="compact_settings">Kompakte indstillinger</string>
+    <string name="compact_settings_sub">Kombiner relaterede indstillinger i færre grupper</string>
+    <string name="appearance">Udseende</string>
+    <string name="interface_elements">Interface elementer</string>
+    <string name="display_and_text">Display &amp; tekst</string>
+    <string name="editor">Redaktør</string>
+    <string name="raw_and_exif">RAW &amp; EXIF</string>
+    <string name="saving">Gemmer</string>
+    <string name="more_behavior">Mere adfærd</string>
+    <string name="maintenance">Opretholdelse</string>
 </resources>

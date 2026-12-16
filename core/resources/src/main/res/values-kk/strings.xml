@@ -10161,4 +10161,14 @@
     <string name="desqueeze">Қысу</string>
     <string name="scale_vertically">Тігінен масштабтау</string>
     <string name="filter_help_desqueeze">Анаморфты объективпен түсірілген фотосуреттердің пропорцияларын қалпына келтіреді. Масштабты объективті қысу коэффициентіне орнатыңыз. Әдепкі бойынша, 1,6× енін 60%-ға созады. Оның орнына биіктікті масштабтау үшін «Тігінен масштабтау» параметрін қосыңыз.</string>
+    <string name="compact_settings">Шағын параметрлер</string>
+    <string name="compact_settings_sub">Қатысты параметрлерді азырақ топтарға біріктіріңіз</string>
+    <string name="appearance">Сыртқы түрі</string>
+    <string name="interface_elements">Интерфейс элементтері</string>
+    <string name="display_and_text">Дисплей және мәтін</string>
+    <string name="editor">Редактор</string>
+    <string name="raw_and_exif">RAW және EXIF</string>
+    <string name="saving">Сақтау</string>
+    <string name="more_behavior">Көбірек мінез-құлық</string>
+    <string name="maintenance">Техникалық қызмет көрсету</string>
 </resources>

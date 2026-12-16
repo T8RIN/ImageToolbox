@@ -10160,4 +10160,14 @@
     <string name="desqueeze">บีบ</string>
     <string name="scale_vertically">ปรับขนาดในแนวตั้ง</string>
     <string name="filter_help_desqueeze">คืนสัดส่วนของภาพที่ถ่ายด้วยเลนส์อะนามอร์ฟิก ตั้งค่าสเกลเป็นปัจจัยการบีบเลนส์ ตามค่าเริ่มต้น 1.6× จะขยายความกว้าง 60% เปิด \"มาตราส่วนในแนวตั้ง\" เพื่อปรับขนาดความสูงแทน</string>
+    <string name="compact_settings">การตั้งค่าที่กะทัดรัด</string>
+    <string name="compact_settings_sub">รวมการตั้งค่าที่เกี่ยวข้องเป็นกลุ่มน้อยลง</string>
+    <string name="appearance">รูปร่าง</string>
+    <string name="interface_elements">องค์ประกอบอินเทอร์เฟซ</string>
+    <string name="display_and_text">จอแสดงผลและข้อความ</string>
+    <string name="editor">บรรณาธิการ</string>
+    <string name="raw_and_exif">RAW และ EXIF</string>
+    <string name="saving">ประหยัด</string>
+    <string name="more_behavior">มีพฤติกรรมมากขึ้น</string>
+    <string name="maintenance">การซ่อมบำรุง</string>
 </resources>
