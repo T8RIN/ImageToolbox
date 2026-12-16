@@ -118,6 +118,9 @@
 -keep class com.t8rin.imagetoolbox.feature.screenshot_framing.presentation.model.ScreenshotFramingStyles { *; }
 -keep class com.t8rin.imagetoolbox.feature.code_preview.presentation.model.CodePreviewStyle { *; }
 -keep class com.t8rin.imagetoolbox.feature.code_preview.presentation.model.CodePreviewStyles { *; }
+-keep class com.t8rin.imagetoolbox.feature.watermarking.presentation.model.WatermarkStyle { *; }
+-keep class com.t8rin.imagetoolbox.feature.watermarking.presentation.model.WatermarkStyles { *; }
+-keep class com.t8rin.imagetoolbox.feature.watermarking.domain.DigitalParams { *; }
 
 # Moshi reflects saved EXIF templates.
 -keep class com.t8rin.imagetoolbox.feature.delete_exif.presentation.screenLogic.ExifTemplates { *; }
