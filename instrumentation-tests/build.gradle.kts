@@ -70,7 +70,8 @@ val testedProjects = listOf(
     "lib/colors",
     "lib/curves",
     "lib/documentscanner",
-    "lib/opencv-tools"
+    "lib/opencv-tools",
+    "lib/tiff-coder"
 )
 
 val testSourceSets = mapOf(

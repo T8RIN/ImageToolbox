@@ -10,7 +10,7 @@ versionCode = "286"
 
 jvmTarget = "21"
 
-imageToolboxLibs = "8.4.8"
+imageToolboxLibs = "8.5.0"
 trickle = "2.1.4"
 evaluator = "1.0.0"
 quickie = "1.19.1"
@@ -22,6 +22,7 @@ aire = "0.18.1"
 jixelCoder = "3.0.0-alpha12"
 jxlCoder = "2.6.2"
 jpegliCoder = "1.0.2"
+tiffDecoder = "1.1.0"
 
 tesseract = "4.9.0"
 material3 = "1.5.0"
@@ -161,11 +162,11 @@ toolbox-advancedCrop = { module = "com.github.T8RIN.ImageToolboxLibs:advanced-cr
 toolbox-exif = { module = "com.github.T8RIN.ImageToolboxLibs:exif", version.ref = "imageToolboxLibs" }
 toolbox-jhlabs = { module = "com.github.T8RIN.ImageToolboxLibs:jhlabs", version.ref = "imageToolboxLibs" }
 toolbox-rawCoder = { module = "com.github.T8RIN.ImageToolboxLibs:raw-coder", version.ref = "imageToolboxLibs" }
-toolbox-tiffCoder = { module = "com.github.T8RIN.ImageToolboxLibs:tiff-coder", version.ref = "imageToolboxLibs" }
 toolbox-gmic = { module = "com.github.T8RIN.ImageToolboxLibs:gmic", version.ref = "imageToolboxLibs" }
 toolbox-archiveBrotli = { module = "com.github.T8RIN.ImageToolboxLibs:archive-brotli", version.ref = "imageToolboxLibs" }
 toolbox-fractalEngine = { module = "com.github.T8RIN.ImageToolboxLibs:fractal-engine", version.ref = "imageToolboxLibs" }
 
+tiffDecoder = { module = "com.github.T8RIN:TiffDecoder", version.ref = "tiffDecoder" }
 aire = { module = "com.github.awxkee:aire", version.ref = "aire" }
 jpegli-coder = { module = "com.github.awxkee:jpegli-coder", version.ref = "jpegliCoder" }
 androidx-compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics", version.ref = "composeVersion" }

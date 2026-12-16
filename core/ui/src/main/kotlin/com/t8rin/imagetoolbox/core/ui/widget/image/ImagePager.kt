@@ -79,6 +79,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import coil3.Image
 import com.t8rin.imagetoolbox.core.domain.model.ExtraDataType
 import com.t8rin.imagetoolbox.core.domain.utils.humanFileSize
 import com.t8rin.imagetoolbox.core.resources.Icons
@@ -104,9 +105,9 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.withLayoutCorners
 import com.t8rin.imagetoolbox.core.ui.widget.sheets.ProcessImagesPreferenceSheet
 import com.t8rin.modalsheet.FullscreenPopup
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.delay
 import net.engawapg.lib.zoomable.ScrollGesturePropagation
 import net.engawapg.lib.zoomable.rememberZoomState
 import net.engawapg.lib.zoomable.zoomable
@@ -242,7 +243,8 @@ fun ImagePager(
                         val uri = uris?.getOrNull(page)
                         val tiff = tiffDocuments[page]
                         val model = tiff?.model ?: uri?.let { imageModel(it, page) }
-                        var isImageLoaded by remember(model) { mutableStateOf(false) }
+                        var preview by remember(model) { mutableStateOf<Image?>(null) }
+                        val isImageLoaded = preview != null
                         var pageColorInfo by remember(uri) { mutableStateOf<ImageColorInfo?>(null) }
                         if (page == pagerState.currentPage) {
                             val colorInfo = pageColorInfo
@@ -291,24 +293,30 @@ fun ImagePager(
                                             hideControls = !hideControls
                                         }
                                     }
+                                )
+                                .pagerRegions(
+                                    model = model,
+                                    preview = preview,
+                                    zoomState = zoomState,
+                                    enabled = visible && page == pagerState.currentPage
                                 ),
                             enableUltraHDRSupport = visible && page == pagerState.currentPage,
                             onHdrGainmapChanged = updateHdrMode,
                             contentScale = ContentScale.Fit,
                             shape = RectangleShape,
                             onLoading = {
-                                isImageLoaded = false
+                                preview = null
                                 if (tiff == null) pageColorInfo = null
                                 imageErrorPages.remove(page)
                             },
                             onSuccess = {
-                                isImageLoaded = true
+                                preview = it.result.image
                                 pageColorInfo = it.result.image.colorInfo()
                                 tiff?.onLoaded(it.result)
                                 imageErrorPages.remove(page)
                             },
                             onError = {
-                                isImageLoaded = false
+                                preview = null
                                 pageColorInfo = null
                                 if (page !in imageErrorPages) imageErrorPages.add(page)
                             },
