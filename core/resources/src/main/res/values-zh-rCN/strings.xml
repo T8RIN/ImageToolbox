@@ -10157,4 +10157,7 @@
     <string name="sd_large_size_warning">此大小需要更多 RAM。如果内存不足，应用程序可能会关闭。</string>
     <string name="sd_limit_resolution_sub">将较长的一侧限制为 %1$d，以便更快地处理并减少细节。输出大小保持不变。</string>
     <string name="sd_no_margins">设置至少一个边距以扩展图像</string>
+    <string name="desqueeze">解压</string>
+    <string name="scale_vertically">垂直缩放</string>
+    <string name="filter_help_desqueeze">恢复使用变形镜头拍摄的照片的比例。将比例设置为镜头挤压系数。默认情况下，1.6× 将宽度拉伸 60%。打开“垂直缩放”来缩放高度。</string>
 </resources>

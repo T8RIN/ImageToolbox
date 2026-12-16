@@ -10158,4 +10158,7 @@
     <string name="sd_large_size_warning">See suurus vajab rohkem RAM-i. Rakendus võib sulguda, kui selle mälu saab otsa.</string>
     <string name="sd_limit_resolution_sub">Piirake pikem külg väärtusega %1$d, et töödelda kiiremini ja vähem detaile. Väljundi suurus jääb samaks.</string>
     <string name="sd_no_margins">Määrake pildi pikendamiseks vähemalt üks veeris</string>
+    <string name="desqueeze">Suruge maha</string>
+    <string name="scale_vertically">Skaala vertikaalselt</string>
+    <string name="filter_help_desqueeze">Taastab anamorfse objektiiviga tehtud fotode proportsioonid. Seadke skaala objektiivi pigistustegurile. Vaikimisi venitab 1,6× laiust 60%. Selle asemel kõrguse skaleerimiseks lülitage sisse valik „Skaala vertikaalselt”.</string>
 </resources>

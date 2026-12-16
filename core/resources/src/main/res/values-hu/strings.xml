@@ -10158,4 +10158,7 @@
     <string name="sd_large_size_warning">Ez a méret több RAM-ot igényel. Az alkalmazás bezárhat, ha elfogy a memóriája.</string>
     <string name="sd_limit_resolution_sub">Korlátozza a hosszabb oldalt %1$d-ra a gyorsabb és kevesebb részletezésű feldolgozás érdekében. A kimeneti méret változatlan marad.</string>
     <string name="sd_no_margins">Állítson be legalább egy margót a kép kiterjesztéséhez</string>
+    <string name="desqueeze">Lenyomni</string>
+    <string name="scale_vertically">Méretezés függőlegesen</string>
+    <string name="filter_help_desqueeze">Visszaállítja az anamorf objektívvel készült fényképek arányait. Állítsa be a skálát a lencsenyomás tényezőjére. Alapértelmezés szerint az 1,6× 60%-kal megnyújtja a szélességet. A magasság skálázásához kapcsolja be a „Függőleges méretezés” funkciót.</string>
 </resources>

@@ -10158,4 +10158,7 @@
     <string name="sd_large_size_warning">Bu boyutun daha fazla RAM\'e ihtiyacı var. Uygulamanın hafızası biterse kapanabilir.</string>
     <string name="sd_limit_resolution_sub">Daha az ayrıntıyla daha hızlı işlemek için uzun kenarı %1$d ile sınırlandırın. Çıkış boyutu aynı kalır.</string>
     <string name="sd_no_margins">Resmi genişletmek için en az bir kenar boşluğu ayarlayın</string>
+    <string name="desqueeze">Sıkıştırmayı</string>
+    <string name="scale_vertically">Dikey olarak ölçeklendir</string>
+    <string name="filter_help_desqueeze">Anamorfik lensle çekilen fotoğrafların oranlarını geri yükler. Ölçeği lens sıkma faktörüne ayarlayın. Varsayılan olarak 1,6× genişliği %60 oranında uzatır. Bunun yerine yüksekliği ölçeklendirmek için \"Dikey olarak ölçeklendir\" seçeneğini açın.</string>
 </resources>

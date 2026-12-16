@@ -10160,4 +10160,7 @@
     <string name="sd_large_size_warning">גודל זה צריך יותר זיכרון RAM. האפליקציה עשויה להיסגר אם יגמר לה הזיכרון.</string>
     <string name="sd_limit_resolution_sub">הגבל את הצד הארוך ל-%1$d לעיבוד מהיר יותר עם פחות פרטים. גודל הפלט נשאר זהה.</string>
     <string name="sd_no_margins">הגדר שוליים אחד לפחות כדי להרחיב את התמונה</string>
+    <string name="desqueeze">סחיטה</string>
+    <string name="scale_vertically">קנה מידה אנכית</string>
+    <string name="filter_help_desqueeze">משחזר את הפרופורציות של תמונות שצולמו בעדשה אנמורפית. הגדר את קנה המידה לגורם לחיצת העדשה. כברירת מחדל, 1.6× מותח את הרוחב ב-60%. הפעל את \"קנה מידה אנכי\" כדי להתאים את הגובה במקום זאת.</string>
 </resources>

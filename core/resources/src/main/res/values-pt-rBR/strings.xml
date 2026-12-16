@@ -10159,4 +10159,7 @@
     <string name="sd_large_size_warning">Este tamanho precisa de mais RAM. O aplicativo poderá fechar se ficar sem memória.</string>
     <string name="sd_limit_resolution_sub">Limite o lado mais longo a %1$d para um processamento mais rápido e com menos detalhes. O tamanho da saída permanece o mesmo.</string>
     <string name="sd_no_margins">Defina pelo menos uma margem para estender a imagem</string>
+    <string name="desqueeze">Desapertar</string>
+    <string name="scale_vertically">Dimensionar verticalmente</string>
+    <string name="filter_help_desqueeze">Restaura as proporções das fotos tiradas com lentes anamórficas. Defina a escala para o fator de compressão da lente. Por padrão, 1,6× amplia a largura em 60%. Ative “Escala verticalmente” para dimensionar a altura.</string>
 </resources>

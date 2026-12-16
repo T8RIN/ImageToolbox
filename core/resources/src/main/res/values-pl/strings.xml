@@ -10160,4 +10160,7 @@
     <string name="sd_large_size_warning">Ten rozmiar wymaga więcej pamięci RAM. Aplikacja może zostać zamknięta, jeśli zabraknie jej pamięci.</string>
     <string name="sd_limit_resolution_sub">Ogranicz dłuższy bok do %1$d, aby przyspieszyć przetwarzanie i mniej szczegółów. Rozmiar wyjściowy pozostaje taki sam.</string>
     <string name="sd_no_margins">Ustaw co najmniej jeden margines, aby wydłużyć obraz</string>
+    <string name="desqueeze">Wyciśnij</string>
+    <string name="scale_vertically">Skaluj w pionie</string>
+    <string name="filter_help_desqueeze">Przywraca proporcje zdjęć zrobionych obiektywem anamorficznym. Ustaw skalę na współczynnik ściśnięcia obiektywu. Domyślnie 1,6× rozciąga szerokość o 60%. Włącz opcję „Skaluj w pionie”, aby zamiast tego skalować wysokość.</string>
 </resources>

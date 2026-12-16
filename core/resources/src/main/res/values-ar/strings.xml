@@ -10162,4 +10162,7 @@
     <string name="sd_large_size_warning">هذا الحجم يحتاج إلى المزيد من ذاكرة الوصول العشوائي. قد يتم إغلاق التطبيق في حالة نفاد الذاكرة.</string>
     <string name="sd_limit_resolution_sub">حدد الجانب الأطول بـ %1$d لمعالجة أسرع وبتفاصيل أقل. يبقى حجم الإخراج كما هو.</string>
     <string name="sd_no_margins">قم بتعيين هامش واحد على الأقل لتوسيع الصورة</string>
+    <string name="desqueeze">ضغط</string>
+    <string name="scale_vertically">مقياس عموديا</string>
+    <string name="filter_help_desqueeze">يستعيد نسب الصور الملتقطة باستخدام عدسة بصرية مشوهة. اضبط المقياس على عامل ضغط العدسة. افتراضيًا، يعمل 1.6× على تمديد العرض بنسبة 60%. قم بتشغيل \"القياس عموديًا\" لقياس الارتفاع بدلاً من ذلك.</string>
 </resources>

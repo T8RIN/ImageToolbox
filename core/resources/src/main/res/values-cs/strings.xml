@@ -10160,4 +10160,7 @@
     <string name="sd_large_size_warning">Tato velikost vyžaduje více paměti RAM. Aplikace se může zavřít, pokud jí dojde paměť.</string>
     <string name="sd_limit_resolution_sub">Omezte delší stranu na %1$d pro rychlejší zpracování s méně podrobnostmi. Výstupní velikost zůstává stejná.</string>
     <string name="sd_no_margins">Chcete-li obrázek rozšířit, nastavte alespoň jeden okraj</string>
+    <string name="desqueeze">Vymáčkněte</string>
+    <string name="scale_vertically">Měřítko vertikálně</string>
+    <string name="filter_help_desqueeze">Obnovuje proporce fotografií pořízených anamorfním objektivem. Nastavte měřítko na faktor sevření objektivu. Ve výchozím nastavení 1,6× roztáhne šířku o 60 %. Chcete-li místo toho změnit měřítko výšky, zapněte možnost „Svislé měřítko“.</string>
 </resources>

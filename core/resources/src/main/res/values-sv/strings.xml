@@ -10158,4 +10158,7 @@
     <string name="sd_large_size_warning">Denna storlek kräver mer RAM. Appen kan stängas om det tar slut på minne.</string>
     <string name="sd_limit_resolution_sub">Begränsa den längre sidan till %1$d för snabbare bearbetning med mindre detaljer. Utdatastorleken förblir densamma.</string>
     <string name="sd_no_margins">Ställ in minst en marginal för att utöka bilden</string>
+    <string name="desqueeze">Kläm ut</string>
+    <string name="scale_vertically">Skala vertikalt</string>
+    <string name="filter_help_desqueeze">Återställer proportionerna för foton tagna med en anamorfisk lins. Ställ in skalan på linsens squeeze-faktor. Som standard sträcker 1,6× bredden med 60 %. Aktivera \"Skala vertikalt\" för att skala höjden istället.</string>
 </resources>

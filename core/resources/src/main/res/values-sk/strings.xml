@@ -10160,4 +10160,7 @@
     <string name="sd_large_size_warning">Táto veľkosť vyžaduje viac pamäte RAM. Aplikácia sa môže zatvoriť, ak sa jej minie pamäť.</string>
     <string name="sd_limit_resolution_sub">Obmedzte dlhšiu stranu na %1$d pre rýchlejšie spracovanie s menšími detailmi. Veľkosť výstupu zostáva rovnaká.</string>
     <string name="sd_no_margins">Nastavte aspoň jeden okraj na rozšírenie obrázka</string>
+    <string name="desqueeze">Vyžmýkať</string>
+    <string name="scale_vertically">Vertikálna mierka</string>
+    <string name="filter_help_desqueeze">Obnovuje proporcie fotografií nasnímaných anamorfickým objektívom. Nastavte mierku na faktor stlačenia šošovky. Štandardne 1,6× roztiahne šírku o 60 %. Ak chcete namiesto toho zmeniť mierku výšky, zapnite možnosť Zmeniť zvisle.</string>
 </resources>

@@ -10158,4 +10158,7 @@
     <string name="sd_large_size_warning">Ang laki na ito ay nangangailangan ng higit pang RAM. Maaaring isara ang app kung maubusan ito ng memory.</string>
     <string name="sd_limit_resolution_sub">Limitahan ang mas mahabang bahagi sa %1$d para sa mas mabilis na pagproseso na may mas kaunting detalye. Ang laki ng output ay nananatiling pareho.</string>
     <string name="sd_no_margins">Magtakda ng hindi bababa sa isang margin upang i-extend ang larawan</string>
+    <string name="desqueeze">Desqueeze</string>
+    <string name="scale_vertically">I-scale nang patayo</string>
+    <string name="filter_help_desqueeze">Ibinabalik ang mga proporsyon ng mga larawang kinunan gamit ang isang anamorphic lens. Itakda ang sukat sa lens squeeze factor. Bilang default, ang 1.6x ay umaabot sa lapad ng 60%. I-on ang \"I-scale nang patayo\" para sukatin na lang ang taas.</string>
 </resources>

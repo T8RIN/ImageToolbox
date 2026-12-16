@@ -10158,4 +10158,7 @@
     <string name="sd_large_size_warning">Tämä koko vaatii enemmän RAM-muistia. Sovellus saattaa sulkeutua, jos sen muisti loppuu.</string>
     <string name="sd_limit_resolution_sub">Rajoita pidempi puoli %1$d, jotta käsittely on nopeampaa ja vähemmän yksityiskohtia. Tulostuskoko pysyy samana.</string>
     <string name="sd_no_margins">Aseta vähintään yksi marginaali kuvan laajentamiseksi</string>
+    <string name="desqueeze">Purista</string>
+    <string name="scale_vertically">Skaalaa pystysuunnassa</string>
+    <string name="filter_help_desqueeze">Palauttaa anamorfisella objektiivilla otettujen valokuvien mittasuhteet. Aseta asteikko objektiivin puristuskertoimelle. Oletusarvoisesti 1,6× venyttää leveyttä 60 %. Ota \"Skaalaa pystysuunnassa\" käyttöön, jos haluat skaalata korkeutta.</string>
 </resources>

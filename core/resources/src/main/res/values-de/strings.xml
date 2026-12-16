@@ -10158,4 +10158,7 @@
     <string name="sd_large_size_warning">Diese Größe benötigt mehr RAM. Die App wird möglicherweise geschlossen, wenn nicht mehr genügend Speicher vorhanden ist.</string>
     <string name="sd_limit_resolution_sub">Begrenzen Sie die längere Seite auf %1$d für eine schnellere Verarbeitung mit weniger Details. Die Ausgabegröße bleibt gleich.</string>
     <string name="sd_no_margins">Legen Sie mindestens einen Rand fest, um das Bild zu erweitern</string>
+    <string name="desqueeze">Ausdrücken</string>
+    <string name="scale_vertically">Vertikal skalieren</string>
+    <string name="filter_help_desqueeze">Stellt die Proportionen von Fotos wieder her, die mit einem anamorphotischen Objektiv aufgenommen wurden. Stellen Sie die Skala auf den Linsenquetschungsfaktor ein. Standardmäßig streckt 1,6× die Breite um 60 %. Aktivieren Sie „Vertikal skalieren“, um stattdessen die Höhe zu skalieren.</string>
 </resources>

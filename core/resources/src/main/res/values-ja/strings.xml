@@ -10157,4 +10157,7 @@
     <string name="sd_large_size_warning">このサイズにはさらに多くの RAM が必要です。メモリが不足するとアプリが終了する場合があります。</string>
     <string name="sd_limit_resolution_sub">詳細を減らして処理を高速化するには、長辺を %1$d に制限します。出力サイズは変わりません。</string>
     <string name="sd_no_margins">画像を拡張するには少なくとも 1 つの余白を設定してください</string>
+    <string name="desqueeze">デスクイズ</string>
+    <string name="scale_vertically">垂直方向に拡大縮小する</string>
+    <string name="filter_help_desqueeze">アナモルフィック レンズで撮影した写真の比率を復元します。スケールをレンズの絞り係数に設定します。デフォルトでは、1.6 倍で幅が 60% 伸びます。代わりに高さを拡大縮小するには、「垂直方向に拡大縮小」をオンにします。</string>
 </resources>

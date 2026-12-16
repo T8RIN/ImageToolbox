@@ -10159,4 +10159,7 @@
     <string name="sd_large_size_warning">Această dimensiune necesită mai multă memorie RAM. Aplicația se poate închide dacă rămâne fără memorie.</string>
     <string name="sd_limit_resolution_sub">Limitați partea mai lungă la %1$d pentru o procesare mai rapidă și cu mai puține detalii. Dimensiunea de ieșire rămâne aceeași.</string>
     <string name="sd_no_margins">Setați cel puțin o margine pentru a extinde imaginea</string>
+    <string name="desqueeze">Strângeți</string>
+    <string name="scale_vertically">Scala pe verticală</string>
+    <string name="filter_help_desqueeze">Restabilește proporțiile fotografiilor realizate cu un obiectiv anamorfic. Setați scala la factorul de strângere a lentilei. În mod implicit, 1,6× extinde lățimea cu 60%. Activați „Scalare pe verticală” pentru a scala înălțimea.</string>
 </resources>

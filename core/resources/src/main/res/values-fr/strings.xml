@@ -10158,4 +10158,7 @@
     <string name="sd_large_size_warning">Cette taille nécessite plus de RAM. L\'application peut se fermer si elle manque de mémoire.</string>
     <string name="sd_limit_resolution_sub">Limitez le côté le plus long à %1$d pour un traitement plus rapide avec moins de détails. La taille de sortie reste la même.</string>
     <string name="sd_no_margins">Définir au moins une marge pour étendre l\'image</string>
+    <string name="desqueeze">Desqueeze</string>
+    <string name="scale_vertically">Échelle verticale</string>
+    <string name="filter_help_desqueeze">Restaure les proportions des photos prises avec un objectif anamorphique. Réglez l\'échelle sur le facteur de compression de l\'objectif. Par défaut, 1,6× étend la largeur de 60 %. Activez « Échelle verticale » pour mettre à l\'échelle la hauteur à la place.</string>
 </resources>

@@ -10158,4 +10158,7 @@
     <string name="sd_large_size_warning">Dit formaat heeft meer RAM nodig. De app kan worden afgesloten als er onvoldoende geheugen is.</string>
     <string name="sd_limit_resolution_sub">Beperk de langere zijde tot %1$d voor snellere verwerking met minder details. Het uitvoerformaat blijft hetzelfde.</string>
     <string name="sd_no_margins">Stel ten minste één marge in om de afbeelding uit te breiden</string>
+    <string name="desqueeze">Knijp</string>
+    <string name="scale_vertically">Verticaal schalen</string>
+    <string name="filter_help_desqueeze">Herstelt de verhoudingen van foto\'s gemaakt met een anamorfe lens. Stel de schaal in op de lensknijpfactor. Standaard rekt 1,6× de breedte met 60% uit. Schakel \'Verticaal schalen\' in om in plaats daarvan de hoogte te schalen.</string>
 </resources>

@@ -10158,4 +10158,7 @@
     <string name="sd_large_size_warning">این اندازه به رم بیشتری نیاز دارد. اگر حافظه برنامه تمام شود ممکن است بسته شود.</string>
     <string name="sd_limit_resolution_sub">برای پردازش سریعتر با جزئیات کمتر، قسمت بلندتر را به %1$d محدود کنید. اندازه خروجی ثابت می ماند.</string>
     <string name="sd_no_margins">حداقل یک حاشیه برای گسترش تصویر تنظیم کنید</string>
+    <string name="desqueeze">فشردن</string>
+    <string name="scale_vertically">مقیاس عمودی</string>
+    <string name="filter_help_desqueeze">نسبت عکس های گرفته شده با لنز آنامورفیک را بازیابی می کند. مقیاس را روی ضریب فشار لنز تنظیم کنید. به طور پیش فرض، 1.6× عرض را 60٪ افزایش می دهد. به جای آن، «مقیاس عمودی» را روشن کنید تا ارتفاع را تغییر دهید.</string>
 </resources>

@@ -10157,4 +10157,7 @@
     <string name="sd_large_size_warning">Kích thước này cần nhiều RAM hơn. Ứng dụng có thể đóng nếu hết bộ nhớ.</string>
     <string name="sd_limit_resolution_sub">Giới hạn cạnh dài hơn ở %1$d để xử lý nhanh hơn với ít chi tiết hơn. Kích thước đầu ra vẫn giữ nguyên.</string>
     <string name="sd_no_margins">Đặt ít nhất một lề để mở rộng hình ảnh</string>
+    <string name="desqueeze">vắt</string>
+    <string name="scale_vertically">Chia tỷ lệ theo chiều dọc</string>
+    <string name="filter_help_desqueeze">Khôi phục tỷ lệ ảnh được chụp bằng ống kính biến dạng. Đặt tỷ lệ cho hệ số nén ống kính. Theo mặc định, 1,6× kéo dài chiều rộng thêm 60%. Thay vào đó, hãy bật “Tỷ lệ theo chiều dọc” để chia tỷ lệ chiều cao.</string>
 </resources>

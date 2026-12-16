@@ -3094,6 +3094,8 @@
     <string name="part_percents">Part percents</string>
     <string name="export_as_json">Export as JSON</string>
     <string name="export_as_json_sub">Copy string with a palette data as json representation</string>
+    <string name="desqueeze">Desqueeze</string>
+    <string name="scale_vertically">Scale vertically</string>
     <string name="seam_carving">Seam Carving</string>
     <string name="home_screen">Home Screen</string>
     <string name="lock_screen">Lock Screen</string>
@@ -7630,6 +7632,7 @@
     <string name="filter_help_rubidium">Creates a flowing distortion guided by brightness edges and colour differences. Displacement controls movement near edges, balance changes movement from across the edges to along them, and intensity adds colour-dependent displacement.</string>
     <string name="filter_help_sand_painting">Recreates the image as scattered sand-like points over a chosen background. Point count and threshold control coverage and the amount of detail that remains visible.</string>
     <string name="filter_help_saturation">Changes overall color intensity. Lower values move toward grayscale and higher values strengthen color; the tone-mapping option changes how the resulting color values are handled.</string>
+    <string name="filter_help_desqueeze">Restores the proportions of photos taken with an anamorphic lens. Set the scale to the lens squeeze factor. By default, 1.6× stretches the width by 60%. Turn on “Scale vertically” to scale the height instead.</string>
     <string name="filter_help_seam_carving">Resizes by removing or adding low-detail seams instead of scaling every pixel equally. Set the target width and height; an optional mask can protect a region or mark it for removal, but large changes may deform important objects.</string>
     <string name="filter_help_secam">Simulates line-sequential FM color and the soft or unstable chroma of SECAM television.</string>
     <string name="filter_help_sepia">Converts the photo to warm brown tones for an aged monochrome look.</string>

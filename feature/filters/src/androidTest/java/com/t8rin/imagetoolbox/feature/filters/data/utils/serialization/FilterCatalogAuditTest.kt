@@ -49,13 +49,13 @@ class FilterCatalogAuditTest {
         val args = InstrumentationRegistry.getArguments()
         val phase = args.getString("phase") ?: "candidate"
         val start = args.getString("start")?.toInt() ?: 0
-        val stop = args.getString("stop")?.toInt() ?: 633
+        val stop = args.getString("stop")?.toInt() ?: 634
         val skip = args.getString("skip")?.split(',').orEmpty()
         val groups = UiFilter.groups.flatMap { group ->
             group.filters(canAddTemplates = true).map { group.title to it }
         }.sortedBy { it.second.serializationKey }
-        assertEquals(633, groups.size)
-        assertEquals(625, groups.count { it.second.canUseTemplate })
+        assertEquals(634, groups.size)
+        assertEquals(626, groups.count { it.second.canUseTemplate })
         assertEquals(groups.size, groups.map { it.second.serializationKey }.toSet().size)
         val cacheKeys = mutableSetOf<String>()
         val legacy = instrumentation.context.assets.open("filter-values-before.jsonl")

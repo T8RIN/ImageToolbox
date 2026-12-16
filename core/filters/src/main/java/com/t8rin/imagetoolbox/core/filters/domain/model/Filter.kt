@@ -2510,6 +2510,13 @@ interface Filter<Value : Any> : VisibilityOwner, ErrorOwner {
         }
     }
 
+    interface Desqueeze : Filter<Desqueeze.Value> {
+        interface Value : ParameterValue {
+            val factor: Float
+            val vertical: Boolean
+        }
+    }
+
     interface SeamCarving : Filter<SeamCarving.Value> {
         interface Value : ParameterValue {
             val size: IntegerSize

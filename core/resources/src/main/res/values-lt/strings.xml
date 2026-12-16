@@ -10160,4 +10160,7 @@
     <string name="sd_large_size_warning">Šiam dydžiui reikia daugiau RAM. Programa gali užsidaryti, jei pritrūks atminties.</string>
     <string name="sd_limit_resolution_sub">Apribokite ilgesnę pusę iki %1$d, kad būtų greičiau apdorota ir mažiau detalių. Išvesties dydis išlieka toks pat.</string>
     <string name="sd_no_margins">Norėdami išplėsti vaizdą, nustatykite bent vieną paraštę</string>
+    <string name="desqueeze">Išspausti</string>
+    <string name="scale_vertically">Mastelį vertikaliai</string>
+    <string name="filter_help_desqueeze">Atkuria nuotraukų, darytų anamorfiniu objektyvu, proporcijas. Nustatykite objektyvo suspaudimo koeficientą. Pagal numatytuosius nustatymus 1,6 × plotis pailgėja 60%. Įjunkite „Mastelį vertikaliai“, kad pakeistumėte aukštį.</string>
 </resources>

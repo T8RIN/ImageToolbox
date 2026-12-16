@@ -10157,4 +10157,7 @@
     <string name="sd_large_size_warning">이 크기에는 더 많은 RAM이 필요합니다. 메모리가 부족하면 앱이 종료될 수 있습니다.</string>
     <string name="sd_limit_resolution_sub">더 적은 세부사항으로 더 빠르게 처리하려면 긴 쪽을 %1$d로 제한하세요. 출력 크기는 동일하게 유지됩니다.</string>
     <string name="sd_no_margins">이미지를 확장하려면 여백을 하나 이상 설정하세요.</string>
+    <string name="desqueeze">압착 해제</string>
+    <string name="scale_vertically">수직으로 크기 조정</string>
+    <string name="filter_help_desqueeze">아나모픽 렌즈로 촬영한 사진의 비율을 복원합니다. 눈금을 렌즈 압착 계수로 설정합니다. 기본적으로 1.6×는 너비를 60% 늘립니다. 대신 높이를 조정하려면 \"수직 크기 조정\"을 켜십시오.</string>
 </resources>

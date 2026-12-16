@@ -10158,4 +10158,7 @@
     <string name="sd_large_size_warning">Aquesta mida necessita més memòria RAM. L\'aplicació es pot tancar si es queda sense memòria.</string>
     <string name="sd_limit_resolution_sub">Limiteu el costat més llarg a %1$d per a un processament més ràpid i amb menys detalls. La mida de sortida es manté igual.</string>
     <string name="sd_no_margins">Estableix almenys un marge per ampliar la imatge</string>
+    <string name="desqueeze">Despreu</string>
+    <string name="scale_vertically">Escala verticalment</string>
+    <string name="filter_help_desqueeze">Restaura les proporcions de les fotos fetes amb una lent anamòrfica. Establiu l\'escala al factor de compressió de la lent. Per defecte, 1,6 × estira l\'amplada un 60%. Activeu \"Escala verticalment\" per escalar l\'alçada.</string>
 </resources>

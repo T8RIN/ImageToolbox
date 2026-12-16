@@ -10157,4 +10157,7 @@
     <string name="sd_large_size_warning">Ukuran ini membutuhkan lebih banyak RAM. Aplikasi mungkin ditutup jika kehabisan memori.</string>
     <string name="sd_limit_resolution_sub">Batasi sisi yang lebih panjang hingga %1$d untuk pemrosesan yang lebih cepat dengan lebih sedikit detail. Ukuran keluarannya tetap sama.</string>
     <string name="sd_no_margins">Tetapkan setidaknya satu margin untuk memperluas gambar</string>
+    <string name="desqueeze">Peras</string>
+    <string name="scale_vertically">Skala secara vertikal</string>
+    <string name="filter_help_desqueeze">Mengembalikan proporsi foto yang diambil dengan lensa anamorphic. Atur skala ke faktor tekanan lensa. Secara default, 1,6× merenggangkan lebar sebesar 60%. Aktifkan “Skalakan secara vertikal” untuk menskalakan ketinggian.</string>
 </resources>

@@ -10158,4 +10158,7 @@
     <string name="sd_large_size_warning">Denne størrelse kræver mere RAM. Appen lukker muligvis, hvis den løber tør for hukommelse.</string>
     <string name="sd_limit_resolution_sub">Begræns den længere side til %1$d for hurtigere behandling med færre detaljer. Outputstørrelsen forbliver den samme.</string>
     <string name="sd_no_margins">Indstil mindst én margen for at udvide billedet</string>
+    <string name="desqueeze">Klem ud</string>
+    <string name="scale_vertically">Skaler lodret</string>
+    <string name="filter_help_desqueeze">Gendanner proportionerne af billeder taget med en anamorf linse. Indstil skalaen til linseklemmefaktoren. Som standard strækker 1,6× bredden med 60 %. Slå \"Skaler lodret\" til for at skalere højden i stedet.</string>
 </resources>
