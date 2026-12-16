@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources>
+  -->
+
+<resources>
     <string name="stay">ठहरें</string>
     <string name="close">बंद करें</string>
     <string name="reset_image">छवि रीसेट करें</string>
@@ -10119,4 +10120,42 @@
     <string name="help_tip_color_tools_export">रंग सामंजस्य या मिश्रण का विस्तार करें और निर्यात बटन पर टैप करें। एक पैलेट प्रारूप चुनें और फ़ाइल को सहेजें, या HEX मान प्राप्त करने के लिए कॉपी पर टैप करें।</string>
     <string name="image_smoothing">छवि चौरसाई</string>
     <string name="image_smoothing_sub">छवियों को ज़ूम इन या स्केल करते समय पिक्सेल किनारों को चिकना करें</string>
+    <string name="help_tip_ai_diffusion_title">स्थिर प्रसार के साथ छवियां बनाएं और विस्तारित करें</string>
+    <string name="help_tip_ai_diffusion_subtitle">एक छवि बनाएं, एक फोटो दोबारा बनाएं या उसके किनारों को फैलाएं</string>
+    <string name="help_tip_ai_diffusion_description">फ़ोटो के लिए, RealVis 5.1, EpiCRealism, AbsoluteReality या ChilloutMix आज़माएँ। ड्रीमशेपर 8 चित्रण के लिए अच्छा काम करता है, एनीथिंग वी5 और क्यूटयुकीमिक्स एनीमे के लिए, और क्यूटीमिक्स चिबी पात्रों के लिए अच्छा काम करता है। किसी मॉडल को डाउनलोड करने या उसे अनपैक किए बिना उसके ज़िप संग्रह को आयात करने के लिए सक्रिय मॉडल खोलें। आप अपना खुद का ONNX मॉडल भी आयात कर सकते हैं। ज़िप में शीर्ष स्तर पर टेक्स्ट_एनकोडर, टोकननाइज़र, यूनेट, vae_encoder और vae_decoder फ़ोल्डर होने चाहिए। SDXL को text_encoder_2 की भी आवश्यकता होती है।</string>
+    <string name="help_tip_ai_diffusion_step_1">एक छवि बनाएं चुनें. 512 × 512 से शुरू करें और अंग्रेजी में दृश्य का वर्णन करें, उदाहरण के लिए \"सूर्योदय के समय एक झील के किनारे एक लकड़ी का केबिन\"। परिणाम का पूर्वावलोकन करने के लिए Create पर टैप करें।</string>
+    <string name="help_tip_ai_diffusion_source">किसी फ़ोटो को दोबारा बनाने के लिए, उसे स्रोत छवि के अंतर्गत चुनें और परिवर्तनों का वर्णन करें। मूल का अधिक हिस्सा रखने के लिए कम रेड्रा ताकत। टेक्स्ट से दोबारा जनरेट करने के लिए फ़ोटो हटाएं.</string>
+    <string name="help_tip_ai_diffusion_step_2">प्रोसेस इमेज में एक फोटो खोलें और एक डिफ्यूजन मॉडल चुनें। उन पक्षों पर मार्जिन सेट करें जिन्हें आप बढ़ाना चाहते हैं। पृष्ठभूमि जारी रखने के लिए संकेत को खाली छोड़ दें। PowerPaint v1 या SDXL इनपेंटिंग चुनें, या संगत SD 1.5 मॉडल के लिए PowerPaint v2.1 चालू करें। ऐड-ऑन को आयात करने या हटाने के लिए पावरपेंट स्विच को बाईं ओर स्वाइप करें, या डाउनलोड लिंक के लिए दाईं ओर स्वाइप करें।</string>
+    <string name="help_tip_ai_diffusion_step_3">किस चीज़ से बचना चाहिए इसका वर्णन करने के लिए नकारात्मक संकेत का उपयोग करें। एक ही शुरुआती शोर के साथ विभिन्न संकेतों या मार्गदर्शन मूल्यों की तुलना करने के लिए बीज को स्थिर रखें। अधिक कदम उठाने में अधिक समय लगता है। एसडीएक्सएल-लाइटनिंग टेक्स्ट-टू-इमेज के लिए चार चरणों का उपयोग करता है और अंतिम दो आउटपेंटिंग के लिए उपयोग करता है। यह मार्गदर्शन या नकारात्मक संकेत का उपयोग नहीं करता है।</string>
+    <string name="help_tip_ai_diffusion_market">मार्केट संस्करण प्रत्येक मॉडल या पॉवरपेंट v2.1 ऐड-ऑन के साथ एक NSFW फ़िल्टर डाउनलोड करता है। यह पूर्वावलोकन या निर्यात से पहले आपके डिवाइस पर परिणामों की जांच करता है। ज़िप आयात करने से फ़िल्टर डाउनलोड नहीं होता है.</string>
+    <string name="ai_process_images">छवियों को संसाधित करें</string>
+    <string name="ai_process_images_sub">फ़ोटो को बेहतर बनाएं, पृष्ठभूमि हटाएं या छवि के किनारों को बढ़ाएं</string>
+    <string name="sd_txt2img_sub">टेक्स्ट से एक छवि या स्थिर प्रसार के साथ एक फोटो उत्पन्न करें</string>
+    <string name="only_sd_models">ONNX प्रारूप में स्थिर प्रसार मॉडल वाले ज़िप संग्रह का चयन करें</string>
+    <string name="sd_import_power_paint">%1$s ऐड-ऑन के लिए ज़िप संग्रह का चयन करें</string>
+    <string name="sd_content_blocked">उत्पन्न छवि को NSFW फ़िल्टर द्वारा अवरुद्ध कर दिया गया था</string>
+    <string name="sd_source">स्रोत छवि</string>
+    <string name="sd_source_sub">पुनः बनाने के लिए कोई फ़ोटो चुनें</string>
+    <string name="sd_strength">पुनः आरेखण शक्ति (%)</string>
+    <string name="sd_prompt">तत्पर</string>
+    <string name="sd_negative_prompt">नकारात्मक संकेत</string>
+    <string name="sd_guidance">शीघ्र मार्गदर्शन (सीएफजी)</string>
+    <string name="sd_outpaint">छवि बढ़ाएँ</string>
+    <string name="sd_txt2img">एक छवि बनाएं</string>
+    <string name="model_realvis">प्राकृतिक प्रकाश में फोटोयथार्थवादी चित्र और परिदृश्य</string>
+    <string name="model_dreamshaper">डिजिटल पेंटिंग, काल्पनिक दृश्य और शैलीबद्ध चित्र</string>
+    <string name="model_anything">स्पष्ट रूपरेखा और विस्तृत पृष्ठभूमि के साथ एनीमे और मंगा</string>
+    <string name="model_epic">विस्तृत त्वचा बनावट और तेज़ रोशनी और छाया वाले चित्र</string>
+    <string name="model_absolute_reality">आउटडोर फोटोग्राफी, प्राकृतिक रंग और हल्की रोशनी</string>
+    <string name="model_chillout_mix">नरम छाया और बढ़िया चेहरे के विवरण के साथ स्टूडियो चित्र</string>
+    <string name="model_qtea_mix">गोल आकार और पेस्टल रंगों वाले चिबी पात्र</string>
+    <string name="model_cute_yuki_mix">अभिव्यंजक आँखों और नाजुक लाइनवर्क के साथ रंगीन एनीमे चित्रण</string>
+    <string name="model_power_paint">पृष्ठभूमि और ऑब्जेक्ट को फ़्रेम से परे विस्तारित करता है।</string>
+    <string name="model_sdxl_inpainting">SDXL को आसपास की छवि का उपयोग करके नकाबपोश क्षेत्रों का पुनर्निर्माण करने के लिए प्रशिक्षित किया गया</string>
+    <string name="model_sdxl_lightning">फ़ोटो और चित्रों के लिए चार-चरणीय SDXL मॉडल</string>
+    <string name="sd_import_outpaint">यह मॉडल आउटपेंटिंग के लिए है. इसे प्रोसेस इमेज के अंतर्गत आयात करें</string>
+    <string name="sd_note">संकेत अंग्रेजी में लिखें. यादृच्छिक परिणाम के लिए बीज को खाली छोड़ दें।</string>
+    <string name="sd_large_size_warning">इस आकार के लिए अधिक RAM की आवश्यकता होती है। मेमोरी खत्म होने पर ऐप बंद हो सकता है।</string>
+    <string name="sd_limit_resolution_sub">कम विवरण के साथ तेज़ प्रोसेसिंग के लिए लंबे हिस्से को %1$d तक सीमित करें। आउटपुट का आकार वही रहता है.</string>
+    <string name="sd_no_margins">छवि को विस्तारित करने के लिए कम से कम एक मार्जिन सेट करें</string>
 </resources>

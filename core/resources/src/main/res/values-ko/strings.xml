@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources>
+  -->
+
+<resources>
     <string name="pick_image">이미지 선택</string>
     <string name="width">너비 %1$s</string>
     <string name="height">높이 %1$s</string>
@@ -10118,4 +10119,42 @@
     <string name="help_tip_setting_auto_hdr_step">설정 → 갤러리에서 자동 HDR을 켠 다음 게인 맵이 있는 사진을 엽니다. 이는 사진이 표시되는 방식만 변경합니다.</string>
     <string name="image_smoothing">이미지 스무딩</string>
     <string name="image_smoothing_sub">이미지를 확대하거나 크기를 조정할 때 픽셀 가장자리를 부드럽게 합니다.</string>
+    <string name="help_tip_ai_diffusion_title">Stable Diffusion으로 이미지 생성 및 확장</string>
+    <string name="help_tip_ai_diffusion_subtitle">이미지 만들기, 사진 다시 그리기 또는 가장자리 확장</string>
+    <string name="help_tip_ai_diffusion_description">사진을 보려면 RealVis 5.1, epicCRealism, AbsoluteReality 또는 ChilloutMix를 사용해 보세요. DreamShaper 8은 일러스트레이션에, Anything V5 및 CuteYukiMix는 애니메이션에, QteaMix는 chibi 캐릭터에 적합합니다. 모델을 다운로드하거나 압축을 풀지 않고 ZIP 아카이브를 가져오려면 활성 모델을 엽니다. 자체 ONNX 모델을 가져올 수도 있습니다. ZIP에는 최상위 수준에 text_encoder, tokenizer, unet, vae_encoder 및 vae_decoder 폴더가 포함되어야 합니다. SDXL에는 text_encoder_2도 필요합니다.</string>
+    <string name="help_tip_ai_diffusion_step_1">이미지 생성을 선택합니다. 512 × 512에서 시작하여 영어로 장면을 설명합니다(예: \"해가 뜰 때 호수 옆에 있는 나무 오두막\"). 결과를 미리 보려면 만들기를 탭하세요.</string>
+    <string name="help_tip_ai_diffusion_source">사진을 다시 그리려면 소스 이미지에서 사진을 선택하고 변경 사항을 설명하세요. 원본을 더 많이 유지하려면 다시 그리기 강도를 낮추세요. 텍스트에서 다시 생성하려면 사진을 제거하세요.</string>
+    <string name="help_tip_ai_diffusion_step_2">프로세스 이미지에서 사진을 열고 확산 모델을 선택합니다. 확장하려는 측면의 여백을 설정합니다. 배경을 계속하려면 프롬프트를 비워 두세요. PowerPaint v1 또는 SDXL Inpainting을 선택하거나 호환 가능한 SD 1.5 모델에 대해 PowerPaint v2.1을 켭니다. 추가 기능을 가져오거나 삭제하려면 PowerPaint 스위치를 왼쪽으로 스와이프하고, 다운로드 링크를 보려면 오른쪽으로 스와이프하세요.</string>
+    <string name="help_tip_ai_diffusion_step_3">피해야 할 사항을 설명하려면 부정적인 프롬프트를 사용하세요. 동일한 시작 소음으로 다양한 프롬프트 또는 안내 값을 비교하려면 시드를 고정된 상태로 유지하세요. 단계가 많을수록 시간이 더 걸립니다. SDXL-Lightning은 텍스트를 이미지로 변환하기 위해 4단계를 사용하고 아웃페인팅을 위해 마지막 2단계를 사용합니다. 안내나 부정적인 프롬프트를 사용하지 않습니다.</string>
+    <string name="help_tip_ai_diffusion_market">Market 버전은 각 모델 또는 PowerPaint v2.1 추가 기능과 함께 NSFW 필터를 다운로드합니다. 미리보기 또는 내보내기 전에 장치에서 결과를 확인합니다. ZIP을 가져오면 필터가 다운로드되지 않습니다.</string>
+    <string name="ai_process_images">프로세스 이미지</string>
+    <string name="ai_process_images_sub">사진 향상, 배경 제거, 이미지 가장자리 확장</string>
+    <string name="sd_txt2img_sub">Stable Diffusion을 사용하여 텍스트나 사진에서 이미지 생성</string>
+    <string name="only_sd_models">ONNX 형식의 Stable Diffusion 모델이 포함된 ZIP 아카이브를 선택하세요.</string>
+    <string name="sd_import_power_paint">%1$s 추가 기능에 대한 ZIP 아카이브를 선택하세요.</string>
+    <string name="sd_content_blocked">생성된 이미지가 NSFW 필터에 의해 차단되었습니다.</string>
+    <string name="sd_source">소스 이미지</string>
+    <string name="sd_source_sub">다시 그릴 사진을 선택하세요</string>
+    <string name="sd_strength">다시 그리기 강도(%)</string>
+    <string name="sd_prompt">즉각적인</string>
+    <string name="sd_negative_prompt">부정적인 프롬프트</string>
+    <string name="sd_guidance">신속한 안내(CFG)</string>
+    <string name="sd_outpaint">이미지 확장</string>
+    <string name="sd_txt2img">이미지 만들기</string>
+    <string name="model_realvis">자연광을 활용한 사실적인 인물 사진과 풍경</string>
+    <string name="model_dreamshaper">디지털 페인팅, 판타지 장면 및 양식화된 인물 사진</string>
+    <string name="model_anything">선명한 윤곽선과 상세한 배경을 갖춘 애니메이션 및 만화</string>
+    <string name="model_epic">피부 질감이 세밀하고 빛과 그림자가 강한 인물 사진</string>
+    <string name="model_absolute_reality">야외 사진, 자연스러운 색상과 부드러운 빛</string>
+    <string name="model_chillout_mix">부드러운 그림자와 섬세한 얼굴 디테일을 갖춘 스튜디오 인물 사진</string>
+    <string name="model_qtea_mix">둥근 모양과 파스텔 색상의 꼬마 캐릭터</string>
+    <string name="model_cute_yuki_mix">표정이 풍부한 눈과 섬세한 선이 돋보이는 다채로운 애니메이션 일러스트레이션</string>
+    <string name="model_power_paint">프레임 너머로 배경과 개체를 확장합니다.</string>
+    <string name="model_sdxl_inpainting">주변 이미지를 사용하여 마스크된 영역을 재구성하도록 훈련된 SDXL</string>
+    <string name="model_sdxl_lightning">사진 및 일러스트레이션을 위한 4단계 SDXL 모델</string>
+    <string name="sd_import_outpaint">이 모델은 아웃페인팅용입니다. 프로세스 이미지 아래에서 가져오기</string>
+    <string name="sd_note">프롬프트를 영어로 작성하세요. 임의의 결과를 얻으려면 시드를 비워 두세요.</string>
+    <string name="sd_large_size_warning">이 크기에는 더 많은 RAM이 필요합니다. 메모리가 부족하면 앱이 종료될 수 있습니다.</string>
+    <string name="sd_limit_resolution_sub">더 적은 세부사항으로 더 빠르게 처리하려면 긴 쪽을 %1$d로 제한하세요. 출력 크기는 동일하게 유지됩니다.</string>
+    <string name="sd_no_margins">이미지를 확장하려면 여백을 하나 이상 설정하세요.</string>
 </resources>

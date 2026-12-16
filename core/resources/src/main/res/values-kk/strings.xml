@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources xmlns:tools="http://schemas.android.com/tools">
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="updates">Жаңартулар</string>
     <string name="palette">Палитра</string>
     <string name="image_not_saved_sub">Қазір шықсаңыз, барлық сақталмаған өңдеме жоғалады</string>
@@ -10117,4 +10118,44 @@
     <string name="model_download_required_sub">%1$s Бұл мүмкіндікті пайдалану үшін қолданба Hugging Face қолданбасынан қажетті үлгіні (~%2$d МБ) жүктеп алады.</string>
     <string name="image_smoothing">Кескінді тегістеу</string>
     <string name="image_smoothing_sub">Кескіндерді үлкейту немесе масштабтау кезінде тегіс пиксель жиектері</string>
+    <string name="google_play_services">Google Play қызметтері</string>
+    <string name="play_services_unavailable">Google Play модулі жүктелмеді. Кейбір мүмкіндіктер қолжетімсіз болуы мүмкін. Кірістірілген сканер арқылы құжаттарды сканерлеуге болады.</string>
+    <string name="help_tip_ai_diffusion_title">Тұрақты диффузия көмегімен кескіндерді жасаңыз және кеңейтіңіз</string>
+    <string name="help_tip_ai_diffusion_subtitle">Кескін жасаңыз, фотосуретті қайта сызыңыз немесе оның жиектерін кеңейтіңіз</string>
+    <string name="help_tip_ai_diffusion_description">Фотосуреттер үшін RealVis 5.1, epiCRealism, AbsoluteReality немесе ChilloutMix қолданбасын қолданып көріңіз. DreamShaper 8 иллюстрациялар үшін, Anything V5 және аниме үшін CuteYukiMix және чиби кейіпкерлері үшін QteaMix жақсы жұмыс істейді. Үлгіні жүктеп алу немесе оның ZIP мұрағатын орауышсыз импорттау үшін Белсенді үлгіні ашыңыз. Сондай-ақ, өзіңіздің ONNX үлгісін импорттай аласыз. ZIP файлында жоғарғы деңгейде text_encoder, tokenizer, unet, vae_encoder және vae_decoder қалталары болуы керек. SDXL сонымен қатар text_encoder_2 қажет етеді.</string>
+    <string name="help_tip_ai_diffusion_step_1">Сурет жасау пәрменін таңдаңыз. 512 × 512 өлшемінен бастаңыз және көріністі ағылшын тілінде сипаттаңыз, мысалы, «күн шыққандағы көл жағасындағы ағаш кабина». Нәтижені алдын ала қарау үшін Жасау түймесін түртіңіз.</string>
+    <string name="help_tip_ai_diffusion_source">Фотосуретті қайта салу үшін оны бастапқы сурет астынан таңдап, өзгерістерді сипаттаңыз. Түпнұсқаны көбірек сақтау үшін қайта сызу күшін төмендетіңіз. Мәтіннен қайта жасау үшін фотосуретті алып тастаңыз.</string>
+    <string name="help_tip_ai_diffusion_step_2">Суреттерді өңдеуде фотосуретті ашып, Диффузия үлгісін таңдаңыз. Ұзартқыңыз келетін жақтардың шеттерін орнатыңыз. Фонды жалғастыру үшін сұрауды бос қалдырыңыз. PowerPaint v1 немесе SDXL Inpainting таңдаңыз немесе үйлесімді SD 1.5 үлгісі үшін PowerPaint v2.1 қосыңыз. Қосымшаны импорттау немесе жою үшін PowerPaint қосқышын солға немесе жүктеп алу сілтемесі үшін оңға сырғытыңыз.</string>
+    <string name="help_tip_ai_diffusion_step_3">Нені болдырмау керектігін сипаттау үшін теріс шақыруды пайдаланыңыз. Бірдей басталу шуы бар әртүрлі шақыруларды немесе нұсқаулық мәндерін салыстыру үшін тұқымды тұрақты ұстаңыз. Қосымша қадамдар ұзағырақ уақыт алады. SDXL-Lightning мәтінді кескінге көшіру үшін төрт қадамды, ал соңғы екеуін бояу үшін пайдаланады. Ол нұсқаулықты немесе теріс нұсқауды пайдаланбайды.</string>
+    <string name="help_tip_ai_diffusion_market">Нарық нұсқасы әрбір үлгімен немесе PowerPaint v2.1 қондырмасымен NSFW сүзгісін жүктейді. Ол алдын ала қарау немесе экспорттау алдында құрылғыдағы нәтижелерді тексереді. ZIP импорттау сүзгіні жүктеп алмайды.</string>
+    <string name="ai_process_images">Суреттерді өңдеу</string>
+    <string name="ai_process_images_sub">Фотосуреттерді жақсартыңыз, фонды алып тастаңыз немесе кескіннің жиектерін кеңейтіңіз</string>
+    <string name="sd_txt2img_sub">Тұрақты диффузиямен мәтіннен немесе фотосуреттен кескін жасаңыз</string>
+    <string name="only_sd_models">ONNX пішіміндегі тұрақты диффузия үлгісін қамтитын ZIP мұрағатын таңдаңыз</string>
+    <string name="sd_import_power_paint">%1$s қосымшасы үшін ZIP мұрағатын таңдаңыз</string>
+    <string name="sd_content_blocked">Жасалған кескін NSFW сүзгісі арқылы блокталды</string>
+    <string name="sd_source">Бастапқы сурет</string>
+    <string name="sd_source_sub">Қайта сызу үшін фотосуретті таңдаңыз</string>
+    <string name="sd_strength">Қайта сызу күші (%)</string>
+    <string name="sd_prompt">Шақыру</string>
+    <string name="sd_negative_prompt">Теріс шақыру</string>
+    <string name="sd_guidance">Жедел нұсқаулық (CFG)</string>
+    <string name="sd_outpaint">Кескінді кеңейту</string>
+    <string name="sd_txt2img">Кескін жасау</string>
+    <string name="model_realvis">Табиғи жарықтағы фотореалистік портреттер мен пейзаждар</string>
+    <string name="model_dreamshaper">Сандық кескіндеме, фантастикалық көріністер және стильдендірілген портреттер</string>
+    <string name="model_anything">Анық сызбалары мен егжей-тегжейлі фоны бар аниме және манга</string>
+    <string name="model_epic">Терінің егжей-тегжейлі құрылымы және күшті жарық пен көлеңкесі бар портреттер</string>
+    <string name="model_absolute_reality">Сыртқы фотосурет, табиғи түстер және жұмсақ жарық</string>
+    <string name="model_chillout_mix">Жұмсақ көлеңкелері және нәзік бет бөлшектері бар студиялық портреттер</string>
+    <string name="model_qtea_mix">Дөңгеленген пішіндері мен пастелді түстері бар чиби кейіпкерлері</string>
+    <string name="model_cute_yuki_mix">Мәнерлі көздері мен нәзік сызықтары бар түрлі-түсті аниме иллюстрациялары</string>
+    <string name="model_power_paint">Фон мен нысандарды жақтаудан тыс кеңейтеді.</string>
+    <string name="model_sdxl_inpainting">SDXL айналадағы кескінді пайдаланып бетперделенген аймақтарды қалпына келтіруді үйренді</string>
+    <string name="model_sdxl_lightning">Фотосуреттер мен иллюстрацияларға арналған төрт сатылы SDXL үлгісі</string>
+    <string name="sd_import_outpaint">Бұл модель бояуға арналған. Оны кескіндерді өңдеу астында импорттаңыз</string>
+    <string name="sd_note">Сұрауды ағылшын тілінде жазыңыз. Кездейсоқ нәтиже алу үшін тұқымды бос қалдырыңыз.</string>
+    <string name="sd_large_size_warning">Бұл өлшемге көбірек жедел жад қажет. Қолданбаның жады таусылған жағдайда жабылуы мүмкін.</string>
+    <string name="sd_limit_resolution_sub">Азырақ егжей-тегжейлі жылдам өңдеу үшін ұзын жағын %1$d деп шектеңіз. Шығару өлшемі өзгеріссіз қалады.</string>
+    <string name="sd_no_margins">Кескінді кеңейту үшін кем дегенде бір жиекті орнатыңыз</string>
 </resources>

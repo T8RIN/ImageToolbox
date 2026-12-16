@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources>
+  -->
+
+<resources>
     <string name="something_went_wrong">发生错误</string>
     <string name="pick_image">选择图片以开始</string>
     <string name="close">关闭</string>
@@ -10118,4 +10119,42 @@
     <string name="help_tip_setting_auto_hdr_step">在“设置”→“图库”中打开“自动 HDR”，然后打开带有增益图的照片。这只会改变照片的显示方式。</string>
     <string name="image_smoothing">图像平滑</string>
     <string name="image_smoothing_sub">放大或缩放图像时平滑像素边缘</string>
+    <string name="help_tip_ai_diffusion_title">使用稳定扩散创建和扩展图像</string>
+    <string name="help_tip_ai_diffusion_subtitle">创建图像、重画照片或扩展其边缘</string>
+    <string name="help_tip_ai_diffusion_description">对于照片，请尝试 RealVis 5.1、epiCRealism、AbsoluteReality 或 ChilloutMix。 DreamShaper 8 非常适合插图，Anything V5 和 CuteYukiMix 适合动画，QteaMix 适合赤壁角色。打开活动模型即可下载模型或导入其 ZIP 存档，而无需解压。您还可以导入自己的 ONNX 模型。 ZIP 必须在顶层包含 text_encoder、tokenizer、unet、vae_encoder 和 vae_decoder 文件夹。 SDXL 还需要 text_encoder_2。</string>
+    <string name="help_tip_ai_diffusion_step_1">选择创建图像。从 512 × 512 开始，用英语描述场景，例如“日出时湖边的木屋”。点击“创建”以预览结果。</string>
+    <string name="help_tip_ai_diffusion_source">要重绘照片，请在源图像下选择它并描述更改。降低重绘强度以保留更多原始内容。删除要再次从文本生成的照片。</string>
+    <string name="help_tip_ai_diffusion_step_2">在处理图像中打开照片并选择扩散模型。设置要延伸的边的边距。将提示留空以继续后台。选择 PowerPaint v1 或 SDXL Inpainting，或为兼容的 SD 1.5 型号打开 PowerPaint v2.1。将 PowerPaint 开关向左滑动可导入或删除插件，或向右滑动可获取下载链接。</string>
+    <string name="help_tip_ai_diffusion_step_3">使用否定提示来描述要避免的事情。保持种子固定，以将不同的提示或指导值与相同的起始噪音进行比较。步骤越多，花费的时间就越长。 SDXL-Lightning 使用四个步骤进行文本转图像，最后两个步骤进行绘制。它不使用指导或负面提示。</string>
+    <string name="help_tip_ai_diffusion_market">Market 版本会为每个模型或 PowerPaint v2.1 附加组件下载一个 NSFW 过滤器。它会在预览或导出之前检查您设备上的结果。导入 ZIP 不会下载过滤器。</string>
+    <string name="ai_process_images">处理图像</string>
+    <string name="ai_process_images_sub">增强照片、删除背景或扩展图像的边缘</string>
+    <string name="sd_txt2img_sub">使用稳定扩散从文本或照片生成图像</string>
+    <string name="only_sd_models">选择包含 ONNX 格式的稳定扩散模型的 ZIP 存档</string>
+    <string name="sd_import_power_paint">选择 %1$s 附加组件的 ZIP 存档</string>
+    <string name="sd_content_blocked">生成的图像被 NSFW 过滤器阻挡</string>
+    <string name="sd_source">源图片</string>
+    <string name="sd_source_sub">选择要重画的照片</string>
+    <string name="sd_strength">重拉强度(%)</string>
+    <string name="sd_prompt">迅速的</string>
+    <string name="sd_negative_prompt">负面提示</string>
+    <string name="sd_guidance">及时指导（CFG）</string>
+    <string name="sd_outpaint">扩展图像</string>
+    <string name="sd_txt2img">创建图像</string>
+    <string name="model_realvis">自然光下逼真的肖像和风景</string>
+    <string name="model_dreamshaper">数字绘画、奇幻场景和风格化肖像</string>
+    <string name="model_anything">动漫和漫画具有清晰的轮廓和详细的背景</string>
+    <string name="model_epic">皮肤纹理细致、光影强烈的人像</string>
+    <string name="model_absolute_reality">户外摄影，色彩自然，光线柔和</string>
+    <string name="model_chillout_mix">具有柔和阴影和精细面部细节的工作室肖像</string>
+    <string name="model_qtea_mix">具有圆形形状和柔和色彩的赤壁角色</string>
+    <string name="model_cute_yuki_mix">色彩丰富的动漫插图，富有表现力的眼睛和精致的线条</string>
+    <string name="model_power_paint">将背景和物体延伸到框架之外。</string>
+    <string name="model_sdxl_inpainting">SDXL 经过训练可使用周围图像重建遮蔽区域</string>
+    <string name="model_sdxl_lightning">用于照片和插图的四步 SDXL 模型</string>
+    <string name="sd_import_outpaint">该模型用于外涂。将其导入到处理图像下</string>
+    <string name="sd_note">用英语写下提示。将种子留空以获得随机结果。</string>
+    <string name="sd_large_size_warning">此大小需要更多 RAM。如果内存不足，应用程序可能会关闭。</string>
+    <string name="sd_limit_resolution_sub">将较长的一侧限制为 %1$d，以便更快地处理并减少细节。输出大小保持不变。</string>
+    <string name="sd_no_margins">设置至少一个边距以扩展图像</string>
 </resources>

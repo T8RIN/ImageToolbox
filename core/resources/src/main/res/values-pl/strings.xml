@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources xmlns:tools="http://schemas.android.com/tools">
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="size">Rozmiar %1$s</string>
     <string name="width">Szerokość %1$s</string>
     <string name="loading">Ładowanie…</string>
@@ -10121,4 +10122,42 @@
     <string name="help_tip_color_tools_export">Rozwiń harmonie kolorów lub miksowanie i dotknij przycisku eksportu. Wybierz format palety i zapisz plik lub dotknij Kopiuj, aby uzyskać wartości szesnastkowe.</string>
     <string name="image_smoothing">Wygładzanie obrazu</string>
     <string name="image_smoothing_sub">Gładkie krawędzie pikseli podczas powiększania i skalowania obrazów</string>
+    <string name="help_tip_ai_diffusion_title">Twórz i rozszerzaj obrazy za pomocą Stable Diffusion</string>
+    <string name="help_tip_ai_diffusion_subtitle">Utwórz obraz, przerysuj zdjęcie lub wydłuż jego krawędzie</string>
+    <string name="help_tip_ai_diffusion_description">W przypadku zdjęć wypróbuj RealVis 5.1, epiCRealism, AbsoluteReality lub ChilloutMix. DreamShaper 8 sprawdza się dobrze w przypadku ilustracji, Everything V5 i CuteYukiMix w przypadku anime oraz QteaMix w przypadku postaci chibi. Otwórz model aktywny, aby pobrać model lub zaimportować jego archiwum ZIP bez rozpakowywania. Możesz także zaimportować własny model ONNX. Plik ZIP musi zawierać foldery text_encoder, tokenizer, unet, vae_encoder i vae_decoder na najwyższym poziomie. SDXL wymaga również Text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_step_1">Wybierz opcję Utwórz obraz. Zacznij od rozmiaru 512 × 512 i opisz scenę po angielsku, na przykład „drewniana chata nad jeziorem o wschodzie słońca”. Stuknij opcję Utwórz, aby wyświetlić podgląd wyniku.</string>
+    <string name="help_tip_ai_diffusion_source">Aby przerysować zdjęcie, wybierz je w obszarze Obraz źródłowy i opisz zmiany. Zmniejsz siłę przerysowania, aby zachować więcej oryginału. Usuń zdjęcie, aby ponownie wygenerować je z tekstu.</string>
+    <string name="help_tip_ai_diffusion_step_2">Otwórz zdjęcie w obszarze Obrazy przetwarzania i wybierz model dyfuzji. Ustaw marginesy po bokach, które chcesz rozszerzyć. Pozostaw monit pusty, aby kontynuować tło. Wybierz PowerPaint v1 lub SDXL Inpainting lub włącz PowerPaint v2.1 dla kompatybilnego modelu SD 1.5. Przesuń przełącznik PowerPaint w lewo, aby zaimportować lub usunąć dodatek, lub w prawo, aby wyświetlić link do pobrania.</string>
+    <string name="help_tip_ai_diffusion_step_3">Użyj podpowiedzi negatywnej, aby opisać, czego należy unikać. Trzymaj materiał siewny nieruchomo, aby porównać różne komunikaty lub wartości wskazówek przy tym samym dźwięku początkowym. Więcej kroków zajmuje więcej czasu. SDXL-Lightning wykorzystuje cztery kroki do zamiany tekstu na obraz i dwa ostatnie do malowania. Nie używa wskazówek ani negatywnych podpowiedzi.</string>
+    <string name="help_tip_ai_diffusion_market">Wersja Market pobiera filtr NSFW z każdym modelem lub dodatkiem PowerPaint v2.1. Sprawdza wyniki na Twoim urządzeniu przed podglądem lub eksportem. Importowanie pliku ZIP nie powoduje pobrania filtra.</string>
+    <string name="ai_process_images">Przetwarzaj obrazy</string>
+    <string name="ai_process_images_sub">Ulepsz zdjęcia, usuń tło lub wydłuż krawędzie obrazu</string>
+    <string name="sd_txt2img_sub">Wygeneruj obraz z tekstu lub zdjęcia za pomocą Stable Diffusion</string>
+    <string name="only_sd_models">Wybierz archiwum ZIP zawierające model stabilnego rozproszenia w formacie ONNX</string>
+    <string name="sd_import_power_paint">Wybierz archiwum ZIP dla dodatku %1$s</string>
+    <string name="sd_content_blocked">Wygenerowany obraz został zablokowany przez filtr NSFW</string>
+    <string name="sd_source">Obraz źródłowy</string>
+    <string name="sd_source_sub">Wybierz zdjęcie do przerysowania</string>
+    <string name="sd_strength">Siła przerysowania (%)</string>
+    <string name="sd_prompt">Podpowiedź</string>
+    <string name="sd_negative_prompt">Podpowiedź negatywna</string>
+    <string name="sd_guidance">Szybkie wskazówki (CFG)</string>
+    <string name="sd_outpaint">Rozszerz obraz</string>
+    <string name="sd_txt2img">Utwórz obraz</string>
+    <string name="model_realvis">Fotorealistyczne portrety i krajobrazy w naturalnym świetle</string>
+    <string name="model_dreamshaper">Malarstwo cyfrowe, sceny fantasy i stylizowane portrety</string>
+    <string name="model_anything">Anime i manga z wyraźnymi konturami i szczegółowym tłem</string>
+    <string name="model_epic">Portrety ze szczegółową fakturą skóry oraz mocnym światłem i cieniem</string>
+    <string name="model_absolute_reality">Fotografia plenerowa, naturalne kolory i miękkie światło</string>
+    <string name="model_chillout_mix">Portrety studyjne z miękkimi cieniami i drobnymi szczegółami twarzy</string>
+    <string name="model_qtea_mix">Postacie Chibi o zaokrąglonych kształtach i pastelowych kolorach</string>
+    <string name="model_cute_yuki_mix">Kolorowe ilustracje anime z wyrazistymi oczami i delikatnymi liniami</string>
+    <string name="model_power_paint">Wydłuża tło i obiekty poza ramkę.</string>
+    <string name="model_sdxl_inpainting">SDXL przeszkolony w zakresie rekonstrukcji zamaskowanych obszarów przy użyciu otaczającego obrazu</string>
+    <string name="model_sdxl_lightning">Czterostopniowy model SDXL do zdjęć i ilustracji</string>
+    <string name="sd_import_outpaint">Model ten przeznaczony jest do przemalowania. Zaimportuj go w obszarze Obrazy procesowe</string>
+    <string name="sd_note">Napisz zachętę w języku angielskim. Aby uzyskać losowy wynik, pozostaw ziarno puste.</string>
+    <string name="sd_large_size_warning">Ten rozmiar wymaga więcej pamięci RAM. Aplikacja może zostać zamknięta, jeśli zabraknie jej pamięci.</string>
+    <string name="sd_limit_resolution_sub">Ogranicz dłuższy bok do %1$d, aby przyspieszyć przetwarzanie i mniej szczegółów. Rozmiar wyjściowy pozostaje taki sam.</string>
+    <string name="sd_no_margins">Ustaw co najmniej jeden margines, aby wydłużyć obraz</string>
 </resources>

@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources>
+  -->
+
+<resources>
     <string name="smth_went_wrong">Qualcosa non ha funzionato: %1$s</string>
     <string name="size">Dimensione %1$s</string>
     <string name="loading">Caricamento…</string>
@@ -10117,4 +10118,44 @@
     <string name="help_tip_export_icc_hdr_details">Apri i dettagli dell\'immagine per l\'originale e la copia salvata. Confronta lo spazio colore e, quando disponibile, i dettagli della mappa del guadagno HDR.</string>
     <string name="image_smoothing">Smussamento dell\'immagine</string>
     <string name="image_smoothing_sub">Smussare i bordi dei pixel durante l\'ingrandimento o il ridimensionamento delle immagini</string>
+    <string name="google_play_services">Servizi di Google Play</string>
+    <string name="play_services_unavailable">Impossibile caricare un modulo Google Play. Alcune funzionalità potrebbero non essere disponibili. È comunque possibile scansionare documenti con lo scanner integrato.</string>
+    <string name="help_tip_ai_diffusion_title">Crea ed estendi immagini con Stable Diffusion</string>
+    <string name="help_tip_ai_diffusion_subtitle">Crea un\'immagine, ridisegna una foto o estendi i suoi bordi</string>
+    <string name="help_tip_ai_diffusion_description">Per le foto, prova RealVis 5.1, epiCRealism, AbsoluteReality o ChilloutMix. DreamShaper 8 funziona bene per le illustrazioni, Anything V5 e CuteYukiMix per gli anime e QteaMix per i personaggi chibi. Apri Modello attivo per scaricare un modello o importarne l\'archivio ZIP senza decomprimerlo. Puoi anche importare il tuo modello ONNX. Lo ZIP deve contenere le cartelle text_encoder, tokenizer, unet, vae_encoder e vae_decoder al livello più alto. SDXL richiede anche text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_step_1">Scegli Crea un\'immagine. Inizia da 512 × 512 e descrivi la scena in inglese, ad esempio \"una capanna di legno in riva a un lago all\'alba\". Tocca Crea per visualizzare in anteprima il risultato.</string>
+    <string name="help_tip_ai_diffusion_source">Per ridisegnare una foto, selezionala in Immagine sorgente e descrivi le modifiche. Riduci la forza di ridisegno per mantenere più dell\'originale. Rimuovi la foto per generarla nuovamente dal testo.</string>
+    <string name="help_tip_ai_diffusion_step_2">Apri una foto in Elabora immagini e scegli un modello Diffusione. Imposta i margini sui lati che desideri estendere. Lasciare vuoto il messaggio per continuare con lo sfondo. Scegli PowerPaint v1 o SDXL Inpainting oppure attiva PowerPaint v2.1 per un modello SD 1.5 compatibile. Scorri l\'interruttore PowerPaint verso sinistra per importare o eliminare il componente aggiuntivo o verso destra per il collegamento per il download.</string>
+    <string name="help_tip_ai_diffusion_step_3">Usa il suggerimento negativo per descrivere cosa evitare. Mantieni fisso il seed per confrontare diversi prompt o valori guida con lo stesso rumore iniziale. Ulteriori passaggi richiedono più tempo. SDXL-Lightning utilizza quattro passaggi per la conversione del testo in immagine e gli ultimi due per la verniciatura. Non utilizza una guida o un suggerimento negativo.</string>
+    <string name="help_tip_ai_diffusion_market">La versione Market scarica un filtro NSFW con ciascun modello o componente aggiuntivo PowerPaint v2.1. Controlla i risultati sul tuo dispositivo prima dell\'anteprima o dell\'esportazione. L\'importazione di un ZIP non scarica il filtro.</string>
+    <string name="ai_process_images">Elaborare immagini</string>
+    <string name="ai_process_images_sub">Migliora le foto, rimuovi sfondi o estendi i bordi di un\'immagine</string>
+    <string name="sd_txt2img_sub">Genera un\'immagine da un testo o una foto con Stable Diffusion</string>
+    <string name="only_sd_models">Seleziona un archivio ZIP contenente un modello di diffusione stabile in formato ONNX</string>
+    <string name="sd_import_power_paint">Seleziona l\'archivio ZIP per il componente aggiuntivo %1$s</string>
+    <string name="sd_content_blocked">L\'immagine generata è stata bloccata dal filtro NSFW</string>
+    <string name="sd_source">Immagine di origine</string>
+    <string name="sd_source_sub">Scegli una foto da ridisegnare</string>
+    <string name="sd_strength">Forza del ridisegno (%)</string>
+    <string name="sd_prompt">Richiesta</string>
+    <string name="sd_negative_prompt">Suggerimento negativo</string>
+    <string name="sd_guidance">Guida rapida (CFG)</string>
+    <string name="sd_outpaint">Estendi l\'immagine</string>
+    <string name="sd_txt2img">Crea un\'immagine</string>
+    <string name="model_realvis">Ritratti e paesaggi fotorealistici con luce naturale</string>
+    <string name="model_dreamshaper">Pittura digitale, scene fantasy e ritratti stilizzati</string>
+    <string name="model_anything">Anime e manga con contorni nitidi e sfondi dettagliati</string>
+    <string name="model_epic">Ritratti con texture della pelle dettagliata e forti luci e ombre</string>
+    <string name="model_absolute_reality">Fotografia all\'aperto, colori naturali e luce soffusa</string>
+    <string name="model_chillout_mix">Ritratti in studio con ombre morbide e dettagli del viso raffinati</string>
+    <string name="model_qtea_mix">Personaggi Chibi dalle forme arrotondate e dai colori pastello</string>
+    <string name="model_cute_yuki_mix">Illustrazioni anime colorate con occhi espressivi e tratti delicati</string>
+    <string name="model_power_paint">Estende lo sfondo e gli oggetti oltre la cornice.</string>
+    <string name="model_sdxl_inpainting">SDXL si è addestrato a ricostruire le aree mascherate utilizzando l\'immagine circostante</string>
+    <string name="model_sdxl_lightning">Modello SDXL in quattro fasi per foto e illustrazioni</string>
+    <string name="sd_import_outpaint">Questo modello è per la sovraverniciatura. Importalo in Elabora immagini</string>
+    <string name="sd_note">Scrivi il messaggio in inglese. Lascia vuoto il seme per un risultato casuale.</string>
+    <string name="sd_large_size_warning">Questa dimensione richiede più RAM. L\'app potrebbe chiudersi se esaurisce la memoria.</string>
+    <string name="sd_limit_resolution_sub">Limita il lato più lungo a %1$d per un\'elaborazione più rapida con meno dettagli. La dimensione dell\'output rimane la stessa.</string>
+    <string name="sd_no_margins">Imposta almeno un margine per estendere l\'immagine</string>
 </resources>

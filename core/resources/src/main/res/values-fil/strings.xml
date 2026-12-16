@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources>
+  -->
+
+<resources>
     <string name="size">Laki %1$s</string>
     <string name="loading">Ikinakarga…</string>
     <string name="pick_image">Pumili ng larawan para magsimula</string>
@@ -10119,4 +10120,42 @@
     <string name="help_tip_gallery_people_threshold">Kung maghalo ang isang grupo ng iba\'t ibang tao, buksan ang mga setting nito at dagdagan ang pagkakatulad ng Mukha. Kung lumilitaw ang isang tao sa ilang grupo, ibaba ito. I-save para i-update ang grupo.</string>
     <string name="image_smoothing">Pagpapakinis ng imahe</string>
     <string name="image_smoothing_sub">Makinis na mga gilid ng pixel kapag nag-zoom in o nag-scale ng mga larawan</string>
+    <string name="help_tip_ai_diffusion_title">Gumawa at mag-extend ng mga larawan gamit ang Stable Diffusion</string>
+    <string name="help_tip_ai_diffusion_subtitle">Lumikha ng isang imahe, muling iguhit ang isang larawan o palawakin ang mga gilid nito</string>
+    <string name="help_tip_ai_diffusion_description">Para sa mga larawan, subukan ang RealVis 5.1, epiCRealism, AbsoluteReality o ChilloutMix. Gumagana nang maayos ang DreamShaper 8 para sa mga ilustrasyon, Anything V5 at CuteYukiMix para sa anime, at QteaMix para sa mga character na chibi. Buksan ang Active model upang mag-download ng isang modelo o mag-import ng ZIP archive nito nang hindi ito ina-unpack. Maaari ka ring mag-import ng sarili mong modelo ng ONNX. Ang ZIP ay dapat maglaman ng text_encoder, tokenizer, unet, vae_encoder at vae_decoder na mga folder sa pinakamataas na antas. Nangangailangan din ang SDXL ng text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_step_1">Piliin ang Lumikha ng larawan. Magsimula sa 512 × 512 at ilarawan ang eksena sa English, halimbawa \"isang wooden cabin sa tabi ng lawa sa pagsikat ng araw\". I-tap ang Gumawa para i-preview ang resulta.</string>
+    <string name="help_tip_ai_diffusion_source">Upang muling iguhit ang isang larawan, piliin ito sa ilalim ng Pinagmulang larawan at ilarawan ang mga pagbabago. Ibaba ang lakas ng Redraw para mapanatili ang higit pa sa orihinal. Alisin muli ang larawang bubuo mula sa text.</string>
+    <string name="help_tip_ai_diffusion_step_2">Magbukas ng larawan sa Iproseso ang mga larawan at pumili ng modelo ng Diffusion. Itakda ang mga margin sa mga gilid na gusto mong pahabain. Iwanang blangko ang prompt upang ipagpatuloy ang background. Piliin ang PowerPaint v1 o SDXL Inpainting, o i-on ang PowerPaint v2.1 para sa isang katugmang modelo ng SD 1.5. I-swipe ang PowerPaint switch sa kaliwa upang i-import o tanggalin ang add-on, o sa kanan para sa link sa pag-download.</string>
+    <string name="help_tip_ai_diffusion_step_3">Gamitin ang negatibong prompt upang ilarawan kung ano ang dapat iwasan. Panatilihing maayos ang buto upang ihambing ang iba\'t ibang mga prompt o mga halaga ng gabay na may parehong panimulang ingay. Mas tumatagal ang mas maraming hakbang. Gumagamit ang SDXL-Lightning ng apat na hakbang para sa text-to-image at ang huling dalawa para sa outpainting. Hindi ito gumagamit ng gabay o negatibong prompt.</string>
+    <string name="help_tip_ai_diffusion_market">Ang bersyon ng Market ay nagda-download ng filter ng NSFW sa bawat modelo o PowerPaint v2.1 add-on. Sinusuri nito ang mga resulta sa iyong device bago i-preview o i-export. Ang pag-import ng ZIP ay hindi nagda-download ng filter.</string>
+    <string name="ai_process_images">Iproseso ang mga larawan</string>
+    <string name="ai_process_images_sub">Pagandahin ang mga larawan, alisin ang mga background o pahabain ang mga gilid ng isang larawan</string>
+    <string name="sd_txt2img_sub">Bumuo ng isang imahe mula sa teksto o isang larawan na may Stable Diffusion</string>
+    <string name="only_sd_models">Pumili ng ZIP archive na naglalaman ng Stable Diffusion na modelo sa ONNX na format</string>
+    <string name="sd_import_power_paint">Piliin ang ZIP archive para sa %1$s add-on</string>
+    <string name="sd_content_blocked">Ang nabuong imahe ay hinarangan ng filter ng NSFW</string>
+    <string name="sd_source">Pinagmulan ng larawan</string>
+    <string name="sd_source_sub">Pumili ng larawang ire-redraw</string>
+    <string name="sd_strength">Muling iguhit ang lakas (%)</string>
+    <string name="sd_prompt">Prompt</string>
+    <string name="sd_negative_prompt">Negatibong prompt</string>
+    <string name="sd_guidance">Mabilis na patnubay (CFG)</string>
+    <string name="sd_outpaint">Palawakin ang larawan</string>
+    <string name="sd_txt2img">Lumikha ng isang imahe</string>
+    <string name="model_realvis">Photorealistic na mga portrait at landscape sa natural na liwanag</string>
+    <string name="model_dreamshaper">Digital na pagpipinta, mga eksena sa pantasya at mga naka-istilong larawan</string>
+    <string name="model_anything">Anime at manga na may malulutong na mga balangkas at detalyadong background</string>
+    <string name="model_epic">Mga portrait na may detalyadong texture ng balat at malakas na liwanag at anino</string>
+    <string name="model_absolute_reality">Panlabas na photography, natural na kulay at malambot na liwanag</string>
+    <string name="model_chillout_mix">Mga studio portrait na may malalambot na anino at pinong detalye ng mukha</string>
+    <string name="model_qtea_mix">Mga character na Chibi na may mga bilugan na hugis at kulay ng pastel</string>
+    <string name="model_cute_yuki_mix">Makukulay na mga guhit ng anime na may mga mata na nagpapahayag at pinong linework</string>
+    <string name="model_power_paint">Pinapalawak ang background at mga bagay na lampas sa frame.</string>
+    <string name="model_sdxl_inpainting">Ang SDXL ay sinanay na muling buuin ang mga nakamaskara na lugar gamit ang nakapalibot na larawan</string>
+    <string name="model_sdxl_lightning">Four-step na modelo ng SDXL para sa mga larawan at mga guhit</string>
+    <string name="sd_import_outpaint">Ang modelong ito ay para sa outpainting. I-import ito sa ilalim ng Iproseso ang mga larawan</string>
+    <string name="sd_note">Isulat ang prompt sa Ingles. Iwanang blangko ang buto para sa random na resulta.</string>
+    <string name="sd_large_size_warning">Ang laki na ito ay nangangailangan ng higit pang RAM. Maaaring isara ang app kung maubusan ito ng memory.</string>
+    <string name="sd_limit_resolution_sub">Limitahan ang mas mahabang bahagi sa %1$d para sa mas mabilis na pagproseso na may mas kaunting detalye. Ang laki ng output ay nananatiling pareho.</string>
+    <string name="sd_no_margins">Magtakda ng hindi bababa sa isang margin upang i-extend ang larawan</string>
 </resources>

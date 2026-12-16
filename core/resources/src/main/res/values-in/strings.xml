@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources>
+  -->
+
+<resources>
     <string name="smth_went_wrong">Ada yang tidak beres: %1$s</string>
     <string name="size">Ukuran %1$s</string>
     <string name="copied">Disalin ke papan klip</string>
@@ -10116,4 +10117,44 @@
     <string name="model_download_required_sub">%1$s Untuk menggunakan fitur ini, aplikasi akan mengunduh model yang diperlukan (~%2$d MB) dari Hugging Face</string>
     <string name="image_smoothing">Pemulusan gambar</string>
     <string name="image_smoothing_sub">Tepi piksel halus saat memperbesar atau menskalakan gambar</string>
+    <string name="google_play_services">Layanan Google Play</string>
+    <string name="play_services_unavailable">Modul Google Play tidak dapat dimuat. Beberapa fitur mungkin tidak tersedia. Anda masih dapat memindai dokumen dengan pemindai internal.</string>
+    <string name="help_tip_ai_diffusion_title">Buat dan perluas gambar dengan Difusi Stabil</string>
+    <string name="help_tip_ai_diffusion_subtitle">Buat gambar, gambar ulang foto, atau perluas tepinya</string>
+    <string name="help_tip_ai_diffusion_description">Untuk foto, coba RealVis 5.1, epiCRealism, AbsoluteReality, atau ChilloutMix. DreamShaper 8 berfungsi dengan baik untuk ilustrasi, Anything V5 dan CuteYukiMix untuk anime, dan QteaMix untuk karakter chibi. Buka model Aktif untuk mengunduh model atau mengimpor arsip ZIP-nya tanpa membongkarnya. Anda juga dapat mengimpor model ONNX Anda sendiri. ZIP harus berisi folder text_encoder, tokenizer, unet, vae_encoder dan vae_decoder di tingkat atas. SDXL juga memerlukan text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_step_1">Pilih Buat gambar. Mulailah dari 512 × 512 dan jelaskan pemandangannya dalam bahasa Inggris, misalnya “kabin kayu di tepi danau saat matahari terbit”. Ketuk Buat untuk melihat pratinjau hasilnya.</string>
+    <string name="help_tip_ai_diffusion_source">Untuk menggambar ulang foto, pilih foto tersebut di bawah Gambar sumber dan jelaskan perubahannya. Turunkan kekuatan Redraw untuk mempertahankan lebih banyak yang asli. Hapus foto untuk menghasilkan dari teks lagi.</string>
+    <string name="help_tip_ai_diffusion_step_2">Buka foto di Proses gambar dan pilih model Difusi. Atur margin pada sisi yang ingin Anda perpanjang. Biarkan prompt kosong untuk melanjutkan latar belakang. Pilih PowerPaint v1 atau SDXL Inpainting, atau aktifkan PowerPaint v2.1 untuk model SD 1.5 yang kompatibel. Geser tombol PowerPaint ke kiri untuk mengimpor atau menghapus add-on, atau ke kanan untuk tautan unduhan.</string>
+    <string name="help_tip_ai_diffusion_step_3">Gunakan kalimat negatif untuk menjelaskan apa yang harus dihindari. Pertahankan seed tetap untuk membandingkan perintah atau nilai panduan yang berbeda dengan suara awal yang sama. Lebih banyak langkah membutuhkan waktu lebih lama. SDXL-Lightning menggunakan empat langkah untuk text-to-image dan dua langkah terakhir untuk outpainting. Itu tidak menggunakan panduan atau perintah negatif.</string>
+    <string name="help_tip_ai_diffusion_market">Versi Market mengunduh filter NSFW dengan setiap model atau add-on PowerPaint v2.1. Ini memeriksa hasil pada perangkat Anda sebelum pratinjau atau ekspor. Mengimpor ZIP tidak mengunduh filter.</string>
+    <string name="ai_process_images">Proses gambar</string>
+    <string name="ai_process_images_sub">Sempurnakan foto, hapus latar belakang, atau perpanjang tepi gambar</string>
+    <string name="sd_txt2img_sub">Hasilkan gambar dari teks atau foto dengan Difusi Stabil</string>
+    <string name="only_sd_models">Pilih arsip ZIP yang berisi model Difusi Stabil dalam format ONNX</string>
+    <string name="sd_import_power_paint">Pilih arsip ZIP untuk add-on %1$s</string>
+    <string name="sd_content_blocked">Gambar yang dihasilkan diblokir oleh filter NSFW</string>
+    <string name="sd_source">Sumber gambar</string>
+    <string name="sd_source_sub">Pilih foto untuk digambar ulang</string>
+    <string name="sd_strength">Menggambar ulang kekuatan (%)</string>
+    <string name="sd_prompt">Mengingatkan</string>
+    <string name="sd_negative_prompt">Perintah negatif</string>
+    <string name="sd_guidance">Panduan segera (CFG)</string>
+    <string name="sd_outpaint">Perluas gambar</string>
+    <string name="sd_txt2img">Buat gambar</string>
+    <string name="model_realvis">Potret dan lanskap fotorealistik dalam cahaya alami</string>
+    <string name="model_dreamshaper">Lukisan digital, adegan fantasi, dan potret bergaya</string>
+    <string name="model_anything">Anime dan manga dengan garis besar yang tajam dan latar belakang yang detail</string>
+    <string name="model_epic">Potret dengan tekstur kulit yang detail serta cahaya dan bayangan yang kuat</string>
+    <string name="model_absolute_reality">Fotografi luar ruangan, warna alami dan cahaya lembut</string>
+    <string name="model_chillout_mix">Potret studio dengan bayangan lembut dan detail wajah halus</string>
+    <string name="model_qtea_mix">Karakter chibi dengan bentuk bulat dan warna pastel</string>
+    <string name="model_cute_yuki_mix">Ilustrasi anime penuh warna dengan mata ekspresif dan garis halus</string>
+    <string name="model_power_paint">Memperluas latar belakang dan objek di luar bingkai.</string>
+    <string name="model_sdxl_inpainting">SDXL dilatih untuk merekonstruksi area bertopeng menggunakan gambar di sekitarnya</string>
+    <string name="model_sdxl_lightning">Model SDXL empat langkah untuk foto dan ilustrasi</string>
+    <string name="sd_import_outpaint">Model ini untuk pengecatan luar. Impor di bawah Proses gambar</string>
+    <string name="sd_note">Tulis perintahnya dalam bahasa Inggris. Biarkan benih kosong untuk hasil acak.</string>
+    <string name="sd_large_size_warning">Ukuran ini membutuhkan lebih banyak RAM. Aplikasi mungkin ditutup jika kehabisan memori.</string>
+    <string name="sd_limit_resolution_sub">Batasi sisi yang lebih panjang hingga %1$d untuk pemrosesan yang lebih cepat dengan lebih sedikit detail. Ukuran keluarannya tetap sama.</string>
+    <string name="sd_no_margins">Tetapkan setidaknya satu margin untuk memperluas gambar</string>
 </resources>

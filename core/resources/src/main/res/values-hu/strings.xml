@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources xmlns:tools="http://schemas.android.com/tools">
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="sharpen">Élesítés</string>
     <string name="palette">Paletta</string>
     <string name="size">Méret%1$s</string>
@@ -10119,4 +10120,42 @@
     <string name="help_tip_setting_default_draw_alpha_step">Húzza a csúszkát balra az áttetsző vonásokhoz, vagy teljesen jobbra az átlátszatlan vonásokhoz.</string>
     <string name="image_smoothing">Képsimítás</string>
     <string name="image_smoothing_sub">Sima pixelélek nagyításkor vagy képek méretezésekor</string>
+    <string name="help_tip_ai_diffusion_title">Hozzon létre és bővítsen képeket a Stable Diffusion segítségével</string>
+    <string name="help_tip_ai_diffusion_subtitle">Hozzon létre egy képet, rajzoljon újra egy fényképet, vagy hosszabbítsa meg a széleit</string>
+    <string name="help_tip_ai_diffusion_description">Fényképekhez próbálja ki a RealVis 5.1-et, az epiCRealism-ot, az AbsoluteReality-t vagy a ChilloutMixet. A DreamShaper 8 jól működik az illusztrációkhoz, az Anything V5 és a CuteYukiMix az animékhez, a QteaMix pedig a chibi karakterekhez. Nyissa meg az Aktív modellt egy modell letöltéséhez vagy a ZIP archívum importálásához anélkül, hogy kicsomagolná. Saját ONNX-modelljét is importálhatja. A ZIP-nek a legfelső szinten kell tartalmaznia a text_encoder, tokenizer, unet, vae_encoder és vae_decoder mappákat. Az SDXL-hez text_encoder_2 is szükséges.</string>
+    <string name="help_tip_ai_diffusion_step_1">Válassza a Kép létrehozása lehetőséget. Kezdje 512 × 512-vel, és írja le a jelenetet angolul, például „egy faház a tó mellett napkeltekor”. Érintse meg a Létrehozás elemet az eredmény előnézetéhez.</string>
+    <string name="help_tip_ai_diffusion_source">Egy fénykép újrarajzolásához válassza ki a Forráskép alatt, és írja le a változtatásokat. Csökkentse az újrarajzolási erőt, hogy több maradjon az eredetiből. Távolítsa el a fotót, hogy újból generáljon szövegből.</string>
+    <string name="help_tip_ai_diffusion_step_2">Nyisson meg egy fényképet a Képek feldolgozása alkalmazásban, és válasszon egy diffúziós modellt. Állítsa be a margókat a meghosszabbítani kívánt oldalakon. Hagyja üresen a promptot a háttér folytatásához. Válassza a PowerPaint v1 vagy SDXL Inpainting lehetőséget, vagy kapcsolja be a PowerPaint v2.1-et egy kompatibilis SD 1.5 modellhez. Húzza balra a PowerPaint kapcsolót a bővítmény importálásához vagy törléséhez, vagy jobbra a letöltési hivatkozás megjelenítéséhez.</string>
+    <string name="help_tip_ai_diffusion_step_3">A negatív felszólítással írja le, mit kell elkerülni. Tartsa rögzítve a vetőmagot, hogy összehasonlítsa a különböző figyelmeztetéseket vagy útmutatásokat ugyanazzal az indulási zajjal. Több lépés hosszabb ideig tart. Az SDXL-Lightning négy lépést használ a szöveg-képké alakításhoz, az utolsó kettőt pedig a kifestéshez. Nem használ útmutatást vagy negatív felszólítást.</string>
+    <string name="help_tip_ai_diffusion_market">A Market verzió minden modellhez vagy PowerPaint v2.1-es kiegészítőhöz letölt egy NSFW-szűrőt. Az előnézet vagy az exportálás előtt ellenőrzi az eredményeket az eszközön. A ZIP importálása nem tölti le a szűrőt.</string>
+    <string name="ai_process_images">Képek feldolgozása</string>
+    <string name="ai_process_images_sub">Javítsa ki a fényképeket, távolítsa el a háttereket vagy hosszabbítsa meg a kép széleit</string>
+    <string name="sd_txt2img_sub">Hozzon létre képet szövegből vagy fényképből a stabil diffúzióval</string>
+    <string name="only_sd_models">Válasszon egy ZIP-archívumot, amely egy stabil diffúziós modellt tartalmaz ONNX formátumban</string>
+    <string name="sd_import_power_paint">Válassza ki a ZIP-archívumot a %1$s bővítményhez</string>
+    <string name="sd_content_blocked">A generált képet blokkolta az NSFW szűrő</string>
+    <string name="sd_source">Forrás kép</string>
+    <string name="sd_source_sub">Válasszon egy fényképet az újrarajzoláshoz</string>
+    <string name="sd_strength">Újrarajzolás erőssége (%)</string>
+    <string name="sd_prompt">Gyors</string>
+    <string name="sd_negative_prompt">Negatív felszólítás</string>
+    <string name="sd_guidance">Gyors útmutatás (CFG)</string>
+    <string name="sd_outpaint">Kép kiterjesztése</string>
+    <string name="sd_txt2img">Hozzon létre egy képet</string>
+    <string name="model_realvis">Fotorealisztikus portrék és tájképek természetes fényben</string>
+    <string name="model_dreamshaper">Digitális festészet, fantáziajelenetek és stilizált portrék</string>
+    <string name="model_anything">Anime és manga éles körvonalakkal és részletes háttérrel</string>
+    <string name="model_epic">Portrék részletes bőrtextúrával, erős fénnyel és árnyékkal</string>
+    <string name="model_absolute_reality">Kültéri fotózás, természetes színek és lágy fény</string>
+    <string name="model_chillout_mix">Stúdióportrék lágy árnyékokkal és finom arcrészletekkel</string>
+    <string name="model_qtea_mix">Chibi karakterek lekerekített formákkal és pasztell színekkel</string>
+    <string name="model_cute_yuki_mix">Színes anime illusztrációk kifejező szemekkel és finom vonalvezetéssel</string>
+    <string name="model_power_paint">Kiterjeszti a hátteret és az objektumokat a kereten túlra.</string>
+    <string name="model_sdxl_inpainting">Az SDXL arra lett kiképezve, hogy a környező kép segítségével rekonstruálja a maszkolt területeket</string>
+    <string name="model_sdxl_lightning">Négy lépéses SDXL modell fényképekhez és illusztrációkhoz</string>
+    <string name="sd_import_outpaint">Ez a modell kifestésre való. Importálja a Képek feldolgozása alatt</string>
+    <string name="sd_note">Írja le a felszólítást angolul. Hagyja üresen a magot a véletlenszerű eredmény érdekében.</string>
+    <string name="sd_large_size_warning">Ez a méret több RAM-ot igényel. Az alkalmazás bezárhat, ha elfogy a memóriája.</string>
+    <string name="sd_limit_resolution_sub">Korlátozza a hosszabb oldalt %1$d-ra a gyorsabb és kevesebb részletezésű feldolgozás érdekében. A kimeneti méret változatlan marad.</string>
+    <string name="sd_no_margins">Állítson be legalább egy margót a kép kiterjesztéséhez</string>
 </resources>

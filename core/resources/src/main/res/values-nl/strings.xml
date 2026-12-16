@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources xmlns:tools="http://schemas.android.com/tools">
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="size">Formaat %1$s</string>
     <string name="loading">Laden…</string>
     <string name="pick_image">Kies afbeelding om te starten</string>
@@ -10117,4 +10118,44 @@
     <string name="model_download_required_sub">%1$s Om deze functie te gebruiken, downloadt de app het vereiste model (~%2$d MB) van Hugging Face</string>
     <string name="image_smoothing">Beeldvereffening</string>
     <string name="image_smoothing_sub">Gladde pixelranden bij het inzoomen of schalen van afbeeldingen</string>
+    <string name="google_play_services">Google Play-services</string>
+    <string name="play_services_unavailable">Een Google Play-module kan niet worden geladen. Sommige functies zijn mogelijk niet beschikbaar. Je scant nog steeds documenten met de ingebouwde scanner.</string>
+    <string name="help_tip_ai_diffusion_title">Creëer en breid afbeeldingen uit met stabiele diffusie</string>
+    <string name="help_tip_ai_diffusion_subtitle">Maak een afbeelding, teken een foto opnieuw of verleng de randen ervan</string>
+    <string name="help_tip_ai_diffusion_description">Probeer voor foto\'s RealVis 5.1, epiCRealism, AbsoluteReality of ChilloutMix. DreamShaper 8 werkt goed voor illustraties, Anything V5 en CuteYukiMix voor anime, en QteaMix voor chibi-personages. Open Actief model om een ​​model te downloaden of het ZIP-archief ervan te importeren zonder het uit te pakken. U kunt ook uw eigen ONNX-model importeren. De ZIP moet de mappen text_encoder, tokenizer, unet, vae_encoder en vae_decoder op het hoogste niveau bevatten. SDXL vereist ook text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_step_1">Kies Een afbeelding maken. Begin bij 512 × 512 en beschrijf de scène in het Engels, bijvoorbeeld ‘een houten hut bij een meer bij zonsopgang’. Tik op Maken om een ​​voorbeeld van het resultaat te bekijken.</string>
+    <string name="help_tip_ai_diffusion_source">Als u een foto opnieuw wilt tekenen, selecteert u deze onder Bronafbeelding en beschrijft u de wijzigingen. Lagere tekensterkte om meer van het origineel te behouden. Verwijder de foto om opnieuw uit tekst te genereren.</string>
+    <string name="help_tip_ai_diffusion_step_2">Open een foto in Afbeeldingen verwerken en kies een Diffusiemodel. Stel de marges in aan de zijkanten die u wilt verlengen. Laat de prompt leeg om door te gaan met de achtergrond. Kies PowerPaint v1 of SDXL Inpainting, of schakel PowerPaint v2.1 in voor een compatibel SD 1.5-model. Veeg de PowerPaint-schakelaar naar links om de add-on te importeren of verwijderen, of naar rechts voor de downloadlink.</string>
+    <string name="help_tip_ai_diffusion_step_3">Gebruik de negatieve vraag om te beschrijven wat u moet vermijden. Houd het zaad gefixeerd om verschillende aanwijzingen of richtwaarden met hetzelfde startgeluid te vergelijken. Meer stappen duren langer. SDXL-Lightning gebruikt vier stappen voor tekst-naar-afbeelding en de laatste twee voor outpainting. Er wordt geen gebruik gemaakt van begeleiding of een negatieve prompt.</string>
+    <string name="help_tip_ai_diffusion_market">De Market-versie downloadt een NSFW-filter bij elk model of PowerPaint v2.1-add-on. Het controleert de resultaten op uw apparaat voordat u een voorbeeld bekijkt of exporteert. Als u een ZIP importeert, wordt het filter niet gedownload.</string>
+    <string name="ai_process_images">Afbeeldingen verwerken</string>
+    <string name="ai_process_images_sub">Verbeter foto\'s, verwijder achtergronden of verleng de randen van een afbeelding</string>
+    <string name="sd_txt2img_sub">Genereer een afbeelding uit tekst of een foto met Stabiele diffusie</string>
+    <string name="only_sd_models">Selecteer een ZIP-archief met een stabiel diffusiemodel in ONNX-indeling</string>
+    <string name="sd_import_power_paint">Selecteer het ZIP-archief voor de add-on %1$s</string>
+    <string name="sd_content_blocked">De gegenereerde afbeelding werd geblokkeerd door het NSFW-filter</string>
+    <string name="sd_source">Bron afbeelding</string>
+    <string name="sd_source_sub">Kies een foto om opnieuw te tekenen</string>
+    <string name="sd_strength">Hertreksterkte (%)</string>
+    <string name="sd_prompt">Snel</string>
+    <string name="sd_negative_prompt">Negatieve prompt</string>
+    <string name="sd_guidance">Snelle begeleiding (CFG)</string>
+    <string name="sd_outpaint">Afbeelding uitbreiden</string>
+    <string name="sd_txt2img">Maak een afbeelding</string>
+    <string name="model_realvis">Fotorealistische portretten en landschappen in natuurlijk licht</string>
+    <string name="model_dreamshaper">Digitaal schilderen, fantasiescènes en gestileerde portretten</string>
+    <string name="model_anything">Anime en manga met scherpe contouren en gedetailleerde achtergronden</string>
+    <string name="model_epic">Portretten met gedetailleerde huidtextuur en sterk licht en schaduw</string>
+    <string name="model_absolute_reality">Buitenfotografie, natuurlijke kleuren en zacht licht</string>
+    <string name="model_chillout_mix">Studioportretten met zachte schaduwen en fijne gezichtsdetails</string>
+    <string name="model_qtea_mix">Chibi-personages met ronde vormen en pastelkleuren</string>
+    <string name="model_cute_yuki_mix">Kleurrijke anime-illustraties met expressieve ogen en delicaat lijnwerk</string>
+    <string name="model_power_paint">Verlengt de achtergrond en objecten buiten het frame.</string>
+    <string name="model_sdxl_inpainting">SDXL is getraind om gemaskeerde gebieden te reconstrueren met behulp van het omringende beeld</string>
+    <string name="model_sdxl_lightning">Vierstaps SDXL-model voor foto\'s en illustraties</string>
+    <string name="sd_import_outpaint">Dit model is bedoeld voor uitschilderen. Importeer het onder Afbeeldingen verwerken</string>
+    <string name="sd_note">Schrijf de prompt in het Engels. Laat het zaad leeg voor een willekeurig resultaat.</string>
+    <string name="sd_large_size_warning">Dit formaat heeft meer RAM nodig. De app kan worden afgesloten als er onvoldoende geheugen is.</string>
+    <string name="sd_limit_resolution_sub">Beperk de langere zijde tot %1$d voor snellere verwerking met minder details. Het uitvoerformaat blijft hetzelfde.</string>
+    <string name="sd_no_margins">Stel ten minste één marge in om de afbeelding uit te breiden</string>
 </resources>
