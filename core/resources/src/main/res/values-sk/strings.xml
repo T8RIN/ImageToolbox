@@ -10173,4 +10173,19 @@
     <string name="saving">Ukladanie</string>
     <string name="more_behavior">Viac správania</string>
     <string name="maintenance">Údržba</string>
+    <string name="tiff_tools">Nástroje TIFF</string>
+    <string name="tiff_tools_sub">Vytvorte viacstranový TIFF alebo extrahujte vybrané strany ako obrázky</string>
+    <string name="tiff_type_to_tiff">Obrázky vo formáte TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Skombinujte obrázky do viacstranového súboru TIFF</string>
+    <string name="tiff_type_to_image">TIFF k obrázkom</string>
+    <string name="tiff_type_to_image_sub">Extrahujte vybrané stránky TIFF ako samostatné obrázky</string>
+    <string name="search_keywords_tiff_tools">tif tiff viacstranové extrahovanie kombinovaných skenov</string>
+    <string name="help_tip_tiff_from_images_description">Každý obrázok sa stane stránkou v súbore TIFF. Stránky môžu mať rôznu veľkosť a orientáciu.</string>
+    <string name="help_tip_tiff_from_images_step_1">Vyberte obrázky a potiahnite miniatúry podľa poradia čítania.</string>
+    <string name="help_tip_tiff_from_images_step_2">Vyberte LZW alebo Deflate pre bezstratovú kompresiu. Kompresiu faxu používajte len pre čiernobiele strany.</string>
+    <string name="help_tip_tiff_from_images_step_3">Uložte TIFF. Ak chcete zmeniť strany, v prehliadači obrázkov klepnite na miniatúru alebo posuňte pás.</string>
+    <string name="help_tip_tiff_extract_pages_description">Extrahujte jednu alebo viac strán zo súboru TIFF bez zmeny originálu.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Otvorte súbor TIFF. Na začiatku sa vyberú všetky strany.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Zrušte výber a klepnite na požadované strany alebo ponechajte vybraté všetky strany.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Vyberte výstupný formát a uložte. Použite PNG, aby ste sa vyhli ďalšej strate kompresie.</string>
 </resources>

@@ -10171,4 +10171,19 @@
     <string name="saving">Sparande</string>
     <string name="more_behavior">Mer beteende</string>
     <string name="maintenance">Underhåll</string>
+    <string name="tiff_tools">TIFF-verktyg</string>
+    <string name="tiff_tools_sub">Skapa en flersidig TIFF eller extrahera valda sidor som bilder</string>
+    <string name="tiff_type_to_tiff">Bilder till TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Kombinera bilder till en flersidig TIFF-fil</string>
+    <string name="tiff_type_to_image">TIFF till bilder</string>
+    <string name="tiff_type_to_image_sub">Extrahera valda TIFF-sidor som separata bilder</string>
+    <string name="search_keywords_tiff_tools">tif tiff flersidiga sidor extrahera kombinera skanningar</string>
+    <string name="help_tip_tiff_from_images_description">Varje bild blir en sida i TIFF-filen. Sidor kan ha olika storlekar och orienteringar.</string>
+    <string name="help_tip_tiff_from_images_step_1">Välj bilderna och dra miniatyrerna i läsordning.</string>
+    <string name="help_tip_tiff_from_images_step_2">Välj LZW eller Deflate för förlustfri komprimering. Använd endast faxkomprimering för svartvita sidor.</string>
+    <string name="help_tip_tiff_from_images_step_3">Spara TIFF. I bildvisaren trycker du på en miniatyrbild eller rullar remsan för att byta sida.</string>
+    <string name="help_tip_tiff_extract_pages_description">Extrahera en eller flera sidor från en TIFF-fil utan att ändra originalet.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Öppna en TIFF-fil. Alla sidor väljs initialt.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Rensa markeringen och tryck på de sidor du vill ha, eller lämna alla sidor markerade.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Välj ett utdataformat och spara. Använd PNG för att undvika ytterligare kompressionsförlust.</string>
 </resources>

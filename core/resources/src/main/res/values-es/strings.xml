@@ -10172,4 +10172,19 @@
     <string name="saving">Ahorro</string>
     <string name="more_behavior">Más comportamiento</string>
     <string name="maintenance">Mantenimiento</string>
+    <string name="tiff_tools">Herramientas TIFF</string>
+    <string name="tiff_tools_sub">Cree un TIFF de varias páginas o extraiga las páginas seleccionadas como imágenes</string>
+    <string name="tiff_type_to_tiff">Imágenes a TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Combine imágenes en un archivo TIFF de varias páginas</string>
+    <string name="tiff_type_to_image">TIFF a imágenes</string>
+    <string name="tiff_type_to_image_sub">Extraiga páginas TIFF seleccionadas como imágenes separadas</string>
+    <string name="search_keywords_tiff_tools">tif tiff páginas de varias páginas extraer combinar escaneos</string>
+    <string name="help_tip_tiff_from_images_description">Cada imagen se convierte en una página del archivo TIFF. Las páginas pueden tener diferentes tamaños y orientaciones.</string>
+    <string name="help_tip_tiff_from_images_step_1">Seleccione las imágenes y arrastre las miniaturas en orden de lectura.</string>
+    <string name="help_tip_tiff_from_images_step_2">Elija LZW o Deflate para una compresión sin pérdidas. Utilice la compresión de fax sólo para páginas en blanco y negro.</string>
+    <string name="help_tip_tiff_from_images_step_3">Guarde el TIFF. En el visor de imágenes, toque una miniatura o desplace la tira para cambiar de página.</string>
+    <string name="help_tip_tiff_extract_pages_description">Extraiga una o más páginas de un archivo TIFF sin cambiar el original.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Abra un archivo TIFF. Todas las páginas se seleccionan inicialmente.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Borre la selección y toque las páginas que desee, o deje todas las páginas seleccionadas.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Elija un formato de salida y guárdelo. Utilice PNG para evitar una mayor pérdida de compresión.</string>
 </resources>

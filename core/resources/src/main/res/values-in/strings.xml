@@ -10170,4 +10170,19 @@
     <string name="saving">Penghematan</string>
     <string name="more_behavior">Lebih banyak perilaku</string>
     <string name="maintenance">Pemeliharaan</string>
+    <string name="tiff_tools">Alat TIFF</string>
+    <string name="tiff_tools_sub">Buat TIFF multi-halaman atau ekstrak halaman yang dipilih sebagai gambar</string>
+    <string name="tiff_type_to_tiff">Gambar ke TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Gabungkan gambar menjadi file TIFF multi-halaman</string>
+    <string name="tiff_type_to_image">TIFF ke gambar</string>
+    <string name="tiff_type_to_image_sub">Ekstrak halaman TIFF yang dipilih sebagai gambar terpisah</string>
+    <string name="search_keywords_tiff_tools">ekstrak halaman multi halaman tif tiff menggabungkan pemindaian</string>
+    <string name="help_tip_tiff_from_images_description">Setiap gambar menjadi satu halaman dalam file TIFF. Halaman dapat memiliki ukuran dan orientasi yang berbeda.</string>
+    <string name="help_tip_tiff_from_images_step_1">Pilih gambar dan seret thumbnail ke dalam urutan bacaan.</string>
+    <string name="help_tip_tiff_from_images_step_2">Pilih LZW atau Deflate untuk kompresi lossless. Gunakan kompresi faks hanya untuk halaman hitam-putih.</string>
+    <string name="help_tip_tiff_from_images_step_3">Simpan TIFFnya. Di penampil gambar, ketuk thumbnail atau gulir strip untuk mengganti halaman.</string>
+    <string name="help_tip_tiff_extract_pages_description">Ekstrak satu atau lebih halaman dari file TIFF tanpa mengubah aslinya.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Buka berkas TIFF. Semua halaman dipilih pada awalnya.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Hapus pilihan dan ketuk halaman yang Anda inginkan, atau biarkan semua halaman dipilih.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Pilih format keluaran dan simpan. Gunakan PNG untuk menghindari kehilangan kompresi lebih lanjut.</string>
 </resources>

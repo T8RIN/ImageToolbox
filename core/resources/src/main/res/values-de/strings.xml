@@ -10171,4 +10171,19 @@
     <string name="saving">Sparen</string>
     <string name="more_behavior">Mehr Verhalten</string>
     <string name="maintenance">Wartung</string>
+    <string name="tiff_tools">TIFF-Tools</string>
+    <string name="tiff_tools_sub">Erstellen Sie ein mehrseitiges TIFF oder extrahieren Sie ausgewählte Seiten als Bilder</string>
+    <string name="tiff_type_to_tiff">Bilder zu TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Kombinieren Sie Bilder zu einer mehrseitigen TIFF-Datei</string>
+    <string name="tiff_type_to_image">TIFF zu Bildern</string>
+    <string name="tiff_type_to_image_sub">Extrahieren Sie ausgewählte TIFF-Seiten als separate Bilder</string>
+    <string name="search_keywords_tiff_tools">tif tiff mehrseitige Seiten extrahieren und kombinieren Scans</string>
+    <string name="help_tip_tiff_from_images_description">Jedes Bild wird zu einer Seite in der TIFF-Datei. Seiten können unterschiedliche Größen und Ausrichtungen haben.</string>
+    <string name="help_tip_tiff_from_images_step_1" />
+    <string name="help_tip_tiff_from_images_step_2">Wählen Sie LZW oder Deflate für verlustfreie Komprimierung. Verwenden Sie die Faxkomprimierung nur für Schwarzweißseiten.</string>
+    <string name="help_tip_tiff_from_images_step_3" />
+    <string name="help_tip_tiff_extract_pages_description" />
+    <string name="help_tip_tiff_extract_pages_step_1" />
+    <string name="help_tip_tiff_extract_pages_step_2" />
+    <string name="help_tip_tiff_extract_pages_step_3" />
 </resources>

@@ -10171,4 +10171,19 @@
     <string name="saving">Kaydediliyor</string>
     <string name="more_behavior">Daha fazla davranış</string>
     <string name="maintenance">Bakım</string>
+    <string name="tiff_tools">TIFF Araçları</string>
+    <string name="tiff_tools_sub">Çok sayfalı bir TIFF oluşturun veya seçilen sayfaları görüntü olarak çıkarın</string>
+    <string name="tiff_type_to_tiff">TIFF\'e görüntüler</string>
+    <string name="tiff_type_to_tiff_sub">Görüntüleri çok sayfalı bir TIFF dosyasında birleştirin</string>
+    <string name="tiff_type_to_image">TIFF\'den görüntülere</string>
+    <string name="tiff_type_to_image_sub">Seçilen TIFF sayfalarını ayrı görüntüler olarak çıkarın</string>
+    <string name="search_keywords_tiff_tools">tif tiff çok sayfalı sayfalar ayıklamak taramaları birleştirmek</string>
+    <string name="help_tip_tiff_from_images_description">Her görüntü TIFF dosyasında bir sayfa haline gelir. Sayfalar farklı boyutlarda ve yönlerde olabilir.</string>
+    <string name="help_tip_tiff_from_images_step_1">Görüntüleri seçin ve küçük resimleri okuma sırasına sürükleyin.</string>
+    <string name="help_tip_tiff_from_images_step_2">Kayıpsız sıkıştırma için LZW veya Deflate\'i seçin. Faks sıkıştırmasını yalnızca siyah beyaz sayfalar için kullanın.</string>
+    <string name="help_tip_tiff_from_images_step_3">TIFF\'i kaydedin. Sayfaları değiştirmek için resim görüntüleyicide küçük resme dokunun veya şeridi kaydırın.</string>
+    <string name="help_tip_tiff_extract_pages_description">Orijinali değiştirmeden bir TIFF dosyasından bir veya daha fazla sayfayı çıkarın.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Bir TIFF dosyası açın. Başlangıçta tüm sayfalar seçilir.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Seçimi temizleyin ve istediğiniz sayfalara dokunun veya tüm sayfaları seçili bırakın.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Bir çıktı formatı seçin ve kaydedin. Daha fazla sıkıştırma kaybını önlemek için PNG kullanın.</string>
 </resources>

@@ -10171,4 +10171,19 @@
     <string name="saving">Nagtitipid</string>
     <string name="more_behavior">Higit pang pag-uugali</string>
     <string name="maintenance">Pagpapanatili</string>
+    <string name="tiff_tools">Mga Tool ng TIFF</string>
+    <string name="tiff_tools_sub">Gumawa ng multi-page na TIFF o i-extract ang mga napiling page bilang mga larawan</string>
+    <string name="tiff_type_to_tiff">Mga larawan sa TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Pagsamahin ang mga imahe sa isang multi-page na TIFF file</string>
+    <string name="tiff_type_to_image">TIFF sa mga larawan</string>
+    <string name="tiff_type_to_image_sub">I-extract ang mga napiling pahina ng TIFF bilang mga hiwalay na larawan</string>
+    <string name="search_keywords_tiff_tools">tif tiff multipage pages extract combine scan</string>
+    <string name="help_tip_tiff_from_images_description">Ang bawat larawan ay nagiging isang pahina sa TIFF file. Maaaring may iba\'t ibang laki at oryentasyon ang mga page.</string>
+    <string name="help_tip_tiff_from_images_step_1">Piliin ang mga larawan at i-drag ang mga thumbnail sa pagkakasunud-sunod ng pagbabasa.</string>
+    <string name="help_tip_tiff_from_images_step_2">Piliin ang LZW o Deflate para sa lossless compression. Gumamit lamang ng fax compression para sa mga black-and-white na pahina.</string>
+    <string name="help_tip_tiff_from_images_step_3">I-save ang TIFF. Sa viewer ng larawan, i-tap ang isang thumbnail o i-scroll ang strip upang baguhin ang mga page.</string>
+    <string name="help_tip_tiff_extract_pages_description">I-extract ang isa o higit pang mga pahina mula sa isang TIFF file nang hindi binabago ang orihinal.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Magbukas ng TIFF file. Ang lahat ng mga pahina ay pinili sa simula.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">I-clear ang pagpili at i-tap ang mga page na gusto mo, o iwanan ang lahat ng page na napili.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Pumili ng format ng output at i-save. Gumamit ng PNG upang maiwasan ang karagdagang pagkawala ng compression.</string>
 </resources>

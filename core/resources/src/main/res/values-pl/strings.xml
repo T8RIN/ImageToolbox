@@ -10173,4 +10173,19 @@
     <string name="saving">Oszczędność</string>
     <string name="more_behavior">Więcej zachowań</string>
     <string name="maintenance">Konserwacja</string>
+    <string name="tiff_tools">Narzędzia TIFF</string>
+    <string name="tiff_tools_sub">Utwórz wielostronicowy plik TIFF lub wyodrębnij wybrane strony jako obrazy</string>
+    <string name="tiff_type_to_tiff">Obrazy do formatu TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Połącz obrazy w wielostronicowy plik TIFF</string>
+    <string name="tiff_type_to_image">TIFF do obrazów</string>
+    <string name="tiff_type_to_image_sub">Wyodrębnij wybrane strony TIFF jako osobne obrazy</string>
+    <string name="search_keywords_tiff_tools">tif tiff wielostronicowe ekstrakty stron łączą skany</string>
+    <string name="help_tip_tiff_from_images_description">Każdy obraz staje się stroną w pliku TIFF. Strony mogą mieć różne rozmiary i orientacje.</string>
+    <string name="help_tip_tiff_from_images_step_1">Wybierz obrazy i przeciągnij miniatury do kolejności czytania.</string>
+    <string name="help_tip_tiff_from_images_step_2">Wybierz LZW lub Deflate, aby uzyskać kompresję bezstratną. Używaj kompresji faksu tylko w przypadku stron czarno-białych.</string>
+    <string name="help_tip_tiff_from_images_step_3">Zapisz plik TIFF. W przeglądarce obrazów dotknij miniatury lub przewiń pasek, aby zmienić strony.</string>
+    <string name="help_tip_tiff_extract_pages_description">Wyodrębnij jedną lub więcej stron z pliku TIFF bez zmiany oryginału.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Otwórz plik TIFF. Początkowo wybrane są wszystkie strony.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Wyczyść zaznaczenie i dotknij żądanych stron lub pozostaw zaznaczone wszystkie strony.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Wybierz format wyjściowy i zapisz. Użyj PNG, aby uniknąć dalszej utraty kompresji.</string>
 </resources>

@@ -10171,4 +10171,19 @@
     <string name="saving">పొదుపు చేస్తోంది</string>
     <string name="more_behavior">మరింత ప్రవర్తన</string>
     <string name="maintenance">నిర్వహణ</string>
+    <string name="tiff_tools">TIFF సాధనాలు</string>
+    <string name="tiff_tools_sub">బహుళ-పేజీ TIFFని సృష్టించండి లేదా ఎంచుకున్న పేజీలను ఇమేజ్‌లుగా సంగ్రహించండి</string>
+    <string name="tiff_type_to_tiff">TIFFకి చిత్రాలు</string>
+    <string name="tiff_type_to_tiff_sub">బహుళ పేజీల TIFF ఫైల్‌లో చిత్రాలను కలపండి</string>
+    <string name="tiff_type_to_image">చిత్రాలకు TIFF</string>
+    <string name="tiff_type_to_image_sub">ఎంచుకున్న TIFF పేజీలను ప్రత్యేక చిత్రాలుగా సంగ్రహించండి</string>
+    <string name="search_keywords_tiff_tools">tif tiff బహుళ పేజీల సంగ్రహం స్కాన్‌లను మిళితం చేస్తుంది</string>
+    <string name="help_tip_tiff_from_images_description">ప్రతి చిత్రం TIFF ఫైల్‌లో పేజీ అవుతుంది. పేజీలు వేర్వేరు పరిమాణాలు మరియు దిశలను కలిగి ఉండవచ్చు.</string>
+    <string name="help_tip_tiff_from_images_step_1">చిత్రాలను ఎంచుకుని, థంబ్‌నెయిల్‌లను రీడింగ్ క్రమంలోకి లాగండి.</string>
+    <string name="help_tip_tiff_from_images_step_2">లాస్‌లెస్ కంప్రెషన్ కోసం LZW లేదా Deflateని ఎంచుకోండి. నలుపు-తెలుపు పేజీల కోసం మాత్రమే ఫ్యాక్స్ కంప్రెషన్‌ని ఉపయోగించండి.</string>
+    <string name="help_tip_tiff_from_images_step_3">TIFFని సేవ్ చేయండి. ఇమేజ్ వ్యూయర్‌లో, పేజీలను మార్చడానికి థంబ్‌నెయిల్‌ను నొక్కండి లేదా స్ట్రిప్‌ను స్క్రోల్ చేయండి.</string>
+    <string name="help_tip_tiff_extract_pages_description">అసలైనదాన్ని మార్చకుండా TIFF ఫైల్ నుండి ఒకటి లేదా అంతకంటే ఎక్కువ పేజీలను సంగ్రహించండి.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">TIFF ఫైల్‌ను తెరవండి. అన్ని పేజీలు ప్రారంభంలో ఎంపిక చేయబడ్డాయి.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">ఎంపికను క్లియర్ చేసి, మీకు కావలసిన పేజీలను నొక్కండి లేదా ఎంచుకున్న అన్ని పేజీలను వదిలివేయండి.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">అవుట్‌పుట్ ఆకృతిని ఎంచుకుని, సేవ్ చేయండి. మరింత కుదింపు నష్టాన్ని నివారించడానికి PNGని ఉపయోగించండి.</string>
 </resources>

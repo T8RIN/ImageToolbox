@@ -10172,4 +10172,19 @@
     <string name="saving">Economisire</string>
     <string name="more_behavior">Mai mult comportament</string>
     <string name="maintenance">Întreţinere</string>
+    <string name="tiff_tools">Instrumente TIFF</string>
+    <string name="tiff_tools_sub">Creați un TIFF cu mai multe pagini sau extrageți paginile selectate ca imagini</string>
+    <string name="tiff_type_to_tiff">Imagini în TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Combinați imagini într-un fișier TIFF cu mai multe pagini</string>
+    <string name="tiff_type_to_image">TIFF la imagini</string>
+    <string name="tiff_type_to_image_sub">Extrageți paginile TIFF selectate ca imagini separate</string>
+    <string name="search_keywords_tiff_tools">tif tiff pagini multipagina extract combina scanări</string>
+    <string name="help_tip_tiff_from_images_description">Fiecare imagine devine o pagină în fișierul TIFF. Paginile pot avea dimensiuni și orientări diferite.</string>
+    <string name="help_tip_tiff_from_images_step_1">Selectați imaginile și trageți miniaturile în ordinea de citire.</string>
+    <string name="help_tip_tiff_from_images_step_2">Alegeți LZW sau Deflate pentru compresie fără pierderi. Utilizați compresia fax numai pentru pagini alb-negru.</string>
+    <string name="help_tip_tiff_from_images_step_3">Salvați TIFF-ul. În vizualizatorul de imagini, atingeți o miniatură sau derulați banda pentru a schimba paginile.</string>
+    <string name="help_tip_tiff_extract_pages_description">Extrageți una sau mai multe pagini dintr-un fișier TIFF fără a schimba originalul.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Deschideți un fișier TIFF. Toate paginile sunt selectate inițial.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Ștergeți selecția și atingeți paginile dorite sau lăsați toate paginile selectate.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Alegeți un format de ieșire și salvați. Utilizați PNG pentru a evita pierderea suplimentară a compresiei.</string>
 </resources>

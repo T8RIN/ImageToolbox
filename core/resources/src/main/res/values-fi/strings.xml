@@ -10171,4 +10171,19 @@
     <string name="saving">Tallennetaan</string>
     <string name="more_behavior">Lisää käyttäytymistä</string>
     <string name="maintenance">Huolto</string>
+    <string name="tiff_tools">TIFF-työkalut</string>
+    <string name="tiff_tools_sub">Luo monisivuinen TIFF tai pura valitut sivut kuviksi</string>
+    <string name="tiff_type_to_tiff">Kuvat TIFF-muotoon</string>
+    <string name="tiff_type_to_tiff_sub">Yhdistä kuvat monisivuiseksi TIFF-tiedostoksi</string>
+    <string name="tiff_type_to_image">TIFF kuviin</string>
+    <string name="tiff_type_to_image_sub">Pura valitut TIFF-sivut erillisiksi kuviksi</string>
+    <string name="search_keywords_tiff_tools">tif-tiff-monisivusivujen ote yhdistää skannaukset</string>
+    <string name="help_tip_tiff_from_images_description">Jokaisesta kuvasta tulee sivu TIFF-tiedostossa. Sivuilla voi olla eri kokoja ja suuntauksia.</string>
+    <string name="help_tip_tiff_from_images_step_1">Valitse kuvat ja vedä pikkukuvat lukujärjestykseen.</string>
+    <string name="help_tip_tiff_from_images_step_2">Valitse LZW tai Deflate häviötöntä pakkausta varten. Käytä faksin pakkausta vain mustavalkoisille sivuille.</string>
+    <string name="help_tip_tiff_from_images_step_3">Tallenna TIFF. Napauta kuvien katseluohjelmassa pikkukuvaa tai vieritä nauhaa vaihtaaksesi sivuja.</string>
+    <string name="help_tip_tiff_extract_pages_description">Pura yksi tai useampi sivu TIFF-tiedostosta muuttamatta alkuperäistä.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Avaa TIFF-tiedosto. Kaikki sivut valitaan aluksi.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Tyhjennä valinta ja napauta haluamiasi sivuja tai jätä kaikki sivut valituiksi.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Valitse tulostusmuoto ja tallenna. Käytä PNG:tä välttääksesi lisäpakkaushäviön.</string>
 </resources>

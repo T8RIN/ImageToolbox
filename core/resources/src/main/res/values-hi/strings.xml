@@ -10171,4 +10171,19 @@
     <string name="saving">सहेजा जा रहा है</string>
     <string name="more_behavior">अधिक व्यवहार</string>
     <string name="maintenance">रखरखाव</string>
+    <string name="tiff_tools">TIFF उपकरण</string>
+    <string name="tiff_tools_sub">एक बहु-पृष्ठ TIFF बनाएं या चयनित पृष्ठों को छवियों के रूप में निकालें</string>
+    <string name="tiff_type_to_tiff">TIFF के लिए छवियाँ</string>
+    <string name="tiff_type_to_tiff_sub">छवियों को एक बहु-पृष्ठ TIFF फ़ाइल में संयोजित करें</string>
+    <string name="tiff_type_to_image">छवियों के लिए झगड़ा</string>
+    <string name="tiff_type_to_image_sub">चयनित TIFF पृष्ठों को अलग छवियों के रूप में निकालें</string>
+    <string name="search_keywords_tiff_tools">टिफ टिफ मल्टीपेज पेज एक्सट्रेक्ट कंबाइन स्कैन</string>
+    <string name="help_tip_tiff_from_images_description">प्रत्येक छवि TIFF फ़ाइल में एक पृष्ठ बन जाती है। पेजों के अलग-अलग आकार और झुकाव हो सकते हैं.</string>
+    <string name="help_tip_tiff_from_images_step_1">छवियों का चयन करें और थंबनेल को पढ़ने के क्रम में खींचें।</string>
+    <string name="help_tip_tiff_from_images_step_2">दोषरहित संपीड़न के लिए LZW या डिफ्लेट चुनें। फ़ैक्स संपीड़न का उपयोग केवल काले-सफ़ेद पृष्ठों के लिए करें।</string>
+    <string name="help_tip_tiff_from_images_step_3">TIFF सहेजें. छवि व्यूअर में, पेज बदलने के लिए थंबनेल पर टैप करें या स्ट्रिप को स्क्रॉल करें।</string>
+    <string name="help_tip_tiff_extract_pages_description">मूल को बदले बिना TIFF फ़ाइल से एक या अधिक पृष्ठ निकालें।</string>
+    <string name="help_tip_tiff_extract_pages_step_1">एक TIFF फ़ाइल खोलें. प्रारंभ में सभी पृष्ठ चयनित हैं.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">चयन साफ़ करें और अपने इच्छित पृष्ठों पर टैप करें, या सभी पृष्ठों को चयनित छोड़ दें।</string>
+    <string name="help_tip_tiff_extract_pages_step_3">एक आउटपुट स्वरूप चुनें और सहेजें। आगे संपीड़न हानि से बचने के लिए पीएनजी का उपयोग करें।</string>
 </resources>

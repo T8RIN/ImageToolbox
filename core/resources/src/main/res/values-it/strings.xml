@@ -10171,4 +10171,19 @@
     <string name="saving">Risparmio</string>
     <string name="more_behavior">Più comportamento</string>
     <string name="maintenance">Manutenzione</string>
+    <string name="tiff_tools">Strumenti TIFF</string>
+    <string name="tiff_tools_sub">Crea un TIFF multipagina o estrai le pagine selezionate come immagini</string>
+    <string name="tiff_type_to_tiff">Immagini in TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Combina le immagini in un file TIFF multipagina</string>
+    <string name="tiff_type_to_image">TIFF alle immagini</string>
+    <string name="tiff_type_to_image_sub">Estrai le pagine TIFF selezionate come immagini separate</string>
+    <string name="search_keywords_tiff_tools">tif tiff pagine multipagina estrai combina scansioni</string>
+    <string name="help_tip_tiff_from_images_description">Ogni immagine diventa una pagina nel file TIFF. Le pagine possono avere dimensioni e orientamenti diversi.</string>
+    <string name="help_tip_tiff_from_images_step_1">Seleziona le immagini e trascina le miniature in ordine di lettura.</string>
+    <string name="help_tip_tiff_from_images_step_2">Scegli LZW o Deflate per una compressione senza perdite. Utilizzare la compressione fax solo per le pagine in bianco e nero.</string>
+    <string name="help_tip_tiff_from_images_step_3">Salva il TIFF. Nel visualizzatore di immagini, tocca una miniatura o scorri la striscia per cambiare pagina.</string>
+    <string name="help_tip_tiff_extract_pages_description">Estrai una o più pagine da un file TIFF senza modificare l\'originale.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Apri un file TIFF. Inizialmente vengono selezionate tutte le pagine.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Cancella la selezione e tocca le pagine desiderate oppure lascia tutte le pagine selezionate.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Scegli un formato di output e salva. Utilizza PNG per evitare ulteriori perdite di compressione.</string>
 </resources>

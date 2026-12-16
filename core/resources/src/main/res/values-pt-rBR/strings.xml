@@ -10172,4 +10172,19 @@
     <string name="saving">Salvando</string>
     <string name="more_behavior">Mais comportamento</string>
     <string name="maintenance">Manutenção</string>
+    <string name="tiff_tools">Ferramentas TIFF</string>
+    <string name="tiff_tools_sub">Crie um TIFF de várias páginas ou extraia páginas selecionadas como imagens</string>
+    <string name="tiff_type_to_tiff">Imagens para TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Combine imagens em um arquivo TIFF de várias páginas</string>
+    <string name="tiff_type_to_image">TIFF para imagens</string>
+    <string name="tiff_type_to_image_sub">Extraia páginas TIFF selecionadas como imagens separadas</string>
+    <string name="search_keywords_tiff_tools">extração de páginas multipáginas tif tiff combinar digitalizações</string>
+    <string name="help_tip_tiff_from_images_description">Cada imagem se torna uma página no arquivo TIFF. As páginas podem ter diferentes tamanhos e orientações.</string>
+    <string name="help_tip_tiff_from_images_step_1">Selecione as imagens e arraste as miniaturas para a ordem de leitura.</string>
+    <string name="help_tip_tiff_from_images_step_2">Escolha LZW ou Deflate para compactação sem perdas. Use a compactação de fax somente para páginas em preto e branco.</string>
+    <string name="help_tip_tiff_from_images_step_3">Salve o TIFF. No visualizador de imagens, toque em uma miniatura ou role a faixa para mudar de página.</string>
+    <string name="help_tip_tiff_extract_pages_description">Extraia uma ou mais páginas de um arquivo TIFF sem alterar o original.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Abra um arquivo TIFF. Todas as páginas são selecionadas inicialmente.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Limpe a seleção e toque nas páginas desejadas ou deixe todas as páginas selecionadas.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Escolha um formato de saída e salve. Use PNG para evitar mais perdas de compactação.</string>
 </resources>

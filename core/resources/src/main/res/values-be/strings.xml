@@ -10173,4 +10173,19 @@
     <string name="saving">Захаванне</string>
     <string name="more_behavior">Больш паводзін</string>
     <string name="maintenance">Тэхнічнае абслугоўванне</string>
+    <string name="tiff_tools">Інструменты TIFF</string>
+    <string name="tiff_tools_sub">Стварыце шматстаронкавы TIFF або распакуйце выбраныя старонкі ў выглядзе малюнкаў</string>
+    <string name="tiff_type_to_tiff">Выявы ў TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Аб\'яднайце выявы ў шматстаронкавы файл TIFF</string>
+    <string name="tiff_type_to_image">TIFF для малюнкаў</string>
+    <string name="tiff_type_to_image_sub">Выняць выбраныя старонкі TIFF як асобныя выявы</string>
+    <string name="search_keywords_tiff_tools">tif tiff шматстаронкавыя экстракты аб\'яднаць сканы</string>
+    <string name="help_tip_tiff_from_images_description">Кожная выява становіцца старонкай у файле TIFF. Старонкі могуць мець розныя памеры і арыентацыі.</string>
+    <string name="help_tip_tiff_from_images_step_1">Выберыце выявы і перацягніце мініяцюры ў парадак чытання.</string>
+    <string name="help_tip_tiff_from_images_step_2">Выберыце LZW або Deflate для сціску без страт. Выкарыстоўвайце сціск факса толькі для чорна-белых старонак.</string>
+    <string name="help_tip_tiff_from_images_step_3">Захавайце TIFF. У праграме прагляду малюнкаў націсніце мініяцюру або пракруціце паласу, каб змяніць старонку.</string>
+    <string name="help_tip_tiff_extract_pages_description">Выняць адну або некалькі старонак з файла TIFF без змены арыгінала.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Адкрыйце файл TIFF. Усе старонкі выбраны першапачаткова.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Зніміце выбар і дакраніцеся да патрэбных старонак або пакіньце ўсе старонкі выбранымі.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Выберыце выхадны фармат і захавайце. Выкарыстоўвайце PNG, каб пазбегнуць далейшых страт пры сціску.</string>
 </resources>

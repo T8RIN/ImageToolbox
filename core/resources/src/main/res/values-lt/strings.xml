@@ -10173,4 +10173,19 @@
     <string name="saving">Išsaugomas</string>
     <string name="more_behavior">Daugiau elgesio</string>
     <string name="maintenance">Priežiūra</string>
+    <string name="tiff_tools">TIFF įrankiai</string>
+    <string name="tiff_tools_sub">Sukurkite kelių puslapių TIFF arba ištraukite pasirinktus puslapius kaip vaizdus</string>
+    <string name="tiff_type_to_tiff">Vaizdai į TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Sujunkite vaizdus į kelių puslapių TIFF failą</string>
+    <string name="tiff_type_to_image">TIFF į vaizdus</string>
+    <string name="tiff_type_to_image_sub">Išskleiskite pasirinktus TIFF puslapius kaip atskirus vaizdus</string>
+    <string name="search_keywords_tiff_tools">tiff tiff kelių puslapių ištrauka sujungti nuskaitymus</string>
+    <string name="help_tip_tiff_from_images_description">Kiekvienas vaizdas tampa TIFF failo puslapiu. Puslapiai gali būti skirtingo dydžio ir orientacijos.</string>
+    <string name="help_tip_tiff_from_images_step_1">Pasirinkite vaizdus ir vilkite miniatiūras į skaitymo tvarką.</string>
+    <string name="help_tip_tiff_from_images_step_2">Norėdami suspausti be nuostolių, pasirinkite LZW arba Deflate. Faksogramos glaudinimą naudokite tik nespalvotiems puslapiams.</string>
+    <string name="help_tip_tiff_from_images_step_3">Išsaugokite TIFF. Vaizdų peržiūros priemonėje bakstelėkite miniatiūrą arba slinkite juostele, kad pakeistumėte puslapius.</string>
+    <string name="help_tip_tiff_extract_pages_description">Ištraukite vieną ar daugiau puslapių iš TIFF failo nekeisdami originalo.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Atidarykite TIFF failą. Iš pradžių pasirenkami visi puslapiai.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Išvalykite pasirinkimą ir bakstelėkite norimus puslapius arba palikite pasirinktus visus puslapius.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Pasirinkite išvesties formatą ir išsaugokite. Naudokite PNG, kad išvengtumėte tolesnio suspaudimo praradimo.</string>
 </resources>

@@ -10173,4 +10173,19 @@
     <string name="sd_large_size_warning">Для такого размера нужно больше оперативной памяти. Если её не хватит, приложение может закрыться.</string>
     <string name="sd_limit_resolution_sub">До %1$d по длинной стороне. Обработка быстрее, но детализация ниже. Размер фото сохранится.</string>
     <string name="sd_no_margins">Укажите размер расширения хотя бы с одной стороны</string>
+    <string name="tiff_tools">Инструменты TIFF</string>
+    <string name="tiff_tools_sub">Создание многостраничного TIFF и извлечение отдельных страниц</string>
+    <string name="tiff_type_to_tiff">Изображения в TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Объединить изображения в многостраничный файл TIFF</string>
+    <string name="tiff_type_to_image">TIFF в изображения</string>
+    <string name="tiff_type_to_image_sub">Извлечь выбранные страницы TIFF как отдельные изображения</string>
+    <string name="search_keywords_tiff_tools">tif tiff тифф многостраничный страницы извлечь объединить сканы</string>
+    <string name="help_tip_tiff_from_images_description">Каждое изображение станет отдельной страницей TIFF. Размеры и ориентация страниц могут различаться.</string>
+    <string name="help_tip_tiff_from_images_step_1">Выберите изображения и перетащите миниатюры в нужном порядке.</string>
+    <string name="help_tip_tiff_from_images_step_2">Для сжатия без потерь выберите LZW или Deflate. Факсимильное сжатие подходит только для чёрно-белых страниц.</string>
+    <string name="help_tip_tiff_from_images_step_3">Сохраните TIFF. В просмотрщике меняйте страницы нажатием на миниатюру или прокруткой ленты.</string>
+    <string name="help_tip_tiff_extract_pages_description">Можно сохранить одну или несколько страниц TIFF в отдельные изображения. Исходный файл останется без изменений.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Откройте файл TIFF. Изначально выбраны все страницы.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Сбросьте выбор и отметьте нужные страницы или оставьте выбранными все.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Выберите формат и сохраните изображения. Для сохранения без потерь используйте PNG.</string>
 </resources>

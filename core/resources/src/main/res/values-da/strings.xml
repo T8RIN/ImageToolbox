@@ -10171,4 +10171,19 @@
     <string name="saving">Gemmer</string>
     <string name="more_behavior">Mere adfærd</string>
     <string name="maintenance">Opretholdelse</string>
+    <string name="tiff_tools">TIFF-værktøjer</string>
+    <string name="tiff_tools_sub">Opret en flersidet TIFF eller udtræk valgte sider som billeder</string>
+    <string name="tiff_type_to_tiff">Billeder til TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Kombiner billeder til en flersidet TIFF-fil</string>
+    <string name="tiff_type_to_image">TIFF til billeder</string>
+    <string name="tiff_type_to_image_sub">Udtræk valgte TIFF-sider som separate billeder</string>
+    <string name="search_keywords_tiff_tools">tif tiff flersidede sider uddrag kombinerer scanninger</string>
+    <string name="help_tip_tiff_from_images_description">Hvert billede bliver en side i TIFF-filen. Sider kan have forskellige størrelser og orienteringer.</string>
+    <string name="help_tip_tiff_from_images_step_1">Vælg billederne og træk thumbnails i læserækkefølge.</string>
+    <string name="help_tip_tiff_from_images_step_2">Vælg LZW eller Deflate for tabsfri komprimering. Brug kun faxkomprimering til sort-hvide sider.</string>
+    <string name="help_tip_tiff_from_images_step_3">Gem TIFF. I billedfremviseren skal du trykke på et miniaturebillede eller rulle i striben for at skifte side.</string>
+    <string name="help_tip_tiff_extract_pages_description">Uddrag en eller flere sider fra en TIFF-fil uden at ændre originalen.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Åbn en TIFF-fil. Alle sider er valgt til at begynde med.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Ryd valget, og tryk på de sider, du ønsker, eller lad alle sider være markeret.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Vælg et outputformat og gem. Brug PNG for at undgå yderligere kompressionstab.</string>
 </resources>

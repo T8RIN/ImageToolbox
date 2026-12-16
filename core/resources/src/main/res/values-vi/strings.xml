@@ -10170,4 +10170,19 @@
     <string name="saving">Đang lưu</string>
     <string name="more_behavior">Thêm hành vi</string>
     <string name="maintenance">BẢO TRÌ</string>
+    <string name="tiff_tools">Công cụ TIFF</string>
+    <string name="tiff_tools_sub">Tạo TIFF nhiều trang hoặc trích xuất các trang đã chọn dưới dạng hình ảnh</string>
+    <string name="tiff_type_to_tiff">Hình ảnh sang TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Kết hợp hình ảnh thành một tệp TIFF nhiều trang</string>
+    <string name="tiff_type_to_image">TIFF sang hình ảnh</string>
+    <string name="tiff_type_to_image_sub">Trích xuất các trang TIFF đã chọn dưới dạng hình ảnh riêng biệt</string>
+    <string name="search_keywords_tiff_tools">tif tiff nhiều trang trích xuất kết hợp quét</string>
+    <string name="help_tip_tiff_from_images_description">Mỗi hình ảnh sẽ trở thành một trang trong tệp TIFF. Các trang có thể có kích thước và hướng khác nhau.</string>
+    <string name="help_tip_tiff_from_images_step_1">Chọn hình ảnh và kéo hình thu nhỏ theo thứ tự đọc.</string>
+    <string name="help_tip_tiff_from_images_step_2">Chọn LZW hoặc Deflate để nén không mất dữ liệu. Chỉ sử dụng tính năng nén fax cho các trang đen trắng.</string>
+    <string name="help_tip_tiff_from_images_step_3">Lưu TIFF. Trong trình xem hình ảnh, hãy chạm vào hình thu nhỏ hoặc cuộn dải để thay đổi trang.</string>
+    <string name="help_tip_tiff_extract_pages_description">Trích xuất một hoặc nhiều trang từ tệp TIFF mà không thay đổi bản gốc.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Mở tệp TIFF. Tất cả các trang được chọn ban đầu.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Xóa lựa chọn và nhấn vào các trang bạn muốn hoặc để lại tất cả các trang đã chọn.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Chọn một định dạng đầu ra và lưu. Sử dụng PNG để tránh mất nén thêm.</string>
 </resources>

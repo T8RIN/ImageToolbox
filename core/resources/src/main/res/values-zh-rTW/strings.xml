@@ -10170,4 +10170,19 @@
     <string name="saving">儲存</string>
     <string name="more_behavior">更多行為</string>
     <string name="maintenance">維護</string>
+    <string name="tiff_tools">TIFF 工具</string>
+    <string name="tiff_tools_sub">建立多頁 TIFF 或提取選定頁面作為影像</string>
+    <string name="tiff_type_to_tiff">影像轉為 TIFF</string>
+    <string name="tiff_type_to_tiff_sub">將影像合併為多頁 TIFF 文件</string>
+    <string name="tiff_type_to_image">TIFF 到影像</string>
+    <string name="tiff_type_to_image_sub">將選定的 TIFF 頁面提取為單獨的圖像</string>
+    <string name="search_keywords_tiff_tools">tif tiff 多頁頁面擷取合併掃描</string>
+    <string name="help_tip_tiff_from_images_description">每個圖像都成為 TIFF 檔案中的一頁。頁面可以有不同的尺寸和方向。</string>
+    <string name="help_tip_tiff_from_images_step_1">選擇圖像並將縮圖拖曳至閱讀順序。</string>
+    <string name="help_tip_tiff_from_images_step_2">選擇 LZW 或 Deflate 進行無損壓縮。僅對黑白頁面使用傳真壓縮。</string>
+    <string name="help_tip_tiff_from_images_step_3">保存 TIFF。在圖像檢視器中，點擊縮圖或捲動條帶以變更頁面。</string>
+    <string name="help_tip_tiff_extract_pages_description">從 TIFF 文件中提取一頁或多頁，而不更改原始文件。</string>
+    <string name="help_tip_tiff_extract_pages_step_1">開啟 TIFF 檔案。最初選擇所有頁面。</string>
+    <string name="help_tip_tiff_extract_pages_step_2">清除選擇並點擊所需的頁面，或保留所有頁面處於選取狀態。</string>
+    <string name="help_tip_tiff_extract_pages_step_3">選擇輸出格式並儲存。使用 PNG 以避免進一步的壓縮損失。</string>
 </resources>

@@ -10173,4 +10173,19 @@
     <string name="saving">חִסָכוֹן</string>
     <string name="more_behavior">יותר התנהגות</string>
     <string name="maintenance">תַחזוּקָה</string>
+    <string name="tiff_tools">כלי TIFF</string>
+    <string name="tiff_tools_sub">צור TIFF מרובה עמודים או חלץ דפים נבחרים כתמונות</string>
+    <string name="tiff_type_to_tiff">תמונות ל-TIFF</string>
+    <string name="tiff_type_to_tiff_sub">שלב תמונות לקובץ TIFF מרובה עמודים</string>
+    <string name="tiff_type_to_image">TIFF לתמונות</string>
+    <string name="tiff_type_to_image_sub">חלץ דפי TIFF נבחרים כתמונות נפרדות</string>
+    <string name="search_keywords_tiff_tools">tif tiff עמודים מרובי עמודים לחלץ סריקות</string>
+    <string name="help_tip_tiff_from_images_description">כל תמונה הופכת לעמוד בקובץ TIFF. לדפים יכולים להיות גדלים וכיוונים שונים.</string>
+    <string name="help_tip_tiff_from_images_step_1">בחר את התמונות וגרור את התמונות הממוזערות לסדר הקריאה.</string>
+    <string name="help_tip_tiff_from_images_step_2">בחר LZW או Deflate לדחיסה ללא הפסדים. השתמש בדחיסת פקס רק עבור דפים בשחור-לבן.</string>
+    <string name="help_tip_tiff_from_images_step_3">שמור את ה-TIFF. במציג התמונות, הקש על תמונה ממוזערת או גלול את הרצועה כדי לשנות עמודים.</string>
+    <string name="help_tip_tiff_extract_pages_description">חלץ עמוד אחד או יותר מקובץ TIFF מבלי לשנות את המקור.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">פתח קובץ TIFF. כל הדפים נבחרים בתחילה.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">נקה את הבחירה והקש על הדפים הרצויים, או השאר את כל הדפים נבחרים.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">בחר פורמט פלט ושמור. השתמש ב-PNG כדי למנוע אובדן דחיסה נוסף.</string>
 </resources>

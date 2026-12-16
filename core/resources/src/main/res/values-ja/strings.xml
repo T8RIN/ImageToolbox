@@ -10170,4 +10170,19 @@
     <string name="saving">保存</string>
     <string name="more_behavior">さらなる行動</string>
     <string name="maintenance">メンテナンス</string>
+    <string name="tiff_tools">TIFFツール</string>
+    <string name="tiff_tools_sub">複数ページの TIFF を作成するか、選択したページを画像として抽出します</string>
+    <string name="tiff_type_to_tiff">TIFF への画像</string>
+    <string name="tiff_type_to_tiff_sub">画像を複数ページの TIFF ファイルに結合します</string>
+    <string name="tiff_type_to_image">TIFFから画像へ</string>
+    <string name="tiff_type_to_image_sub">選択した TIFF ページを別の画像として抽出します</string>
+    <string name="search_keywords_tiff_tools">tif tiff 複数ページのページの抽出、スキャンの結合</string>
+    <string name="help_tip_tiff_from_images_description">各画像は TIFF ファイル内のページになります。ページにはさまざまなサイズと方向を含めることができます。</string>
+    <string name="help_tip_tiff_from_images_step_1">画像を選択し、サムネイルを読み取り順序にドラッグします。</string>
+    <string name="help_tip_tiff_from_images_step_2">可逆圧縮には LZW または Deflate を選択します。 FAX 圧縮は白黒ページにのみ使用してください。</string>
+    <string name="help_tip_tiff_from_images_step_3">TIFFを保存します。画像ビューアでサムネイルをタップするか、ストリップをスクロールしてページを切り替えます。</string>
+    <string name="help_tip_tiff_extract_pages_description">オリジナルを変更せずに、TIFF ファイルから 1 つ以上のページを抽出します。</string>
+    <string name="help_tip_tiff_extract_pages_step_1">TIFF ファイルを開きます。最初はすべてのページが選択されています。</string>
+    <string name="help_tip_tiff_extract_pages_step_2">選択をクリアして必要なページをタップするか、すべてのページを選択したままにしておきます。</string>
+    <string name="help_tip_tiff_extract_pages_step_3">出力形式を選択して保存します。さらなる圧縮損失を避けるには、PNG を使用してください。</string>
 </resources>
