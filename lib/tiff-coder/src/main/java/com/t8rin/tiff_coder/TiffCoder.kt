@@ -192,6 +192,12 @@ object TiffCoder {
             bounds.inSampleSize = sampleSize
             bounds.inUseOrientationTag = applyOrientation
             bounds.inPreferredConfig = config
+            // Use the block reader when the full raster would exceed the decoder budget.
+            if (bounds.outImageOrientation == Orientation.TOP_LEFT &&
+                bounds.outWidth.toLong() * bounds.outHeight > MAX_DECODE_BYTES / 4
+            ) {
+                bounds.inDecodeArea = DecodeArea(0, 0, bounds.outWidth, bounds.outHeight)
+            }
             val decoded = runCatching { decodeLocalFile(file, bounds) }.getOrNull() ?: return null
             if (Build.VERSION.SDK_INT >= 29) {
                 color?.profile?.let(::readColorSpace)?.let { space ->

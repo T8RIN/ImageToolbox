@@ -43,6 +43,7 @@ internal class PagerRegionDecoder(
     val rotation: Int = 0,
     val flipped: Boolean = false,
     val previewSample: Int = 1,
+    val largeJpeg: Boolean = false,
     val decode: (Rect, Int) -> Bitmap?
 ) {
     val rotated = rotation == 90 || rotation == 270
@@ -65,11 +66,13 @@ internal suspend fun withPagerDecoder(
     }
 
     val resolver = appContext.contentResolver
+    val jpeg: Boolean
     val decoder = resolver.openInputStream(uri)?.buffered()?.use { input ->
         val header = ByteArray(12)
         input.mark(header.size)
         if (input.read(header) != header.size) return
         input.reset()
+        jpeg = header[0] == 0xff.toByte() && header[1] == 0xd8.toByte()
 
         val extension = when {
             header.decodeToString(0, 8) == "AT&TFORM" -> ".djvu"
@@ -105,7 +108,19 @@ internal suspend fun withPagerDecoder(
             return
         }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        // A stream makes Android copy the entire encoded image before the first region.
+        val fileDecoder = runCatching {
+            resolver.openFileDescriptor(uri, "r")?.use { descriptor ->
+                if (descriptor.statSize <= 0) return@use null
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    BitmapRegionDecoder.newInstance(descriptor)
+                } else {
+                    @Suppress("DEPRECATION")
+                    BitmapRegionDecoder.newInstance(descriptor.fileDescriptor, false)
+                }
+            }
+        }.getOrNull()
+        fileDecoder ?: if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             BitmapRegionDecoder.newInstance(input)
         } else {
             @Suppress("DEPRECATION")
@@ -119,7 +134,8 @@ internal suspend fun withPagerDecoder(
             width = decoder.width,
             height = decoder.height,
             rotation = exif?.rotationDegrees ?: 0,
-            flipped = exif?.isFlipped == true
+            flipped = exif?.isFlipped == true,
+            largeJpeg = jpeg && decoder.width.toLong() * decoder.height > 64_000_000
         ) { region, sample ->
             decoder.decodeRegion(region, BitmapFactory.Options().apply { inSampleSize = sample })
         }

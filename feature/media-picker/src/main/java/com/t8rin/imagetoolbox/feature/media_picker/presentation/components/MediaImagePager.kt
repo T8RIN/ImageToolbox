@@ -86,7 +86,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
-import coil3.Image
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.ArrowBack
@@ -108,6 +107,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.image.ImageViewerError
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImageViewerHistogram
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImageViewerTitle
 import com.t8rin.imagetoolbox.core.ui.widget.image.MetadataPreviewButton
+import com.t8rin.imagetoolbox.core.ui.widget.image.PagerPreview
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.image.TiffPageSelector
 import com.t8rin.imagetoolbox.core.ui.widget.image.pagerRegions
@@ -201,6 +201,7 @@ internal fun MediaImagePager(
                     media.size
                 }
             )
+            var currentPreview by remember { mutableStateOf<PagerPreview?>(null) }
             var imageColorInfo by remember { mutableStateOf<Pair<String, ImageColorInfo>?>(null) }
             val progress by remember(draggableState) {
                 derivedStateOf {
@@ -254,12 +255,14 @@ internal fun MediaImagePager(
                         val model = media.getOrNull(page)?.uri
                         val tiff = tiffDocuments[page]
                         val image = tiff?.model ?: model
-                        var preview by remember(image) { mutableStateOf<Image?>(null) }
+                        var preview by remember(image) { mutableStateOf<PagerPreview?>(null) }
                         val isImageLoaded = preview != null
                         var pageColorInfo by remember(model) { mutableStateOf<ImageColorInfo?>(null) }
                         if (page == pagerState.currentPage) {
                             val colorInfo = pageColorInfo
+                            val pagePreview = preview
                             SideEffect {
+                                currentPreview = pagePreview
                                 imageColorInfo =
                                     if (model != null && colorInfo != null) model to colorInfo else null
                             }
@@ -308,7 +311,6 @@ internal fun MediaImagePager(
                                 .pagerRegions(
                                     model = image,
                                     preview = preview,
-                                    zoomState = zoomState,
                                     enabled = visible && page == pagerState.currentPage
                                 ),
                             enableUltraHDRSupport = visible && page == pagerState.currentPage,
@@ -321,7 +323,7 @@ internal fun MediaImagePager(
                                 model?.let(imageErrorPages::remove)
                             },
                             onSuccess = {
-                                preview = it.result.image
+                                preview = PagerPreview(it, zoomState)
                                 pageColorInfo = it.result.image.colorInfo()
                                 tiff?.onLoaded(it.result)
                                 model?.let(imageErrorPages::remove)
@@ -517,7 +519,12 @@ internal fun MediaImagePager(
                             val tiff = tiffDocuments[histogramPage]
                             if (histogramUri != null && histogramUri !in imageErrorPages) {
                                 ImageViewerHistogram(
-                                    model = if (tiff != null) tiff.histogramBitmap else histogramUri,
+                                    preview = currentPreview,
+                                    model = when {
+                                        tiff != null -> tiff.histogramBitmap
+                                        histogramPage == pagerState.currentPage -> currentPreview?.histogramModel
+                                        else -> null
+                                    },
                                     modifier = Modifier.graphicsLayer {
                                         compositingStrategy = CompositingStrategy.Offscreen
                                     }

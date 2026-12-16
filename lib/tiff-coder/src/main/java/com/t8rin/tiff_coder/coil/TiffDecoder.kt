@@ -53,7 +53,7 @@ class TiffDecoder private constructor(
         val sourceWidth = bounds.outWidth
         val sourceHeight = bounds.outHeight
         val [targetWidth, targetHeight] = targetDimensions(sourceWidth, sourceHeight)
-        if (targetWidth.toLong() * targetHeight > MAX_PIXELS) return null
+        if (targetWidth.toLong() * targetHeight > TiffCoder.MAX_DECODE_BYTES / 4) return null
         if (bounds.outTileWidth > 0 && bounds.outDirectoryCount > 1 && options.size != Size.ORIGINAL) {
             val page = options.tiffPage
             val end =
@@ -67,7 +67,6 @@ class TiffDecoder private constructor(
                 bounds = level
             }
         }
-        if (bounds.outWidth.toLong() * bounds.outHeight > MAX_PIXELS) return null
         val sampleSize = DecodeUtils.calculateInSampleSize(
             srcWidth = bounds.outWidth,
             srcHeight = bounds.outHeight,
@@ -132,10 +131,6 @@ class TiffDecoder private constructor(
             val file = runCatching { result.source.file().toFile() }.getOrNull() ?: return null
             return if (TiffCoder.isTiff(file)) TiffDecoder(file, options) else null
         }
-    }
-
-    private companion object {
-        const val MAX_PIXELS = 100_000_000L
     }
 }
 

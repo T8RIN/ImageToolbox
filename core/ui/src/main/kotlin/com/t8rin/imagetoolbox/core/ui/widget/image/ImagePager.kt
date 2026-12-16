@@ -79,7 +79,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import coil3.Image
 import com.t8rin.imagetoolbox.core.domain.model.ExtraDataType
 import com.t8rin.imagetoolbox.core.domain.utils.humanFileSize
 import com.t8rin.imagetoolbox.core.resources.Icons
@@ -187,6 +186,7 @@ fun ImagePager(
                     uris?.size ?: 0
                 }
             )
+            var currentPreview by remember { mutableStateOf<PagerPreview?>(null) }
             var imageColorInfo by remember { mutableStateOf<Pair<Uri, ImageColorInfo>?>(null) }
             LaunchedEffect(pagerState.currentPage) {
                 onUriSelected(
@@ -243,12 +243,14 @@ fun ImagePager(
                         val uri = uris?.getOrNull(page)
                         val tiff = tiffDocuments[page]
                         val model = tiff?.model ?: uri?.let { imageModel(it, page) }
-                        var preview by remember(model) { mutableStateOf<Image?>(null) }
+                        var preview by remember(model) { mutableStateOf<PagerPreview?>(null) }
                         val isImageLoaded = preview != null
                         var pageColorInfo by remember(uri) { mutableStateOf<ImageColorInfo?>(null) }
                         if (page == pagerState.currentPage) {
                             val colorInfo = pageColorInfo
+                            val pagePreview = preview
                             SideEffect {
+                                currentPreview = pagePreview
                                 imageColorInfo =
                                     if (uri != null && colorInfo != null) uri to colorInfo else null
                             }
@@ -297,7 +299,6 @@ fun ImagePager(
                                 .pagerRegions(
                                     model = model,
                                     preview = preview,
-                                    zoomState = zoomState,
                                     enabled = visible && page == pagerState.currentPage
                                 ),
                             enableUltraHDRSupport = visible && page == pagerState.currentPage,
@@ -310,7 +311,7 @@ fun ImagePager(
                                 imageErrorPages.remove(page)
                             },
                             onSuccess = {
-                                preview = it.result.image
+                                preview = PagerPreview(it, zoomState)
                                 pageColorInfo = it.result.image.colorInfo()
                                 tiff?.onLoaded(it.result)
                                 imageErrorPages.remove(page)
@@ -446,10 +447,9 @@ fun ImagePager(
                             }
                             if (showBottomHist) {
                                 ImageViewerHistogram(
+                                    preview = currentPreview,
                                     model = if (tiffPages != null) tiffPages.histogramBitmap
-                                    else uris?.getOrNull(pagerState.currentPage)?.let {
-                                        imageModel(it, pagerState.currentPage)
-                                    }
+                                    else currentPreview?.histogramModel
                                 )
                             } else {
                                 Spacer(Modifier.height(50.dp))

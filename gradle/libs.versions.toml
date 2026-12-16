@@ -22,7 +22,7 @@ aire = "0.18.1"
 jixelCoder = "3.0.0-alpha12"
 jxlCoder = "2.6.2"
 jpegliCoder = "1.0.2"
-tiffDecoder = "1.1.0"
+tiffDecoder = "1.1.1"
 
 tesseract = "4.9.0"
 material3 = "1.5.0"

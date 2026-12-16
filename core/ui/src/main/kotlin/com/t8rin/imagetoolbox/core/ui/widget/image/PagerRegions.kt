@@ -25,7 +25,6 @@ import android.graphics.RectF
 import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,46 +38,48 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
 import coil3.BitmapImage
-import coil3.Image
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
-import net.engawapg.lib.zoomable.ZoomState
 import kotlin.math.abs
 
 @Composable
 fun Modifier.pagerRegions(
     model: Any?,
-    preview: Image?,
-    zoomState: ZoomState,
+    preview: PagerPreview?,
     enabled: Boolean
 ): Modifier {
-    if (!enabled || model == null || preview !is BitmapImage) return this
-    val zoomed by remember(zoomState) { derivedStateOf { zoomState.scale > 1.01f } }
-    if (!zoomed) return this
+    if (!enabled || preview == null) return this
+    val modifier = onSizeChanged { preview.viewport = it }
+    if (!preview.zoomed) return modifier
+    val bitmap = (preview.image as? BitmapImage)?.bitmap ?: return modifier
+    if (model == null || Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) return modifier
 
-    val bitmap = preview.bitmap
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && bitmap.hasGainmap()) return this
-
-    var size by remember { mutableStateOf(IntSize.Zero) }
-    var region by remember(model, bitmap, size) { mutableStateOf<PagerRegion?>(null) }
+    val viewport = preview.viewport
+    var region by remember(model, preview, viewport) { mutableStateOf<PagerRegion?>(null) }
     val paint = remember { Paint(Paint.FILTER_BITMAP_FLAG) }
 
-    LaunchedEffect(model, bitmap, size, zoomState) {
-        val viewport = size
+    LaunchedEffect(model, preview, viewport) {
         if (viewport == IntSize.Zero) return@LaunchedEffect
 
         withContext(Dispatchers.IO) {
+            preview.loading = true
             runCatching {
                 withPagerDecoder(model) { decoder ->
-                    decoder.observeRegions(viewport, zoomState, bitmap) { region = it }
+                    preview.loading = false
+                    decoder.observeRegions(viewport, preview, bitmap) { region = it }
                 }
             }
+            if (currentCoroutineContext().isActive) preview.loading = false
         }
     }
 
-    return onSizeChanged { size = it }.drawWithContent {
+    return modifier.drawWithContent {
         val detail = region ?: return@drawWithContent drawContent()
         val rect = detail.destination
         clipRect(rect.left, rect.top, rect.right, rect.bottom, ClipOp.Difference) {
@@ -88,16 +89,17 @@ fun Modifier.pagerRegions(
     }
 }
 
+@OptIn(FlowPreview::class)
 private suspend fun PagerRegionDecoder.observeRegions(
     viewport: IntSize,
-    zoomState: ZoomState,
-    preview: Bitmap,
+    preview: PagerPreview,
+    bitmap: Bitmap,
     onRegion: (PagerRegion?) -> Unit
 ) {
     val displayWidth = if (rotated) height else width
     val displayHeight = if (rotated) width else height
     val ratio = displayWidth.toFloat() / displayHeight
-    if (abs(preview.width - ratio * preview.height) > maxOf(1f, ratio)) return
+    if (abs(bitmap.width - ratio * bitmap.height) > maxOf(1f, ratio)) return
 
     val fit = minOf(
         viewport.width.toFloat() / displayWidth,
@@ -111,14 +113,12 @@ private suspend fun PagerRegionDecoder.observeRegions(
     }
     val inverse = Matrix()
     transform.invert(inverse)
-    val previewWidth = minOf(preview.width, displayWidth / previewSample)
+    val previewWidth = minOf(bitmap.width, displayWidth / previewSample)
     var current: PagerRegion? = null
 
     snapshotFlow {
-        val scale = zoomState.scale
-        val left = (viewport.width * (scale - 1) / 2 - zoomState.offsetX) / scale
-        val top = (viewport.height * (scale - 1) / 2 - zoomState.offsetY) / scale
-        val visible = RectF(left, top, left + viewport.width / scale, top + viewport.height / scale)
+        val scale = preview.zoomState.scale
+        val visible = preview.visibleBounds(viewport)
         inverse.mapRect(visible)
         val sample = (1.5f / (fit * scale)).toInt().coerceAtLeast(1).takeHighestOneBit()
         val bounds = Rect()
@@ -126,6 +126,9 @@ private suspend fun PagerRegionDecoder.observeRegions(
         if (displayWidth / sample > previewWidth && bounds.intersect(0, 0, width, height)) {
             bounds to sample
         } else null
+    }.debounce { request ->
+        // Avoid starting a long sequential JPEG scan at every intermediate zoom level.
+        if (largeJpeg && request != null) 90L else 0L
     }.conflate().collect { request ->
         if (request == null) {
             current = null
@@ -137,9 +140,13 @@ private suspend fun PagerRegionDecoder.observeRegions(
 
         // Keep a margin so small pans can reuse the same decoded pixels.
         val region = Rect(bounds)
-        region.inset(-128 * sample, -128 * sample)
+        val margin = if (largeJpeg) 384 else 128
+        region.inset(-margin * sample, -margin * sample)
         if (!region.intersect(0, 0, width, height)) return@collect
-        val detail = runInterruptible { decode(region, sample) } ?: return@collect
+        preview.loading = true
+        val detail = runInterruptible { decode(region, sample) }
+        preview.loading = false
+        if (detail == null) return@collect
         detail.prepareToDraw()
         current = PagerRegion(detail, region, sample, transform)
         onRegion(current)
