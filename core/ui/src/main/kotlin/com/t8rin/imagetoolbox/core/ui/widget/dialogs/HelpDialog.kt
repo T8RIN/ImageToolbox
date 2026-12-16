@@ -15,28 +15,56 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.core.filters.presentation.widget
+package com.t8rin.imagetoolbox.core.ui.widget.dialogs
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.resources.icons.Info
+import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
 
 @Composable
-internal fun FilterHelpDialog(
-    filter: UiFilter<*>,
+fun HelpIconButton(
+    @StringRes title: Int,
+    @StringRes description: Int
+) {
+    var showHelp by rememberSaveable(title) { mutableStateOf(false) }
+
+    EnhancedIconButton(onClick = { showHelp = true }) {
+        Icon(
+            imageVector = Icons.Outlined.Info,
+            contentDescription = stringResource(R.string.help_tips)
+        )
+    }
+
+    HelpDialog(
+        title = title,
+        description = description,
+        visible = showHelp,
+        onDismiss = { showHelp = false }
+    )
+}
+
+@Composable
+fun HelpDialog(
+    @StringRes title: Int,
+    @StringRes description: Int,
     visible: Boolean,
     onDismiss: () -> Unit
 ) {
@@ -46,11 +74,11 @@ internal fun FilterHelpDialog(
         icon = {
             Icon(imageVector = Icons.Outlined.Info, contentDescription = null)
         },
-        title = { Text(packedStringResource(filter.title)) },
+        title = { Text(packedStringResource(title)) },
         text = {
             val scrollState = rememberScrollState()
             Text(
-                text = packedStringResource(filter.helpDescription),
+                text = packedStringResource(description),
                 modifier = Modifier
                     .fillMaxWidth()
                     .fadingEdges(

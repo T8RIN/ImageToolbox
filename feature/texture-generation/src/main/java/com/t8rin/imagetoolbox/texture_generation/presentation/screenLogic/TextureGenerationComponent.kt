@@ -51,6 +51,7 @@ import com.t8rin.imagetoolbox.texture_generation.domain.TextureFavoritesReposito
 import com.t8rin.imagetoolbox.texture_generation.domain.TextureGenerator
 import com.t8rin.imagetoolbox.texture_generation.domain.model.TextureFilterType
 import com.t8rin.imagetoolbox.texture_generation.domain.model.TextureParams
+import com.t8rin.imagetoolbox.texture_generation.domain.model.withDefaultsFor
 import com.t8rin.imagetoolbox.texture_generation.presentation.screenLogic.TextureGenerationComponent.HistorySnapshot
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -60,6 +61,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 
 class TextureGenerationComponent @AssistedInject internal constructor(
+    @Assisted preset: String?,
     @Assisted componentContext: ComponentContext,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
@@ -79,7 +81,11 @@ class TextureGenerationComponent @AssistedInject internal constructor(
     private val _previewBitmap: MutableState<Bitmap?> = mutableStateOf(null)
     val previewBitmap: Bitmap? by _previewBitmap
 
-    private val _textureParams: MutableState<TextureParams> = mutableStateOf(TextureParams.Default)
+    private val _textureParams = mutableStateOf(
+        TextureFilterType.entries.firstOrNull { it.name == preset }?.let {
+            TextureParams.Default.withDefaultsFor(it)
+        } ?: TextureParams.Default
+    )
     val textureParams: TextureParams by _textureParams
 
     private val _textureSize: MutableState<IntegerSize> = mutableStateOf(IntegerSize(1000, 1000))
@@ -329,6 +335,7 @@ class TextureGenerationComponent @AssistedInject internal constructor(
     @AssistedFactory
     fun interface Factory {
         operator fun invoke(
+            preset: String?,
             componentContext: ComponentContext,
             onGoBack: () -> Unit,
             onNavigate: (Screen) -> Unit,

@@ -41,7 +41,7 @@ internal fun FastNoiseParams(
     val config = value.textureFilterType.fastNoiseConfig()
 
     ParamColumn {
-        val showScale = value.textureFilterType != TextureFilterType.RingedPlanet
+        val showScale = value.textureFilterType.hasNoiseScale
 
         if (showScale) {
             FloatParam(
@@ -120,6 +120,18 @@ internal fun FastNoiseParams(
             }
         )
     }
+}
+
+private val TextureFilterType.hasNoiseScale: Boolean
+    get() = this != TextureFilterType.RingedPlanet
+
+internal fun TextureFilterType.fastNoiseTitles(): List<Int> = buildList {
+    val config = fastNoiseConfig()
+    if (hasNoiseScale) add(R.string.scale)
+    config.values.mapNotNullTo(this) { it?.title }
+    addAll(config.colors)
+    if (config.showSeed) add(R.string.seed)
+    add(R.string.palette)
 }
 
 private data class FastNoiseConfig(

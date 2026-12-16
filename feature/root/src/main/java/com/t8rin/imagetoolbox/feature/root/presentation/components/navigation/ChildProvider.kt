@@ -666,8 +666,9 @@ internal class ChildProvider @Inject constructor(
             )
         )
 
-        Screen.TextureGeneration -> TextureGeneration(
+        is Screen.TextureGeneration -> TextureGeneration(
             textureGenerationComponentFactory(
+                preset = config.preset,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::navigateTo,

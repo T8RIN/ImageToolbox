@@ -42,7 +42,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil3.request.ImageRequest
 import coil3.request.error
@@ -55,11 +54,11 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Bookmark
 import com.t8rin.imagetoolbox.core.resources.icons.BookmarkRemove
-import com.t8rin.imagetoolbox.core.resources.icons.Info
 import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.LocalFilterPreviewModelProvider
+import com.t8rin.imagetoolbox.core.ui.widget.dialogs.HelpIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.core.utils.appContext
@@ -84,8 +83,6 @@ internal fun FilterSelectionItem(
     onCubeLutDownloadRequest: (forceUpdate: Boolean, downloadOnlyNewData: Boolean) -> Unit = { _, _ -> }
 ) {
     val previewModel = LocalFilterPreviewModelProvider.current.preview
-    var showHelp by rememberSaveable(filter.title) { mutableStateOf(false) }
-
     var showDownloadDialog by rememberSaveable {
         mutableStateOf(false)
     }
@@ -131,12 +128,10 @@ internal fun FilterSelectionItem(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.offset(8.dp)
             ) {
-                EnhancedIconButton(onClick = { showHelp = true }) {
-                    Icon(
-                        imageVector = Icons.Outlined.Info,
-                        contentDescription = stringResource(R.string.help_tips)
-                    )
-                }
+                HelpIconButton(
+                    title = filter.title,
+                    description = filter.helpDescription
+                )
                 EnhancedIconButton(
                     onClick = onToggleFavorite
                 ) {
@@ -180,12 +175,6 @@ internal fun FilterSelectionItem(
                 onClick = onClick
             )
         }
-    )
-
-    FilterHelpDialog(
-        filter = filter,
-        visible = showHelp,
-        onDismiss = { showHelp = false }
     )
 
     CubeLutDownloadDialog(

@@ -29,8 +29,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,6 +42,7 @@ import com.t8rin.imagetoolbox.core.domain.utils.roundTo
 import com.t8rin.imagetoolbox.core.domain.utils.trimTrailingZero
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.AutoAwesome
 import com.t8rin.imagetoolbox.core.resources.icons.AutoFixHigh
 import com.t8rin.imagetoolbox.core.resources.icons.Bolt
 import com.t8rin.imagetoolbox.core.resources.icons.BrokenImageAlt
@@ -70,10 +69,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.other.ModelBadge
 import com.t8rin.imagetoolbox.core.ui.widget.other.ModelRamBadge
-import com.t8rin.imagetoolbox.core.utils.appContext
-import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralConstants
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
-import java.io.File
 
 fun NeuralModel.Type.title(): Int = when (this) {
     NeuralModel.Type.DE_JPEG -> R.string.type_dejpeg
@@ -87,6 +83,7 @@ fun NeuralModel.Type.title(): Int = when (this) {
     NeuralModel.Type.REMOVE_BG -> R.string.type_removebg
     NeuralModel.Type.STYLE_TRANSFER -> R.string.type_style_transfer
     NeuralModel.Type.DEPTH -> R.string.type_depth
+    NeuralModel.Type.DIFFUSION -> R.string.diffusion
     NeuralModel.Type.AI_DETECTION -> R.string.type_ai_detection
 }
 
@@ -102,6 +99,7 @@ fun NeuralModel.Type.icon(): ImageVector = when (this) {
     NeuralModel.Type.REMOVE_BG -> Icons.Rounded.Eraser
     NeuralModel.Type.STYLE_TRANSFER -> Icons.Rounded.Palette
     NeuralModel.Type.DEPTH -> Icons.Rounded.Gradient
+    NeuralModel.Type.DIFFUSION -> Icons.Rounded.AutoAwesome
     NeuralModel.Type.AI_DETECTION -> Icons.Rounded.ImageSearch
 }
 
@@ -225,16 +223,8 @@ fun NeuralModelSizeBadge(
             else onSurfaceVariant
         }
 
-        val modelFile by remember(model.name) {
-            derivedStateOf {
-                File(File(appContext.filesDir, NeuralConstants.DIR), model.name)
-            }
-        }
-        val size by remember(model.downloadSize, modelFile) {
-            derivedStateOf {
-                modelFile.length().takeIf { it > 0 }?.let(::humanFileSize)
-                    ?: humanFileSize(model.downloadSize)
-            }
+        val size = remember(model.downloadSize, model.installedSize) {
+            humanFileSize(model.installedSize ?: model.downloadSize)
         }
 
         Box(
@@ -242,7 +232,7 @@ fun NeuralModelSizeBadge(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = if (modelFile.exists()) {
+                imageVector = if (model.installedSize != null) {
                     Icons.Rounded.File
                 } else {
                     Icons.Rounded.Cloud

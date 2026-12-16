@@ -1,6 +1,6 @@
 /*
  * ImageToolbox is an image editor for android
- * Copyright (c) 2024 T8RIN (Malik Mukhametzyanov)
+ * Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,9 +17,12 @@
 
 package com.t8rin.imagetoolbox.core.ui.widget.text
 
+import android.view.WindowManager
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.ime
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -34,11 +37,18 @@ fun isKeyboardVisibleAsState(): State<Boolean> {
 }
 
 @Composable
-fun KeyboardFocusHandler() {
-    val focus = LocalFocusManager.current
-    val isKeyboardVisible by isKeyboardVisibleAsState()
-
-    LaunchedEffect(isKeyboardVisible) {
-        if (!isKeyboardVisible) focus.clearFocus()
+fun DisableSoftInputAdjustment() {
+    val window = LocalActivity.current?.window
+    DisposableEffect(window) {
+        val previousMode = window?.attributes?.softInputMode?.let {
+            // Android keeps the current adjustment when restoring an unspecified mode.
+            if (it and WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST == 0) {
+                it or WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN
+            } else it
+        }
+        window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
+        onDispose {
+            previousMode?.let { window.setSoftInputMode(it) }
+        }
     }
 }

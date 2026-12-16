@@ -21,7 +21,7 @@ import android.net.Uri
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 
 data class AiToolsPreviewResult(
-    val originalUri: Uri,
+    val originalUri: Uri?,
     val cachedUri: Uri,
     val imageInfo: ImageInfo
 )

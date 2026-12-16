@@ -22,6 +22,7 @@ package com.t8rin.imagetoolbox.feature.ai_tools.domain.model
 import com.t8rin.imagetoolbox.core.domain.HF_MODEL_PATH
 import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.neural_tools.diffusion.DiffusionModel
 
 data class NeuralModel(
     private val downloadLink: String,
@@ -34,8 +35,11 @@ data class NeuralModel(
     val recommendedRamGb: Int?,
     val checksum: String? = null,
     val aiDetectionContract: AiDetectionContract? = null,
-    val fixedTileSize: Int? = null
+    val fixedTileSize: Int? = null,
+    val diffusion: DiffusionModel? = null,
+    val installedSize: Long? = null
 ) {
+    val canGenerate = diffusion?.canGenerate == true
     val isStyleTransfer = type == Type.STYLE_TRANSFER
     val isOptimizationStyleTransfer = name == OPTIMIZATION_STYLE_TRANSFER_MODEL_NAME
     val isFaceRestoration = name == "gfpgan_v1.4.onnx"
@@ -50,7 +54,7 @@ data class NeuralModel(
     val isAiDetector = type == Type.AI_DETECTION && aiDetectionContract != null
 
     val isNonChunkable =
-        name.contains("ddcolor") || type == Type.REMOVE_BG || isWatermarkRemover ||
+        diffusion != null || name.contains("ddcolor") || type == Type.REMOVE_BG || isWatermarkRemover ||
                 isUvDocUnwarper || isStyleTransfer || type == Type.DEPTH || isAiDetector ||
                 isDocShadow || isScratchRemoval || isInformativeDrawing || isFaceRestoration ||
                 name == "dehazeformer_t.onnx"
@@ -63,7 +67,7 @@ data class NeuralModel(
 
     enum class Type {
         UPSCALE, REMOVE_BG, COLORIZE, DE_JPEG, DENOISE, ARTIFACTS, ENHANCE, ANIME, SCANS,
-        STYLE_TRANSFER, DEPTH, AI_DETECTION
+        STYLE_TRANSFER, DEPTH, AI_DETECTION, DIFFUSION
     }
 
     sealed interface Speed {
@@ -1595,6 +1599,127 @@ data class NeuralModel(
                     recommendedRamGb = 4,
                     speed = Speed.Normal(1.260f),
                     checksum = "ef451889f4744d3d5ab47b82c16b7ffe3f15d2233c7aa77dfd4773fd8221b508"
+                ),
+                NeuralModel(
+                    downloadLink = res("diffusion/realvis51-inpaint-int8-onnx.zip"),
+                    title = "Realistic Vision 5.1 Inpainting",
+                    description = R.string.model_realvis,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.RealVis.downloadSize,
+                    recommendedRamGb = 6,
+                    speed = Speed.VerySlow(33.103f),
+                    checksum = "01f54e5eda053f3b77f39e11814198447896f7c0952f93b113153b497eff603f",
+                    diffusion = DiffusionModel.RealVis
+                ),
+                NeuralModel(
+                    downloadLink = res("diffusion/epicrealism-int8-onnx.zip"),
+                    title = "epiCRealism",
+                    description = R.string.model_epic,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.EpicRealism.downloadSize,
+                    recommendedRamGb = 6,
+                    speed = Speed.VerySlow(31.967f),
+                    checksum = "995002e681cc48312e0b1bc0466d6183a89b86971499f690dadab6549e8f00c5",
+                    diffusion = DiffusionModel.EpicRealism
+                ),
+                NeuralModel(
+                    downloadLink = res("diffusion/dreamshaper-8-int8-onnx.zip"),
+                    title = "DreamShaper 8",
+                    description = R.string.model_dreamshaper,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.DreamShaper.downloadSize,
+                    recommendedRamGb = 6,
+                    speed = Speed.VerySlow(54.434f),
+                    checksum = "007c3fb77437cbcfe2cb53d682d1d3969cf1805f8f356e4260bee9122886724a",
+                    diffusion = DiffusionModel.DreamShaper
+                ),
+                NeuralModel(
+                    downloadLink = res("diffusion/anything-v5-int8-onnx.zip"),
+                    title = "Anything V5",
+                    description = R.string.model_anything,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.Anything.downloadSize,
+                    recommendedRamGb = 6,
+                    speed = Speed.VerySlow(30.591f),
+                    checksum = "edbed6584b6deb5fe9ee153ca23cb213827ad01659c1d0dec0d5b373db4d9d7f",
+                    diffusion = DiffusionModel.Anything
+                ),
+                NeuralModel(
+                    downloadLink = res("diffusion/absolutereality-181-int8-onnx.zip"),
+                    title = "AbsoluteReality 1.8.1",
+                    description = R.string.model_absolute_reality,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.AbsoluteReality.downloadSize,
+                    recommendedRamGb = 6,
+                    speed = Speed.VerySlow(17.288f),
+                    checksum = "4715b2c61c3e1fed1d1e5d68e9595348f924df390489157807eca04b7b7be031",
+                    diffusion = DiffusionModel.AbsoluteReality
+                ),
+                NeuralModel(
+                    downloadLink = res("diffusion/chilloutmix-ni-int8-onnx.zip"),
+                    title = "ChilloutMix Ni",
+                    description = R.string.model_chillout_mix,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.ChilloutMix.downloadSize,
+                    recommendedRamGb = 6,
+                    speed = Speed.VerySlow(17.486f),
+                    checksum = "668fe8f8c1e78ab5d4099e683844f4c08d37e2123c8f06689287e18cff90a652",
+                    diffusion = DiffusionModel.ChilloutMix
+                ),
+                NeuralModel(
+                    downloadLink = res("diffusion/qteamix-omega-int8-onnx.zip"),
+                    title = "QteaMix Omega",
+                    description = R.string.model_qtea_mix,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.QteaMix.downloadSize,
+                    recommendedRamGb = 6,
+                    speed = Speed.VerySlow(18.780f),
+                    checksum = "0bc28adc5745e13b91886ff85608c52b0064da190ae7fe78c46940f9ab513e32",
+                    diffusion = DiffusionModel.QteaMix
+                ),
+                NeuralModel(
+                    downloadLink = res("diffusion/cuteyukimix-kemiaomiao-int8-onnx.zip"),
+                    title = "CuteYukiMix Kemiaomiao",
+                    description = R.string.model_cute_yuki_mix,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.CuteYukiMix.downloadSize,
+                    recommendedRamGb = 6,
+                    speed = Speed.VerySlow(18.545f),
+                    checksum = "c6f1e62a70722b721ba03ba3c4dfcbfb17bc3af8540ae6cbba4268d9069f0e4d",
+                    diffusion = DiffusionModel.CuteYukiMix
+                ),
+                NeuralModel(
+                    downloadLink = res("diffusion/powerpaint-v1-int8-onnx.zip"),
+                    title = "PowerPaint v1",
+                    description = R.string.model_power_paint,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.PowerPaint.downloadSize,
+                    recommendedRamGb = 6,
+                    speed = Speed.VerySlow(31.809f),
+                    checksum = "59c964ca981d65c58a8cf19785cb466c8573dec51b358f68e3b7013b400c785a",
+                    diffusion = DiffusionModel.PowerPaint
+                ),
+                NeuralModel(
+                    downloadLink = res("diffusion/sdxl-lightning-4step-int8-onnx.zip"),
+                    title = "SDXL-Lightning 4-step",
+                    description = R.string.model_sdxl_lightning,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.SdxlLightning.downloadSize,
+                    recommendedRamGb = 8,
+                    speed = Speed.VerySlow(58.414f),
+                    checksum = "16b0b097a4635d09e25a21f206833c50b74365eea0fc0aa4339b9a219a6bcb38",
+                    diffusion = DiffusionModel.SdxlLightning
+                ),
+                NeuralModel(
+                    downloadLink = res("diffusion/sdxl-inpainting-0-1-int8-onnx.zip"),
+                    title = "SDXL Inpainting 0.1",
+                    description = R.string.model_sdxl_inpainting,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.SdxlInpainting.downloadSize,
+                    recommendedRamGb = 8,
+                    speed = Speed.VerySlow(255.498f),
+                    checksum = "9dbb217be041109e768909413dbfa8e372032237cefbb987c8b0176c8a426c9a",
+                    diffusion = DiffusionModel.SdxlInpainting
                 )
             ).sortedBy { it.type?.ordinal }
         }
@@ -1605,7 +1730,10 @@ data class NeuralModel(
 
         internal fun forImport(filename: String?, checksum: String, size: Long): NeuralModel {
             require(size > 0) { "Empty model file" }
-            entries.find { it.checksum == checksum }?.let { return it }
+            entries.find { it.checksum == checksum }?.let {
+                require(it.diffusion == null) { "Import ${it.name} as a ZIP archive" }
+                return it
+            }
             val name = filename.orEmpty().substringAfterLast('/').substringAfterLast('\\')
             val known = find(name)
             if (known != null) {

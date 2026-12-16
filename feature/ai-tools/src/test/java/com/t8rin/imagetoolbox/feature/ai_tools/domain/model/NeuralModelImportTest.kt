@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.domain.model
 
+import com.t8rin.neural_tools.diffusion.DiffusionModel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
@@ -32,6 +33,29 @@ class NeuralModelImportTest {
         assertSame(model, NeuralModel.forImport("copy.onnx", model.checksum!!, model.downloadSize))
         assertThrows(IllegalArgumentException::class.java) {
             NeuralModel.forImport(model.name, unknown, model.downloadSize)
+        }
+    }
+
+    @Test
+    fun diffusionArchivesMatchTheCatalogAndRequireZipImport() {
+        val models = NeuralModel.entries.filter { it.type == NeuralModel.Type.DIFFUSION }
+        assertEquals(
+            DiffusionModel.entries - DiffusionModel.PowerPaintV2,
+            models.map { it.diffusion })
+        assertEquals(
+            listOf(DiffusionModel.PowerPaint, DiffusionModel.SdxlInpainting),
+            models.filterNot { it.canGenerate }.map { it.diffusion }
+        )
+        for (model in models) {
+            val diffusion = requireNotNull(model.diffusion)
+            assertSame(model, NeuralModel.find("${diffusion.id}.zip"))
+            assertEquals(diffusion.downloadUrl, model.downloadUrl)
+            assertEquals(diffusion.title, model.title)
+            assertEquals(diffusion.downloadSize, model.downloadSize)
+            assertTrue(requireNotNull(model.speed).speedValue > 0f)
+            assertThrows(IllegalArgumentException::class.java) {
+                NeuralModel.forImport("copy.onnx", model.checksum!!, diffusion.archiveSize)
+            }
         }
     }
 

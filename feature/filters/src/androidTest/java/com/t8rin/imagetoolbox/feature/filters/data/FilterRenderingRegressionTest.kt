@@ -30,6 +30,7 @@ import com.t8rin.imagetoolbox.core.filters.domain.model.FilterValues
 import com.t8rin.imagetoolbox.core.filters.domain.model.enums.FadeSide
 import com.t8rin.imagetoolbox.core.filters.domain.model.enums.SpotHealMode
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiCinematicDreamFilter
+import com.t8rin.imagetoolbox.core.filters.presentation.model.UiDesqueezeFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiDreamPaintingFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiEqualizeHistogramPixelationFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiMightyDetailsFilter
@@ -62,6 +63,32 @@ class FilterRenderingRegressionTest {
         } finally {
             first.recycle()
             second.recycle()
+        }
+    }
+
+    @Test
+    fun desqueezeScalesOnlyTheSelectedAxis() = runBlocking {
+        val input = Bitmap.createBitmap(100, 80, Bitmap.Config.ARGB_8888)
+        val size = IntegerSize(input.width, input.height)
+        val filter = UiDesqueezeFilter()
+        val horizontal = provider.filterToTransformation(filter)
+        val vertical = provider.filterToTransformation(
+            UiDesqueezeFilter(filter.value.copy(factor = 1.33f, vertical = true))
+        )
+
+        try {
+            horizontal.transform(input, size).run {
+                assertEquals(160, width)
+                assertEquals(80, height)
+                recycle()
+            }
+            vertical.transform(input, size).run {
+                assertEquals(100, width)
+                assertEquals(106, height)
+                recycle()
+            }
+        } finally {
+            input.recycle()
         }
     }
 

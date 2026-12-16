@@ -33,6 +33,7 @@ import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.image.model.alphaContainedEntries
+import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
@@ -46,6 +47,7 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.CheckCircle
 import com.t8rin.imagetoolbox.core.resources.icons.Info
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
+import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
@@ -56,6 +58,7 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiToolsRepository
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.DepthEffect
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.DepthParams
+import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.DiffusionOptions
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.SavableNeuralParams
@@ -63,6 +66,7 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.withAuxiliaryImage
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiDetectionPreviewResult
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiToolsPreviewResult
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.NeuralSaveProgress
+import com.t8rin.neural_tools.diffusion.DiffusionParams
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -74,6 +78,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.stateIn
+import kotlin.math.roundToInt
 
 class AiToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
@@ -88,13 +93,7 @@ class AiToolsComponent @AssistedInject internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext) {
 
-    init {
-        debounce {
-            initialUris?.let(::updateUris)
-        }
-    }
-
-    private val _uris = mutableStateOf<List<Uri>?>(null)
+    private val _uris = mutableStateOf(initialUris)
     val uris by _uris
 
     private val _saveProgress: MutableState<NeuralSaveProgress?> = mutableStateOf(null)
@@ -111,20 +110,36 @@ class AiToolsComponent @AssistedInject internal constructor(
     val downloadedModels: StateFlow<List<NeuralModel>> = aiToolsRepository.downloadedModels
 
     val notDownloadedModels: StateFlow<List<NeuralModel>> = downloadedModels.map {
-        NeuralModel.entries - it.toSet()
+        val names = it.mapTo(hashSetOf(), NeuralModel::name)
+        NeuralModel.entries.filterNot { model -> model.name in names }
     }.stateIn(
         scope = componentScope,
         started = SharingStarted.Eagerly,
         initialValue = NeuralModel.entries
     )
 
-    val selectedModel: StateFlow<NeuralModel?> = aiToolsRepository.selectedModel
+    private val _isGenerator = mutableStateOf(false)
+    val isGenerator by _isGenerator
 
-    val isAiDetectionMode = selectedModel.map { it?.isAiDetector == true }.stateIn(
-        scope = componentScope,
-        started = SharingStarted.Eagerly,
-        initialValue = false
-    )
+    val selectedModel: StateFlow<NeuralModel?>
+        get() = if (isGenerator) aiToolsRepository.generatorModel else aiToolsRepository.selectedModel
+
+    fun openGenerator() {
+        _isGenerator.value = true
+    }
+
+    fun goBack() {
+        if (!initialUris.isNullOrEmpty() || !isGenerator && uris.isNullOrEmpty()) {
+            onGoBack()
+        } else {
+            _uris.value = null
+            _isGenerator.value = false
+            _diffusion.value = DiffusionOptions()
+            auxiliaryImage.value = null
+            customDepthMap.value = null
+            registerChangesCleared()
+        }
+    }
 
     private val _downloadProgresses: SnapshotStateMap<String, DownloadProgress> =
         mutableStateMapOf()
@@ -142,9 +157,54 @@ class AiToolsComponent @AssistedInject internal constructor(
     val depthParams by _depthParams
     private val auxiliaryImage = mutableStateOf<String?>(null)
     private val customDepthMap = mutableStateOf<String?>(null)
+    private val _diffusion = mutableStateOf(DiffusionOptions())
+    val diffusion by _diffusion
+
+    internal val powerPaintModel = DownloadableModelHolder(
+        scope = componentScope,
+        model = aiToolsRepository.powerPaintModel
+    )
+
+    fun setPowerPaint(value: Boolean) {
+        updateDiffusion(diffusion.copy(powerPaint = value))
+    }
+
+    fun updateGenerationSource(uri: Uri?) {
+        if (uri == null) {
+            updateDiffusion(diffusion.copy(sourceUri = null, size = DiffusionParams.DefaultSize))
+            return
+        }
+        componentScope.launch {
+            _isImageLoading.value = true
+            try {
+                val size = DiffusionParams.DefaultSize.width
+                val image = imageGetter.getImage(uri, size) ?: return@launch
+                val scale = size.toFloat() / maxOf(image.width, image.height)
+                updateDiffusion(
+                    diffusion.copy(
+                        sourceUri = uri.toString(),
+                        size = IntegerSize(
+                            width = (image.width * scale).roundToInt().coerceAtLeast(1),
+                            height = (image.height * scale).roundToInt().coerceAtLeast(1)
+                        )
+                    )
+                )
+            } finally {
+                _isImageLoading.value = false
+            }
+        }
+    }
+
+    fun updateDiffusion(value: DiffusionOptions) {
+        if (value == diffusion) return
+        _diffusion.value = value
+        registerChanges()
+    }
+
     val params: NeuralParams
         get() = savableParams.withAuxiliaryImage(auxiliaryImage.value).copy(
             customDepthMap = customDepthMap.value,
+            diffusion = diffusion,
             depthParams = depthParams
         )
     val styleUri: Uri?
@@ -186,7 +246,7 @@ class AiToolsComponent @AssistedInject internal constructor(
 
     fun selectModel(model: NeuralModel) {
         componentScope.launch {
-            aiToolsRepository.selectModel(model)
+            aiToolsRepository.selectModel(model, forGeneration = isGenerator)
             clearResults()
             registerChanges()
         }
@@ -197,7 +257,7 @@ class AiToolsComponent @AssistedInject internal constructor(
 
         downloadJobs[model.name] = componentScope.launch {
             aiToolsRepository
-                .downloadModel(model)
+                .downloadModel(model, forGeneration = isGenerator)
                 .onCompletion {
                     _downloadProgresses.remove(model.name)
                     downloadJobs.remove(model.name)
@@ -221,7 +281,7 @@ class AiToolsComponent @AssistedInject internal constructor(
             _isImageLoading.update { true }
 
             val result = runSuspendCatching {
-                aiToolsRepository.importModel(uri.toString())
+                aiToolsRepository.importModel(uri.toString(), forGeneration = isGenerator)
             }.getOrElse { SaveResult.Error.Exception(it) }
 
             when (result) {
@@ -248,7 +308,8 @@ class AiToolsComponent @AssistedInject internal constructor(
 
     fun deleteModel(model: NeuralModel) {
         componentScope.launch {
-            aiToolsRepository.deleteModel(model)
+            runSuspendCatching { aiToolsRepository.deleteModel(model) }
+                .onFailure(AppToastHost::showFailureToast)
         }
     }
 
@@ -389,7 +450,9 @@ class AiToolsComponent @AssistedInject internal constructor(
 
                 _saveProgress.updateNotNull {
                     it.copy(
-                        doneImages = it.doneImages + 1
+                        doneImages = it.doneImages + 1,
+                        doneChunks = 0,
+                        totalChunks = 0
                     )
                 }
             }
@@ -416,6 +479,43 @@ class AiToolsComponent @AssistedInject internal constructor(
             }
             onComplete(list)
             _saveProgress.update { null }
+        }
+    }
+
+    fun generateToPreview() {
+        val request = params
+        if (!isGenerator || !request.diffusion.canGenerate) return
+        val model = selectedModel.value?.diffusion ?: return
+        savingJob = trackProgress {
+            _saveProgress.value = NeuralSaveProgress(0, 1, 0, model.steps(request.diffusion.params))
+            try {
+                runSuspendCatching {
+                    val source = request.diffusion.sourceUri?.let {
+                        imageGetter.getImage(it, request.diffusion.size)
+                            ?: return@runSuspendCatching
+                    }
+                    val bitmap =
+                        aiToolsRepository.generateImage(source, aiProgressListener, request)
+                            ?: return@runSuspendCatching
+                    val info = ImageInfo(
+                        width = bitmap.width,
+                        height = bitmap.height,
+                        imageFormat = imageFormat ?: ImageFormat.Png.Lossless
+                    )
+                    val cached =
+                        checkNotNull(shareProvider.cacheImage(image = bitmap, imageInfo = info))
+                    _previewResults.value = listOf(
+                        AiToolsPreviewResult(
+                            request.diffusion.sourceUri?.toUri(),
+                            cached.toUri(),
+                            info
+                        )
+                    )
+                }.onFailure(AppToastHost::showFailureToast)
+            } finally {
+                aiToolsRepository.cleanup()
+                _saveProgress.value = null
+            }
         }
     }
 
@@ -484,7 +584,11 @@ class AiToolsComponent @AssistedInject internal constructor(
                     }
 
                 _saveProgress.updateNotNull {
-                    it.copy(doneImages = it.doneImages + 1)
+                    it.copy(
+                        doneImages = it.doneImages + 1,
+                        doneChunks = 0,
+                        totalChunks = 0
+                    )
                 }
             }
         } finally {
@@ -510,7 +614,7 @@ class AiToolsComponent @AssistedInject internal constructor(
                         sourceUri = preview.cachedUri.toString(),
                         saveTarget = ImageSaveTarget(
                             imageInfo = preview.imageInfo,
-                            originalUri = preview.originalUri.toString(),
+                            originalUri = (preview.originalUri ?: preview.cachedUri).toString(),
                             sequenceNumber = index + 1,
                             data = ByteArray(0)
                         ),
@@ -594,9 +698,9 @@ class AiToolsComponent @AssistedInject internal constructor(
         }
     }
 
-    fun getFormatForFilenameSelection(): ImageFormat? = imageFormat?.takeIf {
-        uris?.size == 1
-    }
+    fun getFormatForFilenameSelection(): ImageFormat? = if (isGenerator) {
+        previewResults.singleOrNull()?.imageInfo?.imageFormat
+    } else imageFormat?.takeIf { uris?.size == 1 }
 
     @AssistedFactory
     fun interface Factory {

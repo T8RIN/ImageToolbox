@@ -21,6 +21,8 @@ package com.t8rin.imagetoolbox.feature.help.data
 
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
+import com.t8rin.imagetoolbox.core.domain.utils.Flavor
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.resources.Book2
 import com.t8rin.imagetoolbox.core.resources.Icons
@@ -41,6 +43,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Base64
 import com.t8rin.imagetoolbox.core.resources.icons.BatchPrediction
 import com.t8rin.imagetoolbox.core.resources.icons.Beta
 import com.t8rin.imagetoolbox.core.resources.icons.BlurCircular
+import com.t8rin.imagetoolbox.core.resources.icons.BlurLinear
 import com.t8rin.imagetoolbox.core.resources.icons.Bolt
 import com.t8rin.imagetoolbox.core.resources.icons.Bookmark
 import com.t8rin.imagetoolbox.core.resources.icons.BorderStyle
@@ -252,10 +255,19 @@ import com.t8rin.imagetoolbox.core.settings.presentation.model.Setting
 import com.t8rin.imagetoolbox.core.settings.presentation.model.SettingsGroup
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
+import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.icon
+import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.title
 import com.t8rin.imagetoolbox.feature.help.domain.HelpRepository
 import com.t8rin.imagetoolbox.feature.help.domain.model.HelpCategory
 import com.t8rin.imagetoolbox.feature.help.domain.model.HelpPage
 import com.t8rin.imagetoolbox.feature.help.domain.model.HelpTip
+import com.t8rin.imagetoolbox.texture_generation.domain.model.TextureFilterType
+import com.t8rin.imagetoolbox.texture_generation.presentation.components.categoryTitle
+import com.t8rin.imagetoolbox.texture_generation.presentation.components.helpDescription
+import com.t8rin.imagetoolbox.texture_generation.presentation.components.parameterTitles
+import com.t8rin.imagetoolbox.texture_generation.presentation.components.titleRes
+import com.t8rin.neural_tools.ocr.PaddleOCR
 import javax.inject.Inject
 
 internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
@@ -428,6 +440,13 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
         icon = Icons.Outlined.AutoFixHigh
     )
 
+    private val textures = HelpCategory(
+        key = "textures",
+        title = R.string.help_category_textures,
+        subtitle = R.string.help_category_textures_sub,
+        icon = Icons.Outlined.Brick
+    )
+
     private val imageFormats = HelpCategory(
         key = "image-formats",
         title = R.string.help_category_image_formats,
@@ -470,6 +489,13 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
         icon = Icons.Outlined.Neurology
     )
 
+    private val aiModels = HelpCategory(
+        key = "ai-models",
+        title = R.string.help_category_ai_models,
+        subtitle = R.string.help_category_ai_models_sub,
+        icon = Icons.Outlined.Neurology
+    )
+
     private val creativeTools = HelpCategory(
         key = "creative-tools",
         title = R.string.help_category_creative_tools,
@@ -495,12 +521,14 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
         gettingStarted,
         imageEditing,
         filters,
+        textures,
         filesAndMetadata,
         imageFormats,
         pdfAndDocuments,
         textAndData,
         colorTools,
         aiTools,
+        aiModels,
         creativeTools,
         customization,
         troubleshooting
@@ -539,6 +567,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     steps = listOf(
                         R.string.help_tip_depth_effects_page_3_step_1,
                         R.string.help_tip_depth_effects_page_3_step_2,
+                        R.string.help_tip_depth_effects_stereo,
                         R.string.help_tip_depth_effects_page_3_step_3
                     )
                 )
@@ -730,6 +759,20 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                 R.string.help_tip_choose_tool_step_1,
                 R.string.help_tip_choose_tool_step_2,
                 R.string.help_tip_choose_tool_step_3
+            )
+        ),
+        tip(
+            id = "tool-shortcuts",
+            title = R.string.help_tip_tool_shortcuts_title,
+            subtitle = R.string.help_tip_tool_shortcuts_subtitle,
+            icon = Icons.Outlined.PushPin,
+            category = gettingStarted,
+            deepLink = Screen.Main,
+            description = R.string.help_tip_tool_shortcuts_description,
+            steps = listOf(
+                R.string.help_tip_tool_shortcuts_step_1,
+                R.string.help_tip_tool_shortcuts_step_2,
+                R.string.help_tip_tool_shortcuts_step_3
             )
         ),
         tip(
@@ -1180,6 +1223,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                 R.string.help_tip_resize_type_step_1,
                 R.string.help_tip_resize_type_step_2,
                 R.string.help_tip_resize_type_step_3,
+                R.string.help_tip_resize_type_canvas,
                 R.string.help_tip_resize_flexible_sides
             )
         ),
@@ -1381,12 +1425,14 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             subtitle = R.string.help_tip_texture_generation_subtitle,
             icon = Icons.Outlined.Brick,
             category = creativeTools,
-            deepLink = Screen.TextureGeneration,
+            deepLink = Screen.TextureGeneration(),
             pageTitle = R.string.help_tip_texture_generation_page_title,
             description = R.string.help_tip_texture_generation_description,
             steps = listOf(
                 R.string.help_tip_texture_generation_step_1,
                 R.string.help_tip_texture_generation_step_2,
+                R.string.help_tip_texture_generation_geometry,
+                R.string.help_tip_texture_generation_variation,
                 R.string.help_tip_texture_generation_step_3
             )
         ),
@@ -1402,6 +1448,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             steps = listOf(
                 R.string.help_tip_batch_rename_step_1,
                 R.string.help_tip_batch_rename_step_2,
+                R.string.help_tip_batch_rename_date,
                 R.string.help_tip_batch_rename_step_3
             )
         ),
@@ -1513,6 +1560,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             description = R.string.help_tip_background_edges_description,
             steps = listOf(
                 R.string.help_tip_background_edges_step_1,
+                R.string.help_tip_background_edges_refine,
                 R.string.help_tip_background_edges_vitmatte,
                 R.string.help_tip_background_edges_step_2,
                 R.string.help_tip_background_edges_step_3
@@ -1545,6 +1593,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             steps = listOf(
                 R.string.help_tip_draw_watermark_step_1,
                 R.string.help_tip_draw_watermark_step_2,
+                R.string.help_tip_draw_watermark_position,
                 R.string.help_tip_draw_watermark_step_3
             )
         ),
@@ -1562,6 +1611,20 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                 R.string.help_tip_watermark_filename,
                 R.string.help_tip_watermark_readability_step_2,
                 R.string.help_tip_watermark_readability_step_3
+            )
+        ),
+        tip(
+            id = "hidden-watermark",
+            title = R.string.help_tip_hidden_watermark_title,
+            subtitle = R.string.help_tip_hidden_watermark_subtitle,
+            icon = Icons.Outlined.Watermark,
+            category = imageEditing,
+            deepLink = Screen.Watermarking(),
+            description = R.string.help_tip_hidden_watermark_description,
+            steps = listOf(
+                R.string.help_tip_hidden_watermark_step_1,
+                R.string.help_tip_hidden_watermark_step_2,
+                R.string.help_tip_hidden_watermark_step_3
             )
         ),
         tip(
@@ -1604,6 +1667,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             steps = listOf(
                 R.string.help_tip_collage_layout,
                 R.string.help_tip_collage_slots,
+                R.string.help_tip_collage_spacing,
                 R.string.help_tip_collage_transitions,
                 R.string.help_tip_collage_styles,
                 R.string.help_tip_collage_project
@@ -1621,6 +1685,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             steps = listOf(
                 R.string.help_tip_image_splitting_step_1,
                 R.string.help_tip_image_splitting_step_2,
+                R.string.help_tip_image_splitting_parts,
                 R.string.help_tip_image_splitting_step_3
             )
         ),
@@ -1933,7 +1998,9 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                 R.string.help_tip_compare_preview_step_1,
                 R.string.help_tip_compare_preview_step_2,
                 R.string.help_tip_compare_preview_step_3,
-                R.string.help_tip_compare_lpips
+                R.string.help_tip_compare_threshold,
+                R.string.help_tip_compare_lpips,
+                R.string.help_tip_compare_animation
             )
         ),
         tip(
@@ -2210,7 +2277,10 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             description = R.string.help_tip_ocr_language_data_description,
             steps = listOf(
                 R.string.help_tip_ocr_language_data_step_1,
+                R.string.help_tip_ocr_engine,
                 R.string.help_tip_ocr_language_data_step_2,
+                R.string.help_tip_ocr_segmentation,
+                R.string.help_tip_ocr_custom,
                 R.string.help_tip_ocr_language_data_step_3
             )
         ),
@@ -2270,7 +2340,10 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             description = R.string.help_tip_qr_generation_description,
             steps = listOf(
                 R.string.help_tip_qr_generation_step_1,
+                R.string.help_tip_qr_generation_fields,
                 R.string.help_tip_qr_generation_step_2,
+                R.string.help_tip_qr_style,
+                R.string.help_tip_qr_generation_logo,
                 R.string.help_tip_qr_generation_step_3
             )
         ),
@@ -2406,6 +2479,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             steps = listOf(
                 R.string.help_tip_palette_library_step_1,
                 R.string.help_tip_palette_library_step_2,
+                R.string.help_tip_palette_library_theme,
                 R.string.help_tip_palette_library_step_3
             )
         ),
@@ -2436,6 +2510,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             steps = listOf(
                 R.string.help_tip_gradients_step_1,
                 R.string.help_tip_gradients_step_2,
+                R.string.help_tip_gradients_mesh,
                 R.string.help_tip_gradients_favorites,
                 R.string.help_tip_gradients_step_3
             )
@@ -2838,6 +2913,22 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             )
         ),
         tip(
+            id = "ai-diffusion",
+            title = R.string.help_tip_ai_diffusion_title,
+            subtitle = R.string.help_tip_ai_diffusion_subtitle,
+            icon = Icons.Outlined.Neurology,
+            category = aiTools,
+            deepLink = Screen.AiTools(),
+            description = R.string.help_tip_ai_diffusion_description,
+            steps = buildList {
+                add(R.string.help_tip_ai_diffusion_step_1)
+                add(R.string.help_tip_ai_diffusion_source)
+                add(R.string.help_tip_ai_diffusion_step_2)
+                add(R.string.help_tip_ai_diffusion_step_3)
+                if (!Flavor.isFoss()) add(R.string.help_tip_ai_diffusion_market)
+            }
+        ),
+        tip(
             id = "ai-inpainting",
             title = R.string.help_tip_ai_inpainting_title,
             subtitle = R.string.help_tip_ai_inpainting_subtitle,
@@ -2847,9 +2938,11 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             description = R.string.help_tip_ai_inpainting_description,
             steps = listOf(
                 R.string.help_tip_ai_inpainting_step_1,
+                R.string.help_tip_ai_inpainting_mask,
                 R.string.help_tip_ai_inpainting_manual,
                 R.string.help_tip_ai_inpainting_step_2,
-                R.string.help_tip_ai_inpainting_step_3
+                R.string.help_tip_ai_inpainting_step_3,
+                R.string.help_tip_ai_inpainting_resolution
             )
         ),
         tip(
@@ -2987,7 +3080,9 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_svg_ascii_page_2_description,
                     steps = listOf(
                         R.string.help_tip_svg_ascii_page_2_step_1,
+                        R.string.help_tip_svg_ascii_palette,
                         R.string.help_tip_svg_ascii_page_2_step_2,
+                        R.string.help_tip_svg_ascii_curves,
                         R.string.help_tip_svg_ascii_page_2_step_3
                     )
                 )
@@ -3005,8 +3100,10 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             steps = listOf(
                 R.string.help_tip_noise_generation_step_1,
                 R.string.help_tip_noise_generation_step_2,
+                R.string.help_tip_noise_generation_gain,
                 R.string.help_tip_noise_generation_shuffle,
-                R.string.help_tip_noise_generation_step_3
+                R.string.help_tip_noise_generation_step_3,
+                R.string.help_tip_noise_generation_cell
             )
         ),
         tip(
@@ -3051,6 +3148,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_markup_projects_description,
                     steps = listOf(
                         R.string.help_tip_markup_projects_step_1,
+                        R.string.help_tip_markup_projects_text,
+                        R.string.help_tip_markup_projects_shadow,
                         R.string.help_tip_markup_projects_step_2,
                         R.string.help_tip_markup_projects_step_3
                     )
@@ -3060,6 +3159,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_markup_projects_page_2_description,
                     steps = listOf(
                         R.string.help_tip_markup_projects_page_2_step_1,
+                        R.string.help_tip_markup_projects_lock,
                         R.string.help_tip_markup_text_spacing,
                         R.string.help_tip_markup_layer_handles,
                         R.string.help_tip_markup_projects_page_2_step_2,
@@ -3126,7 +3226,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                         R.string.help_tip_stitching_modes_step_1,
                         R.string.help_tip_stitching_lightglue,
                         R.string.help_tip_stitching_modes_step_2,
-                        R.string.help_tip_stitching_modes_step_3
+                        R.string.help_tip_stitching_modes_step_3,
+                        R.string.help_tip_stitching_modes_drop
                     )
                 ),
                 page(
@@ -3174,7 +3275,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     steps = listOf(
                         R.string.help_tip_multi_frame_fusion_step_1,
                         R.string.help_tip_multi_frame_fusion_step_2,
-                        R.string.help_tip_multi_frame_fusion_step_3
+                        R.string.help_tip_multi_frame_fusion_step_3,
+                        R.string.help_tip_multi_frame_fusion_modes
                     )
                 ),
                 page(
@@ -3182,6 +3284,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_multi_frame_fusion_page_2_description,
                     steps = listOf(
                         R.string.help_tip_multi_frame_fusion_page_2_step_1,
+                        R.string.help_tip_multi_frame_fusion_weights,
+                        R.string.help_tip_fusion_trails,
                         R.string.help_tip_multi_frame_fusion_page_2_step_2,
                         R.string.help_tip_multi_frame_fusion_page_2_step_3
                     )
@@ -3201,6 +3305,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_photomosaic_description,
                     steps = listOf(
                         R.string.help_tip_photomosaic_step_1,
+                        R.string.help_tip_photomosaic_sources,
                         R.string.help_tip_photomosaic_step_2,
                         R.string.help_tip_photomosaic_step_3,
                         R.string.help_tip_photomosaic_step_4
@@ -3301,6 +3406,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_code_preview_page_2_description,
                     steps = listOf(
                         R.string.help_tip_code_preview_page_2_step_1,
+                        R.string.help_tip_code_preview_padding,
                         R.string.help_tip_code_preview_page_2_step_2,
                         R.string.help_tip_code_preview_page_2_step_3,
                         R.string.help_tip_code_preview_saved_style
@@ -3321,6 +3427,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_fractal_generation_description,
                     steps = listOf(
                         R.string.help_tip_fractal_generation_step_1,
+                        R.string.help_tip_fractal_generation_formula,
                         R.string.help_tip_fractal_generation_step_2,
                         R.string.help_tip_fractal_generation_step_3
                     )
@@ -3330,7 +3437,9 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_fractal_generation_page_2_description,
                     steps = listOf(
                         R.string.help_tip_fractal_generation_page_2_step_1,
+                        R.string.help_tip_fractal_generation_color,
                         R.string.help_tip_fractal_generation_page_2_step_2,
+                        R.string.help_tip_fractal_generation_camera,
                         R.string.help_tip_fractal_generation_page_2_step_3
                     )
                 )
@@ -3350,6 +3459,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     steps = listOf(
                         R.string.help_tip_color_tools_step_1,
                         R.string.help_tip_color_tools_step_2,
+                        R.string.help_tip_color_tools_harmonies,
+                        R.string.help_tip_color_mixing,
                         R.string.help_tip_color_tools_export,
                         R.string.help_tip_color_tools_step_3
                     )
@@ -3498,9 +3609,29 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     title = R.string.help_tip_drawing_workflow_page_title,
                     description = R.string.help_tip_drawing_workflow_description,
                     steps = listOf(
-                        R.string.help_tip_drawing_workflow_step_1,
-                        R.string.help_tip_drawing_gradient_lines,
+                        R.string.help_tip_drawing_brushes,
                         R.string.help_tip_drawing_workflow_step_2,
+                        R.string.help_tip_drawing_paths,
+                        R.string.help_tip_drawing_workflow_fill,
+                        R.string.help_tip_drawing_warp
+                    )
+                ),
+                page(
+                    title = R.string.help_tip_drawing_lines_title,
+                    description = R.string.help_tip_drawing_lines_description,
+                    steps = listOf(
+                        R.string.help_tip_drawing_workflow_arrow,
+                        R.string.help_tip_drawing_shapes,
+                        R.string.help_tip_drawing_workflow_shape,
+                        R.string.help_tip_drawing_gradient_lines,
+                        R.string.help_tip_drawing_gradient_mirror
+                    )
+                ),
+                page(
+                    title = R.string.help_tip_drawing_notes_title,
+                    description = R.string.help_tip_drawing_notes_description,
+                    steps = listOf(
+                        R.string.help_tip_drawing_workflow_step_1,
                         R.string.help_tip_drawing_workflow_step_3,
                         R.string.help_tip_drawing_workflow_step_4
                     )
@@ -3535,7 +3666,10 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             category = filesAndMetadata,
             deepLink = Screen.DeleteExif(),
             description = R.string.help_tip_exif_replacement_description,
-            steps = listOf(R.string.help_tip_exif_replacement_step),
+            steps = listOf(
+                R.string.help_tip_exif_replacement_template,
+                R.string.help_tip_exif_replacement_step
+            ),
             isCompleteWorkflow = true
         ),
         pagesTip(
@@ -3551,6 +3685,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_gallery_workflow_description,
                     steps = listOf(
                         R.string.help_tip_gallery_workflow_step_1,
+                        R.string.help_tip_gallery_workflow_order,
+                        R.string.help_tip_gallery_range,
                         R.string.help_tip_gallery_workflow_step_2,
                         R.string.help_tip_gallery_workflow_step_3,
                         R.string.help_tip_gallery_workflow_grid_settings,
@@ -3580,7 +3716,9 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_archive_workflow_description,
                     steps = listOf(
                         R.string.help_tip_archive_workflow_step_1,
+                        R.string.help_tip_archive_workflow_level,
                         R.string.help_tip_archive_workflow_step_2,
+                        R.string.help_tip_archive_folders,
                         R.string.help_tip_archive_workflow_step_3
                     )
                 )
@@ -3637,6 +3775,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     description = R.string.help_tip_pdf_page_resizing_description,
                     steps = listOf(
                         R.string.help_tip_pdf_page_resizing_step_1,
+                        R.string.help_tip_pdf_page_resizing_modes,
                         R.string.help_tip_pdf_page_resizing_step_2,
                         R.string.help_tip_pdf_page_resizing_step_3
                     )
@@ -3676,6 +3815,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                     steps = listOf(
                         R.string.help_tip_pdf_contact_sheets_step_1,
                         R.string.help_tip_pdf_contact_sheets_step_2,
+                        R.string.help_tip_pdf_contact_sheets_captions,
                         R.string.help_tip_pdf_contact_sheets_step_3
                     )
                 )
@@ -3972,6 +4112,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             description = R.string.help_tip_pdf_visible_signature_description,
             steps = listOf(
                 R.string.help_tip_pdf_visible_signature_step_1,
+                R.string.help_tip_pdf_visible_signature_draw,
                 R.string.help_tip_pdf_visible_signature_step_2,
                 R.string.help_tip_pdf_visible_signature_step_3
             )
@@ -4141,6 +4282,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             steps = listOf(
                 R.string.help_tip_gif_from_images_step_1,
                 R.string.help_tip_gif_from_images_step_2,
+                R.string.help_tip_gif_from_images_timing,
                 R.string.help_tip_gif_from_images_rife,
                 R.string.help_tip_gif_from_images_step_3
             )
@@ -5836,6 +5978,15 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             steps = listOf(R.string.help_tip_setting_gallery_file_extension_step)
         ),
         tip(
+            id = "setting-image-smoothing",
+            title = R.string.image_smoothing,
+            subtitle = R.string.image_smoothing_sub,
+            icon = Icons.Outlined.BlurLinear,
+            category = customization,
+            deepLink = Screen.Settings(targetSetting = Setting.ImageSmoothing),
+            steps = listOf(R.string.help_tip_setting_image_smoothing_step)
+        ),
+        tip(
             id = "setting-remember-preview-layout",
             title = R.string.remember_image_header_state,
             subtitle = R.string.remember_image_header_state_sub,
@@ -6085,6 +6236,12 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                 tip(
                     id = "filter-$key",
                     title = filter.title,
+                    searchKeywords = buildList {
+                        filter.schema.parameters?.controls?.forEach { control ->
+                            control.title?.let(::add)
+                            addAll(control.options)
+                        }
+                    },
                     subtitle = group.title,
                     icon = group.icon,
                     category = filters,
@@ -6095,7 +6252,40 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                 )
             }
         }
-    ).filter { tip ->
+    ).plus(
+        TextureFilterType.entries.map { type ->
+            tip(
+                id = "texture-${type.name}",
+                title = type.titleRes(),
+                subtitle = type.categoryTitle,
+                icon = Icons.Outlined.Brick,
+                category = textures,
+                deepLink = Screen.TextureGeneration(preset = type.name),
+                searchKeywords = type.parameterTitles(),
+                description = type.helpDescription,
+                steps = when {
+                    type.isRaymarch -> listOf(R.string.help_tip_texture_camera)
+                    type == TextureFilterType.Maze -> listOf(R.string.help_tip_texture_maze_algorithm)
+                    else -> emptyList()
+                }
+            )
+        }
+    ).plus(
+        NeuralModel.entries.map { model ->
+            val type = requireNotNull(model.type)
+            tip(
+                id = "model-${model.name}",
+                title = type.title(),
+                subtitle = type.title(),
+                description = requireNotNull(model.description),
+                titleOverride = model.title,
+                icon = type.icon(),
+                category = aiModels,
+                deepLink = Screen.AiTools(),
+                steps = emptyList()
+            )
+        }
+    ).plus(toolModelTips()).filter { tip ->
         val setting = (tip.deepLink as? Screen.Settings)?.targetSetting
         setting == null || SettingsGroup.entries.any { setting in it.settingsList }
     }
@@ -6112,6 +6302,115 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
         it.key == categoryKey
     }
 
+    private fun toolModelTips() = buildList {
+        fun model(
+            id: String,
+            title: String,
+            @StringRes description: Int,
+            screen: Screen
+        ) {
+            add(
+                tip(
+                    id = "model-$id",
+                    title = screen.title,
+                    subtitle = screen.title,
+                    description = description,
+                    titleOverride = title,
+                    icon = screen.icon ?: Icons.Outlined.Neurology,
+                    category = aiModels,
+                    deepLink = screen,
+                    steps = emptyList()
+                )
+            )
+        }
+
+        model("LaMa", "LaMa", R.string.help_tip_model_lama, Screen.Draw())
+        model("ALIKED", "ALIKED", R.string.help_tip_model_aliked, Screen.ImageStitching())
+        model("LightGlue", "LightGlue", R.string.help_tip_model_lightglue, Screen.ImageStitching())
+        model("LPIPS", "LPIPS AlexNet", R.string.help_tip_compare_lpips, Screen.Compare())
+        model(
+            "RIFE",
+            "RIFE v4.9",
+            R.string.help_tip_gif_from_images_rife,
+            Screen.GifTools(type = Screen.GifTools.Type.ImageToGif())
+        )
+
+        val background = Screen.EraseBackground()
+        model("MobileSAM", "MobileSAM", R.string.help_tip_ai_background_models_step_2, background)
+        model("ViTMatte", "ViTMatte Small", R.string.help_tip_background_edges_vitmatte, background)
+        if (!Flavor.isFoss()) {
+            model(
+                "MLKitSubject",
+                "ML Kit Subject Segmentation",
+                R.string.help_tip_model_subject,
+                background
+            )
+            model(
+                "MLKitSelfie",
+                "ML Kit Selfie Segmentation",
+                R.string.help_tip_model_selfie,
+                background
+            )
+        }
+
+        model("YuNet", "YuNet", R.string.help_tip_model_yunet, Screen.Draw())
+        model("UltraFace", "UltraFace RFB-320", R.string.help_tip_model_ultraface, Screen.Draw())
+        model("ArcFace", "ArcFace", R.string.help_tip_model_arcface, Screen.Gallery)
+        model("CLIP", "CLIP ViT-B/32", R.string.help_tip_model_clip, Screen.Gallery)
+        model(
+            "DistilBERT",
+            "Multilingual DistilBERT",
+            R.string.help_tip_model_distilbert,
+            Screen.Gallery
+        )
+        model("PPOCR", "PP-OCRv5 Mobile Det", R.string.help_tip_model_ppocr, Screen.Gallery)
+        model(
+            "ScriptLine",
+            "OCR Kit · script-line",
+            R.string.help_tip_model_script_line,
+            Screen.Gallery
+        )
+
+        val ocr = Screen.RecognizeText(type = Screen.RecognizeText.Type.Extraction())
+        model("Tesseract", "Tesseract", R.string.help_tip_ai_ocr_step_1, ocr)
+        model("Pix2Text", "Pix2Text INT8", R.string.help_tip_model_pix2text, ocr)
+        PaddleOCR.Model.entries.forEach { variant ->
+            val description = when (variant) {
+                PaddleOCR.Model.CJK -> R.string.help_tip_model_cjk
+                PaddleOCR.Model.Korean -> R.string.help_tip_model_korean
+                PaddleOCR.Model.Latin -> R.string.help_tip_model_latin
+                PaddleOCR.Model.EastSlavic -> R.string.help_tip_model_east_slavic
+                PaddleOCR.Model.Thai -> R.string.help_tip_model_thai
+                PaddleOCR.Model.Greek -> R.string.help_tip_model_greek
+                PaddleOCR.Model.English -> R.string.help_tip_model_english
+                PaddleOCR.Model.Cyrillic -> R.string.help_tip_model_cyrillic
+                PaddleOCR.Model.Arabic -> R.string.help_tip_model_arabic
+                PaddleOCR.Model.Devanagari -> R.string.help_tip_model_devanagari
+                PaddleOCR.Model.Tamil -> R.string.help_tip_model_tamil
+                PaddleOCR.Model.Telugu -> R.string.help_tip_model_telugu
+                PaddleOCR.Model.UniversalV6 -> R.string.help_tip_ai_ocr_step_3
+            }
+            val title = when (variant) {
+                PaddleOCR.Model.UniversalV6 -> "PaddleOCRv6 · Universal"
+                PaddleOCR.Model.CJK -> "PaddleOCRv5 · Universal (CJK)"
+                else -> "PaddleOCRv5 · ${variant.title}"
+            }
+            model("PaddleOCR-${variant.name}", title, description, ocr)
+        }
+
+        AssistantModel.entries.forEach { variant ->
+            val description = when (variant) {
+                AssistantModel.Lite -> R.string.help_tip_assistant_models_step_1
+                AssistantModel.Advanced -> R.string.help_tip_assistant_models_step_2
+                AssistantModel.Max -> R.string.help_tip_assistant_models_step_3
+                AssistantModel.VisionLite -> R.string.help_tip_assistant_models_page_2_step_1
+                AssistantModel.VisionAdvanced -> R.string.help_tip_assistant_models_page_2_step_2
+                AssistantModel.VisionMax -> R.string.help_tip_assistant_models_page_2_step_3
+            }
+            model("assistant-${variant.id}", variant.displayName, description, Screen.Assistant())
+        }
+    }
+
     private fun tip(
         id: String,
         @StringRes title: Int,
@@ -6122,7 +6421,9 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
         @StringRes description: Int = subtitle,
         steps: List<Int>,
         deepLink: Screen? = null,
-        isCompleteWorkflow: Boolean = false
+        isCompleteWorkflow: Boolean = false,
+        titleOverride: String? = null,
+        searchKeywords: List<Int> = emptyList()
     ) = HelpTip(
         id = id,
         title = title,
@@ -6137,7 +6438,9 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             )
         ),
         deepLink = deepLink,
-        isCompleteWorkflow = isCompleteWorkflow
+        isCompleteWorkflow = isCompleteWorkflow,
+        titleOverride = titleOverride,
+        searchKeywords = searchKeywords
     )
 
     private fun pagesTip(

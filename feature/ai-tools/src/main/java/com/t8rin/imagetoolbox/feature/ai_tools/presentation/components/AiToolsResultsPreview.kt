@@ -111,7 +111,9 @@ private fun AiToolsResultItem(
                 )
             }
             Text(
-                text = rememberFilename(result.originalUri) ?: result.originalUri.toString(),
+                text = result.originalUri?.let {
+                    rememberFilename(it) ?: it.toString()
+                } ?: stringResource(R.string.image_preview),
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Start
@@ -142,16 +144,18 @@ private fun AiToolsResultItem(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            ResultImage(
-                uri = result.originalUri,
-                modifier = Modifier.weight(1f)
-            )
-            Icon(
-                imageVector = Icons.Rounded.ArrowBack,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.scale(-1f)
-            )
+            if (result.originalUri != null) {
+                ResultImage(
+                    uri = result.originalUri,
+                    modifier = Modifier.weight(1f)
+                )
+                Icon(
+                    imageVector = Icons.Rounded.ArrowBack,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.scale(-1f)
+                )
+            }
             ResultImage(
                 uri = result.cachedUri,
                 modifier = Modifier.weight(1f)

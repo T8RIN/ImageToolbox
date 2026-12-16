@@ -1578,11 +1578,226 @@ or click one of the badges below.
     - Scans
     - Style Transfer
     - AI detection
+    - Stable Diffusion 1.5 and SDXL
+        - Text-to-image generation
+        - Image-to-image generation
+        - Outpainting
+        - PowerPaint v1 and SDXL Inpainting
+        - Optional PowerPaint v2.1 add-on
   - Depth (14 models and 13 depth-aware effects)
     - Depth maps, masks and cutouts
     - Lens and background blur
     - Portrait focus and cinematic depth grading
     - Relighting, fog, normals, stereo and depth edges
+
+  <details>
+  <summary>Available models</summary>
+  <br>
+
+    * Upscale
+        * RealESRGAN x4v3
+        * RealESRGAN x2 Plus
+        * RealESRGAN x4 Plus
+        * RealESRGAN x4 Plus Anime 6B
+        * RealESRNet x4 Plus
+        * RealESRGAN x4 Plus Anime 4B
+        * UltraSharp x4 V2
+        * UltraSharp x4 V2 Lite
+        * LiveAction V1 SPAN x2
+        * VHS to HD x2
+        * Text2HD x2
+        * SRFormer x4
+        * RealWebPhoto v2 RGT-S x4
+        * RealWebPhoto v4 DAT2 x4
+        * DAT2 x2
+        * DAT2 x3
+        * DAT2 x4
+        * Swin2SR BSRGAN PSNR x4
+        * SwinIR-M BSRGAN GAN x4
+        * RealESR AnimeVideo x4v3
+    * Background Remove
+        * RMBG 1.4
+        * InSPyReNet
+        * U2Net
+        * U2NetP
+        * BiRefNet
+        * MODNet
+        * ISNet
+        * YOLO v11
+    * DeJPEG
+        * FBCNN Color
+        * FBCNN Grayscale
+        * FBCNN Grayscale Strong
+        * JPEG Destroyer V2
+        * JPEG 0-20
+        * JPEG 20-40
+        * JPEG 40-60
+        * JPEG 60-80
+        * JPEG 80-100
+        * JPEG Artifacts 0-20
+        * JPEG Artifacts 20-40
+        * JPEG Artifacts 40-60
+        * JPEG Artifacts 60-80
+        * JPEG Artifacts 80-100
+        * SBDV DeJPEG
+    * Denoising
+        * NAFNet SIDD (Width 32)
+        * SCUNet Color GAN
+        * SCUNet Color PSNR
+        * SCUNet Grayscale 15
+        * SCUNet Grayscale 25
+        * SCUNet Grayscale 50
+        * SCUNet Color 15
+        * SCUNet Color 25
+        * SCUNet Color 50
+        * RGB Max Denoise
+        * WB Denoise
+        * Noise Toner Poisson Detailed
+        * Noise Toner Poisson Soft
+        * Noise Toner Uniform Detailed
+        * Noise Toner Uniform Soft
+        * ISO Denoise v1
+        * NAFNET deblurring
+    * Colorize
+        * Colorizer
+        * SpongeColor Lite
+        * DDColor Tiny
+        * DDColor
+        * DDColor Artistic
+    * Artifacts
+        * Old Photo Scratch Removal
+        * DeH264 (RealPLKSR)
+        * Broadcast To Studio
+        * Anti-Aliasing
+        * DeEdge
+        * Cinepak
+        * Bandage Smooth
+        * Bendel Halftone
+        * NMKD H264 Texturize
+        * Artifacts Dithering ALSA
+        * DeJumbo
+        * Watermark Remover
+        * Fatality DeBlur
+        * UnResize V3
+    * Enhance
+        * Informative Drawings (Contour)
+        * Informative Drawings (Anime)
+        * Informative Drawings (OpenSketch)
+        * GFPGAN v1.4
+        * DehazeFormer-T
+        * Overexposure Correction
+        * Zero-DCE++
+        * DeSharpen
+        * GainRes
+        * DeBink v4
+        * DeBink v5
+        * DeBink v6
+        * NMKD Jaywreck3 Lite
+        * BCGone Detailed V2
+        * BCGone Smooth
+        * Dither Deleter V3 Smooth
+        * VHS Sharpen
+        * NMKD Brighten Redux
+        * NMKD Brighten
+        * NMKD Detoon
+        * Repainter
+        * Debandurh FS Ultra Lite
+        * DeBLR
+        * ReDetail v2
+        * ITF Skin DiffDetail Lite
+        * Restormer Deraining
+    * Anime
+        * Anime Undeint
+        * SPAN Anime Pretrain
+    * Scans
+        * DocShadow SD7K
+        * Book Scan
+        * KDM003 Scans
+        * UVDOC Grid
+    * Style Transfer
+        * Arbitrary Style Transfer
+        * MicroAST
+        * AesFA
+        * VGG19 Optimization
+    * AI detection
+        * Mirage SigLIP2 Base (FP16)
+        * Mirage SigLIP2 Base (FP32)
+        * LPX AI Detector SwinV2 Large
+        * ConvNeXT Tiny AI Detector
+        * ResNet-50 AI Detector
+        * AI vs Deepfake vs Real
+        * CapCheck AI Image Detection
+        * Deep Fake Detector V2
+        * AI Image Detect Distilled
+        * Community Forensics ViT-S/384
+        * SMOGY Swin Base
+    * Depth
+        * Depth Anything V2 Small (Q4)
+        * Depth Anything V2 Small (FP32)
+        * Depth Anything V2 Base (Q4)
+        * Depth Anything V2 Base (FP32)
+        * Depth Anything V2 Large (Q4)
+        * Depth Anything V2 Large (FP32)
+        * Depth Anything 3 Small (INT8)
+        * Depth Anything 3 Small (FP32)
+        * Depth Anything 3 Base (INT4)
+        * Depth Anything 3 Base (FP32)
+        * Depth Anything 3 Large (INT4)
+        * Depth Anything 3 Large (FP32)
+        * Depth Anything 3 Mono Large (Q4)
+        * Depth Anything 3 Mono Large (FP32)
+    * Diffusion
+        * Realistic Vision 5.1 Inpainting
+        * epiCRealism
+        * DreamShaper 8
+        * Anything V5
+        * AbsoluteReality 1.8.1
+        * ChilloutMix Ni
+        * QteaMix Omega
+        * CuteYukiMix Kemiaomiao
+        * SDXL-Lightning 4-step
+        * PowerPaint v1
+        * SDXL Inpainting 0.1
+        * PowerPaint v2.1 (BrushNet add-on for SD 1.5)
+        * Marqo NSFW Image Detection 384 (Market downloads)
+    * Inpainting
+        * LaMa Inpainting (Spot Healing, Old Photo Scratch Removal, Watermark Remover)
+    * Selection and matting
+        * MobileSAM
+        * BiRefNet Swin Tiny
+        * ViTMatte Small
+        * ML Kit Selfie Segmentation (Market)
+        * ML Kit Subject Segmentation (Market)
+    * Face detection and recognition
+        * YuNet
+        * UltraFace (RFB-320)
+        * ArcFace
+    * Gallery search
+        * CLIP ViT-B/32
+        * Multilingual DistilBERT
+    * OCR
+        * Tesseract
+        * PaddleOCR v5
+        * PaddleOCR v6
+        * PP-OCRv5 Mobile (text detection)
+        * Pix2Text INT8 (LaTeX)
+    * Image stitching
+        * ALIKED
+        * LightGlue
+    * Image comparison
+        * LPIPS (AlexNet)
+    * Frame interpolation
+        * RIFE 4.9
+    * AI Assistant
+        * Qwen3 0.6B
+        * Qwen3 1.7B
+        * Qwen3 8B
+        * Qwen3.5 0.8B
+        * Qwen3.5 2B
+        * Qwen3.5 9B
+
+  </details>
+
 - Barcodes
     - Scanning
     - Creating & Parsing common types
@@ -1889,6 +2104,7 @@ or click one of the badges below.
         - Exact copy and visually similar image detection with adjustable sensitivity
         - Keep recommendations by quality, file size, date or selection order
     - Android Quick Settings tiles for common tools and screenshot actions
+    - Main screen tool search (enable **Settings → Tools Arrangement → Search**)
     - Searchable in-app Help & Tips
     - App usage statistics and logs viewer
 

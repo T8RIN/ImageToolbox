@@ -28,6 +28,12 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
+import com.t8rin.neural_tools.diffusion.DiffusionModel
+import com.t8rin.neural_tools.diffusion.DiffusionModels
+import com.t8rin.neural_tools.diffusion.DiffusionParams
+import com.t8rin.neural_tools.diffusion.OutpaintMargins
+import com.t8rin.neural_tools.diffusion.StableDiffusionProcessor
 import com.t8rin.neural_tools.inpaint.LaMaProcessor
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -44,6 +50,123 @@ class NeuralProcessorsTest {
 
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val fixtures = File(context.filesDir, "neural-tests")
+
+    @Test
+    fun generationCropsPaddingToRequestedSize() = runBlocking {
+        val model = DiffusionModels.downloaded.value.firstOrNull { it.canGenerate }
+        assumeTrue(model != null)
+        val result = StableDiffusionProcessor.generate(
+            model = checkNotNull(model),
+            params = DiffusionParams("mountains", steps = 2, guidance = 1f, seed = 41),
+            size = IntegerSize(577, 179)
+        ) { _, _ -> }
+        assertEquals(577, result.width)
+        assertEquals(179, result.height)
+        assertEquals(255, Color.alpha(result.getPixel(576, 178)))
+        result.recycle()
+    }
+
+    @Test
+    fun generationUsesSourceImageAndStrength() = runBlocking {
+        val model = DiffusionModels.downloaded.value.firstOrNull { it.canGenerate }
+        assumeTrue(model != null)
+        val size = IntegerSize(128, 128)
+        val source = Bitmap.createBitmap(size.width, size.height, Bitmap.Config.ARGB_8888)
+        val params = DiffusionParams("landscape", steps = 4, seed = 42)
+        var progress = 0
+        suspend fun generate(color: Int): Bitmap {
+            source.eraseColor(color)
+            return StableDiffusionProcessor.generate(
+                model = checkNotNull(model),
+                params = params,
+                size = size,
+                source = source,
+                strength = 25
+            ) { done, total ->
+                assertEquals(1, total)
+                progress = done
+            }
+        }
+
+        val red = generate(Color.RED)
+        val blue = generate(Color.BLUE)
+        assertEquals(1, progress)
+        assertTrue(Color.red(red.getPixel(64, 64)) > Color.red(blue.getPixel(64, 64)))
+        assertTrue(Color.blue(blue.getPixel(64, 64)) > Color.blue(red.getPixel(64, 64)))
+        red.recycle()
+        blue.recycle()
+        source.recycle()
+    }
+
+    @Test
+    fun outpaintPreservesOriginalPixelsAndFillsMargins() = runBlocking {
+        val model =
+            DiffusionModels.downloaded.value.firstOrNull { it != DiffusionModel.PowerPaintV2 }
+        assumeTrue(model != null)
+        val source = patternedBitmap(301, 203)
+        val params = DiffusionParams("a lake in the mountains", seed = 42, steps = 2)
+        val expanded = StableDiffusionProcessor.outpaint(
+            model = checkNotNull(model),
+            params = params,
+            image = source,
+            margins = OutpaintMargins(45, 5, 12, 30)
+        ) { _, _ -> }
+        assertEquals(358, expanded.width)
+        assertEquals(238, expanded.height)
+        assertTrue(source.sameAs(Bitmap.createBitmap(expanded, 45, 5, 301, 203)))
+        assertEquals(255, Color.alpha(expanded.getPixel(0, 0)))
+        assertEquals(255, Color.alpha(expanded.getPixel(357, 237)))
+        expanded.recycle()
+        source.recycle()
+    }
+
+    @Test
+    fun outpaintRemovesOnePixelFrameOnlyOnExtendedSides() = runBlocking {
+        val model =
+            DiffusionModels.downloaded.value.firstOrNull { it != DiffusionModel.PowerPaintV2 }
+        assumeTrue(model != null)
+        val source = Bitmap.createBitmap(128, 96, Bitmap.Config.ARGB_8888)
+        source.eraseColor(Color.LTGRAY)
+        for (y in 0 until source.height) {
+            source.setPixel(0, y, Color.BLACK)
+            source.setPixel(127, y, Color.BLACK)
+        }
+
+        val expanded = StableDiffusionProcessor.outpaint(
+            model = checkNotNull(model),
+            params = DiffusionParams(steps = 2, seed = 42),
+            image = source,
+            margins = OutpaintMargins(left = 16, right = 0)
+        ) { _, _ -> }
+        for (y in 0 until source.height) {
+            assertEquals(Color.LTGRAY, expanded.getPixel(15, y))
+            assertEquals(Color.LTGRAY, expanded.getPixel(16, y))
+            assertEquals(Color.BLACK, expanded.getPixel(143, y))
+            assertEquals(Color.BLACK, source.getPixel(0, y))
+        }
+        expanded.recycle()
+        source.recycle()
+    }
+
+    @Test
+    fun outpaintKeepsOnePixelMarginWhenLimitingResolution() = runBlocking {
+        val model =
+            DiffusionModels.downloaded.value.firstOrNull { it != DiffusionModel.PowerPaintV2 }
+        assumeTrue(model != null)
+        val source = patternedBitmap(767, 127)
+        val expanded = StableDiffusionProcessor.outpaint(
+            model = checkNotNull(model),
+            params = DiffusionParams("mountains", steps = 2, guidance = 1f, seed = 42),
+            image = source,
+            margins = OutpaintMargins(left = 0, right = 1)
+        ) { _, _ -> }
+        assertEquals(768, expanded.width)
+        assertEquals(127, expanded.height)
+        assertTrue(source.sameAs(Bitmap.createBitmap(expanded, 0, 0, 767, 127)))
+        assertEquals(255, Color.alpha(expanded.getPixel(767, 63)))
+        expanded.recycle()
+        source.recycle()
+    }
 
     @Test
     fun lamaKeepsUnmaskedPixelsAndOriginalSize() {
@@ -231,6 +354,7 @@ class NeuralProcessorsTest {
         )
     }
 
+    @Suppress("SameParameterValue")
     private fun session(name: String): OrtSession = OrtSession.SessionOptions().use { options ->
         options.setIntraOpNumThreads(2)
         options.addConfigEntry("mlas.disable_kleidiai", "1")

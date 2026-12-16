@@ -38,6 +38,7 @@ import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.model.HashingType
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadManager
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
+import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
 import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
@@ -58,6 +59,10 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
 import com.t8rin.neural_tools.bgremover.BgRemover
 import com.t8rin.neural_tools.bgremover.GenericBackgroundRemover
+import com.t8rin.neural_tools.diffusion.ContentBlockedException
+import com.t8rin.neural_tools.diffusion.DiffusionModel
+import com.t8rin.neural_tools.diffusion.DiffusionModels
+import com.t8rin.neural_tools.diffusion.StableDiffusionProcessor
 import com.t8rin.neural_tools.inpaint.ScratchRemovalProcessor
 import com.t8rin.neural_tools.inpaint.WatermarkRemoverProcessor
 import com.t8rin.neural_tools.scans.UvDocUnwarper
@@ -129,10 +134,13 @@ internal class AndroidAiToolsRepository @Inject constructor(
             modelsDir.observeHasChanges().debounce(100),
             updateFlow,
             ScratchRemovalProcessor.isDownloaded,
-            WatermarkRemoverProcessor.isDownloaded
+            WatermarkRemoverProcessor.isDownloaded,
+            DiffusionModels.downloaded
         ).map {
             fetchDownloadedModels { files ->
-                occupiedStorageSize.update { files.sumOf { it.length() } }
+                occupiedStorageSize.update {
+                    files.sumOf { it.length() } + DiffusionModels.occupiedSize()
+                }
             }.sortedWith(
                 compareBy(
                     { NeuralModel.entries.indexOfFirst { e -> e.name == it.name } },
@@ -156,14 +164,56 @@ internal class AndroidAiToolsRepository @Inject constructor(
         initialValue = null
     )
 
+    override val generatorModel: StateFlow<NeuralModel?> = combine(
+        downloadedModels,
+        dataStore.data
+    ) { downloaded, data ->
+        val models = downloaded.filter { it.canGenerate }
+        models.find { it.name == data[GENERATOR_MODEL] } ?: models.firstOrNull()
+    }.stateIn(
+        scope = appScope,
+        started = SharingStarted.Eagerly,
+        initialValue = null
+    )
+
+    override val powerPaintModel = object : DownloadableModel {
+        private val model = DiffusionModel.PowerPaintV2
+
+        override val name = model.title
+        override val pointerLink get() = model.downloadUrl.replace("/resolve/", "/blob/")
+        override val fileCount = 1
+        override val totalSize = model.downloadSize
+        override val remainingBytes = DiffusionModels.powerPaintBytes
+
+        override suspend fun download(onProgress: suspend (Float) -> Unit) {
+            DiffusionModels.download(model).collect { onProgress(it.currentPercent) }
+        }
+
+        override suspend fun importModels(uris: List<String>) {
+            try {
+                DiffusionModels.importModel(uris.single().toUri(), expected = model)
+            } catch (e: IllegalArgumentException) {
+                throw IllegalArgumentException(getString(R.string.sd_import_power_paint, name), e)
+            }
+        }
+
+        override suspend fun deleteModel() = DiffusionModels.delete(model)
+    }
+
     private var session: OrtSession? = null
 
     override fun downloadModel(
-        model: NeuralModel
+        model: NeuralModel,
+        forGeneration: Boolean
     ): Flow<DownloadProgress> = channelFlow {
         ensureActive()
 
-        if (model.isWatermarkRemover || model.isScratchRemoval) {
+        if (model.diffusion != null) {
+            DiffusionModels.download(model.diffusion).collect {
+                trySend(DownloadProgress(it.currentPercent, it.currentTotalSize))
+            }
+            selectModel(model = model, forced = true, forGeneration = forGeneration)
+        } else if (model.isWatermarkRemover || model.isScratchRemoval) {
             val download = if (model.isScratchRemoval) {
                 ScratchRemovalProcessor.startDownload()
             } else {
@@ -259,8 +309,30 @@ internal class AndroidAiToolsRepository @Inject constructor(
     }
 
     override suspend fun importModel(
-        uri: String
+        uri: String,
+        forGeneration: Boolean
     ): SaveResult = withContext(ioDispatcher) {
+        val source = uri.toUri()
+        val filename = source.filename()
+        if (filename?.endsWith(".zip", ignoreCase = true) == true) {
+            val installed = DiffusionModels.downloaded.value
+            val diffusion = try {
+                DiffusionModels.importModel(source, filename = filename) { model ->
+                    check(!forGeneration || model.canGenerate) { getString(R.string.sd_import_outpaint) }
+                }
+            } catch (e: IllegalArgumentException) {
+                throw IllegalArgumentException(
+                    getString(R.string.file_is_corrupted_or_unsupported),
+                    e
+                )
+            }
+            diffusion.asNeuralModel()?.let { model ->
+                selectModel(model = model, forced = true, forGeneration = forGeneration)
+            }
+            return@withContext if (diffusion in installed) SaveResult.Skipped()
+            else SaveResult.Success(savingPath = uri)
+        }
+
         val temporary = File.createTempFile("model_import_", ".tmp", modelsDir)
         try {
             val digest = MessageDigest.getInstance(HashingType.SHA_256.digest)
@@ -269,7 +341,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
             if (result !is SaveResult.Success) return@withContext result
             ensureActive()
             val checksum = digest.digest().toHexString()
-            val model = NeuralModel.forImport(uri.toUri().filename(), checksum, temporary.length())
+            val model = NeuralModel.forImport(filename, checksum, temporary.length())
             val existing = downloadedModels.value.find {
                 it.checksum == checksum || (!model.isImported && it.name == model.name)
             }
@@ -291,6 +363,27 @@ internal class AndroidAiToolsRepository @Inject constructor(
         }
     }
 
+    override suspend fun generateImage(
+        source: Bitmap?,
+        listener: AiProgressListener,
+        params: NeuralParams
+    ): Bitmap? = withContext(defaultDispatcher) {
+        val model = generatorModel.value?.diffusion ?: return@withContext listener.failedSession()
+        processImage {
+            withClosedSession {
+                StableDiffusionProcessor.generate(
+                    model = model,
+                    params = params.diffusion.params,
+                    size = params.diffusion.size,
+                    source = source,
+                    strength = params.diffusion.strength,
+                    threads = params.parallelWorkers,
+                    onProgress = listener.withNotificationProgress()::onProgress
+                )
+            }
+        }
+    }
+
     override suspend fun processImage(
         image: Bitmap,
         listener: AiProgressListener,
@@ -302,6 +395,20 @@ internal class AndroidAiToolsRepository @Inject constructor(
 
         when {
             model == null -> return@withContext listener.failedSession()
+
+            model.diffusion != null -> processImage {
+                withClosedSession {
+                    StableDiffusionProcessor.outpaint(
+                        model = model.diffusion,
+                        params = params.diffusion.params,
+                        image = image,
+                        margins = params.diffusion.margins,
+                        powerPaint = model.diffusion.supportsPowerPaint && params.diffusion.powerPaint,
+                        threads = params.parallelWorkers,
+                        onProgress = listener.withNotificationProgress()::onProgress
+                    )
+                }
+            }
 
             model.type == NeuralModel.Type.REMOVE_BG -> {
                 processImage {
@@ -532,6 +639,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
 
     override suspend fun deleteModel(model: NeuralModel) = withContext(ioDispatcher) {
         when {
+            model.diffusion != null -> DiffusionModels.delete(model.diffusion)
             model.isWatermarkRemover -> WatermarkRemoverProcessor.deleteDownloadedModels()
             model.isScratchRemoval -> ScratchRemovalProcessor.deleteDownloadedModels()
             model.isOptimizationStyleTransfer -> {
@@ -560,14 +668,15 @@ internal class AndroidAiToolsRepository @Inject constructor(
 
     override suspend fun selectModel(
         model: NeuralModel?,
-        forced: Boolean
+        forced: Boolean,
+        forGeneration: Boolean
     ): Boolean = withContext(ioDispatcher) {
         if (isProcessingImage) return@withContext false
         if (!forced && model != null && downloadedModels.value.none { it.name == model.name }) return@withContext false
-        if (model != null && model.name == selectedModel.value?.name) return@withContext false
+        if (!forGeneration && model != null && model.name == selectedModel.value?.name) return@withContext false
 
         dataStore.edit {
-            it[SELECTED_MODEL] = model?.name.orEmpty()
+            it[if (forGeneration) GENERATOR_MODEL else SELECTED_MODEL] = model?.name.orEmpty()
         }
 
         cleanup()
@@ -637,6 +746,17 @@ internal class AndroidAiToolsRepository @Inject constructor(
         session = null
     }
 
+    private fun DiffusionModel.asNeuralModel(): NeuralModel? {
+        val model = if (isImported) {
+            NeuralModel.Imported(name = "$id.zip", checksum = id).copy(
+                title = title,
+                type = NeuralModel.Type.DIFFUSION,
+                diffusion = this
+            )
+        } else NeuralModel.entries.find { it.diffusion == this }
+        return model?.copy(installedSize = DiffusionModels.occupiedSize(this))
+    }
+
     private suspend fun fetchDownloadedModels(
         onGetFiles: (List<File>) -> Unit
     ) = withContext(ioDispatcher) {
@@ -653,7 +773,8 @@ internal class AndroidAiToolsRepository @Inject constructor(
         }.mapNotNull { file ->
             val name = file.name
 
-            if (name.isNullOrEmpty() || file.length() <= 0) return@mapNotNull null
+            val size = file.length()
+            if (size <= 0) return@mapNotNull null
 
             if (
                 styleTransferProcessor.isModelFile(name) ||
@@ -664,7 +785,8 @@ internal class AndroidAiToolsRepository @Inject constructor(
                 name = name,
                 checksum = HashingType.SHA_256.computeFromReadable(FileReadable(file))
             )
-            model.takeUnless { it.isScratchRemoval && !ScratchRemovalProcessor.isDownloaded.value }
+            if (model.isScratchRemoval && !ScratchRemovalProcessor.isDownloaded.value) return@mapNotNull null
+            model.copy(installedSize = size)
         }.let { files ->
             val withWatermark = if (WatermarkRemoverProcessor.isDownloaded.value) {
                 val watermarkModel = NeuralModel.entries.find { it.isWatermarkRemover }
@@ -679,7 +801,10 @@ internal class AndroidAiToolsRepository @Inject constructor(
                 files.filter { !it.isWatermarkRemover }
             }
 
-            NeuralModel.entries.filter { it.isStyleTransfer }.fold(withWatermark) { models, model ->
+            val installed = withWatermark + DiffusionModels.downloaded.value.mapNotNull {
+                it.asNeuralModel()
+            }
+            NeuralModel.entries.filter { it.isStyleTransfer }.fold(installed) { models, model ->
                 val isDownloaded = if (model.isOptimizationStyleTransfer) {
                     optimizationStyleTransferProcessor.isDownloaded(model)
                 } else {
@@ -720,6 +845,8 @@ internal class AndroidAiToolsRepository @Inject constructor(
     private inline fun <T> processImage(action: () -> T): T = try {
         isProcessingImage = true
         action()
+    } catch (e: ContentBlockedException) {
+        throw IllegalStateException(getString(R.string.sd_content_blocked), e)
     } finally {
         isProcessingImage = false
     }
@@ -727,3 +854,4 @@ internal class AndroidAiToolsRepository @Inject constructor(
 }
 
 private val SELECTED_MODEL = stringPreferencesKey("SELECTED_MODEL")
+private val GENERATOR_MODEL = stringPreferencesKey("GENERATOR_MODEL")
