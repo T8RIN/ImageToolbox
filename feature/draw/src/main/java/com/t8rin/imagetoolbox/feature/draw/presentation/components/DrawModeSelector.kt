@@ -61,7 +61,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
-import com.t8rin.imagetoolbox.core.ui.widget.sheets.InfoSheetCard
+import com.t8rin.imagetoolbox.core.ui.widget.sheets.SelectableInfoSheetCard
 import com.t8rin.imagetoolbox.core.ui.widget.text.AutoSizeText
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawMode
@@ -195,13 +195,14 @@ fun DrawModeSelector(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 values.forEachIndexed { index, item ->
-                    InfoSheetCard(
+                    SelectableInfoSheetCard(
                         title = stringResource(item.getTitle()),
+                        subtitle = stringResource(item.getSubtitle()),
                         icon = item.getIcon(),
-                        shape = ShapeDefaults.byIndex(index, values.size)
-                    ) {
-                        Text(stringResource(item.getSubtitle()))
-                    }
+                        selected = value::class.isInstance(item),
+                        shape = ShapeDefaults.byIndex(index, values.size),
+                        onClick = { onValueChange(item) }
+                    )
                 }
             }
         },

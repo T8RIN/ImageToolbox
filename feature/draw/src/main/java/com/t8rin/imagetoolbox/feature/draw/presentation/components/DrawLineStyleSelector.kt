@@ -61,7 +61,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.t8rin.colors.util.roundToTwoDigits
 import com.t8rin.imagetoolbox.core.domain.model.pt
 import com.t8rin.imagetoolbox.core.resources.Icons
@@ -86,6 +85,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
+import com.t8rin.imagetoolbox.core.ui.widget.sheets.SelectableInfoSheetCard
 import com.t8rin.imagetoolbox.core.ui.widget.text.AutoSizeText
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawLineStyle
@@ -389,32 +389,14 @@ fun DrawLineStyleSelector(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 values.forEachIndexed { index, item ->
-                    Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .container(
-                                shape = ShapeDefaults.byIndex(
-                                    index = index,
-                                    size = values.size
-                                ),
-                                resultPadding = 0.dp
-                            )
-                    ) {
-                        TitleItem(
-                            text = stringResource(item.getTitle()),
-                            icon = item.getIcon()
-                        )
-                        Text(
-                            text = stringResource(item.getSubtitle()),
-                            modifier = Modifier.padding(
-                                start = 16.dp,
-                                end = 16.dp,
-                                bottom = 16.dp
-                            ),
-                            fontSize = 14.sp,
-                            lineHeight = 18.sp
-                        )
-                    }
+                    SelectableInfoSheetCard(
+                        title = stringResource(item.getTitle()),
+                        subtitle = stringResource(item.getSubtitle()),
+                        icon = item.getIcon(),
+                        selected = value::class.isInstance(item),
+                        shape = ShapeDefaults.byIndex(index, values.size),
+                        onClick = { onValueChange(item) }
+                    )
                 }
             }
         },
@@ -423,7 +405,7 @@ fun DrawLineStyleSelector(
             isSheetVisible = it
         },
         title = {
-            TitleItem(text = stringResource(R.string.draw_mode))
+            TitleItem(text = stringResource(R.string.line_style))
         },
         confirmButton = {
             EnhancedButton(

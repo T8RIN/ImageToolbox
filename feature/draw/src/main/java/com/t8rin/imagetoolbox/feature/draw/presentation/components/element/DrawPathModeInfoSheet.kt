@@ -19,22 +19,19 @@ package com.t8rin.imagetoolbox.feature.draw.presentation.components.element
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
-import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.sheets.SelectableInfoSheetCard
 import com.t8rin.imagetoolbox.core.ui.widget.text.AutoSizeText
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawPathMode
@@ -46,7 +43,9 @@ import com.t8rin.imagetoolbox.feature.draw.presentation.components.utils.getTitl
 internal fun DrawPathModeInfoSheet(
     visible: Boolean,
     onDismiss: () -> Unit,
-    values: List<DrawPathMode>
+    values: List<DrawPathMode>,
+    value: DrawPathMode,
+    onValueChange: (DrawPathMode) -> Unit
 ) {
     EnhancedModalBottomSheet(
         sheetContent = {
@@ -57,29 +56,14 @@ internal fun DrawPathModeInfoSheet(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 values.forEachIndexed { index, item ->
-                    Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .container(
-                                shape = ShapeDefaults.byIndex(
-                                    index = index,
-                                    size = values.size
-                                ),
-                                resultPadding = 0.dp
-                            )
-                    ) {
-                        TitleItem(text = stringResource(item.getTitle()), icon = item.getIcon())
-                        Text(
-                            text = stringResource(item.getSubtitle()),
-                            modifier = Modifier.padding(
-                                start = 16.dp,
-                                end = 16.dp,
-                                bottom = 16.dp
-                            ),
-                            fontSize = 14.sp,
-                            lineHeight = 18.sp
-                        )
-                    }
+                    SelectableInfoSheetCard(
+                        title = stringResource(item.getTitle()),
+                        subtitle = stringResource(item.getSubtitle()),
+                        icon = item.getIcon(),
+                        selected = value::class.isInstance(item),
+                        shape = ShapeDefaults.byIndex(index, values.size),
+                        onClick = { onValueChange(item) }
+                    )
                 }
             }
         },
