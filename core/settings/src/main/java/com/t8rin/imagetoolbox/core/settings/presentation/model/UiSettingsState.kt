@@ -187,6 +187,7 @@ data class UiSettingsState(
     val useFullscreenSettings: Boolean,
     val allowCollapsingSettingsGroups: Boolean,
     val useCategorizedSettings: Boolean,
+    val useCompactSettings: Boolean,
     val switchType: SwitchType,
     val defaultDrawLineWidth: Float,
     val defaultDrawAlpha: Float?,
@@ -254,6 +255,12 @@ data class UiSettingsState(
     val rawDevelopSettings: RawDevelopSettings,
 ) {
     val appBackground: AppBackground by appBackgroundState
+
+    val settingsGroups: List<SettingsGroup>
+        get() = SettingsGroup.entries(
+            compact = useCompactSettings,
+            showShadows = borderWidth <= 0.dp
+        )
 
     val usesAutomaticColors: Boolean
         get() = isDynamicColors || appBackground.hasBackgroundColors
@@ -501,6 +508,7 @@ fun SettingsState.toUiState(
                 useFullscreenSettings = useFullscreenSettings,
                 allowCollapsingSettingsGroups = allowCollapsingSettingsGroups,
                 useCategorizedSettings = useCategorizedSettings,
+                useCompactSettings = useCompactSettings,
                 switchType = switchType,
                 defaultDrawLineWidth = defaultDrawLineWidth,
                 defaultDrawAlpha = defaultDrawAlpha,

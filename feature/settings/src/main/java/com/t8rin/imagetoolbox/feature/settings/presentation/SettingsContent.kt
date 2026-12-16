@@ -151,7 +151,7 @@ fun SettingsContent(
     val simpleSettingsInteractor = LocalSimpleSettingsInteractor.current
     val scope = rememberCoroutineScope()
     val layoutDirection = LocalLayoutDirection.current
-    val initialSettingGroups = SettingsGroup.entries
+    val initialSettingGroups = settingsState.settingsGroups
 
     val searchKeyword = component.searchKeyword
     var showSearch by rememberSaveable { mutableStateOf(false) }

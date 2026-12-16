@@ -26,7 +26,6 @@ import com.t8rin.imagetoolbox.color_library.presentation.ColorLibraryContent
 import com.t8rin.imagetoolbox.color_library.presentation.screenLogic.ColorLibraryComponent
 import com.t8rin.imagetoolbox.color_tools.presentation.ColorToolsContent
 import com.t8rin.imagetoolbox.color_tools.presentation.screenLogic.ColorToolsComponent
-import com.t8rin.imagetoolbox.core.settings.presentation.model.SettingsGroup
 import com.t8rin.imagetoolbox.core.settings.presentation.model.key
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
@@ -749,7 +748,7 @@ internal sealed interface NavigationChild {
 
         @Composable
         override fun Content() {
-            val category = SettingsGroup.entries.firstOrNull {
+            val category = LocalSettingsState.current.settingsGroups.firstOrNull {
                 component.targetSetting in it.settingsList
             }.takeIf { LocalSettingsState.current.useCategorizedSettings }
 

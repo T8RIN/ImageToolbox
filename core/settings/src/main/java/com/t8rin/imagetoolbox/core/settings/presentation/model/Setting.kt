@@ -602,6 +602,12 @@ sealed class Setting(
     )
 
     @Serializable
+    data object UseCompactSettings : Setting(
+        title = R.string.compact_settings,
+        subtitle = R.string.compact_settings_sub
+    )
+
+    @Serializable
     data object AllowCollapsingSettingsGroups : Setting(
         title = R.string.collapsible_settings_groups,
         subtitle = R.string.collapsible_settings_groups_sub

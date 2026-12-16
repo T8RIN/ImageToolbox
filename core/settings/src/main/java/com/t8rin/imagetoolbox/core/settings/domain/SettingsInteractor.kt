@@ -278,6 +278,8 @@ interface SettingsInteractor : SimpleSettingsInteractor {
 
     suspend fun toggleUseCategorizedSettings()
 
+    suspend fun toggleUseCompactSettings()
+
     suspend fun setSwitchType(type: SwitchType)
 
     suspend fun setDefaultDrawLineWidth(value: Float)

@@ -222,6 +222,8 @@ internal fun Preferences.toSettingsState(
         ?: default.useFullscreenSettings,
     useCategorizedSettings = this[USE_CATEGORIZED_SETTINGS]
         ?: default.useCategorizedSettings,
+    useCompactSettings = this[USE_COMPACT_SETTINGS]
+        ?: default.useCompactSettings,
     allowCollapsingSettingsGroups = this[ALLOW_COLLAPSING_SETTINGS_GROUPS]
         ?: default.allowCollapsingSettingsGroups,
     switchType = this[SWITCH_TYPE]?.let {

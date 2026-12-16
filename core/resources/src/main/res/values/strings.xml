@@ -6101,6 +6101,16 @@
     <string name="gallery_people_hide_confirmation">Your current edits will be saved and “%1$s” hidden from the main list. You can restore it from Hidden groups. Photos are kept.</string>
     <string name="categorized_settings">Settings categories</string>
     <string name="categorized_settings_sub">Open each category on its own page instead of expanding groups in a single list</string>
+    <string name="compact_settings">Compact settings</string>
+    <string name="compact_settings_sub">Combine related settings into fewer groups</string>
+    <string name="appearance">Appearance</string>
+    <string name="interface_elements">Interface elements</string>
+    <string name="display_and_text">Display &amp; text</string>
+    <string name="editor">Editor</string>
+    <string name="raw_and_exif">RAW &amp; EXIF</string>
+    <string name="saving">Saving</string>
+    <string name="more_behavior">More behavior</string>
+    <string name="maintenance">Maintenance</string>
     <string name="help_category_customization">Interface and settings</string>
     <string name="help_category_customization_sub">Explore settings categories, themes, fonts, animations, and panel behavior</string>
     <string name="help_tip_settings_navigation_title">Settings categories and search</string>

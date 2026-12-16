@@ -6073,6 +6073,16 @@
     <string name="gallery_people_hide_confirmation">Текущие правки сохранятся, а группа «%1$s» исчезнет из основного списка. Её можно вернуть из раздела скрытых групп. Фото не удалятся.</string>
     <string name="categorized_settings">Категории настроек</string>
     <string name="categorized_settings_sub">Открывать каждую категорию на отдельной странице вместо раскрытия групп в общем списке</string>
+    <string name="compact_settings">Компактные настройки</string>
+    <string name="compact_settings_sub">Объединять связанные настройки в общие группы</string>
+    <string name="appearance">Внешний вид</string>
+    <string name="interface_elements">Элементы интерфейса</string>
+    <string name="display_and_text">Экран и текст</string>
+    <string name="editor">Редактор</string>
+    <string name="raw_and_exif">RAW и EXIF</string>
+    <string name="saving">Сохранение</string>
+    <string name="more_behavior">Дополнительно</string>
+    <string name="maintenance">Обслуживание</string>
     <string name="help_category_customization">Интерфейс и настройки</string>
     <string name="help_category_customization_sub">Категории настроек, темы, шрифты, анимации и поведение панелей</string>
     <string name="help_tip_settings_navigation_title">Категории и поиск настроек</string>
