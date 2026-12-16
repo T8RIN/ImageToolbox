@@ -150,12 +150,17 @@ object StableDiffusionProcessor {
         }
         Canvas(bitmap).drawPaint(paint)
         paint.shader = null
-        val restoreTexture = params.prompt.isBlank() && (pipeline.powerPaint || model.isSdxl)
-        val wideSearch = restoreTexture && !model.isSdxlInpainting
+        val noPrompt = params.prompt.isBlank()
+        val restoreTexture = noPrompt && (pipeline.powerPaint || model.isSdxl)
+        val smoothBackground =
+            noPrompt && !model.isSdxlInpainting && bitmap.hasSmoothBackground(bounds)
+        // Look past objects at the photo edge without bringing distant detail into gradients.
+        val matchEdge = noPrompt && (restoreTexture || !smoothBackground)
         bitmap.extendBackground(
             bounds = bounds,
-            matchEdge = restoreTexture,
-            wideSearch = wideSearch
+            matchEdge = matchEdge,
+            wideSearch = matchEdge && !model.isSdxlInpainting,
+            smoothBackground = matchEdge && smoothBackground
         )
         pipeline.run(
             params = params,
@@ -163,6 +168,7 @@ object StableDiffusionProcessor {
             mask = { it.outpaintMask(size, bounds) },
             pixels = { it.input(bitmap) },
             outpaint = true,
+            smoothBackground = smoothBackground,
             strength = when {
                 // Start halfway through Lightning's four steps to retain the surrounding colors.
                 model == DiffusionModel.SdxlLightning -> 50
@@ -201,8 +207,7 @@ object StableDiffusionProcessor {
             source = source,
             bounds = original,
             paint = paint,
-            scale = maxOf(1f, 1f / scale),
-            matchEdge = wideSearch
+            scale = maxOf(1f, 1f / scale)
         )
         if (source !== image) source.recycle()
         result

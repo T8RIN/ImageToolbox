@@ -206,6 +206,10 @@ class DiffusionTest {
         assertEquals(0f, latent[2], 0f)
 
         latent.fill(0f)
+        scheduler.advance(1, latent, zeros, zeros, 1f, original, zeros, mask)
+        assertTrue(latent[1] > latent[2] && latent[1] < latent[0])
+
+        latent.fill(0f)
         scheduler.advance(3, latent, zeros, zeros, 1f, original, zeros, mask)
         assertEquals(1f, latent[0], 0f)
         assertEquals(0f, latent[1], 0f)

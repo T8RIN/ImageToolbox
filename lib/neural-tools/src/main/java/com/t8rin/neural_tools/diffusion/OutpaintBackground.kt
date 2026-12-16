@@ -76,8 +76,7 @@ internal suspend fun Bitmap.restorePhoto(
     source: Bitmap,
     bounds: Rect,
     paint: Paint,
-    scale: Float,
-    matchEdge: Boolean
+    scale: Float
 ) {
     // Capture the decoder's edge before restoring the full-resolution photo.
     fun edge(x: Int, y: Int, vertical: Boolean): IntArray {
@@ -104,10 +103,9 @@ internal suspend fun Bitmap.restorePhoto(
         val length = original.size
         val pixels = IntArray(length)
         val output = IntArray(length)
-        val red = IntArray(length + 1)
-        val green = IntArray(length + 1)
-        val blue = IntArray(length + 1)
         val contrast = FloatArray(length)
+        val fine = FloatArray(length * 3)
+        val coarse = FloatArray(fine.size)
         for (i in original.indices) {
             var photoDetail = 0
             var decodedDetail = 0
@@ -115,19 +113,14 @@ internal suspend fun Bitmap.restorePhoto(
                 photoDetail += difference(original[j], original[j - 1])
                 decodedDetail += difference(decoded[j], decoded[j - 1])
             }
-            // Keep a bright line at the seam from tinting a large area of smooth background.
-            val limit = if (matchEdge && photoDetail > 2 * decodedDetail) {
-                (48 * (decodedDetail + 32) / (photoDetail + 32)).coerceAtLeast(6)
-            } else 255
+            contrast[i] = ((photoDetail + 32f) / (decodedDetail + 32f)).coerceIn(0.7f, 2f) - 1f
             val a = original[i]
             val b = decoded[i]
-            red[i + 1] = red[i] + (Color.red(a) - Color.red(b)).coerceIn(-limit, limit)
-            green[i + 1] = green[i] + (Color.green(a) - Color.green(b)).coerceIn(-limit, limit)
-            blue[i + 1] = blue[i] + (Color.blue(a) - Color.blue(b)).coerceIn(-limit, limit)
-            contrast[i] = ((photoDetail + 32f) / (decodedDetail + 32f)).coerceIn(0.7f, 2.25f) - 1f
+            fine[i] = (Color.red(a) - Color.red(b)).toFloat()
+            fine[i + length] = (Color.green(a) - Color.green(b)).toFloat()
+            fine[i + 2 * length] = (Color.blue(a) - Color.blue(b)).toFloat()
         }
 
-        // Carry fine detail just across the seam, and match broader color changes farther out.
         val depth = (64 * scale).roundToInt()
         val w = if (vertical) 1 else length
         val h = if (vertical) length else 1
@@ -136,35 +129,46 @@ internal suspend fun Bitmap.restorePhoto(
             val dx = if (vertical) x + step * d else x
             val dy = if (vertical) y else y + step * d
             getPixels(pixels, 0, w, dx, dy, w, h)
-            val radius = d / 2
+            // Fade between adjacent blur levels. Fine detail crosses only the first few
+            // pixels, while the color correction reaches farther into the extension.
+            val radius = Integer.highestOneBit(d)
+            if (radius == d) {
+                if (d > 1) coarse.copyInto(fine)
+                for (i in original.indices) {
+                    val prev = maxOf(0, i - radius)
+                    val next = minOf(length - 1, i + radius)
+                    repeat(3) { c ->
+                        val k = c * length
+                        coarse[k + i] = (fine[k + prev] + 2 * fine[k + i] + fine[k + next]) * 0.25f
+                    }
+                }
+            }
+            val fade = minOf(1f, (d - 1) / 4f)
+            val level = (d - radius).toFloat() / radius
             val t = d.toFloat() / depth
             val weight = 1f - t * t * (3f - 2f * t)
-            val fade = minOf(1f, (d - 1) / 4f)
 
             for (i in pixels.indices) {
-                val start = maxOf(0, i - radius)
-                val end = minOf(length, i + radius + 1)
-                val factor = weight / (end - start)
                 val color = pixels[i]
                 val previous = pixels[maxOf(0, i - 2)]
                 val next = pixels[minOf(i + 2, length - 1)]
-                val amount = contrast[i] * weight * fade
-                fun match(sum: IntArray, shift: Int): Int {
+                val amount = contrast[i] * fade
+                fun match(k: Int, shift: Int): Int {
                     fun channel(pixel: Int) = pixel ushr shift and 255
                     val value = channel(color)
-                    val detail =
+                    val texture =
                         (value - (channel(previous) + channel(next)) * 0.5f).coerceIn(-24f, 24f)
-                    val broad = factor * (sum[end] - sum[start])
-                    val adjustment = if (matchEdge && fade < 1f) {
-                        val local = channel(original[i]) - channel(decoded[i])
-                        broad + (local - broad) * (1f - fade)
-                    } else broad
-                    return (value + amount * detail + adjustment).roundToInt().coerceIn(0, 255)
+                    val adjustment = fine[k] + (coarse[k] - fine[k]) * level
+                    return (value + weight * (adjustment + texture * amount))
+                        .roundToInt().coerceIn(0, 255)
                 }
-
                 output[i] = if (d == 1 && original[i] == original[maxOf(0, i - 1)] &&
                     original[i] == original[minOf(i + 1, length - 1)]
-                ) original[i] else Color.rgb(match(red, 16), match(green, 8), match(blue, 0))
+                ) original[i] else Color.rgb(
+                    match(i, 16),
+                    match(i + length, 8),
+                    match(i + 2 * length, 0)
+                )
             }
             setPixels(output, 0, w, dx, dy, w, h)
         }
@@ -177,11 +181,31 @@ internal suspend fun Bitmap.restorePhoto(
     bottom?.let { blend(it, 0, bounds.bottom - 1, false, 1, height - bounds.bottom) }
 }
 
+internal fun Bitmap.hasSmoothBackground(bounds: Rect): Boolean {
+    val w = bounds.width()
+    if (w < 2 || bounds.height() < 2) return false
+
+    val rows = IntArray(w * 2)
+    val stride = maxOf(2, maxOf(w, bounds.height()) / TILE_SIZE)
+    var variation = 0L
+    var count = 0
+    for (y in bounds.top until bounds.bottom - 1 step stride) {
+        getPixels(rows, 0, w, bounds.left, y, w, 2)
+        for (x in 1 until w step stride) {
+            variation += difference(rows[w + x], rows[w + x - 1]) + difference(rows[w + x], rows[x])
+            count += 6
+        }
+    }
+    // One percent of the RGB range, measured before filling the margins.
+    return variation < count * 2.55f
+}
+
 // Match small overlapping patches to the existing edge before adding diffusion noise.
 internal suspend fun Bitmap.extendBackground(
     bounds: Rect,
     matchEdge: Boolean,
-    wideSearch: Boolean
+    wideSearch: Boolean,
+    smoothBackground: Boolean
 ) {
     if (bounds.isEmpty) return
 
@@ -224,6 +248,17 @@ internal suspend fun Bitmap.extendBackground(
             for (y in 0 until length step PATCH) {
                 val lines = minOf(PATCH, length - y)
                 val dst = start + x * across + y * along
+                // A flat patch can match the edge color even when it loses all the texture.
+                var texture = 0
+                if (smoothBackground) {
+                    for (j in 0 until lines step 2) {
+                        val anchor = start + (y + j) * along
+                        for (i in 1 until count step 4) {
+                            val k = anchor - i * across
+                            texture += minOf(96, difference(pixels[k], pixels[k - across]))
+                        }
+                    }
+                }
                 var best = Int.MAX_VALUE
                 var src = 0
                 val overlap = if (y == 0) 0 else OVERLAP
@@ -236,6 +271,7 @@ internal suspend fun Bitmap.extendBackground(
                     for (distance in first..context - OVERLAP step stride) {
                         val candidate = start - distance * across + offset * along
                         var error = shift * offsetCost + distance
+                        var detail = 0
                         for (j in -overlap until lines step 2) {
                             val end = if (j < 0) count else 0
                             for (i in -OVERLAP until end step 2) {
@@ -248,16 +284,20 @@ internal suspend fun Bitmap.extendBackground(
                                     val sample = candidate + i * across + j * along
                                     val mismatch = difference(pixels[sample], guide)
                                     // A single bright spot should not attract the same patch repeatedly.
-                                    error += if (wideSearch) {
-                                        minOf(mismatch, 320) + difference(
-                                            pixels[sample],
-                                            pixels[sample - across]
-                                        )
-                                    } else mismatch
+                                    if (!wideSearch) {
+                                        error += mismatch
+                                        continue
+                                    }
+                                    val diff = difference(pixels[sample], pixels[sample - across])
+                                    if (smoothBackground) {
+                                        detail += minOf(96, diff)
+                                        error += minOf(mismatch, 240)
+                                    } else error += minOf(mismatch, 320) + diff
                                 }
                             }
                             if (error >= best) break
                         }
+                        if (smoothBackground) error += 5 * abs(texture - detail)
                         if (error < best) {
                             best = error
                             src = candidate
@@ -282,7 +322,9 @@ internal suspend fun Bitmap.extendBackground(
             val outer = pixels[anchor - across]
             val inner = pixels[anchor - 4 * across]
             for (i in 0 until minOf(OVERLAP, margin)) {
-                val weight = i.toFloat() / OVERLAP
+                val weight = if (smoothBackground) {
+                    minOf(1f, (i + 1) / 3f)
+                } else i.toFloat() / OVERLAP
                 fun channel(a: Int, b: Int) =
                     (a + ((a - b) * (i + 1) / 3).coerceIn(-24, 24)).coerceIn(0, 255)
 

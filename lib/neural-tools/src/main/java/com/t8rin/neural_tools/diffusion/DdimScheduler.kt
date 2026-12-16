@@ -80,13 +80,18 @@ internal class DdimScheduler(val steps: Int, private val leadingTimesteps: Int? 
         val clean = sqrt(next)
         val noisy = sqrt(1 - next)
         val correction = noisy - scale * sqrt(1 - current)
-        // Keep the original near the seam longer, then let the last steps refine the texture.
-        val remaining = (steps - index).toFloat() / steps
+        // Release the overlapping cells gradually, starting outside the photo.
+        val remaining = (steps - index - 1).toFloat() / maxOf(1, steps - 1)
         for (i in latent.indices) {
             val predicted = negative[i] + guidance * (positive[i] - negative[i])
-            latent[i] = if (original != null && mask[i % mask.size] < remaining) {
-                clean * original[i] + noisy * noise[i]
-            } else scale * latent[i] + correction * predicted
+            val generated = scale * latent[i] + correction * predicted
+            latent[i] = generated
+            if (original == null) continue
+
+            val amount = 2f * mask[i % mask.size] - remaining
+            if (amount >= 1f) continue
+            val known = clean * original[i] + noisy * noise[i]
+            latent[i] = known + (generated - known) * amount.coerceAtLeast(0f)
         }
     }
 }

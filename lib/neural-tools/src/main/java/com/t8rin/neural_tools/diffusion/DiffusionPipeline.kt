@@ -212,31 +212,29 @@ internal class DiffusionPipeline(
         var original: FloatArray? = null
         var context: FloatArray? = null
 
-        fun hasSmoothBackground(pixels: FloatArray): Boolean {
-            // Measure adjacent pixels inside the photo, excluding the prepared margins.
-            val plane = tile.width * tile.height
-            var variation = 0f
-            var count = 0
-            for (y in 1 until tile.height step 2) {
-                for (x in 1 until tile.width step 2) {
-                    if (mask[y / VAE_FACTOR * tile.columns + x / VAE_FACTOR] > 0f) continue
+        // Mean difference between adjacent pixels in one VAE cell, in [-1, 1] RGB.
+        private fun variation(pixels: FloatArray, index: Int): Float {
+            val left = index % tile.columns * VAE_FACTOR
+            val top = index / tile.columns * VAE_FACTOR
+            var sum = 0f
+            for (y in top + 1 until top + VAE_FACTOR step 2) {
+                for (x in left + 1 until left + VAE_FACTOR step 2) {
                     repeat(3) { channel ->
-                        val i = channel * plane + y * tile.width + x
-                        variation += abs(pixels[i] - pixels[i - 1]) +
+                        val i = (channel * tile.height + y) * tile.width + x
+                        sum += abs(pixels[i] - pixels[i - 1]) +
                                 abs(pixels[i] - pixels[i - tile.width])
                     }
-                    count += 6
                 }
             }
-            // RGB planes are normalized to [-1, 1].
-            return variation < count * 0.02f
+            return sum / (6 * (VAE_FACTOR / 2) * (VAE_FACTOR / 2))
         }
 
-        fun smoothMargins(values: FloatArray) {
-            // Suppress repeated patches before denoising. The photo stays untouched.
+        fun smoothMargins(values: FloatArray, pixels: FloatArray) {
+            // Suppress repeated patches on gradients without smoothing water or foliage.
             val source = values.copyOf()
             for (i in mask.indices) {
-                val weight = 2f * mask[i] - 1f
+                if (mask[i] <= 0.5f) continue
+                val weight = (2f * mask[i] - 1f) * (1f - variation(pixels, i) / 0.02f)
                 if (weight <= 0f) continue
                 val row = i / tile.columns
                 val column = i % tile.columns
@@ -263,6 +261,7 @@ internal class DiffusionPipeline(
         pixels: ((DiffusionTile) -> FloatArray)?,
         strength: Int? = null,
         outpaint: Boolean = false,
+        smoothBackground: Boolean = false,
         onProgress: (Int, Int) -> Unit,
         onResult: suspend (DiffusionTile, FloatArray) -> Unit
     ) {
@@ -310,14 +309,17 @@ internal class DiffusionPipeline(
                         val input = pixels(tile)
                         val original = encode(tile, input)
                         window.original = original
-                        if (brush != null && params.prompt.isBlank() && window.hasSmoothBackground(
-                                input
-                            )
-                        ) {
+                        if (smoothBackground && (brush != null || lightning)) {
                             // Black padding around a gradient can turn into a picture frame.
                             // Keep the color context and let the mask guide BrushNet instead.
-                            window.smoothMargins(original)
-                            window.context = original
+                            window.smoothMargins(original, input)
+                            if (brush != null) {
+                                window.context = original
+                            } else {
+                                // Lightning has no conditioning image. Retain some of the gradient
+                                // during the first of its two outpaint steps.
+                                for (i in window.mask.indices) window.mask[i] *= 0.5f
+                            }
                         } else if (outpaint && channels == 9) {
                             val fill = if (brush != null) -1f else 0f
                             val area = tile.width * tile.height
