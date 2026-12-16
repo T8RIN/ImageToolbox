@@ -37,10 +37,13 @@ import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.tiff_coder.TiffCoder
 import kotlinx.coroutines.runBlocking
 import org.beyka.tiffbitmapfactory.CompressionScheme
+import org.beyka.tiffbitmapfactory.Tiff16
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
@@ -174,6 +177,27 @@ class TiffPagesInstrumentedTest {
                     assertEquals(pixels, result)
                 }
             }
+        }
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 26)
+    fun interruptedSixteenBitDecodeReleasesPixels() = runBlocking {
+        val image = createBitmap(64, 64, Bitmap.Config.RGBA_F16).apply { eraseColor(Color.RED) }
+        writeTiff(1, Quality.Tiff(), getImage = { image }, onProgress = {}) { file ->
+            val output = createBitmap(image.width, image.height, Bitmap.Config.RGBA_F16)
+            fun decode() = Tiff16.decode(file.path, 0, output, 1, true, output.byteCount * 2L)
+
+            assertThrows(InterruptedException::class.java) {
+                Thread.currentThread().interrupt()
+                try {
+                    decode()
+                } finally {
+                    Thread.interrupted()
+                }
+            }
+            assertTrue(decode())
+            assertTrue(output.sameAs(image))
         }
     }
 

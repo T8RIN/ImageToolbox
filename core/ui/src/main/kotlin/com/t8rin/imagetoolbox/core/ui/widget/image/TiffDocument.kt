@@ -37,31 +37,34 @@ import java.io.File
 class TiffDocument private constructor(
     val uri: Uri,
     val file: File,
-    val pageCount: Int
+    private val pages: List<Int>
 ) : Closeable {
+
+    val pageCount: Int get() = pages.size
 
     fun request(page: Int, thumbnail: Boolean = false): ImageRequest =
         ImageRequest.Builder(appContext)
             .data(file)
-            .tiffPage(page)
+            .tiffPage(pages[page])
             .memoryCacheKey(if (thumbnail) "$file#$page-thumb" else "$file#$page")
             .build()
 
-    fun decode(page: Int): Bitmap = checkNotNull(TiffCoder.decode(file, page))
+    fun decode(page: Int): Bitmap = checkNotNull(TiffCoder.decode(file, pages[page]))
 
     internal fun cachePage(page: Int): Uri {
         val prefix = "TIFF_${page + 1}_"
         val tiff = File.createTempFile(prefix, ".tiff", appContext.cacheDir)
-        val output = if (TiffCoder.copy16BitPage(file, page, tiff, 0, CompressionScheme.LZW)) {
-            tiff
-        } else {
-            tiff.delete()
-            File.createTempFile(prefix, ".png", appContext.cacheDir).apply {
-                outputStream().use {
-                    check(decode(page).compress(Bitmap.CompressFormat.PNG, 100, it))
+        val output =
+            if (TiffCoder.copy16BitPage(file, pages[page], tiff, 0, CompressionScheme.LZW)) {
+                tiff
+            } else {
+                tiff.delete()
+                File.createTempFile(prefix, ".png", appContext.cacheDir).apply {
+                    outputStream().use {
+                        check(decode(page).compress(Bitmap.CompressFormat.PNG, 100, it))
+                    }
                 }
             }
-        }
         return FileProvider.getUriForFile(appContext, getString(R.string.file_provider), output)
     }
 
@@ -85,9 +88,9 @@ class TiffDocument private constructor(
                         }
                     }
                 }
-                val count = TiffCoder.pageCount(file)
-                require(count > 0)
-                TiffDocument(uri, file, count)
+                val pages = TiffCoder.pageIndices(file)
+                require(pages.isNotEmpty())
+                TiffDocument(uri, file, pages)
             } catch (t: Throwable) {
                 file.delete()
                 throw t

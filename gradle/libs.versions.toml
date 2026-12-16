@@ -10,7 +10,7 @@ versionCode = "286"
 
 jvmTarget = "21"
 
-imageToolboxLibs = "8.4.6"
+imageToolboxLibs = "8.4.8"
 trickle = "2.1.4"
 evaluator = "1.0.0"
 quickie = "1.19.1"
@@ -86,7 +86,7 @@ pdfbox = "2.0.27.0"
 libarchiveAndroid = "1.1.7"
 commonsCompress = "1.28.0"
 junrar = "8.1.2"
-xz = "1.12"
+xz = "1.13"
 
 onnx = "1.32.0"
 onnx-genai = "0.17.0"
