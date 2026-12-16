@@ -725,7 +725,7 @@ class ImagePreviewPipelineTest {
                         }
                         val expectGainmap =
                             format in jpegAndPng || format in tiff || format in heic ||
-                                format in jixel || format == ImageFormat.Avif.LossyAv1
+                                    format in jixel || format == ImageFormat.Avif.LossyAv1
                         assertEquals(label, expectGainmap, decoded.hasGainmap())
                         if (expectGainmap) {
                             val gainmap = checkNotNull(decoded.gainmap)

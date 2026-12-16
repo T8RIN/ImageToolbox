@@ -453,6 +453,7 @@ fun Screen.withSelectedUris(uris: List<Uri>, extraDataType: ExtraDataType?): Scr
             else -> true
         }
     }
+
     val target = uris.screensFor(extraDataType, includeAllModes = true).firstOrNull(::matches)
         ?: uris.take(1).screensFor(extraDataType, includeAllModes = true).firstOrNull(::matches)
         ?: return this

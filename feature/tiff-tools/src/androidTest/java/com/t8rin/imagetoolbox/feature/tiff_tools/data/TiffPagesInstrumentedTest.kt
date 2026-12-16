@@ -29,6 +29,7 @@ import androidx.test.filters.SdkSuppress
 import coil3.imageLoader
 import coil3.size.Size
 import coil3.toBitmap
+import com.t8rin.histogram.Histogram
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
 import com.t8rin.imagetoolbox.core.domain.image.model.TiffCompressionScheme
 import com.t8rin.imagetoolbox.core.ui.widget.image.TiffDocument
@@ -173,6 +174,25 @@ class TiffPagesInstrumentedTest {
                     assertEquals(pixels, result)
                 }
             }
+        }
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 26)
+    fun histogramCountsEveryPixelOfSixteenBitPage() = runBlocking {
+        val image = createBitmap(1025, 513, Bitmap.Config.RGBA_F16).apply {
+            eraseColor(Color.RED)
+            setPixel(width - 1, height - 1, Color.BLUE)
+        }
+        writeTiff(1, Quality.Tiff(), getImage = { image }, onProgress = {}) { file ->
+            val page = checkNotNull(TiffCoder.decode(file))
+            assertEquals(Bitmap.Config.RGBA_F16, page.config)
+            val histogram = Histogram.from(page)
+            val pixels = (image.width * image.height).toDouble()
+            assertEquals(pixels - 1, histogram.redData[255], 0.0)
+            assertEquals(pixels, histogram.greenData[0], 0.0)
+            assertEquals(1.0, histogram.blueData[255], 0.0)
+            assertEquals(pixels, histogram.brightnessData.sum(), 0.0)
         }
     }
 
