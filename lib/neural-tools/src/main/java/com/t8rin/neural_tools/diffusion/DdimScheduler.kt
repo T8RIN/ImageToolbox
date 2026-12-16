@@ -25,7 +25,7 @@ internal class DdimScheduler(val steps: Int, private val leadingTimesteps: Int? 
         steps = model.steps(params),
         // Keep the full step count but start closer to the prepared background without a prompt.
         leadingTimesteps = when {
-            model != DiffusionModel.SdxlInpainting -> null
+            !model.isSdxlInpainting -> null
             params.prompt.isBlank() -> 700
             else -> 1000
         }

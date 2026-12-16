@@ -61,7 +61,6 @@ object StableDiffusionProcessor {
         threads: Int = 0,
         onProgress: (Int, Int) -> Unit
     ): Bitmap = process(model, threads) { pipeline ->
-        require(model.canGenerate)
         require(size.width in 1..DiffusionParams.MAX_SIZE && size.height in 1..DiffusionParams.MAX_SIZE)
         val longest = maxOf(size.width, size.height)
         val renderSize = if (model == DiffusionModel.SdxlLightning && longest < model.tileSize) {
@@ -152,7 +151,7 @@ object StableDiffusionProcessor {
         Canvas(bitmap).drawPaint(paint)
         paint.shader = null
         val restoreTexture = params.prompt.isBlank() && (pipeline.powerPaint || model.isSdxl)
-        val wideSearch = restoreTexture && model != DiffusionModel.SdxlInpainting
+        val wideSearch = restoreTexture && !model.isSdxlInpainting
         bitmap.extendBackground(
             bounds = bounds,
             matchEdge = restoreTexture,
@@ -167,7 +166,7 @@ object StableDiffusionProcessor {
             strength = when {
                 // Start halfway through Lightning's four steps to retain the surrounding colors.
                 model == DiffusionModel.SdxlLightning -> 50
-                model == DiffusionModel.SdxlInpainting -> 100
+                model.isSdxlInpainting -> 100
                 // With full-size BrushNet tiles, let the model continue detail beyond the edge.
                 powerPaint && maxOf(w, h) > model.tileSize -> OUTPAINT_STRENGTH
                 params.prompt.isNotBlank() -> OUTPAINT_STRENGTH

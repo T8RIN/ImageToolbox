@@ -40,7 +40,9 @@ import java.util.zip.ZipInputStream
 object DiffusionModels : NeuralTool() {
 
     private val root get() = File(context.filesDir, "onnx/diffusion")
-    private val locks = DiffusionModel.entries.associateWith { Mutex() }
+    private val importedLock = Mutex()
+    private val locks =
+        DiffusionModel.entries.associateWith { Mutex() }.withDefault { importedLock }
     private val installLock = Mutex()
 
     private fun directory(model: DiffusionModel) = root.resolve(model.id)
@@ -50,7 +52,10 @@ object DiffusionModels : NeuralTool() {
         return model.files.all { directory.resolve(it.path).length() == it.size }
     }
 
-    private val ready = MutableStateFlow(DiffusionModel.entries.filter(::installed).toSet())
+    private val ready = MutableStateFlow(
+        (DiffusionModel.entries + root.listFiles().orEmpty().mapNotNull(::readImportedModel))
+            .filter(::installed).toSet()
+    )
     val downloaded = ready.asStateFlow()
 
     private val addon = DiffusionModel.PowerPaintV2
@@ -97,35 +102,36 @@ object DiffusionModels : NeuralTool() {
 
     suspend fun importModel(
         uri: Uri,
+        filename: String? = null,
         expected: DiffusionModel? = null,
         validate: (DiffusionModel) -> Unit = {}
     ): DiffusionModel = withContext(Dispatchers.IO) {
         checkNotNull(context.contentResolver.openInputStream(uri)).use { input ->
-            install(input, expected, validate)
+            install(input, expected, filename, validate)
         }
     }
 
     private suspend fun install(
         input: InputStream,
         expected: DiffusionModel? = null,
+        filename: String? = null,
         validate: (DiffusionModel) -> Unit = {},
         beforeInstall: suspend (File) -> Unit = {}
-    ): DiffusionModel = installLock.withLock {
+    ): DiffusionModel = installLock.withLock install@{
         val staging = root.resolve(".install")
         staging.deleteRecursively()
         try {
-            val model = extractDiffusionModel(input, staging, expected)
+            val model = extractDiffusionModel(input, staging, expected, filename)
             validate(model)
             locks.getValue(model).withLock {
-                if (!installed(model)) {
-                    beforeInstall(staging)
-                    currentCoroutineContext().ensureActive()
-                    val destination = directory(model)
-                    check(!destination.exists() || destination.deleteRecursively())
-                    check(staging.renameTo(destination))
-                    ready.update { it + model }
-                    if (model == addon) _powerPaintBytes.value = 0L
-                }
+                ready.value.find { it.id == model.id }?.let { return@install it }
+                beforeInstall(staging)
+                currentCoroutineContext().ensureActive()
+                val destination = directory(model)
+                check(!destination.exists() || destination.deleteRecursively())
+                check(staging.renameTo(destination))
+                ready.update { it + model }
+                if (model == addon) _powerPaintBytes.value = 0L
             }
             model
         } finally {
@@ -149,11 +155,9 @@ object DiffusionModels : NeuralTool() {
         powerPaint: Boolean,
         block: suspend (File, File?) -> T
     ): T = locks.getValue(model).withLock {
-        require(model != DiffusionModel.PowerPaintV2)
         check(installed(model)) { "Download ${model.title} first" }
         if (!powerPaint) return@withLock block(directory(model), null)
 
-        require(model.supportsPowerPaint)
         locks.getValue(addon).withLock {
             check(installed(addon)) { "Download ${addon.title} first" }
             block(directory(model), directory(addon))
@@ -164,10 +168,13 @@ object DiffusionModels : NeuralTool() {
 internal suspend fun extractDiffusionModel(
     input: InputStream,
     staging: File,
-    expected: DiffusionModel?
+    expected: DiffusionModel?,
+    filename: String? = null
 ): DiffusionModel {
     var candidates = expected?.let(::listOf) ?: DiffusionModel.entries
-    val extracted = mutableSetOf<String>()
+    val files = mutableMapOf<String, ModelFile>()
+    val importName = filename.takeIf { expected == null }
+    var remaining = 12L * 1024 * 1024 * 1024
     val buffer = ByteArray(128 * 1024)
     ZipInputStream(input.buffered()).use { zip ->
         while (true) {
@@ -175,12 +182,17 @@ internal suspend fun extractDiffusionModel(
             if (entry.isDirectory) continue
             val path = entry.name
             if (path == "README.md" || path == "LICENSE") continue
-            val files = candidates.mapNotNull { model -> model.files.find { it.path == path } }
-            require(files.isNotEmpty() && extracted.add(path)) { "Invalid diffusion archive" }
+            val known = candidates.mapNotNull { model -> model.files.find { it.path == path } }
+            val custom = importName != null && isDiffusionFile(path)
+            require(path !in files && (custom || known.isNotEmpty())) { "Invalid diffusion archive" }
             val file = staging.resolve(path)
             file.parentFile?.mkdirs()
             val digest = MessageDigest.getInstance("SHA-256")
-            val limit = files.maxOf { it.size }
+            val limit = when {
+                !custom -> known.maxOf { it.size }
+                path.startsWith("tokenizer/") -> 4L * 1024 * 1024
+                else -> remaining
+            }
             var size = 0L
             file.outputStream().use { output ->
                 while (true) {
@@ -188,22 +200,23 @@ internal suspend fun extractDiffusionModel(
                     val count = zip.read(buffer)
                     if (count < 0) break
                     size += count
-                    require(size <= limit)
+                    remaining -= count
+                    require(size <= limit && remaining >= 0)
                     digest.update(buffer, 0, count)
                     output.write(buffer, 0, count)
                 }
                 output.fd.sync()
             }
-            val hash = digest.digest().toHexString()
-            candidates = candidates.filter { model ->
-                model.files.any { it.path == path && it.size == size && it.sha256 == hash }
-            }
-            require(candidates.isNotEmpty()) { "Incompatible diffusion model" }
+            require(size > 0)
+            val extracted = ModelFile(path, size, digest.digest().toHexString())
+            files[path] = extracted
+            candidates = candidates.filter { extracted in it.files }
+            require(candidates.isNotEmpty() || custom) { "Incompatible diffusion model" }
         }
     }
-    return requireNotNull(candidates.singleOrNull()?.takeIf { it.files.size == extracted.size }) {
-        "Incomplete diffusion archive"
-    }
+    candidates.singleOrNull { it.files.size == files.size }?.let { return it }
+    require(importName != null && files.keys.all(::isDiffusionFile)) { "Incomplete diffusion archive" }
+    return importDiffusionModel(staging, importName, files)
 }
 
 private fun InputStream.sha256(): String {

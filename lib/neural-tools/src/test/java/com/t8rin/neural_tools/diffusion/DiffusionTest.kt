@@ -58,6 +58,39 @@ class DiffusionTest {
     }
 
     @Test
+    fun customArchivesAcceptOnlyPipelineFiles() {
+        for (model in listOf(DiffusionModel.DreamShaper, DiffusionModel.SdxlInpainting)) {
+            assertTrue(model.files.all { isDiffusionFile(it.path) })
+        }
+        assertFalse(isDiffusionFile("unet/../model.onnx"))
+        assertFalse(isDiffusionFile("vae_encoder/model.onnx/extra"))
+        assertFalse(isDiffusionFile("brush_encoder/model.onnx"))
+        assertFalse(isDiffusionFile(nsfwModel.path))
+        assertFalse(isDiffusionFile("model.json"))
+    }
+
+    @Test
+    fun customModelsUseTheGraphLayoutWithoutCatalogAddons() {
+        fun imported(model: DiffusionModel) = DiffusionModel(
+            title = "Custom",
+            id = "imported-test",
+            archiveSize = 0,
+            channels = model.channels,
+            files = model.files
+        )
+
+        val sd = imported(DiffusionModel.DreamShaper)
+        assertTrue(sd.canGenerate)
+        assertFalse(sd.supportsPowerPaint)
+        assertFalse(sd.isSdxl)
+
+        val xl = imported(DiffusionModel.SdxlInpainting)
+        assertTrue(xl.isSdxl)
+        assertFalse(xl.canGenerate)
+        assertTrue(imported(DiffusionModel.SdxlLightning).canGenerate)
+    }
+
+    @Test
     fun packagesContainBothExternalWeightsAndTokenizers() {
         assertEquals(9, DiffusionModel.RealVis.channels)
         assertEquals(4, DiffusionModel.EpicRealism.channels)

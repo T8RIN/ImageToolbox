@@ -30,6 +30,7 @@ import java.nio.FloatBuffer
 import java.nio.IntBuffer
 import java.nio.LongBuffer
 import java.util.Random
+import kotlin.math.abs
 
 internal class DiffusionPipeline(
     private val directory: File,
@@ -210,6 +211,49 @@ internal class DiffusionPipeline(
         val latent = FloatArray(noise.size)
         var original: FloatArray? = null
         var context: FloatArray? = null
+
+        fun hasSmoothBackground(pixels: FloatArray): Boolean {
+            // Measure adjacent pixels inside the photo, excluding the prepared margins.
+            val plane = tile.width * tile.height
+            var variation = 0f
+            var count = 0
+            for (y in 1 until tile.height step 2) {
+                for (x in 1 until tile.width step 2) {
+                    if (mask[y / VAE_FACTOR * tile.columns + x / VAE_FACTOR] > 0f) continue
+                    repeat(3) { channel ->
+                        val i = channel * plane + y * tile.width + x
+                        variation += abs(pixels[i] - pixels[i - 1]) +
+                                abs(pixels[i] - pixels[i - tile.width])
+                    }
+                    count += 6
+                }
+            }
+            // RGB planes are normalized to [-1, 1].
+            return variation < count * 0.02f
+        }
+
+        fun smoothMargins(values: FloatArray) {
+            // Suppress repeated patches before denoising. The photo stays untouched.
+            val source = values.copyOf()
+            for (i in mask.indices) {
+                val weight = 2f * mask[i] - 1f
+                if (weight <= 0f) continue
+                val row = i / tile.columns
+                val column = i % tile.columns
+                repeat(4) { channel ->
+                    val offset = channel * tile.area
+                    var sum = 0f
+                    var count = 0
+                    for (y in maxOf(0, row - 1)..minOf(tile.rows - 1, row + 1)) {
+                        for (x in maxOf(0, column - 1)..minOf(tile.columns - 1, column + 1)) {
+                            sum += source[offset + y * tile.columns + x]
+                            count++
+                        }
+                    }
+                    values[offset + i] += weight * (sum / count - source[offset + i])
+                }
+            }
+        }
     }
 
     suspend fun run(
@@ -266,8 +310,15 @@ internal class DiffusionPipeline(
                         val input = pixels(tile)
                         val original = encode(tile, input)
                         window.original = original
-                        scheduler.addNoise(startStep, original, window.noise, window.latent)
-                        if (outpaint && channels == 9) {
+                        if (brush != null && params.prompt.isBlank() && window.hasSmoothBackground(
+                                input
+                            )
+                        ) {
+                            // Black padding around a gradient can turn into a picture frame.
+                            // Keep the color context and let the mask guide BrushNet instead.
+                            window.smoothMargins(original)
+                            window.context = original
+                        } else if (outpaint && channels == 9) {
                             val fill = if (brush != null) -1f else 0f
                             val area = tile.width * tile.height
                             for (y in 0 until tile.height) {
@@ -282,10 +333,11 @@ internal class DiffusionPipeline(
                             }
                             window.context = encode(tile, input)
                         }
+                        scheduler.addNoise(startStep, original, window.noise, window.latent)
                     }
                 }
-                if (!outpaint && model == DiffusionModel.RealVis) {
-                    // RealVis expects four extra image channels even with a full mask.
+                if (!outpaint && channels == 9) {
+                    // An inpainting model expects four extra image channels even with a full mask.
                     val tile = windows.first().tile
                     encode(tile, FloatArray(3 * tile.width * tile.height))
                 } else null

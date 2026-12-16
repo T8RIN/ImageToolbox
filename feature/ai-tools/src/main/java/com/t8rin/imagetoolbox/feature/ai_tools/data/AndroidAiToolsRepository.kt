@@ -317,7 +317,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
         if (filename?.endsWith(".zip", ignoreCase = true) == true) {
             val installed = DiffusionModels.downloaded.value
             val diffusion = try {
-                DiffusionModels.importModel(source) { model ->
+                DiffusionModels.importModel(source, filename = filename) { model ->
                     check(!forGeneration || model.canGenerate) { getString(R.string.sd_import_outpaint) }
                 }
             } catch (e: IllegalArgumentException) {
@@ -326,7 +326,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
                     e
                 )
             }
-            NeuralModel.entries.find { it.diffusion == diffusion }?.let { model ->
+            diffusion.asNeuralModel()?.let { model ->
                 selectModel(model = model, forced = true, forGeneration = forGeneration)
             }
             return@withContext if (diffusion in installed) SaveResult.Skipped()
@@ -746,6 +746,17 @@ internal class AndroidAiToolsRepository @Inject constructor(
         session = null
     }
 
+    private fun DiffusionModel.asNeuralModel(): NeuralModel? {
+        val model = if (isImported) {
+            NeuralModel.Imported(name = "$id.zip", checksum = id).copy(
+                title = title,
+                type = NeuralModel.Type.DIFFUSION,
+                diffusion = this
+            )
+        } else NeuralModel.entries.find { it.diffusion == this }
+        return model?.copy(installedSize = DiffusionModels.occupiedSize(this))
+    }
+
     private suspend fun fetchDownloadedModels(
         onGetFiles: (List<File>) -> Unit
     ) = withContext(ioDispatcher) {
@@ -790,10 +801,8 @@ internal class AndroidAiToolsRepository @Inject constructor(
                 files.filter { !it.isWatermarkRemover }
             }
 
-            val installed = withWatermark + NeuralModel.entries.mapNotNull { model ->
-                val diffusion = model.diffusion ?: return@mapNotNull null
-                if (diffusion !in DiffusionModels.downloaded.value) return@mapNotNull null
-                model.copy(installedSize = DiffusionModels.occupiedSize(diffusion))
+            val installed = withWatermark + DiffusionModels.downloaded.value.mapNotNull {
+                it.asNeuralModel()
             }
             NeuralModel.entries.filter { it.isStyleTransfer }.fold(installed) { models, model ->
                 val isDownloaded = if (model.isOptimizationStyleTransfer) {
