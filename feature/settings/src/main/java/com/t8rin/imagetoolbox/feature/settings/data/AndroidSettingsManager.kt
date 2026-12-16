@@ -271,6 +271,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.THEME_STYLE
 import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_ANIMATED_EMOJIS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_CATEGORIZED_SETTINGS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_COMPACT_SELECTORS_LAYOUT
+import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_COMPACT_SETTINGS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_EMOJI_AS_PRIMARY_COLOR
 import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_FORMATTED_TIMESTAMP
 import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_FULLSCREEN_SETTINGS
@@ -1091,6 +1092,11 @@ internal class AndroidSettingsManager @Inject constructor(
     override suspend fun toggleUseCategorizedSettings() = toggle(
         key = USE_CATEGORIZED_SETTINGS,
         defaultValue = default.useCategorizedSettings
+    )
+
+    override suspend fun toggleUseCompactSettings() = toggle(
+        key = USE_COMPACT_SETTINGS,
+        defaultValue = default.useCompactSettings
     )
 
     override suspend fun toggleAllowCollapsingSettingsGroups() = toggle(

@@ -144,6 +144,7 @@ internal val FAVORITE_ARCADE_GAMES = stringSetPreferencesKey("FAVORITE_ARCADE_GA
 internal val ARCADE_GAME_ORDER = stringPreferencesKey("ARCADE_GAME_ORDER")
 internal val USE_FULLSCREEN_SETTINGS = booleanPreferencesKey("USE_FULLSCREEN_SETTINGS")
 internal val USE_CATEGORIZED_SETTINGS = booleanPreferencesKey("USE_CATEGORIZED_SETTINGS")
+internal val USE_COMPACT_SETTINGS = booleanPreferencesKey("USE_COMPACT_SETTINGS")
 internal val ALLOW_COLLAPSING_SETTINGS_GROUPS =
     booleanPreferencesKey("ALLOW_COLLAPSING_SETTINGS_GROUPS")
 internal val SWITCH_TYPE = intPreferencesKey("SWITCH_TYPE")

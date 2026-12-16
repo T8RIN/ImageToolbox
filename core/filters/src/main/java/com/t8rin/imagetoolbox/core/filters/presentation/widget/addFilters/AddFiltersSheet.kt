@@ -61,6 +61,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -280,6 +281,7 @@ fun AddFiltersSheet(
                 targetState = isSearching
             ) { isSearching ->
                 if (isSearching) {
+                    val focusManager = LocalFocusManager.current
                     AnimatedContent(
                         targetState = filtersForSearch.isNotEmpty()
                     ) { isNotEmpty ->
@@ -295,18 +297,18 @@ fun AddFiltersSheet(
                                     items = filtersForSearch,
                                     key = { _, f -> f.hashCode() }
                                 ) { index, filter ->
+                                    val openPreview = {
+                                        focusManager.clearFocus()
+                                        component.setPreviewData(filter)
+                                    }
                                     FilterSelectionItem(
                                         filter = filter,
                                         isFavoritePage = false,
                                         canOpenPreview = previewBitmap != null,
                                         showPreviewImage = true,
                                         isInFavorite = filter.serializationKey in favoriteFilterKeys,
-                                        onLongClick = {
-                                            component.setPreviewData(filter)
-                                        },
-                                        onOpenPreview = {
-                                            component.setPreviewData(filter)
-                                        },
+                                        onLongClick = openPreview,
+                                        onOpenPreview = openPreview,
                                         onClick = {
                                             onVisibleChange(false)
                                             pickFilter(filter)

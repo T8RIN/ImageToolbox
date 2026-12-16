@@ -39,6 +39,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Jxl
 import com.t8rin.imagetoolbox.core.resources.icons.Pdf
 import com.t8rin.imagetoolbox.core.resources.icons.TextSearch
 import com.t8rin.imagetoolbox.core.resources.icons.Texture
+import com.t8rin.imagetoolbox.core.resources.icons.Tiff
 import com.t8rin.imagetoolbox.core.resources.icons.Webp
 import com.t8rin.imagetoolbox.core.settings.presentation.model.Setting
 import kotlinx.serialization.SerialName
@@ -1460,6 +1461,53 @@ sealed class Screen(
         title = R.string.svg_editor,
         subtitle = R.string.svg_editor_sub
     )
+
+    @Serializable
+    data class TiffTools(
+        @SerialName("dataType") val type: Type? = null
+    ) : Screen(
+        id = 90,
+        title = R.string.tiff_tools,
+        subtitle = R.string.tiff_tools_sub
+    ) {
+        @Serializable
+        sealed class Type(
+            @StringRes val title: Int,
+            @StringRes val subtitle: Int
+        ) {
+
+            val icon: ImageVector
+                get() = when (this) {
+                    is TiffToImage -> Icons.Outlined.ArtTrack
+                    is ImageToTiff -> Icons.Rounded.Tiff
+                }
+
+            @Serializable
+            data class TiffToImage(
+                val tiffUri: Uri? = null
+            ) : Type(
+                title = R.string.tiff_type_to_image,
+                subtitle = R.string.tiff_type_to_image_sub
+            )
+
+            @Serializable
+            data class ImageToTiff(
+                val imageUris: List<Uri>? = null
+            ) : Type(
+                title = R.string.tiff_type_to_tiff,
+                subtitle = R.string.tiff_type_to_tiff_sub
+            )
+
+            companion object {
+                val entries by lazy {
+                    listOf(
+                        ImageToTiff(),
+                        TiffToImage()
+                    )
+                }
+            }
+        }
+    }
 
     companion object : ScreenConstants by ScreenConstants
 

@@ -995,6 +995,7 @@ class AssistantKnowledgeInstrumentedTest {
                 Screen.GifTools.Type.entries.map { Screen.GifTools(it) } +
                 Screen.ApngTools.Type.entries.map { Screen.ApngTools(it) } +
                 Screen.WebpTools.Type.entries.map { Screen.WebpTools(it) } +
+                Screen.TiffTools.Type.entries.map { Screen.TiffTools(it) } +
                 Screen.JxlTools.Type.entries.map { Screen.JxlTools(it) }
         val settings = SettingsGroup.entries.flatMap { it.settingsList }.distinct()
         val tips = services.helpRepository.tips.filter { tip ->

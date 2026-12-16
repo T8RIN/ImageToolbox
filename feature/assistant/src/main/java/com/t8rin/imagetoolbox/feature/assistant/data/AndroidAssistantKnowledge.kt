@@ -747,6 +747,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
             is Screen.GifTools -> screen.type?.title ?: screen.title
             is Screen.ApngTools -> screen.type?.title ?: screen.title
             is Screen.WebpTools -> screen.type?.title ?: screen.title
+            is Screen.TiffTools -> screen.type?.title ?: screen.title
             is Screen.JxlTools -> screen.type?.title ?: screen.title
             else -> screen.title
         }

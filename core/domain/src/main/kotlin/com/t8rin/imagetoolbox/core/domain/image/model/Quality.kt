@@ -189,7 +189,7 @@ sealed interface Quality {
     }
 
     data class Tiff(
-        val compressionScheme: Int = 5
+        val compressionScheme: Int = TiffCompressionScheme.LZW.ordinal
     ) : Quality {
         override val qualityValue: Int = compressionScheme
     }

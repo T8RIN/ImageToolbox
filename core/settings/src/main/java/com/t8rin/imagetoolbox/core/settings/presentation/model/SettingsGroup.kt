@@ -422,6 +422,7 @@ sealed class SettingsGroup(
             Setting.ShowSettingsInLandscape,
             Setting.UseFullscreenSettings,
             Setting.UseCategorizedSettings,
+            Setting.UseCompactSettings,
             Setting.AllowCollapsingSettingsGroups,
             Setting.FastSettingsSide,
             Setting.AiAssistant,
@@ -474,7 +475,96 @@ sealed class SettingsGroup(
         initialState = false
     )
 
+    private class Merged(
+        id: Int,
+        titleId: Int,
+        first: SettingsGroup,
+        vararg others: SettingsGroup?
+    ) : SettingsGroup(
+        id = id,
+        titleId = titleId,
+        icon = first.icon,
+        settingsList = first.settingsList + others.filterNotNull().flatMap { it.settingsList },
+        initialState = first.initialState
+    )
+
     companion object {
+        private val compactEntries by lazy { createCompactEntries(showShadows = true) }
+        private val compactEntriesWithoutShadows by lazy { createCompactEntries(showShadows = false) }
+
+        fun entries(compact: Boolean, showShadows: Boolean): List<SettingsGroup> = when {
+            !compact -> entries
+            showShadows -> compactEntries
+            else -> compactEntriesWithoutShadows
+        }
+
+        private fun createCompactEntries(showShadows: Boolean) = listOfNotNull(
+            ContactMe,
+            Merged(
+                28,
+                R.string.appearance,
+                PrimaryCustomization,
+                SecondaryCustomization,
+                NightMode
+            ),
+            Merged(
+                29,
+                R.string.interface_elements,
+                Layout,
+                Emoji,
+                Confetti,
+                Shadows.takeIf { showShadows },
+                Haptics
+            ),
+            Merged(
+                30,
+                R.string.display_and_text,
+                Screen,
+                Font
+            ),
+            Merged(
+                31,
+                R.string.editor,
+                Draw,
+                Presets,
+                DefaultValues
+            ),
+            Merged(
+                32,
+                R.string.raw_and_exif,
+                RawDevelopment,
+                Exif
+            ),
+            Merged(
+                33,
+                R.string.saving,
+                Folder,
+                Filename,
+                Storage
+            ),
+            Behavior,
+            Merged(
+                34,
+                R.string.more_behavior,
+                Clipboard,
+                ImageSource
+            ),
+            Merged(
+                id = 35,
+                titleId = R.string.tools,
+                first = ToolsArrangement
+            ),
+            Gallery.takeIf { Build.VERSION.SDK_INT >= Build.VERSION_CODES.O },
+            Merged(
+                36,
+                R.string.maintenance,
+                BackupRestore,
+                Firebase.takeIf { !Flavor.isFoss() },
+                Updates
+            ),
+            AboutApp
+        )
+
         val entries: List<SettingsGroup> by lazy {
             listOfNotNull(
                 ContactMe,

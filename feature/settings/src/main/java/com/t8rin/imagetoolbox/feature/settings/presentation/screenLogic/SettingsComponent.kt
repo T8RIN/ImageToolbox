@@ -168,7 +168,10 @@ class SettingsComponent @AssistedInject internal constructor(
             _filteredSettings.update {
                 searchKeyword.takeIf { it.trim().isNotEmpty() }?.let {
                     val newList = mutableListOf<Pair<Pair<SettingsGroup, Setting>, Int>>()
-                    SettingsGroup.entries.forEach { group ->
+                    SettingsGroup.entries(
+                        compact = settingsState.useCompactSettings,
+                        showShadows = settingsState.borderWidth <= 0f
+                    ).forEach { group ->
                         group.settingsList.forEach { setting ->
                             val keywords = mutableListOf<String>().apply {
                                 add(resourceManager.getString(group.titleId))
@@ -225,6 +228,9 @@ class SettingsComponent @AssistedInject internal constructor(
     init {
         settingsScope {
             settingsState.onEach {
+                if (it.useCompactSettings != _settingsState.value.useCompactSettings && searchKeyword.isNotBlank()) {
+                    filterSettings()
+                }
                 _settingsState.value = it
             }.collect()
         }
@@ -581,6 +587,8 @@ class SettingsComponent @AssistedInject internal constructor(
     fun toggleUseFullscreenSettings() = settingsScope { toggleUseFullscreenSettings() }
 
     fun toggleUseCategorizedSettings() = settingsScope { toggleUseCategorizedSettings() }
+
+    fun toggleUseCompactSettings() = settingsScope { toggleUseCompactSettings() }
 
     fun toggleAllowCollapsingSettingsGroups() = settingsScope {
         toggleAllowCollapsingSettingsGroups()

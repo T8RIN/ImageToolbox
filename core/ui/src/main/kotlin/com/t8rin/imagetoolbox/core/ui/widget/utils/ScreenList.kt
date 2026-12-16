@@ -170,6 +170,9 @@ fun List<Uri>.screensFor(
             Screen.ScanQrCode(uriToAnalyze = uris.firstOrNull()),
             Screen.GradientMaker(uris),
             Screen.PdfTools.ImagesToPdf(uris),
+            Screen.TiffTools(
+                Screen.TiffTools.Type.ImageToTiff(uris)
+            ),
             Screen.PdfTools.PdfContactSheet(uris),
             Screen.GifTools(
                 Screen.GifTools.Type.ImageToGif(uris)
@@ -216,6 +219,10 @@ fun List<Uri>.screensFor(
                     Screen.JxlTools.Type.JxlToJpeg(uris)
                 ) + Screen.JxlTools(
                     Screen.JxlTools.Type.JxlToImage(uris.firstOrNull())
+                )
+            } else if (uri.type("tif")) {
+                mergedList + Screen.TiffTools(
+                    Screen.TiffTools.Type.TiffToImage(uri)
                 )
             } else if (uri.type("webp")) {
                 mergedList + listOf(
@@ -327,6 +334,11 @@ fun List<Uri>.screensFor(
                     Screen.WebpTools.Type.ImageToWebp(uris)
                 )
             )
+            add(
+                Screen.TiffTools(
+                    Screen.TiffTools.Type.ImageToTiff(uris)
+                )
+            )
             if (uris.all { it.type("png") }) {
                 add(
                     Screen.ApngTools(
@@ -434,6 +446,9 @@ fun Screen.withSelectedUris(uris: List<Uri>, extraDataType: ExtraDataType?): Scr
 
             is Screen.WebpTools -> type == null ||
                     (candidate as? Screen.WebpTools)?.type?.javaClass == type.javaClass
+
+            is Screen.TiffTools -> type == null ||
+                    (candidate as? Screen.TiffTools)?.type?.javaClass == type.javaClass
 
             else -> true
         }

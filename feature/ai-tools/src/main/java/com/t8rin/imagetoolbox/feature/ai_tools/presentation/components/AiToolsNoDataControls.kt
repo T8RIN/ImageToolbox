@@ -38,9 +38,9 @@ import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.ImagesMode
+import com.t8rin.imagetoolbox.core.resources.icons.WandStars
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
-import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 
 @Composable
 internal fun AiToolsNoDataControls(
@@ -83,7 +83,7 @@ internal fun AiToolsNoDataControls(
         item {
             PreferenceItem(
                 onClick = onGenerate,
-                startIcon = NeuralModel.Type.DIFFUSION.icon(),
+                startIcon = Icons.Outlined.WandStars,
                 title = stringResource(R.string.sd_txt2img),
                 subtitle = stringResource(R.string.sd_txt2img_sub),
                 modifier = Modifier.fillMaxWidth()

@@ -53,6 +53,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.controls.SaveExifWidget
 import com.t8rin.imagetoolbox.core.ui.widget.controls.UndoRedoButtons
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ImageFormatSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.QualitySelector
+import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.StylePresetSelector
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.ExitWithoutSavingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.LoadingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeImagePickingDialog
@@ -79,6 +80,8 @@ import com.t8rin.imagetoolbox.feature.watermarking.presentation.components.Hidde
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.components.WatermarkDataSelector
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.components.WatermarkParamsSelectionGroup
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.components.WatermarkingTypeSelector
+import com.t8rin.imagetoolbox.feature.watermarking.presentation.model.summary
+import com.t8rin.imagetoolbox.feature.watermarking.presentation.model.toStyle
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.screenLogic.WatermarkingComponent
 
 @Composable
@@ -236,6 +239,15 @@ fun WatermarkingContent(
                     hiddenWatermark = component.currentHiddenWatermark,
                     isLoading = component.isCheckingHiddenWatermark,
                     onImageClick = { hiddenWatermarkPreviewUri = it.uri.toUri() }
+                )
+                StylePresetSelector(
+                    currentStyle = component.watermarkParams.toStyle(),
+                    styles = component.styles,
+                    listStateKey = "WATERMARKING_STYLES",
+                    summary = { it.summary() },
+                    onApply = component::applyStyle,
+                    onSave = component::saveStyle,
+                    onDelete = component::deleteStyle
                 )
                 WatermarkingTypeSelector(
                     value = component.watermarkParams,

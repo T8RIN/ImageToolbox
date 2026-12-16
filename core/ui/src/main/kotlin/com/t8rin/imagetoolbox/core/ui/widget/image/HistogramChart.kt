@@ -1,6 +1,6 @@
 /*
  * ImageToolbox is an image editor for android
- * Copyright (c) 2025 T8RIN (Malik Mukhametzyanov)
+ * Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,8 +18,14 @@
 package com.t8rin.imagetoolbox.core.ui.widget.image
 
 import android.graphics.Bitmap
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -27,7 +33,32 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.t8rin.histogram.HistogramType
 import com.t8rin.histogram.ImageHistogram
+import com.t8rin.imagetoolbox.core.ui.theme.White
+import com.t8rin.imagetoolbox.core.ui.theme.blend
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+
+@Composable
+fun ImageViewerHistogram(
+    model: Any?,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = Modifier
+            .padding(start = 16.dp)
+            .size(90.dp, 50.dp)
+    ) {
+        val currentModel by produceState(model, model) {
+            if (model != null) value = model
+        }
+        if (currentModel != null) {
+            ImageHistogram(
+                model = currentModel,
+                modifier = modifier.fillMaxSize(),
+                bordersColor = MaterialTheme.colorScheme.primaryFixed.blend(White, 0.5f)
+            )
+        }
+    }
+}
 
 @Composable
 fun HistogramChart(

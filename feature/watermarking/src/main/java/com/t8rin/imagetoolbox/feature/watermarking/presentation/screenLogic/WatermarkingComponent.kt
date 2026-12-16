@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.watermarking.presentation.screenLogic
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.compose.runtime.MutableState
@@ -49,13 +50,18 @@ import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.takePersistablePermission
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.watermarking.domain.HiddenWatermark
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkApplier
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkParams
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkingType
+import com.t8rin.imagetoolbox.feature.watermarking.presentation.model.WatermarkStyle
+import com.t8rin.imagetoolbox.feature.watermarking.presentation.model.WatermarkStyles
+import com.t8rin.imagetoolbox.feature.watermarking.presentation.model.toStyle
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.screenLogic.WatermarkingComponent.HistorySnapshot
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -104,6 +110,13 @@ class WatermarkingComponent @AssistedInject internal constructor(
 
     private val _isSaving: MutableState<Boolean> = mutableStateOf(false)
     val isSaving: Boolean by _isSaving
+
+    private var savedStyles by fileController.savable(
+        scope = componentScope,
+        initial = WatermarkStyles()
+    )
+    internal val styles: List<Pair<String, WatermarkStyle>>
+        get() = savedStyles.styles.toList()
 
     private val _watermarkParams = mutableStateOf(WatermarkParams.Default)
     val watermarkParams by _watermarkParams
@@ -313,6 +326,36 @@ class WatermarkingComponent @AssistedInject internal constructor(
                 _imageFormat.update { imageFormat }
             }
         }
+    }
+
+    internal fun applyStyle(style: WatermarkStyle) {
+        if (style == watermarkParams.toStyle()) return
+
+        finalizePendingHistoryTransaction()
+        val previous = currentHistorySnapshot()
+        _watermarkParams.update { style.toParams() }
+        checkBitmapAndUpdate()
+        commitHistoryFrom(previous)
+    }
+
+    internal fun saveStyle(name: String) {
+        val normalizedName = name.trim()
+        if (normalizedName.isBlank()) return
+
+        val style = watermarkParams.toStyle()
+        if (style.type == WatermarkStyle.Type.Image) {
+            style.data.toUri().takePersistablePermission(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        savedStyles = savedStyles.copy(
+            styles = mapOf(normalizedName to style) +
+                    savedStyles.styles.filterKeys { !it.equals(normalizedName, ignoreCase = true) }
+        )
+    }
+
+    internal fun deleteStyle(name: String) {
+        savedStyles = savedStyles.copy(
+            styles = savedStyles.styles.filterKeys { !it.equals(name, ignoreCase = true) }
+        )
     }
 
     fun updateWatermarkParams(watermarkParams: WatermarkParams) {

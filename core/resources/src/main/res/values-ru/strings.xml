@@ -6073,6 +6073,16 @@
     <string name="gallery_people_hide_confirmation">Текущие правки сохранятся, а группа «%1$s» исчезнет из основного списка. Её можно вернуть из раздела скрытых групп. Фото не удалятся.</string>
     <string name="categorized_settings">Категории настроек</string>
     <string name="categorized_settings_sub">Открывать каждую категорию на отдельной странице вместо раскрытия групп в общем списке</string>
+    <string name="compact_settings">Компактные настройки</string>
+    <string name="compact_settings_sub">Объединять связанные настройки в общие группы</string>
+    <string name="appearance">Внешний вид</string>
+    <string name="interface_elements">Элементы интерфейса</string>
+    <string name="display_and_text">Экран и текст</string>
+    <string name="editor">Редактор</string>
+    <string name="raw_and_exif">RAW и EXIF</string>
+    <string name="saving">Сохранение</string>
+    <string name="more_behavior">Дополнительно</string>
+    <string name="maintenance">Обслуживание</string>
     <string name="help_category_customization">Интерфейс и настройки</string>
     <string name="help_category_customization_sub">Категории настроек, темы, шрифты, анимации и поведение панелей</string>
     <string name="help_tip_settings_navigation_title">Категории и поиск настроек</string>
@@ -10163,4 +10173,19 @@
     <string name="sd_large_size_warning">Для такого размера нужно больше оперативной памяти. Если её не хватит, приложение может закрыться.</string>
     <string name="sd_limit_resolution_sub">До %1$d по длинной стороне. Обработка быстрее, но детализация ниже. Размер фото сохранится.</string>
     <string name="sd_no_margins">Укажите размер расширения хотя бы с одной стороны</string>
+    <string name="tiff_tools">Инструменты TIFF</string>
+    <string name="tiff_tools_sub">Создание многостраничного TIFF и извлечение отдельных страниц</string>
+    <string name="tiff_type_to_tiff">Изображения в TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Объединить изображения в многостраничный файл TIFF</string>
+    <string name="tiff_type_to_image">TIFF в изображения</string>
+    <string name="tiff_type_to_image_sub">Извлечь выбранные страницы TIFF как отдельные изображения</string>
+    <string name="search_keywords_tiff_tools">tif tiff тифф многостраничный страницы извлечь объединить сканы</string>
+    <string name="help_tip_tiff_from_images_description">Каждое изображение станет отдельной страницей TIFF. Размеры и ориентация страниц могут различаться.</string>
+    <string name="help_tip_tiff_from_images_step_1">Выберите изображения и перетащите миниатюры в нужном порядке.</string>
+    <string name="help_tip_tiff_from_images_step_2">Для сжатия без потерь выберите LZW или Deflate. Факсимильное сжатие подходит только для чёрно-белых страниц.</string>
+    <string name="help_tip_tiff_from_images_step_3">Сохраните TIFF. В просмотрщике меняйте страницы нажатием на миниатюру или прокруткой ленты.</string>
+    <string name="help_tip_tiff_extract_pages_description">Можно сохранить одну или несколько страниц TIFF в отдельные изображения. Исходный файл останется без изменений.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Откройте файл TIFF. Изначально выбраны все страницы.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Сбросьте выбор и отметьте нужные страницы или оставьте выбранными все.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Выберите формат и сохраните изображения. Для сохранения без потерь используйте PNG.</string>
 </resources>

@@ -6101,6 +6101,16 @@
     <string name="gallery_people_hide_confirmation">Your current edits will be saved and “%1$s” hidden from the main list. You can restore it from Hidden groups. Photos are kept.</string>
     <string name="categorized_settings">Settings categories</string>
     <string name="categorized_settings_sub">Open each category on its own page instead of expanding groups in a single list</string>
+    <string name="compact_settings">Compact settings</string>
+    <string name="compact_settings_sub">Combine related settings into fewer groups</string>
+    <string name="appearance">Appearance</string>
+    <string name="interface_elements">Interface elements</string>
+    <string name="display_and_text">Display &amp; text</string>
+    <string name="editor">Editor</string>
+    <string name="raw_and_exif">RAW &amp; EXIF</string>
+    <string name="saving">Saving</string>
+    <string name="more_behavior">More behavior</string>
+    <string name="maintenance">Maintenance</string>
     <string name="help_category_customization">Interface and settings</string>
     <string name="help_category_customization_sub">Explore settings categories, themes, fonts, animations, and panel behavior</string>
     <string name="help_tip_settings_navigation_title">Settings categories and search</string>
@@ -10207,4 +10217,19 @@
     <string name="sd_large_size_warning">This size needs more RAM. The app may close if it runs out of memory.</string>
     <string name="sd_limit_resolution_sub">Limit the longer side to %1$d for faster processing with less detail. The output size stays the same.</string>
     <string name="sd_no_margins">Set at least one margin to extend the image</string>
+    <string name="tiff_tools">TIFF Tools</string>
+    <string name="tiff_tools_sub">Create a multi-page TIFF or extract selected pages as images</string>
+    <string name="tiff_type_to_tiff">Images to TIFF</string>
+    <string name="tiff_type_to_tiff_sub">Combine images into a multi-page TIFF file</string>
+    <string name="tiff_type_to_image">TIFF to images</string>
+    <string name="tiff_type_to_image_sub">Extract selected TIFF pages as separate images</string>
+    <string name="search_keywords_tiff_tools">tif tiff multipage pages extract combine scans</string>
+    <string name="help_tip_tiff_from_images_description">Each image becomes a page in the TIFF file. Pages can have different sizes and orientations.</string>
+    <string name="help_tip_tiff_from_images_step_1">Select the images and drag the thumbnails into reading order.</string>
+    <string name="help_tip_tiff_from_images_step_2">Choose LZW or Deflate for lossless compression. Use fax compression only for black-and-white pages.</string>
+    <string name="help_tip_tiff_from_images_step_3">Save the TIFF. In the image viewer, tap a thumbnail or scroll the strip to change pages.</string>
+    <string name="help_tip_tiff_extract_pages_description">Extract one or more pages from a TIFF file without changing the original.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Open a TIFF file. All pages are selected initially.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Clear the selection and tap the pages you want, or leave all pages selected.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Choose an output format and save. Use PNG to avoid further compression loss.</string>
 </resources>

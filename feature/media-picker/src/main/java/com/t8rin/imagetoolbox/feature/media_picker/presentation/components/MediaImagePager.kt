@@ -53,7 +53,6 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Icon
@@ -94,7 +93,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.CheckCircle
 import com.t8rin.imagetoolbox.core.resources.icons.Error
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.White
-import com.t8rin.imagetoolbox.core.ui.theme.blend
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.shareUris
 import com.t8rin.imagetoolbox.core.ui.utils.helper.PredictiveBackObserver
 import com.t8rin.imagetoolbox.core.ui.utils.provider.ImageColorInfo
@@ -105,12 +103,14 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBar
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBarDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBarType
-import com.t8rin.imagetoolbox.core.ui.widget.image.HistogramChart
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImageViewerError
+import com.t8rin.imagetoolbox.core.ui.widget.image.ImageViewerHistogram
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImageViewerTitle
 import com.t8rin.imagetoolbox.core.ui.widget.image.MetadataPreviewButton
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
+import com.t8rin.imagetoolbox.core.ui.widget.image.TiffPageSelector
 import com.t8rin.imagetoolbox.core.ui.widget.image.rememberPictureHdrMode
+import com.t8rin.imagetoolbox.core.ui.widget.image.rememberTiffPages
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.toShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.withLayoutCorners
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.Media
@@ -233,6 +233,11 @@ internal fun MediaImagePager(
                 var hideControls by remember {
                     mutableStateOf(false)
                 }
+                val tiffDocuments = rememberTiffPages(
+                    pagerState = pagerState,
+                    uriAt = { media.getOrNull(it)?.uri?.toUri() },
+                    mimeTypeAt = { media.getOrNull(it)?.mimeType }
+                )
                 HorizontalPager(
                     state = pagerState,
                     modifier = Modifier.fillMaxSize(),
@@ -245,7 +250,9 @@ internal fun MediaImagePager(
                         modifier = Modifier.fillMaxSize()
                     ) {
                         val model = media.getOrNull(page)?.uri
-                        var isImageLoaded by remember(model) { mutableStateOf(false) }
+                        val tiff = tiffDocuments[page]
+                        val image = tiff?.model ?: model
+                        var isImageLoaded by remember(image) { mutableStateOf(false) }
                         var pageColorInfo by remember(model) { mutableStateOf<ImageColorInfo?>(null) }
                         if (page == pagerState.currentPage) {
                             val colorInfo = pageColorInfo
@@ -260,7 +267,8 @@ internal fun MediaImagePager(
                         }
                         Picture(
                             showTransparencyChecker = false,
-                            model = model,
+                            shimmerEnabled = tiff == null,
+                            model = image,
                             modifier = Modifier
                                 .fillMaxSize()
                                 .clipToBounds()
@@ -289,7 +297,9 @@ internal fun MediaImagePager(
                                     zoomState = zoomState,
                                     scrollGesturePropagation = ScrollGesturePropagation.NotZoomed,
                                     onTap = {
-                                        hideControls = !hideControls
+                                        if (!pagerState.isScrollInProgress && page == pagerState.currentPage) {
+                                            hideControls = !hideControls
+                                        }
                                     }
                                 ),
                             enableUltraHDRSupport = visible && page == pagerState.currentPage,
@@ -298,12 +308,13 @@ internal fun MediaImagePager(
                             shape = RectangleShape,
                             onLoading = {
                                 isImageLoaded = false
-                                pageColorInfo = null
+                                if (tiff == null) pageColorInfo = null
                                 model?.let(imageErrorPages::remove)
                             },
                             onSuccess = {
                                 isImageLoaded = true
                                 pageColorInfo = it.result.image.colorInfo()
+                                tiff?.onLoaded(it.result)
                                 model?.let(imageErrorPages::remove)
                             },
                             onError = {
@@ -435,7 +446,7 @@ internal fun MediaImagePager(
                     enter = fadeIn() + slideInVertically { it / 2 },
                     exit = fadeOut() + slideOutVertically { it / 2 }
                 ) {
-                    Row(
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(MaterialTheme.colorScheme.scrim.copy(0.5f))
@@ -447,65 +458,64 @@ internal fun MediaImagePager(
                                     )
                                     .asPaddingValues()
                             )
-                            .padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                            .padding(16.dp)
                     ) {
-                        val currentMedia = currentPageMedia
-                        Column(Modifier.weight(1f)) {
-                            ImageViewerTitle(
-                                uri = currentMedia?.uri?.toUri(),
-                                name = currentMedia?.label ?: stringResource(R.string.image),
-                                dateMillis = currentMedia?.takenTimestamp?.takeIf { it > 0 }
-                                    ?: currentMedia?.timestamp?.takeIf { it > 0 }?.times(1000),
-                                page = pagerState.currentPage,
-                                pageCount = pagerState.pageCount
-                            )
-                            currentMedia?.expiryTimestamp?.takeIf { currentMedia.isTrashed && it > 0 }
-                                ?.let { expiry ->
-                                    Text(
-                                        text = stringResource(
-                                            R.string.gallery_trash_expires,
-                                            DateUtils.formatDateTime(
-                                                context,
-                                                expiry * 1000,
-                                                DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR
-                                            )
-                                        ),
-                                        color = White,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        modifier = Modifier.padding(top = 4.dp)
-                                    )
-                                }
-                        }
-                        var histogramPage by remember(pagerState) {
-                            mutableIntStateOf(pagerState.settledPage)
-                        }
-                        LaunchedEffect(pagerState) {
-                            snapshotFlow {
-                                pagerState.settledPage.takeUnless { pagerState.isScrollInProgress }
-                            }.collectLatest { page ->
-                                if (page != null && page != histogramPage) {
-                                    delay(180L)
-                                    histogramPage = page
+                        TiffPageSelector(tiffDocuments[pagerState.settledPage])
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            val currentMedia = currentPageMedia
+                            Column(Modifier.weight(1f)) {
+                                ImageViewerTitle(
+                                    uri = currentMedia?.uri?.toUri(),
+                                    name = currentMedia?.label ?: stringResource(R.string.image),
+                                    dateMillis = currentMedia?.takenTimestamp?.takeIf { it > 0 }
+                                        ?: currentMedia?.timestamp?.takeIf { it > 0 }?.times(1000),
+                                    page = pagerState.currentPage,
+                                    pageCount = pagerState.pageCount
+                                )
+                                currentMedia?.expiryTimestamp?.takeIf { currentMedia.isTrashed && it > 0 }
+                                    ?.let { expiry ->
+                                        Text(
+                                            text = stringResource(
+                                                R.string.gallery_trash_expires,
+                                                DateUtils.formatDateTime(
+                                                    context,
+                                                    expiry * 1000,
+                                                    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR
+                                                )
+                                            ),
+                                            color = White,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            modifier = Modifier.padding(top = 4.dp)
+                                        )
+                                    }
+                            }
+                            var histogramPage by remember(pagerState) {
+                                mutableIntStateOf(pagerState.settledPage)
+                            }
+                            LaunchedEffect(pagerState) {
+                                snapshotFlow {
+                                    pagerState.settledPage.takeUnless { pagerState.isScrollInProgress }
+                                }.collectLatest { page ->
+                                    if (page != null && page != histogramPage) {
+                                        delay(180L)
+                                        histogramPage = page
+                                    }
                                 }
                             }
-                        }
-                        val histogramUri = media.getOrNull(histogramPage)?.uri
-                        if (histogramUri != null && histogramUri !in imageErrorPages) {
-                            Spacer(Modifier.width(16.dp))
-                            HistogramChart(
-                                model = histogramUri,
-                                modifier = Modifier
-                                    .height(50.dp)
-                                    .width(90.dp)
-                                    .graphicsLayer {
+                            val histogramUri = media.getOrNull(histogramPage)?.uri
+                            val tiff = tiffDocuments[histogramPage]
+                            if (histogramUri != null && histogramUri !in imageErrorPages) {
+                                ImageViewerHistogram(
+                                    model = if (tiff != null) tiff.histogramBitmap else histogramUri,
+                                    modifier = Modifier.graphicsLayer {
                                         compositingStrategy = CompositingStrategy.Offscreen
-                                    },
-                                bordersColor = MaterialTheme.colorScheme.primaryFixed
-                                    .blend(White, 0.5f)
-                            )
-                        } else {
-                            Spacer(Modifier.height(50.dp))
+                                    }
+                                )
+                            } else {
+                                Spacer(Modifier.height(50.dp))
+                            }
                         }
                     }
                 }

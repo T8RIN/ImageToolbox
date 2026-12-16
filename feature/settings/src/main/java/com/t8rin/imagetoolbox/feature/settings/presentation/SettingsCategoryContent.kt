@@ -18,7 +18,7 @@
 package com.t8rin.imagetoolbox.feature.settings.presentation
 
 import androidx.compose.runtime.Composable
-import com.t8rin.imagetoolbox.core.settings.presentation.model.SettingsGroup
+import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.SettingsComponent
 
 @Composable
@@ -28,6 +28,6 @@ fun SettingsCategoryContent(
 ) {
     SettingsContent(
         component = component,
-        category = SettingsGroup.entries.firstOrNull { it.id == categoryId }
+        category = LocalSettingsState.current.settingsGroups.firstOrNull { it.id == categoryId }
     )
 }

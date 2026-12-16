@@ -723,7 +723,8 @@ class ImagePreviewPipelineTest {
                                 )
                             }
                         }
-                        val expectGainmap = format in jpegAndPng || format in heic ||
+                        val expectGainmap =
+                            format in jpegAndPng || format in tiff || format in heic ||
                                 format in jixel || format == ImageFormat.Avif.LossyAv1
                         assertEquals(label, expectGainmap, decoded.hasGainmap())
                         if (expectGainmap) {
@@ -745,7 +746,7 @@ class ImagePreviewPipelineTest {
                                 gainmap.displayRatioForFullHdr,
                                 0.001f
                             )
-                            if (format in jpegAndPng || format == ImageFormat.Avif.LossyAv1) {
+                            if (format in jpegAndPng || format in tiff || format == ImageFormat.Avif.LossyAv1) {
                                 assertArrayEquals(
                                     label,
                                     embeddedGainmap.ratioMax,

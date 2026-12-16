@@ -191,6 +191,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SvgEditor
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SvgMaker
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.TextureGeneration
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.TiffTools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.UnlockPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.UsageStatistics
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.WallpapersExport
@@ -208,6 +209,7 @@ import com.t8rin.imagetoolbox.feature.shader_studio.presentation.screenLogic.Sha
 import com.t8rin.imagetoolbox.feature.single_edit.presentation.screenLogic.SingleEditComponent
 import com.t8rin.imagetoolbox.feature.svg_editor.presentation.screenLogic.SvgEditorComponent
 import com.t8rin.imagetoolbox.feature.svg_maker.presentation.screenLogic.SvgMakerComponent
+import com.t8rin.imagetoolbox.feature.tiff_tools.presentation.screenLogic.TiffToolsComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.ArcadeStatisticsComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.UsageStatisticsComponent
 import com.t8rin.imagetoolbox.feature.wallpapers_export.presentation.screenLogic.WallpapersExportComponent
@@ -269,6 +271,7 @@ internal class ChildProvider @Inject constructor(
     private val svgMakerComponentFactory: SvgMakerComponent.Factory,
     private val watermarkingComponentFactory: WatermarkingComponent.Factory,
     private val webpToolsComponentFactory: WebpToolsComponent.Factory,
+    private val tiffToolsComponentFactory: TiffToolsComponent.Factory,
     private val weightResizeComponentFactory: WeightResizeComponent.Factory,
     private val archiveToolsComponentFactory: ArchiveToolsComponent.Factory,
     private val arcadeGamesComponentFactory: ArcadeGamesComponent.Factory,
@@ -814,6 +817,15 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.WebpTools -> WebpTools(
             webpToolsComponentFactory(
+                componentContext = componentContext,
+                initialType = config.type,
+                onGoBack = ::navigateBack,
+                onNavigate = ::navigateTo
+            )
+        )
+
+        is Screen.TiffTools -> TiffTools(
+            tiffToolsComponentFactory(
                 componentContext = componentContext,
                 initialType = config.type,
                 onGoBack = ::navigateBack,

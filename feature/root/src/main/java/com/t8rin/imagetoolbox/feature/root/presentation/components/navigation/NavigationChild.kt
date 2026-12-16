@@ -26,7 +26,6 @@ import com.t8rin.imagetoolbox.color_library.presentation.ColorLibraryContent
 import com.t8rin.imagetoolbox.color_library.presentation.screenLogic.ColorLibraryComponent
 import com.t8rin.imagetoolbox.color_tools.presentation.ColorToolsContent
 import com.t8rin.imagetoolbox.color_tools.presentation.screenLogic.ColorToolsComponent
-import com.t8rin.imagetoolbox.core.settings.presentation.model.SettingsGroup
 import com.t8rin.imagetoolbox.core.settings.presentation.model.key
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
@@ -206,6 +205,8 @@ import com.t8rin.imagetoolbox.feature.svg_editor.presentation.SvgEditorContent
 import com.t8rin.imagetoolbox.feature.svg_editor.presentation.screenLogic.SvgEditorComponent
 import com.t8rin.imagetoolbox.feature.svg_maker.presentation.SvgMakerContent
 import com.t8rin.imagetoolbox.feature.svg_maker.presentation.screenLogic.SvgMakerComponent
+import com.t8rin.imagetoolbox.feature.tiff_tools.presentation.TiffToolsContent
+import com.t8rin.imagetoolbox.feature.tiff_tools.presentation.screenLogic.TiffToolsComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.ArcadeStatisticsContent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.UsageStatisticsContent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.ArcadeStatisticsComponent
@@ -749,7 +750,7 @@ internal sealed interface NavigationChild {
 
         @Composable
         override fun Content() {
-            val category = SettingsGroup.entries.firstOrNull {
+            val category = LocalSettingsState.current.settingsGroups.firstOrNull {
                 component.targetSetting in it.settingsList
             }.takeIf { LocalSettingsState.current.useCategorizedSettings }
 
@@ -856,6 +857,24 @@ internal sealed interface NavigationChild {
 
         @Composable
         override fun Content() = WebpToolsContent(component)
+    }
+
+    class TiffTools(private val component: TiffToolsComponent) : NavigationChild {
+        override fun assistantScreen(source: Screen?) =
+            Screen.TiffTools(component.type).assistantScreen(
+                when (val type = component.type) {
+                    is Screen.TiffTools.Type.TiffToImage -> listOfNotNull(type.tiffUri)
+                    is Screen.TiffTools.Type.ImageToTiff -> type.imageUris.orEmpty()
+                    null -> emptyList()
+                },
+                "mode" to component.type?.title?.let(appContext::getString),
+                "imageFormat" to if (component.type is Screen.TiffTools.Type.ImageToTiff) "TIFF"
+                else component.imageFormat.title,
+                "isSaving" to component.isSaving
+            )
+
+        @Composable
+        override fun Content() = TiffToolsContent(component)
     }
 
     class WeightResize(private val component: WeightResizeComponent) : NavigationChild {

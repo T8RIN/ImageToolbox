@@ -640,6 +640,12 @@ internal fun SettingItem(
                 )
             }
 
+            Setting.UseCompactSettings -> {
+                UseCompactSettingsSettingItem(
+                    onClick = component::toggleUseCompactSettings
+                )
+            }
+
             Setting.AllowCollapsingSettingsGroups -> {
                 AllowCollapsingSettingsGroupsSettingItem(
                     onClick = component::toggleAllowCollapsingSettingsGroups
