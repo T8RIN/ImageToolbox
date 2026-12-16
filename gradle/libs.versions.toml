@@ -10,7 +10,7 @@ versionCode = "286"
 
 jvmTarget = "21"
 
-imageToolboxLibs = "8.4.4"
+imageToolboxLibs = "8.4.6"
 trickle = "2.1.4"
 evaluator = "1.0.0"
 quickie = "1.19.1"

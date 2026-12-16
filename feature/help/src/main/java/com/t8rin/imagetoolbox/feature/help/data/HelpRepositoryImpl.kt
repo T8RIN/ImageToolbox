@@ -4430,6 +4430,34 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             )
         ),
         tip(
+            id = "tiff-extract-pages",
+            title = R.string.tiff_type_to_image,
+            subtitle = R.string.tiff_type_to_image_sub,
+            icon = Screen.TiffTools.Type.TiffToImage().icon,
+            category = filesAndMetadata,
+            deepLink = Screen.TiffTools(type = Screen.TiffTools.Type.TiffToImage()),
+            description = R.string.help_tip_tiff_extract_pages_description,
+            steps = listOf(
+                R.string.help_tip_tiff_extract_pages_step_1,
+                R.string.help_tip_tiff_extract_pages_step_2,
+                R.string.help_tip_tiff_extract_pages_step_3
+            )
+        ),
+        tip(
+            id = "tiff-from-images",
+            title = R.string.tiff_type_to_tiff,
+            subtitle = R.string.tiff_type_to_tiff_sub,
+            icon = Screen.TiffTools.Type.ImageToTiff().icon,
+            category = filesAndMetadata,
+            deepLink = Screen.TiffTools(type = Screen.TiffTools.Type.ImageToTiff()),
+            description = R.string.help_tip_tiff_from_images_description,
+            steps = listOf(
+                R.string.help_tip_tiff_from_images_step_1,
+                R.string.help_tip_tiff_from_images_step_2,
+                R.string.help_tip_tiff_from_images_step_3
+            )
+        ),
+        tip(
             id = "webp-extract-frames",
             title = R.string.webp_type_to_image,
             subtitle = R.string.webp_type_to_image_sub,

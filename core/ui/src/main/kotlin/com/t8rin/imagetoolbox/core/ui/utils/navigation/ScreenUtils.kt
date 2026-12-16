@@ -100,6 +100,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.SwapVerticalCircle
 import com.t8rin.imagetoolbox.core.resources.icons.TagText
 import com.t8rin.imagetoolbox.core.resources.icons.Terminal
 import com.t8rin.imagetoolbox.core.resources.icons.TextSearch
+import com.t8rin.imagetoolbox.core.resources.icons.TiffBox
 import com.t8rin.imagetoolbox.core.resources.icons.Unarchive
 import com.t8rin.imagetoolbox.core.resources.icons.VectorPolyline
 import com.t8rin.imagetoolbox.core.resources.icons.ViewQuilt
@@ -174,6 +175,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SingleEdit
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SvgEditor
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SvgMaker
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.TextureGeneration
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.TiffTools
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.UsageStatistics
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.WallpapersExport
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.Watermarking
@@ -247,6 +249,7 @@ internal fun Screen.simpleName(): String = when (this) {
     is ImageSplitting -> "Image_Splitting"
     is ColorTools -> "Color_Tools"
     is WebpTools -> "WEBP_Tools"
+    is TiffTools -> "TIFF_Tools"
     is NoiseGeneration -> "Noise_Generation"
     is TextureGeneration -> "Texture_Generation"
     is CollageMaker -> "Collage_Maker"
@@ -361,6 +364,7 @@ internal fun Screen.icon(): ImageVector? = when (this) {
     is ImageSplitting -> Icons.Outlined.SplitAlt
     is ColorTools -> Icons.Outlined.Palette
     is WebpTools -> Icons.Outlined.WebpBox
+    is TiffTools -> Icons.Outlined.TiffBox
     is NoiseGeneration -> Icons.Outlined.NoiseAlt
     is TextureGeneration -> Icons.Outlined.Brick
     is CollageMaker -> Icons.Outlined.Collage
@@ -468,6 +472,7 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is ImageSplitting -> Icons.TwoTone.SplitAlt
     is ColorTools -> Icons.TwoTone.Palette
     is WebpTools -> Icons.TwoTone.WebpBox
+    is TiffTools -> Icons.TwoTone.TiffBox
     is NoiseGeneration -> Icons.Outlined.NoiseAlt
     is TextureGeneration -> Icons.TwoTone.Brick
     is CollageMaker -> Icons.TwoTone.Collage
@@ -624,6 +629,7 @@ private object ScreenConstantsImpl : ScreenConstants {
                     JxlTools(),
                     ApngTools(),
                     WebpTools(),
+                    TiffTools(),
                     AudioCoverExtractor(),
                     ArcadeGames()
                 ),
@@ -641,5 +647,5 @@ private object ScreenConstantsImpl : ScreenConstants {
             .sortedBy { it.id }
     }
 
-    override val FEATURES_COUNT = 113 + PdfTools.options.size
+    override val FEATURES_COUNT = 115 + PdfTools.options.size
 }

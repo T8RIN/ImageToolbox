@@ -84,6 +84,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SingleEdit
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SvgEditor
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SvgMaker
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.TextureGeneration
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.TiffTools
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.UsageStatistics
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.WallpapersExport
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.Watermarking
@@ -121,6 +122,7 @@ fun Screen.searchText(resolveString: (Int) -> String): String {
         is JxlTools -> type?.let { listOf(it.title, it.subtitle) }
         is RecognizeText -> type?.let { listOf(it.title, it.subtitle) }
         is WebpTools -> type?.let { listOf(it.title, it.subtitle) }
+        is TiffTools -> type?.let { listOf(it.title, it.subtitle) }
         else -> null
     }.orEmpty()
     return (listOfNotNull(title, subtitle, searchKeywordsRes()) + typeStrings)
@@ -175,6 +177,7 @@ private fun Screen.searchKeywordsRes(): Int? = when (this) {
     is ImageSplitting -> R.string.search_keywords_image_splitting
     is ColorTools -> R.string.search_keywords_color_tools
     is WebpTools -> R.string.search_keywords_webp_tools
+    is TiffTools -> R.string.search_keywords_tiff_tools
     is NoiseGeneration -> R.string.search_keywords_noise_generation
     is TextureGeneration -> R.string.search_keywords_texture_generation
     is CollageMaker -> R.string.search_keywords_collage_maker

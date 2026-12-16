@@ -25,8 +25,6 @@ import com.t8rin.tiff_coder.TiffCoder
 import com.t8rin.trickle.colorProfile
 import kotlinx.coroutines.runInterruptible
 import org.beyka.tiffbitmapfactory.CompressionScheme
-import org.beyka.tiffbitmapfactory.Orientation
-import org.beyka.tiffbitmapfactory.TiffSaver
 import java.io.File
 
 internal data class TiffBackend(
@@ -39,14 +37,15 @@ internal data class TiffBackend(
     ): ByteArray = runInterruptible {
         val tiffQuality = quality as? Quality.Tiff ?: Quality.Tiff()
 
-        val file = File(context.cacheDir, "temp.tiff").apply { createNewFile() }
-        val options = TiffSaver.SaveOptions().apply {
-            compressionScheme = CompressionScheme.entries[tiffQuality.compressionScheme]
-            orientation = Orientation.TOP_LEFT
-        }
+        val file = File.createTempFile("image", ".tiff", context.cacheDir)
         try {
-            TiffSaver.saveBitmap(file, image, options)
-            image.colorProfile()?.let { TiffCoder.writeIccProfile(file, it) }
+            TiffCoder.savePage(
+                file = file,
+                bitmap = image,
+                page = 0,
+                compression = CompressionScheme.entries[tiffQuality.compressionScheme],
+                iccProfile = image.colorProfile()
+            )
             file.readBytes()
         } finally {
             file.delete()

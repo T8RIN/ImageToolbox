@@ -65,6 +65,7 @@ dependencies {
     implementation(projects.feature.imageSplitting)
     implementation(projects.feature.colorTools)
     implementation(projects.feature.webpTools)
+    implementation(projects.feature.tiffTools)
     implementation(projects.feature.noiseGeneration)
     implementation(projects.feature.textureGeneration)
     implementation(projects.feature.collageMaker)

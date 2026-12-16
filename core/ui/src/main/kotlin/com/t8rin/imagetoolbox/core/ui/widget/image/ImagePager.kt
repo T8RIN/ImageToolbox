@@ -35,6 +35,7 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.anchoredDraggable
 import androidx.compose.foundation.gestures.snapTo
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -51,7 +52,6 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Icon
@@ -65,6 +65,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -86,7 +87,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.ArrowBack
 import com.t8rin.imagetoolbox.core.resources.icons.EditAlt
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.White
-import com.t8rin.imagetoolbox.core.ui.theme.blend
+import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.rememberFilename
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.rememberFileSize
 import com.t8rin.imagetoolbox.core.ui.utils.helper.PredictiveBackObserver
@@ -102,6 +103,9 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.toShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.withLayoutCorners
 import com.t8rin.imagetoolbox.core.ui.widget.sheets.ProcessImagesPreferenceSheet
 import com.t8rin.modalsheet.FullscreenPopup
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 import net.engawapg.lib.zoomable.ScrollGesturePropagation
 import net.engawapg.lib.zoomable.rememberZoomState
@@ -170,8 +174,9 @@ fun ImagePager(
                 }
             }
 
-            var wantToEdit by rememberSaveable {
-                mutableStateOf(false)
+            val scope = rememberCoroutineScope()
+            var editUri by rememberSaveable {
+                mutableStateOf<Uri?>(null)
             }
             val pagerState = rememberPagerState(
                 initialPage = selectedUri?.let {
@@ -217,6 +222,13 @@ fun ImagePager(
                 var hideControls by remember(animatedPredictiveBackProgress) {
                     mutableStateOf(false)
                 }
+                val selectedUriFilename = selectedUri?.let { rememberFilename(it) }
+                val tiffDocuments = if (extraDataType == ExtraDataType.Pdf) emptyMap()
+                else rememberTiffPages(
+                    pagerState = pagerState,
+                    uriAt = { uris?.getOrNull(it) }
+                )
+                val tiffPages = tiffDocuments[pagerState.currentPage]
                 HorizontalPager(
                     state = pagerState,
                     modifier = Modifier.fillMaxSize(),
@@ -228,9 +240,10 @@ fun ImagePager(
                         modifier = Modifier.fillMaxSize()
                     ) {
                         val uri = uris?.getOrNull(page)
-                        val model = uri?.let { imageModel(it, page) }
+                        val tiff = tiffDocuments[page]
+                        val model = tiff?.model ?: uri?.let { imageModel(it, page) }
                         var isImageLoaded by remember(model) { mutableStateOf(false) }
-                        var pageColorInfo by remember(model) { mutableStateOf<ImageColorInfo?>(null) }
+                        var pageColorInfo by remember(uri) { mutableStateOf<ImageColorInfo?>(null) }
                         if (page == pagerState.currentPage) {
                             val colorInfo = pageColorInfo
                             SideEffect {
@@ -244,6 +257,7 @@ fun ImagePager(
                         }
                         Picture(
                             showTransparencyChecker = false,
+                            shimmerEnabled = tiff == null,
                             model = model,
                             modifier = Modifier
                                 .fillMaxSize()
@@ -273,7 +287,9 @@ fun ImagePager(
                                     zoomState = zoomState,
                                     scrollGesturePropagation = ScrollGesturePropagation.NotZoomed,
                                     onTap = {
-                                        hideControls = !hideControls
+                                        if (!pagerState.isScrollInProgress && page == pagerState.currentPage) {
+                                            hideControls = !hideControls
+                                        }
                                     }
                                 ),
                             enableUltraHDRSupport = visible && page == pagerState.currentPage,
@@ -282,12 +298,13 @@ fun ImagePager(
                             shape = RectangleShape,
                             onLoading = {
                                 isImageLoaded = false
-                                pageColorInfo = null
+                                if (tiff == null) pageColorInfo = null
                                 imageErrorPages.remove(page)
                             },
                             onSuccess = {
                                 isImageLoaded = true
                                 pageColorInfo = it.result.image.colorInfo()
+                                tiff?.onLoaded(it.result)
                                 imageErrorPages.remove(page)
                             },
                             onError = {
@@ -304,7 +321,6 @@ fun ImagePager(
                         draggableState.offset == 0f && !hideControls
                     }
                 }
-                val selectedUriFilename = selectedUri?.let { rememberFilename(it) }
                 val selectedUriFileSize = selectedUri?.let { rememberFileSize(it) }
                 val showBottomHist = pagerState.currentPage !in imageErrorPages
                 val showBottomBar by remember(draggableState, hideControls) {
@@ -345,7 +361,16 @@ fun ImagePager(
                             ) {
                                 EnhancedIconButton(
                                     onClick = {
-                                        wantToEdit = true
+                                        if (tiffPages == null) {
+                                            editUri = selectedUri
+                                        } else scope.launch {
+                                            runCatching {
+                                                withContext(Dispatchers.IO) {
+                                                    tiffPages.document.cachePage(tiffPages.page)
+                                                }
+                                            }.onSuccess { editUri = it }
+                                                .onFailure(AppToastHost::showFailureToast)
+                                        }
                                     }
                                 ) {
                                     Icon(
@@ -381,7 +406,7 @@ fun ImagePager(
                     enter = fadeIn() + slideInVertically { it / 2 },
                     exit = fadeOut() + slideOutVertically { it / 2 }
                 ) {
-                    Row(
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(MaterialTheme.colorScheme.scrim.copy(0.5f))
@@ -393,46 +418,45 @@ fun ImagePager(
                                     )
                                     .asPaddingValues()
                             )
-                            .padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                            .padding(16.dp)
                     ) {
+                        TiffPageSelector(tiffDocuments[pagerState.settledPage])
                         Row(
-                            modifier = Modifier.weight(1f),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            ImageViewerTitle(
-                                uri = selectedUri,
-                                name = selectedUriFilename ?: stringResource(R.string.image),
-                                page = pagerState.currentPage,
-                                pageCount = pagerState.pageCount,
-                                modifier = Modifier.weight(1f, false)
-                            )
-                        }
-                        if (showBottomHist) {
-                            Spacer(Modifier.width(16.dp))
-                            HistogramChart(
-                                model = uris?.getOrNull(pagerState.currentPage)?.let {
-                                    imageModel(it, pagerState.currentPage)
-                                } ?: Uri.EMPTY,
-                                modifier = Modifier
-                                    .height(50.dp)
-                                    .width(90.dp),
-                                bordersColor = MaterialTheme.colorScheme.primaryFixed
-                                    .blend(White, 0.5f)
-                            )
-                        } else {
-                            Spacer(Modifier.height(50.dp))
+                            Row(
+                                modifier = Modifier.weight(1f),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                ImageViewerTitle(
+                                    uri = selectedUri,
+                                    name = selectedUriFilename ?: stringResource(R.string.image),
+                                    page = pagerState.currentPage,
+                                    pageCount = pagerState.pageCount,
+                                    modifier = Modifier.weight(1f, false)
+                                )
+                            }
+                            if (showBottomHist) {
+                                ImageViewerHistogram(
+                                    model = if (tiffPages != null) tiffPages.histogramBitmap
+                                    else uris?.getOrNull(pagerState.currentPage)?.let {
+                                        imageModel(it, pagerState.currentPage)
+                                    }
+                                )
+                            } else {
+                                Spacer(Modifier.height(50.dp))
+                            }
                         }
                     }
                 }
             }
 
             ProcessImagesPreferenceSheet(
-                uris = listOfNotNull(selectedUri),
+                uris = listOfNotNull(editUri),
                 extraDataType = extraDataType,
-                visible = wantToEdit,
+                visible = editUri != null,
                 onDismiss = {
-                    wantToEdit = false
+                    editUri = null
                 },
                 onNavigate = onNavigate
             )
