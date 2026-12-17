@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources xmlns:tools="http://schemas.android.com/tools">
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="sharpen">Élesítés</string>
     <string name="palette">Paletta</string>
     <string name="size">Méret%1$s</string>
@@ -10365,4 +10366,7 @@
     <string name="svgo_param_none">Kis- és nagybetűk megtartása</string>
     <string name="search_keywords_svg_tools">svg vektoros nyomkövetési szerkesztő kód xml optimalizálja az svgo tömörítését</string>
     <string name="search_keywords_svg_optimizer">svg optimalizálás kicsinyítés tömörítés csökkenti a fájl méretét svgo</string>
+    <string name="unlimited_svg">Intelligens nyomkövetés</string>
+    <string name="unlimited_svg_sub">Az Unlimited-SVG használatával objektumok szerint csoportosíthatja az útvonalakat.</string>
+    <string name="help_tip_unlimited_svg">Az Unlimited-SVG (2,7 GB) letöltéséhez kapcsolja be az intelligens nyomkövetést. Képenként több percig is eltarthat. Az átlátszó területek kifehérednek. Az SVG újbóli használata előtt ellenőrizze a betűket és az apró részleteket. A színek és a kontúrok manuális beállításához kapcsolja ki az Intelligens nyomkövetést.</string>
 </resources>

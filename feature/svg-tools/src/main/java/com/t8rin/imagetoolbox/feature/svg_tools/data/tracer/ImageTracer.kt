@@ -40,7 +40,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppVersion
 import java.io.File
-import java.nio.IntBuffer
 import java.util.TreeMap
 import kotlin.math.abs
 import kotlin.math.floor
@@ -232,16 +231,17 @@ internal data object ImageTracer {
     fun loadImageData(image: Bitmap): ImageData {
         val width = image.width
         val height = image.height
-        val intBuffer = IntBuffer.allocate(width * height)
-        image.copyPixelsToBuffer(intBuffer)
-        val rawData = intBuffer.array()
-        val data = ByteArray(rawData.size * 4)
-
-        for (i in rawData.indices) {
-            data[(i * 4) + 3] = byteTransfer((rawData[i] ushr 24).toByte())
-            data[(i * 4) + 2] = byteTransfer((rawData[i] ushr 16).toByte())
-            data[(i * 4) + 1] = byteTransfer((rawData[i] ushr 8).toByte())
-            data[i * 4] = byteTransfer(rawData[i].toByte())
+        val row = IntArray(width)
+        val data = ByteArray(width * height * 4)
+        var index = 0
+        for (y in 0 until height) {
+            image.getPixels(row, 0, width, 0, y, width, 1)
+            for (pixel in row) {
+                data[index++] = byteTransfer((pixel ushr 16).toByte())
+                data[index++] = byteTransfer((pixel ushr 8).toByte())
+                data[index++] = byteTransfer(pixel.toByte())
+                data[index++] = byteTransfer((pixel ushr 24).toByte())
+            }
         }
 
         return ImageData(width, height, data)

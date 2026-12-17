@@ -10366,4 +10366,7 @@
     <string name="svgo_param_none">పెద్ద, చిన్న అక్షరాలను అలాగే ఉంచండి</string>
     <string name="search_keywords_svg_tools">svg వెక్టర్ ట్రేస్ ఎడిటర్ కోడ్ xml ఆప్టిమైజ్ కంప్రెస్ svgo</string>
     <string name="search_keywords_svg_optimizer">svg ఆప్టిమైజ్ minify కంప్రెస్ ఫైల్ పరిమాణాన్ని తగ్గించండి svgo</string>
+    <string name="unlimited_svg">స్మార్ట్ ట్రేసింగ్</string>
+    <string name="unlimited_svg_sub">ఆబ్జెక్ట్ ద్వారా మార్గాలను సమూహపరచడానికి అన్‌లిమిటెడ్-SVGని ఉపయోగించండి.</string>
+    <string name="help_tip_unlimited_svg">అపరిమిత-SVG (2.7 GB) డౌన్‌లోడ్ చేయడానికి స్మార్ట్ ట్రేసింగ్‌ని ఆన్ చేయండి. ఒక్కో చిత్రానికి చాలా నిమిషాలు పట్టవచ్చు. పారదర్శక ప్రాంతాలు తెల్లగా మారుతాయి. SVGని తిరిగి ఉపయోగించే ముందు అక్షరాలు మరియు చిన్న వివరాలను తనిఖీ చేయండి. రంగులు మరియు ఆకృతులను మాన్యువల్‌గా సర్దుబాటు చేయడానికి స్మార్ట్ ట్రేసింగ్‌ను ఆఫ్ చేయండి.</string>
 </resources>

@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources>
+  -->
+
+<resources>
     <string name="size">Laki %1$s</string>
     <string name="loading">Ikinakarga…</string>
     <string name="pick_image">Pumili ng larawan para magsimula</string>
@@ -10365,4 +10366,7 @@
     <string name="svgo_param_none">Panatilihin ang orihinal na laki ng titik</string>
     <string name="search_keywords_svg_tools">svg vector trace editor code xml optimize compress svgo</string>
     <string name="search_keywords_svg_optimizer">svg optimize minify compress bawasan ang laki ng file svgo</string>
+    <string name="unlimited_svg">Matalinong pagsubaybay</string>
+    <string name="unlimited_svg_sub">Gumamit ng Unlimited-SVG para pagpangkatin ang mga path ayon sa object.</string>
+    <string name="help_tip_unlimited_svg">I-on ang Smart tracing para mag-download ng Unlimited-SVG (2.7 GB). Maaaring tumagal ng ilang minuto bawat larawan. Ang mga transparent na lugar ay nagiging puti. Suriin ang mga titik at maliliit na detalye bago muling gamitin ang SVG. I-off ang Smart tracing para manu-manong ayusin ang mga kulay at contour.</string>
 </resources>

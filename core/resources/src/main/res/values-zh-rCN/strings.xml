@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources>
+  -->
+
+<resources>
     <string name="something_went_wrong">发生错误</string>
     <string name="pick_image">选择图片以开始</string>
     <string name="close">关闭</string>
@@ -10364,4 +10365,7 @@
     <string name="svgo_param_none">保留原始大小写</string>
     <string name="search_keywords_svg_tools">svg 矢量 描摹 编辑器 代码 xml 优化 压缩 svgo</string>
     <string name="search_keywords_svg_optimizer">svg 优化 minify 压缩 减少文件大小 svgo</string>
+    <string name="unlimited_svg">智能追踪</string>
+    <string name="unlimited_svg_sub">使用 Unlimited-SVG 按对象对路径进行分组。</string>
+    <string name="help_tip_unlimited_svg">打开智能追踪以下载 Unlimited-SVG (2.7 GB)。每张图像可能需要几分钟的时间。透明区域变成白色。重新使用 SVG 之前检查字体和小细节。关闭智能追踪以手动调整颜色和轮廓。</string>
 </resources>

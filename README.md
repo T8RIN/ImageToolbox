@@ -1788,6 +1788,8 @@ or click one of the badges below.
         * LPIPS (AlexNet)
     * Frame interpolation
         * RIFE 4.9
+    * Image vectorization
+        * Unlimited-SVG
     * AI Assistant
         * Qwen3 0.6B
         * Qwen3 1.7B

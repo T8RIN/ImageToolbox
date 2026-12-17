@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources xmlns:tools="http://schemas.android.com/tools">
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="updates">Жаңартулар</string>
     <string name="palette">Палитра</string>
     <string name="image_not_saved_sub">Қазір шықсаңыз, барлық сақталмаған өңдеме жоғалады</string>
@@ -10365,4 +10366,7 @@
     <string name="svgo_param_none">Бастапқы әріп регистрін сақтау</string>
     <string name="search_keywords_svg_tools">svg векторлық бақылау редакторының коды xml svgo қысуды оңтайландыру</string>
     <string name="search_keywords_svg_optimizer">svg оңтайландыру қысуды азайту файл өлшемін азайту svgo</string>
+    <string name="unlimited_svg">Ақылды бақылау</string>
+    <string name="unlimited_svg_sub">Жолдарды нысан бойынша топтау үшін Unlimited-SVG пайдаланыңыз.</string>
+    <string name="help_tip_unlimited_svg">Unlimited-SVG (2,7 ГБ) жүктеп алу үшін Smart tracing функциясын қосыңыз. Бір суретке бірнеше минут кетуі мүмкін. Мөлдір аймақтар аққа айналады. SVG қайта пайдаланбас бұрын әріптерді және шағын мәліметтерді тексеріңіз. Түстер мен контурларды қолмен реттеу үшін Smart tracing функциясын өшіріңіз.</string>
 </resources>

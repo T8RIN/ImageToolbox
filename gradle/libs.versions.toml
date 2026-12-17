@@ -11,7 +11,7 @@ versionCode = "286"
 jvmTarget = "21"
 
 imageToolboxLibs = "8.5.1"
-trickle = "2.1.4"
+trickle = "2.1.6"
 evaluator = "1.0.0"
 quickie = "1.19.1"
 fadingEdges = "1.0.4"

@@ -10366,4 +10366,7 @@
     <string name="svgo_param_none">Behold store og små bogstaver</string>
     <string name="search_keywords_svg_tools">svg vektor sporing redigering kode xml optimer komprimer svgo</string>
     <string name="search_keywords_svg_optimizer">svg optimer minify komprimer reducer filstørrelse svgo</string>
+    <string name="unlimited_svg">Smart sporing</string>
+    <string name="unlimited_svg_sub">Brug Unlimited-SVG til at gruppere stier efter objekt.</string>
+    <string name="help_tip_unlimited_svg">Slå Smart tracing til for at downloade Unlimited-SVG (2,7 GB). Det kan tage flere minutter pr. billede. Gennemsigtige områder bliver hvide. Tjek bogstaver og små detaljer, før du genbruger SVG. Deaktiver Smart tracing for at justere farver og konturer manuelt.</string>
 </resources>

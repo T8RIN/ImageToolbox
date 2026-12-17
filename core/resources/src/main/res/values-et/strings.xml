@@ -10366,4 +10366,7 @@
     <string name="svgo_param_none">Säilita algne tähesuurus</string>
     <string name="search_keywords_svg_tools">svg vektorjälje redaktori kood xml optimeerib svgo tihendamist</string>
     <string name="search_keywords_svg_optimizer">svg optimeerima minimeerima tihendama vähendama faili suurust svgo</string>
+    <string name="unlimited_svg">Nutikas jälgimine</string>
+    <string name="unlimited_svg_sub">Kasutage Unlimited-SVG-d teede objektide kaupa rühmitamiseks.</string>
+    <string name="help_tip_unlimited_svg">Unlimited-SVG (2,7 GB) allalaadimiseks lülitage sisse nutikas jälgimine. Ühe pildi jaoks võib kuluda mitu minutit. Läbipaistvad alad muutuvad valgeks. Enne SVG uuesti kasutamist kontrollige kirja ja pisidetailid. Värvide ja kontuuride käsitsi reguleerimiseks lülitage nutikas jälgimine välja.</string>
 </resources>

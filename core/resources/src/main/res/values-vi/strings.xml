@@ -10365,4 +10365,7 @@
     <string name="svgo_param_none">Giữ nguyên chữ hoa và chữ thường</string>
     <string name="search_keywords_svg_tools">svg vector dấu vết trình soạn thảo mã xml tối ưu hóa nén svgo</string>
     <string name="search_keywords_svg_optimizer">svg tối ưu hóa thu nhỏ nén giảm kích thước tệp svgo</string>
+    <string name="unlimited_svg">Truy tìm thông minh</string>
+    <string name="unlimited_svg_sub">Sử dụng Unlimited-SVG để nhóm các đường dẫn theo đối tượng.</string>
+    <string name="help_tip_unlimited_svg">Bật Theo dõi thông minh để tải xuống Unlimited-SVG (2,7 GB). Có thể mất vài phút cho mỗi hình ảnh. Các vùng trong suốt chuyển sang màu trắng. Kiểm tra chữ và các chi tiết nhỏ trước khi sử dụng lại SVG. Tắt tính năng Theo dõi thông minh để điều chỉnh màu sắc và đường viền theo cách thủ công.</string>
 </resources>

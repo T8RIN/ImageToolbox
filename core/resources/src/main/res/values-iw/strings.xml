@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources>
+  -->
+
+<resources>
     <string name="exception">חריג</string>
     <string name="edit_exif">ערוך EXIF</string>
     <string name="save">שמור</string>
@@ -10367,4 +10368,7 @@
     <string name="svgo_param_none">שמור על אותיות גדולות וקטנות כפי שהן</string>
     <string name="search_keywords_svg_tools">svg קוד עורך עקבות וקטור xml אופטימיזציה דחיסה svgo</string>
     <string name="search_keywords_svg_optimizer">svg optimize minify compress הקטנת גודל הקובץ svgo</string>
+    <string name="unlimited_svg">איתור חכם</string>
+    <string name="unlimited_svg_sub">השתמש ב-Unlimited-SVG כדי לקבץ נתיבים לפי אובייקט.</string>
+    <string name="help_tip_unlimited_svg">הפעל מעקב חכם כדי להוריד את Unlimited-SVG (2.7 GB). זה יכול לקחת כמה דקות לכל תמונה. אזורים שקופים הופכים לבנים. בדוק אותיות ופרטים קטנים לפני שימוש חוזר ב-SVG. כבה את המעקב החכם כדי להתאים צבעים וקווי מתאר באופן ידני.</string>
 </resources>

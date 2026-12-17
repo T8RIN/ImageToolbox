@@ -10366,4 +10366,7 @@
     <string name="help_tip_tiff_extract_pages_step_1">Öffnen Sie eine TIFF-Datei. Zunächst werden alle Seiten ausgewählt.</string>
     <string name="help_tip_tiff_extract_pages_step_2">Löschen Sie die Auswahl und tippen Sie auf die gewünschten Seiten oder lassen Sie alle Seiten ausgewählt.</string>
     <string name="help_tip_tiff_extract_pages_step_3">Wählen Sie ein Ausgabeformat und speichern Sie es. Verwenden Sie PNG, um weiteren Komprimierungsverlust zu vermeiden.</string>
+    <string name="unlimited_svg">Intelligente Nachverfolgung</string>
+    <string name="unlimited_svg_sub">Verwenden Sie Unlimited-SVG, um Pfade nach Objekt zu gruppieren.</string>
+    <string name="help_tip_unlimited_svg">Aktivieren Sie Smart Tracing, um Unlimited-SVG (2,7 GB) herunterzuladen. Es kann mehrere Minuten pro Bild dauern. Transparente Bereiche werden weiß. Überprüfen Sie die Beschriftung und kleine Details, bevor Sie die SVG-Datei wiederverwenden. Deaktivieren Sie die intelligente Nachverfolgung, um Farben und Konturen manuell anzupassen.</string>
 </resources>

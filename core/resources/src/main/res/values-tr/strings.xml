@@ -10366,4 +10366,7 @@
     <string name="svgo_param_none">Büyük ve küçük harfleri koru</string>
     <string name="search_keywords_svg_tools">svg vektör izleme düzenleyici kodu xml optimize sıkıştırma svgo</string>
     <string name="search_keywords_svg_optimizer">svg optimize küçült sıkıştır dosya boyutunu küçült svgo</string>
+    <string name="unlimited_svg">Akıllı izleme</string>
+    <string name="unlimited_svg_sub">Yolları nesneye göre gruplandırmak için Sınırsız SVG\'yi kullanın.</string>
+    <string name="help_tip_unlimited_svg">Sınırsız SVG\'yi (2,7 GB) indirmek için Akıllı izlemeyi açın. Görüntü başına birkaç dakika sürebilir. Şeffaf alanlar beyaza döner. SVG\'yi yeniden kullanmadan önce harfleri ve küçük ayrıntıları kontrol edin. Renkleri ve konturları manuel olarak ayarlamak için Akıllı izlemeyi kapatın.</string>
 </resources>

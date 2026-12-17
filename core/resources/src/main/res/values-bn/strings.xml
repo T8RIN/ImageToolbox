@@ -10366,4 +10366,7 @@
     <string name="svgo_param_none">মূল কেস রাখুন</string>
     <string name="search_keywords_svg_tools">svg ভেক্টর ট্রেস এডিটর কোড xml অপ্টিমাইজ কম্প্রেস svgo</string>
     <string name="search_keywords_svg_optimizer">svg অপ্টিমাইজ মিনিফাই কম্প্রেস ফাইল সাইজ কমাতে svgo</string>
+    <string name="unlimited_svg">স্মার্ট ট্রেসিং</string>
+    <string name="unlimited_svg_sub">অবজেক্ট অনুযায়ী পাথ গ্রুপ করতে আনলিমিটেড-এসভিজি ব্যবহার করুন।</string>
+    <string name="help_tip_unlimited_svg">Unlimited-SVG (2.7 GB) ডাউনলোড করতে স্মার্ট ট্রেসিং চালু করুন। এটি প্রতি ছবি কয়েক মিনিট সময় নিতে পারে. স্বচ্ছ এলাকা সাদা হয়ে যায়। SVG পুনরায় ব্যবহার করার আগে অক্ষর এবং ছোট বিবরণ পরীক্ষা করুন। ম্যানুয়ালি রং এবং কনট্যুর সামঞ্জস্য করতে স্মার্ট ট্রেসিং বন্ধ করুন।</string>
 </resources>

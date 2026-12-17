@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import com.t8rin.colors.util.roundToTwoDigits
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.AutoFixHigh
 import com.t8rin.imagetoolbox.core.resources.icons.BlurCircular
 import com.t8rin.imagetoolbox.core.resources.icons.Calculate
 import com.t8rin.imagetoolbox.core.resources.icons.ChangeHistory
@@ -56,6 +57,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Palette
 import com.t8rin.imagetoolbox.core.resources.icons.PhotoSizeSelectSmall
 import com.t8rin.imagetoolbox.core.resources.icons.RepeatOne
 import com.t8rin.imagetoolbox.core.resources.icons.Upcoming
+import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.SeedSelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedChip
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
@@ -63,6 +65,10 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
+import com.t8rin.imagetoolbox.core.ui.widget.other.ModelRamNotice
+import com.t8rin.imagetoolbox.core.ui.widget.other.isBelowRecommendedRam
+import com.t8rin.imagetoolbox.core.ui.widget.other.rememberDeviceRam
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.DownloadablePreferenceRowSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.text.AutoSizeText
 import com.t8rin.imagetoolbox.feature.svg_tools.domain.SvgParams
@@ -72,9 +78,51 @@ import kotlin.math.roundToInt
 @Composable
 fun SvgParamsSelector(
     value: SvgParams,
+    model: DownloadableModelHolder,
+    onValueChange: (SvgParams) -> Unit
+) {
+    Column {
+        DownloadablePreferenceRowSwitch(
+            model = model,
+            title = stringResource(R.string.unlimited_svg),
+            subtitle = stringResource(R.string.unlimited_svg_sub),
+            startIcon = Icons.Rounded.AutoFixHigh,
+            checked = value.useUnlimitedSvg,
+            onClick = { onValueChange(value.copy(useUnlimitedSvg = it)) },
+            shape = ShapeDefaults.extraLarge,
+            modifier = Modifier.fillMaxWidth()
+        )
+        val recommendedRamGb = 8
+        AnimatedVisibility(
+            visible = rememberDeviceRam().isBelowRecommendedRam(recommendedRamGb),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            ModelRamNotice(
+                recommendedRamGb = recommendedRamGb,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp)
+            )
+        }
+        AnimatedVisibility(
+            visible = !value.useUnlimitedSvg,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            TracingParams(
+                value = value,
+                onValueChange = onValueChange
+            )
+        }
+    }
+}
+
+@Composable
+private fun TracingParams(
+    value: SvgParams,
     onValueChange: (SvgParams) -> Unit
 ) {
     Column(
+        modifier = Modifier.padding(top = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Column(

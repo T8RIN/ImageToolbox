@@ -10368,4 +10368,7 @@
     <string name="svgo_param_none">Зберігати регістр</string>
     <string name="search_keywords_svg_tools">svg векторний код редактора трасування xml оптимізувати стискати svgo</string>
     <string name="search_keywords_svg_optimizer">svg оптимізувати зменшити стиснути зменшити розмір файлу svgo</string>
+    <string name="unlimited_svg">Розумне трасування</string>
+    <string name="unlimited_svg_sub">Використовуйте Unlimited-SVG для групування шляхів за об’єктами.</string>
+    <string name="help_tip_unlimited_svg">Увімкніть інтелектуальне трасування, щоб завантажити Unlimited-SVG (2,7 ГБ). Для кожного зображення може знадобитися кілька хвилин. Прозорі ділянки біліють. Перед повторним використанням SVG перевірте написи та дрібні деталі. Вимкніть інтелектуальне трасування, щоб налаштувати кольори та контури вручну.</string>
 </resources>

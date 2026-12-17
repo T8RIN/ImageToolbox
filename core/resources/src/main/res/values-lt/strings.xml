@@ -10368,4 +10368,7 @@
     <string name="svgo_param_none">Išsaugoti raidžių registrą</string>
     <string name="search_keywords_svg_tools">svg vektorinio sekimo rengyklės kodas xml optimizuoti suspausti svgo</string>
     <string name="search_keywords_svg_optimizer">svg optimizuoti mažinti suspausti sumažinti failo dydį svgo</string>
+    <string name="unlimited_svg">Išmanusis sekimas</string>
+    <string name="unlimited_svg_sub">Norėdami grupuoti kelius pagal objektą, naudokite Unlimited-SVG.</string>
+    <string name="help_tip_unlimited_svg">Įjunkite išmanųjį sekimą, kad atsisiųstumėte Unlimited-SVG (2,7 GB). Vienam vaizdui gali prireikti kelių minučių. Skaidrios vietos pasidaro baltos. Prieš pakartotinai naudodami SVG, patikrinkite raides ir smulkias detales. Norėdami rankiniu būdu koreguoti spalvas ir kontūrus, išjunkite išmanųjį sekimą.</string>
 </resources>

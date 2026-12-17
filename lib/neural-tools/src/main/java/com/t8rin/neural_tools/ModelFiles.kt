@@ -59,11 +59,17 @@ internal class ModelFiles(
             baseUrl.replace("/resolve/", "/tree/").replace("*", folder)
         }
 
+    private val hasExternalData = models.any { it.name.endsWith(".onnx_data") } &&
+            models.all { it.sha256 != null }
     private val missingBytes = lazy { MutableStateFlow(missingSize()) }
     override val remainingBytes: StateFlow<Long> get() = missingBytes.value
 
     private fun missingSize(): Long =
-        models.filterNot { isValid(it, file(it.name)) }.sumOf(Model::size)
+        models.filterNot {
+            val file = file(it.name)
+            // External weights can be several GB. Verify their hashes during installation off the UI thread.
+            if (hasExternalData) file.length() == it.size else isValid(it, file)
+        }.sumOf(Model::size)
 
     private fun updateMissingSize() {
         if (missingBytes.isInitialized()) missingBytes.value.value = missingSize()
@@ -155,7 +161,8 @@ internal class ModelFiles(
                 require(missing.isEmpty()) { "Missing model files: ${missing.joinToString { it.name }}" }
                 imported.forEach { [model, temporary] ->
                     currentCoroutineContext().ensureActive()
-                    validateSession(model, temporary)
+                    // A graph with external weights cannot be opened as a standalone temporary file.
+                    if (!hasExternalData) validateSession(model, temporary)
                 }
                 currentCoroutineContext().ensureActive()
                 imported.forEach { [model, temporary] ->
@@ -185,7 +192,8 @@ internal class ModelFiles(
     private suspend fun copyModel(uri: String, temporary: File, maxSize: Long) {
         val source = uri.toUri()
         require(
-            source.filename(context)?.endsWith(".onnx", ignoreCase = true) == true
+            hasExternalData || source.filename(context)
+                ?.endsWith(".onnx", ignoreCase = true) == true
         ) { "Select an ONNX model file" }
         val input =
             context.contentResolver.openInputStream(source) ?: error("Unable to open model file")

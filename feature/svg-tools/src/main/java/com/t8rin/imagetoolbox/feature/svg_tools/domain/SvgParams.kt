@@ -30,7 +30,8 @@ data class SvgParams(
     val minColorRatio: Float,
     val coordinatesRoundingAmount: Int,
     val svgPathsScale: Float, // 0.01f, 100f
-    val isImageSampled: Boolean
+    val isImageSampled: Boolean,
+    val useUnlimitedSvg: Boolean = false
 ) {
     companion object {
         val Default by lazy {

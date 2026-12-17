@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources>
+  -->
+
+<resources>
     <string name="stay">ठहरें</string>
     <string name="close">बंद करें</string>
     <string name="reset_image">छवि रीसेट करें</string>
@@ -10365,4 +10366,7 @@
     <string name="svgo_param_none">अक्षरों का मूल केस रखें</string>
     <string name="search_keywords_svg_tools">SVG वेक्टर ट्रेस एडिटर कोड XML ऑप्टिमाइज़ कंप्रेस SVGO</string>
     <string name="search_keywords_svg_optimizer">SVG ऑप्टिमाइज़ मिनिफाई कंप्रेस फ़ाइल का आकार कम करें SVGO</string>
+    <string name="unlimited_svg">स्मार्ट ट्रेसिंग</string>
+    <string name="unlimited_svg_sub">ऑब्जेक्ट के आधार पर पथों को समूहीकृत करने के लिए अनलिमिटेड-एसवीजी का उपयोग करें।</string>
+    <string name="help_tip_unlimited_svg">अनलिमिटेड-एसवीजी (2.7 जीबी) डाउनलोड करने के लिए स्मार्ट ट्रेसिंग चालू करें। इसमें प्रति छवि कई मिनट लग सकते हैं. पारदर्शी क्षेत्र सफेद हो जाते हैं। एसवीजी का पुन: उपयोग करने से पहले अक्षरों और छोटे विवरणों की जांच करें। रंगों और आकृतियों को मैन्युअल रूप से समायोजित करने के लिए स्मार्ट ट्रेसिंग बंद करें।</string>
 </resources>

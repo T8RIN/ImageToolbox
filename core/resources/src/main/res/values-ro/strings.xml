@@ -10367,4 +10367,7 @@
     <string name="svgo_param_none">Păstrați literele mari și mici originale</string>
     <string name="search_keywords_svg_tools">svg vector trace editor cod xml optimiza comprimare svgo</string>
     <string name="search_keywords_svg_optimizer">svg optimiza minify comprima reduce dimensiunea fișierului svgo</string>
+    <string name="unlimited_svg">Urmărire inteligentă</string>
+    <string name="unlimited_svg_sub">Utilizați Unlimited-SVG pentru a grupa căile după obiect.</string>
+    <string name="help_tip_unlimited_svg">Activați Urmărirea inteligentă pentru a descărca Unlimited-SVG (2,7 GB). Poate dura câteva minute pentru fiecare imagine. Zonele transparente devin albe. Verificați literele și micile detalii înainte de a reutiliza SVG-ul. Dezactivați trasarea inteligentă pentru a ajusta manual culorile și contururile.</string>
 </resources>

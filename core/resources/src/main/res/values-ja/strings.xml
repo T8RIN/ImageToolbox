@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources xmlns:tools="http://schemas.android.com/tools">
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">問題が発生しました: %1$s</string>
     <string name="check_source_code_sub">最新のアップデートを入手し、問題を議論するなど</string>
     <string name="color_red">赤</string>
@@ -10364,4 +10365,7 @@
     <string name="svgo_param_none">大文字と小文字を維持</string>
     <string name="search_keywords_svg_tools">SVG ベクトル トレース エディタ コード XML 最適化 圧縮 SVGO</string>
     <string name="search_keywords_svg_optimizer">svg 最適化 縮小 圧縮 ファイルサイズを減らす svgo</string>
+    <string name="unlimited_svg">スマートトレース</string>
+    <string name="unlimited_svg_sub">Unlimited-SVG を使用して、オブジェクトごとにパスをグループ化します。</string>
+    <string name="help_tip_unlimited_svg">スマート トレースをオンにして、Unlimited-SVG (2.7 GB) をダウンロードします。画像ごとに数分かかる場合があります。透明な部分が白くなります。 SVG を再利用する前に、文字や細部を確認してください。色と輪郭を手動で調整するには、スマート トレースをオフにします。</string>
 </resources>

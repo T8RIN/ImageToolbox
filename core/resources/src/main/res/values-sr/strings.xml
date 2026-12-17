@@ -10367,4 +10367,7 @@
     <string name="svgo_param_none">Задржите величину слова</string>
     <string name="search_keywords_svg_tools">svg вектор трасирање уређивач код xml оптимизација компресија svgo</string>
     <string name="search_keywords_svg_optimizer">svg оптимизација компресија смањење величине датотеке svgo</string>
+    <string name="unlimited_svg">Паметно праћење</string>
+    <string name="unlimited_svg_sub">Користите Унлимитед-СВГ да групишете путање по објекту.</string>
+    <string name="help_tip_unlimited_svg">Укључите Паметно праћење да бисте преузели Унлимитед-СВГ (2,7 ГБ). Може потрајати неколико минута по слици. Транспарентне области постају беле. Проверите слова и мале детаље пре поновне употребе СВГ-а. Искључите Паметно праћење да бисте ручно прилагодили боје и контуре.</string>
 </resources>

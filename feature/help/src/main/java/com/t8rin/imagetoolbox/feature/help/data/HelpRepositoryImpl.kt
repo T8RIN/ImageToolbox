@@ -3096,6 +3096,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
                         R.string.help_tip_svg_ascii_palette,
                         R.string.help_tip_svg_ascii_page_2_step_2,
                         R.string.help_tip_svg_ascii_curves,
+                        R.string.help_tip_unlimited_svg,
                         R.string.help_tip_svg_ascii_page_2_step_3
                     )
                 )

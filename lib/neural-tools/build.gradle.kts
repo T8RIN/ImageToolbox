@@ -27,6 +27,7 @@ dependencies {
     implementation(projects.core.utils)
     api(libs.onnx.runtime)
     implementation(libs.onnx.genai)
+    implementation(libs.trickle)
     implementation(libs.aire)
     implementation(libs.opencv)
     implementation(libs.tesseract)

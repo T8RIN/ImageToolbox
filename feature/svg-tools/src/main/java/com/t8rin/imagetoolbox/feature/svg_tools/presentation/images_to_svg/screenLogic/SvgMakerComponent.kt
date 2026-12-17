@@ -20,6 +20,7 @@
 package com.t8rin.imagetoolbox.feature.svg_tools.presentation.images_to_svg.screenLogic
 
 import android.net.Uri
+import android.os.SystemClock
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -31,6 +32,7 @@ import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.FilenameCreator
+import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
 import com.t8rin.imagetoolbox.core.domain.saving.model.FileSaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.model.FilenameSelectionData
 import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
@@ -39,12 +41,16 @@ import com.t8rin.imagetoolbox.core.domain.saving.model.SaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.model.onSuccess
 import com.t8rin.imagetoolbox.core.domain.saving.updateProgress
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
+import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
+import com.t8rin.imagetoolbox.core.ui.utils.DownloadableModelHolder
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.svg_tools.domain.SvgManager
 import com.t8rin.imagetoolbox.feature.svg_tools.domain.SvgParams
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.images_to_svg.screenLogic.SvgMakerComponent.HistorySnapshot
+import com.t8rin.neural_tools.svg.UnlimitedSvg
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -82,6 +88,11 @@ class SvgMakerComponent @AssistedInject internal constructor(
     private val _left: MutableState<Int> = mutableIntStateOf(-1)
     val left by _left
 
+    private val _traceStatus = mutableStateOf("")
+    val traceStatus by _traceStatus
+
+    val unlimitedSvgModel = DownloadableModelHolder(componentScope, UnlimitedSvg.model)
+
     private val _params = mutableStateOf(SvgParams.Default)
     val params by _params
 
@@ -94,35 +105,17 @@ class SvgMakerComponent @AssistedInject internal constructor(
     ) {
         savingJob = trackProgress {
             val results = mutableListOf<SaveResult>()
-
-            _isSaving.value = true
-            _done.update { 0 }
-            _left.value = uris.size
-
-            svgManager.convertToSvg(
-                imageUris = uris.map { it.toString() },
-                params = params,
-                onFailure = {
-                    results.add(
-                        SaveResult.Error.Exception(it)
-                    )
-                }
+            convertToSvg(
+                onFailure = { results.add(SaveResult.Error.Exception(it)) }
             ) { uri, svgBytes ->
                 results.add(
                     fileController.save(
                         saveTarget = SvgSaveTarget(uri, svgBytes),
-                        keepOriginalMetadata = true,
+                        keepOriginalMetadata = false,
                         oneTimeSaveLocationUri = oneTimeSaveLocationUri
                     )
                 )
-                _done.update { it + 1 }
-                updateProgress(
-                    done = done,
-                    total = left
-                )
             }
-
-            _isSaving.value = false
             parseSaveResults(results.onSuccess(::registerSave))
         }
     }
@@ -134,34 +127,76 @@ class SvgMakerComponent @AssistedInject internal constructor(
 
     fun performSharing() {
         savingJob = trackProgress {
-            _done.update { 0 }
-            _left.update { uris.size }
-
-            _isSaving.value = true
             val results = mutableListOf<String?>()
-
-            svgManager.convertToSvg(
-                imageUris = uris.map { it.toString() },
-                params = params,
+            convertToSvg(
                 onFailure = AppToastHost::showFailureToast
-            ) { uri, jxlBytes ->
+            ) { uri, svgBytes ->
                 results.add(
                     shareProvider.cacheByteArray(
-                        byteArray = jxlBytes,
+                        byteArray = svgBytes,
                         filename = filename(uri)
                     )
                 )
-                _done.update { it + 1 }
-                updateProgress(
-                    done = done,
-                    total = left
-                )
             }
+            val files = results.filterNotNull()
+            if (files.isNotEmpty()) {
+                shareProvider.shareUris(files)
+                AppToastHost.showConfetti()
+            }
+        }
+    }
 
-            shareProvider.shareUris(results.filterNotNull())
+    private suspend fun KeepAliveService.convertToSvg(
+        onFailure: (Throwable) -> Unit,
+        onResult: suspend (String, ByteArray) -> Unit
+    ) {
+        val images = uris.map(Uri::toString)
+        _done.value = 0
+        _left.value = images.size
+        _isSaving.value = true
 
+        fun showStatus(status: String, step: Int? = null) {
+            _traceStatus.value = step?.toString() ?: status
+            updateOrStart(
+                title = getString(R.string.unlimited_svg),
+                description = if (left > 1) "${done + 1} / $left · $status" else status
+            )
+        }
+
+        fun nextImage() {
+            _done.value++
+            if (params.useUnlimitedSvg && done < left) {
+                showStatus(getString(R.string.svg_analysis))
+            } else {
+                updateProgress(done = done, total = left)
+            }
+        }
+
+        try {
+            if (params.useUnlimitedSvg) showStatus(getString(R.string.svg_analysis))
+            var lastUpdate = 0L
+            svgManager.convertToSvg(
+                imageUris = images,
+                params = params,
+                onFailure = {
+                    onFailure(it)
+                    nextImage()
+                },
+                onTraceProgress = { step ->
+                    val now = SystemClock.elapsedRealtime()
+                    if (step == 0) {
+                        showStatus(getString(R.string.svg_generation))
+                    } else if (step == 1 || now - lastUpdate >= 1000) {
+                        lastUpdate = now
+                        showStatus(getString(R.string.svg_generation_step, step), step)
+                    }
+                }
+            ) { uri, svgBytes ->
+                onResult(uri, svgBytes)
+                nextImage()
+            }
+        } finally {
             _isSaving.value = false
-            AppToastHost.showConfetti()
         }
     }
 
@@ -236,7 +271,11 @@ class SvgMakerComponent @AssistedInject internal constructor(
 
     override fun applyHistorySnapshot(snapshot: HistorySnapshot) {
         _uris.update { snapshot.uris }
-        _params.update { snapshot.params }
+        _params.update {
+            if (snapshot.params.useUnlimitedSvg && !unlimitedSvgModel.isDownloaded) {
+                snapshot.params.copy(useUnlimitedSvg = false)
+            } else snapshot.params
+        }
     }
 
     data class HistorySnapshot(

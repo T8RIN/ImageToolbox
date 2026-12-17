@@ -17,18 +17,27 @@
 
 package com.t8rin.imagetoolbox.feature.svg_tools.presentation.images_to_svg
 
+import android.os.SystemClock
+import android.text.format.DateUtils
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.ImageReset
@@ -50,10 +59,12 @@ import com.t8rin.imagetoolbox.core.ui.widget.image.ImageNotPickedWidget
 import com.t8rin.imagetoolbox.core.ui.widget.image.UrisPreview
 import com.t8rin.imagetoolbox.core.ui.widget.image.urisPreview
 import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
+import com.t8rin.imagetoolbox.core.ui.widget.text.AutoSizeText
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
 import com.t8rin.imagetoolbox.feature.svg_tools.domain.SvgParams
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.images_to_svg.components.SvgParamsSelector
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.images_to_svg.screenLogic.SvgMakerComponent
+import kotlinx.coroutines.delay
 
 
 @Composable
@@ -141,6 +152,7 @@ fun SvgMakerContent(
         controls = {
             SvgParamsSelector(
                 value = component.params,
+                model = component.unlimitedSvgModel,
                 onValueChange = component::updateParams
             )
         },
@@ -208,11 +220,52 @@ fun SvgMakerContent(
         visible = showExitDialog
     )
 
-    LoadingDialog(
-        visible = component.isSaving,
-        done = component.done,
-        left = component.left,
-        onCancelLoading = component::cancelSaving
-    )
-
+    if (component.params.useUnlimitedSvg) {
+        LoadingDialog(
+            visible = component.isSaving,
+            progress = { component.done.toFloat() / component.left.coerceAtLeast(1) },
+            onCancelLoading = component::cancelSaving,
+            loaderSize = 84.dp,
+            isLayoutSwappable = false,
+            additionalContent = { size ->
+                val elapsed by produceState(0L, component.done) {
+                    val start = SystemClock.elapsedRealtime()
+                    while (true) {
+                        value = (SystemClock.elapsedRealtime() - start) / 1000
+                        delay(1000)
+                    }
+                }
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    if (component.left > 1) {
+                        Text(
+                            text = "${(component.done + 1).coerceAtMost(component.left)} / ${component.left}",
+                            fontSize = 12.sp,
+                            lineHeight = 14.sp
+                        )
+                    }
+                    AutoSizeText(
+                        text = component.traceStatus,
+                        maxLines = 1,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.width(size * 0.8f),
+                        textAlign = TextAlign.Center
+                    )
+                    Text(
+                        text = DateUtils.formatElapsedTime(elapsed),
+                        fontSize = 12.sp,
+                        lineHeight = 14.sp
+                    )
+                }
+            }
+        )
+    } else {
+        LoadingDialog(
+            visible = component.isSaving,
+            done = component.done,
+            left = component.left,
+            onCancelLoading = component::cancelSaving
+        )
+    }
 }

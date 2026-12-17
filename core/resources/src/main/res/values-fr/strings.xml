@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources>
+  -->
+
+<resources>
     <string name="smth_went_wrong">Quelque chose s\'est mal passé: %1$s</string>
     <string name="size">Dimension %1$s</string>
     <string name="loading">Chargement…</string>
@@ -10365,4 +10366,7 @@
     <string name="svgo_param_none">Conserver la casse d’origine</string>
     <string name="search_keywords_svg_tools">code de l\'éditeur de trace vectorielle svg xml optimiser compresser svgo</string>
     <string name="search_keywords_svg_optimizer">svg optimiser minimiser compresser réduire la taille du fichier svgo</string>
+    <string name="unlimited_svg">Traçage intelligent</string>
+    <string name="unlimited_svg_sub">Utilisez Unlimited-SVG pour regrouper les chemins par objet.</string>
+    <string name="help_tip_unlimited_svg">Activez le traçage intelligent pour télécharger Unlimited-SVG (2,7 Go). Cela peut prendre plusieurs minutes par image. Les zones transparentes deviennent blanches. Vérifiez le lettrage et les petits détails avant de réutiliser le SVG. Désactivez le traçage intelligent pour ajuster les couleurs et les contours manuellement.</string>
 </resources>

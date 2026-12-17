@@ -30,6 +30,7 @@ import com.t8rin.imagetoolbox.feature.svg_tools.data.tracer.ImageTracer.Options
 import com.t8rin.imagetoolbox.feature.svg_tools.data.tracer.ImageTracer.SvgListener
 import com.t8rin.imagetoolbox.feature.svg_tools.domain.SvgManager
 import com.t8rin.imagetoolbox.feature.svg_tools.domain.SvgParams
+import com.t8rin.neural_tools.svg.UnlimitedSvg
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -47,14 +48,24 @@ internal class AndroidSvgManager @Inject constructor(
         imageUris: List<String>,
         params: SvgParams,
         onFailure: (Throwable) -> Unit,
+        onTraceProgress: (Int) -> Unit,
         onProgress: suspend (originalUri: String, data: ByteArray) -> Unit
     ) = withContext(defaultDispatcher) {
         imageUris.forEach { uri ->
             runSuspendCatching {
-                val bitmap = imageGetter.getImage(
-                    data = uri,
-                    size = if (params.isImageSampled) IntegerSize(1000, 1000) else null
-                ) ?: error("Unable to decode image")
+                val bitmap = if (params.useUnlimitedSvg) {
+                    imageGetter.getImage(data = uri, size = UnlimitedSvg.SIZE)
+                } else {
+                    imageGetter.getImage(
+                        data = uri,
+                        size = if (params.isImageSampled) IntegerSize(1000, 1000) else null
+                    )
+                } ?: error("Unable to decode image")
+
+                if (params.useUnlimitedSvg) {
+                    onProgress(uri, UnlimitedSvg.trace(bitmap, onTraceProgress))
+                    return@runSuspendCatching
+                }
                 withContext(ioDispatcher) {
                     val file = File.createTempFile("vector_", ".svg", context.cacheDir)
                     try {

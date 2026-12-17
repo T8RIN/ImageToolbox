@@ -10365,4 +10365,7 @@
     <string name="svgo_param_none">คงตัวพิมพ์เล็กและตัวพิมพ์ใหญ่เดิม</string>
     <string name="search_keywords_svg_tools">โค้ด xml ตัวแก้ไขการติดตามเวกเตอร์ svg ปรับการบีบอัด svgo ให้เหมาะสม</string>
     <string name="search_keywords_svg_optimizer">svg ปรับให้เหมาะสม ลดขนาดการบีบอัด ลดขนาดไฟล์ svgo</string>
+    <string name="unlimited_svg">การติดตามอัจฉริยะ</string>
+    <string name="unlimited_svg_sub">ใช้ Unlimited-SVG เพื่อจัดกลุ่มเส้นทางตามวัตถุ</string>
+    <string name="help_tip_unlimited_svg">เปิดการติดตามอัจฉริยะเพื่อดาวน์โหลด Unlimited-SVG (2.7 GB) อาจใช้เวลาหลายนาทีต่อภาพ พื้นที่โปร่งใสเปลี่ยนเป็นสีขาว ตรวจสอบตัวอักษรและรายละเอียดเล็กๆ น้อยๆ ก่อนนำ SVG มาใช้ซ้ำ ปิดการติดตามอัจฉริยะเพื่อปรับสีและเส้นขอบด้วยตนเอง</string>
 </resources>

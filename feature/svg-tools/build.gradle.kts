@@ -25,5 +25,6 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.feature.svg_tools"
 
 dependencies {
+    implementation(projects.lib.neuralTools)
     implementation(projects.lib.svgo)
 }

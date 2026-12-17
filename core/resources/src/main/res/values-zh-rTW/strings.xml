@@ -10365,4 +10365,7 @@
     <string name="model_qtea_mix">具有圓形形狀和柔和色彩的赤壁角色</string>
     <string name="model_power_paint">將背景和物體延伸到框架之外。</string>
     <string name="model_sdxl_lightning">用於照片和插圖的四步驟 SDXL 模型</string>
+    <string name="unlimited_svg">智慧追蹤</string>
+    <string name="unlimited_svg_sub">使用 Unlimited-SVG 依物件對路徑進行分組。</string>
+    <string name="help_tip_unlimited_svg">開啟智慧追蹤下載 Unlimited-SVG (2.7 GB)。每张图像可能需要几分钟的时间。透明区域变成白色。重新使用 SVG 之前檢查字體和小細節。關閉智慧追蹤以手動調整顏色和輪廓。</string>
 </resources>

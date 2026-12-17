@@ -10368,4 +10368,7 @@
     <string name="svgo_param_none">Захоўваць рэгістр літар</string>
     <string name="search_keywords_svg_tools">svg вектар трасіроўка рэдактар код xml аптымізацыя сціск svgo</string>
     <string name="search_keywords_svg_optimizer">svg аптымізаваць мінімізаваць сціснуць паменшыць памер файла svgo</string>
+    <string name="unlimited_svg">Разумная трасіроўка</string>
+    <string name="unlimited_svg_sub">Выкарыстоўвайце Unlimited-SVG для групоўкі шляхоў па аб\'ектах.</string>
+    <string name="help_tip_unlimited_svg">Уключыце разумную трасіроўку, каб спампаваць Unlimited-SVG (2,7 ГБ). Гэта можа заняць некалькі хвілін. Празрыстыя ўчасткі становяцца белымі. Перад паўторным выкарыстаннем SVG праверце надпіс і дробныя дэталі. Выключыце разумную трасіроўку, каб наладзіць колеры і контуры ўручную.</string>
 </resources>

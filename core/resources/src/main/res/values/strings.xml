@@ -2227,6 +2227,11 @@
     <string name="svgo_param_fill">Remove redundant fills</string>
     <string name="svgo_param_none">Keep original case</string>
     <string name="images_to_svg">Images to SVG</string>
+    <string name="unlimited_svg">Smart tracing</string>
+    <string name="unlimited_svg_sub">Use Unlimited-SVG to group paths by object.</string>
+    <string name="svg_analysis">Analyzing</string>
+    <string name="svg_generation">Generating</string>
+    <string name="svg_generation_step">Step %1$d</string>
     <string name="images_to_svg_sub">Trace raster images into vector paths</string>
     <string name="svg_editor">SVG Editor</string>
     <string name="svg_editor_sub">Edit SVG source code with a live preview</string>
@@ -6662,6 +6667,7 @@
     <string name="help_tip_svg_ascii_palette">Use Sampled Palette to take colors from the image. Raise Minimum Color Ratio to give less weight to rare colors. If a small logo detail loses its color, lower the ratio or increase the color count.</string>
     <string name="help_tip_svg_ascii_page_2_step_2">Reduce Max color count to merge similar shades. Raise Path Omit to drop small paths. If holes in letters disappear, lower it again and check the preview.</string>
     <string name="help_tip_svg_ascii_curves">Lines Threshold and Quadratic Threshold control how closely straight segments and curves follow the outline. Lower them for tighter corners. Coordinate rounding reduces precision, so check small lettering after changing it.</string>
+    <string name="help_tip_unlimited_svg">Turn on Smart tracing to download Unlimited-SVG (2.7 GB). It can take several minutes per image. Transparent areas turn white. Check lettering and small details before reusing the SVG. Turn off Smart tracing to adjust colors and contours manually.</string>
     <string name="help_tip_svg_ascii_page_2_step_3">Open the exported SVG in its intended viewer or editor. Compare transparency, gradients, and overall proportions before reuse.</string>
     <string name="help_tip_images_to_pdf_page_2_title">Plan the page layout before export</string>
     <string name="help_tip_images_to_pdf_page_2_description">The image sequence becomes document order. Page size, margins, and image fitting decide how much space each picture occupies; they do not add detail to a low-resolution source.</string>

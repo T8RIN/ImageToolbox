@@ -10366,4 +10366,7 @@
     <string name="svgo_param_none">Conserva les majúscules i minúscules originals</string>
     <string name="search_keywords_svg_tools">svg vector traça codi editor xml optimitzar comprimir svgo</string>
     <string name="search_keywords_svg_optimizer">svg optimitzar minificar comprimir reduir la mida del fitxer svgo</string>
+    <string name="unlimited_svg">Traçat intel·ligent</string>
+    <string name="unlimited_svg_sub">Utilitzeu Unlimited-SVG per agrupar camins per objecte.</string>
+    <string name="help_tip_unlimited_svg">Activa el seguiment intel·ligent per baixar Unlimited-SVG (2,7 GB). Pot trigar uns quants minuts per imatge. Les zones transparents es tornen blanques. Comproveu les lletres i els petits detalls abans de reutilitzar l\'SVG. Desactiveu el traçat intel·ligent per ajustar els colors i els contorns manualment.</string>
 </resources>

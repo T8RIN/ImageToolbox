@@ -1220,6 +1220,11 @@
     <string name="svgo_param_fill">Удалять лишние заливки</string>
     <string name="svgo_param_none">Сохранять регистр</string>
     <string name="images_to_svg">Изображения в SVG</string>
+    <string name="unlimited_svg">Умная трассировка</string>
+    <string name="unlimited_svg_sub">Группирует контуры по объектам с помощью Unlimited-SVG.</string>
+    <string name="svg_analysis">Анализ</string>
+    <string name="svg_generation">Генерация</string>
+    <string name="svg_generation_step">Шаг %1$d</string>
     <string name="images_to_svg_sub">Преобразование растровых изображений в векторные контуры</string>
     <string name="svg_editor">Редактор SVG</string>
     <string name="svg_editor_sub">Редактирование кода SVG с предпросмотром</string>
@@ -6634,6 +6639,7 @@
     <string name="help_tip_svg_ascii_palette">Включите выборку палитры, чтобы взять цвета из изображения. Увеличьте минимальную долю цвета, чтобы уменьшить влияние редких оттенков. Если мелкая деталь логотипа теряет цвет, снизьте порог или увеличьте число цветов.</string>
     <string name="help_tip_svg_ascii_page_2_step_2">Уменьшите число цветов, чтобы объединить близкие оттенки. Увеличьте «Пропуск пути», чтобы убрать мелкие контуры. Если исчезли просветы в буквах, уменьшите значение и проверьте превью.</string>
     <string name="help_tip_svg_ascii_curves">Пороги для прямых и квадратичных кривых задают точность обводки. Уменьшите их, чтобы точнее передать углы. Округление координат снижает точность, поэтому после изменения проверьте мелкие буквы.</string>
+    <string name="help_tip_unlimited_svg">Включите «Умную трассировку», чтобы скачать Unlimited-SVG (2,7 ГБ). Обработка одного изображения может занять несколько минут. Прозрачные области станут белыми. Проверьте надписи и мелкие детали. Для ручной настройки цветов и контуров отключите «Умную трассировку».</string>
     <string name="help_tip_svg_ascii_page_2_step_3">Откройте SVG в будущем просмотрщике или редакторе. Проверьте прозрачность, градиенты и общие пропорции.</string>
     <string name="help_tip_images_to_pdf_page_2_title">Подготовьте раскладку страниц</string>
     <string name="help_tip_images_to_pdf_page_2_description">Порядок изображений задаёт порядок документа. Размер бумаги, поля и вписывание определяют место картинки на странице, но не добавляют деталей исходнику низкого разрешения.</string>

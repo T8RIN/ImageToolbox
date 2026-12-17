@@ -10366,4 +10366,7 @@
     <string name="svgo_param_none">حفظ بزرگی و کوچکی حروف</string>
     <string name="search_keywords_svg_tools">svg بردار ردیابی ویرایشگر کد xml بهینه سازی فشرده سازی svgo</string>
     <string name="search_keywords_svg_optimizer">svg بهینه سازی minify فشرده کاهش حجم فایل svgo</string>
+    <string name="unlimited_svg">ردیابی هوشمند</string>
+    <string name="unlimited_svg_sub">از Unlimited-SVG برای گروه بندی مسیرها بر اساس شی استفاده کنید.</string>
+    <string name="help_tip_unlimited_svg">برای دانلود Unlimited-SVG (2.7 گیگابایت) Smart Tracing را روشن کنید. ممکن است برای هر تصویر چند دقیقه طول بکشد. مناطق شفاف سفید می شوند. قبل از استفاده مجدد از SVG، حروف و جزئیات کوچک را بررسی کنید. برای تنظیم دستی رنگ‌ها و خطوط، ردیابی هوشمند را خاموش کنید.</string>
 </resources>
