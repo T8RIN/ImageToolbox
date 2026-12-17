@@ -938,13 +938,15 @@ internal class AndroidFileController @Inject constructor(
 
     override suspend fun readMetadata(
         imageUri: String
-    ): Metadata? = runSuspendCatching {
-        context.contentResolver.openInputStream(
-            UriReplacements.resolve(imageUri.toUri())
-        )?.use {
-            ExifInterface(it).toMetadata().readOnly().makeLog("readMetadata")
-        }
-    }.getOrNull()
+    ): Metadata? = withContext(defaultDispatcher) {
+        runSuspendCatching {
+            context.contentResolver.openInputStream(
+                UriReplacements.resolve(imageUri.toUri())
+            )?.use {
+                ExifInterface(it).toMetadata().readOnly().makeLog("readMetadata")
+            }
+        }.getOrNull()
+    }
 
     override suspend fun listFilesInDirectory(
         treeUri: String

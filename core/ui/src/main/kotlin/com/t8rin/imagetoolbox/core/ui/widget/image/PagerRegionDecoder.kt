@@ -49,6 +49,21 @@ internal class PagerRegionDecoder(
     val rotated = rotation == 90 || rotation == 270
 }
 
+internal inline fun <T> Uri.withPagerFile(block: (File) -> T): T? {
+    if (scheme == "file") return block(toFile())
+
+    val descriptor = runCatching {
+        appContext.contentResolver.openFileDescriptor(this, "r")
+    }.getOrNull() ?: return null
+    return descriptor.use {
+        if (it.statSize <= 0) return null
+
+        // Native codecs reopen this path, so keep the descriptor alive through the last read.
+        val file = File("/proc/self/fd/${it.fd}")
+        if (file.canRead()) block(file) else null
+    }
+}
+
 internal suspend fun withPagerDecoder(
     model: Any,
     block: suspend (PagerRegionDecoder) -> Unit
@@ -81,29 +96,31 @@ internal suspend fun withPagerDecoder(
             else -> null
         }
         if (extension != null) {
-            val local = uri.scheme == "file"
-            val file = if (local) uri.toFile()
-            else File.createTempFile("region", extension, appContext.cacheDir)
+            fun open(file: File) = when (extension) {
+                ".jp2" -> jp2Decoder(file)
+                ".djvu" -> djvuDecoder(file)
+                else -> tiffDecoder(file, 0)
+            }
+
+            uri.withPagerFile { file ->
+                open(file)?.let { block(it) }
+                return
+            }
+
+            val file = File.createTempFile("region", extension, appContext.cacheDir)
             try {
-                if (!local) {
-                    file.outputStream().use { output ->
-                        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-                        while (true) {
-                            currentCoroutineContext().ensureActive()
-                            val size = input.read(buffer)
-                            if (size < 0) break
-                            output.write(buffer, 0, size)
-                        }
+                file.outputStream().use { output ->
+                    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                    while (true) {
+                        currentCoroutineContext().ensureActive()
+                        val size = input.read(buffer)
+                        if (size < 0) break
+                        output.write(buffer, 0, size)
                     }
                 }
-                val source = when (extension) {
-                    ".jp2" -> jp2Decoder(file)
-                    ".djvu" -> djvuDecoder(file)
-                    else -> tiffDecoder(file, 0)
-                }
-                source?.let { block(it) }
+                open(file)?.let { block(it) }
             } finally {
-                if (!local) file.delete()
+                file.delete()
             }
             return
         }

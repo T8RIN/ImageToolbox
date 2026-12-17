@@ -63,6 +63,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.filename
+import com.t8rin.tiff_coder.TiffCoder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.withContext
@@ -122,6 +123,7 @@ fun rememberTiffPages(
                             val extension = uri.filename()?.substringAfterLast('.', "")?.lowercase()
                             if (extension != "tif" && extension != "tiff") return@withContext
                         }
+                        if (uri.withPagerFile(TiffCoder::pageCount) == 1) return@withContext
                         TiffDocument.open(uri)
                     }.getOrNull() ?: return@withContext
                     source.use {
