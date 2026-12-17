@@ -323,21 +323,21 @@ fun ImagePager(
                             },
                             error = { ImageViewerError() }
                         )
-                        if (tiff == null) {
-                            val loading = !isImageLoaded && page !in imageErrorPages
-                            var aspectRatio by remember(model) { mutableStateOf<Float?>(null) }
-                            if (loading && page == pagerState.currentPage && model is Uri) {
-                                LaunchedEffect(model) {
-                                    aspectRatio = withContext(Dispatchers.IO) {
-                                        model.imageSize()?.aspectRatio
-                                    }
+
+                        val loading = !isImageLoaded && page !in imageErrorPages &&
+                                tiff?.hasPlaceholder != true
+                        var aspectRatio by remember(uri) { mutableStateOf<Float?>(null) }
+                        if (loading && page == pagerState.currentPage && model is Uri) {
+                            LaunchedEffect(model) {
+                                aspectRatio = withContext(Dispatchers.IO) {
+                                    model.imageSize()?.aspectRatio
                                 }
                             }
-                            ImageViewerShimmer(
-                                visible = loading,
-                                aspectRatio = aspectRatio
-                            )
                         }
+                        ImageViewerShimmer(
+                            visible = loading,
+                            aspectRatio = aspectRatio
+                        )
                     }
                 }
                 val showTopBar by remember(draggableState, hideControls) {

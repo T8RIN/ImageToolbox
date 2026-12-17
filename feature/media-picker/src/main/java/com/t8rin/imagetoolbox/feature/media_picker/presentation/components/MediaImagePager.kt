@@ -338,12 +338,12 @@ internal fun MediaImagePager(
                             },
                             error = { ImageViewerError() }
                         )
-                        if (tiff == null) {
-                            ImageViewerShimmer(
-                                visible = !isImageLoaded && model !in imageErrorPages,
-                                aspectRatio = item?.imageSize?.aspectRatio
-                            )
-                        }
+
+                        ImageViewerShimmer(
+                            visible = !isImageLoaded && model !in imageErrorPages &&
+                                    tiff?.hasPlaceholder != true,
+                            aspectRatio = item?.imageSize?.aspectRatio
+                        )
                     }
                 }
                 val showControls by remember(draggableState) {

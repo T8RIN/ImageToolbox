@@ -81,6 +81,9 @@ class TiffPages internal constructor(
 
     private var bitmap by mutableStateOf<Bitmap?>(null)
 
+    val hasPlaceholder: Boolean
+        get() = bitmap != null
+
     fun onLoaded(result: SuccessResult) {
         bitmap = result.image.toBitmap()
     }
