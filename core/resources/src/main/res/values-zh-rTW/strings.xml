@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources xmlns:tools="http://schemas.android.com/tools">
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="size">大小 %1$s</string>
     <string name="loading">載入中…</string>
     <string name="no_exif">沒有發現 EXIF 資料</string>
@@ -10353,4 +10354,15 @@
     <string name="svgo_param_none">保留原始大小寫</string>
     <string name="search_keywords_svg_tools">svg 向量 描圖 編輯器 程式碼 xml 最佳化 壓縮 svgo</string>
     <string name="search_keywords_svg_optimizer">svg 最佳化 minify 壓縮 減少檔案大小 svgo</string>
+    <string name="help_tip_ai_diffusion_title">使用穩定擴散創建和擴展影像</string>
+    <string name="help_tip_ai_diffusion_subtitle">建立圖像、重畫照片或擴展其邊緣</string>
+    <string name="sd_txt2img_sub">使用穩定擴散從文字或照片產生圖像</string>
+    <string name="sd_content_blocked">產生的影像被 NSFW 濾鏡阻擋</string>
+    <string name="model_realvis">自然光下逼真的肖像和風景</string>
+    <string name="model_dreamshaper">數位繪畫、奇幻場景和風格化肖像</string>
+    <string name="model_epic">皮膚紋理細緻、光影強烈的人像</string>
+    <string name="model_absolute_reality">戶外攝影，色彩自然，光線柔和</string>
+    <string name="model_qtea_mix">具有圓形形狀和柔和色彩的赤壁角色</string>
+    <string name="model_power_paint">將背景和物體延伸到框架之外。</string>
+    <string name="model_sdxl_lightning">用於照片和插圖的四步驟 SDXL 模型</string>
 </resources>

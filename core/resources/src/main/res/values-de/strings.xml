@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources>
+  -->
+
+<resources>
     <string name="size">Größe %1$s</string>
     <string name="height">Höhe %1$s</string>
     <string name="quality">Qualität</string>
@@ -10359,4 +10360,10 @@
     <string name="svgo_param_none">Groß- und Kleinschreibung beibehalten</string>
     <string name="search_keywords_svg_tools">SVG-Vektor-Trace-Editor-Code XML optimieren komprimieren SVGO</string>
     <string name="search_keywords_svg_optimizer">SVG optimieren Minimieren Komprimieren Dateigröße reduzieren SVGO</string>
+    <string name="help_tip_tiff_from_images_step_1">Wählen Sie die Bilder aus und ziehen Sie die Miniaturansichten in die Lesereihenfolge.</string>
+    <string name="help_tip_tiff_from_images_step_3">Speichern Sie das TIFF. Tippen Sie im Bildbetrachter auf eine Miniaturansicht oder scrollen Sie durch den Streifen, um die Seite zu wechseln.</string>
+    <string name="help_tip_tiff_extract_pages_description">Extrahieren Sie eine oder mehrere Seiten aus einer TIFF-Datei, ohne das Original zu ändern.</string>
+    <string name="help_tip_tiff_extract_pages_step_1">Öffnen Sie eine TIFF-Datei. Zunächst werden alle Seiten ausgewählt.</string>
+    <string name="help_tip_tiff_extract_pages_step_2">Löschen Sie die Auswahl und tippen Sie auf die gewünschten Seiten oder lassen Sie alle Seiten ausgewählt.</string>
+    <string name="help_tip_tiff_extract_pages_step_3">Wählen Sie ein Ausgabeformat und speichern Sie es. Verwenden Sie PNG, um weiteren Komprimierungsverlust zu vermeiden.</string>
 </resources>

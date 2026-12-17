@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources xmlns:tools="http://schemas.android.com/tools">
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="pick_image">தொடங்குவதற்கு படத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="flexible">நெகிழ்வான</string>
     <string name="stay">இருங்கள்</string>
@@ -10363,4 +10364,6 @@
     <string name="svgo_param_none">பெரிய, சிறிய எழுத்துகளை அப்படியே வைக்கவும்</string>
     <string name="search_keywords_svg_tools">svg வெக்டர் டிரேஸ் எடிட்டர் குறியீடு xml கம்ப்ரஸ் svgo</string>
     <string name="search_keywords_svg_optimizer">svg மேம்படுத்து சுருக்கு கோப்பின் அளவைக் குறை svgo</string>
+    <string name="tiff_type_to_tiff_sub">பல பக்க TIFF கோப்பில் படங்களை இணைக்கவும்</string>
+    <string name="help_tip_tiff_from_images_description">ஒவ்வொரு படமும் TIFF கோப்பில் ஒரு பக்கமாக மாறும். பக்கங்கள் வெவ்வேறு அளவுகள் மற்றும் நோக்குநிலைகளைக் கொண்டிருக்கலாம்.</string>
 </resources>
