@@ -1884,6 +1884,7 @@ or click one of the badges below.
 - Image Cutting (can be used as batch crop)         
 - Tracing raster images to SVG
 - SVG Editor with live preview
+- SVGO optimization
 - Format Conversion
     - HEIF
     - HEIC
