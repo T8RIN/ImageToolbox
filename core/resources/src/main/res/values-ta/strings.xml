@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="pick_image">தொடங்குவதற்கு படத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="flexible">நெகிழ்வான</string>
     <string name="stay">இருங்கள்</string>
@@ -10174,11 +10173,9 @@
     <string name="tiff_tools">TIFF கருவிகள்</string>
     <string name="tiff_tools_sub">பல பக்க TIFF ஐ உருவாக்கவும் அல்லது தேர்ந்தெடுக்கப்பட்ட பக்கங்களை படங்களாக பிரித்தெடுக்கவும்</string>
     <string name="tiff_type_to_tiff">TIFFக்கான படங்கள்</string>
-    <string name="tiff_type_to_tiff_sub" />
     <string name="tiff_type_to_image">படங்களுக்கு TIFF</string>
     <string name="tiff_type_to_image_sub">தேர்ந்தெடுக்கப்பட்ட TIFF பக்கங்களை தனி படங்களாக பிரித்தெடுக்கவும்</string>
     <string name="search_keywords_tiff_tools">tif tiff மல்டிபேஜ் பக்கங்கள் பிரித்தெடுத்தல் ஸ்கேன்களை இணைக்கின்றன</string>
-    <string name="help_tip_tiff_from_images_description" />
     <string name="help_tip_tiff_from_images_step_1">படங்களைத் தேர்ந்தெடுத்து சிறுபடங்களை வாசிப்பு வரிசையில் இழுக்கவும்.</string>
     <string name="help_tip_tiff_from_images_step_2">Choose LZW or Deflate for lossless compression. கருப்பு மற்றும் வெள்ளை பக்கங்களுக்கு மட்டும் தொலைநகல் சுருக்கத்தைப் பயன்படுத்தவும்.</string>
     <string name="help_tip_tiff_from_images_step_3">TIFF ஐ சேமிக்கவும். பட வியூவரில், சிறுபடத்தைத் தட்டவும் அல்லது பக்கங்களை மாற்ற துண்டுகளை உருட்டவும்.</string>

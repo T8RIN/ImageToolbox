@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="size">大小 %1$s</string>
     <string name="loading">載入中…</string>
     <string name="no_exif">沒有發現 EXIF 資料</string>
@@ -10119,8 +10118,6 @@
     <string name="lpips_distance">LPIPS</string>
     <string name="image_smoothing">影像平滑</string>
     <string name="image_smoothing_sub">放大或縮放影像時平滑像素邊緣</string>
-    <string name="help_tip_ai_diffusion_title" />
-    <string name="help_tip_ai_diffusion_subtitle" />
     <string name="help_tip_ai_diffusion_description">對於照片，請嘗試 RealVis 5.1、epiCRealism、AbsoluteReality 或 ChilloutMix。 DreamShaper 8 非常適合插圖，Anything V5 和 CuteYukiMix 適合動畫，QteaMix 適合赤壁角色。開啟活動模型即可下載模型或匯入其 ZIP 存檔，而無需解壓縮。您也可以匯入自己的 ONNX 模型。 ZIP 必須在頂層包含 text_encoder、tokenizer、unet、vae_encoder 和 vae_decoder 資料夾。 SDXL 還需要 text_encoder_2。</string>
     <string name="help_tip_ai_diffusion_step_1">選擇建立影像。從 512 × 512 開始，用英語描述場景，例如「日出時湖邊的木屋」。点击“创建”以预览结果。</string>
     <string name="help_tip_ai_diffusion_source">要重繪照片，請在來源影像下選擇它並描述變更。降低重繪強度以保留更多原始內容。刪除要再次從文字產生的照片。</string>
@@ -10129,10 +10126,8 @@
     <string name="help_tip_ai_diffusion_market">Market 版本會為每個模型或 PowerPaint v2.1 附加元件下載 NSFW 過濾器。它會在預覽或匯出之前檢查您裝置上的結果。導入 ZIP 不會下載過濾器。</string>
     <string name="ai_process_images">處理影像</string>
     <string name="ai_process_images_sub">增強照片、刪除背景或擴展影像的邊緣</string>
-    <string name="sd_txt2img_sub" />
     <string name="only_sd_models">選擇包含 ONNX 格式的穩定擴散模型的 ZIP 檔案</string>
     <string name="sd_import_power_paint">選擇 ZIP 存檔 %1$s 添加在</string>
-    <string name="sd_content_blocked" />
     <string name="sd_source">來源圖片</string>
     <string name="sd_source_sub">選擇要重畫的照片</string>
     <string name="sd_strength">重拉強度(%)</string>
@@ -10141,17 +10136,10 @@
     <string name="sd_guidance">及時指導（CFG）</string>
     <string name="sd_outpaint">擴充影像</string>
     <string name="sd_txt2img">創建圖像</string>
-    <string name="model_realvis" />
-    <string name="model_dreamshaper" />
     <string name="model_anything">動漫和漫畫具有清晰的輪廓和詳細的背景</string>
-    <string name="model_epic" />
-    <string name="model_absolute_reality" />
     <string name="model_chillout_mix">具有柔和陰影和精細面部細節的工作室肖像</string>
-    <string name="model_qtea_mix" />
     <string name="model_cute_yuki_mix">色彩豐富的動漫插圖，富有表現力的眼睛和精緻的線條</string>
-    <string name="model_power_paint" />
     <string name="model_sdxl_inpainting">SDXL 經過訓練可使用周圍影像重建遮蔽區域</string>
-    <string name="model_sdxl_lightning" />
     <string name="sd_import_outpaint">此模型用於外塗。將其導入到處理圖像下</string>
     <string name="sd_note">用英文寫下提示。將種子留空以獲得隨機結果。</string>
     <string name="sd_large_size_warning">此大小需要更多 RAM。如果記憶體不足，應用程式可能會關閉。</string>
