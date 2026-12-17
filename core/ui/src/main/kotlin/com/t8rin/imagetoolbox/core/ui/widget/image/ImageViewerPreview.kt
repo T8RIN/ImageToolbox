@@ -22,6 +22,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -212,16 +213,29 @@ private suspend fun PointerInputScope.dragPreview(preview: PagerPreview) = corou
         val maxY = (thumbnail.height - bounds.height()).coerceAtLeast(0f) / 2
         val scale = thumbnail.previewScale(viewport)
 
-        fun moveTo(position: Offset) {
-            val delta = position - grab - thumbnail.center
+        fun target(position: Offset): Offset {
+            val delta = position - thumbnail.center
             val offset = Offset(delta.x.coerceIn(-maxX, maxX), delta.y.coerceIn(-maxY, maxY))
-            positions.trySend(viewport.toSize().center + offset / scale)
+            return viewport.toSize().center + offset / scale
         }
 
-        if (!inside) moveTo(down.position)
-        drag(down.id) {
+        var isTap = !inside
+        val released = drag(down.id) {
             it.consume()
-            moveTo(it.position)
+            if (isTap && (it.position - down.position).getDistance() < viewConfiguration.touchSlop) {
+                return@drag
+            }
+            isTap = false
+            positions.trySend(target(it.position - grab))
+        }
+        if (released && isTap) {
+            this@coroutineScope.launch {
+                preview.zoomState.centerByLayoutCoordinate(
+                    offset = target(down.position),
+                    scale = preview.zoomState.scale,
+                    animationSpec = tween(180)
+                )
+            }
         }
     }
 }

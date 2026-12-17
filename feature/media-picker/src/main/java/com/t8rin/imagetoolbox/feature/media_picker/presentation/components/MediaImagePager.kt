@@ -105,6 +105,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBarDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBarType
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImageViewerError
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImageViewerHistogram
+import com.t8rin.imagetoolbox.core.ui.widget.image.ImageViewerShimmer
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImageViewerTitle
 import com.t8rin.imagetoolbox.core.ui.widget.image.MetadataPreviewButton
 import com.t8rin.imagetoolbox.core.ui.widget.image.PagerPreview
@@ -250,9 +251,18 @@ internal fun MediaImagePager(
                     else 0.dp
                 ) { page ->
                     Box(
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clipToBounds()
+                            .offset {
+                                IntOffset(
+                                    x = 0,
+                                    y = -draggableState.requireOffset().roundToInt()
+                                )
+                            }
                     ) {
-                        val model = media.getOrNull(page)?.uri
+                        val item = media.getOrNull(page)
+                        val model = item?.uri
                         val tiff = tiffDocuments[page]
                         val image = tiff?.model ?: model
                         var preview by remember(image) { mutableStateOf<PagerPreview?>(null) }
@@ -273,21 +283,12 @@ internal fun MediaImagePager(
                         }
                         Picture(
                             showTransparencyChecker = false,
-                            shimmerEnabled = tiff == null,
+                            shimmerEnabled = false,
                             model = image,
                             modifier = Modifier
                                 .fillMaxSize()
-                                .clipToBounds()
                                 .systemBarsPadding()
                                 .displayCutoutPadding()
-                                .offset {
-                                    IntOffset(
-                                        x = 0,
-                                        y = -draggableState
-                                            .requireOffset()
-                                            .roundToInt(),
-                                    )
-                                }
                                 .anchoredDraggable(
                                     state = draggableState,
                                     enabled = zoomState.scale < 1.01f && !pagerState.isScrollInProgress,
@@ -337,6 +338,12 @@ internal fun MediaImagePager(
                             },
                             error = { ImageViewerError() }
                         )
+                        if (tiff == null) {
+                            ImageViewerShimmer(
+                                visible = !isImageLoaded && model !in imageErrorPages,
+                                aspectRatio = item?.imageSize?.aspectRatio
+                            )
+                        }
                     }
                 }
                 val showControls by remember(draggableState) {

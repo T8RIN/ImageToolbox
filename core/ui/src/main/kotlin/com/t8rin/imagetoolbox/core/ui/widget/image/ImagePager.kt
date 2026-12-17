@@ -102,6 +102,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBarType
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.toShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.withLayoutCorners
 import com.t8rin.imagetoolbox.core.ui.widget.sheets.ProcessImagesPreferenceSheet
+import com.t8rin.imagetoolbox.core.utils.imageSize
 import com.t8rin.modalsheet.FullscreenPopup
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -238,7 +239,15 @@ fun ImagePager(
                     else 0.dp
                 ) { page ->
                     Box(
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clipToBounds()
+                            .offset {
+                                IntOffset(
+                                    x = 0,
+                                    y = -draggableState.requireOffset().roundToInt()
+                                )
+                            }
                     ) {
                         val uri = uris?.getOrNull(page)
                         val tiff = tiffDocuments[page]
@@ -261,21 +270,12 @@ fun ImagePager(
                         }
                         Picture(
                             showTransparencyChecker = false,
-                            shimmerEnabled = tiff == null,
+                            shimmerEnabled = false,
                             model = model,
                             modifier = Modifier
                                 .fillMaxSize()
-                                .clipToBounds()
                                 .systemBarsPadding()
                                 .displayCutoutPadding()
-                                .offset {
-                                    IntOffset(
-                                        x = 0,
-                                        y = -draggableState
-                                            .requireOffset()
-                                            .roundToInt(),
-                                    )
-                                }
                                 .anchoredDraggable(
                                     state = draggableState,
                                     enabled = zoomState.scale < 1.01f && !pagerState.isScrollInProgress,
@@ -323,6 +323,21 @@ fun ImagePager(
                             },
                             error = { ImageViewerError() }
                         )
+                        if (tiff == null) {
+                            val loading = !isImageLoaded && page !in imageErrorPages
+                            var aspectRatio by remember(model) { mutableStateOf<Float?>(null) }
+                            if (loading && page == pagerState.currentPage && model is Uri) {
+                                LaunchedEffect(model) {
+                                    aspectRatio = withContext(Dispatchers.IO) {
+                                        model.imageSize()?.aspectRatio
+                                    }
+                                }
+                            }
+                            ImageViewerShimmer(
+                                visible = loading,
+                                aspectRatio = aspectRatio
+                            )
+                        }
                     }
                 }
                 val showTopBar by remember(draggableState, hideControls) {
