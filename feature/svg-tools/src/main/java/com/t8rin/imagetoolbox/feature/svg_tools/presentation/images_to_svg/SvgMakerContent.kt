@@ -89,8 +89,15 @@ fun SvgMakerContent(
             )
         },
         topAppBarPersistentActions = {
-            if (isPortrait) {
+            if (component.uris.isEmpty()) {
                 TopAppBarEmoji()
+            } else {
+                EnhancedIconButton(
+                    enabled = component.params != SvgParams.Default,
+                    onClick = { showResetDialog = true }
+                ) {
+                    Icon(Icons.Rounded.ImageReset, null)
+                }
             }
         },
         onGoBack = onBack,
@@ -108,15 +115,6 @@ fun SvgMakerContent(
                 onShare = component::performSharing,
                 enabled = !component.isSaving && component.uris.isNotEmpty()
             )
-            EnhancedIconButton(
-                enabled = component.params != SvgParams.Default,
-                onClick = { showResetDialog = true }
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.ImageReset,
-                    contentDescription = stringResource(R.string.reset_image)
-                )
-            }
             if (isPortrait) {
                 UndoRedoButtons(
                     canUndo = component.canUndo,

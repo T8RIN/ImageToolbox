@@ -161,7 +161,6 @@ fun SvgOptimizerContent(
             var showFolderSelectionDialog by rememberSaveable { mutableStateOf(false) }
             BottomButtonsBlock(
                 isNoData = component.uris.isEmpty(),
-                showNullDataButtonAsContainer = true,
                 secondaryButtonIcon = Icons.Rounded.FileOpen,
                 secondaryButtonText = stringResource(R.string.pick_files),
                 onSecondaryButtonClick = picker::pickFile,
