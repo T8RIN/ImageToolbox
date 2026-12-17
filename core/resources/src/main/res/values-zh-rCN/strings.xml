@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="something_went_wrong">发生错误</string>
     <string name="pick_image">选择图片以开始</string>
     <string name="close">关闭</string>
@@ -1940,9 +1939,9 @@
     <string name="preparing">准备中</string>
     <string name="active_model">启用模型</string>
     <string name="failed_to_open_session">会话打开失败</string>
-    <string name="only_onnx_models">仅支持导入.onnx/.ort格式的模型</string>
+    <string name="only_onnx_models">仅支持导入.onnx / .ort模型或Stable Diffusion ZIP压缩包</string>
     <string name="import_model">导入模型</string>
-    <string name="import_model_sub">导入自定义ONNX模型以进一步使用，仅支持ONNX/ORT格式的模型，兼容几乎所有类ESRGAN变体</string>
+    <string name="import_model_sub">请选择.onnx / .ort文件或Stable Diffusion ZIP压缩包。支持大多数ESRGAN变体</string>
     <string name="imported_models">已导入的模型</string>
     <string name="model_scunet_color_15_fp16">通用噪点，彩色图像</string>
     <string name="model_scunet_color_25_fp16">通用噪点，彩色图像，强度更高</string>
