@@ -10178,13 +10178,7 @@
     <string name="tiff_type_to_image_sub">Extrahieren Sie ausgewählte TIFF-Seiten als separate Bilder</string>
     <string name="search_keywords_tiff_tools">tif tiff mehrseitige Seiten extrahieren und kombinieren Scans</string>
     <string name="help_tip_tiff_from_images_description">Jedes Bild wird zu einer Seite in der TIFF-Datei. Seiten können unterschiedliche Größen und Ausrichtungen haben.</string>
-    <string name="help_tip_tiff_from_images_step_1" />
     <string name="help_tip_tiff_from_images_step_2">Wählen Sie LZW oder Deflate für verlustfreie Komprimierung. Verwenden Sie die Faxkomprimierung nur für Schwarzweißseiten.</string>
-    <string name="help_tip_tiff_from_images_step_3" />
-    <string name="help_tip_tiff_extract_pages_description" />
-    <string name="help_tip_tiff_extract_pages_step_1" />
-    <string name="help_tip_tiff_extract_pages_step_2" />
-    <string name="help_tip_tiff_extract_pages_step_3" />
     <string name="help_tip_svg_optimizer_description">SVGO vereinfacht Pfade, rundet Zahlen und entfernt redundante Markups und Metadaten. Die Originaldatei bleibt bis zum Speichern unverändert.</string>
     <string name="help_tip_svg_optimizer_step_1">Wählen Sie eine oder mehrere SVG-Dateien. Verwenden Sie das Raster, um Dateien hinzuzufügen oder zu entfernen, passen Sie dann die Genauigkeit an und wählen Sie die auszuführenden SVGO-Plugins aus.</string>
     <string name="help_tip_svg_optimizer_step_2">Verwenden Sie Rückgängig und Wiederherstellen, um Einstellungen und die Dateiauswahl wiederherzustellen. Speichern oder teilen Sie die Ergebnisse als SVG-Dateien oder Daten-URIs in Textdateien.</string>
