@@ -295,6 +295,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.runningReduce
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -429,6 +430,12 @@ internal class AndroidSettingsManager @Inject constructor(
 
     override val settingsState: StateFlow<SettingsState> = runBlocking {
         rawFlow()
+            .runningReduce { previous, current ->
+                val background = current.appBackground
+                if (background.customPhoto != null && background == previous.appBackground) {
+                    current.copy(appBackground = previous.appBackground)
+                } else current
+            }
             .onEach { updateHuggingFaceHost(it.huggingFaceHost) }
             .stateIn(appScope)
     }

@@ -29,6 +29,7 @@ import androidx.test.filters.SdkSuppress
 import coil3.imageLoader
 import coil3.size.Size
 import coil3.toBitmap
+import com.t8rin.histogram.Histogram
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
 import com.t8rin.imagetoolbox.core.domain.image.model.TiffCompressionScheme
 import com.t8rin.imagetoolbox.core.ui.widget.image.TiffDocument
@@ -36,10 +37,13 @@ import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.tiff_coder.TiffCoder
 import kotlinx.coroutines.runBlocking
 import org.beyka.tiffbitmapfactory.CompressionScheme
+import org.beyka.tiffbitmapfactory.Tiff16
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
@@ -173,6 +177,46 @@ class TiffPagesInstrumentedTest {
                     assertEquals(pixels, result)
                 }
             }
+        }
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 26)
+    fun interruptedSixteenBitDecodeReleasesPixels() = runBlocking {
+        val image = createBitmap(64, 64, Bitmap.Config.RGBA_F16).apply { eraseColor(Color.RED) }
+        writeTiff(1, Quality.Tiff(), getImage = { image }, onProgress = {}) { file ->
+            val output = createBitmap(image.width, image.height, Bitmap.Config.RGBA_F16)
+            fun decode() = Tiff16.decode(file.path, 0, output, 1, true, output.byteCount * 2L)
+
+            assertThrows(InterruptedException::class.java) {
+                Thread.currentThread().interrupt()
+                try {
+                    decode()
+                } finally {
+                    Thread.interrupted()
+                }
+            }
+            assertTrue(decode())
+            assertTrue(output.sameAs(image))
+        }
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 26)
+    fun histogramCountsEveryPixelOfSixteenBitPage() = runBlocking {
+        val image = createBitmap(1025, 513, Bitmap.Config.RGBA_F16).apply {
+            eraseColor(Color.RED)
+            setPixel(width - 1, height - 1, Color.BLUE)
+        }
+        writeTiff(1, Quality.Tiff(), getImage = { image }, onProgress = {}) { file ->
+            val page = checkNotNull(TiffCoder.decode(file))
+            assertEquals(Bitmap.Config.RGBA_F16, page.config)
+            val histogram = Histogram.from(page)
+            val pixels = (image.width * image.height).toDouble()
+            assertEquals(pixels - 1, histogram.redData[255], 0.0)
+            assertEquals(pixels, histogram.greenData[0], 0.0)
+            assertEquals(1.0, histogram.blueData[255], 0.0)
+            assertEquals(pixels, histogram.brightnessData.sum(), 0.0)
         }
     }
 

@@ -20,12 +20,7 @@ package com.t8rin.imagetoolbox.core.ui.widget.image
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -68,6 +63,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.filename
+import com.t8rin.tiff_coder.TiffCoder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.withContext
@@ -85,6 +81,9 @@ class TiffPages internal constructor(
         }
 
     private var bitmap by mutableStateOf<Bitmap?>(null)
+
+    val hasPlaceholder: Boolean
+        get() = bitmap != null
 
     fun onLoaded(result: SuccessResult) {
         bitmap = result.image.toBitmap()
@@ -124,6 +123,7 @@ fun rememberTiffPages(
                             val extension = uri.filename()?.substringAfterLast('.', "")?.lowercase()
                             if (extension != "tif" && extension != "tiff") return@withContext
                         }
+                        if (uri.withPagerFile(TiffCoder::pageCount) == 1) return@withContext
                         TiffDocument.open(uri)
                     }.getOrNull() ?: return@withContext
                     source.use {

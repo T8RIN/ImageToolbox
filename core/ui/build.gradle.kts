@@ -82,7 +82,10 @@ dependencies {
     implementation(projects.lib.cropper)
     implementation(projects.lib.palette)
     api(libs.toolbox.histogram)
-    implementation(libs.toolbox.tiffCoder)
+    implementation(projects.lib.tiffCoder)
+    implementation(libs.toolbox.exif)
+    implementation(libs.toolbox.jp2decoder)
+    implementation(libs.toolbox.djvuCoder)
 
     api(libs.reorderable)
 

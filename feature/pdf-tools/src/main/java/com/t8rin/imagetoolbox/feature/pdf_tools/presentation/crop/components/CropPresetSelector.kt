@@ -18,8 +18,6 @@
 package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.crop.components
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -74,7 +72,6 @@ import com.t8rin.imagetoolbox.core.ui.widget.other.SwipeToReveal
 import com.t8rin.imagetoolbox.core.ui.widget.other.rememberRevealState
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
-import com.t8rin.imagetoolbox.core.ui.widget.text.DisableSoftInputAdjustment
 import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.core.ui.widget.utils.rememberRetainedLazyListState
@@ -337,10 +334,6 @@ private fun AddCropPresetBlock(
     modifier: Modifier = Modifier
 ) {
     var name by rememberSaveable { mutableStateOf("") }
-    val interactionSource = remember { MutableInteractionSource() }
-    val focused by interactionSource.collectIsFocusedAsState()
-
-    if (focused) DisableSoftInputAdjustment()
 
     Column(
         modifier = modifier.container(
@@ -360,7 +353,6 @@ private fun AddCropPresetBlock(
         RoundedTextField(
             value = name,
             onValueChange = { name = it },
-            interactionSource = interactionSource,
             label = stringResource(R.string.name),
             endIcon = {
                 EnhancedIconButton(

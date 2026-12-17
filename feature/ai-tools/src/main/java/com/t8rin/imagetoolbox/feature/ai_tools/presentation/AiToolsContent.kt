@@ -272,7 +272,6 @@ fun AiToolsContent(
                     BottomButtonsBlock(
                         isNoData = isNoData,
                         showNullDataButtonAsContainer = true,
-                        drawBothStrokes = true,
                         isPrimaryButtonVisible = showGenerateButton || canProcess || resultsVisible,
                         isPrimaryButtonEnabled = !showGenerateButton || canProcess,
                         isSecondaryButtonVisible = !resultsVisible && !isGenerator,

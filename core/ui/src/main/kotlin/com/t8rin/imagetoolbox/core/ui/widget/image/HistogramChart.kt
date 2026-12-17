@@ -18,10 +18,13 @@
 package com.t8rin.imagetoolbox.core.ui.widget.image
 
 import android.graphics.Bitmap
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -35,25 +38,44 @@ import com.t8rin.histogram.HistogramType
 import com.t8rin.histogram.ImageHistogram
 import com.t8rin.imagetoolbox.core.ui.theme.White
 import com.t8rin.imagetoolbox.core.ui.theme.blend
+import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.isHardware
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
-fun ImageViewerHistogram(
+fun RowScope.ImageViewerHistogram(
+    preview: PagerPreview?,
     model: Any?,
     modifier: Modifier = Modifier
 ) {
+    val shape = RoundedCornerShape(2.dp)
+
+    ImageViewerPreview(
+        preview = preview,
+        shape = shape
+    )
+
     Box(
         modifier = Modifier
-            .padding(start = 16.dp)
+            .padding(
+                start = animateDpAsState(
+                    if (preview?.zoomed == true) 8.dp else 16.dp
+                ).value
+            )
             .size(90.dp, 50.dp)
     ) {
-        val currentModel by produceState(model, model) {
-            if (model != null) value = model
+        val currentModel by produceState<Any?>(null, model) {
+            if (model == null) return@produceState
+            value = if (model is Bitmap && model.config?.isHardware == true) {
+                withContext(Dispatchers.Default) { model.copy(Bitmap.Config.ARGB_8888, false) }
+            } else model
         }
         if (currentModel != null) {
             ImageHistogram(
                 model = currentModel,
                 modifier = modifier.fillMaxSize(),
+                bordersShape = shape,
                 bordersColor = MaterialTheme.colorScheme.primaryFixed.blend(White, 0.5f)
             )
         }

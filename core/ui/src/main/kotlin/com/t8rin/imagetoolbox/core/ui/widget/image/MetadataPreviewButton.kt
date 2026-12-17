@@ -141,21 +141,12 @@ fun MetadataPreviewButton(
         targetState = uri,
         contentKey = { it == null }
     ) { uri ->
-        val metadata by rememberImageMetadataAsState(
-            uri ?: return@AnimatedContent
-        )
-        val tagMap by remember(metadata) {
-            derivedStateOf {
-                metadata?.toMap().orEmpty().toList()
-                    .filter { it.second.isNotBlank() }
-            }
+        if (uri == null) return@AnimatedContent
+
+        var showExif by rememberSaveable(uri) {
+            mutableStateOf(false)
         }
-        val metadataImageSize by remember(metadata) {
-            derivedStateOf {
-                metadata?.imageSize
-            }
-        }
-        val info by remember(
+        val fileInfo by remember(
             uri,
             dateModified,
             dateAdded,
@@ -163,8 +154,7 @@ fun MetadataPreviewButton(
             name,
             fileSize,
             imageSize,
-            mimeType,
-            metadataImageSize
+            mimeType
         ) {
             derivedStateOf {
                 UriInfo(
@@ -173,13 +163,20 @@ fun MetadataPreviewButton(
                     path = path(uri),
                     name = name(uri),
                     fileSize = fileSize(uri),
-                    imageSize = metadataImageSize ?: imageSize(uri),
+                    imageSize = imageSize(uri),
                     mimeType = mimeType(uri)
                 )
             }
         }
-        var showExif by rememberSaveable {
-            mutableStateOf(false)
+        val metadata = if (showExif || fileInfo.data.isEmpty()) {
+            rememberImageMetadataAsState(uri).value
+        } else null
+        val tagMap = remember(metadata) {
+            metadata?.toMap().orEmpty().toList()
+                .filter { it.second.isNotBlank() }
+        }
+        val info = remember(fileInfo, metadata) {
+            metadata?.imageSize?.let { fileInfo.copy(imageSize = it) } ?: fileInfo
         }
         val hasInfo = tagMap.isNotEmpty() || info.data.isNotEmpty()
 

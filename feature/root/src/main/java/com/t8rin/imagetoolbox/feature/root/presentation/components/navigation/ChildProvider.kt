@@ -178,6 +178,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ResizeAndConvert
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ResizePdfPagesTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RootPdfTools
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RootSvgTools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RotatePdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SanitizePdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ScanQrCode
@@ -190,6 +191,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SplitPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SvgEditor
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SvgMaker
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SvgOptimizer
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.TextureGeneration
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.TiffTools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.UnlockPdfTool
@@ -207,8 +209,10 @@ import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.Settings
 import com.t8rin.imagetoolbox.feature.settings.presentation.screenLogic.ThemeLibraryComponent
 import com.t8rin.imagetoolbox.feature.shader_studio.presentation.screenLogic.ShaderStudioComponent
 import com.t8rin.imagetoolbox.feature.single_edit.presentation.screenLogic.SingleEditComponent
-import com.t8rin.imagetoolbox.feature.svg_editor.presentation.screenLogic.SvgEditorComponent
-import com.t8rin.imagetoolbox.feature.svg_maker.presentation.screenLogic.SvgMakerComponent
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.editor.screenLogic.SvgEditorComponent
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.images_to_svg.screenLogic.SvgMakerComponent
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.optimizer.screenLogic.SvgOptimizerComponent
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.root.screenLogic.RootSvgToolsComponent
 import com.t8rin.imagetoolbox.feature.tiff_tools.presentation.screenLogic.TiffToolsComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.ArcadeStatisticsComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.UsageStatisticsComponent
@@ -267,6 +271,8 @@ internal class ChildProvider @Inject constructor(
     private val themeLibraryComponentFactory: ThemeLibraryComponent.Factory,
     private val shaderStudioComponentFactory: ShaderStudioComponent.Factory,
     private val singleEditComponentFactory: SingleEditComponent.Factory,
+    private val rootSvgToolsComponentFactory: RootSvgToolsComponent.Factory,
+    private val svgOptimizerComponentFactory: SvgOptimizerComponent.Factory,
     private val svgEditorComponentFactory: SvgEditorComponent.Factory,
     private val svgMakerComponentFactory: SvgMakerComponent.Factory,
     private val watermarkingComponentFactory: WatermarkingComponent.Factory,
@@ -789,7 +795,15 @@ internal class ChildProvider @Inject constructor(
             )
         )
 
-        is Screen.SvgEditor -> SvgEditor(
+        is Screen.SvgTools -> RootSvgTools(
+            rootSvgToolsComponentFactory(
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::navigateTo
+            )
+        )
+
+        is Screen.SvgTools.Editor -> SvgEditor(
             svgEditorComponentFactory(
                 componentContext = componentContext,
                 initialUri = config.uri,
@@ -798,7 +812,16 @@ internal class ChildProvider @Inject constructor(
             )
         )
 
-        is Screen.SvgMaker -> SvgMaker(
+        is Screen.SvgTools.Optimizer -> SvgOptimizer(
+            svgOptimizerComponentFactory(
+                componentContext = componentContext,
+                initialUris = config.uris,
+                onGoBack = ::navigateBack,
+                onNavigate = ::navigateTo
+            )
+        )
+
+        is Screen.SvgTools.ImagesToSvg -> SvgMaker(
             svgMakerComponentFactory(
                 componentContext = componentContext,
                 initialUris = config.uris,

@@ -32,8 +32,8 @@ import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
 import com.t8rin.imagetoolbox.feature.compression_lab.presentation.screenLogic.CompressionLabComponent
 import com.t8rin.imagetoolbox.feature.compression_lab.presentation.screenLogic.CompressionSearchMode
-import com.t8rin.imagetoolbox.feature.svg_maker.data.AndroidSvgManager
-import com.t8rin.imagetoolbox.feature.svg_maker.domain.SvgParams
+import com.t8rin.imagetoolbox.feature.svg_tools.data.AndroidSvgManager
+import com.t8rin.imagetoolbox.feature.svg_tools.domain.SvgParams
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext

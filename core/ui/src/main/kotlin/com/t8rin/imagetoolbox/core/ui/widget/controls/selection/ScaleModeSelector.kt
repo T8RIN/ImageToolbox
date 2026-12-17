@@ -58,7 +58,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageScaleMode
 import com.t8rin.imagetoolbox.core.domain.image.model.ScaleColorSpace
 import com.t8rin.imagetoolbox.core.domain.image.model.title
@@ -67,7 +66,6 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Palette
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
-import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalResourceManager
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.SupportingButton
@@ -76,13 +74,12 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedChip
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.animateShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.scaleOnTap
-import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
+import com.t8rin.imagetoolbox.core.ui.widget.sheets.SelectableInfoSheetCard
 import com.t8rin.imagetoolbox.core.ui.widget.text.AutoSizeText
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 
@@ -265,45 +262,13 @@ fun ScaleModeSelector(
                 flingBehavior = enhancedFlingBehavior()
             ) {
                 itemsIndexed(entries) { index, item ->
-                    val selected by remember(value, item) {
-                        derivedStateOf {
-                            value::class.isInstance(item)
-                        }
-                    }
-                    val containerColor = selectableContainerColor(selected)
-                    val contentColor = takeColorFromScheme {
-                        if (selected) onSecondaryContainer
-                        else onSurface
-                    }
-
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .container(
-                                color = containerColor,
-                                shape = ShapeDefaults.byIndex(
-                                    index = index,
-                                    size = entries.size
-                                ),
-                                resultPadding = 0.dp
-                            )
-                            .hapticsClickable {
-                                onValueChange(item)
-                            }
-                    ) {
-                        TitleItem(text = stringResource(id = item.title))
-                        Text(
-                            text = stringResource(id = item.subtitle),
-                            modifier = Modifier.padding(
-                                start = 16.dp,
-                                end = 16.dp,
-                                bottom = 16.dp
-                            ),
-                            fontSize = 14.sp,
-                            lineHeight = 18.sp,
-                            color = contentColor
-                        )
-                    }
+                    SelectableInfoSheetCard(
+                        title = stringResource(item.title),
+                        subtitle = stringResource(item.subtitle),
+                        selected = value::class.isInstance(item),
+                        shape = ShapeDefaults.byIndex(index, entries.size),
+                        onClick = { onValueChange(item.copy(value.scaleColorSpace)) }
+                    )
                 }
             }
         },

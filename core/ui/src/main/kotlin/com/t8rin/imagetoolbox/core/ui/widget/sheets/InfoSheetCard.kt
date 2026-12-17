@@ -30,7 +30,13 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.t8rin.imagetoolbox.core.resources.Icons
+import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonChecked
+import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonUnchecked
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerBorderColor
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 
 @Composable
@@ -62,4 +68,30 @@ fun InfoSheetCard(
             )
         }
     }
+}
+
+@Composable
+fun SelectableInfoSheetCard(
+    title: String,
+    subtitle: String,
+    selected: Boolean,
+    shape: Shape,
+    icon: ImageVector? = null,
+    enabled: Boolean = true,
+    onClick: () -> Unit
+) {
+    PreferenceItem(
+        modifier = Modifier.fillMaxWidth(),
+        onClick = onClick,
+        enabled = enabled,
+        title = title,
+        subtitle = subtitle,
+        startIcon = icon,
+        containerColor = selectableContainerColor(selected),
+        borderColor = selectableContainerBorderColor(selected),
+        shape = shape,
+        endIcon = if (selected) {
+            Icons.Rounded.RadioButtonChecked
+        } else Icons.Rounded.RadioButtonUnchecked
+    )
 }

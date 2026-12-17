@@ -59,8 +59,7 @@ val testedProjects = listOf(
     "feature/multi-frame-fusion",
     "feature/pdf-tools",
     "feature/screenshot-framing",
-    "feature/svg-editor",
-    "feature/svg-maker",
+    "feature/svg-tools",
     "feature/texture-generation",
     "feature/webp-tools",
     "feature/tiff-tools",
@@ -70,7 +69,8 @@ val testedProjects = listOf(
     "lib/colors",
     "lib/curves",
     "lib/documentscanner",
-    "lib/opencv-tools"
+    "lib/opencv-tools",
+    "lib/tiff-coder"
 )
 
 val testSourceSets = mapOf(

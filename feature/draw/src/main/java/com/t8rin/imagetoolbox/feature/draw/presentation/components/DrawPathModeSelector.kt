@@ -169,6 +169,8 @@ fun DrawPathModeSelector(
     DrawPathModeInfoSheet(
         visible = isSheetVisible,
         onDismiss = { isSheetVisible = false },
-        values = values
+        values = values,
+        value = value,
+        onValueChange = { onValueChange(it.saveState(value)) }
     )
 }

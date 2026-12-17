@@ -25,6 +25,6 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.feature.tiff_tools"
 
 dependencies {
-    implementation(libs.toolbox.tiffCoder)
+    implementation(projects.lib.tiffCoder)
     implementation(libs.trickle)
 }

@@ -102,11 +102,12 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBarType
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.toShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.withLayoutCorners
 import com.t8rin.imagetoolbox.core.ui.widget.sheets.ProcessImagesPreferenceSheet
+import com.t8rin.imagetoolbox.core.utils.imageSize
 import com.t8rin.modalsheet.FullscreenPopup
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.delay
 import net.engawapg.lib.zoomable.ScrollGesturePropagation
 import net.engawapg.lib.zoomable.rememberZoomState
 import net.engawapg.lib.zoomable.zoomable
@@ -186,6 +187,7 @@ fun ImagePager(
                     uris?.size ?: 0
                 }
             )
+            var currentPreview by remember { mutableStateOf<PagerPreview?>(null) }
             var imageColorInfo by remember { mutableStateOf<Pair<Uri, ImageColorInfo>?>(null) }
             LaunchedEffect(pagerState.currentPage) {
                 onUriSelected(
@@ -237,16 +239,27 @@ fun ImagePager(
                     else 0.dp
                 ) { page ->
                     Box(
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clipToBounds()
+                            .offset {
+                                IntOffset(
+                                    x = 0,
+                                    y = -draggableState.requireOffset().roundToInt()
+                                )
+                            }
                     ) {
                         val uri = uris?.getOrNull(page)
                         val tiff = tiffDocuments[page]
                         val model = tiff?.model ?: uri?.let { imageModel(it, page) }
-                        var isImageLoaded by remember(model) { mutableStateOf(false) }
+                        var preview by remember(model) { mutableStateOf<PagerPreview?>(null) }
+                        val isImageLoaded = preview != null
                         var pageColorInfo by remember(uri) { mutableStateOf<ImageColorInfo?>(null) }
                         if (page == pagerState.currentPage) {
                             val colorInfo = pageColorInfo
+                            val pagePreview = preview
                             SideEffect {
+                                currentPreview = pagePreview
                                 imageColorInfo =
                                     if (uri != null && colorInfo != null) uri to colorInfo else null
                             }
@@ -257,21 +270,12 @@ fun ImagePager(
                         }
                         Picture(
                             showTransparencyChecker = false,
-                            shimmerEnabled = tiff == null,
+                            shimmerEnabled = false,
                             model = model,
                             modifier = Modifier
                                 .fillMaxSize()
-                                .clipToBounds()
                                 .systemBarsPadding()
                                 .displayCutoutPadding()
-                                .offset {
-                                    IntOffset(
-                                        x = 0,
-                                        y = -draggableState
-                                            .requireOffset()
-                                            .roundToInt(),
-                                    )
-                                }
                                 .anchoredDraggable(
                                     state = draggableState,
                                     enabled = zoomState.scale < 1.01f && !pagerState.isScrollInProgress,
@@ -291,28 +295,48 @@ fun ImagePager(
                                             hideControls = !hideControls
                                         }
                                     }
+                                )
+                                .pagerRegions(
+                                    model = model,
+                                    preview = preview,
+                                    enabled = visible && page == pagerState.currentPage
                                 ),
                             enableUltraHDRSupport = visible && page == pagerState.currentPage,
                             onHdrGainmapChanged = updateHdrMode,
                             contentScale = ContentScale.Fit,
                             shape = RectangleShape,
                             onLoading = {
-                                isImageLoaded = false
+                                preview = null
                                 if (tiff == null) pageColorInfo = null
                                 imageErrorPages.remove(page)
                             },
                             onSuccess = {
-                                isImageLoaded = true
+                                preview = PagerPreview(it, zoomState)
                                 pageColorInfo = it.result.image.colorInfo()
                                 tiff?.onLoaded(it.result)
                                 imageErrorPages.remove(page)
                             },
                             onError = {
-                                isImageLoaded = false
+                                preview = null
                                 pageColorInfo = null
                                 if (page !in imageErrorPages) imageErrorPages.add(page)
                             },
                             error = { ImageViewerError() }
+                        )
+
+                        val loading = !isImageLoaded && page !in imageErrorPages &&
+                                tiff?.hasPlaceholder != true
+                        var aspectRatio by remember(uri) { mutableStateOf<Float?>(null) }
+                        if (loading && page == pagerState.currentPage && model is Uri) {
+                            LaunchedEffect(model) {
+                                aspectRatio = withContext(Dispatchers.IO) {
+                                    model.imageSize()?.aspectRatio
+                                }
+                            }
+                        }
+                        ImageViewerShimmer(
+                            visible = loading,
+                            aspectRatio = aspectRatio
                         )
                     }
                 }
@@ -438,10 +462,9 @@ fun ImagePager(
                             }
                             if (showBottomHist) {
                                 ImageViewerHistogram(
+                                    preview = currentPreview,
                                     model = if (tiffPages != null) tiffPages.histogramBitmap
-                                    else uris?.getOrNull(pagerState.currentPage)?.let {
-                                        imageModel(it, pagerState.currentPage)
-                                    }
+                                    else currentPreview?.histogramModel
                                 )
                             } else {
                                 Spacer(Modifier.height(50.dp))

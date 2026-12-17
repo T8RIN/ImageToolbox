@@ -51,7 +51,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.domain.image.model.ResizeAnchor
 import com.t8rin.imagetoolbox.core.domain.image.model.ResizeType
 import com.t8rin.imagetoolbox.core.domain.model.Position
@@ -73,6 +72,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.animateContentSizeNoClip
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.saver.ColorSaver
+import com.t8rin.imagetoolbox.core.ui.widget.sheets.SelectableInfoSheetCard
 import com.t8rin.imagetoolbox.core.ui.widget.text.AutoSizeText
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 
@@ -155,6 +155,16 @@ fun ResizeTypeSelector(
         }
     }
 
+    val onIndexChange: (Int) -> Unit = {
+        onValueChange(
+            when (val type = ResizeType.entries[it]) {
+                is ResizeType.CenterCrop -> centerCropResizeType
+                is ResizeType.Fit -> fitResizeType
+                else -> type
+            }
+        )
+    }
+
     val updateCompoundResizeType = {
         if (value is ResizeType.CenterCrop) {
             onValueChange(centerCropResizeType)
@@ -198,17 +208,7 @@ fun ResizeTypeSelector(
             selectedIndex = derivedValueOf(value) {
                 ResizeType.entries.indexOfFirst { it::class.isInstance(value) }
             },
-            onIndexChange = {
-                onValueChange(
-                    when (it) {
-                        0 -> ResizeType.Explicit
-                        1 -> ResizeType.Flexible
-                        2 -> centerCropResizeType
-                        3 -> fitResizeType
-                        else -> ResizeType.Explicit
-                    }
-                )
-            },
+            onIndexChange = onIndexChange,
             itemContent = {
                 Text(stringResource(ResizeType.entries[it].getTitle()))
             }
@@ -344,29 +344,14 @@ fun ResizeTypeSelector(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 ResizeType.entries.forEachIndexed { index, item ->
-                    Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .container(
-                                shape = ShapeDefaults.byIndex(
-                                    index = index,
-                                    size = ResizeType.entries.size
-                                ),
-                                resultPadding = 0.dp
-                            )
-                    ) {
-                        TitleItem(text = stringResource(item.getTitle()))
-                        Text(
-                            text = stringResource(item.getSubtitle()),
-                            modifier = Modifier.padding(
-                                start = 16.dp,
-                                end = 16.dp,
-                                bottom = 16.dp
-                            ),
-                            fontSize = 14.sp,
-                            lineHeight = 18.sp
-                        )
-                    }
+                    SelectableInfoSheetCard(
+                        title = stringResource(item.getTitle()),
+                        subtitle = stringResource(item.getSubtitle()),
+                        enabled = enabled,
+                        selected = value::class.isInstance(item),
+                        shape = ShapeDefaults.byIndex(index, ResizeType.entries.size),
+                        onClick = { onIndexChange(index) }
+                    )
                 }
             }
         },

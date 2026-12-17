@@ -30,6 +30,7 @@ import com.t8rin.imagetoolbox.core.domain.json.JsonParser
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -43,39 +44,45 @@ internal class AppHistoryRepositoryImpl @Inject constructor(
 ) : AppHistoryRepository {
 
     private val rawLastUsedTools: Flow<List<LastUsedTool>>
-        get() = dataStore.data.map { preferences ->
-            preferences[LAST_USED_TOOLS]?.let { lastTools ->
-                jsonParser.fromJson<LastUsedTools>(
-                    json = lastTools,
-                    type = LastUsedTools::class.java
-                )?.tools
-            }.orEmpty()
-        }
+        get() = dataStore.data
+            .map { it[LAST_USED_TOOLS] }
+            .distinctUntilChanged()
+            .map { lastTools ->
+                lastTools?.let {
+                    jsonParser.fromJson<LastUsedTools>(
+                        json = it,
+                        type = LastUsedTools::class.java
+                    )?.tools
+                }.orEmpty()
+            }
 
     override fun lastUsedTools(
         maxCount: Int
-    ): Flow<List<LastUsedTool>> = settingsProvider.settingsState.flatMapLatest { settings ->
-        if (settings.showToolsHistory) {
-            rawLastUsedTools.map { rawList ->
-                rawList.sortedByDescending { it.openCount }.let {
-                    if (maxCount < Int.MAX_VALUE) {
-                        val last = rawList.lastOrNull()
-                        val limited = it.take(maxCount)
+    ): Flow<List<LastUsedTool>> = settingsProvider.settingsState
+        .map { it.showToolsHistory }
+        .distinctUntilChanged()
+        .flatMapLatest { showToolsHistory ->
+            if (showToolsHistory) {
+                rawLastUsedTools.map { rawList ->
+                    rawList.sortedByDescending { it.openCount }.let {
+                        if (maxCount < Int.MAX_VALUE) {
+                            val last = rawList.lastOrNull()
+                            val limited = it.take(maxCount)
 
-                        if (last != null) {
-                            listOf(last) + limited.minus(last)
+                            if (last != null) {
+                                listOf(last) + limited.minus(last)
+                            } else {
+                                limited
+                            }
                         } else {
-                            limited
+                            it
                         }
-                    } else {
-                        it
                     }
                 }
+            } else {
+                flowOf(emptyList())
             }
-        } else {
-            flowOf(emptyList())
         }
-    }
 
     override fun toolUsageStatistics(): Flow<List<LastUsedTool>> = rawLastUsedTools.map { rawList ->
         rawList.sortedWith(
