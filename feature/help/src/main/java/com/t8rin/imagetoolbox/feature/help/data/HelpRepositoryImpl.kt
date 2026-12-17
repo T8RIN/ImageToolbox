@@ -3045,12 +3045,25 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             )
         ),
         tip(
+            id = "svg-optimizer",
+            title = R.string.svg_optimizer,
+            subtitle = R.string.svg_optimizer_sub,
+            icon = Icons.Outlined.Bolt,
+            category = creativeTools,
+            deepLink = Screen.SvgTools.Optimizer(),
+            description = R.string.help_tip_svg_optimizer_description,
+            steps = listOf(
+                R.string.help_tip_svg_optimizer_step_1,
+                R.string.help_tip_svg_optimizer_step_2
+            )
+        ),
+        tip(
             id = "svg-editor",
             title = R.string.svg_editor,
             subtitle = R.string.svg_editor_sub,
             icon = Icons.Outlined.RebaseEdit,
             category = creativeTools,
-            deepLink = Screen.SvgEditor(),
+            deepLink = Screen.SvgTools.Editor(),
             description = R.string.help_tip_svg_editor_description,
             steps = listOf(
                 R.string.help_tip_svg_editor_step_1,
@@ -3064,7 +3077,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             subtitle = R.string.help_tip_svg_ascii_subtitle,
             icon = Icons.Outlined.VectorPolyline,
             category = creativeTools,
-            deepLink = Screen.SvgMaker(),
+            deepLink = Screen.SvgTools.ImagesToSvg(),
             pages = listOf(
                 page(
                     title = R.string.help_tip_svg_ascii_page_title,

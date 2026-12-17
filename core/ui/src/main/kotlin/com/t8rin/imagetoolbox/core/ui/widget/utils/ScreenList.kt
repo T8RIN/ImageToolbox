@@ -47,7 +47,8 @@ fun List<Uri>.screensFor(
 
     val filesAvailableScreens by lazy {
         if (uris.size > 1) {
-            listOf(
+            listOfNotNull(
+                Screen.SvgTools.Optimizer(uris).takeIf { uris.all { it.getExtension() == "svg" } },
                 Screen.BatchRename(uris),
                 Screen.ArchiveTools(uris)
             )
@@ -58,7 +59,8 @@ fun List<Uri>.screensFor(
                 Screen.PdfTools.ComicToPdf(uri).takeIf {
                     listOf("cbr", "cbz", "cb7", "cbt").any(extension::contains)
                 },
-                Screen.SvgEditor(uri).takeIf { extension == "svg" },
+                Screen.SvgTools.Editor(uri).takeIf { extension == "svg" },
+                Screen.SvgTools.Optimizer(uris).takeIf { extension == "svg" },
                 Screen.BatchRename(uris),
                 Screen.Cipher(uri),
                 Screen.ChecksumTools(uri),
@@ -189,7 +191,7 @@ fun List<Uri>.screensFor(
             Screen.JxlTools(
                 Screen.JxlTools.Type.ImageToJxl(uris)
             ),
-            Screen.SvgMaker(uris),
+            Screen.SvgTools.ImagesToSvg(uris),
             Screen.EditExif(uris.firstOrNull()),
             Screen.DeleteExif(uris),
             Screen.LimitResize(uris)
@@ -287,7 +289,7 @@ fun List<Uri>.screensFor(
             add(Screen.DuplicateFinder(uris))
             add(Screen.LimitResize(uris))
             addAll(filesAvailableScreens)
-            add(Screen.SvgMaker(uris))
+            add(Screen.SvgTools.ImagesToSvg(uris))
 
             var haveJpeg = false
             var haveJxl = false

@@ -83,7 +83,9 @@ internal class AndroidAssistantKnowledge @Inject constructor(
         }
     }
 
-    private val catalog = (Screen.typedEntries.flatMap { it.entries } + Screen.PdfTools.options)
+    private val catalog = Screen.typedEntries.flatMap { it.entries }
+        .plus(Screen.PdfTools.options)
+        .plus(Screen.SvgTools.options)
         .distinctBy { it.simpleName }
     private val settings by lazy {
         SettingsGroup.entries.flatMap { it.settingsList }.distinct().associateBy { it.key() }

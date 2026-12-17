@@ -336,7 +336,7 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_svg_step_2,
             R.string.help_tip_format_svg_step_3
         ),
-        deepLink = Screen.SvgMaker()
+        deepLink = Screen.SvgTools
     ),
     formatTip(
         id = "format-pdf",

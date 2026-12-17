@@ -96,6 +96,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.SplitAlt
 import com.t8rin.imagetoolbox.core.resources.icons.Stacks
 import com.t8rin.imagetoolbox.core.resources.icons.StadiaController
 import com.t8rin.imagetoolbox.core.resources.icons.Stylus
+import com.t8rin.imagetoolbox.core.resources.icons.Svg
 import com.t8rin.imagetoolbox.core.resources.icons.SwapVerticalCircle
 import com.t8rin.imagetoolbox.core.resources.icons.TagText
 import com.t8rin.imagetoolbox.core.resources.icons.Terminal
@@ -172,8 +173,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.Settings
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SettingsCategory
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.ShaderStudio
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SingleEdit
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SvgEditor
-import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SvgMaker
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SvgTools
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.TextureGeneration
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.TiffTools
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.UsageStatistics
@@ -239,8 +239,10 @@ internal fun Screen.simpleName(): String = when (this) {
     is SingleEdit -> "Single_Edit"
     is Watermarking -> "Watermarking"
     is ArchiveTools -> "ArchiveTools"
-    is SvgMaker -> "Svg"
-    is SvgEditor -> "SVG_Editor"
+    is SvgTools.ImagesToSvg -> "Svg"
+    is SvgTools.Editor -> "SVG_Editor"
+    is SvgTools.Optimizer -> "SVG_Optimizer"
+    is SvgTools -> "SVG_Tools"
     is FormatConversion -> "Convert"
     is FractalGeneration -> "Fractal_Generation"
     is DocumentScanner -> "Document_Scanner"
@@ -354,8 +356,10 @@ internal fun Screen.icon(): ImageVector? = when (this) {
     is WeightResize -> Icons.Outlined.ImageWeight
     is Watermarking -> Icons.Outlined.Watermark
     is ArchiveTools -> Icons.Outlined.FolderZip
-    is SvgMaker -> Icons.Outlined.VectorPolyline
-    is SvgEditor -> Icons.Outlined.RebaseEdit
+    is SvgTools.ImagesToSvg -> Icons.Outlined.VectorPolyline
+    is SvgTools.Editor -> Icons.Outlined.RebaseEdit
+    is SvgTools.Optimizer -> Icons.Outlined.Bolt
+    is SvgTools -> Icons.Outlined.Svg
     is FormatConversion -> Icons.Outlined.ImageConvert
     is FractalGeneration -> Icons.Outlined.Hub
     is DocumentScanner -> Icons.Outlined.DocumentScanner
@@ -462,8 +466,10 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is WeightResize -> Icons.TwoTone.ImageWeight
     is Watermarking -> Icons.TwoTone.Watermark
     is ArchiveTools -> Icons.TwoTone.FolderZip
-    is SvgMaker -> Icons.TwoTone.VectorPolyline
-    is SvgEditor -> Icons.TwoTone.RebaseEdit
+    is SvgTools.ImagesToSvg -> Icons.TwoTone.VectorPolyline
+    is SvgTools.Editor -> Icons.TwoTone.RebaseEdit
+    is SvgTools.Optimizer -> Icons.TwoTone.Bolt
+    is SvgTools -> Icons.Outlined.Svg
     is FormatConversion -> Icons.TwoTone.ImageConvert
     is FractalGeneration -> Icons.TwoTone.Hub
     is DocumentScanner -> Icons.TwoTone.DocumentScanner
@@ -561,7 +567,6 @@ private object ScreenConstantsImpl : ScreenConstants {
                     EditExif(),
                     DeleteExif(),
                     BatchRename(),
-                    SvgEditor(),
                 ),
                 title = R.string.edit,
                 selectedIcon = Icons.Rounded.MiniEditLarge,
@@ -605,7 +610,6 @@ private object ScreenConstantsImpl : ScreenConstants {
                     ImagePreview(),
                     WallpapersExport,
                     Base64Tools(),
-                    SvgMaker(),
                     PaletteTools(),
                     LoadNetImage(),
                 ),
@@ -624,6 +628,7 @@ private object ScreenConstantsImpl : ScreenConstants {
                     GifTools(),
                     Cipher(),
                     ChecksumTools(),
+                    SvgTools,
                     ArchiveTools(),
                     AsciiArt(),
                     JxlTools(),
@@ -641,11 +646,15 @@ private object ScreenConstantsImpl : ScreenConstants {
     }
 
     override val entries by lazy {
-        typedEntries.flatMap { it.entries }
+        typedEntries
+            .asSequence()
+            .flatMap { it.entries }
             .plus(PdfTools.options)
+            .plus(SvgTools.options)
             .distinctBy { it.id }
             .sortedBy { it.id }
+            .toList()
     }
 
-    override val FEATURES_COUNT = 115 + PdfTools.options.size
+    override val FEATURES_COUNT = 116 + PdfTools.options.size
 }

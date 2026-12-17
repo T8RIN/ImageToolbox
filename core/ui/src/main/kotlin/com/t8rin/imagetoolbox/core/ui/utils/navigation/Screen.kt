@@ -1070,15 +1070,6 @@ sealed class Screen(
     }
 
     @Serializable
-    data class SvgMaker(
-        val uris: List<Uri>? = null
-    ) : Screen(
-        id = 24,
-        title = R.string.images_to_svg,
-        subtitle = R.string.images_to_svg_sub
-    )
-
-    @Serializable
     data class FormatConversion(
         val uris: List<Uri>? = null
     ) : Screen(
@@ -1454,13 +1445,46 @@ sealed class Screen(
     )
 
     @Serializable
-    data class SvgEditor(
-        val uri: Uri? = null
-    ) : Screen(
-        id = 89,
-        title = R.string.svg_editor,
-        subtitle = R.string.svg_editor_sub
-    )
+    data object SvgTools : Screen(
+        id = 91,
+        title = R.string.svg_tools,
+        subtitle = R.string.svg_tools_sub
+    ) {
+        val options by lazy { options(null) }
+
+        fun options(uris: List<AndroidUri>?): List<Screen> = buildList {
+            if (uris == null) add(ImagesToSvg())
+            if (uris == null || uris.size == 1) add(Editor(uris?.singleOrNull()))
+            add(Optimizer(uris))
+        }
+
+        @Serializable
+        data class ImagesToSvg(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 24,
+            title = R.string.images_to_svg,
+            subtitle = R.string.images_to_svg_sub
+        )
+
+        @Serializable
+        data class Editor(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 89,
+            title = R.string.svg_editor,
+            subtitle = R.string.svg_editor_sub
+        )
+
+        @Serializable
+        data class Optimizer(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 92,
+            title = R.string.svg_optimizer,
+            subtitle = R.string.svg_optimizer_sub
+        )
+    }
 
     @Serializable
     data class TiffTools(

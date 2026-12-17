@@ -82,7 +82,7 @@ class AssistantNavigationInstrumentedTest {
     }
 
     @Test
-    fun offersSvgEditorForASingleSvgWithoutADisplayNameExtension() {
+    fun offersSvgEditorAndOptimizerForASingleSvgWithoutADisplayNameExtension() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val file = File.createTempFile("drawing", ".svg", context.cacheDir)
         try {
@@ -90,13 +90,27 @@ class AssistantNavigationInstrumentedTest {
                 context, context.getString(R.string.file_provider), file, "Drawing"
             )
             assertEquals("Drawing", uri.filename())
-            assertTrue(Screen.SvgEditor(uri) in listOf(uri).screensFor(null))
-            assertTrue(Screen.SvgEditor(uri) in listOf(uri).screensFor(ExtraDataType.File))
-            assertFalse((images + uri).screensFor(null).any { it is Screen.SvgEditor })
-            assertFalse(images.take(1).screensFor(null).any { it is Screen.SvgEditor })
+            val tools = listOf(Screen.SvgTools.Editor(uri), Screen.SvgTools.Optimizer(listOf(uri)))
+            assertTrue(listOf(uri).screensFor(null).containsAll(tools))
+            assertTrue(listOf(uri).screensFor(ExtraDataType.File).containsAll(tools))
+            listOf(images + uri, images.take(1)).forEach { uris ->
+                assertFalse(uris.screensFor(null).any {
+                    it is Screen.SvgTools.Editor || it is Screen.SvgTools.Optimizer
+                })
+            }
         } finally {
             file.delete()
         }
+    }
+
+    @Test
+    fun multipleSvgsAreOfferedToTheOptimizerOnly() {
+        val svgs = listOf("file:///first.svg".toUri(), "file:///second.SVG".toUri())
+        val optimizer = Screen.SvgTools.Optimizer(svgs)
+        assertEquals(listOf(optimizer), Screen.SvgTools.options(svgs))
+        assertEquals(optimizer, Screen.SvgTools.Optimizer().withSelectedUris(svgs, null))
+        assertTrue(optimizer in svgs.screensFor(ExtraDataType.File))
+        assertFalse(svgs.screensFor(null).any { it is Screen.SvgTools.Editor })
     }
 
     @Test

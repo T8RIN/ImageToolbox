@@ -263,8 +263,7 @@ private fun ThemeEditorContentImpl(
                 primaryButtonIcon = Icons.Rounded.Save,
                 isPrimaryButtonEnabled = component.hasChanges && !editingName &&
                         !component.isBusy && !component.isImportingPhoto,
-                actions = { if (isPortrait) actions() },
-                drawBothStrokes = true
+                actions = { if (isPortrait) actions() }
             )
         }
     )

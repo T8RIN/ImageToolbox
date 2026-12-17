@@ -187,7 +187,6 @@ fun ArchiveToolsContent(
                     else R.string.extract
                 ),
                 showNullDataButtonAsContainer = true,
-                drawBothStrokes = true,
                 actions = screenActions
             )
         },

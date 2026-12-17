@@ -201,10 +201,14 @@ import com.t8rin.imagetoolbox.feature.shader_studio.presentation.ShaderStudioCon
 import com.t8rin.imagetoolbox.feature.shader_studio.presentation.screenLogic.ShaderStudioComponent
 import com.t8rin.imagetoolbox.feature.single_edit.presentation.SingleEditContent
 import com.t8rin.imagetoolbox.feature.single_edit.presentation.screenLogic.SingleEditComponent
-import com.t8rin.imagetoolbox.feature.svg_editor.presentation.SvgEditorContent
-import com.t8rin.imagetoolbox.feature.svg_editor.presentation.screenLogic.SvgEditorComponent
-import com.t8rin.imagetoolbox.feature.svg_maker.presentation.SvgMakerContent
-import com.t8rin.imagetoolbox.feature.svg_maker.presentation.screenLogic.SvgMakerComponent
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.editor.SvgEditorContent
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.editor.screenLogic.SvgEditorComponent
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.images_to_svg.SvgMakerContent
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.images_to_svg.screenLogic.SvgMakerComponent
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.optimizer.SvgOptimizerContent
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.optimizer.screenLogic.SvgOptimizerComponent
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.root.RootSvgToolsContent
+import com.t8rin.imagetoolbox.feature.svg_tools.presentation.root.screenLogic.RootSvgToolsComponent
 import com.t8rin.imagetoolbox.feature.tiff_tools.presentation.TiffToolsContent
 import com.t8rin.imagetoolbox.feature.tiff_tools.presentation.screenLogic.TiffToolsComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.ArcadeStatisticsContent
@@ -809,6 +813,16 @@ internal sealed interface NavigationChild {
 
         @Composable
         override fun Content() = SingleEditContent(component)
+    }
+
+    class RootSvgTools(private val component: RootSvgToolsComponent) : NavigationChild {
+        @Composable
+        override fun Content() = RootSvgToolsContent(component)
+    }
+
+    class SvgOptimizer(private val component: SvgOptimizerComponent) : NavigationChild {
+        @Composable
+        override fun Content() = SvgOptimizerContent(component)
     }
 
     class SvgEditor(private val component: SvgEditorComponent) : NavigationChild {

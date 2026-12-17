@@ -31,7 +31,9 @@ class ScreenShortcutTest {
 
     @Test
     fun everyToolInTheCatalogOpensFromItsShortcut() {
-        val screens = Screen.typedEntries.flatMap { it.entries } + Screen.PdfTools.options
+        val screens = Screen.typedEntries.flatMap { it.entries }
+            .plus(Screen.PdfTools.options)
+            .plus(Screen.SvgTools.options)
         screens.forEach { screen ->
             assertEquals(screen, Intent().putScreenExtra(screen).getScreenExtra())
         }
@@ -43,7 +45,8 @@ class ScreenShortcutTest {
 
         assertEquals(Screen.Photomosaic(), screenFor(73))
         assertEquals(Screen.CodePreview, screenFor(80))
-        assertEquals(Screen.SvgEditor(), screenFor(89))
+        assertEquals(Screen.SvgTools.ImagesToSvg(), screenFor(24))
+        assertEquals(Screen.SvgTools.Editor(), screenFor(89))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             assertEquals(Screen.Gallery, screenFor(81))
             assertEquals(Screen.PdfTools.ComicToPdf(), screenFor(88))
