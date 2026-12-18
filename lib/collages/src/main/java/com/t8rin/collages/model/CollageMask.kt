@@ -19,17 +19,36 @@ package com.t8rin.collages.model
 
 import android.graphics.Matrix
 import android.graphics.Path
-import androidx.core.graphics.PathParser
 import com.t8rin.collages.geometry.flattenMask
 import org.json.JSONObject
 
-internal class CollageMask(private val definition: JSONObject) {
+internal class MaskPath(
+    private val commands: ByteArray,
+    private val points: FloatArray
+) {
+    fun toPath() = Path().apply {
+        var index = 0
+        fun next() = points[index++]
+        for (command in commands) {
+            when (command.toInt().toChar()) {
+                'M' -> moveTo(next(), next())
+                'L' -> lineTo(next(), next())
+                'Q' -> quadTo(next(), next(), next(), next())
+                'C' -> cubicTo(next(), next(), next(), next(), next(), next())
+                'Z' -> close()
+            }
+        }
+    }
+}
+
+internal class CollageMask(
+    private val definition: JSONObject,
+    geometry: MaskPath
+) {
     val preserveShape: Boolean = definition.optBoolean("preserveShape")
 
     val path: Path by lazy {
-        checkNotNull(
-            PathParser.createPathFromPathData(definition.getString("path"))
-        ).apply {
+        geometry.toPath().apply {
             if (definition.optBoolean("evenOdd")) fillType = Path.FillType.EVEN_ODD
             transform(
                 Matrix().apply {

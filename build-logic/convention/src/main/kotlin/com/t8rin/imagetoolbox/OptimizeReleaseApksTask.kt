@@ -100,7 +100,7 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
     ): File {
         directory.deleteRecursively()
         val apk = input.copyTo(directory.resolve(input.name))
-        val entries = listOf("classes*.dex", "lib/*/*.so")
+        val entries = listOf("classes*.dex", "lib/*/*.so", "assets/svg/*/*.svg")
 
         execOperations.exec {
             workingDir(directory)

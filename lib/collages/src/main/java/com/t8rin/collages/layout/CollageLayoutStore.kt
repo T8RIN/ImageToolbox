@@ -17,7 +17,6 @@
 
 package com.t8rin.collages.layout
 
-import android.content.Context
 import android.util.JsonReader
 import com.t8rin.collages.config.CollageConstants
 import com.t8rin.collages.layout.catalog.CollageLayoutDefinition
@@ -25,6 +24,7 @@ import com.t8rin.collages.layout.catalog.parseCollageLayout
 import com.t8rin.collages.layout.catalog.readCollageLayout
 import com.t8rin.collages.layout.catalog.readCollageMasks
 import com.t8rin.collages.layout.catalog.readCollageShapes
+import com.t8rin.collages.layout.catalog.readMaskPaths
 import com.t8rin.collages.layout.generator.ProceduralCollageLayouts
 import com.t8rin.collages.model.CollageDesign
 import com.t8rin.collages.model.CollageMask
@@ -34,8 +34,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.tukaani.xz.XZInputStream
+import java.io.DataInputStream
 import java.io.File
-import java.util.zip.ZipInputStream
 
 object CollageLayoutStore {
     internal const val CATALOG_HASH =
@@ -60,21 +60,24 @@ object CollageLayoutStore {
     @Volatile
     private var catalogs = emptyMap<Int, Catalog>()
     private val mutex = Mutex()
-    private var cacheDirectory: File? = null
 
     suspend fun load(imageCount: Int) = withContext(Dispatchers.IO) {
         mutex.withLock {
             if (imageCount !in 1..counts.size || imageCount in catalogs) return@withLock
             var masks = emptyList<CollageMask>()
-            var shapes = emptyList<FloatArray>()
+            val shapes: List<FloatArray>
             val entries = mutableMapOf<String, CollageLayoutDefinition>()
-            reader("layouts_$imageCount.json").use { reader ->
+            catalogFile(imageCount).inputStream().buffered().use { stream ->
+                val input = DataInputStream(stream)
+                shapes = input.readCollageShapes()
+                val paths = input.readMaskPaths()
+                val reader = JsonReader(input.bufferedReader())
                 reader.beginObject()
                 while (reader.hasNext()) {
                     when (reader.nextName()) {
-                        "shapes" -> shapes = reader.readCollageShapes()
                         "masks" -> masks = reader.readCollageMasks().let { entries ->
-                            List(entries.length()) { CollageMask(entries.getJSONObject(it)) }
+                            check(entries.length() == paths.size)
+                            List(paths.size) { CollageMask(entries.getJSONObject(it), paths[it]) }
                         }
 
                         "layouts" -> {
@@ -119,42 +122,38 @@ object CollageLayoutStore {
         }
     }
 
-    private fun reader(file: String): JsonReader {
+    private fun catalogFile(imageCount: Int): File {
         val context = checkNotNull(CollageConstants.context) {
             "CollageConstants.requestMapper must be initialized before loading layouts"
         }
-        val directory = cacheDirectory?.takeIf { it.resolve(file).isFile }
-            ?: unpackCatalog(context, file).also { cacheDirectory = it }
-        return JsonReader(directory.resolve(file).bufferedReader())
-    }
-
-    private fun unpackCatalog(context: Context, requestedFile: String): File {
+        val range = when (imageCount) {
+            in 1..5 -> imageCount..imageCount
+            in 6..10 -> 6..10
+            else -> 11..counts.size
+        }
         val root = context.cacheDir.resolve("collage_layouts")
-        val directory = root.resolve(CATALOG_HASH)
-        if (directory.resolve(requestedFile).isFile) return directory
+        val directory = root.resolve("$CATALOG_HASH-bin")
+        val file = directory.resolve("$imageCount.bin")
+        if (file.isFile) return file
 
-        val staging = root.resolve("pending")
-        staging.deleteRecursively()
-        check(staging.mkdirs())
+        check(directory.isDirectory || directory.mkdirs())
+        val temporary = directory.resolve("pending")
         try {
-            ZipInputStream(
-                XZInputStream(context.assets.open("collages/layouts.xz").buffered(), 16 * 1024)
-            ).use { archive ->
-                counts.indices.forEach { index ->
-                    val name = "layouts_${index + 1}.json"
-                    check(archive.nextEntry?.name == name)
-                    staging.resolve(name).outputStream().buffered().use { archive.copyTo(it) }
-                    archive.closeEntry()
+            val source = context.assets.open("collages/layouts_${range.last}.xz").buffered()
+            DataInputStream(XZInputStream(source, 16 * 1024).buffered()).use { input ->
+                for (index in range) {
+                    val bytes = ByteArray(input.readInt())
+                    input.readFully(bytes)
+                    temporary.writeBytes(bytes)
+                    check(temporary.renameTo(directory.resolve("$index.bin")))
                 }
-                check(archive.nextEntry == null)
+                check(input.read() == -1)
             }
-            directory.deleteRecursively()
-            check(staging.renameTo(directory))
             root.listFiles().orEmpty().filter { it != directory }.forEach { it.deleteRecursively() }
         } finally {
-            staging.deleteRecursively()
+            temporary.delete()
         }
-        return directory
+        return file
     }
 
     fun getLayout(

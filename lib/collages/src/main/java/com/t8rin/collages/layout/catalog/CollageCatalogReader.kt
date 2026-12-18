@@ -19,8 +19,10 @@ package com.t8rin.collages.layout.catalog
 
 import android.util.JsonReader
 import android.util.JsonToken
+import com.t8rin.collages.model.MaskPath
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.DataInputStream
 
 internal fun JsonReader.readCollageLayout(): CollageLayoutDefinition {
     var id: String? = null
@@ -48,12 +50,42 @@ internal fun JsonReader.readCollageLayout(): CollageLayoutDefinition {
 
 internal fun JsonReader.readCollageMasks(): JSONArray = value() as JSONArray
 
-internal fun JsonReader.readCollageShapes(): List<FloatArray> {
-    val shapes = mutableListOf<FloatArray>()
-    beginArray()
-    while (hasNext()) shapes.add(floats())
-    endArray()
-    return shapes
+internal fun DataInputStream.readCollageShapes(): List<FloatArray> = List(readInt()) {
+    val coordinates = readCoordinates(readInt())
+    FloatArray(coordinates.size) { Float.fromBits(coordinates[it]) }
+}
+
+internal fun DataInputStream.readMaskPaths(): List<MaskPath> = List(readInt()) {
+    val commands = ByteArray(readInt()).also { readFully(it) }
+    var size = 0
+    for (command in commands) {
+        size += when (command.toInt().toChar()) {
+            'M', 'L' -> 2
+            'Q' -> 4
+            'C' -> 6
+            'Z' -> 0
+            else -> error("Invalid mask command")
+        }
+    }
+    val coordinates = readCoordinates(size)
+    MaskPath(commands, FloatArray(size) { (coordinates[it] / 10000.0).toFloat() })
+}
+
+// Each coordinate is a ZigZag-encoded delta from the previous value on the same axis.
+private fun DataInputStream.readCoordinates(size: Int): IntArray {
+    val values = IntArray(size)
+    for (index in values.indices) {
+        var encoded = 0
+        var shift = 0
+        do {
+            val byte = readUnsignedByte()
+            encoded = encoded or ((byte and 127) shl shift)
+            shift += 7
+        } while (byte >= 128)
+        val delta = (encoded ushr 1) xor -(encoded and 1)
+        values[index] = if (index < 2) delta else values[index - 2] + delta
+    }
+    return values
 }
 
 private fun JsonReader.readSlot(): CollageLayoutDefinition.Slot {

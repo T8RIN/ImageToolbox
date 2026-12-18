@@ -16,6 +16,7 @@
  */
 
 import com.android.build.api.dsl.LibraryExtension
+import com.t8rin.imagetoolbox.configureAssetPacking
 import com.t8rin.imagetoolbox.configureDetekt
 import com.t8rin.imagetoolbox.configureKotlinAndroid
 import com.t8rin.imagetoolbox.implementation
@@ -39,6 +40,7 @@ class ImageToolboxLibraryPlugin : Plugin<Project> {
                 apply("image.toolbox.tests")
             }
 
+            configureAssetPacking()
             configureDetekt(extensions.getByType<DetektExtension>())
 
             extensions.configure<LibraryExtension> {
