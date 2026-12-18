@@ -25,6 +25,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      - name: Install 7-Zip if missing
+        run: |
+          if ! command -v 7zz > /dev/null && ! command -v 7z > /dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y 7zip
+          fi
+
       - name: Set up Keystore
         run: |
           mkdir -p $RUNNER_TEMP/keystores
