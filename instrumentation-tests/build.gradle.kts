@@ -70,6 +70,7 @@ val testedProjects = listOf(
     "lib/colors",
     "lib/curves",
     "lib/documentscanner",
+    "lib/psd",
     "lib/opencv-tools",
     "lib/tiff-coder"
 )

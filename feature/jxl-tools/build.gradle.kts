@@ -26,7 +26,7 @@ android.namespace = "com.t8rin.imagetoolbox.feature.jxl_tools"
 
 dependencies {
     implementation(libs.jxl.coder)
-    implementation(libs.toolbox.apng)
-    implementation(libs.toolbox.awebp)
+    implementation(projects.lib.apng)
+    implementation(projects.lib.awebp)
     implementation(libs.toolbox.gifConverter)
 }

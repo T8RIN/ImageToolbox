@@ -45,7 +45,7 @@ class ImageToolboxTestsPlugin : Plugin<Project> {
                         add("testFixturesApi", project(":core:domain"))
                         add("testFixturesImplementation", project(":core:settings"))
                         add("testFixturesImplementation", libs.dagger.hilt.android)
-                        add("testFixturesImplementation", libs.toolbox.exif)
+                        add("testFixturesImplementation", project(":lib:exif"))
                     }
 
                     ":feature:ai-tools", ":feature:media-picker" -> {
@@ -55,7 +55,7 @@ class ImageToolboxTestsPlugin : Plugin<Project> {
                     ":feature:assistant" -> add("androidTestImplementation", libs.onnx.genai)
                     ":feature:cipher" -> add("androidTestImplementation", libs.bouncycastle.pkix)
                     ":feature:edit-exif", ":feature:screenshot-framing" -> {
-                        add("androidTestImplementation", libs.toolbox.exif)
+                        add("androidTestImplementation", project(":lib:exif"))
                         add("androidTestImplementation", testFixtures(project(":core:data")))
                     }
 

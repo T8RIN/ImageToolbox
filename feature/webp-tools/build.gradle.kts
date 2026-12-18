@@ -26,8 +26,8 @@ android.namespace = "com.t8rin.imagetoolbox.feature.webp_tools"
 
 dependencies {
     implementation(projects.lib.neuralTools)
-    implementation(libs.toolbox.apng)
-    implementation(libs.toolbox.awebp)
+    implementation(projects.lib.apng)
+    implementation(projects.lib.awebp)
     implementation(libs.toolbox.gifConverter)
     implementation(libs.jxl.coder)
 }

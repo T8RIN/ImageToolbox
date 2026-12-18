@@ -24,7 +24,7 @@ android.namespace = "com.t8rin.documentscanner"
 dependencies {
     implementation(libs.opencv)
     implementation(libs.appCompat)
-    implementation(libs.toolbox.exif)
+    implementation(projects.lib.exif)
 
     implementation(projects.lib.opencvTools)
 }

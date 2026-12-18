@@ -22,6 +22,8 @@ import android.graphics.BitmapFactory
 import android.graphics.Color
 import androidx.core.net.toUri
 import androidx.test.platform.app.InstrumentationRegistry
+import com.t8rin.awebp.decoder.AnimatedWebpDecoder
+import com.t8rin.awebp.encoder.AnimatedWebpEncoder
 import com.t8rin.gif_converter.GifDecoder
 import com.t8rin.gif_converter.GifEncoder
 import com.t8rin.imagetoolbox.core.data.saving.io.FileWriteable
@@ -69,6 +71,39 @@ class GifEncodingRegressionTest {
     }
     private val failure = proxy<FailureNotifier> { _, args -> throw (args[0] as Throwable) }
     private fun converter() = AndroidGifConverter(getter, share, context, failure, Dispatchers)
+
+    @Test
+    fun gifStreamPreservesWebpFramesAndDelays() = runBlocking {
+        try {
+            val gif = file("source.gif")
+            val delays = listOf(120, 230, 340)
+            gif.outputStream().use { output ->
+                val encoder = GifEncoder()
+                encoder.start(output)
+                delays.forEachIndexed { index, delay ->
+                    val frame = bitmap(64, 48, index).apply { setHasAlpha(false) }
+                    encoder.setDelay(delay)
+                    encoder.addFrame(frame)
+                    frame.recycle()
+                }
+                encoder.finish()
+            }
+            val webp = file("converted.webp")
+            gif.inputStream().use { input ->
+                webp.writeBytes(AnimatedWebpEncoder(100).loadGif(input).encode())
+            }
+            val durations = mutableListOf<Int>()
+            AnimatedWebpDecoder(webp, this).frames().collect { frame ->
+                durations += frame.duration
+                assertEquals(64, frame.bitmap.width)
+                assertEquals(48, frame.bitmap.height)
+                frame.bitmap.recycle()
+            }
+            assertEquals(delays, durations)
+        } finally {
+            files.forEach(File::delete)
+        }
+    }
 
     @Test
     fun crossfadePreservesFrameCountAndDecodesEachInputOnce() = runBlocking {

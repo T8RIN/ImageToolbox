@@ -83,7 +83,7 @@ dependencies {
     implementation(projects.lib.palette)
     api(libs.toolbox.histogram)
     implementation(projects.lib.tiffCoder)
-    implementation(libs.toolbox.exif)
+    implementation(projects.lib.exif)
     implementation(libs.toolbox.jp2decoder)
     implementation(libs.toolbox.djvuCoder)
 
