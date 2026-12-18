@@ -17,24 +17,24 @@ import io.github.tobsef.svgo.css.parseSelectorGroupOrNull
  * A "stylesheet" snapshot bundles the CSS rules collected from `<style>` elements, a node->parent
  * map, and a per-style-string declaration cache.
  */
-public class ComputedStyle(
-    public val type: String,
-    public val inherited: Boolean,
-    public val value: String? = null,
+class ComputedStyle(
+    val type: String,
+    val inherited: Boolean,
+    val value: String? = null,
 ) {
-    public val isStatic: Boolean get() = type == "static"
-    public val isDynamic: Boolean get() = type == "dynamic"
+    val isStatic: Boolean get() = type == "static"
+    val isDynamic: Boolean get() = type == "dynamic"
 }
 
-public class Stylesheet(
-    public val rules: List<Rule>,
-    public val parents: Map<XastNode, XastParent?>,
+class Stylesheet(
+    val rules: List<Rule>,
+    val parents: Map<XastNode, XastParent?>,
     internal val declarationCache: MutableMap<String, List<Declaration>> = HashMap(),
 )
 
 private val presentationAttrs: Set<String> = attrsGroups.getValue("presentation")
 
-public fun collectStylesheet(root: Root): Stylesheet {
+fun collectStylesheet(root: Root): Stylesheet {
     val rules = ArrayList<Rule>()
     val parents = LinkedHashMap<XastNode, XastParent?>()
 
@@ -118,7 +118,7 @@ private fun computeOwnStyle(stylesheet: Stylesheet, node: Element): MutableMap<S
     return computedStyle
 }
 
-public fun computeStyle(stylesheet: Stylesheet, node: Element): Map<String, ComputedStyle> {
+fun computeStyle(stylesheet: Stylesheet, node: Element): Map<String, ComputedStyle> {
     val parents = stylesheet.parents
     val computedStyles = computeOwnStyle(stylesheet, node)
     var parent = parents[node]
@@ -174,7 +174,6 @@ internal fun flattenSelector(tree: SelectorNode): List<SelectorSegment> {
             is FunctionSelector -> walk(node.selector)
             is NegationSelector -> walk(node.selector)
             is TypeSelector -> {}
-            else -> {}
         }
     }
 
@@ -186,7 +185,7 @@ internal fun flattenSelector(tree: SelectorNode): List<SelectorSegment> {
  * Whether a CSS selector includes/traverses the given attribute. Classes and ids are represented as
  * attribute selectors `class` / `id`.
  */
-public fun includesAttrSelector(
+fun includesAttrSelector(
     selector: String,
     name: String,
     value: String? = null,
@@ -210,7 +209,7 @@ public fun includesAttrSelector(
 }
 
 /** Every attribute name referenced (as attribute, class or id selector) by a CSS selector. */
-public fun selectorAttributeNames(selector: String): Set<String> {
+fun selectorAttributeNames(selector: String): Set<String> {
     val parsed = parseSelectorGroupOrNull(selector) ?: return emptySet()
     val result = LinkedHashSet<String>()
     for (sel in parsed) {

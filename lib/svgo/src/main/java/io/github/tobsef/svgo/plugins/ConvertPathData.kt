@@ -105,7 +105,7 @@ private class CpdParams(
     val outData: OutDataParams,
 )
 
-public val convertPathData: PluginDefinition = PluginDefinition(
+val convertPathData: PluginDefinition = PluginDefinition(
     "convertPathData",
     "optimizes path data: writes in shorter form, applies transformations",
 ) { root, params, _ ->
@@ -372,14 +372,14 @@ private fun filters(
                 val r = ctx.roundData(mutableListOf(circle.radius))[0]
                 var angle = findArcAngle(sdata, circle)
                 val sweep = if (sdata[5] * sdata[0] - sdata[4] * sdata[1] > 0) 1.0 else 0.0
-                var arc: PathItem? = PathItem(
+                val arc = PathItem(
                     "a",
                     mutableListOf(r, r, 0.0, 0.0, sweep, sdata[4], sdata[5]),
                 ).also {
                     it.coords = ArrayList(item.coords!!)
                     it.base = item.base
                 }
-                val output = arrayListOf(arc!!)
+                val output = arrayListOf(arc)
                 val relCenter = mutableListOf(circle.center[0] - sdata[4], circle.center[1] - sdata[5])
                 val relCircle = Circle(relCenter, circle.radius)
                 val arcCurves = arrayListOf(item)
@@ -393,9 +393,9 @@ private fun filters(
                         )
                 ) {
                     arcCurves.add(0, previous)
-                    arc!!.base = previous.base
-                    arc!!.args[5] = arc!!.coords!![0] - arc!!.base!![0]
-                    arc!!.args[6] = arc!!.coords!![1] - arc!!.base!![1]
+                    arc.base = previous.base
+                    arc.args[5] = arc.coords!![0] - arc.base!![0]
+                    arc.args[6] = arc.coords!![1] - arc.base!![1]
                     val prevData = if (previous.command == "a") previous.sdata!! else previous.args
                     val prevAngle = findArcAngle(
                         prevData,
@@ -408,7 +408,7 @@ private fun filters(
                         ),
                     )
                     angle += prevAngle
-                    if (angle > PI) arc!!.args[3] = 1.0
+                    if (angle > PI) arc.args[3] = 1.0
                     hasPrev = 1
                 }
 
@@ -431,31 +431,31 @@ private fun filters(
                     if (isConvex(nextData) && isArc(nextData, relCircle)) {
                         angle += findArcAngle(nextData, relCircle)
                         if (angle - 2 * PI > 1e-3) break
-                        if (angle > PI) arc!!.args[3] = 1.0
+                        if (angle > PI) arc.args[3] = 1.0
                         arcCurves.add(next)
                         if (2 * PI - angle > 1e-3) {
-                            arc!!.coords = next.coords
-                            arc!!.args[5] = arc!!.coords!![0] - arc!!.base!![0]
-                            arc!!.args[6] = arc!!.coords!![1] - arc!!.base!![1]
+                            arc.coords = next.coords
+                            arc.args[5] = arc.coords!![0] - arc.base!![0]
+                            arc.args[6] = arc.coords!![1] - arc.base!![1]
                         } else {
-                            arc!!.args[5] = 2 * (relCircle.center[0] - nextData[4])
-                            arc!!.args[6] = 2 * (relCircle.center[1] - nextData[5])
-                            arc!!.coords = mutableListOf(
-                                arc!!.base!![0] + arc!!.args[5],
-                                arc!!.base!![1] + arc!!.args[6],
+                            arc.args[5] = 2 * (relCircle.center[0] - nextData[4])
+                            arc.args[6] = 2 * (relCircle.center[1] - nextData[5])
+                            arc.coords = mutableListOf(
+                                arc.base!![0] + arc.args[5],
+                                arc.base!![1] + arc.args[6],
                             )
-                            arc = PathItem(
+                            val secondArc = PathItem(
                                 "a",
                                 mutableListOf(
                                     r, r, 0.0, 0.0, sweep,
-                                    next.coords!![0] - arc!!.coords!![0],
-                                    next.coords!![1] - arc!!.coords!![1],
+                                    next.coords!![0] - arc.coords!![0],
+                                    next.coords!![1] - arc.coords!![1],
                                 ),
                             ).also {
                                 it.coords = next.coords
                                 it.base = output[output.size - 1].coords
                             }
-                            output.add(arc!!)
+                            output.add(secondArc)
                             j++
                             break
                         }
@@ -480,7 +480,7 @@ private fun filters(
                         item.base = prevArc.coords
                         prev!!.coords = prevArc.coords
                     }
-                    arc = if (output.isNotEmpty()) output.removeAt(0) else null
+                    val currentArc = output.removeFirstOrNull()
                     if (arcCurves.size == 1) {
                         item.sdata = ArrayList(sdata)
                     } else if (arcCurves.size - 1 - hasPrev > 0) {
@@ -493,10 +493,10 @@ private fun filters(
                         pathList.clear()
                         pathList.addAll(replacement)
                     }
-                    if (arc == null) return@jsFilter false
+                    if (currentArc == null) return@jsFilter false
                     command = "a"
-                    data = arc.args
-                    item.coords = arc.coords
+                    data = currentArc.args
+                    item.coords = currentArc.coords
                 }
             }
 
@@ -726,9 +726,7 @@ private fun convertToMixed(path: MutableList<PathItem>, params: CpdParams): Muta
     var prev = path[0]
 
     return jsFilter(path) { item, index, _ ->
-        if (index == 0) {
-            true
-        } else if (item.command == "Z" || item.command == "z") {
+        index == 0 || if (item.command == "Z" || item.command == "z") {
             prev = item
             true
         } else {
@@ -740,6 +738,7 @@ private fun convertToMixed(path: MutableList<PathItem>, params: CpdParams): Muta
             when (command) {
                 "m", "l", "t", "q", "s", "c" ->
                     for (i in adata.indices.reversed()) adata[i] += item.base!![i % 2]
+
                 "h" -> adata[0] += item.base!![0]
                 "v" -> adata[0] += item.base!![1]
                 "a" -> {
@@ -755,21 +754,21 @@ private fun convertToMixed(path: MutableList<PathItem>, params: CpdParams): Muta
             val relativeStr = cleanupOutData(rdata, params.outData)
 
             if (params.forceAbsolutePath || (
-                    absoluteStr.length < relativeStr.length &&
-                        !(
-                            params.negativeExtraSpace &&
-                                command == prev.command &&
-                                prev.command[0].code > 96 &&
-                                absoluteStr.length == relativeStr.length - 1 &&
-                                (
-                                    data[0] < 0 ||
-                                        (
-                                            floor(data[0]) == 0.0 && data[0] != floor(data[0]) &&
-                                                prev.args[prev.args.size - 1] % 1.0 != 0.0
-                                            )
-                                    )
-                            )
-                    )
+                        absoluteStr.length < relativeStr.length &&
+                                !(
+                                        params.negativeExtraSpace &&
+                                                command == prev.command &&
+                                                prev.command[0].code > 96 &&
+                                                absoluteStr.length == relativeStr.length - 1 &&
+                                                (
+                                                        data[0] < 0 ||
+                                                                (
+                                                                        floor(data[0]) == 0.0 && data[0] != floor(data[0]) &&
+                                                                                prev.args[prev.args.size - 1] % 1.0 != 0.0
+                                                                        )
+                                                        )
+                                        )
+                        )
             ) {
                 item.command = command.uppercase()
                 item.args = adata

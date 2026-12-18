@@ -390,7 +390,7 @@ private fun gatherPoints(pathData: List<PathItem>): Points {
                         addPoint(subPath, doubleArrayOf(0.5 * (cData[2] + cData[4]), 0.5 * (cData[3] + cData[5])))
                         if (curves.isNotEmpty()) {
                             basePoint = doubleArrayOf(cData[cData.size - 2], cData[cData.size - 1])
-                            addPoint(subPath, basePoint!!)
+                            addPoint(subPath, basePoint)
                         }
                     }
                 }

@@ -466,17 +466,13 @@ private class Trbl(val name: String) {
         val side = SIDE[name]
         val added = if (side != null) {
             val values = getValueSequence(declaration, 1)
-            if (values.isNullOrEmpty()) {
+            !values.isNullOrEmpty() && if (sides.values.any { it != null && it.part.special != values[0].part.special }) {
                 false
             } else {
-                // can mix only if specials are equal
-                if (sides.values.any { it != null && it.part.special != values[0].part.special }) {
-                    false
-                } else {
-                    if (canOverride(side, values[0])) sides[side] = values[0]
-                    true
-                }
+                if (canOverride(side, values[0])) sides[side] = values[0]
+                true
             }
+            // can mix only if specials are equal
         } else if (name == this.name) {
             val parsed = getValueSequence(declaration, 4)
             if (parsed.isNullOrEmpty()) {
@@ -584,18 +580,18 @@ private fun processShorthandRule(
             }
         }
 
-        if (shorthand == null || !shorthand!!.add(property, declaration)) {
+        if (shorthand == null || !shorthand.add(property, declaration)) {
             operation = OP_REPLACE
             shorthand = Trbl(key)
             // if the value cannot be parsed, ignore it and break the shorthand chain
-            if (!shorthand!!.add(property, declaration)) {
+            if (!shorthand.add(property, declaration)) {
                 lastShortSelector = null
                 continue
             }
         }
 
-        shorts[key] = shorthand!!
-        shortDeclarations.add(ShortDeclaration(operation, declarations, declaration, shorthand!!))
+        shorts[key] = shorthand
+        shortDeclarations.add(ShortDeclaration(operation, declarations, declaration, shorthand))
         lastShortSelector = selector
     }
 
