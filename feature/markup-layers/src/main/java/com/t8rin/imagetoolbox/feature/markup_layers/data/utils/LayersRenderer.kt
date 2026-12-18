@@ -29,16 +29,14 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontSynthesis
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.createFontFamilyResolver
 import androidx.compose.ui.text.intl.LocaleList
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
@@ -390,7 +388,7 @@ internal class LayersRenderer @Inject constructor(
             textMetrics = textMetrics,
             density = layoutDensity
         )
-        val text = type.text.ifEmpty { " " }
+        val text = type.styledText().ifEmpty { AnnotatedString(" ") }
         val layoutText = if (type.alignment == LayerType.Text.Alignment.Justify) {
             text.justifiedText(
                 wordSpacing = type.wordSpacing,
@@ -413,9 +411,10 @@ internal class LayersRenderer @Inject constructor(
             layoutDirection = LayoutDirection.Ltr
         )
 
+        fillLayout.updateSpanGradients()
         val outlineLayout = type.outline?.takeIf { it.width > 0f }?.let { outline ->
             textMeasurer.measure(
-                text = layoutText,
+                text = if (type.spans.isEmpty()) layoutText else layoutText.forOutline(),
                 style = fillStyle.copy(
                     brush = type.outlineGradientPalette?.let { palette ->
                         Brush.horizontalGradient(palette.colors.map { ComposeColor(it.colorInt) })
@@ -455,6 +454,7 @@ internal class LayersRenderer @Inject constructor(
         ?: requiredBitmapHeight.coerceAtLeast(minOf(minBoxSize, boxBounds.maxHeight))
 
         return TextLayerRenderData(
+            type = type,
             width = bitmapWidth.toFloat(),
             height = bitmapHeight.toFloat(),
             backgroundPaint = type.backgroundColor.takeIf {
@@ -564,8 +564,10 @@ internal class LayersRenderer @Inject constructor(
                 withTransform({
                     translate(data.textLeft, data.textTop)
                 }) {
+                    drawTextHighlights(data.type, data.fillLayout)
                     data.outlineLayout?.let(::drawText)
                     drawText(data.fillLayout)
+                    drawTextLines(data.type, data.fillLayout)
                 }
             }
         }
@@ -864,27 +866,8 @@ private fun LayerType.Text.composeTextStyle(
     fontSize = with(density) { textMetrics.fontSizePx.toSp() },
     lineHeight = with(density) { textMetrics.lineHeightPx.toSp() },
     fontFamily = font.asUi().fontFamily,
-    letterSpacing = letterSpacing(textMetrics, density),
+    letterSpacing = letterSpacing(textMetrics.fontSizePx, density),
     fontSynthesis = FontSynthesis.All,
-    textDecoration = TextDecoration.combine(
-        decorations.mapNotNull {
-            when (it) {
-                LayerType.Text.Decoration.LineThrough -> TextDecoration.LineThrough
-                LayerType.Text.Decoration.Underline -> TextDecoration.Underline
-                else -> null
-            }
-        }
-    ),
-    fontWeight = if (decorations.any { it == LayerType.Text.Decoration.Bold }) {
-        FontWeight.Bold
-    } else {
-        null
-    },
-    fontStyle = if (decorations.any { it == LayerType.Text.Decoration.Italic }) {
-        FontStyle.Italic
-    } else {
-        FontStyle.Normal
-    },
     textGeometricTransform = geometricTransform?.let {
         ComposeTextGeometricTransform(
             scaleX = it.scaleX,
@@ -893,8 +876,8 @@ private fun LayerType.Text.composeTextStyle(
     },
     textAlign = textAlign,
     textDirection = textDirection()
-).let { textStyle ->
-    gradientPalette?.let { palette ->
+).withDecorations(this).let { textStyle ->
+    gradientPalette?.takeIf { spans.isEmpty() }?.let { palette ->
         textStyle.copy(
             brush = Brush.horizontalGradient(palette.colors.map { ComposeColor(it.colorInt) })
         )
@@ -902,6 +885,7 @@ private fun LayerType.Text.composeTextStyle(
 }
 
 private data class TextLayerRenderData(
+    val type: LayerType.Text,
     val width: Float,
     val height: Float,
     val backgroundPaint: Paint?,

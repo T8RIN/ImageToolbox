@@ -26,16 +26,20 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
@@ -46,6 +50,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -57,11 +62,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
@@ -214,7 +225,10 @@ fun RoundedTextField(
     minLines: Int = 1,
     maxSymbols: Int = Int.MAX_VALUE,
     selection: TextRange? = null,
-    onSelectionChange: ((TextRange) -> Unit)? = null
+    onSelectionChange: ((TextRange) -> Unit)? = null,
+    styledText: AnnotatedString? = null,
+    onTextLayout: (TextLayoutResult) -> Unit = {},
+    drawTextDecoration: (ContentDrawScope.(TextLayoutResult) -> Unit)? = null
 ) {
     val focus = LocalFocusManager.current
     val focused = interactionSource.collectIsFocusedAsState().value
@@ -289,44 +303,73 @@ fun RoundedTextField(
                     )
                 )
             }
-            LaunchedEffect(value, selection) {
-                textFieldValue = TextFieldValue(
-                    text = value,
-                    selection = (selection ?: textFieldValue.selection).coerceIn(value.length)
+            val textColor = textStyle.color.takeOrElse {
+                colors.textColor(enabled, isError, focused)
+            }
+            var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+            CompositionLocalProvider(LocalTextSelectionColors provides colors.textSelectionColors) {
+                BasicTextField(
+                    modifier = mergedModifier
+                        .clip(shape)
+                        .defaultMinSize(TextFieldDefaults.MinWidth, TextFieldDefaults.MinHeight),
+                    value = TextFieldValue(
+                        annotatedString = styledText ?: AnnotatedString(value),
+                        selection = (selection ?: textFieldValue.selection).coerceIn(value.length),
+                        composition = textFieldValue.composition.takeIf { textFieldValue.text == value }
+                    ),
+                    onValueChange = {
+                        val formatted = it.text.take(maxSymbols).formatText()
+                        textFieldValue = it.copy(
+                            text = formatted,
+                            selection = it.selection.coerceIn(formatted.length)
+                        )
+                        onSelectionChange(textFieldValue.selection)
+                        if (formatted != value) {
+                            onValueChange(formatted)
+                        }
+                    },
+                    textStyle = textStyle.copy(color = textColor),
+                    cursorBrush = SolidColor(colors.cursorColor(isError)),
+                    singleLine = singleLine,
+                    readOnly = readOnly,
+                    keyboardOptions = keyboardOptions,
+                    visualTransformation = visualTransformation,
+                    keyboardActions = keyboardActions,
+                    enabled = enabled,
+                    maxLines = maxLines,
+                    interactionSource = interactionSource,
+                    minLines = minLines,
+                    onTextLayout = {
+                        layout = it
+                        onTextLayout(it)
+                    },
+                    decorationBox = { innerTextField ->
+                        TextFieldDefaults.DecorationBox(
+                            value = value,
+                            innerTextField = {
+                                if (drawTextDecoration == null) innerTextField()
+                                else Box(
+                                    modifier = Modifier.drawWithContent {
+                                        layout?.let { drawTextDecoration(it) } ?: drawContent()
+                                    }
+                                ) {
+                                    innerTextField()
+                                }
+                            },
+                            enabled = enabled,
+                            singleLine = singleLine,
+                            visualTransformation = visualTransformation,
+                            interactionSource = interactionSource,
+                            trailingIcon = endIcon?.let { { it(focused) } },
+                            leadingIcon = startIcon,
+                            label = label,
+                            placeholder = hint,
+                            shape = shape,
+                            colors = colors
+                        )
+                    }
                 )
             }
-
-            TextField(
-                modifier = mergedModifier.clip(shape),
-                value = textFieldValue,
-                onValueChange = {
-                    val formatted = it.text.take(maxSymbols).formatText()
-                    textFieldValue = it.copy(
-                        text = formatted,
-                        selection = it.selection.coerceIn(formatted.length)
-                    )
-                    onSelectionChange(textFieldValue.selection)
-                    if (formatted != value) {
-                        onValueChange(formatted)
-                    }
-                },
-                textStyle = textStyle,
-                colors = colors,
-                shape = shape,
-                singleLine = singleLine,
-                readOnly = readOnly,
-                keyboardOptions = keyboardOptions,
-                visualTransformation = visualTransformation,
-                trailingIcon = endIcon?.let { { it(focused) } },
-                leadingIcon = startIcon,
-                label = label,
-                placeholder = hint,
-                keyboardActions = keyboardActions,
-                enabled = enabled,
-                maxLines = maxLines,
-                interactionSource = interactionSource,
-                minLines = minLines,
-            )
         } else {
             TextField(
                 modifier = mergedModifier.clip(shape),

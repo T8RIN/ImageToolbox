@@ -24,9 +24,14 @@ import com.t8rin.imagetoolbox.core.domain.image.model.BlendingMode
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.icons.FormatBold
+import com.t8rin.imagetoolbox.core.resources.icons.FormatDoubleUnderlined
 import com.t8rin.imagetoolbox.core.resources.icons.FormatItalic
+import com.t8rin.imagetoolbox.core.resources.icons.FormatOverline
 import com.t8rin.imagetoolbox.core.resources.icons.FormatStrikethrough
 import com.t8rin.imagetoolbox.core.resources.icons.FormatUnderlined
+import com.t8rin.imagetoolbox.core.resources.icons.FormatUnderlinedSquiggle
+import com.t8rin.imagetoolbox.core.resources.icons.Subscript
+import com.t8rin.imagetoolbox.core.resources.icons.Superscript
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.DomainTextDecoration
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerPosition
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerType
@@ -149,4 +154,9 @@ val DomainTextDecoration.icon: ImageVector
         LayerType.Text.Decoration.Italic -> Icons.Rounded.FormatItalic
         LayerType.Text.Decoration.Underline -> Icons.Rounded.FormatUnderlined
         LayerType.Text.Decoration.LineThrough -> Icons.Rounded.FormatStrikethrough
+        LayerType.Text.Decoration.Superscript -> Icons.Rounded.Superscript
+        LayerType.Text.Decoration.Subscript -> Icons.Rounded.Subscript
+        LayerType.Text.Decoration.DoubleUnderline -> Icons.Rounded.FormatDoubleUnderlined
+        LayerType.Text.Decoration.WavyUnderline -> Icons.Rounded.FormatUnderlinedSquiggle
+        LayerType.Text.Decoration.Overline -> Icons.Rounded.FormatOverline
     }

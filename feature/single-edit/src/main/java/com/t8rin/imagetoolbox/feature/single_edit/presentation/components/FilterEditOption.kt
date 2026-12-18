@@ -36,7 +36,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import com.t8rin.imagetoolbox.core.resources.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -70,6 +69,7 @@ import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterTemplateCre
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterTemplateCreationSheetComponent
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters.AddFiltersSheet
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters.AddFiltersSheetComponent
+import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.AutoFixHigh
 import com.t8rin.imagetoolbox.core.resources.icons.Done
@@ -110,7 +110,8 @@ fun FilterEditOption(
     updateFilter: (Any, Int) -> Unit,
     removeAt: (Int) -> Unit,
     addFilter: (UiFilter<*>) -> Unit,
-    updateOrder: (List<UiFilter<*>>) -> Unit
+    updateOrder: (List<UiFilter<*>>) -> Unit,
+    autoOpenFilterSheet: Boolean = true
 ) {
     var stateBitmap by remember(bitmap, visible) { mutableStateOf(if (!visible) null else bitmap) }
 
@@ -128,8 +129,8 @@ fun FilterEditOption(
             stateSaver = ColorSaver
         ) { mutableStateOf(Color.Black) }
 
-        LaunchedEffect(visible) {
-            if (visible && filterList.isEmpty()) {
+        LaunchedEffect(visible, autoOpenFilterSheet) {
+            if (visible && autoOpenFilterSheet && filterList.isEmpty()) {
                 showFilterSheet = true
             }
         }

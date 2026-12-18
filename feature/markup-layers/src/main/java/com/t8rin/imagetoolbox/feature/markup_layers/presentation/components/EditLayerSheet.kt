@@ -29,7 +29,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -45,11 +47,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.dp
 import com.t8rin.colors.util.roundToTwoDigits
 import com.t8rin.imagetoolbox.core.domain.model.Outline
-import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.toggle
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.emoji.Emoji
@@ -62,6 +65,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.FormatAlignJustify
 import com.t8rin.imagetoolbox.core.resources.icons.FormatAlignLeft
 import com.t8rin.imagetoolbox.core.resources.icons.FormatAlignRight
 import com.t8rin.imagetoolbox.core.resources.icons.FormatLineSpacing
+import com.t8rin.imagetoolbox.core.resources.icons.Highlighter
 import com.t8rin.imagetoolbox.core.resources.icons.MiniEdit
 import com.t8rin.imagetoolbox.core.resources.icons.MiniEditLarge
 import com.t8rin.imagetoolbox.core.resources.icons.Percent
@@ -69,6 +73,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Rectangle
 import com.t8rin.imagetoolbox.core.resources.icons.SkewMore
 import com.t8rin.imagetoolbox.core.resources.icons.StackSticky
 import com.t8rin.imagetoolbox.core.resources.shapes.MaterialStarShape
+import com.t8rin.imagetoolbox.core.resources.utils.compositeOverSafe
 import com.t8rin.imagetoolbox.core.settings.presentation.model.toUiFont
 import com.t8rin.imagetoolbox.core.ui.theme.inverseByLuma
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
@@ -77,17 +82,19 @@ import com.t8rin.imagetoolbox.core.ui.utils.provider.SafeLocalContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.AlphaSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.BlendingModeSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ColorAndGradientSelector
+import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ColorRowSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.FontSelector
-import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ImageSelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.ScrollAnchoredColumn
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedHorizontalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
 import com.t8rin.imagetoolbox.core.ui.widget.other.ExpandableItem
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
@@ -95,10 +102,22 @@ import com.t8rin.imagetoolbox.core.ui.widget.sheets.EmojiSelectionSheet
 import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextFieldColors
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.drawTextHighlights
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.drawTextLines
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.letterSpacing
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.styledText
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.updateSpanGradients
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.DomainTextDecoration
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerType
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerType.Text.Alignment
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.TextGeometricTransform
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.replaceText
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.spanAtCursor
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.styleSelection
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.styledRanges
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.toggleDecoration
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.withSpans
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.withTextColor
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.UiMarkupLayer
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.icon
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.titleRes
@@ -124,6 +143,34 @@ internal fun EditLayerSheet(
     val finishContinuousEdit = component::commitHistoryTransaction
     val textSpacingExpanded = rememberSaveable(layer.id) { mutableStateOf(false) }
 
+    var selection by remember(layer.id, visible) {
+        mutableStateOf(TextRange((layer.type as? LayerType.Text)?.text?.length ?: 0))
+    }
+    val text = layer.type as? LayerType.Text
+    var typingStyle by remember(layer.id, visible, selection, text?.text) {
+        mutableStateOf<LayerType.Text.Span?>(null)
+    }
+    val selectedSpans = remember(text, selection, typingStyle) {
+        when {
+            text == null -> emptyList()
+            selection.collapsed -> listOfNotNull(typingStyle ?: text.spanAtCursor(selection.start))
+            else -> text.styledRanges()
+                .filter { it.start < selection.max && it.end > selection.min }
+        }
+    }
+
+    fun updateSpan(
+        continuous: Boolean = false,
+        transform: (LayerType.Text.Span) -> LayerType.Text.Span
+    ) {
+        if (selection.collapsed) {
+            selectedSpans.firstOrNull()?.let { typingStyle = transform(it) }
+        } else if (text != null) {
+            val updated = layer.copy(type = text.styleSelection(selection, transform))
+            if (continuous) updateLayerContinuously(updated) else updateLayerWithHistory(updated)
+        }
+    }
+
     EnhancedModalBottomSheet(
         visible = visible,
         onDismiss = onDismiss,
@@ -142,23 +189,31 @@ internal fun EditLayerSheet(
                 }
 
                 is LayerType.Text -> {
-                    Row {
+                    val state = rememberScrollState()
+                    Row(
+                        modifier = Modifier
+                            .padding(end = 8.dp)
+                            .fadingEdges(state)
+                            .enhancedHorizontalScroll(state)
+                    ) {
                         DomainTextDecoration.entries.forEach { decoration ->
+                            val active = if (selectedSpans.isEmpty()) decoration in type.decorations
+                            else selectedSpans.all { decoration in it.decorations }
                             EnhancedIconButton(
                                 onClick = {
-                                    updateLayerWithHistory(
-                                        layer.copy(
-                                            type = type.copy(
-                                                decorations = type.decorations.toggle(decoration)
-                                            )
-                                        )
-                                    )
+                                    if (selection.collapsed && selectedSpans.isNotEmpty()) {
+                                        updateSpan { it.toggleDecoration(decoration, !active) }
+                                    } else {
+                                        val updated =
+                                            type.toggleDecoration(selection, decoration, !active)
+                                        updateLayerWithHistory(layer.copy(type = updated))
+                                    }
                                 },
                                 containerColor = takeColorFromScheme {
-                                    if (decoration in type.decorations) secondaryContainer else surface
+                                    if (active) secondaryContainer else surface
                                 },
                                 contentColor = takeColorFromScheme {
-                                    if (decoration in type.decorations) onSecondaryContainer else onSurface
+                                    if (active) onSecondaryContainer else onSurface
                                 }
                             ) {
                                 Icon(
@@ -194,21 +249,66 @@ internal fun EditLayerSheet(
             if (!layer.isGroup) {
                 when (val type = layer.type) {
                     is LayerType.Text -> {
+                        val previousSelection = selection
+                        val density = LocalDensity.current
+                        val fieldStyle = MaterialTheme.typography.bodyLarge
+                        val fieldColor = SafeLocalContainerColor
+                        val fieldColors = RoundedTextFieldColors(
+                            isError = false,
+                            containerColor = fieldColor
+                        )
                         RoundedTextField(
                             value = type.text,
+                            selection = selection,
+                            onSelectionChange = { selection = it },
+                            styledText = remember(type) { type.styledText(inEditor = true) },
+                            textStyle = fieldStyle.copy(
+                                letterSpacing = type.letterSpacing(
+                                    fontSizePx = with(density) { fieldStyle.fontSize.toPx() },
+                                    density = density,
+                                    defaultSpacing = fieldStyle.letterSpacing
+                                )
+                            ),
+                            onTextLayout = { it.updateSpanGradients() },
+                            drawTextDecoration = { layout ->
+                                drawTextHighlights(type, layout)
+                                if (!previousSelection.collapsed && layout.layoutInput.text.text == type.text) {
+                                    selectedSpans.forEach { span ->
+                                        val background = span.highlight?.toColor()
+                                            ?.compositeOverSafe(fieldColor)
+                                        drawPath(
+                                            path = layout.getPathForRange(
+                                                maxOf(span.start, previousSelection.min),
+                                                minOf(span.end, previousSelection.max)
+                                            ),
+                                            color = background?.inverseByLuma { 0.35f }
+                                                ?: fieldColors.textSelectionColors.backgroundColor
+                                        )
+                                    }
+                                }
+                                drawContent()
+                                drawTextLines(type, layout, inEditor = true)
+                            },
                             onValueChange = {
-                                updateLayerWithHistory(
-                                    layer.copy(
-                                        type = type.copy(
-                                            text = it
+                                if (it != type.text) {
+                                    updateLayerWithHistory(
+                                        layer.copy(
+                                            type = type.replaceText(
+                                                it,
+                                                previousSelection,
+                                                selection.end,
+                                                typingStyle
+                                            )
                                         )
                                     )
-                                )
+                                }
                             },
-                            hint = stringResource(R.string.text),
-                            colors = RoundedTextFieldColors(
-                                isError = false,
-                                containerColor = SafeLocalContainerColor
+                            hint = { Text(stringResource(R.string.text)) },
+                            colors = fieldColors.copy(
+                                textSelectionColors = TextSelectionColors(
+                                    handleColor = fieldColors.textSelectionColors.handleColor,
+                                    backgroundColor = Color.Transparent
+                                )
                             ),
                             modifier = Modifier.container(
                                 shape = ShapeDefaults.top,
@@ -218,6 +318,53 @@ internal fun EditLayerSheet(
                             keyboardOptions = KeyboardOptions(),
                             singleLine = false
                         )
+                        AnimatedVisibility(selectedSpans.isNotEmpty()) {
+                            Column(
+                                modifier = Modifier.padding(top = 4.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                val modifier = Modifier.container(
+                                    shape = ShapeDefaults.center,
+                                    color = MaterialTheme.colorScheme.surface
+                                )
+                                val setColor: (Color?) -> Unit = { color ->
+                                    updateSpan {
+                                        it.copy(color = color?.toArgb(), gradientPalette = null)
+                                    }
+                                }
+                                val setHighlight: (Color?) -> Unit = { color ->
+                                    updateSpan {
+                                        it.copy(highlight = color?.toArgb())
+                                    }
+                                }
+                                ColorAndGradientSelector(
+                                    selectionKey = selection,
+                                    value = selectedSpans.map { it.color }.distinct().singleOrNull()
+                                        ?.toColor(),
+                                    gradientPalette = selectedSpans.map { it.gradientPalette }
+                                        .distinct().singleOrNull(),
+                                    onGradientPaletteChange = { palette ->
+                                        updateSpan {
+                                            it.copy(color = null, gradientPalette = palette)
+                                        }
+                                    },
+                                    title = stringResource(R.string.text_color),
+                                    onValueChange = setColor,
+                                    onNullClick = { setColor(null) },
+                                    shape = ShapeDefaults.center,
+                                    containerColor = MaterialTheme.colorScheme.surface
+                                )
+                                ColorRowSelector(
+                                    modifier = modifier,
+                                    value = selectedSpans.map { it.highlight }.distinct()
+                                        .singleOrNull()?.toColor(),
+                                    title = stringResource(R.string.highlight_color),
+                                    icon = Icons.Outlined.Highlighter,
+                                    onValueChange = setHighlight,
+                                    onNullClick = { setHighlight(null) }
+                                )
+                            }
+                        }
                         Spacer(Modifier.height(4.dp))
                         EnhancedButtonGroup(
                             modifier = Modifier
@@ -251,36 +398,44 @@ internal fun EditLayerSheet(
                             isScrollable = false
                         )
                         Spacer(Modifier.height(8.dp))
+                        val selected = selectedSpans.firstOrNull()
                         FontSelector(
-                            value = type.font.toUiFont(),
-                            onValueChange = {
-                                updateLayerWithHistory(
-                                    layer.copy(
-                                        type = type.copy(
-                                            font = it.type
-                                        )
+                            value = (if (selected == null) type.font else selected.font).toUiFont(),
+                            onValueChange = { font ->
+                                if (selected != null) {
+                                    updateSpan { it.copy(font = font.type) }
+                                } else {
+                                    val updated = type.copy(font = font.type).withSpans(
+                                        type.spans.map { it.copy(font = font.type) }
                                     )
-                                )
+                                    updateLayerWithHistory(layer.copy(type = updated))
+                                }
                             },
                             shape = ShapeDefaults.top,
                             containerColor = MaterialTheme.colorScheme.surface
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         EnhancedSliderItem(
-                            value = type.size,
+                            value = selected?.size ?: type.size,
                             title = stringResource(R.string.font_scale),
                             internalStateTransformation = {
                                 it.roundToTwoDigits()
                             },
-                            onValueChange = {
-                                updateLayerContinuously(
-                                    layer.copy(
-                                        type = type.withFontSize(
-                                            it,
-                                            layer.state
+                            onValueChange = { size ->
+                                if (selected != null) {
+                                    updateSpan(continuous = true) { span ->
+                                        span.copy(size = size.takeUnless { it == type.size })
+                                    }
+                                } else {
+                                    updateLayerContinuously(
+                                        layer.copy(
+                                            type = type.withFontSize(
+                                                size,
+                                                layer.state
+                                            )
                                         )
                                     )
-                                )
+                                }
                             },
                             onValueChangeFinished = { _ -> finishContinuousEdit() },
                             valueRange = LayerType.Text.FontScaleRange,
@@ -291,6 +446,19 @@ internal fun EditLayerSheet(
                         TextSpacingControls(
                             type = type,
                             expandedState = textSpacingExpanded,
+                            letterSpacing = selected?.letterSpacing ?: type.letterSpacing,
+                            onLetterSpacingChange = { value ->
+                                if (selected != null) {
+                                    updateSpan(continuous = true) { span ->
+                                        span.copy(letterSpacing = value.takeUnless { it == type.letterSpacing })
+                                    }
+                                } else {
+                                    val updated = type.copy(letterSpacing = value).withSpans(
+                                        type.spans.map { it.copy(letterSpacing = null) }
+                                    )
+                                    updateLayerContinuously(layer.copy(type = updated))
+                                }
+                            },
                             onValueChange = { updateLayerContinuously(layer.copy(type = it)) },
                             onValueChangeFinished = { finishContinuousEdit() }
                         )
@@ -326,30 +494,25 @@ internal fun EditLayerSheet(
                             containerColor = MaterialTheme.colorScheme.surface
                         )
                         Spacer(modifier = Modifier.height(4.dp))
-                        ColorAndGradientSelector(
-                            selectionKey = layer.id,
-                            value = type.color.toColor(),
-                            gradientPalette = type.gradientPalette,
-                            onValueChange = {
-                                updateLayerWithHistory(
-                                    layer.copy(
-                                        type = type.copy(
-                                            color = it.toArgb(),
-                                            gradientPalette = null
-                                        )
-                                    )
-                                )
-                            },
-                            title = stringResource(R.string.text_color),
-                            onGradientPaletteChange = {
-                                updateLayerWithHistory(
-                                    layer.copy(type = type.copy(gradientPalette = it))
-                                )
-                            },
-                            shape = ShapeDefaults.center,
-                            containerColor = MaterialTheme.colorScheme.surface
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
+                        if (selected == null) {
+                            ColorAndGradientSelector(
+                                selectionKey = layer.id,
+                                value = type.color.toColor(),
+                                gradientPalette = type.gradientPalette,
+                                onValueChange = {
+                                    updateLayerWithHistory(layer.copy(type = type.withTextColor(it.toArgb())))
+                                },
+                                title = stringResource(R.string.text_color),
+                                onGradientPaletteChange = {
+                                    val updated =
+                                        type.withTextColor(type.color).copy(gradientPalette = it)
+                                    updateLayerWithHistory(layer.copy(type = updated))
+                                },
+                                shape = ShapeDefaults.center,
+                                containerColor = MaterialTheme.colorScheme.surface
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                        }
                         var haveTextGeometry by remember {
                             mutableStateOf(type.geometricTransform != null)
                         }
@@ -574,21 +737,21 @@ internal fun EditLayerSheet(
                     }
 
                     is LayerType.Picture.Image -> {
-                        ImageSelector(
-                            value = type.imageData,
-                            onValueChange = {
+                        ImageLayerControls(
+                            component = component,
+                            layer = layer,
+                            onImageChange = {
                                 updateLayerWithHistory(
                                     layer.copy(
                                         type = type.copy(
-                                            imageData = it
+                                            imageData = it,
+                                            originalImageData = null
                                         )
                                     )
                                 )
-                            },
-                            subtitle = null,
-                            color = MaterialTheme.colorScheme.surface
+                            }
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
                         DropShadowSection(
                             shadow = type.shadow,
                             onShadowChange = { shadow ->
@@ -787,6 +950,8 @@ internal fun EditLayerSheet(
 private fun TextSpacingControls(
     type: LayerType.Text,
     expandedState: MutableState<Boolean>,
+    letterSpacing: Float,
+    onLetterSpacingChange: (Float) -> Unit,
     onValueChange: (LayerType.Text) -> Unit,
     onValueChangeFinished: (Float) -> Unit
 ) {
@@ -831,12 +996,12 @@ private fun TextSpacingControls(
                     containerColor = containerColor
                 )
                 EnhancedSliderItem(
-                    value = type.letterSpacing * 100f,
+                    value = letterSpacing * 100f,
                     title = stringResource(R.string.letter_spacing),
                     valueRange = -10f..50f,
                     valueSuffix = "%",
                     internalStateTransformation = { it.roundToInt() },
-                    onValueChange = { onValueChange(type.copy(letterSpacing = it.roundToInt() / 100f)) },
+                    onValueChange = { onLetterSpacingChange(it.roundToInt() / 100f) },
                     onValueChangeFinished = onValueChangeFinished,
                     shape = ShapeDefaults.center,
                     containerColor = containerColor

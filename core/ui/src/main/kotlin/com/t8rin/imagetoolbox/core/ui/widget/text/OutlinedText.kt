@@ -70,12 +70,13 @@ fun OutlinedText(
     minLines: Int = 1,
     onTextLayout: (TextLayoutResult) -> Unit = {},
     style: TextStyle = LocalTextStyle.current,
-    propagateMinConstraints: Boolean = false
+    propagateMinConstraints: Boolean = false,
+    outlineText: AnnotatedString = text
 ) {
     Box(modifier = modifier, propagateMinConstraints = propagateMinConstraints) {
         outlineParams?.let { params ->
             Text(
-                text = text,
+                text = outlineText,
                 modifier = Modifier.semantics { hideFromAccessibility() },
                 color = Color.Unspecified,
                 fontSize = fontSize,

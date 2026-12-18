@@ -102,13 +102,27 @@ data class TextSnapshot(
     val lineSpacing: Float = 1f,
     val wordSpacing: Float = 1f,
     val letterSpacing: Float = 0f,
-    val textPadding: Float = 0f
+    val textPadding: Float = 0f,
+    val spans: List<TextSpanSnapshot> = emptyList()
+)
+
+data class TextSpanSnapshot(
+    val start: Int,
+    val end: Int,
+    val decorations: List<String>,
+    val color: Int? = null,
+    val highlight: Int? = null,
+    val font: FontSnapshot? = null,
+    val size: Float? = null,
+    val letterSpacing: Float? = null,
+    val gradientPalette: String? = null
 )
 
 data class PictureSnapshot(
     val assetPath: String? = null,
     val value: String? = null,
     val shadow: DropShadowSnapshot? = null,
+    val originalAssetPath: String? = null,
 )
 
 data class ShapeSnapshot(

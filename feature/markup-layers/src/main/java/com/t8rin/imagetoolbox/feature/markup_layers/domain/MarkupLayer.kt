@@ -97,11 +97,25 @@ sealed interface LayerType {
         val lineSpacing: Float = 1f,
         val wordSpacing: Float = 1f,
         val letterSpacing: Float = 0f,
-        val textPadding: Float = 0f
+        val textPadding: Float = 0f,
+        val spans: List<Span> = emptyList()
     ) : LayerType {
 
+        data class Span(
+            val start: Int,
+            val end: Int,
+            val decorations: Set<Decoration>,
+            val color: Int? = null,
+            val highlight: Int? = null,
+            val font: FontType? = null,
+            val size: Float? = null,
+            val letterSpacing: Float? = null,
+            val gradientPalette: GradientPalette? = null
+        )
+
         enum class Decoration {
-            Bold, Italic, Underline, LineThrough
+            Bold, Italic, Underline, DoubleUnderline, WavyUnderline,
+            Overline, LineThrough, Superscript, Subscript
         }
 
         enum class Alignment {
@@ -134,11 +148,17 @@ sealed interface LayerType {
     ) : LayerType {
         data class Image(
             override val imageData: Any,
-            override val shadow: DropShadow? = null
+            override val shadow: DropShadow? = null,
+            val originalImageData: Any? = null
         ) : Picture(
             imageData = imageData,
             shadow = shadow
-        )
+        ) {
+            fun withEditedImage(data: Any) = copy(
+                imageData = data,
+                originalImageData = originalImageData ?: imageData
+            )
+        }
 
         data class Sticker(
             override val imageData: Any,

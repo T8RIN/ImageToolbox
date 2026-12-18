@@ -22,12 +22,28 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.text.TextPaint
 import android.util.TypedValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.LinearGradientShader
+import androidx.compose.ui.graphics.Shader
+import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextGeometricTransform
 import androidx.compose.ui.unit.Constraints
@@ -37,9 +53,13 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
+import com.t8rin.imagetoolbox.core.settings.presentation.model.asUi
 import com.t8rin.imagetoolbox.core.utils.toTypeface
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.DomainTextDecoration
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.DropShadow
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerType
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.styledRanges
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.roundToInt
@@ -163,7 +183,7 @@ internal fun LayerType.Text.textDirection(
 } else defaultDirection
 
 internal fun LayerType.Text.letterSpacing(
-    textMetrics: TextLayerMetrics,
+    fontSizePx: Float,
     density: Density,
     defaultSpacing: TextUnit = 0.5.sp
 ): TextUnit {
@@ -171,13 +191,116 @@ internal fun LayerType.Text.letterSpacing(
 
     val defaultSpacingEm = when {
         defaultSpacing.isEm -> defaultSpacing.value
-        defaultSpacing.isSp -> with(density) { defaultSpacing.toPx() } / textMetrics.fontSizePx
+        defaultSpacing.isSp -> with(density) { defaultSpacing.toPx() } / fontSizePx
         else -> 0f
     }
     return (defaultSpacingEm + letterSpacing).em
 }
 
-internal fun String.justifiedText(
+private fun Collection<DomainTextDecoration>.textDecoration() =
+    if (DomainTextDecoration.Underline in this) TextDecoration.Underline else TextDecoration.None
+
+internal val Collection<DomainTextDecoration>.baselineShift: BaselineShift?
+    get() = when {
+        DomainTextDecoration.Superscript in this -> BaselineShift.Superscript
+        DomainTextDecoration.Subscript in this -> BaselineShift(-0.25f)
+        else -> null
+    }
+
+internal fun TextStyle.withDecorations(type: LayerType.Text): TextStyle {
+    if (type.spans.isNotEmpty()) {
+        val maxScale = type.spans.maxOf { it.fontScale(type) }.coerceAtLeast(1f)
+        return copy(lineHeight = lineHeight * maxScale)
+    }
+    if (type.decorations.baselineShift != null) return this
+
+    return copy(
+        textDecoration = type.decorations.textDecoration(),
+        fontWeight = if (DomainTextDecoration.Bold in type.decorations) FontWeight.Bold else fontWeight,
+        fontStyle = if (DomainTextDecoration.Italic in type.decorations) FontStyle.Italic else FontStyle.Normal
+    )
+}
+
+// Compose normally stretches a span brush across the entire paragraph.
+private class SpanGradient(
+    val palette: GradientPalette,
+    val start: Int,
+    var end: Int
+) : ShaderBrush() {
+    var bounds by mutableStateOf(Rect.Zero)
+
+    override fun createShader(size: Size): Shader = LinearGradientShader(
+        from = Offset(bounds.left, 0f),
+        to = Offset(bounds.right.coerceAtLeast(bounds.left + 1f), 0f),
+        colors = palette.colors.map { Color(it.colorInt) }
+    )
+}
+
+internal fun TextLayoutResult.updateSpanGradients() {
+    layoutInput.text.spanStyles.forEach { range ->
+        val brush = range.item.brush as? SpanGradient ?: return@forEach
+        if (range.start == brush.start) {
+            brush.bounds = getPathForRange(brush.start, brush.end).getBounds()
+        }
+    }
+}
+
+internal fun LayerType.Text.styledText(inEditor: Boolean = false): AnnotatedString {
+    if (spans.isEmpty() && decorations.baselineShift == null && !inEditor) return AnnotatedString(
+        text
+    )
+
+    return buildAnnotatedString {
+        append(text)
+        var gradient: SpanGradient? = null
+        styledRanges().forEach { span ->
+            val shift = span.decorations.baselineShift
+            val scale = span.fontScale(this@styledText)
+            gradient = span.gradientPalette?.let { palette ->
+                gradient?.takeIf { it.palette == palette }?.apply { end = span.end }
+                    ?: SpanGradient(palette, span.start, span.end)
+            }
+            val brush = gradient ?: gradientPalette?.takeIf { !inEditor && span.color == null }
+                ?.let { palette ->
+                    Brush.horizontalGradient(palette.colors.map { Color(it.colorInt) })
+                }
+            val style = SpanStyle(
+                baselineShift = shift,
+                fontSize = if (scale == 1f) TextUnit.Unspecified else scale.em,
+                fontFamily = if (span.font != font || inEditor) span.font.asUi().fontFamily else null,
+                letterSpacing = span.letterSpacing?.em ?: TextUnit.Unspecified,
+                color = span.color?.let { Color(it) } ?: Color.Unspecified,
+                fontWeight = if (DomainTextDecoration.Bold in span.decorations) FontWeight.Bold else null,
+                fontStyle = if (DomainTextDecoration.Italic in span.decorations) FontStyle.Italic else null,
+                textDecoration = span.decorations.textDecoration()
+            )
+            addStyle(
+                style = if (brush == null) style else style.copy(brush = brush),
+                start = span.start,
+                end = span.end
+            )
+        }
+    }
+}
+
+internal fun LayerType.Text.Span.fontScale(type: LayerType.Text): Float {
+    val scale = size?.let { it / type.size.coerceIn(LayerType.Text.FontScaleRange) } ?: 1f
+    return if (decorations.baselineShift == null) scale else scale * 0.7f
+}
+
+internal fun AnnotatedString.forOutline() = AnnotatedString(
+    text = text,
+    spanStyles = spanStyles.map {
+        it.copy(
+            item = it.item.copy(
+                color = Color.Unspecified,
+                textDecoration = null
+            )
+        )
+    }
+)
+
+internal fun AnnotatedString.justifiedText(
     wordSpacing: Float,
     textMeasurer: TextMeasurer,
     style: TextStyle,
@@ -261,11 +384,11 @@ private data class JustifiedLine(
     val extraScale: Float
 )
 
-internal fun String.withWordSpacing(
+internal fun AnnotatedString.withWordSpacing(
     scale: Float,
     justifiedSpaces: Map<Int, SpanStyle> = emptyMap()
 ): AnnotatedString {
-    if (scale == 1f && justifiedSpaces.isEmpty()) return AnnotatedString(this)
+    if (scale == 1f && justifiedSpaces.isEmpty()) return this
 
     val spaceStyle = SpanStyle(textGeometricTransform = TextGeometricTransform(scaleX = scale))
     return buildAnnotatedString {

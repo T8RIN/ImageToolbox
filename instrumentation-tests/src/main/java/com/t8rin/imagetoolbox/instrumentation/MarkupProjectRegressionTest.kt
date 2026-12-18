@@ -42,12 +42,13 @@ import coil3.ImageLoader
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.lifecycle.destroy
-import com.t8rin.imagetoolbox.core.data.di.JsonModule
 import com.t8rin.imagetoolbox.core.data.json.MoshiParser
 import com.t8rin.imagetoolbox.core.data.saving.io.FileWriteable
+import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.saving.io.use
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
+import com.t8rin.imagetoolbox.core.settings.presentation.model.UiFontFamily
 import com.t8rin.imagetoolbox.core.utils.createZip
 import com.t8rin.imagetoolbox.core.utils.putEntry
 import com.t8rin.imagetoolbox.feature.markup_layers.data.AndroidMarkupLayersApplier
@@ -114,7 +115,10 @@ class MarkupProjectRegressionTest {
                     imageGetter = testProxy { name, _ -> error(name) },
                     imageScaler = testProxy { name, _ -> error(name) },
                     shareProvider = testProxy { name, _ -> error(name) },
-                    markupLayersApplier = applier
+                    markupLayersApplier = applier,
+                    filterProvider = testProxy { name, _ -> error(name) },
+                    addFiltersSheetComponentFactory = { error("Unexpected filter sheet") },
+                    filterTemplateCreationSheetComponentFactory = { error("Unexpected template sheet") }
                 )
                 val shape = LayerType.Shape.Default
                 val layer = UiMarkupLayer(type = shape)
@@ -175,6 +179,7 @@ class MarkupProjectRegressionTest {
             assertEquals("Photo caption", text.text)
             assertNull(text.widthRatio)
             assertNull(text.heightRatio)
+            assertTrue(text.spans.isEmpty())
             assertEquals(1f, text.lineSpacing, 0f)
             assertEquals(1f, text.wordSpacing, 0f)
             assertEquals(0f, text.letterSpacing, 0f)
@@ -187,6 +192,46 @@ class MarkupProjectRegressionTest {
     }
 
     @Test
+    fun keepsOriginalImageAfterMultipleEditsWithoutProjectHistory() = runBlocking {
+        fun image(name: String, color: Int): File {
+            val file = temporary.newFile(name)
+            val bitmap = Bitmap.createBitmap(4, 3, Bitmap.Config.ARGB_8888)
+            bitmap.eraseColor(color)
+            file.outputStream().use {
+                assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+            }
+            bitmap.recycle()
+            return file
+        }
+
+        val original = image("original.png", Color.BLUE)
+        val filtered = image("filtered.png", Color.RED)
+        val type = LayerType.Picture.Image(original.toUri())
+            .withEditedImage(temporary.newFile("crop.png").toUri())
+            .withEditedImage(filtered.toUri())
+        val project = MarkupProject(
+            background = ProjectBackground.Color(width = 400, height = 400, color = Color.WHITE),
+            layers = listOf(textLayer(1f).copy(type = type)),
+            lastLayers = emptyList(),
+            undoneLayers = emptyList()
+        )
+        val archive = temporary.newFile("edited.itp")
+        FileWriteable(archive).use { applier.saveProject(it, project) }
+
+        val result = applier.openProject(archive.toUri().toString())
+        assertTrue(result.toString(), result is MarkupProjectResult.Success)
+        val restored = (result as MarkupProjectResult.Success).project
+        val picture = restored.layers.single().type as LayerType.Picture.Image
+
+        fun readImage(data: Any?): ByteArray = checkNotNull(
+            context.contentResolver.openInputStream(data.toString().toUri())
+        ).use { it.readBytes() }
+
+        assertTrue(filtered.readBytes().contentEquals(readImage(picture.imageData)))
+        assertTrue(original.readBytes().contentEquals(readImage(picture.originalImageData)))
+    }
+
+    @Test
     fun keepsTextBoxAndTypographyInGroupsAndProjectHistory() = runBlocking {
         val defaultLayer = textLayer(widthRatio = 0.35f, heightRatio = 0.4f)
         val text = (defaultLayer.type as LayerType.Text).copy(
@@ -194,7 +239,22 @@ class MarkupProjectRegressionTest {
             lineSpacing = 1.65f,
             wordSpacing = 1.25f,
             letterSpacing = 0.08f,
-            textPadding = 0.2f
+            textPadding = 0.2f,
+            spans = listOf(
+                LayerType.Text.Span(
+                    start = 5,
+                    end = 9,
+                    decorations = setOf(
+                        LayerType.Text.Decoration.Bold,
+                        LayerType.Text.Decoration.WavyUnderline
+                    ),
+                    color = Color.RED,
+                    highlight = Color.YELLOW,
+                    font = UiFontFamily.Caveat.type,
+                    size = 0.3f,
+                    letterSpacing = 0.15f
+                )
+            )
         )
         val layer = defaultLayer.copy(type = text)
         val resizedText =
@@ -219,6 +279,70 @@ class MarkupProjectRegressionTest {
         assertEquals(text, restored.layers.single().groupedLayers.single().type)
         assertEquals(autoSize.type, restored.history.single().layers.single().type)
         assertEquals(resizedText.type, restored.redoHistory.single().layers.single().type)
+    }
+
+    @Test
+    fun highlightsLeaveLineSpacingClearAndUnderlinesIncludeTrailingSpaces() = runBlocking {
+        val background = Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888)
+        val value = "A      \nA      "
+        val text = LayerType.Text.Default.copy(
+            text = value,
+            size = 0.3f,
+            lineSpacing = 3f,
+            spans = listOf(
+                LayerType.Text.Span(
+                    start = 0,
+                    end = value.length,
+                    decorations = setOf(LayerType.Text.Decoration.DoubleUnderline),
+                    color = Color.BLUE,
+                    highlight = Color.YELLOW
+                )
+            )
+        )
+        val image = applier.applyToImage(
+            background,
+            listOf(textLayer(1f).copy(type = text)),
+            fontScale = 1f
+        )
+        try {
+            val center = image.width / 2
+            val column = (0 until image.height).map { image.getPixel(center, it) }
+            assertTrue(column.any { it == Color.YELLOW })
+            assertTrue(column.any { Color.blue(it) > 0 })
+            assertEquals(Color.TRANSPARENT, column[image.height / 2])
+        } finally {
+            image.recycle()
+            background.recycle()
+        }
+    }
+
+    @Test
+    fun keepsGradientLettersVisibleOnHighlightedText() = runBlocking {
+        val background = Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888)
+        val text = LayerType.Text.Default.copy(
+            text = "Test",
+            size = 0.24f,
+            spans = listOf(
+                LayerType.Text.Span(
+                    start = 0,
+                    end = 4,
+                    decorations = emptySet(),
+                    highlight = Color.YELLOW,
+                    gradientPalette = GradientPalette.Ocean
+                )
+            )
+        )
+        val layer = textLayer(1f).copy(type = text)
+        val image = applier.applyToImage(background, listOf(layer), fontScale = 1f)
+        try {
+            val pixels = IntArray(image.width * image.height)
+            image.getPixels(pixels, 0, image.width, 0, 0, image.width, image.height)
+            assertTrue(pixels.any { it == Color.YELLOW })
+            assertTrue(pixels.any { Color.blue(it) > Color.red(it) })
+        } finally {
+            image.recycle()
+            background.recycle()
+        }
     }
 
     @Test
@@ -291,7 +415,7 @@ class MarkupProjectRegressionTest {
                 return List(layout.lineCount) { layout.getLineEnd(it) }
             }
 
-            val justified = text.justifiedText(
+            val justified = AnnotatedString(text).justifiedText(
                 wordSpacing,
                 measurer,
                 style,
@@ -301,7 +425,7 @@ class MarkupProjectRegressionTest {
             )
             assertEquals(
                 "Width $width",
-                lineEnds(text.withWordSpacing(wordSpacing)),
+                lineEnds(AnnotatedString(text).withWordSpacing(wordSpacing)),
                 lineEnds(justified)
             )
         }

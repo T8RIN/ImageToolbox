@@ -23,3 +23,9 @@ plugins {
 }
 
 android.namespace = "com.t8rin.imagetoolbox.feature.markup_layers"
+
+dependencies {
+    implementation(projects.core.filters)
+    implementation(projects.feature.singleEdit)
+    implementation(projects.lib.cropper)
+}

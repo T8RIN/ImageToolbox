@@ -44,6 +44,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -51,10 +52,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.withSave
@@ -81,14 +79,19 @@ import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.calculateShadowPa
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.calculateTextLayerMetrics
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.createTextLayerTypeface
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.drawShapeLayer
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.drawTextHighlights
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.drawTextLines
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.forOutline
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.justifiedText
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.letterSpacing
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.resolveLayerShadowRasterScale
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.resolveShapeLayerRenderData
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.styledText
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.textAlign
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.textDirection
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.updateSpanGradients
+import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.withDecorations
 import com.t8rin.imagetoolbox.feature.markup_layers.data.utils.withWordSpacing
-import com.t8rin.imagetoolbox.feature.markup_layers.domain.DomainTextDecoration
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerType
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.UiMarkupLayer
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.renderCopy
@@ -399,27 +402,12 @@ private fun TextLayerContent(
             color = type.color.toColor(),
             fontSize = with(density) { textMetrics.fontSizePx.toSp() },
             lineHeight = with(density) { textMetrics.lineHeightPx.toSp() },
-            letterSpacing = type.letterSpacing(textMetrics, density, style.letterSpacing),
-            fontFamily = fontFamily,
-            textDecoration = TextDecoration.combine(
-                type.decorations.mapNotNull {
-                    when (it) {
-                        DomainTextDecoration.LineThrough -> TextDecoration.LineThrough
-                        DomainTextDecoration.Underline -> TextDecoration.Underline
-                        else -> null
-                    }
-                }
+            letterSpacing = type.letterSpacing(
+                textMetrics.fontSizePx,
+                density,
+                style.letterSpacing
             ),
-            fontWeight = if (type.decorations.any { it == DomainTextDecoration.Bold }) {
-                FontWeight.Bold
-            } else {
-                style.fontWeight
-            },
-            fontStyle = if (type.decorations.any { it == DomainTextDecoration.Italic }) {
-                FontStyle.Italic
-            } else {
-                FontStyle.Normal
-            },
+            fontFamily = fontFamily,
             textGeometricTransform = type.geometricTransform?.let {
                 ComposeTextGeometricTransform(
                     scaleX = it.scaleX,
@@ -428,8 +416,8 @@ private fun TextLayerContent(
             },
             textAlign = type.textAlign,
             textDirection = type.textDirection(style.textDirection)
-        ).let { textStyle ->
-            type.gradientPalette?.let { palette ->
+        ).withDecorations(type).let { textStyle ->
+            type.gradientPalette?.takeIf { type.spans.isEmpty() }?.let { palette ->
                 textStyle.copy(
                     brush = Brush.horizontalGradient(palette.colors.map { Color(it.colorInt) })
                 )
@@ -466,11 +454,15 @@ private fun TextLayerContent(
     val content = @Composable { layoutText: AnnotatedString ->
         OutlinedText(
             text = layoutText,
+            outlineText = if (outlineParams != null && type.spans.isNotEmpty()) {
+                remember(layoutText) { layoutText.forOutline() }
+            } else layoutText,
             style = mergedStyle,
             outlineParams = outlineParams,
             maxLines = maxLines,
             propagateMinConstraints = true,
             onTextLayout = { result ->
+                result.updateSpanGradients()
                 textLayoutResult = result
                 onTextLayout?.invoke(result)
             },
@@ -517,7 +509,13 @@ private fun TextLayerContent(
                                 }
                             }
                         }
+                        textLayoutResult?.let {
+                            translate(textLeft, textTop) { drawTextHighlights(type, it) }
+                        }
                         drawContent()
+                        textLayoutResult?.let {
+                            translate(textLeft, textTop) { drawTextLines(type, it) }
+                        }
                     }
                 }
                 .padding(
@@ -538,8 +536,8 @@ private fun TextLayerContent(
                 (boxWidth - padding.leftPx.roundToInt() - padding.rightPx.roundToInt())
                     .coerceAtLeast(1)
             val layoutText =
-                remember(type.text, type.wordSpacing, mergedStyle, layoutWidth, textMeasurer) {
-                    type.text.justifiedText(
+                remember(type, mergedStyle, layoutWidth, textMeasurer) {
+                    type.styledText().justifiedText(
                         wordSpacing = type.wordSpacing,
                         textMeasurer = textMeasurer,
                         style = mergedStyle,
@@ -551,8 +549,8 @@ private fun TextLayerContent(
             content(layoutText)
         }
     } else {
-        val layoutText = remember(type.text, type.wordSpacing) {
-            type.text.withWordSpacing(type.wordSpacing)
+        val layoutText = remember(type) {
+            type.styledText().withWordSpacing(type.wordSpacing)
         }
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
             content(layoutText)

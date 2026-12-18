@@ -261,7 +261,20 @@ internal class MarkupMapper @Inject constructor(
         lineSpacing = lineSpacing,
         wordSpacing = wordSpacing,
         letterSpacing = letterSpacing,
-        textPadding = textPadding
+        textPadding = textPadding,
+        spans = spans.map {
+            TextSpanSnapshot(
+                start = it.start,
+                end = it.end,
+                decorations = it.decorations.map(Enum<*>::name),
+                color = it.color,
+                highlight = it.highlight,
+                font = it.font?.toSnapshot(assetRegistry, "$fontPrefix-${it.start}"),
+                size = it.size,
+                letterSpacing = it.letterSpacing,
+                gradientPalette = it.gradientPalette?.toSerializedString()
+            )
+        }
     )
 
     private fun LayerType.toPictureSnapshot(
@@ -269,17 +282,21 @@ internal class MarkupMapper @Inject constructor(
         prefix: String
     ): PictureSnapshot? = when (this) {
         is LayerType.Picture.Image -> {
-            val source = imageData.toPersistableSource()
-            val entryName = assetRegistry.register(
-                source = source,
-                proposedEntryName = assetEntryName(
-                    prefix = prefix,
-                    extension = sourceExtension(source)
+            fun registerImage(data: Any, name: String): String {
+                val source = data.toPersistableSource()
+                return assetRegistry.register(
+                    source = source,
+                    proposedEntryName = assetEntryName(
+                        prefix = name,
+                        extension = sourceExtension(source)
+                    )
                 )
-            )
+            }
+
             PictureSnapshot(
-                assetPath = entryName,
-                shadow = shadow?.toSnapshot()
+                assetPath = registerImage(imageData, prefix),
+                shadow = shadow?.toSnapshot(),
+                originalAssetPath = originalImageData?.let { registerImage(it, "$prefix-original") }
             )
         }
 
@@ -411,7 +428,10 @@ internal class MarkupMapper @Inject constructor(
 
         LayerSnapshotType.Image -> LayerType.Picture.Image(
             imageData = File(extractionDir, picture?.assetPath.orEmpty()).toUri().toString(),
-            shadow = picture?.shadow?.toDomain()
+            shadow = picture?.shadow?.toDomain(),
+            originalImageData = picture?.originalAssetPath?.let {
+                File(extractionDir, it).toUri().toString()
+            }
         )
 
         LayerSnapshotType.Sticker -> LayerType.Picture.Sticker(
@@ -452,7 +472,28 @@ internal class MarkupMapper @Inject constructor(
         lineSpacing = lineSpacing,
         wordSpacing = wordSpacing,
         letterSpacing = letterSpacing,
-        textPadding = textPadding
+        textPadding = textPadding,
+        spans = buildList<LayerType.Text.Span> {
+            spans.forEach {
+                if (it.start >= (lastOrNull()?.end
+                        ?: 0) && it.start < it.end && it.end <= text.length
+                ) {
+                    add(
+                        LayerType.Text.Span(
+                            start = it.start,
+                            end = it.end,
+                            decorations = it.decorations.toDomainDecorations().toSet(),
+                            color = it.color,
+                            highlight = it.highlight,
+                            font = it.font?.toDomain(extractionDir),
+                            size = it.size?.takeIf { size -> size in LayerType.Text.FontScaleRange },
+                            letterSpacing = it.letterSpacing,
+                            gradientPalette = it.gradientPalette?.let(GradientPalette::fromSerializedString)
+                        )
+                    )
+                }
+            }
+        }
     )
 
     private fun ShapeSnapshot.toDomain(): LayerType.Shape {
