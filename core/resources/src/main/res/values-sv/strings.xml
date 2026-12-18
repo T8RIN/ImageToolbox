@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">Något gick fel: %1$s</string>
     <string name="size">Storlek %1$s</string>
     <string name="loading">Laddar…</string>
@@ -10370,6 +10369,6 @@
     <string name="unlimited_svg_sub">Använd Unlimited-SVG för att gruppera sökvägar efter objekt.</string>
     <string name="help_tip_unlimited_svg">Aktivera Smart spårning för att ladda ner Unlimited-SVG (2,7 GB). Det kan ta flera minuter per bild. Genomskinliga områden blir vita. Kontrollera bokstäver och små detaljer innan du återanvänder SVG. Stäng av Smart tracing för att justera färger och konturer manuellt.</string>
     <string name="svg_analysis">Analyserar</string>
-    <string name="svg_generation">Alstrande</string>
+    <string name="svg_generation">Genererar</string>
     <string name="svg_generation_step">Steg %1$d</string>
 </resources>
