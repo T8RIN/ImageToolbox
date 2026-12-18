@@ -10369,4 +10369,7 @@
     <string name="unlimited_svg">Älykäs jäljitys</string>
     <string name="unlimited_svg_sub">Käytä Unlimited-SVG:tä polkujen ryhmittelyyn objektin mukaan.</string>
     <string name="help_tip_unlimited_svg">Ota älykäs jäljitys käyttöön ladataksesi Unlimited-SVG (2,7 Gt). Se voi kestää useita minuutteja per kuva. Läpinäkyvät alueet muuttuvat valkoisiksi. Tarkista kirjaimet ja pienet yksityiskohdat ennen kuin käytät SVG:tä uudelleen. Poista Älykäs jäljitys käytöstä säätääksesi värejä ja ääriviivoja manuaalisesti.</string>
+    <string name="svg_analysis">Analysoidaan</string>
+    <string name="svg_generation">Luodaan</string>
+    <string name="svg_generation_step">Vaihe %1$d</string>
 </resources>

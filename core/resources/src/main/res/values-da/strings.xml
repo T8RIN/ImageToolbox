@@ -10369,4 +10369,7 @@
     <string name="unlimited_svg">Smart sporing</string>
     <string name="unlimited_svg_sub">Brug Unlimited-SVG til at gruppere stier efter objekt.</string>
     <string name="help_tip_unlimited_svg">Slå Smart tracing til for at downloade Unlimited-SVG (2,7 GB). Det kan tage flere minutter pr. billede. Gennemsigtige områder bliver hvide. Tjek bogstaver og små detaljer, før du genbruger SVG. Deaktiver Smart tracing for at justere farver og konturer manuelt.</string>
+    <string name="svg_analysis">Analyserer</string>
+    <string name="svg_generation">Genererer</string>
+    <string name="svg_generation_step">Trin %1$d</string>
 </resources>

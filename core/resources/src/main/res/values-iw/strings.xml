@@ -10371,4 +10371,7 @@
     <string name="unlimited_svg">איתור חכם</string>
     <string name="unlimited_svg_sub">השתמש ב-Unlimited-SVG כדי לקבץ נתיבים לפי אובייקט.</string>
     <string name="help_tip_unlimited_svg">הפעל מעקב חכם כדי להוריד את Unlimited-SVG (2.7 GB). זה יכול לקחת כמה דקות לכל תמונה. אזורים שקופים הופכים לבנים. בדוק אותיות ופרטים קטנים לפני שימוש חוזר ב-SVG. כבה את המעקב החכם כדי להתאים צבעים וקווי מתאר באופן ידני.</string>
+    <string name="svg_analysis">מנתח</string>
+    <string name="svg_generation">יוצר</string>
+    <string name="svg_generation_step">שלב %1$d</string>
 </resources>

@@ -10368,4 +10368,7 @@
     <string name="unlimited_svg">Pelacakan cerdas</string>
     <string name="unlimited_svg_sub">Gunakan Unlimited-SVG untuk mengelompokkan jalur berdasarkan objek.</string>
     <string name="help_tip_unlimited_svg">Aktifkan Smart tracing untuk mengunduh Unlimited-SVG (2,7 GB). Diperlukan waktu beberapa menit per gambar. Area transparan menjadi putih. Periksa huruf dan detail kecil sebelum menggunakan kembali SVG. Matikan Smart tracing untuk menyesuaikan warna dan kontur secara manual.</string>
+    <string name="svg_analysis">Menganalisis</string>
+    <string name="svg_generation">Menghasilkan</string>
+    <string name="svg_generation_step">Langkah %1$d</string>
 </resources>

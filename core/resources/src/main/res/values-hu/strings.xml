@@ -10369,4 +10369,7 @@
     <string name="unlimited_svg">Intelligens nyomkövetés</string>
     <string name="unlimited_svg_sub">Az Unlimited-SVG használatával objektumok szerint csoportosíthatja az útvonalakat.</string>
     <string name="help_tip_unlimited_svg">Az Unlimited-SVG (2,7 GB) letöltéséhez kapcsolja be az intelligens nyomkövetést. Képenként több percig is eltarthat. Az átlátszó területek kifehérednek. Az SVG újbóli használata előtt ellenőrizze a betűket és az apró részleteket. A színek és a kontúrok manuális beállításához kapcsolja ki az Intelligens nyomkövetést.</string>
+    <string name="svg_analysis">Elemzés</string>
+    <string name="svg_generation">Generálás</string>
+    <string name="svg_generation_step">%1$d lépés</string>
 </resources>

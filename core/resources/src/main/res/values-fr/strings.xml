@@ -10369,4 +10369,7 @@
     <string name="unlimited_svg">Traçage intelligent</string>
     <string name="unlimited_svg_sub">Utilisez Unlimited-SVG pour regrouper les chemins par objet.</string>
     <string name="help_tip_unlimited_svg">Activez le traçage intelligent pour télécharger Unlimited-SVG (2,7 Go). Cela peut prendre plusieurs minutes par image. Les zones transparentes deviennent blanches. Vérifiez le lettrage et les petits détails avant de réutiliser le SVG. Désactivez le traçage intelligent pour ajuster les couleurs et les contours manuellement.</string>
+    <string name="svg_analysis">Analyser</string>
+    <string name="svg_generation">Générateur</string>
+    <string name="svg_generation_step">Étape %1$d</string>
 </resources>

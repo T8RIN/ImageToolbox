@@ -10371,4 +10371,7 @@
     <string name="unlimited_svg">Разумная трасіроўка</string>
     <string name="unlimited_svg_sub">Выкарыстоўвайце Unlimited-SVG для групоўкі шляхоў па аб\'ектах.</string>
     <string name="help_tip_unlimited_svg">Уключыце разумную трасіроўку, каб спампаваць Unlimited-SVG (2,7 ГБ). Гэта можа заняць некалькі хвілін. Празрыстыя ўчасткі становяцца белымі. Перад паўторным выкарыстаннем SVG праверце надпіс і дробныя дэталі. Выключыце разумную трасіроўку, каб наладзіць колеры і контуры ўручную.</string>
+    <string name="svg_analysis">Аналізуючы</string>
+    <string name="svg_generation">Генеруючы</string>
+    <string name="svg_generation_step">Крок %1$d</string>
 </resources>

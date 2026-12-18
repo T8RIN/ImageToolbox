@@ -10370,4 +10370,7 @@
     <string name="unlimited_svg">Rastreamento inteligente</string>
     <string name="unlimited_svg_sub">Use Unlimited-SVG para agrupar caminhos por objeto.</string>
     <string name="help_tip_unlimited_svg">Ative o rastreamento inteligente para baixar Unlimited-SVG (2,7 GB). Pode levar vários minutos por imagem. As áreas transparentes ficam brancas. Verifique as letras e pequenos detalhes antes de reutilizar o SVG. Desative o rastreamento inteligente para ajustar cores e contornos manualmente.</string>
+    <string name="svg_analysis">Analisando</string>
+    <string name="svg_generation">Gerando</string>
+    <string name="svg_generation_step">Etapa %1$d</string>
 </resources>

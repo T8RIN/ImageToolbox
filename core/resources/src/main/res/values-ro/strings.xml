@@ -10370,4 +10370,7 @@
     <string name="unlimited_svg">Urmărire inteligentă</string>
     <string name="unlimited_svg_sub">Utilizați Unlimited-SVG pentru a grupa căile după obiect.</string>
     <string name="help_tip_unlimited_svg">Activați Urmărirea inteligentă pentru a descărca Unlimited-SVG (2,7 GB). Poate dura câteva minute pentru fiecare imagine. Zonele transparente devin albe. Verificați literele și micile detalii înainte de a reutiliza SVG-ul. Dezactivați trasarea inteligentă pentru a ajusta manual culorile și contururile.</string>
+    <string name="svg_analysis">Analizând</string>
+    <string name="svg_generation">Generarea</string>
+    <string name="svg_generation_step">Pasul %1$d</string>
 </resources>

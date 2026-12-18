@@ -10369,4 +10369,7 @@
     <string name="unlimited_svg">Matalinong pagsubaybay</string>
     <string name="unlimited_svg_sub">Gumamit ng Unlimited-SVG para pagpangkatin ang mga path ayon sa object.</string>
     <string name="help_tip_unlimited_svg">I-on ang Smart tracing para mag-download ng Unlimited-SVG (2.7 GB). Maaaring tumagal ng ilang minuto bawat larawan. Ang mga transparent na lugar ay nagiging puti. Suriin ang mga titik at maliliit na detalye bago muling gamitin ang SVG. I-off ang Smart tracing para manu-manong ayusin ang mga kulay at contour.</string>
+    <string name="svg_analysis">Pagsusuri</string>
+    <string name="svg_generation">Bumubuo</string>
+    <string name="svg_generation_step">Hakbang %1$d</string>
 </resources>

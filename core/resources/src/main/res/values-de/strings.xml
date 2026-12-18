@@ -10369,4 +10369,7 @@
     <string name="unlimited_svg">Intelligente Nachverfolgung</string>
     <string name="unlimited_svg_sub">Verwenden Sie Unlimited-SVG, um Pfade nach Objekt zu gruppieren.</string>
     <string name="help_tip_unlimited_svg">Aktivieren Sie Smart Tracing, um Unlimited-SVG (2,7 GB) herunterzuladen. Es kann mehrere Minuten pro Bild dauern. Transparente Bereiche werden weiß. Überprüfen Sie die Beschriftung und kleine Details, bevor Sie die SVG-Datei wiederverwenden. Deaktivieren Sie die intelligente Nachverfolgung, um Farben und Konturen manuell anzupassen.</string>
+    <string name="svg_analysis">Analysieren</string>
+    <string name="svg_generation">Generieren</string>
+    <string name="svg_generation_step">Schritt %1$d</string>
 </resources>

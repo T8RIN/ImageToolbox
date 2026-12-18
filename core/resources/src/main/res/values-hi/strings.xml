@@ -10369,4 +10369,7 @@
     <string name="unlimited_svg">स्मार्ट ट्रेसिंग</string>
     <string name="unlimited_svg_sub">ऑब्जेक्ट के आधार पर पथों को समूहीकृत करने के लिए अनलिमिटेड-एसवीजी का उपयोग करें।</string>
     <string name="help_tip_unlimited_svg">अनलिमिटेड-एसवीजी (2.7 जीबी) डाउनलोड करने के लिए स्मार्ट ट्रेसिंग चालू करें। इसमें प्रति छवि कई मिनट लग सकते हैं. पारदर्शी क्षेत्र सफेद हो जाते हैं। एसवीजी का पुन: उपयोग करने से पहले अक्षरों और छोटे विवरणों की जांच करें। रंगों और आकृतियों को मैन्युअल रूप से समायोजित करने के लिए स्मार्ट ट्रेसिंग बंद करें।</string>
+    <string name="svg_analysis">का विश्लेषण</string>
+    <string name="svg_generation">उत्पादक</string>
+    <string name="svg_generation_step">चरण %1$d</string>
 </resources>

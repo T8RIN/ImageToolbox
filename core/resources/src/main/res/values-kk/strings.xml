@@ -10369,4 +10369,7 @@
     <string name="unlimited_svg">Ақылды бақылау</string>
     <string name="unlimited_svg_sub">Жолдарды нысан бойынша топтау үшін Unlimited-SVG пайдаланыңыз.</string>
     <string name="help_tip_unlimited_svg">Unlimited-SVG (2,7 ГБ) жүктеп алу үшін Smart tracing функциясын қосыңыз. Бір суретке бірнеше минут кетуі мүмкін. Мөлдір аймақтар аққа айналады. SVG қайта пайдаланбас бұрын әріптерді және шағын мәліметтерді тексеріңіз. Түстер мен контурларды қолмен реттеу үшін Smart tracing функциясын өшіріңіз.</string>
+    <string name="svg_analysis">Талдау</string>
+    <string name="svg_generation">Жасалуда</string>
+    <string name="svg_generation_step">Қадам %1$d</string>
 </resources>

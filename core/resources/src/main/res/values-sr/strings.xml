@@ -10370,4 +10370,7 @@
     <string name="unlimited_svg">Паметно праћење</string>
     <string name="unlimited_svg_sub">Користите Унлимитед-СВГ да групишете путање по објекту.</string>
     <string name="help_tip_unlimited_svg">Укључите Паметно праћење да бисте преузели Унлимитед-СВГ (2,7 ГБ). Може потрајати неколико минута по слици. Транспарентне области постају беле. Проверите слова и мале детаље пре поновне употребе СВГ-а. Искључите Паметно праћење да бисте ручно прилагодили боје и контуре.</string>
+    <string name="svg_analysis">Анализирање</string>
+    <string name="svg_generation">Генерисање</string>
+    <string name="svg_generation_step">Корак %1$d</string>
 </resources>

@@ -10368,4 +10368,7 @@
     <string name="unlimited_svg">智能追踪</string>
     <string name="unlimited_svg_sub">使用 Unlimited-SVG 按对象对路径进行分组。</string>
     <string name="help_tip_unlimited_svg">打开智能追踪以下载 Unlimited-SVG (2.7 GB)。每张图像可能需要几分钟的时间。透明区域变成白色。重新使用 SVG 之前检查字体和小细节。关闭智能追踪以手动调整颜色和轮廓。</string>
+    <string name="svg_analysis">分析中</string>
+    <string name="svg_generation">生成</string>
+    <string name="svg_generation_step">步骤 %1$d</string>
 </resources>

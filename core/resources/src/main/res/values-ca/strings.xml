@@ -10369,4 +10369,7 @@
     <string name="unlimited_svg">Traçat intel·ligent</string>
     <string name="unlimited_svg_sub">Utilitzeu Unlimited-SVG per agrupar camins per objecte.</string>
     <string name="help_tip_unlimited_svg">Activa el seguiment intel·ligent per baixar Unlimited-SVG (2,7 GB). Pot trigar uns quants minuts per imatge. Les zones transparents es tornen blanques. Comproveu les lletres i els petits detalls abans de reutilitzar l\'SVG. Desactiveu el traçat intel·ligent per ajustar els colors i els contorns manualment.</string>
+    <string name="svg_analysis">Analitzant</string>
+    <string name="svg_generation">Generant</string>
+    <string name="svg_generation_step">Pas %1$d</string>
 </resources>

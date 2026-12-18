@@ -10369,4 +10369,7 @@
     <string name="unlimited_svg">Tracciamento intelligente</string>
     <string name="unlimited_svg_sub">Utilizza Unlimited-SVG per raggruppare i percorsi per oggetto.</string>
     <string name="help_tip_unlimited_svg">Attiva Smart Tracing per scaricare Unlimited-SVG (2,7 GB). Potrebbero essere necessari diversi minuti per immagine. Le aree trasparenti diventano bianche. Controlla scritte e piccoli dettagli prima di riutilizzare l\'SVG. Disattiva il tracciamento intelligente per regolare manualmente colori e contorni.</string>
+    <string name="svg_analysis">Analizzando</string>
+    <string name="svg_generation">Generazione</string>
+    <string name="svg_generation_step">Passaggio %1$d</string>
 </resources>

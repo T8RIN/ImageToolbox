@@ -10369,4 +10369,7 @@
     <string name="unlimited_svg">স্মার্ট ট্রেসিং</string>
     <string name="unlimited_svg_sub">অবজেক্ট অনুযায়ী পাথ গ্রুপ করতে আনলিমিটেড-এসভিজি ব্যবহার করুন।</string>
     <string name="help_tip_unlimited_svg">Unlimited-SVG (2.7 GB) ডাউনলোড করতে স্মার্ট ট্রেসিং চালু করুন। এটি প্রতি ছবি কয়েক মিনিট সময় নিতে পারে. স্বচ্ছ এলাকা সাদা হয়ে যায়। SVG পুনরায় ব্যবহার করার আগে অক্ষর এবং ছোট বিবরণ পরীক্ষা করুন। ম্যানুয়ালি রং এবং কনট্যুর সামঞ্জস্য করতে স্মার্ট ট্রেসিং বন্ধ করুন।</string>
+    <string name="svg_analysis">বিশ্লেষণ করছে</string>
+    <string name="svg_generation">উৎপন্ন হচ্ছে</string>
+    <string name="svg_generation_step">ধাপ %1$d</string>
 </resources>

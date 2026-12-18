@@ -10371,4 +10371,7 @@
     <string name="unlimited_svg">Inteligentne śledzenie</string>
     <string name="unlimited_svg_sub">Użyj Unlimited-SVG, aby grupować ścieżki według obiektów.</string>
     <string name="help_tip_unlimited_svg">Włącz inteligentne śledzenie, aby pobrać Unlimited-SVG (2,7 GB). Na jeden obraz może to zająć kilka minut. Przezroczyste obszary stają się białe. Przed ponownym użyciem pliku SVG sprawdź napisy i drobne szczegóły. Wyłącz inteligentne śledzenie, aby ręcznie dostosować kolory i kontury.</string>
+    <string name="svg_analysis">Analizowanie</string>
+    <string name="svg_generation">Generowanie</string>
+    <string name="svg_generation_step">Krok %1$d</string>
 </resources>

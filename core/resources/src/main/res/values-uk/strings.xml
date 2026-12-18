@@ -10371,4 +10371,7 @@
     <string name="unlimited_svg">Розумне трасування</string>
     <string name="unlimited_svg_sub">Використовуйте Unlimited-SVG для групування шляхів за об’єктами.</string>
     <string name="help_tip_unlimited_svg">Увімкніть інтелектуальне трасування, щоб завантажити Unlimited-SVG (2,7 ГБ). Для кожного зображення може знадобитися кілька хвилин. Прозорі ділянки біліють. Перед повторним використанням SVG перевірте написи та дрібні деталі. Вимкніть інтелектуальне трасування, щоб налаштувати кольори та контури вручну.</string>
+    <string name="svg_analysis">Аналізуючи</string>
+    <string name="svg_generation">Генерація</string>
+    <string name="svg_generation_step">Крок %1$d</string>
 </resources>

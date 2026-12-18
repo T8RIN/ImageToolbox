@@ -10368,4 +10368,7 @@
     <string name="unlimited_svg">การติดตามอัจฉริยะ</string>
     <string name="unlimited_svg_sub">ใช้ Unlimited-SVG เพื่อจัดกลุ่มเส้นทางตามวัตถุ</string>
     <string name="help_tip_unlimited_svg">เปิดการติดตามอัจฉริยะเพื่อดาวน์โหลด Unlimited-SVG (2.7 GB) อาจใช้เวลาหลายนาทีต่อภาพ พื้นที่โปร่งใสเปลี่ยนเป็นสีขาว ตรวจสอบตัวอักษรและรายละเอียดเล็กๆ น้อยๆ ก่อนนำ SVG มาใช้ซ้ำ ปิดการติดตามอัจฉริยะเพื่อปรับสีและเส้นขอบด้วยตนเอง</string>
+    <string name="svg_analysis">กำลังวิเคราะห์</string>
+    <string name="svg_generation">กำลังสร้าง</string>
+    <string name="svg_generation_step">ขั้นตอนที่ %1$d</string>
 </resources>

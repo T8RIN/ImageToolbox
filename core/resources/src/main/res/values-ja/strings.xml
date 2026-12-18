@@ -10368,4 +10368,7 @@
     <string name="unlimited_svg">スマートトレース</string>
     <string name="unlimited_svg_sub">Unlimited-SVG を使用して、オブジェクトごとにパスをグループ化します。</string>
     <string name="help_tip_unlimited_svg">スマート トレースをオンにして、Unlimited-SVG (2.7 GB) をダウンロードします。画像ごとに数分かかる場合があります。透明な部分が白くなります。 SVG を再利用する前に、文字や細部を確認してください。色と輪郭を手動で調整するには、スマート トレースをオフにします。</string>
+    <string name="svg_analysis">分析中</string>
+    <string name="svg_generation">生成中</string>
+    <string name="svg_generation_step">ステップ %1$d</string>
 </resources>

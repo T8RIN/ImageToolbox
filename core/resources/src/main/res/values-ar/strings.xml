@@ -10373,4 +10373,7 @@
     <string name="unlimited_svg">التتبع الذكي</string>
     <string name="unlimited_svg_sub">استخدم Unlimited-SVG لتجميع المسارات حسب الكائن.</string>
     <string name="help_tip_unlimited_svg">قم بتشغيل التتبع الذكي لتنزيل Unlimited-SVG (2.7 جيجابايت). يمكن أن يستغرق الأمر عدة دقائق لكل صورة. تتحول المناطق الشفافة إلى اللون الأبيض. تحقق من الحروف والتفاصيل الصغيرة قبل إعادة استخدام SVG. قم بإيقاف تشغيل التتبع الذكي لضبط الألوان والخطوط يدويًا.</string>
+    <string name="svg_analysis">تحليل</string>
+    <string name="svg_generation">توليد</string>
+    <string name="svg_generation_step">الخطوة %1$d</string>
 </resources>

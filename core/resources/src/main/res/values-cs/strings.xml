@@ -10371,4 +10371,7 @@
     <string name="unlimited_svg">Chytré trasování</string>
     <string name="unlimited_svg_sub">Použijte Unlimited-SVG k seskupení cest podle objektu.</string>
     <string name="help_tip_unlimited_svg">Zapněte chytré sledování a stáhněte si Unlimited-SVG (2,7 GB). U jednoho obrázku to může trvat několik minut. Průhledné plochy zbělají. Před opětovným použitím SVG zkontrolujte nápisy a malé detaily. Chcete-li ručně upravit barvy a obrysy, vypněte inteligentní trasování.</string>
+    <string name="svg_analysis">Analýza</string>
+    <string name="svg_generation">Generování</string>
+    <string name="svg_generation_step">Krok %1$d</string>
 </resources>

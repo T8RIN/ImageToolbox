@@ -10369,4 +10369,7 @@
     <string name="unlimited_svg">Slimme tracering</string>
     <string name="unlimited_svg_sub">Gebruik Unlimited-SVG om paden op object te groeperen.</string>
     <string name="help_tip_unlimited_svg">Schakel Slimme tracering in om Unlimited-SVG (2,7 GB) te downloaden. Per afbeelding kan dit enkele minuten duren. Transparante gebieden worden wit. Controleer de letters en kleine details voordat u de SVG opnieuw gebruikt. Schakel Slim traceren uit om kleuren en contouren handmatig aan te passen.</string>
+    <string name="svg_analysis">Analyseren</string>
+    <string name="svg_generation">Genereren</string>
+    <string name="svg_generation_step">Stap %1$d</string>
 </resources>
