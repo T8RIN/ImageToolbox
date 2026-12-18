@@ -69,7 +69,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.Bookmark
 import com.t8rin.imagetoolbox.core.resources.icons.BookmarkRemove
 import com.t8rin.imagetoolbox.core.resources.icons.Close
 import com.t8rin.imagetoolbox.core.resources.icons.SearchOff
-import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalResourceManager
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.HelpIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
@@ -102,7 +101,7 @@ internal fun TextureSearchSheet(
 ) {
     var searchQuery by rememberSaveable(visible) { mutableStateOf("") }
     val textureNames = TextureFilterType.entries.associateWith {
-        packedStringResource(it.titleRes())
+        stringResource(it.titleRes())
     }
     var filteredTypes by remember {
         mutableStateOf(TextureFilterType.entries.toList())

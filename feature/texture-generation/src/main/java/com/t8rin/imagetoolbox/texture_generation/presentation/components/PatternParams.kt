@@ -22,7 +22,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.SeedSelector
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.texture_generation.domain.model.PatternPlacement
@@ -50,7 +49,7 @@ internal fun PatternParams(value: TextureParams, onValueChange: (TextureParams) 
             )
         }
         type.parameters.forEachIndexed { index, parameter ->
-            val title = packedStringResource(parameter.title)
+            val title = stringResource(parameter.title)
             val shape = if (!type.hasScale && index == type.parameters.lastIndex) {
                 ShapeDefaults.bottom
             } else ShapeDefaults.center
@@ -140,7 +139,7 @@ internal fun PatternParams(value: TextureParams, onValueChange: (TextureParams) 
             val twoAxes = type.placement == PatternPlacement.PhaseXY
             FloatParam(
                 value = params.phaseX,
-                title = packedStringResource(if (twoAxes) R.string.texture_phase_x else R.string.phase),
+                title = stringResource(if (twoAxes) R.string.texture_phase_x else R.string.phase),
                 range = 0f..1f,
                 onValueChange = { onValueChange(value.copy(patternParams = params.copy(phaseX = it))) },
                 shape = if (twoAxes) ShapeDefaults.center else ShapeDefaults.bottom
@@ -148,7 +147,7 @@ internal fun PatternParams(value: TextureParams, onValueChange: (TextureParams) 
             if (twoAxes) {
                 FloatParam(
                     value = params.phaseY,
-                    title = packedStringResource(R.string.texture_phase_y),
+                    title = stringResource(R.string.texture_phase_y),
                     range = 0f..1f,
                     onValueChange = { onValueChange(value.copy(patternParams = params.copy(phaseY = it))) },
                     shape = ShapeDefaults.bottom

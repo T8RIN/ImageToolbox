@@ -54,6 +54,10 @@ gradlePlugin {
             id = "image.toolbox.library"
             implementationClass = "ImageToolboxLibraryPlugin"
         }
+        register("imageToolboxPackedStrings") {
+            id = "image.toolbox.packed.strings"
+            implementationClass = "ImageToolboxPackedStringsPlugin"
+        }
         register("imageToolboxTests") {
             id = "image.toolbox.tests"
             implementationClass = "ImageToolboxTestsPlugin"

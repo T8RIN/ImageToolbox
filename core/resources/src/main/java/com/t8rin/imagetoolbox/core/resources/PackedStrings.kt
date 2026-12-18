@@ -19,58 +19,76 @@ package com.t8rin.imagetoolbox.core.resources
 
 import android.content.Context
 import android.content.res.Resources
+import android.os.LocaleList
 import android.util.LruCache
-import android.util.TypedValue
+import android.util.SparseArray
+import androidx.annotation.RawRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.platform.LocalResources
 import com.t8rin.imagetoolbox.core.resources.utils.openDecodedRawResource
-import org.json.JSONArray
 
-private val helpStrings = LruCache<Pair<Int, String>, JSONArray>(4)
-private val textureStrings = LruCache<Pair<Int, String>, JSONArray>(4)
-
-fun Context.getPackedString(
-    @StringRes id: Int
-): String = resources.getPackedString(id)
-
-fun Context.getPackedString(
-    @StringRes id: Int,
-    vararg formatArgs: Any
-): String = String.format(resources.configuration.locales[0], getPackedString(id), *formatArgs)
-
-private fun Resources.getPackedString(
-    @StringRes id: Int
-): String {
-    val value = getString(id)
-    val raw = when {
-        value.startsWith("help_text_") -> R.raw.help_texts
-        value.startsWith("texture_text_") -> R.raw.texture_texts
-        else -> return value
-    }
-    val index = value.substringAfterLast('_').toIntOrNull() ?: return value
-
-    val resource = TypedValue().also { getValue(raw, it, true) }
-    val key = resource.assetCookie to resource.string.toString()
-    val cache = if (raw == R.raw.help_texts) helpStrings else textureStrings
-    val strings = synchronized(cache) {
-        cache[key] ?: openDecodedRawResource(raw).bufferedReader().use {
-            JSONArray(it.readText())
-        }.also { cache.put(key, it) }
-    }
-
-    return strings.getString(index)
+private val translations = object : LruCache<LocaleList, Translations>(4) {
+    override fun create(key: LocaleList) = Translations()
 }
+
+private class Translations {
+    private val resolved = SparseArray<String>()
+    private val ui = StringTable(R.raw.ui_texts)
+    private val help = StringTable(R.raw.help_texts)
+    private val texture = StringTable(R.raw.texture_texts)
+    private val reference = StringTable(R.raw.reference_texts)
+
+    fun get(resources: Resources, @StringRes id: Int): String {
+        synchronized(resolved) { resolved[id] }?.let { return it }
+
+        val value = resources.getText(id).toString()
+        if (value.length != 2) return value
+        val table = when (value[0]) {
+            '\uE000' -> ui
+            '\uE001' -> help
+            '\uE002' -> texture
+            '\uE003' -> reference
+            else -> return value
+        }
+        val text = table.get(resources, value[1] - '\uE000')
+        synchronized(resolved) { resolved.put(id, text) }
+        return text
+    }
+}
+
+private class StringTable(@RawRes private val raw: Int) {
+    private var strings: List<String>? = null
+
+    @Synchronized
+    fun get(resources: Resources, index: Int): String {
+        val texts = strings ?: resources.openDecodedRawResource(raw).use {
+            it.readBytes().decodeToString().split('\u0000')
+        }.also { strings = it }
+        return texts[index]
+    }
+}
+
+// Entry points for ImageToolboxPackedStringsPlugin. Keep the JVM signatures in sync.
+internal fun Context.getPackedString(@StringRes id: Int): String =
+    resources.getPackedString(id)
+
+internal fun Context.getPackedString(@StringRes id: Int, args: Array<out Any?>): String =
+    resources.getPackedString(id, args)
+
+internal fun Resources.getPackedString(@StringRes id: Int): String =
+    translations[configuration.locales].get(this, id)
+
+internal fun Resources.getPackedString(@StringRes id: Int, args: Array<out Any?>): String =
+    String.format(configuration.locales[0], getPackedString(id), *args)
 
 @Composable
-fun packedStringResource(
-    @StringRes id: Int
-): String {
-    val context = LocalContext.current
-    val configuration = LocalConfiguration.current
-    return remember(context, configuration, id) {
-        context.getPackedString(id)
-    }
-}
+@ReadOnlyComposable
+internal fun packedStringResource(@StringRes id: Int): String =
+    LocalResources.current.getPackedString(id)
+
+@Composable
+@ReadOnlyComposable
+internal fun packedStringResource(@StringRes id: Int, args: Array<out Any?>): String =
+    LocalResources.current.getPackedString(id, args)

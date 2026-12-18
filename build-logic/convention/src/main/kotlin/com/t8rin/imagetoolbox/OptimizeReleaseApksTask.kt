@@ -27,6 +27,7 @@ import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.Internal
+import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
@@ -49,6 +50,11 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
     @get:PathSensitive(PathSensitivity.NONE)
     abstract val zipalign: RegularFileProperty
 
+    @get:Optional
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val sevenZip: RegularFileProperty
+
     @get:Internal
     abstract val transformationRequest: Property<ArtifactTransformationRequest<OptimizeReleaseApksTask>>
 
@@ -57,6 +63,11 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
 
     @TaskAction
     fun optimize() {
+        val executable = sevenZip.orNull?.asFile
+        if (executable == null) {
+            logger.warn("7-Zip not found in PATH, skipping APK recompression")
+        }
+
         transformationRequest.get().submit(this) { artifact ->
             val input = File(artifact.outputFile)
             val output = outputDirectory.file(input.name).get().asFile
@@ -67,12 +78,40 @@ abstract class OptimizeReleaseApksTask : DefaultTask() {
                 logger.lifecycle("Preserving already signed APK: ${input.name}")
                 input.copyTo(output, overwrite = true)
             } else {
-                execOperations.exec {
-                    commandLine(zipalign.get().asFile, "-P", "16", "-f", "4", input, output)
+                val directory = temporaryDir.resolve(input.nameWithoutExtension)
+                try {
+                    val apk = executable?.let { repack(input, directory, it) } ?: input
+                    execOperations.exec {
+                        commandLine(zipalign.get().asFile, "-P", "16", "-f", "4", apk, output)
+                    }
+                } finally {
+                    directory.deleteRecursively()
                 }
                 logger.lifecycle("${input.name}: saved ${(input.length() - output.length()) / 1024} KiB")
             }
             output
         }
+    }
+
+    private fun repack(
+        input: File,
+        directory: File,
+        executable: File
+    ): File {
+        directory.deleteRecursively()
+        val apk = input.copyTo(directory.resolve(input.name))
+        val entries = listOf("classes*.dex", "lib/*/*.so")
+
+        execOperations.exec {
+            workingDir(directory)
+            commandLine(executable, "x", "-bso0", apk)
+            args(entries)
+        }
+        execOperations.exec {
+            workingDir(directory)
+            commandLine(executable, "a", "-bso0", "-tzip", "-mm=Deflate", "-mx=5", "-mtc=off", apk)
+            args(entries)
+        }
+        return apk
     }
 }

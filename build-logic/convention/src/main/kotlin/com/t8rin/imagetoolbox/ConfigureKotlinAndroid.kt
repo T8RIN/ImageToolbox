@@ -83,6 +83,7 @@ internal fun Project.configureKotlinAndroid(
         }
     }
 
+    pluginManager.apply("image.toolbox.packed.strings")
     configureKotlin<KotlinAndroidProjectExtension>()
 
     dependencies {

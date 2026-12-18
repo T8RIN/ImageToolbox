@@ -49,6 +49,13 @@ android {
 
     androidResources {
         generateLocaleConfig = true
+        localeFilters += "en"
+        val resources = rootProject.file("core/resources/src/main/res")
+        for (directory in resources.listFiles().orEmpty()) {
+            if (directory.name.startsWith("values-") && directory.resolve("strings.xml").isFile) {
+                localeFilters += directory.name.removePrefix("values-")
+            }
+        }
     }
 
     flavorDimensions += "app"
@@ -171,6 +178,14 @@ baselineProfile {
 }
 
 androidComponents {
+    val sevenZipExecutable = providers.environmentVariable("PATH").map { path ->
+        path.split(File.pathSeparator)
+            .flatMap { directory ->
+                listOf("7zz", "7z", "7z.exe").map { File(directory, it) }
+            }
+            .firstOrNull { it.isFile && it.canExecute() }
+    }
+
     onVariants(selector().withBuildType("release")) { variant ->
         variant.packaging.jniLibs.keepDebugSymbols.set(emptySet())
         val buildToolsVersion = android.buildToolsVersion
@@ -184,6 +199,7 @@ androidComponents {
             "optimize${variant.name.replaceFirstChar(Char::uppercase)}Apks"
         ) {
             description = "Compresses and aligns unsigned ${variant.name} APKs before signing."
+            sevenZip.fileProvider(sevenZipExecutable)
             zipalign.set(sdkComponents.sdkDirectory.map { sdk ->
                 sdk.file("build-tools/$buildToolsVersion/$executable")
             })

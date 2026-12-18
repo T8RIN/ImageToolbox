@@ -18,7 +18,6 @@
 package com.t8rin.imagetoolbox
 
 import com.android.aaptcompiler.XmlStringBuilder
-import groovy.json.JsonGenerator
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.FileSystemOperations
@@ -68,6 +67,7 @@ abstract class GenerateHelpResourcesTask : DefaultTask() {
                 val strings = document.getElementsByTagName("string")
                 val packed = (0 until strings.length)
                     .map { strings.item(it) as Element }
+                    .filterNot { it.getAttribute("translatable") == "false" }
                     .groupBy { PackedStrings.forName(it.getAttribute("name")) }
                 val values = PackedStrings.entries.associateWith { group ->
                     val elements = packed[group].orEmpty()
@@ -81,7 +81,7 @@ abstract class GenerateHelpResourcesTask : DefaultTask() {
                     elements.forEachIndexed { index, element ->
                         if (folder.name == "values") {
                             // Keep R.string IDs for texts stored in raw resources.
-                            element.textContent = "${group.indexPrefix}$index"
+                            element.textContent = group.marker(index)
                             element.setAttribute("translatable", "false")
                             element.removeAttribute("formatted")
                         } else {
@@ -98,29 +98,56 @@ abstract class GenerateHelpResourcesTask : DefaultTask() {
             }.toMap()
 
         val fallback = checkNotNull(translations["values"])
-        val json = JsonGenerator.Options().disableUnicodeEscaping().build()
         translations.forEach { (qualifiers, values) ->
             val raw = directory.resolve(qualifiers.replaceFirst("values", "raw"))
             raw.mkdirs()
             fallback.forEach { (group, defaults) ->
                 val localized = values.getValue(group)
                 val texts = defaults.map { (name, text) -> localized[name] ?: text }
-                raw.resolve(group.fileName).writeText(json.toJson(texts))
+                check(texts.none { '\u0000' in it })
+                raw.resolve(group.fileName).writeText(texts.joinToString("\u0000"))
             }
         }
     }
 
-    private enum class PackedStrings(val fileName: String, val indexPrefix: String) {
-        Help("help_texts.json", "help_text_"),
-        Texture("texture_texts.json", "texture_text_");
+    internal enum class PackedStrings(val fileName: String, private val prefix: Char) {
+        Ui("ui_texts.txt", '\uE000'),
+        Help("help_texts.txt", '\uE001'),
+        Texture("texture_texts.txt", '\uE002'),
+        Reference("reference_texts.txt", '\uE003');
+
+        // Two private-use characters let the runtime read the table and index without parsing.
+        fun marker(index: Int): String {
+            check(index < 0x1900) { "Too many strings in $fileName" }
+            return "$prefix${'\uE000' + index}"
+        }
 
         companion object {
             fun forName(name: String): PackedStrings? = when {
+                // Framework labels, layout attributes and Toast bypass getString calls in our code.
+                name in frameworkStrings -> null
                 name.startsWith("help_tip_") || name.startsWith("filter_help_") -> Help
-                name == "texture_generation" || name == "texture_generation_sub" -> null
+                name == "texture_generation" || name == "texture_generation_sub" -> Ui
                 name.startsWith("texture_") -> Texture
-                else -> null
+                name.startsWith("filename_pattern_help_") || name.startsWith("search_keywords_") -> Reference
+                name == "model_already_downloaded" || name == "model_successfully_imported" ||
+                        name == "model_download_required_sub" || name.startsWith("model_ram_") -> Ui
+
+                name.startsWith("model_") -> Reference
+                else -> Ui
             }
+
+            private val frameworkStrings = setOf(
+                "pick_color", "edit_screenshot", "screenshot", "qr_code", "document_scanner",
+                "recognize_text", "resize_and_convert", "generate_palette", "image_with_cropper",
+                "media_picker_selection_too_large",
+                // The separate benchmark APK looks these up through PackageManager.
+                "app_background", "app_background_photo", "app_theme_colors", "app_themes",
+                "app_theme_add", "app_theme_start_from_scratch", "close", "customization",
+                "dismiss_forever", "donation", "edit", "group", "image_toolbox_in_telegram",
+                "ok", "pick_image", "settings", "single_edit", "single_edit_sub", "understood",
+                "zoom", "create", "image", "tools"
+            )
         }
     }
 }

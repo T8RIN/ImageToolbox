@@ -22,6 +22,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     id("com.android.test")
+    id("image.toolbox.packed.strings")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 

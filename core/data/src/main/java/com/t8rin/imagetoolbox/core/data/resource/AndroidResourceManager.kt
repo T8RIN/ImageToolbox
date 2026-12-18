@@ -21,7 +21,6 @@ import android.content.Context
 import android.content.res.Configuration
 import android.util.LruCache
 import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
-import com.t8rin.imagetoolbox.core.resources.getPackedString
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Locale
 import javax.inject.Inject
@@ -34,23 +33,23 @@ internal class AndroidResourceManager @Inject constructor(
 
     override fun getString(
         resId: Int
-    ): String = context.getPackedString(resId)
+    ): String = context.getString(resId)
 
     override fun getString(
         resId: Int,
         vararg formatArgs: Any
-    ): String = context.getPackedString(resId, *formatArgs)
+    ): String = context.getString(resId, *formatArgs)
 
     override fun getStringLocalized(
         resId: Int,
         language: String
-    ): String = localizedContext(language).getPackedString(resId)
+    ): String = localizedContext(language).getString(resId)
 
     override fun getStringLocalized(
         resId: Int,
         language: String,
         vararg formatArgs: Any
-    ): String = localizedContext(language).getPackedString(resId, *formatArgs)
+    ): String = localizedContext(language).getString(resId, *formatArgs)
 
     private fun localizedContext(language: String): Context =
         localizedContexts[language] ?: context.createConfigurationContext(

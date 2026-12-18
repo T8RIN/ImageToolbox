@@ -26,7 +26,7 @@ plugins {
 
 val helpResourcesDirectory = layout.buildDirectory.dir("generated/helpResources/res")
 val generateHelpResources = tasks.register<GenerateHelpResourcesTask>("generateHelpResources") {
-    description = "Generates localized help and texture resources from Weblate strings."
+    description = "Generates localized string tables from Weblate strings."
     sourceDirectory.set(layout.projectDirectory.dir("src/main/res"))
     outputDirectory.set(helpResourcesDirectory)
 }
@@ -35,7 +35,7 @@ androidComponents.onVariants(androidComponents.selector().withBuildType("release
     val compressResources = tasks.register<CompressReleaseResourcesTask>(
         "compress${variant.name.replaceFirstChar(Char::uppercase)}Resources"
     ) {
-        description = "Compresses help and texture texts for ${variant.name}."
+        description = "Compresses localized texts for ${variant.name}."
         sourceDirectory.set(generateHelpResources.flatMap { it.outputDirectory })
         outputDirectory.set(layout.buildDirectory.dir("generated/compressedResources/${variant.name}"))
     }

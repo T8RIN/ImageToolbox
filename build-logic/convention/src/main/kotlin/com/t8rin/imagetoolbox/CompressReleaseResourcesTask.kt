@@ -45,7 +45,10 @@ abstract class CompressReleaseResourcesTask : DefaultTask() {
         output.deleteRecursively()
 
         val options = LZMA2Options(6).apply { dictSize = 1 shl 20 }
-        val packedResources = setOf("help_texts.json", "texture_texts.json")
+        // Let Android inflate the frequently used UI table directly from the APK.
+        val packedResources = GenerateHelpResourcesTask.PackedStrings.entries
+            .filterNot { it == GenerateHelpResourcesTask.PackedStrings.Ui }
+            .map { it.fileName }
         source.walkTopDown().filter { file ->
             file.isFile && file.name in packedResources
         }.forEach { file ->

@@ -32,7 +32,6 @@ import androidx.compose.ui.res.stringResource
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Info
-import com.t8rin.imagetoolbox.core.resources.packedStringResource
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
@@ -74,11 +73,11 @@ fun HelpDialog(
         icon = {
             Icon(imageVector = Icons.Outlined.Info, contentDescription = null)
         },
-        title = { Text(packedStringResource(title)) },
+        title = { Text(stringResource(title)) },
         text = {
             val scrollState = rememberScrollState()
             Text(
-                text = packedStringResource(description),
+                text = stringResource(description),
                 modifier = Modifier
                     .fillMaxWidth()
                     .fadingEdges(
