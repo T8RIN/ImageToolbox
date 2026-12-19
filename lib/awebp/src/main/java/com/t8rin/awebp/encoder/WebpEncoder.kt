@@ -25,6 +25,7 @@ import android.graphics.Rect
 import android.os.Build
 import android.util.Log
 import androidx.annotation.WorkerThread
+import androidx.core.graphics.createBitmap
 import com.github.penfeizhou.animation.gif.decode.ApplicationExtension
 import com.github.penfeizhou.animation.gif.decode.ColorTable
 import com.github.penfeizhou.animation.gif.decode.GifFrame
@@ -100,11 +101,7 @@ internal class WebpEncoder {
                 writer.reset(frame.frameWidth * frame.frameHeight)
                 val pixels = writer.asIntArray()
                 frame.encode(pixels, 1)
-                val bitmap = Bitmap.createBitmap(
-                    frame.frameWidth,
-                    frame.frameHeight,
-                    Bitmap.Config.ARGB_8888
-                )
+                val bitmap = createBitmap(frame.frameWidth, frame.frameHeight)
                 bitmap.copyPixelsFromBuffer(writer.asBuffer().rewind())
                 frameInfoList.add(
                     FrameInfo(
@@ -194,6 +191,11 @@ internal class WebpEncoder {
         return bytes.copyOf(writer.position())
     }
 
+    private val webpFormat: CompressFormat
+        get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            if (quality == 100) CompressFormat.WEBP_LOSSLESS else CompressFormat.WEBP_LOSSY
+        } else CompressFormat.WEBP
+
     private val sharedColorProfile: ByteArray?
         get() {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || frameInfoList.isEmpty()) return null
@@ -204,10 +206,10 @@ internal class WebpEncoder {
                 if (space != frame.bitmap.colorSpace) return null
             }
 
-            val sample = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888, false, space)
+            val sample = createBitmap(1, 1, hasAlpha = false, colorSpace = space)
             try {
                 outputStream.reset()
-                if (!sample.compress(CompressFormat.WEBP, quality, outputStream)) return null
+                if (!sample.compress(webpFormat, quality, outputStream)) return null
                 val data = outputStream.toByteArray()
                 val reader = WebPReader(ByteBufferReader(ByteBuffer.wrap(data)))
                 for (chunk in WebPParser.parse(reader)) {
@@ -232,11 +234,7 @@ internal class WebpEncoder {
             val colorSpace = source.colorSpace
             if (colorSpace != null && !colorSpace.isSrgb) {
                 // Animation frame chunks share one color space. This writer uses sRGB.
-                frame = Bitmap.createBitmap(
-                    source.width,
-                    source.height,
-                    Bitmap.Config.ARGB_8888
-                )
+                frame = createBitmap(source.width, source.height)
                 Canvas(frame).drawBitmap(
                     source, null,
                     Rect(0, 0, source.width, source.height), null
@@ -244,7 +242,7 @@ internal class WebpEncoder {
             }
         }
         try {
-            if (!frame.compress(CompressFormat.WEBP, quality, outputStream)) {
+            if (!frame.compress(webpFormat, quality, outputStream)) {
                 Log.e(TAG, "error in encode frame")
                 return 0
             }
@@ -335,7 +333,7 @@ internal class WebpEncoder {
         }
 
         private fun checkInterrupted() {
-            if (Thread.currentThread().isInterrupted()) {
+            if (Thread.currentThread().isInterrupted) {
                 throw CancellationException("WebP encoding interrupted")
             }
         }

@@ -21,6 +21,8 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
 import android.os.ParcelFileDescriptor
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.set
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.radzivon.bartoshyk.avif.coder.AvifEncodingOptions
@@ -52,7 +54,7 @@ class IsoBmffExifInstrumentedTest {
                             file,
                             ParcelFileDescriptor.MODE_READ_WRITE
                         ).use { descriptor ->
-                            val exif = ExifInterface(descriptor.getFileDescriptor())
+                            val exif = ExifInterface(descriptor.fileDescriptor)
                             exif.setAttribute(ExifInterface.TAG_DATETIME_ORIGINAL, date)
                             exif.setAttribute(
                                 ExifInterface.TAG_OFFSET_TIME_ORIGINAL,
@@ -120,8 +122,8 @@ class IsoBmffExifInstrumentedTest {
                                 decoded.height.toLong()
                             )
                             Assert.assertArrayEquals(
-                                Companion.pixels(original),
-                                Companion.pixels(decoded)
+                                pixels(original),
+                                pixels(decoded)
                             )
                         } finally {
                             decoded!!.recycle()
@@ -154,11 +156,11 @@ class IsoBmffExifInstrumentedTest {
 }
 
 internal fun File.writeTestImage() {
-    val image = Bitmap.createBitmap(64, 48, Bitmap.Config.ARGB_8888)
+    val image = createBitmap(64, 48)
     try {
         for (y in 0 until image.height) {
             for (x in 0 until image.width) {
-                image.setPixel(x, y, android.graphics.Color.rgb(x * 4, y * 5, (x + y) * 2))
+                image[x, y] = android.graphics.Color.rgb(x * 4, y * 5, (x + y) * 2)
             }
         }
         val coder = Coder()

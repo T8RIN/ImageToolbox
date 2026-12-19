@@ -18,6 +18,7 @@
 package com.t8rin.psd
 
 import android.graphics.Color
+import androidx.core.graphics.get
 import androidx.test.platform.app.InstrumentationRegistry
 import coil3.ImageLoader
 import coil3.decode.DataSource
@@ -52,8 +53,8 @@ class PsdDecoderTest {
             write(byteArrayOf(-1, 0, 0, -1, 0, 0, 0, 0))
         }
         val bitmap = checkNotNull(decode(psd))
-        assertEquals(Color.RED, bitmap.getPixel(0, 0))
-        assertEquals(Color.GREEN, bitmap.getPixel(1, 0))
+        assertEquals(Color.RED, bitmap[0, 0])
+        assertEquals(Color.GREEN, bitmap[1, 0])
     }
 
     @Test
@@ -62,8 +63,8 @@ class PsdDecoderTest {
             write(byteArrayOf(-1, -1, 127, -1, 127, -1, -128, 0))
         }
         val bitmap = checkNotNull(decode(psd))
-        assertEquals(Color.argb(128, 255, 0, 0), bitmap.getPixel(0, 0))
-        assertEquals(Color.TRANSPARENT, bitmap.getPixel(1, 0))
+        assertEquals(Color.argb(128, 255, 0, 0), bitmap[0, 0])
+        assertEquals(Color.TRANSPARENT, bitmap[1, 0])
     }
 
     @Test
@@ -72,7 +73,7 @@ class PsdDecoderTest {
             repeat(3) { writeInt(3) }
             for (value in listOf(255, 0, 255)) write(byteArrayOf(-128, -1, value.toByte()))
         }
-        assertEquals(Color.MAGENTA, checkNotNull(decode(psb)).getPixel(1, 0))
+        assertEquals(Color.MAGENTA, checkNotNull(decode(psb))[1, 0])
         psb[psb.size - 2] = -2
         assertNull(decode(psb))
     }
@@ -87,8 +88,8 @@ class PsdDecoderTest {
             writeInt(0)
         }
         val bitmap = checkNotNull(decode(psd))
-        assertEquals(Color.RED, bitmap.getPixel(0, 0))
-        assertEquals(Color.GREEN, bitmap.getPixel(1, 0))
+        assertEquals(Color.RED, bitmap[0, 0])
+        assertEquals(Color.GREEN, bitmap[1, 0])
     }
 
     @Test
@@ -99,8 +100,8 @@ class PsdDecoderTest {
             write(byteArrayOf(0, 63, -63, -128, -128, 0, 0, 0))
         }
         val bitmap = checkNotNull(decode(psd))
-        assertEquals(Color.RED, bitmap.getPixel(0, 0))
-        assertEquals(Color.BLUE, bitmap.getPixel(1, 0))
+        assertEquals(Color.RED, bitmap[0, 0])
+        assertEquals(Color.BLUE, bitmap[1, 0])
     }
 
     @Test
@@ -108,7 +109,7 @@ class PsdDecoderTest {
         val psd = image(compression = 2) { write(byteArrayOf(-1, 0, 0, -1, 0, 0)) }
         val bitmap = checkNotNull(decode(psd, Size(1, 1)))
         assertEquals(1, bitmap.width)
-        assertEquals(Color.rgb(128, 128, 0), bitmap.getPixel(0, 0))
+        assertEquals(Color.rgb(128, 128, 0), bitmap[0, 0])
         assertNull(decode(psd.copyOf(30)))
     }
 
@@ -123,16 +124,16 @@ class PsdDecoderTest {
             writeFloat(1f)
         }
         val bitmap = checkNotNull(decode(psd))
-        assertEquals(Color.argb(128, 0, 0, 0), bitmap.getPixel(0, 0))
-        assertEquals(Color.WHITE, bitmap.getPixel(1, 0))
+        assertEquals(Color.argb(128, 0, 0, 0), bitmap[0, 0])
+        assertEquals(Color.WHITE, bitmap[1, 0])
     }
 
     @Test
     fun independentChannelsShowTheFirstPlate() {
         val psd = image(mode = 7) { write(byteArrayOf(0, -1, -1, 0, 0, 0)) }
         val bitmap = checkNotNull(decode(psd))
-        assertEquals(Color.BLACK, bitmap.getPixel(0, 0))
-        assertEquals(Color.WHITE, bitmap.getPixel(1, 0))
+        assertEquals(Color.BLACK, bitmap[0, 0])
+        assertEquals(Color.WHITE, bitmap[1, 0])
     }
 
     @Test
@@ -145,8 +146,8 @@ class PsdDecoderTest {
         val psd = image(mode = 2, channels = 1, palette = palette) {
             write(byteArrayOf(0, 2))
         }
-        assertEquals(Color.RED, checkNotNull(decode(psd)).getPixel(0, 0))
-        assertEquals(Color.BLUE, checkNotNull(decode(psd, Size(1, 1))).getPixel(0, 0))
+        assertEquals(Color.RED, checkNotNull(decode(psd))[0, 0])
+        assertEquals(Color.BLUE, checkNotNull(decode(psd, Size(1, 1)))[0, 0])
     }
 
     @Test
@@ -184,8 +185,8 @@ class PsdDecoderTest {
             }
         }.toByteArray()
         val bitmap = checkNotNull(decode(image(layers = layers) {}))
-        assertEquals(Color.TRANSPARENT, bitmap.getPixel(0, 0))
-        assertEquals(Color.argb(128, 255, 0, 0), bitmap.getPixel(1, 0))
+        assertEquals(Color.TRANSPARENT, bitmap[0, 0])
+        assertEquals(Color.argb(128, 255, 0, 0), bitmap[1, 0])
     }
 
     private fun decode(bytes: ByteArray, size: Size = Size.ORIGINAL) = runBlocking {

@@ -21,6 +21,8 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.drawable.BitmapDrawable
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.get
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import coil3.DrawableImage
@@ -68,7 +70,7 @@ class AnimatedPngDecoderFactoryTest {
 
     @Test
     fun repetitionsAndLongDelaysRoundTripWithoutRepeatingStreamedFrames() = runBlocking {
-        val frame = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888)
+        val frame = createBitmap(4, 4)
         try {
             for (plays in listOf(0, 1, 3)) {
                 val output = ByteArrayOutputStream()
@@ -111,8 +113,8 @@ class AnimatedPngDecoderFactoryTest {
     fun frameMustFitInsideCanvasIncludingOffsets() {
         val output = ByteArrayOutputStream()
         val encoder = ApngEncoder(output, 4, 4, 2)
-        val canvas = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888)
-        val patch = Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888)
+        val canvas = createBitmap(4, 4)
+        val patch = createBitmap(2, 2)
         try {
             assertThrows(InvalidFrameSizeException::class.java) { encoder.writeFrame(patch) }
             encoder.writeFrame(canvas)
@@ -172,7 +174,7 @@ class AnimatedPngDecoderFactoryTest {
 
     @Test
     fun staticPngKeepsOriginalPixelsAndSamplesThumbnails() = runBlocking {
-        val source = Bitmap.createBitmap(2048, 1536, Bitmap.Config.ARGB_8888)
+        val source = createBitmap(2048, 1536)
         val row = IntArray(source.width) { x ->
             if (x < source.width / 2) Color.argb(128, 255, 0, 0) else Color.BLUE
         }
@@ -200,8 +202,8 @@ class AnimatedPngDecoderFactoryTest {
                         assertTrue(bitmap.width in 64..128)
                         assertEquals(bitmap.width * 3 / 4, bitmap.height)
                         assertTrue((result as SuccessResult).isSampled)
-                        assertEquals(expected.getPixel(10, 10), bitmap.getPixel(2, 2))
-                        assertEquals(Color.BLUE, bitmap.getPixel(bitmap.width - 2, 2))
+                        assertEquals(expected[10, 10], bitmap[2, 2])
+                        assertEquals(Color.BLUE, bitmap[bitmap.width - 2, 2])
                     }
                 } finally {
                     bitmap.recycle()
@@ -221,7 +223,7 @@ class AnimatedPngDecoderFactoryTest {
         val durations = listOf(120, 230)
         colors.forEachIndexed { index, color ->
             val frame =
-                Bitmap.createBitmap(32, 16, Bitmap.Config.ARGB_8888).apply { eraseColor(color) }
+                createBitmap(32, 16).apply { eraseColor(color) }
             try {
                 encoder.writeFrame(frame, durations[index].toFloat())
             } finally {
@@ -245,7 +247,7 @@ class AnimatedPngDecoderFactoryTest {
                     assertEquals(if (size == Size.ORIGINAL) 32 else 8, frame.width)
                     assertEquals(frame.width / 2, frame.height)
                     assertEquals(durations[index], drawable.getDuration(index))
-                    assertEquals(colors[index], frame.getPixel(2, 2))
+                    assertEquals(colors[index], frame[2, 2])
                     frame.recycle()
                 }
             }

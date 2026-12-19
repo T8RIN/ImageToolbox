@@ -24,6 +24,9 @@ import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
+import androidx.core.graphics.ColorUtils
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.withSave
 import coil3.request.Options
 import coil3.request.bitmapConfig
 import coil3.size.Scale
@@ -301,12 +304,12 @@ internal class PsdReader(private val file: File) {
         }
         var offset = filePointer
         require(w.toLong() * h <= 64L * 1024 * 1024)
-        val result = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val result = createBitmap(w, h)
         val canvas = Canvas(result)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         val clip = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
         var group: Layer? = null
-        for ((index, layer) in layers.withIndex()) {
+        for ([index, layer] in layers.withIndex()) {
             if (Thread.interrupted()) throw InterruptedException()
             val rect = layer.bounds
             val info = layer.info
@@ -324,7 +327,7 @@ internal class PsdReader(private val file: File) {
                     layer.channels.any { it.first == -1 }
                 )
             } else null
-            for ((id, length) in layer.channels) {
+            for ([id, length] in layer.channels) {
                 require(length in 0..layerEnd - offset)
                 if (pixels != null && id in -1 until colors && length > 2) {
                     readChannels(
@@ -364,22 +367,22 @@ internal class PsdReader(private val file: File) {
                 val fill = info.fill
                 if (pixels != null) {
                     val bitmap = pixels.bitmap(config, merged = false)
-                    canvas.save()
-                    if (path != null) canvas.clipPath(path)
-                    canvas.drawBitmap(
-                        bitmap,
-                        (rect.left * scale).toFloat(),
-                        (rect.top * scale).toFloat(),
-                        paint
-                    )
-                    canvas.restore()
+                    canvas.withSave {
+                        if (path != null) clipPath(path)
+                        drawBitmap(
+                            bitmap,
+                            (rect.left * scale).toFloat(),
+                            (rect.top * scale).toFloat(),
+                            paint
+                        )
+                    }
                     bitmap.recycle()
                 } else if (path != null && fill != null) {
                     val overlay = info.overlay
                     paint.color = if (overlay != null && (group != layer ||
                             !info.blendClipped && info.blendInterior)
                     ) {
-                        androidx.core.graphics.ColorUtils.compositeColors(overlay, fill)
+                        ColorUtils.compositeColors(overlay, fill)
                     } else fill
                     paint.alpha = layer.opacity
                     canvas.drawPath(path, paint)

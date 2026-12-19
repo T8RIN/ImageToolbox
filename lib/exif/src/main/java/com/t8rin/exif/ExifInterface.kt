@@ -358,7 +358,7 @@ class ExifInterface {
     private fun getExifAttribute(tag: String): ExifAttribute? {
         var tag = tag
         // Maintain compatibility.
-        if (TAG_ISO_SPEED_RATINGS == tag) {
+        if (LEGACY_ISO_SPEED_RATINGS == tag) {
             if (DEBUG) {
                 Log.d(
                     TAG, "getExifAttribute: Replacing TAG_ISO_SPEED_RATINGS with "
@@ -412,16 +412,17 @@ class ExifInterface {
                 Log.w(TAG, "GPS Timestamp format is not rational. format=" + attribute.format)
                 return null
             }
-            val array = attribute.getValue(mExifByteOrder) as Array<Rational?>?
+            val array = attribute.getValue(mExifByteOrder) as? Array<*>
             if (array == null || array.size != 3) {
                 Log.w(TAG, "Invalid GPS Timestamp array. array=" + array.contentToString())
                 return null
             }
+            fun component(index: Int): Int {
+                val value = array[index] as Rational
+                return (value.numerator.toFloat() / value.denominator).toInt()
+            }
             return String.format(
-                "%02d:%02d:%02d",
-                (array[0]!!.numerator.toFloat() / array[0]!!.denominator).toInt(),
-                (array[1]!!.numerator.toFloat() / array[1]!!.denominator).toInt(),
-                (array[2]!!.numerator.toFloat() / array[2]!!.denominator).toInt()
+                Locale.getDefault(), "%02d:%02d:%02d", component(0), component(1), component(2)
             )
         } else if (RATIONAL_TAGS_HANDLED_AS_DECIMALS_FOR_COMPATIBILITY.contains(tag)) {
             // Convert the rational values to the custom formats for backwards compatibility.
@@ -498,12 +499,11 @@ class ExifInterface {
         return false
     }
 
-    @Suppress("deprecation")
     fun setAttribute(tag: String, value: String?) {
         var tag = tag
         var value = value
         // Maintain compatibility.
-        if (TAG_ISO_SPEED_RATINGS == tag) {
+        if (LEGACY_ISO_SPEED_RATINGS == tag) {
             if (DEBUG) {
                 Log.d(
                     TAG, "setAttribute: Replacing TAG_ISO_SPEED_RATINGS with "
@@ -2263,7 +2263,7 @@ class ExifInterface {
             }
             val retriever = MediaMetadataRetriever()
             try {
-                ExifInterfaceUtils.Api23Impl.setDataSource(retriever, object : MediaDataSource() {
+                retriever.setDataSource(object : MediaDataSource() {
                     var mPosition: Long = 0
 
                     @Throws(IOException::class)
@@ -2319,12 +2319,12 @@ class ExifInterface {
                         return -1
                     }
                 })
-                val exifOffsetStr = retriever.extractMetadata(
-                    MediaMetadataRetriever.METADATA_KEY_EXIF_OFFSET
-                )
-                val exifLengthStr = retriever.extractMetadata(
-                    MediaMetadataRetriever.METADATA_KEY_EXIF_LENGTH
-                )
+                val exifOffsetStr = if (Build.VERSION.SDK_INT >= 29) {
+                    retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_EXIF_OFFSET)
+                } else null
+                val exifLengthStr = if (Build.VERSION.SDK_INT >= 29) {
+                    retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_EXIF_LENGTH)
+                } else null
                 val hasImage = retriever.extractMetadata(
                     MediaMetadataRetriever.METADATA_KEY_HAS_IMAGE
                 )
@@ -2405,12 +2405,12 @@ class ExifInterface {
                     mOffsetToExifData = offset
                     readExifSegment(bytes, IFD_TYPE_PRIMARY)
                 }
-                val xmpOffsetStr = retriever.extractMetadata(
-                    MediaMetadataRetriever.METADATA_KEY_XMP_OFFSET
-                )
-                val xmpLengthStr = retriever.extractMetadata(
-                    MediaMetadataRetriever.METADATA_KEY_XMP_LENGTH
-                )
+                val xmpOffsetStr = if (Build.VERSION.SDK_INT >= 31) {
+                    retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_XMP_OFFSET)
+                } else null
+                val xmpLengthStr = if (Build.VERSION.SDK_INT >= 31) {
+                    retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_XMP_LENGTH)
+                } else null
                 if (xmpOffsetStr != null && xmpLengthStr != null) {
                     val offset: Int = xmpOffsetStr.toInt()
                     val length: Int = xmpLengthStr.toInt()
@@ -4009,7 +4009,7 @@ class ExifInterface {
             val defaultCropSizeYAttribute: ExifAttribute?
             if (defaultCropSizeAttribute.format == IFD_FORMAT_URATIONAL) {
                 val defaultCropSizeValue =
-                    defaultCropSizeAttribute.getValue(mExifByteOrder) as Array<Rational?>?
+                    defaultCropSizeAttribute.getValue(mExifByteOrder) as? Array<*>
                 if (defaultCropSizeValue == null || defaultCropSizeValue.size != 2) {
                     Log.w(
                         TAG, "Invalid crop size values. cropSize="
@@ -4018,9 +4018,9 @@ class ExifInterface {
                     return
                 }
                 defaultCropSizeXAttribute =
-                    ExifAttribute.createURational(defaultCropSizeValue[0], mExifByteOrder)
+                    ExifAttribute.createURational(defaultCropSizeValue[0] as Rational, mExifByteOrder)
                 defaultCropSizeYAttribute =
-                    ExifAttribute.createURational(defaultCropSizeValue[1], mExifByteOrder)
+                    ExifAttribute.createURational(defaultCropSizeValue[1] as Rational, mExifByteOrder)
             } else {
                 val defaultCropSizeValue =
                     defaultCropSizeAttribute.getValue(mExifByteOrder) as IntArray?
@@ -5163,8 +5163,8 @@ class ExifInterface {
                     val usage: Int
                     val intention: Int
                     try {
-                        usage = parts[i].trim { it <= ' ' }.toInt()
-                        intention = parts[i + 1].trim { it <= ' ' }.toInt()
+                        usage = parts[i].trim().toInt()
+                        intention = parts[i + 1].trim().toInt()
                     } catch (exception: NumberFormatException) {
                         throw IllegalArgumentException(
                             "LearningOptOutIn contains a non-numeric value",
@@ -6219,12 +6219,14 @@ class ExifInterface {
          */
         const val TAG_SPECTRAL_SENSITIVITY: String = "SpectralSensitivity"
 
+        private const val LEGACY_ISO_SPEED_RATINGS = "ISOSpeedRatings"
+
         /**
          * @see .TAG_PHOTOGRAPHIC_SENSITIVITY
          *
          */
         @Deprecated("Use {@link #TAG_PHOTOGRAPHIC_SENSITIVITY} instead.")
-        const val TAG_ISO_SPEED_RATINGS: String = "ISOSpeedRatings"
+        const val TAG_ISO_SPEED_RATINGS: String = LEGACY_ISO_SPEED_RATINGS
 
         /**
          *
@@ -9317,7 +9319,7 @@ class ExifInterface {
                 for (item in values) {
                     val parsed: Int
                     try {
-                        parsed = item.trim { it <= ' ' }.toInt()
+                        parsed = item.trim().toInt()
                     } catch (exception: NumberFormatException) {
                         return false
                     }
@@ -9353,15 +9355,15 @@ class ExifInterface {
                 var pair: Array<String>?
                 pair = parts[0].split("/".toRegex()).toTypedArray()
                 val degrees: Double =
-                    pair[0].trim { it <= ' ' }.toDouble() / pair[1].trim { it <= ' ' }
+                    pair[0].trim().toDouble() / pair[1].trim()
                         .toDouble()
                 pair = parts[1].split("/".toRegex()).toTypedArray()
                 val minutes: Double =
-                    pair[0].trim { it <= ' ' }.toDouble() / pair[1].trim { it <= ' ' }
+                    pair[0].trim().toDouble() / pair[1].trim()
                         .toDouble()
                 pair = parts[2].split("/".toRegex()).toTypedArray()
                 val seconds: Double =
-                    pair[0].trim { it <= ' ' }.toDouble() / pair[1].trim { it <= ' ' }
+                    pair[0].trim().toDouble() / pair[1].trim()
                         .toDouble()
                 val result = degrees + (minutes / 60.0) + (seconds / 3600.0)
                 if ((ref == "S" || ref == "W")) {

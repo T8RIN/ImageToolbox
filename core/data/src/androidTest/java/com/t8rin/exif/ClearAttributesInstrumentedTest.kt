@@ -23,6 +23,8 @@ import android.graphics.Bitmap.CompressFormat
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.ParcelFileDescriptor
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.set
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.After
@@ -121,7 +123,7 @@ class ClearAttributesInstrumentedTest {
                 Assert.assertNotNull(file.name, after)
                 Assert.assertEquals(before!!.width.toLong(), after.width.toLong())
                 Assert.assertEquals(before.height.toLong(), after.height.toLong())
-                Assert.assertArrayEquals(file.name, Companion.pixels(before), pixels(after))
+                Assert.assertArrayEquals(file.name, pixels(before), pixels(after))
             } finally {
                 before!!.recycle()
                 if (after != null) after.recycle()
@@ -140,10 +142,10 @@ class ClearAttributesInstrumentedTest {
                 file,
                 ParcelFileDescriptor.MODE_READ_WRITE
             ).use { descriptor ->
-                val exif = ExifInterface(descriptor.getFileDescriptor())
+                val exif = ExifInterface(descriptor.fileDescriptor)
                 exif.clearAttributes()
                 exif.saveAttributes()
-                Assert.assertTrue(descriptor.getFileDescriptor().valid())
+                Assert.assertTrue(descriptor.fileDescriptor.valid())
                 Assert.assertFalse(file.name, text(file).contains(PRIVATE_DATA))
                 Assert.assertNull(ExifInterface(file).getAttribute(ExifInterface.TAG_ARTIST))
             }
@@ -155,7 +157,7 @@ class ClearAttributesInstrumentedTest {
     fun removesExifThumbnailAndOrientation() {
         val file = bitmapFile("thumbnail.jpg", CompressFormat.JPEG)
         val original = Files.readAllBytes(file.toPath())
-        val thumbnail = Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888)
+        val thumbnail = createBitmap(2, 2)
         var thumbnailBytes: ByteArray?
         try {
             thumbnail.eraseColor(Color.MAGENTA)
@@ -259,11 +261,11 @@ class ClearAttributesInstrumentedTest {
 
     @Throws(IOException::class)
     private fun bitmapFile(name: String, format: CompressFormat): File {
-        val bitmap = Bitmap.createBitmap(16, 12, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(16, 12)
         try {
             for (y in 0..<bitmap.height) {
                 for (x in 0..<bitmap.width) {
-                    bitmap.setPixel(x, y, Color.rgb(x * 16, y * 20, (x + y) * 9))
+                    bitmap[x, y] = Color.rgb(x * 16, y * 20, (x + y) * 9)
                 }
             }
             val file = newFile(name)

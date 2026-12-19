@@ -28,7 +28,6 @@ import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.drawable.AnimatedImageDrawable
-import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Build
@@ -185,11 +184,7 @@ class ApngDecoder(
                                     png.write(Utils.IEND)
                                     png.write(Utils.uIntToByteArray(crC32.value.toInt()))
 
-                                    val btm = Bitmap.createBitmap(
-                                        maxWidth,
-                                        maxHeight,
-                                        Bitmap.Config.ARGB_8888
-                                    )
+                                    val btm = createBitmap(maxWidth, maxHeight)
 
                                     val pngBytes = png.toByteArray()
                                     val decoded = BitmapFactory.decodeByteArray(
@@ -332,11 +327,7 @@ class ApngDecoder(
                                     png.write(Utils.IEND)
                                     png.write(Utils.uIntToByteArray(crC32.value.toInt()))
 
-                                    val btm = Bitmap.createBitmap(
-                                        maxWidth,
-                                        maxHeight,
-                                        Bitmap.Config.ARGB_8888
-                                    )
+                                    val btm = createBitmap(maxWidth, maxHeight)
 
                                     val pngBytes = png.toByteArray()
                                     png.close()
@@ -418,14 +409,10 @@ class ApngDecoder(
                                         val pngBytes = it.toByteArray()
                                         it.close()
 
-                                        return@withContext BitmapDrawable(
-                                            context.resources,
-                                            BitmapFactory.decodeByteArray(
-                                                pngBytes,
-                                                0,
-                                                pngBytes.size
-                                            ).flexibleResize(config.getMaxSize())
-                                        )
+                                        return@withContext BitmapFactory.decodeByteArray(
+                                            pngBytes, 0, pngBytes.size
+                                        ).flexibleResize(config.getMaxSize())
+                                            .toDrawable(context.resources)
                                     }
                                 }
                             }
@@ -548,7 +535,7 @@ class ApngDecoder(
                     }
                     drawable!!
                 }.toBitmap().flexibleResize(config.getMaxSize()).let {
-                    BitmapDrawable(context.resources, it)
+                    it.toDrawable(context.resources)
                 }
             }
         }
@@ -657,11 +644,7 @@ class ApngDecoder(
                                 png.write(Utils.IEND)
                                 png.write(Utils.uIntToByteArray(crC32.value.toInt()))
 
-                                val btm = Bitmap.createBitmap(
-                                    maxWidth,
-                                    maxHeight,
-                                    Bitmap.Config.ARGB_8888
-                                )
+                                val btm = createBitmap(maxWidth, maxHeight)
 
                                 val pngBytes = png.toByteArray()
                                 val decoded = BitmapFactory.decodeByteArray(
@@ -709,11 +692,7 @@ class ApngDecoder(
                                     // Add current frame to bitmap buffer
                                     // APNG_DISPOSE_OP_BACKGROUND: the frame's region of the output buffer is to be cleared to fully transparent black before rendering the next frame.
                                     Utils.DisposeOp.APNG_DISPOSE_OP_BACKGROUND -> {
-                                        val res = Bitmap.createBitmap(
-                                            maxWidth,
-                                            maxHeight,
-                                            Bitmap.Config.ARGB_8888
-                                        )
+                                        val res = createBitmap(maxWidth, maxHeight)
                                         val can = Canvas(res)
                                         can.drawBitmap(btm, 0f, 0f, null)
                                         can.drawRect(
@@ -806,11 +785,7 @@ class ApngDecoder(
                                 png.write(Utils.IEND)
                                 png.write(Utils.uIntToByteArray(crC32.value.toInt()))
 
-                                val btm = Bitmap.createBitmap(
-                                    maxWidth,
-                                    maxHeight,
-                                    Bitmap.Config.ARGB_8888
-                                )
+                                val btm = createBitmap(maxWidth, maxHeight)
 
                                 val pngBytes = png.toByteArray()
                                 png.close()
@@ -858,11 +833,7 @@ class ApngDecoder(
                                     // Add current frame to bitmap buffer
                                     // APNG_DISPOSE_OP_BACKGROUND: the frame's region of the output buffer is to be cleared to fully transparent black before rendering the next frame.
                                     Utils.DisposeOp.APNG_DISPOSE_OP_BACKGROUND -> {
-                                        val res = Bitmap.createBitmap(
-                                            maxWidth,
-                                            maxHeight,
-                                            Bitmap.Config.ARGB_8888
-                                        )
+                                        val res = createBitmap(maxWidth, maxHeight)
                                         val can = Canvas(res)
                                         can.drawBitmap(btm, 0f, 0f, null)
                                         can.drawRect(

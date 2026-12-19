@@ -32,6 +32,11 @@ internal fun Project.configureCompose(
             compose = true
         }
 
+        lint.apply {
+            disable += "UsingMaterialAndMaterial3Libraries"
+            disable += "ModifierParameter"
+        }
+
         dependencies {
             implementation(libs.androidx.material3)
             implementation(libs.window.sizeclass)

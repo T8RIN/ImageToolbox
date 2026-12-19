@@ -19,7 +19,10 @@ package oupson.apng.utils
 
 import android.graphics.Bitmap
 import android.graphics.Color
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.get
 import androidx.core.graphics.scale
+import androidx.core.graphics.set
 import oupson.apng.exceptions.BadBitmapsDiffSize
 import oupson.apng.utils.Utils.BlendOp.APNG_BLEND_OP_OVER
 import oupson.apng.utils.Utils.BlendOp.APNG_BLEND_OP_SOURCE
@@ -292,11 +295,7 @@ object Utils {
             )
         }
 
-        val resultBtm = Bitmap.createBitmap(
-            secondBitmap.width,
-            secondBitmap.height,
-            Bitmap.Config.ARGB_8888
-        )
+        val resultBtm = createBitmap(secondBitmap.width, secondBitmap.height)
 
         var offsetX = resultBtm.width + 1
         var offsetY = resultBtm.height + 1
@@ -310,18 +309,14 @@ object Utils {
 
         for (y in 0 until secondBitmap.height) {
             for (x in 0 until secondBitmap.width) {
-                val btmPixel = secondBitmap.getPixel(x, y)
-                if (firstBitmap.getPixel(
-                        x,
-                        y
-                    ) == btmPixel
-                ) { // Similar pixels could be forgotten
+                val btmPixel = secondBitmap[x, y]
+                if (firstBitmap[x, y] == btmPixel) { // Similar pixels could be forgotten
                     if (blendOp == APNG_BLEND_OP_OVER)
-                        resultBtm.setPixel(x, y, Color.TRANSPARENT)
+                        resultBtm[x, y] = Color.TRANSPARENT
                     else
-                        resultBtm.setPixel(x, y, firstBitmap.getPixel(x, y))
+                        resultBtm[x, y] = btmPixel
                 } else { // Otherwise, track image bounds
-                    resultBtm.setPixel(x, y, btmPixel)
+                    resultBtm[x, y] = btmPixel
                     if (x < offsetX)
                         offsetX = x
                     if (y < offsetY)
@@ -357,7 +352,7 @@ object Utils {
         var y = 0
         var x = 0
         while (y < btm.height && !result) {
-            if (btm.getPixel(x, y) == Color.TRANSPARENT) {
+            if (btm[x, y] == Color.TRANSPARENT) {
                 result = true
             }
 

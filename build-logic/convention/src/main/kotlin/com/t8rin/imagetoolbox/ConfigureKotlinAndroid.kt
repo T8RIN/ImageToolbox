@@ -76,11 +76,6 @@ internal fun Project.configureKotlinAndroid(
                 excludes.add("META-INF/LICENSE.md")
             }
         }
-
-        lint.apply {
-            disable += "UsingMaterialAndMaterial3Libraries"
-            disable += "ModifierParameter"
-        }
     }
 
     pluginManager.apply("image.toolbox.packed.strings")

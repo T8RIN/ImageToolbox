@@ -16,12 +16,9 @@
  */
 package com.t8rin.exif
 
-import android.media.MediaDataSource
-import android.media.MediaMetadataRetriever
 import android.system.ErrnoException
 import android.system.Os
 import android.util.Log
-import androidx.annotation.RequiresApi
 import java.io.Closeable
 import java.io.FileDescriptor
 import java.io.IOException
@@ -60,7 +57,7 @@ internal object ExifInterfaceUtils {
             val bytesRead = input.read(buffer, 0, bytesToRead)
             if (bytesRead != bytesToRead) {
                 throw IOException(
-                    "Failed to copy the given amount of bytes from the input"
+                    "Failed to copy the given amount of bytes from the input "
                             + "stream to the output stream."
                 )
             }
@@ -138,13 +135,6 @@ internal object ExifInterfaceUtils {
             Os.close(fd)
         } catch (ex: ErrnoException) {
             Log.e(TAG, "Error closing fd.", ex)
-        }
-    }
-
-    @RequiresApi(23)
-    internal object Api23Impl {
-        fun setDataSource(retriever: MediaMetadataRetriever, dataSource: MediaDataSource?) {
-            retriever.setDataSource(dataSource)
         }
     }
 }
