@@ -22,8 +22,10 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PorterDuff
+import android.graphics.PorterDuffColorFilter
 import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
+import android.os.Build
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withSave
@@ -53,6 +55,8 @@ internal class PsdReader(private val file: File) {
     private var palette: ByteArray? = null
     private var transparentIndex = -1
     private var profile: ByteArray? = null
+    private val patterns = mutableMapOf<String, PsdPattern>()
+    private var light = 120
     private var hasComposite = true
     private var hasAlpha = false
     private var layerStart = 0L
@@ -145,6 +149,7 @@ internal class PsdReader(private val file: File) {
             val size = next - filePointer
             require(next <= end)
             when (id) {
+                1037 -> if (size >= 4) light = readInt()
                 1039 -> if (size in 128..4_194_304) {
                     profile = ByteArray(size.toInt()).also(::readFully)
                 }
@@ -178,6 +183,10 @@ internal class PsdReader(private val file: File) {
             val size = next - filePointer
             when (key) {
                 "Lr16", "Lr32", "Layr" -> if (size >= 2) readLayerCount(next)
+                "Patt", "Pat2", "Pat3" -> if ((!hasComposite || end == length()) && size in 1..16_777_216) {
+                    val bytes = ByteArray(size.toInt()).also(::readFully)
+                    PsdPattern.read(ByteBuffer.wrap(bytes), patterns)
+                }
                 "Mtrn", "Mt16", "Mt32" -> hasAlpha = true
             }
             seek(next + (4 - size % 4) % 4)
@@ -236,7 +245,10 @@ internal class PsdReader(private val file: File) {
         val visible: Boolean,
         val clipped: Boolean,
         val info: PsdLayerInfo
-    )
+    ) {
+        val independent get() = !info.transparencyShapesLayer && info.mask == null
+        val isolateClipping get() = !independent || opacity != 255 || info.blendClipped || info.overlay != null
+    }
 
     private fun RandomAccessFile.readBounds(): Rect {
         val top = readInt()
@@ -260,6 +272,9 @@ internal class PsdReader(private val file: File) {
             if (flags and 1 != 0) mask.offset(bounds.left, bounds.top)
             if (flags and 2 == 0) info.mask = mask
             info.maskInverted = flags and 4 != 0
+            if (flags and 16 != 0 && maskEnd - filePointer >= 2 && readUnsignedByte() and 1 != 0) {
+                info.maskDensity = readUnsignedByte()
+            }
         }
         seek(maskEnd)
         if (filePointer + 4 <= end) seek(sectionEnd()) // Blending ranges
@@ -271,6 +286,7 @@ internal class PsdReader(private val file: File) {
             val next = sectionEnd(large && key in LARGE_KEYS)
             require(next <= end)
             val size = next - filePointer
+            if (key == "nvrt") info.invert = true
             if (key in LAYER_KEYS && size in 1..4_194_304) {
                 val bytes = ByteArray(size.toInt()).also(::readFully)
                 info.read(key, ByteBuffer.wrap(bytes), w, h)
@@ -279,6 +295,33 @@ internal class PsdReader(private val file: File) {
         }
         seek(end)
         return info
+    }
+
+    // Photoshop can exclude individual RGB channels from both the layer and its effects.
+    private inline fun Bitmap.withRestrictedChannels(channels: List<Int>, draw: () -> Unit) {
+        if (channels.isEmpty() || mode != RGB) return draw()
+        val row = IntArray(width)
+        val saved = channels.distinct().associate { (2 - it) * 8 to ByteArray(width * height) }
+        for (y in 0 until height) {
+            if (Thread.interrupted()) throw InterruptedException()
+            getPixels(row, 0, width, 0, y, width, 1)
+            saved.forEach { [shift, values] ->
+                for (x in row.indices) values[y * width + x] = (row[x] ushr shift).toByte()
+            }
+        }
+        draw()
+        for (y in 0 until height) {
+            if (Thread.interrupted()) throw InterruptedException()
+            getPixels(row, 0, width, 0, y, width, 1)
+            saved.forEach { [shift, values] ->
+                val mask = (255 shl shift).inv()
+                for (x in row.indices) {
+                    val value = values[y * width + x].toInt() and 255
+                    row[x] = (row[x] and mask) or (value shl shift)
+                }
+            }
+            setPixels(row, 0, width, 0, y, width, 1)
+        }
     }
 
     private fun RandomAccessFile.renderLayers(
@@ -302,22 +345,54 @@ internal class PsdReader(private val file: File) {
             skipBytes(1)
             Layer(bounds, planes, blend, opacity, visible, clipped, readExtras(bounds, w, h))
         }
+        // PSD records are bottom-up. A divider precedes its children and the group header follows.
+        val dividers = ArrayDeque<Int>()
+        val groups = mutableMapOf<Int, Int>()
+        for ([index, layer] in layers.withIndex()) {
+            when (layer.info.section) {
+                3 -> dividers.addLast(index)
+                1, 2 -> dividers.removeLastOrNull()?.let { groups[it] = index }
+            }
+        }
         var offset = filePointer
         require(w.toLong() * h <= 64L * 1024 * 1024)
         val result = createBitmap(w, h)
-        val canvas = Canvas(result)
+        var canvas = Canvas(result)
+        val parents = ArrayDeque<Triple<Int, Canvas, Bitmap>>()
+        var hiddenUntil = -1
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         val clip = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
         var group: Layer? = null
+        var rectangularClip = false
         for ([index, layer] in layers.withIndex()) {
             if (Thread.interrupted()) throw InterruptedException()
             val rect = layer.bounds
             val info = layer.info
-            if (!layer.clipped && layers.getOrNull(index + 1)?.clipped == true) {
-                group = layer
-                canvas.saveLayer(null, null)
+            val end = groups[index]
+            if (index > hiddenUntil && end != null) {
+                val header = layers[end]
+                if (!header.visible || header.opacity == 0) {
+                    hiddenUntil = end
+                } else if ((header.opacity < 255 || header.info.effects != null) &&
+                    w.toLong() * h * (parents.size + 1) <= 16L * 1024 * 1024
+                ) {
+                    val buffer = createBitmap(w, h)
+                    parents.addLast(Triple(end, canvas, buffer))
+                    canvas = Canvas(buffer)
+                }
             }
-            val draw = layer.visible && !rect.isEmpty && layer.opacity > 0 &&
+            val visible = index > hiddenUntil && layer.visible && layer.opacity > 0
+            if (index > hiddenUntil && !layer.clipped && layers.getOrNull(index + 1)?.clipped == true) {
+                group = layer
+                if (layer.isolateClipping) {
+                    val composite = Paint()
+                    if (info.blendClipped) composite.setPsdBlend(layer.blend)
+                    if (layer.independent) composite.alpha = layer.opacity
+                    canvas.saveLayer(null, composite)
+                }
+            }
+            val independent = group?.independent == true
+            val draw = visible && !rect.isEmpty &&
                     rect.intersects(0, 0, width, height)
             val pixels = if (draw) {
                 require(rect.width() in 1..300_000 && rect.height() in 1..300_000)
@@ -348,32 +423,74 @@ internal class PsdReader(private val file: File) {
                         ((mask.left - rect.left) * scale).roundToInt(),
                         ((mask.top - rect.top) * scale).roundToInt(),
                         info.maskDefault,
-                        info.maskInverted
+                        info.maskInverted,
+                        info.maskDensity
                     )
                 }
                 offset += length
             }
-            if (layer.visible && layer.opacity > 0) {
+            if (visible) {
                 paint.color = Color.BLACK
-                paint.alpha = layer.opacity
-                paint.xfermode = if (layer.clipped) clip else when (layer.blend) {
-                    "mul " -> PorterDuffXfermode(PorterDuff.Mode.MULTIPLY)
-                    "scrn" -> PorterDuffXfermode(PorterDuff.Mode.SCREEN)
-                    "dark" -> PorterDuffXfermode(PorterDuff.Mode.DARKEN)
-                    "lite" -> PorterDuffXfermode(PorterDuff.Mode.LIGHTEN)
-                    else -> null
+                val clipToAlpha = layer.clipped && !independent && !rectangularClip
+                val opacity = if (independent && group == layer) 255 else layer.opacity
+                paint.alpha = opacity * info.fillOpacity / 255
+                when {
+                    clipToAlpha -> {
+                        paint.colorFilter = null
+                        paint.xfermode = clip
+                    }
+
+                    group == layer && info.blendClipped -> paint.setPsdBlend("norm")
+                    else -> paint.setPsdBlend(layer.blend)
                 }
                 val path = info.path
                 val fill = info.fill
-                if (pixels != null) {
+                if (info.invert && rectangularClip && info.mask?.isEmpty != false &&
+                    Build.VERSION.SDK_INT >= 29
+                ) {
+                    paint.color = Color.WHITE
+                    paint.alpha = opacity
+                    paint.setPsdBlend("diff")
+                    canvas.drawPaint(paint)
+                } else if (pixels != null) {
                     val bitmap = pixels.bitmap(config, merged = false)
-                    canvas.withSave {
-                        if (path != null) clipPath(path)
-                        translate((rect.left * scale).toFloat(), (rect.top * scale).toFloat())
-                        if (!layer.clipped && layer.blend == "norm" && layer.opacity == 255) {
-                            info.stroke?.let { drawOutsideStroke(bitmap, it) }
+                    val target = parents.lastOrNull()?.third ?: result
+                    val restricted = if (group == null) info.restrictedChannels else emptyList()
+                    target.withRestrictedChannels(restricted) {
+                        canvas.withSave {
+                            if (path != null && layer.channels.none { it.first == -1 }) clipPath(path)
+                            translate((rect.left * scale).toFloat(), (rect.top * scale).toFloat())
+                            val style = info.effects
+                            val overlay = info.overlay
+                            val deferOverlay =
+                                layer == group && (info.blendClipped || !info.blendInterior)
+                            // Tint the source before applying layer opacity to preserve its alpha at mask edges.
+                            val skipOverlay = overlay != null && (deferOverlay ||
+                                    paint.colorFilter == null && info.canTint())
+                            if (skipOverlay && !deferOverlay) {
+                                paint.colorFilter =
+                                    PorterDuffColorFilter(overlay, PorterDuff.Mode.SRC_ATOP)
+                            }
+                            if (style != null && !clipToAlpha) {
+                                PsdEffects(this, bitmap, scale, light, patterns, opacity, info)
+                                    .draw(style, skipOverlay) {
+                                        drawBitmap(bitmap, 0f, 0f, paint)
+                                    }
+                            } else drawBitmap(bitmap, 0f, 0f, paint)
                         }
-                        drawBitmap(bitmap, 0f, 0f, paint)
+                    }
+                    // Opaque bases can clip the canvas directly, retaining the blend mode of each child.
+                    if (layer == group && !independent && pixels.isOpaque && paint.alpha == 255 &&
+                        path == null && info.mask == null
+                    ) {
+                        if (!info.blendClipped && info.blendInterior) {
+                            canvas.restore()
+                            canvas.save()
+                        }
+                        rectangularClip = true
+                        val left = (rect.left * scale).toFloat()
+                        val top = (rect.top * scale).toFloat()
+                        canvas.clipRect(left, top, left + bitmap.width, top + bitmap.height)
                     }
                     bitmap.recycle()
                 } else if (path != null && fill != null) {
@@ -383,7 +500,7 @@ internal class PsdReader(private val file: File) {
                     ) {
                         ColorUtils.compositeColors(overlay, fill)
                     } else fill
-                    paint.alpha = layer.opacity
+                    paint.alpha = layer.opacity * info.fillOpacity / 255
                     canvas.drawPath(path, paint)
                 }
             }
@@ -392,33 +509,27 @@ internal class PsdReader(private val file: File) {
                 if (base.blendClipped || !base.blendInterior) {
                     base.overlay?.let { canvas.drawColor(it, PorterDuff.Mode.SRC_ATOP) }
                 }
-                canvas.restore()
+                if (group.isolateClipping) canvas.restore()
                 group = null
+                rectangularClip = false
+            }
+            if (parents.lastOrNull()?.first == index) {
+                val [_, parent, buffer] = parents.removeLast()
+                canvas = parent
+                val style = info.effects
+                paint.setPsdBlend(layer.blend)
+                paint.alpha = layer.opacity
+                if (style != null) {
+                    PsdEffects(parent, buffer, scale, light, patterns, layer.opacity, info).draw(
+                        style
+                    ) {
+                        parent.drawBitmap(buffer, 0f, 0f, paint)
+                    }
+                } else parent.drawBitmap(buffer, 0f, 0f, paint)
+                buffer.recycle()
             }
         }
         return result
-    }
-
-    private fun Canvas.drawOutsideStroke(bitmap: Bitmap, stroke: PsdLayerInfo.Stroke) {
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.FILL_AND_STROKE
-            strokeJoin = Paint.Join.ROUND
-            strokeWidth = (2 * stroke.size * scale).toFloat()
-            color = stroke.color
-        }
-        // Expand runs of nontransparent pixels behind the layer without allocating another bitmap.
-        val row = IntArray(bitmap.width)
-        for (y in 0 until bitmap.height) {
-            if (Thread.interrupted()) throw InterruptedException()
-            bitmap.getPixels(row, 0, row.size, 0, y, row.size, 1)
-            var x = 0
-            while (x < row.size) {
-                while (x < row.size && Color.alpha(row[x]) == 0) x++
-                val start = x
-                while (x < row.size && Color.alpha(row[x]) != 0) x++
-                if (start < x) drawRect(start.toFloat(), y.toFloat(), x.toFloat(), y + 1f, paint)
-            }
-        }
     }
 
     companion object {
@@ -431,7 +542,10 @@ internal class PsdReader(private val file: File) {
         const val DUOTONE = 8
         const val LAB = 9
 
-        private val LAYER_KEYS = setOf("SoCo", "lrFX", "lfx2", "vmsk", "vsms", "clbl", "infx")
+        private val LAYER_KEYS = setOf(
+            "SoCo", "lrFX", "lfx2", "lfxs", "lmfx", "vmsk", "vsms", "clbl", "infx",
+            "iOpa", "lsct", "lsdk", "tsly", "brst"
+        )
         private val LARGE_KEYS = setOf(
             "LMsk", "Lr16", "Lr32", "Layr", "Mt16", "Mt32", "Mtrn", "Alph",
             "FMsk", "lnk2", "FEid", "FXid", "PxSD"

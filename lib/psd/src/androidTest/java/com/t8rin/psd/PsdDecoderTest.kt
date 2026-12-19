@@ -152,7 +152,68 @@ class PsdDecoderTest {
 
     @Test
     fun layerWithoutCompositeRespectsMaskBoundsAndOpacity() {
-        val layers = ByteArrayOutputStream().apply {
+        val bitmap = checkNotNull(decode(image(layers = maskedLayer()) {}))
+        assertEquals(Color.TRANSPARENT, bitmap[0, 0])
+        assertEquals(Color.argb(128, 255, 0, 0), bitmap[1, 0])
+    }
+
+    @Test
+    fun colorOverlayRespectsStyleSwitchMaskAndLayerOpacity() {
+        fun style(master: Boolean, enabled: Boolean) = ByteArrayOutputStream().apply {
+            with(DataOutputStream(this)) {
+                fun descriptor(type: String, count: Int) {
+                    writeInt(0)
+                    writeInt(0)
+                    writeBytes(type)
+                    writeInt(count)
+                }
+
+                writeInt(0)
+                writeInt(16)
+                descriptor("null", 2)
+                writeInt(14)
+                writeBytes("masterFXSwitchbool")
+                writeBoolean(master)
+                writeInt(0)
+                writeBytes("SoFiObjc")
+                descriptor("SoFi", 2)
+                writeInt(0)
+                writeBytes("enabbool")
+                writeBoolean(enabled)
+                writeInt(0)
+                writeBytes("Clr Objc")
+                descriptor("RGBC", 3)
+                for (key in listOf("Rd  ", "Grn ", "Bl  ")) {
+                    writeInt(0)
+                    writeBytes("${key}doub")
+                    writeDouble(if (key == "Grn ") 255.0 else 0.0)
+                }
+            }
+        }.toByteArray()
+
+        fun checkStyle(data: ByteArray, expected: Int) {
+            val block = ByteArrayOutputStream().apply {
+                with(DataOutputStream(this)) {
+                    writeBytes("8BIMlfx2")
+                    writeInt(data.size)
+                    write(data)
+                    if (data.size % 2 != 0) writeByte(0)
+                }
+            }
+            val bitmap = checkNotNull(decode(image(layers = maskedLayer(block.toByteArray())) {}))
+            assertEquals(Color.TRANSPARENT, bitmap[0, 0])
+            assertEquals(expected, bitmap[1, 0])
+        }
+
+        val red = Color.argb(128, 255, 0, 0)
+        checkStyle(style(master = true, enabled = true), Color.argb(128, 0, 255, 0))
+        checkStyle(style(master = false, enabled = true), red)
+        checkStyle(style(master = true, enabled = false), red)
+        checkStyle(style(master = true, enabled = true).copyOf(30), red)
+    }
+
+    private fun maskedLayer(extra: ByteArray = byteArrayOf()): ByteArray =
+        ByteArrayOutputStream().apply {
             DataOutputStream(this).use {
                 with(it) {
                     writeShort(1)
@@ -168,13 +229,14 @@ class PsdDecoderTest {
                     writeBytes("8BIMnorm")
                     writeByte(128)
                     write(ByteArray(3))
-                    writeInt(32)
+                    writeInt(32 + extra.size)
                     writeInt(20)
                     writeInt(0)
                     writeInt(1)
                     writeInt(1)
                     writeInt(2)
                     write(ByteArray(12))
+                    write(extra)
                     writeInt(65535)
                     writeInt(0)
                     writeInt(0)
@@ -184,10 +246,6 @@ class PsdDecoderTest {
                 }
             }
         }.toByteArray()
-        val bitmap = checkNotNull(decode(image(layers = layers) {}))
-        assertEquals(Color.TRANSPARENT, bitmap[0, 0])
-        assertEquals(Color.argb(128, 255, 0, 0), bitmap[1, 0])
-    }
 
     private fun decode(bytes: ByteArray, size: Size = Size.ORIGINAL) = runBlocking {
         ImageSource(Buffer().write(bytes), FileSystem.SYSTEM).use { source ->

@@ -20,6 +20,7 @@ package com.t8rin.psd
 import android.graphics.Color
 import android.graphics.Path
 import android.graphics.Rect
+import androidx.core.graphics.ColorUtils
 import java.nio.ByteBuffer
 import kotlin.math.roundToInt
 
@@ -27,72 +28,57 @@ internal class PsdLayerInfo {
     var mask: Rect? = null
     var maskDefault = 0
     var maskInverted = false
+    var maskDensity = 255
     var path: Path? = null
     var fill: Int? = null
-    var stroke: Stroke? = null
-    var overlay: Int? = null
+    var effects: PsdDescriptor? = null
+    var fillOpacity = 255
+    var section = 0
+    var invert = false
+    var restrictedChannels = emptyList<Int>()
+    var transparencyShapesLayer = true
+    private var legacyOverlay: Int? = null
+    val overlay: Int?
+        get() {
+            val style = effects ?: return legacyOverlay
+            if (!style.flag("masterFXSwitch", true)) return null
+            val fill = style.child("SoFi") ?: return null
+            if (!fill.flag("enab")) return null
+            val alpha = (fill.number("Opct", 100.0).coerceIn(0.0, 100.0) * 255 / 100).roundToInt()
+            return ColorUtils.setAlphaComponent(fill.color() ?: return null, alpha)
+        }
+
+    fun canTint(): Boolean {
+        if (fillOpacity != 255 || !transparencyShapesLayer) return false
+        val style = effects ?: return true
+        val mode = style.child("SoFi")?.text("Md  ")
+        return (mode == null || mode == "Nrml") && style.child("GrFl") == null &&
+                style.child("patternFill") == null && style.list("gradientFillMulti").isEmpty() &&
+                style.list("solidFillMulti").isEmpty()
+    }
+
     var blendClipped = true
     var blendInterior = false
 
     fun read(key: String, data: ByteBuffer, width: Int, height: Int) {
         when (key) {
+            "brst" -> if (data.remaining() <= 56 * 4) {
+                restrictedChannels = List(data.remaining() / 4) { data.int }.filter { it in 0..2 }
+            }
+
+            "tsly" -> transparencyShapesLayer = data.get().toInt() != 0
             "clbl" -> blendClipped = data.get().toInt() != 0
             "infx" -> blendInterior = data.get().toInt() != 0
-            "SoCo" -> fill = data.solidColor()
-            "lfx2" -> stroke = data.outsideStroke()
-            "lrFX" -> overlay = data.colorOverlay()
+            "SoCo" -> fill = PsdDescriptor.read(data)?.color()
+            "iOpa" -> fillOpacity = data.get().toInt() and 255
+            "lsct", "lsdk" -> if (data.remaining() >= 4) section = data.int
+            "lfx2", "lmfx", "lfxs" -> PsdDescriptor.read(data, effects = true)?.let {
+                effects = it
+            }
+
+            "lrFX" -> legacyOverlay = data.colorOverlay()
             "vmsk", "vsms" -> path = data.vectorMask(width, height)
         }
-    }
-
-    class Stroke(val color: Int, val size: Double)
-
-    // Only apply a single, opaque, solid RGB outside stroke in normal blend mode.
-    private fun ByteBuffer.outsideStroke(): Stroke? {
-        val descriptor = String(array(), arrayOffset(), limit(), Charsets.ISO_8859_1)
-        val start = descriptor.indexOf("FrFXObjc")
-        if (start < 0 || "masterFXSwitchbool\u0000" in descriptor) return null
-        val end = descriptor.indexOf("Clr Objc", start)
-        if (end < 0 || descriptor.indexOf("Objc", start + 8) != end + 4) return null
-        val stroke = descriptor.substring(start, end)
-        if ("enabbool\u0001" !in stroke || "OutF" !in stroke ||
-            "SClr" !in stroke || "Nrml" !in stroke
-        ) return null
-
-        fun unit(key: String): Double? {
-            val index = stroke.indexOf(key)
-            if (index < 0 || index + key.length + 8 > stroke.length) return null
-            return getDouble(start + index + key.length)
-        }
-
-        if (unit("OpctUntF#Prc") != 100.0) return null
-        val size = unit("Sz  UntF#Pxl") ?: return null
-        if (size !in 1.0..250.0) return null
-        val rgb = descriptor.indexOf("RGBC", end)
-        if (rgb !in end..end + 32) return null
-        position(rgb)
-        val color = slice().solidColor() ?: return null
-        return Stroke(color, size)
-    }
-
-    // An RGB solid fill descriptor stores each component as a double.
-    private fun ByteBuffer.solidColor(): Int? {
-        var red: Int? = null
-        var green: Int? = null
-        var blue: Int? = null
-        for (i in 0..limit() - 16) {
-            if (getInt(i + 4) != 0x646f7562) continue // doub
-            val value = getDouble(i + 8)
-            if (!value.isFinite()) continue
-            val component = value.roundToInt().coerceIn(0, 255)
-            when (getInt(i)) {
-                0x52642020 -> red = component // Rd
-                0x47726e20 -> green = component // Grn
-                0x426c2020 -> blue = component // Bl
-            }
-            if (red != null && green != null && blue != null) return Color.rgb(red, green, blue)
-        }
-        return null
     }
 
     private fun ByteBuffer.colorOverlay(): Int? {

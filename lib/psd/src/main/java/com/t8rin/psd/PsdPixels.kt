@@ -50,6 +50,8 @@ internal class PsdPixels(
     private val half: ShortArray
     private val black: ByteArray?
     private var mask: ByteArray? = null
+    var isOpaque = true
+        private set
 
     init {
         val size = width.toLong() * height * 4 * if (wide) 2 else 1
@@ -73,14 +75,22 @@ internal class PsdPixels(
         }
     }
 
-    fun applyMask(source: PsdPixels, left: Int, top: Int, default: Int, inverted: Boolean) {
+    fun applyMask(
+        source: PsdPixels,
+        left: Int,
+        top: Int,
+        default: Int,
+        inverted: Boolean,
+        density: Int
+    ) {
         mask = ByteArray(width * height) { index ->
             val x = index % width - left
             val y = index / width - top
             val value = if (x in 0 until source.width && y in 0 until source.height) {
                 source.sample((y * source.width + x) * 4, 0)
             } else default / 255f
-            (if (inverted) 1f - value else value).toByteValue()
+            val hidden = if (inverted) value else 1f - value
+            (1f - hidden * density / 255f).toByteValue()
         }
     }
 
@@ -156,6 +166,7 @@ internal class PsdPixels(
                     g = (g + a - 1).coerceAtLeast(0f)
                     b = (b + a - 1).coerceAtLeast(0f)
                 } else if (a != 1f) {
+                    isOpaque = false
                     r *= a
                     g *= a
                     b *= a
