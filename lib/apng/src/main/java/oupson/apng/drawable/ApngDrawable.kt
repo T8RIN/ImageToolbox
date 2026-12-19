@@ -20,7 +20,32 @@ package oupson.apng.drawable
 import android.graphics.Bitmap
 import android.graphics.drawable.AnimationDrawable
 
-// TODO DOCUMENT
+/** APNG frames and their display durations. The optional cover is outside the animation. */
 class ApngDrawable : AnimationDrawable() {
     var coverFrame: Bitmap? = null
+
+    /** Total number of plays, or zero to loop indefinitely. */
+    var repetitionCount = 0L
+        internal set(value) {
+            field = value
+            isOneShot = value == 1L
+        }
+
+    private var completedPlays = 0L
+
+    override fun start() {
+        if (!isRunning) completedPlays = 0
+        super.start()
+    }
+
+    override fun run() {
+        if (repetitionCount > 1 && current === getFrame(numberOfFrames - 1)) {
+            completedPlays++
+            if (completedPlays == repetitionCount) {
+                stop()
+                return
+            }
+        }
+        super.run()
+    }
 }

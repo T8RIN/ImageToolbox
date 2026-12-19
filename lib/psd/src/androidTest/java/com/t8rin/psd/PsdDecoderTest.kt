@@ -15,7 +15,6 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-
 package com.t8rin.psd
 
 import android.graphics.Color
@@ -113,6 +112,82 @@ class PsdDecoderTest {
         assertNull(decode(psd.copyOf(30)))
     }
 
+    @Test
+    fun linearRgbRemovesWhiteMatteButPreservesOpacity() {
+        val psd = image(channels = 4, depth = 32, alpha = true) {
+            repeat(3) {
+                writeFloat(0.5f)
+                writeFloat(1f)
+            }
+            writeFloat(0.5f)
+            writeFloat(1f)
+        }
+        val bitmap = checkNotNull(decode(psd))
+        assertEquals(Color.argb(128, 0, 0, 0), bitmap.getPixel(0, 0))
+        assertEquals(Color.WHITE, bitmap.getPixel(1, 0))
+    }
+
+    @Test
+    fun independentChannelsShowTheFirstPlate() {
+        val psd = image(mode = 7) { write(byteArrayOf(0, -1, -1, 0, 0, 0)) }
+        val bitmap = checkNotNull(decode(psd))
+        assertEquals(Color.BLACK, bitmap.getPixel(0, 0))
+        assertEquals(Color.WHITE, bitmap.getPixel(1, 0))
+    }
+
+    @Test
+    fun indexedPreviewNeverAveragesPaletteIndices() {
+        val palette = ByteArray(768).apply {
+            this[0] = -1
+            this[257] = -1
+            this[514] = -1
+        }
+        val psd = image(mode = 2, channels = 1, palette = palette) {
+            write(byteArrayOf(0, 2))
+        }
+        assertEquals(Color.RED, checkNotNull(decode(psd)).getPixel(0, 0))
+        assertEquals(Color.BLUE, checkNotNull(decode(psd, Size(1, 1))).getPixel(0, 0))
+    }
+
+    @Test
+    fun layerWithoutCompositeRespectsMaskBoundsAndOpacity() {
+        val layers = ByteArrayOutputStream().apply {
+            DataOutputStream(this).use {
+                with(it) {
+                    writeShort(1)
+                    writeInt(0)
+                    writeInt(0)
+                    writeInt(1)
+                    writeInt(2)
+                    writeShort(4)
+                    for (id in listOf(0, 1, 2, -2)) {
+                        writeShort(id)
+                        writeInt(if (id == -2) 3 else 4)
+                    }
+                    writeBytes("8BIMnorm")
+                    writeByte(128)
+                    write(ByteArray(3))
+                    writeInt(32)
+                    writeInt(20)
+                    writeInt(0)
+                    writeInt(1)
+                    writeInt(1)
+                    writeInt(2)
+                    write(ByteArray(12))
+                    writeInt(65535)
+                    writeInt(0)
+                    writeInt(0)
+                    writeShort(0)
+                    writeByte(255)
+                    writeByte(0)
+                }
+            }
+        }.toByteArray()
+        val bitmap = checkNotNull(decode(image(layers = layers) {}))
+        assertEquals(Color.TRANSPARENT, bitmap.getPixel(0, 0))
+        assertEquals(Color.argb(128, 255, 0, 0), bitmap.getPixel(1, 0))
+    }
+
     private fun decode(bytes: ByteArray, size: Size = Size.ORIGINAL) = runBlocking {
         ImageSource(Buffer().write(bytes), FileSystem.SYSTEM).use { source ->
             PsdDecoder.Factory().create(
@@ -129,6 +204,9 @@ class PsdDecoderTest {
         depth: Int = 8,
         compression: Int = 0,
         alpha: Boolean = false,
+        mode: Int = 3,
+        palette: ByteArray = byteArrayOf(),
+        layers: ByteArray? = null,
         pixels: DataOutputStream.() -> Unit
     ): ByteArray = ByteArrayOutputStream().apply {
         val stream = DataOutputStream(this)
@@ -140,9 +218,17 @@ class PsdDecoderTest {
             writeInt(1)
             writeInt(2)
             writeShort(depth)
-            writeShort(3)
+            writeShort(mode)
+            writeInt(palette.size)
+            write(palette)
             writeInt(0)
-            writeInt(0)
+            if (layers != null) {
+                writeInt(layers.size + 8)
+                writeInt(layers.size)
+                write(layers)
+                writeInt(0)
+                return@apply
+            }
             if (version == 2) writeLong(0)
             else if (alpha) {
                 writeInt(10)

@@ -46,7 +46,7 @@ class InvalidFrameSizeException(
         }
 
         else -> {
-            "Unknown problem"
+            "Frame offsets place the frame outside the APNG canvas."
         }
     }
 }

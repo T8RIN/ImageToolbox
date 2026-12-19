@@ -20,7 +20,13 @@
 package oupson.apng.decoder
 
 import android.content.Context
-import android.graphics.*
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.ImageDecoder
+import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.graphics.drawable.AnimatedImageDrawable
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
@@ -28,18 +34,27 @@ import android.net.Uri
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RawRes
+import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toBitmap
-import kotlinx.coroutines.*
+import androidx.core.graphics.drawable.toDrawable
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
 import oupson.apng.BuildConfig
 import oupson.apng.drawable.ApngDrawable
 import oupson.apng.exceptions.BadApngException
 import oupson.apng.exceptions.BadCRCException
 import oupson.apng.utils.Utils
 import oupson.apng.utils.Utils.flexibleResize
-import java.io.*
+import java.io.BufferedInputStream
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.io.FileNotFoundException
+import java.io.InputStream
 import java.nio.ByteBuffer
 import java.util.zip.CRC32
 import kotlin.coroutines.CoroutineContext
+import kotlin.math.roundToInt
 
 /**
  * An APNG Decoder.
@@ -64,14 +79,15 @@ class ApngDecoder(
         }
     }
 
-    private var inputStream: InputStream? = input
-    private var result: Result<Drawable>? = null
+    private val inputStream = input
+
+    /** Number of plays from acTL. Zero means infinite playback. */
+    var repetitionCount = 0L
+        private set
 
     /**
      * Decode Apng and return a Drawable who can be an [ApngDrawable] if it end successfully. Can also be an [android.graphics.drawable.AnimatedImageDrawable].
      * @param context Context needed for the animation drawable
-     * @param inStream Input Stream to decode. Will be closed at the end.
-     * @param config Decoder configuration
      * @return [ApngDrawable] if successful and an [AnimatedImageDrawable] if the image decoded is not an APNG but a gif. If it is not an animated image, it is a [Drawable].
      */
     suspend fun decodeApng(
@@ -105,9 +121,7 @@ class ApngDecoder(
 
                 var isApng = false
 
-                val drawable = ApngDrawable().apply {
-                    isOneShot = false
-                }
+                val drawable = ApngDrawable()
 
                 var buffer: Bitmap? = null
 
@@ -204,20 +218,18 @@ class ApngDecoder(
                                     )
 
                                     drawable.addFrame(
-                                        BitmapDrawable(
-                                            context.resources,
-                                            if (btm.config != config.bitmapConfig) {
-                                                if (BuildConfig.DEBUG)
-                                                    Log.v(
-                                                        TAG,
-                                                        "Bitmap Config : ${btm.config}, Config : $config"
-                                                    )
-                                                btm.copy(config.bitmapConfig, btm.isMutable)
-                                            } else {
-                                                btm
-                                            }.flexibleResize(config.getMaxSize())
-                                        ),
-                                        (delay / config.speed).toInt()
+                                        if (btm.config != config.bitmapConfig) {
+                                            if (BuildConfig.DEBUG)
+                                                Log.v(
+                                                    TAG,
+                                                    "Bitmap Config : ${btm.config}, Config : $config"
+                                                )
+                                            btm.copy(config.bitmapConfig, btm.isMutable)
+                                        } else {
+                                            btm
+                                        }.flexibleResize(config.getMaxSize())
+                                            .toDrawable(context.resources),
+                                        (delay / config.speed).roundToInt()
                                     )
 
                                     when (disposeOp) {
@@ -227,11 +239,7 @@ class ApngDecoder(
                                         // Add current frame to bitmap buffer
                                         // APNG_DISPOSE_OP_BACKGROUND: the frame's region of the output buffer is to be cleared to fully transparent black before rendering the next frame.
                                         Utils.DisposeOp.APNG_DISPOSE_OP_BACKGROUND -> {
-                                            val res = Bitmap.createBitmap(
-                                                maxWidth,
-                                                maxHeight,
-                                                Bitmap.Config.ARGB_8888
-                                            )
+                                            val res = createBitmap(maxWidth, maxHeight)
                                             val can = Canvas(res)
                                             can.drawBitmap(btm, 0f, 0f, null)
                                             can.drawRect(
@@ -357,20 +365,18 @@ class ApngDecoder(
                                         null
                                     )
                                     drawable.addFrame(
-                                        BitmapDrawable(
-                                            context.resources,
-                                            if (btm.config != config.bitmapConfig) {
-                                                if (BuildConfig.DEBUG)
-                                                    Log.v(
-                                                        TAG,
-                                                        "Bitmap Config : ${btm.config}, Config : $config"
-                                                    )
-                                                btm.copy(config.bitmapConfig, btm.isMutable)
-                                            } else {
-                                                btm
-                                            }.flexibleResize(config.getMaxSize())
-                                        ),
-                                        (delay / config.speed).toInt()
+                                        if (btm.config != config.bitmapConfig) {
+                                            if (BuildConfig.DEBUG)
+                                                Log.v(
+                                                    TAG,
+                                                    "Bitmap Config : ${btm.config}, Config : $config"
+                                                )
+                                            btm.copy(config.bitmapConfig, btm.isMutable)
+                                        } else {
+                                            btm
+                                        }.flexibleResize(config.getMaxSize())
+                                            .toDrawable(context.resources),
+                                        (delay / config.speed).roundToInt()
                                     )
 
                                     when (disposeOp) {
@@ -380,11 +386,7 @@ class ApngDecoder(
                                         // Add current frame to bitmap buffer
                                         // APNG_DISPOSE_OP_BACKGROUND: the frame's region of the output buffer is to be cleared to fully transparent black before rendering the next frame.
                                         Utils.DisposeOp.APNG_DISPOSE_OP_BACKGROUND -> {
-                                            val res = Bitmap.createBitmap(
-                                                maxWidth,
-                                                maxHeight,
-                                                Bitmap.Config.ARGB_8888
-                                            )
+                                            val res = createBitmap(maxWidth, maxHeight)
                                             val can = Canvas(res)
                                             can.drawBitmap(btm, 0f, 0f, null)
                                             can.drawRect(
@@ -505,14 +507,12 @@ class ApngDecoder(
                                 maxHeight = Utils.uIntFromBytesBigEndian(byteArray, 12)
                                 ihdrOfApng = byteArray.copyOfRange(4 + 4, 4 + bodySize + 4)
 
-                                buffer = Bitmap.createBitmap(
-                                    maxWidth,
-                                    maxHeight,
-                                    Bitmap.Config.ARGB_8888
-                                )
+                                buffer = createBitmap(maxWidth, maxHeight)
                             }
 
-                            name.contentEquals(Utils.acTL) -> { // TODO GET NBR REPETITIONS
+                            name.contentEquals(Utils.acTL) -> {
+                                repetitionCount = readRepetitionCount(byteArray)
+                                drawable.repetitionCount = repetitionCount
                                 isApng = true
                             }
                         }
@@ -554,6 +554,12 @@ class ApngDecoder(
         }
     }
 
+    private fun readRepetitionCount(chunk: ByteArray): Long {
+        if (chunk.size != 20) throw BadApngException("Invalid acTL length")
+        return Utils.uIntFromBytesBigEndian(chunk, 12).toUInt().toLong()
+    }
+
+    /** Delivers each frame once. The caller can read [repetitionCount] from the first callback. */
     suspend fun decodeAsync(
         coroutineContext: CoroutineContext,
         onGetFrame: suspend (Bitmap) -> Unit
@@ -977,14 +983,11 @@ class ApngDecoder(
                             maxHeight = Utils.uIntFromBytesBigEndian(byteArray, 12)
                             ihdrOfApng = byteArray.copyOfRange(4 + 4, 4 + bodySize + 4)
 
-                            buffer = Bitmap.createBitmap(
-                                maxWidth,
-                                maxHeight,
-                                Bitmap.Config.ARGB_8888
-                            )
+                            buffer = createBitmap(maxWidth, maxHeight)
                         }
 
-                        name.contentEquals(Utils.acTL) -> { // TODO GET NBR REPETITIONS
+                        name.contentEquals(Utils.acTL) -> {
+                            repetitionCount = readRepetitionCount(byteArray)
                             isApng = true
                         }
                     }
@@ -1024,44 +1027,25 @@ class ApngDecoder(
         }
     }
 
-    /**
-     * Decode Apng and return a Drawable who can be an [ApngDrawable] if it end successfully. Can also be an [android.graphics.drawable.AnimatedImageDrawable].
-     * @param context Context needed for animation drawable.
-     * @param file File to decode.
-     * @param config Decoder configuration
-     * @return [ApngDrawable] if successful and an [AnimatedImageDrawable] if the image decoded is not an APNG but a gif. If it is not an animated image, it is a [Drawable].
-     */
-    // TODO DOC
-    constructor(file: File, config: Config = Config()) : this(FileInputStream(file), config)
+    /** Opens [file] for a single call to [decodeApng] or [decodeAsync]. */
+    constructor(file: File, config: Config = Config()) : this(file.inputStream(), config)
 
-    /**
-     * Decode Apng and return a Drawable who can be an [ApngDrawable] if it end successfully. Can also be an [android.graphics.drawable.AnimatedImageDrawable].
-     * @param context Context is needed for contentResolver and animation drawable.
-     * @param uri Uri to open.
-     * @param config Decoder configuration
-     * @return [ApngDrawable] if successful and an [AnimatedImageDrawable] if the image decoded is not an APNG but a gif.
-     */
-    // TODO DOC + better
+    /** Opens [uri] through the content resolver, throwing [FileNotFoundException] if unavailable. */
     constructor(
         context: Context,
         uri: Uri,
         config: Config = Config()
-    ) : this(context.contentResolver.openInputStream(uri)!!, config)
+    ) : this(
+        context.contentResolver.openInputStream(uri) ?: throw FileNotFoundException(uri.toString()),
+        config
+    )
 
-    /**
-     * Decode Apng and return a Drawable who can be an [ApngDrawable] if it end successfully. Can also be an [android.graphics.drawable.AnimatedImageDrawable].
-     * @param context Context is needed for contentResolver and animation drawable.
-     * @param res Resource to decode.
-     * @param config Decoder configuration
-     * @return [ApngDrawable] if successful and an [AnimatedImageDrawable] if the image decoded is not an APNG but a gif.
-     */
-    // TODO DOC
+    /** Reads the original bytes of the raw resource [res] without density scaling. */
     constructor(
         context: Context,
         @RawRes res: Int,
         config: Config = Config()
     ) : this(context.resources.openRawResource(res), config)
-
 
     /**
      * Generate a correct IHDR from the IHDR chunk of the APNG.

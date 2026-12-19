@@ -32,6 +32,7 @@ import java.util.zip.Deflater
 import java.util.zip.DeflaterOutputStream
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 /**
  * A class to write APNG.
@@ -52,7 +53,7 @@ class ApngEncoder(
     private val outputStream: OutputStream,
     private val width: Int,
     private val height: Int,
-    numberOfFrames: Int
+    private val numberOfFrames: Int
 ) {
     companion object {
         private const val TAG = "ApngEncoder"
@@ -114,12 +115,6 @@ class ApngEncoder(
 
     /** Used if the animation must be optimised */
     private var bitmapBuffer: Bitmap? = null
-
-    init {
-        outputStream.write(Utils.pngSignature)
-        writeHeader()
-        writeACTL(numberOfFrames)
-    }
 
     /**
      * Set if the alpha channel must be encoded.
@@ -306,15 +301,17 @@ class ApngEncoder(
         blendOp: Utils.BlendOp = Utils.BlendOp.APNG_BLEND_OP_SOURCE,
         disposeOp: Utils.DisposeOp = Utils.DisposeOp.APNG_DISPOSE_OP_NONE
     ) {
-        if (currentFrame == 0) {
-            if (btm.width != width || btm.height != height)
-                throw InvalidFrameSizeException( // TODO
-                    btm.width,
-                    btm.height,
-                    width,
-                    height,
-                    currentFrame == 0
-                )
+        val first = currentFrame == 0
+        if ((first && (btm.width != width || btm.height != height)) ||
+            xOffsets !in 0..(width - btm.width) || yOffsets !in 0..(height - btm.height)
+        ) {
+            throw InvalidFrameSizeException(width, height, btm.width, btm.height, first)
+        }
+        require(delay.isFinite() && delay >= 0f)
+        if (first) {
+            outputStream.write(Utils.pngSignature)
+            writeHeader()
+            writeACTL(numberOfFrames)
         }
 
         var frameBtm = btm
@@ -322,7 +319,7 @@ class ApngEncoder(
         var frameYOffsets = yOffsets
         var frameBlendOp = blendOp
 
-        if (optimise && currentFrame != 0 || (currentFrame == 0 && firstFrameInAnim)) {
+        if (optimise && (!first || firstFrameInAnim) && btm.width == width && btm.height == height) {
             if (bitmapBuffer == null) {
                 bitmapBuffer = btm.copy(btm.config ?: Bitmap.Config.ARGB_8888, false)
             } else {
@@ -335,14 +332,7 @@ class ApngEncoder(
             }
         }
 
-        if (frameBtm.width > width || frameBtm.height > height)
-            throw InvalidFrameSizeException(
-                frameBtm.width,
-                frameBtm.height,
-                width,
-                height,
-                currentFrame == 0
-            )
+        if (btm.width != width || btm.height != height) bitmapBuffer = null
 
         if (firstFrameInAnim || currentFrame != 0)
             writeFCTL(frameBtm, delay, disposeOp, frameBlendOp, frameXOffsets, frameYOffsets)
@@ -463,10 +453,16 @@ class ApngEncoder(
         fcTL.write(Utils.uIntToByteArray(xOffsets))
         fcTL.write(Utils.uIntToByteArray(yOffsets))
 
-        // Set frame delay
-        // TODO BETTER FRACTION
-        fcTL.write(Utils.uShortToByteArray(delay.toInt().toShort()))
-        fcTL.write(Utils.uShortToByteArray(1000.toShort()))
+        // APNG stores seconds as two unsigned 16-bit values.
+        val seconds = (delay / 1000.0).coerceAtMost(65535.0)
+        val denominator = if (delay <= 65535 && delay % 1f == 0f) {
+            1000
+        } else {
+            (65535 / seconds).toInt().coerceIn(1, 65535)
+        }
+        val numerator = (seconds * denominator).roundToInt()
+        fcTL.write(Utils.uShortToByteArray(numerator.toShort()))
+        fcTL.write(Utils.uShortToByteArray(denominator.toShort()))
 
         // Add DisposeOp and BlendOp
         fcTL.write(Utils.encodeDisposeOp(disposeOp))

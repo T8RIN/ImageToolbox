@@ -36,22 +36,98 @@ import coil3.request.allowHardware
 import coil3.size.Precision
 import coil3.size.Size
 import coil3.toBitmap
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import okio.Buffer
 import okio.ByteString.Companion.decodeHex
 import okio.FileSystem
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import oupson.apng.decoder.ApngDecoder
 import oupson.apng.drawable.ApngDrawable
 import oupson.apng.encoder.ApngEncoder
+import oupson.apng.exceptions.InvalidFrameSizeException
+import oupson.apng.utils.Utils
 import java.io.ByteArrayOutputStream
 
 @RunWith(AndroidJUnit4::class)
 class AnimatedPngDecoderFactoryTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
+
+    @Test
+    fun bigEndianChunkFieldsPreserveHighBitsAndOffsets() {
+        val bytes = byteArrayOf(0, -128, 1, -2, -1, -1)
+        assertEquals(0x8001feff.toInt(), Utils.uIntFromBytesBigEndian(bytes, 1))
+        assertEquals(0x8001, Utils.uShortFromBytesBigEndian(bytes, 1))
+        assertEquals(65535, Utils.uShortFromBytesBigEndian(bytes, 4))
+    }
+
+    @Test
+    fun repetitionsAndLongDelaysRoundTripWithoutRepeatingStreamedFrames() = runBlocking {
+        val frame = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888)
+        try {
+            for (plays in listOf(0, 1, 3)) {
+                val output = ByteArrayOutputStream()
+                ApngEncoder(output, 4, 4, 2).apply {
+                    setRepetitionCount(plays)
+                    setOptimiseApng(false)
+                    writeFrame(frame, 1000f / 60)
+                    writeFrame(frame, 120_000f)
+                    writeEnd()
+                }
+                val bytes = output.toByteArray()
+                val drawable = ApngDecoder(bytes.inputStream()).decodeApng(context)
+                    .getOrThrow() as ApngDrawable
+                assertEquals(plays.toLong(), drawable.repetitionCount)
+                assertEquals(plays == 1, drawable.isOneShot)
+                assertEquals(17, drawable.getDuration(0))
+                assertEquals(120_000, drawable.getDuration(1))
+                if (plays == 3) {
+                    drawable.start()
+                    repeat(5) { drawable.run() }
+                    assertTrue(drawable.isRunning)
+                    drawable.run()
+                    assertTrue(!drawable.isRunning)
+                    assertEquals(drawable.getFrame(1), drawable.current)
+                }
+                val decoder = ApngDecoder(bytes.inputStream())
+                var frames = 0
+                decoder.decodeAsync(Dispatchers.Default) {
+                    assertEquals(plays.toLong(), decoder.repetitionCount)
+                    frames++
+                }
+                assertEquals(2, frames)
+            }
+        } finally {
+            frame.recycle()
+        }
+    }
+
+    @Test
+    fun frameMustFitInsideCanvasIncludingOffsets() {
+        val output = ByteArrayOutputStream()
+        val encoder = ApngEncoder(output, 4, 4, 2)
+        val canvas = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888)
+        val patch = Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888)
+        try {
+            assertThrows(InvalidFrameSizeException::class.java) { encoder.writeFrame(patch) }
+            encoder.writeFrame(canvas)
+            for (offset in listOf(-1, 3, Int.MAX_VALUE)) {
+                assertThrows(InvalidFrameSizeException::class.java) {
+                    encoder.writeFrame(patch, xOffsets = offset)
+                }
+            }
+            encoder.writeFrame(patch, xOffsets = 2, yOffsets = 2)
+            encoder.writeEnd()
+        } finally {
+            canvas.recycle()
+            patch.recycle()
+        }
+    }
 
     @Test
     fun routingReadsChunkHeadersWithoutConsumingTheInput() {

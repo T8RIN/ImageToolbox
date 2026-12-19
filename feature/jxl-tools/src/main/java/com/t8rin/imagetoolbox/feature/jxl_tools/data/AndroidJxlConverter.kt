@@ -33,7 +33,6 @@ import com.t8rin.gif_converter.GifEncoder
 import com.t8rin.imagetoolbox.core.data.image.utils.AnimationFrame
 import com.t8rin.imagetoolbox.core.data.image.utils.placeOnAnimationCanvas
 import com.t8rin.imagetoolbox.core.data.image.utils.transformForMerge
-import com.t8rin.imagetoolbox.core.data.image.utils.withApngLoopCount
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
 import com.t8rin.imagetoolbox.core.domain.image.ImageScaler
@@ -330,10 +329,8 @@ internal class AndroidJxlConverter @Inject constructor(
         jxlUris.forEach { uri ->
             runSuspendCatching {
                 val output = ByteArrayOutputStream()
-                var loopCount = 0
                 JxlAnimatedImage(requireNotNull(uri.bytes)).use { decoder ->
                     require(decoder.numberOfFrames > 0)
-                    loopCount = decoder.loopsCount
                     var encoder: ApngEncoder? = null
                     repeat(decoder.numberOfFrames) { index ->
                         currentCoroutineContext().ensureActive()
@@ -358,7 +355,7 @@ internal class AndroidJxlConverter @Inject constructor(
                     }
                     requireNotNull(encoder).writeEnd()
                 }
-                onProgress(uri, output.toByteArray().withApngLoopCount(loopCount))
+                onProgress(uri, output.toByteArray())
             }
         }
     }

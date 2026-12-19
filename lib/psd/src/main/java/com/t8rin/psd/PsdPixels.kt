@@ -46,6 +46,7 @@ internal class PsdPixels(
     private val stride = if (wide) 8 else 4
     private val buffer: ByteBuffer
     private val black: ByteArray?
+    private var mask: ByteArray? = null
 
     init {
         val size = width.toLong() * height * stride
@@ -69,12 +70,24 @@ internal class PsdPixels(
         }
     }
 
+    fun applyMask(source: PsdPixels, left: Int, top: Int, default: Int, inverted: Boolean) {
+        mask = ByteArray(width * height) { index ->
+            val x = index % width - left
+            val y = index / width - top
+            val value = if (x in 0 until source.width && y in 0 until source.height) {
+                source.sample((y * source.width + x) * source.stride, 0)
+            } else default / 255f
+            (if (inverted) 1f - value else value).toByteValue()
+        }
+    }
+
     fun bitmap(requested: Bitmap.Config, merged: Boolean): Bitmap {
         val config = if (wide && Build.VERSION.SDK_INT >= 26) {
             Bitmap.Config.RGBA_F16
         } else Bitmap.Config.ARGB_8888
         val data = buffer.array()
-        val opaqueRgb = mode == PsdReader.RGB && !alpha && !wide
+        val mask = mask
+        val opaqueRgb = mode == PsdReader.RGB && !alpha && !wide && mask == null
         for (y in 0 until height) {
             if (Thread.interrupted()) throw InterruptedException()
             for (index in y * width until (y + 1) * width) {
@@ -83,11 +96,12 @@ internal class PsdPixels(
                     data[offset + 3] = -1
                     continue
                 }
-                val a = when {
+                var a = when {
                     palette != null && data.byte(offset) == transparentIndex -> 0f
                     alpha -> sample(offset, 3).coerceIn(0f, 1f)
                     else -> 1f
                 }
+                if (mask != null) a *= mask.byte(index) / 255f
                 var r = sample(offset, 0)
                 var g = if (colors > 1) sample(offset, 1) else r
                 var b = if (colors > 1) sample(offset, 2) else r
@@ -149,7 +163,7 @@ internal class PsdPixels(
             Bitmap.createBitmap(width, height, config, true, space ?: ColorSpace.get(default))
         } else Bitmap.createBitmap(width, height, config)
         bitmap.copyPixelsFromBuffer(buffer)
-        if (!wide && requested == Bitmap.Config.RGB_565 && !alpha && transparentIndex < 0) {
+        if (!wide && requested == Bitmap.Config.RGB_565 && mask == null && !alpha && transparentIndex < 0) {
             return bitmap.copy(requested, false).also { bitmap.recycle() }
         }
         return bitmap

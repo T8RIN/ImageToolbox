@@ -229,7 +229,7 @@ object Utils {
                 ((bytes[2] and 0xFF) shl 8) or
                 (bytes[3] and 0xFF)
 
-    // TODO DOCUMENT AND TEST
+    /** Reads four big-endian bytes at [offset], preserving all 32 bits in the returned [Int]. */
     fun uIntFromBytesBigEndian(bytes: ByteArray, offset: Int = 0): Int =
         ((bytes[offset + 0].toInt() and 0xFF) shl 24) or
                 ((bytes[offset + 1].toInt() and 0xFF) shl 16) or
@@ -246,7 +246,7 @@ object Utils {
         (((bytes[0] and 0xFF) shl 8) or
                 (bytes[1] and 0xFF))
 
-    // TODO DOCUMENT AND TEST
+    /** Reads two big-endian bytes at [offset] as an unsigned value in 0..65535. */
     fun uShortFromBytesBigEndian(bytes: ByteArray, offset: Int = 0): Int =
         (((bytes[offset].toInt() and 0xFF) shl 8) or
                 (bytes[offset + 1].toInt() and 0xFF))

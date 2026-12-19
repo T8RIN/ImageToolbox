@@ -30,7 +30,6 @@ import com.t8rin.gif_converter.GifEncoder
 import com.t8rin.imagetoolbox.core.data.image.utils.AnimationFrame
 import com.t8rin.imagetoolbox.core.data.image.utils.placeOnAnimationCanvas
 import com.t8rin.imagetoolbox.core.data.image.utils.transformForMerge
-import com.t8rin.imagetoolbox.core.data.image.utils.withApngLoopCount
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
 import com.t8rin.imagetoolbox.core.data.utils.safeConfig
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
@@ -105,10 +104,11 @@ internal class AndroidApngConverter @Inject constructor(
             ).apply {
                 setEncodeAlpha(true)
                 setOptimiseApng(false)
+                setRepetitionCount(params.repeatCount)
             }
 
             val rife = if (params.interpolateFrames) Rife.open() else null
-            try {
+            rife.use { rife ->
                 items.forEachIndexed { clipIndex, item ->
                     currentCoroutineContext().ensureActive()
                     val info = clipInfo[clipIndex]
@@ -190,11 +190,9 @@ internal class AndroidApngConverter @Inject constructor(
                     }
                     onProgress()
                 }
-            } finally {
-                rife?.close()
             }
             encoder.writeEnd()
-            output.toByteArray().withApngLoopCount(params.repeatCount)
+            output.toByteArray()
         }.onFailure(onFailure).getOrNull()
     }
 
