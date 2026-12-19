@@ -28,6 +28,11 @@ internal class PsdDescriptor private constructor(
     fun number(key: String, default: Double = 0.0): Double =
         (values[key] as? Number)?.toDouble()?.takeIf { it.isFinite() } ?: default
 
+    fun contains(key: String) = key in values
+    fun bytes(key: String) = values[key] as? ByteArray
+    fun reference(key: String) = (values[key] as? List<*>)?.firstOrNull() as? String
+    fun numbers(key: String) =
+        (values[key] as? List<*>)?.filterIsInstance<Number>()?.map { it.toDouble() }.orEmpty()
     fun text(key: String) = values[key] as? String
     fun flag(key: String, default: Boolean = false) = values[key] as? Boolean ?: default
     fun child(key: String) = values[key] as? PsdDescriptor
@@ -82,15 +87,36 @@ internal class PsdDescriptor private constructor(
             val entries = mutableMapOf<String, Any>()
             repeat(count()) {
                 val key = id()
-                entries[key] = value(depth)
+                entries[key] = value(depth, key == "profile")
             }
             return PsdDescriptor(entries)
         }
 
-        private fun ByteBuffer.value(depth: Int): Any {
+        private fun ByteBuffer.value(depth: Int, readBytes: Boolean = false): Any {
             require(depth < 24)
             return when (string(4, Charsets.US_ASCII)) {
                 "Objc", "GlbO" -> descriptor(depth + 1)
+                "ObAr" -> {
+                    int
+                    descriptor(depth + 1)
+                }
+
+                "UnFl" -> {
+                    int
+                    val size = int
+                    require(size in 0..remaining() / 8)
+                    position(position() + size * 8)
+                    Unit
+                }
+
+                "obj " -> List(count()) { value(depth + 1) }
+                "Enmr" -> {
+                    unicode()
+                    id()
+                    id()
+                    id()
+                }
+
                 "VlLs" -> List(count()) { value(depth + 1) }
                 "bool" -> get().toInt() != 0
                 "long" -> int
@@ -110,8 +136,10 @@ internal class PsdDescriptor private constructor(
                 "tdta", "alis" -> {
                     val size = int
                     require(size in 0..remaining())
-                    position(position() + size)
-                    Unit
+                    if (readBytes) ByteArray(size).also(::get) else {
+                        position(position() + size)
+                        Unit
+                    }
                 }
 
                 else -> throw IllegalArgumentException("Unsupported descriptor value")

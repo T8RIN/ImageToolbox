@@ -77,29 +77,34 @@ internal class PsdMask(bitmap: Bitmap, val padding: Int) {
             }
         } else alpha.copyOf()
         val radius = ((size - expand) * 0.45).roundToInt()
-        if (radius <= 0) return values
-        val temp = ByteArray(values.size)
+        return values.blur(width, height, radius, 3)
+    }
+}
 
-        // Three separable box filters approximate a Gaussian with constant work per pixel.
-        fun filter(src: ByteArray, dst: ByteArray, count: Int, length: Int, step: Int) {
-            val divisor = 2 * radius + 1
-            for (line in 0 until count) {
-                if (Thread.interrupted()) throw InterruptedException()
-                val start = if (step == 1) line * length else line
-                var sum = 0
-                for (x in 0..minOf(radius, length - 1)) sum += src[start + x * step].toInt() and 255
-                for (x in 0 until length) {
-                    val index = start + x * step
-                    dst[index] = ((sum + radius) / divisor).toByte()
-                    if (x >= radius) sum -= src[index - radius * step].toInt() and 255
-                    if (x + radius + 1 < length) sum += src[index + (radius + 1) * step].toInt() and 255
-                }
+internal fun ByteArray.blur(width: Int, height: Int, radius: Int, passes: Int): ByteArray {
+    val values = this
+    if (radius <= 0) return values
+    val temp = ByteArray(values.size)
+
+    // Three separable box filters approximate a Gaussian with constant work per pixel.
+    fun filter(src: ByteArray, dst: ByteArray, count: Int, length: Int, step: Int) {
+        val divisor = 2 * radius + 1
+        for (line in 0 until count) {
+            if (Thread.interrupted()) throw InterruptedException()
+            val start = if (step == 1) line * length else line
+            var sum = 0
+            for (x in 0..minOf(radius, length - 1)) sum += src[start + x * step].toInt() and 255
+            for (x in 0 until length) {
+                val index = start + x * step
+                dst[index] = ((sum + radius) / divisor).toByte()
+                if (x >= radius) sum -= src[index - radius * step].toInt() and 255
+                if (x + radius + 1 < length) sum += src[index + (radius + 1) * step].toInt() and 255
             }
         }
-        repeat(3) {
-            filter(values, temp, height, width, 1)
-            filter(temp, values, width, height, width)
-        }
-        return values
     }
+    repeat(passes) {
+        filter(values, temp, height, width, 1)
+        filter(temp, values, width, height, width)
+    }
+    return values
 }

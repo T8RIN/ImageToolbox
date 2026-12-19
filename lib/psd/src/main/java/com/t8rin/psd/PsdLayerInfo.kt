@@ -34,7 +34,13 @@ internal class PsdLayerInfo {
     var effects: PsdDescriptor? = null
     var fillOpacity = 255
     var section = 0
-    var invert = false
+    var adjustmentKey: String? = null
+    var adjustment: PsdAdjustment? = null
+    var smartObject: PsdDescriptor? = null
+    var ranges: PsdBlendRanges? = null
+    var vectorStroke: PsdDescriptor? = null
+    var fillStyle: PsdDescriptor? = null
+    var groupBlend: String? = null
     var restrictedChannels = emptyList<Int>()
     var transparencyShapesLayer = true
     private var legacyOverlay: Int? = null
@@ -52,16 +58,23 @@ internal class PsdLayerInfo {
         if (fillOpacity != 255 || !transparencyShapesLayer) return false
         val style = effects ?: return true
         val mode = style.child("SoFi")?.text("Md  ")
-        return (mode == null || mode == "Nrml") && style.child("GrFl") == null &&
-                style.child("patternFill") == null && style.list("gradientFillMulti").isEmpty() &&
+        return (mode == null || mode == "Nrml") && style.child("GrFl")?.flag("enab") != true &&
+                style.child("patternFill")?.flag("enab") != true &&
+                style.list("gradientFillMulti").none { it.flag("enab") } &&
                 style.list("solidFillMulti").isEmpty()
     }
 
     var blendClipped = true
     var blendInterior = false
 
-    fun read(key: String, data: ByteBuffer, width: Int, height: Int) {
+    fun read(key: String, data: ByteBuffer, width: Int, height: Int, mode: Int) {
         when (key) {
+            "vstk" -> vectorStroke = PsdDescriptor.read(data)?.takeIf { it.flag("strokeEnabled") }
+            "GdFl", "PtFl" -> fillStyle = PsdDescriptor.read(data)
+            "SoLd", "SoLE" -> if (data.remaining() >= 12 && data.int == 0x736f4c44) {
+                smartObject = PsdDescriptor.read(data, effects = true)
+            }
+
             "brst" -> if (data.remaining() <= 56 * 4) {
                 restrictedChannels = List(data.remaining() / 4) { data.int }.filter { it in 0..2 }
             }
@@ -71,13 +84,22 @@ internal class PsdLayerInfo {
             "infx" -> blendInterior = data.get().toInt() != 0
             "SoCo" -> fill = PsdDescriptor.read(data)?.color()
             "iOpa" -> fillOpacity = data.get().toInt() and 255
-            "lsct", "lsdk" -> if (data.remaining() >= 4) section = data.int
+            "lsct", "lsdk" -> if (data.remaining() >= 4) {
+                section = data.int
+                if (data.remaining() >= 8 && data.int == 0x3842494d) {
+                    groupBlend = ByteArray(4).also(data::get).decodeToString()
+                }
+            }
             "lfx2", "lmfx", "lfxs" -> PsdDescriptor.read(data, effects = true)?.let {
                 effects = it
             }
 
             "lrFX" -> legacyOverlay = data.colorOverlay()
             "vmsk", "vsms" -> path = data.vectorMask(width, height)
+            else -> PsdAdjustment.read(key, data, mode)?.let {
+                adjustment = it
+                adjustmentKey = key
+            }
         }
     }
 
@@ -116,10 +138,12 @@ internal class PsdLayerInfo {
             path.cubicTo(x(from + 16), y(from + 16), x(to), y(to), x(to + 8), y(to + 8))
         }
 
+        var filled = false
         while (remaining() >= 26) {
             val type = short.toInt()
             val count = short.toInt() and 65535
             position(position() + 22)
+            if (type == 8) filled = count == 1
             if (type != 0 || count == 0) continue
             if (count > remaining() / 26) return null
             val first = position() + 2
@@ -133,6 +157,13 @@ internal class PsdLayerInfo {
             path.close()
             position(position() + count * 26)
         }
+        if (path.isEmpty && filled) path.addRect(
+            0f,
+            0f,
+            width.toFloat(),
+            height.toFloat(),
+            Path.Direction.CW
+        )
         return path.takeUnless { it.isEmpty }
     }
 }

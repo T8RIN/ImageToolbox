@@ -19,10 +19,12 @@ package com.t8rin.psd
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Color
 import android.graphics.ColorSpace
 import android.os.Build
 import android.util.Half
 import androidx.annotation.RequiresApi
+import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.createBitmap
 import com.t8rin.psd.PsdColorProfile.Companion.lookup
 import java.io.ByteArrayOutputStream
@@ -75,22 +77,63 @@ internal class PsdPixels(
         }
     }
 
+    fun coverage(x: Int, y: Int, info: PsdLayerInfo): Int {
+        val value = if (x in 0 until width && y in 0 until height) {
+            sample((y * width + x) * 4, 0)
+        } else info.maskDefault / 255f
+        val hidden = if (info.maskInverted) value else 1f - value
+        return (255 - hidden * info.maskDensity).roundToInt().coerceIn(0, 255)
+    }
+
     fun applyMask(
         source: PsdPixels,
         left: Int,
         top: Int,
-        default: Int,
-        inverted: Boolean,
-        density: Int
+        info: PsdLayerInfo
     ) {
         mask = ByteArray(width * height) { index ->
-            val x = index % width - left
-            val y = index / width - top
-            val value = if (x in 0 until source.width && y in 0 until source.height) {
-                source.sample((y * source.width + x) * 4, 0)
-            } else default / 255f
-            val hidden = if (inverted) value else 1f - value
-            (1f - hidden * density / 255f).toByteValue()
+            source.coverage(index % width - left, index / width - top, info).toByte()
+        }
+    }
+
+    fun adjust(
+        adjustment: PsdAdjustment,
+        info: PsdLayerInfo,
+        mask: PsdPixels?,
+        left: Int,
+        top: Int
+    ) {
+        fun write(index: Int, value: Int) {
+            if (wide) half[index] = (value / 255f).toHalfBits() else data[index] = value.toByte()
+        }
+        for (y in 0 until height) {
+            if (Thread.interrupted()) throw InterruptedException()
+            for (x in 0 until width) {
+                val amount = mask?.coverage(x - left, y - top, info) ?: 255
+                if (amount == 0) continue
+                val i = y * width + x
+                val offset = i * 4
+                fun channel(c: Int) = (sample(offset, c) * 255).roundToInt().coerceIn(0, 255)
+                val input = if (black == null) {
+                    val gray = channel(0)
+                    Color.rgb(gray, gray, gray)
+                } else Color.argb(black.byte(i), channel(0), channel(1), channel(2))
+                val adjusted = when {
+                    black == null || info.adjustmentKey == "selc" -> adjustment.color(input)
+                    else -> adjustment.cmyk(input)
+                }
+                val output = if (amount == 255) adjusted else ColorUtils.blendARGB(
+                    input,
+                    adjusted,
+                    amount / 255f
+                )
+                write(offset, Color.red(output))
+                if (black != null) {
+                    write(offset + 1, Color.green(output))
+                    write(offset + 2, Color.blue(output))
+                    black[i] = Color.alpha(output).toByte()
+                }
+            }
         }
     }
 

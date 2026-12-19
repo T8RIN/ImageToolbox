@@ -17,8 +17,10 @@
 
 package com.t8rin.psd
 
+import android.graphics.Color
 import java.nio.ByteBuffer
 import kotlin.math.pow
+import kotlin.math.roundToInt
 
 /** Embedded ICC curves and CMYK lookup tables that Android RGB color spaces cannot represent. */
 internal class PsdColorProfile(bytes: ByteArray) {
@@ -37,6 +39,43 @@ internal class PsdColorProfile(bytes: ByteArray) {
             return ByteBuffer.wrap(profile.array(), offset, size).slice()
         }
         return null
+    }
+
+    // RGB device links stored by Color Lookup use an ICC mAB table with identity curves.
+    fun rgbTable(): PsdAdjustment? {
+        val table = tag(0x41324230) ?: return null
+        if (table.limit() < 32 || table.int != 0x6d414220 || table.getShort(8)
+                .toInt() != 0x303
+        ) return null
+        val offset = table.getInt(24)
+        if (offset !in 32..table.limit() - 20) return null
+        val grid = table.get(offset).toInt() and 255
+        if (grid !in 2..64 || table.get(offset + 1).toInt() != grid ||
+            table.get(offset + 2).toInt() != grid || table.get(offset + 16).toInt() != 2
+        ) return null
+        val start = offset + 20
+        if (start + grid * grid * grid * 6 > table.limit()) return null
+        val scale = (grid - 1) / 255.0
+        return PsdAdjustment { color ->
+            val r = Color.red(color) * scale
+            val g = Color.green(color) * scale
+            val b = Color.blue(color) * scale
+            val x = minOf(r.toInt(), grid - 2)
+            val y = minOf(g.toInt(), grid - 2)
+            val z = minOf(b.toInt(), grid - 2)
+            val base = start + ((x * grid + y) * grid + z) * 6
+            fun channel(index: Int): Int {
+                fun blue(i: Int): Double {
+                    val a = table.word(i)
+                    return a + (table.word(i + 6) - a) * (b - z)
+                }
+
+                fun green(i: Int) = blue(i) * (1 - (g - y)) + blue(i + grid * 6) * (g - y)
+                val i = base + index * 2
+                return ((green(i) * (1 - (r - x)) + green(i + grid * grid * 6) * (r - x)) / 257).roundToInt()
+            }
+            Color.rgb(channel(0), channel(1), channel(2))
+        }
     }
 
     fun grayCurve(): FloatArray? {

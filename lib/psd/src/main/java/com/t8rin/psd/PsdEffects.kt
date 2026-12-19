@@ -19,9 +19,9 @@ package com.t8rin.psd
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.Rect
 import android.os.Build
 import androidx.core.graphics.BlendModeCompat
@@ -87,7 +87,8 @@ internal class PsdEffects(
     private val light: Int,
     private val patterns: Map<String, PsdPattern>,
     private val opacity: Int,
-    private val info: PsdLayerInfo
+    private val info: PsdLayerInfo,
+    private val bounds: Rect = Rect()
 ) {
     private lateinit var mask: PsdMask
     private val paint = Paint()
@@ -180,6 +181,31 @@ internal class PsdEffects(
         val size = effect.number("Sz  ")
         if (size !in 0.01..1000.0) return
         val width = size * scale * if (position == "CtrF") 0.5 else 1.0
+        val path = info.path
+        if (path != null && info.mask == null && info.vectorStroke == null && !path.isInverseFillType) {
+            val shape = Path(path)
+            shape.offset(
+                mask.padding - (bounds.left * scale).toFloat(),
+                mask.padding - (bounds.top * scale).toFloat()
+            )
+            val outline = Path()
+            val brush = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                strokeJoin = Paint.Join.ROUND
+                strokeWidth = (width * 2).toFloat()
+            }
+            if (brush.getFillPath(shape, outline) &&
+                outline.op(shape, if (inside) Path.Op.INTERSECT else Path.Op.DIFFERENCE)
+            ) {
+                val coverage = createBitmap(mask.width, mask.height, Bitmap.Config.ALPHA_8)
+                brush.style = Paint.Style.FILL
+                Canvas(coverage).drawPath(outline, brush)
+                val alpha = PsdMask(coverage, 0).alpha
+                coverage.recycle()
+                render(effect) { x, y -> alpha[y * mask.width + x].toInt() and 255 }
+                return
+            }
+        }
         val distance = mask.distance(inside)
         render(effect) { x, y ->
             val i = y * mask.width + x
@@ -250,31 +276,13 @@ internal class PsdEffects(
         if (fill == null || percent <= 0) return
         paint.alpha = (opacity * percent.coerceAtMost(100.0) / 100).roundToInt()
         paint.setPsdBlend(mode)
-        val width = mask.width
-        val strip = createBitmap(width, minOf(64, mask.height))
-        val pixels = IntArray(width * strip.height)
-        val src = Rect(0, 0, width, 0)
-        val dst = Rect()
-        try {
-            for (top in 0 until mask.height step strip.height) {
-                if (Thread.interrupted()) throw InterruptedException()
-                src.bottom = minOf(strip.height, mask.height - top)
-                for (y in top until top + src.bottom) {
-                    for (x in 0 until width) {
-                        val alpha = coverage(x, y)
-                        val color =
-                            if (alpha == 0) 0 else fill.color(x - mask.padding, y - mask.padding)
-                        pixels[(y - top) * width + x] = (color and 0xffffff) or
-                                ((alpha * Color.alpha(color) / 255) shl 24)
-                    }
-                }
-                strip.setPixels(pixels, 0, width, 0, 0, width, src.bottom)
-                dst.set(src)
-                dst.offset(-mask.padding, top - mask.padding)
-                canvas.drawBitmap(strip, src, dst, paint)
-            }
-        } finally {
-            strip.recycle()
-        }
+        val pad = mask.padding
+        fill.draw(
+            canvas,
+            Rect(-pad, -pad, mask.width - pad, mask.height - pad),
+            paint,
+            pad,
+            coverage
+        )
     }
 }

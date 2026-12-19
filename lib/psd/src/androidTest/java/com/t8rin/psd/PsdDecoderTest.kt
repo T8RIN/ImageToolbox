@@ -212,11 +212,36 @@ class PsdDecoderTest {
         checkStyle(style(master = true, enabled = true).copyOf(30), red)
     }
 
-    private fun maskedLayer(extra: ByteArray = byteArrayOf()): ByteArray =
+    @Test
+    fun adjustmentPreservesAlphaAndHonorsUnderlyingBlendIf() {
+        fun adjusted(maximumRed: Int): Int {
+            val layers = maskedLayer(maximumRed = maximumRed)
+            val bitmap = checkNotNull(decode(image(layers = layers) {}))
+            assertEquals(Color.TRANSPARENT, bitmap[0, 0])
+            return bitmap[1, 0]
+        }
+
+        assertEquals(Color.argb(128, 255, 0, 0), adjusted(0))
+        assertEquals(Color.argb(128, 0, 255, 255), adjusted(255))
+    }
+
+    @Test
+    fun blendIfSplitSliderFadesSourceBeforeLayerOpacity() {
+        val layers = maskedLayer(sourceRange = 0x009affff)
+        val bitmap = checkNotNull(decode(image(layers = layers) {}))
+        assertEquals(Color.TRANSPARENT, bitmap[0, 0])
+        assertEquals(64.0, Color.alpha(bitmap[1, 0]).toDouble(), 1.0)
+    }
+
+    private fun maskedLayer(
+        extra: ByteArray = byteArrayOf(),
+        sourceRange: Int? = null,
+        maximumRed: Int? = null
+    ): ByteArray =
         ByteArrayOutputStream().apply {
             DataOutputStream(this).use {
                 with(it) {
-                    writeShort(1)
+                    writeShort(if (maximumRed == null) 1 else 2)
                     writeInt(0)
                     writeInt(0)
                     writeInt(1)
@@ -229,14 +254,37 @@ class PsdDecoderTest {
                     writeBytes("8BIMnorm")
                     writeByte(128)
                     write(ByteArray(3))
-                    writeInt(32 + extra.size)
+                    writeInt(32 + extra.size + if (sourceRange == null) 0 else 8)
                     writeInt(20)
                     writeInt(0)
                     writeInt(1)
                     writeInt(1)
                     writeInt(2)
-                    write(ByteArray(12))
+                    writeInt(0)
+                    writeInt(if (sourceRange == null) 0 else 8)
+                    if (sourceRange != null) {
+                        writeInt(sourceRange)
+                        writeInt(0xffff)
+                    }
+                    writeInt(0)
                     write(extra)
+                    if (maximumRed != null) {
+                        write(ByteArray(18))
+                        writeBytes("8BIMnorm")
+                        writeByte(255)
+                        write(ByteArray(3))
+                        writeInt(40)
+                        writeInt(0)
+                        writeInt(16)
+                        writeInt(0xffff)
+                        writeInt(0xffff)
+                        writeInt(0xffff)
+                        writeShort(0)
+                        writeShort(maximumRed * 257)
+                        writeInt(0)
+                        writeBytes("8BIMnvrt")
+                        writeInt(0)
+                    }
                     writeInt(65535)
                     writeInt(0)
                     writeInt(0)
