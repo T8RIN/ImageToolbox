@@ -15,7 +15,7 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.core.utils
+package com.t8rin.logger
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
@@ -149,7 +149,7 @@ class LogsWriterTest {
     @Test
     fun searchFindsMatchesAcrossBuffersAndBeyondTheRowPreview() {
         val writer = writer(limit = null)
-        file.writeText("a".repeat(8191) + "кОт" + "b".repeat(100_000) + "Лес\r\nend")
+        file.writeText("${"a".repeat(8191)}кОт${"b".repeat(100_000)}Лес\r\nend")
         val initial = writer.readLogLineReferences()
         assertTrue(writer.readLogLine(initial.lines.first()).endsWith("…"))
         for (query in listOf("КОТ", "лес")) {

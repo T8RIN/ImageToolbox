@@ -28,8 +28,8 @@ import com.t8rin.imagetoolbox.core.domain.utils.applyUse
 import com.t8rin.imagetoolbox.core.domain.utils.safeCast
 import com.t8rin.imagetoolbox.core.resources.utils.defaultPdfFontFile
 import com.t8rin.imagetoolbox.core.utils.appContext
-import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMetadata
+import com.t8rin.logger.makeLog
 import com.t8rin.trickle.colorProfile
 import com.tom_roush.harmony.awt.AWTColor
 import com.tom_roush.pdfbox.contentstream.operator.Operator

@@ -31,12 +31,12 @@ import com.t8rin.imagetoolbox.core.data.saving.io.StreamWriteable
 import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveTarget
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.utils.Logger
 import com.t8rin.imagetoolbox.core.utils.UriReplacements
 import com.t8rin.imagetoolbox.core.utils.filename
-import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.imagetoolbox.core.utils.path
 import com.t8rin.imagetoolbox.core.utils.tryExtractOriginal
+import com.t8rin.logger.Logger
+import com.t8rin.logger.makeLog
 import kotlinx.coroutines.coroutineScope
 import java.io.File
 import java.io.FileOutputStream

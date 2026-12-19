@@ -25,7 +25,7 @@ import androidx.annotation.RequiresApi
 import androidx.annotation.XmlRes
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.os.LocaleListCompat
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.makeLog
 import org.xmlpull.v1.XmlPullParser
 import java.io.FileNotFoundException
 import java.util.Locale

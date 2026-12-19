@@ -22,7 +22,7 @@ import android.app.ActivityManager
 import android.app.Application
 import android.content.Context.ACTIVITY_SERVICE
 import android.os.Build.VERSION.SDK_INT
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.makeLog
 
 internal fun Application.isMain(): Boolean =
     getProcessName().makeLog("Current Process") == packageName.makeLog("Current packageName")

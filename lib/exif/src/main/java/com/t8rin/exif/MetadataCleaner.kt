@@ -27,7 +27,6 @@ import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.nio.charset.StandardCharsets
-import java.util.Arrays
 
 /**
  * Container metadata removal; compressed image data is copied verbatim.
@@ -91,7 +90,7 @@ internal object MetadataCleaner {
             val rest = ByteArray(6)
             data.readFully(rest)
             require(
-                rest.contentEquals(Arrays.copyOfRange(PNG_SIGNATURE, 2, 8)),
+                rest.contentEquals(PNG_SIGNATURE.copyOfRange(2, 8)),
                 "Invalid PNG signature"
             )
             removePng(data, output)

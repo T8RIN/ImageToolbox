@@ -27,7 +27,5 @@ android.namespace = "com.t8rin.imagetoolbox.feature.crop"
 dependencies {
     implementation(projects.lib.opencvTools)
     implementation(projects.lib.cropper)
-    implementation(libs.toolbox.advancedCrop) {
-        exclude(group = "com.github.T8RIN.ImageToolboxLibs", module = "exif")
-    }
+    implementation(libs.toolbox.advancedCrop)
 }

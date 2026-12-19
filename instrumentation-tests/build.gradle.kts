@@ -30,7 +30,6 @@ val testedProjects = listOf(
     "core/data",
     "core/games",
     "core/ui",
-    "core/utils",
     "feature/ai-tools",
     "feature/assistant",
     "feature/audio-cover-extractor",
@@ -70,6 +69,7 @@ val testedProjects = listOf(
     "lib/colors",
     "lib/curves",
     "lib/documentscanner",
+    "lib/logger",
     "lib/psd",
     "lib/opencv-tools",
     "lib/tiff-coder"

@@ -31,7 +31,7 @@ import android.os.Build
 import android.os.Process
 import androidx.core.graphics.scale
 import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.ModelFiles
 import com.t8rin.neural_tools.NeuralTool

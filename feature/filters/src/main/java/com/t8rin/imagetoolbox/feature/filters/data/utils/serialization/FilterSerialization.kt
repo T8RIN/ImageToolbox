@@ -20,9 +20,9 @@ package com.t8rin.imagetoolbox.feature.filters.data.utils.serialization
 import com.t8rin.imagetoolbox.core.filters.domain.FilterFactory
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
-import com.t8rin.imagetoolbox.core.utils.Logger
-import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.imagetoolbox.feature.filters.data.model.GeneratedFilterRegistry
+import com.t8rin.logger.Logger
+import com.t8rin.logger.makeLog
 import javax.inject.Inject
 
 internal class FilterSerialization @Inject constructor(

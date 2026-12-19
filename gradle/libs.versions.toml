@@ -10,7 +10,7 @@ versionCode = "287"
 
 jvmTarget = "21"
 
-imageToolboxLibs = "8.5.1"
+imageToolboxLibs = "9.0.0"
 trickle = "2.1.6"
 evaluator = "1.0.0"
 quickie = "1.19.1"
@@ -55,7 +55,7 @@ workManager = "2.12.0"
 androidxLifecycle = "2.11.1"
 androidxGraphicsPath = "1.1.0"
 desugaring = "2.1.5"
-activityCompose = "1.13.0"
+activityCompose = "1.13.1"
 kotlinxCoroutines = "1.11.0"
 kotlinxCollectionsImmutable = "0.5.2"
 scrollbar = "2.2.0"
@@ -115,6 +115,7 @@ firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "fir
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 junit = { module = "junit:junit", version.ref = "junit" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
 kotlinx-coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "kotlinxCoroutines" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 materialKolor = { module = "com.materialkolor:material-kolor", version.ref = "materialKolor" }

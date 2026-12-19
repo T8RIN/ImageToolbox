@@ -22,6 +22,7 @@ plugins {
 android.namespace = "com.t8rin.awebp"
 
 dependencies {
+    implementation(projects.lib.logger)
     implementation(libs.coil)
     implementation(libs.animation.awebp)
     implementation(libs.animation.awebp.encoder)

@@ -28,5 +28,6 @@ android {
 }
 
 dependencies {
+    implementation(projects.lib.logger)
     implementation(libs.coil)
 }

@@ -24,6 +24,7 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.core.utils"
 
 dependencies {
+    api(projects.lib.logger)
     implementation(projects.core.domain)
     implementation(projects.core.resources)
     implementation(projects.core.settings)

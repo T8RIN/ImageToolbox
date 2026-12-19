@@ -172,6 +172,7 @@ include(":lib:apng")
 include(":lib:awebp")
 include(":lib:psd")
 include(":lib:exif")
+include(":lib:logger")
 
 include(":benchmark")
 include(":instrumentation-tests")

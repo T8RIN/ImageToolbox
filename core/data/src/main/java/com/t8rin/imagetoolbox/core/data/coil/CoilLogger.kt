@@ -20,11 +20,11 @@ package com.t8rin.imagetoolbox.core.data.coil
 import coil3.network.HttpException
 import coil3.util.Logger
 import com.t8rin.imagetoolbox.core.resources.BuildConfig
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.makeLog
 import io.ktor.http.URLParserException
 import kotlinx.coroutines.CancellationException
 import java.io.IOException
-import com.t8rin.imagetoolbox.core.utils.Logger as RealLogger
+import com.t8rin.logger.Logger as RealLogger
 
 internal class CoilLogger : Logger {
 

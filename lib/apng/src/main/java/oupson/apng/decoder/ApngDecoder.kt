@@ -31,11 +31,12 @@ import android.graphics.drawable.AnimatedImageDrawable
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Build
-import android.util.Log
 import androidx.annotation.RawRes
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.drawable.toDrawable
+import com.t8rin.logger.Logger.Level
+import com.t8rin.logger.makeLog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
@@ -215,9 +216,9 @@ class ApngDecoder(
                                     drawable.addFrame(
                                         if (btm.config != config.bitmapConfig) {
                                             if (BuildConfig.DEBUG)
-                                                Log.v(
+                                                "Bitmap Config : ${btm.config}, Config : $config".makeLog(
                                                     TAG,
-                                                    "Bitmap Config : ${btm.config}, Config : $config"
+                                                    Level.Verbose
                                                 )
                                             btm.copy(config.bitmapConfig, btm.isMutable)
                                         } else {
@@ -358,9 +359,9 @@ class ApngDecoder(
                                     drawable.addFrame(
                                         if (btm.config != config.bitmapConfig) {
                                             if (BuildConfig.DEBUG)
-                                                Log.v(
+                                                "Bitmap Config : ${btm.config}, Config : $config".makeLog(
                                                     TAG,
-                                                    "Bitmap Config : ${btm.config}, Config : $config"
+                                                    Level.Verbose
                                                 )
                                             btm.copy(config.bitmapConfig, btm.isMutable)
                                         } else {
@@ -421,7 +422,7 @@ class ApngDecoder(
                                 val w = if (png == null) {
                                     if (isApng && !config.decodeCoverFrame) {
                                         if (BuildConfig.DEBUG)
-                                            Log.d(TAG, "Ignoring cover frame")
+                                            "Ignoring cover frame".makeLog(TAG)
                                         continue
                                     }
                                     if (cover == null) {
@@ -449,10 +450,10 @@ class ApngDecoder(
 
                                 val body = ByteArray(4 + bodySize)
 
-                                System.arraycopy(Utils.IDAT, 0, body, 0, 4)
+                                Utils.IDAT.copyInto(body)
 
                                 // Get image bytes
-                                System.arraycopy(byteArray, 8, body, 4, bodySize)
+                                byteArray.copyInto(body, 4, 8, bodySize + 8)
 
                                 val crC32 = CRC32()
                                 crC32.update(body, 0, body.size)
@@ -466,10 +467,10 @@ class ApngDecoder(
                                 png?.write(Utils.uIntToByteArray(bodySize - 4))
 
                                 val body = ByteArray(bodySize)
-                                System.arraycopy(Utils.IDAT, 0, body, 0, 4)
+                                Utils.IDAT.copyInto(body)
 
                                 // Get image bytes
-                                System.arraycopy(byteArray, 12, body, 4, bodySize - 4)
+                                byteArray.copyInto(body, 4, 12, bodySize + 8)
 
                                 val crC32 = CRC32()
                                 crC32.update(body, 0, body.size)
@@ -511,7 +512,7 @@ class ApngDecoder(
                 drawable
             } else {
                 if (BuildConfig.DEBUG)
-                    Log.i(TAG, "Decoding non APNG stream")
+                    "Decoding non APNG stream".makeLog(TAG, Level.Info)
                 inputStream.reset()
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -675,9 +676,9 @@ class ApngDecoder(
                                 onGetFrame(
                                     if (btm.config != config.bitmapConfig) {
                                         if (BuildConfig.DEBUG)
-                                            Log.v(
+                                            "Bitmap Config : ${btm.config}, Config : $config".makeLog(
                                                 TAG,
-                                                "Bitmap Config : ${btm.config}, Config : $config"
+                                                Level.Verbose
                                             )
                                         btm.copy(config.bitmapConfig, btm.isMutable)
                                     } else {
@@ -816,9 +817,9 @@ class ApngDecoder(
                                 onGetFrame(
                                     if (btm.config != config.bitmapConfig) {
                                         if (BuildConfig.DEBUG)
-                                            Log.v(
+                                            "Bitmap Config : ${btm.config}, Config : $config".makeLog(
                                                 TAG,
-                                                "Bitmap Config : ${btm.config}, Config : $config"
+                                                Level.Verbose
                                             )
                                         btm.copy(config.bitmapConfig, btm.isMutable)
                                     } else {
@@ -881,7 +882,7 @@ class ApngDecoder(
                             val w = if (png == null) {
                                 if (isApng && !config.decodeCoverFrame) {
                                     if (BuildConfig.DEBUG)
-                                        Log.d(TAG, "Ignoring cover frame")
+                                        "Ignoring cover frame".makeLog(TAG)
                                     continue
                                 }
                                 if (cover == null) {
@@ -909,10 +910,10 @@ class ApngDecoder(
 
                             val body = ByteArray(4 + bodySize)
 
-                            System.arraycopy(Utils.IDAT, 0, body, 0, 4)
+                            Utils.IDAT.copyInto(body)
 
                             // Get image bytes
-                            System.arraycopy(byteArray, 8, body, 4, bodySize)
+                            byteArray.copyInto(body, 4, 8, bodySize + 8)
 
                             val crC32 = CRC32()
                             crC32.update(body, 0, body.size)
@@ -926,10 +927,10 @@ class ApngDecoder(
                             png?.write(Utils.uIntToByteArray(bodySize - 4))
 
                             val body = ByteArray(bodySize)
-                            System.arraycopy(Utils.IDAT, 0, body, 0, 4)
+                            Utils.IDAT.copyInto(body)
 
                             // Get image bytes
-                            System.arraycopy(byteArray, 12, body, 4, bodySize - 4)
+                            byteArray.copyInto(body, 4, 12, bodySize + 8)
 
                             val crC32 = CRC32()
                             crC32.update(body, 0, body.size)
@@ -969,7 +970,7 @@ class ApngDecoder(
             }
         } else {
             if (BuildConfig.DEBUG)
-                Log.i(TAG, "Decoding non APNG stream")
+                "Decoding non APNG stream".makeLog(TAG, Level.Info)
             inputStream.reset()
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -1030,28 +1031,28 @@ class ApngDecoder(
             ByteArray(0xD + 4 + 4 + 4) // 0xD (IHDR body length) + 4 (0x0, 0x0, 0x0, 0xD : the chunk length) + 4 : IHDR + 4 : CRC
 
         // Add chunk body length
-        System.arraycopy(Utils.uIntToByteArray(0xD), 0, ihdr, 0, 4)
+        Utils.uIntToByteArray(0xD).copyInto(ihdr)
 
         // We need a body var to know body length and generate crc
         val ihdrBody = ByteArray(0xD + 4) // 0xD (IHDR body length) + 4 : IHDR
 
         // Add IHDR
-        System.arraycopy(Utils.IHDR, 0, ihdrBody, 0, 4)
+        Utils.IHDR.copyInto(ihdrBody)
 
         // Add the max width and height
-        System.arraycopy(Utils.uIntToByteArray(width), 0, ihdrBody, 4, 4)
-        System.arraycopy(Utils.uIntToByteArray(height), 0, ihdrBody, 8, 4)
+        Utils.uIntToByteArray(width).copyInto(ihdrBody, 4)
+        Utils.uIntToByteArray(height).copyInto(ihdrBody, 8)
 
         // Add complicated stuff like depth color ...
         // If you want correct png you need same parameters.
-        System.arraycopy(ihdrOfApng, 8, ihdrBody, 12, 5)
+        ihdrOfApng.copyInto(ihdrBody, 12, 8, 13)
 
         // Generate CRC
         val crC32 = CRC32()
         crC32.update(ihdrBody, 0, 0xD + 4)
 
-        System.arraycopy(ihdrBody, 0, ihdr, 4, 0xD + 4)
-        System.arraycopy(Utils.uIntToByteArray(crC32.value.toInt()), 0, ihdr, 0xD + 4 + 4, 4)
+        ihdrBody.copyInto(ihdr, 4)
+        Utils.uIntToByteArray(crC32.value.toInt()).copyInto(ihdr, 0xD + 4 + 4)
         return ihdr
     }
 

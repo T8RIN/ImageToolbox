@@ -23,7 +23,6 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Rect
 import android.os.Build
-import android.util.Log
 import androidx.annotation.WorkerThread
 import androidx.core.graphics.createBitmap
 import com.github.penfeizhou.animation.gif.decode.ApplicationExtension
@@ -43,10 +42,11 @@ import com.github.penfeizhou.animation.webp.decode.VP8XChunk
 import com.github.penfeizhou.animation.webp.decode.WebPParser
 import com.github.penfeizhou.animation.webp.io.WebPReader
 import com.github.penfeizhou.animation.webp.io.WebPWriter
+import com.t8rin.logger.Logger.Level
+import com.t8rin.logger.makeLog
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.nio.ByteBuffer
-import java.util.Arrays
 import java.util.concurrent.CancellationException
 
 /**
@@ -115,7 +115,7 @@ internal class WebpEncoder {
                 )
             }
         } catch (e: IOException) {
-            e.printStackTrace()
+            e.makeLog(TAG)
         }
     }
 
@@ -159,13 +159,7 @@ internal class WebpEncoder {
         if (colorProfile != null) {
             writer.putFourCC("ICCP")
             writer.putUInt32(colorProfile.size)
-            System.arraycopy(
-                colorProfile,
-                0,
-                writer.toByteArray(),
-                writer.position(),
-                colorProfile.size
-            )
+            colorProfile.copyInto(writer.toByteArray(), writer.position())
             writer.skip(colorProfile.size)
             if ((colorProfile.size and 1) != 0) writer.putByte(0.toByte())
         }
@@ -215,11 +209,14 @@ internal class WebpEncoder {
                 for (chunk in WebPParser.parse(reader)) {
                     if (chunk is ICCPChunk) {
                         val offset = chunk.offset + 8
-                        return Arrays.copyOfRange(data, offset, offset + chunk.payloadSize)
+                        if (offset !in 0..data.size || chunk.payloadSize !in 0..data.size - offset) {
+                            throw IOException("Invalid ICC profile size")
+                        }
+                        return data.copyOfRange(offset, offset + chunk.payloadSize)
                     }
                 }
             } catch (e: IOException) {
-                Log.w(TAG, "Cannot read animation color profile", e)
+                e.makeLog(TAG, Level.Warn) { "Cannot read animation color profile" }
             } finally {
                 sample.recycle()
             }
@@ -243,7 +240,7 @@ internal class WebpEncoder {
         }
         try {
             if (!frame.compress(webpFormat, quality, outputStream)) {
-                Log.e(TAG, "error in encode frame")
+                "error in encode frame".makeLog(TAG, Level.Error)
                 return 0
             }
         } finally {
@@ -291,8 +288,7 @@ internal class WebpEncoder {
             }
             return payLoadSize
         } catch (e: IOException) {
-            e.printStackTrace()
-            Log.e(TAG, "error in encode frame")
+            e.makeLog(TAG) { "error in encode frame" }
         }
         return 0
     }

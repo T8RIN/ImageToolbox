@@ -33,7 +33,7 @@ import androidx.core.content.getSystemService
 import androidx.core.graphics.createBitmap
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.ui.utils.helper.mainLooperDelayedAction
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.makeLog
 
 
 class ScreenshotMaker(

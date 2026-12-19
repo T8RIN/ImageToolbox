@@ -60,7 +60,7 @@ class ClearAttributesInstrumentedTest {
             exif.setAttribute(ExifInterface.TAG_ARTIST, PRIVATE_DATA)
             exif.setAttribute(
                 ExifInterface.TAG_XMP,
-                "<x:xmpmeta>" + PRIVATE_DATA + "</x:xmpmeta>"
+                "<x:xmpmeta>$PRIVATE_DATA</x:xmpmeta>"
             )
             exif.saveAttributes()
             Assert.assertEquals(
@@ -167,7 +167,7 @@ class ClearAttributesInstrumentedTest {
         } finally {
             thumbnail.recycle()
         }
-        val artist: ByteArray = (PRIVATE_DATA + "\u0000").toByteArray(StandardCharsets.US_ASCII)
+        val artist: ByteArray = "$PRIVATE_DATA\u0000".toByteArray(StandardCharsets.US_ASCII)
         val thumbnailOffset = 80 + artist.size
         val tiff = ByteBuffer.allocate(thumbnailOffset + thumbnailBytes.size)
             .order(ByteOrder.LITTLE_ENDIAN)
@@ -247,7 +247,7 @@ class ClearAttributesInstrumentedTest {
             images.add(newFile("image.$extension").apply { writeTestImage() })
         }
         for (extension in listOf("jxl", "tiff", "jp2")) {
-            val file = newFile("image." + extension)
+            val file = newFile("image.$extension")
             InstrumentationRegistry.getInstrumentation()
                 .context.assets.open("metadata_round_trip/rich.$extension").use { input ->
                     FileOutputStream(file).use { output ->

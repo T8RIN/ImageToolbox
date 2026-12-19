@@ -26,7 +26,6 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.io.RandomAccessFile
 import java.nio.charset.StandardCharsets
-import java.util.Arrays
 import java.util.TreeMap
 
 /**
@@ -123,32 +122,30 @@ internal object ExtendedExifContainer {
     )
 
     /** Primary-IFD tags managed by ExifInterface rather than required to decode TIFF pixels.  */
-    private val TIFF_PRIMARY_METADATA_TAGS = HashSet<Int>(
-        Arrays.asList<Int>(
-            270,  // ImageDescription
-            271,  // Make
-            272,  // Model
-            274,  // Orientation
-            282,  // XResolution
-            283,  // YResolution
-            285,  // PageName
-            286,  // XPosition
-            287,  // YPosition
-            296,  // ResolutionUnit
-            305,  // Software
-            306,  // DateTime
-            315,  // Artist
-            316,  // HostComputer
-            700,  // XMP
-            18246,  // Rating
-            18249,  // RatingPercent
-            33432,  // Copyright
-            33723,  // IPTC/NAA
-            34377,  // Photoshop image resources
-            TIFF_TAG_EXIF_IFD,
-            TIFF_TAG_GPS_IFD,
-            40091, 40092, 40093, 40094, 40095 // Windows XP tags
-        )
+    private val TIFF_PRIMARY_METADATA_TAGS = setOf(
+        270,  // ImageDescription
+        271,  // Make
+        272,  // Model
+        274,  // Orientation
+        282,  // XResolution
+        283,  // YResolution
+        285,  // PageName
+        286,  // XPosition
+        287,  // YPosition
+        296,  // ResolutionUnit
+        305,  // Software
+        306,  // DateTime
+        315,  // Artist
+        316,  // HostComputer
+        700,  // XMP
+        18246,  // Rating
+        18249,  // RatingPercent
+        33432,  // Copyright
+        33723,  // IPTC/NAA
+        34377,  // Photoshop image resources
+        TIFF_TAG_EXIF_IFD,
+        TIFF_TAG_GPS_IFD,
+        40091, 40092, 40093, 40094, 40095 // Windows XP tags
     )
 
     /**
@@ -428,7 +425,7 @@ internal object ExtendedExifContainer {
             4
         else
             if (type > 0 && type < TIFF_TYPE_SIZES.size) TIFF_TYPE_SIZES[type] else 0
-        require(width > 0, "Unsupported TIFF field type " + type)
+        require(width > 0, "Unsupported TIFF field type $type")
         return readUnsigned(entry.rawEntry, 4, 4, little) * width
     }
 
@@ -448,7 +445,7 @@ internal object ExtendedExifContainer {
         val size = tiffValueSize(entry, little)
         require(size <= MAX_IN_MEMORY_META_BOX_SIZE, "TIFF offset table is too large")
         val bytes = if (size <= 4)
-            Arrays.copyOfRange(entry.rawEntry, 8, 12)
+            entry.rawEntry.copyOfRange(8, 12)
         else
             readRange(
                 input,
@@ -1036,7 +1033,7 @@ internal object ExtendedExifContainer {
                     throw IOException("JP2 EXIF UUID box has no TIFF header")
                 }
                 return ExtractedExif(
-                    Arrays.copyOfRange(file, normalized, box.end),
+                    file.copyOfRange(normalized, box.end),
                     normalized.toLong()
                 )
             }
@@ -1086,7 +1083,7 @@ internal object ExtendedExifContainer {
                 val normalized = findTiffHeader(payload, tiffStart, payload.size)
                 require(normalized >= 0, "JP2 EXIF UUID box has no TIFF header")
                 return ExtractedExif(
-                    Arrays.copyOfRange(payload, normalized, payload.size),
+                    payload.copyOfRange(normalized, payload.size),
                     payloadStart + normalized
                 )
             }
@@ -1301,7 +1298,7 @@ internal object ExtendedExifContainer {
             }
             val absolute = absoluteItemOffset(meta, info, location, tiffInItem)
             return ExtractedExif(
-                Arrays.copyOfRange(itemData, tiffInItem, itemData.size),
+                itemData.copyOfRange(tiffInItem, itemData.size),
                 absolute
             )
         } catch (ignored: IOException) {
@@ -1571,7 +1568,7 @@ internal object ExtendedExifContainer {
                 return null
             }
             return ExtractedExif(
-                Arrays.copyOfRange(itemData, tiffInItem, itemData.size),
+                itemData.copyOfRange(tiffInItem, itemData.size),
                 if (firstExtentAbsolute < 0) -1 else firstExtentAbsolute + tiffInItem
             )
         } catch (ignored: IOException) {
@@ -1596,8 +1593,7 @@ internal object ExtendedExifContainer {
                     + extent.offset)
         }
         throw IOException(
-            "Unsupported iloc construction_method="
-                    + location.constructionMethod
+            "Unsupported iloc construction_method=${location.constructionMethod}"
         )
     }
 
@@ -1796,7 +1792,7 @@ internal object ExtendedExifContainer {
         require(
             box.size() <= MAX_IN_MEMORY_PATCH_BOX_SIZE
                     && box.size() <= Int.MAX_VALUE,
-            "ISO-BMFF offset table box is too large to patch safely: " + box.type
+            "ISO-BMFF offset table box is too large to patch safely: ${box.type}"
         )
         val bytes = readRange(
             input,
@@ -1881,7 +1877,7 @@ internal object ExtendedExifContainer {
         input: InputStream,
         output: OutputStream,
         newTiffPayload: ByteArray,
-        managedPrimaryTags: MutableSet<Int> = TIFF_PRIMARY_METADATA_TAGS
+        managedPrimaryTags: Set<Int> = TIFF_PRIMARY_METADATA_TAGS
     ) {
         val source = spoolToTemporaryFile(input, "tiff-write")
         try {
@@ -1896,7 +1892,7 @@ internal object ExtendedExifContainer {
         source: File,
         output: OutputStream,
         newTiffPayload: ByteArray,
-        managedPrimaryTags: MutableSet<Int>
+        managedPrimaryTags: Set<Int>
     ) {
         require(source.isFile, "Invalid source TIFF")
         require(isTiff(newTiffPayload), "Invalid replacement TIFF payload")
@@ -2044,7 +2040,7 @@ internal object ExtendedExifContainer {
         original: ByteArray,
         rewritten: ByteArray,
         originalIfd: TiffIfd,
-        managedPrimaryTags: MutableSet<Int>,
+        managedPrimaryTags: Set<Int>,
         little: Boolean
     ) {
         val rewrittenFirstIfd = readUnsigned(rewritten, 4, 4, little)
@@ -2062,12 +2058,12 @@ internal object ExtendedExifContainer {
             val rewrittenEntry = rewrittenByTag.get(originalEntry.tag)
             require(
                 rewrittenEntry != null,
-                "TIFF rewrite lost untouched tag " + originalEntry.tag
+                "TIFF rewrite lost untouched tag ${originalEntry.tag}"
             )
             require(
                 originalEntry.rawEntry(original)
                     .contentEquals(rewrittenEntry!!.rawEntry(rewritten)),
-                "TIFF rewrite changed untouched tag " + originalEntry.tag
+                "TIFF rewrite changed untouched tag ${originalEntry.tag}"
             )
         }
     }
@@ -2213,7 +2209,7 @@ internal object ExtendedExifContainer {
         val oldPayload = if (info.idat == null)
             ByteArray(0)
         else
-            Arrays.copyOfRange(file, info.idat!!.payloadStart(), info.idat!!.end)
+            file.copyOfRange(info.idat!!.payloadStart(), info.idat!!.end)
         var retainedLength = oldPayload.size
 
         val oldExif = if (info.iloc == null) null else info.iloc!!.find(exifItemId)
@@ -2237,12 +2233,12 @@ internal object ExtendedExifContainer {
     private fun rebuildIinf(file: ByteArray, info: MetaInfo, exifItemId: Int): ByteArray {
         val iinf = info.iinf
         if (iinf!!.itemTypes.containsKey(exifItemId)) {
-            return Arrays.copyOfRange(file, iinf.box.start, iinf.box.end)
+            return file.copyOfRange(iinf.box.start, iinf.box.end)
         }
         val version = iinf.version
         val entries = ArrayList<ByteArray?>()
         for (child in iinf.entries) {
-            entries.add(Arrays.copyOfRange(file, child.start, child.end))
+            entries.add(file.copyOfRange(child.start, child.end))
         }
         entries.add(makeInfe(exifItemId))
 
@@ -2342,7 +2338,7 @@ internal object ExtendedExifContainer {
             flags = info.iref!!.flags
             for (child in info.iref!!.references) {
                 if (!isSameReference(file, child, version, "cdsc", exifItemId, primaryItemId)) {
-                    references.add(Arrays.copyOfRange(file, child.start, child.end))
+                    references.add(file.copyOfRange(child.start, child.end))
                 }
             }
         }
@@ -2562,8 +2558,7 @@ internal object ExtendedExifContainer {
                 start = info.idat!!.payloadStart().toLong() + location.baseOffset + extent.offset
             } else {
                 throw IOException(
-                    "Unsupported iloc construction_method="
-                            + location.constructionMethod
+                    "Unsupported iloc construction_method=${location.constructionMethod}"
                 )
             }
             require(
@@ -2982,7 +2977,7 @@ internal object ExtendedExifContainer {
         // before appending metadata boxes, otherwise the appended bytes become part of that box.
         require(box.headerSize == 8, "Unsupported size=0 box with extended header")
         require(box.size() <= 0xffffffffL, "Top-level box is too large")
-        val copy = Arrays.copyOfRange(file, box.start, box.end)
+        val copy = file.copyOfRange(box.start, box.end)
         writeUnsigned(copy, 0, 4, box.size().toLong(), false)
         output.write(copy)
     }
@@ -2998,7 +2993,7 @@ internal object ExtendedExifContainer {
         val candidate = start + 4 + offset.toInt()
         val tiffStart = findTiffHeader(file, candidate, end)
         require(tiffStart >= 0, "Exif box has no TIFF header")
-        return ExtractedExif(Arrays.copyOfRange(file, tiffStart, end), tiffStart.toLong())
+        return ExtractedExif(file.copyOfRange(tiffStart, end), tiffStart.toLong())
     }
 
     @Throws(IOException::class)
@@ -3075,7 +3070,7 @@ internal object ExtendedExifContainer {
         val boxes = ArrayList<Box>()
         var position = start
         while (position < end) {
-            require(end - position >= 8, "Truncated box header at " + position)
+            require(end - position >= 8, "Truncated box header at $position")
             val size32 = readUnsigned(data, position, 4, false)
             val type = String(data, position + 4, 4, StandardCharsets.ISO_8859_1)
             var header = 8
@@ -3093,7 +3088,7 @@ internal object ExtendedExifContainer {
             }
             require(
                 size >= header && size <= Int.MAX_VALUE && position + size <= end,
-                "Invalid " + type + " box size " + size + " at " + position
+                "Invalid $type box size $size at $position"
             )
             boxes.add(Box(position, size.toInt(), header, type, extendsToEnd))
             position += size.toInt()
@@ -3124,13 +3119,13 @@ internal object ExtendedExifContainer {
         val result = ByteArray(totalSize)
         writeUnsigned(result, 0, 4, totalSize.toLong(), false)
         val type = ascii("free")
-        System.arraycopy(type, 0, result, 4, 4)
+        type.copyInto(result, 4, 0, 4)
         return result
     }
 
     @Throws(IOException::class)
     private fun makeBoxWithOriginalPayload(file: ByteArray, box: Box): ByteArray {
-        return makeBox(box.type, Arrays.copyOfRange(file, box.payloadStart(), box.end))
+        return makeBox(box.type, file.copyOfRange(box.payloadStart(), box.end))
     }
 
     private fun writeFullBoxHeader(output: ByteArrayOutputStream, version: Int, flags: Int) {
@@ -3142,7 +3137,7 @@ internal object ExtendedExifContainer {
 
     @Throws(IOException::class)
     fun spoolToTemporaryFile(input: InputStream, purpose: String?): File {
-        val file = File.createTempFile("itbx-" + purpose + "-", ".tmp")
+        val file = File.createTempFile("itbx-$purpose-", ".tmp")
         var success = false
         try {
             FileOutputStream(file).use { output ->
@@ -3197,12 +3192,12 @@ internal object ExtendedExifContainer {
     ): ByteArray {
         require(
             box.payloadSize() <= maximumSize,
-            "Metadata box is too large: " + box.type
+            "Metadata box is too large: ${box.type}"
         )
         return readRange(
             input,
             box.payloadStart(),
-            checkedInt(box.payloadSize(), box.type + " payload size")
+            checkedInt(box.payloadSize(), "${box.type} payload size")
         )
     }
 
@@ -3241,7 +3236,7 @@ internal object ExtendedExifContainer {
             }
             require(
                 size >= headerSize && position + size <= end,
-                "Invalid box size for " + type
+                "Invalid box size for $type"
             )
             boxes.add(FileBox(position, size, headerSize, type, extendsToEnd))
             position += size
@@ -3307,7 +3302,7 @@ internal object ExtendedExifContainer {
             val header = ByteArray(8)
             writeUnsigned(header, 0, 4, compactSize, false)
             val typeBytes = ascii(type)
-            System.arraycopy(typeBytes, 0, header, 4, 4)
+            typeBytes.copyInto(header, 4, 0, 4)
             output.write(header)
             return
         }
@@ -3315,7 +3310,7 @@ internal object ExtendedExifContainer {
         val header = ByteArray(16)
         writeUnsigned(header, 0, 4, 1, false)
         val typeBytes = ascii(type)
-        System.arraycopy(typeBytes, 0, header, 4, 4)
+        typeBytes.copyInto(header, 4, 0, 4)
         writeUnsigned(header, 8, 8, extendedSize, false)
         output.write(header)
     }
@@ -3422,7 +3417,7 @@ internal object ExtendedExifContainer {
         val result = ByteArray(length)
         var position = 0
         for (array in arrays) {
-            System.arraycopy(array, 0, result, position, array.size)
+            array.copyInto(result, position)
             position += array.size
         }
         return result
@@ -3457,7 +3452,7 @@ internal object ExtendedExifContainer {
 
     @Throws(IOException::class)
     private fun checkedInt(value: Long, name: String): Int {
-        require(value >= 0 && value <= Int.MAX_VALUE, "Invalid " + name + ": " + value)
+        require(value >= 0 && value <= Int.MAX_VALUE, "Invalid $name: $value")
         return value.toInt()
     }
 
@@ -3468,7 +3463,7 @@ internal object ExtendedExifContainer {
         width: Int,
         littleEndian: Boolean
     ): Long {
-        require(width >= 0 && width <= 8, "Unsupported integer width " + width)
+        require(width >= 0 && width <= 8, "Unsupported integer width $width")
         require(offset >= 0 && offset + width <= data.size, "Truncated integer")
         var value: Long = 0
         if (littleEndian) {
@@ -3492,7 +3487,7 @@ internal object ExtendedExifContainer {
         value: Long,
         littleEndian: Boolean
     ) {
-        require(width >= 0 && width <= 8, "Unsupported integer width " + width)
+        require(width >= 0 && width <= 8, "Unsupported integer width $width")
         require(value >= 0, "Negative unsigned value")
         require(offset >= 0 && offset + width <= data.size, "Truncated integer output")
         var remaining = value
@@ -3507,12 +3502,12 @@ internal object ExtendedExifContainer {
                 remaining = remaining ushr 8
             }
         }
-        require(remaining == 0L, "Value does not fit in " + width + " bytes")
+        require(remaining == 0L, "Value does not fit in $width bytes")
     }
 
     @Throws(IOException::class)
     private fun writeUnsigned(output: ByteArrayOutputStream, value: Long, width: Int) {
-        require(width >= 0 && width <= 8, "Unsupported integer width " + width)
+        require(width >= 0 && width <= 8, "Unsupported integer width $width")
         require(value >= 0, "Negative unsigned value")
         val bytes = ByteArray(width)
         writeUnsigned(bytes, 0, width, value, false)
@@ -3576,7 +3571,7 @@ internal object ExtendedExifContainer {
 
     private data class TiffEntry(val tag: Int, val position: Int) {
         fun rawEntry(source: ByteArray): ByteArray {
-            return Arrays.copyOfRange(source, position, position + 12)
+            return source.copyOfRange(position, position + 12)
         }
     }
 

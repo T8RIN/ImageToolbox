@@ -25,6 +25,7 @@ import android.net.NetworkCapabilities
 import androidx.annotation.StringRes
 import androidx.core.content.getSystemService
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.logger.makeLog
 
 class AppContext private constructor(
     application: Context

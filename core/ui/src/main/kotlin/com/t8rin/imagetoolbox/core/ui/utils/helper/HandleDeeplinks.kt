@@ -35,7 +35,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.IntentUtils.parcelableArrayLi
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.filename
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.makeLog
 
 fun Intent?.handleDeeplinks(
     onStart: () -> Unit,

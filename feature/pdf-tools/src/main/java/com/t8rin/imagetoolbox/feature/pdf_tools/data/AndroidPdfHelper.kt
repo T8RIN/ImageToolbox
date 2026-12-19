@@ -43,7 +43,6 @@ import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
-import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.HocrData
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.HocrPageBox
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.HocrWord
@@ -59,6 +58,7 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCheckResult
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCreationParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMetadata
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PrintPdfParams
+import com.t8rin.logger.makeLog
 import com.t8rin.opencv_tools.image_comparison.ImageDiffTool
 import com.t8rin.opencv_tools.image_comparison.model.ComparisonType
 import com.tom_roush.pdfbox.pdmodel.PDDocument

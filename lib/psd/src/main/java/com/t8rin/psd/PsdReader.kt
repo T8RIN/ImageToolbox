@@ -369,12 +369,11 @@ internal class PsdReader(private val file: File) {
                     val bitmap = pixels.bitmap(config, merged = false)
                     canvas.withSave {
                         if (path != null) clipPath(path)
-                        drawBitmap(
-                            bitmap,
-                            (rect.left * scale).toFloat(),
-                            (rect.top * scale).toFloat(),
-                            paint
-                        )
+                        translate((rect.left * scale).toFloat(), (rect.top * scale).toFloat())
+                        if (!layer.clipped && layer.blend == "norm" && layer.opacity == 255) {
+                            info.stroke?.let { drawOutsideStroke(bitmap, it) }
+                        }
+                        drawBitmap(bitmap, 0f, 0f, paint)
                     }
                     bitmap.recycle()
                 } else if (path != null && fill != null) {
@@ -400,6 +399,28 @@ internal class PsdReader(private val file: File) {
         return result
     }
 
+    private fun Canvas.drawOutsideStroke(bitmap: Bitmap, stroke: PsdLayerInfo.Stroke) {
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL_AND_STROKE
+            strokeJoin = Paint.Join.ROUND
+            strokeWidth = (2 * stroke.size * scale).toFloat()
+            color = stroke.color
+        }
+        // Expand runs of nontransparent pixels behind the layer without allocating another bitmap.
+        val row = IntArray(bitmap.width)
+        for (y in 0 until bitmap.height) {
+            if (Thread.interrupted()) throw InterruptedException()
+            bitmap.getPixels(row, 0, row.size, 0, y, row.size, 1)
+            var x = 0
+            while (x < row.size) {
+                while (x < row.size && Color.alpha(row[x]) == 0) x++
+                val start = x
+                while (x < row.size && Color.alpha(row[x]) != 0) x++
+                if (start < x) drawRect(start.toFloat(), y.toFloat(), x.toFloat(), y + 1f, paint)
+            }
+        }
+    }
+
     companion object {
         const val BITMAP = 0
         const val GRAYSCALE = 1
@@ -410,7 +431,7 @@ internal class PsdReader(private val file: File) {
         const val DUOTONE = 8
         const val LAB = 9
 
-        private val LAYER_KEYS = setOf("SoCo", "lrFX", "vmsk", "vsms", "clbl", "infx")
+        private val LAYER_KEYS = setOf("SoCo", "lrFX", "lfx2", "vmsk", "vsms", "clbl", "infx")
         private val LARGE_KEYS = setOf(
             "LMsk", "Lr16", "Lr32", "Layr", "Mt16", "Mt32", "Mtrn", "Alph",
             "FMsk", "lnk2", "FEid", "FXid", "PxSD"

@@ -18,7 +18,7 @@ package com.t8rin.exif
 
 import android.system.ErrnoException
 import android.system.Os
-import android.util.Log
+import com.t8rin.logger.makeLog
 import java.io.Closeable
 import java.io.FileDescriptor
 import java.io.IOException
@@ -57,8 +57,7 @@ internal object ExifInterfaceUtils {
             val bytesRead = input.read(buffer, 0, bytesToRead)
             if (bytesRead != bytesToRead) {
                 throw IOException(
-                    "Failed to copy the given amount of bytes from the input "
-                            + "stream to the output stream."
+                    "Failed to copy the given amount of bytes from the input stream to the output stream."
                 )
             }
             remainder -= bytesRead
@@ -134,7 +133,7 @@ internal object ExifInterfaceUtils {
         try {
             Os.close(fd)
         } catch (ex: ErrnoException) {
-            Log.e(TAG, "Error closing fd.", ex)
+            ex.makeLog(TAG) { "Error closing fd." }
         }
     }
 }

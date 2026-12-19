@@ -26,8 +26,8 @@ import coil3.request.Options
 import coil3.size.Scale
 import coil3.size.Size
 import coil3.size.pxOrElse
-import com.t8rin.imagetoolbox.core.utils.Logger
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.Logger
+import com.t8rin.logger.makeLog
 import com.t8rin.trickle.VvcDecoder
 import com.t8rin.trickle.VvcScaleMode
 import kotlinx.coroutines.runInterruptible

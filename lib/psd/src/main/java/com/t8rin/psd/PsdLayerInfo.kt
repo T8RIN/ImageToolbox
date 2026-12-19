@@ -29,6 +29,7 @@ internal class PsdLayerInfo {
     var maskInverted = false
     var path: Path? = null
     var fill: Int? = null
+    var stroke: Stroke? = null
     var overlay: Int? = null
     var blendClipped = true
     var blendInterior = false
@@ -38,9 +39,40 @@ internal class PsdLayerInfo {
             "clbl" -> blendClipped = data.get().toInt() != 0
             "infx" -> blendInterior = data.get().toInt() != 0
             "SoCo" -> fill = data.solidColor()
+            "lfx2" -> stroke = data.outsideStroke()
             "lrFX" -> overlay = data.colorOverlay()
             "vmsk", "vsms" -> path = data.vectorMask(width, height)
         }
+    }
+
+    class Stroke(val color: Int, val size: Double)
+
+    // Only apply a single, opaque, solid RGB outside stroke in normal blend mode.
+    private fun ByteBuffer.outsideStroke(): Stroke? {
+        val descriptor = String(array(), arrayOffset(), limit(), Charsets.ISO_8859_1)
+        val start = descriptor.indexOf("FrFXObjc")
+        if (start < 0 || "masterFXSwitchbool\u0000" in descriptor) return null
+        val end = descriptor.indexOf("Clr Objc", start)
+        if (end < 0 || descriptor.indexOf("Objc", start + 8) != end + 4) return null
+        val stroke = descriptor.substring(start, end)
+        if ("enabbool\u0001" !in stroke || "OutF" !in stroke ||
+            "SClr" !in stroke || "Nrml" !in stroke
+        ) return null
+
+        fun unit(key: String): Double? {
+            val index = stroke.indexOf(key)
+            if (index < 0 || index + key.length + 8 > stroke.length) return null
+            return getDouble(start + index + key.length)
+        }
+
+        if (unit("OpctUntF#Prc") != 100.0) return null
+        val size = unit("Sz  UntF#Pxl") ?: return null
+        if (size !in 1.0..250.0) return null
+        val rgb = descriptor.indexOf("RGBC", end)
+        if (rgb !in end..end + 32) return null
+        position(rgb)
+        val color = slice().solidColor() ?: return null
+        return Stroke(color, size)
     }
 
     // An RGB solid fill descriptor stores each component as a double.
@@ -58,8 +90,9 @@ internal class PsdLayerInfo {
                 0x47726e20 -> green = component // Grn
                 0x426c2020 -> blue = component // Bl
             }
+            if (red != null && green != null && blue != null) return Color.rgb(red, green, blue)
         }
-        return Color.rgb(red ?: return null, green ?: return null, blue ?: return null)
+        return null
     }
 
     private fun ByteBuffer.colorOverlay(): Int? {

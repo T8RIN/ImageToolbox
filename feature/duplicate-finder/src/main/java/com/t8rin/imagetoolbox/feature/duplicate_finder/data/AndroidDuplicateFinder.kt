@@ -38,7 +38,6 @@ import com.t8rin.imagetoolbox.core.utils.fileSize
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.imageSize
 import com.t8rin.imagetoolbox.core.utils.lastModified
-import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.imagetoolbox.core.utils.path
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.DuplicateFinder
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.helper.DHash
@@ -49,6 +48,7 @@ import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateAna
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateAnalysisResult
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateItem
 import com.t8rin.imagetoolbox.feature.duplicate_finder.domain.model.DuplicateScanMode
+import com.t8rin.logger.makeLog
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ensureActive

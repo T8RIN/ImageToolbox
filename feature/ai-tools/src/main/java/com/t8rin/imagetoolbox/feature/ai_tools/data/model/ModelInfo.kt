@@ -19,11 +19,11 @@ package com.t8rin.imagetoolbox.feature.ai_tools.data.model
 
 import ai.onnxruntime.NodeInfo
 import ai.onnxruntime.OrtSession
-import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.ImageTensor.Companion.firstImageTensor
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.AiExtensions.MODEL_ALIGNMENT
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.roundedUpTo
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
+import com.t8rin.logger.makeLog
 
 internal class ModelInfo(
     val strength: Float,

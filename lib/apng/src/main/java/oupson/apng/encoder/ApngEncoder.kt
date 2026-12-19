@@ -19,7 +19,7 @@ package oupson.apng.encoder
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.util.Log
+import com.t8rin.logger.makeLog
 import oupson.apng.exceptions.BadParameterException
 import oupson.apng.exceptions.InvalidFrameSizeException
 import oupson.apng.utils.Utils
@@ -595,7 +595,7 @@ class ApngEncoder(
             scrunch.end()
             return true
         } catch (e: IOException) {
-            Log.e(TAG, "Error while writing IDAT/fdAT chunks", e)
+            e.makeLog(TAG) { "Error while writing IDAT/fdAT chunks" }
             return false
         }
     }

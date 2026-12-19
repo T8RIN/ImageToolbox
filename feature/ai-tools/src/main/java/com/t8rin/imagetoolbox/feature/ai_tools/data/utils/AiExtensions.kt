@@ -25,12 +25,12 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import androidx.core.graphics.createBitmap
-import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.ModelInfo
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.PreparedBitmap
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.TensorSize
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.AiExtensions.LOG_TAG
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.AiExtensions.OPAQUE
+import com.t8rin.logger.makeLog
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
 import java.lang.Float.floatToIntBits

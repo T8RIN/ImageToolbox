@@ -50,7 +50,7 @@ import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterValues
 import com.t8rin.imagetoolbox.core.filters.domain.model.createFilter
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.makeLog
 import com.t8rin.trickle.MagicResizeType
 import com.t8rin.trickle.Trickle
 import com.t8rin.trickle.TrickleUtils.checkHasAlpha

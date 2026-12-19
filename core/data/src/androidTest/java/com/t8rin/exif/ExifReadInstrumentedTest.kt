@@ -139,7 +139,7 @@ class ExifReadInstrumentedTest {
                 override fun read(buffer: ByteArray?, offset: Int, length: Int): Int {
                     val count = super.read(buffer, offset, length)
                     bytesRead += maxOf(0, count)
-                    Assert.assertTrue("Read " + bytesRead + " bytes", bytesRead < 64 * 1024)
+                    Assert.assertTrue("Read $bytesRead bytes", bytesRead < 64 * 1024)
                     return count
                 }
             }

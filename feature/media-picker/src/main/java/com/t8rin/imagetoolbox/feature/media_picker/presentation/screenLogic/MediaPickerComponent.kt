@@ -35,7 +35,6 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.utils.getString
-import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.imagetoolbox.feature.media_picker.data.utils.MediaDateLabels
 import com.t8rin.imagetoolbox.feature.media_picker.domain.GalleryIndexScheduler
 import com.t8rin.imagetoolbox.feature.media_picker.domain.GalleryOcrRepository
@@ -62,6 +61,7 @@ import com.t8rin.imagetoolbox.feature.media_picker.domain.model.searchByName
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.searchByPeople
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.updateMedia
 import com.t8rin.imagetoolbox.feature.media_picker.presentation.screenLogic.helper.MediaPickerCategories
+import com.t8rin.logger.makeLog
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject

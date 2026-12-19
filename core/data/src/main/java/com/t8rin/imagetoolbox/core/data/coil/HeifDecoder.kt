@@ -35,8 +35,8 @@ import com.radzivon.bartoshyk.avif.coder.Coder
 import com.radzivon.bartoshyk.avif.coder.PreferredColorConfig
 import com.radzivon.bartoshyk.avif.coder.ScaleMode
 import com.t8rin.imagetoolbox.core.data.image.utils.compressor.preferDisplayP3Nclx
-import com.t8rin.imagetoolbox.core.utils.Logger
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.Logger
+import com.t8rin.logger.makeLog
 import kotlinx.coroutines.runInterruptible
 import okio.ByteString.Companion.encodeUtf8
 

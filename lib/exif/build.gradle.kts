@@ -20,3 +20,7 @@ plugins {
 }
 
 android.namespace = "com.t8rin.exif"
+
+dependencies {
+    implementation(projects.lib.logger)
+}

@@ -31,7 +31,7 @@ import coil3.svg.SvgDecoder
 import coil3.svg.isSvg
 import com.hashsequence.coilresvg.ResvgDecoder
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.makeLog
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 

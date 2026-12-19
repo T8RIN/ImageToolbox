@@ -23,7 +23,7 @@ import androidx.compose.ui.geometry.Offset
 import com.t8rin.imagetoolbox.core.games.presentation.components.model.ArcadePhase
 import com.t8rin.imagetoolbox.core.games.presentation.components.model.ArcadeRun
 import com.t8rin.imagetoolbox.core.games.presentation.components.utils.ArcadeDefaults.LevelTransitionDuration
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.makeLog
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer

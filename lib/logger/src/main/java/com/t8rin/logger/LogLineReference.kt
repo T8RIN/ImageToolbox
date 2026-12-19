@@ -15,7 +15,7 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.core.utils
+package com.t8rin.logger
 
 data class LogLineReference(
     val number: Int,

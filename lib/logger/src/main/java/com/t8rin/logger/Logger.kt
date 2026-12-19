@@ -15,14 +15,14 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.core.utils
+package com.t8rin.logger
 
 import android.app.Application
 import android.net.Uri
 import androidx.core.net.toUri
-import com.t8rin.imagetoolbox.core.utils.Logger.Level
-import com.t8rin.imagetoolbox.core.utils.LogsWriter.Companion.MAX_SIZE
-import com.t8rin.imagetoolbox.core.utils.LogsWriter.Companion.STARTUP_LOG
+import com.t8rin.logger.Logger.Level
+import com.t8rin.logger.LogsWriter.Companion.MAX_SIZE
+import com.t8rin.logger.LogsWriter.Companion.STARTUP_LOG
 import android.util.Log as RealLog
 
 /**
@@ -149,7 +149,7 @@ inline infix fun <reified T> T.makeLog(
 inline fun <reified T> createTag(): String = if (Logger.Flags.useCallerClassAsTag) {
     Throwable().stackTrace[1].className
 } else {
-    "Logger" + (T::class.simpleName?.let { "_$it" } ?: "")
+    T::class.simpleName?.let { "Logger_$it" } ?: "Logger"
 }
 
 fun Logger.attachLogWriter(

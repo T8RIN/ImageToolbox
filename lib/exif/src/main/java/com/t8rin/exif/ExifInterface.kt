@@ -30,12 +30,13 @@ import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
 import android.util.Log
-import android.util.Pair
 import androidx.annotation.IntDef
 import androidx.annotation.RestrictTo
 import androidx.annotation.RestrictTo.Scope
 import androidx.annotation.VisibleForTesting
 import com.t8rin.exif.ExtendedExifContainer.ExtractedExif
+import com.t8rin.logger.Logger.Level
+import com.t8rin.logger.makeLog
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.ByteArrayInputStream
@@ -59,14 +60,12 @@ import java.nio.charset.Charset
 import java.nio.charset.StandardCharsets
 import java.text.ParsePosition
 import java.text.SimpleDateFormat
-import java.util.Arrays
-import java.util.Collections
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 import kotlin.math.abs
+import kotlin.math.roundToLong
 import java.util.concurrent.TimeUnit
-import java.util.regex.Matcher
 import java.util.regex.Pattern
 import java.util.zip.CRC32
 
@@ -126,7 +125,7 @@ class ExifInterface {
         val denominator = if (denominator == 0L) 1L else denominator
 
         override fun toString(): String {
-            return numerator.toString() + "/" + denominator
+            return "$numerator/$denominator"
         }
 
         fun calculate(): Double {
@@ -360,9 +359,8 @@ class ExifInterface {
         // Maintain compatibility.
         if (LEGACY_ISO_SPEED_RATINGS == tag) {
             if (DEBUG) {
-                Log.d(
-                    TAG, "getExifAttribute: Replacing TAG_ISO_SPEED_RATINGS with "
-                            + "TAG_PHOTOGRAPHIC_SENSITIVITY."
+                "getExifAttribute: Replacing TAG_ISO_SPEED_RATINGS with TAG_PHOTOGRAPHIC_SENSITIVITY.".makeLog(
+                    TAG
                 )
             }
             tag = TAG_PHOTOGRAPHIC_SENSITIVITY
@@ -409,12 +407,18 @@ class ExifInterface {
             if (attribute.format != IFD_FORMAT_URATIONAL
                 && attribute.format != IFD_FORMAT_SRATIONAL
             ) {
-                Log.w(TAG, "GPS Timestamp format is not rational. format=" + attribute.format)
+                "GPS Timestamp format is not rational. format=${attribute.format}".makeLog(
+                    TAG,
+                    Level.Warn
+                )
                 return null
             }
             val array = attribute.getValue(mExifByteOrder) as? Array<*>
             if (array == null || array.size != 3) {
-                Log.w(TAG, "Invalid GPS Timestamp array. array=" + array.contentToString())
+                "Invalid GPS Timestamp array. array=${array.contentToString()}".makeLog(
+                    TAG,
+                    Level.Warn
+                )
                 return null
             }
             fun component(index: Int): Int {
@@ -505,9 +509,8 @@ class ExifInterface {
         // Maintain compatibility.
         if (LEGACY_ISO_SPEED_RATINGS == tag) {
             if (DEBUG) {
-                Log.d(
-                    TAG, "setAttribute: Replacing TAG_ISO_SPEED_RATINGS with "
-                            + "TAG_PHOTOGRAPHIC_SENSITIVITY."
+                "setAttribute: Replacing TAG_ISO_SPEED_RATINGS with TAG_PHOTOGRAPHIC_SENSITIVITY.".makeLog(
+                    TAG
                 )
             }
             tag = TAG_PHOTOGRAPHIC_SENSITIVITY
@@ -523,19 +526,16 @@ class ExifInterface {
                     val doubleValue: Double = value.toDouble()
                     value = Rational.createFromDouble(doubleValue).toString()
                 } catch (e: NumberFormatException) {
-                    Log.w(TAG, "Invalid value for " + tag + " : " + value)
+                    "Invalid value for $tag : $value".makeLog(TAG, Level.Warn)
                     return
                 }
             } else if (tag == TAG_GPS_TIMESTAMP) {
-                val m: Matcher = GPS_TIMESTAMP_PATTERN.matcher(value)
-                if (!m.find()) {
-                    Log.w(TAG, "Invalid value for " + tag + " : " + value)
+                val match = GPS_TIMESTAMP_PATTERN.matcher(value)
+                if (!match.find()) {
+                    "Invalid value for $tag : $value".makeLog(TAG, Level.Warn)
                     return
                 }
-                value =
-                    (requireNotNull(m.group(1)).toInt().toString() + "/1,"
-                            + requireNotNull(m.group(2)).toInt() + "/1,"
-                            + requireNotNull(m.group(3)).toInt() + "/1")
+                value = (1..3).joinToString(",") { "${requireNotNull(match.group(it)).toInt()}/1" }
             } else if (TAG_DATETIME == tag
                 || TAG_DATETIME_ORIGINAL == tag
                 || TAG_DATETIME_DIGITIZED == tag
@@ -548,7 +548,7 @@ class ExifInterface {
                 if (value.length != DATETIME_VALUE_STRING_LENGTH
                     || (!isPrimaryFormat && !isSecondaryFormat)
                 ) {
-                    Log.w(TAG, "Invalid value for " + tag + " : " + value)
+                    "Invalid value for $tag : $value".makeLog(TAG, Level.Warn)
                     return
                 }
                 // If datetime value has secondary format (e.g. 2020-01-01 00:00:00), convert it to
@@ -562,7 +562,7 @@ class ExifInterface {
             }
         }
         if (value != null && !isValidExif30Or31Value(tag, value)) {
-            Log.w(TAG, "Invalid value for " + tag + " : " + value)
+            "Invalid value for $tag : $value".makeLog(TAG, Level.Warn)
             return
         }
         if (value != null && isExif30Or31Tag(tag)) {
@@ -594,7 +594,7 @@ class ExifInterface {
                     mAttributes[i].remove(tag)
                     continue
                 }
-                val guess: Pair<Int, Int> = guessDataFormat(value)
+                val guess = guessDataFormat(value)
                 val dataFormat: Int
                 if (exifTag.primaryFormat == IFD_FORMAT_UTF8
                     || (exifTag.secondaryFormat == IFD_FORMAT_UTF8
@@ -611,15 +611,15 @@ class ExifInterface {
                     dataFormat = exifTag.primaryFormat
                 } else {
                     if (DEBUG) {
-                        Log.d(
-                            TAG, ("Given tag (" + tag
-                                    + ") value didn't match with one of expected "
-                                    + "formats: " + IFD_FORMAT_NAMES[exifTag.primaryFormat]
-                                    + (if (exifTag.secondaryFormat == -1) "" else ", "
-                                    + IFD_FORMAT_NAMES[exifTag.secondaryFormat]) + " (guess: "
-                                    + IFD_FORMAT_NAMES[guess.first!!] + (if (guess.second == -1) "" else ", "
-                                    + IFD_FORMAT_NAMES[guess.second!!]) + ")")
-                        )
+                        fun formats(first: Int, second: Int): String {
+                            val primary = IFD_FORMAT_NAMES[first]
+                            return if (second == -1) primary else "$primary, ${IFD_FORMAT_NAMES[second]}"
+                        }
+
+                        val expected = formats(exifTag.primaryFormat, exifTag.secondaryFormat)
+                        val guessed = formats(guess.first, guess.second)
+                        "Given tag ($tag) value didn't match with one of expected formats: $expected (guess: $guessed)"
+                            .makeLog(TAG)
                     }
                     continue
                 }
@@ -649,7 +649,7 @@ class ExifInterface {
                                     ExifAttribute.createLearningOptOutIn(value)
                                 )
                             } catch (exception: IllegalArgumentException) {
-                                Log.w(TAG, "Invalid value for " + tag + " : " + value)
+                                "Invalid value for $tag : $value".makeLog(TAG, Level.Warn)
                                 return
                             }
                         } else {
@@ -741,7 +741,7 @@ class ExifInterface {
 
                     else -> {
                         if (DEBUG) {
-                            Log.d(TAG, "Data format isn't one of expected formats: " + dataFormat)
+                            "Data format isn't one of expected formats: $dataFormat".makeLog(TAG)
                         }
                         continue
                     }
@@ -906,7 +906,7 @@ class ExifInterface {
                     ) {
                         // Keep the descriptor alive while RandomAccessFile reopens the source.
                         descriptor = ParcelFileDescriptor.dup(mSeekableFileDescriptor)
-                        val file = File("/proc/self/fd/" + descriptor.getFd())
+                        val file = File("/proc/self/fd/${descriptor.getFd()}")
                         if (file.isFile() && file.canRead()) {
                             container = file
                         }
@@ -985,19 +985,11 @@ class ExifInterface {
             // Ignore exceptions in order to keep the compatibility with the old versions of
             // ExifInterface.
             if (DEBUG) {
-                Log.w(
-                    TAG, ("Invalid image: ExifInterface got an unsupported image format file "
-                            + "(ExifInterface supports JPEG and some RAW image formats only) "
-                            + "or a corrupted JPEG file to ExifInterface."), e
-                )
+                e.makeLog(TAG, Level.Warn) { "Invalid image: unsupported format or corrupted JPEG" }
             }
         } catch (e: UnsupportedOperationException) {
             if (DEBUG) {
-                Log.w(
-                    TAG, ("Invalid image: ExifInterface got an unsupported image format file "
-                            + "(ExifInterface supports JPEG and some RAW image formats only) "
-                            + "or a corrupted JPEG file to ExifInterface."), e
-                )
+                e.makeLog(TAG, Level.Warn) { "Invalid image: unsupported format or corrupted JPEG" }
             }
         } finally {
             ExifInterfaceUtils.closeQuietly(descriptor)
@@ -1014,13 +1006,14 @@ class ExifInterface {
     // Prints out attributes for debugging.
     private fun printAttributes() {
         for (i in mAttributes.indices) {
-            Log.d(TAG, "The size of tag group[" + i + "]: " + mAttributes[i].size)
+            "The size of tag group[$i]: ${mAttributes[i].size}".makeLog(TAG)
             for (entry in mAttributes[i].entries) {
                 val tagValue: ExifAttribute = entry.value
-                Log.d(
-                    TAG, ("tagName: " + entry.key + ", tagType: " + tagValue.toString()
-                            + ", tagValue: '" + tagValue.getStringValue(mExifByteOrder) + "'")
-                )
+                "tagName: ${entry.key}, tagType: $tagValue, tagValue: '${
+                    tagValue.getStringValue(
+                        mExifByteOrder
+                    )
+                }'".makeLog(TAG)
             }
         }
     }
@@ -1080,7 +1073,7 @@ class ExifInterface {
         }
 
         if (!isSupportedFormatForSavingAttributes(mMimeType)) {
-            throw IOException("ExifInterface supports saving attributes for JPEG, PNG, WebP, AVIF, HEIF, " + "JXL, TIFF and JP2 formats.")
+            throw IOException("ExifInterface supports saving attributes for JPEG, PNG, WebP, AVIF, HEIF, JXL, TIFF and JP2 formats.")
         }
         if (mSeekableFileDescriptor == null && mFilename == null) {
             throw IOException(
@@ -1093,8 +1086,7 @@ class ExifInterface {
         }
         if (mHasThumbnail && mHasThumbnailStrips && !mAreThumbnailStripsConsecutive) {
             throw IOException(
-                "ExifInterface does not support saving attributes when the image "
-                        + "file has non-consecutive thumbnail strips"
+                "ExifInterface does not support saving attributes when the image file has non-consecutive thumbnail strips"
             )
         }
         // Remember the fact that we've changed the file on disk from what was
@@ -1176,8 +1168,8 @@ class ExifInterface {
             } catch (exception: Exception) {
                 shouldKeepTempFile = true
                 throw IOException(
-                    "Failed to save new file. Original file is stored in "
-                            + tempFile.absolutePath, exception
+                    "Failed to save new file. Original file is stored in ${tempFile.absolutePath}",
+                    exception
                 )
             } finally {
                 ExifInterfaceUtils.closeQuietly(input)
@@ -1252,8 +1244,8 @@ class ExifInterface {
                     keepOriginal = true
                     restoreError.addSuppressed(e)
                     throw IOException(
-                        "Failed to restore image. Original file is stored in "
-                                + original.absolutePath, restoreError
+                        "Failed to restore image. Original file is stored in ${original.absolutePath}",
+                        restoreError
                     )
                 }
                 throw e
@@ -1332,9 +1324,8 @@ class ExifInterface {
                     if (input!!.markSupported()) {
                         input.reset()
                     } else {
-                        Log.d(
-                            TAG,
-                            "Cannot read thumbnail from inputstream without mark/reset support"
+                        "Cannot read thumbnail from inputstream without mark/reset support".makeLog(
+                            TAG
                         )
                         return null
                     }
@@ -1354,7 +1345,7 @@ class ExifInterface {
                 return buffer
             } catch (e: Exception) {
                 // Couldn't get a thumbnail image.
-                Log.d(TAG, "Encountered exception while getting thumbnail", e)
+                e.makeLog(TAG, Level.Debug) { "Encountered exception while getting thumbnail" }
             } finally {
                 ExifInterfaceUtils.closeQuietly(input)
                 if (newFileDescriptor != null) {
@@ -1526,13 +1517,8 @@ class ExifInterface {
                     val longitude: Double = convertRationalLatLonToDouble(lngValue, lngRef)
                     return doubleArrayOf(latitude, longitude)
                 } catch (e: IllegalArgumentException) {
-                    Log.w(
-                        TAG, "Latitude/longitude values are not parsable. "
-                                + String.format(
-                            "latValue=%s, latRef=%s, lngValue=%s, lngRef=%s",
-                            latValue, latRef, lngValue, lngRef
-                        )
-                    )
+                    "Latitude/longitude values are not parsable. latValue=$latValue, latRef=$latRef, lngValue=$lngValue, lngRef=$lngRef"
+                        .makeLog(TAG, Level.Warn)
                 }
             }
             return null
@@ -1578,8 +1564,12 @@ class ExifInterface {
      * specified range.
      */
     fun setLatLong(latitude: Double, longitude: Double) {
-        require(!(latitude < -90.0 || latitude > 90.0 || java.lang.Double.isNaN(latitude))) { "Latitude value " + latitude + " is not valid." }
-        require(!(longitude < -180.0 || longitude > 180.0 || java.lang.Double.isNaN(longitude))) { "Longitude value " + longitude + " is not valid." }
+        require(latitude in -90.0..90.0) {
+            "Latitude value $latitude is not valid."
+        }
+        require(longitude in -180.0..180.0) {
+            "Longitude value $longitude is not valid."
+        }
         setAttribute(TAG_GPS_LATITUDE_REF, if (latitude >= 0) "N" else "S")
         setAttribute(TAG_GPS_LATITUDE, convertDecimalDegree(abs(latitude)))
         setAttribute(TAG_GPS_LONGITUDE_REF, if (longitude >= 0) "E" else "W")
@@ -1644,7 +1634,7 @@ class ExifInterface {
             val subsec = timeStamp % 1000
             var subsecString = subsec.toString()
             for (i in subsecString.length..2) {
-                subsecString = "0" + subsecString
+                subsecString = "0$subsecString"
             }
             setAttribute(TAG_DATETIME, sFormatterPrimary.format(Date(timeStamp)))
             setAttribute(TAG_SUBSEC_TIME, subsecString)
@@ -1752,8 +1742,8 @@ class ExifInterface {
     private fun convertDecimalDegree(decimalDegree: Double): String {
         val degrees = decimalDegree.toLong()
         val minutes = ((decimalDegree - degrees) * 60.0).toLong()
-        val seconds = Math.round((decimalDegree - degrees - minutes / 60.0) * 3600.0 * 1e7)
-        return degrees.toString() + "/1," + minutes + "/1," + seconds + "/10000000"
+        val seconds = ((decimalDegree - degrees - minutes / 60.0) * 3600.0 * 1e7).roundToLong()
+        return "$degrees/1,$minutes/1,$seconds/10000000"
     }
 
     // Checks the type of image file
@@ -1889,7 +1879,7 @@ class ExifInterface {
             }
         } catch (e: Exception) {
             if (DEBUG) {
-                Log.d(TAG, "Exception parsing HEIF file type box.", e)
+                e.makeLog(TAG, Level.Debug) { "Exception parsing HEIF file type box." }
             }
         } finally {
             if (signatureInputStream != null) {
@@ -2008,31 +1998,30 @@ class ExifInterface {
     ) {
         // See JPEG File Interchange Format Specification, "JFIF Specification"
         if (DEBUG) {
-            Log.d(TAG, "getJpegAttributes starting with: " + input)
+            "getJpegAttributes starting with: $input".makeLog(TAG)
         }
         // JPEG uses Big Endian by default. See https://people.cs.umass.edu/~verts/cs32/endian.html
         input.setByteOrder(ByteOrder.BIG_ENDIAN)
         var bytesRead = 0
         var marker: Byte
         if ((input.readByte().also { marker = it }) != MARKER) {
-            throw IOException("Invalid marker: " + Integer.toHexString(marker.toInt() and 0xff))
+            throw IOException("Invalid marker: ${(marker.toInt() and 0xff).toString(16)}")
         }
         ++bytesRead
         if (input.readByte() != MARKER_SOI) {
-            throw IOException("Invalid marker: " + Integer.toHexString(marker.toInt() and 0xff))
+            throw IOException("Invalid marker: ${(marker.toInt() and 0xff).toString(16)}")
         }
         ++bytesRead
         while (true) {
             marker = input.readByte()
             if (marker != MARKER) {
-                throw IOException("Invalid marker:" + Integer.toHexString(marker.toInt() and 0xff))
+                throw IOException("Invalid marker:${(marker.toInt() and 0xff).toString(16)}")
             }
             ++bytesRead
             marker = input.readByte()
             if (DEBUG) {
-                Log.d(
-                    TAG,
-                    "Found JPEG segment indicator: " + Integer.toHexString(marker.toInt() and 0xff)
+                "Found JPEG segment indicator: ${(marker.toInt() and 0xff).toString(16)}".makeLog(
+                    TAG
                 )
             }
             ++bytesRead
@@ -2044,10 +2033,8 @@ class ExifInterface {
             var length = input.readUnsignedShort() - 2
             bytesRead += 2
             if (DEBUG) {
-                Log.d(
-                    TAG,
-                    ("JPEG segment: " + Integer.toHexString(marker.toInt() and 0xff) + " (length: "
-                            + (length + 2) + ")")
+                "JPEG segment: ${(marker.toInt() and 0xff).toString(16)} (length: ${length + 2})".makeLog(
+                    TAG
                 )
             }
             if (length < 0) {
@@ -2061,10 +2048,7 @@ class ExifInterface {
                     bytesRead += length
                     length = 0
                     if (ExifInterfaceUtils.startsWith(bytes, IDENTIFIER_EXIF_APP1)) {
-                        val value = Arrays.copyOfRange(
-                            bytes, IDENTIFIER_EXIF_APP1.size,
-                            bytes.size
-                        )
+                        val value = bytes.copyOfRange(IDENTIFIER_EXIF_APP1.size, bytes.size)
                         // Save offset to EXIF data for handling thumbnail and attribute offsets.
                         mOffsetToExifData = (offsetToJpeg
                                 +  /* offset to EXIF from JPEG start */start
@@ -2074,10 +2058,7 @@ class ExifInterface {
                     } else if (ExifInterfaceUtils.startsWith(bytes, IDENTIFIER_XMP_APP1)) {
                         // See XMP Specification Part 3: Storage in Files, 1.1.3 JPEG, Table 6
                         val offset: Int = start + IDENTIFIER_XMP_APP1.size
-                        val value = Arrays.copyOfRange(
-                            bytes,
-                            IDENTIFIER_XMP_APP1.size, bytes.size
-                        )
+                        val value = bytes.copyOfRange(IDENTIFIER_XMP_APP1.size, bytes.size)
                         mXmpFromSeparateMarker =
                             ExifAttribute(IFD_FORMAT_BYTE, value.size, offset.toLong(), value)
                         mFileOnDiskContainsSeparateXmpMarker = true
@@ -2182,7 +2163,7 @@ class ExifInterface {
     @Throws(IOException::class)
     private fun getRafAttributes(input: ByteOrderedDataInputStream) {
         if (DEBUG) {
-            Log.d(TAG, "getRafAttributes starting with: " + input)
+            "getRafAttributes starting with: $input".makeLog(TAG)
         }
         // Retrieve offset & length values
         input.skipFully(RAF_OFFSET_TO_JPEG_IMAGE_OFFSET)
@@ -2207,7 +2188,7 @@ class ExifInterface {
         input.setByteOrder(ByteOrder.BIG_ENDIAN)
         val numberOfDirectoryEntry = input.readInt()
         if (DEBUG) {
-            Log.d(TAG, "numberOfDirectoryEntry: " + numberOfDirectoryEntry)
+            "numberOfDirectoryEntry: $numberOfDirectoryEntry".makeLog(TAG)
         }
         // CFA stores some metadata about the RAW image. Since CFA uses proprietary tags, can only
         // find and retrieve image size information tags, while skipping others.
@@ -2225,7 +2206,7 @@ class ExifInterface {
                 mAttributes[IFD_TYPE_PRIMARY].put(TAG_IMAGE_LENGTH, imageLengthAttribute)
                 mAttributes[IFD_TYPE_PRIMARY].put(TAG_IMAGE_WIDTH, imageWidthAttribute)
                 if (DEBUG) {
-                    Log.d(TAG, "Updated to length: " + imageLength + ", width: " + imageWidth)
+                    "Updated to length: $imageLength, width: $imageWidth".makeLog(TAG)
                 }
                 return
             }
@@ -2257,8 +2238,7 @@ class ExifInterface {
         if (Build.VERSION.SDK_INT >= 28) {
             if (imageType == IMAGE_TYPE_AVIF && Build.VERSION.SDK_INT < 31) {
                 throw UnsupportedOperationException(
-                    "Reading EXIF from AVIF files "
-                            + "is supported from SDK 31 and above"
+                    "Reading EXIF from AVIF files is supported from SDK 31 and above"
                 )
             }
             val retriever = MediaMetadataRetriever()
@@ -2422,12 +2402,12 @@ class ExifInterface {
                     mFileOnDiskContainsSeparateXmpMarker = true
                 }
                 if (DEBUG) {
-                    Log.d(TAG, "Heif meta: " + width + "x" + height + ", rotation " + rotation)
+                    "Heif meta: ${width}x$height, rotation $rotation".makeLog(TAG)
                 }
             } catch (e: RuntimeException) {
                 throw UnsupportedOperationException(
-                    "Failed to read EXIF from HEIF file. "
-                            + "Given stream is either malformed or unsupported.", e
+                    "Failed to read EXIF from HEIF file. Given stream is either malformed or unsupported.",
+                    e
                 )
             } finally {
                 try {
@@ -2438,8 +2418,7 @@ class ExifInterface {
             }
         } else {
             throw UnsupportedOperationException(
-                "Reading EXIF from HEIC files "
-                        + "is supported from SDK 28 and above"
+                "Reading EXIF from HEIC files is supported from SDK 28 and above"
             )
         }
     }
@@ -2452,7 +2431,7 @@ class ExifInterface {
         val signatureCheckBytes = ByteArray(IDENTIFIER_EXIF_APP1.size)
         input.readFully(signatureCheckBytes)
         if (!signatureCheckBytes.contentEquals(IDENTIFIER_EXIF_APP1)) {
-            Log.w(TAG, "Given data is not EXIF-only.")
+            "Given data is not EXIF-only.".makeLog(TAG, Level.Warn)
             return false
         }
         // TODO: Need to handle potential OutOfMemoryError
@@ -2526,9 +2505,9 @@ class ExifInterface {
             if (aspectFrameAttribute != null) {
                 val aspectFrameValues = aspectFrameAttribute.getValue(mExifByteOrder) as IntArray?
                 if (aspectFrameValues == null || aspectFrameValues.size != 4) {
-                    Log.w(
-                        TAG, "Invalid aspect frame values. frame="
-                                + aspectFrameValues.contentToString()
+                    "Invalid aspect frame values. frame=${aspectFrameValues.contentToString()}".makeLog(
+                        TAG,
+                        Level.Warn
                     )
                     return
                 }
@@ -2560,7 +2539,7 @@ class ExifInterface {
     @Throws(IOException::class)
     private fun getRw2Attributes(input: SeekableByteOrderedDataInputStream) {
         if (DEBUG) {
-            Log.d(TAG, "getRw2Attributes starting with: " + input)
+            "getRw2Attributes starting with: $input".makeLog(TAG)
         }
         // Retrieve primary image data
         getRawAttributes(input)
@@ -2590,7 +2569,7 @@ class ExifInterface {
     @Throws(IOException::class)
     private fun getPngAttributes(input: ByteOrderedDataInputStream) {
         if (DEBUG) {
-            Log.d(TAG, "getPngAttributes starting with: " + input)
+            "getPngAttributes starting with: $input".makeLog(TAG)
         }
         // PNG uses Big Endian by default.
         // See PNG (Portable Network Graphics) Specification, Version 1.2,
@@ -2619,8 +2598,7 @@ class ExifInterface {
                 // The first chunk must be the IHDR chunk
                 if (input.position() - startPosition == 16 && type != PNG_CHUNK_TYPE_IHDR) {
                     throw IOException(
-                        "Encountered invalid PNG file--IHDR chunk should appear as the first "
-                                + "chunk"
+                        "Encountered invalid PNG file--IHDR chunk should appear as the first chunk"
                     )
                 }
                 if (type == PNG_CHUNK_TYPE_IEND) {
@@ -2640,12 +2618,7 @@ class ExifInterface {
                     crc.update(data)
                     if (crc.getValue().toInt() != dataCrcValue) {
                         throw IOException(
-                            ("Encountered invalid CRC value for PNG-EXIF chunk."
-                                    + "\n recorded CRC value: "
-                                    + dataCrcValue
-                                    + ", calculated CRC "
-                                    + "value: "
-                                    + crc.getValue())
+                            "Encountered invalid CRC value for PNG-EXIF chunk.\n recorded CRC value: $dataCrcValue, calculated CRC value: ${crc.getValue()}"
                         )
                     }
                     readExifSegment(data, IFD_TYPE_PRIMARY)
@@ -2685,7 +2658,7 @@ class ExifInterface {
     @Throws(IOException::class)
     private fun getWebpAttributes(input: ByteOrderedDataInputStream) {
         if (DEBUG) {
-            Log.d(TAG, "getWebpAttributes starting with: " + input)
+            "getWebpAttributes starting with: $input".makeLog(TAG)
         }
         // WebP uses little-endian by default.
         // See Section "Terminology & Basics"
@@ -2721,10 +2694,7 @@ class ExifInterface {
                     // Exif data in WebP images (e.g.
                     // https://github.com/ImageMagick/ImageMagick/issues/3140)
                     if (ExifInterfaceUtils.startsWith(payload, IDENTIFIER_EXIF_APP1)) {
-                        payload =
-                            Arrays.copyOfRange(
-                                payload, IDENTIFIER_EXIF_APP1.size, payload.size
-                            )
+                        payload = payload.copyOfRange(IDENTIFIER_EXIF_APP1.size, payload.size)
                     }
                     // Save offset to EXIF data for handling thumbnail and attribute offsets.
                     mOffsetToExifData = bytesRead
@@ -2882,9 +2852,8 @@ class ExifInterface {
     private fun saveJpegAttributes(inputStream: InputStream?, outputStream: OutputStream?) {
         // See JPEG File Interchange Format Specification, "JFIF Specification"
         if (DEBUG) {
-            Log.d(
-                TAG, ("saveJpegAttributes starting with (inputStream: " + inputStream
-                        + ", outputStream: " + outputStream + ")")
+            "saveJpegAttributes starting with (inputStream: $inputStream, outputStream: $outputStream)".makeLog(
+                TAG
             )
         }
         val dataInputStream = ByteOrderedDataInputStream(inputStream)
@@ -2996,9 +2965,8 @@ class ExifInterface {
     @Throws(IOException::class)
     private fun savePngAttributes(inputStream: InputStream?, outputStream: OutputStream?) {
         if (DEBUG) {
-            Log.d(
-                TAG, ("savePngAttributes starting with (inputStream: " + inputStream
-                        + ", outputStream: " + outputStream + ")")
+            "savePngAttributes starting with (inputStream: $inputStream, outputStream: $outputStream)".makeLog(
+                TAG
             )
         }
         val dataInputStream = ByteOrderedDataInputStream(inputStream)
@@ -3139,9 +3107,8 @@ class ExifInterface {
     @Throws(IOException::class)
     private fun saveWebpAttributes(inputStream: InputStream?, outputStream: OutputStream?) {
         if (DEBUG) {
-            Log.d(
-                TAG, ("saveWebpAttributes starting with (inputStream: " + inputStream
-                        + ", outputStream: " + outputStream + ")")
+            "saveWebpAttributes starting with (inputStream: $inputStream, outputStream: $outputStream)".makeLog(
+                TAG
             )
         }
         val totalInputStream =
@@ -3422,19 +3389,23 @@ class ExifInterface {
         when (byteOrder) {
             BYTE_ALIGN_II -> {
                 if (DEBUG) {
-                    Log.d(TAG, "readExifSegment: Byte Align II")
+                    "readExifSegment: Byte Align II".makeLog(TAG)
                 }
                 return ByteOrder.LITTLE_ENDIAN
             }
 
             BYTE_ALIGN_MM -> {
                 if (DEBUG) {
-                    Log.d(TAG, "readExifSegment: Byte Align MM")
+                    "readExifSegment: Byte Align MM".makeLog(TAG)
                 }
                 return ByteOrder.BIG_ENDIAN
             }
 
-            else -> throw IOException("Invalid byte order: " + Integer.toHexString(byteOrder.toInt()))
+            else -> throw IOException(
+                "Invalid byte order: ${
+                    byteOrder.toInt().toUInt().toString(16)
+                }"
+            )
         }
     }
 
@@ -3447,12 +3418,12 @@ class ExifInterface {
         // Check start code
         val startCode = dataInputStream.readUnsignedShort()
         if (mMimeType != IMAGE_TYPE_ORF && mMimeType != IMAGE_TYPE_RW2 && startCode != START_CODE.toInt()) {
-            throw IOException("Invalid start code: " + Integer.toHexString(startCode))
+            throw IOException("Invalid start code: ${startCode.toUInt().toString(16)}")
         }
         // Read and skip to first ifd offset
         val firstIfdOffset = dataInputStream.readInt()
         if (firstIfdOffset < 8) {
-            throw IOException("Invalid first Ifd offset: " + firstIfdOffset)
+            throw IOException("Invalid first Ifd offset: $firstIfdOffset")
         }
         dataInputStream.seek(firstIfdOffset.toLong())
     }
@@ -3468,7 +3439,7 @@ class ExifInterface {
         // See TIFF 6.0 Section 2: TIFF Structure, Figure 1.
         val numberOfDirectoryEntry = dataInputStream.readShort()
         if (DEBUG) {
-            Log.d(TAG, "numberOfDirectoryEntry: " + numberOfDirectoryEntry)
+            "numberOfDirectoryEntry: $numberOfDirectoryEntry".makeLog(TAG)
         }
         if (numberOfDirectoryEntry <= 0) {
             // Return if the size of entries is negative.
@@ -3484,30 +3455,23 @@ class ExifInterface {
             // Look up a corresponding tag from tag number
             val tag: ExifTag? = sExifTagMapsForReading[ifdType].get(tagNumber)
             if (DEBUG) {
-                Log.d(
-                    TAG, String.format(
-                        "ifdType: %d, tagNumber: %d, tagName: %s, dataFormat: %d, "
-                                + "numberOfComponents: %d", ifdType, tagNumber,
-                        if (tag != null) tag.name else null, dataFormat, numberOfComponents
-                    )
-                )
+                "ifdType: $ifdType, tagNumber: $tagNumber, tagName: ${tag?.name}, dataFormat: $dataFormat, numberOfComponents: $numberOfComponents"
+                    .makeLog(TAG)
             }
             var byteCount: Long = 0
             var valid = false
             if (tag == null) {
                 if (DEBUG) {
-                    Log.d(TAG, "Skip the tag entry since tag number is not defined: " + tagNumber)
+                    "Skip the tag entry since tag number is not defined: $tagNumber".makeLog(TAG)
                 }
             } else if (dataFormat <= 0 || dataFormat >= IFD_FORMAT_BYTES_PER_FORMAT.size || IFD_FORMAT_BYTES_PER_FORMAT[dataFormat] == 0) {
                 if (DEBUG) {
-                    Log.d(TAG, "Skip the tag entry since data format is invalid: " + dataFormat)
+                    "Skip the tag entry since data format is invalid: $dataFormat".makeLog(TAG)
                 }
             } else if (!tag.isFormatCompatible(dataFormat)) {
                 if (DEBUG) {
-                    Log.d(
-                        TAG, ("Skip the tag entry since data format ("
-                                + IFD_FORMAT_NAMES[dataFormat] + ") is unexpected for tag: "
-                                + tag.name)
+                    "Skip the tag entry since data format (${IFD_FORMAT_NAMES[dataFormat]}) is unexpected for tag: ${tag.name}".makeLog(
+                        TAG
                     )
                 }
             } else {
@@ -3517,9 +3481,8 @@ class ExifInterface {
                 byteCount = numberOfComponents.toLong() * IFD_FORMAT_BYTES_PER_FORMAT[dataFormat]
                 if (byteCount < 0 || byteCount > Int.MAX_VALUE) {
                     if (DEBUG) {
-                        Log.d(
-                            TAG, "Skip the tag entry since the number of components is invalid: "
-                                    + numberOfComponents
+                        "Skip the tag entry since the number of components is invalid: $numberOfComponents".makeLog(
+                            TAG
                         )
                     }
                 } else {
@@ -3535,7 +3498,7 @@ class ExifInterface {
             if (byteCount > 4) {
                 val offset = dataInputStream.readInt()
                 if (DEBUG) {
-                    Log.d(TAG, "seek to data offset: " + offset)
+                    "seek to data offset: $offset".makeLog(TAG)
                 }
                 if (mMimeType == IMAGE_TYPE_ORF) {
                     if (TAG_MAKER_NOTE == tag!!.name) {
@@ -3569,7 +3532,7 @@ class ExifInterface {
             // Recursively parse IFD when a IFD pointer tag appears.
             val nextIfdType: Int? = sExifPointerTagMap[tagNumber]
             if (DEBUG) {
-                Log.d(TAG, "nextIfdType: " + nextIfdType + " byteCount: " + byteCount)
+                "nextIfdType: $nextIfdType byteCount: $byteCount".makeLog(TAG)
             }
             if (nextIfdType != null) {
                 var offset = -1L
@@ -3594,7 +3557,7 @@ class ExifInterface {
                     else -> {}
                 }
                 if (DEBUG) {
-                    Log.d(TAG, String.format("Offset: %d, tagName: %s", offset, tag!!.name))
+                    "Offset: $offset, tagName: ${tag!!.name}".makeLog(TAG)
                 }
                 // Check if the next IFD offset
                 // 1. Is a non-negative value (within the length of the input, if known), and
@@ -3608,20 +3571,19 @@ class ExifInterface {
                         readImageFileDirectory(dataInputStream, nextIfdType)
                     } else {
                         if (DEBUG) {
-                            Log.d(
-                                TAG, ("Skip jump into the IFD since it has already been read: "
-                                        + "IfdType " + nextIfdType + " (at " + offset + ")")
+                            "Skip jump into the IFD since it has already been read: IfdType $nextIfdType (at $offset)".makeLog(
+                                TAG
                             )
                         }
                     }
                 } else {
                     if (DEBUG) {
                         var message =
-                            "Skip jump into the IFD since its offset is invalid: " + offset
+                            "Skip jump into the IFD since its offset is invalid: $offset"
                         if (dataInputStream.length() != ByteOrderedDataInputStream.LENGTH_UNSET) {
-                            message += " (total length: " + dataInputStream.length() + ")"
+                            message += " (total length: ${dataInputStream.length()})"
                         }
-                        Log.d(TAG, message)
+                        message.makeLog(TAG)
                     }
                 }
                 dataInputStream.seek(nextEntryOffset)
@@ -3661,7 +3623,7 @@ class ExifInterface {
         }
         val nextIfdOffset = dataInputStream.readInt()
         if (DEBUG) {
-            Log.d(TAG, String.format("nextIfdOffset: %d", nextIfdOffset))
+            "nextIfdOffset: $nextIfdOffset".makeLog(TAG)
         }
         // Check if the next IFD offset
         // 1. Is a non-negative value, and
@@ -3677,17 +3639,15 @@ class ExifInterface {
                 }
             } else {
                 if (DEBUG) {
-                    Log.d(
-                        TAG, ("Stop reading file since re-reading an IFD may cause an "
-                                + "infinite loop: " + nextIfdOffset)
+                    "Stop reading file since re-reading an IFD may cause an infinite loop: $nextIfdOffset".makeLog(
+                        TAG
                     )
                 }
             }
         } else {
             if (DEBUG) {
-                Log.d(
-                    TAG, "Stop reading file since a wrong offset may cause an infinite loop: "
-                            + nextIfdOffset
+                "Stop reading file since a wrong offset may cause an infinite loop: $nextIfdOffset".makeLog(
+                    TAG
                 )
             }
         }
@@ -3791,9 +3751,8 @@ class ExifInterface {
                 mThumbnailLength = thumbnailLength
             }
             if (DEBUG) {
-                Log.d(
-                    TAG, ("Setting thumbnail attributes with offset: " + thumbnailOffset
-                            + ", length: " + thumbnailLength)
+                "Setting thumbnail attributes with offset: $thumbnailOffset, length: $thumbnailLength".makeLog(
+                    TAG
                 )
             }
         }
@@ -3819,15 +3778,15 @@ class ExifInterface {
                     )
                 )
             if (stripOffsets == null || stripOffsets.size == 0) {
-                Log.w(TAG, "stripOffsets should not be null or have zero length.")
+                "stripOffsets should not be null or have zero length.".makeLog(TAG, Level.Warn)
                 return
             }
             if (stripByteCounts == null || stripByteCounts.size == 0) {
-                Log.w(TAG, "stripByteCounts should not be null or have zero length.")
+                "stripByteCounts should not be null or have zero length.".makeLog(TAG, Level.Warn)
                 return
             }
             if (stripOffsets.size != stripByteCounts.size) {
-                Log.w(TAG, "stripOffsets and stripByteCounts should have same length.")
+                "stripOffsets and stripByteCounts should have same length.".makeLog(TAG, Level.Warn)
                 return
             }
             var totalStripByteCount: Long = 0
@@ -3855,13 +3814,13 @@ class ExifInterface {
                 // Skip to offset
                 val bytesToSkip = stripOffset - bytesRead
                 if (bytesToSkip < 0) {
-                    Log.d(TAG, "Invalid strip offset value")
+                    "Invalid strip offset value".makeLog(TAG)
                     return
                 }
                 try {
                     input.skipFully(bytesToSkip)
                 } catch (e: EOFException) {
-                    Log.d(TAG, "Failed to skip " + bytesToSkip + " bytes.")
+                    "Failed to skip $bytesToSkip bytes.".makeLog(TAG)
                     return
                 }
                 bytesRead += bytesToSkip
@@ -3870,15 +3829,12 @@ class ExifInterface {
                 try {
                     input.readFully(stripBytes)
                 } catch (e: EOFException) {
-                    Log.d(TAG, "Failed to read " + stripByteCount + " bytes.")
+                    "Failed to read $stripByteCount bytes.".makeLog(TAG)
                     return
                 }
                 bytesRead += stripByteCount
                 // Add bytes to array
-                System.arraycopy(
-                    stripBytes, 0, totalStripBytes, bytesAdded,
-                    stripBytes.size
-                )
+                stripBytes.copyInto(totalStripBytes, bytesAdded)
                 bytesAdded += stripBytes.size
             }
             mThumbnailBytes = totalStripBytes
@@ -3918,7 +3874,7 @@ class ExifInterface {
             }
         }
         if (DEBUG) {
-            Log.d(TAG, "Unsupported data type value")
+            "Unsupported data type value".makeLog(TAG)
         }
         return false
     }
@@ -3965,7 +3921,7 @@ class ExifInterface {
         }
         // Check if the thumbnail image satisfies the thumbnail size requirements
         if (!isThumbnail(mAttributes[IFD_TYPE_THUMBNAIL])) {
-            Log.d(TAG, "No image meets the size requirements of a thumbnail image.")
+            "No image meets the size requirements of a thumbnail image.".makeLog(TAG)
         }
         // TAG_THUMBNAIL_* tags should be replaced with TAG_* equivalents and vice versa if needed.
         replaceInvalidTags(IFD_TYPE_PRIMARY, TAG_THUMBNAIL_ORIENTATION, TAG_ORIENTATION)
@@ -4011,9 +3967,9 @@ class ExifInterface {
                 val defaultCropSizeValue =
                     defaultCropSizeAttribute.getValue(mExifByteOrder) as? Array<*>
                 if (defaultCropSizeValue == null || defaultCropSizeValue.size != 2) {
-                    Log.w(
-                        TAG, "Invalid crop size values. cropSize="
-                                + defaultCropSizeValue.contentToString()
+                    "Invalid crop size values. cropSize=${defaultCropSizeValue.contentToString()}".makeLog(
+                        TAG,
+                        Level.Warn
                     )
                     return
                 }
@@ -4025,9 +3981,9 @@ class ExifInterface {
                 val defaultCropSizeValue =
                     defaultCropSizeAttribute.getValue(mExifByteOrder) as IntArray?
                 if (defaultCropSizeValue == null || defaultCropSizeValue.size != 2) {
-                    Log.w(
-                        TAG, "Invalid crop size values. cropSize="
-                                + defaultCropSizeValue.contentToString()
+                    "Invalid crop size values. cropSize=${defaultCropSizeValue.contentToString()}".makeLog(
+                        TAG,
+                        Level.Warn
                     )
                     return
                 }
@@ -4170,13 +4126,8 @@ class ExifInterface {
         }
         if (DEBUG) {
             for (i in EXIF_TAGS.indices) {
-                Log.d(
-                    TAG, String.format(
-                        "index: %d, offsets: %d, tag count: %d, data sizes: %d, "
-                                + "total size: %d", i, ifdOffsets[i], mAttributes[i].size,
-                        ifdDataSizes[i], totalSize
-                    )
-                )
+                "index: $i, offsets: ${ifdOffsets[i]}, tag count: ${mAttributes[i].size}, data sizes: ${ifdDataSizes[i]}, total size: $totalSize"
+                    .makeLog(TAG)
             }
         }
         // Update IFD pointer tags with the calculated offsets.
@@ -4202,8 +4153,7 @@ class ExifInterface {
         when (mMimeType) {
             IMAGE_TYPE_JPEG -> {
                 check(totalSize <= 0xFFFF) {
-                    ("Size of exif data (" + totalSize + " bytes) exceeds the max size of a "
-                            + "JPEG APP1 segment (65536 bytes)")
+                    "Size of exif data ($totalSize bytes) exceeds the max size of a JPEG APP1 segment (65536 bytes)"
                 }
                 // Write JPEG specific data (APP1 size, APP1 identifier)
                 dataOutputStream.writeUnsignedShort(totalSize)
@@ -4331,9 +4281,7 @@ class ExifInterface {
                 return
             }
             require(input.markSupported()) {
-                ("Cannot create "
-                        + "SeekableByteOrderedDataInputStream with stream that does not support "
-                        + "mark/reset")
+                "Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset"
             }
             // Mark given InputStream to the maximum value (we can't know the length of the
             // stream for certain) so that InputStream.reset() may be called at any point in the
@@ -4349,7 +4297,7 @@ class ExifInterface {
         fun seek(position: Long) {
             var position = position
             if (position < 0) {
-                throw IOException("Invalid seek position: " + position)
+                throw IOException("Invalid seek position: $position")
             }
             if (mFileInput != null) {
                 mFileInput!!.seek(position, mPosition)
@@ -4451,7 +4399,7 @@ class ExifInterface {
 
         @Throws(IOException::class)
         override fun readLine(): String? {
-            Log.d(TAG, "Currently unsupported")
+            "Currently unsupported".makeLog(TAG)
             return null
         }
 
@@ -4508,7 +4456,7 @@ class ExifInterface {
             } else if (mByteOrder == ByteOrder.BIG_ENDIAN) {
                 return ((ch1 shl 8) + ch2).toShort()
             }
-            throw IOException("Invalid byte order: " + mByteOrder)
+            throw IOException("Invalid byte order: $mByteOrder")
         }
 
         @Throws(IOException::class)
@@ -4526,7 +4474,7 @@ class ExifInterface {
             } else if (mByteOrder == ByteOrder.BIG_ENDIAN) {
                 return ((ch1 shl 24) + (ch2 shl 16) + (ch3 shl 8) + ch4)
             }
-            throw IOException("Invalid byte order: " + mByteOrder)
+            throw IOException("Invalid byte order: $mByteOrder")
         }
 
         @Throws(IOException::class)
@@ -4552,7 +4500,7 @@ class ExifInterface {
                     if ((mDataInputStream.read(mSkipBuffer, 0, bytesToSkip)
                             .also { skipped = it }) == -1
                     ) {
-                        throw EOFException("Reached EOF while skipping " + n + " bytes.")
+                        throw EOFException("Reached EOF while skipping $n bytes.")
                     }
                 }
                 totalSkipped += skipped
@@ -4573,7 +4521,7 @@ class ExifInterface {
             } else if (mByteOrder == ByteOrder.BIG_ENDIAN) {
                 return ((ch1 shl 8) + ch2)
             }
-            throw IOException("Invalid byte order: " + mByteOrder)
+            throw IOException("Invalid byte order: $mByteOrder")
         }
 
         @Throws(IOException::class)
@@ -4604,17 +4552,17 @@ class ExifInterface {
                         + (ch4.toLong() shl 32) + (ch5.toLong() shl 24) + (ch6.toLong() shl 16)
                         + (ch7.toLong() shl 8) + ch8.toLong()))
             }
-            throw IOException("Invalid byte order: " + mByteOrder)
+            throw IOException("Invalid byte order: $mByteOrder")
         }
 
         @Throws(IOException::class)
         override fun readFloat(): Float {
-            return java.lang.Float.intBitsToFloat(readInt())
+            return Float.fromBits(readInt())
         }
 
         @Throws(IOException::class)
         override fun readDouble(): Double {
-            return java.lang.Double.longBitsToDouble(readLong())
+            return Double.fromBits(readLong())
         }
 
         override fun mark(readlimit: Int) {
@@ -4698,8 +4646,7 @@ class ExifInterface {
         @Throws(IOException::class)
         fun writeUnsignedShort(`val`: Int) {
             require(`val` <= 0xFFFF) {
-                ("val is larger than the maximum value of a "
-                        + "16-bit unsigned integer")
+                "val is larger than the maximum value of a 16-bit unsigned integer"
             }
             writeShort(`val`.toShort())
         }
@@ -4707,8 +4654,7 @@ class ExifInterface {
         @Throws(IOException::class)
         fun writeUnsignedInt(`val`: Long) {
             require(`val` <= 0xFFFFFFFFL) {
-                ("val is larger than the maximum value of a "
-                        + "32-bit unsigned integer")
+                "val is larger than the maximum value of a 32-bit unsigned integer"
             }
             writeInt(`val`.toInt())
         }
@@ -4719,7 +4665,7 @@ class ExifInterface {
     private fun swapBasedOnImageSize(@IfdType firstIfdType: Int, @IfdType secondIfdType: Int) {
         if (mAttributes[firstIfdType].isEmpty() || mAttributes[secondIfdType].isEmpty()) {
             if (DEBUG) {
-                Log.d(TAG, "Cannot perform swap since only one image data exists")
+                "Cannot perform swap since only one image data exists".makeLog(TAG)
             }
             return
         }
@@ -4733,11 +4679,11 @@ class ExifInterface {
             mAttributes[secondIfdType].get(TAG_IMAGE_WIDTH)
         if (firstImageLengthAttribute == null || firstImageWidthAttribute == null) {
             if (DEBUG) {
-                Log.d(TAG, "First image does not contain valid size information")
+                "First image does not contain valid size information".makeLog(TAG)
             }
         } else if (secondImageLengthAttribute == null || secondImageWidthAttribute == null) {
             if (DEBUG) {
-                Log.d(TAG, "Second image does not contain valid size information")
+                "Second image does not contain valid size information".makeLog(TAG)
             }
         } else {
             val firstImageLengthValue = firstImageLengthAttribute.getIntValue(mExifByteOrder)
@@ -4784,7 +4730,7 @@ class ExifInterface {
             }
 
         override fun toString(): String {
-            return "(" + IFD_FORMAT_NAMES[format] + ", data length:" + bytes.size + ")"
+            return "(${IFD_FORMAT_NAMES[format]}, data length:${bytes.size})"
         }
 
         fun getUnicodeString(byteOrder: ByteOrder?): String? {
@@ -4961,14 +4907,14 @@ class ExifInterface {
                     else -> return null
                 }
             } catch (e: IOException) {
-                Log.w(TAG, "IOException occurred during reading a value", e)
+                e.makeLog(TAG, Level.Warn) { "IOException occurred during reading a value" }
                 return null
             } finally {
                 if (inputStream != null) {
                     try {
                         inputStream.close()
                     } catch (e: IOException) {
-                        Log.e(TAG, "IOException occurred while closing InputStream", e)
+                        e.makeLog(TAG) { "IOException occurred while closing InputStream" }
                     }
                 }
             }
@@ -5207,17 +5153,11 @@ class ExifInterface {
                     EXIF_UNICODE_PREFIX.size + bom.size + valueBytes.size
                 )
                 var offset = 0
-                System.arraycopy(
-                    EXIF_UNICODE_PREFIX,
-                    0,
-                    commentBytes,
-                    offset,
-                    EXIF_UNICODE_PREFIX.size
-                )
+                EXIF_UNICODE_PREFIX.copyInto(commentBytes, offset)
                 offset += EXIF_UNICODE_PREFIX.size
-                System.arraycopy(bom, 0, commentBytes, offset, bom.size)
+                bom.copyInto(commentBytes, offset)
                 offset += bom.size
-                System.arraycopy(valueBytes, 0, commentBytes, offset, valueBytes.size)
+                valueBytes.copyInto(commentBytes, offset)
 
                 return ExifAttribute(
                     IFD_FORMAT_UNDEFINED,
@@ -7740,11 +7680,11 @@ class ExifInterface {
          * Indicates the image is rotated by 270 degree clockwise.
          */
         const val ORIENTATION_ROTATE_270: Int = 8
-        private val ROTATION_ORDER: MutableList<Int> = Arrays.asList<Int>(
+        private val ROTATION_ORDER = listOf(
             ORIENTATION_NORMAL,
             ORIENTATION_ROTATE_90, ORIENTATION_ROTATE_180, ORIENTATION_ROTATE_270
         )
-        private val FLIPPED_ROTATION_ORDER: MutableList<Int> = Arrays.asList<Int>(
+        private val FLIPPED_ROTATION_ORDER = listOf(
             ORIENTATION_FLIP_HORIZONTAL, ORIENTATION_TRANSVERSE, ORIENTATION_FLIP_VERTICAL,
             ORIENTATION_TRANSPOSE
         )
@@ -8739,7 +8679,7 @@ class ExifInterface {
                 "UNDEFINED", "SSHORT", "SLONG", "SRATIONAL", "SINGLE", "DOUBLE",
                 "IFD"
             )
-            System.arraycopy(legacy, 0, result, 0, legacy.size)
+            legacy.copyInto(result)
             result[IFD_FORMAT_UTF8] = "UTF-8"
             return result
         }
@@ -8752,7 +8692,7 @@ class ExifInterface {
             val legacy = intArrayOf(
                 0, 1, 1, 2, 4, 8, 1, 1, 2, 4, 8, 4, 8, 1
             )
-            System.arraycopy(legacy, 0, result, 0, legacy.size)
+            legacy.copyInto(result)
             result[IFD_FORMAT_UTF8] = 1
             return result
         }
@@ -9122,17 +9062,12 @@ class ExifInterface {
          * See [this
          * internal code review comment from 2016](http://ag/c/platform/frameworks/base/+/909922/2..9/api/current.txt#b20093) for more details.
          */
-        private val RATIONAL_TAGS_HANDLED_AS_DECIMALS_FOR_COMPATIBILITY: MutableSet<String> =
-            Collections.unmodifiableSet<String>(
-                HashSet<String>(
-                    Arrays.asList<String>(
-                        TAG_F_NUMBER,
-                        TAG_DIGITAL_ZOOM_RATIO,
-                        TAG_EXPOSURE_TIME,
-                        TAG_SUBJECT_DISTANCE
-                    )
-                )
-            )
+        private val RATIONAL_TAGS_HANDLED_AS_DECIMALS_FOR_COMPATIBILITY = setOf(
+            TAG_F_NUMBER,
+            TAG_DIGITAL_ZOOM_RATIO,
+            TAG_EXPOSURE_TIME,
+            TAG_SUBJECT_DISTANCE
+        )
 
         // Mappings from tag number to IFD type for pointer tags.
         private val sExifPointerTagMap = HashMap<Int, Int>()
@@ -9339,7 +9274,7 @@ class ExifInterface {
                 return true
             } catch (e: Exception) {
                 if (DEBUG) {
-                    Log.d(TAG, "The file descriptor for the given input is not seekable")
+                    "The file descriptor for the given input is not seekable".makeLog(TAG)
                 }
                 return false
             }
@@ -9426,34 +9361,34 @@ class ExifInterface {
             // See TIFF 6.0 Section 2, "Image File Directory".
             // Take the first component if there are more than one component.
             if (entryValue.contains(",")) {
-                val entryValues: Array<String> = entryValue.split(",".toRegex()).toTypedArray()
-                var dataFormat: Pair<Int, Int> = guessDataFormat(entryValues[0])
+                val entryValues = entryValue.split(',')
+                var dataFormat = guessDataFormat(entryValues[0])
                 if (dataFormat.first == IFD_FORMAT_STRING) {
                     return dataFormat
                 }
                 for (i in 1..<entryValues.size) {
-                    val guessDataFormat: Pair<Int, Int> = guessDataFormat(entryValues[i])
+                    val guessDataFormat = guessDataFormat(entryValues[i])
                     var first = -1
                     var second = -1
                     if (guessDataFormat.first == dataFormat.first
                         || guessDataFormat.second == dataFormat.first
                     ) {
-                        first = dataFormat.first!!
+                        first = dataFormat.first
                     }
                     if (dataFormat.second != -1 && (guessDataFormat.first == dataFormat.second
                                 || guessDataFormat.second == dataFormat.second)
                     ) {
-                        second = dataFormat.second!!
+                        second = dataFormat.second
                     }
                     if (first == -1 && second == -1) {
-                        return Pair<Int, Int>(IFD_FORMAT_STRING, -1)
+                        return IFD_FORMAT_STRING to -1
                     }
                     if (first == -1) {
-                        dataFormat = Pair<Int, Int>(second, -1)
+                        dataFormat = second to -1
                         continue
                     }
                     if (second == -1) {
-                        dataFormat = Pair<Int, Int>(first, -1)
+                        dataFormat = first to -1
                         continue
                     }
                 }
@@ -9466,37 +9401,37 @@ class ExifInterface {
                         val numerator = rationalNumber[0].toDouble().toLong()
                         val denominator = rationalNumber[1].toDouble().toLong()
                         if (numerator < 0L || denominator < 0L) {
-                            return Pair<Int, Int>(IFD_FORMAT_SRATIONAL, -1)
+                            return IFD_FORMAT_SRATIONAL to -1
                         }
                         if (numerator > Int.MAX_VALUE || denominator > Int.MAX_VALUE) {
-                            return Pair<Int, Int>(IFD_FORMAT_URATIONAL, -1)
+                            return IFD_FORMAT_URATIONAL to -1
                         }
-                        return Pair<Int, Int>(IFD_FORMAT_SRATIONAL, IFD_FORMAT_URATIONAL)
+                        return IFD_FORMAT_SRATIONAL to IFD_FORMAT_URATIONAL
                     } catch (e: NumberFormatException) {
                         // Ignored
                     }
                 }
-                return Pair<Int, Int>(IFD_FORMAT_STRING, -1)
+                return IFD_FORMAT_STRING to -1
             }
             try {
                 val longValue: Long = entryValue.toLong()
                 if (longValue >= 0 && longValue <= 65535) {
-                    return Pair<Int, Int>(IFD_FORMAT_USHORT, IFD_FORMAT_ULONG)
+                    return IFD_FORMAT_USHORT to IFD_FORMAT_ULONG
                 }
                 if (longValue < 0) {
-                    return Pair<Int, Int>(IFD_FORMAT_SLONG, -1)
+                    return IFD_FORMAT_SLONG to -1
                 }
-                return Pair<Int, Int>(IFD_FORMAT_ULONG, -1)
+                return IFD_FORMAT_ULONG to -1
             } catch (e: NumberFormatException) {
                 // Ignored
             }
             try {
                 entryValue.toDouble()
-                return Pair<Int, Int>(IFD_FORMAT_DOUBLE, -1)
+                return IFD_FORMAT_DOUBLE to -1
             } catch (e: NumberFormatException) {
                 // Ignored
             }
-            return Pair<Int, Int>(IFD_FORMAT_STRING, -1)
+            return IFD_FORMAT_STRING to -1
         }
     }
 }

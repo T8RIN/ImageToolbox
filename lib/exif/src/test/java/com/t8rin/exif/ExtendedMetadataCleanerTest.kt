@@ -27,7 +27,6 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
-import java.util.Arrays
 
 class ExtendedMetadataCleanerTest {
     @Test
@@ -238,7 +237,7 @@ class ExtendedMetadataCleanerTest {
             if (method == 1) {
                 offset += find(bytes, "idat") + 4
             }
-            return Arrays.copyOfRange(bytes, offset, offset + length)
+            return bytes.copyOfRange(offset, offset + length)
         }
 
         @Throws(IOException::class)
@@ -248,8 +247,8 @@ class ExtendedMetadataCleanerTest {
                     byteArrayOf(2, 0, 0, 0),
                     shorts(id, 0),
                     ascii(type),
-                    ascii(name + "\u0000"),
-                    if ("mime" == type) ascii(contentType + "\u0000") else ByteArray(0)
+                    ascii("$name\u0000"),
+                    if ("mime" == type) ascii("$contentType\u0000") else ByteArray(0)
                 )
             )
         }

@@ -27,9 +27,9 @@ import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
-import com.t8rin.imagetoolbox.core.utils.LogLineReference
-import com.t8rin.imagetoolbox.core.utils.LogLinesSnapshot
-import com.t8rin.imagetoolbox.core.utils.Logger
+import com.t8rin.logger.LogLineReference
+import com.t8rin.logger.LogLinesSnapshot
+import com.t8rin.logger.Logger
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject

@@ -52,7 +52,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.IntentUtils.parcelableArrayLi
 import com.t8rin.imagetoolbox.core.ui.utils.helper.clipList
 import com.t8rin.imagetoolbox.core.ui.utils.helper.createMediaPickerIntent
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalComponentActivity
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.makeLog
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.File

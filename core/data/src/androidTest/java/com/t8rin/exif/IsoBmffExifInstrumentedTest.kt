@@ -73,8 +73,8 @@ class IsoBmffExifInstrumentedTest {
                             val length: String? = reader.extractMetadata(
                                 MediaMetadataRetriever.METADATA_KEY_EXIF_LENGTH
                             )
-                            Assert.assertNotNull(name + "/EXIF offset", offset)
-                            Assert.assertNotNull(name + "/EXIF length", length)
+                            Assert.assertNotNull("$name/EXIF offset", offset)
+                            Assert.assertNotNull("$name/EXIF length", length)
                             bytes = ByteArray(requireNotNull(length).toInt())
                             RandomAccessFile(file, "r").use { input ->
                                 input.seek(requireNotNull(offset).toLong())

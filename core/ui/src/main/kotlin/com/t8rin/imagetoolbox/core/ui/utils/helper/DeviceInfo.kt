@@ -33,7 +33,7 @@ import com.t8rin.imagetoolbox.core.resources.BuildConfig.FLAVOR
 import com.t8rin.imagetoolbox.core.resources.BuildConfig.VERSION_CODE
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.getDisplayName
 import com.t8rin.imagetoolbox.core.utils.appContext
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.makeLog
 
 @ConsistentCopyVisibility
 data class DeviceInfo private constructor(

@@ -36,11 +36,11 @@ import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.permission.PermissionUtils.hasPermissionAllowed
-import com.t8rin.imagetoolbox.core.utils.makeLog
 import com.t8rin.imagetoolbox.feature.wallpapers_export.domain.WallpapersProvider
 import com.t8rin.imagetoolbox.feature.wallpapers_export.domain.model.Permission
 import com.t8rin.imagetoolbox.feature.wallpapers_export.domain.model.Wallpaper
 import com.t8rin.imagetoolbox.feature.wallpapers_export.domain.model.WallpapersResult
+import com.t8rin.logger.makeLog
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.withContext
 import javax.inject.Inject

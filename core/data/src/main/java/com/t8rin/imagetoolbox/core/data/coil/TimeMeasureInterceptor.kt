@@ -20,7 +20,7 @@ package com.t8rin.imagetoolbox.core.data.coil
 import coil3.intercept.Interceptor
 import coil3.request.ImageResult
 import coil3.request.transformations
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.makeLog
 
 internal object TimeMeasureInterceptor : Interceptor {
 

@@ -22,7 +22,7 @@ import android.content.Intent
 import com.t8rin.imagetoolbox.core.crash.di.CrashModule
 import com.t8rin.imagetoolbox.core.crash.presentation.CrashActivity
 import com.t8rin.imagetoolbox.core.domain.remote.AnalyticsManager
-import com.t8rin.imagetoolbox.core.utils.makeLog
+import com.t8rin.logger.makeLog
 import kotlin.system.exitProcess
 
 private class GlobalExceptionHandler<T : CrashHandler> private constructor(

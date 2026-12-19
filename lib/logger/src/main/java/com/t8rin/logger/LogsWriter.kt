@@ -15,19 +15,22 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.core.utils
+package com.t8rin.logger
 
 import android.app.Application
-import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
-import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import java.io.BufferedWriter
 import java.io.File
 import java.io.FileOutputStream
 import java.io.RandomAccessFile
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 internal class LogsWriter(
     private val context: Application,
@@ -48,7 +51,8 @@ internal class LogsWriter(
         val create = suspend {
             if (logsFile != null) throw IllegalStateException("LogWriter must be initialized only once")
 
-            runSuspendCatching {
+            currentCoroutineContext().ensureActive()
+            runCatching {
                 logsFile = File(context.filesDir, logsFilename).apply {
                     if (!exists()) createNewFile()
                     trimLogs(this)
@@ -59,6 +63,9 @@ internal class LogsWriter(
                     )
                     writer.newLine()
                 }
+            }.onFailure {
+                currentCoroutineContext().ensureActive()
+                it.makeLog("LogsWriter", Logger.Level.Warn) { "Failed to initialize log file" }
             }
         }
 
@@ -206,7 +213,7 @@ internal class LogsWriter(
         }
 
         val text = bytes.toString(Charsets.UTF_8)
-        return if (length > bytes.size) text.trimEnd('�') + "…" else text.removeSuffix("\r")
+        return if (length > bytes.size) "${text.trimEnd('�')}…" else text.removeSuffix("\r")
     }
 
     companion object {
@@ -267,7 +274,9 @@ fun interface LogMapper {
     companion object {
         val Default by lazy {
             LogMapper { [tag, message, level] ->
-                "${timestamp("dd-MM-yyyy HH:mm:ss")} ($tag) [$level]: $message"
+                val time =
+                    SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault()).format(Date())
+                "$time ($tag) [$level]: $message"
             }
         }
     }
