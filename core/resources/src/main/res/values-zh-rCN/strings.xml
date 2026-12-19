@@ -5931,7 +5931,7 @@
     <string name="help_tip_webp_workflow_subtitle">选择静态转换或帧感知工具并检查 Alpha 和质量</string>
     <string name="help_tip_webp_workflow_page_title">选择正确的WebP路径</string>
     <string name="help_tip_webp_workflow_description">对于单个静止图像，普通的格式转换通常就足够了。 WebP 工具对于创建、提取、合并或转换动画 WebP 非常有用。有损和无损压缩解决了不同的大小和保真度目标。</string>
-    <string name="help_tip_webp_workflow_step_1">使用动画操作来保留帧和时间。在静态图像工作流程中打开动画可能会留下一帧。</string>
+    <string name="help_tip_webp_workflow_step_1">使用动画操作来保留帧和时序。在静态图像工作流中打开动画可能会导致只剩下一帧。</string>
     <string name="help_tip_webp_workflow_step_2">检查浅色和深色背景的透明边框。即使存在 Alpha，强有损压缩也会影响精细的彩色细节。</string>
     <string name="help_tip_webp_workflow_step_3">在将要使用的地方测试结果。某些上传服务会重新压缩 WebP 或将动画输出转换为静态图像。</string>
     <string name="help_tip_jxl_workflow_title">JPEG XL 和可双面 JPEG 包装</string>
@@ -6354,7 +6354,7 @@
     <string name="help_tip_filters_whole_images_description">整体图像滤镜模式将一个有序堆栈应用于所选图像。滤镜模板可以重复有用的外观，但相同的值可能会以不同的方式影响明亮和黑暗的图像。</string>
     <string name="help_tip_filters_whole_images_step_1">选择一张或多张图像并单独添加滤镜。在观看预览和直方图的同时调整每个滤镜。</string>
     <string name="help_tip_filters_whole_images_step_2">需要时重新订购过滤器；顺序改变结果。保存或加载过滤器模板以进行重复处理。</string>
-    <string name="help_tip_filters_whole_images_step_3">检查一批图像中的多个图像，选择输出设置并保存。当仅应更改局部区域时，请使用掩码过滤。</string>
+    <string name="help_tip_filters_whole_images_step_3">检查一批图像中的几张，选择输出设置并保存。当只有局部区域需要更改时，使用蒙版过滤。</string>
     <string name="help_tip_filters_local_masks_description">蒙版过滤将过滤器堆栈应用于一幅图像的绘制区域。反转遮罩会改变边界的哪一侧接收效果。</string>
     <string name="help_tip_filters_local_masks_step_1">打开图像，添加蒙版并绘制需要调整的区域。纠正边界时撤消或重做笔划。</string>
     <string name="help_tip_filters_local_masks_step_2">将过滤器添加到蒙版并调整它们的顺序和值。切换遮罩预览以检查覆盖范围；如果周围区域受到影响，请翻转面罩。</string>
@@ -6797,7 +6797,7 @@
     <string name="filter_help_concentric_circle_breaks">偏移并旋转同心圆形带以创建破碎的环。频率控制频段的数量，失真改变其旋转，阻尼减少远离中心的影响。</string>
     <string name="filter_help_concentric_square_breaks">偏移并旋转同心方形带。频率控制频带密度，失真增加旋转，阻尼减少远离中心的位移。</string>
     <string name="filter_help_contour">沿着色调水平绘制轮廓线。级别控制图案的数量、比例和偏移量，所选颜色设置线条颜色。</string>
-    <string name="filter_help_contrast">更改浅色调和深色调之间的分离。一是保持原有的对比；较小的值会使图像变平，较大的值会增加对比度。注意丢失的阴影和高光细节。</string>
+    <string name="filter_help_contrast">改变明暗色调之间的分离度。其中一个选项可保留原始对比度；数值越小，画面越趋于平淡；数值越大，对比度越强。请留意阴影与高光细节是否丢失。</string>
     <string name="filter_help_convolution3x3">将自定义的三乘三内核应用于相邻像素。使用系数模式进行锐化、模糊或边缘检测；大的总和会削弱亮度，负权重会产生光环。</string>
     <string name="filter_help_cool">减少暖通道并增强蓝色以获得更冷的整体色调。</string>
     <string name="filter_help_cool_variant">将图像亮度映射为青色到洋红色。这个假调色板取代了原来的颜色；对于使色调差异可见或创建图形效果非常有用。</string>
