@@ -50,13 +50,13 @@ internal class PsdSmartObject(private val offset: Long, private val size: Int) {
     ): Bitmap? {
         val transform = descriptor.numbers("Trnf")
         if (transform.size != 8 || transform.any { !it.isFinite() || abs(it) > 1e7 }) return null
-        val w = (bounds.width() * scale).roundToInt().coerceAtLeast(1)
-        val h = (bounds.height() * scale).roundToInt().coerceAtLeast(1)
-        if (w.toLong() * h > 8_388_608) return null
+        val width = (bounds.width() * scale).roundToInt().coerceAtLeast(1)
+        val height = (bounds.height() * scale).roundToInt().coerceAtLeast(1)
+        if (width.toLong() * height > 8_388_608) return null
         input.seek(offset)
         val source = if (input.readInt() == 0x38425053) {
             document.embedded(offset, size)
-                .decode(options.copy(size = Size(w, h), scale = Scale.FIT))
+                .decode(options.copy(size = Size(width, height), scale = Scale.FIT))
         } else {
             input.seek(offset)
             val bytes = ByteArray(size).also(input::readFully)
@@ -97,8 +97,22 @@ internal class PsdSmartObject(private val offset: Long, private val size: Int) {
             source.recycle()
             return null
         }
+        // Distortions use document coordinates and can pull pixels from outside the result bounds.
+        val canvasWidth = (document.width * scale).roundToInt().coerceAtLeast(1)
+        val canvasHeight = (document.height * scale).roundToInt().coerceAtLeast(1)
+        val expand = canvasWidth.toLong() * canvasHeight <= 8_388_608 && filters.any {
+            val key = it.filterKey()
+            key in PsdWarp.keys || key == "ClrH"
+        }
+        val w = if (expand) canvasWidth else width
+        val h = if (expand) canvasHeight else height
+        val left = if (expand) (bounds.left * scale).toFloat() else 0f
+        val top = if (expand) (bounds.top * scale).toFloat() else 0f
         val bitmap = createBitmap(w, h)
-        Canvas(bitmap).drawBitmap(source, matrix, Paint(Paint.FILTER_BITMAP_FLAG))
+        Canvas(bitmap).apply {
+            translate(left, top)
+            drawBitmap(source, matrix, Paint(Paint.FILTER_BITMAP_FLAG))
+        }
         source.recycle()
         if (filters.isEmpty() || offset != null) return bitmap
         val pixels = IntArray(w * h)
@@ -116,14 +130,39 @@ internal class PsdSmartObject(private val offset: Long, private val size: Int) {
             }
         }
         bitmap.setPixels(pixels, 0, w, 0, 0, w, h)
-        return bitmap
+        if (!expand) return bitmap
+        val result = createBitmap(width, height)
+        Canvas(result).drawBitmap(bitmap, -left, -top, null)
+        bitmap.recycle()
+        return result
+    }
+
+    private fun PsdDescriptor.filterKey(): String {
+        val id = number("filterID").toInt()
+        return ByteArray(4) { (id ushr (24 - it * 8)).toByte() }.decodeToString()
     }
 
     private fun filter(pixels: IntArray, w: Int, h: Int, effect: PsdDescriptor, scale: Double) {
         val id = effect.number("filterID").toInt()
-        val key = ByteArray(4) { (id ushr (24 - it * 8)).toByte() }.decodeToString()
+        val key = effect.filterKey()
         val params = effect.child("Fltr")
         val radius = ((params?.number("Rds ", 1.0) ?: 1.0) * scale).coerceIn(0.0, 512.0)
+        when {
+            key in PsdWarp.keys && params != null -> {
+                PsdWarp(pixels, w, h, scale).apply(key, params)
+                return
+            }
+
+            key in PsdFilter.keys || id == 633 || id == 701 || id == 702 -> {
+                PsdFilter(pixels, w, h, scale, effect).apply(key, id)
+                return
+            }
+
+            params?.classId == "Adobe Camera Raw Filter" -> {
+                params.cameraRaw(pixels, w, h, scale)
+                return
+            }
+        }
         when (key) {
             "Crvs" -> {
                 val tables = Array(4) { IntArray(256) { it } }
@@ -202,7 +241,8 @@ internal class PsdSmartObject(private val offset: Long, private val size: Int) {
 
             else -> {
                 val box = id == 697
-                val sharpen = key == "UnsM" || key == "Shrp" || key == "ShrM"
+                val sharpen = key == "UnsM" || key == "Shrp" || key == "ShrM" ||
+                        key == "ShrE" || id == 698
                 val highPass = key == "HghP"
                 val distance =
                     ((params?.number("Dstn") ?: 0.0) * scale).roundToInt().coerceIn(1, 64)
@@ -210,9 +250,9 @@ internal class PsdSmartObject(private val offset: Long, private val size: Int) {
                 val amount = when (key) {
                     "ShrM" -> 2.0
                     "UnsM" -> (params?.number("Amnt") ?: 100.0) / 100
-                    else -> 1.0
+                    else -> if (id == 698) (params?.number("Amnt") ?: 100.0) / 100 else 1.0
                 }
-                val threshold = params?.number("Thsh")?.toInt() ?: 0
+                val threshold = if (key == "ShrE") 12 else params?.number("Thsh")?.toInt() ?: 0
                 val alpha = ByteArray(pixels.size) { Color.alpha(pixels[it]).toByte() }
                 val filteredAlpha = alpha.copyOf()
                 for (shift in 24 downTo 0 step 8) {

@@ -23,6 +23,7 @@ import java.nio.ByteBuffer
 import kotlin.math.roundToInt
 
 internal class PsdDescriptor private constructor(
+    val classId: String,
     private val values: Map<String, Any>
 ) {
     fun number(key: String, default: Double = 0.0): Double =
@@ -43,6 +44,13 @@ internal class PsdDescriptor private constructor(
         fun channel(name: String) = color.number(name).roundToInt().coerceIn(0, 255)
         return when {
             "Rd  " in color.values -> Color.rgb(channel("Rd  "), channel("Grn "), channel("Bl  "))
+            "Cyn " in color.values -> {
+                val white = 255 * (1 - color.number("Blck").coerceIn(0.0, 100.0) / 100)
+                fun ink(key: String) =
+                    (white * (1 - color.number(key).coerceIn(0.0, 100.0) / 100)).roundToInt()
+                Color.rgb(ink("Cyn "), ink("Mgnt"), ink("Ylw "))
+            }
+
             "Gry " in color.values -> {
                 val gray = (color.number("Gry ").coerceIn(0.0, 100.0) * 255 / 100).roundToInt()
                 Color.rgb(gray, gray, gray)
@@ -83,13 +91,13 @@ internal class PsdDescriptor private constructor(
 
         private fun ByteBuffer.descriptor(depth: Int): PsdDescriptor {
             unicode()
-            id()
+            val classId = id()
             val entries = mutableMapOf<String, Any>()
             repeat(count()) {
                 val key = id()
-                entries[key] = value(depth, key == "profile")
+                entries[key] = value(depth, key == "profile" || key == "LqMe")
             }
-            return PsdDescriptor(entries)
+            return PsdDescriptor(classId, entries)
         }
 
         private fun ByteBuffer.value(depth: Int, readBytes: Boolean = false): Any {
@@ -133,7 +141,7 @@ internal class PsdDescriptor private constructor(
                 }
 
                 "TEXT" -> unicode()
-                "tdta", "alis" -> {
+                "tdta", "alis", "Pth " -> {
                     val size = int
                     require(size in 0..remaining())
                     if (readBytes) ByteArray(size).also(::get) else {

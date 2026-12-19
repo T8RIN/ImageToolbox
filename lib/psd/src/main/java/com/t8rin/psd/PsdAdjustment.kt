@@ -238,6 +238,12 @@ internal fun interface PsdAdjustment {
             require(last >= 1 && stops.all { it.first in 0..255 && it.second in 0..255 })
             val x = stops.map { it.first.toDouble() }
             val y = stops.map { it.second.toDouble() }
+            val values = spline(x, y, 256, 1.0)
+            return table { values[it] }
+        }
+
+        fun spline(x: List<Double>, y: List<Double>, count: Int, step: Double): DoubleArray {
+            val last = x.lastIndex
             val slope = DoubleArray(last + 1)
             val second = DoubleArray(last + 1)
             for (i in 1 until last) {
@@ -250,7 +256,8 @@ internal fun interface PsdAdjustment {
             }
             for (i in last - 1 downTo 1) second[i] -= slope[i] * second[i + 1]
             var i = 0
-            return table { value ->
+            return DoubleArray(count) { index ->
+                val value = index * step
                 while (i + 1 < last && x[i + 1] < value) i++
                 val width = x[i + 1] - x[i]
                 val t = ((value - x[i]) / width).coerceIn(0.0, 1.0)
@@ -269,7 +276,7 @@ internal fun interface PsdAdjustment {
                 } else {
                     val x =
                         1 - (1 - value / 255.0).pow(2.0.pow(brightness.coerceIn(-150, 150) / 80.0))
-                    255 * (x + c * 2 * x * (1 - x) * (2 * x - 1))
+                    255 * (x + c * (1 + abs(c) / 2) * x * (1 - x) * (2 * x - 1))
                 }
             }
         }
@@ -345,8 +352,9 @@ internal fun interface PsdAdjustment {
                 if (colorize) {
                     hsl[0] = tint[0].mod(360).toFloat()
                     hsl[1] = tint[1].coerceIn(0, 100) / 100f
-                    hsl[2] = gray(input) / 255f
-                    lightness = tint[2].toFloat()
+                    val amount = tint[2].coerceIn(-100, 100) / 100f
+                    hsl[2] = hsl[2] * (1 - abs(amount)) + maxOf(amount, 0f)
+                    lightness = 0f
                 } else {
                     hsl[0] = (hsl[0] + hue).mod(360f)
                     saturate(saturation)
@@ -464,7 +472,14 @@ internal fun interface PsdAdjustment {
             val density = int.coerceIn(0, 100) / 100f
             val preserve = get().toInt() != 0
             return PsdAdjustment {
-                val tinted = ColorUtils.blendARGB(it, color, density)
+                fun filter(channel: Int, tint: Int) =
+                    (channel * (1 - density + density * tint / 255)).roundToInt()
+
+                val tinted = Color.rgb(
+                    filter(Color.red(it), Color.red(color)),
+                    filter(Color.green(it), Color.green(color)),
+                    filter(Color.blue(it), Color.blue(color))
+                )
                 val scale = if (preserve) gray(it).toDouble() / maxOf(1, gray(tinted)) else 1.0
                 Color.rgb(
                     (Color.red(tinted) * scale).byte(), (Color.green(tinted) * scale).byte(),

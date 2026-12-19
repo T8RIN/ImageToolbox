@@ -31,6 +31,7 @@ import kotlin.math.floor
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlin.math.sqrt
 import kotlin.random.Random
 
 internal fun interface PsdFill {
@@ -112,29 +113,61 @@ internal fun interface PsdFill {
             val low = numbers("Mnm ")
             val high = numbers("Mxm ")
             val roughness = (number("Smth", 2048.0) / 4096).coerceIn(0.0, 1.0)
-            table.fill(Color.BLACK)
-            for (channel in 0 until if (flag("ShTr")) 4 else 3) {
-                val min = low.getOrElse(channel) { 0.0 }.coerceIn(0.0, 100.0)
-                val max = high.getOrElse(channel) { 100.0 }.coerceIn(min, 100.0)
-                val values = DoubleArray(table.size)
+            val channels = Array(if (flag("ShTr")) 4 else 3) { DoubleArray(table.size) }
+            for ([channel, values] in channels.withIndex()) {
+                val min =
+                    low.getOrNull(channel)?.takeIf { it.isFinite() }?.coerceIn(0.0, 100.0) ?: 0.0
+                val max =
+                    high.getOrNull(channel)?.takeIf { it.isFinite() }?.coerceIn(min, 100.0) ?: 100.0
                 values[0] = random.nextDouble()
                 values[table.lastIndex] = random.nextDouble()
                 var step = table.lastIndex / 2
-                var amplitude = 0.5
+                var amplitude = roughness
                 while (step > 0) {
                     for (i in step until table.lastIndex step 2 * step) {
                         val mean = (values[i - step] + values[i + step]) / 2
                         values[i] =
                             (mean + (2 * random.nextDouble() - 1) * amplitude).coerceIn(0.0, 1.0)
                     }
-                    amplitude *= roughness
+                    amplitude *= sqrt(roughness)
                     step /= 2
                 }
-                val shift = if (channel == 3) 24 else 16 - channel * 8
-                for (i in table.indices) {
-                    val value = ((min + (max - min) * values[i]) * 255 / 100).roundToInt()
-                    table[i] = (table[i] and (255 shl shift).inv()) or (value shl shift)
+                val start = values.min()
+                val range = values.max() - start
+                for (i in values.indices) {
+                    val t = if (range > 0) (values[i] - start) / range else values[i]
+                    values[i] = (min + (max - min) * t) / 100
                 }
+            }
+            val model = text("ClrS")
+            val restrict = flag("VctC")
+            val hsv = FloatArray(3)
+            for (i in table.indices) {
+                val x = channels[0][i]
+                val y = channels[1][i]
+                val z = channels[2][i]
+                val alpha = ((channels.getOrNull(3)?.get(i) ?: 1.0) * 255).roundToInt()
+                val rgb = when (model) {
+                    "HSBl" -> {
+                        hsv[0] = (x * 360).toFloat()
+                        hsv[1] = y.toFloat()
+                        hsv[2] = z.toFloat()
+                        Color.HSVToColor(hsv)
+                    }
+
+                    "LbCl" -> ColorUtils.LABToColor(x * 100, y * 255 - 128, z * 255 - 128)
+                    else -> Color.rgb(
+                        (x * 255).roundToInt(),
+                        (y * 255).roundToInt(),
+                        (z * 255).roundToInt()
+                    )
+                }
+                val color = if (restrict) {
+                    Color.colorToHSV(rgb, hsv)
+                    hsv[1] = hsv[1].coerceAtMost(0.8f)
+                    Color.HSVToColor(hsv)
+                } else rgb
+                table[i] = ColorUtils.setAlphaComponent(color, alpha)
             }
         }
 

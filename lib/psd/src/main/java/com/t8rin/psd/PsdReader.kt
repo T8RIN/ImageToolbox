@@ -20,6 +20,8 @@ package com.t8rin.psd
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
@@ -364,10 +366,10 @@ internal class PsdReader(
         return pixels
     }
 
-    private fun Layer.maskBitmap(bitmap: Bitmap) {
+    private fun Layer.maskBitmap(bitmap: Bitmap, origin: Rect? = null) {
         val mask = readMask() ?: return
-        val left = ((info.mask?.left ?: 0) * scale).roundToInt()
-        val top = ((info.mask?.top ?: 0) * scale).roundToInt()
+        val left = (((info.mask?.left ?: 0) - (origin?.left ?: 0)) * scale).roundToInt()
+        val top = (((info.mask?.top ?: 0) - (origin?.top ?: 0)) * scale).roundToInt()
         val row = IntArray(bitmap.width)
         for (y in 0 until bitmap.height) {
             if (Thread.interrupted()) throw InterruptedException()
@@ -524,7 +526,10 @@ internal class PsdReader(
             // Photoshop normally stores the filtered raster in the layer channels. Only replay
             // the embedded filter stack when the writer omitted that raster.
             val smart = info.smartObject
-            val replay = draw && smart != null
+            val generated = info.fillStyle?.takeIf {
+                draw && layer.channels.none { [id, size] -> id >= -1 && size > 2 }
+            }
+            val replay = draw && (smart != null || generated != null)
             val pixels = if (draw && adjustment == null && !replay) {
                 require(rect.width() in 1..300_000 && rect.height() in 1..300_000)
                 pixels(
@@ -592,6 +597,21 @@ internal class PsdReader(
                             if (ranges == null) config else Bitmap.Config.ARGB_8888,
                             false
                         )
+                    } else if (generated != null) {
+                        val width = scaled(rect.width())
+                        val height = scaled(rect.height())
+                        require(width.toLong() * height <= 64L * 1024 * 1024)
+                        PsdFill.create(generated, width, height, scale, patterns)?.let {
+                            val image = createBitmap(width, height)
+                            val fillPaint = Paint()
+                            if (mode == GRAYSCALE) {
+                                fillPaint.colorFilter = ColorMatrixColorFilter(
+                                    ColorMatrix().apply { setSaturation(0f) }
+                                )
+                            }
+                            it.draw(Canvas(image), Rect(0, 0, width, height), fillPaint)
+                            image
+                        }
                     } else try {
                         smart?.let { descriptor ->
                             objects[descriptor.text("Idnt")]?.render(
@@ -604,6 +624,9 @@ internal class PsdReader(
                         null
                     }
                     if (bitmap != null) {
+                        if (replay && !(group == layer && independent && clippingBuffer != null)) {
+                            layer.maskBitmap(bitmap, rect)
+                        }
                         val rectangular =
                             layer == group && !independent && pixels?.isOpaque == true &&
                                     paint.alpha == 255 && path == null && info.mask == null && ranges == null
@@ -620,9 +643,9 @@ internal class PsdReader(
                         val restricted = if (group == null) info.restrictedChannels else emptyList()
                         target.withRestrictedChannels(restricted) {
                             canvas.withSave {
-                                if (path != null && layer.channels.none { it.first == -1 }) clipPath(
-                                    path
-                                )
+                                if (path != null && (replay || layer.channels.none { it.first == -1 })) {
+                                    clipPath(path)
+                                }
                                 translate(
                                     (rect.left * scale).toFloat(),
                                     (rect.top * scale).toFloat()
