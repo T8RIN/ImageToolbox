@@ -1798,8 +1798,8 @@
     <string name="first_name">姓氏</string>
     <string name="middle_name">中间名</string>
     <string name="last_name">名字</string>
-    <string name="dark_color">深色</string>
-    <string name="light_color">浅色</string>
+    <string name="dark_color">前景色</string>
+    <string name="light_color">背景色</string>
     <string name="hyper_os">Hyper OS</string>
     <string name="hyper_os_sub">小米澎湃OS风格</string>
     <string name="mask_pattern">掩码图案</string>
