@@ -22,15 +22,29 @@ import android.graphics.Path
 import android.graphics.Rect
 import androidx.core.graphics.ColorUtils
 import java.nio.ByteBuffer
+import kotlin.math.abs
+import kotlin.math.round
 import kotlin.math.roundToInt
 
 internal class PsdLayerInfo {
+    var name = ""
+    var user: PsdDocument.Mask? = null
+    var vector: PsdDocument.Mask? = null
     var mask: Rect? = null
     var maskDefault = 0
     var maskInverted = false
     var maskDensity = 255
+    var maskFeather = 0.0
+    var vectorDensity = 255
+    var vectorFeather = 0.0
+    var combinedMask = false
+    var realMask = false
+    var artboard: Rect? = null
+    var referenceX = 0.0
+    var referenceY = 0.0
+    var background = Color.TRANSPARENT
+    var isText = false
     var path: Path? = null
-    var fill: Int? = null
     var effects: PsdDescriptor? = null
     var fillOpacity = 255
     var section = 0
@@ -55,7 +69,7 @@ internal class PsdLayerInfo {
         }
 
     fun canTint(): Boolean {
-        if (fillOpacity != 255 || !transparencyShapesLayer) return false
+        if (fillOpacity != 255 && !blendInterior || !transparencyShapesLayer) return false
         val style = effects ?: return true
         val mode = style.child("SoFi")?.text("Md  ")
         return (mode == null || mode == "Nrml") && style.child("GrFl")?.flag("enab") != true &&
@@ -69,8 +83,36 @@ internal class PsdLayerInfo {
 
     fun read(key: String, data: ByteBuffer, width: Int, height: Int, mode: Int) {
         when (key) {
+            "artb", "artd", "abdd" -> {
+                val board = PsdDescriptor.read(data) ?: return
+                val bounds = board.child("artboardRect") ?: return
+                artboard = Rect(
+                    bounds.number("Left").roundToInt(), bounds.number("Top ").roundToInt(),
+                    bounds.number("Rght").roundToInt(), bounds.number("Btom").roundToInt()
+                )
+                background = when (board.number("artboardBackgroundType").toInt()) {
+                    1 -> Color.WHITE
+                    2 -> Color.BLACK
+                    4 -> board.color() ?: Color.TRANSPARENT
+                    else -> Color.TRANSPARENT
+                }
+            }
+
+            "fxrp" -> if (data.remaining() >= 16) {
+                referenceX = data.double.takeIf { it.isFinite() } ?: 0.0
+                referenceY = data.double.takeIf { it.isFinite() } ?: 0.0
+            }
+
+            "luni" -> if (data.remaining() >= 4) {
+                val length = data.int
+                if (length in 1..data.remaining() / 2) {
+                    name = ByteArray(length * 2).also(data::get).toString(Charsets.UTF_16BE)
+                        .trimEnd('\u0000')
+                }
+            }
+
             "vstk" -> vectorStroke = PsdDescriptor.read(data)?.takeIf { it.flag("strokeEnabled") }
-            "GdFl", "PtFl" -> fillStyle = PsdDescriptor.read(data)
+            "SoCo", "GdFl", "PtFl" -> fillStyle = PsdDescriptor.read(data)
             "SoLd", "SoLE" -> if (data.remaining() >= 12 && data.int == 0x736f4c44) {
                 smartObject = PsdDescriptor.read(data, effects = true)
             }
@@ -82,7 +124,6 @@ internal class PsdLayerInfo {
             "tsly" -> transparencyShapesLayer = data.get().toInt() != 0
             "clbl" -> blendClipped = data.get().toInt() != 0
             "infx" -> blendInterior = data.get().toInt() != 0
-            "SoCo" -> fill = PsdDescriptor.read(data)?.color()
             "iOpa" -> fillOpacity = data.get().toInt() and 255
             "lsct", "lsdk" -> if (data.remaining() >= 4) {
                 section = data.int
@@ -132,20 +173,40 @@ internal class PsdLayerInfo {
         if (flags and 1 != 0) path.toggleInverseFillType()
 
         // Each knot has incoming, anchor and outgoing points in signed 8.24 format.
-        fun x(offset: Int) = getInt(offset + 4) / 16777216f * width
-        fun y(offset: Int) = getInt(offset) / 16777216f * height
+        fun coordinate(offset: Int, extent: Int): Float {
+            val value = getInt(offset) * (extent / 16777216.0)
+            // A truncated 8.24 coordinate can land just short of a pixel boundary.
+            val nearest = round(value)
+            return if (abs(value - nearest) < extent / 16777216.0) {
+                nearest.toFloat()
+            } else value.toFloat()
+        }
+
+        fun x(offset: Int) = coordinate(offset + 4, width)
+        fun y(offset: Int) = coordinate(offset, height)
         fun curve(from: Int, to: Int) {
-            path.cubicTo(x(from + 16), y(from + 16), x(to), y(to), x(to + 8), y(to + 8))
+            if (getLong(from + 8) == getLong(from + 16) && getLong(to) == getLong(to + 8)) {
+                path.lineTo(x(to + 8), y(to + 8))
+            } else {
+                path.cubicTo(x(from + 16), y(from + 16), x(to), y(to), x(to + 8), y(to + 8))
+            }
         }
 
         var filled = false
+        var subtract = false
+        var additive = true
+        var contours = 0
         while (remaining() >= 26) {
             val type = short.toInt()
             val count = short.toInt() and 65535
-            position(position() + 22)
+            val operation = short.toInt()
+            position(position() + 20)
             if (type == 8) filled = count == 1
-            if (type != 0 || count == 0) continue
+            if (type != 0 && type != 3 || count == 0) continue
             if (count > remaining() / 26) return null
+            contours++
+            if (operation != 1) additive = false
+            if (path.isEmpty) subtract = operation == 2
             val first = position() + 2
             path.moveTo(x(first + 8), y(first + 8))
             var previous = first
@@ -153,10 +214,18 @@ internal class PsdLayerInfo {
                 curve(previous, previous + 26)
                 previous += 26
             }
-            curve(previous, first)
-            path.close()
+            // An open subpath is implicitly closed for fills, but not for strokes.
+            if (type == 0) {
+                curve(previous, first)
+                path.close()
+            }
             position(position() + count * 26)
         }
+        if (additive && contours > 1) {
+            path.fillType =
+                if (flags and 1 == 0) Path.FillType.WINDING else Path.FillType.INVERSE_WINDING
+        }
+        if (filled && subtract) path.toggleInverseFillType()
         if (path.isEmpty && filled) path.addRect(
             0f,
             0f,

@@ -49,9 +49,14 @@ internal fun PsdDescriptor.cameraRaw(pixels: IntArray, w: Int, h: Int, scale: Do
             val t = ((x - splits[j]) * 4 + 0.5).coerceIn(0.0, 1.0)
             parametric += (bands[j + 1] - bands[j]) * t * t * (3 - 2 * t)
         }
-        val value = x * exposure + parametric * x * y + contrast * x * y * (2 * x - 1) +
-                (blacks * y * y * y + 2 * whites * x * x * x * x) / 2 +
-                2 * x * y * (shadows * y * y + highlights * x * x) +
+        // Keep shadow and highlight adjustments off the endpoints of the tone curve.
+        val mid = 2 * x * y
+        val value = x * exposure + parametric * x * y + contrast * mid * (2 * x - 1) / 3 +
+                blacks * y * y * y / 2 + whites * x * x * x * x * (2 - exposure).coerceIn(
+            0.5,
+            1.5
+        ) +
+                mid * mid * (shadows * y * y + highlights * x * x) +
                 haze * (x - 0.65) * 0.5
         (value * 255).roundToInt().coerceIn(0, 255)
     }
@@ -118,8 +123,11 @@ internal fun PsdDescriptor.cameraRaw(pixels: IntArray, w: Int, h: Int, scale: Do
         val y = (i / w + 0.5) * 2 / h - 1
         val amount = 1 + (x * x + y * y) * vignette / 2
         val noise = if (grain > 0) (random.nextDouble() - random.nextDouble()) * grain * 64 else 0.0
-        fun channel(index: Int, value: Int) =
-            (lut[index][value] * amount + noise).roundToInt().coerceIn(0, 255)
+        val luminance = gray(input)
+        fun channel(index: Int, value: Int): Int {
+            val chroma = (value - luminance) * contrast / 4
+            return ((lut[index][value] + chroma) * amount + noise).roundToInt().coerceIn(0, 255)
+        }
 
         var rgb = Color.argb(
             alpha,

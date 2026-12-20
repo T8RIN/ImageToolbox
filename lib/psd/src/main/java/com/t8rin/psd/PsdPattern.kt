@@ -74,9 +74,19 @@ internal class PsdPattern(
             val pixels = IntArray(area.toInt())
             val count = if (mode == 3) 3 else 1
             val reader = PsdChannel(width, height, 8, width, height, false)
-            repeat(count) { channel ->
-                if (int == 0) return
+            // The final virtual memory array holds transparency, after any unused channels.
+            repeat(channels + 2) { channel ->
+                if (int == 0) {
+                    if (channel < count) return
+                    return@repeat
+                }
                 val size = int
+                val alpha = channel == channels + 1
+                if (channel >= count && !alpha) {
+                    if (size !in 0..remaining()) return
+                    position(position() + size)
+                    return@repeat
+                }
                 if (size !in 23..remaining()) return
                 val end = position() + size
                 if (int != 8 || int != top || int != left || int != top + height ||
@@ -94,6 +104,10 @@ internal class PsdPattern(
                         for (x in row.indices) {
                             val index = (row[x] * 255).roundToInt()
                             val offset = y * width + x
+                            if (alpha) {
+                                pixels[offset] = (pixels[offset] and 0xffffff) or (index shl 24)
+                                continue
+                            }
                             val rgb = when {
                                 palette != null -> {
                                     fun component(i: Int) = palette[index * 3 + i].toInt() and 255

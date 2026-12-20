@@ -33,12 +33,15 @@ internal class PsdBlendRanges private constructor(private val ranges: List<Range
                 1 -> Color.red(color)
                 2 -> Color.green(color)
                 3 -> Color.blue(color)
-                else -> gray(color)
+                // The composite Blend If slider uses its own rounded luma weights.
+                else -> (299 * Color.red(color) + 590 * Color.green(color) +
+                        111 * Color.blue(color) + 500) / 1000
             }
             return when {
                 value < low || value > high -> 0
-                value < lowEnd -> (value - low) * 255 / (lowEnd - low)
-                value > highStart -> (high - value) * 255 / (high - highStart)
+                // Both endpoints participate in the fade of a split slider.
+                value < lowEnd -> (value - low + 1) * 255 / (lowEnd - low + 1)
+                value > highStart -> (high - value + 1) * 255 / (high - highStart + 1)
                 else -> 255
             }
         }

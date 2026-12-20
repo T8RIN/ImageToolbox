@@ -25,6 +25,7 @@ import java.nio.ByteBuffer
 import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.roundToInt
+import kotlin.math.sqrt
 
 internal fun interface PsdAdjustment {
     fun color(input: Int): Int
@@ -38,6 +39,7 @@ internal fun interface PsdAdjustment {
     fun apply(
         bitmap: Bitmap,
         info: PsdLayerInfo,
+        mode: String,
         opacity: Int,
         mask: PsdPixels?,
         left: Int,
@@ -53,7 +55,7 @@ internal fun interface PsdAdjustment {
                 if (alpha == 0) continue
                 val amount = mask?.coverage(x - left, y - top, info) ?: 255
                 if (amount == 0) continue
-                val output = color(input)
+                val output = blendColor(input, color(input), mode)
                 if ((output and 0xffffff) == (input and 0xffffff)) continue
                 val blend = info.ranges?.coverage(output, input) ?: 255
                 val weight = opacity * amount * blend / (255f * 255 * 255)
@@ -66,6 +68,152 @@ internal fun interface PsdAdjustment {
     }
 
     companion object {
+        fun smartFilter(key: String, data: PsdDescriptor): PsdAdjustment? = with(data) {
+            when (key) {
+                "Invr" -> PsdAdjustment { it xor 0xffffff }
+                "BanW" -> blackAndWhite()
+                "BrgC" -> brightness(
+                    number("Brgh").toInt(), number("Cntr").toInt(), flag("useLegacy", true)
+                )
+
+                "Thrs" -> {
+                    val level = number("Lvl ").toInt()
+                    PsdAdjustment { if (gray(it) >= level) Color.WHITE else Color.BLACK }
+                }
+
+                "Pstr" -> {
+                    val steps = number("Lvls").toInt().coerceIn(2, 255) - 1
+                    map { (it * (steps + 1) / 256) * 255.0 / steps }
+                }
+
+                "Exps" -> exposure(
+                    number("Exps"),
+                    number("Ofst").toFloat(),
+                    number("gammaCorrection", 1.0).toFloat()
+                )
+
+                "ChnM" -> {
+                    val mono = flag("Mnch")
+                    val channels = listOf("Rd  ", "Grn ", "Bl  ", "Blck", "Cnst")
+                    val matrix = Array(3) { i ->
+                        val row = child(if (mono) "Gry " else channels[i])
+                        IntArray(5) { j ->
+                            if (row == null && i == j) 100 else row?.number(channels[j])?.toInt()
+                                ?: 0
+                        }
+                    }
+                    mixer(matrix, mono)
+                }
+
+                "ClrB" -> {
+                    val shifts = listOf("ShdL", "MdtL", "HghL").map { key ->
+                        val values = numbers(key)
+                        IntArray(3) { values.getOrNull(it)?.toInt()?.coerceIn(-100, 100) ?: 0 }
+                    }
+                    colorBalance(shifts.toTypedArray(), flag("PrsL", true))
+                }
+
+                "HStr" -> {
+                    val master = list("Adjs").firstOrNull() ?: return null
+                    val values = intArrayOf(
+                        master.number("H   ").toInt(),
+                        master.number("Strt").toInt(),
+                        master.number("Lght").toInt()
+                    )
+                    val colorize = flag("Clrz")
+                    hueSaturation(
+                        colorize,
+                        values,
+                        if (colorize) IntArray(3) else values,
+                        emptyList()
+                    )
+                }
+
+                "Crvs", "Lvls" -> {
+                    val tables = Array(4) { IntArray(256) { it } }
+                    for (item in list("Adjs")) {
+                        val channel = when (item.reference("Chnl")) {
+                            "Cmps" -> 0
+                            "Rd  " -> 1
+                            "Grn " -> 2
+                            "Bl  " -> 3
+                            else -> continue
+                        }
+                        if (key == "Crvs") {
+                            val points = item.list("Crv ").map {
+                                it.number("Hrzn").roundToInt() to it.number("Vrtc").roundToInt()
+                            }
+                            if (points.size in 2..256) tables[channel] = curve(points)
+                        } else {
+                            val input = item.numbers("Inpt")
+                            val output = item.numbers("Otpt")
+                            val low = input.getOrNull(0) ?: 0.0
+                            val high = input.getOrNull(1) ?: 255.0
+                            val black = output.getOrNull(0) ?: 0.0
+                            val white = output.getOrNull(1) ?: 255.0
+                            val gamma = item.number("Gmm ", 1.0).coerceIn(0.01, 9.99)
+                            tables[channel] = table {
+                                val t = ((it - low) / maxOf(1.0, high - low)).coerceIn(0.0, 1.0)
+                                black + (white - black) * t.pow(1.0 / gamma)
+                            }
+                        }
+                    }
+                    curves(tables)
+                }
+
+                else -> if (classId == "photoFilter") {
+                    photoFilter(
+                        color() ?: return null,
+                        number("Dnst").coerceIn(0.0, 100.0).toFloat() / 100,
+                        flag("PrsL", true),
+                        smart = true
+                    )
+                } else null
+            }
+        }
+
+        fun blendColor(back: Int, source: Int, mode: String, fill: Float = 1f): Int {
+            if (mode == "norm") return source
+            if (mode == "lgCl" || mode == "dkCl") {
+                val lighter = gray(source) > gray(back)
+                return if (lighter == (mode == "lgCl")) source else back
+            }
+            fun mix(bottom: Int, top: Int): Int {
+                val b = bottom / 255.0
+                val s = top / 255.0
+                val value = when (mode) {
+                    "sLit" -> if (s < 0.5) b - (1 - 2 * s) * b * (1 - b)
+                    else b + (2 * s - 1) * (sqrt(b) - b)
+
+                    "hLit" -> if (s < 0.5) 2 * b * s else 1 - 2 * (1 - b) * (1 - s)
+                    "over" -> if (b < 0.5) 2 * b * s else 1 - 2 * (1 - b) * (1 - s)
+                    "mul " -> b * s
+                    "scrn" -> 1 - (1 - b) * (1 - s)
+                    "dark" -> minOf(b, s)
+                    "lite" -> maxOf(b, s)
+                    "lbrn" -> s + b - 1
+                    "lddg" -> s + b
+                    "lLit" -> b + 2 * s - 1
+                    "pLit" -> if (s < 0.5) minOf(b, 2 * s) else maxOf(b, 2 * s - 1)
+                    "vLit" -> if (s < 0.5) 1 - (1 - b) / maxOf(1 - (1 - 2 * s) * fill, 1e-6)
+                    else b / maxOf(1 - (2 * s - 1) * fill, 1e-6)
+
+                    "hMix" -> if (s + b >= 1) 1.0 else 0.0
+                    "fsub" -> b - s
+                    "fdiv" -> b / maxOf(s, 1e-6)
+                    "diff" -> abs(s - b)
+                    "smud" -> b + s - 2 * s * b
+                    else -> s
+                }
+                return (value * 255).byte()
+            }
+            return Color.rgb(
+                mix(Color.red(back), Color.red(source)),
+                mix(Color.green(back), Color.green(source)),
+                mix(Color.blue(back), Color.blue(source))
+            )
+        }
+
         private fun ByteBuffer.word() = short.toInt()
 
         fun read(key: String, data: ByteBuffer, mode: Int): PsdAdjustment? = try {
@@ -101,14 +249,7 @@ internal fun interface PsdAdjustment {
 
                     "expA" -> {
                         require(word() == 1)
-                        val exposure = 2.0.pow(float.toDouble().coerceIn(-20.0, 20.0))
-                        val offset = float
-                        val gamma = float.coerceIn(0.01f, 10f)
-                        map {
-                            val linear = (it / 255.0).pow(2.2)
-                            255 * (linear * exposure + offset).coerceAtLeast(0.0)
-                                .pow(1 / (2.2 * gamma))
-                        }
+                        exposure(float.toDouble(), float, float)
                     }
 
                     "levl" -> {
@@ -151,33 +292,7 @@ internal fun interface PsdAdjustment {
                         require(word() == 1)
                         val mono = word() != 0
                         val matrix = Array(4) { IntArray(5) { word() } }
-                        object : PsdAdjustment {
-                            fun mix(input: Int, i: Int, cmyk: Boolean): Int {
-                                val c = matrix[if (mono) 0 else i]
-                                val k = if (cmyk) Color.alpha(input) * c[3] else 0
-                                return ((Color.red(input) * c[0] + Color.green(input) * c[1] +
-                                        Color.blue(input) * c[2] + k + 255 * c[4]) / 100).coerceIn(
-                                    0,
-                                    255
-                                )
-                            }
-
-                            override fun color(input: Int) = Color.rgb(
-                                mix(input, 0, false), mix(input, 1, false), mix(input, 2, false)
-                            )
-
-                            override fun cmyk(input: Int): Int {
-                                val ink = input.inv()
-                                val k = mix(ink, 3, true)
-                                if (mono) return Color.argb(255 - k, 255, 255, 255)
-                                return Color.argb(
-                                    k,
-                                    mix(ink, 0, true),
-                                    mix(ink, 1, true),
-                                    mix(ink, 2, true)
-                                ).inv()
-                            }
-                        }
+                        mixer(matrix, mono)
                     }
 
                     "hue2" -> hueSaturation()
@@ -200,6 +315,44 @@ internal fun interface PsdAdjustment {
             null
         } catch (_: IllegalArgumentException) {
             null
+        }
+
+        private fun mixer(matrix: Array<IntArray>, mono: Boolean) =
+            object : PsdAdjustment {
+                fun mix(input: Int, i: Int, cmyk: Boolean): Int {
+                    val c = matrix[if (mono) 0 else i]
+                    val k = if (cmyk) Color.alpha(input) * c[3] else 0
+                    return ((Color.red(input) * c[0] + Color.green(input) * c[1] +
+                            Color.blue(input) * c[2] + k + 255 * c[4]) / 100).coerceIn(
+                        0,
+                        255
+                    )
+                }
+
+                override fun color(input: Int) = Color.rgb(
+                    mix(input, 0, false), mix(input, 1, false), mix(input, 2, false)
+                )
+
+                override fun cmyk(input: Int): Int {
+                    val ink = input.inv()
+                    val k = mix(ink, 3, true)
+                    if (mono) return Color.argb(255 - k, 255, 255, 255)
+                    return Color.argb(
+                        k,
+                        mix(ink, 0, true),
+                        mix(ink, 1, true),
+                        mix(ink, 2, true)
+                    ).inv()
+                }
+            }
+
+        private fun exposure(stops: Double, offset: Float, gamma: Float): PsdAdjustment {
+            val exposure = 2.0.pow(stops.coerceIn(-20.0, 20.0))
+            val power = 1 / (2.2 * gamma.coerceIn(0.01f, 10f))
+            return map {
+                val linear = (it / 255.0).pow(2.2)
+                255 * (linear * exposure + offset).coerceAtLeast(0.0).pow(power)
+            }
         }
 
         private fun Double.byte() = roundToInt().coerceIn(0, 255)
@@ -269,13 +422,19 @@ internal fun interface PsdAdjustment {
 
         private fun brightness(brightness: Int, contrast: Int, legacy: Boolean): PsdAdjustment {
             val c = contrast.coerceIn(-100, 100) / 100.0
+            val level = brightness.coerceIn(-150, 150)
+            val strength = 0.4 * (level / 75.0 - 1).coerceAtLeast(0.0).pow(2)
+            val exponent = 2.0.pow(level / 80.0)
             return map { value ->
                 if (legacy) {
                     val factor = if (c > 0) 1 / (1 - c).coerceAtLeast(0.001) else 1 + c
                     (value + brightness - 127.5) * factor + 127.5
                 } else {
-                    val x =
-                        1 - (1 - value / 255.0).pow(2.0.pow(brightness.coerceIn(-150, 150) / 80.0))
+                    // At high positive brightness a plain power curve lifts the shadows
+                    // too far. Ease the input near black while keeping both endpoints fixed.
+                    val t = value / 255.0
+                    val input = t + strength * t * (1 - t) * (1 - t) * (3 * t - 1)
+                    val x = 1 - (1 - input).pow(exponent)
                     255 * (x + c * (1 + abs(c) / 2) * x * (1 - x) * (2 * x - 1))
                 }
             }
@@ -323,7 +482,23 @@ internal fun interface PsdAdjustment {
             val master = IntArray(3) { word() }
             val bands = List(6) { IntArray(7) { word() } }
                 .filter { it[4] != 0 || it[5] != 0 || it[6] != 0 }
+            return hueSaturation(colorize, tint, master, bands)
+        }
+
+        private fun hueSaturation(
+            colorize: Boolean,
+            tint: IntArray,
+            master: IntArray,
+            bands: List<IntArray>
+        ): PsdAdjustment {
             val hsl = FloatArray(3)
+            fun gain(percent: Int): Float {
+                val change = percent.coerceIn(-100, 100) / 100f
+                return if (change > 0) change / (1 - change).coerceAtLeast(0.001f) else change
+            }
+
+            val masterGain = 1 + gain(master[1])
+            val masterLight = master[2].coerceIn(-100, 100) / 100f
             return PsdAdjustment { input ->
                 ColorUtils.colorToHSL(input, hsl)
                 var hue = master[0].toFloat()
@@ -341,42 +516,59 @@ internal fun interface PsdAdjustment {
                         else -> (c - t) / (c - b)
                     }
                     hue += amount * band[4]
-                    saturation += amount * band[5]
+                    // Overlapping bands contribute changes in gain, not slider percentages.
+                    saturation += amount * gain(band[5])
                     lightness += amount * band[6]
-                }
-                fun saturate(amount: Float) {
-                    val factor = if (amount > 0) 1 / (1 - amount / 100).coerceAtLeast(0.001f)
-                    else 1 + amount / 100
-                    hsl[1] = (hsl[1] * factor).coerceIn(0f, 1f)
                 }
                 if (colorize) {
                     hsl[0] = tint[0].mod(360).toFloat()
                     hsl[1] = tint[1].coerceIn(0, 100) / 100f
                     val amount = tint[2].coerceIn(-100, 100) / 100f
                     hsl[2] = hsl[2] * (1 - abs(amount)) + maxOf(amount, 0f)
-                    lightness = 0f
                 } else {
                     hsl[0] = (hsl[0] + hue).mod(360f)
-                    saturate(saturation)
-                    if (lightness != 0f) {
+                    if (lightness != 0f || masterLight != 0f) {
+                        // A band fades to its brightest or darkest channel. The master
+                        // slider then fades to white or black before saturation is scaled.
+                        val amount = (lightness / 100).coerceIn(-1f, 1f)
                         val chroma = (1 - abs(2 * hsl[2] - 1)) * hsl[1]
-                        hsl[2] = (hsl[2] + chroma * lightness.coerceIn(-100f, 100f) / 200).coerceIn(
-                            0f,
-                            1f
-                        )
+                        hsl[2] = (hsl[2] + chroma * amount / 2) * (1 - abs(masterLight)) +
+                                maxOf(masterLight, 0f)
+                        val range = 1 - abs(2 * hsl[2] - 1)
+                        hsl[1] = if (range <= 0f) 0f else {
+                            chroma * (1 - abs(amount)) * (1 - abs(masterLight)) / range
+                        }
                     }
-                    saturate(master[1].toFloat())
-                    lightness = master[2].toFloat()
+                    hsl[1] = (hsl[1] * (1 + saturation) * masterGain).coerceIn(0f, 1f)
                 }
-                val result = ColorUtils.HSLToColor(hsl)
-                val end = if (lightness > 0) Color.WHITE else Color.BLACK
-                ColorUtils.blendARGB(result, end, abs(lightness).coerceAtMost(100f) / 100)
+                ColorUtils.HSLToColor(hsl)
             }
         }
 
         private fun PsdDescriptor.vibrance(): PsdAdjustment {
             val vibrance = number("vibrance") / 100
             val saturation = number("Strt") / 100
+            if (vibrance < 0) {
+                val amount = -vibrance.toFloat().coerceIn(-1f, 0f)
+                return PsdAdjustment { input ->
+                    val r = linear(Color.red(input))
+                    val g = linear(Color.green(input))
+                    val b = linear(Color.blue(input))
+                    val high = maxOf(r, g, b)
+                    if (high == 0f) return@PsdAdjustment input
+                    val chroma = 1 - minOf(r, g, b) / high
+                    val weight = chroma * (1 - chroma)
+                    val gain = 1 - amount * weight * (2 - weight) * (1 - high)
+                    val scale = (1 - amount / 4) * (1 - amount * (1 - chroma * (1 + chroma) / 2))
+                    val neutral = 0.288f * r + 0.712f * g
+                    fun channel(value: Float): Int {
+                        val delta = value - high + (value - neutral) * saturation.toFloat()
+                        return (255 * srgb(gain * (high + scale * delta))).roundToInt()
+                            .coerceIn(0, 255)
+                    }
+                    Color.rgb(channel(r), channel(g), channel(b))
+                }
+            }
             return PsdAdjustment {
                 val r = Color.red(it)
                 val g = Color.green(it)
@@ -433,27 +625,39 @@ internal fun interface PsdAdjustment {
         }
 
         private fun ByteBuffer.colorBalance(): PsdAdjustment {
-            val shifts = Array(3) { IntArray(3) { word() } }
+            val shifts = Array(3) { IntArray(3) { word().coerceIn(-100, 100) } }
             val preserve = get().toInt() != 0
-            val hsl = FloatArray(3)
-            return PsdAdjustment {
-                ColorUtils.colorToHSL(it, hsl)
-                val light = hsl[2]
-                val shadows = ((0.42 - light) / 0.25).coerceIn(0.0, 1.0)
-                val highlights = ((light - 0.58) / 0.25).coerceIn(0.0, 1.0)
-                fun shift(value: Int, index: Int) = (value + 1.785 * (shadows * shifts[0][index] +
-                        (1 - shadows - highlights) * shifts[1][index] + highlights * shifts[2][index])).byte()
+            return colorBalance(shifts, preserve)
+        }
 
-                val result = Color.rgb(
-                    shift(Color.red(it), 0),
-                    shift(Color.green(it), 1),
-                    shift(Color.blue(it), 2)
+        private fun colorBalance(shifts: Array<IntArray>, preserve: Boolean): PsdAdjustment {
+            // The three tone controls set black, gamma and white in each channel.
+            // Removing their common shift keeps a neutral correction neutral.
+            val [shadows, midtones, highlights] = shifts
+            val center = (midtones.min() + midtones.max()) / 2.0
+            val channels = Array(3) { i ->
+                val black = if (preserve) shadows.max() - shadows[i] else maxOf(0, -shadows[i])
+                val white = 255 - if (preserve) highlights[i] - highlights.min() else maxOf(
+                    0,
+                    highlights[i]
                 )
-                if (!preserve) result else {
-                    ColorUtils.colorToHSL(result, hsl)
-                    hsl[2] = light
-                    ColorUtils.HSLToColor(hsl)
+                val mid = if (preserve) midtones[i] - center
+                else midtones[i] + (shadows[i] + highlights[i]) / 2.0
+                val exponent = 2.0.pow(-mid / 100)
+                table {
+                    when {
+                        it >= white -> 255.0
+                        it <= black -> 0.0
+                        else -> 255 * ((it - black).toDouble() / (white - black)).pow(exponent)
+                    }
                 }
+            }
+            return PsdAdjustment {
+                Color.rgb(
+                    channels[0][Color.red(it)],
+                    channels[1][Color.green(it)],
+                    channels[2][Color.blue(it)]
+                )
             }
         }
 
@@ -471,20 +675,56 @@ internal fun interface PsdAdjustment {
             position(12)
             val density = int.coerceIn(0, 100) / 100f
             val preserve = get().toInt() != 0
-            return PsdAdjustment {
-                fun filter(channel: Int, tint: Int) =
-                    (channel * (1 - density + density * tint / 255)).roundToInt()
 
-                val tinted = Color.rgb(
-                    filter(Color.red(it), Color.red(color)),
-                    filter(Color.green(it), Color.green(color)),
-                    filter(Color.blue(it), Color.blue(color))
-                )
-                val scale = if (preserve) gray(it).toDouble() / maxOf(1, gray(tinted)) else 1.0
-                Color.rgb(
-                    (Color.red(tinted) * scale).byte(), (Color.green(tinted) * scale).byte(),
-                    (Color.blue(tinted) * scale).byte()
-                )
+            return photoFilter(color, density, preserve)
+        }
+
+        private fun photoFilter(
+            color: Int,
+            density: Float,
+            preserve: Boolean,
+            smart: Boolean = false
+        ): PsdAdjustment {
+            // The filter attenuates the D50 tristimulus values in linear light.
+            fun x(r: Float, g: Float, b: Float) = 0.436075f * r + 0.385065f * g + 0.14308f * b
+            fun y(r: Float, g: Float, b: Float) = 0.222505f * r + 0.716879f * g + 0.060617f * b
+            fun z(r: Float, g: Float, b: Float) = 0.013932f * r + 0.097105f * g + 0.714173f * b
+            val filterRed = linear(Color.red(color))
+            val filterGreen = linear(Color.green(color))
+            val filterBlue = linear(Color.blue(color))
+            val tx = 1 + density * (x(filterRed, filterGreen, filterBlue) / 0.96422f - 1)
+            val ty = 1 + density * (y(filterRed, filterGreen, filterBlue) - 1)
+            val tz = 1 + density * (z(filterRed, filterGreen, filterBlue) / 0.82521f - 1)
+            return PsdAdjustment { input ->
+                val r = linear(Color.red(input))
+                val g = linear(Color.green(input))
+                val b = linear(Color.blue(input))
+                xyzToRgb(x(r, g, b) * tx, y(r, g, b) * ty, z(r, g, b) * tz) { rr, gg, bb ->
+                    // The smart filter works on clipped RGB. Adjustment layers keep
+                    // the full range until the final channel conversion.
+                    fun component(value: Float) = if (smart) value.coerceIn(0f, 1f) else value
+                    val red = component(rr)
+                    val green = component(gg)
+                    val blue = component(bb)
+                    val luma = 0.3f * red + 0.59f * green + 0.11f * blue
+                    val delta = if (preserve) gray(input) - 255 * luma else 0f
+                    val gain = if (smart && preserve) {
+                        val target = gray(input) / 255f
+                        val low = luma - minOf(red, green, blue)
+                        val high = maxOf(red, green, blue) - luma
+                        when {
+                            low > target -> target / low
+                            high > 1 - target -> (1 - target) / high
+                            else -> 1f
+                        }
+                    } else 1f
+
+                    fun channel(value: Float): Int {
+                        val adjusted = if (gain == 1f) value else luma + gain * (value - luma)
+                        return (adjusted * 255 + delta).roundToInt().coerceIn(0, 255)
+                    }
+                    Color.rgb(channel(red), channel(green), channel(blue))
+                }
             }
         }
 
@@ -506,6 +746,14 @@ internal fun interface PsdAdjustment {
                 int
                 location to color
             }.sortedBy { it.first }
+            // Classic two-stop maps store smoothness after the transparency records.
+            val smooth = if (version == 1 && stops.size == 2 && remaining() >= 6) {
+                val bytes = word() * 10
+                if (bytes in 0..remaining() - 4) {
+                    position(position() + bytes)
+                    if (word() == 2) word().coerceIn(0, 4096) / 8192f else 0f
+                } else 0f
+            } else 0f
             val lab = DoubleArray(3)
             val labs =
                 stops.map { stop -> DoubleArray(3).also { ColorUtils.colorToLAB(stop.second, it) } }
@@ -520,11 +768,14 @@ internal fun interface PsdAdjustment {
                     ColorUtils.blendLAB(
                         labs[stops.indexOf(a)],
                         labs[stops.indexOf(b)],
-                        amount * amount * (3 - 2 * amount),
+                        amount * amount * amount * (10 + amount * (6 * amount - 15)),
                         lab
                     )
                     ColorUtils.LABToColor(lab[0], lab[1], lab[2])
-                } else ColorUtils.blendARGB(a.second, b.second, fraction)
+                } else {
+                    val mix = fraction + smooth * fraction * (1 - fraction) * (2 * fraction - 1)
+                    ColorUtils.blendARGB(a.second, b.second, mix)
+                }
             }
             return PsdAdjustment { colors[gray(it)] }
         }

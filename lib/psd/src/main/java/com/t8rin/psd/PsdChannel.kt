@@ -18,7 +18,100 @@
 package com.t8rin.psd
 
 import java.io.DataInputStream
+import java.io.File
+import java.io.FileInputStream
 import java.io.IOException
+import java.util.zip.InflaterInputStream
+
+class PsdPlane internal constructor(
+    private val file: File,
+    private val offset: Long,
+    private val large: Boolean,
+    val width: Int,
+    val height: Int,
+    val depth: Int,
+    private val count: Int = 1,
+    private val index: Int = 0
+) {
+    /** Rows are reused. Integer samples are normalized to 0..1, float samples retain HDR values. */
+    fun readRows(read: (Int, FloatArray) -> Unit) {
+        require(width in 1..300_000 && height in 1..300_000)
+        val channel = PsdChannel(width, height, depth, width, height, false)
+        readChannels(channel, 1) { _, y, row -> read(y, row) }
+    }
+
+    /** Copy into one channel of a planar or interleaved canvas, clipping at its edges. */
+    fun copyTo(
+        canvas: FloatArray,
+        width: Int,
+        left: Int = 0,
+        top: Int = 0,
+        channels: Int = 1,
+        channel: Int = 0
+    ) {
+        require(width > 0 && channel in 0 until channels && width.toLong() * channels <= canvas.size)
+        val stride = width * channels
+        require(canvas.size % stride == 0)
+        val height = canvas.size / stride
+        if (left >= width || left <= -this.width || top >= height || top <= -this.height) return
+        val start = maxOf(0, -left)
+        val end = minOf(this.width.toLong(), width.toLong() - left).toInt()
+        readRows { y, row ->
+            if (y + top in 0 until height) {
+                val offset = (y + top) * stride + (left + start) * channels + channel
+                if (channels == 1) row.copyInto(canvas, offset, start, end)
+                else for (x in start until end) canvas[offset + (x - start) * channels] = row[x]
+            }
+        }
+    }
+
+    internal fun readChannels(
+        channel: PsdChannel,
+        amount: Int,
+        write: (Int, Int, FloatArray) -> Unit
+    ) {
+        require(width in 1..300_000 && height in 1..300_000)
+        FileInputStream(file).use { stream ->
+            stream.channel.position(offset)
+            val input = DataInputStream(stream.buffered(65536))
+            val compression = input.readUnsignedShort()
+            require(compression in 0..3)
+            val lengths = if (compression == 1) {
+                fun length() = if (large) {
+                    input.readInt().also { require(it >= 0) }
+                } else input.readUnsignedShort()
+
+                var skip = 0L
+                repeat(index * height) { skip += length() }
+                IntArray(amount * height) { length() }.also {
+                    skip += (count - index - amount) * height * if (large) 4 else 2
+                    input.skipFully(skip)
+                }
+            } else null
+            val data = if (compression >= 2) DataInputStream(InflaterInputStream(input)) else input
+            data.use {
+                if (index > 0 && lengths == null) {
+                    data.skipFully((width * depth + 7L) / 8 * height * index)
+                }
+                repeat(amount) { i ->
+                    channel.read(data, lengths, i * height, compression == 3) { y, row ->
+                        write(i, y, row)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun DataInputStream.skipFully(bytes: Long) {
+        var left = bytes
+        while (left > 0) {
+            if (Thread.interrupted()) throw InterruptedException()
+            val skipped = skip(left.coerceAtMost(Int.MAX_VALUE.toLong()))
+            if (skipped == 0L) throw IOException("Incomplete PSD channel")
+            left -= skipped
+        }
+    }
+}
 
 internal class PsdChannel(
     private val width: Int,

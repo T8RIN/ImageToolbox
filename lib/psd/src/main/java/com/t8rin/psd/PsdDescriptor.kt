@@ -18,6 +18,7 @@
 package com.t8rin.psd
 
 import android.graphics.Color
+import androidx.core.graphics.ColorUtils
 import java.nio.BufferUnderflowException
 import java.nio.ByteBuffer
 import kotlin.math.roundToInt
@@ -39,6 +40,18 @@ internal class PsdDescriptor private constructor(
     fun child(key: String) = values[key] as? PsdDescriptor
     fun list(key: String) = (values[key] as? List<*>)?.filterIsInstance<PsdDescriptor>().orEmpty()
 
+    fun singleOverlay(): PsdDescriptor? {
+        if (!flag("masterFXSwitch", true)) return null
+        var overlay: PsdDescriptor? = null
+        for ([key, value] in values) {
+            if (value is List<*> && value.any { it is PsdDescriptor && it.flag("enab") }) return null
+            if (value !is PsdDescriptor || !value.flag("enab")) continue
+            if (overlay != null || key != "SoFi" && key != "GrFl" && key != "patternFill") return null
+            overlay = value
+        }
+        return overlay
+    }
+
     fun color(key: String = "Clr "): Int? {
         val color = child(key) ?: return null
         fun channel(name: String) = color.number(name).roundToInt().coerceIn(0, 255)
@@ -51,8 +64,14 @@ internal class PsdDescriptor private constructor(
                 Color.rgb(ink("Cyn "), ink("Mgnt"), ink("Ylw "))
             }
 
+            "Lmnc" in color.values -> ColorUtils.LABToColor(
+                color.number("Lmnc"), color.number("A   "), color.number("B   ")
+            )
+
             "Gry " in color.values -> {
-                val gray = (color.number("Gry ").coerceIn(0.0, 100.0) * 255 / 100).roundToInt()
+                // Photoshop specifies gray as a percentage of black ink.
+                val gray =
+                    ((100 - color.number("Gry ").coerceIn(0.0, 100.0)) * 255 / 100).roundToInt()
                 Color.rgb(gray, gray, gray)
             }
 
@@ -62,10 +81,14 @@ internal class PsdDescriptor private constructor(
 
     companion object {
         // Action descriptors use length-prefixed IDs, with zero denoting a four-byte ID.
-        fun read(data: ByteBuffer, effects: Boolean = false): PsdDescriptor? = try {
+        fun read(
+            data: ByteBuffer,
+            effects: Boolean = false,
+            payload: ((Int, Int) -> Unit)? = null
+        ): PsdDescriptor? = try {
             if (effects) data.int
             require(data.int == 16)
-            data.descriptor(0)
+            data.descriptor(0, payload)
         } catch (_: BufferUnderflowException) {
             null
         } catch (_: IllegalArgumentException) {
@@ -89,24 +112,32 @@ internal class PsdDescriptor private constructor(
 
         private fun ByteBuffer.count() = int.also { require(it in 0..minOf(remaining() / 4, 4096)) }
 
-        private fun ByteBuffer.descriptor(depth: Int): PsdDescriptor {
+        private fun ByteBuffer.descriptor(
+            depth: Int,
+            payload: ((Int, Int) -> Unit)?
+        ): PsdDescriptor {
             unicode()
             val classId = id()
             val entries = mutableMapOf<String, Any>()
             repeat(count()) {
                 val key = id()
-                entries[key] = value(depth, key == "profile" || key == "LqMe")
+                entries[key] =
+                    value(depth, payload, key == "profile" || key == "LqMe" || key == "DspF")
             }
             return PsdDescriptor(classId, entries)
         }
 
-        private fun ByteBuffer.value(depth: Int, readBytes: Boolean = false): Any {
+        private fun ByteBuffer.value(
+            depth: Int,
+            payload: ((Int, Int) -> Unit)?,
+            readBytes: Boolean = false
+        ): Any {
             require(depth < 24)
-            return when (string(4, Charsets.US_ASCII)) {
-                "Objc", "GlbO" -> descriptor(depth + 1)
+            return when (val type = string(4, Charsets.US_ASCII)) {
+                "Objc", "GlbO" -> descriptor(depth + 1, payload)
                 "ObAr" -> {
                     int
-                    descriptor(depth + 1)
+                    descriptor(depth + 1, payload)
                 }
 
                 "UnFl" -> {
@@ -117,7 +148,7 @@ internal class PsdDescriptor private constructor(
                     Unit
                 }
 
-                "obj " -> List(count()) { value(depth + 1) }
+                "obj " -> List(count()) { value(depth + 1, payload) }
                 "Enmr" -> {
                     unicode()
                     id()
@@ -125,9 +156,24 @@ internal class PsdDescriptor private constructor(
                     id()
                 }
 
-                "VlLs" -> List(count()) { value(depth + 1) }
+                "VlLs" -> List(count()) { value(depth + 1, payload) }
                 "bool" -> get().toInt() != 0
-                "long" -> int
+                "long", "Idnt", "indx" -> int
+                "type", "GlbC", "Clss" -> {
+                    unicode()
+                    id()
+                }
+
+                "prop", "rele", "name" -> {
+                    unicode()
+                    id()
+                    when (type) {
+                        "prop" -> id()
+                        "name" -> unicode()
+                        else -> int
+                    }
+                }
+
                 "comp" -> long
                 "doub" -> double
                 "UntF" -> {
@@ -143,6 +189,7 @@ internal class PsdDescriptor private constructor(
                 "TEXT" -> unicode()
                 "tdta", "alis", "Pth " -> {
                     val size = int
+                    if (type == "tdta") payload?.invoke(position(), size)
                     require(size in 0..remaining())
                     if (readBytes) ByteArray(size).also(::get) else {
                         position(position() + size)
