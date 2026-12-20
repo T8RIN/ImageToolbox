@@ -3156,7 +3156,7 @@
     <string name="help_tip_qr_generation_step_1">选择纯文本作为简单注释，或者在代码应作为 Wi-Fi、联系人、URL、电子邮件、电话、短信或位置数据打开时使用结构化类型。</string>
     <string name="help_tip_qr_generation_fields">对于 Wi-Fi，请将 SSID 和安全类型与网络相匹配。对于日历事件，请检查开始日期和结束日期。对于联系人，请在其各自的字段中添加每个电话号码和电子邮件地址。</string>
     <string name="help_tip_qr_generation_step_2">在共享生成的代码之前检查每个字段，因为可见预览仅反映您输入的有效负载。</string>
-    <string name="help_tip_qr_style">在设置代码样式之前检查条形码类型。对于 QR，请保持深色和浅色之间的强烈对比。使用第二台扫描仪测试纠错级别以及框架和球的形状。</string>
+    <string name="help_tip_qr_style">在设置代码样式之前检查条形码类型。对于 QR，请保持前景色和背景色之间的强烈对比。使用第二台扫描仪测试纠错级别以及框架和球的形状。</string>
     <string name="help_tip_qr_generation_logo">徽标大小控制图像覆盖的代码量。填充物在其周围留下间隙。如果扫描失败，请缩小徽标，选择更高的纠错级别并将“掩模图案”返回到“自动”。最后更改像素形状。</string>
     <string name="help_tip_qr_generation_step_3">当保存的二维码将被打印、公开发布或由其他人使用时，请使用扫描仪对其进行测试。</string>
     <string name="help_tip_checksum_tool_tabs_title">计算并比较校验和</string>
