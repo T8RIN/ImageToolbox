@@ -318,6 +318,9 @@ internal class AndroidAiToolsRepository @Inject constructor(
             val installed = DiffusionModels.downloaded.value
             val diffusion = try {
                 DiffusionModels.importModel(source, filename = filename) { model ->
+                    check(forGeneration || !model.isTransformer) {
+                        getString(R.string.sd_import_generator)
+                    }
                     check(!forGeneration || model.canGenerate) { getString(R.string.sd_import_outpaint) }
                 }
             } catch (e: IllegalArgumentException) {

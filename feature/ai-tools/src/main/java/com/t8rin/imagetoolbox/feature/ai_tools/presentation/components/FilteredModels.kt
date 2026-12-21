@@ -63,10 +63,8 @@ private fun List<NeuralModel>.filter(
     ramFilters: List<Int>,
     keywordFilter: String
 ): List<NeuralModel> {
-    return if (typeFilters.isEmpty() && speedFilters.isEmpty() &&
-        ramFilters.isEmpty() && keywordFilter.isBlank()
-    ) this
-    else filter { model ->
+    return filter { model ->
+        if (!model.canProcess) return@filter false
         val hasType =
             typeFilters.isEmpty() || model.type == null || model.type in typeFilters
         val hasSpeed =

@@ -110,12 +110,12 @@ fun AiToolsContent(
     val isGenerator = component.isGenerator
     val modelCount = remember(isGenerator) {
         if (isGenerator) NeuralModel.entries.count { it.canGenerate }
-        else NeuralModel.entries.size
+        else NeuralModel.entries.count { it.canProcess }
     }
     val hasInput = !component.uris.isNullOrEmpty()
     val canProcess = when {
         selectedModel == null -> false
-        isGenerator -> component.diffusion.canGenerate
+        isGenerator -> component.diffusion.canGenerate(selectedModel?.diffusion)
         !hasInput -> false
         selectedModel?.diffusion != null -> component.diffusion.margins.isValid
         selectedModel?.isStyleTransfer == true -> component.styleUri != null

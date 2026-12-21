@@ -68,7 +68,8 @@ internal fun NeuralModelFilterSheet(
     onKeywordFilterChange: (String) -> Unit
 ) {
     val ramOptions = remember {
-        NeuralModel.entries.mapNotNull(NeuralModel::recommendedRamGb).distinct().sorted()
+        NeuralModel.entries.filter { it.canProcess }
+            .mapNotNull(NeuralModel::recommendedRamGb).distinct().sorted()
     }
     val totalRam = rememberDeviceRam()
 

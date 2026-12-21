@@ -18,6 +18,8 @@
 package com.t8rin.neural_tools.diffusion
 
 import android.net.Uri
+import com.t8rin.imagetoolbox.core.domain.HF_DIFFUSION_PATH
+import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.imagetoolbox.core.domain.utils.Flavor
 import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.NeuralTool
@@ -83,7 +85,10 @@ object DiffusionModels : NeuralTool() {
                     if (!Flavor.isFoss()) {
                         val file = staging.resolve(nsfwModel.path)
                         downloader.download(
-                            url = baseUrl.replace("*", "diffusion/${nsfwModel.path}"),
+                            url = "$HF_ORIGIN$HF_DIFFUSION_PATH".replace(
+                                "*",
+                                "diffusion/${nsfwModel.path}"
+                            ),
                             destinationPath = file.path
                         ) {
                             val bytes = model.archiveSize + it.currentPercent * nsfwModel.size
@@ -124,7 +129,11 @@ object DiffusionModels : NeuralTool() {
             val model = extractDiffusionModel(input, staging, expected, filename)
             validate(model)
             locks.getValue(model).withLock {
-                ready.value.find { it.id == model.id }?.let { return@install it }
+                ready.value.find { it.id == model.id }?.let {
+                    val needsFilter = expected != null && !Flavor.isFoss() &&
+                            !directory(it).resolve(nsfwModel.path).exists()
+                    if (!needsFilter) return@install it
+                }
                 beforeInstall(staging)
                 currentCoroutineContext().ensureActive()
                 val destination = directory(model)
@@ -181,10 +190,11 @@ internal suspend fun extractDiffusionModel(
             val entry = zip.nextEntry ?: break
             if (entry.isDirectory) continue
             val path = entry.name
-            if (path == "README.md" || path == "LICENSE") continue
             val known = candidates.mapNotNull { model -> model.files.find { it.path == path } }
-            val custom = importName != null && isDiffusionFile(path)
-            require(path !in files && (custom || known.isNotEmpty())) { "Invalid diffusion archive" }
+            val custom = importName != null && isDiffusionFile(path) &&
+                    (candidates.isEmpty() || candidates.any { !it.isTransformer })
+            if (known.isEmpty() && !custom) continue
+            require(path !in files) { "Invalid diffusion archive" }
             val file = staging.resolve(path)
             file.parentFile?.mkdirs()
             val digest = MessageDigest.getInstance("SHA-256")
@@ -194,7 +204,8 @@ internal suspend fun extractDiffusionModel(
                 else -> remaining
             }
             var size = 0L
-            file.outputStream().use { output ->
+            file.outputStream().use { stream ->
+                val output = stream.buffered(buffer.size)
                 while (true) {
                     currentCoroutineContext().ensureActive()
                     val count = zip.read(buffer)
@@ -205,7 +216,8 @@ internal suspend fun extractDiffusionModel(
                     digest.update(buffer, 0, count)
                     output.write(buffer, 0, count)
                 }
-                output.fd.sync()
+                output.flush()
+                stream.fd.sync()
             }
             require(size > 0)
             val extracted = ModelFile(path, size, digest.digest().toHexString())

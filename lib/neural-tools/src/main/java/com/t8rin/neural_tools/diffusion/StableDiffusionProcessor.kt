@@ -33,6 +33,7 @@ import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.utils.Flavor
+import com.t8rin.neural_tools.diffusion.dit.TransformerPipeline
 import com.t8rin.neural_tools.imageTensor
 import com.t8rin.neural_tools.openImageSession
 import com.t8rin.neural_tools.runCancellable
@@ -60,15 +61,9 @@ object StableDiffusionProcessor {
         strength: Int = DiffusionParams.DEFAULT_STRENGTH,
         threads: Int = 0,
         onProgress: (Int, Int) -> Unit
-    ): Bitmap = process(model, threads) { pipeline ->
+    ): Bitmap = process(model) { directory, _ ->
         require(size.width in 1..DiffusionParams.MAX_SIZE && size.height in 1..DiffusionParams.MAX_SIZE)
-        val longest = maxOf(size.width, size.height)
-        val renderSize = if (model == DiffusionModel.SdxlLightning && longest < model.tileSize) {
-            IntegerSize(
-                width = (size.width * model.tileSize / longest).coerceAtLeast(1),
-                height = (size.height * model.tileSize / longest).coerceAtLeast(1)
-            )
-        } else size
+        val renderSize = model.renderSize(size)
         val output = createBitmap(renderSize.width, renderSize.height)
         if (source != null) {
             val scale = maxOf(
@@ -84,15 +79,32 @@ object StableDiffusionProcessor {
                 Paint(Paint.FILTER_BITMAP_FLAG)
             )
         }
-        pipeline.run(
-            params = params,
-            tiles = DiffusionTile.grid(renderSize, model.tileSize),
-            mask = { FloatArray(it.area) { 1f } },
-            pixels = if (source == null) null else { tile -> tile.input(output) },
-            strength = if (source == null) null else strength,
-            onProgress = onProgress,
-            onResult = { tile, rgb -> tile.draw(output, rgb) }
-        )
+        if (model.isTransformer) {
+            // Pad to the patch grid before encoding and crop it off when drawing the result.
+            fun aligned(value: Int) = (value + 31) / 32 * 32
+            val tile =
+                DiffusionTile(0, 0, aligned(renderSize.width), aligned(renderSize.height), 0, 0)
+            val pipeline = TransformerPipeline(
+                directory = directory,
+                model = model,
+                width = tile.width,
+                height = tile.height,
+                threads = threads,
+                onProgress = onProgress
+            )
+            val pixels = if (source == null) null else tile.input(output)
+            tile.draw(output, pipeline.run(params, pixels, strength))
+        } else {
+            DiffusionPipeline(directory, model, threads, null).run(
+                params = params,
+                tiles = DiffusionTile.grid(renderSize, model.tileSize),
+                mask = { FloatArray(it.area) { 1f } },
+                pixels = if (source == null) null else { tile -> tile.input(output) },
+                strength = if (source == null) null else strength,
+                onProgress = onProgress,
+                onResult = { tile, rgb -> tile.draw(output, rgb) }
+            )
+        }
         if (renderSize == size) output else output.scale(size.width, size.height)
             .also { output.recycle() }
     }
@@ -105,7 +117,8 @@ object StableDiffusionProcessor {
         threads: Int = 0,
         powerPaint: Boolean = false,
         onProgress: (Int, Int) -> Unit
-    ): Bitmap = process(model, threads, powerPaint) { pipeline ->
+    ): Bitmap = process(model, powerPaint) { directory, brush ->
+        val pipeline = DiffusionPipeline(directory, model, threads, brush)
         require(margins.isValid)
         val width = image.width + margins.left + margins.right
         val height = image.height + margins.top + margins.bottom
@@ -215,13 +228,12 @@ object StableDiffusionProcessor {
 
     private suspend fun process(
         model: DiffusionModel,
-        threads: Int,
         powerPaint: Boolean = false,
-        block: suspend (DiffusionPipeline) -> Bitmap
+        block: suspend (File, File?) -> Bitmap
     ) = withContext(Dispatchers.Default) {
         inference.withLock {
             DiffusionModels.use(model, powerPaint) { directory, brush ->
-                val result = block(DiffusionPipeline(directory, model, threads, brush))
+                val result = block(directory, brush)
                 val classifier = brush?.resolve(nsfwModel.path)?.takeIf { it.exists() }
                     ?: directory.resolve(nsfwModel.path)
                 if (!Flavor.isFoss() && classifier.exists() && result.isNsfw(classifier)) {

@@ -1578,10 +1578,11 @@ or click one of the badges below.
     - Scans
     - Style Transfer
     - AI detection
-    - Stable Diffusion 1.5 and SDXL
+    - Image generation and editing
         - Text-to-image generation
         - Image-to-image generation
-        - Outpainting
+        - Photo editing with text instructions
+        - Outpainting with Stable Diffusion 1.5 and SDXL
         - PowerPaint v1 and SDXL Inpainting
         - Optional PowerPaint v2.1 add-on
   - Depth (14 models and 13 depth-aware effects)
@@ -1759,6 +1760,11 @@ or click one of the badges below.
         * PowerPaint v1
         * SDXL Inpainting 0.1
         * PowerPaint v2.1 (BrushNet add-on for SD 1.5)
+        * FLUX.2 [klein] 4B and 9B
+        * FLUX.3 Image [klein]
+        * Z-Image Turbo
+        * Krea 2 Turbo
+        * Qwen-Image 2.1 and 2.1 Turbo
         * Marqo NSFW Image Detection 384 (Market downloads)
     * Inpainting
         * LaMa Inpainting (Spot Healing, Old Photo Scratch Removal, Watermark Remover)

@@ -29,7 +29,6 @@ import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
-import com.t8rin.neural_tools.diffusion.DiffusionModel
 import com.t8rin.neural_tools.diffusion.DiffusionModels
 import com.t8rin.neural_tools.diffusion.DiffusionParams
 import com.t8rin.neural_tools.diffusion.OutpaintMargins
@@ -67,8 +66,34 @@ class NeuralProcessorsTest {
     }
 
     @Test
+    fun transformerEditsPhotoAndCropsPatchPadding() = runBlocking {
+        val model = DiffusionModels.downloaded.value.firstOrNull { it.isTransformer }
+        assumeTrue(model != null)
+        val source = patternedBitmap(191, 125)
+        val params = DiffusionParams("Change the background to a forest", seed = 41)
+        var progress = 0
+        val result = StableDiffusionProcessor.generate(
+            model = checkNotNull(model),
+            params = params,
+            size = IntegerSize(source.width, source.height),
+            source = source,
+            strength = 100
+        ) { done, total ->
+            assertEquals(model.steps(params), total)
+            progress = done
+        }
+        assertEquals(model.steps(params), progress)
+        assertEquals(source.width, result.width)
+        assertEquals(source.height, result.height)
+        assertTrue(!source.sameAs(result))
+        result.recycle()
+        source.recycle()
+    }
+
+    @Test
     fun generationUsesSourceImageAndStrength() = runBlocking {
-        val model = DiffusionModels.downloaded.value.firstOrNull { it.canGenerate }
+        val model =
+            DiffusionModels.downloaded.value.firstOrNull { it.canGenerate && !it.isTransformer }
         assumeTrue(model != null)
         val size = IntegerSize(128, 128)
         val source = Bitmap.createBitmap(size.width, size.height, Bitmap.Config.ARGB_8888)
@@ -100,8 +125,7 @@ class NeuralProcessorsTest {
 
     @Test
     fun outpaintPreservesOriginalPixelsAndFillsMargins() = runBlocking {
-        val model =
-            DiffusionModels.downloaded.value.firstOrNull { it != DiffusionModel.PowerPaintV2 }
+        val model = DiffusionModels.downloaded.value.firstOrNull { it.canOutpaint }
         assumeTrue(model != null)
         val source = patternedBitmap(301, 203)
         val params = DiffusionParams("a lake in the mountains", seed = 42, steps = 2)
@@ -122,8 +146,7 @@ class NeuralProcessorsTest {
 
     @Test
     fun outpaintRemovesOnePixelFrameOnlyOnExtendedSides() = runBlocking {
-        val model =
-            DiffusionModels.downloaded.value.firstOrNull { it != DiffusionModel.PowerPaintV2 }
+        val model = DiffusionModels.downloaded.value.firstOrNull { it.canOutpaint }
         assumeTrue(model != null)
         val source = Bitmap.createBitmap(128, 96, Bitmap.Config.ARGB_8888)
         source.eraseColor(Color.LTGRAY)
@@ -150,8 +173,7 @@ class NeuralProcessorsTest {
 
     @Test
     fun outpaintKeepsOnePixelMarginWhenLimitingResolution() = runBlocking {
-        val model =
-            DiffusionModels.downloaded.value.firstOrNull { it != DiffusionModel.PowerPaintV2 }
+        val model = DiffusionModels.downloaded.value.firstOrNull { it.canOutpaint }
         assumeTrue(model != null)
         val source = patternedBitmap(767, 127)
         val expanded = StableDiffusionProcessor.outpaint(

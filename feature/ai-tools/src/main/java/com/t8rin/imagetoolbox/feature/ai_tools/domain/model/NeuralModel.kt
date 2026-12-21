@@ -39,6 +39,7 @@ data class NeuralModel(
     val diffusion: DiffusionModel? = null,
     val installedSize: Long? = null
 ) {
+    val canProcess = diffusion?.canOutpaint != false
     val canGenerate = diffusion?.canGenerate == true
     val isStyleTransfer = type == Type.STYLE_TRANSFER
     val isOptimizationStyleTransfer = name == OPTIMIZATION_STYLE_TRANSFER_MODEL_NAME
@@ -1601,7 +1602,7 @@ data class NeuralModel(
                     checksum = "ef451889f4744d3d5ab47b82c16b7ffe3f15d2233c7aa77dfd4773fd8221b508"
                 ),
                 NeuralModel(
-                    downloadLink = res("diffusion/realvis51-inpaint-int8-onnx.zip"),
+                    downloadLink = DiffusionModel.RealVis.downloadPath,
                     title = "Realistic Vision 5.1 Inpainting",
                     description = R.string.model_realvis,
                     type = Type.DIFFUSION,
@@ -1612,7 +1613,7 @@ data class NeuralModel(
                     diffusion = DiffusionModel.RealVis
                 ),
                 NeuralModel(
-                    downloadLink = res("diffusion/epicrealism-int8-onnx.zip"),
+                    downloadLink = DiffusionModel.EpicRealism.downloadPath,
                     title = "epiCRealism",
                     description = R.string.model_epic,
                     type = Type.DIFFUSION,
@@ -1623,7 +1624,7 @@ data class NeuralModel(
                     diffusion = DiffusionModel.EpicRealism
                 ),
                 NeuralModel(
-                    downloadLink = res("diffusion/dreamshaper-8-int8-onnx.zip"),
+                    downloadLink = DiffusionModel.DreamShaper.downloadPath,
                     title = "DreamShaper 8",
                     description = R.string.model_dreamshaper,
                     type = Type.DIFFUSION,
@@ -1634,7 +1635,7 @@ data class NeuralModel(
                     diffusion = DiffusionModel.DreamShaper
                 ),
                 NeuralModel(
-                    downloadLink = res("diffusion/anything-v5-int8-onnx.zip"),
+                    downloadLink = DiffusionModel.Anything.downloadPath,
                     title = "Anything V5",
                     description = R.string.model_anything,
                     type = Type.DIFFUSION,
@@ -1645,7 +1646,7 @@ data class NeuralModel(
                     diffusion = DiffusionModel.Anything
                 ),
                 NeuralModel(
-                    downloadLink = res("diffusion/absolutereality-181-int8-onnx.zip"),
+                    downloadLink = DiffusionModel.AbsoluteReality.downloadPath,
                     title = "AbsoluteReality 1.8.1",
                     description = R.string.model_absolute_reality,
                     type = Type.DIFFUSION,
@@ -1656,7 +1657,7 @@ data class NeuralModel(
                     diffusion = DiffusionModel.AbsoluteReality
                 ),
                 NeuralModel(
-                    downloadLink = res("diffusion/chilloutmix-ni-int8-onnx.zip"),
+                    downloadLink = DiffusionModel.ChilloutMix.downloadPath,
                     title = "ChilloutMix Ni",
                     description = R.string.model_chillout_mix,
                     type = Type.DIFFUSION,
@@ -1667,7 +1668,7 @@ data class NeuralModel(
                     diffusion = DiffusionModel.ChilloutMix
                 ),
                 NeuralModel(
-                    downloadLink = res("diffusion/qteamix-omega-int8-onnx.zip"),
+                    downloadLink = DiffusionModel.QteaMix.downloadPath,
                     title = "QteaMix Omega",
                     description = R.string.model_qtea_mix,
                     type = Type.DIFFUSION,
@@ -1678,7 +1679,7 @@ data class NeuralModel(
                     diffusion = DiffusionModel.QteaMix
                 ),
                 NeuralModel(
-                    downloadLink = res("diffusion/cuteyukimix-kemiaomiao-int8-onnx.zip"),
+                    downloadLink = DiffusionModel.CuteYukiMix.downloadPath,
                     title = "CuteYukiMix Kemiaomiao",
                     description = R.string.model_cute_yuki_mix,
                     type = Type.DIFFUSION,
@@ -1689,7 +1690,7 @@ data class NeuralModel(
                     diffusion = DiffusionModel.CuteYukiMix
                 ),
                 NeuralModel(
-                    downloadLink = res("diffusion/powerpaint-v1-int8-onnx.zip"),
+                    downloadLink = DiffusionModel.PowerPaint.downloadPath,
                     title = "PowerPaint v1",
                     description = R.string.model_power_paint,
                     type = Type.DIFFUSION,
@@ -1700,7 +1701,7 @@ data class NeuralModel(
                     diffusion = DiffusionModel.PowerPaint
                 ),
                 NeuralModel(
-                    downloadLink = res("diffusion/sdxl-lightning-4step-int8-onnx.zip"),
+                    downloadLink = DiffusionModel.SdxlLightning.downloadPath,
                     title = "SDXL-Lightning 4-step",
                     description = R.string.model_sdxl_lightning,
                     type = Type.DIFFUSION,
@@ -1711,7 +1712,7 @@ data class NeuralModel(
                     diffusion = DiffusionModel.SdxlLightning
                 ),
                 NeuralModel(
-                    downloadLink = res("diffusion/sdxl-inpainting-0-1-int8-onnx.zip"),
+                    downloadLink = DiffusionModel.SdxlInpainting.downloadPath,
                     title = "SDXL Inpainting 0.1",
                     description = R.string.model_sdxl_inpainting,
                     type = Type.DIFFUSION,
@@ -1720,6 +1721,83 @@ data class NeuralModel(
                     speed = Speed.VerySlow(255.498f),
                     checksum = "9dbb217be041109e768909413dbfa8e372032237cefbb987c8b0176c8a426c9a",
                     diffusion = DiffusionModel.SdxlInpainting
+                ),
+                NeuralModel(
+                    downloadLink = DiffusionModel.Flux2Klein4B.downloadPath,
+                    title = DiffusionModel.Flux2Klein4B.title,
+                    description = R.string.model_flux_2_klein,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.Flux2Klein4B.downloadSize,
+                    recommendedRamGb = 12,
+                    speed = Speed.VerySlow(167.917f),
+                    checksum = "18d54442615ee06968e1b8f47a256b10ec68e8eaa9df52e3276d09b7415d9edc",
+                    diffusion = DiffusionModel.Flux2Klein4B
+                ),
+                NeuralModel(
+                    downloadLink = DiffusionModel.Flux2Klein9B.downloadPath,
+                    title = DiffusionModel.Flux2Klein9B.title,
+                    description = R.string.model_flux_2_klein_9b,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.Flux2Klein9B.downloadSize,
+                    recommendedRamGb = 16,
+                    speed = Speed.VerySlow(200.516f),
+                    checksum = "d9718acaafaf58cc26b29f93d3eb0b91472fb43ef4c442fe63469faa01ce96e3",
+                    diffusion = DiffusionModel.Flux2Klein9B
+                ),
+                NeuralModel(
+                    downloadLink = DiffusionModel.Flux3Klein.downloadPath,
+                    title = DiffusionModel.Flux3Klein.title,
+                    description = R.string.model_flux_3_klein,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.Flux3Klein.downloadSize,
+                    recommendedRamGb = 12,
+                    speed = Speed.VerySlow(153.070f),
+                    checksum = "9266b93dc742da198d179ee03419338d095678f58589919ce4bf6fb050743492",
+                    diffusion = DiffusionModel.Flux3Klein
+                ),
+                NeuralModel(
+                    downloadLink = DiffusionModel.ZImageTurbo.downloadPath,
+                    title = DiffusionModel.ZImageTurbo.title,
+                    description = R.string.model_z_image_turbo,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.ZImageTurbo.downloadSize,
+                    recommendedRamGb = 12,
+                    speed = Speed.VerySlow(393.268f),
+                    checksum = "665cff4cb79045ba252181c100a4ae1a8cb0de6c2cec40d8aa33d48bc074d4b7",
+                    diffusion = DiffusionModel.ZImageTurbo
+                ),
+                NeuralModel(
+                    downloadLink = DiffusionModel.Krea2Turbo.downloadPath,
+                    title = DiffusionModel.Krea2Turbo.title,
+                    description = R.string.model_krea_2_turbo,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.Krea2Turbo.downloadSize,
+                    recommendedRamGb = 16,
+                    speed = Speed.VerySlow(227.137f),
+                    checksum = "d341dff124379d3a9d650ef588cace75fe9028f3f4e45518637d403398872719",
+                    diffusion = DiffusionModel.Krea2Turbo
+                ),
+                NeuralModel(
+                    downloadLink = DiffusionModel.QwenImage.downloadPath,
+                    title = DiffusionModel.QwenImage.title,
+                    description = R.string.model_qwen_image,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.QwenImage.downloadSize,
+                    recommendedRamGb = 12,
+                    speed = Speed.VerySlow(210.664f),
+                    checksum = "c5f5e87a6a95b3e00558fc36f92c7037c6f3fa7bc94c98058f511a7731b99b15",
+                    diffusion = DiffusionModel.QwenImage
+                ),
+                NeuralModel(
+                    downloadLink = DiffusionModel.QwenImageTurbo.downloadPath,
+                    title = DiffusionModel.QwenImageTurbo.title,
+                    description = R.string.model_qwen_image_turbo,
+                    type = Type.DIFFUSION,
+                    downloadSize = DiffusionModel.QwenImageTurbo.downloadSize,
+                    recommendedRamGb = 12,
+                    speed = Speed.VerySlow(93.687f),
+                    checksum = "0ce358d9690bd41bd0ff54e13582b44e3ee730b43ed620792356ae43474cdbd5",
+                    diffusion = DiffusionModel.QwenImageTurbo
                 )
             ).sortedBy { it.type?.ordinal }
         }

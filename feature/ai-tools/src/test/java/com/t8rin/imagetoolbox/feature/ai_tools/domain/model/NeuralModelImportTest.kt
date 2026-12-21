@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.ai_tools.domain.model
 
 import com.t8rin.neural_tools.diffusion.DiffusionModel
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -57,6 +58,25 @@ class NeuralModelImportTest {
                 NeuralModel.forImport("copy.onnx", model.checksum!!, diffusion.archiveSize)
             }
         }
+    }
+
+    @Test
+    fun generatorOnlyModelsRequireInstructionsForPhotoEdits() {
+        val models = NeuralModel.entries.filterNot { it.canProcess }
+        assertEquals(7, models.size)
+        val photo = DiffusionOptions(sourceUri = "content://photo")
+        val edit = photo.copy(params = photo.params.copy(prompt = "Make the car red"))
+        for (model in models) {
+            val diffusion = requireNotNull(model.diffusion)
+            assertTrue(model.canGenerate)
+            assertFalse(DiffusionOptions().canGenerate(diffusion))
+            assertTrue(edit.canGenerate(diffusion))
+            assertEquals(
+                diffusion == DiffusionModel.ZImageTurbo || diffusion == DiffusionModel.Krea2Turbo,
+                photo.canGenerate(diffusion)
+            )
+        }
+        assertTrue(photo.canGenerate(DiffusionModel.EpicRealism))
     }
 
     @Test

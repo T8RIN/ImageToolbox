@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.ai_tools.domain.model
 
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
+import com.t8rin.neural_tools.diffusion.DiffusionModel
 import com.t8rin.neural_tools.diffusion.DiffusionParams
 import com.t8rin.neural_tools.diffusion.OutpaintMargins
 
@@ -41,8 +42,8 @@ data class DiffusionOptions(
     val sourceUri: String? = null,
     val strength: Int = DiffusionParams.DEFAULT_STRENGTH
 ) {
-    val canGenerate: Boolean
-        get() = (sourceUri != null || params.prompt.isNotBlank()) &&
+    fun canGenerate(model: DiffusionModel?): Boolean =
+        (params.prompt.isNotBlank() || sourceUri != null && model?.usesInstructions != true) &&
                 size.width in 1..DiffusionParams.MAX_SIZE &&
                 size.height in 1..DiffusionParams.MAX_SIZE
 }

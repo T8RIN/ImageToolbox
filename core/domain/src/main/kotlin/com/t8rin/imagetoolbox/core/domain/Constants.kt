@@ -50,6 +50,7 @@ val HF_ORIGIN: String
     get() = "https://$HF_HOST"
 
 const val HF_MODEL_PATH = "/T8RIN/imagetoolbox-models/resolve/main/*"
+const val HF_DIFFUSION_PATH = "/T8RIN/imagetoolbox-diffusion-models/resolve/main/*"
 
 val HF_BASE_URL: String
     get() = "$HF_ORIGIN$HF_MODEL_PATH"

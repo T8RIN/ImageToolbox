@@ -54,7 +54,6 @@ import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.DiffusionOptions
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
-import com.t8rin.neural_tools.diffusion.DiffusionModel
 import com.t8rin.neural_tools.diffusion.DiffusionParams
 import com.t8rin.neural_tools.diffusion.OutpaintMargins
 import kotlin.math.roundToInt
@@ -67,22 +66,24 @@ internal fun DiffusionControls(
     onSourceChange: (Uri?) -> Unit,
     onValueChange: (DiffusionOptions) -> Unit
 ) {
-    val lightning = model?.diffusion == DiffusionModel.SdxlLightning
-    val tileSize = model?.diffusion?.tileSize ?: DiffusionParams.DefaultSize.width
+    val diffusion = model?.diffusion
+    val instructions = diffusion?.usesInstructions == true
+    val nativeSizeLimit = diffusion?.nativeSizeLimit
+    val tileSize = diffusion?.tileSize ?: DiffusionParams.DefaultSize.width
     val size = value.size
-    val highResolution = if (isGenerator) {
-        size.width > tileSize || size.height > tileSize
-    } else {
-        !value.params.limitResolution
-    }
+    val longest = maxOf(size.width, size.height)
+    val highResolution = if (isGenerator) longest > tileSize else !value.params.limitResolution
     val recommendedRam =
-        if (!isGenerator && value.powerPaint && model?.diffusion?.supportsPowerPaint == true) {
+        if (!isGenerator && value.powerPaint && diffusion?.supportsPowerPaint == true) {
             8
         } else model?.recommendedRamGb ?: 6
     val warning = when {
-        rememberDeviceRam().isBelowRecommendedRam(recommendedRam) -> {
+        nativeSizeLimit != null -> if (longest > nativeSizeLimit) {
+            stringResource(R.string.sd_scaled_output, nativeSizeLimit)
+        } else null
+
+        rememberDeviceRam().isBelowRecommendedRam(recommendedRam) ->
             stringResource(R.string.assistant_model_low_ram)
-        }
 
         highResolution -> stringResource(R.string.sd_large_size_warning)
         else -> null
@@ -111,9 +112,9 @@ internal fun DiffusionControls(
                 onValueChange = onSourceChange,
                 title = stringResource(R.string.sd_source),
                 subtitle = source?.let { rememberFilename(it) }
-                    ?: stringResource(R.string.sd_source_sub)
+                    ?: stringResource(if (instructions) R.string.sd_edit_source else R.string.sd_source_sub)
             )
-            AnimatedVisibility(visible = source != null) {
+            AnimatedVisibility(visible = source != null && !instructions) {
                 EnhancedSliderItem(
                     value = value.strength,
                     title = stringResource(R.string.sd_strength),
@@ -147,7 +148,8 @@ internal fun DiffusionControls(
             )
         }
         DiffusionParamsSelector(
-            lightning = lightning,
+            fixedSteps = diffusion?.fixedSteps != null,
+            editing = instructions && value.sourceUri != null,
             value = value.params,
             onValueChange = { onValueChange(value.copy(params = it)) }
         )
@@ -156,7 +158,8 @@ internal fun DiffusionControls(
 
 @Composable
 private fun DiffusionParamsSelector(
-    lightning: Boolean,
+    fixedSteps: Boolean,
+    editing: Boolean,
     value: DiffusionParams,
     onValueChange: (DiffusionParams) -> Unit
 ) {
@@ -169,13 +172,13 @@ private fun DiffusionParamsSelector(
                     resultPadding = 8.dp
                 ),
             value = value.prompt,
-            label = stringResource(R.string.sd_prompt),
+            label = stringResource(if (editing) R.string.sd_edit_prompt else R.string.sd_prompt),
             onValueChange = { onValueChange(value.copy(prompt = it)) },
             singleLine = false,
             maxLines = 5,
             formatText = { take(512) }
         )
-        if (!lightning) {
+        if (!fixedSteps) {
             RoundedTextField(
                 modifier = Modifier
                     .fillMaxWidth()

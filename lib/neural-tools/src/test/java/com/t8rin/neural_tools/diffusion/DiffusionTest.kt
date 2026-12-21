@@ -27,6 +27,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.ByteArrayOutputStream
+import java.security.MessageDigest
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
@@ -55,6 +56,56 @@ class DiffusionTest {
             }
         }
         assertFalse(temporaryFolder.root.resolve("outside").exists())
+    }
+
+    @Test
+    fun importOnlyExtractsModelFiles() = runBlocking {
+        val staging = temporaryFolder.newFolder()
+        val path = "tokenizer/tokenizer.json"
+        val bytes = "{}".toByteArray()
+        val hash = MessageDigest.getInstance("SHA-256").digest(bytes).toHexString()
+        val model = DiffusionModel(
+            title = "Test",
+            id = "test",
+            archiveSize = 0L,
+            channels = 32,
+            files = listOf(ModelFile(path, bytes.size.toLong(), hash))
+        )
+        val archive = ByteArrayOutputStream()
+        ZipOutputStream(archive).use { zip ->
+            for (name in listOf("notes.txt", path, "tokenizer/config.json", "../outside")) {
+                zip.putNextEntry(ZipEntry(name))
+                zip.write(bytes)
+            }
+        }
+        assertEquals(
+            model,
+            extractDiffusionModel(archive.toByteArray().inputStream(), staging, model)
+        )
+        assertEquals(staging.resolve(path), staging.walk().single { it.isFile })
+        assertFalse(temporaryFolder.root.resolve("outside").exists())
+    }
+
+    @Test
+    fun generatorKeepsNativeSizeUpTo1024() {
+        for (model in DiffusionModel.entries.filter { it.isTransformer }) {
+            for (size in listOf(
+                IntegerSize(768, 513),
+                IntegerSize(1024, 1024),
+                IntegerSize(511, 1024)
+            )) {
+                assertEquals(size, model.renderSize(size))
+            }
+            assertEquals(IntegerSize(512, 1024), model.renderSize(IntegerSize(768, 1536)))
+            assertEquals(IntegerSize(1024, 1), model.renderSize(IntegerSize(2048, 1)))
+            assertFalse(model.canOutpaint)
+        }
+        val large = IntegerSize(1536, 1024)
+        assertEquals(large, DiffusionModel.EpicRealism.renderSize(large))
+        assertEquals(
+            IntegerSize(768, 384),
+            DiffusionModel.SdxlLightning.renderSize(IntegerSize(512, 256))
+        )
     }
 
     @Test
@@ -97,6 +148,15 @@ class DiffusionTest {
         for (model in DiffusionModel.entries - DiffusionModel.PowerPaintV2) {
             val paths = model.files.map { it.path }.toSet()
             assertEquals(model.files.size, paths.size)
+            assertTrue(model.files.all { it.sha256.matches(Regex("[0-9a-f]{64}")) && it.size > 0 })
+            if (model.isTransformer) {
+                assertTrue("tokenizer/tokenizer.json" in paths)
+                assertTrue(model.canGenerate)
+                assertFalse(model.supportsPowerPaint)
+                assertTrue(model.archiveSize > Int.MAX_VALUE)
+                assertTrue(model.downloadPath.endsWith("/dit/${model.id}.zip"))
+                continue
+            }
             for (graph in listOf("unet", "text_encoder", "vae_encoder", "vae_decoder")) {
                 assertTrue("$graph/model.onnx" in paths)
             }
@@ -109,7 +169,6 @@ class DiffusionTest {
             }
             assertTrue("tokenizer/vocab.json" in paths)
             assertTrue("tokenizer/merges.txt" in paths)
-            assertTrue(model.files.all { it.sha256.matches(Regex("[0-9a-f]{64}")) && it.size > 0 })
         }
     }
 

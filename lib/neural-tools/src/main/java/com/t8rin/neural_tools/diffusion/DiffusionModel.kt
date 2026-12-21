@@ -17,7 +17,9 @@
 
 package com.t8rin.neural_tools.diffusion
 
-import com.t8rin.imagetoolbox.core.domain.HF_BASE_URL
+import com.t8rin.imagetoolbox.core.domain.HF_DIFFUSION_PATH
+import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
+import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.utils.Flavor
 
 internal data class ModelFile(val path: String, val size: Long, val sha256: String)
@@ -27,10 +29,18 @@ class DiffusionModel internal constructor(
     val id: String,
     val archiveSize: Long,
     val channels: Int,
-    internal val files: List<ModelFile>
+    internal val files: List<ModelFile>,
+    val fixedSteps: Int? = null
 ) {
+    val isTransformer = files.any { it.path == "tokenizer/tokenizer.json" }
     val isSdxl = files.any { it.path == "text_encoder_2/model.onnx" }
     internal val isSdxlInpainting = isSdxl && channels == 9
+
+    val usesInstructions: Boolean
+        get() = isTransformer && this != ZImageTurbo && this != Krea2Turbo
+
+    val canOutpaint: Boolean
+        get() = !isTransformer && this != PowerPaintV2
 
     val isImported: Boolean
         get() = this !in entries
@@ -44,11 +54,27 @@ class DiffusionModel internal constructor(
     val tileSize: Int
         get() = if (isSdxl) 768 else TILE_SIZE
 
-    fun steps(params: DiffusionParams): Int = if (this == SdxlLightning) 4 else params.steps
+    val nativeSizeLimit = if (isTransformer) 1024 else null
 
-    val archivePath = "diffusion/$id.zip"
+    internal fun renderSize(size: IntegerSize): IntegerSize {
+        val longest = maxOf(size.width, size.height)
+        val target = when {
+            nativeSizeLimit != null && longest > nativeSizeLimit -> nativeSizeLimit
+            this == SdxlLightning && longest < tileSize -> tileSize
+            else -> return size
+        }
+        return IntegerSize(
+            width = (size.width * target / longest).coerceAtLeast(1),
+            height = (size.height * target / longest).coerceAtLeast(1)
+        )
+    }
+
+    fun steps(params: DiffusionParams): Int = fixedSteps ?: params.steps
+
+    val archivePath = if (isTransformer) "dit/$id.zip" else "diffusion/$id.zip"
+    val downloadPath = HF_DIFFUSION_PATH.replace("*", archivePath)
     val downloadUrl: String
-        get() = HF_BASE_URL.replace("*", archivePath)
+        get() = "$HF_ORIGIN$downloadPath"
 
     val downloadSize: Long
         get() = archiveSize + if (isImported || Flavor.isFoss()) 0L else nsfwModel.size
@@ -195,6 +221,7 @@ class DiffusionModel internal constructor(
         )
 
         val SdxlLightning = DiffusionModel(
+            fixedSteps = 4,
             title = "SDXL-Lightning 4-step",
             id = "sdxl-lightning-4step-int8-onnx",
             archiveSize = 3_670_498_384L,
@@ -277,6 +304,69 @@ class DiffusionModel internal constructor(
             )
         )
 
+        val Flux2Klein4B = DiffusionModel(
+            title = "FLUX.2 [klein] 4B",
+            id = "flux-2-klein-4b-int4-onnx",
+            archiveSize = 5_025_703_523L,
+            channels = 32,
+            files = flux2Klein4BFiles,
+            fixedSteps = 4
+        )
+
+        val Flux2Klein9B = DiffusionModel(
+            title = "FLUX.2 [klein] 9B",
+            id = "flux-2-klein-9b-int4-onnx",
+            archiveSize = 11_392_105_930L,
+            channels = 32,
+            files = flux2Klein9BFiles,
+            fixedSteps = 4
+        )
+
+        val Flux3Klein = DiffusionModel(
+            title = "FLUX.3 Image [klein]",
+            id = "flux-3-image-klein-int4-onnx",
+            archiveSize = 7_484_679_926L,
+            channels = 32,
+            files = flux3KleinFiles,
+            fixedSteps = 16
+        )
+
+        val ZImageTurbo = DiffusionModel(
+            title = "Z-Image Turbo",
+            id = "z-image-turbo-int4-onnx",
+            archiveSize = 6_591_708_167L,
+            channels = 16,
+            files = zImageTurboFiles,
+            fixedSteps = 8
+        )
+
+        val Krea2Turbo = DiffusionModel(
+            title = "Krea 2 Turbo",
+            id = "krea-2-turbo-int4-onnx",
+            archiveSize = 11_278_096_358L,
+            channels = 16,
+            files = krea2TurboFiles,
+            fixedSteps = 8
+        )
+
+        val QwenImage = DiffusionModel(
+            title = "Qwen-Image 2.1",
+            id = "imagetoolbox-qwen-image-2.1-int4-onnx",
+            archiveSize = 9_472_502_407L,
+            channels = 64,
+            files = qwenImageFiles,
+            fixedSteps = 20
+        )
+
+        val QwenImageTurbo = DiffusionModel(
+            title = "Qwen-Image 2.1 Turbo",
+            id = "imagetoolbox-qwen-image-2.1-turbo-int4-onnx",
+            archiveSize = 9_472_503_184L,
+            channels = 64,
+            files = qwenImageTurboFiles,
+            fixedSteps = 8
+        )
+
         val entries = listOf(
             RealVis,
             EpicRealism,
@@ -289,7 +379,14 @@ class DiffusionModel internal constructor(
             PowerPaint,
             SdxlLightning,
             SdxlInpainting,
-            PowerPaintV2
+            PowerPaintV2,
+            Flux2Klein4B,
+            Flux2Klein9B,
+            Flux3Klein,
+            ZImageTurbo,
+            Krea2Turbo,
+            QwenImage,
+            QwenImageTurbo
         )
     }
 }

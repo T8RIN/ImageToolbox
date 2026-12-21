@@ -484,8 +484,8 @@ class AiToolsComponent @AssistedInject internal constructor(
 
     fun generateToPreview() {
         val request = params
-        if (!isGenerator || !request.diffusion.canGenerate) return
         val model = selectedModel.value?.diffusion ?: return
+        if (!isGenerator || !request.diffusion.canGenerate(model)) return
         savingJob = trackProgress {
             _saveProgress.value = NeuralSaveProgress(0, 1, 0, model.steps(request.diffusion.params))
             try {
