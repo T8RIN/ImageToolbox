@@ -44,7 +44,7 @@ agp = "9.5.3"
 hilt = "2.61"
 gms = "4.6.0"
 
-ktor = "3.6.2"
+ktor = "3.6.3"
 androidAnimation = "3.0.5"
 vectordrawableAnimated = "1.2.0"
 coil = "3.7.0"
