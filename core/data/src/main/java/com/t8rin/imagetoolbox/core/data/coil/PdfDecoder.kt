@@ -61,10 +61,9 @@ internal class PdfDecoder(
                     val originalWidth = page.width
                     val originalHeight = page.height
 
-                    val targetSize = IntegerSize(
-                        width = originalWidth,
-                        height = originalHeight
-                    ).flexibleResize(
+                    val originalSize = IntegerSize(originalWidth, originalHeight)
+                    val targetSize = if (options.size == Size.ORIGINAL) originalSize
+                    else originalSize.flexibleResize(
                         w = options.size.width.pxOrElse { 0 },
                         h = options.size.height.pxOrElse { 0 }
                     )

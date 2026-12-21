@@ -44,6 +44,8 @@ import com.t8rin.imagetoolbox.core.data.coil.AnimatedPngDecoderFactory
 import com.t8rin.imagetoolbox.core.data.coil.Base64Fetcher
 import com.t8rin.imagetoolbox.core.data.coil.CoilLogger
 import com.t8rin.imagetoolbox.core.data.coil.HeifDecoder
+import com.t8rin.imagetoolbox.core.data.coil.OpenCvDecoder
+import com.t8rin.imagetoolbox.core.data.coil.OpenRasterDecoder
 import com.t8rin.imagetoolbox.core.data.coil.OriginalUriMapper
 import com.t8rin.imagetoolbox.core.data.coil.PdfDecoder
 import com.t8rin.imagetoolbox.core.data.coil.SvgDecoderCompat
@@ -120,6 +122,7 @@ internal object ImageLoaderModule {
                     concurrentRequestStrategy = DeDupeConcurrentRequestStrategy()
                 )
             )
+            add(OpenCvDecoder.Factory())
             add(
                 RawDecoder.Factory {
                     settingsProvider.settingsState.value.rawDecodeOptions()
@@ -141,6 +144,7 @@ internal object ImageLoaderModule {
             add(Jpeg2000Decoder.Factory())
             add(QoiDecoder.Factory())
             add(PsdDecoder.Factory())
+            add(OpenRasterDecoder.Factory())
             add(DjvuDecoder.Factory())
             add(Base64Fetcher.Factory())
             add(PdfDecoder.Factory())

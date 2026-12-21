@@ -150,12 +150,30 @@ fun Uri.filename(
     }?.decodeEscaped()
 }
 
+val extraImageMimeTypes = mapOf(
+    "jxl" to "image/jxl",
+    "qoi" to "image/qoi",
+    "psb" to "image/vnd.adobe.photoshop",
+    "cr3" to "image/x-canon-cr3",
+    "j2k" to "image/j2k",
+    "apng" to "image/apng",
+    "vvc" to "image/vvc",
+    "kra" to "application/x-krita",
+    "ora" to "image/openraster",
+    "ai" to "application/postscript",
+    "pam" to "image/x-portable-arbitrarymap",
+    "pfm" to "image/x-portable-floatmap",
+    "hdr" to "image/vnd.radiance"
+)
+
+fun String.extraImageExtension(): String? = substringAfterLast('.', "")
+    .lowercase()
+    .takeIf { it in extraImageMimeTypes }
+
 fun Uri.extension(
     context: Context = appContext
 ): String? {
-    val filename = filename(context) ?: ""
-    if (filename.endsWith(".qoi")) return "qoi"
-    if (filename.endsWith(".jxl")) return "jxl"
+    filename(context)?.extraImageExtension()?.let { return it }
     return if (ContentResolver.SCHEME_CONTENT == scheme) {
         MimeTypeMap.getSingleton()
             .getExtensionFromMimeType(
@@ -169,9 +187,7 @@ fun Uri.extension(
 fun Uri.mimeType(
     context: Context = appContext
 ): String? {
-    val filename = filename(context) ?: ""
-    if (filename.endsWith(".qoi")) return "image/qoi"
-    if (filename.endsWith(".jxl")) return "image/jxl"
+    filename(context)?.extraImageExtension()?.let { return extraImageMimeTypes[it] }
     return if (ContentResolver.SCHEME_CONTENT == scheme) {
         context.contentResolver.getType(this) ?: MimeTypeMap
             .getSingleton()

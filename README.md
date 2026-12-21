@@ -1911,9 +1911,10 @@ or click one of the badges below.
     - BMP
     - QOI
   - ICO with 16, 32, 48, 64, 128 and 256 px images in one file
-    - SVG, RAW, PSD, GIF to static raster images
-    - Telegram sticker PNG format
-    - Preservation of ICC color profiles and HDR gain maps in supported formats
+  - SVG, RAW, PSD, PSB, GIF, KRA, ORA and PDF-compatible AI files to static raster images
+  - PBM, PGM, PPM, PNM, PAM, PFM, HDR and RAS decoding
+  - Telegram sticker PNG format
+  - Preservation of ICC color profiles and HDR gain maps in supported formats
 - Files to Zip
 - Comparing images
     - Slide

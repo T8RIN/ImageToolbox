@@ -34,6 +34,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.IntentUtils.parcelable
 import com.t8rin.imagetoolbox.core.ui.utils.helper.IntentUtils.parcelableArrayList
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.core.utils.extraImageExtension
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.logger.makeLog
 
@@ -88,16 +89,13 @@ fun Intent?.handleDeeplinks(
         fun Uri?.isTheme(): Boolean = this?.toString().isEndsWith(".$THEME_FILE_EXT") ||
                 this?.filename().isEndsWith(".$THEME_FILE_EXT")
 
-        val startsWithImage = type?.startsWith("image/") == true
-        val hasExtraFormats = clipData?.clipList()
-            ?.any {
-                it.toString().endsWith(".jxl") ||
-                        it.toString().endsWith(".qoi") ||
-                        it.toString().endsWith(".itp")
-            } == true
-        val dataHasExtraFormats = data.toString().let {
-            it.endsWith(".jxl") || it.endsWith(".qoi") || it.endsWith(".itp")
-        }
+        fun Uri.isExtraImage(): Boolean = toString().extraImageExtension() != null ||
+                filename()?.extraImageExtension() != null
+
+        val isImage = type?.startsWith("image/") == true || data?.isExtraImage() == true ||
+                clipData?.clipList(canMoveToCache = false)?.any {
+                    it.isExtraImage() || it.toString().isEndsWith(".itp")
+                } == true
 
         when {
             data.isCollageProject() -> onNavigate(Screen.CollageMaker(projectUri = data))
@@ -108,7 +106,7 @@ fun Intent?.handleDeeplinks(
 
             data.isTheme() -> onNavigate(Screen.ThemeEditor(data.toString()))
 
-            startsWithImage || hasExtraFormats || dataHasExtraFormats -> {
+            isImage -> {
                 when (action) {
                     Intent.ACTION_VIEW,
                     LEGACY_CAMERA_ACTION_REVIEW,

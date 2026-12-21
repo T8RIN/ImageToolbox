@@ -122,6 +122,9 @@
                 <data android:mimeType="application/x-imagetoolbox-collage" />
                 <data android:mimeType="application/octet-stream" />
                 <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-krita" />
+                <data android:mimeType="application/illustrator" />
+                <data android:mimeType="application/postscript" />
                 <data android:mimeType="application/pdf" />
                 <data android:mimeType="*/pdf" />
 

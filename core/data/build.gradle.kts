@@ -41,6 +41,7 @@ dependencies {
     implementation(libs.jxl.coder)
     implementation(libs.jixel.coder)
 
+    implementation(libs.opencv)
     implementation(libs.aire)
     implementation(libs.jpegli.coder)
 

@@ -63,6 +63,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.permission.PermissionUtils.hasPermis
 import com.t8rin.imagetoolbox.core.ui.utils.permission.PermissionUtils.setPermissionsAllowed
 import com.t8rin.imagetoolbox.core.ui.widget.other.ToastDuration
 import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.core.utils.extraImageExtension
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.logger.makeLog
 import kotlinx.coroutines.Dispatchers
@@ -423,8 +424,7 @@ object ContextUtils {
 
     fun Uri.getExtension(): String? = runCatching {
         val filename = filename().orEmpty()
-        if (filename.endsWith(".qoi")) return "qoi"
-        if (filename.endsWith(".jxl")) return "jxl"
+        filename.extraImageExtension()?.let { return it }
         if (filename.endsWith(".svg", ignoreCase = true)) return "svg"
         return if (ContentResolver.SCHEME_CONTENT == scheme) {
             MimeTypeMap.getSingleton()
