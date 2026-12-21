@@ -39,7 +39,6 @@ object BgRemover : NeuralTool() {
         InSPyReNet,
         U2NetP,
         U2Net,
-        BiRefNet,
         BiRefNetTiny,
         MODNet,
         ISNet,
@@ -91,7 +90,6 @@ object BgRemover : NeuralTool() {
         Type.InSPyReNet -> InSPyReNetBackgroundRemover
         Type.U2NetP -> U2NetPortableBackgroundRemover
         Type.U2Net -> U2NetFullBackgroundRemover
-        Type.BiRefNet -> BiRefNetBackgroundRemover
         Type.BiRefNetTiny -> BiRefNetTinyBackgroundRemover
         Type.MODNet -> MODNetBackgroundRemover
         Type.ISNet -> ISNetBackgroundRemover

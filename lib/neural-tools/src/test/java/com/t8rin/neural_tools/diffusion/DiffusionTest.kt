@@ -113,9 +113,9 @@ class DiffusionTest {
         for (model in listOf(DiffusionModel.DreamShaper, DiffusionModel.SdxlInpainting)) {
             assertTrue(model.files.all { isDiffusionFile(it.path) })
         }
-        assertFalse(isDiffusionFile("unet/../model.onnx"))
-        assertFalse(isDiffusionFile("vae_encoder/model.onnx/extra"))
-        assertFalse(isDiffusionFile("brush_encoder/model.onnx"))
+        assertFalse(isDiffusionFile("unet/../model.tflite"))
+        assertFalse(isDiffusionFile("vae_encoder/model.tflite/extra"))
+        assertFalse(isDiffusionFile("brush_encoder/model.tflite"))
         assertFalse(isDiffusionFile(nsfwModel.path))
         assertFalse(isDiffusionFile("model.json"))
     }
@@ -142,7 +142,7 @@ class DiffusionTest {
     }
 
     @Test
-    fun packagesContainBothExternalWeightsAndTokenizers() {
+    fun packagesContainModelGraphsAndTokenizers() {
         assertEquals(9, DiffusionModel.RealVis.channels)
         assertEquals(4, DiffusionModel.EpicRealism.channels)
         for (model in DiffusionModel.entries - DiffusionModel.PowerPaintV2) {
@@ -158,15 +158,9 @@ class DiffusionTest {
                 continue
             }
             for (graph in listOf("unet", "text_encoder", "vae_encoder", "vae_decoder")) {
-                assertTrue("$graph/model.onnx" in paths)
+                assertTrue("$graph/model.tflite" in paths)
             }
-            val weights = if (model.isSdxl) "model.onnx.data" else "model_int8.onnx.data"
-            assertTrue("text_encoder/$weights" in paths)
-            assertTrue("unet/$weights" in paths)
-            if (model.isSdxl) {
-                assertTrue("text_encoder_2/model.onnx" in paths)
-                assertTrue("text_encoder_2/$weights" in paths)
-            }
+            if (model.isSdxl) assertTrue("text_encoder_2/model.tflite" in paths)
             assertTrue("tokenizer/vocab.json" in paths)
             assertTrue("tokenizer/merges.txt" in paths)
         }
@@ -178,15 +172,11 @@ class DiffusionTest {
         val bases = DiffusionModel.entries.filter { it.supportsPowerPaint }
         assertEquals(7, bases.size)
         val paths = addon.files.map { it.path }
-        assertTrue("brush_encoder/model.onnx" in paths)
-        assertTrue("brush_encoder/model_int8.onnx.data" in paths)
-        assertEquals(1, paths.count { it == "unet/brush.data" })
+        assertEquals(listOf("brush_encoder/model.tflite", "brushnet/model.tflite"), paths)
         for (base in bases) {
-            assertTrue("unet/${base.id}.onnx" in paths)
             assertEquals(4, base.channels)
             assertFalse(base.isSdxl)
         }
-        assertEquals(bases.size + 3, paths.size)
         assertTrue(addon.size < DiffusionModel.EpicRealism.size)
     }
 

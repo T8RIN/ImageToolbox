@@ -119,8 +119,8 @@ internal fun NeuralModelsColumn(
         when {
             extension == "zip" -> onImportModel(uri)
             isGenerator -> AppToastHost.showFailureToast(R.string.only_sd_models)
-            extension == "onnx" || extension == "ort" -> onImportModel(uri)
-            else -> AppToastHost.showFailureToast(R.string.only_onnx_models)
+            extension == "tflite" -> onImportModel(uri)
+            else -> AppToastHost.showFailureToast(R.string.only_litert_models)
         }
     }
 

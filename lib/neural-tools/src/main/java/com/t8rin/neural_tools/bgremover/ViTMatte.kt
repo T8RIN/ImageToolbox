@@ -13,9 +13,10 @@
  *
  * You should have received a copy of the Apache License
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
- */package com.t8rin.neural_tools.bgremover
+ */
 
-import ai.onnxruntime.OnnxTensor
+package com.t8rin.neural_tools.bgremover
+
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -25,8 +26,7 @@ import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
 import com.t8rin.neural_tools.ModelFiles
-import com.t8rin.neural_tools.imageTensor
-import com.t8rin.neural_tools.openImageSession
+import com.t8rin.neural_tools.openLiteRtInterpreter
 import com.t8rin.neural_tools.runCancellable
 import com.t8rin.neural_tools.writeRgbPlanes
 import kotlinx.coroutines.currentCoroutineContext
@@ -40,16 +40,16 @@ import org.opencv.imgproc.Imgproc
 import kotlin.math.roundToInt
 
 object ViTMatte {
-    private const val MODEL = "vitmatte_small_int8.onnx"
+    private const val MODEL = "vitmatte_small_int8.tflite"
     private const val LONGEST_SIDE = 768
     private val openCvReady by lazy(OpenCVLoader::initLocal)
     val model: DownloadableModel
         field = ModelFiles(
             "vitmatte",
             ModelFiles.Model(
-                MODEL, 27_499_369,
-                inputs = setOf("pixel_values"),
-                outputs = listOf("alphas")
+                name = MODEL,
+                size = 27_081_560L,
+                sha256 = "b274e0122fcbcc19fc07469ea8dd2c5616a92986523db35c4c0b9a4b7bd3441d"
             ),
             name = "ViTMatte Small"
         )
@@ -84,19 +84,15 @@ object ViTMatte {
             job.ensureActive()
             matte.copyInto(input, 3 * size + y * inputWidth, y * width, (y + 1) * width)
         }
-        val alphaPixels = openImageSession(model.file(MODEL)).use { session ->
-            imageTensor(input, 1, 4, inputHeight, inputWidth).use { tensor ->
-                session.runCancellable(mapOf("pixel_values" to tensor)).use { result ->
-                    val output = (result[0] as OnnxTensor).floatBuffer
-                    IntArray(width * height) { index ->
-                        val value = if (matte[index] == 0.5f) {
-                            output[(index / width) * inputWidth + index % width]
-                        } else matte[index]
-                        val gray = (value.coerceIn(0f, 1f) * 255).roundToInt()
-                        Color.rgb(gray, gray, gray)
-                    }
-                }
-            }
+        val output = openLiteRtInterpreter(model.file(MODEL)).use { session ->
+            session.runCancellable(input, intArrayOf(1, 4, inputHeight, inputWidth), size)
+        }
+        val alphaPixels = IntArray(width * height) { index ->
+            val value = if (matte[index] == 0.5f) {
+                output[(index / width) * inputWidth + index % width]
+            } else matte[index]
+            val gray = (value.coerceIn(0f, 1f) * 255).roundToInt()
+            Color.rgb(gray, gray, gray)
         }
         val result = createBitmap(source.width, source.height)
         try {

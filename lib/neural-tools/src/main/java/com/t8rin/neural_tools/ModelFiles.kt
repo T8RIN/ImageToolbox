@@ -18,6 +18,8 @@
 package com.t8rin.neural_tools
 
 import androidx.core.net.toUri
+import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
+import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
 import com.t8rin.imagetoolbox.core.utils.filename
 import kotlinx.coroutines.Dispatchers
@@ -35,15 +37,14 @@ internal class ModelFiles(
     private val folder: String,
     private vararg val models: Model,
     private val directoryOverride: File? = null,
+    private val modelPath: String = HF_LITERT_PATH,
     override val name: String = folder
 ) : NeuralTool(), DownloadableModel {
 
     data class Model(
         val name: String,
         val size: Long,
-        val sha256: String? = null,
-        val inputs: Set<String> = emptySet(),
-        val outputs: List<String> = emptyList()
+        val sha256: String
     )
 
     private val directory get() = directoryOverride ?: File(context.filesDir, "ai_models/$folder")
@@ -52,23 +53,24 @@ internal class ModelFiles(
     private val lock = Mutex()
     private val verified = mutableMapOf<String, Pair<Long, Long>>()
 
+    private val modelUrl: String
+        get() = "$HF_ORIGIN$modelPath"
+
     override val pointerLink: String
         get() = if (models.size == 1) {
-            baseUrl.replace("/resolve/", "/blob/").replace("*", "$folder/${models.first().name}")
+            modelUrl.replace("/resolve/", "/blob/").replace("*", "$folder/${models.first().name}")
         } else {
-            baseUrl.replace("/resolve/", "/tree/").replace("*", folder)
+            modelUrl.replace("/resolve/", "/tree/").replace("*", folder)
         }
 
-    private val hasExternalData = models.any { it.name.endsWith(".onnx_data") } &&
-            models.all { it.sha256 != null }
     private val missingBytes = lazy { MutableStateFlow(missingSize()) }
     override val remainingBytes: StateFlow<Long> get() = missingBytes.value
 
     private fun missingSize(): Long =
         models.filterNot {
             val file = file(it.name)
-            // External weights can be several GB. Verify their hashes during installation off the UI thread.
-            if (hasExternalData) file.length() == it.size else isValid(it, file)
+            // Verify hashes during installation off the UI thread.
+            file.isFile && file.length() == it.size
         }.sumOf(Model::size)
 
     private fun updateMissingSize() {
@@ -81,7 +83,6 @@ internal class ModelFiles(
 
     private fun isValid(model: Model, file: File): Boolean {
         if (!file.isFile || file.length() != model.size) return false
-        val checksum = model.sha256 ?: return true
         val signature = file.length() to file.lastModified()
         synchronized(verified) {
             if (verified[file.absolutePath] == signature) return true
@@ -95,7 +96,7 @@ internal class ModelFiles(
                 count = input.read(buffer)
             }
         }
-        val matches = digest.digest().joinToString("") { "%02x".format(it) } == checksum
+        val matches = digest.digest().joinToString("") { "%02x".format(it) } == model.sha256
         if (matches) synchronized(verified) { verified[file.absolutePath] = signature }
         return matches
     }
@@ -114,7 +115,7 @@ internal class ModelFiles(
                     val temporary = File.createTempFile(model.name, ".download", directory)
                     try {
                         downloader.download(
-                            url = baseUrl.replace("*", "$folder/${model.name}?download=true"),
+                            url = modelUrl.replace("*", "$folder/${model.name}?download=true"),
                             destinationPath = temporary.absolutePath,
                             onProgress = {
                                 currentCoroutineContext().ensureActive()
@@ -124,9 +125,6 @@ internal class ModelFiles(
                         )
                         currentCoroutineContext().ensureActive()
                         check(isValid(model, temporary)) { "Invalid model: ${model.name}" }
-                        if (model.inputs.isNotEmpty() || model.outputs.isNotEmpty()) {
-                            validateSession(model, temporary)
-                        }
                         currentCoroutineContext().ensureActive()
                         check(temporary.renameTo(destination)) { "Cannot install model: ${model.name}" }
                         updateMissingSize()
@@ -148,7 +146,7 @@ internal class ModelFiles(
             try {
                 val maxSize = models.maxOf(Model::size)
                 for (uri in uris) {
-                    val temporary = File.createTempFile("model_", ".onnx", directory)
+                    val temporary = File.createTempFile("model_", ".tmp", directory)
                     files += temporary
                     copyModel(uri, temporary, maxSize)
                 }
@@ -159,11 +157,6 @@ internal class ModelFiles(
                 require(imported.size == files.size) { "The same model file was selected twice" }
                 val missing = models.filter { it !in imported && !isValid(it, file(it.name)) }
                 require(missing.isEmpty()) { "Missing model files: ${missing.joinToString { it.name }}" }
-                imported.forEach { [model, temporary] ->
-                    currentCoroutineContext().ensureActive()
-                    // A graph with external weights cannot be opened as a standalone temporary file.
-                    if (!hasExternalData) validateSession(model, temporary)
-                }
                 currentCoroutineContext().ensureActive()
                 imported.forEach { [model, temporary] ->
                     check(temporary.renameTo(file(model.name))) { "Cannot install model: ${model.name}" }
@@ -175,15 +168,6 @@ internal class ModelFiles(
         }
     }
 
-    private fun validateSession(model: Model, file: File) {
-        openImageSession(file).use { session ->
-            check(
-                (model.inputs.isEmpty() || session.inputNames == model.inputs) &&
-                        (model.outputs.isEmpty() || session.outputNames.toList() == model.outputs)
-            ) { "This is not a compatible ${model.name} model" }
-        }
-    }
-
     private fun discardTemporaryFile(file: File) {
         synchronized(verified) { verified.remove(file.absolutePath) }
         file.delete()
@@ -191,10 +175,10 @@ internal class ModelFiles(
 
     private suspend fun copyModel(uri: String, temporary: File, maxSize: Long) {
         val source = uri.toUri()
+        val extension = source.filename(context)?.substringAfterLast('.')
         require(
-            hasExternalData || source.filename(context)
-                ?.endsWith(".onnx", ignoreCase = true) == true
-        ) { "Select an ONNX model file" }
+            models.any { it.name.substringAfterLast('.').equals(extension, true) }
+        ) { "Select a compatible $name model file" }
         val input =
             context.contentResolver.openInputStream(source) ?: error("Unable to open model file")
         input.use {

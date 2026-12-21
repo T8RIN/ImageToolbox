@@ -17,18 +17,20 @@
 
 package com.t8rin.neural_tools.inpaint
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
-import android.util.Log
+import android.graphics.Color
+import android.os.CancellationSignal
 import com.awxkee.aire.Aire
 import com.awxkee.aire.ResizeFunction
 import com.awxkee.aire.ScaleColorSpace
+import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
+import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
+import com.t8rin.logger.Logger
+import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.DownloadProgress
+import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.NeuralTool
-import com.t8rin.neural_tools.openImageSession
-import com.t8rin.neural_tools.runWithOptions
+import com.t8rin.neural_tools.toRgbInput
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -41,45 +43,23 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import java.io.File
-import java.nio.FloatBuffer
 
 object WatermarkRemoverProcessor : NeuralTool() {
 
-    const val WATERMARK_MODEL_NAME = "watermark_mit_b5_sigmoid.onnx"
+    const val WATERMARK_MODEL_NAME = "watermark_mit_b5_sigmoid.tflite"
 
-    private const val TAG = "WatermarkRemoverProcessor"
+    private const val CHECKSUM = "c3c18397c0748b8dd9db26237b45319ca79d3762be12ba6c8cd959c031748b51"
 
     private const val TRAINED_SIZE = 512
 
     private const val THRESHOLD = 0.18f
 
-    private val MODEL_DOWNLOAD_LINK
-        get() = baseUrl.replace(
-            oldValue = "*",
-            newValue = WATERMARK_MODEL_NAME
-        )
-
-    private val directory: File
-        get() = File(context.filesDir, "onnx").apply {
-            mkdirs()
-        }
-
     val modelFile: File
-        get() = File(directory, WATERMARK_MODEL_NAME)
+        get() = File(context.filesDir, "ai_models/$WATERMARK_MODEL_NAME")
 
-    private var sessionHolder: OrtSession? = null
+    private var sessionHolder: LiteRtSession? = null
 
-    private val session: OrtSession
-        get() = sessionHolder ?: openImageSession(
-            file = modelFile,
-            intraOpThreads = 8,
-            interOpThreads = 8
-        ) {
-            setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
-            setMemoryPatternOptimization(true)
-        }.also { sessionHolder = it }
-
-    private val _isDownloaded = MutableStateFlow(modelFile.exists())
+    private val _isDownloaded = MutableStateFlow(modelFile.length() > 0L)
 
     val isDownloaded: StateFlow<Boolean> = combine(
         _isDownloaded,
@@ -89,43 +69,42 @@ object WatermarkRemoverProcessor : NeuralTool() {
     }.stateIn(
         scope = CoroutineScope(Dispatchers.Default),
         started = SharingStarted.Eagerly,
-        initialValue = modelFile.exists() && LaMaProcessor.isDownloaded.value
+        initialValue = _isDownloaded.value && LaMaProcessor.isDownloaded.value
     )
 
-    fun startDownload(): Flow<DownloadProgress> = startWatermarkModelDownload().withLaMa()
+    fun checkModel() {
+        _isDownloaded.value = modelFile.length() > 0L
+    }
 
-    private fun startWatermarkModelDownload(): Flow<DownloadProgress> = channelFlow {
-        downloader.download(
-            url = MODEL_DOWNLOAD_LINK,
-            destinationPath = modelFile.absolutePath,
-            onProgress = { send(it) }
-        )
-        _isDownloaded.update { modelFile.exists() && modelFile.length() > 0L }
+    fun startDownload(): Flow<DownloadProgress> = channelFlow {
+        if (modelFile.length() == 0L) {
+            modelFile.parentFile?.mkdirs()
+            downloader.download(
+                url = "$HF_ORIGIN$HF_LITERT_PATH".replace("*", WATERMARK_MODEL_NAME),
+                destinationPath = modelFile.absolutePath,
+                onProgress = { send(it) }
+            )
+        }
+        checkModel()
         check(_isDownloaded.value)
-    }.flowOn(Dispatchers.IO)
+    }.withLaMa()
 
     fun removeWatermark(
         image: Bitmap,
         onMaskFound: () -> Unit = {},
-        runOptions: OrtSession.RunOptions? = null
+        cancellation: CancellationSignal? = null
     ): Bitmap? {
-        val mask = findWatermarkMask(
-            image = image,
-            runOptions = runOptions
-        ) ?: return null
+        val mask = findWatermarkMask(image) ?: return null
         return try {
             onMaskFound()
-            LaMaProcessor.inpaint(image, mask, runOptions)
+            LaMaProcessor.inpaint(image, mask, cancellation)
         } finally {
             mask.recycle()
         }
     }
 
     @Synchronized
-    fun findWatermarkMask(
-        image: Bitmap,
-        runOptions: OrtSession.RunOptions? = null
-    ): Bitmap? = runCatching {
+    fun findWatermarkMask(image: Bitmap): Bitmap? = runCatching {
         if (!modelFile.exists()) {
             _isDownloaded.update { false }
             return null
@@ -143,130 +122,37 @@ object WatermarkRemoverProcessor : NeuralTool() {
             image
         }
 
-        val tensorImg = try {
-            bitmapToWatermarkTensor(inputImage)
+        val input = try {
+            inputImage.toRgbInput()
         } finally {
             if (inputImage !== image) inputImage.recycle()
         }
-
-        tensorImg.use {
-            val inputs = mapOf("input" to tensorImg)
-            session.runWithOptions(inputs, runOptions).use { res ->
-                val outValue = res[0]
-                val outTensor = outValue as? OnnxTensor
-                    ?: throw IllegalStateException("Model output is not OnnxTensor")
-
-                val mask512 = outputTensorToBinaryMaskBitmap(outTensor)
-
-                if (image.width != TRAINED_SIZE || image.height != TRAINED_SIZE) {
-                    return try {
-                        Aire.scale(
-                            bitmap = mask512,
-                            dstWidth = image.width,
-                            dstHeight = image.height,
-                            scaleMode = ResizeFunction.Nearest,
-                            colorSpace = ScaleColorSpace.SRGB
-                        )
-                    } finally {
-                        mask512.recycle()
-                    }
-                }
-
-                return mask512
-            }
-        }
-    }.onFailure {
-        Log.e(TAG, "findWatermarkMask failure", it)
-    }.getOrNull()
-
-    private fun bitmapToWatermarkTensor(
-        bitmap: Bitmap
-    ): OnnxTensor {
-        val env = OrtEnvironment.getEnvironment()
-
-        val w = bitmap.width
-        val h = bitmap.height
-
-        val pixels = IntArray(w * h)
-        bitmap.getPixels(pixels, 0, w, 0, 0, w, h)
-
-        val channelSize = w * h
-        val data = FloatArray(3 * channelSize)
-
-        /*
-         * ВАЖНО:
-         * ONNX экспортнут без встроенной нормализации.
-         * Поэтому тут делаем ту же нормализацию, что в Python preview.
-         */
-        val meanR = 0.485f
-        val meanG = 0.456f
-        val meanB = 0.406f
-
-        val stdR = 0.229f
-        val stdG = 0.224f
-        val stdB = 0.225f
-
-        for (i in 0 until channelSize) {
-            val p = pixels[i]
-
-            val r = ((p shr 16) and 0xFF) / 255f
-            val g = ((p shr 8) and 0xFF) / 255f
-            val b = (p and 0xFF) / 255f
-
-            data[i] = (r - meanR) / stdR
-            data[channelSize + i] = (g - meanG) / stdG
-            data[2 * channelSize + i] = (b - meanB) / stdB
+        for (index in input.indices step 3) {
+            input[index] = (input[index] - 0.485f) / 0.229f
+            input[index + 1] = (input[index + 1] - 0.456f) / 0.224f
+            input[index + 2] = (input[index + 2] - 0.406f) / 0.225f
         }
 
-        return OnnxTensor.createTensor(
-            env,
-            FloatBuffer.wrap(data),
-            longArrayOf(
-                1,
-                3,
-                h.toLong(),
-                w.toLong()
+        val session =
+            sessionHolder ?: LiteRtSession(modelFile, CHECKSUM).also { sessionHolder = it }
+        val probabilities = session.run(input)
+        val pixels = IntArray(TRAINED_SIZE * TRAINED_SIZE) { index ->
+            if (probabilities[index] >= THRESHOLD) Color.WHITE else Color.BLACK
+        }
+        val mask = Bitmap.createBitmap(pixels, TRAINED_SIZE, TRAINED_SIZE, Bitmap.Config.ARGB_8888)
+        if (image.width == TRAINED_SIZE && image.height == TRAINED_SIZE) return mask
+        try {
+            Aire.scale(
+                bitmap = mask,
+                dstWidth = image.width,
+                dstHeight = image.height,
+                scaleMode = ResizeFunction.Nearest,
+                colorSpace = ScaleColorSpace.SRGB
             )
-        )
-    }
-
-    private fun outputTensorToBinaryMaskBitmap(
-        tensor: OnnxTensor
-    ): Bitmap {
-        val buffer = tensor.floatBuffer
-        val data = FloatArray(buffer.capacity())
-        buffer.get(data)
-
-        val width = TRAINED_SIZE
-        val height = TRAINED_SIZE
-        val size = width * height
-
-        val pixels = IntArray(size)
-
-        /*
-         * model output:
-         * [1, 1, 512, 512]
-         *
-         * output уже sigmoid probability [0..1],
-         * поэтому просто threshold -> black/white.
-         */
-        for (i in 0 until size) {
-            val v = data[i]
-            val c = if (v >= THRESHOLD) 255 else 0
-
-            pixels[i] = (0xFF shl 24) or
-                    (c shl 16) or
-                    (c shl 8) or
-                    c
+        } finally {
+            mask.recycle()
         }
-
-        return Bitmap.createBitmap(
-            pixels,
-            width,
-            height,
-            Bitmap.Config.ARGB_8888
-        )
-    }
+    }.onFailure { it.makeLog("WatermarkRemoverProcessor", Logger.Level.Error) }.getOrNull()
 
     fun deleteDownloadedModels() {
         modelFile.delete()

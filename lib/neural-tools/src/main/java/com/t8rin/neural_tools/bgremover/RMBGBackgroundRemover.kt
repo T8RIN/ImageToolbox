@@ -18,6 +18,7 @@
 package com.t8rin.neural_tools.bgremover
 
 internal object RMBGBackgroundRemover : GenericBackgroundRemover(
-    path = "onnx/bgremove/RMBG_1.4.ort",
+    path = "bgremove/RMBG_1.4.tflite",
+    liteRtChecksum = "a5782109f28ba2ab2080c86d03b8e0618d6fae90641eb191592c082374d25d52",
     trainedSize = 1024
 )

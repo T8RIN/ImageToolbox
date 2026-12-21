@@ -17,9 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.data
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -33,7 +30,6 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralConstants
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
-import com.t8rin.neural_tools.runCancellable
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -43,6 +39,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import org.tensorflow.lite.Interpreter
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -63,20 +60,17 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
 ) : DispatchersHolder by dispatchersHolder {
 
     private val mutex = Mutex()
-    private val environment = OrtEnvironment.getEnvironment()
-    private var cachedStyleTargets: List<TensorData>? = null
+    private var cachedStyleTargets: Pair<String, List<FloatArray>>? = null
 
     private val modelsDir: File
         get() = File(context.filesDir, NeuralConstants.DIR).apply(File::mkdirs)
 
     fun supports(model: NeuralModel): Boolean = model.name == ARCHIVE_NAME
 
-    fun isDownloaded(model: NeuralModel): Boolean = supports(model) && MODEL_FILES.all {
-        File(modelsDir, it.name).isValidModel(
-            expectedSize = it.size,
-            expectedChecksum = it.checksum
-        )
-    }
+    fun isDownloaded(model: NeuralModel): Boolean = supports(model) && File(
+        modelsDir,
+        MODEL_NAME
+    ).isValidModel(MODEL_SIZE, MODEL_CHECKSUM)
 
     fun startDownload(model: NeuralModel): Flow<DownloadProgress> = channelFlow {
         check(supports(model))
@@ -91,17 +85,17 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         )
         failure?.let { throw it }
         if (!isDownloaded(model)) {
-            MODEL_FILES.forEach { File(modelsDir, it.name).delete() }
+            File(modelsDir, MODEL_NAME).delete()
             error("Optimization style transfer model checksum mismatch")
         }
     }.flowOn(ioDispatcher)
 
-    fun isModelFile(name: String?): Boolean = MODEL_FILES.any { it.name == name }
+    fun isModelFile(name: String?): Boolean = name == MODEL_NAME
 
     fun deleteModels(model: NeuralModel) {
         if (!supports(model)) return
         close()
-        MODEL_FILES.forEach { File(modelsDir, it.name).delete() }
+        File(modelsDir, MODEL_NAME).delete()
     }
 
     suspend fun process(
@@ -159,64 +153,45 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         listener: AiProgressListener,
         totalSteps: Int
     ): OptimizationTargets? {
-        createSession(TARGETS_MODEL_NAME).use { session ->
-            val styleTargets = cachedStyleTargets ?: run {
+        createSession().use { session ->
+            val styleTargets = cachedStyleTargets?.takeIf { it.first == styleUri }?.second ?: run {
                 val style = imageGetter.getImage(styleUri, 512) ?: return null.also {
                     listener.onError(context.getString(R.string.style_image_not_selected))
                 }
-                val preparedStyle = style.prepareForOptimization()
                 extractTargets(
                     session = session,
-                    image = preparedStyle,
+                    image = style.prepareForOptimization(),
                     outputs = STYLE_OUTPUTS
-                ).also { cachedStyleTargets = it.map(TensorData::copyData) }
+                ).also { cachedStyleTargets = styleUri to it }
             }
             listener.onProgress(1, totalSteps)
             val contentTarget = extractTargets(
                 session = session,
                 image = content,
-                outputs = listOf(contentOutput(content))
+                outputs = mapOf("target_content" to (512 * (content.height / 8) * (content.width / 8)))
             ).single()
             listener.onProgress(TARGET_STEPS, totalSteps)
-            return OptimizationTargets(
-                content = contentTarget,
-                style = styleTargets.map(TensorData::copyData)
-            )
+            return OptimizationTargets(contentTarget, styleTargets)
         }
     }
 
     private suspend fun extractTargets(
-        session: OrtSession,
+        session: Interpreter,
         image: PreparedImage,
-        outputs: List<TensorOutput>
-    ): List<TensorData> {
-        val inputBuffer = image.data.toDirectFloatBuffer()
-        val outputBuffers = outputs.map { directFloatBuffer(it.size) }
-        val outputTensors = outputs.mapIndexed { index, output ->
-            OnnxTensor.createTensor(environment, outputBuffers[index], output.shape)
-        }
-        try {
-            OnnxTensor.createTensor(
-                environment,
-                inputBuffer,
-                longArrayOf(1, RGB_CHANNELS.toLong(), image.height.toLong(), image.width.toLong())
-            ).use { inputTensor ->
-                session.runCancellable(
-                    mapOf(IMAGE_INPUT_NAME to inputTensor),
-                    outputs.mapIndexed { index, output -> output.name to outputTensors[index] }
-                        .toMap()
-                ).close()
+        outputs: Map<String, Int>
+    ): List<FloatArray> {
+        currentCoroutineContext().ensureActive()
+        val input = Array(1) {
+            Array(RGB_CHANNELS) { channel ->
+                Array(image.height) { y ->
+                    val start = (channel * image.height + y) * image.width
+                    image.data.copyOfRange(start, start + image.width)
+                }
             }
-        } finally {
-            outputTensors.forEach(OnnxTensor::close)
         }
-        return outputs.mapIndexed { index, output ->
-            val buffer = outputBuffers[index].apply(FloatBuffer::rewind)
-            TensorData(
-                data = FloatArray(output.size).also(buffer::get),
-                shape = output.shape
-            )
-        }
+        val buffers = outputs.mapValues { FloatBuffer.allocate(it.value) }
+        session.runSignature(mapOf("input" to input), buffers, "targets")
+        return buffers.values.map { it.array() }
     }
 
     private suspend fun optimize(
@@ -225,85 +200,42 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         strength: Float,
         listener: AiProgressListener,
         totalSteps: Int
-    ): FloatArray = createSession(GRADIENT_MODEL_NAME).use { session ->
+    ): FloatArray = createSession().use { session ->
         val image = content.data.copyOf()
+        session.resizeInput(0, intArrayOf(1, RGB_CHANNELS, content.height, content.width))
+        session.resizeInput(1, intArrayOf(1, 512, content.height / 8, content.width / 8))
+
         val imageBuffer = directFloatBuffer(image.size)
         val gradientBuffer = directFloatBuffer(image.size)
         val lossBuffer = directFloatBuffer(1)
-        val inputTensors = mutableMapOf<String, OnnxTensor>()
-        val targetData = listOf(targets.content) + targets.style
-
-        try {
-            inputTensors[IMAGE_INPUT_NAME] = OnnxTensor.createTensor(
-                environment,
-                imageBuffer,
-                longArrayOf(
-                    1,
-                    RGB_CHANNELS.toLong(),
-                    content.height.toLong(),
-                    content.width.toLong()
+        val inputs = buildList {
+            add(imageBuffer)
+            add(targets.content.toDirectFloatBuffer())
+            targets.style.forEach { add(it.toDirectFloatBuffer()) }
+            add(floatArrayOf(strength).toDirectFloatBuffer())
+        }.toTypedArray()
+        val outputs = mapOf(0 to gradientBuffer, 1 to lossBuffer)
+        optimizeLbfgs(
+            image = image,
+            evaluate = { candidate ->
+                currentCoroutineContext().ensureActive()
+                imageBuffer.clear()
+                imageBuffer.put(candidate)
+                inputs.forEach { it.rewind() }
+                gradientBuffer.clear()
+                lossBuffer.clear()
+                session.runForMultipleInputsOutputs(inputs, outputs)
+                gradientBuffer.rewind()
+                lossBuffer.rewind()
+                OptimizationValue(
+                    loss = lossBuffer.get().toDouble(),
+                    gradient = FloatArray(candidate.size).also(gradientBuffer::get)
                 )
-            )
-            TARGET_INPUT_NAMES.zip(targetData).forEach { [name, target] ->
-                inputTensors[name] = OnnxTensor.createTensor(
-                    environment,
-                    target.data.toDirectFloatBuffer(),
-                    target.shape
-                )
+            },
+            onIteration = { iteration ->
+                listener.onProgress(iteration + TARGET_STEPS, totalSteps)
             }
-            inputTensors[STRENGTH_INPUT_NAME] = OnnxTensor.createTensor(
-                environment,
-                floatArrayOf(strength).toDirectFloatBuffer(),
-                longArrayOf(1)
-            )
-
-            OnnxTensor.createTensor(
-                environment,
-                gradientBuffer,
-                longArrayOf(
-                    1,
-                    RGB_CHANNELS.toLong(),
-                    content.height.toLong(),
-                    content.width.toLong()
-                )
-            ).use { gradientTensor ->
-                OnnxTensor.createTensor(
-                    environment,
-                    lossBuffer,
-                    longArrayOf()
-                ).use { lossTensor ->
-                    optimizeLbfgs(
-                        image = image,
-                        evaluate = { candidate ->
-                            currentCoroutineContext().ensureActive()
-                            imageBuffer.clear()
-                            imageBuffer.put(candidate)
-                            imageBuffer.rewind()
-                            gradientBuffer.clear()
-                            lossBuffer.clear()
-                            session.runCancellable(
-                                inputTensors,
-                                mapOf(
-                                    GRADIENT_OUTPUT_NAME to gradientTensor,
-                                    LOSS_OUTPUT_NAME to lossTensor
-                                )
-                            ).close()
-                            gradientBuffer.rewind()
-                            lossBuffer.rewind()
-                            OptimizationValue(
-                                loss = lossBuffer.get().toDouble(),
-                                gradient = FloatArray(candidate.size).also(gradientBuffer::get)
-                            )
-                        },
-                        onIteration = { iteration ->
-                            listener.onProgress(iteration + TARGET_STEPS, totalSteps)
-                        }
-                    )
-                }
-            }
-        } finally {
-            inputTensors.values.forEach(OnnxTensor::close)
-        }
+        )
         image
     }
 
@@ -554,15 +486,10 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         return result
     }
 
-    private fun createSession(modelName: String): OrtSession {
-        val options = OrtSession.SessionOptions().apply {
-            addConfigEntry("mlas.disable_kleidiai", "1")
-            setIntraOpNumThreads(INFERENCE_THREADS)
-            setInterOpNumThreads(1)
-            setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
-        }
-        return environment.createSession(File(modelsDir, modelName).absolutePath, options)
-    }
+    private fun createSession(): Interpreter = Interpreter(
+        File(modelsDir, MODEL_NAME),
+        Interpreter.Options().setNumThreads(INFERENCE_THREADS)
+    )
 
     private fun Bitmap.prepareForOptimization(): PreparedImage {
         val scale = sqrt(WORKING_PIXEL_BUDGET.toFloat() / (width.toLong() * height).toFloat())
@@ -665,8 +592,8 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
     }
 
     private data class OptimizationTargets(
-        val content: TensorData,
-        val style: List<TensorData>
+        val content: FloatArray,
+        val style: List<FloatArray>
     )
 
     private data class OptimizationValue(
@@ -703,70 +630,12 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         val value: OptimizationValue
     )
 
-    private data class TensorData(
-        val data: FloatArray,
-        val shape: LongArray
-    ) {
-        fun copyData(): TensorData = copy(data = data.copyOf(), shape = shape.copyOf())
-        override fun equals(other: Any?): Boolean {
-            if (this === other) return true
-            if (javaClass != other?.javaClass) return false
-
-            other as TensorData
-
-            if (!data.contentEquals(other.data)) return false
-            if (!shape.contentEquals(other.shape)) return false
-
-            return true
-        }
-
-        override fun hashCode(): Int {
-            var result = data.contentHashCode()
-            result = 31 * result + shape.contentHashCode()
-            return result
-        }
-    }
-
-    private data class TensorOutput(
-        val name: String,
-        val shape: LongArray
-    ) {
-        val size: Int = shape.fold(1L, Long::times).toInt()
-        override fun equals(other: Any?): Boolean {
-            if (this === other) return true
-            if (javaClass != other?.javaClass) return false
-
-            other as TensorOutput
-
-            if (size != other.size) return false
-            if (name != other.name) return false
-            if (!shape.contentEquals(other.shape)) return false
-
-            return true
-        }
-
-        override fun hashCode(): Int {
-            var result = size
-            result = 31 * result + name.hashCode()
-            result = 31 * result + shape.contentHashCode()
-            return result
-        }
-    }
-
-    private data class ModelFile(
-        val name: String,
-        val size: Long,
-        val checksum: String
-    )
-
     private companion object {
-        const val ARCHIVE_NAME = "vgg19_optimization_style_transfer_onnx.zip"
-        const val TARGETS_MODEL_NAME = "vgg19_targets.onnx"
-        const val GRADIENT_MODEL_NAME = "vgg19_gradient.onnx"
-        const val IMAGE_INPUT_NAME = "image"
-        const val STRENGTH_INPUT_NAME = "strength"
-        const val GRADIENT_OUTPUT_NAME = "gradient"
-        const val LOSS_OUTPUT_NAME = "total_loss"
+        const val ARCHIVE_NAME = "vgg19_optimization_style_transfer_litert.zip"
+        const val MODEL_NAME = "vgg19.tflite"
+        const val MODEL_SIZE = 51_868_212L
+        const val MODEL_CHECKSUM =
+            "85e9cef4fc930536367b9517141fc799419862b4b9c0cf0dd9c4697cd6d3f002"
         const val RGB_CHANNELS = 3
         const val IMAGE_MULTIPLE = 16
         const val WORKING_PIXEL_BUDGET = 384 * 384
@@ -782,47 +651,12 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         const val WOLFE_C2 = 0.9
         val IMAGE_NET_MEAN = floatArrayOf(123.675f, 116.28f, 103.53f)
 
-        val TARGET_INPUT_NAMES = listOf(
-            "content_target",
-            "gram1",
-            "gram2",
-            "gram3",
-            "gram4",
-            "gram5"
-        )
-        val STYLE_OUTPUTS = listOf(
-            TensorOutput("gram1", longArrayOf(1, 64, 64)),
-            TensorOutput("gram2", longArrayOf(1, 128, 128)),
-            TensorOutput("gram3", longArrayOf(1, 256, 256)),
-            TensorOutput("gram4", longArrayOf(1, 512, 512)),
-            TensorOutput("gram5", longArrayOf(1, 512, 512))
-        )
-        val MODEL_FILES = listOf(
-            ModelFile(
-                name = TARGETS_MODEL_NAME,
-                size = 17_514L,
-                checksum = "26b13aa5138a71dcccbbb7dba8feedc113747d957c7337eb0df01275680dc7e2"
-            ),
-            ModelFile(
-                name = GRADIENT_MODEL_NAME,
-                size = 87_034L,
-                checksum = "33ec918993161e77d6b29833eee4c873da593f666212c0b4936e056ae3a60c62"
-            ),
-            ModelFile(
-                name = "vgg19_weights.bin",
-                size = 51_779_840L,
-                checksum = "4ab1c9682b08a6c52c0c043020a710debec2c6257641b3db95081c365897341e"
-            )
-        )
-
-        fun contentOutput(content: PreparedImage): TensorOutput = TensorOutput(
-            name = "target_content",
-            shape = longArrayOf(
-                1,
-                512,
-                (content.height / 8).toLong(),
-                (content.width / 8).toLong()
-            )
+        val STYLE_OUTPUTS = mapOf(
+            "gram1" to 64 * 64,
+            "gram2" to 128 * 128,
+            "gram3" to 256 * 256,
+            "gram4" to 512 * 512,
+            "gram5" to 512 * 512
         )
     }
 }

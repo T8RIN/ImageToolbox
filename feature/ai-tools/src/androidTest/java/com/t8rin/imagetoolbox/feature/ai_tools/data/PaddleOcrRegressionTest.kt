@@ -25,6 +25,8 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Typeface
 import androidx.test.platform.app.InstrumentationRegistry
+import com.t8rin.neural_tools.ocr.GalleryOcr
+import com.t8rin.neural_tools.ocr.GalleryOcrModels
 import com.t8rin.neural_tools.ocr.PaddleOCR
 import com.t8rin.neural_tools.ocr.Pix2TextOcr
 import kotlinx.coroutines.runBlocking
@@ -114,13 +116,51 @@ class PaddleOcrRegressionTest {
     }
 
     @Test
+    fun galleryRecognizesTextAfterKitInstallation() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val archive = File(context.filesDir, "neural-tests/ImageToolbox-OCR-Kit_litert.zip")
+        assumeTrue(archive.isFile)
+        val directory = File(context.cacheDir, "gallery-ocr-test")
+        val models = GalleryOcrModels(directory)
+        val image = textImage()
+        try {
+            models.install(archive)
+            assertTrue(models.isInstalled)
+            GalleryOcr(models).use {
+                val result = it.recognize(image, extended = true)
+                assertTrue(result.text, result.text.contains("123"))
+            }
+        } finally {
+            image.recycle()
+            directory.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun installedPaddleModelsProcessTextAndReturnWordBoxes() {
+        val models = PaddleOCR.Model.entries.filter(PaddleOCR::isModelDownloaded)
+        assumeTrue(models.isNotEmpty())
+        val image = textImage()
+        try {
+            for (model in models) {
+                val result = requireNotNull(PaddleOCR.recognize(image, model))
+                assertTrue(model.name, result.hocr.contains("ocrx_word"))
+                assertTrue(model.name, result.text.isNotBlank())
+            }
+        } finally {
+            PaddleOCR.close()
+            image.recycle()
+        }
+    }
+
+    @Test
     fun failedSessionInitializationCanBeRetried() {
         assumeTrue(
             "English OCR model is required",
             PaddleOCR.isModelDownloaded(PaddleOCR.Model.English)
         )
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val classifier = File(context.filesDir, "ai_models/paddleocr/English/cls.onnx")
+        val classifier = File(context.filesDir, "ai_models/paddleocr/English/cls.tflite")
         val original = classifier.readBytes()
         val image = textImage()
         PaddleOCR.close()

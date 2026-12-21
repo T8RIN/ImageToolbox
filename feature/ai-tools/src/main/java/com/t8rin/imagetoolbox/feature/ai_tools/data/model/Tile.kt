@@ -20,6 +20,5 @@ package com.t8rin.imagetoolbox.feature.ai_tools.data.model
 internal data class Tile(
     val index: Int,
     val area: TileArea,
-    val position: TilePosition,
-    val files: TileFiles
+    val position: TilePosition
 )

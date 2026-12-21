@@ -74,9 +74,6 @@
     public static final ** *;
 }
 
-# ONNX accesses these Java classes and members through JNI.
--keep class ai.onnxruntime.** { *; }
-
 -keep class com.google.firebase.crashlytics.** { *; }
 -keep class com.google.firebase.analytics.** { *; }
 

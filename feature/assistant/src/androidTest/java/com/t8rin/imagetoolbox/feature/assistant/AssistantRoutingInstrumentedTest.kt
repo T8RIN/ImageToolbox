@@ -100,7 +100,7 @@ class AssistantRoutingInstrumentedTest {
         assumeTrue(
             runtime.installations(false).any { it.installed && it.variant == AssistantModel.Lite })
         val grammar =
-            """start: %json {"type":"object","properties":{"value":{"enum":["APPLE","PEAR"]}},"required":["value"],"additionalProperties":false}"""
+            """{"type":"object","properties":{"value":{"enum":["APPLE","PEAR"]}},"required":["value"],"additionalProperties":false}"""
         try {
             listOf("APPLE", "PEAR", "APPLE", "PEAR").forEach { value ->
                 val output = runtime.generate(

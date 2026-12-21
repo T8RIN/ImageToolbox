@@ -19,9 +19,6 @@
 
 package com.t8rin.neural_tools.ocr
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Matrix
@@ -29,6 +26,8 @@ import android.graphics.Paint
 import android.graphics.PointF
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
+import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
+import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.NeuralTool
 import kotlinx.coroutines.Dispatchers
@@ -38,6 +37,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.update
+import org.tensorflow.lite.Interpreter
 import java.io.File
 import java.io.FileOutputStream
 import java.nio.FloatBuffer
@@ -56,24 +56,63 @@ object PaddleOCR : NeuralTool() {
 
     enum class Model(
         val title: String,
-        val fileName: String
+        val fileName: String,
+        internal val checksum: String
     ) {
-        CJK("CJK", "paddleocr_v5.zip"),
-        Korean("Korean", "paddleocr_v5_korean.zip"),
-        Latin("Latin", "paddleocr_v5_latin.zip"),
-        EastSlavic("East Slavic", "paddleocr_v5_eslav.zip"),
-        Thai("Thai", "paddleocr_v5_th.zip"),
-        Greek("Greek", "paddleocr_v5_el.zip"),
-        English("English", "paddleocr_v5_en.zip"),
-        Cyrillic("Cyrillic", "paddleocr_v5_cyrillic.zip"),
-        Arabic("Arabic", "paddleocr_v5_arabic.zip"),
-        Devanagari("Devanagari", "paddleocr_v5_devanagari.zip"),
-        Tamil("Tamil", "paddleocr_v5_ta.zip"),
-        Telugu("Telugu", "paddleocr_v5_te.zip"),
-        UniversalV6("PaddleOCRv6", "paddleocr_v6_medium.zip")
+        CJK(
+            "CJK", "paddleocr_v5_litert.zip",
+            "0a672ebade984c749e8481beead95e12c7899aa43c426186636c9e9791611adb"
+        ),
+        Korean(
+            "Korean", "paddleocr_v5_korean_litert.zip",
+            "dbaf94c8d1f7f0840af8d8db90453177c2e1a4b5cd18f4d0df9bc314507757c2"
+        ),
+        Latin(
+            "Latin", "paddleocr_v5_latin_litert.zip",
+            "4ed52eed210f7076631f80be3dc32447cd873c26413856b577ea5aac8b6b4035"
+        ),
+        EastSlavic(
+            "East Slavic", "paddleocr_v5_eslav_litert.zip",
+            "c6e36322be7f925dd32d0706843a60e5262cd606b0f7de34bc20dd375521f748"
+        ),
+        Thai(
+            "Thai", "paddleocr_v5_th_litert.zip",
+            "86e816e9f412c4cbc371d9e751a80dfbc0c1c53efb373205482d134ee5899e89"
+        ),
+        Greek(
+            "Greek", "paddleocr_v5_el_litert.zip",
+            "1b6860ad2dd5f39be7646801bd8b1711685cb9bb1b67e429a75cc4b6b3a6a3d6"
+        ),
+        English(
+            "English", "paddleocr_v5_en_litert.zip",
+            "cff1dbcae1734f4b759523db9f9aaa5ef6672a2c2305362859f4cd7e7dc375c0"
+        ),
+        Cyrillic(
+            "Cyrillic", "paddleocr_v5_cyrillic_litert.zip",
+            "c6e36322be7f925dd32d0706843a60e5262cd606b0f7de34bc20dd375521f748"
+        ),
+        Arabic(
+            "Arabic", "paddleocr_v5_arabic_litert.zip",
+            "2469985d2d7d33eba22c7af330de1719bea1275d69ba2e90ab80e7d04b4c85c8"
+        ),
+        Devanagari(
+            "Devanagari", "paddleocr_v5_devanagari_litert.zip",
+            "dc5d58b0245e6d3440b292e841b747fd111803ef9d4b82c243c51bef55296c3e"
+        ),
+        Tamil(
+            "Tamil", "paddleocr_v5_ta_litert.zip",
+            "62cf617bdfb73370c79cc8ec3b473244640eed84cc9f5df211a26d81779c10ed"
+        ),
+        Telugu(
+            "Telugu", "paddleocr_v5_te_litert.zip",
+            "fc5637d0e564657d2ffbeaf5ed809d80df0a8a7601ee6e406bc6bfb774cc7586"
+        ),
+        UniversalV6(
+            "PaddleOCRv6", "paddleocr_v6_medium_litert.zip",
+            "892fbec7cab66dc10f5961e342c9a6c8166ca9e73803d2c36259ca4ad9873b39"
+        )
     }
 
-    private val env: OrtEnvironment by lazy { OrtEnvironment.getEnvironment() }
     private var processor: OcrProcessor? = null
     private var processorModel: Model? = null
 
@@ -83,49 +122,23 @@ object PaddleOCR : NeuralTool() {
     private fun modelDirectory(model: Model): File = File(directory, model.name).apply(File::mkdirs)
 
     private fun modelUrl(model: Model): String =
-        baseUrl.replace("*", "paddleocr/${model.fileName}?download=true")
+        "$HF_ORIGIN$HF_LITERT_PATH".replace("*", "paddleocr/${model.fileName}?download=true")
 
     private fun modelFiles(model: Model): ModelFiles? {
-        fun resolveFrom(folder: File): ModelFiles? {
-            val files = folder.walkTopDown().filter(File::isFile).toList()
-            val det = files.firstOrNull {
-                it.name == "det.onnx" || it.name.contains(
-                    "det",
-                    true
-                ) && it.extension == "onnx"
-            }
-            val rec = files.firstOrNull {
-                it.name == "rec.onnx" || it.name.contains(
-                    "rec",
-                    true
-                ) && it.extension == "onnx"
-            }
-            val cls = files.firstOrNull {
-                it.name == "cls.onnx" || it.name.contains(
-                    "cls",
-                    true
-                ) && it.extension == "onnx"
-            }
-            val dict = files.firstOrNull {
-                it.name == "ppocrv5_dict.txt" || it.name.contains(
-                    "dict",
-                    true
-                ) && it.extension == "txt"
-            }
-
-            return if (det != null && rec != null && cls != null && dict != null) {
-                ModelFiles(
-                    detectionModel = det,
-                    recognitionModel = rec,
-                    classificationModel = cls,
-                    dictionaryFile = dict
-                )
-            } else {
-                null
-            }
+        val folder = modelDirectory(model)
+        val files = ModelFiles(
+            detectionModel = File(folder, "det.tflite"),
+            recognitionModel = File(folder, "rec.tflite"),
+            classificationModel = File(folder, "cls.tflite"),
+            dictionaryFile = File(
+                folder,
+                if (model == Model.UniversalV6) "ppocrv6_dict.txt" else "ppocrv5_dict.txt"
+            )
+        )
+        return files.takeIf {
+            it.detectionModel.isFile && it.recognitionModel.isFile &&
+                    it.classificationModel.isFile && it.dictionaryFile.isFile
         }
-
-        return resolveFrom(modelDirectory(model))
     }
 
     private val _isDownloaded = MutableStateFlow(modelFiles(Model.CJK) != null)
@@ -162,6 +175,9 @@ object PaddleOCR : NeuralTool() {
                 destinationPath = zipFile.absolutePath,
                 onProgress = { send(it) }
             )
+            check(zipFile.inputStream().use { it.sha256() } == model.checksum) {
+                "Invalid PaddleOCR archive"
+            }
             unzipModels(zipFile, targetDirectory)
             check(checkModel(model))
         } finally {
@@ -169,6 +185,7 @@ object PaddleOCR : NeuralTool() {
         }
     }.flowOn(Dispatchers.IO)
 
+    @Synchronized
     fun recognize(
         image: Bitmap,
         model: Model = Model.CJK
@@ -176,10 +193,8 @@ object PaddleOCR : NeuralTool() {
         if (!checkModel(model)) return null
 
         val files = modelFiles(model) ?: return null
-        val ocrProcessor = processor?.takeIf { processorModel == model } ?: OcrProcessor(
-            modelFiles = files,
-            ortEnv = env
-        ).also {
+        val ocrProcessor =
+            processor?.takeIf { processorModel == model } ?: OcrProcessor(files).also {
             close()
             processor = it
             processorModel = model
@@ -193,6 +208,7 @@ object PaddleOCR : NeuralTool() {
         )
     }
 
+    @Synchronized
     fun close() {
         processor?.close()
         processor = null
@@ -291,8 +307,7 @@ private fun String.escapeHocr(): String = buildString {
 }
 
 private class OcrProcessor(
-    modelFiles: ModelFiles,
-    private val ortEnv: OrtEnvironment
+    modelFiles: ModelFiles
 ) {
 
     private val characterDict = modelFiles.dictionaryFile.inputStream().use { stream ->
@@ -301,20 +316,22 @@ private class OcrProcessor(
         }.let { listOf("blank") + it }
     }
 
-    private val sessions = OrtSession.SessionOptions().use { options ->
-        options.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.BASIC_OPT)
-        val sessions = mutableListOf<OrtSession>()
+    private val sessions = run {
+        val options = Interpreter.Options().setNumThreads(
+            Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
+        )
+        val sessions = mutableListOf<Interpreter>()
         try {
             listOf(
                 modelFiles.detectionModel,
                 modelFiles.recognitionModel,
                 modelFiles.classificationModel
             ).forEach { file ->
-                sessions += ortEnv.createSession(file.absolutePath, options)
+                sessions += Interpreter(file, options)
             }
             sessions
         } catch (throwable: Throwable) {
-            sessions.forEach(OrtSession::close)
+            sessions.forEach(Interpreter::close)
             throw throwable
         }
     }
@@ -324,7 +341,7 @@ private class OcrProcessor(
     private val classificationSession get() = sessions[2]
 
     fun processImage(bitmap: Bitmap): OcrResult {
-        val detectionResult = TextDetector(detectionSession, ortEnv).detect(bitmap)
+        val detectionResult = TextDetector(detectionSession).detect(bitmap)
         if (detectionResult.isEmpty()) {
             return OcrResult(emptyList(), emptyList(), emptyList())
         }
@@ -348,7 +365,6 @@ private class OcrProcessor(
 
         val recognitionResults = TextRecognizer(
             session = recognitionSession,
-            ortEnv = ortEnv,
             characterDict = characterDict
         ).recognize(croppedImages).toMutableList()
 
@@ -362,7 +378,7 @@ private class OcrProcessor(
                 classificationMask,
                 rotationStates
             )
-            val refreshed = TextRecognizer(recognitionSession, ortEnv, characterDict).recognize(
+            val refreshed = TextRecognizer(recognitionSession, characterDict).recognize(
                 lowConfidenceIndices.map { croppedImages[it] }
             )
             lowConfidenceIndices.forEachIndexed { refreshedIndex, originalIndex ->
@@ -396,10 +412,8 @@ private class OcrProcessor(
     ) {
         if (indices.isEmpty()) return
 
-        val outputs = TextClassifier(
-            session = classificationSession,
-            ortEnv = ortEnv
-        ).classifyAndRotate(indices.map { images[it] })
+        val outputs = TextClassifier(classificationSession)
+            .classifyAndRotate(indices.map { images[it] })
 
         indices.forEachIndexed { idx, imageIndex ->
             classificationMask[imageIndex] = true
@@ -416,13 +430,12 @@ private class OcrProcessor(
     }
 
     fun close() {
-        sessions.forEach(OrtSession::close)
+        sessions.forEach(Interpreter::close)
     }
 }
 
 private class TextDetector(
-    private val session: OrtSession,
-    private val ortEnv: OrtEnvironment
+    private val session: Interpreter
 ) {
 
     fun detect(bitmap: Bitmap): List<TextBox> {
@@ -440,22 +453,21 @@ private class TextDetector(
     ) {
         val originalWidth = bitmap.width
         val originalHeight = bitmap.height
-        val [inputTensor, resizedWidth, resizedHeight] = preprocessImage(bitmap)
-        inputTensor.use {
-            session.run(mapOf("x" to inputTensor)).use { output ->
-                postprocessDetection(
-                    output = output[0] as OnnxTensor,
-                    originalWidth = originalWidth,
-                    originalHeight = originalHeight,
-                    resizedWidth = resizedWidth,
-                    resizedHeight = resizedHeight,
-                    handler = handler
-                )
-            }
-        }
+        val [input, resizedWidth, resizedHeight] = preprocessImage(bitmap)
+        val output = FloatArray(resizedWidth * resizedHeight)
+        session.resizeInput(0, intArrayOf(1, 3, resizedHeight, resizedWidth))
+        session.run(FloatBuffer.wrap(input), FloatBuffer.wrap(output))
+        postprocessDetection(
+            outputArray = output,
+            originalWidth = originalWidth,
+            originalHeight = originalHeight,
+            resizedWidth = resizedWidth,
+            resizedHeight = resizedHeight,
+            handler = handler
+        )
     }
 
-    private fun preprocessImage(bitmap: Bitmap): Triple<OnnxTensor, Int, Int> {
+    private fun preprocessImage(bitmap: Bitmap): Triple<FloatArray, Int, Int> {
         val [resizedWidth, resizedHeight] = calculateResizeDimensions(bitmap.width, bitmap.height)
         val resizedBitmap = bitmap.scale(resizedWidth, resizedHeight)
         val inputArray = FloatArray(3 * resizedHeight * resizedWidth)
@@ -484,15 +496,7 @@ private class TextDetector(
             resizedBitmap.recycle()
         }
 
-        return Triple(
-            OnnxTensor.createTensor(
-                ortEnv,
-                FloatBuffer.wrap(inputArray),
-                longArrayOf(1, 3, resizedHeight.toLong(), resizedWidth.toLong())
-            ),
-            resizedWidth,
-            resizedHeight
-        )
+        return Triple(inputArray, resizedWidth, resizedHeight)
     }
 
     private fun calculateResizeDimensions(width: Int, height: Int): Pair<Int, Int> {
@@ -507,14 +511,13 @@ private class TextDetector(
     }
 
     private fun postprocessDetection(
-        output: OnnxTensor,
+        outputArray: FloatArray,
         originalWidth: Int,
         originalHeight: Int,
         resizedWidth: Int,
         resizedHeight: Int,
         handler: (TextBox, Float) -> Boolean
     ) {
-        val outputArray = ImageUtils.toFloatArray(output.floatBuffer)
         val probMap = Array(resizedHeight) { y ->
             FloatArray(resizedWidth) { x -> outputArray[y * resizedWidth + x] }
         }
@@ -840,8 +843,7 @@ private data class ClassificationOutput(
 )
 
 private class TextClassifier(
-    private val session: OrtSession,
-    private val ortEnv: OrtEnvironment
+    private val session: Interpreter
 ) {
 
     fun classifyAndRotate(images: List<Bitmap>): List<ClassificationOutput> =
@@ -862,18 +864,12 @@ private class TextClassifier(
             preprocessImage(image, inputArray, index)
         }
 
-        return OnnxTensor.createTensor(
-            ortEnv,
-            FloatBuffer.wrap(inputArray),
-            longArrayOf(batchImages.size.toLong(), 3, 48, 192)
-        ).use { input ->
-            session.run(mapOf(session.inputNames.first() to input)).use { output ->
-                val outputArray = ImageUtils.toFloatArray((output[0] as OnnxTensor).floatBuffer)
-                List(batchImages.size) { index ->
-                    val baseOffset = index * 2
-                    outputArray[baseOffset + 1] > outputArray[baseOffset] && outputArray[baseOffset + 1] > 0.9f
-                }
-            }
+        val output = FloatArray(batchImages.size * 2)
+        session.resizeInput(0, intArrayOf(batchImages.size, 3, 48, 192))
+        session.run(FloatBuffer.wrap(inputArray), FloatBuffer.wrap(output))
+        return List(batchImages.size) { index ->
+            val offset = index * 2
+            output[offset + 1] > output[offset] && output[offset + 1] > 0.9f
         }
     }
 
@@ -916,8 +912,7 @@ private data class RecognitionResult(
 )
 
 private class TextRecognizer(
-    private val session: OrtSession,
-    private val ortEnv: OrtEnvironment,
+    private val session: Interpreter,
     private val characterDict: List<String>
 ) {
 
@@ -948,15 +943,10 @@ private class TextRecognizer(
             preprocessImage(image, inputArray, index, targetWidth)
         }
 
-        return OnnxTensor.createTensor(
-            ortEnv,
-            FloatBuffer.wrap(inputArray),
-            longArrayOf(batchImages.size.toLong(), 3, 48, targetWidth.toLong())
-        ).use { input ->
-            session.run(mapOf(session.inputNames.first() to input)).use { output ->
-                decodeOutput(output[0] as OnnxTensor, batchImages.size)
-            }
-        }
+        session.resizeInput(0, intArrayOf(batchImages.size, 3, 48, targetWidth))
+        session.runForMultipleInputsOutputs(arrayOf(FloatBuffer.wrap(inputArray)), emptyMap())
+        val output = session.getOutputTensor(0)
+        return decodeOutput(output.asReadOnlyBuffer().asFloatBuffer(), output.shape())
     }
 
     private fun preprocessImage(
@@ -991,11 +981,8 @@ private class TextRecognizer(
         }
     }
 
-    private fun decodeOutput(output: OnnxTensor, batchSize: Int): List<RecognitionResult> {
-        val outputArray = ImageUtils.toFloatArray(output.floatBuffer)
-        val shape = output.info.shape
-        val seqLen = shape[1].toInt()
-        val vocabSize = shape[2].toInt()
+    private fun decodeOutput(outputArray: FloatBuffer, shape: IntArray): List<RecognitionResult> {
+        val [batchSize, seqLen, vocabSize] = shape
 
         return List(batchSize) { batch ->
             val batchOffset = batch * seqLen * vocabSize
@@ -1056,12 +1043,6 @@ private class TextRecognizer(
 }
 
 private object ImageUtils {
-
-    fun toFloatArray(buffer: FloatBuffer): FloatArray {
-        val duplicate = buffer.duplicate()
-        duplicate.rewind()
-        return FloatArray(duplicate.remaining()).also(duplicate::get)
-    }
 
     fun cropTextRegion(bitmap: Bitmap, points: List<PointF>): Bitmap {
         val width = max(distance(points[0], points[1]), distance(points[2], points[3]))

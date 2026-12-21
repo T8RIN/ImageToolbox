@@ -17,17 +17,17 @@
 
 package com.t8rin.neural_tools.inpaint
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import android.graphics.Color
-import android.util.Log
+import android.os.CancellationSignal
 import androidx.core.graphics.scale
+import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
+import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
+import com.t8rin.logger.Logger
+import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.DownloadProgress
+import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.NeuralTool
-import com.t8rin.neural_tools.imageTensor
-import com.t8rin.neural_tools.openImageSession
-import com.t8rin.neural_tools.runWithOptions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -42,12 +42,13 @@ import kotlin.math.roundToInt
 
 object ScratchRemovalProcessor : NeuralTool() {
 
-    const val SCRATCH_MODEL_NAME = "scratch_detection_fp16w.onnx"
+    const val SCRATCH_MODEL_NAME = "scratch_detection_fp16w.tflite"
+    private const val CHECKSUM = "63fa06c02d410946bd7cb249fdd2f7b04561711c6f2df71a02e607171d08f3ac"
 
     val modelFile: File
         get() = File(context.filesDir, "ai_models/$SCRATCH_MODEL_NAME")
 
-    private var sessionHolder: OrtSession? = null
+    private var sessionHolder: LiteRtSession? = null
     private val detectorDownloaded = MutableStateFlow(modelFile.length() > 0L)
 
     val isDownloaded: StateFlow<Boolean> = combine(
@@ -68,7 +69,10 @@ object ScratchRemovalProcessor : NeuralTool() {
         if (modelFile.length() == 0L) {
             modelFile.parentFile?.mkdirs()
             downloader.download(
-                url = baseUrl.replace("*", "scratch-detection/$SCRATCH_MODEL_NAME"),
+                url = "$HF_ORIGIN$HF_LITERT_PATH".replace(
+                    "*",
+                    "scratch-detection/$SCRATCH_MODEL_NAME"
+                ),
                 destinationPath = modelFile.absolutePath,
                 onProgress = { send(it) }
             )
@@ -81,24 +85,24 @@ object ScratchRemovalProcessor : NeuralTool() {
     fun removeScratches(
         image: Bitmap,
         onMaskFound: () -> Unit = {},
-        runOptions: OrtSession.RunOptions? = null
+        cancellation: CancellationSignal? = null
     ): Bitmap? = runCatching {
         if (!checkModel()) return null
-        val session = sessionHolder ?: openImageSession(modelFile).also { sessionHolder = it }
-        val mask = findScratchMask(image, session, runOptions)
+        val session =
+            sessionHolder ?: LiteRtSession(modelFile, CHECKSUM).also { sessionHolder = it }
+        val mask = findScratchMask(image, session)
         try {
             onMaskFound()
             if (mask == null) image.copy(Bitmap.Config.ARGB_8888, false)
-            else LaMaProcessor.inpaint(image, mask, runOptions)
+            else LaMaProcessor.inpaint(image, mask, cancellation)
         } finally {
             mask?.recycle()
         }
-    }.onFailure { Log.e("ScratchRemovalProcessor", "removeScratches failure", it) }.getOrNull()
+    }.onFailure { it.makeLog("ScratchRemovalProcessor", Logger.Level.Error) }.getOrNull()
 
     private fun findScratchMask(
         source: Bitmap,
-        session: OrtSession,
-        runOptions: OrtSession.RunOptions?
+        session: LiteRtSession
     ): Bitmap? {
         val scale = minOf(1f, 1024f / maxOf(source.width, source.height))
         val width = (source.width * scale).roundToInt().coerceAtLeast(1)
@@ -123,18 +127,13 @@ object ScratchRemovalProcessor : NeuralTool() {
             }
         }
 
-        val hasScratch = imageTensor(input, 1, 1, inputHeight, inputWidth).use { tensor ->
-            session.runWithOptions(mapOf("input" to tensor), runOptions).use { output ->
-                val probabilities = (output[0] as OnnxTensor).floatBuffer
-                var found = false
-                for (y in 0 until height) {
-                    for (x in 0 until width) {
-                        val scratch = probabilities[y * inputWidth + x] >= 0.4f
-                        pixels[y * width + x] = if (scratch) Color.WHITE else Color.BLACK
-                        found = found || scratch
-                    }
-                }
-                found
+        val probabilities = session.run(input, intArrayOf(1, inputHeight, inputWidth, 1))
+        var hasScratch = false
+        for (y in 0 until height) {
+            for (x in 0 until width) {
+                val scratch = probabilities[y * inputWidth + x] >= 0.4f
+                pixels[y * width + x] = if (scratch) Color.WHITE else Color.BLACK
+                hasScratch = hasScratch || scratch
             }
         }
         return if (hasScratch) {

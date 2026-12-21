@@ -36,7 +36,6 @@ import com.t8rin.imagetoolbox.core.filters.domain.model.FilterValues
 import com.t8rin.imagetoolbox.core.filters.domain.model.enums.SpotHealMode
 import com.t8rin.imagetoolbox.core.settings.di.SettingsStateEntryPoint
 import com.t8rin.neural_tools.inpaint.LaMaProcessor
-import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -45,6 +44,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
 
 @RunWith(AndroidJUnit4::class)
 class SpotHealFilterTest {
@@ -54,8 +54,11 @@ class SpotHealFilterTest {
 
     @Test
     fun lamaPreviewCacheDoesNotReplaceOriginalExport() = runBlocking {
-        fixture("LaMa_dynamic.onnx").copyTo(
-            File(context.filesDir, "onnx/LaMa_dynamic.onnx").apply { parentFile?.mkdirs() },
+        fixture("LaMa_dynamic.tflite").copyTo(
+            File(
+                context.filesDir,
+                "ai_models/inpaint/LaMa_dynamic.tflite"
+            ).apply { parentFile?.mkdirs() },
             overwrite = true
         )
         val source = patternedBitmap(769, 521)
@@ -86,8 +89,11 @@ class SpotHealFilterTest {
 
     @Test
     fun lamaOptionsPreserveSizeAndSeparateExportCaches() = runBlocking {
-        fixture("LaMa_dynamic.onnx").copyTo(
-            File(context.filesDir, "onnx/LaMa_dynamic.onnx").apply { parentFile?.mkdirs() },
+        fixture("LaMa_dynamic.tflite").copyTo(
+            File(
+                context.filesDir,
+                "ai_models/inpaint/LaMa_dynamic.tflite"
+            ).apply { parentFile?.mkdirs() },
             overwrite = true
         )
         val settings = context.entryPoint<SettingsStateEntryPoint>().settingsManager

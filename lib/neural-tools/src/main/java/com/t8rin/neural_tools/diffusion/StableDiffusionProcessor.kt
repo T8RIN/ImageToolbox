@@ -17,7 +17,6 @@
 
 package com.t8rin.neural_tools.diffusion
 
-import ai.onnxruntime.OnnxTensor
 import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Canvas
@@ -33,10 +32,8 @@ import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.utils.Flavor
+import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.diffusion.dit.TransformerPipeline
-import com.t8rin.neural_tools.imageTensor
-import com.t8rin.neural_tools.openImageSession
-import com.t8rin.neural_tools.runCancellable
 import com.t8rin.neural_tools.writeRgbPlanes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -261,18 +258,14 @@ object StableDiffusionProcessor {
         val dy = height - source.height()
         val crops = if (dx == 0 && dy == 0) 1 else 3
         try {
-            return openImageSession(classifier).use { session ->
+            return LiteRtSession(classifier, nsfwModel.sha256).use { session ->
                 (0 until crops).any { index ->
                     source.offsetTo(dx * index / 2, dy * index / 2)
                     canvas.drawBitmap(this, source, target, paint)
                     scaled.writeRgbPlanes(pixels, signed = true)
-                    imageTensor(pixels, 1, 3, size, size).use { input ->
-                        session.runCancellable(mapOf("pixel_values" to input)).use {
-                            // Marqo returns logits in [NSFW, SFW] order.
-                            val logits = (it[0] as OnnxTensor).floatBuffer
-                            logits[0] >= logits[1]
-                        }
-                    }
+                    // Marqo returns logits in [NSFW, SFW] order.
+                    val logits = session.run(pixels)
+                    logits[0] >= logits[1]
                 }
             }
         } finally {

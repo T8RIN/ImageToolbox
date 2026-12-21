@@ -15,74 +15,45 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-@file:Suppress("UNCHECKED_CAST")
-
 package com.t8rin.neural_tools.bgremover
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.os.CancellationSignal
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
-import com.t8rin.neural_tools.runWithOptions
-import java.nio.FloatBuffer
 import kotlin.math.exp
 
 internal object YoloSegRemover : GenericBackgroundRemover(
-    path = "yolo11x-seg.onnx",
+    path = "yolo11x-seg.tflite",
+    liteRtChecksum = "e489e17bd98b9ae43cb8b829e9fbc989c9ece5743351df224779a9c9bf0d74a8",
     trainedSize = 1024
 ) {
     override fun removeBackground(
         image: Bitmap,
-        modelPath: String,
         trainedSize: Int?,
-        runOptions: OrtSession.RunOptions?
+        cancellation: CancellationSignal?
     ): Bitmap {
-        val session = session ?: env.createSession(
-            modelFile.absolutePath,
-            OrtSession.SessionOptions()
-        ).also {
-            this.session = it
+        cancellation?.throwIfCanceled()
+        val resized = image.scale(trainedSize!!, trainedSize)
+        val output = try {
+            runLiteRt(resized)
+        } finally {
+            if (resized !== image) resized.recycle()
         }
 
-        val resized = image.scale(
-            width = trainedSize!!,
-            height = trainedSize
-        )
-
-        val input = bitmapToFloatBuffer(resized)
-
-        val tensor = OnnxTensor.createTensor(
-            env,
-            input,
-            longArrayOf(
-                1,
-                3,
-                trainedSize.toLong(),
-                trainedSize.toLong()
-            )
-        )
-
-        val [det, proto] = tensor.use {
-            val inputs = mapOf(session.inputNames.first() to tensor)
-            session.runWithOptions(inputs, runOptions).use { outputs ->
-                @Suppress("UNCHECKED_CAST")
-                Pair(
-                    outputs[0].value as Array<Array<FloatArray>>,
-                    outputs[1].value as Array<Array<Array<FloatArray>>>
-                )
-            }
-        }
-
+        cancellation?.throwIfCanceled()
         val resultMask = processSegmentation(
-            det = det[0],
-            proto = proto[0],
+            output = output,
             width = image.width,
             height = image.height
         )
 
-        return applyMask(image, resultMask)
+        return try {
+            applyMask(image, resultMask)
+        } finally {
+            resultMask.recycle()
+        }
     }
 
     private data class Detection(
@@ -124,24 +95,26 @@ internal object YoloSegRemover : GenericBackgroundRemover(
     }
 
     private fun processSegmentation(
-        det: Array<FloatArray>,
-        proto: Array<Array<FloatArray>>,
+        output: FloatArray,
         width: Int,
         height: Int
     ): Bitmap {
         val protoChannels = 32
-        val protoH = proto[0].size
-        val protoW = proto[0][0].size
+        val protoH = 256
+        val protoW = 256
+        val count = 21_504
+        // The export packs [116, count] detections followed by [32, 256, 256] prototypes.
+        val protoOffset = 116 * count
+        check(output.size == protoOffset + protoChannels * protoW * protoH)
 
         val candidates = mutableListOf<Detection>()
-        val count = det[0].size
 
         for (i in 0 until count) {
             var bestClass = -1
             var bestScore = 0f
 
             for (c in 4 until 84) {
-                val score = det[c][i]
+                val score = output[c * count + i]
                 if (score > bestScore) {
                     bestScore = score
                     bestClass = c - 4
@@ -151,13 +124,13 @@ internal object YoloSegRemover : GenericBackgroundRemover(
             if (bestScore < 0.45f) continue
 
             candidates += Detection(
-                cx = det[0][i],
-                cy = det[1][i],
-                w = det[2][i],
-                h = det[3][i],
+                cx = output[i],
+                cy = output[count + i],
+                w = output[2 * count + i],
+                h = output[3 * count + i],
                 score = bestScore,
                 classId = bestClass,
-                coeffs = FloatArray(32) { k -> det[84 + k][i] }
+                coeffs = FloatArray(protoChannels) { k -> output[(84 + k) * count + i] }
             )
         }
 
@@ -187,7 +160,7 @@ internal object YoloSegRemover : GenericBackgroundRemover(
                     var sum = 0f
 
                     for (k in 0 until protoChannels) {
-                        sum += d.coeffs[k] * proto[k][y][x]
+                        sum += d.coeffs[k] * output[protoOffset + (k * protoH + y) * protoW + x]
                     }
 
                     val v = 1f / (1f + exp(-sum))
@@ -305,52 +278,4 @@ internal object YoloSegRemover : GenericBackgroundRemover(
             Bitmap.Config.ARGB_8888
         )
     }
-
-    private fun bitmapToFloatBuffer(
-        bitmap: Bitmap
-    ): FloatBuffer {
-
-        val pixels = IntArray(
-            trainedSize!! * trainedSize
-        )
-
-        bitmap.getPixels(
-            pixels,
-            0,
-            trainedSize,
-            0,
-            0,
-            trainedSize,
-            trainedSize
-        )
-
-        val buffer = FloatBuffer.allocate(
-            3 * trainedSize * trainedSize
-        )
-
-        var r = 0
-        var g = trainedSize * trainedSize
-        var b = trainedSize * trainedSize * 2
-
-        for (p in pixels) {
-
-            buffer.put(
-                r++,
-                Color.red(p) / 255f
-            )
-
-            buffer.put(
-                g++,
-                Color.green(p) / 255f
-            )
-
-            buffer.put(
-                b++,
-                Color.blue(p) / 255f
-            )
-        }
-
-        return buffer
-    }
-
 }

@@ -25,9 +25,7 @@ android.namespace = "com.t8rin.neural_tools"
 dependencies {
     api(projects.core.domain)
     implementation(projects.core.utils)
-    api(libs.onnx.runtime)
-    implementation(libs.onnx.genai)
-    implementation(libs.trickle)
+    api(libs.toolbox.liteRt)
     implementation(libs.aire)
     implementation(libs.opencv)
     implementation(libs.tesseract)

@@ -15,168 +15,107 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-@file:Suppress("UNCHECKED_CAST")
-
 package com.t8rin.imagetoolbox.feature.ai_tools.data
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtSession
-import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
+import android.os.Build
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
-import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
 import com.t8rin.imagetoolbox.core.domain.saving.track
 import com.t8rin.imagetoolbox.core.domain.saving.updateProgress
+import com.t8rin.imagetoolbox.feature.ai_tools.data.model.ImageTensor
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.ModelInfo
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.TensorSize
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.Tile
-import com.t8rin.imagetoolbox.feature.ai_tools.data.model.TileFiles
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.TileGrid
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.AiExtensions.LOG_TAG
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.AiExtensions.OPAQUE
-import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.appendControlInputs
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.clamp255
-import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.createInputTensor
-import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.extractOutputArray
-import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.fitToTensorSize
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.mixColors
-import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.readModelInput
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.smoothStep
+import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.toModelInput
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
 import com.t8rin.logger.makeLog
-import com.t8rin.neural_tools.runCancellable
-import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.atomicfu.atomic
+import com.t8rin.neural_tools.LiteRtSession
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.io.FileOutputStream
 import javax.inject.Inject
 import kotlin.math.roundToInt
 
 internal class AiProcessor @Inject constructor(
-    @ApplicationContext private val context: Context,
     private val service: KeepAliveService,
-    dispatchersHolder: DispatchersHolder,
-    resourceManager: ResourceManager
-) : DispatchersHolder by dispatchersHolder, ResourceManager by resourceManager {
-
-    private val chunksDir: File
-        get() = File(context.cacheDir, "processing_chunks").apply(File::mkdirs)
+    dispatchersHolder: DispatchersHolder
+) : DispatchersHolder by dispatchersHolder {
 
     suspend fun processImage(
-        session: OrtSession,
+        session: LiteRtSession,
         inputBitmap: Bitmap,
         model: NeuralModel,
         params: NeuralParams,
-        listener: AiProgressListener
+        listener: AiProgressListener,
+        tensors: Pair<ImageTensor, ImageTensor>? = null
     ): Bitmap? = withContext(defaultDispatcher) {
-        service.track(
-            onCancel = {
-                "Processing was cancelled; dropping temporary tiles".makeLog(LOG_TAG)
-                chunksDir.deleteRecursively()
-            },
-            action = {
-                renderBitmap(
-                    session = session,
-                    source = inputBitmap,
-                    listener = object : AiProgressListener {
-                        override fun onError(error: String) {
-                            listener.onError(error)
-                        }
-
-                        override fun onProgress(currentChunkIndex: Int, totalChunks: Int) {
-                            listener.onProgress(
-                                currentChunkIndex = currentChunkIndex,
-                                totalChunks = totalChunks
-                            )
-
-                            if (totalChunks > 0) {
-                                service.updateProgress(
-                                    done = currentChunkIndex,
-                                    total = totalChunks
-                                )
-                            }
-                        }
-                    },
-                    info = ModelInfo(
-                        strength = params.strength,
-                        session = session,
-                        chunkSize = params.chunkSize,
-                        overlap = params.overlap,
-                        model = model,
-                        disableChunking = !params.enableChunking
-                    ),
-                    parallelWorkers = if (model.fixedTileSize == null) params.parallelWorkers else 1
+        service.track {
+            val info = ModelInfo(
+                strength = params.strength,
+                chunkSize = params.chunkSize,
+                overlap = params.overlap,
+                model = model,
+                disableChunking = !params.enableChunking,
+                tensors = tensors
+            )
+            val started = System.nanoTime()
+            renderBitmap(inputBitmap, session, info, params.parallelWorkers, listener).also {
+                val elapsed = (System.nanoTime() - started) / 1_000_000
+                "Processed ${model.name} ${inputBitmap.width}×${inputBitmap.height} in $elapsed ms".makeLog(
+                    LOG_TAG
                 )
             }
-        )
-    }
-
-    private suspend fun renderBitmap(
-        session: OrtSession,
-        source: Bitmap,
-        listener: AiProgressListener,
-        info: ModelInfo,
-        parallelWorkers: Int,
-    ): Bitmap = withContext(defaultDispatcher) {
-        ensureActive()
-
-        val tileLimit = info.tileLimit
-
-        if (source.width > tileLimit || source.height > tileLimit) {
-            renderByTiles(
-                session = session,
-                source = source,
-                listener = listener,
-                info = info,
-                tileLimit = tileLimit,
-                requestedWorkers = parallelWorkers
-            )
-        } else {
-            renderSingleBitmap(
-                session = session,
-                source = source,
-                info = info
-            )
         }
     }
 
-    private suspend fun renderSingleBitmap(
-        session: OrtSession,
+    private suspend fun renderBitmap(
         source: Bitmap,
-        info: ModelInfo
+        session: LiteRtSession,
+        info: ModelInfo,
+        parallelWorkers: Int,
+        listener: AiProgressListener
     ): Bitmap {
-        val ratio =
-            info.maxImageSide?.let { minOf(1f, it.toFloat() / maxOf(source.width, source.height)) }
-                ?: 1f
-        val workingCopy = if (ratio < 1f) source.scale(
-            (source.width * ratio).roundToInt().coerceAtLeast(1),
-            (source.height * ratio).roundToInt().coerceAtLeast(1)
-        ) else source.copy(Bitmap.Config.ARGB_8888, true)
+        val ratio = info.maxImageSide?.let {
+            minOf(1f, it.toFloat() / maxOf(source.width, source.height))
+        } ?: 1f
+        val workingCopy = when {
+            ratio < 1f -> source.scale(
+                (source.width * ratio).roundToInt().coerceAtLeast(1),
+                (source.height * ratio).roundToInt().coerceAtLeast(1)
+            )
+
+            Build.VERSION.SDK_INT >= 26 && source.config == Bitmap.Config.HARDWARE ->
+                source.copy(Bitmap.Config.ARGB_8888, false)
+
+            else -> source
+        }
 
         return try {
-            val result = runModelOnBitmap(
+            val result = processTiles(
+                source = workingCopy,
                 session = session,
-                bitmap = workingCopy,
                 info = info,
-                preserveAlpha = ratio == 1f
+                parallelWorkers = parallelWorkers,
+                preserveAlpha = ratio == 1f && workingCopy.hasAlpha(),
+                listener = listener
             )
             if (ratio == 1f) result else try {
                 val bounds = Rect(0, 0, source.width, source.height)
@@ -197,413 +136,166 @@ internal class AiProcessor @Inject constructor(
         }
     }
 
-    private suspend fun renderByTiles(
-        session: OrtSession,
+    private suspend fun processTiles(
         source: Bitmap,
-        listener: AiProgressListener,
+        session: LiteRtSession,
         info: ModelInfo,
-        tileLimit: Int,
-        requestedWorkers: Int
-    ): Bitmap = withContext(defaultDispatcher) {
+        parallelWorkers: Int,
+        preserveAlpha: Boolean,
+        listener: AiProgressListener
+    ): Bitmap = coroutineScope {
         val grid = TileGrid.from(
             imageWidth = source.width,
             imageHeight = source.height,
-            tileLimit = tileLimit,
+            tileLimit = info.tileLimit,
             overlap = info.overlap
         )
-
-        listOf(
-            "Tile mode ${source.width}x${source.height}",
-            "limit=$tileLimit",
-            "step=${grid.step}",
-            "grid=${grid.columns}x${grid.rows}",
-            "overlap=${info.overlap}"
-        ).joinToString().makeLog(LOG_TAG)
-
-        val tiles = grid.tiles { index ->
-            TileFiles(
-                input = File(chunksDir, "ai_tile_$index.png"),
-                output = File(chunksDir, "ai_tile_${index}_out.png")
-            )
-        }
-
+        val tiles = grid.tiles()
+        val scale = info.scaleFactor
+        val workers = resolveParallelWorkers(parallelWorkers)
+        val largest = tiles.first().area
+        val tensor = info.tensorSizeFor(TensorSize(largest.width, largest.height))
+        val pixels = IntArray(tensor.pixelCount)
+        val input = FloatArray(tensor.pixelCount * info.inputChannels)
+        val output = IntArray(largest.width * largest.height * scale * scale)
+        val result = createBitmap(source.width * scale, source.height * scale)
         try {
-            writeSourceTiles(
-                source = source,
-                tiles = tiles
-            )
-
-            "Stored ${tiles.size} tile(s) for AI processing".makeLog(LOG_TAG)
             if (tiles.size > 1) {
+                "Grid ${grid.columns}x${grid.rows}, overlap=${info.overlap}, workers=$workers".makeLog(
+                    LOG_TAG
+                )
                 listener.onProgress(0, tiles.size)
             }
 
-            processTiles(
-                session = session,
-                tiles = tiles,
-                info = info,
-                listener = listener,
-                requestedWorkers = requestedWorkers
-            )
-
-            composeTiles(
-                tiles = tiles,
-                imageSize = TensorSize(source.width, source.height),
-                overlap = info.overlap,
-                scaleFactor = info.scaleFactor
-            )
-        } finally {
-            chunksDir.deleteRecursively()
-        }
-    }
-
-    private suspend fun processTiles(
-        session: OrtSession,
-        tiles: List<Tile>,
-        info: ModelInfo,
-        listener: AiProgressListener,
-        requestedWorkers: Int
-    ) = coroutineScope {
-        val workers = resolveParallelWorkers(
-            requestedWorkers = requestedWorkers,
-            tileCount = tiles.size
-        )
-
-        listOf(
-            "Processing ${tiles.size} tile(s)",
-            "workers=$workers",
-            "requested=$requestedWorkers"
-        ).joinToString().makeLog(LOG_TAG)
-
-        val completedTiles = atomic(0)
-
-        suspend fun processTile(tile: Tile) {
-            this@coroutineScope.ensureActive()
-            transformStoredTile(
-                session = session,
-                tile = tile,
-                info = info
-            )
-
-            if (tiles.size > 1) {
-                listener.onProgress(
-                    currentChunkIndex = completedTiles.incrementAndGet(),
-                    totalChunks = tiles.size
-                )
-            }
-        }
-
-        if (workers <= 1) {
-            tiles.forEach { tile ->
-                processTile(tile)
-            }
-        } else {
-            val gate = Semaphore(workers)
-
-            tiles.forEach { tile ->
-                launch {
-                    gate.withPermit {
-                        processTile(tile)
-                    }
-                }
-            }
-        }
-    }
-
-    private suspend fun writeSourceTiles(
-        source: Bitmap,
-        tiles: List<Tile>,
-    ) = coroutineScope {
-        tiles.forEach { tile ->
-            ensureActive()
-            val extracted = Bitmap.createBitmap(
-                source,
-                tile.area.x,
-                tile.area.y,
-                tile.area.width,
-                tile.area.height
-            )
-
-            try {
-                savePng(
-                    bitmap = extracted,
-                    file = tile.files.input
-                )
-            } finally {
-                extracted.recycle()
-            }
-        }
-    }
-
-    private suspend fun transformStoredTile(
-        session: OrtSession,
-        tile: Tile,
-        info: ModelInfo
-    ) {
-        val tileBitmap = loadBitmap(
-            file = tile.files.input,
-            label = "tile ${tile.index}"
-        )
-
-        val transformed = try {
-            runModelOnBitmap(
-                session = session,
-                bitmap = tileBitmap,
-                info = info
-            )
-        } finally {
-            tileBitmap.recycle()
-        }
-
-        try {
-            savePng(
-                bitmap = transformed,
-                file = tile.files.output
-            )
-            withContext(ioDispatcher) {
-                tile.files.input.delete()
-            }
-        } finally {
-            transformed.recycle()
-        }
-    }
-
-    private suspend fun composeTiles(
-        tiles: List<Tile>,
-        imageSize: TensorSize,
-        overlap: Int,
-        scaleFactor: Int
-    ): Bitmap = withContext(defaultDispatcher) {
-        val outputSize = imageSize.scaledBy(scaleFactor)
-        val result = createBitmap(outputSize.width, outputSize.height)
-
-        tiles.forEach { tile ->
-            ensureActive()
-            val tileBitmap = loadBitmap(
-                file = tile.files.output,
-                label = "processed tile ${tile.index}"
-            )
-
-            try {
-                drawTile(
-                    result = result,
-                    tileBitmap = tileBitmap,
-                    tile = tile,
-                    overlap = overlap,
-                    scaleFactor = scaleFactor
-                )
-            } finally {
-                tileBitmap.recycle()
-            }
-        }
-
-        result
-    }
-
-    private suspend fun runModelOnBitmap(
-        session: OrtSession,
-        bitmap: Bitmap,
-        info: ModelInfo,
-        preserveAlpha: Boolean = true
-    ): Bitmap = withContext(defaultDispatcher) {
-        ensureActive()
-
-        val sourceSize = TensorSize(bitmap.width, bitmap.height)
-        val tensorSize = info.tensorSizeFor(sourceSize)
-        val tensorBitmap = bitmap.fitToTensorSize(target = tensorSize)
-        val alpha =
-            if (preserveAlpha && bitmap.hasAlpha()) FloatArray(tensorSize.pixelCount) else null
-        val inputFloats = tensorBitmap.bitmap.readModelInput(
-            channels = info.inputChannels,
-            alpha = alpha
-        )
-        val inputShape = longArrayOf(
-            1,
-            info.inputChannels.toLong(),
-            tensorSize.height.toLong(),
-            tensorSize.width.toLong()
-        )
-        val tensors = linkedMapOf<String, OnnxTensor>()
-
-        try {
-            tensors[info.inputName] = createInputTensor(
-                data = inputFloats,
-                shape = inputShape,
-                fp16 = info.isFp16
-            )
-            appendControlInputs(
-                destination = tensors,
-                info = info
-            )
-
-            session.runCancellable(tensors).use { result ->
-                val modelOutputSize = tensorSize.scaledBy(info.scaleFactor)
-                val [outputFloats, actualChannels] = extractOutputArray(
-                    output = result[0] as OnnxTensor,
-                    channels = info.outputChannels,
-                    h = modelOutputSize.height,
-                    w = modelOutputSize.width
-                )
-
-                val rendered = renderModelOutput(
-                    values = outputFloats,
-                    channels = actualChannels,
-                    outputSize = modelOutputSize,
-                    sourceSize = tensorSize,
-                    alpha = alpha,
-                    scaleFactor = info.scaleFactor
-                )
-
-                if (tensorSize == sourceSize) {
-                    rendered
-                } else {
-                    val cropSize = sourceSize.scaledBy(info.scaleFactor)
-                    Bitmap.createBitmap(
-                        rendered,
-                        0,
-                        0,
-                        cropSize.width,
-                        cropSize.height
-                    ).also {
-                        rendered.recycle()
-                    }
-                }
-            }
-        } finally {
-            tensors.values.forEach(OnnxTensor::close)
-            if (tensorBitmap.recycleAfterUse) {
-                tensorBitmap.bitmap.recycle()
-            }
-        }
-    }
-
-    private suspend fun renderModelOutput(
-        values: FloatArray,
-        channels: Int,
-        outputSize: TensorSize,
-        sourceSize: TensorSize,
-        alpha: FloatArray?,
-        scaleFactor: Int
-    ): Bitmap = coroutineScope {
-        val pixels = IntArray(outputSize.pixelCount)
-        val planeSize = outputSize.pixelCount
-
-        for (index in pixels.indices) {
-            ensureActive()
-            val alphaValue = alpha?.let {
-                val sourceY = ((index / outputSize.width) / scaleFactor)
-                    .coerceIn(0, sourceSize.height - 1)
-                val sourceX = ((index % outputSize.width) / scaleFactor)
-                    .coerceIn(0, sourceSize.width - 1)
-                (it[sourceY * sourceSize.width + sourceX] * OPAQUE).roundToInt().coerceIn(0, OPAQUE)
-            } ?: OPAQUE
-
-            pixels[index] = if (channels == 1) {
-                val gray = clamp255(values[index] * OPAQUE)
-                Color.argb(alphaValue, gray, gray, gray)
-            } else {
-                Color.argb(
-                    alphaValue,
-                    clamp255(values[index] * OPAQUE),
-                    clamp255(values[planeSize + index] * OPAQUE),
-                    clamp255(values[planeSize * 2 + index] * OPAQUE)
-                )
-            }
-        }
-
-        createBitmap(outputSize.width, outputSize.height).apply {
-            setPixels(pixels, 0, outputSize.width, 0, 0, outputSize.width, outputSize.height)
-        }
-    }
-
-    private suspend fun drawTile(
-        result: Bitmap,
-        tileBitmap: Bitmap,
-        tile: Tile,
-        overlap: Int,
-        scaleFactor: Int
-    ) = withContext(defaultDispatcher) {
-        val targetX = tile.area.x * scaleFactor
-        val targetY = tile.area.y * scaleFactor
-        val blendWidth = overlap * scaleFactor
-        val shouldBlendLeft = tile.position.column > 0
-        val shouldBlendTop = tile.position.row > 0
-
-        if (!shouldBlendLeft && !shouldBlendTop) {
-            Canvas(result).drawBitmap(tileBitmap, targetX.toFloat(), targetY.toFloat(), null)
-            return@withContext
-        }
-
-        val width = tileBitmap.width
-        val height = tileBitmap.height
-        val existing = IntArray(width * height)
-        val incoming = IntArray(width * height)
-
-        try {
-            result.getPixels(existing, 0, width, targetX, targetY, width, height)
-        } catch (_: Throwable) {
-            Canvas(result).drawBitmap(tileBitmap, targetX.toFloat(), targetY.toFloat(), null)
-            return@withContext
-        }
-
-        tileBitmap.getPixels(incoming, 0, width, 0, 0, width, height)
-
-        for (localY in 0 until height) {
-            for (localX in 0 until width) {
+            for (tile in tiles) {
                 ensureActive()
+                val area = tile.area
+                val size = info.tensorSizeFor(TensorSize(area.width, area.height))
+                source.getPixels(pixels, 0, size.width, area.x, area.y, area.width, area.height)
+                if (size.width > area.width) {
+                    for (y in 0 until area.height) {
+                        val end = y * size.width + area.width
+                        pixels.fill(pixels[end - 1], end, (y + 1) * size.width)
+                    }
+                }
+                if (size.height > area.height) {
+                    val end = area.height * size.width
+                    for (y in area.height until size.height) {
+                        pixels.copyInto(pixels, y * size.width, end - size.width, end)
+                    }
+                }
 
-                val mixLeft = shouldBlendLeft && localX < blendWidth
-                val mixTop = shouldBlendTop && localY < blendWidth
-                if (!mixLeft && !mixTop) continue
+                val data = if (input.size == size.pixelCount * info.inputChannels) {
+                    input
+                } else FloatArray(size.pixelCount * info.inputChannels)
+                pixels.toModelInput(size, info.inputChannels, info.interleavedInput, data)
+                val values = session.run(
+                    input = data,
+                    shape = info.inputShape(size),
+                    control = info.control,
+                    inputName = info.inputName
+                )
+                result.writeTile(
+                    tile = tile,
+                    info = info,
+                    size = size,
+                    alpha = pixels.takeIf { preserveAlpha },
+                    values = values,
+                    output = output,
+                    workers = workers
+                )
 
-                val blend = minOf(
-                    if (mixLeft) smoothStep(localX, blendWidth) else 1f,
-                    if (mixTop) smoothStep(localY, blendWidth) else 1f
-                )
-                val index = localY * width + localX
-                incoming[index] = mixColors(
-                    from = existing[index],
-                    to = incoming[index],
-                    amount = blend
-                )
+                if (tiles.size > 1) {
+                    val done = tile.index + 1
+                    listener.onProgress(done, tiles.size)
+                    service.updateProgress(done = done, total = tiles.size)
+                }
+            }
+            result
+        } catch (error: Throwable) {
+            result.recycle()
+            throw error
+        }
+    }
+
+    private suspend fun Bitmap.writeTile(
+        tile: Tile,
+        info: ModelInfo,
+        size: TensorSize,
+        alpha: IntArray?,
+        values: FloatArray,
+        output: IntArray,
+        workers: Int
+    ) = coroutineScope {
+        val scale = info.scaleFactor
+        val tensor = size.scaledBy(scale)
+        val plane = tensor.pixelCount
+        val channels = info.outputChannels
+        check(values.size == plane * channels)
+
+        val targetX = tile.area.x * scale
+        val targetY = tile.area.y * scale
+        val width = tile.area.width * scale
+        val height = tile.area.height * scale
+        val overlap = info.overlap * scale
+        val top = if (tile.position.row > 0) minOf(overlap, height) else 0
+        val left = if (tile.position.column > 0) minOf(overlap, width) else 0
+        if (top > 0) getPixels(output, 0, width, targetX, targetY, width, top)
+        if (left > 0 && height > top) {
+            getPixels(output, top * width, width, targetX, targetY + top, left, height - top)
+        }
+
+        val step = if (info.interleavedOutput) channels else 1
+        val stride = if (info.interleavedOutput) 1 else plane
+        val rows = (height + workers - 1) / workers
+        coroutineScope {
+            for (start in 0 until height step rows) {
+                launch {
+                    val end = minOf(start + rows, height)
+                    for (y in start until end) {
+                        ensureActive()
+                        val alphaRow = y / scale * size.width
+                        val row = y * width
+                        val topWeight = if (y < top) smoothStep(y, overlap) else 1f
+                        var offset = y * tensor.width * step
+                        for (x in 0 until width) {
+                            val a =
+                                if (alpha == null) OPAQUE else alpha[alphaRow + x / scale] ushr 24
+                            val red = clamp255(values[offset] * OPAQUE)
+                            val color = if (channels == 1) {
+                                Color.argb(a, red, red, red)
+                            } else {
+                                Color.argb(
+                                    a,
+                                    red,
+                                    clamp255(values[offset + stride] * OPAQUE),
+                                    clamp255(values[offset + 2 * stride] * OPAQUE)
+                                )
+                            }
+                            val index = row + x
+                            output[index] = if (x < left || y < top) {
+                                val weight = if (x < left) minOf(
+                                    topWeight,
+                                    smoothStep(x, overlap)
+                                ) else topWeight
+                                mixColors(output[index], color, weight)
+                            } else color
+                            offset += step
+                        }
+                    }
+                }
             }
         }
-
-        result.setPixels(incoming, 0, width, targetX, targetY, width, height)
+        setPixels(output, 0, width, targetX, targetY, width, height)
     }
 
-    private fun resolveParallelWorkers(
-        requestedWorkers: Int,
-        tileCount: Int
-    ): Int {
-        val detectedCores = Runtime.getRuntime().availableProcessors().coerceAtLeast(1)
-        val workers = if (requestedWorkers <= 0) {
-            when {
-                detectedCores >= 8 -> 4
-                detectedCores >= 6 -> 2
-                else -> 1
-            }
-        } else {
-            requestedWorkers
-        }
-
-        return workers.coerceIn(1, minOf(detectedCores, tileCount.coerceAtLeast(1)))
-    }
-
-    private suspend fun savePng(
-        bitmap: Bitmap,
-        file: File
-    ) = withContext(ioDispatcher) {
-        FileOutputStream(file).use { stream ->
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+    private fun resolveParallelWorkers(requestedWorkers: Int): Int {
+        val cores = Runtime.getRuntime().availableProcessors().coerceAtLeast(1)
+        return when {
+            requestedWorkers > 0 -> minOf(cores, requestedWorkers)
+            cores >= 8 -> 4
+            cores >= 6 -> 2
+            else -> 1
         }
     }
-
-    private suspend fun loadBitmap(
-        file: File,
-        label: String
-    ): Bitmap = withContext(ioDispatcher) {
-        BitmapFactory.decodeFile(file.absolutePath)
-    } ?: error("Could not read $label")
-
 }

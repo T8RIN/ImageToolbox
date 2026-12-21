@@ -221,7 +221,7 @@ internal fun AiToolsControls(component: AiToolsComponent) {
             )
         }
     }
-    if ((isChunkable && fixedTileSize == null) || isDiffusion) {
+    if (isChunkable || isDiffusion) {
         Spacer(Modifier.height(8.dp))
         val workerLimit = remember {
             Runtime.getRuntime().availableProcessors().coerceAtLeast(1)

@@ -17,12 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.assistant
 
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.genai.GenAI
-import ai.onnxruntime.genai.Generator
-import ai.onnxruntime.genai.GeneratorParams
-import ai.onnxruntime.genai.Model
-import ai.onnxruntime.genai.Tokenizer
 import android.os.Debug
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -73,8 +67,8 @@ class AssistantMaxModelInstrumentedTest {
             val staging = directory.resolve(".${variant.id}.download")
             check(staging.mkdirs() || staging.isDirectory)
             val orphanNames = listOf(
-                "model.onnx.data.interrupted.download",
-                ".download-model.onnx.data.interrupted.tmp"
+                "model.litertlm.interrupted.download",
+                ".download-model.litertlm.interrupted.tmp"
             )
             orphanNames.forEach { staging.resolve(it).writeText("interrupted") }
             models.download(variant) {
@@ -269,93 +263,19 @@ class AssistantMaxModelInstrumentedTest {
             report.put("pssBeforeKb", Debug.getPss())
             println("AssistantMax native=model start")
             try {
-                OrtEnvironment.getEnvironment().setTelemetry(false)
-                GenAI.setTelemetry(false)
-                report.put("environmentSeconds", secondsSince(started))
-                val modelStarted = System.nanoTime()
-                Model(
-                    File(
-                        app.filesDir,
-                        "ai_models/assistant/${variant.id}"
-                    ).absolutePath
-                ).use { model ->
-                    report.put("modelInitSeconds", secondsSince(modelStarted))
-                    println("AssistantMax native=model ready seconds=${secondsSince(modelStarted)}")
-                    currentCoroutineContext().ensureActive()
-                    val tokenizerStarted = System.nanoTime()
-                    Tokenizer(model).use { tokenizer ->
-                        report.put("tokenizerInitSeconds", secondsSince(tokenizerStarted))
-                        val tokenCounts = JSONObject()
-                        report.put("promptTokens", tokenCounts)
-                        prompts.forEach { [name, input] ->
-                            tokenizer.encode(input).use { tokens ->
-                                counts[name] = tokens.getSequence(0).size
-                                tokenCounts.put(name, counts.getValue(name))
-                            }
-                        }
-                        println("AssistantMax native=tokenizer ready promptTokens=$tokenCounts")
-                        val generationStarted = System.nanoTime()
-                        tokenizer.encode(prompts.getValue("hi")).use { tokens ->
-                            report.put("encodeSeconds", secondsSince(generationStarted))
-                            val paramsStarted = System.nanoTime()
-                            GeneratorParams(model).use { params ->
-                                params.setSearchOption(
-                                    "max_length",
-                                    (counts.getValue("hi") + 16).toDouble()
-                                )
-                                params.setSearchOption("do_sample", false)
-                                report.put("paramsSeconds", secondsSince(paramsStarted))
-                                val generatorStarted = System.nanoTime()
-                                Generator(model, params).use { generator ->
-                                    report.put(
-                                        "generatorInitSeconds",
-                                        secondsSince(generatorStarted)
-                                    )
-                                    println("AssistantMax native=prefill start")
-                                    val prefillStarted = System.nanoTime()
-                                    generator.appendTokenSequences(tokens)
-                                    report.put("prefillSeconds", secondsSince(prefillStarted))
-                                    tokenizer.createStream().use { stream ->
-                                        val eos = tokenizer.eosTokenIds.toSet()
-                                        val output = StringBuilder()
-                                        var emittedTokens = generator.tokenCount()
-                                        var outputTokens = 0
-                                        var firstTokenNanos = 0L
-                                        var lastTokenNanos = 0L
-                                        while (!generator.isDone && outputTokens < 16) {
-                                            currentCoroutineContext().ensureActive()
-                                            generator.generateNextToken()
-                                            val count = generator.tokenCount()
-                                            if (count == emittedTokens) continue
-                                            emittedTokens = count
-                                            val token = generator.getLastTokenInSequence(0)
-                                            if (token in eos) continue
-                                            val now = System.nanoTime()
-                                            if (firstTokenNanos == 0L) {
-                                                firstTokenNanos = now
-                                                report.put(
-                                                    "firstTokenSeconds",
-                                                    (now - generationStarted) / 1e9
-                                                )
-                                            }
-                                            lastTokenNanos = now
-                                            outputTokens++
-                                            output.append(stream.decode(token))
-                                        }
-                                        val decodeSeconds = (lastTokenNanos - firstTokenNanos) / 1e9
-                                        report.put("outputTokens", outputTokens)
-                                            .put("decodeSeconds", decodeSeconds)
-                                            .put(
-                                                "decodeTokensPerSecond",
-                                                if (decodeSeconds > 0) (outputTokens - 1) / decodeSeconds else 0.0
-                                            )
-                                            .put("reply", output.toString())
-                                            .put("pssDuringKb", Debug.getPss())
-                                    }
-                                }
-                            }
-                        }
+                val folder = File(app.filesDir, "ai_models/assistant/${variant.id}")
+                folder.openAssistantEngine().use { engine ->
+                    report.put("modelInitSeconds", secondsSince(started))
+                    val tokenCounts = JSONObject()
+                    prompts.forEach { [name, input] ->
+                        currentCoroutineContext().ensureActive()
+                        val count = if (name == "hi") {
+                            engine.profileGeneration(input, report)
+                        } else engine.profileGeneration(input, JSONObject(), 1)
+                        counts[name] = count
+                        tokenCounts.put(name, count)
                     }
+                    report.put("promptTokens", tokenCounts)
                 }
                 counts
             } catch (failure: Throwable) {

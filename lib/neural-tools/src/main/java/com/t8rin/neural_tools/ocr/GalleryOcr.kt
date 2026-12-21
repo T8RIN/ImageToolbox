@@ -17,17 +17,17 @@
 
 package com.t8rin.neural_tools.ocr
 
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
+import android.os.Build
 import android.os.SystemClock
 import androidx.core.graphics.createBitmap
 import com.googlecode.tesseract.android.TessBaseAPI
 import com.googlecode.tesseract.android.TessBaseAPI.PageSegMode.PSM_SINGLE_LINE
+import com.t8rin.neural_tools.openLiteRtInterpreter
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
@@ -37,6 +37,7 @@ import org.opencv.core.Core
 import org.opencv.core.Mat
 import org.opencv.core.Scalar
 import org.opencv.imgproc.Imgproc
+import org.tensorflow.lite.Interpreter
 import java.io.Closeable
 import java.io.File
 import java.text.Normalizer
@@ -78,7 +79,7 @@ class GalleryOcr(private val models: GalleryOcrModels) : Closeable {
             val width = (image.width * scale).roundToInt().coerceAtLeast(1)
             val height = (image.height * scale).roundToInt().coerceAtLeast(1)
             if (scale == 1.0 && image.config == Bitmap.Config.ARGB_8888 &&
-                !image.hasAlpha() && image.colorSpace?.isSrgb == true
+                !image.hasAlpha() && (Build.VERSION.SDK_INT < 26 || image.colorSpace?.isSrgb == true)
             ) {
                 Utils.bitmapToMat(image, source)
             } else {
@@ -191,7 +192,7 @@ class GalleryOcr(private val models: GalleryOcrModels) : Closeable {
     ): String? {
         val bordered = Mat()
         val bitmap =
-            Bitmap.createBitmap(crop.cols() + 16, crop.rows() + 16, Bitmap.Config.ARGB_8888)
+            createBitmap(crop.cols() + 16, crop.rows() + 16)
         try {
             Core.copyMakeBorder(crop, bordered, 8, 8, 8, 8, Core.BORDER_CONSTANT, Scalar(255.0))
             Utils.matToBitmap(bordered, bitmap)
@@ -230,15 +231,9 @@ class GalleryOcr(private val models: GalleryOcrModels) : Closeable {
 
         private val openCvReady by lazy(OpenCVLoader::initLocal)
 
-        private fun openSession(model: File): OrtSession {
+        private fun openSession(model: File): Interpreter {
             check(openCvReady) { "Could not load OpenCV" }
-            return OrtSession.SessionOptions().use {
-                it.setIntraOpNumThreads(1)
-                it.setInterOpNumThreads(1)
-                it.setCPUArenaAllocator(false)
-                it.addConfigEntry("mlas.disable_kleidiai", "1")
-                OrtEnvironment.getEnvironment().createSession(model.absolutePath, it)
-            }
+            return openLiteRtInterpreter(model, threads = 1)
         }
     }
 }

@@ -18,6 +18,7 @@
 package com.t8rin.neural_tools.bgremover
 
 internal object MODNetBackgroundRemover : GenericBackgroundRemover(
-    path = "modnet_portrait_matting.onnx",
+    path = "modnet_portrait_matting.tflite",
+    liteRtChecksum = "dca36ec99cd582700b807532d2e4c3d1a95468d89460014843fd7b0cb6e7ca1c",
     trainedSize = 512
 )

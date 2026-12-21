@@ -112,8 +112,8 @@ internal fun SpotHealParamsSelector(
             mutableStateOf(settingsState.spotHealMode == 1)
         }
         val filePicker = rememberFilePicker { uri: Uri ->
-            if (uri.filename()?.endsWith(".onnx", ignoreCase = true) != true) {
-                AppToastHost.showFailureToast(R.string.only_lama_onnx_model)
+            if (uri.filename()?.endsWith(".tflite", ignoreCase = true) != true) {
+                AppToastHost.showFailureToast(R.string.only_lama_litert_model)
             } else if (modelJob == null && downloadJob == null) {
                 modelJob = scope.launch {
                     try {

@@ -18,6 +18,7 @@
 package com.t8rin.neural_tools.bgremover
 
 internal object InSPyReNetBackgroundRemover : GenericBackgroundRemover(
-    path = "onnx/bgremove/inspyrenet.onnx",
+    path = "bgremove/inspyrenet.tflite",
+    liteRtChecksum = "fab3b5c14ff6a77efaeddc73f9cbb847d148f3b7272e8b54266ee05070d53ef7",
     trainedSize = 1024
 )

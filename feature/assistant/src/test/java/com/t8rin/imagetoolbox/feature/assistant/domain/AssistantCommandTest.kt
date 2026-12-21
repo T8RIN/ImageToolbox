@@ -19,7 +19,9 @@ package com.t8rin.imagetoolbox.feature.assistant.domain
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
@@ -193,7 +195,7 @@ class AssistantCommandTest {
         val catalog = AssistantGalleryCatalog(people = listOf("Marie", "Alex"))
         fun roles(current: AssistantGalleryQuery): String = AssistantCommand.grammar(
             current, catalog, "Without Alex"
-        ).lineSequence().first { it.startsWith("search_update:") }
+        ).searchSchema("update").toString()
         assertFalse(roles(AssistantGalleryQuery(people = listOf("Marie"))).contains("remove"))
         assertTrue(roles(AssistantGalleryQuery(excludedPeople = listOf("Alex"))).contains("remove"))
     }
@@ -219,9 +221,7 @@ class AssistantCommandTest {
             catalog = AssistantGalleryCatalog(files = listOf("scan.png")),
             question = "Find scan.png"
         )
-        val schema = Json.parseToJsonElement(
-            grammar.lineSequence().first { it.startsWith("search_new:") }.substringAfter("%json ")
-        ).jsonObject.getValue("properties").jsonObject.getValue("query").jsonObject
+        val schema = grammar.searchSchema("reset")
         val variants = schema.getValue("anyOf") as kotlinx.serialization.json.JsonArray
         variants.forEach { variant ->
             val query = variant.jsonObject
@@ -238,10 +238,7 @@ class AssistantCommandTest {
             AssistantGalleryCatalog(albums = listOf("Trips")),
             "Only within these results, include album Trips."
         )
-        val schema = Json.parseToJsonElement(
-            grammar.lineSequence().first { it.startsWith("search_update:") }
-                .substringAfter("%json ")
-        ).jsonObject.getValue("properties").jsonObject.getValue("query").jsonObject
+        val schema = grammar.searchSchema("update")
         val album = schema.getValue("properties").jsonObject.getValue("album").jsonObject
         assertEquals(Json.parseToJsonElement("[\"object\"]"), album.getValue("type"))
         assertEquals(Json.parseToJsonElement("[\"Trips\"]"), album.getValue("required"))
@@ -254,13 +251,19 @@ class AssistantCommandTest {
             AssistantGalleryCatalog(people = listOf("Marie"), albums = listOf("Trips")),
             "Start an independent search for cats"
         )
-        val independent = grammar.lineSequence().first { it.startsWith("search_new:") }
-        val update = grammar.lineSequence().first { it.startsWith("search_update:") }
+        val independent = grammar.searchSchema("reset").toString()
+        val update = grammar.searchSchema("update").toString()
         assertFalse(independent.contains("Marie"))
         assertFalse(independent.contains("Trips"))
         assertFalse(update.contains("Marie"))
         assertTrue(update.contains("Trips"))
     }
+
+    private fun String.searchSchema(mode: String) =
+        Json.parseToJsonElement(this).jsonObject.getValue("anyOf").jsonArray
+            .map { it.jsonObject.getValue("properties").jsonObject }
+            .single { it["mode"]?.jsonObject?.get("const")?.jsonPrimitive?.content == mode }
+            .getValue("query").jsonObject
 
     private fun search(
         query: String,

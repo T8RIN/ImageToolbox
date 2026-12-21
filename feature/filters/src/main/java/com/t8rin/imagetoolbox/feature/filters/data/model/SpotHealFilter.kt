@@ -30,7 +30,6 @@ import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.filters.data.transformation.FilterTransformation
 import com.t8rin.imagetoolbox.feature.filters.data.utils.image.loadBitmap
 import com.t8rin.neural_tools.inpaint.LaMaProcessor
-import com.t8rin.neural_tools.withCancellableRunOptions
 import com.t8rin.opencv_tools.spot_heal.SpotHealer
 import com.t8rin.opencv_tools.spot_heal.model.HealType
 
@@ -82,13 +81,11 @@ internal class SpotHealFilter(
         input: Bitmap,
         mask: Bitmap,
         isPreview: Boolean
-    ) = withCancellableRunOptions(
-        onCancellation = { it?.recycle() }
-    ) { options ->
+    ) = LaMaProcessor.runCancellable { cancellation ->
         LaMaProcessor.inpaint(
             image = input,
             mask = mask,
-            runOptions = options,
+            cancellation = cancellation,
             isPreview = isPreview,
             threads = settings.lamaThreads,
             limitResolution = settings.lamaLimitResolution

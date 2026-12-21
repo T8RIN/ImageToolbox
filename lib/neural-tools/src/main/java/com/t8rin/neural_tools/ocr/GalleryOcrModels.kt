@@ -17,6 +17,8 @@
 
 package com.t8rin.neural_tools.ocr
 
+import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
+import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.neural_tools.NeuralTool
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
@@ -144,18 +146,6 @@ class GalleryOcrModels(private val directory: File) : NeuralTool() {
         }
     }
 
-    private suspend fun InputStream.sha256(): String = coroutineScope {
-        val digest = MessageDigest.getInstance("SHA-256")
-        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-        while (true) {
-            currentCoroutineContext().ensureActive()
-            val count = read(buffer)
-            if (count < 0) break
-            digest.update(buffer, 0, count)
-        }
-        return@coroutineScope digest.digest().joinToString("") { "%02x".format(it) }
-    }
-
     internal class Config(val json: JSONObject) {
         private val detector = json.getJSONObject("detector")
         val longSide = detector.getInt("long_side")
@@ -184,17 +174,29 @@ class GalleryOcrModels(private val directory: File) : NeuralTool() {
     internal data class Profile(val imported: Boolean, val codes: List<String>)
 
     companion object {
-        private const val VERSION = "0.1.0"
+        private const val VERSION = "0.2.0"
         private const val SHA256 =
-            "ab4fdb4f330d65230c7375dff0de9b2495d2fad4b626a81934334af162e3ea4e"
-        const val ARCHIVE_SIZE = 227_830_216L
+            "ae344561cdc50c6de8bd5542ccad35f867a5dad717e30806a5abb41e7bf3ee61"
+        const val ARCHIVE_SIZE = 227_062_936L
         val URL: String
-            get() = baseUrl.replace("*", "ImageToolbox-OCR-Kit.zip")
-        private const val DETECTOR = "models/detector/pp-ocrv5-mobile-det.onnx"
-        private const val ROUTER = "models/router/script-line.onnx"
+            get() = "$HF_ORIGIN$HF_LITERT_PATH".replace("*", "ImageToolbox-OCR-Kit_litert.zip")
+        private const val DETECTOR = "models/detector/pp-ocrv5-mobile-det.tflite"
+        private const val ROUTER = "models/router/script-line.tflite"
         private const val LABELS = "models/router/labels.json"
         private const val CONFIG = "profiles.json"
 
         private fun JSONArray.strings() = List(length(), ::getString)
     }
+}
+
+internal suspend fun InputStream.sha256(): String = coroutineScope {
+    val digest = MessageDigest.getInstance("SHA-256")
+    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+    while (true) {
+        currentCoroutineContext().ensureActive()
+        val count = read(buffer)
+        if (count < 0) break
+        digest.update(buffer, 0, count)
+    }
+    return@coroutineScope digest.digest().joinToString("") { "%02x".format(it) }
 }

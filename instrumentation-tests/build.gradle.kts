@@ -190,7 +190,6 @@ dependencies {
     implementation(libs.compose.ui.test.junit4)
     implementation(libs.moshi)
     implementation(libs.bouncycastle.provider)
-    compileOnly(libs.onnx.genai)
     compileOnly(libs.kotlinx.serialization.json)
 
     implementation(testFixtures(projects.core.data))

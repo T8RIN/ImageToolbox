@@ -17,97 +17,52 @@
 
 package com.t8rin.neural_tools.scans
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import android.graphics.Color
-import android.util.Log
 import androidx.core.graphics.scale
-import com.t8rin.neural_tools.NeuralTool
-import com.t8rin.neural_tools.runWithOptions
-import java.nio.FloatBuffer
+import com.t8rin.logger.makeLog
+import com.t8rin.neural_tools.LiteRtSession
+import com.t8rin.neural_tools.toRgbInput
 import kotlin.math.floor
 
-object UvDocUnwarper : NeuralTool() {
+object UvDocUnwarper {
 
     private const val TAG = "UvDocUnwarper"
     private const val INPUT_WIDTH = 496
     private const val INPUT_HEIGHT = 720
-    private const val CHANNELS = 3
+    private const val GRID_WIDTH = 31
+    private const val GRID_HEIGHT = 45
 
     fun unwarp(
         image: Bitmap,
-        session: OrtSession,
-        runOptions: OrtSession.RunOptions? = null
+        session: LiteRtSession
     ): Bitmap? = runCatching {
         val inputImage = image.scale(INPUT_WIDTH, INPUT_HEIGHT)
-        val inputTensor = bitmapToTensor(inputImage)
-
-        try {
-            val inputs = mapOf(session.inputNames.first() to inputTensor)
-            session.runWithOptions(inputs, runOptions).use {
-                val outputTensor = it[0] as? OnnxTensor
-                    ?: throw IllegalStateException("Model output is not OnnxTensor")
-
-                applyGrid(
-                    source = image,
-                    grid = outputTensorToGrid(outputTensor)
-                )
-            }
+        val output = try {
+            session.run(inputImage.toRgbInput())
         } finally {
-            inputTensor.close()
             if (inputImage !== image) inputImage.recycle()
         }
+        check(output.size == GRID_WIDTH * GRID_HEIGHT * 2)
+
+        applyGrid(
+            source = image,
+            grid = Grid(
+                x = Array(GRID_HEIGHT) { row ->
+                    FloatArray(GRID_WIDTH) { column ->
+                        output[(row * GRID_WIDTH + column) * 2]
+                    }
+                },
+                y = Array(GRID_HEIGHT) { row ->
+                    FloatArray(GRID_WIDTH) { column ->
+                        output[(row * GRID_WIDTH + column) * 2 + 1]
+                    }
+                }
+            )
+        )
     }.onFailure {
-        Log.e(TAG, "unwarp failure", it)
+        it.makeLog(TAG)
     }.getOrNull()
-
-    private fun bitmapToTensor(
-        bitmap: Bitmap
-    ): OnnxTensor {
-        val pixels = IntArray(INPUT_WIDTH * INPUT_HEIGHT)
-        bitmap.getPixels(pixels, 0, INPUT_WIDTH, 0, 0, INPUT_WIDTH, INPUT_HEIGHT)
-
-        val planeSize = INPUT_WIDTH * INPUT_HEIGHT
-        val input = FloatArray(planeSize * CHANNELS)
-
-        pixels.forEachIndexed { index, color ->
-            input[index] = Color.red(color) / 255f
-            input[planeSize + index] = Color.green(color) / 255f
-            input[planeSize * 2 + index] = Color.blue(color) / 255f
-        }
-
-        return OnnxTensor.createTensor(
-            OrtEnvironment.getEnvironment(),
-            FloatBuffer.wrap(input),
-            longArrayOf(1, CHANNELS.toLong(), INPUT_HEIGHT.toLong(), INPUT_WIDTH.toLong())
-        )
-    }
-
-    private fun outputTensorToGrid(
-        tensor: OnnxTensor
-    ): Grid {
-        val shape = tensor.info.shape
-        val height = shape[2].toInt()
-        val width = shape[3].toInt()
-        val planeSize = width * height
-        val data = FloatArray(tensor.floatBuffer.capacity())
-        tensor.floatBuffer.get(data)
-
-        return Grid(
-            x = Array(height) { row ->
-                FloatArray(width) { column ->
-                    data[row * width + column]
-                }
-            },
-            y = Array(height) { row ->
-                FloatArray(width) { column ->
-                    data[planeSize + row * width + column]
-                }
-            }
-        )
-    }
 
     private fun applyGrid(
         source: Bitmap,

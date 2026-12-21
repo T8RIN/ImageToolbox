@@ -28,6 +28,7 @@ import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
 import com.t8rin.imagetoolbox.feature.assistant.di.AssistantEntryPoint
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantRequest
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantScreenContext
+import com.t8rin.imagetoolbox.feature.assistant.domain.assistantPrompt
 import com.t8rin.imagetoolbox.feature.assistant.domain.assistantReplyPrompt
 import com.t8rin.neural_tools.assistant.AssistantModels
 import kotlinx.coroutines.CompletableDeferred
@@ -228,9 +229,10 @@ class AssistantVisionInstrumentedTest {
             }
         }
 
-    private fun prompt(question: String, image: Boolean = true): String =
-        "<|im_start|>system\nAnswer in English. Be brief.<|im_end|>\n" +
-                "<|im_start|>user\n" +
-                (if (image) "<|vision_start|><|image_pad|><|vision_end|>\n" else "") +
-                "$question<|im_end|>\n<|im_start|>assistant\n"
+    private fun prompt(question: String, image: Boolean = true): String = assistantPrompt(
+        grounding = "Answer in English. Be brief.",
+        history = emptyList(),
+        question = question,
+        hasImage = image
+    )
 }

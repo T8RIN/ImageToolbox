@@ -17,18 +17,15 @@
 
 package com.t8rin.neural_tools.diffusion
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.util.LruCache
-import com.t8rin.neural_tools.openImageSession
+import com.t8rin.neural_tools.openLiteRtInterpreter
 import com.t8rin.neural_tools.runCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import org.tensorflow.lite.Interpreter
 import java.io.File
+import java.nio.Buffer
 import java.nio.FloatBuffer
-import java.nio.IntBuffer
-import java.nio.LongBuffer
 import java.util.Random
 import kotlin.math.abs
 
@@ -40,48 +37,22 @@ internal class DiffusionPipeline(
 ) {
     val powerPaint = brush != null || model == DiffusionModel.PowerPaint
 
-    private val environment = OrtEnvironment.getEnvironment()
     private val lightning = model == DiffusionModel.SdxlLightning
     private val vaeScale = if (model.isSdxl) 0.13025f else 0.18215f
 
-    // Release each graph before opening the next one. External weights are relative to model.onnx.
-    private suspend fun <T> session(name: String, block: suspend (OrtSession) -> T): T {
-        currentCoroutineContext().ensureActive()
-        val processors = Runtime.getRuntime().availableProcessors()
-        val graph = when (name) {
-            "brush_encoder" -> requireNotNull(brush).resolve("brush_encoder/model.onnx")
-            "unet" if brush != null -> {
-                // Both weight files are relative to the graph. Only stage the small graph.
-                brush.resolve("unet/${model.id}.onnx").copyTo(
-                    target = directory.resolveSibling("brush.onnx"),
-                    overwrite = true
-                )
-            }
-            else -> directory.resolve("$name/model.onnx")
-        }
-        try {
-            return openImageSession(
-                file = graph,
-                intraOpThreads = (threads.takeIf { it > 0 } ?: 4).coerceAtMost(processors)
-            ) {
-                setOptimizationLevel(OrtSession.SessionOptions.OptLevel.BASIC_OPT)
-            }.use { block(it) }
-        } finally {
-            if (brush != null && name == "unet") graph.delete()
-        }
-    }
+    private fun open(name: String, folder: File = directory) = openLiteRtInterpreter(
+        file = folder.resolve("$name/model.tflite"),
+        threads = threads.takeIf { it > 0 } ?: 4
+    )
 
-    private fun tensor(data: FloatArray, vararg shape: Long): OnnxTensor =
-        OnnxTensor.createTensor(environment, FloatBuffer.wrap(data), shape)
-
-    private fun OnnxTensor.values(): FloatArray {
-        val buffer = floatBuffer
+    private fun Interpreter.values(index: Int = 0): FloatArray {
+        val buffer = getOutputTensor(index).asReadOnlyBuffer().asFloatBuffer()
         return FloatArray(buffer.remaining()).also { buffer.get(it) }
     }
 
-    private suspend fun OrtSession.predict(vararg inputs: Pair<String, OnnxTensor>): FloatArray {
-        currentCoroutineContext().ensureActive()
-        return runCancellable(mapOf(*inputs)).use { (it[0] as OnnxTensor).values() }
+    private suspend fun Interpreter.encode(ids: FloatArray): FloatArray = runCancellable {
+        runForMultipleInputsOutputs(arrayOf(FloatBuffer.wrap(ids)), emptyMap())
+        values()
     }
 
     private class Embedding(
@@ -90,28 +61,18 @@ internal class DiffusionPipeline(
         val brush: FloatArray? = null
     )
 
-    private suspend fun encodeSdxl(ids: LongArray): Embedding {
-        val tokens = IntArray(ids.size) { ids[it].toInt() }
-        val shape = longArrayOf(1, 77)
-        val first = session("text_encoder") { encoder ->
-            OnnxTensor.createTensor(environment, IntBuffer.wrap(tokens), shape).use {
-                encoder.predict("input_ids" to it)
-            }
-        }
+    private suspend fun encodeSdxl(ids: FloatArray): Embedding {
+        val first = open("text_encoder").use { it.encode(ids) }
         // The second CLIP encoder pads with zero after the end token.
-        tokens.fill(0, tokens.indexOf(49407) + 1)
-        return session("text_encoder_2") { encoder ->
-            OnnxTensor.createTensor(environment, IntBuffer.wrap(tokens), shape).use { input ->
-                encoder.runCancellable(mapOf("input_ids" to input)).use {
-                    val second = (it[0] as OnnxTensor).values()
-                    val hidden = FloatArray(77 * 2048)
-                    repeat(77) { i ->
-                        first.copyInto(hidden, i * 2048, i * 768, (i + 1) * 768)
-                        second.copyInto(hidden, i * 2048 + 768, i * 1280, (i + 1) * 1280)
-                    }
-                    Embedding(hidden, (it[1] as OnnxTensor).values())
-                }
+        ids.fill(0f, ids.indexOfFirst { it == 49407f } + 1)
+        return open("text_encoder_2").use { encoder ->
+            val second = encoder.encode(ids)
+            val hidden = FloatArray(77 * 2048)
+            repeat(77) { i ->
+                first.copyInto(hidden, i * 2048, i * 768, (i + 1) * 768)
+                second.copyInto(hidden, i * 2048 + 768, i * 1280, (i + 1) * 1280)
             }
+            Embedding(hidden, encoder.values(1))
         }
     }
 
@@ -145,17 +106,13 @@ internal class DiffusionPipeline(
             tokenizer.encode(params.negativePrompt, if (brushNet) IntRange.EMPTY else excludedTask)
         } else null
 
-        suspend fun OrtSession.encode(ids: LongArray) = OnnxTensor.createTensor(
-            environment, LongBuffer.wrap(ids), longArrayOf(1, 77)
-        ).use { predict("input_ids" to it) }
-
-        val [hidden, negativeHidden] = session("text_encoder") { encoder ->
+        val [hidden, negativeHidden] = open("text_encoder").use { encoder ->
             val hidden = positive?.hidden ?: encoder.encode(promptIds)
             hidden to negativeIds?.let { encoder.encode(it) }
         }
         // The separate BrushNet encoder only needs the learned task, independent of the prompt.
         val [brush, negativeBrush] = if (brushNet) {
-            session("brush_encoder") { encoder ->
+            open("brush_encoder", requireNotNull(brush)).use { encoder ->
                 val brush = positive?.brush ?: encoder.encode(tokenizer.encode("", task))
                 brush to negativeIds?.let { encoder.encode(tokenizer.encode("", excludedTask)) }
             }
@@ -169,37 +126,52 @@ internal class DiffusionPipeline(
         return prompt to excluded
     }
 
-    private suspend fun OrtSession.denoise(
-        input: OnnxTensor,
-        time: OnnxTensor,
+    private suspend fun Interpreter.denoise(
+        sample: FloatArray,
+        time: FloatArray,
         text: Embedding,
-        tile: DiffusionTile
+        tile: DiffusionTile,
+        brushNet: Interpreter?
     ): FloatArray {
-        val channels = if (model.isSdxl) 2048L else 768L
-        return tensor(text.hidden, 1, 77, channels).use { hidden ->
-            val inputs = arrayOf(
-                "sample" to input,
-                "timestep" to time,
-                "encoder_hidden_states" to hidden
-            )
-            when {
-                text.pooled != null -> {
-                    val ratio = 1024f / maxOf(tile.height, tile.width)
-                    val h = tile.height * ratio
-                    val w = tile.width * ratio
-                    tensor(text.pooled, 1, 1280).use { features ->
-                        tensor(floatArrayOf(h, w, 0f, 0f, h, w), 1, 6).use { size ->
-                            predict(*inputs, "text_embeds" to features, "time_ids" to size)
-                        }
-                    }
-                }
-
-                text.brush != null -> tensor(text.brush, 1, 77, 768).use {
-                    predict(*inputs, "brushnet_hidden_states" to it)
-                }
-
-                else -> predict(*inputs)
+        val inputs = Array<Buffer>(inputTensorCount) { index ->
+            when (index) {
+                0 -> FloatBuffer.wrap(sample, 0, model.channels * tile.area).slice()
+                1 -> FloatBuffer.wrap(time)
+                2 -> FloatBuffer.wrap(text.hidden)
+                else -> FloatBuffer.allocate(1)
             }
+        }
+        if (text.pooled != null) {
+            val ratio = 1024f / maxOf(tile.height, tile.width)
+            val h = tile.height * ratio
+            val w = tile.width * ratio
+            inputs[3] = FloatBuffer.wrap(text.pooled)
+            inputs[4] = FloatBuffer.wrap(floatArrayOf(h, w, 0f, 0f, h, w))
+        }
+        if (brushNet != null) {
+            val states = requireNotNull(text.brush)
+            brushNet.runCancellable {
+                resizeInput(0, intArrayOf(1, 9, tile.rows, tile.columns))
+                runForMultipleInputsOutputs(
+                    arrayOf(
+                        FloatBuffer.wrap(sample),
+                        FloatBuffer.wrap(time),
+                        FloatBuffer.wrap(states)
+                    ),
+                    emptyMap()
+                )
+            }
+            // Pass BrushNet residuals directly to the matching UNet inputs.
+            repeat(brushNet.outputTensorCount) { index ->
+                val residual = brushNet.getOutputTensor(index)
+                resizeInput(index + 3, residual.shape())
+                inputs[index + 3] = residual.asReadOnlyBuffer()
+            }
+        }
+        return runCancellable {
+            resizeInput(0, intArrayOf(1, model.channels, tile.rows, tile.columns))
+            runForMultipleInputsOutputs(inputs, emptyMap())
+            values()
         }
     }
 
@@ -295,13 +267,16 @@ internal class DiffusionPipeline(
             else -> 0.5f
         }
         val blank = if (channels == 9 || pixels != null) {
-            session("vae_encoder") { encoder ->
-                suspend fun encode(tile: DiffusionTile, input: FloatArray): FloatArray =
-                    tensor(input, 1, 3, tile.height.toLong(), tile.width.toLong()).use {
-                        // The first four channels contain the mean, followed by the log variance.
-                        val moments = encoder.predict("sample" to it)
-                        FloatArray(tile.area * 4) { i -> moments[i] * vaeScale }
-                    }
+            open("vae_encoder").use { encoder ->
+                suspend fun encode(tile: DiffusionTile, input: FloatArray): FloatArray {
+                    val moments = encoder.runCancellable(
+                        input = input,
+                        shape = intArrayOf(1, 3, tile.height, tile.width),
+                        outputSize = tile.area * 8
+                    )
+                    // The first four channels contain the mean, followed by the log variance.
+                    return FloatArray(tile.area * 4) { moments[it] * vaeScale }
+                }
 
                 if (pixels != null) {
                     for (window in windows) {
@@ -346,10 +321,11 @@ internal class DiffusionPipeline(
             }
         } else null
 
-        session("unet") { unet ->
-            var completed = 0
-            for (step in startStep until scheduler.steps) {
-                tensor(floatArrayOf(scheduler.timestep(step).toFloat())).use { time ->
+        open("unet").use { unet ->
+            brush?.let { open("brushnet", it) }.use { brushNet ->
+                var completed = 0
+                for (step in startStep until scheduler.steps) {
+                    val time = floatArrayOf(scheduler.timestep(step).toFloat())
                     for (window in windows) {
                         val tile = window.tile
                         val sample = FloatArray(channels * tile.area)
@@ -365,41 +341,48 @@ internal class DiffusionPipeline(
                             sample.fill(1f, tile.area * 4, tile.area * 5)
                             blank.copyInto(sample, tile.area * 5)
                         }
-                        tensor(
-                            sample, 1, channels.toLong(), tile.rows.toLong(), tile.columns.toLong()
-                        ).use { input ->
-                            val conditional = unet.denoise(input, time, positive, tile)
-                            scheduler.advance(
-                                index = step,
-                                latent = window.latent,
-                                positive = conditional,
-                                negative = negative?.let { unet.denoise(input, time, it, tile) }
-                                    ?: conditional,
-                                guidance = params.guidance,
-                                original = window.original,
-                                noise = window.noise,
-                                mask = window.mask
-                            )
-                        }
+                        val conditional = unet.denoise(sample, time, positive, tile, brushNet)
+                        scheduler.advance(
+                            index = step,
+                            latent = window.latent,
+                            positive = conditional,
+                            negative = negative?.let {
+                                unet.denoise(
+                                    sample,
+                                    time,
+                                    it,
+                                    tile,
+                                    brushNet
+                                )
+                            }
+                                ?: conditional,
+                            guidance = params.guidance,
+                            original = window.original,
+                            noise = window.noise,
+                            mask = window.mask
+                        )
                         onProgress(++completed, total)
                     }
-                }
-                if (windows.size > 1) {
-                    canvas.beginStep()
-                    for (window in windows) canvas.write(window.tile, window.latent)
-                    for (window in windows) canvas.read(window.tile, window.latent)
+                    if (windows.size > 1) {
+                        canvas.beginStep()
+                        for (window in windows) canvas.write(window.tile, window.latent)
+                        for (window in windows) canvas.read(window.tile, window.latent)
+                    }
                 }
             }
         }
 
-        session("vae_decoder") { decoder ->
+        open("vae_decoder").use { decoder ->
             for (window in windows) {
                 val tile = window.tile
                 val latent = window.latent
                 for (i in latent.indices) latent[i] /= vaeScale
-                tensor(latent, 1, 4, tile.rows.toLong(), tile.columns.toLong()).use {
-                    onResult(tile, decoder.predict("latent_sample" to it))
-                }
+                val rgb = decoder.runCancellable(
+                    input = latent,
+                    shape = intArrayOf(1, 4, tile.rows, tile.columns),
+                    outputSize = tile.width * tile.height * 3
+                )
+                onResult(tile, rgb)
             }
         }
     }

@@ -17,33 +17,38 @@
 
 package com.t8rin.neural_tools.bgremover
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import android.graphics.RectF
+import android.os.CancellationSignal
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
+import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.ModelFiles
 import com.t8rin.neural_tools.NeuralTool
-import com.t8rin.neural_tools.runWithOptions
+import com.t8rin.neural_tools.openLiteRtInterpreter
+import org.tensorflow.lite.Interpreter
 import java.io.Closeable
 import java.nio.FloatBuffer
 import kotlin.math.exp
 import kotlin.math.roundToInt
 
 object MobileSAM : NeuralTool() {
+    private const val ENCODER = "mobile_sam_image_encoder.tflite"
+    private const val DECODER = "sam_mask_decoder_single.tflite"
+    private const val ENCODER_CHECKSUM =
+        "6f57039ed7705712546ab664468a668bb69da58a2cedbe76d6183d3e8b2beaab"
+
     private val models = ModelFiles(
         "mobile_sam",
         ModelFiles.Model(
-            name = "mobile_sam_image_encoder.onnx",
-            size = 28_157_093L,
-            sha256 = "580f5fb648ea1062c0aabc26217aed56921985f03f0cbbd852bba81d760cc749"
+            name = ENCODER,
+            size = 27_897_172L,
+            sha256 = ENCODER_CHECKSUM
         ),
         ModelFiles.Model(
-            name = "sam_mask_decoder_single.onnx",
-            size = 16_501_323L,
-            sha256 = "93915fc7c993ab9d59ab8c9ccd3bce37f7509c81ab4150a74abd4d2abbd8570d"
+            name = DECODER,
+            size = 24_700_556L,
+            sha256 = "e8c031c745b843b5d9bf7488b2e2e62d143c36ce27587b9a39c2fced4f08ef07"
         )
     )
 
@@ -57,18 +62,18 @@ object MobileSAM : NeuralTool() {
     suspend fun download(onProgress: suspend (Float) -> Unit) = models.download(onProgress)
     fun deleteModels() = models.delete()
 
-    fun openSession(image: Bitmap, runOptions: OrtSession.RunOptions? = null): Session {
+    fun openSession(image: Bitmap, cancellation: CancellationSignal? = null): Session {
         check(isDownloaded()) { "Download MobileSAM models first" }
-        return Session(image, runOptions)
+        return Session(image, cancellation)
     }
 
-    internal fun autoRemove(image: Bitmap, runOptions: OrtSession.RunOptions?): Bitmap {
+    internal fun autoRemove(image: Bitmap, cancellation: CancellationSignal?): Bitmap {
         val proxy = image.scale(320, 320)
         val pixels = IntArray(320 * 320)
         try {
             val foreground = U2NetPortableBackgroundRemover.removeBackground(
                 image = proxy,
-                runOptions = runOptions
+                cancellation = cancellation
             )
             try {
                 foreground.getPixels(pixels, 0, 320, 0, 0, 320, 320)
@@ -92,18 +97,17 @@ object MobileSAM : NeuralTool() {
         }
         check(right >= left && bottom >= top) { "No foreground object found" }
         val box = RectF(left / 320f, top / 320f, (right + 1) / 320f, (bottom + 1) / 320f)
-        return openSession(image, runOptions).use { it.segment(emptyList(), runOptions, box) }
+        return openSession(image, cancellation).use { it.segment(emptyList(), cancellation, box) }
     }
 
     class Session internal constructor(
         private val image: Bitmap,
-        runOptions: OrtSession.RunOptions?
+        cancellation: CancellationSignal?
     ) : Closeable {
-        private val environment = OrtEnvironment.getEnvironment()
         private val width: Int
         private val height: Int
-        private val embeddings: OnnxTensor
-        private val decoder: OrtSession
+        private val embeddings: FloatArray
+        private val decoder: Interpreter
 
         init {
             val scale = 1024f / maxOf(image.width, image.height)
@@ -113,41 +117,27 @@ object MobileSAM : NeuralTool() {
             val pixels = IntArray(width * height)
             resized.getPixels(pixels, 0, width, 0, 0, width, height)
             if (resized !== image) resized.recycle()
-            val buffer = FloatBuffer.allocate(1024 * 1024 * 3)
+            val buffer = FloatArray(1024 * 1024 * 3)
             for (y in 0 until height) {
                 for (x in 0 until width) {
                     val pixel = pixels[y * width + x]
                     val offset = (y * 1024 + x) * 3
-                    buffer.put(offset, (pixel shr 16 and 255).toFloat())
-                    buffer.put(offset + 1, (pixel shr 8 and 255).toFloat())
-                    buffer.put(offset + 2, (pixel and 255).toFloat())
+                    buffer[offset] = (pixel shr 16 and 255).toFloat()
+                    buffer[offset + 1] = (pixel shr 8 and 255).toFloat()
+                    buffer[offset + 2] = (pixel and 255).toFloat()
                 }
             }
-            embeddings = options().use { options ->
-                val file = models.file("mobile_sam_image_encoder.onnx")
-                environment.createSession(file.absolutePath, options).use { encoder ->
-                    OnnxTensor.createTensor(environment, buffer, longArrayOf(1024, 1024, 3)).use { input ->
-                        encoder.runWithOptions(mapOf("input_image" to input), runOptions).use { result ->
-                            val tensor = result[0] as OnnxTensor
-                            val values = tensor.floatBuffer
-                            val copy = FloatArray(values.remaining()).also(values::get)
-                            OnnxTensor.createTensor(environment, FloatBuffer.wrap(copy), tensor.info.shape)
-                        }
-                    }
-                }
+            cancellation?.throwIfCanceled()
+            embeddings = LiteRtSession(models.file(ENCODER), ENCODER_CHECKSUM).use {
+                it.run(buffer)
             }
-            decoder = runCatching {
-                options().use {
-                    environment.createSession(models.file("sam_mask_decoder_single.onnx").absolutePath, it)
-                }
-            }.onFailure {
-                embeddings.close()
-            }.getOrThrow()
+            cancellation?.throwIfCanceled()
+            decoder = openLiteRtInterpreter(models.file(DECODER))
         }
 
         fun segment(
             points: List<Point>,
-            runOptions: OrtSession.RunOptions? = null,
+            cancellation: CancellationSignal? = null,
             box: RectF? = null,
             outputImage: Bitmap = image
         ): Bitmap {
@@ -155,78 +145,73 @@ object MobileSAM : NeuralTool() {
             val outputWidth = outputImage.width
             val outputHeight = outputImage.height
             val count = points.size + if (box != null) 2 else 1
-            val coords = FloatArray(count * 2)
-            val labels = FloatArray(count) { -1f }
+            val prompts = FloatArray(count * 3)
             points.forEachIndexed { index, point ->
-                coords[index * 2] = point.x.coerceIn(0f, 1f) * width
-                coords[index * 2 + 1] = point.y.coerceIn(0f, 1f) * height
-                labels[index] = if (point.positive) 1f else 0f
+                prompts[index * 3] = point.x.coerceIn(0f, 1f) * width
+                prompts[index * 3 + 1] = point.y.coerceIn(0f, 1f) * height
+                prompts[index * 3 + 2] = if (point.positive) 1f else 0f
             }
-            if (box != null) {
-                val index = points.size
-                coords[index * 2] = box.left * width
-                coords[index * 2 + 1] = box.top * height
-                coords[index * 2 + 2] = box.right * width
-                coords[index * 2 + 3] = box.bottom * height
-                labels[index] = 2f
-                labels[index + 1] = 3f
+            if (box == null) {
+                prompts[prompts.lastIndex] = -1f
+            } else {
+                val offset = points.size * 3
+                prompts[offset] = box.left * width
+                prompts[offset + 1] = box.top * height
+                prompts[offset + 2] = 2f
+                prompts[offset + 3] = box.right * width
+                prompts[offset + 4] = box.bottom * height
+                prompts[offset + 5] = 3f
             }
-            val tensors = mutableMapOf<String, OnnxTensor>()
+
+            val mask = FloatArray(1024 * 1024)
             try {
-                tensors["point_coords"] = OnnxTensor.createTensor(
-                    environment,
-                    FloatBuffer.wrap(coords),
-                    longArrayOf(1, count.toLong(), 2)
+                cancellation?.setOnCancelListener { decoder.setCancelled(true) }
+                cancellation?.throwIfCanceled()
+                decoder.resizeInput(0, intArrayOf(1, count, 1, 3))
+                decoder.runForMultipleInputsOutputs(
+                    arrayOf(FloatBuffer.wrap(prompts), FloatBuffer.wrap(embeddings)),
+                    mapOf(0 to FloatBuffer.wrap(mask))
                 )
-                tensors["point_labels"] = OnnxTensor.createTensor(
-                    environment,
-                    FloatBuffer.wrap(labels),
-                    longArrayOf(1, count.toLong())
-                )
-                tensors["mask_input"] = OnnxTensor.createTensor(
-                    environment,
-                    FloatBuffer.allocate(256 * 256),
-                    longArrayOf(1, 1, 256, 256)
-                )
-                tensors["has_mask_input"] = OnnxTensor.createTensor(environment, floatArrayOf(0f))
-                tensors["orig_im_size"] = OnnxTensor.createTensor(
-                    environment,
-                    floatArrayOf(outputHeight.toFloat(), outputWidth.toFloat())
-                )
-                val inputs = tensors + ("image_embeddings" to embeddings)
-                return decoder.runWithOptions(inputs, runOptions).use { output ->
-                    val values = (output[0] as OnnxTensor).floatBuffer
-                    check(values.remaining() == outputWidth * outputHeight) {
-                        "Unexpected MobileSAM mask dimensions"
-                    }
-                    val pixels = IntArray(outputWidth * outputHeight)
-                    outputImage.getPixels(pixels, 0, outputWidth, 0, 0, outputWidth, outputHeight)
-                    for (i in pixels.indices) {
-                        val opacity = 1f / (1f + exp(-values.get(i).coerceIn(-20f, 20f)))
-                        val alpha = ((pixels[i] ushr 24) * opacity).roundToInt().coerceIn(0, 255)
-                        pixels[i] = (alpha shl 24) or (pixels[i] and 0xFFFFFF)
-                    }
-                    createBitmap(outputWidth, outputHeight).apply {
-                        setPixels(pixels, 0, outputWidth, 0, 0, outputWidth, outputHeight)
-                        setHasAlpha(true)
-                    }
+            } finally {
+                cancellation?.setOnCancelListener(null)
+                if (cancellation?.isCanceled == true) decoder.setCancelled(false)
+            }
+
+            val scale = 1024f / maxOf(outputWidth, outputHeight)
+            val cropWidth = (outputWidth * scale).roundToInt().coerceIn(1, 1024)
+            val cropHeight = (outputHeight * scale).roundToInt().coerceIn(1, 1024)
+            val pixels = IntArray(outputWidth * outputHeight)
+            outputImage.getPixels(pixels, 0, outputWidth, 0, 0, outputWidth, outputHeight)
+            // Crop the padded logits and interpolate before sigmoid.
+            val columns = FloatArray(outputWidth) {
+                ((it + 0.5f) * cropWidth / outputWidth - 0.5f).coerceIn(0f, cropWidth - 1f)
+            }
+            for (y in 0 until outputHeight) {
+                cancellation?.throwIfCanceled()
+                val row =
+                    ((y + 0.5f) * cropHeight / outputHeight - 0.5f).coerceIn(0f, cropHeight - 1f)
+                val top = row.toInt() * 1024
+                val bottom = minOf(row.toInt() + 1, cropHeight - 1) * 1024
+                val dy = row - row.toInt()
+                for (x in columns.indices) {
+                    val left = columns[x].toInt()
+                    val right = minOf(left + 1, cropWidth - 1)
+                    val dx = columns[x] - left
+                    val a = mask[top + left] * (1f - dx) + mask[top + right] * dx
+                    val b = mask[bottom + left] * (1f - dx) + mask[bottom + right] * dx
+                    val value = a * (1f - dy) + b * dy
+                    val opacity = 1f / (1f + exp(-value.coerceIn(-20f, 20f)))
+                    val i = y * outputWidth + x
+                    val alpha = ((pixels[i] ushr 24) * opacity).roundToInt().coerceIn(0, 255)
+                    pixels[i] = (alpha shl 24) or (pixels[i] and 0xFFFFFF)
                 }
-            } finally {
-                tensors.values.forEach(OnnxTensor::close)
+            }
+            return createBitmap(outputWidth, outputHeight).apply {
+                setPixels(pixels, 0, outputWidth, 0, 0, outputWidth, outputHeight)
+                setHasAlpha(true)
             }
         }
 
-        override fun close() {
-            try {
-                decoder.close()
-            } finally {
-                embeddings.close()
-            }
-        }
-
-        private fun options() = OrtSession.SessionOptions().apply {
-            addConfigEntry("mlas.disable_kleidiai", "1")
-            setIntraOpNumThreads(Runtime.getRuntime().availableProcessors().coerceIn(1, 4))
-        }
+        override fun close() = decoder.close()
     }
 }

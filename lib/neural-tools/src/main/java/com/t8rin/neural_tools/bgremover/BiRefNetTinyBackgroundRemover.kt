@@ -18,6 +18,7 @@
 package com.t8rin.neural_tools.bgremover
 
 internal object BiRefNetTinyBackgroundRemover : GenericBackgroundRemover(
-    path = "birefnet_swin_tiny.ort",
+    path = "birefnet_swin_tiny_v2.tflite",
+    liteRtChecksum = "f67e53230215221257d3a725124d48c3c6e50b1108f50ab4accf438b13dd8ccc",
     trainedSize = 1024
 )

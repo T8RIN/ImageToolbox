@@ -17,22 +17,18 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.data
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import android.graphics.Color
 import androidx.core.graphics.scale
-import com.t8rin.neural_tools.runCancellable
+import com.t8rin.neural_tools.LiteRtSession
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
-import java.nio.FloatBuffer
 import javax.inject.Inject
 import kotlin.math.roundToInt
 
 internal class DocShadowProcessor @Inject constructor() {
 
-    suspend fun process(source: Bitmap, session: OrtSession): Bitmap = coroutineScope {
+    suspend fun process(source: Bitmap, session: LiteRtSession): Bitmap = coroutineScope {
         val ratio = minOf(1f, 1024f / maxOf(source.width, source.height))
         val width = (source.width * ratio).roundToInt().coerceAtLeast(1)
         val height = (source.height * ratio).roundToInt().coerceAtLeast(1)
@@ -47,31 +43,18 @@ internal class DocShadowProcessor @Inject constructor() {
         for (y in 0 until inputHeight) {
             for (x in 0 until inputWidth) {
                 val color = pixels[y.coerceAtMost(height - 1) * width + x.coerceAtMost(width - 1)]
-                val index = y * inputWidth + x
+                val index = (y * inputWidth + x) * 3
                 input[index] = Color.red(color) / 255f
-                input[size + index] = Color.green(color) / 255f
-                input[2 * size + index] = Color.blue(color) / 255f
+                input[index + 1] = Color.green(color) / 255f
+                input[index + 2] = Color.blue(color) / 255f
             }
         }
-        val gains = OnnxTensor.createTensor(
-            OrtEnvironment.getEnvironment(), FloatBuffer.wrap(input),
-            longArrayOf(1, 3, inputHeight.toLong(), inputWidth.toLong())
-        ).use { tensor ->
-            session.runCancellable(mapOf("image" to tensor)).use { output ->
-                val result = output[0] as OnnxTensor
-                check(
-                    result.info.shape.contentEquals(
-                        longArrayOf(1, 3, inputHeight.toLong(), inputWidth.toLong())
-                    )
-                )
-                val values = FloatArray(size * 3)
-                result.floatBuffer.get(values)
-                Array(3) { channel ->
-                    FloatArray(width * height) { index ->
-                        val position = channel * size + (index / width) * inputWidth + index % width
-                        (values[position] / input[position].coerceAtLeast(0.03f)).coerceIn(0f, 8f)
-                    }
-                }
+        val values = session.run(input, intArrayOf(1, inputHeight, inputWidth, 3))
+        ensureActive()
+        val gains = Array(3) { channel ->
+            FloatArray(width * height) { index ->
+                val position = ((index / width) * inputWidth + index % width) * 3 + channel
+                (values[position] / input[position].coerceAtLeast(0.03f)).coerceIn(0f, 8f)
             }
         }
         val result = source.copy(Bitmap.Config.ARGB_8888, true)

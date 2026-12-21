@@ -17,13 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.assistant
 
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.genai.Config
-import ai.onnxruntime.genai.GenAI
-import ai.onnxruntime.genai.Generator
-import ai.onnxruntime.genai.GeneratorParams
-import ai.onnxruntime.genai.Model
-import ai.onnxruntime.genai.Tokenizer
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Debug
@@ -49,7 +42,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -64,6 +56,7 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import java.io.RandomAccessFile
 
 /** Generation requires installed packages; real network downloads are explicitly opt-in. */
 @RunWith(AndroidJUnit4::class)
@@ -549,19 +542,9 @@ class AssistantGenerationInstrumentedTest {
             state.installed
         )
         assertEquals(AssistantModels.Phase.Installed, state.phase)
-        val files = File(app.filesDir, "ai_models/assistant/${variant.id}").listFiles()!!.toList()
-        assertEquals(
-            setOf(
-                "config.json",
-                "genai_config.json",
-                "generation_config.json",
-                "model.onnx",
-                "model.onnx.data",
-                "tokenizer.json",
-                "tokenizer_config.json"
-            ),
-            files.map(File::getName).toSet()
-        )
+        val files = File(app.filesDir, "ai_models/assistant/${variant.id}")
+            .listFiles()!!.filterNot { it.name == ".verified" }
+        assertEquals(setOf("model.litertlm"), files.map(File::getName).toSet())
         assertTrue(files.all(File::isFile))
         assertEquals(state.downloadSize, files.sumOf(File::length))
         report.put("runtimeFiles", JSONArray(files.map(File::getName).sorted()))
@@ -582,7 +565,7 @@ class AssistantGenerationInstrumentedTest {
         assumeTrue(
             "Install both real packages before running integrity tests",
             directories.values.all {
-                it.resolve("tokenizer_config.json").isFile
+                it.resolve("model.litertlm").isFile
             }
         )
         val models = AssistantModels()
@@ -595,8 +578,12 @@ class AssistantGenerationInstrumentedTest {
             assertTrue(otherModels.installations().filter { it.variant in standardModels }
                 .all { it.installed })
             directories.forEach { [variant, directory] ->
-                val target = directory.resolve("tokenizer_config.json")
-                val original = target.readBytes()
+                val target = directory.resolve("model.litertlm")
+                val length = target.length()
+                val original = RandomAccessFile(target, "r").use { it.readByte() }
+                fun writeFirstByte(value: Int) = RandomAccessFile(target, "rw").use {
+                    it.writeByte(value)
+                }
                 val originalModified = target.lastModified()
                 val backup = File(
                     app.cacheDir,
@@ -618,11 +605,9 @@ class AssistantGenerationInstrumentedTest {
                     check(backup.renameTo(target))
                     assertTrue(models.installations().single { it.variant == variant }.installed)
 
-                    val corrupted = original.copyOf()
-                    corrupted[corrupted.lastIndex] = (corrupted.last().toInt() xor 1).toByte()
-                    target.writeBytes(corrupted)
+                    writeFirstByte(original.toInt() xor 1)
                     check(target.setLastModified(originalModified + 5000))
-                    assertEquals(original.size.toLong(), target.length())
+                    assertEquals(length, target.length())
                     assertTrue(target.lastModified() != originalModified)
                     val invalid = models.installations()
                     assertFalse(
@@ -639,10 +624,11 @@ class AssistantGenerationInstrumentedTest {
                     )
                 } finally {
                     withContext(NonCancellable + Dispatchers.IO) {
-                        target.writeBytes(original)
+                        if (backup.exists()) check(backup.renameTo(target))
+                        writeFirstByte(original.toInt())
                         check(target.setLastModified(originalModified))
-                        check(target.readBytes().contentEquals(original))
-                        check(!backup.exists() || backup.delete())
+                        assertEquals(length, target.length())
+                        assertEquals(original, RandomAccessFile(target, "r").use { it.readByte() })
                         assertTrue(
                             "The restored ${variant.id} package failed verification",
                             models.installations().single { it.variant == variant }.installed
@@ -664,12 +650,7 @@ class AssistantGenerationInstrumentedTest {
         val directory = File(app.filesDir, "ai_models/assistant/${variant.id}")
         assumeTrue(
             "Install the real ${variant.id} package before running generation tests",
-            listOf(
-                "genai_config.json",
-                "tokenizer.json",
-                "model.onnx",
-                "model.onnx.data"
-            ).all { directory.resolve(it).isFile }
+            directory.resolve("model.litertlm").isFile
         )
         val models = AssistantModels()
         val report = JSONObject().put("variant", variant.id).put("androidRuntimeVerified", false)
@@ -715,31 +696,13 @@ class AssistantGenerationInstrumentedTest {
                     "Fresh manager native model; model file pages may already be cached"
                 )
             val setupStarted = System.nanoTime()
-            OrtEnvironment.getEnvironment().setTelemetry(false)
-            GenAI.setTelemetry(false)
-            profile.put(
-                "runtimeEnvironmentInitSeconds",
-                (System.nanoTime() - setupStarted) / 1_000_000_000.0
-            )
-            val modelStarted = System.nanoTime()
-            val counts = Model(directory.absolutePath).use { model ->
-                profile.put(
-                    "modelInitSeconds",
-                    (System.nanoTime() - modelStarted) / 1_000_000_000.0
-                )
-                val tokenizerStarted = System.nanoTime()
-                Tokenizer(model).use { tokenizer ->
-                    profile.put(
-                        "tokenizerInitSeconds",
-                        (System.nanoTime() - tokenizerStarted) / 1_000_000_000.0
-                    )
-                    profileGeneration(model, tokenizer, prompts.first(), profile)
-                    profile.put(
-                        "setupAndDecodeSampleSeconds",
-                        (System.nanoTime() - setupStarted) / 1_000_000_000.0
-                    )
-                    prompts.map { prompt ->
-                        tokenizer.encode(prompt).use { it.getSequence(0).size }
+            val counts = directory.openAssistantEngine().use { engine ->
+                profile.put("modelInitSeconds", secondsSince(setupStarted))
+                prompts.mapIndexed { index, prompt ->
+                    if (index == 0) {
+                        engine.profileGeneration(prompt, profile)
+                    } else {
+                        engine.profileGeneration(prompt, retrieval.getJSONObject(index), 1)
                     }
                 }
             }
@@ -1039,138 +1002,70 @@ class AssistantGenerationInstrumentedTest {
         val variant =
             AssistantModel.entries.first { it.id == (args.getString("assistantModels") ?: "lite") }
         val directory = File(app.filesDir, "ai_models/assistant/${variant.id}")
-        assumeTrue(directory.resolve("model.onnx").isFile)
+        assumeTrue(directory.resolve("model.litertlm").isFile)
         val cases = JSONArray(File(app.cacheDir, source).readText())
         val report = JSONArray()
-        val configuration = JSONObject(directory.resolve("genai_config.json").readText())
-        configuration.getJSONObject("model").getJSONObject("decoder")
-            .getJSONObject("session_options")
-            .put("intra_op_num_threads", 4)
-        OrtEnvironment.getEnvironment().setTelemetry(false)
-        GenAI.setTelemetry(false)
-        Config(directory.absolutePath).use { config ->
-            config.overlay(configuration.toString())
-            Model(config).use { model ->
-                Tokenizer(model).use { tokenizer ->
-                    for (index in 0 until cases.length()) {
-                        val value = cases.getJSONObject(index)
-                        val request = AssistantRequest(
-                            value.getString("question"),
-                            language = value.optString("language").takeIf(String::isNotBlank)
-                        )
-                        val thinking = value.optBoolean("thinking")
-                        val current = value.optJSONObject("current")?.let {
-                            Json.decodeFromString<com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGalleryQuery>(
-                                it.toString()
-                            )
-                        }
-                        val catalog =
-                            com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGalleryCatalog(
-                                people = listOf("Marie", "Alex"),
-                                albums = listOf("Trips"),
-                                files = listOf("IMG_20260712.jpg").filter {
-                                    request.query.contains(it)
-                                }
-                            )
-                        val prompt =
-                            if (thinking) com.t8rin.imagetoolbox.feature.assistant.domain.assistantReplyPrompt(
-                                request,
-                                knowledge.grounding(request, AssistantAnswer(""), variant),
-                                emptyList(),
-                                model = variant,
-                                thinking = true
-                            ) else com.t8rin.imagetoolbox.feature.assistant.domain.assistantCommandPrompt(
-                                request,
-                                current,
-                                catalog,
-                                variant
-                            )
-                        val grammar =
-                            if (thinking) "start: thought <[${tokenizer.eorTokenId}]> response\nthought[max_tokens=96]: /[^<]*/\nresponse: /(.|\\n)*/"
-                            else com.t8rin.imagetoolbox.feature.assistant.domain.AssistantCommand.grammar(
-                                current,
-                                catalog,
-                                request.query,
-                                language = request.language,
-                                model = variant
-                            )
-                        val strategies =
-                            if (!thinking && args.getString("beamSearch") == "true") listOf(
-                                1 to false,
-                                1 to true,
-                                2 to false
-                            ) else listOf(1 to false, 1 to true)
-                        for ([beams, fastForward] in strategies) {
-                            val record =
-                                JSONObject().put("question", request.query).put("beams", beams)
-                                    .put("fastForward", fastForward)
-                            report.put(record)
-                            val started = System.nanoTime()
-                            try {
-                                tokenizer.encode(prompt).use { input ->
-                                    val size = input.getSequence(0).size
-                                    GeneratorParams(model).use { params ->
-                                        params.setSearchOption(
-                                            "max_length",
-                                            (size + if (thinking) 352 else 256).toDouble()
-                                        )
-                                        params.setSearchOption("do_sample", thinking)
-                                        params.setSearchOption(
-                                            "temperature",
-                                            if (thinking) 0.6 else 0.7
-                                        )
-                                        params.setSearchOption("top_p", if (thinking) 0.95 else 0.8)
-                                        params.setSearchOption("top_k", 20.0)
-                                        params.setSearchOption("num_beams", beams.toDouble())
-                                        params.setSearchOption("repetition_penalty", 1.0)
-                                        params.setGuidance("lark_grammar", grammar, fastForward)
-                                        Generator(model, params).use { generator ->
-                                            generator.appendTokenSequences(input)
-                                            record.put(
-                                                "prefillMs",
-                                                (System.nanoTime() - started) / 1_000_000
-                                            )
-                                            withTimeout(120_000) {
-                                                while (!generator.isDone) {
-                                                    kotlinx.coroutines.currentCoroutineContext()
-                                                        .ensureActive()
-                                                    generator.generateNextToken()
-                                                }
-                                            }
-                                            val output = generator.getSequence(0).drop(size)
-                                                .takeWhile { it !in tokenizer.eosTokenIds }
-                                                .toIntArray()
-                                            val thoughtEnd = output.indexOf(tokenizer.eorTokenId)
-                                            record.put(
-                                                "thinkingTokens",
-                                                if (thoughtEnd >= 0) thoughtEnd else if (thinking) output.size else 0
-                                            )
-                                            record.put(
-                                                "reasoningComplete",
-                                                !thinking || thoughtEnd >= 0
-                                            )
-                                            record.put(
-                                                "output",
-                                                if (thinking && thoughtEnd < 0) "" else tokenizer.decode(
-                                                    if (thoughtEnd >= 0) output.drop(thoughtEnd + 1)
-                                                        .toIntArray() else output
-                                                )
-                                            )
-                                        }
-                                    }
-                                }
-                            } catch (failure: Exception) {
-                                record.put("error", failure.toString())
-                            }
-                            record.put("totalMs", (System.nanoTime() - started) / 1_000_000)
-                            File(
-                                app.cacheDir,
-                                "assistant-decoding-profile.json"
-                            ).writeText(report.toString(2))
-                        }
-                    }
+        val models = AssistantModels()
+        try {
+            for (index in 0 until cases.length()) {
+                val value = cases.getJSONObject(index)
+                val request = AssistantRequest(
+                    value.getString("question"),
+                    language = value.optString("language").takeIf(String::isNotBlank)
+                )
+                val thinking = value.optBoolean("thinking")
+                val current = value.optJSONObject("current")?.let {
+                    Json.decodeFromString<com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGalleryQuery>(
+                        it.toString()
+                    )
                 }
+                val catalog =
+                    com.t8rin.imagetoolbox.feature.assistant.domain.AssistantGalleryCatalog(
+                        people = listOf("Marie", "Alex"),
+                        albums = listOf("Trips"),
+                        files = listOf("IMG_20260712.jpg").filter {
+                            request.query.contains(it)
+                        }
+                    )
+                val prompt =
+                    if (thinking) com.t8rin.imagetoolbox.feature.assistant.domain.assistantReplyPrompt(
+                        request,
+                        knowledge.grounding(request, AssistantAnswer(""), variant),
+                        emptyList(),
+                        model = variant,
+                        thinking = true
+                    ) else com.t8rin.imagetoolbox.feature.assistant.domain.assistantCommandPrompt(
+                        request,
+                        current,
+                        catalog,
+                        variant
+                    )
+                val grammar = if (thinking) null else {
+                    com.t8rin.imagetoolbox.feature.assistant.domain.AssistantCommand.grammar(
+                        current, catalog, request.query, request.language, variant
+                    )
+                }
+                val record = JSONObject().put("question", request.query)
+                report.put(record)
+                val started = System.nanoTime()
+                try {
+                    val reply = models.generate(
+                        variant = variant,
+                        prompt = prompt,
+                        responseGrammar = grammar,
+                        thinking = thinking
+                    ) {}
+                    record.put("reply", reply)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (failure: Exception) {
+                    record.put("error", failure.toString())
+                }
+                record.put("totalMs", (System.nanoTime() - started) / 1_000_000)
             }
+        } finally {
+            models.release()
+            File(app.cacheDir, "assistant-decoding-profile.json").writeText(report.toString(2))
         }
     }
 
@@ -1179,7 +1074,7 @@ class AssistantGenerationInstrumentedTest {
         val variant =
             InstrumentationRegistry.getArguments().getString("assistantModels") ?: "advanced"
         val directory = File(app.filesDir, "ai_models/assistant/$variant")
-        assumeTrue(directory.resolve("model.onnx").isFile)
+        assumeTrue(directory.resolve("model.litertlm").isFile)
         val report = JSONArray()
         val prompt = assistantPrompt(
             "Answer briefly using the supplied facts. " + "ImageToolbox can resize images and convert image formats. ".repeat(
@@ -1189,83 +1084,19 @@ class AssistantGenerationInstrumentedTest {
         )
         try {
             listOf(1, 2, 4).forEach { threads ->
-                Config(directory.absolutePath).use { config ->
-                    val configuration =
-                        JSONObject(directory.resolve("genai_config.json").readText())
-                    configuration.getJSONObject("model").getJSONObject("decoder")
-                        .getJSONObject("session_options").put("intra_op_num_threads", threads)
-                    config.overlay(configuration.toString())
-                    val start = System.nanoTime()
-                    Model(config).use { model ->
-                        val loadSeconds = secondsSince(start)
-                        Tokenizer(model).use { tokenizer ->
-                            repeat(2) { run ->
-                                val record = JSONObject().put("threads", threads).put("run", run)
-                                    .put("loadSeconds", loadSeconds)
-                                report.put(record)
-                                profileGeneration(model, tokenizer, prompt, record)
-                            }
-                        }
+                val start = System.nanoTime()
+                directory.openAssistantEngine(threads).use { engine ->
+                    val loadSeconds = secondsSince(start)
+                    repeat(2) { run ->
+                        val record = JSONObject().put("threads", threads).put("run", run)
+                            .put("loadSeconds", loadSeconds)
+                        report.put(record)
+                        engine.profileGeneration(prompt, record)
                     }
                 }
             }
         } finally {
             File(app.cacheDir, "assistant-runtime-profile.json").writeText(report.toString(2))
-        }
-    }
-
-    private fun profileGeneration(
-        model: Model,
-        tokenizer: Tokenizer,
-        prompt: String,
-        report: JSONObject
-    ) {
-        val started = System.nanoTime()
-        tokenizer.encode(prompt).use { tokens ->
-            val inputSize = tokens.getSequence(0).size
-            report.put("encodeSeconds", secondsSince(started)).put("promptTokens", inputSize)
-            val paramsStarted = System.nanoTime()
-            GeneratorParams(model).use { params ->
-                params.setSearchOption(
-                    "max_length",
-                    (inputSize + AssistantModels.MAX_OUTPUT_TOKENS).toDouble()
-                )
-                params.setSearchOption("do_sample", false)
-                report.put("paramsAndSearchSeconds", secondsSince(paramsStarted))
-                val generatorStarted = System.nanoTime()
-                Generator(model, params).use { generator ->
-                    report.put("generatorInitSeconds", secondsSince(generatorStarted))
-                    val appendStarted = System.nanoTime()
-                    generator.appendTokenSequences(tokens)
-                    report.put("appendPromptSeconds", secondsSince(appendStarted))
-                    tokenizer.createStream().use { stream ->
-                        val firstTokenStarted = System.nanoTime()
-                        generator.generateNextToken()
-                        report.put("firstDecodeStepSeconds", secondsSince(firstTokenStarted))
-                        report.put("firstTokenSeconds", secondsSince(started))
-                        val firstToken = generator.getLastTokenInSequence(0)
-                        report.put("firstDelta", stream.decode(firstToken))
-                        val decodeStarted = System.nanoTime()
-                        var count = 0
-                        val output = StringBuilder()
-                        var emittedTokens = generator.tokenCount()
-                        while (!generator.isDone && count < 32) {
-                            generator.generateNextToken()
-                            val tokenCount = generator.tokenCount()
-                            if (tokenCount == emittedTokens) continue
-                            emittedTokens = tokenCount
-                            output.append(stream.decode(generator.getLastTokenInSequence(0)))
-                            count++
-                        }
-                        val decodeSeconds = secondsSince(decodeStarted)
-                        report.put("decodeSampleTokens", count)
-                            .put("decodeSampleSeconds", decodeSeconds)
-                            .put("decodeTokensPerSecond", count / decodeSeconds)
-                            .put("decodeSample", output.toString())
-                            .put("generationPssKb", Debug.getPss())
-                    }
-                }
-            }
         }
     }
 

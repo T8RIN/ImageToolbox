@@ -17,17 +17,11 @@
 
 package com.t8rin.neural_tools.diffusion.dit
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtSession
-import ai.onnxruntime.platform.Fp16Conversions
 import com.t8rin.neural_tools.diffusion.DiffusionModel
-import com.t8rin.neural_tools.runCancellable
-import java.io.RandomAccessFile
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
+import java.nio.FloatBuffer
 import kotlin.math.exp
 
-private suspend fun TransformerPipeline.encodeText(tokens: LongArray): FloatArray = tensors {
+private suspend fun TransformerPipeline.encodeText(tokens: LongArray): FloatArray {
     val flux = model == DiffusionModel.Flux3Klein
     val length = tokens.size
     val drop = if (flux) 0 else 34
@@ -35,17 +29,12 @@ private suspend fun TransformerPipeline.encodeText(tokens: LongArray): FloatArra
     val padded = tokens.indexOf(QwenTokenizer.PAD).let { if (it == -1) length else it }
     val positions = RotaryEmbedding(length)
     val mask = FloatArray(length * length)
-    val state = FloatArray(length * 2560)
-    RandomAccessFile(directory.resolve("text_encoder/vocab.f16"), "r").use { file ->
-        val bytes = ByteArray(2560 * 2)
-        val row = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
-        tokens.forEachIndexed { i, token ->
-            positions.axis(if (i < padded) i.toFloat() else 1f, 64, 5e6f)
-            mask.fill(-10000f, i * length + minOf(i + 1, padded), (i + 1) * length)
-            file.seek(token * bytes.size)
-            file.readFully(bytes)
-            for (j in 0 until 2560) state[i * 2560 + j] = Fp16Conversions.fp16ToFloat(row[j])
-        }
+    val state = open("text_encoder/embed").use {
+        it.evaluate("input_ids" to ids(tokens, 1, length)).values("out")
+    }
+    repeat(length) { i ->
+        positions.axis(if (i < padded) i.toFloat() else 1f, 64, 5e6f)
+        mask.fill(-10000f, i * length + minOf(i + 1, padded), (i + 1) * length)
     }
     val cos = floats(positions.cosine, 1, length, 1, 64)
     val sin = floats(positions.sine, 1, length, 1, 64)
@@ -54,8 +43,8 @@ private suspend fun TransformerPipeline.encodeText(tokens: LongArray): FloatArra
     var part = 0
     var x = state
     repeat(if (flux) 32 else 35) { i ->
-        x = tensors {
-            keep(open("text_encoder/b$i")).evaluate(
+        x = open("text_encoder/b$i").use {
+            it.evaluate(
                 "x" to floats(x, 1, length, 2560),
                 "cos" to cos,
                 "sin" to sin,
@@ -71,7 +60,7 @@ private suspend fun TransformerPipeline.encodeText(tokens: LongArray): FloatArra
             part++
         }
     }
-    embeddings
+    return embeddings
 }
 
 private fun timeEmbedding(sigma: Float): FloatArray {
@@ -81,41 +70,30 @@ private fun timeEmbedding(sigma: Float): FloatArray {
 }
 
 private class Blocks(
-    private val layers: List<OrtSession>,
-    private val cosine: OnnxTensor,
-    private val sine: OnnxTensor
+    private val pipeline: TransformerPipeline,
+    private val name: String,
+    private val depth: Int,
+    positions: RotaryEmbedding,
+    private val state: FloatBuffer
 ) {
-    suspend fun apply(input: OnnxTensor, modulation: OnnxTensor): FloatArray {
-        var result: OrtSession.Result? = null
-        try {
-            var x = input
-            for (layer in layers) {
-                val next = layer.runCancellable(
-                    mapOf("x" to x, "mod" to modulation, "cos" to cosine, "sin" to sine)
-                )
-                result?.close()
-                result = next
-                x = next.tensor("out")
-            }
-            return checkNotNull(result).values("out")
-        } finally {
-            result?.close()
-        }
-    }
-}
+    private val length = positions.cosine.size / 64
+    private val cosine = floats(positions.cosine, 1, length, 1, 64)
+    private val sine = floats(positions.sine, 1, length, 1, 64)
 
-private suspend fun TransformerSession.blocks(
-    pipeline: TransformerPipeline,
-    name: String,
-    depth: Int,
-    positions: RotaryEmbedding
-): Blocks {
-    val length = positions.cosine.size / 64
-    return Blocks(
-        layers = List(depth) { keep(pipeline.open("transformer/$name$it")) },
-        cosine = floats(positions.cosine, 1, length, 1, 64),
-        sine = floats(positions.sine, 1, length, 1, 64)
-    )
+    suspend fun apply(input: TransformerTensor, modulation: TransformerTensor): FloatBuffer {
+        var x = input
+        repeat(depth) { index ->
+            x = pipeline.open("transformer/$name$index").use {
+                it.evaluate(
+                    "x" to x,
+                    "mod" to modulation,
+                    "cos" to cosine,
+                    "sin" to sine
+                ) { _, _ -> state }.getValue("out")
+            }
+        }
+        return x.values as FloatBuffer
+    }
 }
 
 internal suspend fun TransformerPipeline.krea(
@@ -125,9 +103,10 @@ internal suspend fun TransformerPipeline.krea(
     start: Int
 ) = tensors {
     val length = tokens.size - 34
-    val text = tensors {
-        keep(open("transformer/text")).evaluate(
-            "x" to floats(encodeText(tokens), length, 12, 2560)
+    val embeddings = encodeText(tokens)
+    val text = open("transformer/text").use {
+        it.evaluate(
+            "x" to floats(embeddings, length, 12, 2560)
         ).values("out")
     }
     val positions = RotaryEmbedding(length + count)
@@ -139,23 +118,22 @@ internal suspend fun TransformerPipeline.krea(
     }
     val first = keep(open("transformer/first"))
     val head = keep(open("transformer/head"))
-    val network = blocks(this@krea, "b", 28, positions)
+    val network = Blocks(this@krea, "b", 28, positions, buffer((length + count) * 6144))
     val [states, hiddenStates] = jointInput(length + count, 6144)
     states.put(text)
     denoise(noise, schedule(8, exp(1.15)), start, reference) { sigma, _ ->
-        tensors {
-            val input = first.evaluate(
-                "x" to floats(noise, 1, count, 64),
-                "time" to floats(timeEmbedding(sigma), 1, 1, 256)
-            )
-            states.position(text.size)
-            states.put(input.values("out"))
-            val hidden = network.apply(hiddenStates, input.tensor("mod"))
-            head.evaluate(
-                "x" to floats(hidden.copyOfRange(text.size, hidden.size), 1, count, 6144),
-                "t" to input.tensor("t")
-            ).values("out")
-        }
+        val input = first.evaluate(
+            "x" to floats(noise, 1, count, 64),
+            "time" to floats(timeEmbedding(sigma), 1, 1, 256)
+        )
+        states.position(text.size)
+        states.put(input.values("out"))
+        val hidden = network.apply(hiddenStates, input.getValue("mod"))
+        hidden.position(text.size)
+        head.evaluate(
+            "x" to TransformerTensor(hidden.slice(), intArrayOf(1, count, 6144)),
+            "t" to input.getValue("t")
+        ).values("out")
     }
 }
 
@@ -175,11 +153,11 @@ internal suspend fun TransformerPipeline.flux3(
     val total = length + if (reference == null) count else 2 * count
     val embeddings = encodeText(tokens)
     val text = open("transformer/txt").use {
-        it.evaluate("x" to floats(embeddings, 1, length, 20480)).tensor("out")
+        it.evaluate("x" to floats(embeddings, 1, length, 20480)).getValue("out")
     }
     val photo = reference?.let {
         open("transformer/image_cond").use { encoder ->
-            encoder.evaluate("x" to floats(it, 1, count, 128)).tensor("out")
+            encoder.evaluate("x" to floats(it, 1, count, 128)).getValue("out")
         }
     }
     val imagePositions = RotaryEmbedding(count)
@@ -198,34 +176,34 @@ internal suspend fun TransformerPipeline.flux3(
     val input = keep(open("transformer/image"))
     val time = keep(open("transformer/time"))
     val head = keep(open("transformer/head"))
-    val imageBlocks = blocks(this@flux3, "image", 5, imagePositions)
-    val photoBlocks = photo?.let { blocks(this@flux3, "image_cond", 5, photoPositions) }
-    val textBlocks = blocks(this@flux3, "txt", 5, textPositions)
-    val joint = blocks(this@flux3, "joint", 28, jointPositions)
+    val imageState = buffer(count * 3072)
+    val imageBlocks = Blocks(this@flux3, "image", 5, imagePositions, imageState)
+    val photoBlocks = photo?.let { Blocks(this@flux3, "image_cond", 5, photoPositions, imageState) }
+    val textBlocks = Blocks(this@flux3, "txt", 5, textPositions, buffer(length * 3072))
+    val joint = Blocks(this@flux3, "joint", 28, jointPositions, buffer(total * 3072))
     val [states, hiddenStates] = jointInput(total, 3072)
     val [modulation, jointModulation] = jointInput(total, 9216)
     denoise(noise, schedule(16, 16.0)) { sigma, next ->
-        tensors {
-            val times = timeEmbedding(sigma) + timeEmbedding(0f) + timeEmbedding(next)
-            val vectors = time.evaluate("times" to floats(times, 3, 256))
-            val image = input.evaluate("x" to floats(noise, 1, count, 128)).tensor("out")
-            states.clear()
-            modulation.clear()
-            suspend fun stream(blocks: Blocks, data: OnnxTensor, name: String) {
-                val early = vectors.values("early_$name")
-                val single = vectors.values("single_$name")
-                val x = blocks.apply(data, floats(early, 1, 1, 9216))
-                states.put(x)
-                repeat(x.size / 3072) { modulation.put(single) }
-            }
-            stream(imageBlocks, image, "image")
-            if (photo != null && photoBlocks != null) stream(photoBlocks, photo, "image_cond")
-            stream(textBlocks, text, "txt")
-            val hidden = joint.apply(hiddenStates, jointModulation)
-            head.evaluate(
-                "x" to floats(hidden.copyOf(count * 3072), 1, count, 3072),
-                "vec" to vectors.tensor("vec")
-            ).values("out")
+        val times = timeEmbedding(sigma) + timeEmbedding(0f) + timeEmbedding(next)
+        val vectors = time.evaluate("times" to floats(times, 3, 256))
+        val image = input.evaluate("x" to floats(noise, 1, count, 128)).getValue("out")
+        states.clear()
+        modulation.clear()
+        suspend fun stream(blocks: Blocks, data: TransformerTensor, name: String) {
+            val early = vectors.values("early_$name")
+            val single = vectors.values("single_$name")
+            val x = blocks.apply(data, floats(early, 1, 1, 9216))
+            states.put(x)
+            repeat(x.capacity() / 3072) { modulation.put(single) }
         }
+        stream(imageBlocks, image, "image")
+        if (photo != null && photoBlocks != null) stream(photoBlocks, photo, "image_cond")
+        stream(textBlocks, text, "txt")
+        val hidden = joint.apply(hiddenStates, jointModulation)
+        hidden.limit(count * 3072)
+        head.evaluate(
+            "x" to TransformerTensor(hidden.slice(), intArrayOf(1, count, 3072)),
+            "vec" to vectors.getValue("vec")
+        ).values("out")
     }
 }

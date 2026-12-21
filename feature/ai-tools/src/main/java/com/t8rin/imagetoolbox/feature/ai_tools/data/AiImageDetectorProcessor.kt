@@ -17,14 +17,12 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.data
 
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import androidx.core.graphics.scale
-import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.createInputTensor
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.AiDetectionContract
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.AiDetectionResult
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
-import com.t8rin.neural_tools.runCancellable
+import com.t8rin.neural_tools.LiteRtSession
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import javax.inject.Inject
@@ -35,7 +33,7 @@ import kotlin.math.roundToInt
 internal class AiImageDetectorProcessor @Inject constructor() {
 
     suspend fun detect(
-        session: OrtSession,
+        session: LiteRtSession,
         source: Bitmap,
         model: NeuralModel
     ): AiDetectionResult {
@@ -44,26 +42,9 @@ internal class AiImageDetectorProcessor @Inject constructor() {
 
         return try {
             currentCoroutineContext().ensureActive()
-            val tensorData = prepared.bitmap.toNormalizedNchw(contract)
-            createInputTensor(
-                data = tensorData,
-                shape = longArrayOf(
-                    1,
-                    3,
-                    contract.inputSize.toLong(),
-                    contract.inputSize.toLong()
-                ),
-                fp16 = false
-            ).use { input ->
-                session.runCancellable(
-                    mapOf(session.inputNames.first() to input)
-                ).use { output ->
-                    val logits = flattenFloatOutput(output[0].value)
-                    AiDetectionResult(
-                        aiProbability = contract.output.toAiProbability(logits)
-                    )
-                }
-            }
+            val logits = session.run(prepared.bitmap.toNormalizedInput(contract))
+            currentCoroutineContext().ensureActive()
+            AiDetectionResult(aiProbability = contract.output.toAiProbability(logits))
         } finally {
             if (prepared.recycleAfterUse) prepared.bitmap.recycle()
         }
@@ -108,7 +89,7 @@ private fun Bitmap.prepareForDetection(
     }
 }
 
-private suspend fun Bitmap.toNormalizedNchw(
+private suspend fun Bitmap.toNormalizedInput(
     contract: AiDetectionContract
 ): FloatArray {
     val size = contract.inputSize
@@ -124,9 +105,10 @@ private suspend fun Bitmap.toNormalizedNchw(
         val green = ((pixel shr 8) and 0xFF) / 255f
         val blue = (pixel and 0xFF) / 255f
 
-        output[index] = (red - contract.mean.red) / contract.std.red
-        output[pixelCount + index] = (green - contract.mean.green) / contract.std.green
-        output[pixelCount * 2 + index] = (blue - contract.mean.blue) / contract.std.blue
+        val start = index * 3
+        output[start] = (red - contract.mean.red) / contract.std.red
+        output[start + 1] = (green - contract.mean.green) / contract.std.green
+        output[start + 2] = (blue - contract.mean.blue) / contract.std.blue
     }
     return output
 }

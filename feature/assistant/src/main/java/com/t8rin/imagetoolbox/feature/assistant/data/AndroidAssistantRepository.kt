@@ -591,16 +591,6 @@ internal class AndroidAssistantRepository @Inject constructor(
         ): AssistantAnswer {
             val current = gallerySearch.currentQuery()
             val topic = documentationTopic(request, history)
-            val capabilities = knowledge.capabilities(request, variant)
-            val english = knowledge.capabilities(request.copy(language = "en"), variant)
-            val replies = buildMap {
-                val target = Locale.forLanguageTag(request.language.orEmpty())
-                if (!needsTranslation(target, capabilities, english)) {
-                    put("assistant_capabilities", capabilities.text)
-                }
-                put("list_image_export_formats", knowledge.formats(request, false).text)
-                put("list_transparent_export_formats", knowledge.formats(request, true).text)
-            }
             val interpreted = generateText(
                 assistantInterpretationPrompt(
                     request,
@@ -611,9 +601,9 @@ internal class AndroidAssistantRepository @Inject constructor(
                     context = knowledge.context(request),
                     history = history
                 ),
-                grammar = AssistantInterpretation.grammar(variant, replies),
+                grammar = AssistantInterpretation.grammar(variant),
                 tokens = 512,
-                preview = AssistantInterpretation::replyText
+                preview = null
             )
             val interpretation = try {
                 AssistantInterpretation.parse(interpreted)
@@ -637,12 +627,11 @@ internal class AndroidAssistantRepository @Inject constructor(
                     interpretation.alpha
                 )
 
-                AssistantInterpretation.Capabilities -> {
-                    replies["assistant_capabilities"]?.let {
-                        check(AssistantInterpretation.replyText(interpreted) == it)
-                    }
-                    localizeFact(capabilities, english, request.language)
-                }
+                AssistantInterpretation.Capabilities -> localizeFact(
+                    knowledge.capabilities(request, variant),
+                    knowledge.capabilities(request.copy(language = "en"), variant),
+                    request.language
+                )
 
                 AssistantInterpretation.Answer -> generalAnswer(request, history)
                 is AssistantInterpretation.Help -> helpAnswer(

@@ -17,9 +17,6 @@
 
 package com.t8rin.neural_tools.ocr
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import com.t8rin.neural_tools.runCancellable
 import org.opencv.core.Core
 import org.opencv.core.CvType
@@ -33,13 +30,13 @@ import org.opencv.core.Scalar
 import org.opencv.core.Size
 import org.opencv.geometry.Geometry
 import org.opencv.imgproc.Imgproc
-import java.nio.FloatBuffer
+import org.tensorflow.lite.Interpreter
 import kotlin.math.ceil
 import kotlin.math.hypot
 import kotlin.math.round
 
 internal class GalleryOcrDetector(
-    private val session: OrtSession,
+    private val session: Interpreter,
     private val config: GalleryOcrModels.Config
 ) {
     suspend fun detect(bgr: Mat): List<Region> {
@@ -76,17 +73,10 @@ internal class GalleryOcrDetector(
         } finally {
             resized.release()
         }
-        return OnnxTensor.createTensor(
-            OrtEnvironment.getEnvironment(), FloatBuffer.wrap(input),
-            longArrayOf(1, 3, paddedHeight.toLong(), paddedWidth.toLong())
-        ).use { tensor ->
-            session.runCancellable(mapOf("x" to tensor)).use { result ->
-                val output = (result[0] as OnnxTensor).floatBuffer
-                val probabilities = FloatArray(area)
-                output.get(probabilities)
-                regions(probabilities, width, height, paddedWidth, bgr.cols(), bgr.rows(), scale)
-            }
-        }
+        val probabilities = session.runCancellable(
+            input, intArrayOf(1, 3, paddedHeight, paddedWidth), area
+        )
+        return regions(probabilities, width, height, paddedWidth, bgr.cols(), bgr.rows(), scale)
     }
 
     private fun regions(

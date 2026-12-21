@@ -17,46 +17,53 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.data.model
 
-import ai.onnxruntime.NodeInfo
-import ai.onnxruntime.OrtSession
-import com.t8rin.imagetoolbox.feature.ai_tools.data.model.ImageTensor.Companion.firstImageTensor
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.AiExtensions.MODEL_ALIGNMENT
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.roundedUpTo
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.logger.makeLog
 
 internal class ModelInfo(
-    val strength: Float,
-    val overlap: Int,
+    strength: Float,
+    overlap: Int,
     chunkSize: Int,
     disableChunking: Boolean,
-    session: OrtSession,
-    model: NeuralModel
+    model: NeuralModel,
+    tensors: Pair<ImageTensor, ImageTensor>? = null
 ) {
-    val inputInfoMap: Map<String, NodeInfo> = session.inputInfo
-
-    private val inputTensor = inputInfoMap.firstImageTensor()
-        ?: error("ONNX session does not expose an image input tensor")
-
-    val inputName: String = inputTensor.name
-    val inputChannels: Int = inputTensor.channels
+    private val input = tensors?.first
+    private val output = tensors?.second
+    val inputName = input?.name ?: "input"
+    val interleavedInput = input?.interleaved ?: true
+    private val isGrayscale = model.name.startsWith("scunet_gray") ||
+            model.name.startsWith("fbcnn_gray") || model.name.startsWith("fbcnn_grey")
+    val control = if (input == null && model.name.startsWith("fbcnn_")) {
+        floatArrayOf(strength / 100f)
+    } else null
+    val inputChannels = input?.channels ?: when {
+        isGrayscale || model.name.startsWith("1x-SpongeColor") || model.name.startsWith("ddcolor_") -> 1
+        else -> 3
+    }
+    val interleavedOutput = output?.interleaved ?: !model.channelsFirstOutput
     val maxImageSide = 1024.takeIf { model.isInformativeDrawing }
-    val isScuNet = model.name.startsWith("scunet_")
-    val outputChannels: Int = session.outputInfo
-        .firstImageTensor()
-        ?.outputChannels(keepSignedValue = isScuNet)
-        ?: 3
-    val isFp16: Boolean = inputTensor.isFloat16
-    val expectedWidth: Int? = inputTensor.width
-    val expectedHeight: Int? = inputTensor.height
-    val isScuNetColor = model.name.startsWith("scunet_color")
-    val isNonChunkable = model.isNonChunkable || (disableChunking && model.fixedTileSize == null)
+    private val isScuNet = model.name.startsWith("scunet_")
+    val outputChannels = output?.channels ?: if (model.isInformativeDrawing || isGrayscale) 1 else 3
+    private val expectedWidth = input?.width ?: model.fixedTileSize
+    private val expectedHeight = input?.height ?: model.fixedTileSize
+    private val isScuNetColor = model.name.startsWith("scunet_color")
+    private val isNonChunkable = model.isNonChunkable ||
+            (disableChunking && expectedWidth == null && expectedHeight == null)
 
-    val minSpatialSize = spatialSizeMap.entries.find {
+    private val minSpatialSize = spatialSizeMap.entries.find {
         model.name.contains(it.key)
     }?.value ?: 256
 
-    val scaleFactor: Int = scaleMap.entries.find {
+    val scaleFactor = if (input?.width != null && input.height != null &&
+        output?.width != null && output.height != null
+    ) {
+        val scale = output.width / input.width
+        require(scale > 0 && input.width * scale == output.width && input.height * scale == output.height)
+        scale
+    } else scaleMap.entries.find {
         model.name.contains(it.key)
     }?.value ?: 1
 
@@ -70,11 +77,15 @@ internal class ModelInfo(
             chunkSize
         }
 
-        if (expectedWidth != null && expectedHeight != null) {
-            minOf(chunkSize, expectedWidth, expectedHeight)
-        } else {
-            chunkSize
-        }
+        minOf(chunkSize, expectedWidth ?: chunkSize, expectedHeight ?: chunkSize)
+    }
+
+    val overlap = if (overlap < tileLimit) overlap else tileLimit / 2
+
+    fun inputShape(size: TensorSize): IntArray? = when {
+        expectedWidth != null && expectedHeight != null -> null
+        interleavedInput -> intArrayOf(1, size.height, size.width, inputChannels)
+        else -> intArrayOf(1, inputChannels, size.height, size.width)
     }
 
     fun tensorSizeFor(source: TensorSize): TensorSize {
@@ -93,10 +104,9 @@ internal class ModelInfo(
     init {
         "Model chunk=$chunkSize, overlap=$overlap, scale=$scaleFactor".makeLog("ModelInfo")
 
-        val inputType = if (isFp16) "FP16" else "FP32"
         val widthText = expectedWidth ?: "dynamic"
         val heightText = expectedHeight ?: "dynamic"
-        val tensorText = "Tensor input=$inputType/$inputChannels channel(s), " +
+        val tensorText = "Tensor input=FP32/$inputChannels channel(s), " +
                 "output=$outputChannels channel(s), " +
                 "size=${widthText}x$heightText"
 

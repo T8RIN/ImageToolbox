@@ -41,7 +41,7 @@ import java.util.zip.ZipInputStream
 
 object DiffusionModels : NeuralTool() {
 
-    private val root get() = File(context.filesDir, "onnx/diffusion")
+    private val root get() = File(context.filesDir, "ai_models/diffusion")
     private val importedLock = Mutex()
     private val locks =
         DiffusionModel.entries.associateWith { Mutex() }.withDefault { importedLock }

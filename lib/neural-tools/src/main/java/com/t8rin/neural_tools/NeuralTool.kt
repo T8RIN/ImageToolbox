@@ -18,7 +18,6 @@
 package com.t8rin.neural_tools
 
 import android.app.Application
-import com.t8rin.imagetoolbox.core.domain.HF_BASE_URL
 
 abstract class NeuralTool {
     protected val context get() = application
@@ -26,9 +25,6 @@ abstract class NeuralTool {
     companion object {
         private var _downloader: NeuralToolDownloader? = null
         internal val downloader: NeuralToolDownloader get() = checkNotNull(_downloader)
-
-        internal val baseUrl: String
-            get() = HF_BASE_URL
 
         private var _context: Application? = null
         internal val application: Application

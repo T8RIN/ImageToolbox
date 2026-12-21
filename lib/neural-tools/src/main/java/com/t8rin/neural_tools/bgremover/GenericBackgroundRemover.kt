@@ -19,19 +19,19 @@
 
 package com.t8rin.neural_tools.bgremover
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.os.CancellationSignal
 import androidx.core.graphics.createBitmap
-import androidx.core.graphics.set
 import com.awxkee.aire.Aire
 import com.awxkee.aire.ResizeFunction
 import com.awxkee.aire.ScaleColorSpace
+import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
+import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.neural_tools.DownloadProgress
+import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.NeuralTool
-import com.t8rin.neural_tools.runWithOptions
+import com.t8rin.neural_tools.toRgbInput
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,16 +41,15 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.update
 import java.io.File
 import java.io.NotActiveException
-import java.nio.FloatBuffer
 import kotlin.math.roundToInt
 
 abstract class GenericBackgroundRemover(
     private val path: String,
-    open val trainedSize: Int?
+    open val trainedSize: Int?,
+    private val liteRtChecksum: String? = null
 ) : NeuralTool() {
 
-    protected val env: OrtEnvironment by lazy { OrtEnvironment.getEnvironment() }
-    protected var session: OrtSession? = null
+    private var liteRt: LiteRtSession? = null
 
     val directory: File
         get() = File(context.filesDir, "ai_models").apply(File::mkdirs)
@@ -79,9 +78,8 @@ abstract class GenericBackgroundRemover(
 
     open fun removeBackground(
         image: Bitmap,
-        modelPath: String = modelFile.path,
         trainedSize: Int? = this.trainedSize,
-        runOptions: OrtSession.RunOptions? = null
+        cancellation: CancellationSignal? = null
     ): Bitmap {
         if (!modelFile.exists() || modelFile.length() <= 0) {
             _isDownloaded.update { false }
@@ -89,11 +87,6 @@ abstract class GenericBackgroundRemover(
             close()
             throw NotActiveException("Model ${modelFile.name} is not downloaded")
         }
-
-        val session = session ?: OrtSession.SessionOptions().use { options ->
-            options.addConfigEntry("mlas.disable_kleidiai", "1")
-            env.createSession(modelPath, options)
-        }.also { session = it }
 
         val dstWidth = trainedSize ?: image.width
         val dstHeight = trainedSize ?: image.height
@@ -110,47 +103,45 @@ abstract class GenericBackgroundRemover(
             )
         }
 
-        val input = bitmapToFloatBuffer(scaled, dstWidth, dstHeight)
-        val inputName = session.inputNames.first()
-        val inputTensor = OnnxTensor.createTensor(
-            env,
-            input,
-            longArrayOf(1, 3, dstWidth.toLong(), dstHeight.toLong())
-        )
-
-        val outputArray = inputTensor.use {
-            val inputs = mapOf(inputName to inputTensor)
-            session.runWithOptions(inputs, runOptions).use { output ->
-                (output[0].value as Array<Array<Array<FloatArray>>>)[0][0]
-            }
+        val output = try {
+            cancellation?.throwIfCanceled()
+            runLiteRt(scaled)
+        } finally {
+            if (scaled !== image) scaled.recycle()
         }
+        cancellation?.throwIfCanceled()
+        check(output.size == dstWidth * dstHeight)
 
-        val maskBmp = createBitmap(dstWidth, dstHeight)
-        var i = 0
-        for (y in 0 until dstHeight) {
-            for (x in 0 until dstWidth) {
-                val alpha = (outputArray[y][x] * 255f).roundToInt().coerceIn(0, 255)
-                maskBmp[x, y] = Color.argb(alpha, 255, 255, 255)
-                i++
-            }
+        val mask = IntArray(output.size) { index ->
+            val alpha = (output[index] * 255f).roundToInt().coerceIn(0, 255)
+            Color.argb(alpha, 255, 255, 255)
         }
-
-        val maskScaled = if (trainedSize == null) {
-            maskBmp
+        val maskPixels = if (dstWidth == image.width && dstHeight == image.height) {
+            mask
         } else {
-            Aire.scale(
-                bitmap = maskBmp,
-                dstWidth = image.width,
-                dstHeight = image.height,
-                scaleMode = ResizeFunction.Bilinear,
-                colorSpace = ScaleColorSpace.SRGB
-            )
+            val bitmap = Bitmap.createBitmap(mask, dstWidth, dstHeight, Bitmap.Config.ARGB_8888)
+            val resized = try {
+                Aire.scale(
+                    bitmap = bitmap,
+                    dstWidth = image.width,
+                    dstHeight = image.height,
+                    scaleMode = ResizeFunction.Bilinear,
+                    colorSpace = ScaleColorSpace.SRGB
+                )
+            } finally {
+                bitmap.recycle()
+            }
+            try {
+                IntArray(image.width * image.height).also {
+                    resized.getPixels(it, 0, image.width, 0, 0, image.width, image.height)
+                }
+            } finally {
+                resized.recycle()
+            }
         }
 
         val pixels = IntArray(image.width * image.height)
-        val maskPixels = IntArray(image.width * image.height)
         image.getPixels(pixels, 0, image.width, 0, 0, image.width, image.height)
-        maskScaled.getPixels(maskPixels, 0, image.width, 0, 0, image.width, image.height)
 
         for (idx in pixels.indices) {
             val alpha = Color.alpha(maskPixels[idx])
@@ -173,7 +164,7 @@ abstract class GenericBackgroundRemover(
         }
 
         downloader.download(
-            url = baseUrl.replace("*", path),
+            url = "$HF_ORIGIN$HF_LITERT_PATH".replace("*", path),
             destinationPath = modelFile.absolutePath,
             onProgress = { send(it) }
         )
@@ -181,30 +172,14 @@ abstract class GenericBackgroundRemover(
     }.flowOn(Dispatchers.IO)
 
     fun close() {
-        session?.close()
-        session = null
+        liteRt?.close()
+        liteRt = null
     }
 
-    protected fun bitmapToFloatBuffer(
-        bitmap: Bitmap,
-        width: Int,
-        height: Int
-    ): FloatBuffer {
-        val pixels = IntArray(width * height)
-        bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
-
-        val buffer = FloatBuffer.allocate(3 * width * height)
-        var offsetR = 0
-        var offsetG = width * height
-        var offsetB = 2 * width * height
-
-        for (p in pixels) {
-            buffer.put(offsetR++, Color.red(p) / 255f)
-            buffer.put(offsetG++, Color.green(p) / 255f)
-            buffer.put(offsetB++, Color.blue(p) / 255f)
+    protected fun runLiteRt(image: Bitmap): FloatArray {
+        val model = liteRt ?: LiteRtSession(modelFile, checkNotNull(liteRtChecksum)).also {
+            liteRt = it
         }
-
-        return buffer
+        return model.run(image.toRgbInput())
     }
-
 }

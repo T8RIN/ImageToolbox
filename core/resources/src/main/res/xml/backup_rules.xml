@@ -35,10 +35,6 @@
         requireFlags="deviceToDeviceTransfer" />
     <include
         domain="file"
-        path="onnx/."
-        requireFlags="deviceToDeviceTransfer" />
-    <include
-        domain="file"
         path="tesseract/."
         requireFlags="deviceToDeviceTransfer" />
 </full-backup-content>

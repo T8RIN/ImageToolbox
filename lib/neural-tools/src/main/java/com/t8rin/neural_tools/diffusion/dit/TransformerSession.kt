@@ -17,20 +17,27 @@
 
 package com.t8rin.neural_tools.diffusion.dit
 
-import ai.onnxruntime.OnnxJavaType
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
-import ai.onnxruntime.platform.Fp16Conversions
 import android.os.Build
 import android.os.SharedMemory
-import com.t8rin.neural_tools.imageTensor
 import com.t8rin.neural_tools.runCancellable
+import org.tensorflow.lite.DataType
+import org.tensorflow.lite.Interpreter
+import java.nio.Buffer
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.FloatBuffer
-import java.nio.LongBuffer
-import java.nio.ShortBuffer
+import java.nio.IntBuffer
+
+internal class TransformerTensor(
+    val values: Buffer,
+    val shape: IntArray
+)
+
+internal fun floats(values: FloatArray, vararg shape: Int) =
+    TransformerTensor(FloatBuffer.wrap(values), shape)
+
+internal fun ids(values: LongArray, vararg shape: Int) =
+    TransformerTensor(IntBuffer.wrap(IntArray(values.size) { values[it].toInt() }), shape)
 
 internal inline fun <T> tensors(block: TransformerSession.() -> T): T =
     TransformerSession().use(block)
@@ -41,58 +48,73 @@ internal class TransformerSession : AutoCloseable {
 
     fun <T : AutoCloseable> keep(resource: T): T = resource.also { resources.add(it) }
 
-    fun floats(values: FloatArray, vararg shape: Int) = keep(imageTensor(values, *shape))
-
-    // The joint inputs for a 1024 px photo can exceed the Java heap if copied every step.
-    fun jointInput(length: Int, channels: Int): Pair<FloatBuffer, OnnxTensor> {
-        val bytes = length * channels * Float.SIZE_BYTES
+    // Joint states and the image conditioning cache can exceed the Java heap at 1024 px.
+    fun buffer(size: Int): FloatBuffer {
+        val bytes = size * Float.SIZE_BYTES
         val buffer = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             val mapped = SharedMemory.create(null, bytes).use { it.mapReadWrite() }
             keep(AutoCloseable { SharedMemory.unmap(mapped) })
             mapped
         } else ByteBuffer.allocateDirect(bytes)
 
-        val values = buffer.order(ByteOrder.nativeOrder()).asFloatBuffer()
-        val tensor = OnnxTensor.createTensor(
-            OrtEnvironment.getEnvironment(),
-            values,
-            longArrayOf(1, length.toLong(), channels.toLong())
-        )
-        return values to keep(tensor)
+        return buffer.order(ByteOrder.nativeOrder()).asFloatBuffer()
     }
 
-    fun half(values: FloatArray, vararg shape: Int): OnnxTensor {
-        val buffer = Fp16Conversions.convertFloatBufferToFp16Buffer(FloatBuffer.wrap(values))
-        return half(buffer, *shape)
+    fun jointInput(length: Int, channels: Int): Pair<FloatBuffer, TransformerTensor> {
+        val values = buffer(length * channels)
+        return values to TransformerTensor(values.duplicate(), intArrayOf(1, length, channels))
     }
-
-    fun half(values: ShortBuffer, vararg shape: Int) = keep(
-        OnnxTensor.createTensor(
-            OrtEnvironment.getEnvironment(),
-            values,
-            shape.map(Int::toLong).toLongArray(),
-            OnnxJavaType.FLOAT16
-        )
-    )
-
-    fun ids(values: LongArray, vararg shape: Int) = keep(
-        OnnxTensor.createTensor(
-            OrtEnvironment.getEnvironment(),
-            LongBuffer.wrap(values),
-            shape.map(Int::toLong).toLongArray()
-        )
-    )
-
-    suspend fun OrtSession.evaluate(vararg inputs: Pair<String, OnnxTensor>) =
-        keep(runCancellable(mapOf(*inputs)))
 
     override fun close() {
         resources.asReversed().forEach { it.close() }
     }
 }
 
-internal fun OrtSession.Result.tensor(name: String) = get(name).get() as OnnxTensor
+internal suspend fun Interpreter.evaluate(
+    vararg inputs: Pair<String, TransformerTensor>,
+    output: String? = null,
+    destination: ((name: String, size: Int) -> FloatBuffer?)? = null
+) = evaluate(mapOf(*inputs), output, destination)
 
-internal fun OrtSession.Result.values(name: String): FloatArray = tensor(name).floatBuffer.let {
-    if (it.hasArray()) it.array() else FloatArray(it.remaining()).also(it::get)
+internal suspend fun Interpreter.evaluate(
+    inputs: Map<String, TransformerTensor>,
+    output: String? = null,
+    destination: ((name: String, size: Int) -> FloatBuffer?)? = null
+): Map<String, TransformerTensor> = runCancellable {
+    val buffers = Array<Any>(inputTensorCount) { index ->
+        val tensor = getInputTensor(index)
+        val input = inputs.getValue(tensor.name())
+        if (!tensor.shape().contentEquals(input.shape)) resizeInput(index, input.shape)
+        input.values.rewind()
+    }
+    runForMultipleInputsOutputs(buffers, emptyMap())
+    buildMap {
+        repeat(outputTensorCount) { index ->
+            val tensor = getOutputTensor(index)
+            if (output != null && tensor.name() != output) return@repeat
+            val bytes = tensor.asReadOnlyBuffer().order(ByteOrder.nativeOrder())
+            val values = when (tensor.dataType()) {
+                DataType.INT32 -> {
+                    val ints = bytes.asIntBuffer()
+                    IntBuffer.wrap(IntArray(ints.remaining()).also(ints::get))
+                }
+
+                DataType.FLOAT32 -> {
+                    val floats = bytes.asFloatBuffer()
+                    val target = destination?.invoke(tensor.name(), floats.remaining())
+                        ?: FloatBuffer.allocate(floats.remaining())
+                    target.clear()
+                    target.put(floats)
+                    target.flip()
+                    target
+                }
+
+                else -> error("Unsupported tensor type ${tensor.dataType()}")
+            }
+            put(tensor.name(), TransformerTensor(values, tensor.shape()))
+        }
+    }
 }
+
+internal fun Map<String, TransformerTensor>.values(name: String): FloatArray =
+    (getValue(name).values as FloatBuffer).array()

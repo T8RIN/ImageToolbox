@@ -598,32 +598,32 @@ internal object AssistantCommand {
         question: String = "",
         language: String? = null,
         model: AssistantModel = AssistantModel.Lite
-    ): String = buildString {
+    ): String {
         val copySource = model != AssistantModel.VisionAdvanced
         val modes = if (current == null) listOf("new") else listOf("update", "new", "narrow")
-        appendLine("start: ${modes.joinToString(" | ") { "search_$it" }} | ask | all${if (current != null) " | more" else ""}")
-        modes.forEach { mode ->
-            val previous = current.takeUnless { mode == "new" }
-            appendLine(
-                "search_$mode: %json {\"type\":\"object\",\"properties\":{\"action\":{\"const\":\"search\"},\"mode\":{\"const\":\"${
-                    when (mode) {
-                        "new" -> "reset"; "narrow" -> "within_results"; else -> mode
-                    }
-                }\"},\"query\":${
-                    schema(
-                        previous,
-                        catalog,
-                        question,
-                        language,
-                        copySource,
-                        requireFilter = mode != "update"
-                    )
-                }},\"required\":[\"action\",\"mode\",\"query\"],\"additionalProperties\":false}"
-            )
-        }
-        appendLine("all: %json {\"type\":\"object\",\"properties\":{\"action\":{\"const\":\"all\"}},\"required\":[\"action\"],\"additionalProperties\":false}")
-        if (current != null) appendLine("more: %json {\"type\":\"object\",\"properties\":{\"action\":{\"const\":\"more\"}},\"required\":[\"action\"],\"additionalProperties\":false}")
-        appendLine("ask: %json {\"type\":\"object\",\"properties\":{\"action\":{\"const\":\"ask\"},\"question\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200}},\"required\":[\"action\",\"question\"],\"additionalProperties\":false}")
+        return buildList {
+            modes.forEach { mode ->
+                val action = when (mode) {
+                    "new" -> "reset"
+                    "narrow" -> "within_results"
+                    else -> mode
+                }
+                val query = schema(
+                    current.takeUnless { mode == "new" },
+                    catalog,
+                    question,
+                    language,
+                    copySource,
+                    requireFilter = mode != "update"
+                )
+                add("""{"type":"object","properties":{"action":{"const":"search"},"mode":{"const":"$action"},"query":$query},"required":["action","mode","query"],"additionalProperties":false}""")
+            }
+            add("""{"type":"object","properties":{"action":{"const":"all"}},"required":["action"],"additionalProperties":false}""")
+            if (current != null) {
+                add("""{"type":"object","properties":{"action":{"const":"more"}},"required":["action"],"additionalProperties":false}""")
+            }
+            add("""{"type":"object","properties":{"action":{"const":"ask"},"question":{"type":"string","minLength":1,"maxLength":200}},"required":["action","question"],"additionalProperties":false}""")
+        }.joinToString(",", "{\"anyOf\":[", "]}")
     }
 
     fun catalogContext(

@@ -17,9 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.data
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Canvas
@@ -31,13 +28,13 @@ import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.Shader
 import androidx.core.graphics.createBitmap
-import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.readModelInput
+import com.t8rin.imagetoolbox.feature.ai_tools.data.model.TensorSize
+import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.toModelInput
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
-import com.t8rin.neural_tools.runCancellable
+import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.opencv_tools.face.YuNetFaceDetector
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
-import java.nio.FloatBuffer
 import javax.inject.Inject
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
@@ -46,7 +43,7 @@ internal class FaceRestoreProcessor @Inject constructor() {
 
     suspend fun process(
         source: Bitmap,
-        session: OrtSession,
+        session: LiteRtSession,
         strength: Float,
         listener: AiProgressListener
     ): Bitmap = coroutineScope {
@@ -98,23 +95,12 @@ internal class FaceRestoreProcessor @Inject constructor() {
         }
     }
 
-    private suspend fun restoreFace(source: Bitmap, session: OrtSession): Bitmap {
-        val values = source.readModelInput(channels = 3, alpha = null)
-        OnnxTensor.createTensor(
-            OrtEnvironment.getEnvironment(),
-            FloatBuffer.wrap(values),
-            longArrayOf(1, 3, FACE_SIZE.toLong(), FACE_SIZE.toLong())
-        ).use { tensor ->
-            session.runCancellable(mapOf(session.inputNames.single() to tensor)).use { output ->
-                val restored = output[0] as OnnxTensor
-                check(
-                    restored.info.shape.contentEquals(
-                        longArrayOf(1, 3, FACE_SIZE.toLong(), FACE_SIZE.toLong())
-                    )
-                )
-                restored.floatBuffer.get(values)
-            }
-        }
+    private suspend fun restoreFace(source: Bitmap, session: LiteRtSession): Bitmap {
+        val inputSize = TensorSize(source.width, source.height)
+        val sourcePixels = IntArray(inputSize.pixelCount)
+        source.getPixels(sourcePixels, 0, source.width, 0, 0, source.width, source.height)
+        val input = sourcePixels.toModelInput(inputSize, channels = 3, interleaved = true)
+        val values = session.run(input)
         val size = FACE_SIZE * FACE_SIZE
         val pixels = IntArray(size) { index ->
             Color.rgb(

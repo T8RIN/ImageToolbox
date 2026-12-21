@@ -17,12 +17,8 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.data
 
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtException
-import ai.onnxruntime.OrtSession
 import android.content.Context
 import android.graphics.Bitmap
-import android.os.Build
 import androidx.core.net.toUri
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -49,24 +45,26 @@ import com.t8rin.imagetoolbox.core.domain.saving.updateProgress
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.extractMessage
 import com.t8rin.imagetoolbox.core.utils.filename
+import com.t8rin.imagetoolbox.feature.ai_tools.data.model.ImageTensor
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiToolsRepository
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.AiDetectionResult
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralConstants
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
-import com.t8rin.logger.Logger
 import com.t8rin.logger.makeLog
+import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.bgremover.BgRemover
 import com.t8rin.neural_tools.bgremover.GenericBackgroundRemover
 import com.t8rin.neural_tools.diffusion.ContentBlockedException
 import com.t8rin.neural_tools.diffusion.DiffusionModel
 import com.t8rin.neural_tools.diffusion.DiffusionModels
 import com.t8rin.neural_tools.diffusion.StableDiffusionProcessor
+import com.t8rin.neural_tools.inpaint.LaMaProcessor
 import com.t8rin.neural_tools.inpaint.ScratchRemovalProcessor
 import com.t8rin.neural_tools.inpaint.WatermarkRemoverProcessor
 import com.t8rin.neural_tools.scans.UvDocUnwarper
-import com.t8rin.neural_tools.withCancellableRunOptions
+import com.t8rin.neural_tools.withCancellableInference
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ensureActive
@@ -200,7 +198,15 @@ internal class AndroidAiToolsRepository @Inject constructor(
         override suspend fun deleteModel() = DiffusionModels.delete(model)
     }
 
-    private var session: OrtSession? = null
+    private var session: LiteRtSession? = null
+
+    private fun NeuralModel.session(threads: Int = 0): LiteRtSession {
+        session?.let {
+            if (it.requestedThreads == threads) return it
+            it.close()
+        }
+        return LiteRtSession(file, requireNotNull(checksum), threads).also { session = it }
+    }
 
     override fun downloadModel(
         model: NeuralModel,
@@ -271,7 +277,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
                     close(error)
                 }
                 .collect(::trySend)
-        } else if (model.name.contains("u2netp")) {
+        } else if (model.isBundled) {
             extractU2NetP()
             selectModelForced(model)
             close()
@@ -353,12 +359,20 @@ internal class AndroidAiToolsRepository @Inject constructor(
                 return@withContext SaveResult.Skipped()
             }
 
+            if (model.isImported) {
+                try {
+                    ImageTensor.read(temporary)
+                } catch (error: IllegalArgumentException) {
+                    return@withContext SaveResult.Error.Exception(error)
+                }
+            }
             if (!temporary.renameTo(model.file)) {
                 return@withContext SaveResult.Error.Exception(
                     IllegalStateException("Unable to import ${model.name}")
                 )
             }
             if (model.isScratchRemoval) ScratchRemovalProcessor.checkModel()
+            if (model.isWatermarkRemover) WatermarkRemoverProcessor.checkModel()
             selectModelForced(model)
             result
         } finally {
@@ -416,12 +430,12 @@ internal class AndroidAiToolsRepository @Inject constructor(
             model.type == NeuralModel.Type.REMOVE_BG -> {
                 processImage {
                     withClosedSession {
-                        withCancellableRunOptions(
+                        withCancellableInference(
                             onCancellation = Bitmap::recycle
-                        ) { runOptions ->
+                        ) { cancellation ->
                             model.asBgRemover()?.removeBackground(
                                 image = image,
-                                runOptions = runOptions
+                                cancellation = cancellation
                             )!!
                         }.healAlpha(image)
                     }
@@ -438,14 +452,8 @@ internal class AndroidAiToolsRepository @Inject constructor(
                 processImage {
                     withClosedSession {
                         listener.onProgress(0, 2)
-                        withCancellableRunOptions(
-                            onCancellation = { it?.recycle() }
-                        ) { runOptions ->
-                            remove(
-                                image,
-                                { listener.onProgress(1, 2) },
-                                runOptions
-                            )
+                        LaMaProcessor.runCancellable { cancellation ->
+                            remove(image, { listener.onProgress(1, 2) }, cancellation)
                         } ?: run {
                             listener.onError(getString(R.string.processing_failed))
                             null
@@ -456,13 +464,11 @@ internal class AndroidAiToolsRepository @Inject constructor(
 
             model.isFaceRestoration -> {
                 processImage {
-                    val ortSession = session ?: createSession(model)
-                    ?: return@processImage listener.failedSession()
                     keepAliveService.track(
                         action = {
                             faceRestoreProcessor.process(
                                 source = image,
-                                session = ortSession,
+                                session = model.session(),
                                 strength = params.strength,
                                 listener = listener.withNotificationProgress()
                             )
@@ -473,12 +479,10 @@ internal class AndroidAiToolsRepository @Inject constructor(
 
             model.isDocShadow -> {
                 processImage {
-                    val ortSession = session ?: createSession(model)
-                    ?: return@processImage listener.failedSession()
                     keepAliveService.track(
                         action = {
                             listener.onProgress(0, 1)
-                            docShadowProcessor.process(image, ortSession).also {
+                            docShadowProcessor.process(image, model.session()).also {
                                 listener.onProgress(1, 1)
                             }
                         }
@@ -488,24 +492,13 @@ internal class AndroidAiToolsRepository @Inject constructor(
 
             model.isUvDocUnwarper -> {
                 processImage {
-                    val ortSession = session.makeLog("Held session")
-                        ?: createSession(selectedModel.value).makeLog("New session")
-                        ?: return@withContext null.also {
-                            listener.onError(getString(R.string.failed_to_open_session))
-                        }
-
                     keepAliveService.track(
                         action = {
                             listener.onProgress(0, 1)
-                            withCancellableRunOptions(
-                                onCancellation = { it?.recycle() }
-                            ) { runOptions ->
-                                UvDocUnwarper.unwarp(
-                                    image = image,
-                                    session = ortSession,
-                                    runOptions = runOptions
-                                )
-                            }?.also {
+                            UvDocUnwarper.unwarp(
+                                image = image,
+                                session = model.session()
+                            )?.also {
                                 listener.onProgress(1, 1)
                             } ?: run {
                                 listener.onError(getString(R.string.processing_failed))
@@ -518,16 +511,8 @@ internal class AndroidAiToolsRepository @Inject constructor(
 
             model.type == NeuralModel.Type.DEPTH -> {
                 processImage {
-                    val ortSession = if (params.customDepthMap == null) {
-                        session.makeLog("Held session")
-                            ?: createSession(selectedModel.value).makeLog("New session")
-                            ?: return@withContext null.also {
-                                listener.onError(getString(R.string.failed_to_open_session))
-                            }
-                    } else null
-
                     depthProcessor.process(
-                        session = ortSession,
+                        session = if (params.customDepthMap == null) model.session() else null,
                         model = model,
                         source = image,
                         params = params,
@@ -563,18 +548,13 @@ internal class AndroidAiToolsRepository @Inject constructor(
 
             else -> {
                 processImage {
-                    val ortSession = session.makeLog("Held session")
-                        ?: createSession(selectedModel.value).makeLog("New session")
-                        ?: return@withContext null.also {
-                            listener.onError(getString(R.string.failed_to_open_session))
-                        }
-
                     processor.processImage(
-                        session = ortSession,
+                        session = model.session(params.parallelWorkers),
+                        tensors = if (model.isImported) ImageTensor.read(model.file) else null,
                         inputBitmap = image,
                         params = params,
                         listener = listener,
-                        model = selectedModel.value!!
+                        model = model
                     )
                 }
             }
@@ -590,16 +570,10 @@ internal class AndroidAiToolsRepository @Inject constructor(
             ?: return@withContext listener.failedSession()
 
         processImage {
-            val ortSession = session.makeLog("Held detector session")
-                ?: createSession(model).makeLog("New detector session")
-                ?: return@withContext null.also {
-                    listener.onError(getString(R.string.failed_to_open_session))
-                }
-
             runCatching {
                 listener.onProgress(0, 1)
                 aiImageDetectorProcessor.detect(
-                    session = ortSession,
+                    session = model.session(),
                     source = image,
                     model = model
                 ).also {
@@ -687,63 +661,6 @@ internal class AndroidAiToolsRepository @Inject constructor(
         return@withContext true
     }
 
-    private fun createSession(model: NeuralModel?): OrtSession? {
-        return runCatching {
-            val modelName = model?.name.orEmpty()
-            val options = OrtSession.SessionOptions().apply {
-                val processors = Runtime.getRuntime().availableProcessors()
-                try {
-                    setIntraOpNumThreads(if (processors <= 2) 1 else (processors * 3) / 4)
-                } catch (e: OrtException) {
-                    "Error setting IntraOpNumThreads: ${e.message}".makeLog("ModelManager")
-                }
-                try {
-                    setInterOpNumThreads(4)
-                } catch (e: OrtException) {
-                    "Error setting InterOpNumThreads: ${e.message}".makeLog("ModelManager")
-                }
-                try {
-                    if (
-                        Build.HARDWARE == "ranchu" || Build.HARDWARE == "goldfish" ||
-                        model?.isAiDetector == true || model?.isDocShadow == true ||
-                        model?.isFaceRestoration == true || modelName == "dehazeformer_t.onnx"
-                    ) {
-                        addConfigEntry("mlas.disable_kleidiai", "1")
-                    }
-                    when {
-                        modelName.endsWith(".ort") -> { // prevent double optimizations (.ort models are already optimized)
-                            setOptimizationLevel(
-                                OrtSession.SessionOptions.OptLevel.NO_OPT
-                            )
-                        }
-
-                        modelName.startsWith("fbcnn_") -> setOptimizationLevel(
-                            OrtSession.SessionOptions.OptLevel.EXTENDED_OPT
-                        )
-
-                        modelName.startsWith("scunet_") -> setOptimizationLevel(
-                            OrtSession.SessionOptions.OptLevel.NO_OPT
-                        )
-                    }
-                } catch (e: OrtException) {
-                    "Error setting OptimizationLevel: ${e.message}".makeLog("ModelManager")
-                }
-            }
-
-            OrtEnvironment.getEnvironment()
-                .createSession((model ?: return null).file.absolutePath, options)
-                .also { session = it }
-        }.onFailure { e ->
-            e.makeLog(
-                tag = "createSession",
-                level = Logger.Level.Warn
-            )
-            model?.let {
-                appScope.launch { deleteModel(it) }
-            }
-        }.getOrNull()
-    }
-
     private fun closeSession() {
         session?.close()
         session = null
@@ -766,14 +683,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
         modelsDir.listFiles().orEmpty().toList().filter {
             it.isFile && !it.name.orEmpty()
                 .endsWith(".tmp") && !it.name.isNullOrEmpty() && it.length() > 0
-        }.also { files ->
-            val watermarkFile =
-                WatermarkRemoverProcessor.modelFile.takeIf { it.exists() && it.length() > 0 }
-
-            onGetFiles(
-                if (watermarkFile != null) files + watermarkFile else files
-            )
-        }.mapNotNull { file ->
+        }.also(onGetFiles).mapNotNull { file ->
             val name = file.name
 
             val size = file.length()
@@ -784,27 +694,17 @@ internal class AndroidAiToolsRepository @Inject constructor(
                 optimizationStyleTransferProcessor.isModelFile(name)
             ) return@mapNotNull null
 
+            if (!name.endsWith(".tflite", ignoreCase = true)) return@mapNotNull null
+
             val model = NeuralModel.find(name) ?: NeuralModel.Imported(
                 name = name,
                 checksum = HashingType.SHA_256.computeFromReadable(FileReadable(file))
             )
             if (model.isScratchRemoval && !ScratchRemovalProcessor.isDownloaded.value) return@mapNotNull null
+            if (model.isWatermarkRemover && !WatermarkRemoverProcessor.isDownloaded.value) return@mapNotNull null
             model.copy(installedSize = size)
         }.let { files ->
-            val withWatermark = if (WatermarkRemoverProcessor.isDownloaded.value) {
-                val watermarkModel = NeuralModel.entries.find { it.isWatermarkRemover }
-                    ?: return@let files
-
-                if (files.none { it.name == watermarkModel.name }) {
-                    files + watermarkModel
-                } else {
-                    files
-                }
-            } else {
-                files.filter { !it.isWatermarkRemover }
-            }
-
-            val installed = withWatermark + DiffusionModels.downloaded.value.mapNotNull {
+            val installed = files + DiffusionModels.downloaded.value.mapNotNull {
                 it.asNeuralModel()
             }
             NeuralModel.entries.filter { it.isStyleTransfer }.fold(installed) { models, model ->

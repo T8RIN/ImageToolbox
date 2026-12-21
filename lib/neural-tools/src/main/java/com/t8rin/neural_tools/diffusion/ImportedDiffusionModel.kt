@@ -17,17 +17,15 @@
 
 package com.t8rin.neural_tools.diffusion
 
-import ai.onnxruntime.NodeInfo
-import ai.onnxruntime.OnnxJavaType
-import ai.onnxruntime.OrtException
-import ai.onnxruntime.OrtSession
-import ai.onnxruntime.TensorInfo
-import com.t8rin.neural_tools.openImageSession
+import com.t8rin.neural_tools.openLiteRtInterpreter
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
+import org.tensorflow.lite.DataType
+import org.tensorflow.lite.Interpreter
+import org.tensorflow.lite.Tensor
 import java.io.File
 import java.security.MessageDigest
 
@@ -35,13 +33,11 @@ private const val MANIFEST = "model.json"
 private const val PREFIX = "imported-"
 private val graphs = setOf("text_encoder", "unet", "vae_encoder", "vae_decoder")
 private val tokenizer = setOf("tokenizer/vocab.json", "tokenizer/merges.txt")
-private val graphFiles =
-    setOf("model.onnx", "model.onnx.data", "model_int8.onnx.data", "weights.pb")
 
 internal fun isDiffusionFile(path: String): Boolean {
     if (path in tokenizer) return true
     val folder = path.substringBefore('/')
-    return (folder in graphs || folder == "text_encoder_2") && path.substringAfter('/') in graphFiles
+    return (folder in graphs || folder == "text_encoder_2") && path.substringAfter('/') == "model.tflite"
 }
 
 internal fun readImportedModel(directory: File): DiffusionModel? {
@@ -67,13 +63,11 @@ internal suspend fun importDiffusionModel(
     filename: String,
     files: Map<String, ModelFile>
 ): DiffusionModel {
-    require(files.keys.containsAll(tokenizer) && graphs.all { "$it/model.onnx" in files })
-    val sdxl = "text_encoder_2/model.onnx" in files
+    require(files.keys.containsAll(tokenizer) && graphs.all { "$it/model.tflite" in files })
+    val sdxl = "text_encoder_2/model.tflite" in files
     val channels = try {
         ClipBpeTokenizer(directory.resolve("tokenizer")).encode("a photo")
         checkGraphs(directory, sdxl)
-    } catch (e: OrtException) {
-        throw IllegalArgumentException(e)
     } catch (e: JSONException) {
         throw IllegalArgumentException(e)
     }
@@ -81,7 +75,7 @@ internal suspend fun importDiffusionModel(
     // A renamed or repacked ZIP with identical graphs and weights is the same model.
     val digest = MessageDigest.getInstance("SHA-256")
     val entries = JSONArray()
-    for ((path, file) in files.toSortedMap()) {
+    for ([path, file] in files.toSortedMap()) {
         digest.update(path.toByteArray())
         digest.update(file.sha256.toByteArray())
         entries.put(
@@ -101,62 +95,55 @@ internal suspend fun importDiffusionModel(
 }
 
 private suspend fun checkGraphs(directory: File, sdxl: Boolean): Int {
-    // Load one graph at a time so ONNX Runtime also checks its external weights.
-    suspend fun <T> inspect(name: String, block: OrtSession.() -> T): T {
+    suspend fun <T> inspect(name: String, block: Interpreter.() -> T): T {
         currentCoroutineContext().ensureActive()
-        return openImageSession(directory.resolve("$name/model.onnx")) {
-            setOptimizationLevel(OrtSession.SessionOptions.OptLevel.NO_OPT)
-        }.use(block)
+        return openLiteRtInterpreter(directory.resolve("$name/model.tflite")).use(block)
     }
 
-    fun OrtSession.input(name: String): NodeInfo? {
-        require(numInputs == 1L)
-        return inputInfo[name]
-    }
-
-    val ids = if (sdxl) OnnxJavaType.INT32 else OnnxJavaType.INT64
     inspect("text_encoder") {
-        input("input_ids").checkTensor(1, 77, type = ids)
-        outputInfo.values.firstOrNull().checkTensor(1, 77, 768)
+        require(inputTensorCount == 1)
+        getInputTensor(0).checkTensor(1, 1, 1, 77)
+        getOutputTensor(0).checkTensor(1, 77, 768)
     }
     if (sdxl) inspect("text_encoder_2") {
-        input("input_ids").checkTensor(1, 77, type = ids)
-        val outputs = outputInfo.values.toList()
-        outputs.getOrNull(0).checkTensor(1, 77, 1280)
-        outputs.getOrNull(1).checkTensor(1, 1280)
+        require(inputTensorCount == 1)
+        getInputTensor(0).checkTensor(1, 1, 1, 77)
+        getOutputTensor(0).checkTensor(1, 77, 1280)
+        getOutputTensor(1).checkTensor(1, 1280)
     }
     inspect("vae_encoder") {
-        input("sample").checkTensor(1, 3, -1, -1)
-        outputInfo.values.firstOrNull().checkTensor(1, 8, -1, -1)
+        require(inputTensorCount == 1)
+        getInputTensor(0).checkTensor(1, 3, -1, -1)
+        getOutputTensor(0).checkTensor(1, 8, -1, -1)
     }
     inspect("vae_decoder") {
-        input("latent_sample").checkTensor(1, 4, -1, -1)
-        outputInfo.values.firstOrNull().checkTensor(1, 3, -1, -1)
+        require(inputTensorCount == 1)
+        getInputTensor(0).checkTensor(1, 4, -1, -1)
+        getOutputTensor(0).checkTensor(1, 3, -1, -1)
     }
     return inspect("unet") {
-        val inputs = inputInfo
-        require(inputs.size == if (sdxl) 5 else 3)
+        val channels = getInputTensor(0).shape().getOrNull(1)
+        require(channels != null && (channels == 4 || channels == 9))
+        getInputTensor(0).checkTensor(1, channels, -1, -1)
+        getInputTensor(1).checkTensor()
+        getInputTensor(2).checkTensor(1, 77, if (sdxl) 2048 else 768)
         if (sdxl) {
-            inputs["text_embeds"].checkTensor(1, 1280)
-            inputs["time_ids"].checkTensor(1, 6)
+            require(inputTensorCount == 5)
+            getInputTensor(3).checkTensor(1, 1280)
+            getInputTensor(4).checkTensor(1, 6)
+        } else if (inputTensorCount != 3) {
+            require(channels == 4 && inputTensorCount == 31)
+            for (index in 3 until inputTensorCount) {
+                getInputTensor(index).checkTensor(1, 1, 1, 1)
+            }
         }
-        inputs["timestep"].checkTensor()
-        inputs["encoder_hidden_states"].checkTensor(1, 77, if (sdxl) 2048 else 768)
-        outputInfo.values.firstOrNull().checkTensor(1, 4, -1, -1)
-        val sample = inputs["sample"]
-        val channels = (sample?.info as? TensorInfo)?.shape?.getOrNull(1)
-        require(channels != null && (channels == 4L || channels == 9L))
-        sample.checkTensor(1, channels, -1, -1)
-        channels.toInt()
+        getOutputTensor(0).checkTensor(1, 4, -1, -1)
+        channels
     }
 }
 
-private fun NodeInfo?.checkTensor(
-    vararg shape: Long,
-    type: OnnxJavaType = OnnxJavaType.FLOAT
-) {
-    val tensor = requireNotNull(this?.info as? TensorInfo)
-    val dimensions = tensor.shape
-    require(tensor.type == type && dimensions.size == shape.size)
-    require(shape.indices.all { dimensions[it] == shape[it] || dimensions[it] == -1L })
+private fun Tensor.checkTensor(vararg dimensions: Int) {
+    val shape = shape()
+    require(dataType() == DataType.FLOAT32 && shape.size == dimensions.size)
+    require(dimensions.indices.all { dimensions[it] == -1 || dimensions[it] == shape[it] })
 }

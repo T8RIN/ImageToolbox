@@ -17,8 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.data
 
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -27,12 +25,12 @@ import android.os.SystemClock
 import androidx.core.graphics.createBitmap
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.t8rin.imagetoolbox.core.data.testResourceManager
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
+import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.opencv_tools.face.YuNetFaceDetector
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -68,7 +66,8 @@ class FaceRestorationTest {
         val faces = YuNetFaceDetector.detectWithLandmarks(source)
         assertEquals(2, faces.size)
         val progress = mutableListOf<Pair<Int, Int>>()
-        session("gfpgan_v1.4.onnx").use { session ->
+        val model = requireNotNull(NeuralModel.find("gfpgan_v1.4.tflite"))
+        LiteRtSession(fixture(model.name), requireNotNull(model.checksum)).use { session ->
             val started = SystemClock.elapsedRealtime()
             val result = FaceRestoreProcessor().process(
                 source,
@@ -119,7 +118,8 @@ class FaceRestorationTest {
     @Test
     fun strengthBlendsRestorationAndEmptyImagesStayUnchanged() = runBlocking {
         val source = BitmapFactory.decodeFile(fixture("portrait.png").absolutePath)
-        session("gfpgan_v1.4.onnx").use { session ->
+        val model = requireNotNull(NeuralModel.find("gfpgan_v1.4.tflite"))
+        LiteRtSession(fixture(model.name), requireNotNull(model.checksum)).use { session ->
             val processor = FaceRestoreProcessor()
             val unchanged = processor.process(source, session, 0f, listener)
             assertTrue(source.sameAs(unchanged))
@@ -164,7 +164,6 @@ class FaceRestorationTest {
     }
 
     private fun aiProcessor() = AiProcessor(
-        context,
         KeepAliveService.EMPTY,
         object : DispatchersHolder {
             override val uiDispatcher = Dispatchers.Default
@@ -172,22 +171,28 @@ class FaceRestorationTest {
             override val encodingDispatcher = Dispatchers.Default
             override val decodingDispatcher = Dispatchers.Default
             override val defaultDispatcher = Dispatchers.Default
-        },
-        testResourceManager(context)
+        }
     )
 
     @Test
     fun informativeDrawingKeepsFullResolutionAlpha() = runBlocking {
-        val model = NeuralModel.find("contour.onnx")!!
-        session(model.name).use { session ->
+        val model = requireNotNull(NeuralModel.find("contour.tflite"))
+        LiteRtSession(fixture(model.name), requireNotNull(model.checksum)).use { session ->
             val source = createBitmap(2048, 64)
             val row = IntArray(source.width) { x -> Color.argb(x % 256, 60, 100, 140) }
             for (y in 0 until source.height) source.setPixels(row, 0, row.size, 0, y, row.size, 1)
 
             val result = aiProcessor().processImage(
-                session, source, model,
-                NeuralParams(strength = 65f, chunkSize = 512, overlap = 16, enableChunking = true),
-                listener
+                inputBitmap = source,
+                model = model,
+                params = NeuralParams(
+                    strength = 65f,
+                    chunkSize = 512,
+                    overlap = 16,
+                    enableChunking = true
+                ),
+                listener = listener,
+                session = session
             )!!
             assertEquals(source.width, result.width)
             assertEquals(source.height, result.height)
@@ -207,22 +212,22 @@ class FaceRestorationTest {
                 source.setPixel(x, y, Color.argb(80 + x % 176, 140 + x % 100, 120 + y % 100, 170))
             }
         }
-        val model = NeuralModel.find("dehazeformer_t.onnx")!!
+        val model = requireNotNull(NeuralModel.find("dehazeformer_t.tflite"))
         assertTrue(model.isNonChunkable)
-        session(model.name).use { session ->
+        LiteRtSession(fixture(model.name), requireNotNull(model.checksum)).use { session ->
             for (chunked in listOf(false, true)) {
                 val started = SystemClock.elapsedRealtime()
                 val result = processor.processImage(
-                    session,
-                    source,
-                    model,
-                    NeuralParams(
+                    inputBitmap = source,
+                    model = model,
+                    params = NeuralParams(
                         strength = 65f,
                         chunkSize = 128,
                         overlap = 16,
                         enableChunking = chunked
                     ),
-                    listener
+                    listener = listener,
+                    session = session
                 )!!
                 File(fixtures, "dehaze-timing-$chunked.txt").writeText(
                     (SystemClock.elapsedRealtime() - started).toString()
@@ -250,12 +255,6 @@ class FaceRestorationTest {
             "Copy neural-model fixtures to ${fixtures.absolutePath} before this test",
             it.isFile
         )
-    }
-
-    private fun session(name: String): OrtSession = OrtSession.SessionOptions().use { options ->
-        options.setIntraOpNumThreads(2)
-        options.addConfigEntry("mlas.disable_kleidiai", "1")
-        OrtEnvironment.getEnvironment().createSession(fixture(name).absolutePath, options)
     }
 
     private fun save(bitmap: Bitmap, name: String) {

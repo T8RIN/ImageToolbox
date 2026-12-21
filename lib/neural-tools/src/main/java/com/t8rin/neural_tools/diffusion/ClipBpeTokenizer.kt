@@ -35,9 +35,9 @@ internal class ClipBpeTokenizer(directory: File) {
         }
     }
 
-    fun encode(text: String, task: IntRange = IntRange.EMPTY): LongArray {
-        val ids = LongArray(77) { 49407L }
-        ids[0] = 49406L
+    fun encode(text: String, task: IntRange = IntRange.EMPTY): FloatArray {
+        val ids = FloatArray(77) { 49407f }
+        ids[0] = 49406f
         var index = 1
         val limit = ids.lastIndex - task.count()
         tokens@ for (match in token.findAll(text.lowercase())) {
@@ -57,11 +57,11 @@ internal class ClipBpeTokenizer(directory: File) {
                 }
             }
             for (part in parts) {
-                ids[index++] = vocabulary.getLong(part)
+                ids[index++] = vocabulary.getInt(part).toFloat()
                 if (index == limit) break@tokens
             }
         }
-        for (id in task) ids[index++] = id.toLong()
+        for (id in task) ids[index++] = id.toFloat()
         return ids
     }
 

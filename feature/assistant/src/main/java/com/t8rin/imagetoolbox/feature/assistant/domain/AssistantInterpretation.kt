@@ -37,11 +37,8 @@ internal sealed interface AssistantInterpretation {
             "assistant_capabilities", "list_image_export_formats", "list_transparent_export_formats"
         )
 
-        fun grammar(model: AssistantModel, replies: Map<String, String> = emptyMap()): String =
-            buildString {
-                require(replies.keys.all { it in factualActions })
-                if (replies.isNotEmpty()) appendLine("%llguidance {\"no_forcing\":true}")
-                val routingGoal = model != AssistantModel.VisionLite
+        fun grammar(model: AssistantModel): String {
+            val routingGoal = model != AssistantModel.VisionLite
             val deferPagination = model == AssistantModel.Lite || model == AssistantModel.VisionLite
             val actions = listOf(
                 "editing_instructions",
@@ -54,8 +51,7 @@ internal sealed interface AssistantInterpretation {
                 "list_transparent_export_formats",
                 "next_photo_page_unchanged"
             ).filterNot { deferPagination && it == "next_photo_page_unchanged" }
-            appendLine("start: ${actions.joinToString(" | ")}")
-            actions.forEach { action ->
+            return actions.joinToString(",", "{\"anyOf\":[", "]}") { action ->
                 val fields = buildMap {
                     val goal = """{"type":"string","minLength":1,"maxLength":160}"""
                     if (routingGoal) put("goal", goal)
@@ -71,14 +67,8 @@ internal sealed interface AssistantInterpretation {
                 val properties = fields.entries.joinToString(",") { [name, schema] ->
                     "${Json.encodeToString(name)}:$schema"
                 }
-                val reply = replies[action]
-                val rule = if (reply == null) action else "${action}_route"
-                if (reply != null) appendLine("$action: $rule ${Json.encodeToString("\n$reply")}")
-                appendLine(
-                    "$rule: %json {\"type\":\"object\",\"properties\":{$properties},\"required\":${
-                        Json.encodeToString(fields.keys.toList())
-                    },\"additionalProperties\":false${if (reply != null) ",\"x-guidance\":{\"whitespace_flexible\":false}" else ""}}"
-                )
+                val required = Json.encodeToString(fields.keys.toList())
+                """{"type":"object","properties":{$properties},"required":$required,"additionalProperties":false}"""
             }
         }
 

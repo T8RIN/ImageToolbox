@@ -17,49 +17,40 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.data.model
 
-import ai.onnxruntime.NodeInfo
-import ai.onnxruntime.OnnxJavaType
-import ai.onnxruntime.TensorInfo
-import kotlin.math.abs
+import org.tensorflow.lite.DataType
+import org.tensorflow.lite.Interpreter
+import org.tensorflow.lite.Tensor
+import java.io.File
 
 internal data class ImageTensor(
     val name: String,
     val channels: Int,
-    val isFloat16: Boolean,
     val height: Int?,
     val width: Int?,
-    private val rawChannels: Long
+    val interleaved: Boolean
 ) {
-    fun outputChannels(keepSignedValue: Boolean): Int {
-        val channelsValue = if (keepSignedValue) rawChannels else abs(rawChannels)
-        return if (channelsValue == 1L) 1 else 3
-    }
-
     companion object {
-        fun Map<String, NodeInfo>.firstImageTensor(): ImageTensor? {
-            fun TensorInfo.isImageFloatTensor(shape: LongArray): Boolean {
-                val isFloatTensor = type == OnnxJavaType.FLOAT || type == OnnxJavaType.FLOAT16
-                return isFloatTensor && shape.size == 4
+        fun read(file: File): Pair<ImageTensor, ImageTensor> {
+            val options = Interpreter.Options().setUseXNNPACK(false)
+            return Interpreter(file, options).use { model ->
+                require(model.inputTensorCount == 1 && model.outputTensorCount == 1)
+                model.getInputTensor(0).imageTensor() to model.getOutputTensor(0).imageTensor()
             }
+        }
 
-            fun Long.positiveDimension(): Int? = takeIf { it > 0L }?.toInt()
-
-            for ([name, nodeInfo] in this) {
-                val tensorInfo = nodeInfo.info as? TensorInfo ?: continue
-                val shape = tensorInfo.shape
-                if (!tensorInfo.isImageFloatTensor(shape)) continue
-
-                return ImageTensor(
-                    name = name,
-                    channels = if (shape[1] == 1L) 1 else 3,
-                    isFloat16 = tensorInfo.type == OnnxJavaType.FLOAT16,
-                    height = shape[2].positiveDimension(),
-                    width = shape[3].positiveDimension(),
-                    rawChannels = shape[1]
-                )
-            }
-
-            return null
+        private fun Tensor.imageTensor(): ImageTensor {
+            val shape = shapeSignature()
+            require(dataType() == DataType.FLOAT32 && shape.size == 4 && shape[0] in listOf(1, -1))
+            val interleaved = shape[3] == 1 || shape[3] == 3
+            val channels = if (interleaved) shape[3] else shape[1]
+            require(channels == 1 || channels == 3)
+            return ImageTensor(
+                name = name(),
+                channels = channels,
+                height = shape[if (interleaved) 1 else 2].takeIf { it > 0 },
+                width = shape[if (interleaved) 2 else 3].takeIf { it > 0 },
+                interleaved = interleaved
+            )
         }
     }
 }

@@ -17,27 +17,31 @@
 
 package com.t8rin.neural_tools.diffusion.dit
 
-import ai.onnxruntime.OrtSession
 import com.t8rin.neural_tools.diffusion.DiffusionModel
-import com.t8rin.neural_tools.withCancellableRunOptions
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
 import kotlin.math.exp
 
-private const val ENCODER = "text_encoder/onnx"
 private const val DIM = 4096
 private const val PREFIX = 14
 
-private fun causalMask(length: Int, image: Int = -1, count: Int = 0): FloatArray {
-    val mask = FloatArray(length * length)
+private fun attentionBias(
+    length: Int,
+    image: Int = -1,
+    count: Int = 0,
+    past: Int = 0
+): TransformerTensor {
+    val width = past + length
+    val mask = FloatArray(length * width)
     for (i in 0 until length) {
+        val start = i * width
+        // Android LiteRT cannot bind an empty KV cache. Its first slot is always masked.
+        if (past > 0) mask[start] = -10000f
         val end = if (i in image until image + count) image + count else i + 1
-        mask.fill(-10000f, i * length + end, (i + 1) * length)
+        mask.fill(-10000f, start + past + end, start + width)
     }
-    return mask
+    return floats(mask, length, width)
 }
 
-private suspend fun TransformerPipeline.vision(rgb: FloatArray) = tensors {
+private suspend fun TransformerPipeline.vision(rgb: FloatArray): Pair<FloatArray, FloatArray> {
     val patches = FloatArray(count * 1536)
     val indices = LongArray(count * 4)
     val weights = FloatArray(count * 4)
@@ -70,14 +74,15 @@ private suspend fun TransformerPipeline.vision(rgb: FloatArray) = tensors {
         positions.axis(row.toFloat(), 18)
         positions.axis(col.toFloat(), 18)
     }
-    val result = keep(open("$ENCODER/vision_encoder_fp16")).evaluate(
-        "pixel_values" to half(patches, count, 1536),
+    val result = evaluate(
+        "text_encoder/vision",
+        "pixel_values" to floats(patches, count, 1536),
         "pos_idx" to ids(indices, 4, count),
-        "pos_w" to half(weights, 4, count),
+        "pos_w" to floats(weights, 4, count),
         "rope_cos" to floats(positions.cosine, count, 36),
         "rope_sin" to floats(positions.sine, count, 36)
     )
-    result.values("image_embeds") to result.values("deepstack_embeds")
+    return result.values("image_embeds") to result.values("deepstack_embeds")
 }
 
 private suspend fun TransformerPipeline.encodeText(
@@ -95,7 +100,7 @@ private suspend fun TransformerPipeline.encodeText(
         }
     }
     var state = tensors {
-        keep(open("$ENCODER/embed_tokens_q4")).evaluate(
+        keep(open("text_encoder/embed_tokens_q4")).evaluate(
             "input_ids" to ids(input, 1, length)
         ).values("inputs_embeds")
     }
@@ -123,12 +128,12 @@ private suspend fun TransformerPipeline.encodeText(
     }
     val cos = floats(positions.cosine, length, 64)
     val sin = floats(positions.sine, length, 64)
-    val bias = half(causalMask(length), length, length)
+    val bias = attentionBias(length)
     repeat(36) { layer ->
         val number = layer.toString().padStart(2, '0')
         state = tensors {
-            keep(open("$ENCODER/layer_${number}_q4f16")).evaluate(
-                "hidden_states" to half(state, 1, length, DIM),
+            keep(open("text_encoder/layer_${number}_q4f16")).evaluate(
+                "hidden_states" to floats(state, 1, length, DIM),
                 "rope_cos" to cos,
                 "rope_sin" to sin,
                 "attention_bias" to bias
@@ -142,14 +147,14 @@ private suspend fun TransformerPipeline.encodeText(
     }
     val hidden = state.copyOfRange(PREFIX * DIM, state.size)
     keep(open("transformer/text_proj")).evaluate(
-        "text_embeds" to half(hidden, 1, length - PREFIX, DIM)
+        "text_embeds" to floats(hidden, 1, length - PREFIX, DIM)
     ).values("text_tokens")
 }
 
 private suspend fun TransformerPipeline.encodePhoto(rgb: FloatArray): FloatArray = tensors {
     val rgba = FloatArray(4 * width * height) { if (it < rgb.size) (rgb[it] + 1) / 2 else 1f }
-    val latents = keep(open("vae/onnx/encoder_model_fp16")).evaluate(
-        "rgba" to half(rgba, 1, 4, height, width)
+    val latents = keep(open("vae/encoder_model_fp16")).evaluate(
+        "rgba" to floats(rgba, 1, 4, height, width)
     ).values("latents")
     FloatArray(count * 64) { latents[it % 64 * count + it / 64] }
 }
@@ -190,8 +195,8 @@ internal suspend fun TransformerPipeline.qwenImage(
     tensors {
         val step = keep(open("transformer/step_embed"))
         val head = keep(open("transformer/head"))
-        suspend fun TransformerSession.embed(values: FloatArray, sigma: Float) = step.evaluate(
-            "latents" to half(values, 1, count, 64),
+        suspend fun embed(values: FloatArray, sigma: Float) = step.evaluate(
+            "latents" to floats(values, 1, count, 64),
             "sigma" to floats(floatArrayOf(sigma), 1)
         )
 
@@ -221,70 +226,62 @@ internal suspend fun TransformerPipeline.qwenImage(
         val prefixSin = floats(positions.sine, length, 64)
         val cos = floats(target.cosine, count, 64)
         val sin = floats(target.sine, count, 64)
-        val mask = half(causalMask(length, offset, if (offset < 0) 0 else count), length, length)
-        val bias = half(FloatArray(count * (length + count)), count, length + count)
-        val empty = ByteBuffer.allocateDirect(2).order(ByteOrder.nativeOrder()).asShortBuffer()
-        empty.limit(0)
-        val past = half(empty, 1, 32, 0, 128)
+        val mask = attentionBias(length, offset, if (offset < 0) 0 else count, past = 1)
+        val bias = attentionBias(count, image = 0, count = count, past = length + 1)
+        val past = floats(FloatArray(DIM), 1, 32, 1, 128)
         val mod = condition.values("modulation")
-        val prefixMod = half(mod.copyOfRange(16384, mod.size), 1, 16384)
+        val prefixMod = floats(mod.copyOfRange(16384, mod.size), 1, 16384)
 
         // The text and reference keys and values stay fixed across all denoising steps.
-        var hidden = half(prefix, 1, length, DIM)
+        var hidden = floats(prefix, 1, length, DIM)
         val layers = List(32) { i ->
-            val layer = keep(open("transformer/b$i"))
-            val result = layer.evaluate(
-                "hidden_states" to hidden,
-                "modulation" to prefixMod,
-                "rope_cos" to prefixCos,
-                "rope_sin" to prefixSin,
-                "past_key" to past,
-                "past_value" to past,
-                "attention_bias" to mask
-            )
-            hidden = result.tensor("out_hidden_states")
-            layer to result
-        }
-        denoise(noise, sigmas()) { sigma, _ ->
-            tensors {
-                val input = embed(noise, sigma)
-                val modulation = half(input.values("modulation").copyOf(16384), 1, 16384)
-                var x = input.tensor("img_tokens")
-                var previous: OrtSession.Result? = null
-                try {
-                    for ([layer, cache] in layers) {
-                        val args = mapOf(
-                            "hidden_states" to x,
-                            "modulation" to modulation,
-                            "rope_cos" to cos,
-                            "rope_sin" to sin,
-                            "past_key" to cache.tensor("present_key"),
-                            "past_value" to cache.tensor("present_value"),
-                            "attention_bias" to bias
-                        )
-                        val next = withCancellableRunOptions(OrtSession.Result::close) {
-                            layer.run(args, setOf("out_hidden_states"), it)
-                        }
-                        previous?.close()
-                        previous = next
-                        x = next.tensor("out_hidden_states")
-                    }
-                    val scale = input.values("out_scale")
-                    head.evaluate(
-                        "hidden_states" to x,
-                        "out_scale" to half(scale, 1, DIM)
-                    ).values("velocity")
-                } finally {
-                    previous?.close()
+            val result = open("transformer/b$i").use {
+                it.evaluate(
+                    "hidden_states" to hidden,
+                    "modulation" to prefixMod,
+                    "rope_cos" to prefixCos,
+                    "rope_sin" to prefixSin,
+                    "past_key" to past,
+                    "past_value" to past,
+                    "attention_bias" to mask
+                ) { name, size ->
+                    if (name == "out_hidden_states") null else buffer(size)
                 }
             }
+            hidden = result.getValue("out_hidden_states")
+            result.getValue("present_key") to result.getValue("present_value")
+        }
+        val states = buffer(count * DIM)
+        denoise(noise, sigmas()) { sigma, _ ->
+            val input = embed(noise, sigma)
+            val modulation = floats(input.values("modulation").copyOf(16384), 1, 16384)
+            var x = input.getValue("img_tokens")
+            layers.forEachIndexed { index, [key, value] ->
+                x = open("transformer/b$index").use {
+                    it.evaluate(
+                        "hidden_states" to x,
+                        "modulation" to modulation,
+                        "rope_cos" to cos,
+                        "rope_sin" to sin,
+                        "past_key" to key,
+                        "past_value" to value,
+                        "attention_bias" to bias,
+                        output = "out_hidden_states"
+                    ) { _, _ -> states }.getValue("out_hidden_states")
+                }
+            }
+            val scale = input.values("out_scale")
+            head.evaluate(
+                "hidden_states" to x,
+                "out_scale" to floats(scale, 1, DIM)
+            ).values("velocity")
         }
     }
 
     return tensors {
         val latents = FloatArray(noise.size) { noise[it % count * 64 + it / count] }
-        val rgba = keep(open("vae/onnx/decoder_model_fp16")).evaluate(
-            "latents" to half(latents, 1, 64, rows, columns)
+        val rgba = keep(open("vae/decoder_model_fp16")).evaluate(
+            "latents" to floats(latents, 1, 64, rows, columns)
         ).values("rgba")
         FloatArray(width * height * 3) { 2 * rgba[it] - 1 }
     }

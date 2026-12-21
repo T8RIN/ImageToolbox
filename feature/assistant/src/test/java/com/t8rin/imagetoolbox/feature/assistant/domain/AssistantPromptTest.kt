@@ -20,12 +20,39 @@ package com.t8rin.imagetoolbox.feature.assistant.domain
 import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AssistantPromptTest {
+    @Test
+    fun helpSelectionUsesTheSameLettersForThePromptAndTheReply() {
+        val references = listOf("Crop", "Rotate", "Resize").map {
+            AssistantReference(it, "Description", it, "tools")
+        }
+        for (count in 2..3) {
+            val options = references.take(count)
+            val prompt = AssistantHelpSelection.prompt(
+                request = AssistantRequest("Change width"),
+                task = "resize a photo",
+                references = options,
+                model = AssistantModel.Lite
+            )
+            val grammar = Json.parseToJsonElement(AssistantHelpSelection.grammar(count))
+            val letters = grammar.jsonObject.getValue("enum").jsonArray
+            assertEquals(count, letters.size)
+            options.forEachIndexed { index, reference ->
+                val letter = letters[index]
+                assertTrue(prompt.contains("${letter.jsonPrimitive.content}. ${reference.title}\n"))
+                assertEquals(reference, AssistantHelpSelection.parse(letter.toString(), options))
+            }
+        }
+    }
+
     @Test
     fun factualRepliesStreamWithoutShowingTheRoutingObject() {
         val reply = "- A \"quoted\" ability\n- A path: C:\\images\n- Unicode: 🙂"
@@ -213,7 +240,7 @@ class AssistantPromptTest {
         examples.forEach { example ->
             val value = example.groupValues[2].trim()
             val question = example.groupValues[1].substringAfterLast("Request: ")
-            val query = kotlinx.serialization.json.Json.parseToJsonElement(value)
+            val query = Json.parseToJsonElement(value)
                 .let { it as kotlinx.serialization.json.JsonObject }["query"] as kotlinx.serialization.json.JsonObject
             assertTrue(query.isNotEmpty())
             assertTrue(query.filterKeys { it != "scene" }.values.none { it == kotlinx.serialization.json.JsonNull })

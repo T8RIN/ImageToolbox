@@ -17,24 +17,24 @@
 
 package com.t8rin.neural_tools.faces
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import androidx.core.graphics.scale
+import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.ModelFiles
-import com.t8rin.neural_tools.runCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import java.io.Closeable
-import java.nio.FloatBuffer
 import kotlin.math.sqrt
 
 object ArcFace {
+    private const val CHECKSUM = "2d6b55eeabee6f85b8a4bff65efab582c28136f3804243d9fe24a06e66dcee73"
+
     private val models = ModelFiles(
         "faces",
         ModelFiles.Model(
-            name = "arcface.onnx",
-            size = 136_619_444L,
-            sha256 = "ffe014a45c9488506719d37fd578ece6661bb385535b36e8039975fa5d4683db"
+            name = "arcface.tflite",
+            size = 136_587_132L,
+            sha256 = CHECKSUM
         )
     )
 
@@ -44,17 +44,7 @@ object ArcFace {
     fun openEncoder() = Encoder()
 
     class Encoder internal constructor() : Closeable {
-        private val environment = OrtEnvironment.getEnvironment()
-        private val sessionDelegate = lazy {
-            OrtSession.SessionOptions().use { options ->
-                options.addConfigEntry("mlas.disable_kleidiai", "1")
-                options.setIntraOpNumThreads(
-                    Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
-                )
-                environment.createSession(models.file("arcface.onnx").absolutePath, options)
-            }
-        }
-        private val session by sessionDelegate
+        private val session = LiteRtSession(models.file("arcface.tflite"), CHECKSUM)
 
         suspend fun encode(image: Bitmap, face: DetectedFace): FloatArray {
             val box = face.bounds
@@ -72,30 +62,20 @@ object ArcFace {
             resized.getPixels(pixels, 0, 112, 0, 0, 112, 112)
             if (resized !== crop) resized.recycle()
             if (crop !== image) crop.recycle()
-            val buffer = FloatBuffer.allocate(pixels.size * 3)
-            for (pixel in pixels) {
-                buffer.put(((pixel shr 16 and 255) - 127.5f) / 127.5f)
-                buffer.put(((pixel shr 8 and 255) - 127.5f) / 127.5f)
-                buffer.put(((pixel and 255) - 127.5f) / 127.5f)
+            val input = FloatArray(pixels.size * 3)
+            pixels.forEachIndexed { index, pixel ->
+                input[index * 3] = ((pixel shr 16 and 255) - 127.5f) / 127.5f
+                input[index * 3 + 1] = ((pixel shr 8 and 255) - 127.5f) / 127.5f
+                input[index * 3 + 2] = ((pixel and 255) - 127.5f) / 127.5f
             }
-            buffer.rewind()
-            return OnnxTensor.createTensor(environment, buffer, longArrayOf(1, 112, 112, 3))
-                .use { input ->
-                    session.runCancellable(mapOf(session.inputNames.first() to input))
-                        .use { output ->
-                            val vector = (output[0] as OnnxTensor).floatBuffer.let { values ->
-                                FloatArray(values.remaining()).also(values::get)
-                            }
-                            check(vector.size == 512 && vector.all(Float::isFinite)) { "Invalid face embedding" }
-                            val norm = sqrt(vector.sumOf { it.toDouble() * it }).toFloat()
-                            check(norm > 0f) { "Empty face embedding" }
-                            FloatArray(vector.size) { vector[it] / norm }
-                        }
-                }
+            currentCoroutineContext().ensureActive()
+            val vector = session.run(input)
+            check(vector.size == 512 && vector.all(Float::isFinite)) { "Invalid face embedding" }
+            val norm = sqrt(vector.sumOf { it.toDouble() * it }).toFloat()
+            check(norm > 0f) { "Empty face embedding" }
+            return FloatArray(vector.size) { vector[it] / norm }
         }
 
-        override fun close() {
-            if (sessionDelegate.isInitialized()) session.close()
-        }
+        override fun close() = session.close()
     }
 }

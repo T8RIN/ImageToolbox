@@ -18,6 +18,7 @@
 package com.t8rin.neural_tools.bgremover
 
 internal object U2NetFullBackgroundRemover : GenericBackgroundRemover(
-    path = "onnx/bgremove/u2net.onnx",
+    path = "bgremove/u2net.tflite",
+    liteRtChecksum = "1b65736e3f4946502960b0b42110bff02e29224d1f955017e3fbe52acb8cd527",
     trainedSize = 320
 )

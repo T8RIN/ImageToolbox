@@ -30,8 +30,14 @@ class NeuralModelImportTest {
 
     @Test
     fun renamedModelIsRecognizedByDigest() {
-        val model = requireNotNull(NeuralModel.find("contour.onnx"))
-        assertSame(model, NeuralModel.forImport("copy.onnx", model.checksum!!, model.downloadSize))
+        val model = requireNotNull(NeuralModel.find("contour.tflite"))
+        assertSame(
+            model,
+            NeuralModel.forImport("copy.tflite", model.checksum!!, model.downloadSize)
+        )
+        assertThrows(IllegalArgumentException::class.java) {
+            NeuralModel.forImport("unknown.bin", unknown, model.downloadSize)
+        }
         assertThrows(IllegalArgumentException::class.java) {
             NeuralModel.forImport(model.name, unknown, model.downloadSize)
         }
@@ -55,7 +61,7 @@ class NeuralModelImportTest {
             assertEquals(diffusion.downloadSize, model.downloadSize)
             assertTrue(requireNotNull(model.speed).speedValue > 0f)
             assertThrows(IllegalArgumentException::class.java) {
-                NeuralModel.forImport("copy.onnx", model.checksum!!, diffusion.archiveSize)
+                NeuralModel.forImport("copy.tflite", model.checksum!!, diffusion.archiveSize)
             }
         }
     }
@@ -81,10 +87,10 @@ class NeuralModelImportTest {
 
     @Test
     fun renamedDenoiserKeepsItsTileLimit() {
-        val denoiser = requireNotNull(NeuralModel.find("nafnet_sidd_width32.onnx"))
-        val model = NeuralModel.forImport("copy.onnx", denoiser.checksum!!, denoiser.downloadSize)
+        val denoiser = requireNotNull(NeuralModel.find("nafnet_sidd_width32.tflite"))
+        val model = NeuralModel.forImport("copy.tflite", denoiser.checksum!!, denoiser.downloadSize)
         assertEquals(768, model.fixedTileSize)
-        assertEquals("nafnet_sidd_width32.onnx", model.name)
+        assertEquals("nafnet_sidd_width32.tflite", model.name)
         assertThrows(IllegalArgumentException::class.java) {
             NeuralModel.forImport(model.name, unknown, 100)
         }
@@ -92,9 +98,9 @@ class NeuralModelImportTest {
 
     @Test
     fun customModelsKeepTheirOwnNameAndDigest() {
-        val model = NeuralModel.forImport("folder/test.onnx", unknown, 512)
+        val model = NeuralModel.forImport("folder/test.tflite", unknown, 512)
         assertTrue(model.isImported)
-        assertEquals("test.onnx", model.name)
+        assertEquals("test.tflite", model.name)
         assertEquals(unknown, model.checksum)
         assertThrows(IllegalArgumentException::class.java) {
             NeuralModel.forImport(null, unknown, 0)

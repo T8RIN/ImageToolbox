@@ -17,12 +17,12 @@
 
 package com.t8rin.neural_tools.diffusion.dit
 
-import ai.onnxruntime.OrtSession
 import com.t8rin.neural_tools.diffusion.DiffusionModel
 import com.t8rin.neural_tools.diffusion.DiffusionParams
-import com.t8rin.neural_tools.openImageSession
+import com.t8rin.neural_tools.openLiteRtInterpreter
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import org.tensorflow.lite.Interpreter
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -42,18 +42,28 @@ internal class TransformerPipeline(
     val rows = height / 16
     val count = columns * rows
 
-    suspend fun open(path: String): OrtSession {
+    suspend fun open(path: String): Interpreter {
         currentCoroutineContext().ensureActive()
-        return openImageSession(
-            file = directory.resolve("$path.onnx"),
-            intraOpThreads = (threads.takeIf { it > 0 } ?: 4)
-                .coerceAtMost(Runtime.getRuntime().availableProcessors())
-        ) {
-            setOptimizationLevel(OrtSession.SessionOptions.OptLevel.BASIC_OPT)
-            setMemoryPatternOptimization(false)
-            setCPUArenaAllocator(false)
-            addConfigEntry("session.intra_op.allow_spinning", "0")
+        return openLiteRtInterpreter(
+            file = directory.resolve("$path.tflite"),
+            threads = threads.takeIf { it > 0 } ?: 4
+        )
+    }
+
+    // Load one group of layers at a time so the packed weights aren't all resident together.
+    suspend fun evaluate(
+        path: String,
+        vararg inputs: Pair<String, TransformerTensor>
+    ): Map<String, TransformerTensor> = tensors {
+        val parts = model.files.count { it.path.startsWith("$path/part") }
+        val state = mutableMapOf(*inputs)
+        repeat(parts - 1) { index ->
+            val result = open("$path/part$index").use {
+                it.evaluate(state) { _, size -> if (size >= 4096) buffer(size) else null }
+            }
+            state.putAll(result)
         }
+        open("$path/part${parts - 1}").use { it.evaluate(state) }
     }
 
     suspend fun run(
@@ -127,7 +137,7 @@ internal class TransformerPipeline(
             ).values("out")
         } else {
             keep(open("vae_encoder/model")).evaluate(
-                "image" to half(pixels, 1, 3, height, width)
+                "image" to floats(pixels, 1, 3, height, width)
             ).values("latents")
         }
         val channels = model.channels * 4
@@ -152,7 +162,7 @@ internal class TransformerPipeline(
             ).values("out")
         } else {
             keep(open("vae_decoder/model")).evaluate(
-                "latents" to half(latents, 1, model.channels, height / 8, width / 8)
+                "latents" to floats(latents, 1, model.channels, height / 8, width / 8)
             ).values("image")
         }
     }
@@ -167,18 +177,15 @@ private suspend fun TransformerPipeline.klein(
     tokens: LongArray,
     noise: FloatArray,
     reference: FloatArray?
-) = tensors {
+) {
     val small = model == DiffusionModel.Flux2Klein4B
     val length = tokens.size
     val mask = LongArray(length) { if (tokens[it] == QwenTokenizer.PAD) 0 else 1 }
-    val encoder = if (small) "text_encoder/model" else "text_encoder/text_encoder_q4"
-    val text = open(encoder).use {
-        it.evaluate(
-            "input_ids" to ids(tokens, 1, length),
-            "attention_mask" to ids(mask, 1, length)
-        ).tensor("prompt_embeds")
-    }
-    val transformer = keep(open(if (small) "transformer/model" else "transformer/transformer_q4"))
+    val text = evaluate(
+        "text_encoder",
+        "input_ids" to ids(tokens, 1, length),
+        "attention_mask" to ids(mask, 1, length)
+    ).getValue("prompt_embeds")
     val size = if (reference == null) count else count * 2
     val image = LongArray(size * 4)
     for (i in 0 until size) {
@@ -195,22 +202,15 @@ private suspend fun TransformerPipeline.klein(
     val m200 = 0.00016927 * count + 0.45666666
     val shift = exp(m10 + (m200 - m10) * (4 - 10) / 190.0)
     denoise(noise, schedule(4, shift)) { sigma, _ ->
-        tensors {
-            val input = if (reference == null) noise else noise + reference
-            val time = floatArrayOf(sigma)
-            transformer.evaluate(
-                "hidden_states" to if (small) half(input, 1, size, 128) else floats(
-                    input,
-                    1,
-                    size,
-                    128
-                ),
-                "encoder_hidden_states" to text,
-                "timestep" to if (small) half(time, 1) else floats(time, 1),
-                "img_ids" to imageIds,
-                "txt_ids" to textIds
-            ).values("noise_pred")
-        }
+        val input = if (reference == null) noise else noise + reference
+        evaluate(
+            "transformer",
+            "hidden_states" to floats(input, 1, size, 128),
+            "encoder_hidden_states" to text,
+            "timestep" to floats(floatArrayOf(sigma), 1),
+            "img_ids" to imageIds,
+            "txt_ids" to textIds
+        ).values("noise_pred")
     }
 }
 
@@ -223,35 +223,30 @@ private suspend fun TransformerPipeline.zImage(
     val reference = pixels?.let {
         tensors {
             val latents = keep(open("vae/encoder")).evaluate(
-                "image" to half(it, 1, 3, height, width)
+                "image" to floats(it, 1, 3, height, width)
             ).values("latents")
             FloatArray(noise.size) { i -> (latents[i] - 0.1159f) * 0.3611f }
         }
     }
     val shape = intArrayOf(1, 16, height / 8, width / 8)
-    tensors {
-        val text = open("onnx/text_encoder_q4f16").use {
-            it.evaluate(
-                "input_ids" to ids(tokens, 1, tokens.size),
-                "attention_mask" to ids(LongArray(tokens.size) { 1 }, 1, tokens.size)
-            ).tensor("encoder_hidden_states")
-        }
-        val transformer = keep(open("onnx/transformer_q4f16"))
-        denoise(noise, schedule(8, 3.0), start, reference) { sigma, _ ->
-            tensors {
-                val prediction = transformer.evaluate(
-                    "hidden_states" to half(noise, *shape),
-                    "encoder_hidden_states" to text,
-                    "timestep" to half(floatArrayOf(1f - sigma), 1)
-                ).values("sample")
-                for (i in prediction.indices) prediction[i] = -prediction[i]
-                prediction
-            }
-        }
+    val text = evaluate(
+        "text_encoder",
+        "input_ids" to ids(tokens, 1, tokens.size),
+        "attention_mask" to ids(LongArray(tokens.size) { 1 }, 1, tokens.size)
+    ).getValue("encoder_hidden_states")
+    denoise(noise, schedule(8, 3.0), start, reference) { sigma, _ ->
+        val prediction = evaluate(
+            "transformer",
+            "hidden_states" to floats(noise, *shape),
+            "encoder_hidden_states" to text,
+            "timestep" to floats(floatArrayOf(1f - sigma), 1)
+        ).values("sample")
+        for (i in prediction.indices) prediction[i] = -prediction[i]
+        prediction
     }
     for (i in noise.indices) noise[i] = noise[i] / 0.3611f + 0.1159f
     return tensors {
-        keep(open("vae/decoder32")).evaluate("latent_sample" to half(noise, *shape))
+        keep(open("vae/decoder32")).evaluate("latent_sample" to floats(noise, *shape))
             .values("sample")
     }
 }

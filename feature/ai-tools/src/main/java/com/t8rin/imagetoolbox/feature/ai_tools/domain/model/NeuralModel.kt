@@ -19,7 +19,7 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.domain.model
 
-import com.t8rin.imagetoolbox.core.domain.HF_MODEL_PATH
+import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
 import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.neural_tools.diffusion.DiffusionModel
@@ -36,6 +36,7 @@ data class NeuralModel(
     val checksum: String? = null,
     val aiDetectionContract: AiDetectionContract? = null,
     val fixedTileSize: Int? = null,
+    val channelsFirstOutput: Boolean = false,
     val diffusion: DiffusionModel? = null,
     val installedSize: Long? = null
 ) {
@@ -43,14 +44,15 @@ data class NeuralModel(
     val canGenerate = diffusion?.canGenerate == true
     val isStyleTransfer = type == Type.STYLE_TRANSFER
     val isOptimizationStyleTransfer = name == OPTIMIZATION_STYLE_TRANSFER_MODEL_NAME
-    val isFaceRestoration = name == "gfpgan_v1.4.onnx"
+    val isFaceRestoration = name == "gfpgan_v1.4.tflite"
     val supportsStrength = name.contains("fbcnn_", true) || isStyleTransfer || isFaceRestoration
     val isImported = downloadLink == "imported"
+    val isBundled = name == "u2netp.tflite"
 
     val isWatermarkRemover = name == WATERMARK_REMOVER_MODEL_NAME
-    val isUvDocUnwarper = name == "uvdoc_grid.onnx"
-    val isDocShadow = name == "docshadow_sd7k.onnx"
-    val isScratchRemoval = name == "scratch_detection_fp16w.onnx"
+    val isUvDocUnwarper = name == "uvdoc_grid.tflite"
+    val isDocShadow = name == "docshadow_sd7k.tflite"
+    val isScratchRemoval = name == "scratch_detection_fp16w.tflite"
     val isInformativeDrawing = downloadLink.contains("/informative-drawings/")
     val isAiDetector = type == Type.AI_DETECTION && aiDetectionContract != null
 
@@ -58,10 +60,10 @@ data class NeuralModel(
         diffusion != null || name.contains("ddcolor") || type == Type.REMOVE_BG || isWatermarkRemover ||
                 isUvDocUnwarper || isStyleTransfer || type == Type.DEPTH || isAiDetector ||
                 isDocShadow || isScratchRemoval || isInformativeDrawing || isFaceRestoration ||
-                name == "dehazeformer_t.onnx"
+                name == "dehazeformer_t.tflite"
 
     val downloadUrl: String
-        get() = if (isImported) downloadLink else "$HF_ORIGIN$downloadLink"
+        get() = if (isImported || isBundled) downloadLink else "$HF_ORIGIN$downloadLink"
 
     val pointerLink: String
         get() = downloadUrl.replace("/resolve/", "/blob/")
@@ -102,112 +104,115 @@ data class NeuralModel(
     }
 
     companion object {
-        private const val WATERMARK_REMOVER_MODEL_NAME = "watermark_mit_b5_sigmoid.onnx"
+        private const val WATERMARK_REMOVER_MODEL_NAME = "watermark_mit_b5_sigmoid.tflite"
         private const val OPTIMIZATION_STYLE_TRANSFER_MODEL_NAME =
-            "vgg19_optimization_style_transfer_onnx.zip"
+            "vgg19_optimization_style_transfer_litert.zip"
 
         val entries: List<NeuralModel> by lazy {
             listOf(
                 NeuralModel(
-                    downloadLink = res("informative-drawings/contour.onnx"),
+                    downloadLink = res("informative-drawings/contour.tflite"),
                     title = "Informative Drawings (Contour)",
                     description = R.string.model_informative_drawings,
                     type = Type.ENHANCE,
-                    downloadSize = 17_186_380,
+                    downloadSize = 18355260,
                     recommendedRamGb = 4,
                     speed = Speed.VeryFast(0.381f),
-                    checksum = "9df955e182ca2e0db0e057b526ebcd4d193893a69db181dfe959f168088e92a4"
+                    checksum = "4e1774b56c0f902dea1a7cf81b3c6f555f010524e8d6f19125128ccdaaf517de"
                 ),
                 NeuralModel(
-                    downloadLink = res("informative-drawings/anime.onnx"),
+                    downloadLink = res("informative-drawings/anime.tflite"),
                     title = "Informative Drawings (Anime)",
                     description = R.string.model_informative_drawings,
                     type = Type.ENHANCE,
-                    downloadSize = 17_186_380,
+                    downloadSize = 18355260,
                     recommendedRamGb = 4,
                     speed = Speed.VeryFast(0.398f),
-                    checksum = "9daeef2fb44139d8e6158f60665ff795e6999ca5ce9de68d82bf1f5b6301e189"
+                    checksum = "e53f9db5aabf5428e78dc0cb5e3bfb44ccb2196e7dfac93486fcd91416ec16fb"
                 ),
                 NeuralModel(
-                    downloadLink = res("informative-drawings/opensketch.onnx"),
+                    downloadLink = res("informative-drawings/opensketch.tflite"),
                     title = "Informative Drawings (OpenSketch)",
                     description = R.string.model_informative_drawings,
                     type = Type.ENHANCE,
-                    downloadSize = 17_186_380,
+                    downloadSize = 18355264,
                     recommendedRamGb = 4,
                     speed = Speed.VeryFast(0.365f),
-                    checksum = "01cfab3bf44026567300bfbd0c1af5ee2d01ce0b1ce10aa3d89806c9904cde3d"
+                    checksum = "fd97efd3811061e394d8f0e0a09f01aea30dae2013d692b6b6926bad768a4ce8"
                 ),
                 NeuralModel(
-                    downloadLink = res("scratch-detection/scratch_detection_fp16w.onnx"),
+                    downloadLink = res("scratch-detection/scratch_detection_fp16w.tflite"),
                     title = "Old Photo Scratch Removal",
                     description = R.string.model_scratch_removal,
                     type = Type.ARTIFACTS,
-                    downloadSize = 75_378_775,
+                    downloadSize = 150560944,
                     recommendedRamGb = 6,
                     speed = Speed.VeryFast(0.898f),
-                    checksum = "842a7bb191664c3746a635f5a0b9734098d2558712d047e902ef8d39abb96541"
+                    checksum = "63fa06c02d410946bd7cb249fdd2f7b04561711c6f2df71a02e607171d08f3ac"
                 ),
                 NeuralModel(
-                    downloadLink = res("restoration/nafnet_sidd_width32.onnx"),
+                    downloadLink = res("restoration/nafnet_sidd_width32.tflite"),
                     title = "NAFNet SIDD (Width 32)",
                     description = R.string.model_nafnet_sidd,
                     type = Type.DENOISE,
-                    downloadSize = 117_341_957,
+                    downloadSize = 117032992,
                     recommendedRamGb = 4,
                     speed = Speed.Fast(1.418f),
                     fixedTileSize = 768,
-                    checksum = "8b437280db2f9f0ef5c733fa0fec70fc10012a62d19dac24a25b80ec8c529230"
+                    checksum = "ba859e5d388e3f5fed1ff98019771ae4326643094961d62917227fc0bf981296"
                 ),
                 NeuralModel(
-                    downloadLink = res("restoration/1xDeH264_realplksr.onnx"),
+                    downloadLink = res("restoration/1xDeH264_realplksr.tflite"),
                     title = "DeH264 (RealPLKSR)",
                     description = R.string.model_deh264_realplksr,
                     type = Type.ARTIFACTS,
-                    downloadSize = 29_798_760,
+                    downloadSize = 33940204,
+                    fixedTileSize = 128,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 4,
                     speed = Speed.Normal(8.551f),
-                    checksum = "bc9ab61efc31df692b5b3ebcf58075631e47944ae2de7fd3e1e3d3d930448b16"
+                    checksum = "fb78740b214e1f751117c003bd240b32144beaa8d18f26fed103bd328341e967"
                 ),
                 NeuralModel(
-                    downloadLink = res("gfpgan_v1.4.onnx"),
+                    downloadLink = res("gfpgan_v1.4.tflite"),
                     title = "GFPGAN v1.4",
                     description = R.string.model_gfpgan,
                     type = Type.ENHANCE,
-                    downloadSize = 340_358_310,
+                    downloadSize = 350780116,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 3,
                     speed = Speed.Normal(2.252f),
-                    checksum = "45e9e0e4ec9cdf15e8649b6cfc6a18d7253df5059c87e002a6a0b76dee782b79"
+                    checksum = "161abd451caf1a4bfc1bd41e4790b48a157999f9038c93befa40f54b3a53fabc"
                 ),
                 NeuralModel(
-                    downloadLink = res("dehazeformer_t.onnx"),
+                    downloadLink = res("dynamic/dehazeformer_t.tflite"),
                     title = "DehazeFormer-T",
                     description = R.string.model_dehazeformer,
                     type = Type.ENHANCE,
-                    downloadSize = 3_125_722,
+                    downloadSize = 3336676,
                     recommendedRamGb = 4,
                     speed = Speed.VeryFast(0.833f),
-                    checksum = "bba9008d0d5cd82b41125fce5b55a388d4a135eac61afd62ff36772e328306f2"
+                    checksum = "4837fbeb98373f7ba9175bffc6a3e0a8488dd5d21695e9820011ed8fb12f9dbd"
                 ),
                 NeuralModel(
-                    downloadLink = res("scans/docshadow_sd7k.onnx"),
+                    downloadLink = res("dynamic/docshadow_sd7k.tflite"),
                     title = "DocShadow SD7K",
                     description = R.string.model_docshadow,
                     type = Type.SCANS,
-                    downloadSize = 120_041_674,
+                    downloadSize = 118256836,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.604f),
-                    checksum = "8c09b9320a0fb3c53806cdf9cb8410b3706c77caed81f4ec1cb0bf2cbd14b049"
+                    checksum = "31456f5ebc6854f8e48bd385c96c9b09617bf8e321ed2de61378bb14855790d0"
                 ),
                 NeuralModel(
-                    downloadLink = res("detectors/ai_detector_mirage_siglip2_base_fp16.onnx"),
+                    downloadLink = res("detectors/ai_detector_mirage_siglip2_base_fp16.tflite"),
                     title = "Mirage SigLIP2 Base (FP16)",
                     description = R.string.model_ai_detector_mirage,
                     type = Type.AI_DETECTION,
-                    downloadSize = 172_999_176,
+                    downloadSize = 343331076,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.059f),
-                    checksum = "ed37099bc56b5fdece9012986b147caf72c63bf63cf0d469a9dd0fdd96bdc0b0",
+                    checksum = "92c94073c708c3ab8db65e263e92f0bf7ef821afaed384783ce355ad2374ea33",
                     aiDetectionContract = AiDetectionContract(
                         inputSize = 224,
                         mean = RgbValues(0.5f, 0.5f, 0.5f),
@@ -218,14 +223,14 @@ data class NeuralModel(
                     )
                 ),
                 NeuralModel(
-                    downloadLink = res("detectors/ai_detector_mirage_siglip2_base_fp32.onnx"),
+                    downloadLink = res("detectors/ai_detector_mirage_siglip2_base_fp32.tflite"),
                     title = "Mirage SigLIP2 Base (FP32)",
                     description = R.string.model_ai_detector_mirage_fp32,
                     type = Type.AI_DETECTION,
-                    downloadSize = 344_590_299,
+                    downloadSize = 343330156,
                     recommendedRamGb = 3,
                     speed = Speed.VeryFast(0.029f),
-                    checksum = "2f42b7beebe11b6470d0066726083edad90cd08141b42ac045d69dc8cc9e564f",
+                    checksum = "5433548c70fdb184cdc72fa1178b3a50472b1c24d49d93779d7750c519ec52d9",
                     aiDetectionContract = AiDetectionContract(
                         inputSize = 224,
                         mean = RgbValues(0.5f, 0.5f, 0.5f),
@@ -236,14 +241,14 @@ data class NeuralModel(
                     )
                 ),
                 NeuralModel(
-                    downloadLink = res("detectors/ai_detector_lpx_swinv2_large_fp32.onnx"),
+                    downloadLink = res("detectors/ai_detector_lpx_swinv2_large_fp32.tflite"),
                     title = "LPX AI Detector SwinV2 Large",
                     description = R.string.model_ai_detector_lpx_swinv2,
                     type = Type.AI_DETECTION,
-                    downloadSize = 904_854_552,
+                    downloadSize = 915385028,
                     recommendedRamGb = 4,
                     speed = Speed.VerySlow(0.451f),
-                    checksum = "a2346d0e9f56d2d1593ba76758988b4e8da4e65a5bc65e7c3cf9798a86c9a2bf",
+                    checksum = "3c6708377eb161b6c1f36d5a9ebbfab9060fd85a3abcb9d9f213e6e79cbc88e0",
                     aiDetectionContract = AiDetectionContract(
                         inputSize = 256,
                         mean = RgbValues(0.485f, 0.456f, 0.406f),
@@ -254,14 +259,14 @@ data class NeuralModel(
                     )
                 ),
                 NeuralModel(
-                    downloadLink = res("detectors/ai_detector_convnext_tiny_fp32.onnx"),
+                    downloadLink = res("detectors/ai_detector_convnext_tiny_fp32.tflite"),
                     title = "ConvNeXT Tiny AI Detector",
                     description = R.string.model_ai_detector_convnext,
                     type = Type.AI_DETECTION,
-                    downloadSize = 111_372_433,
+                    downloadSize = 111390828,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.070f),
-                    checksum = "fa1a4cc62639a1d2c8020a46dca21810f50766b9f961ac2e497c0908ab4a4110",
+                    checksum = "48c03bd9d632fff2ce8dc3d3b2ce8ed3378d1b18f74d56003c5fd9146e24b0d9",
                     aiDetectionContract = AiDetectionContract(
                         inputSize = 224,
                         resizeSize = 256,
@@ -274,14 +279,14 @@ data class NeuralModel(
                     )
                 ),
                 NeuralModel(
-                    downloadLink = res("detectors/ai_detector_resnet50_fp32.onnx"),
+                    downloadLink = res("detectors/ai_detector_resnet50_fp32.tflite"),
                     title = "ResNet-50 AI Detector",
                     description = R.string.model_ai_detector_resnet,
                     type = Type.AI_DETECTION,
-                    downloadSize = 93_978_312,
+                    downloadSize = 93976364,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.046f),
-                    checksum = "ce8e30aebdad71e7a6b55d1ce08ff25496d1be3207bfd1dbd7285d8133a102ee",
+                    checksum = "a3c3d3f4d8de9e2c890dbe31421ae5a31eacc6fda5b1adaf3f38b836c8c3b342",
                     aiDetectionContract = AiDetectionContract(
                         inputSize = 224,
                         resizeSize = 256,
@@ -294,14 +299,14 @@ data class NeuralModel(
                     )
                 ),
                 NeuralModel(
-                    downloadLink = res("detectors/ai_detector_ai_vs_deepfake_vs_real_fp32.onnx"),
+                    downloadLink = res("detectors/ai_detector_ai_vs_deepfake_vs_real_fp32.tflite"),
                     title = "AI vs Deepfake vs Real",
                     description = R.string.model_ai_detector_ai_vs_deepfake,
                     type = Type.AI_DETECTION,
-                    downloadSize = 343_417_229,
+                    downloadSize = 343341264,
                     recommendedRamGb = 3,
                     speed = Speed.Normal(0.178f),
-                    checksum = "6ce5eb048dbf95c9702525abc24db5a38030221754024e0e1e31fdebc6c512b1",
+                    checksum = "6cba47b28ed6c1505f9f7179d1b30ae0d4de698dff34b49dc7a70ba04d759cb9",
                     aiDetectionContract = AiDetectionContract(
                         inputSize = 224,
                         mean = RgbValues(0.5f, 0.5f, 0.5f),
@@ -312,14 +317,14 @@ data class NeuralModel(
                     )
                 ),
                 NeuralModel(
-                    downloadLink = res("detectors/ai_detector_capcheck_vit_base_fp32.onnx"),
+                    downloadLink = res("detectors/ai_detector_capcheck_vit_base_fp32.tflite"),
                     title = "CapCheck AI Image Detection",
                     description = R.string.model_ai_detector_capcheck,
                     type = Type.AI_DETECTION,
-                    downloadSize = 343_401_688,
+                    downloadSize = 343338188,
                     recommendedRamGb = 3,
                     speed = Speed.Fast(0.136f),
-                    checksum = "44cb205f596f2530686bf4895e3678f08f9483c926b6bdc0e02998d5b54978a2",
+                    checksum = "acdc89b50d02cd2d3349c6b63c851318931a68cbd1fcf49f8a00fa8b10b9d97d",
                     aiDetectionContract = AiDetectionContract(
                         inputSize = 224,
                         mean = RgbValues(0.5f, 0.5f, 0.5f),
@@ -330,14 +335,14 @@ data class NeuralModel(
                     )
                 ),
                 NeuralModel(
-                    downloadLink = res("detectors/ai_detector_deepfake_v2_vit_base_fp32.onnx"),
+                    downloadLink = res("detectors/ai_detector_deepfake_v2_vit_base_fp32.tflite"),
                     title = "Deep Fake Detector V2",
                     description = R.string.model_ai_detector_deepfake_v2,
                     type = Type.AI_DETECTION,
-                    downloadSize = 343_401_688,
+                    downloadSize = 343338188,
                     recommendedRamGb = 3,
                     speed = Speed.Fast(0.144f),
-                    checksum = "2e0662a81744aca769e240fd1daa3f44225c50d0565fd8fb8f702d1f26609c91",
+                    checksum = "2ea1d61000ba5262fb4af98cc270026360f134ac4fa23ac37db5b4b9d74f774b",
                     aiDetectionContract = AiDetectionContract(
                         inputSize = 224,
                         mean = RgbValues(0.5f, 0.5f, 0.5f),
@@ -348,14 +353,14 @@ data class NeuralModel(
                     )
                 ),
                 NeuralModel(
-                    downloadLink = res("detectors/ai_detector_distilled_vit_small_fp32.onnx"),
+                    downloadLink = res("detectors/ai_detector_distilled_vit_small_fp32.tflite"),
                     title = "AI Image Detect Distilled",
                     description = R.string.model_ai_detector_distilled,
                     type = Type.AI_DETECTION,
-                    downloadSize = 58_410_332,
+                    downloadSize = 58367512,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.041f),
-                    checksum = "87b4331f22418a4cb50901851a1c28f64a0ca4f58728442d073b4bed9922ba86",
+                    checksum = "3303dee61b7d88172b7a0d603b8c57420fe7874dfa2101998317909c39bf88fe",
                     aiDetectionContract = AiDetectionContract(
                         inputSize = 224,
                         mean = RgbValues(0.5f, 0.5f, 0.5f),
@@ -366,14 +371,14 @@ data class NeuralModel(
                     )
                 ),
                 NeuralModel(
-                    downloadLink = res("detectors/ai_detector_community_forensics_vit_small_384_fp32.onnx"),
+                    downloadLink = res("detectors/ai_detector_community_forensics_vit_small_384_fp32.tflite"),
                     title = "Community Forensics ViT-S/384",
                     description = R.string.model_ai_detector_community_forensics,
                     type = Type.AI_DETECTION,
-                    downloadSize = 143_845_409,
+                    downloadSize = 143755964,
                     recommendedRamGb = 2,
                     speed = Speed.Slow(0.214f),
-                    checksum = "55602c73f457858f0b48c19bfa03bc6bd218f37027cb1f6b569ee24e2f954d03",
+                    checksum = "a043314db8435c45f151555b5cffcdcecfdbc3b231da356e21c7f1313ee6fa4b",
                     aiDetectionContract = AiDetectionContract(
                         inputSize = 384,
                         resizeSize = 440,
@@ -384,14 +389,14 @@ data class NeuralModel(
                     )
                 ),
                 NeuralModel(
-                    downloadLink = res("detectors/ai_detector_smogy_swin_base_fp32.onnx"),
+                    downloadLink = res("detectors/ai_detector_smogy_swin_base_fp32.tflite"),
                     title = "SMOGY Swin Base",
                     description = R.string.model_ai_detector_smogy,
                     type = Type.AI_DETECTION,
-                    downloadSize = 351_983_641,
+                    downloadSize = 351547392,
                     recommendedRamGb = 3,
                     speed = Speed.Fast(0.153f),
-                    checksum = "51bd73cb17e68cde821eda4b978ef63b3ae4063e25b79a2c99bf84399988ea39",
+                    checksum = "664fb24dfe6055cf449291b64a0052ce4d35875e6a94880975954f46e09eb3be",
                     aiDetectionContract = AiDetectionContract(
                         inputSize = 224,
                         mean = RgbValues(0.485f, 0.456f, 0.406f),
@@ -402,1204 +407,1279 @@ data class NeuralModel(
                     )
                 ),
                 NeuralModel(
-                    downloadLink = res("depth/depth_anything_v2_vits_q4.onnx"),
+                    downloadLink = res("depth/depth_anything_v2_vits_q4.tflite"),
                     title = "Depth Anything V2 Small (Q4)",
                     description = R.string.model_depth_anything_v2_small,
                     type = Type.DEPTH,
-                    downloadSize = 27_404_416,
+                    downloadSize = 27362744,
+                    fixedTileSize = 518,
                     recommendedRamGb = 2,
                     speed = Speed.Normal(2.537f),
-                    checksum = "5d55b02762e1907589158af3e366bd61ddf648155852a07bbf5e3a074639fcf8"
+                    checksum = "41c5afb9290b049387210f11f08c5db889c8a8a044a4b2860c6fa9f44caa3f4f"
                 ),
                 NeuralModel(
-                    downloadLink = res("depth/depth_anything_v2_vits_fp32.onnx"),
+                    downloadLink = res("depth/depth_anything_v2_vits_fp32.tflite"),
                     title = "Depth Anything V2 Small (FP32)",
                     description = R.string.model_depth_anything_v2_small_fp32,
                     type = Type.DEPTH,
-                    downloadSize = 99_060_839,
+                    downloadSize = 98989000,
+                    fixedTileSize = 518,
                     recommendedRamGb = 2,
                     speed = Speed.Normal(4.917f),
-                    checksum = "afb6a5c28f3b6bf1618c6e43f02073ef9dfdc70e937502d51603e57b0a1df10c"
+                    checksum = "b70fd0c98127717cbf67ec16b9f89590e3742144c84387a26a36c3ccd3524444"
                 ),
                 NeuralModel(
-                    downloadLink = res("depth/depth_anything_v2_vitb_q4.onnx"),
+                    downloadLink = res("depth/depth_anything_v2_vitb_q4.tflite"),
                     title = "Depth Anything V2 Base (Q4)",
                     description = R.string.model_depth_anything_v2_base,
                     type = Type.DEPTH,
-                    downloadSize = 102_269_714,
+                    downloadSize = 102228152,
+                    fixedTileSize = 518,
                     recommendedRamGb = 3,
                     speed = Speed.Slow(8.147f),
-                    checksum = "af9d3df88b2a0776a5c512bd98f4c1d94cc1328b6334745b196de38b0da2468d"
+                    checksum = "3139502eec1265655a73a357a0c322906a7bbf84f37747601541cfc5e1599ccb"
                 ),
                 NeuralModel(
-                    downloadLink = res("depth/depth_anything_v2_vitb_fp32.onnx"),
+                    downloadLink = res("depth/depth_anything_v2_vitb_fp32.tflite"),
                     title = "Depth Anything V2 Base (FP32)",
                     description = R.string.model_depth_anything_v2_base_fp32,
                     type = Type.DEPTH,
-                    downloadSize = 388_917_010,
+                    downloadSize = 388845256,
+                    fixedTileSize = 518,
                     recommendedRamGb = 4,
                     speed = Speed.Slow(15.761f),
-                    checksum = "dab40f67d5ead5e0ed52acfae41a717a708b02bc57f6cb761c5de828f26a7289"
+                    checksum = "ed4c013162427a21826ae159faa82261e55e9cf9f7546f1db72154c99590aa2e"
                 ),
                 NeuralModel(
-                    downloadLink = res("depth/depth_anything_v2_vitl_q4.onnx"),
+                    downloadLink = res("depth/depth_anything_v2_vitl_q4.tflite"),
                     title = "Depth Anything V2 Large (Q4)",
                     description = R.string.model_depth_anything_v2_large,
                     type = Type.DEPTH,
-                    downloadSize = 317_720_789,
+                    downloadSize = 317659176,
+                    fixedTileSize = 518,
                     recommendedRamGb = 4,
                     speed = Speed.VerySlow(25.274f),
-                    checksum = "995173eacf031473a88682e0f5d5c3c984c64a270ca6e669228dc790b0448ce0"
+                    checksum = "3e200ab06da930f33ac5d1a5d4ad3fa2342237dcadcbbe124fd5fdec97713c1b"
                 ),
                 NeuralModel(
-                    downloadLink = res("depth/depth_anything_v2_vitl_fp32.onnx"),
+                    downloadLink = res("depth/depth_anything_v2_vitl_fp32.tflite"),
                     title = "Depth Anything V2 Large (FP32)",
                     description = R.string.model_depth_anything_v2_large_fp32,
                     type = Type.DEPTH,
-                    downloadSize = 1_336_922_232,
+                    downloadSize = 1336828884,
+                    fixedTileSize = 518,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(49.386f),
-                    checksum = "a93aa89b5e92e30e0afbe0f7c3ec692b35cfca791ae9004a190fb0ca2010e905"
+                    checksum = "fe33e4b179be74697781b9e1b24ea8a77881eb7e419432c5d5dbf8cab3c4a9d5"
                 ),
                 NeuralModel(
-                    downloadLink = res("depth/depth_anything_v3_small_int8.onnx"),
+                    downloadLink = res("depth/depth_anything_v3_small_int8.tflite"),
                     title = "Depth Anything 3 Small (INT8)",
                     description = R.string.model_depth_anything_v3_small,
                     type = Type.DEPTH,
-                    downloadSize = 28_941_058,
+                    downloadSize = 32529376,
+                    fixedTileSize = 504,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 3,
                     speed = Speed.Normal(4.183f),
-                    checksum = "b6eaf064414e1474c88ca58cdafe414771e058996b99ea58e694e256e8738b43"
+                    checksum = "1a7eab485980a0af51b58921c1df7ad420333572182144ff9a44f4d087487fa4"
                 ),
                 NeuralModel(
-                    downloadLink = res("depth/depth_anything_v3_small_fp32.onnx"),
+                    downloadLink = res("depth/depth_anything_v3_small_fp32.tflite"),
                     title = "Depth Anything 3 Small (FP32)",
                     description = R.string.model_depth_anything_v3_small_fp32,
                     type = Type.DEPTH,
-                    downloadSize = 105_329_872,
+                    downloadSize = 141368688,
+                    fixedTileSize = 504,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 3,
                     speed = Speed.Normal(5.947f),
-                    checksum = "b622801c69643a7e32fafbba4190b3c6de0a3f06b6d8cc566d4a582035003b65"
+                    checksum = "1f057c8e1732ddaa3c23c9340371c47840d96b28c1b0e96be1436350410b8541"
                 ),
                 NeuralModel(
-                    downloadLink = res("depth/depth_anything_v3_base_int4.onnx"),
+                    downloadLink = res("depth/depth_anything_v3_base_int4.tflite"),
                     title = "Depth Anything 3 Base (INT4)",
                     description = R.string.model_depth_anything_v3_base,
                     type = Type.DEPTH,
-                    downloadSize = 118_091_821,
+                    downloadSize = 108254304,
+                    fixedTileSize = 504,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 3,
                     speed = Speed.Slow(12.443f),
-                    checksum = "dc4630d051cd8492431ff11f6d8ea440181a98e5a765442198d2b99c694ee0d3"
+                    checksum = "4fa0ce7a8d3bb1fccbe040c63f2c993db47823818b2da92a99c4f3f0395b14d3"
                 ),
                 NeuralModel(
-                    downloadLink = res("depth/depth_anything_v3_base_fp32.onnx"),
+                    downloadLink = res("depth/depth_anything_v3_base_fp32.tflite"),
                     title = "Depth Anything 3 Base (FP32)",
                     description = R.string.model_depth_anything_v3_base_fp32,
                     type = Type.DEPTH,
-                    downloadSize = 412_701_787,
+                    downloadSize = 474667628,
+                    fixedTileSize = 504,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 4,
                     speed = Speed.Slow(19.682f),
-                    checksum = "10d93bf3dfe27d0c5f47f6774dd1c14ae9c4c2d1165a0182d44833b3f518e198"
+                    checksum = "efe8acbdb097e42169aa4887a9208e0431d8bf3bd82bf245378462a81256ba5e"
                 ),
                 NeuralModel(
-                    downloadLink = res("depth/depth_anything_v3_large_int4.onnx"),
+                    downloadLink = res("depth/depth_anything_v3_large_int4.tflite"),
                     title = "Depth Anything 3 Large (INT4)",
                     description = R.string.model_depth_anything_v3_large,
                     type = Type.DEPTH,
-                    downloadSize = 306_328_602,
+                    downloadSize = 303286384,
+                    fixedTileSize = 518,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(35.718f),
-                    checksum = "133787b3e634e9a24d5547494d3ead64d217ba79f3431178ecf033c15d8ff7a9"
+                    checksum = "80e57d931ff9a64f6ac33313bc3f2861f05ed14022cd6f301174f876f625f390"
                 ),
                 NeuralModel(
-                    downloadLink = res("depth/depth_anything_v3_large_fp32.onnx"),
+                    downloadLink = res("depth/depth_anything_v3_large_fp32.tflite"),
                     title = "Depth Anything 3 Large (FP32)",
                     description = R.string.model_depth_anything_v3_large_fp32,
                     type = Type.DEPTH,
-                    downloadSize = 1_382_809_180,
+                    downloadSize = 1499303308,
+                    fixedTileSize = 504,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(58.241f),
-                    checksum = "a8d5ddab18bc2c2974d8359c06b582a6e78938e5a2e6be6d5c1712d51b7701bb"
+                    checksum = "8c69651aad596e0356f8f21cdc8e55389cc72b25d76ddd39eb4ab60ca213cce3"
                 ),
                 NeuralModel(
-                    downloadLink = res("depth/depth_anything_v3_mono_large_q4.onnx"),
+                    downloadLink = res("depth/depth_anything_v3_mono_large_q4.tflite"),
                     title = "Depth Anything 3 Mono Large (Q4)",
                     description = R.string.model_depth_anything_v3_mono_large,
                     type = Type.DEPTH,
-                    downloadSize = 292_902_819,
+                    downloadSize = 289543736,
+                    fixedTileSize = 518,
                     recommendedRamGb = 4,
                     speed = Speed.VerySlow(31.684f),
-                    checksum = "153ccf2305e05a8ed9548b5beae843f9ff4242ab9f37c19d3f0ad658abec6dbb"
+                    checksum = "b0605a38f37244b94ff74ac3504885454dad4827b04368fe18b7d266cdb28d3a"
                 ),
                 NeuralModel(
-                    downloadLink = res("depth/depth_anything_v3_mono_large_fp32.onnx"),
+                    downloadLink = res("depth/depth_anything_v3_mono_large_fp32.tflite"),
                     title = "Depth Anything 3 Mono Large (FP32)",
                     description = R.string.model_depth_anything_v3_mono_large_fp32,
                     type = Type.DEPTH,
-                    downloadSize = 1_340_744_258,
+                    downloadSize = 1337025080,
+                    fixedTileSize = 518,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(46.927f),
-                    checksum = "4f251eb04cc30d00cdea29a09656acb0ff42e27689ca65a3b292c2ec5718cfa0"
+                    checksum = "e74c8522e5d8668c69dce0713306b291fabb6445f2ab187db593587aba67649c"
                 ),
                 NeuralModel(
-                    downloadLink = res("arbitrary_style_transfer_onnx.zip"),
+                    downloadLink = res("style/arbitrary_style_transfer_litert.zip"),
                     title = "Arbitrary Style Transfer",
                     description = R.string.model_arbitrary_style_transfer,
                     type = Type.STYLE_TRANSFER,
-                    downloadSize = 10_826_290,
+                    downloadSize = 10826643,
                     recommendedRamGb = 4,
                     speed = Speed.Fast(0.953f),
-                    checksum = "f772d5af93a523949fc5e9ac44aadde4b42b11376608a046993644f65ef80e8f"
+                    checksum = "775b2ea90eba2c1163ee4f1964c63382fa6a30232acd6f34a34d40f77059a016"
                 ),
                 NeuralModel(
-                    downloadLink = res("microast_style_transfer_onnx.zip"),
+                    downloadLink = res("style/microast_style_transfer_litert.zip"),
                     title = "MicroAST",
                     description = R.string.model_microast_style_transfer,
                     type = Type.STYLE_TRANSFER,
-                    downloadSize = 1_764_122,
+                    downloadSize = 1761502,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.512f),
-                    checksum = "1129bbd19ec754d01405368b8583e669469a77ba3d771b8b93896586beaf52d2"
+                    checksum = "976cfbdf91b92b3416c60cdf740eb617c42995cf0b0c5bb0d53931b9d7a97240"
                 ),
                 NeuralModel(
-                    downloadLink = res("aesfa_style_transfer_onnx.zip"),
+                    downloadLink = res("style/aesfa_style_transfer_litert.zip"),
                     title = "AesFA",
                     description = R.string.model_aesfa_style_transfer,
                     type = Type.STYLE_TRANSFER,
-                    downloadSize = 11_986_814,
+                    downloadSize = 11985668,
                     recommendedRamGb = 3,
                     speed = Speed.Fast(1.514f),
-                    checksum = "efb744958b7adc29de1577b785d27c75929798aaa54b36f5adc2f608a136df51"
+                    checksum = "c65d4c632bc9ea7c873a8a22638ffcb348d242bbd610c5c39af6d641b98ad54f"
                 ),
                 NeuralModel(
-                    downloadLink = res(OPTIMIZATION_STYLE_TRANSFER_MODEL_NAME),
+                    downloadLink = res("style/$OPTIMIZATION_STYLE_TRANSFER_MODEL_NAME"),
                     title = "VGG19 Optimization",
                     description = R.string.model_vgg19_optimization_style_transfer,
                     type = Type.STYLE_TRANSFER,
-                    downloadSize = 47_994_728,
+                    downloadSize = 48_039_268,
                     recommendedRamGb = 4,
                     speed = Speed.VerySlow(43.912f),
-                    checksum = "d1a4cd235ab08f2aa531f3a668f8e245bd0ad80caf4c444d597172142657a811"
+                    checksum = "3aadc6e068c6292b8dbb065aa2db7ee633efcce9d2216d2c2eb081b3c6cf2a6f"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/fbcnn/fbcnn_color_fp16.onnx"),
+                    downloadLink = res("enhance/fbcnn/fbcnn_color_fp16.tflite"),
                     title = "FBCNN Color",
                     description = R.string.model_fbcnn_color_fp16,
                     type = Type.DE_JPEG,
-                    downloadSize = 143910675,
+                    downloadSize = 210112500,
+                    fixedTileSize = 256,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 4,
                     speed = Speed.Fast(2.003f),
-                    checksum = "1a678ff4f721b557fd8a7e560b99cb94ba92f201545c7181c703e7808b93e922"
+                    checksum = "15e1bad15921ea4f510c0c5e22412deabcd69cfce265444f5a8d1d6f9409cd0c"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/fbcnn/fbcnn_grey_fp16.onnx"),
+                    downloadLink = res("enhance/fbcnn/fbcnn_grey_fp16.tflite"),
                     title = "FBCNN Grayscale",
                     description = R.string.model_fbcnn_gray_fp16,
                     type = Type.DE_JPEG,
-                    downloadSize = 143903294,
+                    downloadSize = 210103288,
+                    fixedTileSize = 256,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 4,
                     speed = Speed.VeryFast(1.992f),
-                    checksum = "e220b9637a9f2c34a36c98b275b2c9d2b9c2c029e365be82111072376afbec54"
+                    checksum = "a3510fa45548c95cc8e19baf7ffe21d298cda52d857c93f3e17dad107586dbe5"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/fbcnn/fbcnn_gray_double_fp16.onnx"),
+                    downloadLink = res("enhance/fbcnn/fbcnn_gray_double_fp16.tflite"),
                     title = "FBCNN Grayscale Strong",
                     description = R.string.model_fbcnn_gray_double_fp16,
                     type = Type.DE_JPEG,
-                    downloadSize = 143903294,
+                    downloadSize = 210103296,
+                    fixedTileSize = 256,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 4,
                     speed = Speed.VeryFast(1.934f),
-                    checksum = "17feadd8970772f5ff85596cb9fb152ae3c2b82bca4deb52a7c8b3ecb2f7ac14"
+                    checksum = "7ad0937fa7fce44b1081080079992efbf3734fd73afeba45e454eecca4d15bc3"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/scunet/scunet_color-GAN.onnx"),
+                    downloadLink = res("enhance/scunet/scunet_color-GAN.tflite"),
                     title = "SCUNet Color GAN",
                     description = R.string.model_scunet_color_gan_fp16,
                     type = Type.DENOISE,
-                    downloadSize = 91264256,
+                    downloadSize = 96016692,
+                    fixedTileSize = 256,
                     recommendedRamGb = 3,
                     speed = Speed.Fast(2.715f),
-                    checksum = "79ae6073c91c2d25d1f199137a67c8d0f0807df27219cdd7d890f3cc6d5b43e7"
+                    checksum = "606c30c12cb242ac6564cf5d674fed284866e57e2e3e47dc17f588604e038ced"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/scunet/scunet_color-PSNR.onnx"),
+                    downloadLink = res("enhance/scunet/scunet_color-PSNR.tflite"),
                     title = "SCUNet Color PSNR",
                     description = R.string.model_scunet_color_psnr_fp16,
                     type = Type.DENOISE,
-                    downloadSize = 91264256,
+                    downloadSize = 96016692,
+                    fixedTileSize = 256,
                     recommendedRamGb = 3,
                     speed = Speed.Fast(2.633f),
-                    checksum = "b0f8c12f1575bb49e39a85924152f1c6d4b527a4aae0432c9e5c7397123465e3"
+                    checksum = "1624e9c5d9b53c88cb00a5cd0b18e1c2754473479ec9e4cd32b144fccf828d42"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/scunet/scunet_gray_15_fp16.onnx"),
+                    downloadLink = res("enhance/scunet/scunet_gray_15_fp16.tflite"),
                     title = "SCUNet Grayscale 15",
                     description = R.string.model_scunet_gray_15_fp16,
                     type = Type.DENOISE,
-                    downloadSize = 37741895,
+                    downloadSize = 118579220,
+                    fixedTileSize = 256,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 3,
                     speed = Speed.Fast(3.048f),
-                    checksum = "8e8740cea4306c9a61215194f315e5c0dc9e06c726a9ddea77d978d804da7663"
+                    checksum = "fba3216850e80c9fcbf9126ffc435ec0a2b05b5d742c416eff26c569c8b51fa9"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/scunet/scunet_gray_25_fp16.onnx"),
+                    downloadLink = res("enhance/scunet/scunet_gray_25_fp16.tflite"),
                     title = "SCUNet Grayscale 25",
                     description = R.string.model_scunet_gray_25_fp16,
                     type = Type.DENOISE,
-                    downloadSize = 37741895,
+                    downloadSize = 118579220,
+                    fixedTileSize = 256,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 3,
                     speed = Speed.Fast(3.033f),
-                    checksum = "dec631fbdca7705bbff1fc779cf85a657dcb67f55359c368464dd6e734e1f2b7"
+                    checksum = "a2ae584b12db1d11d14e1f8a383f999e9b2e89f8e8ce94d8045accbeea8949a4"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/scunet/scunet_gray_50_fp16.onnx"),
+                    downloadLink = res("enhance/scunet/scunet_gray_50_fp16.tflite"),
                     title = "SCUNet Grayscale 50",
                     description = R.string.model_scunet_gray_50_fp16,
                     type = Type.DENOISE,
-                    downloadSize = 37741895,
+                    downloadSize = 118579220,
+                    fixedTileSize = 256,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 3,
                     speed = Speed.Fast(3.058f),
-                    checksum = "48b7d07229a03d98b892d2b33aa4c572ea955301772e7fcb5fd10723552a1874"
+                    checksum = "f1aea150d348fffaa685ba7d6faef36bff4d4217e5ebd0c003998b90edda1a0f"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/scunet/scunet_color_15_fp16.onnx"),
+                    downloadLink = res("enhance/scunet/scunet_color_15_fp16.tflite"),
                     title = "SCUNet Color 15",
                     description = R.string.model_scunet_color_15_fp16,
                     type = Type.DENOISE,
-                    downloadSize = 42555584,
+                    downloadSize = 118413072,
+                    fixedTileSize = 256,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 4,
                     speed = Speed.Fast(7.095f),
-                    checksum = "25a3a07de278867df9d29e9d08fe555523bb0f9f78f8956c4af943a4eeb8c934"
+                    checksum = "f401904d205713111a1acffbb5174313d89ef2d999f18e8b0bb5e2d981e78c89"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/scunet/scunet_color_25_fp16.onnx"),
+                    downloadLink = res("enhance/scunet/scunet_color_25_fp16.tflite"),
                     title = "SCUNet Color 25",
                     description = R.string.model_scunet_color_25_fp16,
                     type = Type.DENOISE,
-                    downloadSize = 42555584,
+                    downloadSize = 118413068,
+                    fixedTileSize = 256,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 4,
                     speed = Speed.Fast(6.994f),
-                    checksum = "34d25ec2187d24f9f25b9dc9d918e94e87217c129471adda8c9fdf2e5a1cb62a"
+                    checksum = "e368afe9560f9ae437c2eba216c3866bf69b581583f9277e9dc6e8bf361c1b0b"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/scunet/scunet_color_50_fp16.onnx"),
+                    downloadLink = res("enhance/scunet/scunet_color_50_fp16.tflite"),
                     title = "SCUNet Color 50",
                     description = R.string.model_scunet_color_50_fp16,
                     type = Type.DENOISE,
-                    downloadSize = 42555584,
+                    downloadSize = 118413068,
+                    fixedTileSize = 256,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 4,
                     speed = Speed.Normal(7.229f),
-                    checksum = "1c6bdc6d9e0c1dea314cf22d41c261d4c744bf0ae1ae6c59b9505c4b4d50febb"
+                    checksum = "5ea1fea6faf36726618defde32bc6c0f2ec4d53fecf6b963e9ca00bd2f58ddbb"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/nanomodels/1x-AnimeUndeint-Compact-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/nanomodels/1x-AnimeUndeint-Compact-fp16.tflite"),
                     title = "Anime Undeint",
                     description = R.string.model_anime_undeint,
                     type = Type.ANIME,
-                    downloadSize = 2391605,
+                    downloadSize = 2390340,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.497f),
-                    checksum = "e2927fe5c09ad61975bfa52f7a879e3cf044a190d5b25f147a363540cd00ccd3"
+                    checksum = "7fa370b77016383290d233795407226f8420ffdb693b10de9fa156d0c8e9e972"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/nanomodels/1x-BroadcastToStudio_Compact-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/nanomodels/1x-BroadcastToStudio_Compact-fp16.tflite"),
                     title = "Broadcast To Studio",
                     description = R.string.model_broadcast,
                     type = Type.ARTIFACTS,
-                    downloadSize = 1200682,
+                    downloadSize = 1205648,
                     recommendedRamGb = 4,
                     speed = Speed.VeryFast(0.625f),
-                    checksum = "52836c782140058bcc695e90102c3ef54961ebab2c12e66298eaba25d42570bc"
+                    checksum = "7b655161434a04e5a84a5c94c86043d92f9d9f2d84962bebd31cff95cf5e192c"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/nanomodels/1x-RGB-max-Denoise-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/nanomodels/1x-RGB-max-Denoise-fp16.tflite"),
                     title = "RGB Max Denoise",
                     description = R.string.model_rgb_max_denoise_fp16,
                     type = Type.DENOISE,
-                    downloadSize = 310212,
+                    downloadSize = 313092,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.172f),
-                    checksum = "1bb02e6444f306fd8ad17758ed474f6e21b909cceda1cba9606b6e923f65a102"
+                    checksum = "48ba008cb4c165999cbc8e18e8eef752fcae6924ef72f04e0d8d7cb6d9e53528"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/nanomodels/1x-WB-Denoise-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/nanomodels/1x-WB-Denoise-fp16.tflite"),
                     title = "WB Denoise",
                     description = R.string.model_wb_denoise,
                     type = Type.DENOISE,
-                    downloadSize = 310212,
+                    downloadSize = 313088,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.177f),
-                    checksum = "50978ca2777b5720d1d57c8f284d5274c96746c8721c3c2fdccb1dfcea823af1"
+                    checksum = "83d31633bb17a13630b92b297ff5cf70209d534a00afe722e01712398da01f6f"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/nanomodels/1x-span-anime-pretrain-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/nanomodels/1x-span-anime-pretrain-fp16.tflite"),
                     title = "SPAN Anime Pretrain",
                     description = R.string.model_span_anime_pretrain,
                     type = Type.ANIME,
-                    downloadSize = 825768,
+                    downloadSize = 831068,
                     recommendedRamGb = 3,
                     speed = Speed.VeryFast(0.399f),
-                    checksum = "1311da8ad10af1d763b6b22797150429b377f36dda1fb26af5e3ec9bcc2701d2"
+                    checksum = "75f6db1966d899ecb06e72a89602ae3cba697488c90a507090dc45c2817b088e"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/nanomodels/1xBook-Compact-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/nanomodels/1xBook-Compact-fp16.tflite"),
                     title = "Book Scan",
                     description = R.string.model_book_scan,
                     type = Type.SCANS,
-                    downloadSize = 1200682,
+                    downloadSize = 1205632,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.452f),
-                    checksum = "7305ec3a592c5209fc2887d1f12d9b79163fca37020a719f55c83344effdb3c0"
+                    checksum = "18f411b3cd3484dca0a756b46141e3ab64701eabeba1ffcac0ad3f929b4be540"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/nanomodels/1xOverExposureCorrection_compact-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/nanomodels/1xOverExposureCorrection_compact-fp16.tflite"),
                     title = "Overexposure Correction",
                     description = R.string.model_overexposure,
                     type = Type.ENHANCE,
-                    downloadSize = 2391605,
+                    downloadSize = 2390348,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.492f),
-                    checksum = "8fef8e73062d2eff56aacea17caa1162b094a8c8a8010f51084c7e2cf9403ded"
+                    checksum = "ba8abe8b715189dba7ac8e56531020fdee321a382f184271a6003d12ae9c23e4"
                 ),
                 NeuralModel(
-                    downloadLink = res("zero_dcepp.onnx"),
+                    downloadLink = res("zero_dcepp.tflite"),
                     title = "Zero-DCE++",
                     description = R.string.model_zero_dcepp,
                     type = Type.ENHANCE,
-                    downloadSize = 52261,
+                    downloadSize = 54480,
+                    fixedTileSize = 504,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.002f),
-                    checksum = "8a78b1d5dd66dae64a12b87e9908215d70fc9ae941dd55006b2beebdf9c510a3"
+                    checksum = "939f2b4446a27cfd7b6bb3fffe8f98ccb7c11a4e5483fc74ee490893f5168f0d"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x-Anti-Aliasing-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x-Anti-Aliasing-fp16.tflite"),
                     title = "Anti-Aliasing",
                     description = R.string.model_antialias,
                     type = Type.ARTIFACTS,
-                    downloadSize = 33456842,
+                    downloadSize = 33508284,
                     recommendedRamGb = 6,
                     speed = Speed.Slow(14.806f),
-                    checksum = "acd4f12a59ec606772df496f422e27099d629316671b41793b7362e6e13fe8dd"
+                    checksum = "d84c9ab9e8c9912513219bdc095a9000db4688f52133824957db594cd7d56f72"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_ColorizerV2_22000G-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_ColorizerV2_22000G-fp16.tflite"),
                     title = "Colorizer",
                     description = R.string.model_colorizer,
                     type = Type.COLORIZE,
-                    downloadSize = 33456842,
+                    downloadSize = 33508288,
                     recommendedRamGb = 6,
                     speed = Speed.Slow(15.125f),
-                    checksum = "c42520288f29a61d85107439ffea4a755129cb2f3eddfabb396598dc5d867f40"
+                    checksum = "6124729bf8b393293ce86aad861e3982e6a6effd0bcf14465db43174293665e8"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_DeSharpen-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_DeSharpen-fp16.tflite"),
                     title = "DeSharpen",
                     description = R.string.model_desharpen,
                     type = Type.ENHANCE,
-                    downloadSize = 33456842,
+                    downloadSize = 33508280,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(15.593f),
-                    checksum = "3c08f894e9b05bba52f3b10cf1fb712a2370a5f352b88c3cdb246a3c295c6531"
+                    checksum = "fb3cf959fb9a2826f031bbf72c7f371d85ec4298c045dcbe07e829edeaf77240"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_DeEdge-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_DeEdge-fp16.tflite"),
                     title = "DeEdge",
                     description = R.string.model_deedge,
                     type = Type.ARTIFACTS,
-                    downloadSize = 33456842,
+                    downloadSize = 33508276,
                     recommendedRamGb = 6,
                     speed = Speed.Normal(14.099f),
-                    checksum = "ead4873ec5f6870343e7dbe121f3054335941b12cf6fa4d0b54010c2cc3c0675"
+                    checksum = "0de2df6f7d259ada2c27bcd663cc61c6ef8e669b74c93db72a1f781146e8ddc3"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_GainresV4-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_GainresV4-fp16.tflite"),
                     title = "GainRes",
                     description = R.string.model_gainres,
                     type = Type.ENHANCE,
-                    downloadSize = 33456842,
+                    downloadSize = 33508280,
                     recommendedRamGb = 6,
                     speed = Speed.Normal(14.415f),
-                    checksum = "a23d8157c6f809492ebbdd42632b865ce3e6c360221e7195aecc519ce610f3ac"
+                    checksum = "0de61fa74c930bd0b2bc49117f6037f40770514c719a4a3d4de0cc0b3c483aa7"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x-DeBink-v4.onnx"),
+                    downloadLink = res("enhance/other-models/1x-DeBink-v4.tflite"),
                     title = "DeBink v4",
                     description = R.string.model_debink_v4,
                     type = Type.ENHANCE,
-                    downloadSize = 33456842,
+                    downloadSize = 33508276,
                     recommendedRamGb = 6,
                     speed = Speed.Normal(12.947f),
-                    checksum = "be52e251dff5a0c4504c559bb84d1b611c2e809edc99f1c261db646cd89a12fb"
+                    checksum = "f258d8a474b7656357aba9483a269763f751d862caece47069492d0b6f8bff9e"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x-DeBink-v5.onnx"),
+                    downloadLink = res("enhance/other-models/1x-DeBink-v5.tflite"),
                     title = "DeBink v5",
                     description = R.string.model_debink_v5,
                     type = Type.ENHANCE,
-                    downloadSize = 33456842,
+                    downloadSize = 33508276,
                     recommendedRamGb = 6,
                     speed = Speed.Normal(13.597f),
-                    checksum = "f545222af1655b96f5b2aa3d46c40d8f256937cd2cbc2f77a6f89f29abf01e46"
+                    checksum = "ff50b1bbfaee931bcf4664a6722c8b5f1239397b4c6e7d033d7103dc27dedf2c"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x-DeBink-v6.onnx"),
+                    downloadLink = res("enhance/other-models/1x-DeBink-v6.tflite"),
                     title = "DeBink v6",
                     description = R.string.model_debink_v6,
                     type = Type.ENHANCE,
-                    downloadSize = 33456842,
+                    downloadSize = 33508276,
                     recommendedRamGb = 6,
                     speed = Speed.Normal(13.789f),
-                    checksum = "e1c216804795a061218aa29617db52b91fb741c92bb00691da7caf9a64ef4f18"
+                    checksum = "2afacf311a715431c2cff7e385be94e97533a51231bd378f017ebfa363f1a240"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x-KDM003-scans-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x-KDM003-scans-fp16.tflite"),
                     title = "KDM003 Scans",
                     description = R.string.model_kdm003_scans,
                     type = Type.SCANS,
-                    downloadSize = 33456842,
+                    downloadSize = 33508284,
                     recommendedRamGb = 6,
                     speed = Speed.Slow(14.948f),
-                    checksum = "85c740d5bdf8aa714b5b53eea1aa67c4c9e5483652702a31779a10f7a2ec9e45"
+                    checksum = "35c1576e346d6c42758076b6693033d7b5a459c1b23092413bd8e635275fc06d"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x-NMKD-Jaywreck3-Lite-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x-NMKD-Jaywreck3-Lite-fp16.tflite"),
                     title = "NMKD Jaywreck3 Lite",
                     description = R.string.model_nmkd_jaywreck3_lite,
                     type = Type.ENHANCE,
-                    downloadSize = 10114140,
+                    downloadSize = 10139604,
                     recommendedRamGb = 2,
                     speed = Speed.Fast(4.896f),
-                    checksum = "4f72d8532e0632e87bcb0d03ff611bdac348e615873bb7c990c6291b0f08a495"
+                    checksum = "28ca2c478326f88004e472e04dcf97c4adb3c4a94006d941dc4ccebf1858da97"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x-SpongeColor-Lite-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x-SpongeColor-Lite-fp16.tflite"),
                     title = "SpongeColor Lite",
                     description = R.string.model_spongecolor_lite,
                     type = Type.COLORIZE,
-                    downloadSize = 10112988,
+                    downloadSize = 10138452,
                     recommendedRamGb = 6,
                     speed = Speed.Fast(4.731f),
-                    checksum = "c0b9df99d0cb0857eb96e0f8fb718c9010c2eeab9c30c17b0deacee79e2d2851"
+                    checksum = "ed2b359f9a8b3296322b2cdb22d1f10ba09db96d5ac6e6c78617fc22ddcc44be"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x-cinepak-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x-cinepak-fp16.tflite"),
                     title = "Cinepak",
                     description = R.string.model_cinepak,
                     type = Type.ARTIFACTS,
-                    downloadSize = 33456842,
+                    downloadSize = 33508276,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(15.515f),
-                    checksum = "55cd3df1d3700dd31f09309beedce65f4d178d4b6e7777ecce05818bb60a2c67"
+                    checksum = "ce399d6d9bacda6615c5d357d2b37e8402baeadcb558265d2b0cb46618d1c4a8"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_BCGone-DetailedV2_40-60_115000_G-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_BCGone-DetailedV2_40-60_115000_G-fp16.tflite"),
                     title = "BCGone Detailed V2",
                     description = R.string.model_bcgone_detailed_v2,
                     type = Type.ENHANCE,
-                    downloadSize = 33456842,
+                    downloadSize = 33508304,
                     recommendedRamGb = 6,
                     speed = Speed.Normal(14.694f),
-                    checksum = "a5237ef67f250871626020af3fc817bb6647888886cfc5b82a8e49718e52d3f4"
+                    checksum = "94c3cbdafd7d285f906ded64cfe5be4040181f61ec0c91a5c3db7e04689624e1"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_BCGone_Smooth_110000_G-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_BCGone_Smooth_110000_G-fp16.tflite"),
                     title = "BCGone Smooth",
                     description = R.string.model_bcgone_smooth,
                     type = Type.ENHANCE,
-                    downloadSize = 33456842,
+                    downloadSize = 33508292,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(15.44f),
-                    checksum = "597ac90e1cc3105631b3a06c354cf055f1bccdfc440e4fdfe069918d228c3cdf"
+                    checksum = "727338d117d051d3e0a64af18797baaa6dc938687bb0fd10f576071f97bac1c1"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_Bandage-Smooth-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_Bandage-Smooth-fp16.tflite"),
                     title = "Bandage Smooth",
                     description = R.string.model_bandage_smooth,
                     type = Type.ARTIFACTS,
-                    downloadSize = 33456842,
+                    downloadSize = 33508284,
                     recommendedRamGb = 6,
                     speed = Speed.Slow(15.176f),
-                    checksum = "40f98955aba23e2360b7f9f2e800e896be0d6a8071a3ff0a4bbb6cf24cd8656d"
+                    checksum = "aa34f6b1a9fa7373a91efba5684de840d92e3d342a2219c1fb5137153e2f21ab"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_Bendel_Halftone-fp32.onnx"),
+                    downloadLink = res("enhance/other-models/1x_Bendel_Halftone-fp32.tflite"),
                     title = "Bendel Halftone",
                     description = R.string.model_bendel_halftone,
                     type = Type.ARTIFACTS,
-                    downloadSize = 8660947,
+                    downloadSize = 10484288,
+                    fixedTileSize = 128,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 6,
                     speed = Speed.Fast(4.019f),
-                    checksum = "6982ab0c770ac4c210dd6df435c96aca609dfbec8745d8ff6c57db6bae88eead"
+                    checksum = "2d957bde90c9e31e9806a627ae2ef98fa610445d7fd4106cd1e5d00efa64f483"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_DitherDeleterV3-Smooth-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_DitherDeleterV3-Smooth-fp16.tflite"),
                     title = "Dither Deleter V3 Smooth",
                     description = R.string.model_dither_deleter_v3_smooth,
                     type = Type.ENHANCE,
-                    downloadSize = 33456842,
+                    downloadSize = 33508292,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(15.618f),
-                    checksum = "55b0189c77caa8aa848d8b4c1dbf737a265d2a22f3ad0ea3805d9d6fc0881b3b"
+                    checksum = "00515684f851cec623b01dd40681ed63d30247665ce3ad5366a133547910d88a"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_JPEGDestroyerV2_96000G-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_JPEGDestroyerV2_96000G-fp16.tflite"),
                     title = "JPEG Destroyer V2",
                     description = R.string.model_jpeg_destroyer_v2,
                     type = Type.DE_JPEG,
-                    downloadSize = 33456842,
+                    downloadSize = 33508292,
                     recommendedRamGb = 6,
                     speed = Speed.Slow(14.9f),
-                    checksum = "96734e021e1b616ab3e74376244895bbeed118e454e051a548f5b98a113305c9"
+                    checksum = "8d3f013205a8d741bebef7b22c000f9ed33e7a2a0ad54f59ba333440a57872f6"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_NMKD-h264Texturize-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_NMKD-h264Texturize-fp16.tflite"),
                     title = "NMKD H264 Texturize",
                     description = R.string.model_nmkd_h264_texturize,
                     type = Type.ARTIFACTS,
-                    downloadSize = 33456842,
+                    downloadSize = 33508288,
                     recommendedRamGb = 6,
                     speed = Speed.Slow(14.886f),
-                    checksum = "4291323f8f4eee0623d9c01416cb8f918b61285b6e4f4112f0dfc341c0f39397"
+                    checksum = "608f5c2dd427c57925a281152ab0c13c8df2e1a018a1f04c23f70d3d4c3ca4de"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/VHS-Sharpen-1x_46000_G-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/VHS-Sharpen-1x_46000_G-fp16.tflite"),
                     title = "VHS Sharpen",
                     description = R.string.model_vhs_sharpen,
                     type = Type.ENHANCE,
-                    downloadSize = 33456842,
+                    downloadSize = 66876860,
+                    fixedTileSize = 128,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 6,
                     speed = Speed.Slow(15.192f),
-                    checksum = "6d69cc4fb4fdcc34dd779a95032ddf5f32e99d5399c9dffcd557c0c3859ab866"
+                    checksum = "48ced72b32b301e64cb29f65a4d2420bb8adb3c12008fdb329a9bb43c2b274f5"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_artifacts_dithering_alsa-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_artifacts_dithering_alsa-fp16.tflite"),
                     title = "Artifacts Dithering ALSA",
                     description = R.string.model_artifacts_dithering_alsa,
                     type = Type.ARTIFACTS,
-                    downloadSize = 33421271,
+                    downloadSize = 33502472,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(15.392f),
-                    checksum = "668bf366457c774e10cb46a756bf9744165c53671180969d4bab47ce935cd520"
+                    checksum = "5b08dba136575d51c9b6dfba36447e46b298286cc742dcfefcb55d38fc6202c7"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_NMKD-BrightenRedux_200k-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_NMKD-BrightenRedux_200k-fp16.tflite"),
                     title = "NMKD Brighten Redux",
                     description = R.string.model_nmkd_brighten_redux,
                     type = Type.ENHANCE,
-                    downloadSize = 33421271,
+                    downloadSize = 33502468,
                     recommendedRamGb = 6,
                     speed = Speed.Slow(14.863f),
-                    checksum = "93f50904fa78948da69ff541b42fd9ce3e0fa096d87ca22f1f2f0ebb929f1c76"
+                    checksum = "7e44cda72ee920c8349c49082927ce8bc83d313459e96fb2658d2a868639c755"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_nmkdbrighten_10000_G-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_nmkdbrighten_10000_G-fp16.tflite"),
                     title = "NMKD Brighten",
                     description = R.string.model_nmkd_brighten,
                     type = Type.ENHANCE,
-                    downloadSize = 33421271,
+                    downloadSize = 33502468,
                     recommendedRamGb = 6,
                     speed = Speed.Slow(14.803f),
-                    checksum = "e1c354370c04bc0433bdb54fc81898c1ade0c2db02cc02878a58aac6195c7f52"
+                    checksum = "442323f001f797a45e57f6bfcfefd6f33b60b5fa5b03c72561f60bc08ed4ef7f"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_NMKDDetoon_97500_G-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_NMKDDetoon_97500_G-fp16.tflite"),
                     title = "NMKD Detoon",
                     description = R.string.model_nmkd_detoon,
                     type = Type.ENHANCE,
-                    downloadSize = 33421271,
+                    downloadSize = 33502464,
                     recommendedRamGb = 6,
                     speed = Speed.Slow(14.817f),
-                    checksum = "b75acf61a6067777dc591cb31c77a79fb73db3b72468796d69ceec73e58ac32d"
+                    checksum = "858b4d2ace4219638fca8f9d6717bd6fab6a4edb3b8c500a801e0739896ccbab"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_NoiseToner-Poisson-Detailed_108000_G-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_NoiseToner-Poisson-Detailed_108000_G-fp16.tflite"),
                     title = "Noise Toner Poisson Detailed",
                     description = R.string.model_noise_toner_poisson_detailed,
                     type = Type.DENOISE,
-                    downloadSize = 33421271,
+                    downloadSize = 33502484,
                     recommendedRamGb = 6,
                     speed = Speed.Normal(14.463f),
-                    checksum = "ed6bb382f71385032df8fcf16ea0a1d0469de801338ed32abcc5a01557944460"
+                    checksum = "b48ce9b7be0f7a6f4fc10628daa2958e5cd997b32b6ea7b8a6caee0e5e3dbba2"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_NoiseToner-Poisson-Soft_101000_G-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_NoiseToner-Poisson-Soft_101000_G-fp16.tflite"),
                     title = "Noise Toner Poisson Soft",
                     description = R.string.model_noise_toner_poisson_soft,
                     type = Type.DENOISE,
-                    downloadSize = 33421271,
+                    downloadSize = 33502480,
                     recommendedRamGb = 6,
                     speed = Speed.Normal(14.606f),
-                    checksum = "e4d18cc399e4fbf2b5239b00b640c8ff0e80811bf88ded7f151eec6760eb0471"
+                    checksum = "797780e9a72cd9e2cece6a3ceea6336983c8aecc4e56183b148704c5e19f4746"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_NoiseToner-Uniform-Detailed_100000_G-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_NoiseToner-Uniform-Detailed_100000_G-fp16.tflite"),
                     title = "Noise Toner Uniform Detailed",
                     description = R.string.model_noise_toner_uniform_detailed,
                     type = Type.DENOISE,
-                    downloadSize = 33421271,
+                    downloadSize = 33502484,
                     recommendedRamGb = 6,
                     speed = Speed.Normal(14.802f),
-                    checksum = "e5602a5e1aabb8ec6ee98969d834224ac1b4b366f89a4ec26b3fae93077a4dbf"
+                    checksum = "833c607991e47e8e6d59f53a6ba1c472fe9710738a3452648a203c89d977b913"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_NoiseToner-Uniform-Soft_100000_G-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_NoiseToner-Uniform-Soft_100000_G-fp16.tflite"),
                     title = "Noise Toner Uniform Soft",
                     description = R.string.model_noise_toner_uniform_soft,
                     type = Type.DENOISE,
-                    downloadSize = 33421271,
+                    downloadSize = 33502480,
                     recommendedRamGb = 6,
                     speed = Speed.Slow(15.001f),
-                    checksum = "54622791711ab457565fa0a750f668f209171a0194d0f94c206243d9a649f797"
+                    checksum = "c122303cd72c61181ae82bee2ebd20c5e68c8941aa16147f3dc19f00b4a86741"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_Repainter_20000_G-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x_Repainter_20000_G-fp16.tflite"),
                     title = "Repainter",
                     description = R.string.model_repainter,
                     type = Type.ENHANCE,
-                    downloadSize = 33421271,
+                    downloadSize = 33502464,
                     recommendedRamGb = 6,
                     speed = Speed.Normal(14.775f),
-                    checksum = "202fdce20d84ab0da25ea0d348d2f2c29546a28509e778ef8d699fb82fcf873d"
+                    checksum = "31ed634fef9803a58a0df81a55a8bd9a4cc561b49674356dbac639153df7e22e"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x-Debandurh-FS-Ultra-lite-fp16.onnx"),
+                    downloadLink = res("enhance/other-models/1x-Debandurh-FS-Ultra-lite-fp16.tflite"),
                     title = "Debandurh FS Ultra Lite",
                     description = R.string.model_debandurh_fs_ultra_lite,
                     type = Type.ENHANCE,
-                    downloadSize = 1371141,
+                    downloadSize = 1378420,
                     recommendedRamGb = 6,
                     speed = Speed.VeryFast(0.741f),
-                    checksum = "6aef5e015176c48984db80e95c31539d0d1e2c1fef9bac04b335253ce372b8a9"
+                    checksum = "2e15a54fa66b817e0de9657a1451d6d032440d747bf241b41f0c2d85b42cdf28"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_JPEG_00-20.ort"),
+                    downloadLink = res("enhance/other-models/1x_JPEG_00-20.tflite"),
                     title = "JPEG 0-20",
                     description = R.string.model_jpeg_0_20,
                     type = Type.DE_JPEG,
-                    downloadSize = 35277480,
+                    downloadSize = 33510240,
                     recommendedRamGb = 4,
                     speed = Speed.VerySlow(15.994f),
-                    checksum = "9230d501dc34fd6ef3c6dcc7640df95c20627482ff93cb236a93060bd0c9826b"
+                    checksum = "9ffd514ab777436c0fe371c84612dd7f27630726ca8a9edc203b667b3901c62c"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_JPEG_20-40.ort"),
+                    downloadLink = res("enhance/other-models/1x_JPEG_20-40.tflite"),
                     title = "JPEG 20-40",
                     description = R.string.model_jpeg_20_40,
                     type = Type.DE_JPEG,
-                    downloadSize = 35277488,
+                    downloadSize = 33510240,
                     recommendedRamGb = 4,
                     speed = Speed.VerySlow(15.754f),
-                    checksum = "bbdbd9cdb86d56a5a88b0ccf8ad833d6a1ebfc4202cc25c6d139bb09a6a2535d"
+                    checksum = "8bc255b126041282a10885bbc4d0bd71d0a32a279a47b8760548acb17fdcc22b"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_JPEG_40-60.ort"),
+                    downloadLink = res("enhance/other-models/1x_JPEG_40-60.tflite"),
                     title = "JPEG 40-60",
                     description = R.string.model_jpeg_40_60,
                     type = Type.DE_JPEG,
-                    downloadSize = 35277480,
+                    downloadSize = 33510240,
                     recommendedRamGb = 4,
                     speed = Speed.VerySlow(15.959f),
-                    checksum = "dc248a7166cbcdcf8577d6cbd80a6d8aab3a3a7c9e2ebda29341353b4050664b"
+                    checksum = "da7744339447c43a1b456e5c2462c65f3d0e82899dc8fc16994d06493c8fe61d"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_JPEG_60-80.ort"),
+                    downloadLink = res("enhance/other-models/1x_JPEG_60-80.tflite"),
                     title = "JPEG 60-80",
                     description = R.string.model_jpeg_60_80,
                     type = Type.DE_JPEG,
-                    downloadSize = 35277488,
+                    downloadSize = 33510240,
                     recommendedRamGb = 4,
                     speed = Speed.Normal(14.307f),
-                    checksum = "21ece5396cf88f39f35a264000baf2ff2ec084ca7fd41b125759d845b1bfb9c3"
+                    checksum = "6a97eccbe4fd7ef6156ee948b796c2713277b147c6ba544f5ce1bd08271175fe"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_JPEG_80-100.ort"),
+                    downloadLink = res("enhance/other-models/1x_JPEG_80-100.tflite"),
                     title = "JPEG 80-100",
                     description = R.string.model_jpeg_80_100,
                     type = Type.DE_JPEG,
-                    downloadSize = 35277488,
+                    downloadSize = 33510240,
                     recommendedRamGb = 4,
                     speed = Speed.Slow(15.018f),
-                    checksum = "1041060d1d151150e14e8d51c65cd5f6608606bb4bf7ac6b5271ae074e5c3913"
+                    checksum = "c518bbf613394343ab4637461dfa8b05b69da745f3ecc02e5672ed841c434d1d"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_DeBLR.ort"),
+                    downloadLink = res("enhance/other-models/1x_DeBLR.tflite"),
                     title = "DeBLR",
                     description = R.string.model_deblr,
                     type = Type.ENHANCE,
-                    downloadSize = 35277480,
+                    downloadSize = 33510236,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(16.079f),
-                    checksum = "261eb9690bc284d8cee5d81dd6156d92f9c3338c582019387a3852257c8a7b3a"
+                    checksum = "aba3a7a9f9d06ca67c19784731922e11ccbbfadb03780935c3ccb59646b9378f"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_artifacts_jpg_00_20_alsa-fp16.ort"),
+                    downloadLink = res("enhance/other-models/1x_artifacts_jpg_00_20_alsa-fp16.tflite"),
                     title = "JPEG Artifacts 0-20",
                     description = R.string.model_artifacts_jpg_0_20,
                     type = Type.DE_JPEG,
-                    downloadSize = 34729312,
+                    downloadSize = 33493640,
                     recommendedRamGb = 4,
                     speed = Speed.Slow(15.041f),
-                    checksum = "8a416ffa7f1d78de7b3a8d211a123964b277fcb7c253f78b8e79970c7ed114bb"
+                    checksum = "3e6794b3518ab0d7d8fb7455068455f6ecc290331fa4e3b5a67c858b5691d592"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_artifacts_jpg_20_40_alsa-fp16.ort"),
+                    downloadLink = res("enhance/other-models/1x_artifacts_jpg_20_40_alsa-fp16.tflite"),
                     title = "JPEG Artifacts 20-40",
                     description = R.string.model_artifacts_jpg_20_40,
                     type = Type.DE_JPEG,
-                    downloadSize = 34729312,
+                    downloadSize = 33493640,
                     recommendedRamGb = 4,
                     speed = Speed.Normal(14.733f),
-                    checksum = "2abe485266cd1895e17b4166c5609f30a1d4d7283b9d8b2503c94f008a39244f"
+                    checksum = "681a793c2303fb08c68df6912368860e262b93d9b8c4c61583367349c3fa86ab"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_artifacts_jpg_40_60_alsa-fp16.ort"),
+                    downloadLink = res("enhance/other-models/1x_artifacts_jpg_40_60_alsa-fp16.tflite"),
                     title = "JPEG Artifacts 40-60",
                     description = R.string.model_artifacts_jpg_40_60,
                     type = Type.DE_JPEG,
-                    downloadSize = 34729312,
+                    downloadSize = 33493640,
                     recommendedRamGb = 4,
                     speed = Speed.Slow(14.973f),
-                    checksum = "bd0116861368b83a459af687308a8acd7dc4c89aa8ba5c3dab76adb67ef9002f"
+                    checksum = "88bfe145c4544184825079f8a8c0386b020722de0c122327aadc4451666829b4"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_artifacts_jpg_60_80_alsa-fp16.ort"),
+                    downloadLink = res("enhance/other-models/1x_artifacts_jpg_60_80_alsa-fp16.tflite"),
                     title = "JPEG Artifacts 60-80",
                     description = R.string.model_artifacts_jpg_60_80,
                     type = Type.DE_JPEG,
-                    downloadSize = 34729312,
+                    downloadSize = 33493640,
                     recommendedRamGb = 4,
                     speed = Speed.Normal(14.572f),
-                    checksum = "5282f04a4520bcff4882836d134e99dbfc207f7fcaf4bf9166a99d623f579f4e"
+                    checksum = "a3ab68123f99b0b0eb1fb2b9d00393100ebbe40139e17ac1aa6f20aedf38c091"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_artifacts_jpg_80_100_alsa-fp16.ort"),
+                    downloadLink = res("enhance/other-models/1x_artifacts_jpg_80_100_alsa-fp16.tflite"),
                     title = "JPEG Artifacts 80-100",
                     description = R.string.model_artifacts_jpg_80_100,
                     type = Type.DE_JPEG,
-                    downloadSize = 34729312,
+                    downloadSize = 33493640,
                     recommendedRamGb = 4,
                     speed = Speed.VerySlow(15.404f),
-                    checksum = "8d11451909d9318f54e1b292c0bf901856633bce835ee838bbcf4bfaf5cd174a"
+                    checksum = "31019199dc99383baa80c610e29acdf3e40b9b66fe4d65dcea5e09773b146ce8"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_ReDetail_v2_126000_G-fp16.ort"),
+                    downloadLink = res("enhance/other-models/1x_ReDetail_v2_126000_G-fp16.tflite"),
                     title = "ReDetail v2",
                     description = R.string.model_redetail_v2,
                     type = Type.ENHANCE,
-                    downloadSize = 34724216,
+                    downloadSize = 33493636,
                     recommendedRamGb = 4,
                     speed = Speed.Slow(15.265f),
-                    checksum = "4a1790847f8e3b51ace425875abe928215d32e00d0b80af0ce90dd3481d6f272"
+                    checksum = "fe1eed739b9b07feec8cd8a0283a474db2f798873c9fb8ad561aa3523527d615"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x-ITF-SkinDiffDetail-Lite-v1.ort"),
+                    downloadLink = res("enhance/other-models/1x-ITF-SkinDiffDetail-Lite-v1.tflite"),
                     title = "ITF Skin DiffDetail Lite",
                     description = R.string.model_itf_skin_diffdetail_lite,
                     type = Type.ENHANCE,
-                    downloadSize = 11070576,
+                    downloadSize = 10140692,
                     recommendedRamGb = 4,
                     speed = Speed.Fast(5.138f),
-                    checksum = "813351fcee2447ff9037c86bf2807baee7a32be1db20352646c5a3eda8ced7b8"
+                    checksum = "5708ed71482448028ceaf0143f13326a4a2622efe186bd4d9b0c8331d83a82bb"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_SBDV-DeJPEG-Lite_130000_G.ort"),
+                    downloadLink = res("enhance/other-models/1x_SBDV-DeJPEG-Lite_130000_G.tflite"),
                     title = "SBDV DeJPEG",
                     description = R.string.model_sbdv_dejpeg,
                     type = Type.DE_JPEG,
-                    downloadSize = 11070576,
+                    downloadSize = 10140692,
                     recommendedRamGb = 4,
                     speed = Speed.Fast(5.158f),
-                    checksum = "3039271c69e3f5b3ca9af3673bea98749dffa9331930f88d057047b57d6001dc"
+                    checksum = "314ae6f00bb07f260f48746f47887e36c824d0846067a4c1576b96a3f6b652e8"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_ISO_denoise_v1.ort"),
+                    downloadLink = res("enhance/other-models/1x_ISO_denoise_v1.tflite"),
                     title = "ISO Denoise v1",
                     description = R.string.model_iso_denoise_v1,
                     type = Type.DENOISE,
-                    downloadSize = 35277480,
+                    downloadSize = 33510244,
                     recommendedRamGb = 4,
                     speed = Speed.VerySlow(15.463f),
-                    checksum = "a16b9253a10a7e95aa10e451b2ad21b3d60124c1316ddaca746071f5843b312b"
+                    checksum = "18a0405d0be662c858f572fd1b2eab89b793dbd0c015ba705089076dc94e35de"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/1x_DeJumbo.ort"),
+                    downloadLink = res("enhance/other-models/1x_DeJumbo.tflite"),
                     title = "DeJumbo",
                     description = R.string.model_dejumbo,
                     type = Type.ARTIFACTS,
-                    downloadSize = 35277488,
+                    downloadSize = 33510236,
                     recommendedRamGb = 4,
                     speed = Speed.VerySlow(15.717f),
-                    checksum = "17202a453ad7f7c89c6969d2dd0cd844b01f6685584876e54092e59f589ad180"
+                    checksum = "d26026337e86c488c898350352b083f71a8d1c36710875bfbde80fc41f4361fb"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/other-models/ddcolor_paper_tiny.ort"),
+                    downloadLink = res("enhance/other-models/ddcolor_paper_tiny.tflite"),
                     title = "DDColor Tiny",
                     description = R.string.model_ddcolor_tiny,
                     type = Type.COLORIZE,
-                    downloadSize = 220853232,
+                    downloadSize = 225921060,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 3,
                     speed = Speed.VeryFast(0.159f),
-                    checksum = "8186a8c21a5075c0c37860d7313043b6edb8a672067f73f3d8f5d362509f1bd3"
+                    checksum = "5a04ff8a680d4cd03c9b0e02b39df62f6fccd4dd2af57a1c6007064b51f11e31"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/upscale/RealESRGAN-x4v3.ort"),
+                    downloadLink = res("enhance/upscale/RealESRGAN-x4v3.tflite"),
                     title = "RealESRGAN x4v3",
                     description = R.string.model_realesrgan_x4v3,
                     type = Type.UPSCALE,
-                    downloadSize = 2621440,
+                    downloadSize = 4866344,
+                    fixedTileSize = 512,
                     recommendedRamGb = 3,
                     speed = Speed.VeryFast(1.215f),
-                    checksum = "8dbd9c316f436c6e1d35a11ed29dbea0ce8f5b5b3ef082c9358ec93603a0398b"
+                    checksum = "b5743d45296ae0bd19ccb97fdb6a8bd001352cb1445f0461342ed90500c6889c"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/upscale/RealESRGAN_x2plus.ort"),
+                    downloadLink = res("enhance/upscale/RealESRGAN_x2plus.tflite"),
                     title = "RealESRGAN x2 Plus",
                     description = R.string.model_realesrgan_x2plus,
                     type = Type.UPSCALE,
-                    downloadSize = 35456784,
+                    downloadSize = 33646964,
+                    fixedTileSize = 128,
                     recommendedRamGb = 6,
                     speed = Speed.Fast(4.437f),
-                    checksum = "cd6986ac4bd2d10d460c281dcd4f1df638fddb241f4810b53cb0eb98cfb420cd"
+                    checksum = "e4481f796d8976eced4d9fbd5a795911bb26809763816abbeb8fa00efa4b5fa7"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/upscale/RealESRGAN_x4plus.ort"),
+                    downloadLink = res("enhance/upscale/RealESRGAN_x4plus.tflite"),
                     title = "RealESRGAN x4 Plus",
                     description = R.string.model_realesrgan_x4plus,
                     type = Type.UPSCALE,
-                    downloadSize = 35437480,
+                    downloadSize = 33635076,
+                    fixedTileSize = 128,
                     recommendedRamGb = 8,
                     speed = Speed.VerySlow(18.018f),
-                    checksum = "110818e1a29309d1da6087e8bbe201f50e43ea7679483ebca1df95ab333d2a66"
+                    checksum = "50690a877e57153231318678f7b15110e17a9713a01e928c56c7038095f17b38"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/upscale/RealESRGAN_x4plus_anime_6B.ort"),
+                    downloadLink = res("enhance/upscale/RealESRGAN_x4plus_anime_6B.tflite"),
                     title = "RealESRGAN x4 Plus Anime 6B",
                     description = R.string.model_realesrgan_x4plus_anime,
                     type = Type.UPSCALE,
-                    downloadSize = 9488256,
+                    downloadSize = 9000792,
+                    fixedTileSize = 128,
                     recommendedRamGb = 8,
                     speed = Speed.Fast(5.793f),
-                    checksum = "e73004a743169923b28434b1487ed2f8c329fa99c057ffa15018502612b8bd36"
+                    checksum = "8c7c1807de57cf18757f0030c3366773e5d7bbdd7b95810883a769c9aeab6999"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/upscale/RealESRNet_x4plus.ort"),
+                    downloadLink = res("enhance/upscale/RealESRNet_x4plus.tflite"),
                     title = "RealESRNet x4 Plus",
                     description = R.string.model_realesrnet_x4plus,
                     type = Type.UPSCALE,
-                    downloadSize = 35437480,
+                    downloadSize = 33635076,
+                    fixedTileSize = 128,
                     recommendedRamGb = 8,
                     speed = Speed.VerySlow(17.11f),
-                    checksum = "ed82b5cd61a6281db0eafa722c92803cecbf9eda8c88194c058e93e21407d38f"
+                    checksum = "a523b9d04e910aca06770148d77ae2aeec763b07621903fec9bc55544fc38c44"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/upscale/RealESRGAN_x4plus_anime_4B32F.ort"),
+                    downloadLink = res("enhance/upscale/RealESRGAN_x4plus_anime_4B32F.tflite"),
                     title = "RealESRGAN x4 Plus Anime 4B",
                     description = R.string.model_realesrgan_x4plus_anime_4b32f,
                     type = Type.UPSCALE,
-                    downloadSize = 5241720,
+                    downloadSize = 5159924,
+                    fixedTileSize = 128,
                     recommendedRamGb = 6,
                     speed = Speed.VeryFast(1.534f),
-                    checksum = "ca05a00f6cb42fb1fdf03e3b132ae792a83d748fc8df0c0fa62f67e798385fd7"
+                    checksum = "16f4445187f059560d8dc260a34e8c6af9678d5b1728ecdbaa78ab022f209faa"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/upscale/x4-UltraSharpV2_fp32_op17.ort"),
+                    downloadLink = res("enhance/upscale/x4-UltraSharpV2_fp32_op17.tflite"),
                     title = "UltraSharp x4 V2",
                     description = R.string.model_ultrasharp_v2_x4,
                     type = Type.UPSCALE,
-                    downloadSize = 80518784,
+                    downloadSize = 119765876,
+                    fixedTileSize = 128,
                     recommendedRamGb = 8,
                     speed = Speed.VerySlow(36.695f),
-                    checksum = "6bbf8c91bced8c7c6fdacf841f34713b66b223fe5ccd5f579af04e077fa68302"
+                    checksum = "6c56f6e9948cf26efd12df8df23aad1dc132285b8af3172f2e22b256d588324c"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/enhance/upscale/x4-UltraSharpV2_Lite_fp16_op17.ort"),
+                    downloadLink = res("enhance/upscale/x4-UltraSharpV2_Lite_fp16_op17.tflite"),
                     title = "UltraSharp x4 V2 Lite",
                     description = R.string.model_ultrasharp_v2_lite_x4,
                     type = Type.UPSCALE,
-                    downloadSize = 16055408,
+                    downloadSize = 34039576,
+                    fixedTileSize = 128,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 4,
                     speed = Speed.Normal(7.718f),
-                    checksum = "f65092e0ee88c41bdbb1eb633aa4014479599228c150f796e85d429aea4d43a0"
+                    checksum = "3f74e3dc15011ede0f2f1759025f198173610c32c19af23d4da46812521cd84d"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/bgremove/RMBG_1.4.ort"),
+                    downloadLink = res("bgremove/RMBG_1.4.tflite"),
                     title = "RMBG 1.4",
                     description = R.string.model_rmbg_1_4,
                     type = Type.REMOVE_BG,
-                    downloadSize = 88704616,
+                    downloadSize = 176126416,
                     recommendedRamGb = 3,
                     speed = Speed.Normal(0.603f),
-                    checksum = "ecefc6e25e88a403762e74e2d112cd8f9dea4f4628c73f3da914ef169c91d86f"
+                    checksum = "a5782109f28ba2ab2080c86d03b8e0618d6fae90641eb191592c082374d25d52"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/bgremove/inspyrenet.onnx"),
+                    downloadLink = res("bgremove/inspyrenet.tflite"),
                     title = "InSPyReNet",
                     description = R.string.model_inspyrenet,
                     type = Type.REMOVE_BG,
-                    downloadSize = 395316574,
+                    downloadSize = 449199176,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 6,
                     speed = Speed.Slow(3.029f),
-                    checksum = "c108dd92b3ddfe3a2d9e9ac2b74730cc5acbb2ddc7ea863330c43f56ae832aa3"
+                    checksum = "fab3b5c14ff6a77efaeddc73f9cbb847d148f3b7272e8b54266ee05070d53ef7"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/bgremove/u2net.onnx"),
+                    downloadLink = res("bgremove/u2net.tflite"),
                     title = "U2Net",
                     description = R.string.model_u2net,
                     type = Type.REMOVE_BG,
-                    downloadSize = 175997641,
+                    downloadSize = 175988120,
                     recommendedRamGb = 3,
                     speed = Speed.Fast(0.19f),
-                    checksum = "8d10d2f3bb75ae3b6d527c77944fc5e7dcd94b29809d47a739a7a728a912b491"
+                    checksum = "1b65736e3f4946502960b0b42110bff02e29224d1f955017e3fbe52acb8cd527"
                 ),
                 NeuralModel(
-                    downloadLink = res("onnx/bgremove/u2netp.onnx"),
+                    downloadLink = "https://github.com/xuebinqin/U-2-Net",
+                    name = "u2netp.tflite",
                     title = "U2NetP",
                     description = R.string.model_u2netp,
                     type = Type.REMOVE_BG,
-                    downloadSize = 4574861,
+                    downloadSize = 4565780,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.074f),
-                    checksum = "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8"
+                    checksum = "fd05c978e281ded1528f56997f7de20e184f386a854717258834b52918449279"
                 ),
                 NeuralModel(
-                    downloadLink = res("ddcolor_modelscope.onnx"),
+                    downloadLink = res("ddcolor_modelscope.tflite"),
                     title = "DDColor",
                     description = R.string.model_ddcolor,
                     type = Type.COLORIZE,
-                    downloadSize = 911801965,
+                    downloadSize = 917430676,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 6,
                     speed = Speed.VeryFast(0.362f),
-                    checksum = "cda896f3e61c0e489f2e11a657c6dfb711d0958364286335e3cd48fadbd621be"
+                    checksum = "9bc1f512627262cdbf6425ba44085c969c4ab14b4db3f99afdf1979c6fe2a9bc"
                 ),
                 NeuralModel(
-                    downloadLink = res("ddcolor_artistic.onnx"),
+                    downloadLink = res("ddcolor_artistic.tflite"),
                     title = "DDColor Artistic",
                     description = R.string.model_ddcolor_artistic,
                     type = Type.COLORIZE,
-                    downloadSize = 911801965,
+                    downloadSize = 917430676,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 6,
                     speed = Speed.VeryFast(0.334f),
-                    checksum = "e7f6d8e48d609be3f2615b70637fbc7019cbad545038279a7ba26f229503d61c"
+                    checksum = "e0efda4a505d76e9bd41f64458c1dfaa54b3b2214797b27c7fec6ad2365e529c"
                 ),
                 NeuralModel(
-                    downloadLink = res("birefnet_swin_tiny.ort"),
+                    downloadLink = res("birefnet_swin_tiny_v2.tflite"),
                     title = "BiRefNet",
                     description = R.string.model_birefnet,
                     type = Type.REMOVE_BG,
-                    downloadSize = 247356800,
+                    downloadSize = 199038384,
                     recommendedRamGb = 8,
                     speed = Speed.VerySlow(4.117f),
-                    checksum = "46512ae91e17171c09476e3154fa2f2f8b0a557b3c8e9c91c10d11f35bc3f70c"
+                    checksum = "f67e53230215221257d3a725124d48c3c6e50b1108f50ab4accf438b13dd8ccc"
                 ),
                 NeuralModel(
-                    downloadLink = res("modnet_portrait_matting.onnx"),
+                    downloadLink = res("modnet_portrait_matting.tflite"),
                     title = "MODNet",
                     description = R.string.model_modnet,
                     type = Type.REMOVE_BG,
-                    downloadSize = 25888640,
+                    downloadSize = 27244996,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.061f),
-                    checksum = "07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9"
+                    checksum = "dca36ec99cd582700b807532d2e4c3d1a95468d89460014843fd7b0cb6e7ca1c"
                 ),
                 NeuralModel(
-                    downloadLink = res("isnet-general-use.onnx"),
+                    downloadLink = res("isnet-general-use.tflite"),
                     title = "ISNet",
                     description = R.string.model_isnet,
                     type = Type.REMOVE_BG,
-                    downloadSize = 178647984,
+                    downloadSize = 176090884,
                     recommendedRamGb = 4,
                     speed = Speed.Normal(0.573f),
-                    checksum = "4fcc3f7f7af1d16565dd7ec767e6e2500565ed6ba76c5c30b9934116ca32153e"
+                    checksum = "83515d884cf59b6082a72818e2d5d6f770987ef1eea636f6593bde497235cbe3"
                 ),
                 NeuralModel(
                     downloadLink = res(WATERMARK_REMOVER_MODEL_NAME),
                     title = "Watermark Remover",
                     description = R.string.model_watermark_remover,
                     type = Type.ARTIFACTS,
-                    downloadSize = 340_590_653,
+                    downloadSize = 339_873_824,
                     recommendedRamGb = 6,
                     speed = Speed.Normal(8.324f),
-                    checksum = ""
+                    checksum = "c3c18397c0748b8dd9db26237b45319ca79d3762be12ba6c8cd959c031748b51"
                 ),
                 NeuralModel(
-                    downloadLink = res("upscalers/1x-Fatality-DeBlur.onnx"),
+                    downloadLink = res("upscalers/1x-Fatality-DeBlur.tflite"),
                     title = "Fatality DeBlur",
                     description = R.string.model_fatality_deblur,
                     type = Type.ARTIFACTS,
-                    downloadSize = 33456842,
+                    downloadSize = 33508280,
                     recommendedRamGb = 6,
                     speed = Speed.Normal(11.609f),
-                    checksum = "ea7b0d0d873151265ed096a55f9911240a7ef0b66db419c6f6912f2cf0c94888"
+                    checksum = "d766550da4c87c52ab7993d121dcecd3b2f3f254419c936e56ba2a4dc809b9c1"
                 ),
                 NeuralModel(
-                    downloadLink = res("upscalers/1x-UnResize-V3.onnx"),
+                    downloadLink = res("upscalers/1x-UnResize-V3.tflite"),
                     title = "UnResize V3",
                     description = R.string.model_unresize_v3,
                     type = Type.ARTIFACTS,
-                    downloadSize = 33456842,
+                    downloadSize = 33508276,
                     recommendedRamGb = 6,
                     speed = Speed.Normal(12.356f),
-                    checksum = "f4d67d604a8cc3fb184a662f3e2fe427a80cef444e87870be8b8eedfda774fd2"
+                    checksum = "7f5bf26001c6730dba4ecf8b7056eb7c4beda7f2d0b74ea8948c855e6d6b0186"
                 ),
                 NeuralModel(
-                    downloadLink = res("upscalers/2xLiveActionV1_SPAN_490000.onnx"),
+                    downloadLink = res("upscalers/2xLiveActionV1_SPAN_490000.tflite"),
                     title = "LiveAction V1 SPAN x2",
                     description = R.string.model_liveaction_v1_span,
                     type = Type.UPSCALE,
-                    downloadSize = 1654748,
+                    downloadSize = 1655668,
                     recommendedRamGb = 3,
                     speed = Speed.VeryFast(0.311f),
-                    checksum = "bfa72f3c6347076aed140d0836cee30c27ea434c047beeaf9466469483836ecc"
+                    checksum = "37671822dfc6652d9c2cb881903385014dc6d65b051fc7ecd4d27886fdadea1a"
                 ),
                 NeuralModel(
-                    downloadLink = res("upscalers/2xVHS2HD-RealPLKSR.onnx"),
+                    downloadLink = res("upscalers/2xVHS2HD-RealPLKSR.tflite"),
                     title = "VHS to HD x2",
                     description = R.string.model_vhs2hd_realplksr,
                     type = Type.UPSCALE,
-                    downloadSize = 29718646,
+                    downloadSize = 33916648,
+                    fixedTileSize = 128,
                     recommendedRamGb = 4,
                     speed = Speed.Fast(5.591f),
-                    checksum = "441c8c8acedee4cf79c5629779e7720aef25952cfc68ca137034d835bbfa66f4"
+                    checksum = "cb679fc7c82f301ea51604c1e89a2c77002bac630f2a6f67b9797c7e1b4c4f48"
                 ),
                 NeuralModel(
-                    downloadLink = res("upscalers/2x_Text2HD_v.1-RealPLKSR.onnx"),
+                    downloadLink = res("upscalers/2x_Text2HD_v.1-RealPLKSR.tflite"),
                     title = "Text2HD x2",
                     description = R.string.model_text2hd_v1,
                     type = Type.UPSCALE,
-                    downloadSize = 29718646,
+                    downloadSize = 33916652,
+                    fixedTileSize = 128,
                     recommendedRamGb = 4,
                     speed = Speed.Fast(5.550f),
-                    checksum = "0c3ef0e30de53ff0156da5fb4593dd4cbc89eee4707ca8e84d640302e4b9c3df"
+                    checksum = "40fd3fdea4fdf4ead8861e9802a12dea266d404e1d6414291a5b8cd22590e528"
                 ),
                 NeuralModel(
-                    downloadLink = res("upscalers/4x-FrankendataPretrainer_SRFormer400K.onnx"),
+                    downloadLink = res("upscalers/4x-FrankendataPretrainer_SRFormer400K.tflite"),
                     title = "SRFormer x4",
                     description = R.string.model_frankendata_pretrainer,
                     type = Type.UPSCALE,
-                    downloadSize = 120837871,
+                    downloadSize = 117057820,
+                    fixedTileSize = 64,
                     recommendedRamGb = 8,
                     speed = Speed.Slow(15.130f),
-                    checksum = "6f505d321e07dadaa3f2f2cb91e4cb37cc47ba630a601fa4207abae6f8877bbc"
+                    checksum = "86ed703c964378a4685ef8796aefe7278e7ae9bed9a71894ba84e928f7ca6a6c"
                 ),
                 NeuralModel(
-                    downloadLink = res("upscalers/4xRealWebPhoto_v2_rgt_s.onnx"),
+                    downloadLink = res("upscalers/4xRealWebPhoto_v2_rgt_s.tflite"),
                     title = "RealWebPhoto v2 RGT-S x4",
                     description = R.string.model_realwebphoto_v2,
                     type = Type.UPSCALE,
-                    downloadSize = 48824340,
+                    downloadSize = 78670180,
+                    fixedTileSize = 64,
                     recommendedRamGb = 8,
                     speed = Speed.VerySlow(39.655f),
-                    checksum = "1c014ca191c9e3c41c47e26a6fe859a6847dd00d9d49073386e7104ac438450e"
+                    checksum = "68916b011f62896d56fd8a5023840bb67cf70a16c4f32e3474ddaaf7b723a73d"
                 ),
                 NeuralModel(
-                    downloadLink = res("upscalers/4xRealWebPhoto_v4_dat2.onnx"),
+                    downloadLink = res("upscalers/4xRealWebPhoto_v4_dat2.tflite"),
                     title = "RealWebPhoto v4 DAT2 x4",
                     description = R.string.model_realwebphoto_v4,
                     type = Type.UPSCALE,
-                    downloadSize = 48760847,
+                    downloadSize = 85518504,
+                    fixedTileSize = 64,
                     recommendedRamGb = 8,
                     speed = Speed.VerySlow(25.959f),
-                    checksum = "a9a3a9099e0108b793556ed9cf2123a61a727bbc611dd8d93475f7144596589e"
+                    checksum = "9c68e2365a58c87431136ca4c06dbd98d5c722cebc0f42d26d0de1a97b6de861"
                 ),
                 NeuralModel(
-                    downloadLink = res("upscalers/DAT_2_x2.onnx"),
+                    downloadLink = res("upscalers/DAT_2_x2.tflite"),
                     title = "DAT2 x2",
                     description = R.string.model_dat_2x,
                     type = Type.UPSCALE,
-                    downloadSize = 49503576,
+                    downloadSize = 84931360,
+                    fixedTileSize = 64,
                     recommendedRamGb = 8,
                     speed = Speed.VerySlow(25.567f),
-                    checksum = "fee6f4901207b1b5f68900ebbc7e0a2dbcb881b8ddfac97219f118af2cc53066"
+                    checksum = "ba1a44acb9ae098e2cd5c424a3aca0278af76fce81ac9ddddbce3bf81861b3c5"
                 ),
                 NeuralModel(
-                    downloadLink = res("upscalers/DAT_2_x3.onnx"),
+                    downloadLink = res("upscalers/DAT_2_x3.tflite"),
                     title = "DAT2 x3",
                     description = R.string.model_dat_3x,
                     type = Type.UPSCALE,
-                    downloadSize = 50242136,
+                    downloadSize = 85671200,
+                    fixedTileSize = 64,
                     recommendedRamGb = 8,
                     speed = Speed.VerySlow(25.736f),
-                    checksum = "59aeb6835c29f57dc9cab3b1367ec670eddc5b51d5a8177f3f921ad7ffb63ad9"
+                    checksum = "9901973412cefaf10d718c5206302850f202171ba816f3fa3e0e80aa3198f294"
                 ),
                 NeuralModel(
-                    downloadLink = res("upscalers/DAT_2_x4.onnx"),
+                    downloadLink = res("upscalers/DAT_2_x4.tflite"),
                     title = "DAT2 x4",
                     description = R.string.model_dat_4x,
                     type = Type.UPSCALE,
-                    downloadSize = 50094919,
+                    downloadSize = 85522948,
+                    fixedTileSize = 64,
                     recommendedRamGb = 8,
                     speed = Speed.VerySlow(26.169f),
-                    checksum = "e6354e8fdd1b31b6e1114300843bf7bc31f91e4294fbb8e41282fc43f0a46cbc"
+                    checksum = "9fcc989d66fd09d90ebecdaa5af76f5aaf7a12f5d4498c104d90c40b830d97b5"
                 ),
                 NeuralModel(
-                    downloadLink = res("deblurring_nafnet_2025may.onnx"),
+                    downloadLink = res("deblurring_nafnet_2025may.tflite"),
                     title = "NAFNET deblurring",
                     description = R.string.model_nafnet_deblurring,
                     type = Type.DENOISE,
-                    downloadSize = 91736251,
+                    downloadSize = 272216580,
+                    fixedTileSize = 512,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 4,
                     speed = Speed.VeryFast(1.371f),
-                    checksum = "07263f416febecce10193dd648e950b22e397cf521eedab1a114ef77b2bc9587"
+                    checksum = "b49731aa101c621d52465e8539bf9d808d7be7b45d611d268897840cf60ebd67"
                 ),
                 NeuralModel(
-                    downloadLink = res("restormer_deraining.onnx"),
+                    downloadLink = res("restormer_deraining.tflite"),
                     title = "Restormer Deraining",
                     description = R.string.model_restormer_deraining,
                     type = Type.ENHANCE,
-                    downloadSize = 107114307,
+                    downloadSize = 154021604,
+                    fixedTileSize = 256,
+                    channelsFirstOutput = true,
                     recommendedRamGb = 6,
                     speed = Speed.Normal(12.615f),
-                    checksum = "1ef76f2f59cfe98fd626590f11e2c2cbe5b0870d9a4ce4f2b01ca3f02caefc87"
+                    checksum = "b54adb641e1af907e5f05ea3f6ef8ec09d70dd5e5cb98c79db160db8efa640e5"
                 ),
                 NeuralModel(
-                    downloadLink = res("uvdoc_grid.onnx"),
+                    downloadLink = res("uvdoc_grid.tflite"),
                     title = "UVDOC Grid",
                     description = R.string.model_uvdoc_grid,
                     type = Type.SCANS,
-                    downloadSize = 31802768,
+                    downloadSize = 31589596,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.912f),
-                    checksum = "16cb598b88b186d49c1ab0d81df2bdb2a66c26159b119871f129c1c3f9c85fd2"
+                    checksum = "64455e7b17175991243e1ad67b46e5dd93e80781767344e1b8cc0b6b3a29ef20"
                 ),
                 NeuralModel(
-                    downloadLink = res("upscalers/swin2SR-x4-bsrgan-psnr.onnx"),
+                    downloadLink = res("upscalers/swin2SR-x4-bsrgan-psnr.tflite"),
                     title = "Swin2SR BSRGAN PSNR x4",
                     description = R.string.model_swin2sr_x4_bsrgan_psnr,
                     type = Type.UPSCALE,
-                    downloadSize = 53827735,
+                    downloadSize = 55807856,
+                    fixedTileSize = 64,
                     recommendedRamGb = 8,
                     speed = Speed.Normal(14.478f),
-                    checksum = "987d88b356554161cbb8f67b7a8f4162cad6dc147839c344e3d5142140f25d6f"
+                    checksum = "5c794bb539dc0ce180a43b588b6552f8d05abc46b324ffaa9d458178f4cb7b38"
                 ),
                 NeuralModel(
-                    downloadLink = res("upscalers/BSRGAN_SwinIR-M_x4_GAN.onnx"),
+                    downloadLink = res("upscalers/BSRGAN_SwinIR-M_x4_GAN.tflite"),
                     title = "SwinIR-M BSRGAN GAN x4",
                     description = R.string.model_bsrgan_swinir_m_x4_gan,
                     type = Type.UPSCALE,
-                    downloadSize = 61316800,
+                    downloadSize = 51694160,
+                    fixedTileSize = 64,
                     recommendedRamGb = 8,
                     speed = Speed.Normal(13.116f),
-                    checksum = "50a7b6fcaad6c4f342c5e1d059916a3e5d48e89d1d311270a476a7ce6a2ea09f"
+                    checksum = "e09d80f3545301448a37728969fadda6490f9b53940fe30035a096189fbf12ec"
                 ),
                 NeuralModel(
-                    downloadLink = res("upscalers/RealESR-AnimeVideo-x4v3.onnx"),
+                    downloadLink = res("upscalers/RealESR-AnimeVideo-x4v3.tflite"),
                     title = "RealESR AnimeVideo x4v3",
                     description = R.string.model_realesr_animevideo_v3x4,
                     type = Type.UPSCALE,
-                    downloadSize = 2495473,
+                    downloadSize = 2493656,
+                    fixedTileSize = 512,
                     recommendedRamGb = 3,
                     speed = Speed.VeryFast(0.437f),
-                    checksum = "3d2dc0af5e2cdf3a31655c4c673df9ad74f14775d74237bd0dc68fc885bd6841"
+                    checksum = "b6cb6d32fe993bfa89fe9ce75fbc5f4f4c394179792c80cb23031c26f88b9753"
                 ),
                 NeuralModel(
-                    downloadLink = res("yolo11x-seg.onnx"),
+                    downloadLink = res("yolo11x-seg.tflite"),
                     title = "YOLO v11",
                     description = R.string.model_yolo,
                     type = Type.REMOVE_BG,
-                    downloadSize = 249033763,
+                    downloadSize = 248801696,
                     recommendedRamGb = 4,
                     speed = Speed.Normal(1.260f),
-                    checksum = "ef451889f4744d3d5ab47b82c16b7ffe3f15d2233c7aa77dfd4773fd8221b508"
+                    checksum = "e489e17bd98b9ae43cb8b829e9fbc989c9ece5743351df224779a9c9bf0d74a8"
                 ),
                 NeuralModel(
                     downloadLink = DiffusionModel.RealVis.downloadPath,
@@ -1609,7 +1689,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.RealVis.downloadSize,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(33.103f),
-                    checksum = "01f54e5eda053f3b77f39e11814198447896f7c0952f93b113153b497eff603f",
+                    checksum = "06797e53a5063a30ada2cd037c57dadfcee6fc3aa2f72a97a5b399a39edd31c8",
                     diffusion = DiffusionModel.RealVis
                 ),
                 NeuralModel(
@@ -1620,7 +1700,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.EpicRealism.downloadSize,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(31.967f),
-                    checksum = "995002e681cc48312e0b1bc0466d6183a89b86971499f690dadab6549e8f00c5",
+                    checksum = "3a80a521f7ca06a89c99dd5b844958d6f9e2e356648992f4b32aea5121a42093",
                     diffusion = DiffusionModel.EpicRealism
                 ),
                 NeuralModel(
@@ -1631,7 +1711,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.DreamShaper.downloadSize,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(54.434f),
-                    checksum = "007c3fb77437cbcfe2cb53d682d1d3969cf1805f8f356e4260bee9122886724a",
+                    checksum = "ca311524768ce5237d60e2a1cb1c13f5d85213ca9d420db6747203499707dcd2",
                     diffusion = DiffusionModel.DreamShaper
                 ),
                 NeuralModel(
@@ -1642,7 +1722,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.Anything.downloadSize,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(30.591f),
-                    checksum = "edbed6584b6deb5fe9ee153ca23cb213827ad01659c1d0dec0d5b373db4d9d7f",
+                    checksum = "726b5c0d67327886c955dcb7a0bff47ebb06f410be7107f4c61e7f301b2dbd9b",
                     diffusion = DiffusionModel.Anything
                 ),
                 NeuralModel(
@@ -1653,7 +1733,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.AbsoluteReality.downloadSize,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(17.288f),
-                    checksum = "4715b2c61c3e1fed1d1e5d68e9595348f924df390489157807eca04b7b7be031",
+                    checksum = "824748d64752661f41d426f63c61f784273615798bdaae8f4fa6f8d6572a151f",
                     diffusion = DiffusionModel.AbsoluteReality
                 ),
                 NeuralModel(
@@ -1664,7 +1744,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.ChilloutMix.downloadSize,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(17.486f),
-                    checksum = "668fe8f8c1e78ab5d4099e683844f4c08d37e2123c8f06689287e18cff90a652",
+                    checksum = "7d18f12a65902681d73f7ea57da7d212607e992a3b1045f77842b9112ab1c2cf",
                     diffusion = DiffusionModel.ChilloutMix
                 ),
                 NeuralModel(
@@ -1675,7 +1755,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.QteaMix.downloadSize,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(18.780f),
-                    checksum = "0bc28adc5745e13b91886ff85608c52b0064da190ae7fe78c46940f9ab513e32",
+                    checksum = "3b412297d03be53ec47b9ac1cff6d35f4ec0c7f520fd8f25c41082ab4049e252",
                     diffusion = DiffusionModel.QteaMix
                 ),
                 NeuralModel(
@@ -1686,7 +1766,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.CuteYukiMix.downloadSize,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(18.545f),
-                    checksum = "c6f1e62a70722b721ba03ba3c4dfcbfb17bc3af8540ae6cbba4268d9069f0e4d",
+                    checksum = "58c23bee46bc986b94070586e613f62ddbfb3dd839b369f9a88d111a66d92338",
                     diffusion = DiffusionModel.CuteYukiMix
                 ),
                 NeuralModel(
@@ -1697,7 +1777,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.PowerPaint.downloadSize,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(31.809f),
-                    checksum = "59c964ca981d65c58a8cf19785cb466c8573dec51b358f68e3b7013b400c785a",
+                    checksum = "5e754b0e581ba5b5174eb9246b4f3fadf26977f896fea2299c57fb0a5891f611",
                     diffusion = DiffusionModel.PowerPaint
                 ),
                 NeuralModel(
@@ -1708,7 +1788,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.SdxlLightning.downloadSize,
                     recommendedRamGb = 8,
                     speed = Speed.VerySlow(58.414f),
-                    checksum = "16b0b097a4635d09e25a21f206833c50b74365eea0fc0aa4339b9a219a6bcb38",
+                    checksum = "776734d77231cb82b581c8f08a2b8b78f69bc6aff8e7655faeda18762f148cf3",
                     diffusion = DiffusionModel.SdxlLightning
                 ),
                 NeuralModel(
@@ -1719,7 +1799,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.SdxlInpainting.downloadSize,
                     recommendedRamGb = 8,
                     speed = Speed.VerySlow(255.498f),
-                    checksum = "9dbb217be041109e768909413dbfa8e372032237cefbb987c8b0176c8a426c9a",
+                    checksum = "841ac4a88eba345e619c2482ca6cc1558002b7db7cf8ba93c0b165875308cbbc",
                     diffusion = DiffusionModel.SdxlInpainting
                 ),
                 NeuralModel(
@@ -1730,7 +1810,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.Flux2Klein4B.downloadSize,
                     recommendedRamGb = 12,
                     speed = Speed.VerySlow(167.917f),
-                    checksum = "18d54442615ee06968e1b8f47a256b10ec68e8eaa9df52e3276d09b7415d9edc",
+                    checksum = "29d27e9165873f61fd5df186cc90d16e987a170200581fc6e73f0220263b6d0d",
                     diffusion = DiffusionModel.Flux2Klein4B
                 ),
                 NeuralModel(
@@ -1741,7 +1821,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.Flux2Klein9B.downloadSize,
                     recommendedRamGb = 16,
                     speed = Speed.VerySlow(200.516f),
-                    checksum = "d9718acaafaf58cc26b29f93d3eb0b91472fb43ef4c442fe63469faa01ce96e3",
+                    checksum = "84e6117873087225889a601aae60077dce6eb563d01826c5847707a410d2ad05",
                     diffusion = DiffusionModel.Flux2Klein9B
                 ),
                 NeuralModel(
@@ -1752,7 +1832,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.Flux3Klein.downloadSize,
                     recommendedRamGb = 12,
                     speed = Speed.VerySlow(153.070f),
-                    checksum = "9266b93dc742da198d179ee03419338d095678f58589919ce4bf6fb050743492",
+                    checksum = "47fb7f1788b8f531e50aa3916505cc9d62c94a4b2d3b7fe87aae847d12d534c3",
                     diffusion = DiffusionModel.Flux3Klein
                 ),
                 NeuralModel(
@@ -1763,7 +1843,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.ZImageTurbo.downloadSize,
                     recommendedRamGb = 12,
                     speed = Speed.VerySlow(393.268f),
-                    checksum = "665cff4cb79045ba252181c100a4ae1a8cb0de6c2cec40d8aa33d48bc074d4b7",
+                    checksum = "bedfdf53470c53b1b326fc5b03b553c64fe02e121b3a5690b6d8d783661d88ff",
                     diffusion = DiffusionModel.ZImageTurbo
                 ),
                 NeuralModel(
@@ -1774,7 +1854,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.Krea2Turbo.downloadSize,
                     recommendedRamGb = 16,
                     speed = Speed.VerySlow(227.137f),
-                    checksum = "d341dff124379d3a9d650ef588cace75fe9028f3f4e45518637d403398872719",
+                    checksum = "89fa40731a823d180e8d28ab1a5366d7e5f66999d4688881621f858a5e9c9fb7",
                     diffusion = DiffusionModel.Krea2Turbo
                 ),
                 NeuralModel(
@@ -1785,7 +1865,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.QwenImage.downloadSize,
                     recommendedRamGb = 12,
                     speed = Speed.VerySlow(210.664f),
-                    checksum = "c5f5e87a6a95b3e00558fc36f92c7037c6f3fa7bc94c98058f511a7731b99b15",
+                    checksum = "a1d0e602cd3d8ef12ffb090e2142d5ec34075f56a344e979b38a3c0970a40a61",
                     diffusion = DiffusionModel.QwenImage
                 ),
                 NeuralModel(
@@ -1796,7 +1876,7 @@ data class NeuralModel(
                     downloadSize = DiffusionModel.QwenImageTurbo.downloadSize,
                     recommendedRamGb = 12,
                     speed = Speed.VerySlow(93.687f),
-                    checksum = "0ce358d9690bd41bd0ff54e13582b44e3ee730b43ed620792356ae43474cdbd5",
+                    checksum = "e2e99e88717afbe2f50bc5d5367dff16915c91304a76c9a9f23b1b9e7bf509dd",
                     diffusion = DiffusionModel.QwenImageTurbo
                 )
             ).sortedBy { it.type?.ordinal }
@@ -1820,9 +1900,13 @@ data class NeuralModel(
                 }
                 return known
             }
-            val safeName = name.takeUnless {
-                it.isBlank() || it == "." || it == ".." || it.endsWith(".tmp")
-            } ?: "imported_model_($checksum).onnx"
+            val safeName = name.ifBlank { "imported_model_($checksum).tflite" }
+            require(
+                safeName.endsWith(
+                    ".tflite",
+                    ignoreCase = true
+                )
+            ) { "Unsupported file: $safeName" }
             return Imported(safeName, checksum)
         }
 
@@ -1841,7 +1925,7 @@ data class NeuralModel(
             checksum = checksum
         )
 
-        private fun res(path: String): String = HF_MODEL_PATH.replace("*", path)
+        private fun res(path: String) = HF_LITERT_PATH.replace("*", path)
     }
 
 }

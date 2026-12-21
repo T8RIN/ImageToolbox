@@ -18,6 +18,7 @@
 package com.t8rin.neural_tools.bgremover
 
 internal object ISNetBackgroundRemover : GenericBackgroundRemover(
-    path = "isnet-general-use.onnx",
+    path = "isnet-general-use.tflite",
+    liteRtChecksum = "83515d884cf59b6082a72818e2d5d6f770987ef1eea636f6593bde497235cbe3",
     trainedSize = 1024
 )

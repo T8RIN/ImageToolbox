@@ -58,7 +58,7 @@ internal data class AssistantFileSizePlan(val amount: BigDecimal, val unit: Unit
         fun grammar(amounts: List<BigDecimal>): String {
             require(amounts.isNotEmpty())
             val values = amounts.joinToString(",") { it.toPlainString() }
-            return """start: %json {"type":"object","properties":{"amount":{"enum":[$values]},"unit":{"enum":["B","KB","MB","GB","pixels","unknown"]}},"required":["amount","unit"],"additionalProperties":false}"""
+            return """{"type":"object","properties":{"amount":{"enum":[$values]},"unit":{"enum":["B","KB","MB","GB","pixels","unknown"]}},"required":["amount","unit"],"additionalProperties":false}"""
         }
 
         fun prompt(request: AssistantRequest, model: AssistantModel): String = assistantPrompt(

@@ -17,38 +17,10 @@
 
 package com.t8rin.neural_tools
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import android.graphics.Color
-import android.os.Build
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import java.io.File
-import java.nio.FloatBuffer
-
-internal fun openImageSession(
-    file: File,
-    intraOpThreads: Int = 4,
-    interOpThreads: Int = 1,
-    configure: OrtSession.SessionOptions.() -> Unit = {}
-): OrtSession = OrtSession.SessionOptions().use { options ->
-    options.setIntraOpNumThreads(intraOpThreads)
-    options.setInterOpNumThreads(interOpThreads)
-    if (Build.HARDWARE == "ranchu" || Build.HARDWARE == "goldfish") {
-        options.addConfigEntry("mlas.disable_kleidiai", "1")
-    }
-    options.configure()
-    OrtEnvironment.getEnvironment().createSession(file.absolutePath, options)
-}
-
-internal fun imageTensor(values: FloatArray, vararg shape: Int): OnnxTensor =
-    OnnxTensor.createTensor(
-        OrtEnvironment.getEnvironment(),
-        FloatBuffer.wrap(values),
-        shape.map(Int::toLong).toLongArray()
-    )
 
 internal suspend fun Bitmap.rgbPlanes(): FloatArray =
     FloatArray(width * height * 3).also { writeRgbPlanes(it) }

@@ -19,7 +19,6 @@ package com.t8rin.imagetoolbox.feature.assistant.domain
 
 import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonPrimitive
 
 internal object AssistantHelpSelection {
@@ -29,21 +28,29 @@ internal object AssistantHelpSelection {
         references: List<AssistantReference>,
         model: AssistantModel
     ): String = assistantPrompt(
-        grounding = "Select the documentation that satisfies the request. Check the requested operation, input and output. A document saying an operation is unsupported is not a match. Return only the document number.\n" +
-                references.mapIndexed { index, reference ->
-                    "$index. ${reference.title}\n${reference.text.take(1200)}"
-                }.joinToString("\n\n"),
+        grounding = "Choose the tool that can perform the requested task. Reply with its letter.",
         history = emptyList(),
-        question = "Resolved task (context only): $task\nRequest: ${request.query}",
+        question = buildString {
+            appendLine("Which tool can I use to $task?")
+            appendLine(request.query)
+            references.forEachIndexed { index, reference ->
+                appendLine()
+                appendLine("${'A' + index}. ${reference.title}")
+                appendLine(reference.text.take(1200))
+            }
+            appendLine()
+            append("Answer:")
+        },
         hasImage = false,
         model = model
     )
 
     fun grammar(count: Int): String {
         require(count in 2..3)
-        return """start: %json {"type":"integer","enum":[${(0 until count).joinToString(",")}]}"""
+        val letters = List(count) { ('A' + it).toString() }
+        return """{"type":"string","enum":${Json.encodeToString(letters)}}"""
     }
 
     fun parse(text: String, references: List<AssistantReference>): AssistantReference =
-        references[Json.parseToJsonElement(text).jsonPrimitive.int]
+        references[Json.parseToJsonElement(text).jsonPrimitive.content.single() - 'A']
 }

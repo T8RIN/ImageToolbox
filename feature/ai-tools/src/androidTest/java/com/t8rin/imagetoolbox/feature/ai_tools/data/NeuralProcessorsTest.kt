@@ -17,8 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.data
 
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -29,6 +27,8 @@ import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
+import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
+import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.diffusion.DiffusionModels
 import com.t8rin.neural_tools.diffusion.DiffusionParams
 import com.t8rin.neural_tools.diffusion.OutpaintMargins
@@ -192,9 +192,12 @@ class NeuralProcessorsTest {
 
     @Test
     fun lamaKeepsUnmaskedPixelsAndOriginalSize() {
-        val name = "LaMa_dynamic.onnx"
+        val name = "LaMa_dynamic.tflite"
         fixture(name).copyTo(
-            File(context.filesDir, "onnx/LaMa_dynamic.onnx").apply { parentFile?.mkdirs() },
+            File(
+                context.filesDir,
+                "ai_models/inpaint/LaMa_dynamic.tflite"
+            ).apply { parentFile?.mkdirs() },
             overwrite = true
         )
         val source = patternedBitmap(769, 521)
@@ -226,10 +229,10 @@ class NeuralProcessorsTest {
 
     @Test
     fun transparentAndEmptyMasksKeepEveryPixel() {
-        fixture("LaMa_dynamic.onnx").copyTo(
+        fixture("LaMa_dynamic.tflite").copyTo(
             File(
                 context.filesDir,
-                "onnx/LaMa_dynamic.onnx"
+                "ai_models/inpaint/LaMa_dynamic.tflite"
             ).apply { parentFile?.mkdirs() }, overwrite = true
         )
         val source = patternedBitmap(133, 97)
@@ -246,8 +249,11 @@ class NeuralProcessorsTest {
 
     @Test
     fun lamaKeepsContextForLargeRemovals() {
-        fixture("LaMa_dynamic.onnx").copyTo(
-            File(context.filesDir, "onnx/LaMa_dynamic.onnx").apply { parentFile?.mkdirs() },
+        fixture("LaMa_dynamic.tflite").copyTo(
+            File(
+                context.filesDir,
+                "ai_models/inpaint/LaMa_dynamic.tflite"
+            ).apply { parentFile?.mkdirs() },
             overwrite = true
         )
         val source = BitmapFactory.decodeFile(fixture("lama-context.jpg").absolutePath)
@@ -302,8 +308,11 @@ class NeuralProcessorsTest {
 
     @Test
     fun lamaLimitedExportKeepsOriginalPhotoSize() {
-        fixture("LaMa_dynamic.onnx").copyTo(
-            File(context.filesDir, "onnx/LaMa_dynamic.onnx").apply { parentFile?.mkdirs() },
+        fixture("LaMa_dynamic.tflite").copyTo(
+            File(
+                context.filesDir,
+                "ai_models/inpaint/LaMa_dynamic.tflite"
+            ).apply { parentFile?.mkdirs() },
             overwrite = true
         )
         val source = BitmapFactory.decodeFile(fixture("lama-context.jpg").path)
@@ -348,7 +357,8 @@ class NeuralProcessorsTest {
             240f,
             paint
         )
-        session("docshadow_sd7k.onnx").use { session ->
+        val model = requireNotNull(NeuralModel.find("docshadow_sd7k.tflite"))
+        LiteRtSession(fixture(model.name), requireNotNull(model.checksum)).use { session ->
             val result = DocShadowProcessor().process(source, session)
             assertEquals(source.width, result.width)
             assertEquals(source.height, result.height)
@@ -374,13 +384,6 @@ class NeuralProcessorsTest {
             "Copy neural-model fixtures to ${fixtures.absolutePath} before this test",
             it.isFile
         )
-    }
-
-    @Suppress("SameParameterValue")
-    private fun session(name: String): OrtSession = OrtSession.SessionOptions().use { options ->
-        options.setIntraOpNumThreads(2)
-        options.addConfigEntry("mlas.disable_kleidiai", "1")
-        OrtEnvironment.getEnvironment().createSession(fixture(name).absolutePath, options)
     }
 
     private fun patternedBitmap(width: Int, height: Int): Bitmap {

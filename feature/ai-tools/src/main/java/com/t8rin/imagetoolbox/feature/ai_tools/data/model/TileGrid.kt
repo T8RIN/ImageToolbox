@@ -28,7 +28,7 @@ internal data class TileGrid(
     val columns: Int,
     val rows: Int
 ) {
-    fun tiles(filesFor: (Int) -> TileFiles): List<Tile> = buildList {
+    fun tiles(): List<Tile> = buildList {
         var index = 0
         for (row in 0 until rows) {
             for (column in 0 until columns) {
@@ -50,8 +50,7 @@ internal data class TileGrid(
                             position = TilePosition(
                                 column = column,
                                 row = row
-                            ),
-                            files = filesFor(index)
+                            )
                         )
                     )
                     index++

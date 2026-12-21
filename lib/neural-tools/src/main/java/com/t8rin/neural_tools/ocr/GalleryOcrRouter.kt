@@ -17,9 +17,6 @@
 
 package com.t8rin.neural_tools.ocr
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import com.t8rin.neural_tools.runCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -27,13 +24,13 @@ import org.opencv.core.CvType
 import org.opencv.core.Mat
 import org.opencv.core.Size
 import org.opencv.imgproc.Imgproc
-import java.nio.FloatBuffer
+import org.tensorflow.lite.Interpreter
 import kotlin.math.exp
 import kotlin.math.floor
 import kotlin.math.round
 
 internal class GalleryOcrRouter(
-    private val session: OrtSession,
+    private val session: Interpreter,
     private val labels: List<String>,
     private val config: GalleryOcrModels.Config
 ) {
@@ -46,21 +43,15 @@ internal class GalleryOcrRouter(
             currentCoroutineContext().ensureActive()
             val input = FloatArray(batch.size * WIDTH * HEIGHT)
             batch.forEachIndexed { index, window -> window.copyInto(input, index * WIDTH * HEIGHT) }
-            OnnxTensor.createTensor(
-                OrtEnvironment.getEnvironment(), FloatBuffer.wrap(input),
-                longArrayOf(batch.size.toLong(), 1, HEIGHT.toLong(), WIDTH.toLong())
-            ).use { tensor ->
-                session.runCancellable(mapOf("ink" to tensor)).use { result ->
-                    val output = (result.get("logits").get() as OnnxTensor).floatBuffer
-                    List(batch.size) {
-                        val row = FloatArray(labels.size)
-                        output.get(row)
-                        val max = row.max()
-                        val weights = row.map { exp((it - max).toDouble()) }
-                        val sum = weights.sum()
-                        weights.map { it / sum }
-                    }
-                }
+            val output = session.runCancellable(
+                input, intArrayOf(batch.size, 1, HEIGHT, WIDTH), batch.size * labels.size
+            )
+            List(batch.size) { index ->
+                val row = output.copyOfRange(index * labels.size, (index + 1) * labels.size)
+                val max = row.max()
+                val weights = row.map { exp((it - max).toDouble()) }
+                val sum = weights.sum()
+                weights.map { it / sum }
             }
         }
 

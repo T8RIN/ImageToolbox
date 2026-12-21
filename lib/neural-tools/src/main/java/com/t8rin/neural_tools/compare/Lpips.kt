@@ -15,8 +15,6 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */package com.t8rin.neural_tools.compare
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -24,38 +22,35 @@ import android.graphics.Paint
 import android.graphics.RectF
 import androidx.core.graphics.createBitmap
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
+import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.ModelFiles
-import com.t8rin.neural_tools.imageTensor
-import com.t8rin.neural_tools.openImageSession
-import com.t8rin.neural_tools.runCancellable
-import com.t8rin.neural_tools.writeRgbPlanes
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 
 object Lpips {
-    private const val MODEL = "lpips_alexnet_v01.onnx"
+    private const val MODEL = "lpips_alexnet_v01.tflite"
+    private const val CHECKSUM = "5a7a92080a58fe51e7f615d56afdd7e629c5652e5bf4fb6f4f390c46a4b92d3e"
     private const val SIZE = 400
     val model: DownloadableModel
         field = ModelFiles(
             "lpips",
             ModelFiles.Model(
-                MODEL, 9_994_671,
-                inputs = setOf("input"),
-                outputs = listOf("lpips")
+                name = MODEL,
+                size = 9_894_844L,
+                sha256 = CHECKSUM
             ),
             name = "LPIPS AlexNet"
         )
 
-    fun open(): Session = Session(openImageSession(model.file(MODEL)))
+    fun open(): Session = Session(LiteRtSession(model.file(MODEL), CHECKSUM))
 
-    class Session internal constructor(private val session: OrtSession) : AutoCloseable {
+    class Session internal constructor(private val session: LiteRtSession) : AutoCloseable {
         suspend fun distance(first: Bitmap, second: Bitmap): Float {
             val input = FloatArray(2 * 3 * SIZE * SIZE)
             write(first, input, 0)
             write(second, input, 3 * SIZE * SIZE)
-            return imageTensor(input, 2, 3, SIZE, SIZE).use { tensor ->
-                session.runCancellable(mapOf("input" to tensor)).use { result ->
-                    (result[0] as OnnxTensor).floatBuffer.get()
-                }
-            }
+            currentCoroutineContext().ensureActive()
+            return session.run(input).single()
         }
 
         private suspend fun write(source: Bitmap, input: FloatArray, offset: Int) {
@@ -66,11 +61,22 @@ object Lpips {
                 val height = source.height * scale
                 val left = (SIZE - width) / 2
                 val top = (SIZE - height) / 2
+                sample.eraseColor(Color.WHITE)
                 Canvas(sample).drawBitmap(
                     source, null, RectF(left, top, left + width, top + height),
                     Paint(Paint.FILTER_BITMAP_FLAG)
                 )
-                sample.writeRgbPlanes(input, offset, Color.WHITE)
+                val row = IntArray(SIZE)
+                var index = offset
+                for (y in 0 until SIZE) {
+                    currentCoroutineContext().ensureActive()
+                    sample.getPixels(row, 0, SIZE, 0, y, SIZE, 1)
+                    for (color in row) {
+                        input[index++] = Color.red(color) / 255f
+                        input[index++] = Color.green(color) / 255f
+                        input[index++] = Color.blue(color) / 255f
+                    }
+                }
             } finally {
                 sample.recycle()
             }

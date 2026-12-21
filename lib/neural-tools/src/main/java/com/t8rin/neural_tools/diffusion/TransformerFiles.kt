@@ -19,1505 +19,1126 @@ package com.t8rin.neural_tools.diffusion
 
 private val fluxVae = listOf(
     ModelFile(
-        "vae/bn.dat",
-        1_024L,
+        "vae/bn.dat", 1_024L,
         "e3c46dfceae8da40910ff11038465e94867ce18257f345be4244e4d25e3270a2"
     ),
     ModelFile(
-        "vae_decoder/model.onnx",
-        654_486L,
-        "620711cf8e15c1df111b46d2f3693f6042788b331a8d7ee8a4a5b3d0d571e8a9"
+        "vae_decoder/model.tflite", 101_511_360L,
+        "33c02d7c1a5216047f53ecabe8e4278ee42cd5b2db3f59781b69308170c5e2f6"
     ),
     ModelFile(
-        "vae_decoder/model.onnx.data",
-        99_235_584L,
-        "bd3bade0e4f92a8d23871bfaeed079584523c6e8d1c8b032d1e3069a2466b30a"
-    ),
-    ModelFile(
-        "vae_encoder/model.onnx",
-        511_862L,
-        "14537e5b607cbea4ef05939713cb00272a5c06c64a08c40493b70009f1774702"
-    ),
-    ModelFile(
-        "vae_encoder/model.onnx.data",
-        68_847_360L,
-        "89b409a0956f4a5164d55c57c30339c4a4b9d3fbdce0c01c114a9270aa981eb5"
+        "vae_encoder/model.tflite", 71_079_744L,
+        "bb5bc5d4d8403f4e09e756fda55c75d3ce6bf49292eb15bfcf8e55973e78c5d7"
     )
 )
 
 private val qwenVisionTextEncoder = listOf(
     ModelFile(
-        "text_encoder/b0.onnx",
-        64_680_709L,
-        "17cf0aae0a33554a7f970f76e353ecac22cfbc9d3b42a93a115a31549dcd7ab5"
+        "text_encoder/b0.tflite", 63_362_944L,
+        "7da520f4f524725e36211be7bb5696f487805644634fd5221b8a849d8475cca4"
     ),
     ModelFile(
-        "text_encoder/b1.onnx",
-        64_680_709L,
-        "ca5c30a4437cb9efd54fc704c04733a155b8a499ccd8ed52efba26ea1fbe9f38"
+        "text_encoder/b1.tflite", 63_362_944L,
+        "234d6ffda470c53cddcd4658054338487117531d6620e2daa1b54b3d5db32d28"
     ),
     ModelFile(
-        "text_encoder/b10.onnx",
-        64_680_710L,
-        "0e43d1a2cf174413ec94e134ef603468d9cdbe992cd4a29b6c744c246d02d361"
+        "text_encoder/b2.tflite", 63_362_944L,
+        "08a8950cd4118f07cd928af67d6052afd0a3b217a4c6cfaf74c77f06a93e25cb"
     ),
     ModelFile(
-        "text_encoder/b11.onnx",
-        64_680_710L,
-        "5a9d6ba25e0f8a4d42dfd41a79c2a8c43d66503a3ae55bac43e65d469bc0fea0"
+        "text_encoder/b3.tflite", 63_362_944L,
+        "c30e62dae12a62f5f83b79c760a49f45c42281abdfbbdb4c4eb8746a3386f73e"
     ),
     ModelFile(
-        "text_encoder/b12.onnx",
-        64_680_710L,
-        "0aa89b76760c42e3fcb87e9c65bb8149c01232eb657940670e8bc852e2221c8c"
+        "text_encoder/b4.tflite", 63_362_944L,
+        "15347c7b299cc84989041e11e07d8979f733436c414485b30d941729b8eda344"
     ),
     ModelFile(
-        "text_encoder/b13.onnx",
-        64_680_710L,
-        "b8feae0b4cc4b9e677d5206f320d0f531d54fc0ccb84c55511da3a9d94e70ae9"
+        "text_encoder/b5.tflite", 63_362_944L,
+        "1a6164b460233df166ddc4b3171693e0c200a1fb98c213edbd6e0bb7daae968c"
     ),
     ModelFile(
-        "text_encoder/b14.onnx",
-        64_680_710L,
-        "8aa902dd8775f4a84283249f0ebc662b16801b81c0f64e673cd6558530d9ead2"
+        "text_encoder/b6.tflite", 63_362_944L,
+        "b8d8d799ef413e6be019965406befc68d482e2e125d137e77fa2a02424282750"
     ),
     ModelFile(
-        "text_encoder/b15.onnx",
-        64_680_710L,
-        "d25b45ecc6acb30c00e5cffb0d0a0ababb32fb5f66abef25b198c9e9bce5ee39"
+        "text_encoder/b7.tflite", 63_362_944L,
+        "7d76020cc6add6768472254546a0d896c9412993fc2fbb0492a4d84a6b593669"
     ),
     ModelFile(
-        "text_encoder/b16.onnx",
-        64_680_710L,
-        "a9f0690e057c4ec26c4385e74c59f4da5c5299ed33d77f519c3624ef30ccace0"
+        "text_encoder/b8.tflite", 63_362_944L,
+        "c25d728c77f41e29e9025961ed431f48de54e5b80c0c84096b110588669af2f6"
     ),
     ModelFile(
-        "text_encoder/b17.onnx",
-        64_680_710L,
-        "b9654da7f379512c3fa2a49faf651c2b6278d809b16221e44eaadf928dc25bb8"
+        "text_encoder/b9.tflite", 63_362_944L,
+        "d9662fbb63b497b1f488d13ce211add59881ef6ff20cd8b56389a4960030fa26"
     ),
     ModelFile(
-        "text_encoder/b18.onnx",
-        64_680_710L,
-        "eaba153c2d06fb7fa2ee73858fe1afde14cf50f83827f3727768d24fcef23c1a"
+        "text_encoder/b10.tflite", 63_362_944L,
+        "dd6ef09ef50eb09814ed26ed93e501bed7c33ba3face1861bea11809b27de459"
     ),
     ModelFile(
-        "text_encoder/b19.onnx",
-        64_680_710L,
-        "0b6834743f604e88cff96ed2836403d2c8de710523b44b306ab07515042255d5"
+        "text_encoder/b11.tflite", 63_362_944L,
+        "886d08fc5126415faaad577ccd728195a0505f06577c6abe50568a25876833f5"
     ),
     ModelFile(
-        "text_encoder/b2.onnx",
-        64_680_709L,
-        "d90929236a9dd86bb42588d3eef245b958568c23c17016758b402bf04f4b0f39"
+        "text_encoder/b12.tflite", 63_362_944L,
+        "64de31a98026dc375e3aa3de86229ae65faad296e6b068b4b35a4e639fbed47e"
     ),
     ModelFile(
-        "text_encoder/b20.onnx",
-        64_680_710L,
-        "6e21186e12aeec7620f977698ff79e6a06fd00b7fbeecead7c2f8e9c917d913f"
+        "text_encoder/b13.tflite", 63_362_944L,
+        "d7bd505508d74089ab12bb36aebc640f866bd1c265e3984fd1919d459d30bb92"
     ),
     ModelFile(
-        "text_encoder/b21.onnx",
-        64_680_710L,
-        "5462bf6edc4ecc34d166bf7060e18d6488c5ba59ea2c613c7e9c5b020195e47e"
+        "text_encoder/b14.tflite", 63_362_944L,
+        "9e8158a29155416c815cf17dbc367aaf21671ac0be7216959113e38c955bea60"
     ),
     ModelFile(
-        "text_encoder/b22.onnx",
-        64_680_710L,
-        "441d4950f43157faaecb4ab2054de03915cc39f55f33f0c87ae6988cbc417334"
+        "text_encoder/b15.tflite", 63_362_944L,
+        "be4b6cc878139f5b124d215c6309492abc3e7e457d29943350c0ee2f45399640"
     ),
     ModelFile(
-        "text_encoder/b23.onnx",
-        64_680_710L,
-        "0960d76a7376cec035372206b7948495c7452a6c0db39edcff85b49c0e074730"
+        "text_encoder/b16.tflite", 63_362_944L,
+        "f9aeb03b3be4a47507a5ae4aa8838e837a0907e4f2c785c5850c31f377a81bf3"
     ),
     ModelFile(
-        "text_encoder/b24.onnx",
-        64_680_710L,
-        "2f148ce747acf3a938f56ba6450671b9712a7c71ef348992fc5c86d2a33d462e"
+        "text_encoder/b17.tflite", 63_362_944L,
+        "af6a27dbdbb29a74f4529a96a5c315fe78ac1570c096a358d2e54a98f9aa4a35"
     ),
     ModelFile(
-        "text_encoder/b25.onnx",
-        64_680_710L,
-        "9d7949313d42a60d6f66c43f60ea1b2e9b5a00309a9f5e1c21a06ca6216fe33c"
+        "text_encoder/b18.tflite", 63_362_944L,
+        "e14dda877b2e2fe36f7c1089e9d580fff8f8a00220c5b7de7e8053170c2a6a0c"
     ),
     ModelFile(
-        "text_encoder/b26.onnx",
-        64_680_710L,
-        "00f4c8f23362fff00d948f0131afe3d132a81d3c382e1d772273bef92d8032f8"
+        "text_encoder/b19.tflite", 63_362_944L,
+        "eb61de7463d5d0bed18ef9175d0b33b5ca3b4ad2c28ff6a8dfb026cdddceeb68"
     ),
     ModelFile(
-        "text_encoder/b27.onnx",
-        64_680_710L,
-        "31aa7c6f9ecd261e9a6e33eb61feb44e649431ea47eae0249399c63d0aa65c1c"
+        "text_encoder/b20.tflite", 63_362_944L,
+        "9d3102ccb3f94f2c11b30887f31670caa41c8e66435cd00225899b4c729500f2"
     ),
     ModelFile(
-        "text_encoder/b28.onnx",
-        64_680_710L,
-        "3a032df4aa5c3c4f7466f803b27cf2772955b9c456d40d74a3e08ac7bd92f679"
+        "text_encoder/b21.tflite", 63_362_944L,
+        "6e4ddca61ada5b44b6119b8448732eaef1e096602a2651c1e2f263f9429caeb3"
     ),
     ModelFile(
-        "text_encoder/b29.onnx",
-        64_680_710L,
-        "7bb53172f7422c8dc011c55b04e2714be0696058ca4958e7f602f7872b29e207"
+        "text_encoder/b22.tflite", 63_362_944L,
+        "a1b4dba711da97cd545515fbbc475580c3fc4003648305c7b7b87bb7ddacc4b9"
     ),
     ModelFile(
-        "text_encoder/b3.onnx",
-        64_680_709L,
-        "1ee89097467e3e7c3c41b213246b9bc07104def6e0084d0d597b159f290420ac"
+        "text_encoder/b23.tflite", 63_362_944L,
+        "8bc56edc6753c1c55f6258250e19f23a1be4b9e5c55fb8bd991ea5810a67efd2"
     ),
     ModelFile(
-        "text_encoder/b30.onnx",
-        64_680_710L,
-        "39eaf6030322d0b14db5694ccc2732a01e1740c90b2e0e0289e3749a7e561141"
+        "text_encoder/b24.tflite", 63_362_944L,
+        "f89168ac5eeb7aa657fca906662cff199cdf1b75439305ea21677b1e85381ee8"
     ),
     ModelFile(
-        "text_encoder/b31.onnx",
-        64_680_710L,
-        "1608117438b8254d7aea6fbc577cd0c3d5e599de146d6c136ec819d864e4e8ca"
+        "text_encoder/b25.tflite", 63_362_944L,
+        "e17598e26a69fe2c916d723f6aeef0c4e6e57e5fa84497dff93a5e830d576775"
     ),
     ModelFile(
-        "text_encoder/b32.onnx",
-        64_680_710L,
-        "3c7b8530ca2f6f1e90ef65cdb0e440999e0c84ebeecbe3c827cbef1a64354c4e"
+        "text_encoder/b26.tflite", 63_362_944L,
+        "891651f20c6b6455747494e6b6d5e23b139d419f1728fdc47da37dd94e9a6074"
     ),
     ModelFile(
-        "text_encoder/b33.onnx",
-        64_680_710L,
-        "ca40de6983b01ed2bd879e9a91379f70eb93bdd3377f4526d6095c8554e79e3a"
+        "text_encoder/b27.tflite", 63_362_944L,
+        "94e0665970388f0352f7063274f0a49a3f6fb8c858b4df0d63103bc3148d007f"
     ),
     ModelFile(
-        "text_encoder/b34.onnx",
-        64_680_710L,
-        "510c341e0c102c7beb30b85a20d1009bdb67aa424bcbd1fe739d8a6986f052ba"
+        "text_encoder/b28.tflite", 63_362_944L,
+        "290f13b512d292261868f812bcf2811d33e119099d4933ba69f75e34537525d9"
     ),
     ModelFile(
-        "text_encoder/b4.onnx",
-        64_680_709L,
-        "c938778c7001d7ce2033e4e424f0254b86eb8ff8fd19e65b711ffe0836eed6b1"
+        "text_encoder/b29.tflite", 63_362_944L,
+        "30d11fc9ebf2e9738218385f63784938a90f10497f64e2abd026bb28b71e3203"
     ),
     ModelFile(
-        "text_encoder/b5.onnx",
-        64_680_709L,
-        "4af8fc5ff580f551a03d00449b52ad13cbbecc7965c7ea05605daf3d8fc57ee7"
+        "text_encoder/b30.tflite", 63_362_944L,
+        "9ad61953c84d8b97312f2a665f9c751678d1d279302c6cde0949ca51d390402a"
     ),
     ModelFile(
-        "text_encoder/b6.onnx",
-        64_680_709L,
-        "6d25aaf9281c3ccdd563f7199f155188f51797a0213611e9fce9c2b445116bb7"
+        "text_encoder/b31.tflite", 63_362_944L,
+        "56b5dacb1faa1376a9356a2fca9b34cc26bf20fef2e3049d60314c680d7d9ce9"
     ),
     ModelFile(
-        "text_encoder/b7.onnx",
-        64_680_709L,
-        "e4f0e831288af7ca620ef28bd004648260d3d7d6a56d70d6ef32d10724ba8a7d"
+        "text_encoder/embed.tflite", 777_913_024L,
+        "fd21cd6082451d77e8bde8b8b7cfe3cc57ee2019a27bb822833cb02d83dc63ab"
     ),
     ModelFile(
-        "text_encoder/b8.onnx",
-        64_680_709L,
-        "02a5a2b92e482681c39489d42b0cb6006836a4faba6ab3621c7c5ebcfacebd56"
-    ),
-    ModelFile(
-        "text_encoder/b9.onnx",
-        64_680_709L,
-        "1e20b9878934e4b575970e424dadeb7566f5d4397470da490b541e06f5d9cf29"
-    ),
-    ModelFile(
-        "text_encoder/vocab.f16",
-        777_912_320L,
-        "45e5f766fd7b62d38395f89c1de76bbdfd2f019cfae6ae4fd9458c39a94091cb"
-    ),
-    ModelFile(
-        "tokenizer/tokenizer.json",
-        7_032_403L,
+        "tokenizer/tokenizer.json", 7_032_403L,
         "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7"
     )
 )
 
 private val qwenEncoders = listOf(
     ModelFile(
-        "text_encoder/onnx/embed_tokens_q4.onnx",
-        586L,
-        "4fbf6b88cb4aa2d85170aef2d2185c00080cd020bc6b2f8689ece81dbda5b842"
+        "text_encoder/embed_tokens_q4.tflite", 323_323_456L,
+        "0d1e0a64061d393ac00c0f1446ee3a391209bc09fd1b12a1af7357acaff0f56a"
     ),
     ModelFile(
-        "text_encoder/onnx/embed_tokens_q4.onnx_data",
-        323_319_808L,
-        "53dfef5bdfbf200484d57fa41f2e8566c740c62dba8b8ad53a9aef20e998513d"
+        "text_encoder/layer_00_q4f16.tflite", 102_866_624L,
+        "8c35cff74bd7c6115e4c48db39c3d7e76c360e5c5d14affd458ffa49827f40c3"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_00_q4f16.onnx",
-        22_866L,
-        "c1c1500e88c1b3ef3dc549a81334aaebb5305041a2d03f54d4f084446b2d26c3"
+        "text_encoder/layer_01_q4f16.tflite", 102_866_624L,
+        "18e101e5b87bd8bae2330b0679c416f8a3269acee9426ccc1119bafe4a0cbf02"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_00_q4f16.onnx_data",
-        100_253_696L,
-        "02e97ae7f61976f20392fdbedce3974b26399c8e36277a93406a9b10910bc354"
+        "text_encoder/layer_02_q4f16.tflite", 102_866_624L,
+        "2d5e9725ef67a1f563c7ee55cc8866ac6a5eff442d89a3f17f0d445a82d24e37"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_01_q4f16.onnx",
-        22_866L,
-        "a4bcaf1297765e397c8913bda18ea0ee7bba5fa87d56c695fde26f11d6c0203f"
+        "text_encoder/layer_03_q4f16.tflite", 102_866_624L,
+        "60cbf5698552b1a1e1611c17fad769800b7bb282afe45e2833edbd540cf549a8"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_01_q4f16.onnx_data",
-        100_253_696L,
-        "ca89d8cab08c333b5eaca53f9685459aab7ecabc32d63169846a958519147651"
+        "text_encoder/layer_04_q4f16.tflite", 102_866_624L,
+        "a93eed585623affb398ecc69bcc4ca08536b36e566b5e1c2cba907fb850ab1ec"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_02_q4f16.onnx",
-        22_866L,
-        "814f465059da15ffe6a0066295a30c7a7ee942f0b5cc1350f94be081b79c2042"
+        "text_encoder/layer_05_q4f16.tflite", 102_866_624L,
+        "1850e15899358d29626265fe3855751b8bf9a4580b1e87c4623a767a3b3e9d3e"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_02_q4f16.onnx_data",
-        100_253_696L,
-        "0cd70c2cf7872ac0eb2b307e01bcd83521d3e20b19a53269edf6bf9b180e710b"
+        "text_encoder/layer_06_q4f16.tflite", 102_866_624L,
+        "4d617101a2aa86c263b8fd8292da2005aae4ba4c895f4217514152f89aa51540"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_03_q4f16.onnx",
-        22_866L,
-        "30b764de0abd2ca6e24f56ab2ac3b95afd39eeca63b915f4b6ebb800f7d23ceb"
+        "text_encoder/layer_07_q4f16.tflite", 102_866_624L,
+        "a916dba5a414ad8475462fa3433e65ca907dd338cbb99d4b037fff8c24cb3d05"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_03_q4f16.onnx_data",
-        100_253_696L,
-        "784a0a3a62a270655e517839327dd04093fe53cdb4d8c008fd0228725df4088a"
+        "text_encoder/layer_08_q4f16.tflite", 102_866_624L,
+        "914db32667b545b15167955ea81337e16835de0e83c1a1e2acdd1f2e228eda95"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_04_q4f16.onnx",
-        22_866L,
-        "f90a510c106c6b5a291820fefd3ea196e3c72a577769d839f79c21c46ddc9513"
+        "text_encoder/layer_09_q4f16.tflite", 102_866_624L,
+        "a00460dc0c81a2bbed6c09a032280d6476472cad6bb20beb84c1c8dee577b662"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_04_q4f16.onnx_data",
-        100_253_696L,
-        "172a19c84468b754c550791cb2ad2142c6400254179e67b0756ecb7300fed7a2"
+        "text_encoder/layer_10_q4f16.tflite", 102_866_624L,
+        "f257a150f87e78a2ee273a7534412919dd79c9925e2d0b6942deed6df4447f4f"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_05_q4f16.onnx",
-        22_866L,
-        "c56917e4a1f77c2706f1c5615e844f155878b656f0bd09b1b101f99e50ffdb33"
+        "text_encoder/layer_11_q4f16.tflite", 102_866_624L,
+        "6159c495653d5932246c120c6ae98a98ed9b35354d2fdf8788c3fff1ce8252ce"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_05_q4f16.onnx_data",
-        100_253_696L,
-        "d555fef71bb4d577f3ed0869f4aabaf8c53b3e1b81a301f3ccf07d97ac425ff1"
+        "text_encoder/layer_12_q4f16.tflite", 102_866_624L,
+        "a593dcea708c65e55a6dbeac668a552c1747f61338b06dbf18180631263cb4da"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_06_q4f16.onnx",
-        22_866L,
-        "1d3cc243a0b2f5dd2411e092b967e484fa81698122d51ad95a6010958d715165"
+        "text_encoder/layer_13_q4f16.tflite", 102_866_624L,
+        "81f6f5f505ed3b8b091c1119eef56ec420749d76c22357554febb53066ebbaa7"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_06_q4f16.onnx_data",
-        100_253_696L,
-        "f52d4282309f3605771ef455c69e383e0c398a9055f3948c17d028c6aa344006"
+        "text_encoder/layer_14_q4f16.tflite", 102_866_624L,
+        "d3e00f629b064d3a533dc5ad6f4d2a5135a522c15ddd7b9cdcc056a2cf1d620a"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_07_q4f16.onnx",
-        22_866L,
-        "7fd1c95d8980f5b2ad209938b0deb2678619704fdb5a1b3ba06dbe73718bf6bf"
+        "text_encoder/layer_15_q4f16.tflite", 102_866_624L,
+        "02ef3b2bf0d9e51cf92b79b44971cf9e219af029c3edbe3232e4fdef0b35573b"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_07_q4f16.onnx_data",
-        100_253_696L,
-        "a8a50becf3fae6015a20e4573f07da33f2f7442c6ed3b3aff49a45b57aceb1a2"
+        "text_encoder/layer_16_q4f16.tflite", 102_866_624L,
+        "49a6a0ad2f1b029cc054a7adc08778b60a1f4e27f1289e4d56176db1d9fd16d8"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_08_q4f16.onnx",
-        22_866L,
-        "bafab3c4c5581e63c6adc6f59d03146d403674d615476fe4e3cccfdb84f0dbdb"
+        "text_encoder/layer_17_q4f16.tflite", 102_866_624L,
+        "4304824305083c347b20472a03cc6652329d6b00514d357155f36d7d5dae17dd"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_08_q4f16.onnx_data",
-        100_253_696L,
-        "19edb182b3368e130fdc10bf2e10141d3be0ef18d71ed01d576fde1b86b0bf38"
+        "text_encoder/layer_18_q4f16.tflite", 102_866_624L,
+        "86aa24209d9df56a417d737dbbf70221eee55957e79b2751017a712b9a5e279a"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_09_q4f16.onnx",
-        22_866L,
-        "92f78de1a2636d533db88b40757f2cb2f7572de1ff54fb709e46229884c040bb"
+        "text_encoder/layer_19_q4f16.tflite", 102_866_624L,
+        "f985c1d579614b4908f3835dea9e03e00c05de51710cc042790ff294b5fea9d6"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_09_q4f16.onnx_data",
-        100_253_696L,
-        "7250ac53b5cc8dbe398980b108f13d55b1f081ff295602186a82a855f8bf5249"
+        "text_encoder/layer_20_q4f16.tflite", 102_866_624L,
+        "153711d39305469e679a4cb8cf0973d7b28930b036cbeabbd075366584be6535"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_10_q4f16.onnx",
-        22_866L,
-        "f00530a2ef198ab119625d52f11b58bf22fa7329d6ae0fd8d15d5978e918a383"
+        "text_encoder/layer_21_q4f16.tflite", 102_866_624L,
+        "b0e397dbdb92d71eccba546d27f42cc149e9235361f3abce3e29ad031bb0558b"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_10_q4f16.onnx_data",
-        100_253_696L,
-        "fa350d22aba23ce589f468d56ba3ea9569f33459831902c05ddc4ad4874188dc"
+        "text_encoder/layer_22_q4f16.tflite", 102_866_624L,
+        "f8c3bacc580c01155464888410be24877ec50853a6982800cad8efdd1333ca23"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_11_q4f16.onnx",
-        22_866L,
-        "4ac085121376001aeca55d141fec6f9664a9ccfd9c8cc21d6c2c002ffeb05596"
+        "text_encoder/layer_23_q4f16.tflite", 102_866_624L,
+        "0668d0c54b78f878b6e8aba0ad0fedeb74838971b5194778520179d1a7eac392"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_11_q4f16.onnx_data",
-        100_253_696L,
-        "fee21533f97128faa338cfd70237826c4f2142fc09c1d2eddfc7800bfb108c0d"
+        "text_encoder/layer_24_q4f16.tflite", 102_866_624L,
+        "2825613433e14e5e75271df2b49e62cdf0c04c175177e5c13b3ea9b099f25337"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_12_q4f16.onnx",
-        22_866L,
-        "6eb07c89ac4e2eff3163a48acaaf1febc1fa247e4f855a7a1fdb01e3caf04c43"
+        "text_encoder/layer_25_q4f16.tflite", 102_866_624L,
+        "8ab529eceb3112b1a61debee008e64cbd0dee671f55f2ca97d3c5df7036c22e4"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_12_q4f16.onnx_data",
-        100_253_696L,
-        "2d8bc51ec8578ed7a9cbe55871dfc912e340e14ae93fd4631c7366f9a4767967"
+        "text_encoder/layer_26_q4f16.tflite", 102_866_624L,
+        "f6b9088f545dc0b85a065a27e180a631b552ddf1ec11c6ddce4d2f1001b8adbb"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_13_q4f16.onnx",
-        22_866L,
-        "62ee3f59273817e37bea68db059206855b7956200899af51652af581284b3cb8"
+        "text_encoder/layer_27_q4f16.tflite", 102_866_624L,
+        "7318bb2ee466cfb8af4e224e8a24a792326fb8298f0bf3d81864a516900b963b"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_13_q4f16.onnx_data",
-        100_253_696L,
-        "a11a09a89a1c56568c7fee8d34bcdba1524ef7cddb89a769ebfee3b844d09dff"
+        "text_encoder/layer_28_q4f16.tflite", 102_866_624L,
+        "4e1855e676a89044f10212783d743328f9a1a1fca64413df46250752e4635687"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_14_q4f16.onnx",
-        22_866L,
-        "e912cf9bda726a9b28f2b981d070fc7dc610dcbb833878b59ceff496271db06b"
+        "text_encoder/layer_29_q4f16.tflite", 102_866_624L,
+        "fdcb4e78e0cee1227707971da96214a1e5e6d228787926ad54484ef812e3a0a1"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_14_q4f16.onnx_data",
-        100_253_696L,
-        "4f2c4b986818e94c7a5f8b1b3cad2e124d960162b0c985b3116c8410fcaecd4e"
+        "text_encoder/layer_30_q4f16.tflite", 102_866_624L,
+        "6e5e5ecc622afb4de2490d94c18b061b2500d1688b2a7362f0d5766728fef9cb"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_15_q4f16.onnx",
-        22_866L,
-        "c4ef0a8d80dde93f7dfab1a80b1dec79105961d9e75c8d05ebfd7ff6f6d29cea"
+        "text_encoder/layer_31_q4f16.tflite", 102_866_624L,
+        "19918d0f7ad3c62ddc69cce59b3f5878d0b68dea8243123dda8ba92eb7a15dc2"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_15_q4f16.onnx_data",
-        100_253_696L,
-        "cecc9324bc0a6f2751e5e8cfdd5ba64535f5320556ced6451ac583f81c726708"
+        "text_encoder/layer_32_q4f16.tflite", 102_866_624L,
+        "bd1bf5423c1c3fef601626ad648ca40879a71c5ac8069bced49fb5b7b054c3f2"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_16_q4f16.onnx",
-        22_866L,
-        "37c49266919ad183191c67186a4e81701537236aa96a4c045eaa8798709723d2"
+        "text_encoder/layer_33_q4f16.tflite", 102_866_624L,
+        "6c62336e40a2a43ae2deca7d327fc5aa77a3f1b2764d6f4a8ff27a1964e9aa7e"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_16_q4f16.onnx_data",
-        100_253_696L,
-        "4f698c27b8dfbdf9055524244ecbedacdb1f5b27ccfd3c42b4a577ea18e403c4"
+        "text_encoder/layer_34_q4f16.tflite", 102_866_624L,
+        "38df110508710c87bd35b218177ca6a7d904acb9ec57cc1e37100ae218f4d5d0"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_17_q4f16.onnx",
-        22_866L,
-        "a56dd3f12dda73b48f29559c7b387083fcadf0b6f2c3b8f31c1fd7241c098d9c"
+        "text_encoder/layer_35_q4f16.tflite", 102_866_624L,
+        "bd7f7d247ed595753249b16d048507fd8d77f5f11c1dcf0b50e11603f4804376"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_17_q4f16.onnx_data",
-        100_253_696L,
-        "9ea34a6798d9e68a59de21aaf7332246178370a61a9249b219f1b173e24fafcb"
+        "text_encoder/vision/part0.tflite", 147_086_912L,
+        "99dbaf963019b59b6318e257d0e010bc40817c430c16020632c1597cb9bae6bb"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_18_q4f16.onnx",
-        22_866L,
-        "390041e79f2276761e91762f430af151c39e5a023a0586d0f368c849e3be6c39"
+        "text_encoder/vision/part1.tflite", 142_136_512L,
+        "82a0670a607eda890e630d6bde5f732249f0e20c60a8865702d872b2dd854f28"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_18_q4f16.onnx_data",
-        100_253_696L,
-        "45206b4d1419c2069fee2e5ee86fb74a4674829d4ae6b989a2684e67f070dbee"
+        "text_encoder/vision/part2.tflite", 152_123_008L,
+        "466075b3f2d2b3af681fd65b9a3deb886278f929b1ede059439176caa22b1c37"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_19_q4f16.onnx",
-        22_866L,
-        "bbd05a181a2139226141256bce84af84a84d7767bf944a19e498b98413faf891"
+        "text_encoder/vision/part3.tflite", 142_136_576L,
+        "c5cce180d4b6e6afa99bcc53d0e834e8088ea53796e579d8fb6d914da1e98c58"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_19_q4f16.onnx_data",
-        100_253_696L,
-        "611abc31e73f95bd52d93fe1bc91487a94052a0dab45aa31afe0d076193a772c"
+        "text_encoder/vision/part4.tflite", 152_123_008L,
+        "3748d0c7be7d8d24d7e84c22633d32761c244bdaac8d2c150755829fb3637aea"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_20_q4f16.onnx",
-        22_866L,
-        "2561eaa643a276984635ca314057ead72d669e938afbdcde1542ec5871978b47"
+        "text_encoder/vision/part5.tflite", 142_136_576L,
+        "e497da2af028f13d55c7c5bff643ab6277126983f9e1f463f5d45417a565542e"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_20_q4f16.onnx_data",
-        100_253_696L,
-        "74ad2cad832a14242092ba535b3fce608dbdac591d966d0786992f519b2f06f3"
+        "text_encoder/vision/part6.tflite", 152_123_008L,
+        "21aeca1a10629c8be7479caaa82702387de732ef4346a8edc49ab8fc4a3eea5b"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_21_q4f16.onnx",
-        22_866L,
-        "36b5d1345bda45057edfde759e43df649d665eeea8ddae2c3cc9c12099643e47"
+        "text_encoder/vision/part7.tflite", 130_750_464L,
+        "ff613bb6e30b959655169fbeaef4fd8fecad7d840afe6d99f07a5decf4c3d644"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_21_q4f16.onnx_data",
-        100_253_696L,
-        "f63370bd69918987c443ee6da9eac09d6c807046dd73353fef2315ef5b3e0dae"
+        "tokenizer/tokenizer.json", 11_422_654L,
+        "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_22_q4f16.onnx",
-        22_866L,
-        "9da2b120f9c2d8f3f9724f510b0d59f568337650250286796eda7c99060f1eea"
+        "vae/decoder_model_fp16.tflite", 15_318_080L,
+        "9285befac155e85b0e711ff2ce88601caf7844e600a2046460191ddb25446ea6"
     ),
     ModelFile(
-        "text_encoder/onnx/layer_22_q4f16.onnx_data",
-        100_253_696L,
-        "3472e560531cf308c4e78192c9bf650fcc486d839e7ac40f818f61394585445f"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_23_q4f16.onnx",
-        22_866L,
-        "190fb724194ce9a2c1bc08cb569da7a9e210669f148acdec25cd75004c2f8f1a"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_23_q4f16.onnx_data",
-        100_253_696L,
-        "f1c05933f07ebddad91d537e8215319b60d0bb3eb6a20f53741023169b1d92a0"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_24_q4f16.onnx",
-        22_866L,
-        "984f24290e114bd9c8546f14ff1af60d65b5a352bd9a859079f08a744deb03ca"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_24_q4f16.onnx_data",
-        100_253_696L,
-        "9ab2562122718f101cb5b91d2d510281bfe52bcca68378ec66ae6ec967ae46a5"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_25_q4f16.onnx",
-        22_866L,
-        "a2c3c7160268e42c09ce13c2ab6d8bd2eb9c117aedd3dbcbf7f6f32186992cce"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_25_q4f16.onnx_data",
-        100_253_696L,
-        "32891c1b1650b77851f00f4893292c4de3f421aad3bb98980208e33663f13c96"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_26_q4f16.onnx",
-        22_866L,
-        "202bf9daeb042f6ffb7881fc9d0c3b40aab0a8ace7cd36b0c79aef0d9045372d"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_26_q4f16.onnx_data",
-        100_253_696L,
-        "62be8cc3fa8c88d03fa29ceb6655dffdb077aff859bb59f910fe707693ab5090"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_27_q4f16.onnx",
-        22_866L,
-        "215615b219aed81797a5dce8926d6dd4e5c66be3ed9814984f7a6db070638af0"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_27_q4f16.onnx_data",
-        100_253_696L,
-        "c75b430f3c02e5ff1d581bbf14b31cf1712d340e0eb57f202649a46022b150be"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_28_q4f16.onnx",
-        22_866L,
-        "3068c0062f9d3e669fa88a37e7a6affb5feba731ca2da2e0fcf37104592d0421"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_28_q4f16.onnx_data",
-        100_253_696L,
-        "cf544c44aac9a09e3b7fa87eac05931fcb404ca3b8aa3ad1a7eb561fdb684589"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_29_q4f16.onnx",
-        22_866L,
-        "dbf1bb562831faebff9fb1997752015f782cba16dce4fbb476398b02a48ec865"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_29_q4f16.onnx_data",
-        100_253_696L,
-        "dcf3fb530b3d379d1b03ea771892a8bc9b913ffcff2b9e5744b800ef670b9e69"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_30_q4f16.onnx",
-        22_866L,
-        "60d735901a67ded285495b9eb1c6ef7d47d8b35aba70e5e9746d654157c09f61"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_30_q4f16.onnx_data",
-        100_253_696L,
-        "49e96d0dea6615d6271b8e8b65df34be2996e9856c615e1687d0e85426543ec3"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_31_q4f16.onnx",
-        22_866L,
-        "6fde227bc42fdb819d37ff7d4f25e2e9a95b3fb47b2bc7496ee9a144b0bf3b8f"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_31_q4f16.onnx_data",
-        100_253_696L,
-        "7195f1602436c2b08715bca3fbd7247b037c2677da56a65a84667b1ea35316f8"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_32_q4f16.onnx",
-        22_866L,
-        "e91c5eb8f1b957bfe7ea1a02d38811c4904f2de363f5fde18a6a44c2a0861b63"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_32_q4f16.onnx_data",
-        100_253_696L,
-        "0984dbb359a0cef1b5ec6f5f9e74c09bd1eb83a6a9f1565a13a164e853bfbdec"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_33_q4f16.onnx",
-        22_866L,
-        "39244209a181f2e4fef81355e774d9e67d62edc1cd79b594bbb8087c4f4393b7"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_33_q4f16.onnx_data",
-        100_253_696L,
-        "3bbb051ba6dd828587f8ad5c0aeac2ed0bc131e256334c626b43018101d6bdbc"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_34_q4f16.onnx",
-        22_866L,
-        "3cd1e85a93f35d01509733d7c4608541c9fc14cd7dad562ea18300cfa8d1694b"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_34_q4f16.onnx_data",
-        100_253_696L,
-        "0d7bdd8415ba67022a76f848c6e5ca853f5a314c1457ae839ddd40efec415ee0"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_35_q4f16.onnx",
-        22_866L,
-        "efa9b2183c415760e8cf3acf1afb58c86dabc4fbd5727bda4b6b84a974986ee8"
-    ),
-    ModelFile(
-        "text_encoder/onnx/layer_35_q4f16.onnx_data",
-        100_253_696L,
-        "6c9aa19637582d82a324f90ca4ba253f82f6fcefc2c38596c1d482095d7a48cf"
-    ),
-    ModelFile(
-        "text_encoder/onnx/vision_encoder_fp16.onnx",
-        315_200L,
-        "c34fc19518ddea10992ce62bc5f2e785e5cc339ee2e1889290d3f7203188c8a6"
-    ),
-    ModelFile(
-        "text_encoder/onnx/vision_encoder_fp16.onnx_data",
-        1_152_776_672L,
-        "6435febabcd04027486d831525b7cacbb6b3ab0716314d0963a1f18114542926"
-    ),
-    ModelFile(
-        "vae/onnx/decoder_model_fp16.onnx",
-        15_304_850L,
-        "1de8948dd1cdcf8e37ac103dfb857a7ba63920c2c2bbf2db1802cf72dc727717"
-    ),
-    ModelFile(
-        "vae/onnx/encoder_model_fp16.onnx",
-        15_304_118L,
-        "63195490017a05d96a3006cf172c8c3f7bcf2c4aec7baf7246feb75bafba200f"
+        "vae/encoder_model_fp16.tflite", 15_320_064L,
+        "ed25c79694814f9c38f1af07e1c81719c907c62670559de64e4fca8a7351397b"
     )
 )
 
 internal val flux2Klein4BFiles = fluxVae + listOf(
     ModelFile(
-        "text_encoder/model.onnx",
-        3_126_339L,
-        "86d5368cc146272b3f87226e51ed316e044d118c2868a4a701f6606a4a7fa940"
+        "text_encoder/part0.tflite", 904_639_168L,
+        "cb1ae6da1bb638da0ea15a0dc3c363a4de3bf21eece65e5e7e6c29f170a5f342"
     ),
     ModelFile(
-        "text_encoder/model.onnx.data",
-        2_353_571_840L,
-        "e7e2c5ebec1806d7e62e562567ff25694c2b9f84aaacb6bbf6d72b87bfeb787a"
+        "text_encoder/part1.tflite", 903_519_488L,
+        "fcea0489adcfd08b7f1002593c34440fe3d1faad3a884d11aee10aa0caaa4af2"
     ),
     ModelFile(
-        "tokenizer/tokenizer.json",
-        11_422_650L,
+        "text_encoder/part2.tflite", 680_489_728L,
+        "c1b446e130df21a35af64d16c9753d19799736d7a1231b84d2a7eac2d90fca50"
+    ),
+    ModelFile(
+        "tokenizer/tokenizer.json", 11_422_650L,
         "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
     ),
     ModelFile(
-        "transformer/model.onnx",
-        4_853_673L,
-        "63c197f6719a4a42f72d621736c974eba1fb5495e8716558c1aff65f7555e210"
+        "transformer/part0.tflite", 626_784_000L,
+        "fad8454b75fe0ab91f840a9006742fd2d8ddc51d10a81fb3aa08b31189ee735b"
     ),
     ModelFile(
-        "transformer/model.onnx.data",
-        2_483_447_808L,
-        "f85c0804458d3f821900c21b711ea0daa7ecca3a049b54b2584f4dcdb0e79705"
+        "transformer/part1.tflite", 615_819_584L,
+        "a47822fb77e2d3a288cf39fa199ea52f7bc9ebfdb5857f2b2a7b4ac8b27e939b"
+    ),
+    ModelFile(
+        "transformer/part2.tflite", 615_581_888L,
+        "b598b1c8b41ca950cf70cd7b08b5a16ee98805b07eba785a12a6a2f69918361b"
+    ),
+    ModelFile(
+        "transformer/part3.tflite", 807_512_512L,
+        "a5809c4ec46cd876372b388adf7a01f2a51a0b9c9367f7332a5081c97b4456b9"
     )
 )
 
 internal val flux2Klein9BFiles = fluxVae + listOf(
     ModelFile(
-        "text_encoder/text_encoder_q4.onnx",
-        1_367_699L,
-        "293b9eccd0c08a56622246ed8b887004afc7156b79f81a24b069659c07788bce"
+        "text_encoder/part0.tflite", 1_270_999_040L,
+        "8b40ef9a4ab81da334af8b55a9c80666282df569135f452b48f8a74b7a422211"
     ),
     ModelFile(
-        "text_encoder/text_encoder_q4.onnx_data",
-        1_777_336_320L,
-        "ebbc01149bf103ca3d6ef0503b426a2ad269dd3baa62629bc51ff32a86ccca2e"
+        "text_encoder/part1.tflite", 699_396_352L,
+        "ed9d2b44d2eb92d5ce164675f62e097a83ec5e84f0f9c632b707723449c3eaf7"
     ),
     ModelFile(
-        "text_encoder/text_encoder_q4.onnx_data_1",
-        1_478_492_160L,
-        "816857d0de655b801e6344848ce4eff691c51f09ddb527bbf0bd5cf81acf5722"
+        "text_encoder/part2.tflite", 631_107_456L,
+        "184c77d81e5d4183fad9998096e3ee09f237039f62e90283288f2bab1d6a3937"
     ),
     ModelFile(
-        "text_encoder/text_encoder_q4.onnx_data_2",
-        1_245_544_448L,
-        "b48d4e094b920669a9cd331cb7c590ef523b2d4fc872aad43b85c72d74cf90d3"
+        "text_encoder/part3.tflite", 699_396_480L,
+        "745334211408bcd4428e9a78dfcf64d7eef63329bebcef3599e92f22b85b592b"
     ),
     ModelFile(
-        "tokenizer/tokenizer.json",
-        11_422_654L,
+        "text_encoder/part4.tflite", 631_107_456L,
+        "7a031ecb08c2b0df3265351581302899ea4a08ef7dc9cf3bde22e93ce5004bf8"
+    ),
+    ModelFile(
+        "text_encoder/part5.tflite", 578_442_368L,
+        "ac61a8280b68ad7f878a5da51ba449d443ff5ce46230f07e90944ba5d1367511"
+    ),
+    ModelFile(
+        "tokenizer/tokenizer.json", 11_422_654L,
         "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
     ),
     ModelFile(
-        "transformer/transformer_q4.onnx",
-        1_923_620L,
-        "c1e3ba84faa43bf7df65aa97d66a1cd3b2719d648edd815f4822ab1f1e47a848"
+        "transformer/part0.tflite", 1_290_450_560L,
+        "e5575da7aaaff7b7a73ca251e881e60009b619bb79fc57c2cf566877c9ee8ba7"
     ),
     ModelFile(
-        "transformer/transformer_q4.onnx_data",
-        1_790_967_808L,
-        "6e8e436bc9163172d13db4eaaec575099aba6975ad69a6a7fc81c6b28e33f8ba"
+        "transformer/part1.tflite", 2_009_361_344L,
+        "afdd5211bc3ebe506a854477f250e9102bd8f10d3108a9c79658af4de7d53368"
     ),
     ModelFile(
-        "transformer/transformer_q4.onnx_data_1",
-        1_774_190_592L,
-        "ce2bc4d91bc1d295cf903b1072b1eee9e14f98f9169d70d871f59f0f22ffa366"
+        "transformer/part2.tflite", 683_457_472L,
+        "94723e05dd1c3b84f68a75639d76463dfa1f6fe5b5d02892be975f102bad7b07"
     ),
     ModelFile(
-        "transformer/transformer_q4.onnx_data_2",
-        1_772_093_440L,
-        "ce9181e9bd9ac11279e0d76b516729141e3102fee0e7b65447d87a3da5c1d3e4"
+        "transformer/part3.tflite", 683_491_200L,
+        "e6176a9b44aa5665560cdf67db9b7387ce63da1781b11c68ad739b95fa55dd7d"
     ),
     ModelFile(
-        "transformer/transformer_q4.onnx_data_3",
-        1_365_016_576L,
-        "195e12ce6877e00b5297ec3f0425b8ccfab9be6c4d8c51dd2d1a568284069847"
+        "transformer/part4.tflite", 683_491_200L,
+        "446f23e52f41e0a96472afbf1dc1ec950943df08a5a8a81eaa328a6665636a4d"
+    ),
+    ModelFile(
+        "transformer/part5.tflite", 683_491_200L,
+        "4bbf0f5b4b2154fbe238bd609b52afddeeb2370cda2adf6877569b9460f64ed0"
+    ),
+    ModelFile(
+        "transformer/part6.tflite", 683_145_216L,
+        "d2631e7639f4b92a9095612883980e6f3f72171fd78d05457a7b5914c5d6a17a"
     )
 )
 
 internal val flux3KleinFiles = fluxVae + qwenVisionTextEncoder + listOf(
     ModelFile(
-        "transformer/head.onnx",
-        77_083_100L,
-        "b8af30aba3e35d0523726b46db1aa99352c6dc4269c0625ac65f93414e1c5c98"
+        "transformer/head.tflite", 38_575_616L,
+        "469fb4ab00225a9be551cdc79bdf3f6e4918d7404af337e60f2c3486b3064743"
     ),
     ModelFile(
-        "transformer/image.onnx",
-        1_573_020L,
-        "59260a9658c9d0fbcfa4e4d299e0dfa69a83f79a99e4820096fcff83ecffe327"
+        "transformer/image.tflite", 799_488L,
+        "6ec00459c7132b56a4290c400c8ce6cb311086cc8530eb3edf711eb756b49e30"
     ),
     ModelFile(
-        "transformer/image0.onnx",
-        78_611_457L,
-        "ba64fa2387b6a2108e1f7550041c50b84eeb1ac659c71ad97291aa6fd9d148ae"
+        "transformer/image0.tflite", 76_986_752L,
+        "4cfdb4d94b3ad9ee6fc34e906a9c59d4249b13701d4e622c0ed6612665952125"
     ),
     ModelFile(
-        "transformer/image1.onnx",
-        78_611_457L,
-        "a40d60fac05828f7bb2c9082ac49e566e66366e26fae22d73f2e759e1403d3d5"
+        "transformer/image1.tflite", 76_986_752L,
+        "45c616930222dfbdf9eb5fb62acdb8ced19684e123f44f1831acceaa1ffcf774"
     ),
     ModelFile(
-        "transformer/image2.onnx",
-        78_611_457L,
-        "cd92023d20bfdf6a2ff85e05761dedefa2fd1a3054bc39f436c0c2b724d76287"
+        "transformer/image2.tflite", 76_986_752L,
+        "376f3f9b6f712b99cc6899d6f9808df1e6736911434e9d09d394f5404ca3d0ba"
     ),
     ModelFile(
-        "transformer/image3.onnx",
-        78_611_457L,
-        "40f854ca9dad18a92bd849039368671d677737dfcf545a87e0e79d83d66f1bd3"
+        "transformer/image3.tflite", 76_986_752L,
+        "71d52ab61cb40e3ebb270eb6ec2255332a4a330713fd8f2e2a49cd93daf6bc21"
     ),
     ModelFile(
-        "transformer/image4.onnx",
-        78_611_457L,
-        "e74fbf54c7b6823cbd7fae4f870168da36358c599b2e333eccc8f21c47ae5601"
+        "transformer/image4.tflite", 76_986_752L,
+        "0027c89255eacf56faa8be3cd386d63edf56ffee34a82cc26dfec9a100f47187"
     ),
     ModelFile(
-        "transformer/image_cond.onnx",
-        1_573_025L,
-        "92210b651b87af8b210f188aa282cfdb45bd893bdb5242f35175cc7482d82a7f"
+        "transformer/image_cond.tflite", 799_488L,
+        "6b81f35ee24fe3467ed54eee98de60f7ebab96d0d48d66eb3f4d8e144965dfd9"
     ),
     ModelFile(
-        "transformer/image_cond0.onnx",
-        78_611_462L,
-        "c851967ef9548cb838b55a70c9a36086bd59e99c84d043ae8c753aef63df2445"
+        "transformer/image_cond0.tflite", 76_986_752L,
+        "e9ea1a00ab244271539d321d365253d8e6c790e31e62a3b7f17ca3ab9048b381"
     ),
     ModelFile(
-        "transformer/image_cond1.onnx",
-        78_611_462L,
-        "77ac0a13432b237be35dbee89ab50fbea910af547178d3573baeff0f0f309c64"
+        "transformer/image_cond1.tflite", 76_986_752L,
+        "dd355fbe2cfe464abab9b03650c8d65503cfb38b6bcd117ec7f351ee24614bf7"
     ),
     ModelFile(
-        "transformer/image_cond2.onnx",
-        78_611_462L,
-        "d3167985cbf196aa16651db494cbb447aa40c0809b6124b21d0146c1808fdaf0"
+        "transformer/image_cond2.tflite", 76_986_752L,
+        "5b297ca028a68a1a45bb604a35dd48620f5276795a1051727a9b29fa9a8b8a66"
     ),
     ModelFile(
-        "transformer/image_cond3.onnx",
-        78_611_462L,
-        "d8aea72b1ee447e28b38eb2330122639f9f64b94a989ee4d2bcbda7a453a1999"
+        "transformer/image_cond3.tflite", 76_986_752L,
+        "ba18838beab3e1b27aa161b1a97acd90e9cee2d01d4f8d58eb45569fda19b706"
     ),
     ModelFile(
-        "transformer/image_cond4.onnx",
-        78_611_462L,
-        "e3aba9b24699a97f8f81a50fc7ea8ead0dcfbf0b41b4f9d44710edbd713e5007"
+        "transformer/image_cond4.tflite", 76_986_752L,
+        "c0f2f6e67ad8f023922e8aa388a6f9798c58f039a4ba95347fc6ec46241668f7"
     ),
     ModelFile(
-        "transformer/joint0.onnx",
-        78_611_457L,
-        "993a0d55da452e49579e5585895e2f4417b12915965cc3a1091b81ad8bcc3143"
+        "transformer/joint0.tflite", 76_986_752L,
+        "d7e570b17ea4fca84ce0c93fc1ac6bab4ef8dabf243086083530e1b6d8fdbd36"
     ),
     ModelFile(
-        "transformer/joint1.onnx",
-        78_611_457L,
-        "4b4150c53becbd68669c05694ce21a15c60ffa3f5297de84cbee4e2e312ece71"
+        "transformer/joint1.tflite", 76_986_752L,
+        "5ba73ed348dde82fb038d84db4289be693d73403e2745e3892a0a9605505e90f"
     ),
     ModelFile(
-        "transformer/joint10.onnx",
-        78_611_458L,
-        "c9b5d0001a2a057a1d02c33a7cb42f957235ab9584ebdb3c2f8011180d00c8dd"
+        "transformer/joint2.tflite", 76_986_752L,
+        "fab737f2965ab9c6bd6a05eff7ae5e74be8b244827d6dc0a89076feb88c748c4"
     ),
     ModelFile(
-        "transformer/joint11.onnx",
-        78_611_458L,
-        "6bb194ec70b087dde64400198f43e86263a8f271859ddf6a1a80424d877d4f72"
+        "transformer/joint3.tflite", 76_986_752L,
+        "15e3de16e4ad77b2b26ba09af4c8c18076907cc2fb58f4eff0361be2da4b9cf9"
     ),
     ModelFile(
-        "transformer/joint12.onnx",
-        78_611_458L,
-        "9dc11cd383c315c4bb2f46b7951675ff409c6f97cf71f3cc960b4fa0a2b545b0"
+        "transformer/joint4.tflite", 76_986_752L,
+        "96e5a754bb1c707abe2e136de00a3c3301f1249e298211051de9550c984fd9ac"
     ),
     ModelFile(
-        "transformer/joint13.onnx",
-        78_611_458L,
-        "46b1bc99aa1488944eccccd48e5c42e70d45c2c9f633cbbe9d2478d1cf5f15ca"
+        "transformer/joint5.tflite", 76_986_752L,
+        "f0311ca8feb5c8387db5afca71c71de8b4e4f2b8069f757a8e8a82f16638c98f"
     ),
     ModelFile(
-        "transformer/joint14.onnx",
-        78_611_458L,
-        "16410a8f77fcc637f27a2995139e39371dd9325149b5e3cbe80231163de9770a"
+        "transformer/joint6.tflite", 76_986_752L,
+        "f44c6e1e56b430202a7454e2c8e307302dbe34e93b4f8202794cc40ede6e96ae"
     ),
     ModelFile(
-        "transformer/joint15.onnx",
-        78_611_458L,
-        "3302e8afd31452152e0fc85da635420ff4e8742656aa7cacad69d9356cc2f470"
+        "transformer/joint7.tflite", 76_986_752L,
+        "62b2c9ebf3ba1b9c8dbd7cb249f22aca9a3d74e53eb14bbec5d8a049b1f479ca"
     ),
     ModelFile(
-        "transformer/joint16.onnx",
-        78_611_458L,
-        "6f02e8b20d38058c43a48e5101a9edd6d244ed1251e469785ba6c16ad12ccf33"
+        "transformer/joint8.tflite", 76_986_752L,
+        "21066a6c9575d37acaec8de942a082ceef1b23b8db5c26e84444bbce332b6736"
     ),
     ModelFile(
-        "transformer/joint17.onnx",
-        78_611_458L,
-        "c10613291ba4d57effce9871cf2dc866223d9f2de5c8fd1a06c90121a9eb9d92"
+        "transformer/joint9.tflite", 76_986_752L,
+        "e8e06010c5cdcdecb6cbc4eca2031ce23e9899f9a83441077f023e000f9407b0"
     ),
     ModelFile(
-        "transformer/joint18.onnx",
-        78_611_458L,
-        "0b85674b377d652ccbe6a84536b9ae21f6e79fecadb4c8c8785e5d9fba823c9f"
+        "transformer/joint10.tflite", 76_986_752L,
+        "fd7e07ea111dc26d113df16699a95dcb2b54042e90998d76fd331450082830a0"
     ),
     ModelFile(
-        "transformer/joint19.onnx",
-        78_611_458L,
-        "9368302cb1487d7f37df051832268d49514b449f3c2ea1c70557f6ea2db411ba"
+        "transformer/joint11.tflite", 76_986_752L,
+        "c11e4d97b0040e78e80070b891db652c515536c26a3494d5747ca8f4fb55084d"
     ),
     ModelFile(
-        "transformer/joint2.onnx",
-        78_611_457L,
-        "53b59fa9713a84387dc2f60ec7537a35ab13235e595d183585a1d96c4cf5b623"
+        "transformer/joint12.tflite", 76_986_752L,
+        "d660080f1dcb29d6950b49e1a6c2b0799cf4fdc0483255d0407aef79d0aa3c94"
     ),
     ModelFile(
-        "transformer/joint20.onnx",
-        78_611_458L,
-        "73fdb855c57351ed9536e2f1edc1899a24e093a876ddc3dd0ffbd8a4f7a65436"
+        "transformer/joint13.tflite", 76_986_752L,
+        "9ebdcbef6272922838a03c3bd457664719d4fa2be83057c5ed2865c4052fd0b0"
     ),
     ModelFile(
-        "transformer/joint21.onnx",
-        78_611_458L,
-        "f8705f3382a611352e16037de110f8663aaef59d20b181d2e886a672f042fb3c"
+        "transformer/joint14.tflite", 76_986_752L,
+        "60f39f3232d4a41198038460fb355b1bd2cf150b81f7dffb2ba5eea368008c59"
     ),
     ModelFile(
-        "transformer/joint22.onnx",
-        78_611_458L,
-        "850d4640aca4fe81a4d35c9615cae2eff7762f101940e70d90e88f99fb2081a7"
+        "transformer/joint15.tflite", 76_986_752L,
+        "f1a6735ac6d7e4810ccfe0734e2d958868378a135ddd3f7cd4fd3ee30e97b7dc"
     ),
     ModelFile(
-        "transformer/joint23.onnx",
-        78_611_458L,
-        "68afedc66246201738de4d5ea39f54ab5ddab582a3142e99e8b44b60247cf962"
+        "transformer/joint16.tflite", 76_986_752L,
+        "ccdb5966ebdf4a70298b9a27d550adacfc84f07907941227e7554d76aa89067f"
     ),
     ModelFile(
-        "transformer/joint24.onnx",
-        78_611_458L,
-        "39b03a4453f0d7fe58e921ae8650441978c42cfe8b055e1e04b27dc9556a1a4f"
+        "transformer/joint17.tflite", 76_986_752L,
+        "ac1732c29b1867d1eac55b5ce1fcd53a7f2ffb169f7cf34a1da4271da2fca4ea"
     ),
     ModelFile(
-        "transformer/joint25.onnx",
-        78_611_458L,
-        "02cb2d87d488c39863662e923837d8924b948913cc8c990c745aab2bcb5cfdf1"
+        "transformer/joint18.tflite", 76_986_752L,
+        "c6d8c1350c172445596628a917ae82c7b14d780ebd715cb8a270625f0f53a7a7"
     ),
     ModelFile(
-        "transformer/joint26.onnx",
-        78_611_458L,
-        "08dec9772258b8a8c4a7d70f08602eeba9a2a6be3b56fbf80320a4d605bedb27"
+        "transformer/joint19.tflite", 76_986_752L,
+        "1f705e32b8edd6f6abfffae8cae3a6bf72f9fad5b4854b67e0fbb532cf9b24af"
     ),
     ModelFile(
-        "transformer/joint27.onnx",
-        78_611_458L,
-        "d065b77f210a5957b77cdc25934a25c1973d5d6939f7767111b12a14eabd870e"
+        "transformer/joint20.tflite", 76_986_752L,
+        "3a02d2a95bb331b744a49ae5fcb585aad7bbd713ce608b4875d82d501e2db676"
     ),
     ModelFile(
-        "transformer/joint3.onnx",
-        78_611_457L,
-        "370aac02d5c82c6067f4e2c4511ee6c62f1c30c6e002915ca0a40d83bc84fcba"
+        "transformer/joint21.tflite", 76_986_752L,
+        "431c908201e20d6568c16e18e3e587e39bb8a7b818bed91fb61d3ec3b3cb285a"
     ),
     ModelFile(
-        "transformer/joint4.onnx",
-        78_611_457L,
-        "72776bd008e70d3ce298e6eb1ecebb9ea43c82f759929ae86fbef009f74d91de"
+        "transformer/joint22.tflite", 76_986_752L,
+        "cdaf507be00b9668e7e0b4023139ebebc6e0269b02eecd8b5bc9a3b34187ba9c"
     ),
     ModelFile(
-        "transformer/joint5.onnx",
-        78_611_457L,
-        "fe84deb9c0b22665292a8e19ef2a3ef8d5fcfcc6f9668708bd40743b5670b317"
+        "transformer/joint23.tflite", 76_986_752L,
+        "85b5ffd93b27c7b06b604fa3f33c78dd9d27bb16cac6d2315259149a7ba6486b"
     ),
     ModelFile(
-        "transformer/joint6.onnx",
-        78_611_457L,
-        "00b2748858be0fa922c7d47b6c380272b72dd7b2635af6392790c2bb7c820a51"
+        "transformer/joint24.tflite", 76_986_752L,
+        "23019759abcaca37cd47491a9ed4fe6bf5088031602d57901508aacd215e880b"
     ),
     ModelFile(
-        "transformer/joint7.onnx",
-        78_611_457L,
-        "2154ecd0977c507c61484d506df7b0ec19878ec1b5a4109f60e6369e9692822d"
+        "transformer/joint25.tflite", 76_986_752L,
+        "09823bbfa77d10db243b8343f895515977594759e57c20d3258a80b9f6724d76"
     ),
     ModelFile(
-        "transformer/joint8.onnx",
-        78_611_457L,
-        "d14cbe01e3301b44d68479fbd9b64316900349b9c964434ba8c8e73a100121de"
+        "transformer/joint26.tflite", 76_986_752L,
+        "96db959d980207cfd7f9086e6f793986e364f10111123f5aa3831bad6f573510"
     ),
     ModelFile(
-        "transformer/joint9.onnx",
-        78_611_457L,
-        "5810eff41ea84bfef97cd4d2be2700800a889fd5b5659c1f2336e337e0a598a7"
+        "transformer/joint27.tflite", 76_986_752L,
+        "cac687f957c4f49188513afd21105007abdb8d3c45e1a68a2cb1a3cd98ef004a"
     ),
     ModelFile(
-        "transformer/time.onnx",
-        761_267_638L,
-        "3dade395da8cf02f449cf764590f9801f2d06f79d1332724019931e949790492"
+        "transformer/time.tflite", 380_909_440L,
+        "26212e6df167f7e7b5ccfa019e0d8299b8222b6d6369346454abb699f2d3091a"
     ),
     ModelFile(
-        "transformer/txt.onnx",
-        40_304_944L,
-        "bab953a39a1b527ec52d3a1b31798324694513617b416c87669cca0ce8989dff"
+        "transformer/txt.tflite", 39_347_840L,
+        "58a710a0c25da2a48e28196765fe85d37a7faac09a799500c09d3c2e6529fb31"
     ),
     ModelFile(
-        "transformer/txt0.onnx",
-        78_611_455L,
-        "a94c96a3789a5af9cafa776bf570f0e22d0b2307bf95c6c3a70adeede66b993e"
+        "transformer/txt0.tflite", 76_986_752L,
+        "38057b4c0140d4ee7261eb4136621578e29b88f45483af2b6fa30541fb074bde"
     ),
     ModelFile(
-        "transformer/txt1.onnx",
-        78_611_455L,
-        "dd1e7e1ad34b99380ea925cecce254af1ec1a41243e680fb79bc7c675e2cb7b8"
+        "transformer/txt1.tflite", 76_986_752L,
+        "4827e2b651780ce577b3ec85026b7e79a96db3ee30e342e76579897bfc3078ae"
     ),
     ModelFile(
-        "transformer/txt2.onnx",
-        78_611_455L,
-        "36ae6dbaffb0d21fa8e339b5f2b93c94f456ea5a3d504b857c332bec4cbd90fd"
+        "transformer/txt2.tflite", 76_986_752L,
+        "d447c220d7e7eea6171c61f55586806e927d775070c8b95adead4af8943b90f4"
     ),
     ModelFile(
-        "transformer/txt3.onnx",
-        78_611_455L,
-        "95196b132746ec6849642decf367aacc0c95f38e4499c29fe7020210a5e4fc64"
+        "transformer/txt3.tflite", 76_986_752L,
+        "7d0858675a9432b5b9b9dff0de9434a3190e0de7e908a55fc1c876fa74ddbd1c"
     ),
     ModelFile(
-        "transformer/txt4.onnx",
-        78_611_455L,
-        "3494e0e54f5ba730625f4a62caea146415533fa50e9c5e869f38e133099848e5"
+        "transformer/txt4.tflite", 76_986_752L,
+        "74dc53fd84b842bc7824287c28ef1aecd549d2b44adad77c48228498bcde67c7"
     )
 )
 
 internal val zImageTurboFiles = listOf(
     ModelFile(
-        "onnx/text_encoder_q4f16.onnx",
-        269_626L,
-        "4a6a4a933b662f765b3f7a0dad0064fb11c5a7a115e839d66ebb0c4d20ec2083"
+        "text_encoder/part0.tflite", 794_927_296L,
+        "8900db28bf3ca4a1e760cf47bcc2d1f576154078efaae3fd1c4515e33a9a174f"
     ),
     ModelFile(
-        "onnx/text_encoder_q4f16.onnx_data",
-        2_775_731_200L,
-        "171b354d29f7073478aa502b00c50c18fb6413a4fef4e71f79cb2c754a8f47d6"
+        "text_encoder/part1.tflite", 633_608_512L,
+        "ddd5b2a06bb0dc0adb42a8a273617b5df23628eb43058bebc0d5b593e54cb8fa"
     ),
     ModelFile(
-        "onnx/transformer_q4f16.onnx",
-        671_175L,
-        "c70cb52f5c8069b630e98b1c492edeffaa4b317f68d113cf8d383ca487260812"
+        "text_encoder/part2.tflite", 633_608_704L,
+        "57afb5a22d14749f1f29ba015780ab8e2ae99c277d679ad587ac16efd73c926f"
     ),
     ModelFile(
-        "onnx/transformer_q4f16.onnx_data",
-        3_463_817_728L,
-        "ca0fc64b335bfc10cb066c1c4a76aab606794ac3890a53674ddee7ca9af03857"
+        "text_encoder/part3.tflite", 933_936_064L,
+        "311d0ef95e1d2156bc9f30c7b7dbf2ab8046b1b55abd176e463cb383971557d6"
     ),
     ModelFile(
-        "tokenizer/tokenizer.json",
-        11_422_654L,
+        "tokenizer/tokenizer.json", 11_422_654L,
         "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
     ),
     ModelFile(
-        "vae/decoder32.onnx",
-        198_205_630L,
-        "0ea9c7fd15d182cf21a145d2944580761f196be75c417365a876dccb2325ccfb"
+        "transformer/part0.tflite", 647_371_136L,
+        "4b91f08bf33cf023f4269546745631f6116d2c8d870b6877987d1305c32b1d39"
     ),
     ModelFile(
-        "vae/encoder.onnx",
-        137_114_211L,
-        "7cba640e931e18425eed97be8ab92107805093e5c958c72a60f51bcdd1f2744d"
+        "transformer/part1.tflite", 665_940_288L,
+        "6441d9bb1b78d47924cb5f7f8cacdeada8d074dfa5b8a8812674f50893fa7b7a"
+    ),
+    ModelFile(
+        "transformer/part2.tflite", 665_940_288L,
+        "34425204873f4d50f18650efbea76ac3dd6d8f8c5ee1e65298e5403f35427700"
+    ),
+    ModelFile(
+        "transformer/part3.tflite", 665_940_288L,
+        "ee295e9a502585d5b032ab030f3f4ff6a7dae28901128b4a42a1dfad34c45d3d"
+    ),
+    ModelFile(
+        "transformer/part4.tflite", 665_940_288L,
+        "2d3a7f544453c9377256ab18584e55eb77f90a1f513a332c36cf325259794b1d"
+    ),
+    ModelFile(
+        "transformer/part5.tflite", 555_139_584L,
+        "d388312126ca800cd836b6c558c50f1ce281ae27c15d770dc644de2d59774520"
+    ),
+    ModelFile(
+        "vae/decoder32.tflite", 198_264_000L,
+        "2ba45e31619dcaf92b060f45904298d175ce5e1c221657ffbf9f1cb5e127ba14"
+    ),
+    ModelFile(
+        "vae/encoder.tflite", 137_158_144L,
+        "e5feaaed3d1ca0fc9a70939c1d7c45ca5340a289ddaf41840c502af782eddb46"
     )
 )
 
 internal val krea2TurboFiles = qwenVisionTextEncoder + listOf(
     ModelFile(
-        "transformer/b0.onnx",
-        278_305_092L,
-        "e0769a29194d19692c38456c40e184eb1c560a24fa8705171950e53703caab93"
+        "text_encoder/b32.tflite", 63_362_944L,
+        "8848a44b5c891a38120d8632da25bfb48d97c3ff6731d1ceebd8ab5baa4d721c"
     ),
     ModelFile(
-        "transformer/b1.onnx",
-        278_305_092L,
-        "76d5152bece86d012b1c8fc9bc1838fb3a8bf5284f65edd23caa65af4f909a95"
+        "text_encoder/b33.tflite", 63_362_944L,
+        "1ddfd0c9be759147e1e99902df09c8512b67a276b98edc8b1acb25d326ff549b"
     ),
     ModelFile(
-        "transformer/b10.onnx",
-        271_521_919L,
-        "83bcf7b79a156c2b6d634e14dfeaf00ec0435c952aa9e7477ea5a29cce65b8ae"
+        "text_encoder/b34.tflite", 63_362_944L,
+        "1bc3b29794c61e1f56ed2614fb0b494a8ae081685c8f7140a53db980295737f0"
     ),
     ModelFile(
-        "transformer/b11.onnx",
-        271_521_919L,
-        "7b82d4c18221f948d34bbbf3732cd45cabf19b782bf4e1b340fa2800946006ab"
+        "transformer/b0.tflite", 272_029_376L,
+        "d8eda270f64d019e08b87623800839ef249ff94271fc7e465075ee7fafb7ec40"
     ),
     ModelFile(
-        "transformer/b12.onnx",
-        271_521_919L,
-        "f0fbd7feebda176e70d0d2bb438ebe3806d13161fc82ad19d91102b7f5f34f5b"
+        "transformer/b1.tflite", 272_029_376L,
+        "e0c34e2c042dd64118061dda81671c60c20fda1f56f01d95ea0461dc9baf2cb2"
     ),
     ModelFile(
-        "transformer/b13.onnx",
-        271_521_919L,
-        "c1a78c252fccca6a5df6502b5038caf9c366d1a247084bfd37cdf7f13f877211"
+        "transformer/b2.tflite", 272_029_376L,
+        "02686dec0da11af59d935fd0af67eb91e82e9dc6ac67c556f219f0916545b862"
     ),
     ModelFile(
-        "transformer/b14.onnx",
-        271_521_919L,
-        "16d969eb92bb1e8a3f12b5bf40a044845ea086a63f462e79b2edd14ed4ff10b8"
+        "transformer/b3.tflite", 272_029_376L,
+        "568e609efabd34a0da2bc9e207275fecb1407eccaa93dcd326dbaa2cae575733"
     ),
     ModelFile(
-        "transformer/b15.onnx",
-        271_521_919L,
-        "1bdc6a5f16a3c09ed8c3d6657fd63a6386ad7f2c703a09309905f32f38e07c82"
+        "transformer/b4.tflite", 272_029_376L,
+        "47a42657ace33c8f5ab08c16c6148e631edc38a5c8f187ec258108d2314c128a"
     ),
     ModelFile(
-        "transformer/b16.onnx",
-        271_521_919L,
-        "3f740df84ade5d98815621ef34bd31bda993a8fcf6b9ababc353490f91b90dbb"
+        "transformer/b5.tflite", 272_029_376L,
+        "df382f719ce7ee2f383724d7dd5fcda6cdd0a1dbe1df02130b3ac9e260a890d6"
     ),
     ModelFile(
-        "transformer/b17.onnx",
-        271_521_919L,
-        "2a297cb03275e655016b6b8d4fba0091bf2c6bc926a7f9ffdceae9edd02e15b7"
+        "transformer/b6.tflite", 272_029_376L,
+        "329f548d3ef044ab8f4f163d50f2154eb45887a23193ca0bbf9bbdd289740dbe"
     ),
     ModelFile(
-        "transformer/b18.onnx",
-        271_521_919L,
-        "cf3658c264e495218f2045ee7a151a629e1f28b6704bae0de16963f759b198a8"
+        "transformer/b7.tflite", 272_029_376L,
+        "e3c766611e39953ae81f70547d55aa82335ae49181edbf01c04ca2c4cbc27278"
     ),
     ModelFile(
-        "transformer/b19.onnx",
-        271_521_919L,
-        "a63972a3ed41e720f0f7026e358b69ff15d5fb08cdaa5006b6d364d6f4bd9217"
+        "transformer/b8.tflite", 272_029_376L,
+        "b438838bbc1ba607d682523c98911c44e628f541a3f0b199aabcda26863810cc"
     ),
     ModelFile(
-        "transformer/b2.onnx",
-        278_305_092L,
-        "04c006b2f4c9c4c6f0d6bb707140b701c0f4f98e86f28170fed9a8f997a3ade0"
+        "transformer/b9.tflite", 272_029_376L,
+        "58bafd7e404ec2604dcbf596f7790991c89005187fe4ced451558d3b596fb9d7"
     ),
     ModelFile(
-        "transformer/b20.onnx",
-        271_521_919L,
-        "8c8fdeab009c6d153bb40d71b6965c9b3470f0f28dcfe7e3dc37fbd1ce9fcbfe"
+        "transformer/b10.tflite", 272_029_376L,
+        "374839fe076ed3361be962780bc3694a2d1fccde670f6fe175a59e7446cb423c"
     ),
     ModelFile(
-        "transformer/b21.onnx",
-        271_521_919L,
-        "a34eb8605955b113c4402f695ae64c9ab97b5097dd0a5f147b1c1a959b4e222b"
+        "transformer/b11.tflite", 272_029_376L,
+        "768983917a8fa7c5a67a183834bc4c199617741f35ba0f54141f58e01f35c1c3"
     ),
     ModelFile(
-        "transformer/b22.onnx",
-        271_521_919L,
-        "1887b090917a31bcc3702c03d97ba50adc44b592aa1cf4d23fd875b8aa964fb1"
+        "transformer/b12.tflite", 272_029_376L,
+        "71efc2ae58d25cf740120124211328e944119b634c27607a16841075c615384c"
     ),
     ModelFile(
-        "transformer/b23.onnx",
-        271_521_919L,
-        "76d32b9deef8e3cb85dafe695661004317179860ce3430a7c07a5feda787aad0"
+        "transformer/b13.tflite", 272_029_376L,
+        "f21714ce15d74d3d021be1997ec7914efaf712938fe391042afe193404f84f40"
     ),
     ModelFile(
-        "transformer/b24.onnx",
-        271_521_919L,
-        "215152f86bb2a5d0968aa478be30caa4c72b2f632da03261656fe00cfc6fd78c"
+        "transformer/b14.tflite", 272_029_376L,
+        "973c00eafdb7c05b8e037393056bfb6eee27dc6cb4d39df38f3ffb270a3a0745"
     ),
     ModelFile(
-        "transformer/b25.onnx",
-        271_521_919L,
-        "49aba03bd50ab76b53700c1fb80869569c0e2855d7e1130f3ff8e12c4ad9287b"
+        "transformer/b15.tflite", 272_029_376L,
+        "f49029094cfce73e9cd9c7d267f0fa8819ecf87f139616ce2285c6f55622068d"
     ),
     ModelFile(
-        "transformer/b26.onnx",
-        271_521_919L,
-        "aede83780116cb52954870d83230d9131f5babfcee32234ae28517d7cec72523"
+        "transformer/b16.tflite", 272_029_376L,
+        "625f599abcd901812724551712adef753353897060557b7d7164c28fd43534a1"
     ),
     ModelFile(
-        "transformer/b27.onnx",
-        271_521_919L,
-        "dbff874d026abed8fc655c2c8b39e71298986f328047795b623744af18630138"
+        "transformer/b17.tflite", 272_029_376L,
+        "01d4d24526f5b8d582544d1c2c29e7822ac034bb962ad158eed90c1c3d3e202f"
     ),
     ModelFile(
-        "transformer/b3.onnx",
-        271_521_918L,
-        "0ead44d127f31f05295929704164a966d759fba93427af942ff65f5bb2582331"
+        "transformer/b18.tflite", 272_029_376L,
+        "e36aa0b16d4a3ac20c113cd53c96386a7925b20097d089662bb183c760986584"
     ),
     ModelFile(
-        "transformer/b4.onnx",
-        271_521_918L,
-        "a57365b060b551c834a3154fac102012bccc59ae3a1b1776e0693c56e82dd446"
+        "transformer/b19.tflite", 272_029_376L,
+        "598523b43e592ec31e85aed1e2de9ba59a94ff36ef4683be31fa9875e4a4c13c"
     ),
     ModelFile(
-        "transformer/b5.onnx",
-        271_521_918L,
-        "51527cdd3f08497142ac6140bc2f773269836bfab50457d8cfba75c9e9fb388c"
+        "transformer/b20.tflite", 272_029_376L,
+        "67ebb79f2848325691c224495aca3dd03379253d5496fce617ed6da5b74e4e61"
     ),
     ModelFile(
-        "transformer/b6.onnx",
-        271_521_918L,
-        "d9fc1c455e4376ba4284afc7cbfd1da3eef8c0fd19a75598b2bc0a85d2cec1a0"
+        "transformer/b21.tflite", 272_029_376L,
+        "fe5f140542081dc6e0098fa528465053447f6b94d6ba10d1ea17ba5e9532250a"
     ),
     ModelFile(
-        "transformer/b7.onnx",
-        271_521_918L,
-        "70641015c5520cbbf9c8921ce73874b32ea318f9d881df0686c67c99738acd69"
+        "transformer/b22.tflite", 272_029_376L,
+        "8e4ed0df1ef342d1f6fdd8321b192348e247e54b62a974228a16828fcc9a52cf"
     ),
     ModelFile(
-        "transformer/b8.onnx",
-        271_521_918L,
-        "418ea97588f2ee0c44c72a89a93bdba1650aede95870fbe513226b3471f85385"
+        "transformer/b23.tflite", 272_029_376L,
+        "cf5cea4889aacef52f1f3234f142d40108f915b0afc1f3a131214f5a6fbb917e"
     ),
     ModelFile(
-        "transformer/b9.onnx",
-        271_521_918L,
-        "32c2725dc099ebdf76de042f8cafb448896df6e3b33544d5276880c373faf7e7"
+        "transformer/b24.tflite", 272_029_376L,
+        "0c398d84eb54563cce4ed35c9a7d5065b715a380b9764d3e51d6036d7b37e454"
     ),
     ModelFile(
-        "transformer/first.onnx",
-        168_543_253L,
-        "ec3440fbd0fad3bf0f72325044c68c492f0aa3dcded820f9d894e1f861c4eb67"
+        "transformer/b25.tflite", 272_029_376L,
+        "cb007f8745803fa99b41e206f700bf24609e61e65751c1b6edfca83f44d2d6d4"
     ),
     ModelFile(
-        "transformer/head.onnx",
-        326_576L,
-        "ac6e5a216ca663f838afd83d9b0dbc69f8eead34d1fe7d516b0d1b13afc03abd"
+        "transformer/b26.tflite", 272_029_376L,
+        "1bb21fac878f64db0740752a223fa26c7f00133788fb1ba7053d23922313f6d2"
     ),
     ModelFile(
-        "transformer/text.onnx",
-        254_414_233L,
-        "c157acc240a9cc41ae31a0b2831665fa79b9ac8cd6811935daa64cd4b8b739dd"
+        "transformer/b27.tflite", 272_029_376L,
+        "b6683bd809838f3a01e0aaf472e71b5fef8cc1fd5a32368627926f9a256263d1"
     ),
     ModelFile(
-        "vae/decoder.onnx",
-        101_180_901L,
-        "56b4a44ad554633fc1e094cbac7ec59a100a57ce1e4d1f5b3243def0ee603068"
+        "transformer/first.tflite", 167_564_160L,
+        "1935a0c8d64c7bc464737982dc839a7195dc83c6ff976336dea81d9dc55448ce"
     ),
     ModelFile(
-        "vae/encoder.onnx",
-        77_240_263L,
-        "72c8c9e635740a993ee437701e6071c2400e82e91d7a22076e3c02461ed11941"
+        "transformer/head.tflite", 323_712L,
+        "305f8ef745d49f65e444701f497f1261c9206f127830d19768424f116cc63c8b"
+    ),
+    ModelFile(
+        "transformer/text.tflite", 249_298_816L,
+        "7ddfca7a4fba4fc26f9c5c0b4a1407f71a9a00551c3bdbb738b2e8c85ed9bdaa"
+    ),
+    ModelFile(
+        "vae/decoder.tflite", 101_208_384L,
+        "5c2735d10f0c305b474c8be4e6a11a1d01c338e0f7aede44e69838299dd5b311"
+    ),
+    ModelFile(
+        "vae/encoder.tflite", 77_261_696L,
+        "a9e099ce57d04a14dcb405441be328a5a137d60e6b39b08f0bdb21bbc5a34629"
     )
 )
 
 internal val qwenImageFiles = qwenEncoders + listOf(
     ModelFile(
-        "tokenizer/tokenizer.json",
-        11_422_654L,
-        "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        "transformer/b0.tflite", 136_768_000L,
+        "890e879682d68892ad8efe7d2aa022d7516817481f1763e30c9785abe3642613"
     ),
     ModelFile(
-        "transformer/b0.onnx",
-        126_147_235L,
-        "7f3fbc20ee11499ef81a057bad7357772aae56cd31510f196db8e25b482bbbd8"
+        "transformer/b1.tflite", 136_768_000L,
+        "4d73a308ac6e16da6f74e5d613d41db26e5b473f1c35f49e7e73a505e706b0ce"
     ),
     ModelFile(
-        "transformer/b1.onnx",
-        126_147_235L,
-        "92dbb71eda785d76aedbd298d682bd6eb510ed1309797664c530b6f8eef3d495"
+        "transformer/b2.tflite", 136_768_000L,
+        "d902c1dcec7a012b09ce44db9117bc75e3ddedb34a1a55beccf111685c106064"
     ),
     ModelFile(
-        "transformer/b10.onnx",
-        126_147_235L,
-        "71178f9a9e5b63b30a1de86d01d0b30fb9d9b378327f00001066ca9189cf0e2b"
+        "transformer/b3.tflite", 136_768_000L,
+        "f0fa04b6116a3c7a9fed4d62b0e07b426c95113b673e9dc7ef5c50ae86fe20d5"
     ),
     ModelFile(
-        "transformer/b11.onnx",
-        126_147_235L,
-        "e781f651c3932e5362c2053218ee31a06a9772ffa56e189db1571f69810eeeae"
+        "transformer/b4.tflite", 136_768_000L,
+        "ec2e3f5cf1854e91b208190e5538544d65966e31e5834ddda0a4bf1cc6029bbc"
     ),
     ModelFile(
-        "transformer/b12.onnx",
-        126_147_235L,
-        "7c2bf122db8822e7f4164116725dfd1254c4357ccd5058020f36a568b265e997"
+        "transformer/b5.tflite", 136_768_000L,
+        "0e6b1f11d1ff19d578216b86c3689c965cc8a4c678dce6a5bbf9172f757e6a2c"
     ),
     ModelFile(
-        "transformer/b13.onnx",
-        126_147_235L,
-        "3409cc7339bbd8427ee9ff10dd5539d582036b7dca6033de966745f988827bc9"
+        "transformer/b6.tflite", 136_768_000L,
+        "7dd751c6f963d7d167b119c4dfa16caf0f7195520ba346bbcc00f23e67ca9bf4"
     ),
     ModelFile(
-        "transformer/b14.onnx",
-        126_147_235L,
-        "e8fe4ced0d0e16487ed06cc354ad26bec558ac815c3b5f8b2ee1b7af0fdd2f0a"
+        "transformer/b7.tflite", 136_768_000L,
+        "ab6884cc129cc45184db9571c9b161a7eece96ea8f3f6c89351f383ebea6b5f5"
     ),
     ModelFile(
-        "transformer/b15.onnx",
-        126_147_235L,
-        "6931109814d6061428728305382d1e218e55b54a96ce1dee081a0a3cca0f35e3"
+        "transformer/b8.tflite", 136_768_000L,
+        "86cedfeb9a4541f2ee1330cff111b7dde4730f65afbc2e5a1803e0a4aaa6d0ac"
     ),
     ModelFile(
-        "transformer/b16.onnx",
-        126_147_235L,
-        "7f4cde931f7cb482507c0bb776dddcf5f6fb41a30c1bd77cbd6c3b9bc52f6c87"
+        "transformer/b9.tflite", 136_768_000L,
+        "e6039243f35873f919d906eb2acfe0663e00aed181e474f5d69570863c9bc773"
     ),
     ModelFile(
-        "transformer/b17.onnx",
-        126_147_235L,
-        "3edda8bb91061a925dabbc3651e4d5c2dcbaf05bc2417ef03f8ea2d28c9f7224"
+        "transformer/b10.tflite", 136_768_000L,
+        "e1d26a4c3ce58fd4545af1c3e27d3ff76211e47327cb57d6b33749e8110a68d4"
     ),
     ModelFile(
-        "transformer/b18.onnx",
-        126_147_235L,
-        "83486c874a5bf108542037c9d818a5ba7548d7a495a65d41748c22372d6f4c60"
+        "transformer/b11.tflite", 136_768_000L,
+        "761b4583b3ded000435037d68ea645d69f22db12ac50441d4093d4240d976953"
     ),
     ModelFile(
-        "transformer/b19.onnx",
-        126_147_235L,
-        "0686a70d8f86016a40c98214f2e6b295cc45cb59440516a45e1202f3fab61e6a"
+        "transformer/b12.tflite", 136_768_000L,
+        "790bf47e5b71336b5b216deeed8de955a7ebbb50bbfab037977efaf8049d0b30"
     ),
     ModelFile(
-        "transformer/b2.onnx",
-        126_147_235L,
-        "f4e53c0b9a2720fa8d9014bedd617b08585d9cc5fb74fd8886f9edf65c3ec1cb"
+        "transformer/b13.tflite", 136_768_000L,
+        "ea2e7020278502307cc5804f52457083ab4464320adaebb0a68b5f1a8ec67f9d"
     ),
     ModelFile(
-        "transformer/b20.onnx",
-        126_147_235L,
-        "73b670dbbd199d9e1dfaa052b69bdb368d9f474f8ad9198fdde14179af1a2c04"
+        "transformer/b14.tflite", 136_768_000L,
+        "76cce36f82e0f4d9fe3aadc1d3599a8fc534b593d8bc1eae687019d8a5d8bf24"
     ),
     ModelFile(
-        "transformer/b21.onnx",
-        126_147_235L,
-        "43687dbf06417989bbc3cba1cf1c9ea918dacaf3246f230fc660dff673209ae1"
+        "transformer/b15.tflite", 136_768_000L,
+        "04effb802abfc1f82e89b61f48132b016f56bdcdb367a236b5861a1acc2aaac1"
     ),
     ModelFile(
-        "transformer/b22.onnx",
-        126_147_235L,
-        "703412ede7bcfd5226e21afbd327c2fe80324388c04a3c6cfee7ad32925f9010"
+        "transformer/b16.tflite", 136_768_000L,
+        "9de129b5d6d4019ed410ecb10db2376df6f856c15736c90d0236b28e6c63536b"
     ),
     ModelFile(
-        "transformer/b23.onnx",
-        126_147_235L,
-        "b8b1b061a3a3697250a308d18aadbebf7c84aa792c416b5c9dde35e28798330a"
+        "transformer/b17.tflite", 136_768_000L,
+        "967206395050a5d3a4644da4dffe0f2b4f745e7c6e319545e13b653801116bfc"
     ),
     ModelFile(
-        "transformer/b24.onnx",
-        126_147_235L,
-        "4846def75e4c293a2e1c9639df115af5b64a593bd6b6c8967467eb917faa4896"
+        "transformer/b18.tflite", 136_768_000L,
+        "1478d9ee754d7356bbc31e2cd087e575aa6dfee4c71b872e747c2a0b21d37862"
     ),
     ModelFile(
-        "transformer/b25.onnx",
-        126_147_235L,
-        "f3fb859340cc1e8a6f01f690fd7bdf821b1750472712065517daa90d600668db"
+        "transformer/b19.tflite", 136_768_000L,
+        "579890a073a1e4c601d427050da1bdaf9fb808480ea2f4eb70547b3ebb43244e"
     ),
     ModelFile(
-        "transformer/b26.onnx",
-        126_147_235L,
-        "dac225dda3cf65fbfbec222b3e5481c7f5330f9464cc55b04d20ead636c80673"
+        "transformer/b20.tflite", 136_768_000L,
+        "e4e74c0eb55467355b32ac0c121a1ec9d80246e790e6a54a6acaaac7f2d615b1"
     ),
     ModelFile(
-        "transformer/b27.onnx",
-        126_147_235L,
-        "54c26c345fe6b4df7421c87415c9257ab997c3ddd5fbce7ad1ca40c490d0f4a5"
+        "transformer/b21.tflite", 136_768_000L,
+        "76d6e5dab924c5b93383cacd268498c622d3151fb0ad44e2db22de96782ce02c"
     ),
     ModelFile(
-        "transformer/b28.onnx",
-        126_147_235L,
-        "4a99473754e407341585e49e4ef4ec72d1108a72319448344cc9c131d3c7bd57"
+        "transformer/b22.tflite", 136_768_000L,
+        "876719f7834b49bb1885fa9d7ee37f7476c939ee3a91bbc658336defffd1f9fd"
     ),
     ModelFile(
-        "transformer/b29.onnx",
-        126_147_235L,
-        "347dc9ee14b104789bc69bf2cf1a47ec716fa56427eea55999e3a01ebaf973c8"
+        "transformer/b23.tflite", 136_768_000L,
+        "eac45d9d8878302c1ba212ba261cf2b454c738e683f47fa7551146c9e65eb549"
     ),
     ModelFile(
-        "transformer/b3.onnx",
-        126_147_235L,
-        "36559cab0ef70e299e97ac82dd235e6e90207d38f483962aeb67a0e345ad1dc4"
+        "transformer/b24.tflite", 136_768_000L,
+        "282e39d79e5b4a1d375e7b37a22de7e36bf39de8689b27d44089375036c40256"
     ),
     ModelFile(
-        "transformer/b30.onnx",
-        126_147_235L,
-        "c32413039f64d38d2ffdc825c0bc3b3542c41da99b5d1060ac0da7223c2ecdb3"
+        "transformer/b25.tflite", 136_768_000L,
+        "0a724de1a590561920acc8652f403efee05b4b3ab602f70a0bec38bf0d4ac630"
     ),
     ModelFile(
-        "transformer/b31.onnx",
-        126_147_235L,
-        "58cad02412193b72203b66277348e52ef82af57cd0ce4a2d5c69fd92df9a7501"
+        "transformer/b26.tflite", 136_768_000L,
+        "4c41cdb541e542dba30e0f5c22bd2b2ae0747436af007fefda736026c605f36d"
     ),
     ModelFile(
-        "transformer/b4.onnx",
-        126_147_235L,
-        "82c44b9e78f0d267d94aeeb3545a6f5b8924baa3caf1d2cd278fc0276209dbba"
+        "transformer/b27.tflite", 136_768_000L,
+        "11f6a32395a2531324d70275ede5613be4579f07a9a48f27f89f2d35f01316d1"
     ),
     ModelFile(
-        "transformer/b5.onnx",
-        126_147_235L,
-        "ee197ab546b4134b739d8876b8cad8191c3c59d755432e715ac52267fc3fccd8"
+        "transformer/b28.tflite", 136_768_000L,
+        "f18f53d508eb0fd74399f7a9bf3013e695cd9c32544c0a0cac33c1df2845ebf0"
     ),
     ModelFile(
-        "transformer/b6.onnx",
-        126_147_235L,
-        "6213eaaa7634589f52540cff7d6441ddc395266746ab7bdd58eaea0e8104d5a8"
+        "transformer/b29.tflite", 136_768_000L,
+        "6c8ed72a24249af98dc1b07b5bfa59d6d31d8216d96b0565e367f32fdcfe791b"
     ),
     ModelFile(
-        "transformer/b7.onnx",
-        126_147_235L,
-        "1c15fb19be054955df4f80795f3cce86067b68402ad8e9104f5621b66d120c9f"
+        "transformer/b30.tflite", 136_768_000L,
+        "f2d61563f1514209e533c9e858b5dd41de13783ee9a1bcf25804b622207ecb45"
     ),
     ModelFile(
-        "transformer/b8.onnx",
-        126_147_235L,
-        "945a038fc24c546c3115fc8c1c0f0a0238495ae7bc424aabb0caa7873ca649f9"
+        "transformer/b31.tflite", 136_768_000L,
+        "630298c03e4d94d18d7bb880ee864bda82bbcada212ff4115fee0fa6fff76f85"
     ),
     ModelFile(
-        "transformer/b9.onnx",
-        126_147_235L,
-        "dded91d716e3373f1eeed4cc8a86c79e77609dc320bd8a374f71dbce643ec966"
+        "transformer/head.tflite", 559_872L,
+        "c8cc07d21f4607833846d8ceffc7cba72ef3306ec35e56e6cfdad03f64eb886e"
     ),
     ModelFile(
-        "transformer/head.onnx",
-        541_644L,
-        "ad14597bc6a1f9b6d1b22189cc3f02b02e1dcb4e3f951f4b80885c2c49c43a57"
+        "transformer/step_embed.tflite", 204_083_648L,
+        "aa48252d993521479772765948287a5243093def660e40ec150b13dffa248b5b"
     ),
     ModelFile(
-        "transformer/step_embed.onnx",
-        239_603_458L,
-        "d6fdd5724733491ca74584a2becbbf5edb757816899aca19f82dbb5944a0ebd0"
-    ),
-    ModelFile(
-        "transformer/text_proj.onnx",
-        67_128_020L,
-        "fa3ede775ce17432fb0e44f4582c3333c6bbe0e63dd3af7f6eab2c186ae7ab13"
+        "transformer/text_proj.tflite", 67_161_344L,
+        "912e104ffb8391c3e472cf37f5232283fa52b379f609e4b6c544acfeecc7d37d"
     )
 )
 
 internal val qwenImageTurboFiles = qwenEncoders + listOf(
     ModelFile(
-        "tokenizer/tokenizer.json",
-        11_422_654L,
-        "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        "transformer/b0.tflite", 136_768_000L,
+        "a7ac6087a3fb37609fb4109336584c3d083dac6ce035805a767f249dcc5dd0a7"
     ),
     ModelFile(
-        "transformer/b0.onnx",
-        126_147_235L,
-        "b6ef97dd9daa35186d6af9df4425b965ebb1477c98f54f50b89ec3f778852f94"
+        "transformer/b1.tflite", 136_768_000L,
+        "3695677eb1ebf5c0e8aabb614a7eaf1e07ee1ef99228bc29e5491afb7e2ea965"
     ),
     ModelFile(
-        "transformer/b1.onnx",
-        126_147_235L,
-        "e77f08334980b76bb8408e9072e5ef5ca3649c9e4ffbbeaae493afd7a2599e97"
+        "transformer/b2.tflite", 136_768_000L,
+        "706023ed372514d4c05a04aab9fa4f4cb08ca0e5b2620e19e2d4efbab99c2aca"
     ),
     ModelFile(
-        "transformer/b10.onnx",
-        126_147_235L,
-        "67badcde9e22e23470f4073bec53fe6b3fe0f72f9c1193d3219156226f1de37b"
+        "transformer/b3.tflite", 136_768_000L,
+        "01afb4735a2a6e802dc5ff554747c88131635d9f3bc6ccd464967ece509dd9d4"
     ),
     ModelFile(
-        "transformer/b11.onnx",
-        126_147_235L,
-        "8973db6d86c72e82de1f4c5b8d78aef736579909539fd36cc9c603c274fb8c8d"
+        "transformer/b4.tflite", 136_768_000L,
+        "3bf8b35c3421243d3f57c51811a2b4d82f77c6a6b27b1e828609d1fac035ffcb"
     ),
     ModelFile(
-        "transformer/b12.onnx",
-        126_147_235L,
-        "79b9a5e1f5d00b20479deb4f2ad47ee5729d085083c530ca283615c51ce787a2"
+        "transformer/b5.tflite", 136_768_000L,
+        "1789a5c894d7e6e0d21b77ca957d2f2fc367b20e22afbdd590620271773aaac5"
     ),
     ModelFile(
-        "transformer/b13.onnx",
-        126_147_235L,
-        "5454d78a8c64db560c282e5d9bc70ad0d37102e0b286c3752308bd72085267b2"
+        "transformer/b6.tflite", 136_768_000L,
+        "b899fecfe3f0b76177930eac61eecd439f3f7eab03a093421fc3ecc6c73bb900"
     ),
     ModelFile(
-        "transformer/b14.onnx",
-        126_147_235L,
-        "23c586a2c00e0c846a0a21cdb9992a21856e70de5b27f13ca17fb253379334ae"
+        "transformer/b7.tflite", 136_768_000L,
+        "6fc0d29c2b41173e7891a9a3fb0c9386210cd48df2064d9aa7d9020e065a01e3"
     ),
     ModelFile(
-        "transformer/b15.onnx",
-        126_147_235L,
-        "4bd3fb2f50f059d37c96b22bd35cf451e9dea43cb3928623f3b81a73af054c32"
+        "transformer/b8.tflite", 136_768_000L,
+        "06749caa8ad0b7ed6b7f765b3fdc6b129527b49de5e6d1ae012b9475deb0d581"
     ),
     ModelFile(
-        "transformer/b16.onnx",
-        126_147_235L,
-        "3d5054eb38383cf6d781b0d0c2c94477461017d30628c06e944100bc2647e326"
+        "transformer/b9.tflite", 136_768_000L,
+        "69512bbd641b55f38e83df1567d428bf8ce7c64d780fbb7e44350dfc120c6d21"
     ),
     ModelFile(
-        "transformer/b17.onnx",
-        126_147_235L,
-        "dc445a74ea2f4dea180f02fc08f79ad799aaaab816c990a0a0eea3e5df50533a"
+        "transformer/b10.tflite", 136_768_000L,
+        "7515fa20a512dc5b5f16d3fcaecac9ff9eccc067852380cf3779ae217ae881be"
     ),
     ModelFile(
-        "transformer/b18.onnx",
-        126_147_235L,
-        "2ad67cd5f3a1218731b4ce1df5b8929d7ac20706a3b1d17badd1ccd6e9053665"
+        "transformer/b11.tflite", 136_768_000L,
+        "12ab92d08525821806277c83571b6de4d63f86fad734bc1494233df16ece57ef"
     ),
     ModelFile(
-        "transformer/b19.onnx",
-        126_147_235L,
-        "971bd75a911d8c3655b87a00a18d91a483bae041b53755189c041517d22ffa34"
+        "transformer/b12.tflite", 136_768_000L,
+        "c1503771f3421f334a422463d10f72f4442b79b33f0dc96e72d2cd8ba3e68dc6"
     ),
     ModelFile(
-        "transformer/b2.onnx",
-        126_147_235L,
-        "c51e43f813b2c4a8ee73846cd14d15a1239855d6a2afd9be4673b0310d98ff5c"
+        "transformer/b13.tflite", 136_768_000L,
+        "39cf0dfb4d52e01c46b037b84867786c17d1e6fc904a90568f984dd030e51228"
     ),
     ModelFile(
-        "transformer/b20.onnx",
-        126_147_235L,
-        "a6e1194837fa30f33209824edadb919ba9d74d2efb873bc4952ad8bd929f2c83"
+        "transformer/b14.tflite", 136_768_000L,
+        "0bf910e03af2f6c5d510cc6d9f15d029ba1c4b6c74f08606c775f1fbe81bc841"
     ),
     ModelFile(
-        "transformer/b21.onnx",
-        126_147_235L,
-        "91b071e903de6382b4d407bbd3642c4b77bfd881c56d0b63e2d7e31184a6f26a"
+        "transformer/b15.tflite", 136_768_000L,
+        "dbdb59492e12ccf5a5875fd1f268c1f2ad6099961a92d5a3e8d0a7f117c03009"
     ),
     ModelFile(
-        "transformer/b22.onnx",
-        126_147_235L,
-        "bf690c4b57eab1e9a1dd3cef086c587633b134ac990bdf40cc900d37c0d26dfd"
+        "transformer/b16.tflite", 136_768_000L,
+        "a7d266e0ee2d39c43aa89e9574762a35be9a16a87adbbe08d1f1a4bb5f8aa40b"
     ),
     ModelFile(
-        "transformer/b23.onnx",
-        126_147_235L,
-        "07ba1c2529d16e795eb87258ab533fe16937b5659b320732bef0f5a778c743db"
+        "transformer/b17.tflite", 136_768_000L,
+        "a0456e8aeb90b991b165d3d79b0f272ef15121073d55d3e76e90ea59e0a4730d"
     ),
     ModelFile(
-        "transformer/b24.onnx",
-        126_147_235L,
-        "57df063ae833a8420c74dc33f1160c6294702f78283e6646611bcb1d2beee593"
+        "transformer/b18.tflite", 136_768_000L,
+        "2ef52f5b4b1110858fd23f13278e9491256cd4e59ce645000e31bff699febc00"
     ),
     ModelFile(
-        "transformer/b25.onnx",
-        126_147_235L,
-        "0032897cb958170c338d3472e5c08da8941eef0c62936b3445b0df9dd69dd187"
+        "transformer/b19.tflite", 136_768_000L,
+        "252d0d35b4c3721a3d092b5300ca7357d8f7048cae3a44bfa4211ae7cc899cb1"
     ),
     ModelFile(
-        "transformer/b26.onnx",
-        126_147_235L,
-        "27b20a3f4ededff4c34445c4b1fde51d9d8fa5b31353ba72cdf0ba83e20c1126"
+        "transformer/b20.tflite", 136_768_000L,
+        "5e44e1c489dbdf631875fc4bb0375b103ede9f1a8b2224c82c04050938bacfad"
     ),
     ModelFile(
-        "transformer/b27.onnx",
-        126_147_235L,
-        "ab7661f9be41dfc92adc3af5ac41186fb5f3519ce76197d06b13af3139256c78"
+        "transformer/b21.tflite", 136_768_000L,
+        "6db0cff5d0af7d948b3b1082b0a657b952bfb042079129af301117833c8a5772"
     ),
     ModelFile(
-        "transformer/b28.onnx",
-        126_147_235L,
-        "1d0148fe086f2739d1cdb5d3eebfe152ce63ec1d25d04fec28faf646d1fb0f91"
+        "transformer/b22.tflite", 136_768_000L,
+        "473906ebada05e222ee91124c9cfcf403042d51f07e96ffcd6716e2ff9def2f4"
     ),
     ModelFile(
-        "transformer/b29.onnx",
-        126_147_235L,
-        "415eca704a15198cc7efce2fcd47253ac70e30c1f8c9d150cd398c9f8d157cfd"
+        "transformer/b23.tflite", 136_768_000L,
+        "19b20c6973660a46f74feb9fce31e12a2c643dc754020a0e8d20c8e5fa78f901"
     ),
     ModelFile(
-        "transformer/b3.onnx",
-        126_147_235L,
-        "4a271b06a0c66601102c3f2e8dc4e043526ca167565968c7ecb059fa89465aa6"
+        "transformer/b24.tflite", 136_768_000L,
+        "9c3e00ac31dcdcee65e6e395b9342f031ce1796119c01834c9aa0ddc7c66cd3e"
     ),
     ModelFile(
-        "transformer/b30.onnx",
-        126_147_235L,
-        "9c07321e400b6dcbe40356810619e9949de229614afbc772529da74799be8f47"
+        "transformer/b25.tflite", 136_768_000L,
+        "9f319b2f335263302fe683fa3c579525078edc66af87797cba8f4ca6eca26106"
     ),
     ModelFile(
-        "transformer/b31.onnx",
-        126_147_235L,
-        "8c570a2b97b3654fc97b6b4c284c844e8b9f8a9c7ec90d6c528703a905b3e428"
+        "transformer/b26.tflite", 136_768_000L,
+        "fd171d16410cd637f1ff4bf73208bbd393f0150585c8d0fee700ee3ff6d970eb"
     ),
     ModelFile(
-        "transformer/b4.onnx",
-        126_147_235L,
-        "6815a7a311eca7a160a7a1655190ddce38ef995566e55221f81aaa7d877e824a"
+        "transformer/b27.tflite", 136_768_000L,
+        "b935c198f10d0e8912d080b2dc322d9eef763729440a1f701671f4db6528ab54"
     ),
     ModelFile(
-        "transformer/b5.onnx",
-        126_147_235L,
-        "99df4e271f29d67b19dd998837af172acb14b7fa683a75037d6df670db6e0206"
+        "transformer/b28.tflite", 136_768_000L,
+        "03f4a26718e7b5ecf3233963df1ffcb93105edd6367fb53011b1ccaa5a403f39"
     ),
     ModelFile(
-        "transformer/b6.onnx",
-        126_147_235L,
-        "862e0b6a1a1a0031461cb17337c7b21ad9fcc357f6d092397a867b63e2ff3599"
+        "transformer/b29.tflite", 136_768_000L,
+        "257e54f4f914ca501e87bcd3d8f352ec25dae5cc7ca75649473a3ef1942b1fd9"
     ),
     ModelFile(
-        "transformer/b7.onnx",
-        126_147_235L,
-        "cf5042702dd8a2e59713ebe0ea9288aa9022d0dbf6c549edc0865ae2eadd6bb1"
+        "transformer/b30.tflite", 136_768_000L,
+        "74ee76d44226a1aca0506a2502765e7c8fedac55feeeb3cd17030d7bcbdcc229"
     ),
     ModelFile(
-        "transformer/b8.onnx",
-        126_147_235L,
-        "5a076d256285edfa4aab5fbafbdc08237e2c17bf80f7065ab4c24f0bfb200140"
+        "transformer/b31.tflite", 136_768_000L,
+        "e7a13da58c0410aac30cb39f5cf4d19329cb9356c0003af6381d6e1084fd868d"
     ),
     ModelFile(
-        "transformer/b9.onnx",
-        126_147_235L,
-        "f891afbf80244c3485bca6b8f087df64d760038fddf8250cef543f4199912e1a"
+        "transformer/head.tflite", 559_872L,
+        "8b4d4eb4c7c790515359a097f4aa8c0c947dc41ae86a438f3cadaf43aaed0b10"
     ),
     ModelFile(
-        "transformer/head.onnx",
-        541_644L,
-        "53e1642ce41e3fab1d57b6e1e9a90ed35267fc7cfc1f9485c753a5e971c0141a"
+        "transformer/step_embed.tflite", 204_083_648L,
+        "0c5a0ddc91a1f11d637077c91b52e03fccb8bebe991e7951c14cde7e17c9974e"
     ),
     ModelFile(
-        "transformer/step_embed.onnx",
-        239_603_458L,
-        "98db95140aba13afac7a3f173ada43f3c7025731fd808053cda269ab6e40acef"
-    ),
-    ModelFile(
-        "transformer/text_proj.onnx",
-        67_128_020L,
-        "9f8e8e60228acde23bb33758d58b8e4c5a058868879406a53c709ae28af1191c"
+        "transformer/text_proj.tflite", 67_161_344L,
+        "3f751a03d3dd98339dfbfe838f0a2aada6cddb368b1f1778c01355bcc20c5805"
     )
 )

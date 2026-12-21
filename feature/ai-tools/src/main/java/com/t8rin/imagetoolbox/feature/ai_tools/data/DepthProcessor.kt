@@ -17,10 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.data
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
-import ai.onnxruntime.TensorInfo
 import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Canvas
@@ -41,12 +37,11 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.DepthParams
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel.Type
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
-import com.t8rin.neural_tools.runCancellable
+import com.t8rin.neural_tools.LiteRtSession
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
-import java.nio.FloatBuffer
 import javax.inject.Inject
 import kotlin.math.PI
 import kotlin.math.abs
@@ -67,7 +62,7 @@ internal class DepthProcessor @Inject constructor(
     private var cachedDepthMap: CachedDepthMap? = null
 
     suspend fun process(
-        session: OrtSession?,
+        session: LiteRtSession?,
         model: NeuralModel,
         source: Bitmap,
         params: NeuralParams,
@@ -76,12 +71,9 @@ internal class DepthProcessor @Inject constructor(
         service.track(
             action = {
                 reportProgress(listener, 0)
-                val depth = params.customDepthMap?.let { loadDepthMap(it) }
-                    ?: inferDepth(
-                        session = requireNotNull(session),
-                        model = model,
-                        source = source
-                    )
+                val depth = if (params.customDepthMap != null) {
+                    loadDepthMap(params.customDepthMap)
+                } else inferDepth(requireNotNull(session), model, source)
                 reportProgress(listener, 1)
                 renderEffect(
                     source = source,
@@ -187,169 +179,85 @@ internal class DepthProcessor @Inject constructor(
     }
 
     private suspend fun inferDepth(
-        session: OrtSession,
+        session: LiteRtSession,
         model: NeuralModel,
         source: Bitmap
-    ): DepthField = coroutineScope {
-        val inputName = session.inputNames.firstOrNull()
-            ?: error("Depth model has no input tensor")
-        val inputSpec = depthInputSpec(session, inputName, model)
-        val input = prepareInput(source, inputSpec)
-
+    ): DepthField {
+        val size = requireNotNull(model.fixedTileSize)
+        val contract = requireNotNull(model.depthOutputContract)
+        val input = prepareInput(source, size, contract)
         try {
-            val values = normalizedInput(input.bitmap)
-            val shape = inputSpec.tensorShape(input.bitmap)
-
-            OnnxTensor.createTensor(
-                OrtEnvironment.getEnvironment(),
-                FloatBuffer.wrap(values),
-                shape
-            ).use { tensor ->
-                session.runCancellable(mapOf(inputName to tensor)).use { result ->
-                    val outputIndex = session.outputNames
-                        .indexOfFirst { it in DEPTH_OUTPUT_NAMES }
-                        .takeIf { it >= 0 }
-                        ?: 0
-                    val depthValues = flattenFloatOutput(result[outputIndex].value)
-                    check(depthValues.size == input.bitmap.width * input.bitmap.height) {
-                        "Unexpected depth output size ${depthValues.size}, " +
-                                "expected ${input.bitmap.width * input.bitmap.height}"
-                    }
-                    if (
-                        inputSpec.outputContract ==
-                        DepthOutputContract.DirectWithSky
-                    ) {
-                        val skyIndex = result.size() - 1
-                        val skyValues = flattenFloatOutput(result[skyIndex].value)
-                        check(skyValues.size == depthValues.size) {
-                            "Unexpected sky output size ${skyValues.size}, " +
-                                    "expected ${depthValues.size}"
-                        }
-                        applySkyDepth(depthValues, skyValues)
-                    } else if (
-                        inputSpec.outputContract == DepthOutputContract.Direct
-                    ) {
-                        val confidenceIndex = session.outputNames.indexOf("confidence")
-                        if (confidenceIndex >= 0) {
-                            val confidence = flattenFloatOutput(
-                                result[confidenceIndex].value
-                            )
-                            if (confidence.size == depthValues.size) {
-                                suppressUncertainBackground(
-                                    depth = depthValues,
-                                    confidence = confidence,
-                                    width = input.bitmap.width,
-                                    height = input.bitmap.height
-                                )
-                            }
-                        }
-                    }
-                    cropDepth(depthValues, input).also { depth ->
-                        normalizeDepth(
-                            values = depth.values,
-                            directDepth = inputSpec.outputContract !=
-                                    DepthOutputContract.Disparity
-                        )
-                    }
+            val values = session.run(normalizedInput(input.bitmap))
+            val pixels = size * size
+            val direct = contract != DepthOutputContract.Disparity
+            val depth = if (direct && values.size != pixels) {
+                check(values.size == pixels * 2)
+                val depth = if (model.channelsFirstOutput) values.copyOfRange(0, pixels)
+                else FloatArray(pixels) { values[it * 2] }
+                val extra = if (model.channelsFirstOutput) values.copyOfRange(pixels, values.size)
+                else FloatArray(pixels) { values[it * 2 + 1] }
+                if (contract == DepthOutputContract.DirectWithSky) {
+                    applySkyDepth(depth, extra)
+                } else {
+                    suppressUncertainBackground(depth, extra, size, size)
                 }
+                depth
+            } else {
+                check(values.size == pixels && contract != DepthOutputContract.DirectWithSky)
+                values
+            }
+            return cropDepth(depth, input).also {
+                normalizeDepth(it.values, directDepth = direct)
             }
         } finally {
             if (input.bitmap !== source) input.bitmap.recycle()
         }
     }
 
-    private fun depthInputSpec(
-        session: OrtSession,
-        inputName: String,
-        model: NeuralModel
-    ): DepthInputSpec {
-        val shape = (session.inputInfo[inputName]?.info as? TensorInfo)?.shape
-            ?: error("Depth model input is not a tensor")
-        check(shape.size == 4 || shape.size == 5) {
-            "Unsupported depth input rank ${shape.size}"
-        }
-
-        return DepthInputSpec(
-            rank = shape.size,
-            fixedWidth = shape.last().takeIf { it > 0 }?.toInt(),
-            fixedHeight = shape[shape.lastIndex - 1].takeIf { it > 0 }?.toInt(),
-            outputContract = model.depthOutputContract
-                ?: error("Unknown depth output contract for ${model.name}")
-        )
-    }
-
     private fun prepareInput(
         source: Bitmap,
-        spec: DepthInputSpec
+        size: Int,
+        contract: DepthOutputContract
     ): InputFrame {
-        val fixedWidth = spec.fixedWidth
-        val fixedHeight = spec.fixedHeight
-
-        if (fixedWidth != null && fixedHeight != null) {
-            val scale = min(
-                fixedWidth / source.width.toFloat(),
-                fixedHeight / source.height.toFloat()
-            )
-            val contentWidth = (source.width * scale).roundToInt().coerceIn(1, fixedWidth)
-            val contentHeight = (source.height * scale).roundToInt().coerceIn(1, fixedHeight)
-            val left = (fixedWidth - contentWidth) / 2
-            val top = (fixedHeight - contentHeight) / 2
-            val scaled = source.scale(contentWidth, contentHeight)
-            val bitmap = createBitmap(fixedWidth, fixedHeight).apply {
-                density = source.density
-                val shader = BitmapShader(
-                    scaled,
-                    Shader.TileMode.CLAMP,
-                    Shader.TileMode.CLAMP
-                ).apply {
-                    setLocalMatrix(Matrix().apply {
-                        setTranslate(left.toFloat(), top.toFloat())
-                    })
-                }
-                Canvas(this).drawRect(
-                    0f,
-                    0f,
-                    fixedWidth.toFloat(),
-                    fixedHeight.toFloat(),
-                    Paint(Paint.FILTER_BITMAP_FLAG).apply { this.shader = shader }
-                )
-            }
-            if (scaled !== source) scaled.recycle()
-
-            return InputFrame(
-                bitmap = bitmap,
-                contentLeft = left,
-                contentTop = top,
-                contentWidth = contentWidth,
-                contentHeight = contentHeight,
-                edgeInset = if (
-                    spec.outputContract == DepthOutputContract.DirectWithSky
-                ) {
-                    MONO_EDGE_INSET
-                } else 0
-            )
-        }
-
-        val size = depthInputSize(
-            width = source.width,
-            height = source.height,
-            maxSide = if (
-                spec.outputContract == DepthOutputContract.Disparity
-            ) DA2_INPUT_MAX_SIDE else DA3_INPUT_MAX_SIDE
+        val scale = min(
+            size / source.width.toFloat(),
+            size / source.height.toFloat()
         )
-        val bitmap = if (source.width == size.width && source.height == size.height) {
-            source
-        } else {
-            source.scale(size.width, size.height)
+        val contentWidth = (source.width * scale).roundToInt().coerceIn(1, size)
+        val contentHeight = (source.height * scale).roundToInt().coerceIn(1, size)
+        val left = (size - contentWidth) / 2
+        val top = (size - contentHeight) / 2
+        val scaled = source.scale(contentWidth, contentHeight)
+        val bitmap = createBitmap(size, size).apply {
+            density = source.density
+            val shader = BitmapShader(
+                scaled,
+                Shader.TileMode.CLAMP,
+                Shader.TileMode.CLAMP
+            ).apply {
+                setLocalMatrix(Matrix().apply {
+                    setTranslate(left.toFloat(), top.toFloat())
+                })
+            }
+            Canvas(this).drawRect(
+                0f,
+                0f,
+                size.toFloat(),
+                size.toFloat(),
+                Paint(Paint.FILTER_BITMAP_FLAG).apply { this.shader = shader }
+            )
         }
+        if (scaled !== source) scaled.recycle()
 
         return InputFrame(
             bitmap = bitmap,
-            contentLeft = 0,
-            contentTop = 0,
-            contentWidth = bitmap.width,
-            contentHeight = bitmap.height,
-            edgeInset = 0
+            contentLeft = left,
+            contentTop = top,
+            contentWidth = contentWidth,
+            contentHeight = contentHeight,
+            edgeInset = if (contract == DepthOutputContract.DirectWithSky) {
+                minOf(MONO_EDGE_INSET, (minOf(contentWidth, contentHeight) - 1) / 2)
+            } else 0
         )
     }
 
@@ -392,38 +300,14 @@ internal class DepthProcessor @Inject constructor(
         FloatArray(planeSize * 3).also { input ->
             pixels.forEachIndexed { index, color ->
                 ensureActive()
-                input[index] = (Color.red(color) / 255f - IMAGE_MEAN[0]) / IMAGE_STD[0]
-                input[planeSize + index] =
+                val start = index * 3
+                input[start] = (Color.red(color) / 255f - IMAGE_MEAN[0]) / IMAGE_STD[0]
+                input[start + 1] =
                     (Color.green(color) / 255f - IMAGE_MEAN[1]) / IMAGE_STD[1]
-                input[planeSize * 2 + index] =
+                input[start + 2] =
                     (Color.blue(color) / 255f - IMAGE_MEAN[2]) / IMAGE_STD[2]
             }
         }
-    }
-
-    private fun flattenFloatOutput(value: Any): FloatArray {
-        val size = countFloatValues(value)
-        val output = FloatArray(size)
-        var index = 0
-
-        fun append(item: Any?) {
-            when (item) {
-                is FloatArray -> item.copyInto(output, index).also { index += item.size }
-                is Array<*> -> item.forEach(::append)
-                is Number -> output[index++] = item.toFloat()
-                else -> error("Unsupported depth output ${item?.javaClass}")
-            }
-        }
-
-        append(value)
-        return output
-    }
-
-    private fun countFloatValues(value: Any?): Int = when (value) {
-        is FloatArray -> value.size
-        is Array<*> -> value.sumOf(::countFloatValues)
-        is Number -> 1
-        else -> error("Unsupported depth output ${value?.javaClass}")
     }
 
     private fun normalizeDepth(
@@ -1156,40 +1040,6 @@ internal class DepthProcessor @Inject constructor(
         return x * x * (3f - 2f * x)
     }
 
-    private fun depthInputSize(
-        width: Int,
-        height: Int,
-        maxSide: Int
-    ): InputSize {
-        val scale = maxSide / max(width, height).toFloat()
-
-        fun aligned(value: Int): Int = ((value * scale / MODEL_ALIGNMENT).roundToInt() *
-                MODEL_ALIGNMENT).coerceIn(MODEL_ALIGNMENT, maxSide)
-
-        return InputSize(
-            width = aligned(width),
-            height = aligned(height)
-        )
-    }
-
-    private data class InputSize(
-        val width: Int,
-        val height: Int
-    )
-
-    private data class DepthInputSpec(
-        val rank: Int,
-        val fixedWidth: Int?,
-        val fixedHeight: Int?,
-        val outputContract: DepthOutputContract
-    ) {
-        fun tensorShape(bitmap: Bitmap): LongArray = if (rank == 5) {
-            longArrayOf(1, 1, 3, bitmap.height.toLong(), bitmap.width.toLong())
-        } else {
-            longArrayOf(1, 3, bitmap.height.toLong(), bitmap.width.toLong())
-        }
-    }
-
     private data class InputFrame(
         val bitmap: Bitmap,
         val contentLeft: Int,
@@ -1335,10 +1185,7 @@ internal class DepthProcessor @Inject constructor(
     private companion object {
         val DEPTH_OUTPUT_NAMES = setOf("predicted_depth", "depth", "output")
         const val TOTAL_STEPS = 2
-        const val MODEL_ALIGNMENT = 14
-        const val DA2_INPUT_MAX_SIDE = 518
-        const val DA3_INPUT_MAX_SIDE = 504
-        const val CUSTOM_DEPTH_MAP_MAX_SIDE = DA2_INPUT_MAX_SIDE
+        const val CUSTOM_DEPTH_MAP_MAX_SIDE = 518
         const val DEPTH_PERCENTILE = 0.02f
         const val MIN_VALID_DEPTH = 1e-6f
         const val MONO_EDGE_INSET = 7

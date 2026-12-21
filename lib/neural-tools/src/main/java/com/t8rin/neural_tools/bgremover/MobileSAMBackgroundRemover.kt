@@ -17,15 +17,15 @@
 
 package com.t8rin.neural_tools.bgremover
 
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
+import android.os.CancellationSignal
 import com.t8rin.neural_tools.DownloadProgress
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.flowOn
 
 internal object MobileSAMBackgroundRemover : GenericBackgroundRemover(
-    path = "mobile_sam/mobile_sam_image_encoder.onnx",
+    path = "mobile_sam/mobile_sam_image_encoder.tflite",
     trainedSize = 1024
 ) {
     override fun checkModel(): Boolean = MobileSAM.isDownloaded().also { _isDownloaded.value = it }
@@ -38,8 +38,7 @@ internal object MobileSAMBackgroundRemover : GenericBackgroundRemover(
 
     override fun removeBackground(
         image: Bitmap,
-        modelPath: String,
         trainedSize: Int?,
-        runOptions: OrtSession.RunOptions?
-    ): Bitmap = MobileSAM.autoRemove(image, runOptions)
+        cancellation: CancellationSignal?
+    ): Bitmap = MobileSAM.autoRemove(image, cancellation)
 }

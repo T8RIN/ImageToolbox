@@ -19,7 +19,11 @@ package com.t8rin.imagetoolbox.instrumentation
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import android.net.Uri
+import androidx.core.graphics.createBitmap
 import androidx.test.platform.app.InstrumentationRegistry
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
@@ -34,13 +38,17 @@ import com.t8rin.imagetoolbox.feature.compression_lab.presentation.screenLogic.C
 import com.t8rin.imagetoolbox.feature.compression_lab.presentation.screenLogic.CompressionSearchMode
 import com.t8rin.imagetoolbox.feature.svg_tools.data.AndroidSvgManager
 import com.t8rin.imagetoolbox.feature.svg_tools.domain.SvgParams
+import com.t8rin.neural_tools.svg.UnlimitedSvg
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import java.io.ByteArrayInputStream
 import java.util.concurrent.ConcurrentHashMap
@@ -164,6 +172,41 @@ class CompressionAndSvgRegressionTest {
             }
         } finally {
             withContext(Dispatchers.Main) { lifecycle.destroy() }
+            image.recycle()
+        }
+    }
+
+    @Test
+    fun unlimitedSvgCanRestartAfterCancellingTokenGeneration() = runBlocking {
+        assumeTrue("Install Unlimited SVG first", UnlimitedSvg.model.remainingBytes.value == 0L)
+        val image = createBitmap(512, 512)
+        image.eraseColor(Color.WHITE)
+        Canvas(image).drawCircle(256f, 256f, 166f, Paint().apply { color = Color.RED })
+        try {
+            val job = launch(Dispatchers.Default) {
+                UnlimitedSvg.trace(image) { if (it == 2) cancel() }
+            }
+            job.join()
+            assertTrue(job.isCancelled)
+            val context = InstrumentationRegistry.getInstrumentation().targetContext
+            val manager = AndroidSvgManager(context, testProxy { _, _ -> image }, TestDispatchers)
+            var tokens = 0
+            var outputs = 0
+            manager.convertToSvg(
+                imageUris = listOf("circle"),
+                params = SvgParams.Default.copy(useUnlimitedSvg = true),
+                onFailure = { throw it },
+                onTraceProgress = { step -> assertEquals(tokens++, step) }
+            ) { _, data ->
+                val document = DocumentBuilderFactory.newInstance().newDocumentBuilder()
+                    .parse(ByteArrayInputStream(data))
+                assertEquals("svg", document.documentElement.tagName)
+                assertTrue(document.getElementsByTagName("path").length > 0)
+                outputs++
+            }
+            assertTrue(tokens > 2)
+            assertEquals(1, outputs)
+        } finally {
             image.recycle()
         }
     }

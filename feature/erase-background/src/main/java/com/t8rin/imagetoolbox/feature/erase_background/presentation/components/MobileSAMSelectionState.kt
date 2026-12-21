@@ -24,7 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.neural_tools.bgremover.MobileSAM
-import com.t8rin.neural_tools.withCancellableRunOptions
+import com.t8rin.neural_tools.withCancellableInference
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -75,7 +75,7 @@ internal class MobileSAMSelectionState(
         var created: MobileSAM.Session? = null
         try {
             withContext(Dispatchers.Default) {
-                created = withCancellableRunOptions(onCancellation = MobileSAM.Session::close) {
+                created = withCancellableInference(onCancellation = MobileSAM.Session::close) {
                     MobileSAM.openSession(source, it)
                 }
             }
@@ -133,10 +133,10 @@ internal class MobileSAMSelectionState(
         try {
             val result = withContext(Dispatchers.Default) {
                 mutex.withLock {
-                    withCancellableRunOptions(onCancellation = Bitmap::recycle) {
+                    withCancellableInference(onCancellation = Bitmap::recycle) {
                         current.segment(
                             points = selectedPoints,
-                            runOptions = it,
+                            cancellation = it,
                             outputImage = previewSource
                         )
                     }
@@ -165,7 +165,7 @@ internal class MobileSAMSelectionState(
         return try {
             withContext(Dispatchers.Default) {
                 mutex.withLock {
-                    withCancellableRunOptions(onCancellation = Bitmap::recycle) {
+                    withCancellableInference(onCancellation = Bitmap::recycle) {
                         current.segment(selectedPoints, it)
                     }
                 }

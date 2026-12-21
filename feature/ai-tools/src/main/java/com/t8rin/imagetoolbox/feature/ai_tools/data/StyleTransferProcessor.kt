@@ -17,10 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.data
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
-import ai.onnxruntime.TensorInfo
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -34,8 +30,10 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralConstants
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
-import com.t8rin.neural_tools.runCancellable
+import com.t8rin.neural_tools.LiteRtSession
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.flowOn
@@ -43,9 +41,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
-import java.nio.FloatBuffer
 import java.security.MessageDigest
 import javax.inject.Inject
 
@@ -57,12 +52,11 @@ internal class StyleTransferProcessor @Inject constructor(
 ) : DispatchersHolder by dispatchersHolder {
 
     private val mutex = Mutex()
-    private val environment = OrtEnvironment.getEnvironment()
 
-    private var predictionSession: OrtSession? = null
-    private var transformSession: OrtSession? = null
+    private var predictionSession: LiteRtSession? = null
+    private var transformSession: LiteRtSession? = null
     private var sessionModel: StyleTransferModel? = null
-    private var cachedStyleData: List<FloatArray>? = null
+    private var cachedStyleData: Pair<String, FloatArray>? = null
 
     private val modelsDir: File
         get() = File(context.filesDir, NeuralConstants.DIR).apply(File::mkdirs)
@@ -131,34 +125,15 @@ internal class StyleTransferProcessor @Inject constructor(
             }
             val preparedContent = content.scaledForInference(maxSize)
             val result = try {
-                when (styleModel) {
-                    StyleTransferModel.Arbitrary -> processArbitrary(
-                        content = preparedContent,
-                        styleUri = styleUri,
-                        prediction = prediction,
-                        transformer = transformer,
-                        amount = amount,
-                        listener = listener
-                    )
-
-                    StyleTransferModel.MicroAst -> processMicroAst(
-                        content = preparedContent,
-                        styleUri = styleUri,
-                        prediction = prediction,
-                        transformer = transformer,
-                        amount = amount,
-                        listener = listener
-                    )
-
-                    StyleTransferModel.AesFa -> processAesFa(
-                        content = preparedContent,
-                        styleUri = styleUri,
-                        prediction = prediction,
-                        transformer = transformer,
-                        amount = amount,
-                        listener = listener
-                    )
-                }
+                transform(
+                    content = preparedContent,
+                    styleUri = styleUri,
+                    model = styleModel,
+                    prediction = prediction,
+                    transformer = transformer,
+                    amount = amount,
+                    listener = listener
+                )
             } finally {
                 if (preparedContent !== content) preparedContent.recycle()
             }
@@ -182,326 +157,86 @@ internal class StyleTransferProcessor @Inject constructor(
         cachedStyleData = null
     }
 
-    private suspend fun processArbitrary(
+    private suspend fun transform(
         content: Bitmap,
         styleUri: String,
-        prediction: OrtSession,
-        transformer: OrtSession,
+        model: StyleTransferModel,
+        prediction: LiteRtSession,
+        transformer: LiteRtSession,
         amount: Float,
         listener: AiProgressListener
     ): Bitmap? {
-        val styleEmbedding = getStyleData(styleUri, STYLE_IMAGE_SIZE) { style ->
-            listOf(predictStyle(prediction, style.scaledForPrediction(STYLE_IMAGE_SIZE)))
-        }?.single() ?: return null.also {
-            listener.onError(context.getString(R.string.style_image_not_selected))
-        }
-        val mixedEmbedding = if (amount >= 1f) {
-            styleEmbedding
-        } else {
-            val preparedContent = content.scaledForPrediction(STYLE_IMAGE_SIZE)
-            val contentEmbedding = try {
-                predictStyle(prediction, preparedContent)
-            } finally {
-                if (preparedContent !== content) preparedContent.recycle()
+        val arbitrary = model == StyleTransferModel.Arbitrary
+        val normalize = model == StyleTransferModel.AesFa
+        val style = cachedStyleData?.takeIf { it.first == styleUri }?.second ?: run {
+            val source = if (arbitrary) {
+                imageGetter.getImage(styleUri, STYLE_IMAGE_SIZE)
+            } else imageGetter.getImage(styleUri)?.image
+            if (source == null) {
+                listener.onError(context.getString(R.string.style_image_not_selected))
+                return null
             }
-            FloatArray(STYLE_EMBEDDING_SIZE) { index ->
-                contentEmbedding[index] +
-                        (styleEmbedding[index] - contentEmbedding[index]) * amount
+            prediction.predict(source, normalize).also { cachedStyleData = styleUri to it }
+        }
+        currentCoroutineContext().ensureActive()
+        val embedding = if (arbitrary && amount < 1f) {
+            val original = prediction.predict(content, normalize = false)
+            FloatArray(original.size) { index ->
+                original[index] + (style[index] - original[index]) * amount
             }
-        }
+        } else style
 
         listener.onProgress(0, 1)
-        return transformImage(transformer, content, mixedEmbedding)
-    }
-
-    private suspend fun processMicroAst(
-        content: Bitmap,
-        styleUri: String,
-        prediction: OrtSession,
-        transformer: OrtSession,
-        amount: Float,
-        listener: AiProgressListener
-    ): Bitmap? {
-        val styleCode = getStyleData(styleUri) { style ->
-            val preparedStyle = style.scaledForPrediction(STYLE_IMAGE_SIZE)
-            listOf(
-                predictNchwStyle(
-                    session = prediction,
-                    image = preparedStyle,
-                    outputSizes = intArrayOf(MICRO_AST_STYLE_CODE_SIZE),
-                    normalize = false
-                ).single()
-            )
-        }?.single() ?: return null.also {
-            listener.onError(context.getString(R.string.style_image_not_selected))
+        val multiple = when (model) {
+            StyleTransferModel.Arbitrary -> 1
+            StyleTransferModel.MicroAst -> 4
+            StyleTransferModel.AesFa -> 8
         }
-
-        listener.onProgress(0, 1)
-        return transformNchw(
-            session = transformer,
-            image = content,
-            styleData = listOf(styleCode),
-            amount = amount,
-            multiple = MICRO_AST_IMAGE_MULTIPLE,
-            normalize = false,
-            modelUsesStrength = true
+        val width = content.width.roundUpTo(multiple)
+        val height = content.height.roundUpTo(multiple)
+        val result = transformer.run(
+            input = content.toInput(width, height, normalize),
+            shape = intArrayOf(1, height, width, RGB_CHANNELS),
+            control = embedding
         )
-    }
-
-    private suspend fun processAesFa(
-        content: Bitmap,
-        styleUri: String,
-        prediction: OrtSession,
-        transformer: OrtSession,
-        amount: Float,
-        listener: AiProgressListener
-    ): Bitmap? {
-        val styleData = getStyleData(styleUri) { style ->
-            val preparedStyle = style.centerCrop(STYLE_IMAGE_SIZE)
-            predictNchwStyle(
-                session = prediction,
-                image = preparedStyle,
-                outputSizes = intArrayOf(AES_FA_STYLE_FEATURE_SIZE, AES_FA_STYLE_FEATURE_SIZE),
-                normalize = true
-            )
-        } ?: return null.also {
-            listener.onError(context.getString(R.string.style_image_not_selected))
-        }
-
-        listener.onProgress(0, 1)
-        return transformNchw(
-            session = transformer,
-            image = content,
-            styleData = styleData,
-            amount = amount,
-            multiple = AES_FA_IMAGE_MULTIPLE,
-            normalize = true,
-            modelUsesStrength = false
+        currentCoroutineContext().ensureActive()
+        val outputWidth = if (arbitrary) width.roundUpTo(4) else width
+        val outputHeight = if (arbitrary) height.roundUpTo(4) else height
+        check(result.size == outputWidth * outputHeight * RGB_CHANNELS)
+        return result.toBitmap(
+            source = content,
+            tensorWidth = outputWidth,
+            normalize = normalize,
+            amount = if (arbitrary) 1f else amount
         )
-    }
-
-    private suspend fun getStyleData(
-        styleUri: String,
-        size: Int? = null,
-        create: suspend (Bitmap) -> List<FloatArray>
-    ): List<FloatArray>? {
-        cachedStyleData?.let { return it.map(FloatArray::copyOf) }
-
-        val style = if (size != null) {
-            imageGetter.getImage(styleUri, size)
-        } else {
-            imageGetter.getImage(styleUri)?.image
-        } ?: return null
-        return create(style).also { cachedStyleData = it.map(FloatArray::copyOf) }
     }
 
     private fun ensureSessions(model: StyleTransferModel) {
-        if (
-            sessionModel == model &&
-            predictionSession != null &&
-            transformSession != null
-        ) return
-
+        if (sessionModel == model) return
         close()
-        val options = OrtSession.SessionOptions().apply {
-            addConfigEntry("mlas.disable_kleidiai", "1")
-            setIntraOpNumThreads(INFERENCE_THREADS)
-            setInterOpNumThreads(1)
-            setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
-        }
-        predictionSession = environment.createSession(
-            File(modelsDir, model.files[0].name).absolutePath,
-            options
-        )
-        transformSession = environment.createSession(
-            File(modelsDir, model.files[1].name).absolutePath,
-            options
-        )
+        val [prediction, transformation] = model.files
+        predictionSession = LiteRtSession(File(modelsDir, prediction.name), prediction.checksum)
+        transformSession =
+            LiteRtSession(File(modelsDir, transformation.name), transformation.checksum)
         sessionModel = model
     }
 
-    private suspend fun predictStyle(session: OrtSession, image: Bitmap): FloatArray {
-        val inputBuffer = image.toRgbBuffer()
-        val outputBuffer = directFloatBuffer(STYLE_EMBEDDING_SIZE)
-        val inputName = session.inputNames.single()
-        val outputName = session.outputNames.single()
-
-        OnnxTensor.createTensor(
-            environment,
-            inputBuffer,
-            longArrayOf(1, image.height.toLong(), image.width.toLong(), RGB_CHANNELS.toLong())
-        ).use { inputTensor ->
-            OnnxTensor.createTensor(
-                environment,
-                outputBuffer,
-                longArrayOf(1, 1, 1, STYLE_EMBEDDING_SIZE.toLong())
-            ).use { outputTensor ->
-                session.runCancellable(
-                    mapOf(inputName to inputTensor),
-                    mapOf(outputName to outputTensor)
-                ).close()
-            }
-        }
-
-        outputBuffer.rewind()
-        return FloatArray(STYLE_EMBEDDING_SIZE).also(outputBuffer::get)
-    }
-
-    private suspend fun predictNchwStyle(
-        session: OrtSession,
-        image: Bitmap,
-        outputSizes: IntArray,
-        normalize: Boolean
-    ): List<FloatArray> {
-        val inputBuffer = image.toNchwBuffer(
-            paddedWidth = image.width,
-            paddedHeight = image.height,
-            normalize = normalize
-        )
-        val outputNames = session.outputNames.toList()
-        val outputBuffers = outputSizes.map(::directFloatBuffer)
-        val outputTensors = outputBuffers.mapIndexed { index, buffer ->
-            val shape = (session.outputInfo.getValue(outputNames[index]).info as TensorInfo).shape
-            OnnxTensor.createTensor(environment, buffer, shape)
-        }
-
-        try {
-            OnnxTensor.createTensor(
-                environment,
-                inputBuffer,
-                longArrayOf(1, RGB_CHANNELS.toLong(), image.height.toLong(), image.width.toLong())
-            ).use { inputTensor ->
-                session.runCancellable(
-                    mapOf(session.inputNames.single() to inputTensor),
-                    outputNames.zip(outputTensors).toMap()
-                ).close()
-            }
-        } finally {
-            outputTensors.forEach(OnnxTensor::close)
-        }
-
-        return outputBuffers.mapIndexed { index, buffer ->
-            buffer.rewind()
-            FloatArray(outputSizes[index]).also(buffer::get)
-        }
-    }
-
-    private suspend fun transformNchw(
-        session: OrtSession,
-        image: Bitmap,
-        styleData: List<FloatArray>,
-        amount: Float,
-        multiple: Int,
-        normalize: Boolean,
-        modelUsesStrength: Boolean
-    ): Bitmap {
-        val paddedWidth = image.width.roundUpTo(multiple)
-        val paddedHeight = image.height.roundUpTo(multiple)
-        val contentBuffer = image.toNchwBuffer(
-            paddedWidth = paddedWidth,
-            paddedHeight = paddedHeight,
-            normalize = normalize
-        )
-        val outputBuffer = directFloatBuffer(paddedWidth * paddedHeight * RGB_CHANNELS)
-        val tensors = mutableMapOf<String, OnnxTensor>()
-
-        try {
-            tensors[CONTENT_INPUT_NAME] = OnnxTensor.createTensor(
-                environment,
-                contentBuffer,
-                longArrayOf(1, RGB_CHANNELS.toLong(), paddedHeight.toLong(), paddedWidth.toLong())
+    private fun LiteRtSession.predict(source: Bitmap, normalize: Boolean): FloatArray {
+        val image = if (normalize) {
+            source.centerCrop(STYLE_IMAGE_SIZE)
+        } else source.scaledForPrediction(STYLE_IMAGE_SIZE)
+        return try {
+            run(
+                input = image.toInput(image.width, image.height, normalize),
+                shape = if (normalize) null else intArrayOf(
+                    1,
+                    image.height,
+                    image.width,
+                    RGB_CHANNELS
+                )
             )
-            when (styleData.size) {
-                1 -> tensors[MICRO_AST_STYLE_INPUT_NAME] = OnnxTensor.createTensor(
-                    environment,
-                    styleData.single().toDirectFloatBuffer(),
-                    longArrayOf(1, MICRO_AST_STYLE_CODE_SIZE.toLong(), 1, 1)
-                )
-
-                2 -> {
-                    val styleShape = longArrayOf(1, AES_FA_STYLE_CHANNELS.toLong(), 3, 3)
-                    tensors[AES_FA_STYLE_HIGH_INPUT_NAME] = OnnxTensor.createTensor(
-                        environment,
-                        styleData[0].toDirectFloatBuffer(),
-                        styleShape
-                    )
-                    tensors[AES_FA_STYLE_LOW_INPUT_NAME] = OnnxTensor.createTensor(
-                        environment,
-                        styleData[1].toDirectFloatBuffer(),
-                        styleShape
-                    )
-                }
-            }
-            if (modelUsesStrength) {
-                tensors[STRENGTH_INPUT_NAME] = OnnxTensor.createTensor(
-                    environment,
-                    floatArrayOf(1f).toDirectFloatBuffer(),
-                    longArrayOf(1)
-                )
-            }
-
-            OnnxTensor.createTensor(
-                environment,
-                outputBuffer,
-                longArrayOf(1, RGB_CHANNELS.toLong(), paddedHeight.toLong(), paddedWidth.toLong())
-            ).use { outputTensor ->
-                session.runCancellable(
-                    tensors,
-                    mapOf(session.outputNames.single() to outputTensor)
-                ).close()
-            }
         } finally {
-            tensors.values.forEach(OnnxTensor::close)
-        }
-
-        outputBuffer.rewind()
-        return outputBuffer.toNchwBitmap(
-            source = image,
-            width = image.width,
-            height = image.height,
-            tensorWidth = paddedWidth,
-            tensorHeight = paddedHeight,
-            normalize = normalize,
-            amount = amount
-        )
-    }
-
-    private suspend fun transformImage(
-        session: OrtSession,
-        image: Bitmap,
-        styleEmbedding: FloatArray
-    ): Bitmap {
-        val contentName = session.inputNames.first { name ->
-            (session.inputInfo.getValue(name).info as TensorInfo).shape.last() == RGB_CHANNELS.toLong()
-        }
-        val styleName = session.inputNames.first { it != contentName }
-        val contentBuffer = image.toRgbBuffer()
-        val styleBuffer = directFloatBuffer(STYLE_EMBEDDING_SIZE).apply {
-            put(styleEmbedding)
-            rewind()
-        }
-
-        return OnnxTensor.createTensor(
-            environment,
-            contentBuffer,
-            longArrayOf(1, image.height.toLong(), image.width.toLong(), RGB_CHANNELS.toLong())
-        ).use { contentTensor ->
-            OnnxTensor.createTensor(
-                environment,
-                styleBuffer,
-                longArrayOf(1, 1, 1, STYLE_EMBEDDING_SIZE.toLong())
-            ).use { styleTensor ->
-                session.runCancellable(
-                    mapOf(contentName to contentTensor, styleName to styleTensor)
-                ).use { result ->
-                    val output = result[0] as OnnxTensor
-                    val shape = (output.info as TensorInfo).shape
-                    val outputHeight = shape[1].toInt()
-                    val outputWidth = shape[2].toInt()
-                    check(outputHeight >= image.height && outputWidth >= image.width)
-                    output.floatBuffer.toBitmap(image.width, image.height, outputWidth)
-                }
-            }
+            if (image !== source) image.recycle()
         }
     }
 
@@ -534,122 +269,64 @@ internal class StyleTransferProcessor @Inject constructor(
         }
     }
 
-    private fun Bitmap.toRgbBuffer(): FloatBuffer {
-        val pixels = IntArray(width * height)
-        getPixels(pixels, 0, width, 0, 0, width, height)
-        return directFloatBuffer(pixels.size * RGB_CHANNELS).apply {
-            pixels.forEach { pixel ->
-                put(Color.red(pixel) / 255f)
-                put(Color.green(pixel) / 255f)
-                put(Color.blue(pixel) / 255f)
-            }
-            rewind()
-        }
-    }
-
-    private fun Bitmap.toNchwBuffer(
+    private fun Bitmap.toInput(
         paddedWidth: Int,
         paddedHeight: Int,
         normalize: Boolean
-    ): FloatBuffer {
+    ): FloatArray {
         val pixels = IntArray(width * height)
         getPixels(pixels, 0, width, 0, 0, width, height)
-        return directFloatBuffer(paddedWidth * paddedHeight * RGB_CHANNELS).apply {
-            repeat(RGB_CHANNELS) { channel ->
-                for (y in 0 until paddedHeight) {
-                    val sourceY = y.coerceAtMost(height - 1)
-                    for (x in 0 until paddedWidth) {
-                        val pixel = pixels[sourceY * width + x.coerceAtMost(width - 1)]
-                        val value = when (channel) {
-                            0 -> Color.red(pixel)
-                            1 -> Color.green(pixel)
-                            else -> Color.blue(pixel)
-                        } / 255f
-                        put(
-                            if (normalize) {
-                                (value - IMAGE_NET_MEAN[channel]) / IMAGE_NET_STD[channel]
-                            } else {
-                                value
-                            }
-                        )
-                    }
-                }
+        val input = FloatArray(paddedWidth * paddedHeight * RGB_CHANNELS)
+        var index = 0
+        for (y in 0 until paddedHeight) {
+            val row = y.coerceAtMost(height - 1) * width
+            for (x in 0 until paddedWidth) {
+                val pixel = pixels[row + x.coerceAtMost(width - 1)]
+                input[index++] = Color.red(pixel) / 255f
+                input[index++] = Color.green(pixel) / 255f
+                input[index++] = Color.blue(pixel) / 255f
             }
-            rewind()
         }
+        if (normalize) {
+            for (i in input.indices) {
+                val channel = i % RGB_CHANNELS
+                input[i] = (input[i] - IMAGE_NET_MEAN[channel]) / IMAGE_NET_STD[channel]
+            }
+        }
+        return input
     }
 
-    private fun FloatBuffer.toBitmap(width: Int, height: Int, tensorWidth: Int): Bitmap {
-        val pixels = IntArray(width * height) { index ->
-            val offset = (index / width * tensorWidth + index % width) * RGB_CHANNELS
-            val red = (get(offset).coerceIn(0f, 1f) * 255).toInt()
-            val green = (get(offset + 1).coerceIn(0f, 1f) * 255).toInt()
-            val blue = (get(offset + 2).coerceIn(0f, 1f) * 255).toInt()
-            Color.rgb(red, green, blue)
-        }
-        return Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
-    }
-
-    private fun FloatBuffer.toNchwBitmap(
+    private fun FloatArray.toBitmap(
         source: Bitmap,
-        width: Int,
-        height: Int,
         tensorWidth: Int,
-        tensorHeight: Int,
         normalize: Boolean,
         amount: Float
     ): Bitmap {
-        val sourcePixels = IntArray(width * height)
-        source.getPixels(sourcePixels, 0, width, 0, 0, width, height)
-        val tensorArea = tensorWidth * tensorHeight
-        val pixels = IntArray(width * height) { index ->
-            val x = index % width
-            val y = index / width
-            val tensorIndex = y * tensorWidth + x
-            val sourcePixel = sourcePixels[index]
-            val red = mixChannel(
-                output = outputChannel(0, tensorArea, tensorIndex, normalize),
-                source = Color.red(sourcePixel) / 255f,
-                amount = amount
+        val width = source.width
+        val height = source.height
+        val pixels = IntArray(width * height)
+        if (amount < 1f) source.getPixels(pixels, 0, width, 0, 0, width, height)
+        for (index in pixels.indices) {
+            val offset = (index / width * tensorWidth + index % width) * RGB_CHANNELS
+            val color = pixels[index]
+            fun mix(channel: Int, original: Int): Int {
+                val value = get(offset + channel)
+                val output = if (normalize) {
+                    value * IMAGE_NET_STD[channel] + IMAGE_NET_MEAN[channel]
+                } else value
+                val input = original / 255f
+                return ((input + (output - input) * amount).coerceIn(0f, 1f) * 255).toInt()
+            }
+            pixels[index] = Color.rgb(
+                mix(0, Color.red(color)),
+                mix(1, Color.green(color)),
+                mix(2, Color.blue(color))
             )
-            val green = mixChannel(
-                output = outputChannel(1, tensorArea, tensorIndex, normalize),
-                source = Color.green(sourcePixel) / 255f,
-                amount = amount
-            )
-            val blue = mixChannel(
-                output = outputChannel(2, tensorArea, tensorIndex, normalize),
-                source = Color.blue(sourcePixel) / 255f,
-                amount = amount
-            )
-            Color.rgb(red, green, blue)
         }
         return Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
     }
 
-    private fun FloatBuffer.outputChannel(
-        channel: Int,
-        tensorArea: Int,
-        index: Int,
-        normalize: Boolean
-    ): Float = get(channel * tensorArea + index).let {
-        if (normalize) it * IMAGE_NET_STD[channel] + IMAGE_NET_MEAN[channel] else it
-    }
-
-    private fun mixChannel(output: Float, source: Float, amount: Float): Int =
-        ((source + (output - source) * amount).coerceIn(0f, 1f) * 255).toInt()
-
-    private fun FloatArray.toDirectFloatBuffer(): FloatBuffer = directFloatBuffer(size).apply {
-        put(this@toDirectFloatBuffer)
-        rewind()
-    }
-
     private fun Int.roundUpTo(multiple: Int): Int = (this + multiple - 1) / multiple * multiple
-
-    private fun directFloatBuffer(size: Int): FloatBuffer = ByteBuffer
-        .allocateDirect(size * Float.SIZE_BYTES)
-        .order(ByteOrder.nativeOrder())
-        .asFloatBuffer()
 
     private fun File.isValidModel(expectedSize: Long, expectedChecksum: String): Boolean {
         if (!isFile || length() != expectedSize) return false
@@ -670,47 +347,47 @@ internal class StyleTransferProcessor @Inject constructor(
         val files: List<StyleModelFile>
     ) {
         Arbitrary(
-            archiveName = "arbitrary_style_transfer_onnx.zip",
+            archiveName = "arbitrary_style_transfer_litert.zip",
             files = listOf(
                 StyleModelFile(
-                    name = "style_mobilenet.onnx",
-                    size = 9_409_794L,
-                    checksum = "25522b33eb518dd7ab996d88dbecc898f5f063d50ad8676a959a3fa268a0a605"
+                    name = "style_mobilenet.tflite",
+                    size = 9_412_760L,
+                    checksum = "b811ad2a87bb6fbdbe8054ff83bfbedf141e7b57eecee84576680203a2170a37"
                 ),
                 StyleModelFile(
-                    name = "transformer_separable.onnx",
-                    size = 2_415_224L,
-                    checksum = "0d022efe00dd5615b32c6be864de0a21637981fd29d722a3abd8039258ca8262"
+                    name = "transformer_separable.tflite",
+                    size = 2_325_236L,
+                    checksum = "5006f5f8fbf0fc0895e4007aa7f192229702ac8b3ab270ac390f56d29ec0fbbb"
                 )
             )
         ),
         MicroAst(
-            archiveName = "microast_style_transfer_onnx.zip",
+            archiveName = "microast_style_transfer_litert.zip",
             files = listOf(
                 StyleModelFile(
-                    name = "microast_style.onnx",
-                    size = 684_869L,
-                    checksum = "eb4003ad377c1afd18f377f96201b6337447ca473efb9455b519fa3193f6489d"
+                    name = "microast_style.tflite",
+                    size = 651_008L,
+                    checksum = "b82311ef8b018f7cfa76304e1f4623e631dc17026d46847f113c47d6f73ecda7"
                 ),
                 StyleModelFile(
-                    name = "microast_transform.onnx",
-                    size = 1_315_160L,
-                    checksum = "3da41e9a9fa68f14729e59323cb89bd0ff8acb2071213ed9e852563ea637d51c"
+                    name = "microast_transform.tflite",
+                    size = 1_263_252L,
+                    checksum = "4b80e374a43e808a472ca944acc927efb71effcce074c9961097300a8fdb49b7"
                 )
             )
         ),
         AesFa(
-            archiveName = "aesfa_style_transfer_onnx.zip",
+            archiveName = "aesfa_style_transfer_litert.zip",
             files = listOf(
                 StyleModelFile(
-                    name = "aesfa_style.onnx",
-                    size = 3_375_395L,
-                    checksum = "df7dc84a6776c6533ce8578ab8f462075c52c0c3311ef97ef8206ba51d404b89"
+                    name = "aesfa_style.tflite",
+                    size = 3_321_752L,
+                    checksum = "0ae45a64bf0fcfd726503b96182c1a1cf170342dc6823483f674027873c459fe"
                 ),
                 StyleModelFile(
-                    name = "aesfa_transform.onnx",
-                    size = 9_773_334L,
-                    checksum = "b1a946b51703df0eddb48f4735dee943854abc53f2177279dc4d80937d00c99f"
+                    name = "aesfa_transform.tflite",
+                    size = 9_630_576L,
+                    checksum = "d62ef63dbd54dd6c750031e55ec5576f70737e1d89f3ce2bb68207ac4cc6c829"
                 )
             )
         );
@@ -733,19 +410,7 @@ internal class StyleTransferProcessor @Inject constructor(
         const val ARBITRARY_CONTENT_SIZE = 1024
         const val DEFAULT_CONTENT_SIZE = 500
         const val STYLE_IMAGE_SIZE = 256
-        const val STYLE_EMBEDDING_SIZE = 100
-        const val MICRO_AST_STYLE_CODE_SIZE = 512
-        const val AES_FA_STYLE_CHANNELS = 128
-        const val AES_FA_STYLE_FEATURE_SIZE = AES_FA_STYLE_CHANNELS * 3 * 3
-        const val MICRO_AST_IMAGE_MULTIPLE = 4
-        const val AES_FA_IMAGE_MULTIPLE = 8
         const val RGB_CHANNELS = 3
-        const val INFERENCE_THREADS = 2
-        const val CONTENT_INPUT_NAME = "content"
-        const val MICRO_AST_STYLE_INPUT_NAME = "style_code"
-        const val AES_FA_STYLE_HIGH_INPUT_NAME = "style_high"
-        const val AES_FA_STYLE_LOW_INPUT_NAME = "style_low"
-        const val STRENGTH_INPUT_NAME = "strength"
         val IMAGE_NET_MEAN = floatArrayOf(0.485f, 0.456f, 0.406f)
         val IMAGE_NET_STD = floatArrayOf(0.229f, 0.224f, 0.225f)
     }

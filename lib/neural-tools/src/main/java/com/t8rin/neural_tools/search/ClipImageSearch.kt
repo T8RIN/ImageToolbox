@@ -17,24 +17,24 @@
 
 package com.t8rin.neural_tools.search
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import androidx.core.graphics.createBitmap
+import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
+import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
+import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.NeuralTool
+import com.t8rin.neural_tools.openLiteRtInterpreter
 import com.t8rin.neural_tools.runCancellable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import org.tensorflow.lite.Interpreter
 import java.io.Closeable
 import java.io.File
-import java.nio.FloatBuffer
-import java.nio.LongBuffer
 import java.security.MessageDigest
 
 /**
@@ -50,14 +50,14 @@ object ClipImageSearch : NeuralTool() {
 
     private val models = listOf(
         ModelFile(
-            name = "visual_quant.onnx",
-            size = 89_117_001L,
-            sha256 = "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299"
+            name = "visual_quant.tflite",
+            size = 89_143_256L,
+            sha256 = "2079a316f0e8cea06bfe621e4ccacc7cd9fff685f899071c558449f3a300c3b2"
         ),
         ModelFile(
-            name = "textual_multilingual_quant.onnx",
-            size = 136_909_921L,
-            sha256 = "73499ba0518a41c555d0762511988896db51ae3250d56ff816f34d436c36459d"
+            name = "textual_multilingual_quant.tflite",
+            size = 136_722_888L,
+            sha256 = "7bc8d69a92f3ac6f1ac8677cb061f34f6003d0da645833844e274896c9e30487"
         ),
         ModelFile(
             name = "vocab.txt",
@@ -66,7 +66,6 @@ object ClipImageSearch : NeuralTool() {
         )
     )
 
-    private val environment by lazy { OrtEnvironment.getEnvironment() }
 
     private val directory: File
         get() = File(context.filesDir, "ai_models/clip_search")
@@ -90,7 +89,10 @@ object ClipImageSearch : NeuralTool() {
                 val temporary = File.createTempFile(model.name, ".download", directory)
                 try {
                     downloader.download(
-                        url = baseUrl.replace("*", "clip/${model.name}?download=true"),
+                        url = "$HF_ORIGIN$HF_LITERT_PATH".replace(
+                            "*",
+                            "clip/${model.name}?download=true"
+                        ),
                         destinationPath = temporary.absolutePath,
                         onProgress = { progress ->
                             currentCoroutineContext().ensureActive()
@@ -124,7 +126,8 @@ object ClipImageSearch : NeuralTool() {
 
     fun openImageEncoder(): ImageEncoder {
         check(isDownloaded()) { "CLIP models are not downloaded" }
-        return ImageEncoder(openSession("visual_quant.onnx"))
+        val model = models.first()
+        return ImageEncoder(LiteRtSession(File(directory, model.name), model.sha256))
     }
 
     fun openTextEncoder(): TextEncoder {
@@ -133,15 +136,14 @@ object ClipImageSearch : NeuralTool() {
             lines.withIndex().associate { it.value to it.index }
         }
         val tokenizer = ClipTokenizer(vocabulary)
-        return TextEncoder(openSession("textual_multilingual_quant.onnx"), tokenizer)
-    }
-
-    private fun openSession(name: String): OrtSession = OrtSession.SessionOptions().use { options ->
-        options.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
-        // KleidiAI can select unsupported SME instructions on Android ARM64 emulators.
-        options.addConfigEntry("mlas.disable_kleidiai", "1")
-        options.setIntraOpNumThreads(Runtime.getRuntime().availableProcessors().coerceIn(1, 4))
-        environment.createSession(File(directory, name).absolutePath, options)
+        return TextEncoder(
+            openLiteRtInterpreter(
+                File(
+                    directory,
+                    "textual_multilingual_quant.tflite"
+                )
+            ), tokenizer
+        )
     }
 
     private fun isValid(model: ModelFile, file: File): Boolean {
@@ -165,21 +167,14 @@ object ClipImageSearch : NeuralTool() {
     }
 
     class ImageEncoder internal constructor(
-        private val session: OrtSession
+        private val session: LiteRtSession
     ) : Closeable {
 
         suspend fun encode(bitmap: Bitmap): FloatArray {
             currentCoroutineContext().ensureActive()
-            val input = preprocess(bitmap)
-            return OnnxTensor.createTensor(
-                environment,
-                FloatBuffer.wrap(input),
-                longArrayOf(1, 3, IMAGE_SIZE.toLong(), IMAGE_SIZE.toLong())
-            ).use { tensor ->
-                session.runCancellable(mapOf("pixel_values" to tensor)).use {
-                    it.embedding("image_embeds")
-                }
-            }
+            val embedding = session.run(preprocess(bitmap))
+            currentCoroutineContext().ensureActive()
+            return embedding.normalizeClipEmbedding()
         }
 
         override fun close() = session.close()
@@ -221,38 +216,21 @@ object ClipImageSearch : NeuralTool() {
     }
 
     class TextEncoder internal constructor(
-        private val session: OrtSession,
+        private val session: Interpreter,
         private val tokenizer: ClipTokenizer
     ) : Closeable {
 
         suspend fun encode(text: String): FloatArray {
             currentCoroutineContext().ensureActive()
-            val tokens = tokenizer.encode(text)
-            val shape = longArrayOf(1, tokens.inputIds.size.toLong())
-            return OnnxTensor.createTensor(
-                environment,
-                LongBuffer.wrap(tokens.inputIds),
-                shape
-            ).use { inputIds ->
-                OnnxTensor.createTensor(
-                    environment,
-                    LongBuffer.wrap(tokens.attentionMask),
-                    shape
-                ).use { attentionMask ->
-                    session.runCancellable(
-                        mapOf("input_ids" to inputIds, "attention_mask" to attentionMask)
-                    ).use { it.embedding("sentence_embedding") }
-                }
-            }
+            val tokens = tokenizer.encode(text).inputIds
+            return session.runCancellable(
+                input = FloatArray(tokens.size) { tokens[it].toFloat() },
+                shape = intArrayOf(1, 1, 1, tokens.size),
+                outputSize = 512
+            ).normalizeClipEmbedding()
         }
 
         override fun close() = session.close()
-    }
-
-    private fun OrtSession.Result.embedding(name: String): FloatArray {
-        val output = get(name).get() as OnnxTensor
-        val buffer = output.floatBuffer
-        return FloatArray(buffer.remaining()).also(buffer::get).normalizeClipEmbedding()
     }
 
     private data class ModelFile(

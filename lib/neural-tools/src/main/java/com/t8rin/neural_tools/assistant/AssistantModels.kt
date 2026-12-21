@@ -17,19 +17,31 @@
 
 package com.t8rin.neural_tools.assistant
 
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.genai.Config
-import ai.onnxruntime.genai.GenAI
-import ai.onnxruntime.genai.Generator
-import ai.onnxruntime.genai.GeneratorParams
-import ai.onnxruntime.genai.Images
-import ai.onnxruntime.genai.Model
-import ai.onnxruntime.genai.MultiModalProcessor
-import ai.onnxruntime.genai.Tokenizer
+import android.content.Context
 import android.graphics.Bitmap
 import android.os.Build
 import android.os.Process
+import android.os.StatFs
+import androidx.core.content.edit
 import androidx.core.graphics.scale
+import com.google.ai.edge.litertlm.Backend
+import com.google.ai.edge.litertlm.BackendType
+import com.google.ai.edge.litertlm.Content
+import com.google.ai.edge.litertlm.Contents
+import com.google.ai.edge.litertlm.Conversation
+import com.google.ai.edge.litertlm.ConversationConfig
+import com.google.ai.edge.litertlm.Engine
+import com.google.ai.edge.litertlm.EngineConfig
+import com.google.ai.edge.litertlm.ExperimentalApi
+import com.google.ai.edge.litertlm.ExperimentalFlags
+import com.google.ai.edge.litertlm.LiteRtLmJniException
+import com.google.ai.edge.litertlm.Modality
+import com.google.ai.edge.litertlm.ModelInfo
+import com.google.ai.edge.litertlm.RepetitionPenaltyConfig
+import com.google.ai.edge.litertlm.ResponseFormat
+import com.google.ai.edge.litertlm.SamplerConfig
+import com.google.ai.edge.litertlm.ThinkingConfig
+import com.t8rin.imagetoolbox.core.domain.HF_ASSISTANT_PATH
 import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
 import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.DownloadProgress
@@ -39,24 +51,25 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.buffer
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import org.json.JSONObject
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.security.MessageDigest
 import java.text.Normalizer
 import java.util.concurrent.ConcurrentHashMap
-import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
 
 class AssistantModels : NeuralTool() {
 
@@ -86,9 +99,8 @@ class AssistantModels : NeuralTool() {
     @Volatile
     private var generationJob: Job? = null
 
-    private var activeGenerator: Generator? = null
-    private var activeModel: Model? = null
-    private var activeTokenizer: Tokenizer? = null
+    private var activeConversation: Conversation? = null
+    private var activeModel: Engine? = null
 
     @Volatile
     private var activeVariant: AssistantModel? = null
@@ -123,10 +135,8 @@ class AssistantModels : NeuralTool() {
                         directory.resolve(".${variant.id}.previous")
                     )
                         .any { folder ->
-                            modelPackage.files.all {
-                                val file = folder.resolve(it.name)
-                                file.isFile && file.length() == it.size
-                            }
+                            val file = folder.resolve(modelPackage.name)
+                            file.isFile && file.length() == modelPackage.size
                         }
                 }
                 result = ModelState(
@@ -191,10 +201,9 @@ class AssistantModels : NeuralTool() {
                 return
             }
             check(staging.mkdirs() || staging.isDirectory)
-            val filenames = modelPackage.files.map { it.name }.toSet()
             checkNotNull(staging.listFiles()).forEach { file ->
                 currentCoroutineContext().ensureActive()
-                if (file.name !in filenames) check(file.deleteRecursively())
+                if (file.name != modelPackage.name) check(file.deleteRecursively())
             }
             updateState(variant) {
                 ModelState(variant, false, modelPackage.size, 0L, Phase.Downloading, progress = 0f)
@@ -209,6 +218,7 @@ class AssistantModels : NeuralTool() {
             runtimeLock.withLock {
                 if (activeVariant == variant) closeModel()
                 install(staging, target)
+                cacheDirectory(variant).deleteRecursively()
             }
             updateState(variant) { ModelState(variant, true, modelPackage.size, modelPackage.size) }
         } catch (cancelled: CancellationException) {
@@ -245,6 +255,7 @@ class AssistantModels : NeuralTool() {
                             val target = directory.resolve(name)
                             check(!target.exists() || target.deleteRecursively())
                         }
+                    cacheDirectory(variant).deleteRecursively()
                     verified.clear()
                     updateState(variant) {
                         it.copy(
@@ -269,50 +280,80 @@ class AssistantModels : NeuralTool() {
         }
     }
 
+    private val preferences by lazy {
+        context.getSharedPreferences("litert", Context.MODE_PRIVATE)
+    }
+
+    private fun cacheDirectory(variant: AssistantModel) =
+        File(context.codeCacheDir, "assistant/${variant.id}")
+
+    private fun gpuKey(variant: AssistantModel): String =
+        "lm-$RUNTIME_VERSION-${Build.FINGERPRINT.hashCode()}-${AssistantModelFiles[variant].sha256}"
+
+    private inline fun <T> probeGpu(key: String, action: () -> T): T {
+        if (preferences.contains(key)) return action()
+
+        // Only a native crash should leave this temporary block in place.
+        preferences.edit(commit = true) { putBoolean(key, false) }
+        return try {
+            action()
+        } finally {
+            preferences.edit { remove(key) }
+        }
+    }
+
+    @OptIn(ExperimentalApi::class)
     private suspend fun loadModel(variant: AssistantModel) {
-        val verificationStarted = System.nanoTime()
-        withContext(Dispatchers.IO) {
-            verify(directory.resolve(variant.id), AssistantModelFiles[variant])
+        val model = AssistantModelFiles[variant]
+        val folder = directory.resolve(variant.id)
+        withContext(Dispatchers.IO) { verify(folder, model) }
+        if (activeVariant == variant) return
+        closeModel()
+
+        val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
+        val cpu = Backend.CPU(threadCount = threads)
+        val path = folder.resolve(model.name).absolutePath
+        val key = gpuKey(variant)
+        val cache = cacheDirectory(variant).resolve(model.sha256)
+        val cachePath = if ((cache.isDirectory || cache.mkdirs()) &&
+            StatFs(cache.path).availableBytes + cache.walk().filter { it.isFile }
+                .sumOf { it.length() } >= model.size
+        ) cache.absolutePath else ":nocache"
+
+        fun initialize(backend: Backend): Engine {
+            val config = EngineConfig(
+                modelPath = path,
+                backend = backend,
+                visionBackend = if (variant.supportsVision) cpu else null,
+                maxNumTokens = MAX_PROMPT_TOKENS + MAX_OUTPUT_TOKENS,
+                maxNumImages = if (variant.supportsVision) MAX_IMAGES else null,
+                cacheDir = cachePath
+            )
+            return Engine(config).apply { initialize() }
         }
-        val verificationMs = (System.nanoTime() - verificationStarted) / 1_000_000
+
+        val started = System.nanoTime()
+        ExperimentalFlags.enableBenchmark = true
+        val gpu = preferences.getBoolean(key, true) && ModelInfo.from(path).use {
+            BackendType.GPU in it.supportedBackends(Modality.TEXT)
+        }
         currentCoroutineContext().ensureActive()
-        if (activeVariant != variant) {
-            closeModel()
-            OrtEnvironment.getEnvironment().setTelemetry(false)
-            GenAI.setTelemetry(false)
-            val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
-            val folder = directory.resolve(variant.id)
-            val configuration = JSONObject(folder.resolve("genai_config.json").readText())
-            val components = if (variant.supportsVision) listOf(
-                "decoder",
-                "embedding",
-                "vision"
-            ) else listOf("decoder")
-            components.forEach {
-                configuration.getJSONObject("model").getJSONObject(it)
-                    .getJSONObject("session_options").put("intra_op_num_threads", threads)
-            }
-            val modelStarted = System.nanoTime()
-            val model = Config(folder.absolutePath).use { config ->
-                config.overlay(configuration.toString())
-                Model(config)
-            }
-            val modelMs = (System.nanoTime() - modelStarted) / 1_000_000
+        val engine = if (gpu) {
             try {
+                probeGpu(key) { initialize(Backend.GPU()) }
+            } catch (error: Exception) {
+                preferences.edit { putBoolean(key, false) }
+                error.makeLog(TAG)
                 currentCoroutineContext().ensureActive()
-                val tokenizerStarted = System.nanoTime()
-                activeTokenizer = Tokenizer(model)
-                activeModel = model
-                activeVariant = variant
-                makeLog(
-                    tag = "AssistantInference",
-                    data = "model=${variant.id} verifyMs=$verificationMs modelInitMs=$modelMs tokenizerMs=${(System.nanoTime() - tokenizerStarted) / 1_000_000} threads=$threads"
-                )
-            } catch (error: Throwable) {
-                model.close()
-                throw error
+                initialize(cpu)
             }
-        }
+        } else initialize(cpu)
+        activeModel = engine
+        activeVariant = variant
+        makeLog(
+            tag = TAG,
+            data = "model=${variant.id} backend=${engine.engineConfig.backend?.name} modelInitMs=${(System.nanoTime() - started) / 1_000_000} threads=$threads"
+        )
     }
 
     suspend fun generate(
@@ -346,33 +387,65 @@ class AssistantModels : NeuralTool() {
                         val cold = activeVariant != variant
                         loadModel(variant)
                         makeLog(
-                            tag = "AssistantInference",
+                            tag = TAG,
                             data = "model=${variant.id} cold=$cold loadMs=${(System.nanoTime() - loadStarted) / 1_000_000} promptChars=${prompt.length} images=${images.size}"
                         )
                         currentCoroutineContext().ensureActive()
-                        if (variant.supportsVision) {
-                            generateVisionTokens(
-                                Normalizer.normalize(prompt, Normalizer.Form.NFC),
-                                images.singleOrNull(),
-                                maxOutputTokens,
-                                repetitionPenalty,
-                                stopOnRepetition,
-                                responseGrammar,
-                                thinking,
-                                sample,
-                                onToken
+                        val input = if (variant.supportsVision) {
+                            Normalizer.normalize(prompt, Normalizer.Form.NFC)
+                        } else prompt
+                        val contents = contents(input, images.singleOrNull())
+                        val sampler = if (sample) {
+                            SamplerConfig(
+                                topK = 20,
+                                topP = if (thinking) 0.95 else 0.8,
+                                temperature = if (thinking) 0.6 else 0.7
                             )
-                        } else {
-                            generateTokens(
-                                prompt,
-                                maxOutputTokens,
-                                repetitionPenalty,
-                                stopOnRepetition,
-                                responseGrammar,
-                                thinking,
-                                sample,
-                                onToken
-                            )
+                        } else SamplerConfig(topK = 1, topP = 1.0, temperature = 0.0)
+                        val config = ConversationConfig(
+                            samplerConfig = sampler,
+                            channels = emptyList(),
+                            maxOutputToken = maxOutputTokens,
+                            thinkingConfig = ThinkingConfig(enableThinking = thinking),
+                            enableResponseFormat = responseGrammar != null,
+                            chatTemplate = template(variant)
+                        )
+                        val format = responseGrammar?.let { ResponseFormat.json(it) }
+                        val penalty = if (repetitionPenalty == 1.0) null else {
+                            RepetitionPenaltyConfig(repetitionPenalty = repetitionPenalty.toFloat())
+                        }
+                        var emitted = false
+                        suspend fun run(): String {
+                            currentCoroutineContext().ensureActive()
+                            return checkNotNull(activeModel).createConversation(config).use {
+                                streamTokens(
+                                    it, contents, format, penalty, thinking, stopOnRepetition
+                                ) { delta ->
+                                    emitted = true
+                                    onToken(delta)
+                                }
+                            }
+                        }
+
+                        val gpu = activeModel?.engineConfig?.backend is Backend.GPU
+                        try {
+                            val output = if (gpu) probeGpu(gpuKey(variant)) { run() } else run()
+                            if (gpu && output.isNotBlank()) {
+                                preferences.edit { putBoolean(gpuKey(variant), true) }
+                            }
+                            output
+                        } catch (error: LiteRtLmJniException) {
+                            currentCoroutineContext().ensureActive()
+                            val size = inputLimit.find(error.message.orEmpty())
+                                ?.groupValues?.get(1)?.toIntOrNull()
+                            if (size != null) throw InputTooLongException(size)
+                            if (!gpu) throw error
+                            preferences.edit { putBoolean(gpuKey(variant), false) }
+                            if (emitted) throw error
+                            error.makeLog(TAG)
+                            closeModel()
+                            loadModel(variant)
+                            run()
                         }
                     } catch (error: Throwable) {
                         if (error !is InputTooLongException) closeModel()
@@ -385,235 +458,114 @@ class AssistantModels : NeuralTool() {
         }
     }
 
-    private suspend fun generateTokens(
-        prompt: String,
-        maxOutputTokens: Int,
-        repetitionPenalty: Double,
-        stopOnRepetition: Boolean,
-        responseGrammar: String?,
-        thinking: Boolean,
-        sample: Boolean,
-        onToken: suspend (String) -> Unit
-    ): String {
-        val tokenizer = checkNotNull(activeTokenizer)
-        return tokenizer.encode(prompt).use { input ->
-            generateTokens(
-                input.getSequence(0).size, maxOutputTokens, repetitionPenalty,
-                stopOnRepetition, responseGrammar, thinking, sample, onToken
-            ) { generator -> generator.appendTokenSequences(input) }
-        }
+    private fun template(variant: AssistantModel): String {
+        val image = if (variant == AssistantModel.VisionMax) "<|image|>"
+        else "<|vision_start|><image_soft_token><|vision_end|>"
+        // AssistantPrompt has already formatted the history and the generation prefix.
+        return "{% for message in messages %}{% if message.content is string %}{{ message.content }}" +
+                "{% else %}{% for part in message.content %}{% if part.type == 'image' %}" +
+                "{{ '$image' }}{% else %}{{ part.text }}{% endif %}{% endfor %}{% endif %}{% endfor %}"
     }
 
-    private suspend fun generateVisionTokens(
-        prompt: String,
-        image: Bitmap?,
-        maxOutputTokens: Int,
-        repetitionPenalty: Double,
-        stopOnRepetition: Boolean,
-        responseGrammar: String?,
-        thinking: Boolean,
-        sample: Boolean,
-        onToken: suspend (String) -> Unit
-    ): String {
-        val inputSize = checkNotNull(activeTokenizer).encode(prompt).use { tokens ->
-            tokens.getSequence(0).size + if (image != null) MAX_IMAGE_TOKENS - 1 else 0
-        }
-        if (inputSize > MAX_PROMPT_TOKENS) throw InputTooLongException(inputSize)
-        return MultiModalProcessor(checkNotNull(activeModel)).use { processor ->
-            withPreparedImage(image) { file ->
-                file?.let { Images(it.absolutePath) }.use { images ->
-                    val imageStarted = System.nanoTime()
-                    processor.processImages(prompt, images).use { inputs ->
-                        makeLog(
-                            tag = "AssistantInference",
-                            data = "imageProcessMs=${(System.nanoTime() - imageStarted) / 1_000_000}"
-                        )
-                        currentCoroutineContext().ensureActive()
-                        generateTokens(
-                            inputSize,
-                            maxOutputTokens,
-                            repetitionPenalty,
-                            stopOnRepetition,
-                            responseGrammar,
-                            thinking,
-                            sample,
-                            onToken
-                        ) { generator ->
-                            generator.setInputs(inputs)
-                            val actualSize = generator.tokenCount().toInt()
-                            if (actualSize > MAX_PROMPT_TOKENS) {
-                                throw InputTooLongException(actualSize)
-                            }
-                        }
-                    }
-                }
+    private fun contents(prompt: String, image: Bitmap?): Contents {
+        if (image == null) return Contents.of(prompt)
+        val marker = "<|vision_start|><|image_pad|><|vision_end|>"
+        require(marker in prompt)
+        val longestSide = maxOf(image.width, image.height)
+        val scaled = if (longestSide > MAX_IMAGE_SIZE) {
+            val scale = MAX_IMAGE_SIZE.toFloat() / longestSide
+            image.scale(
+                (image.width * scale).toInt().coerceAtLeast(1),
+                (image.height * scale).toInt().coerceAtLeast(1)
+            )
+        } else image
+        try {
+            val output = ByteArrayOutputStream()
+            check(scaled.compress(Bitmap.CompressFormat.PNG, 100, output)) {
+                "Cannot prepare image for assistant"
             }
+            return Contents.of(
+                Content.Text(prompt.substringBefore(marker)),
+                Content.ImageBytes(output.toByteArray()),
+                Content.Text(prompt.substringAfter(marker))
+            )
+        } finally {
+            if (scaled !== image) scaled.recycle()
         }
     }
 
-    private suspend fun generateTokens(
-        inputSize: Int,
-        maxOutputTokens: Int,
-        repetitionPenalty: Double,
-        stopOnRepetition: Boolean,
-        responseGrammar: String?,
-        thinking: Boolean,
-        sample: Boolean,
-        onToken: suspend (String) -> Unit,
-        prepare: (Generator) -> Unit
-    ): String {
-        if (inputSize > MAX_PROMPT_TOKENS) throw InputTooLongException(inputSize)
-        GeneratorParams(checkNotNull(activeModel)).use { params ->
-            params.setSearchOption("max_length", (inputSize + maxOutputTokens).toDouble())
-            params.setSearchOption("do_sample", sample)
-            params.setSearchOption("temperature", if (thinking) 0.6 else 0.7)
-            params.setSearchOption("top_p", if (thinking) 0.95 else 0.8)
-            params.setSearchOption("top_k", 20.0)
-            params.setSearchOption("repetition_penalty", repetitionPenalty)
-            val grammar = if (thinking && responseGrammar != null) {
-                "start: thought <[${checkNotNull(activeTokenizer).eorTokenId}]> response\nthought: /[^<]*/\n" +
-                        responseGrammar.replaceFirst("start:", "response:")
-            } else responseGrammar
-            grammar?.let { params.setGuidance("lark_grammar", it, false) }
-            Generator(checkNotNull(activeModel), params).use { generator ->
-                synchronized(nativeLock) { activeGenerator = generator }
-                try {
-                    val prefillStarted = System.nanoTime()
-                    runCancellable { prepare(generator) }
-                    makeLog(
-                        tag = "AssistantInference",
-                        data = "promptTokens=${generator.tokenCount()} prefillMs=${(System.nanoTime() - prefillStarted) / 1_000_000}"
-                    )
-                    return streamTokens(
-                        generator,
-                        checkNotNull(activeTokenizer),
-                        maxOutputTokens,
-                        stopOnRepetition,
-                        thinking,
-                        onToken
-                    )
-                } finally {
-                    synchronized(nativeLock) { activeGenerator = null }
-                }
-            }
-        }
-    }
-
-    private suspend fun withPreparedImage(
-        image: Bitmap?,
-        action: suspend (File?) -> String
-    ): String {
-        if (image == null) return action(null)
-        return withContext(Dispatchers.IO) {
-            val file = File.createTempFile("assistant-vision-", ".png", context.cacheDir)
-            var scaled = image
-            try {
-                currentCoroutineContext().ensureActive()
-                val longestSide = maxOf(image.width, image.height)
-                if (longestSide > MAX_IMAGE_SIZE) {
-                    val scale = MAX_IMAGE_SIZE.toFloat() / longestSide
-                    scaled = image.scale(
-                        (image.width * scale).toInt().coerceAtLeast(1),
-                        (image.height * scale).toInt().coerceAtLeast(1)
-                    )
-                }
-                file.outputStream().use { output ->
-                    check(scaled.compress(Bitmap.CompressFormat.PNG, 100, output)) {
-                        "Cannot prepare image for assistant"
-                    }
-                }
-                currentCoroutineContext().ensureActive()
-                withContext(Dispatchers.Default) { action(file) }
-            } finally {
-                if (scaled !== image) scaled.recycle()
-                file.delete()
-            }
-        }
-    }
-
+    @OptIn(ExperimentalApi::class)
     private suspend fun streamTokens(
-        generator: Generator,
-        tokenizer: Tokenizer,
-        maxOutputTokens: Int,
-        stopOnRepetition: Boolean,
+        conversation: Conversation,
+        contents: Contents,
+        format: ResponseFormat?,
+        penalty: RepetitionPenaltyConfig?,
         thinking: Boolean,
+        stopOnRepetition: Boolean,
         onToken: suspend (String) -> Unit
     ): String {
         val started = System.nanoTime()
-        var generated = 0
-        var firstTokenMs: Long? = null
         val output = StringBuilder()
         var inThought = thinking
-        var thinkingTokens = 0
-        var stopReason = "token_limit"
+        var firstTokenMs: Long? = null
+        var promptTokens: Int? = null
+        var repeated: Int? = null
+        synchronized(nativeLock) { activeConversation = conversation }
         try {
-            tokenizer.createStream().use { stream ->
-                val eos = tokenizer.eosTokenIds.toSet()
-                var emittedTokens = generator.tokenCount().toInt()
-                val limit = emittedTokens + maxOutputTokens
-                while (emittedTokens < limit) {
-                    currentCoroutineContext().ensureActive()
-                    if (generator.isDone) {
-                        stopReason = "completed"
-                        break
-                    }
-                    runCancellable { generator.generateNextToken() }
-                    val count = generator.tokenCount().toInt()
-                    if (count <= emittedTokens) {
-                        stopReason = "no_tokens"
-                        break
-                    }
-                    val tokens = if (count == emittedTokens + 1) {
-                        intArrayOf(generator.getLastTokenInSequence(0))
-                    } else generator.getSequence(0).copyOfRange(emittedTokens, minOf(count, limit))
-                    emittedTokens = count
-                    for (token in tokens) {
-                        generated++
-                        if (token in eos) {
-                            stopReason = "eos"
-                            check(!inThought) { "Assistant ended before completing reasoning" }
-                            return output.toString()
-                        }
-                        if (inThought) {
-                            if (token == tokenizer.eorTokenId) inThought = false
-                            else thinkingTokens++
-                            continue
-                        }
-                        val delta = stream.decode(token)
-                        if (delta.isNotEmpty()) {
-                            if (firstTokenMs == null) firstTokenMs =
-                                (System.nanoTime() - started) / 1_000_000
-                            output.append(delta)
-                            if (stopOnRepetition) repeatedAssistantSuffix(output)?.let { end ->
-                                stopReason = "repetition"
-                                return output.substring(0, end).trimEnd()
-                            }
-                            onToken(delta)
-                        }
-                    }
+            conversation.sendMessageStream(
+                contents = contents,
+                repetitionPenaltyConfig = penalty,
+                responseFormat = format
+            ).buffer(Channel.UNLIMITED).takeWhile { message ->
+                currentCoroutineContext().ensureActive()
+                if (promptTokens == null) {
+                    val count = conversation.getBenchmarkInfo().lastPrefillTokenCount
+                    if (count > MAX_PROMPT_TOKENS) throw InputTooLongException(count)
+                    promptTokens = count
                 }
-            }
+                var delta = message.toString()
+                if (inThought) {
+                    output.append(delta)
+                    val end = output.indexOf("</think>")
+                    if (end < 0) return@takeWhile true
+                    delta = output.substring(end + "</think>".length)
+                    output.clear()
+                    inThought = false
+                }
+                if (delta.isNotEmpty()) {
+                    if (firstTokenMs == null) firstTokenMs =
+                        (System.nanoTime() - started) / 1_000_000
+                    output.append(delta)
+                    if (stopOnRepetition) {
+                        repeated = repeatedAssistantSuffix(output)
+                        if (repeated != null) return@takeWhile false
+                    }
+                    onToken(delta)
+                }
+                true
+            }.collect()
             check(!inThought) { "Assistant did not complete reasoning within the output limit" }
-            return output.toString()
-        } catch (cancelled: CancellationException) {
-            stopReason = "cancelled"
-            throw cancelled
-        } catch (failure: Exception) {
-            stopReason = "error"
-            throw failure
-        } finally {
+            repeated?.let {
+                conversation.cancelProcess()
+                return output.substring(0, it).trimEnd()
+            }
+            val stats = conversation.getBenchmarkInfo()
             makeLog(
-                tag = "AssistantInference",
-                data = "outputTokens=$generated maxOutputTokens=$maxOutputTokens stopReason=$stopReason thinkingTokens=$thinkingTokens firstTokenMs=$firstTokenMs decodeMs=${(System.nanoTime() - started) / 1_000_000}"
+                tag = TAG,
+                data = "promptTokens=$promptTokens outputTokens=${stats.lastDecodeTokenCount} firstTokenMs=$firstTokenMs totalMs=${(System.nanoTime() - started) / 1_000_000}"
             )
+            return output.toString()
+        } catch (error: Throwable) {
+            runCatching { conversation.cancelProcess() }
+            throw error
+        } finally {
+            synchronized(nativeLock) { activeConversation = null }
         }
     }
 
     fun cancel() {
         generationJob?.cancel(CancellationException("Assistant generation cancelled"))
-        synchronized(nativeLock) {
-            runCatching { activeGenerator?.setRuntimeOption("terminate_session", "1") }
-        }
+        synchronized(nativeLock) { runCatching { activeConversation?.cancelProcess() } }
     }
 
     suspend fun release() {
@@ -624,16 +576,10 @@ class AssistantModels : NeuralTool() {
     }
 
     private fun closeModel() {
-        val tokenizer = activeTokenizer
         val model = activeModel
-        activeTokenizer = null
         activeModel = null
         activeVariant = null
-        try {
-            tokenizer?.close()
-        } finally {
-            model?.close()
-        }
+        model?.close()
     }
 
     private fun install(staging: File, target: File) {
@@ -649,32 +595,18 @@ class AssistantModels : NeuralTool() {
         verified.clear()
     }
 
-    private suspend fun runCancellable(action: () -> Unit) =
-        suspendCancellableCoroutine { continuation ->
-            continuation.invokeOnCancellation {
-                synchronized(nativeLock) {
-                    runCatching { activeGenerator?.setRuntimeOption("terminate_session", "1") }
-                }
-            }
-            if (!continuation.isActive) return@suspendCancellableCoroutine
-            runCatching(action).onSuccess {
-                continuation.resume(Unit)
-            }.onFailure {
-                continuation.resumeWithException(it)
-            }
-        }
-
     private fun files(
         variant: AssistantModel,
         directory: File,
-        modelPackage: AssistantModelFiles
+        modelPackage: ModelFiles.Model
     ): ModelFiles = ModelFiles(
-        folder = "assistant/v1/${variant.id}",
-        models = modelPackage.files.toTypedArray(),
+        folder = "v1/${variant.id}",
+        modelPath = HF_ASSISTANT_PATH,
+        models = arrayOf(modelPackage),
         directoryOverride = directory
     )
 
-    private suspend fun isInstalled(directory: File, modelPackage: AssistantModelFiles): Boolean {
+    private suspend fun isInstalled(directory: File, modelPackage: ModelFiles.Model): Boolean {
         return try {
             verify(directory, modelPackage)
             true
@@ -687,7 +619,7 @@ class AssistantModels : NeuralTool() {
 
     private suspend fun recover(
         variant: AssistantModel,
-        modelPackage: AssistantModelFiles
+        modelPackage: ModelFiles.Model
     ): Boolean {
         val target = directory.resolve(variant.id)
         val previous = directory.resolve(".${variant.id}.previous")
@@ -705,41 +637,35 @@ class AssistantModels : NeuralTool() {
         return true
     }
 
-    private suspend fun verify(directory: File, modelPackage: AssistantModelFiles) {
+    private suspend fun verify(directory: File, modelPackage: ModelFiles.Model) {
         val key = directory.absoluteFile to modelPackage
-        val signature = modelPackage.files.map {
-            val file = directory.resolve(it.name)
-            file.length() to file.lastModified()
+        val file = directory.resolve(modelPackage.name)
+        check(file.isFile && file.length() == modelPackage.size) {
+            "Invalid assistant model file: ${modelPackage.name}"
         }
+        val signature = file.length() to file.lastModified()
         if (verified[key] == signature) return
         val marker = directory.resolve(".verified")
-        val stamp = modelPackage.files.mapIndexed { index, file ->
-            "${file.name}:${file.sha256}:${signature[index].first}:${signature[index].second}"
-        }.joinToString("\n")
-        if (signature.map { it.first } == modelPackage.files.map { it.size } &&
-            marker.isFile && marker.length() == stamp.toByteArray().size.toLong() &&
+        val stamp =
+            "${modelPackage.name}:${modelPackage.sha256}:${signature.first}:${signature.second}"
+        if (marker.isFile && marker.length() == stamp.toByteArray().size.toLong() &&
             runCatching { marker.readText() == stamp }.getOrDefault(false)
         ) {
             verified[key] = signature
             return
         }
-        modelPackage.files.forEach { item ->
-            currentCoroutineContext().ensureActive()
-            val file = directory.resolve(item.name)
-            check(file.isFile && file.length() == item.size) { "Invalid assistant model file: ${item.name}" }
-            val digest = MessageDigest.getInstance("SHA-256")
-            file.inputStream().buffered().use { input ->
-                val buffer = ByteArray(VERIFY_BUFFER_SIZE)
-                while (true) {
-                    currentCoroutineContext().ensureActive()
-                    val count = input.read(buffer)
-                    if (count < 0) break
-                    digest.update(buffer, 0, count)
-                }
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buffer = ByteArray(VERIFY_BUFFER_SIZE)
+            while (true) {
+                currentCoroutineContext().ensureActive()
+                val count = input.read(buffer)
+                if (count < 0) break
+                digest.update(buffer, 0, count)
             }
-            check(digest.digest().joinToString("") { "%02x".format(it) } == item.sha256) {
-                "Assistant model checksum mismatch: ${item.name}"
-            }
+        }
+        check(digest.digest().joinToString("") { "%02x".format(it) } == modelPackage.sha256) {
+            "Assistant model checksum mismatch: ${modelPackage.name}"
         }
         verified[key] = signature
         runCatching {
@@ -758,19 +684,19 @@ class AssistantModels : NeuralTool() {
     }
 
     companion object {
-        const val RUNTIME_VERSION = AssistantModelFiles.RUNTIME_VERSION
+        const val RUNTIME_VERSION = "0.21.0"
         const val MAX_PROMPT_TOKENS = 3072
         const val MAX_OUTPUT_TOKENS = 1024
         const val MAX_IMAGES = 1
         const val MAX_IMAGE_SIZE = 1024
 
-        // The model processor limits pixel area, independently of the longest input side.
-        private const val MAX_IMAGE_TOKENS = 768 * 768 / (32 * 32)
+        private const val TAG = "AssistantInference"
+        private val inputLimit = Regex("""maximum number of tokens allowed: (\d+) >=""")
         private const val VERIFY_BUFFER_SIZE = 1024 * 1024
         private val packageLocks = AssistantModel.entries.associateWith { Mutex() }
         private val downloadJobs = ConcurrentHashMap<AssistantModel, Job>()
         private val verified =
-            ConcurrentHashMap<Pair<File, AssistantModelFiles>, List<Pair<Long, Long>>>()
+            ConcurrentHashMap<Pair<File, ModelFiles.Model>, Pair<Long, Long>>()
         private val _states = MutableStateFlow(
             AssistantModel.entries.map { ModelState(it, false, AssistantModelFiles[it].size, 0L) }
         )
