@@ -1936,9 +1936,9 @@
     <string name="preparing">Ettevalmistus</string>
     <string name="active_model">Aktiivne mudel</string>
     <string name="failed_to_open_session">Seansi avamine ebaõnnestus</string>
-    <string name="only_onnx_models">Importida saab ainult .onnx/.ort mudeleid</string>
+    <string name="only_litert_models">Importida saab ainult .tflite mudeleid ja ühilduvaid Stable Diffusion ZIP-arhiive</string>
     <string name="import_model">Impordi mudel</string>
-    <string name="import_model_sub">Importige kohandatud onnxi mudel edasiseks kasutamiseks, aktsepteeritakse ainult onnx/ort mudeleid, toetab peaaegu kõiki esrgani sarnaseid variante</string>
+    <string name="import_model_sub">Valige .tflite-fail või ühilduv Stable Diffusion ZIP-arhiiv. Enamik ESRGANi variante on toetatud</string>
     <string name="imported_models">Imporditud mudelid</string>
     <string name="model_scunet_color_15_fp16">Üldine müra, värvilised pildid</string>
     <string name="model_scunet_color_25_fp16">Üldine müra, värvilised pildid, tugevam</string>
@@ -2318,7 +2318,7 @@
     <string name="debug_menu">Silumismenüü</string>
     <string name="debug_menu_sub">Menüü rakenduse funktsioonide testimiseks, see ei ole mõeldud tootmisväljaandes kuvamiseks</string>
     <string name="provider">Pakkuja</string>
-    <string name="download_paddle_ocr_description">PaddleOCR nõuab teie seadmes täiendavaid ONNX-mudeleid. Kas soovite %1$s andmeid alla laadida?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR nõuab teie seadmes täiendavaid LiteRT-mudeleid. Kas soovite %1$s andmeid alla laadida?</string>
     <string name="paddle_ocr_model_universal">Universaalne</string>
     <string name="paddle_ocr_model_korean">korea keel</string>
     <string name="paddle_ocr_model_latin">ladina keel</string>
@@ -2789,7 +2789,7 @@
     <string name="help_tip_ai_models_title">AI mudeli valik</string>
     <string name="help_tip_ai_models_subtitle">Valige mudel pildi tüübi ja defekti järgi, selle asemel, et valida esmalt suurim</string>
     <string name="help_tip_ai_models_page_title">Sobitage mudel kahjustusega</string>
-    <string name="help_tip_ai_models_description">AI-tööriistad saavad alla laadida või importida erinevaid ONNX/ORT-mudeleid ning iga mudelit õpetatakse konkreetset tüüpi probleemide jaoks. JPEG-plokkide, animerea puhastamise, müra vähendamise, tausta eemaldamise, värvimise või skaleerimise mudel võib vale pilditüübi puhul anda halvemaid tulemusi.</string>
+    <string name="help_tip_ai_models_description">AI-tööriistad saavad alla laadida või importida erinevaid LiteRT-mudeleid ning iga mudelit õpetatakse konkreetset tüüpi probleemide jaoks. JPEG-plokkide, animerea puhastamise, müra vähendamise, tausta eemaldamise, värvimise või skaleerimise mudel võib vale pilditüübi puhul anda halvemaid tulemusi.</string>
     <string name="help_tip_setting_hugging_face_host_description">Valige Hugging Face\'i allalaadimiseks kasutatav host, sealhulgas toetatud mudelid ja täiendav fondikogu.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Avage Seaded → Käitumine → Hugging Face’i host ja sisestage peegelhosti, näiteks hf-mirror.com. Kinnitage ja proovige uuesti alla laadida.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Kasutage hostidialoogis Reset, et uuesti saidilt huggingface.co alla laadida.</string>
@@ -2797,7 +2797,7 @@
     <string name="help_tip_ai_models_step_2">Alustage uue pilditüübi testimisel väiksema või spetsiifilisema mudeliga, seejärel võrrelge raskemate mudelitega ainult siis, kui tulemus pole piisavalt hea.</string>
     <string name="help_tip_ai_models_step_3">Hoidke alles ainult mudelid, mida te tõesti kasutate, sest allalaaditud ja imporditud mudelid võivad võtta märkimisväärselt salvestusruumi.</string>
     <string name="help_tip_ai_models_page_2_title">Mõistke mudelperekondi</string>
-    <string name="help_tip_ai_models_page_2_description">Mudelite nimed vihjavad sageli nende sihtmärgile: RealESRGAN-stiilis mudelid kõrgetasemelised, SCUNeti ja FBCNN-i mudelid puhastavad müra või tihendust, taustmudelid loovad maske ja värvimisseadmed lisavad halltoonide sisendile värvi. Imporditud kohandatud mudelid võivad olla võimsad, kuid need peaksid vastama eeldatavale sisend-/väljundkujule ja kasutama toetatud ONNX- või ORT-vormingut.</string>
+    <string name="help_tip_ai_models_page_2_description">Mudelite nimed vihjavad sageli nende sihtmärgile: RealESRGAN-stiilis mudelid kõrgetasemelised, SCUNeti ja FBCNN-i mudelid puhastavad müra või tihendust, taustmudelid loovad maske ja värvimisseadmed lisavad halltoonide sisendile värvi. Imporditud kohandatud mudelid võivad olla võimsad, kuid need peaksid vastama eeldatavale sisend-/väljundkujule ja kasutama toetatud LiteRT-vormingut.</string>
     <string name="help_tip_ai_models_page_2_step_1">Kasutage suurendajaid, kui vajate rohkem piksleid, müra summutajaid, kui pilt on teraline, ja artefaktide eemaldajaid, kui põhiprobleemiks on tihendusplokid või ribad.</string>
     <string name="help_tip_ai_models_page_2_step_2">Kasutage taustamudeleid ainult objektide eraldamiseks; need ei ole samad, mis üldine objektide eemaldamine või pildi täiustamine.</string>
     <string name="help_tip_ai_models_page_2_step_3">Importige kohandatud mudeleid ainult usaldusväärsetest allikatest ja testige neid enne oluliste failide kasutamist väikese pildi peal.</string>
@@ -5528,7 +5528,7 @@
     <string name="procedural_dampening">Summutamine</string>
     <string name="random_color_dispersion">Juhuslik värvidispersioon</string>
     <string name="lama_model_link">Laadige alla LaMa mudel</string>
-    <string name="only_lama_onnx_model">Importida saab ainult .onnx LaMa mudeleid</string>
+    <string name="only_lama_litert_model">Importida saab ainult .tflite LaMa mudeleid</string>
     <string name="delete_lama_model_sub">Kas kustutada LaMa mudel? Saate selle hiljem uuesti alla laadida või importida</string>
     <string name="crop_preset_summary">Veerised: vasak %1$d%%, ülemine %2$d%%, parem %3$d%%, alumine %4$d%%</string>
     <string name="crop_presets">Kärbi eelseaded</string>
@@ -10122,7 +10122,7 @@
     <string name="image_smoothing_sub">Siledad pikslite servad piltide sissesuumimisel või skaleerimisel</string>
     <string name="help_tip_ai_diffusion_title">Looge, redigeerige ja laiendage pilte</string>
     <string name="help_tip_ai_diffusion_subtitle">Looge pilt, joonistage foto ümber või pikendage selle servi</string>
-    <string name="help_tip_ai_diffusion_description">Fotode jaoks proovige RealVis 5.1, epiCRealism, AbsoluteReality või ChilloutMix. DreamShaper 8 sobib hästi illustratsioonide jaoks, Anything V5 ja CuteYukiMix anime jaoks ning QteaMix chibi tegelaste jaoks. Avage Aktiivne mudel, et mudel alla laadida või importida selle ZIP-arhiiv ilma seda lahti pakkimata. ONNX-vormingus kohandatud mudeli Stable Diffusion jaoks kasutage ZIP-arhiivi. ZIP peab sisaldama ülataseme kaustu text_encoder, tokenizer, unet, vae_encoder ja vae_decoder. SDXL nõuab ka text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">Fotode jaoks proovige RealVis 5.1, epiCRealism, AbsoluteReality või ChilloutMix. DreamShaper 8 sobib hästi illustratsioonide jaoks, Anything V5 ja CuteYukiMix anime jaoks ning QteaMix chibi tegelaste jaoks. Avage Aktiivne mudel, et mudel alla laadida või importida selle ZIP-arhiiv ilma seda lahti pakkimata. LiteRT-vormingus kohandatud mudeli Stable Diffusion jaoks kasutage ZIP-arhiivi. ZIP peab sisaldama ülataseme kaustu text_encoder, tokenizer, unet, vae_encoder ja vae_decoder. SDXL nõuab ka text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">Valige Loo pilt. Alusta 512 × 512 ja kirjelda stseeni inglise keeles, näiteks „puidust majake järve ääres päikesetõusu ajal”. Tulemuse eelvaate kuvamiseks puudutage valikut Loo.</string>
     <string name="help_tip_ai_diffusion_source">Valige lähtekujutis. Kirjeldage FLUX või Qwen-Image puhul, mida muuta, näiteks \"Change the red car to blue\". Stable Diffusion, Z-Image või Krea puhul kirjeldage tulemust ja vähendage uuesti joonistamise tugevust, et säilitada rohkem originaali. Tekstist uuesti loomiseks eemaldage foto.</string>
     <string name="help_tip_ai_diffusion_step_2">Avage foto jaotises Piltide töötlemine ja valige difusioonimudel. Määrake veerised külgedele, mida soovite pikendada. Tausta jätkamiseks jätke viip tühjaks. Valige PowerPaint v1 või SDXL Inpainting või lülitage ühilduva SD 1.5 mudeli jaoks sisse PowerPaint v2.1. Libistage PowerPaint lülitit vasakule, et importida või kustutada pistikprogrammi, või paremale, et näha allalaadimislingi.</string>
@@ -10131,7 +10131,7 @@
     <string name="ai_process_images">Töötle pilte</string>
     <string name="ai_process_images_sub">Täiustage fotosid, eemaldage tausta või pikendage pildi servi</string>
     <string name="sd_txt2img_sub">Looge tekstist pilt või redigeerige fotot</string>
-    <string name="only_sd_models">Valige sellest loendist mudeli ZIP-arhiiv või ühilduv Stable Diffusion ONNX arhiiv</string>
+    <string name="only_sd_models">Valige sellest loendist mudeli ZIP-arhiiv või ühilduv Stable Diffusion LiteRT arhiiv</string>
     <string name="sd_import_power_paint">Valige lisandmooduli %1$s ZIP-arhiiv</string>
     <string name="sd_content_blocked">Loodud kujutise blokeeris NSFW filter</string>
     <string name="sd_source">Lähtepilt</string>

@@ -1936,9 +1936,9 @@
     <string name="preparing">तैयारी</string>
     <string name="active_model">सक्रिय मॉडल</string>
     <string name="failed_to_open_session">सत्र खोलने में विफल</string>
-    <string name="only_onnx_models">केवल .onnx/.ort मॉडल आयात किए जा सकते हैं</string>
+    <string name="only_litert_models">केवल .tflite मॉडल और संगत Stable Diffusion ZIP अभिलेखागार आयात किए जा सकते हैं</string>
     <string name="import_model">आयात मॉडल</string>
-    <string name="import_model_sub">आगे उपयोग के लिए कस्टम ओएनएक्स मॉडल आयात करें, केवल ओएनएक्स/ओआरटी मॉडल स्वीकार किए जाते हैं, लगभग सभी एसर्गन जैसे वेरिएंट का समर्थन करता है</string>
+    <string name="import_model_sub">एक .tflite फ़ाइल या एक संगत Stable Diffusion ZIP संग्रह का चयन करें। अधिकांश ESRGAN वेरिएंट समर्थित हैं</string>
     <string name="imported_models">आयातित मॉडल</string>
     <string name="model_scunet_color_15_fp16">सामान्य शोर, रंगीन चित्र</string>
     <string name="model_scunet_color_25_fp16">सामान्य शोर, रंगीन चित्र, अधिक मजबूत</string>
@@ -2318,7 +2318,7 @@
     <string name="debug_menu">डिबग मेनू</string>
     <string name="debug_menu_sub">ऐप फ़ंक्शंस का परीक्षण करने के लिए मेनू, इसका उद्देश्य उत्पादन रिलीज़ में दिखाना नहीं है</string>
     <string name="provider">प्रदाता</string>
-    <string name="download_paddle_ocr_description">पैडलओसीआर को आपके डिवाइस पर अतिरिक्त ONNX मॉडल की आवश्यकता है। क्या आप %1$s डेटा डाउनलोड करना चाहते हैं?</string>
+    <string name="download_paddle_ocr_description">पैडलओसीआर को आपके डिवाइस पर अतिरिक्त LiteRT मॉडल की आवश्यकता है। क्या आप %1$s डेटा डाउनलोड करना चाहते हैं?</string>
     <string name="paddle_ocr_model_universal">सार्वभौमिक</string>
     <string name="paddle_ocr_model_korean">कोरियाई</string>
     <string name="paddle_ocr_model_latin">लैटिन</string>
@@ -2789,7 +2789,7 @@
     <string name="help_tip_ai_models_title">एआई मॉडल का चयन</string>
     <string name="help_tip_ai_models_subtitle">पहले सबसे बड़े मॉडल को चुनने के बजाय छवि प्रकार और दोष के आधार पर एक मॉडल चुनें</string>
     <string name="help_tip_ai_models_page_title">क्षति के साथ मॉडल का मिलान करें</string>
-    <string name="help_tip_ai_models_description">एआई उपकरण विभिन्न ओएनएनएक्स/ओआरटी मॉडल को डाउनलोड या आयात कर सकते हैं, और प्रत्येक मॉडल को एक विशेष प्रकार की समस्या के लिए प्रशिक्षित किया जाता है। जेपीईजी ब्लॉक, एनीमे लाइन क्लीनअप, डीनोइजिंग, बैकग्राउंड रिमूवल, कलराइजेशन या अपस्केलिंग के लिए एक मॉडल गलत छवि प्रकार पर उपयोग किए जाने पर खराब परिणाम दे सकता है।</string>
+    <string name="help_tip_ai_models_description">एआई उपकरण विभिन्न LiteRT मॉडल को डाउनलोड या आयात कर सकते हैं, और प्रत्येक मॉडल को एक विशेष प्रकार की समस्या के लिए प्रशिक्षित किया जाता है। जेपीईजी ब्लॉक, एनीमे लाइन क्लीनअप, डीनोइजिंग, बैकग्राउंड रिमूवल, कलराइजेशन या अपस्केलिंग के लिए एक मॉडल गलत छवि प्रकार पर उपयोग किए जाने पर खराब परिणाम दे सकता है।</string>
     <string name="help_tip_setting_hugging_face_host_description">समर्थित मॉडल और अतिरिक्त फ़ॉन्ट संग्रह सहित, हगिंग फेस से डाउनलोड के लिए उपयोग किया जाने वाला होस्ट चुनें।</string>
     <string name="help_tip_setting_hugging_face_host_step_1">सेटिंग्स → व्यवहार → हगिंग फेस होस्ट खोलें और मिरर होस्ट दर्ज करें, उदाहरण के लिए hf-mirror.com। पुष्टि करें और पुनः डाउनलोड का प्रयास करें।</string>
     <string name="help_tip_setting_hugging_face_host_step_2">huggingface.co से दोबारा डाउनलोड करने के लिए होस्ट डायलॉग में रीसेट का उपयोग करें।</string>
@@ -2797,7 +2797,7 @@
     <string name="help_tip_ai_models_step_2">किसी नए छवि प्रकार का परीक्षण करते समय छोटे या अधिक विशिष्ट मॉडल से शुरुआत करें, फिर भारी मॉडल से तुलना तभी करें जब परिणाम पर्याप्त अच्छा न हो।</string>
     <string name="help_tip_ai_models_step_3">केवल वही मॉडल रखें जिनका आप वास्तव में उपयोग करते हैं, क्योंकि डाउनलोड किए गए और आयातित मॉडल उल्लेखनीय भंडारण स्थान ले सकते हैं।</string>
     <string name="help_tip_ai_models_page_2_title">आदर्श परिवारों को समझें</string>
-    <string name="help_tip_ai_models_page_2_description">मॉडल नाम अक्सर उनके लक्ष्य पर संकेत देते हैं: RealESRGAN-शैली मॉडल अपस्केल, SCUNet और FBCNN मॉडल शोर या संपीड़न को साफ करते हैं, पृष्ठभूमि मॉडल मास्क बनाते हैं, और कलराइज़र ग्रेस्केल इनपुट में रंग जोड़ते हैं। आयातित कस्टम मॉडल शक्तिशाली हो सकते हैं, लेकिन उन्हें अपेक्षित इनपुट/आउटपुट आकार से मेल खाना चाहिए और समर्थित ONNX या ORT प्रारूप का उपयोग करना चाहिए।</string>
+    <string name="help_tip_ai_models_page_2_description">मॉडल नाम अक्सर उनके लक्ष्य पर संकेत देते हैं: RealESRGAN-शैली मॉडल अपस्केल, SCUNet और FBCNN मॉडल शोर या संपीड़न को साफ करते हैं, पृष्ठभूमि मॉडल मास्क बनाते हैं, और कलराइज़र ग्रेस्केल इनपुट में रंग जोड़ते हैं। आयातित कस्टम मॉडल शक्तिशाली हो सकते हैं, लेकिन उन्हें अपेक्षित इनपुट/आउटपुट आकार से मेल खाना चाहिए और समर्थित LiteRT प्रारूप का उपयोग करना चाहिए।</string>
     <string name="help_tip_ai_models_page_2_step_1">जब आपको अधिक पिक्सेल की आवश्यकता हो तो अपस्केलर का उपयोग करें, जब छवि दानेदार हो तो डीनोइज़र का उपयोग करें, और जब संपीड़न ब्लॉक या बैंडिंग मुख्य मुद्दा हो तो आर्टिफैक्ट रिमूवर का उपयोग करें।</string>
     <string name="help_tip_ai_models_page_2_step_2">केवल विषय पृथक्करण के लिए पृष्ठभूमि मॉडल का उपयोग करें; वे सामान्य वस्तु हटाने या छवि वृद्धि के समान नहीं हैं।</string>
     <string name="help_tip_ai_models_page_2_step_3">कस्टम मॉडल केवल उन स्रोतों से आयात करें जिन पर आप भरोसा करते हैं और महत्वपूर्ण फ़ाइलों का उपयोग करने से पहले एक छोटी छवि पर उनका परीक्षण करें।</string>
@@ -5528,7 +5528,7 @@
     <string name="procedural_dampening">कमी लाने के</string>
     <string name="random_color_dispersion">यादृच्छिक रंग फैलाव</string>
     <string name="lama_model_link">लामा मॉडल डाउनलोड करें</string>
-    <string name="only_lama_onnx_model">केवल .onnx LaMa मॉडल आयात किए जा सकते हैं</string>
+    <string name="only_lama_litert_model">केवल .tflite LaMa मॉडल आयात किए जा सकते हैं</string>
     <string name="delete_lama_model_sub">लामा मॉडल हटाएं? आप इसे बाद में दोबारा डाउनलोड या आयात कर सकते हैं</string>
     <string name="crop_preset_summary">मार्जिन: बाएँ %1$d%%, ऊपर %2$d%%, दाएँ %3$d%%, निचला %4$d%%</string>
     <string name="crop_presets">फसल प्रीसेट</string>
@@ -10122,7 +10122,7 @@
     <string name="image_smoothing_sub">छवियों को ज़ूम इन या स्केल करते समय पिक्सेल किनारों को चिकना करें</string>
     <string name="help_tip_ai_diffusion_title">छवियाँ बनाएँ, संपादित करें और विस्तारित करें</string>
     <string name="help_tip_ai_diffusion_subtitle">एक छवि बनाएं, एक फोटो दोबारा बनाएं या उसके किनारों को फैलाएं</string>
-    <string name="help_tip_ai_diffusion_description">फ़ोटो के लिए, RealVis 5.1, epiCRealism, AbsoluteReality या ChilloutMix आज़माएँ। DreamShaper 8 चित्रण के लिए अच्छा काम करता है, Anything V5 और CuteYukiMix एनीमे के लिए, और QteaMix चिबी पात्रों के लिए अच्छा काम करता है। किसी मॉडल को डाउनलोड करने या उसे अनपैक किए बिना उसके ज़िप संग्रह को आयात करने के लिए सक्रिय मॉडल खोलें। ONNX प्रारूप में एक कस्टम Stable Diffusion मॉडल के लिए, एक ज़िप संग्रह का उपयोग करें। ज़िप में शीर्ष स्तर पर text_encoder, tokenizer, unet, vae_encoder और vae_decoder फ़ोल्डर होने चाहिए। SDXL को text_encoder_2 की भी आवश्यकता है।</string>
+    <string name="help_tip_ai_diffusion_description">फ़ोटो के लिए, RealVis 5.1, epiCRealism, AbsoluteReality या ChilloutMix आज़माएँ। DreamShaper 8 चित्रण के लिए अच्छा काम करता है, Anything V5 और CuteYukiMix एनीमे के लिए, और QteaMix चिबी पात्रों के लिए अच्छा काम करता है। किसी मॉडल को डाउनलोड करने या उसे अनपैक किए बिना उसके ज़िप संग्रह को आयात करने के लिए सक्रिय मॉडल खोलें। LiteRT प्रारूप में एक कस्टम Stable Diffusion मॉडल के लिए, एक ज़िप संग्रह का उपयोग करें। ज़िप में शीर्ष स्तर पर text_encoder, tokenizer, unet, vae_encoder और vae_decoder फ़ोल्डर होने चाहिए। SDXL को text_encoder_2 की भी आवश्यकता है।</string>
     <string name="help_tip_ai_diffusion_step_1">एक छवि बनाएं चुनें. 512 × 512 से शुरू करें और अंग्रेजी में दृश्य का वर्णन करें, उदाहरण के लिए \"सूर्योदय के समय एक झील के किनारे एक लकड़ी का केबिन\"। परिणाम का पूर्वावलोकन करने के लिए Create पर टैप करें।</string>
     <string name="help_tip_ai_diffusion_source">एक स्रोत छवि चुनें। FLUX या Qwen-Image के साथ, वर्णन करें कि क्या बदलना है, उदाहरण के लिए \"Change the red car to blue\"। Stable Diffusion, Z-Image या Krea के साथ, परिणाम का वर्णन करें और मूल फ़ोटो से अधिक समानता बनाए रखने के लिए पुनः आरेखण शक्ति कम करें। टेक्स्ट से दोबारा जनरेट करने के लिए फ़ोटो हटाएं।</string>
     <string name="help_tip_ai_diffusion_step_2">प्रोसेस इमेज में एक फोटो खोलें और एक डिफ्यूजन मॉडल चुनें। उन पक्षों पर मार्जिन सेट करें जिन्हें आप बढ़ाना चाहते हैं। पृष्ठभूमि जारी रखने के लिए संकेत को खाली छोड़ दें। PowerPaint v1 या SDXL इनपेंटिंग चुनें, या संगत SD 1.5 मॉडल के लिए PowerPaint v2.1 चालू करें। ऐड-ऑन को आयात करने या हटाने के लिए पावरपेंट स्विच को बाईं ओर स्वाइप करें, या डाउनलोड लिंक के लिए दाईं ओर स्वाइप करें।</string>
@@ -10131,7 +10131,7 @@
     <string name="ai_process_images">छवियों को संसाधित करें</string>
     <string name="ai_process_images_sub">फ़ोटो को बेहतर बनाएं, पृष्ठभूमि हटाएं या छवि के किनारों को बढ़ाएं</string>
     <string name="sd_txt2img_sub">टेक्स्ट से एक छवि बनाएं या एक फोटो संपादित करें</string>
-    <string name="only_sd_models">इस सूची से किसी मॉडल का ज़िप संग्रह या संगत Stable Diffusion ONNX संग्रह चुनें</string>
+    <string name="only_sd_models">इस सूची से किसी मॉडल का ज़िप संग्रह या संगत Stable Diffusion LiteRT संग्रह चुनें</string>
     <string name="sd_import_power_paint">%1$s ऐड-ऑन के लिए ज़िप संग्रह का चयन करें</string>
     <string name="sd_content_blocked">उत्पन्न छवि को NSFW फ़िल्टर द्वारा अवरुद्ध कर दिया गया था</string>
     <string name="sd_source">स्रोत छवि</string>

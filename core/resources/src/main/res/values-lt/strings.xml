@@ -1936,9 +1936,9 @@
     <string name="preparing">Ruošiamasi</string>
     <string name="active_model">Aktyvus modelis</string>
     <string name="failed_to_open_session">Nepavyko atidaryti seanso</string>
-    <string name="only_onnx_models">Galima importuoti tik .onnx/.ort modelius</string>
+    <string name="only_litert_models">Galima importuoti tik .tflite modelius ir suderinamus Stable Diffusion ZIP archyvus</string>
     <string name="import_model">Importo modelis</string>
-    <string name="import_model_sub">Importuokite pasirinktinį onnx modelį tolesniam naudojimui, priimami tik onnx / ort modeliai, palaiko beveik visus esrgan tipo variantus</string>
+    <string name="import_model_sub">Pasirinkite .tflite failą arba suderinamą Stable Diffusion ZIP archyvą. Palaikoma dauguma ESRGAN variantų</string>
     <string name="imported_models">Importuoti modeliai</string>
     <string name="model_scunet_color_15_fp16">Bendras triukšmas, spalvoti vaizdai</string>
     <string name="model_scunet_color_25_fp16">Bendras triukšmas, spalvoti vaizdai, stipresni</string>
@@ -2320,7 +2320,7 @@
     <string name="debug_menu">Derinimo meniu</string>
     <string name="debug_menu_sub">Meniu programos funkcijoms išbandyti. Jis nerodomas gamybiniame leidime</string>
     <string name="provider">Teikėjas</string>
-    <string name="download_paddle_ocr_description">„PaddleOCR“ jūsų įrenginyje reikia papildomų ONNX modelių. Ar norite atsisiųsti %1$s duomenis?</string>
+    <string name="download_paddle_ocr_description">„PaddleOCR“ jūsų įrenginyje reikia papildomų LiteRT modelių. Ar norite atsisiųsti %1$s duomenis?</string>
     <string name="paddle_ocr_model_universal">Universalus</string>
     <string name="paddle_ocr_model_korean">korėjiečių</string>
     <string name="paddle_ocr_model_latin">lotynų kalba</string>
@@ -2792,7 +2792,7 @@
     <string name="help_tip_ai_models_title">AI modelio pasirinkimas</string>
     <string name="help_tip_ai_models_subtitle">Pasirinkite modelį pagal vaizdo tipą ir defektą, o ne pirmiausia pasirinkite didžiausią</string>
     <string name="help_tip_ai_models_page_title">Suderinkite modelį su pažeidimu</string>
-    <string name="help_tip_ai_models_description">AI įrankiai gali atsisiųsti arba importuoti skirtingus ONNX / ORT modelius ir kiekvienas modelis yra apmokytas spręsti tam tikros rūšies problemą. JPEG blokų, anime linijos valymo, triukšmo mažinimo, fono pašalinimo, spalvinimo ar mastelio padidinimo modelis gali duoti blogesnių rezultatų, kai naudojamas netinkamo tipo vaizdams.</string>
+    <string name="help_tip_ai_models_description">AI įrankiai gali atsisiųsti arba importuoti skirtingus LiteRT modelius ir kiekvienas modelis yra apmokytas spręsti tam tikros rūšies problemą. JPEG blokų, anime linijos valymo, triukšmo mažinimo, fono pašalinimo, spalvinimo ar mastelio padidinimo modelis gali duoti blogesnių rezultatų, kai naudojamas netinkamo tipo vaizdams.</string>
     <string name="help_tip_setting_hugging_face_host_description">Pasirinkite pagrindinį kompiuterį, naudojamą atsisiuntimui iš „Hugging Face“, įskaitant palaikomus modelius ir papildomą šriftų kolekciją.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Atidarykite Nustatymai → Elgesys → „Hugging Face“ serveris ir įveskite veidrodinio serverio adresą, pvz., hf-mirror.com. Patvirtinkite ir bandykite atsisiųsti dar kartą.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Prieglobos dialogo lange naudokite Reset, kad vėl atsisiųstumėte iš huggingface.co.</string>
@@ -2800,7 +2800,7 @@
     <string name="help_tip_ai_models_step_2">Bandydami naują vaizdo tipą pradėkite nuo mažesnio ar konkretesnio modelio, tada palyginkite su sunkesniais modeliais tik tuo atveju, jei rezultatas nėra pakankamai geras.</string>
     <string name="help_tip_ai_models_step_3">Laikykite tik modelius, kuriuos tikrai naudojate, nes atsisiųsti ir importuoti modeliai gali užimti daug vietos saugykloje.</string>
     <string name="help_tip_ai_models_page_2_title">Suprasti pavyzdines šeimas</string>
-    <string name="help_tip_ai_models_page_2_description">Modelių pavadinimai dažnai užsimena apie jų tikslą: „RealESRGAN“ stiliaus modeliai aukštesnio lygio, „SCUNet“ ir „FBCNN“ modeliai pašalina triukšmą arba suspaudimą, foniniai modeliai sukuria kaukes, o spalvintojai prideda spalvų pilkos spalvos įvestis. Importuoti pasirinktiniai modeliai gali būti galingi, tačiau jie turi atitikti numatomą įvesties / išvesties formą ir naudoti palaikomą ONNX arba ORT formatą.</string>
+    <string name="help_tip_ai_models_page_2_description">Modelių pavadinimai dažnai užsimena apie jų tikslą: „RealESRGAN“ stiliaus modeliai aukštesnio lygio, „SCUNet“ ir „FBCNN“ modeliai pašalina triukšmą arba suspaudimą, foniniai modeliai sukuria kaukes, o spalvintojai prideda spalvų pilkos spalvos įvestis. Importuoti pasirinktiniai modeliai gali būti galingi, tačiau jie turi atitikti numatomą įvesties / išvesties formą ir naudoti palaikomą LiteRT formatą.</string>
     <string name="help_tip_ai_models_page_2_step_1">Naudokite didintuvus, kai reikia daugiau pikselių, triukšmo slopintuvus, kai vaizdas yra grūdėtas, ir artefaktų šalinimo priemones, kai pagrindinė problema yra suspaudimo blokai arba juostos.</string>
     <string name="help_tip_ai_models_page_2_step_2">Naudokite foninius modelius tik objekto atskyrimui; jie nėra tas pats, kas bendras objekto pašalinimas ar vaizdo pagerinimas.</string>
     <string name="help_tip_ai_models_page_2_step_3">Importuokite pasirinktinius modelius tik iš šaltinių, kuriais pasitikite, ir prieš naudodami svarbius failus išbandykite juos mažame paveikslėlyje.</string>
@@ -5531,7 +5531,7 @@
     <string name="procedural_dampening">Slopinimas</string>
     <string name="random_color_dispersion">Atsitiktinė spalvų dispersija</string>
     <string name="lama_model_link">Atsisiųskite LaMa modelį</string>
-    <string name="only_lama_onnx_model">Galima importuoti tik .onnx LaMa modelius</string>
+    <string name="only_lama_litert_model">Galima importuoti tik .tflite LaMa modelius</string>
     <string name="delete_lama_model_sub">Ištrinti LaMa modelį? Vėliau galėsite atsisiųsti arba importuoti dar kartą</string>
     <string name="crop_preset_summary">Paraštės: kairėje %1$d%%, viršuje %2$d%%, dešinėje %3$d%%, apačioje %4$d%%</string>
     <string name="crop_presets">Apkarpyti išankstiniai nustatymai</string>
@@ -10124,7 +10124,7 @@
     <string name="image_smoothing_sub">Lygios pikselių briaunos priartinant arba keičiant vaizdus</string>
     <string name="help_tip_ai_diffusion_title">Kurti, redaguoti ir išplėsti vaizdus</string>
     <string name="help_tip_ai_diffusion_subtitle">Sukurkite vaizdą, perpieškite nuotrauką arba prailginkite jos kraštus</string>
-    <string name="help_tip_ai_diffusion_description">Jei norite nuotraukų, pabandykite RealVis 5.1, epiCRealism, AbsoluteReality arba ChilloutMix. DreamShaper 8 puikiai tinka iliustracijoms, Anything V5 ir CuteYukiMix – anime, o QteaMix – čibi personažams. Atidarykite Aktyvų modelį, kad atsisiųstumėte modelį arba importuotumėte jo ZIP archyvą jo neišpakuodami. Norėdami pasirinkti tinkintą Stable Diffusion modelį ONNX formatu, naudokite ZIP archyvą. ZIP archyvo šakniniame kataloge turi būti aplankai text_encoder, tokenizer, unet, vae_encoder ir vae_decoder. SDXL taip pat reikalingas text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">Jei norite nuotraukų, pabandykite RealVis 5.1, epiCRealism, AbsoluteReality arba ChilloutMix. DreamShaper 8 puikiai tinka iliustracijoms, Anything V5 ir CuteYukiMix – anime, o QteaMix – čibi personažams. Atidarykite Aktyvų modelį, kad atsisiųstumėte modelį arba importuotumėte jo ZIP archyvą jo neišpakuodami. Norėdami pasirinkti tinkintą Stable Diffusion modelį LiteRT formatu, naudokite ZIP archyvą. ZIP archyvo šakniniame kataloge turi būti aplankai text_encoder, tokenizer, unet, vae_encoder ir vae_decoder. SDXL taip pat reikalingas text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">Pasirinkite Sukurti vaizdą. Pradėkite nuo 512 × 512 ir aprašykite sceną anglų kalba, pavyzdžiui, „medinė namelis prie ežero saulėtekio metu“. Bakstelėkite Sukurti, kad peržiūrėtumėte rezultatą.</string>
     <string name="help_tip_ai_diffusion_source">Pasirinkite šaltinio vaizdą. Naudodami FLUX arba Qwen-Image aprašykite, ką keisti, pvz., „Change the red car to blue“. Naudodami Stable Diffusion, Z-Image arba Krea aprašykite rezultatą ir sumažinkite perpiešimo stiprumą, kad išlaikytumėte daugiau originalo. Pašalinkite nuotrauką, kad vėl sukurtumėte iš teksto.</string>
     <string name="help_tip_ai_diffusion_step_2">Atidarykite nuotrauką Apdoroti vaizdus ir pasirinkite difuzijos modelį. Nustatykite paraštes tose pusėse, kurias norite išplėsti. Jei norite tęsti foną, palikite raginimą tuščią. Pasirinkite PowerPaint v1 arba SDXL Inpainting arba įjunkite PowerPaint v2.1 suderinamame SD 1.5 modelyje. Perbraukite PowerPaint jungiklį į kairę, kad importuotumėte arba ištrintumėte priedą, arba į dešinę, kad atsisiųstumėte nuorodą.</string>
@@ -10133,7 +10133,7 @@
     <string name="ai_process_images">Apdoroti vaizdus</string>
     <string name="ai_process_images_sub">Patobulinkite nuotraukas, pašalinkite foną arba pailginkite vaizdo kraštus</string>
     <string name="sd_txt2img_sub">Sukurkite vaizdą iš teksto arba redaguokite nuotrauką</string>
-    <string name="only_sd_models">Iš šio sąrašo pasirinkite modelio ZIP archyvą arba suderinamą Stable Diffusion ONNX archyvą</string>
+    <string name="only_sd_models">Iš šio sąrašo pasirinkite modelio ZIP archyvą arba suderinamą Stable Diffusion LiteRT archyvą</string>
     <string name="sd_import_power_paint">Pasirinkite %1$s priedo ZIP archyvą</string>
     <string name="sd_content_blocked">Sukurtas vaizdas buvo užblokuotas NSFW filtro</string>
     <string name="sd_source">Šaltinio vaizdas</string>

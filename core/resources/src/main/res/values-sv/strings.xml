@@ -1935,9 +1935,9 @@
     <string name="preparing">Förbereder</string>
     <string name="active_model">Aktiv modell</string>
     <string name="failed_to_open_session">Det gick inte att öppna sessionen</string>
-    <string name="only_onnx_models">Endast .onnx/.ort-modeller kan importeras</string>
+    <string name="only_litert_models">Endast .tflite-modeller och kompatibla Stable Diffusion ZIP-arkiv kan importeras</string>
     <string name="import_model">Importmodell</string>
-    <string name="import_model_sub">Importera anpassad onnx-modell för vidare användning, endast onnx/ort-modeller accepteras, stöder nästan alla esrgan-liknande varianter</string>
+    <string name="import_model_sub">Välj en .tflite-fil eller ett kompatibelt Stable Diffusion ZIP-arkiv. De flesta ESRGAN-varianter stöds</string>
     <string name="imported_models">Importerade modeller</string>
     <string name="model_scunet_color_15_fp16">Allmänt brus, färgade bilder</string>
     <string name="model_scunet_color_25_fp16">Allmänt brus, färgade bilder, starkare</string>
@@ -2317,7 +2317,7 @@
     <string name="debug_menu">Felsökningsmeny</string>
     <string name="debug_menu_sub">Meny för att testa appfunktioner, detta är inte avsett att visas i produktionsversionen</string>
     <string name="provider">Leverantör</string>
-    <string name="download_paddle_ocr_description">PaddleOCR kräver ytterligare ONNX-modeller på din enhet. Vill du ladda ner %1$s data?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR kräver ytterligare LiteRT-modeller på din enhet. Vill du ladda ner %1$s data?</string>
     <string name="paddle_ocr_model_universal">Universell</string>
     <string name="paddle_ocr_model_korean">koreanska</string>
     <string name="paddle_ocr_model_latin">latin</string>
@@ -2793,7 +2793,7 @@
     <string name="help_tip_ai_models_title">Val av AI-modell</string>
     <string name="help_tip_ai_models_subtitle">Välj en modell efter bildtyp och defekt istället för att välja den största först</string>
     <string name="help_tip_ai_models_page_title">Matcha modellen med skadan</string>
-    <string name="help_tip_ai_models_description">AI Tools kan ladda ner eller importera olika ONNX/ORT-modeller, och varje modell är utbildad för en viss typ av problem. En modell för JPEG-block, rensning av animelinjer, försvagning, borttagning av bakgrund, färgläggning eller uppskalning kan ge sämre resultat när den används på fel bildtyp.</string>
+    <string name="help_tip_ai_models_description">AI Tools kan ladda ner eller importera olika LiteRT-modeller, och varje modell är utbildad för en viss typ av problem. En modell för JPEG-block, rensning av animelinjer, försvagning, borttagning av bakgrund, färgläggning eller uppskalning kan ge sämre resultat när den används på fel bildtyp.</string>
     <string name="help_tip_setting_hugging_face_host_description">Välj den värd som används för nedladdningar från Hugging Face, inklusive modeller som stöds och den extra teckensnittssamlingen.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Öppna Inställningar → Beteende → Hugging Face-värd och ange spegelns värdnamn, till exempel hf-mirror.com. Bekräfta och försök ladda ner igen.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Använd Återställ i värddialogrutan för att ladda ner från huggingface.co igen.</string>
@@ -2802,7 +2802,7 @@
     <string name="help_tip_ai_models_step_2">Börja med en mindre eller mer specifik modell när du testar en ny bildtyp, jämför sedan med tyngre modeller bara om resultatet inte är tillräckligt bra.</string>
     <string name="help_tip_ai_models_step_3">Behåll bara modeller du verkligen använder, eftersom nedladdade och importerade modeller kan ta märkbart lagringsutrymme.</string>
     <string name="help_tip_ai_models_page_2_title">Förstå modellfamiljer</string>
-    <string name="help_tip_ai_models_page_2_description">Modellnamn antyder ofta sitt mål: exklusiva modeller i RealESRGAN-stil, SCUNet- och FBCNN-modeller rensar brus eller komprimering, bakgrundsmodeller skapar masker och färgsättare lägger till färg till gråskaleinmatning. Importerade anpassade modeller kan vara kraftfulla, men de bör matcha den förväntade in-/utdataformen och använda ONNX- eller ORT-format som stöds.</string>
+    <string name="help_tip_ai_models_page_2_description">Modellnamn antyder ofta sitt mål: exklusiva modeller i RealESRGAN-stil, SCUNet- och FBCNN-modeller rensar brus eller komprimering, bakgrundsmodeller skapar masker och färgsättare lägger till färg till gråskaleinmatning. Importerade anpassade modeller kan vara kraftfulla, men de bör matcha den förväntade in-/utdataformen och använda LiteRT-format som stöds.</string>
     <string name="help_tip_ai_models_page_2_step_1">Använd uppskalare när du behöver fler pixlar, denoisers när bilden är kornig och artefaktborttagare när komprimeringsblock eller banding är huvudproblemet.</string>
     <string name="help_tip_ai_models_page_2_step_2">Använd endast bakgrundsmodeller för att separera motiv; de är inte samma sak som allmän borttagning av objekt eller bildförbättring.</string>
     <string name="help_tip_ai_models_page_2_step_3">Importera anpassade modeller endast från källor du litar på och testa dem på en liten bild innan du använder viktiga filer.</string>
@@ -5538,7 +5538,7 @@
     <string name="procedural_dampening">Dämpning</string>
     <string name="random_color_dispersion">Slumpmässig färgspridning</string>
     <string name="lama_model_link">Ladda ner LaMa-modell</string>
-    <string name="only_lama_onnx_model">Endast .onnx LaMa-modeller kan importeras</string>
+    <string name="only_lama_litert_model">Endast .tflite LaMa-modeller kan importeras</string>
     <string name="delete_lama_model_sub">Ta bort LaMa-modellen? Du kan ladda ner eller importera den igen senare</string>
     <string name="crop_preset_summary">Marginaler: vänster %1$d%%, övre %2$d%%, höger %3$d%%, nedre %4$d%%</string>
     <string name="crop_presets">Beskär förinställningar</string>
@@ -10121,7 +10121,7 @@
     <string name="play_services_unavailable">En Google Play-modul kunde inte laddas. Vissa funktioner kan vara otillgängliga. Du kan fortfarande skanna dokument med den inbyggda skannern.</string>
     <string name="help_tip_ai_diffusion_title">Skapa, redigera och utöka bilder</string>
     <string name="help_tip_ai_diffusion_subtitle">Skapa en bild, rita om ett foto eller utöka dess kanter</string>
-    <string name="help_tip_ai_diffusion_description">För foton, prova RealVis 5.1, epiCRealism, AbsoluteReality eller ChilloutMix. DreamShaper 8 fungerar bra för illustrationer, Anything V5 och CuteYukiMix för anime och QteaMix för chibi-karaktärer. Öppna Aktiv modell för att ladda ner en modell eller importera dess ZIP-arkiv utan att packa upp det. För en anpassad Stable Diffusion-modell i ONNX-format, använd ett ZIP-arkiv. ZIP måste innehålla mapparna text_encoder, tokenizer, unet, vae_encoder och vae_decoder på översta nivån. SDXL kräver också text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">För foton, prova RealVis 5.1, epiCRealism, AbsoluteReality eller ChilloutMix. DreamShaper 8 fungerar bra för illustrationer, Anything V5 och CuteYukiMix för anime och QteaMix för chibi-karaktärer. Öppna Aktiv modell för att ladda ner en modell eller importera dess ZIP-arkiv utan att packa upp det. För en anpassad Stable Diffusion-modell i LiteRT-format, använd ett ZIP-arkiv. ZIP måste innehålla mapparna text_encoder, tokenizer, unet, vae_encoder och vae_decoder på översta nivån. SDXL kräver också text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">Välj Skapa en bild. Börja vid 512 × 512 och beskriv scenen på engelska, till exempel \"en trästuga vid en sjö vid soluppgången\". Tryck på Skapa för att förhandsgranska resultatet.</string>
     <string name="help_tip_ai_diffusion_source">Välj en källbild. Med FLUX eller Qwen-Image, beskriv vad som ska ändras, till exempel \"Change the red car to blue\". Med Stable Diffusion, Z-Image eller Krea, beskriv resultatet och sänk omritningsstyrkan för att behålla mer av originalet. Ta bort fotot för att generera från text igen.</string>
     <string name="help_tip_ai_diffusion_step_2">Öppna ett foto i Process images och välj en diffusionsmodell. Ställ in marginalerna på de sidor du vill förlänga. Lämna uppmaningen tom för att fortsätta bakgrunden. Välj PowerPaint v1 eller SDXL Inpainting, eller slå på PowerPaint v2.1 för en kompatibel SD 1.5-modell. Svep PowerPaint-omkopplaren åt vänster för att importera eller ta bort tillägget, eller åt höger för nedladdningslänken.</string>
@@ -10130,7 +10130,7 @@
     <string name="ai_process_images">Bearbeta bilder</string>
     <string name="ai_process_images_sub">Förbättra foton, ta bort bakgrunder eller utöka kanterna på en bild</string>
     <string name="sd_txt2img_sub">Skapa en bild från text eller redigera ett foto</string>
-    <string name="only_sd_models">Välj ett ZIP-arkiv av en modell från den här listan eller ett kompatibelt Stable Diffusion ONNX-arkiv</string>
+    <string name="only_sd_models">Välj ett ZIP-arkiv av en modell från den här listan eller ett kompatibelt Stable Diffusion LiteRT-arkiv</string>
     <string name="sd_import_power_paint">Välj ZIP-arkivet för tillägget %1$s</string>
     <string name="sd_content_blocked">Den genererade bilden blockerades av NSFW-filtret</string>
     <string name="sd_source">Källbild</string>

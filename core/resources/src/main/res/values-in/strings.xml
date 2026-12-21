@@ -1936,9 +1936,9 @@
     <string name="preparing">Mempersiapkan</string>
     <string name="active_model">Model aktif</string>
     <string name="failed_to_open_session">Gagal membuka sesi</string>
-    <string name="only_onnx_models">Hanya model .onnx/.ort yang dapat diimpor</string>
+    <string name="only_litert_models">Hanya model .tflite dan arsip ZIP Stable Diffusion yang kompatibel yang dapat diimpor</string>
     <string name="import_model">Model impor</string>
-    <string name="import_model_sub">Impor model onnx khusus untuk digunakan lebih lanjut, hanya model onnx/ort yang diterima, mendukung hampir semua varian seperti esrgan</string>
+    <string name="import_model_sub">Pilih file .tflite atau arsip ZIP Stable Diffusion yang kompatibel. Sebagian besar varian ESRGAN didukung</string>
     <string name="imported_models">Model yang Diimpor</string>
     <string name="model_scunet_color_15_fp16">Kebisingan umum, gambar berwarna</string>
     <string name="model_scunet_color_25_fp16">Kebisingan umum, gambar berwarna, lebih kuat</string>
@@ -2317,7 +2317,7 @@
     <string name="debug_menu">Menu Debug</string>
     <string name="debug_menu_sub">Menu untuk menguji fungsi aplikasi, ini tidak dimaksudkan untuk muncul dalam rilis produksi</string>
     <string name="provider">Penyedia</string>
-    <string name="download_paddle_ocr_description">PaddleOCR memerlukan model ONNX tambahan di perangkat Anda. Apakah Anda ingin mengunduh data %1$s?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR memerlukan model LiteRT tambahan di perangkat Anda. Apakah Anda ingin mengunduh data %1$s?</string>
     <string name="paddle_ocr_model_universal">Universal</string>
     <string name="paddle_ocr_model_korean">Korea</string>
     <string name="paddle_ocr_model_latin">Latin</string>
@@ -2793,7 +2793,7 @@
     <string name="help_tip_ai_models_title">Pilihan model AI</string>
     <string name="help_tip_ai_models_subtitle">Pilih model berdasarkan jenis gambar dan cacatnya daripada memilih yang terbesar terlebih dahulu</string>
     <string name="help_tip_ai_models_page_title">Cocokkan model dengan kerusakannya</string>
-    <string name="help_tip_ai_models_description">AI Tools dapat mengunduh atau mengimpor model ONNX/ORT yang berbeda, dan setiap model dilatih untuk jenis masalah tertentu. Model untuk blok JPEG, pembersihan garis anime, denoising, penghapusan latar belakang, pewarnaan, atau peningkatan skala dapat memberikan hasil yang lebih buruk bila digunakan pada jenis gambar yang salah.</string>
+    <string name="help_tip_ai_models_description">AI Tools dapat mengunduh atau mengimpor model LiteRT yang berbeda, dan setiap model dilatih untuk jenis masalah tertentu. Model untuk blok JPEG, pembersihan garis anime, denoising, penghapusan latar belakang, pewarnaan, atau peningkatan skala dapat memberikan hasil yang lebih buruk bila digunakan pada jenis gambar yang salah.</string>
     <string name="help_tip_setting_hugging_face_host_description">Pilih host yang digunakan untuk mengunduh dari Hugging Face, termasuk model yang didukung dan koleksi font tambahan.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Buka Pengaturan → Perilaku → Host Hugging Face dan masukkan host cermin, misalnya hf-mirror.com. Konfirmasikan dan coba unduh lagi.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Gunakan Reset di dialog host untuk mengunduh lagi dari huggingface.co.</string>
@@ -2802,7 +2802,7 @@
     <string name="help_tip_ai_models_step_2">Mulailah dengan model yang lebih kecil atau lebih spesifik saat menguji jenis gambar baru, lalu bandingkan dengan model yang lebih berat hanya jika hasilnya kurang bagus.</string>
     <string name="help_tip_ai_models_step_3">Simpan hanya model yang benar-benar Anda gunakan, karena model yang diunduh dan diimpor dapat menghabiskan banyak ruang penyimpanan.</string>
     <string name="help_tip_ai_models_page_2_title">Pahami keluarga teladan</string>
-    <string name="help_tip_ai_models_page_2_description">Nama model sering kali menunjukkan targetnya: model gaya RealESRGAN kelas atas, model SCUNet dan FBCNN menghilangkan noise atau kompresi, model latar belakang membuat topeng, dan pewarna menambahkan warna pada masukan skala abu-abu. Model khusus yang diimpor bisa jadi sangat canggih, namun model tersebut harus sesuai dengan bentuk input/output yang diharapkan dan menggunakan format ONNX atau ORT yang didukung.</string>
+    <string name="help_tip_ai_models_page_2_description">Nama model sering kali menunjukkan targetnya: model gaya RealESRGAN kelas atas, model SCUNet dan FBCNN menghilangkan noise atau kompresi, model latar belakang membuat topeng, dan pewarna menambahkan warna pada masukan skala abu-abu. Model khusus yang diimpor bisa jadi sangat canggih, namun model tersebut harus sesuai dengan bentuk input/output yang diharapkan dan menggunakan format LiteRT yang didukung.</string>
     <string name="help_tip_ai_models_page_2_step_1">Gunakan upscaler saat Anda membutuhkan lebih banyak piksel, denoiser saat gambar berbintik, dan penghapus artefak saat blok kompresi atau garis melintang menjadi masalah utama.</string>
     <string name="help_tip_ai_models_page_2_step_2">Gunakan model latar belakang hanya untuk pemisahan subjek; ini tidak sama dengan penghapusan objek secara umum atau peningkatan gambar.</string>
     <string name="help_tip_ai_models_page_2_step_3">Impor model khusus hanya dari sumber yang Anda percayai dan uji model tersebut pada gambar kecil sebelum menggunakan file penting.</string>
@@ -5538,7 +5538,7 @@
     <string name="procedural_dampening">Meredam</string>
     <string name="random_color_dispersion">Dispersi Warna Acak</string>
     <string name="lama_model_link">Unduh model LaMa</string>
-    <string name="only_lama_onnx_model">Hanya model .onnx LaMa yang dapat diimpor</string>
+    <string name="only_lama_litert_model">Hanya model .tflite LaMa yang dapat diimpor</string>
     <string name="delete_lama_model_sub">Hapus model LaMa? Anda dapat mendownload atau mengimpornya lagi nanti</string>
     <string name="crop_preset_summary">Margin: kiri %1$d%%, atas %2$d%%, kanan %3$d%%, bawah %4$d%%</string>
     <string name="crop_presets">Pangkas preset</string>
@@ -10121,7 +10121,7 @@
     <string name="play_services_unavailable">Modul Google Play tidak dapat dimuat. Beberapa fitur mungkin tidak tersedia. Anda masih dapat memindai dokumen dengan pemindai internal.</string>
     <string name="help_tip_ai_diffusion_title">Membuat, mengedit, dan memperluas gambar</string>
     <string name="help_tip_ai_diffusion_subtitle">Buat gambar, gambar ulang foto, atau perluas tepinya</string>
-    <string name="help_tip_ai_diffusion_description">Untuk foto, coba RealVis 5.1, epiCRealism, AbsoluteReality atau ChilloutMix. DreamShaper 8 berfungsi dengan baik untuk ilustrasi, Anything V5 dan CuteYukiMix untuk anime, dan QteaMix untuk karakter chibi. Buka Model aktif untuk mengunduh model atau mengimpor arsip ZIP-nya tanpa membongkarnya. Untuk model Stable Diffusion khusus dalam format ONNX, gunakan arsip ZIP. ZIP harus berisi folder text_encoder, tokenizer, unet, vae_encoder dan vae_decoder di tingkat atas. SDXL juga memerlukan text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">Untuk foto, coba RealVis 5.1, epiCRealism, AbsoluteReality atau ChilloutMix. DreamShaper 8 berfungsi dengan baik untuk ilustrasi, Anything V5 dan CuteYukiMix untuk anime, dan QteaMix untuk karakter chibi. Buka Model aktif untuk mengunduh model atau mengimpor arsip ZIP-nya tanpa membongkarnya. Untuk model Stable Diffusion khusus dalam format LiteRT, gunakan arsip ZIP. ZIP harus berisi folder text_encoder, tokenizer, unet, vae_encoder dan vae_decoder di tingkat atas. SDXL juga memerlukan text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">Pilih Buat gambar. Mulailah dari 512 × 512 dan jelaskan pemandangannya dalam bahasa Inggris, misalnya “kabin kayu di tepi danau saat matahari terbit”. Ketuk Buat untuk melihat pratinjau hasilnya.</string>
     <string name="help_tip_ai_diffusion_source">Pilih gambar sumber. Dengan FLUX atau Qwen-Image, jelaskan apa yang harus diubah, misalnya “Change the red car to blue”. Dengan Stable Diffusion, Z-Image, atau Krea, jelaskan hasilnya dan turunkan kekuatan Gambar Ulang agar lebih mirip aslinya. Lepaskan foto untuk kembali membuat gambar dari teks.</string>
     <string name="help_tip_ai_diffusion_step_2">Buka foto di Proses gambar dan pilih model Difusi. Atur margin pada sisi yang ingin Anda perpanjang. Biarkan prompt kosong untuk melanjutkan latar belakang. Pilih PowerPaint v1 atau SDXL Inpainting, atau aktifkan PowerPaint v2.1 untuk model SD 1.5 yang kompatibel. Geser tombol PowerPaint ke kiri untuk mengimpor atau menghapus add-on, atau ke kanan untuk tautan unduhan.</string>
@@ -10130,7 +10130,7 @@
     <string name="ai_process_images">Proses gambar</string>
     <string name="ai_process_images_sub">Sempurnakan foto, hapus latar belakang, atau perpanjang tepi gambar</string>
     <string name="sd_txt2img_sub">Hasilkan gambar dari teks atau edit foto</string>
-    <string name="only_sd_models">Pilih arsip ZIP model dari daftar ini atau arsip Stable Diffusion ONNX yang kompatibel</string>
+    <string name="only_sd_models">Pilih arsip ZIP model dari daftar ini atau arsip Stable Diffusion LiteRT yang kompatibel</string>
     <string name="sd_import_power_paint">Pilih arsip ZIP untuk add-on %1$s</string>
     <string name="sd_content_blocked">Gambar yang dihasilkan diblokir oleh filter NSFW</string>
     <string name="sd_source">Sumber gambar</string>

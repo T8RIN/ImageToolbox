@@ -1936,9 +1936,9 @@
     <string name="preparing">Příprava</string>
     <string name="active_model">Aktivní model</string>
     <string name="failed_to_open_session">Otevření relace se nezdařilo</string>
-    <string name="only_onnx_models">Importovat lze pouze modely .onnx/.ort</string>
+    <string name="only_litert_models">Importovat lze pouze modely .tflite a kompatibilní archivy ZIP Stable Diffusion</string>
     <string name="import_model">Importovat model</string>
-    <string name="import_model_sub">Importujte vlastní model onnx pro další použití, jsou přijímány pouze modely onnx/ort, podporuje téměř všechny varianty podobné esrgan</string>
+    <string name="import_model_sub">Vyberte soubor .tflite nebo kompatibilní archiv ZIP Stable Diffusion. Většina variant ESRGAN je podporována</string>
     <string name="imported_models">Importované modely</string>
     <string name="model_scunet_color_15_fp16">Obecný šum, barevné obrázky</string>
     <string name="model_scunet_color_25_fp16">Obecný šum, barevné obrázky, silnější</string>
@@ -2320,7 +2320,7 @@
     <string name="debug_menu">Nabídka ladění</string>
     <string name="debug_menu_sub">Nabídka pro testování funkcí aplikace, toto není určeno k zobrazení v produkčním vydání</string>
     <string name="provider">Poskytovatel</string>
-    <string name="download_paddle_ocr_description">PaddleOCR vyžaduje na vašem zařízení další modely ONNX. Chcete stáhnout data %1$s?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR vyžaduje na vašem zařízení další modely LiteRT. Chcete stáhnout data %1$s?</string>
     <string name="paddle_ocr_model_universal">Univerzální</string>
     <string name="paddle_ocr_model_korean">korejština</string>
     <string name="paddle_ocr_model_latin">latinský</string>
@@ -2791,7 +2791,7 @@
     <string name="help_tip_ai_models_title">Výběr modelu AI</string>
     <string name="help_tip_ai_models_subtitle">Vyberte model podle typu obrázku a defektu místo toho, abyste nejprve vybírali ten největší</string>
     <string name="help_tip_ai_models_page_title">Přiřaďte model k poškození</string>
-    <string name="help_tip_ai_models_description">Nástroje AI mohou stahovat nebo importovat různé modely ONNX/ORT a každý model je trénován pro konkrétní druh problému. Model pro bloky JPEG, čištění čar anime, odstranění šumu, odstranění pozadí, kolorizace nebo převzorkování může přinést horší výsledky, pokud se použije na nesprávný typ obrázku.</string>
+    <string name="help_tip_ai_models_description">Nástroje AI mohou stahovat nebo importovat různé modely LiteRT a každý model je trénován pro konkrétní druh problému. Model pro bloky JPEG, čištění čar anime, odstranění šumu, odstranění pozadí, kolorizace nebo převzorkování může přinést horší výsledky, pokud se použije na nesprávný typ obrázku.</string>
     <string name="help_tip_setting_hugging_face_host_description">Vyberte hostitele používaného pro stahování z Hugging Face, včetně podporovaných modelů a další kolekce písem.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Otevřete Nastavení → Chování → Hostitel Hugging Face a zadejte adresu zrcadla, například hf-mirror.com. Potvrďte a zkuste stahování znovu.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Pro opětovné stažení z huggingface.co použijte Reset v hostitelském dialogu.</string>
@@ -2799,7 +2799,7 @@
     <string name="help_tip_ai_models_step_2">Při testování nového typu obrázku začněte s menším nebo specifičtějším modelem a poté porovnávejte s těžšími modely pouze v případě, že výsledek není dostatečně dobrý.</string>
     <string name="help_tip_ai_models_step_3">Ponechte si pouze modely, které skutečně používáte, protože stažené a importované modely mohou zabírat znatelný úložný prostor.</string>
     <string name="help_tip_ai_models_page_2_title">Pochopte modelové rodiny</string>
-    <string name="help_tip_ai_models_page_2_description">Názvy modelů často naznačují jejich cíl: modely ve stylu RealESRGAN upscale, modely SCUNet a FBCNN čistí šum nebo kompresi, modely na pozadí vytvářejí masky a kolorizéry přidávají barvu vstupu ve stupních šedi. Importované vlastní modely mohou být výkonné, ale měly by odpovídat očekávanému tvaru vstupu/výstupu a používat podporovaný formát ONNX nebo ORT.</string>
+    <string name="help_tip_ai_models_page_2_description">Názvy modelů často naznačují jejich cíl: modely ve stylu RealESRGAN upscale, modely SCUNet a FBCNN čistí šum nebo kompresi, modely na pozadí vytvářejí masky a kolorizéry přidávají barvu vstupu ve stupních šedi. Importované vlastní modely mohou být výkonné, ale měly by odpovídat očekávanému tvaru vstupu/výstupu a používat podporovaný formát LiteRT.</string>
     <string name="help_tip_ai_models_page_2_step_1">Použijte upscalers, když potřebujete více pixelů, potlačení šumu, když je obraz zrnitý, a odstraňovače artefaktů, když jsou hlavním problémem kompresní bloky nebo pruhy.</string>
     <string name="help_tip_ai_models_page_2_step_2">Používejte modely na pozadí pouze pro oddělení objektů; nejsou totéž jako obecné odstranění objektu nebo vylepšení obrazu.</string>
     <string name="help_tip_ai_models_page_2_step_3">Importujte vlastní modely pouze ze zdrojů, kterým důvěřujete, a před použitím důležitých souborů je otestujte na malém obrázku.</string>
@@ -5530,7 +5530,7 @@
     <string name="procedural_dampening">Tlumení</string>
     <string name="random_color_dispersion">Náhodná disperze barev</string>
     <string name="lama_model_link">Stáhněte si model LaMa</string>
-    <string name="only_lama_onnx_model">Importovat lze pouze modely .onnx LaMa</string>
+    <string name="only_lama_litert_model">Importovat lze pouze modely .tflite LaMa</string>
     <string name="delete_lama_model_sub">Smazat model LaMa? Později si jej můžete stáhnout nebo importovat znovu</string>
     <string name="crop_preset_summary">Okraje: vlevo %1$d%%, nahoře %2$d%%, vpravo %3$d%%, dole %4$d%%</string>
     <string name="crop_presets">Předvolby oříznutí</string>
@@ -10124,7 +10124,7 @@
     <string name="image_smoothing_sub">Hladké okraje pixelů při přibližování nebo změně měřítka obrázků</string>
     <string name="help_tip_ai_diffusion_title">Vytvářejte, upravujte a rozšiřujte obrázky</string>
     <string name="help_tip_ai_diffusion_subtitle">Vytvořte obrázek, překreslete fotografii nebo prodlužte její okraje</string>
-    <string name="help_tip_ai_diffusion_description">Pro fotografie vyzkoušejte RealVis 5.1, epiCRealism, AbsoluteReality nebo ChilloutMix. DreamShaper 8 funguje dobře pro ilustrace, Anything V5 a CuteYukiMix pro anime a QteaMix pro postavy chibi. Otevřete Aktivní model a stáhněte si model nebo importujte jeho ZIP archiv bez jeho rozbalení. Pro vlastní model Stable Diffusion ve formátu ONNX použijte archiv ZIP. ZIP musí obsahovat složky text_encoder, tokenizer, unet, vae_encoder a vae_decoder na nejvyšší úrovni. SDXL také vyžaduje text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">Pro fotografie vyzkoušejte RealVis 5.1, epiCRealism, AbsoluteReality nebo ChilloutMix. DreamShaper 8 funguje dobře pro ilustrace, Anything V5 a CuteYukiMix pro anime a QteaMix pro postavy chibi. Otevřete Aktivní model a stáhněte si model nebo importujte jeho ZIP archiv bez jeho rozbalení. Pro vlastní model Stable Diffusion ve formátu LiteRT použijte archiv ZIP. ZIP musí obsahovat složky text_encoder, tokenizer, unet, vae_encoder a vae_decoder na nejvyšší úrovni. SDXL také vyžaduje text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">Vyberte Vytvořit obrázek. Začněte na 512 × 512 a popište scénu v angličtině, například „dřevěná chata u jezera při východu slunce“. Klepnutím na Vytvořit zobrazíte náhled výsledku.</string>
     <string name="help_tip_ai_diffusion_source">Vyberte zdrojový obrázek. Pomocí FLUX nebo Qwen-Image popište, co změnit, například „Change the red car to blue“. Pomocí Stable Diffusion, Z-Image nebo Krea popište výsledek a snižte sílu překreslení, abyste zachovali více originálu. Chcete-li znovu vytvářet obrázky z textu, odeberte fotografii.</string>
     <string name="help_tip_ai_diffusion_step_2">Otevřete fotografii v Process images a vyberte model Diffusion. Nastavte okraje na stranách, které chcete rozšířit. Chcete-li pokračovat v pozadí, nechte výzvu prázdnou. Vyberte PowerPaint v1 nebo SDXL Inpainting nebo zapněte PowerPaint v2.1 pro kompatibilní model SD 1.5. Posunutím přepínače PowerPaint doleva importujte nebo smažte doplněk, nebo doprava pro odkaz ke stažení.</string>
@@ -10133,7 +10133,7 @@
     <string name="ai_process_images">Zpracovat obrázky</string>
     <string name="ai_process_images_sub">Vylepšete fotografie, odstraňte pozadí nebo prodlužte okraje obrázku</string>
     <string name="sd_txt2img_sub">Vygenerujte obrázek z textu nebo upravte fotografii</string>
-    <string name="only_sd_models">Vyberte ZIP archiv modelu z tohoto seznamu nebo kompatibilní archiv Stable Diffusion ONNX</string>
+    <string name="only_sd_models">Vyberte ZIP archiv modelu z tohoto seznamu nebo kompatibilní archiv Stable Diffusion LiteRT</string>
     <string name="sd_import_power_paint">Vyberte archiv ZIP pro doplněk %1$s</string>
     <string name="sd_content_blocked">Vygenerovaný obrázek byl zablokován filtrem NSFW</string>
     <string name="sd_source">Zdrojový obrázek</string>

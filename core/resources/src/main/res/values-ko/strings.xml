@@ -1936,9 +1936,9 @@
     <string name="preparing">준비 중</string>
     <string name="active_model">활성 모델</string>
     <string name="failed_to_open_session">세션을 열지 못했습니다.</string>
-    <string name="only_onnx_models">.onnx/.ort 모델만 가져올 수 있습니다.</string>
+    <string name="only_litert_models">.tflite 모델 및 호환되는 Stable Diffusion ZIP 아카이브만 가져올 수 있습니다.</string>
     <string name="import_model">수입모델</string>
-    <string name="import_model_sub">추가 사용을 위해 사용자 정의 onnx 모델 가져오기, onnx/ort 모델만 허용, 변형과 같은 거의 모든 esrgan 지원</string>
+    <string name="import_model_sub">.tflite 파일 또는 호환되는 Stable Diffusion ZIP 아카이브를 선택하세요. 대부분의 ESRGAN 변형이 지원됩니다.</string>
     <string name="imported_models">가져온 모델</string>
     <string name="model_scunet_color_15_fp16">일반 노이즈, 컬러 이미지</string>
     <string name="model_scunet_color_25_fp16">일반 노이즈, 컬러 이미지, 더 강함</string>
@@ -2317,7 +2317,7 @@
     <string name="debug_menu">디버그 메뉴</string>
     <string name="debug_menu_sub">앱 기능을 테스트하기 위한 메뉴입니다. 이는 프로덕션 릴리스에 표시되지 않습니다.</string>
     <string name="provider">공급자</string>
-    <string name="download_paddle_ocr_description">PaddleOCR에는 장치에 추가 ONNX 모델이 필요합니다. %1$s 데이터를 다운로드하시겠습니까?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR에는 장치에 추가 LiteRT 모델이 필요합니다. %1$s 데이터를 다운로드하시겠습니까?</string>
     <string name="paddle_ocr_model_universal">만능인</string>
     <string name="paddle_ocr_model_korean">한국인</string>
     <string name="paddle_ocr_model_latin">라틴어</string>
@@ -2788,7 +2788,7 @@
     <string name="help_tip_ai_models_title">AI 모델 선택</string>
     <string name="help_tip_ai_models_subtitle">가장 큰 것을 먼저 선택하는 대신 이미지 유형 및 결함별로 모델을 선택하십시오.</string>
     <string name="help_tip_ai_models_page_title">모델을 손상 부위와 일치시키세요.</string>
-    <string name="help_tip_ai_models_description">AI 도구는 다양한 ONNX/ORT 모델을 다운로드하거나 가져올 수 있으며 각 모델은 특정 종류의 문제에 대해 훈련됩니다. JPEG 블록, 애니메이션 라인 정리, 노이즈 제거, 배경 제거, 색상화 또는 업스케일링 모델을 잘못된 이미지 유형에 사용할 경우 더 나쁜 결과가 발생할 수 있습니다.</string>
+    <string name="help_tip_ai_models_description">AI 도구는 다양한 LiteRT 모델을 다운로드하거나 가져올 수 있으며 각 모델은 특정 종류의 문제에 대해 훈련됩니다. JPEG 블록, 애니메이션 라인 정리, 노이즈 제거, 배경 제거, 색상화 또는 업스케일링 모델을 잘못된 이미지 유형에 사용할 경우 더 나쁜 결과가 발생할 수 있습니다.</string>
     <string name="help_tip_setting_hugging_face_host_description">지원되는 모델 및 추가 글꼴 컬렉션을 포함하여 Hugging Face에서 다운로드하는 데 사용되는 호스트를 선택하세요.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">설정 → 행동 → Hugging Face 호스트를 열고 미러 호스트(예: hf-mirror.com)를 입력하세요. 확인하고 다시 다운로드해 보세요.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">huggingface.co에서 다시 다운로드하려면 호스트 대화 상자에서 재설정을 사용하세요.</string>
@@ -2796,7 +2796,7 @@
     <string name="help_tip_ai_models_step_2">새로운 이미지 유형을 테스트할 때 더 작거나 더 구체적인 모델로 시작한 다음 결과가 충분하지 않은 경우에만 더 무거운 모델과 비교하십시오.</string>
     <string name="help_tip_ai_models_step_3">다운로드하고 가져온 모델은 저장 공간을 많이 차지할 수 있으므로 실제로 사용하는 모델만 보관하세요.</string>
     <string name="help_tip_ai_models_page_2_title">모델 패밀리 이해</string>
-    <string name="help_tip_ai_models_page_2_description">모델 이름은 종종 목표를 암시합니다. RealESRGAN 스타일 모델은 고급화되고, SCUNet 및 FBCNN 모델은 노이즈 또는 압축을 제거하고, 배경 모델은 마스크를 생성하고, 컬러라이저는 회색조 입력에 색상을 추가합니다. 가져온 사용자 정의 모델은 강력할 수 있지만 예상되는 입력/출력 형태와 일치하고 지원되는 ONNX 또는 ORT 형식을 사용해야 합니다.</string>
+    <string name="help_tip_ai_models_page_2_description">모델 이름은 종종 목표를 암시합니다. RealESRGAN 스타일 모델은 고급화되고, SCUNet 및 FBCNN 모델은 노이즈 또는 압축을 제거하고, 배경 모델은 마스크를 생성하고, 컬러라이저는 회색조 입력에 색상을 추가합니다. 가져온 사용자 정의 모델은 강력할 수 있지만 예상되는 입력/출력 형태와 일치하고 지원되는 LiteRT 형식을 사용해야 합니다.</string>
     <string name="help_tip_ai_models_page_2_step_1">더 많은 픽셀이 필요한 경우 업스케일러를 사용하고, 이미지가 거칠면 디노이저를 사용하고, 압축 블록이나 밴딩이 주요 문제인 경우 아티팩트 제거기를 사용하십시오.</string>
     <string name="help_tip_ai_models_page_2_step_2">피사체 분리를 위해서만 배경 모델을 사용하십시오. 이는 일반적인 개체 제거 또는 이미지 향상과 동일하지 않습니다.</string>
     <string name="help_tip_ai_models_page_2_step_3">신뢰할 수 있는 소스에서만 사용자 정의 모델을 가져오고 중요한 파일을 사용하기 전에 작은 이미지에서 테스트하세요.</string>
@@ -5527,7 +5527,7 @@
     <string name="procedural_dampening">댐핑</string>
     <string name="random_color_dispersion">무작위 색상 분산</string>
     <string name="lama_model_link">라마 모델 다운로드</string>
-    <string name="only_lama_onnx_model">.onnx LaMa 모델만 가져올 수 있습니다.</string>
+    <string name="only_lama_litert_model">.tflite LaMa 모델만 가져올 수 있습니다.</string>
     <string name="delete_lama_model_sub">LaMa 모델을 삭제하시겠습니까? 나중에 다시 다운로드하거나 가져올 수 있습니다.</string>
     <string name="crop_preset_summary">여백: 왼쪽 %1$d%%, 위쪽 %2$d%%, 오른쪽 %3$d%%, 아래쪽 %4$d%%</string>
     <string name="crop_presets">자르기 사전 설정</string>
@@ -10121,7 +10121,7 @@
     <string name="image_smoothing_sub">이미지를 확대하거나 크기를 조정할 때 픽셀 가장자리를 부드럽게 합니다.</string>
     <string name="help_tip_ai_diffusion_title">이미지 생성, 편집 및 확장</string>
     <string name="help_tip_ai_diffusion_subtitle">이미지 만들기, 사진 다시 그리기 또는 가장자리 확장</string>
-    <string name="help_tip_ai_diffusion_description">사진을 만들려면 RealVis 5.1, epiCRealism, AbsoluteReality 또는 ChilloutMix를 사용해 보세요. DreamShaper 8은 일러스트레이션에 적합하고, Anything V5 및 CuteYukiMix는 애니메이션에, QteaMix는 치비 캐릭터에 적합합니다. 모델을 다운로드하거나 압축을 풀지 않고 ZIP 아카이브를 가져오려면 활성 모델을 엽니다. ONNX 형식의 사용자 정의 Stable Diffusion 모델의 경우 ZIP 아카이브를 사용하세요. ZIP에는 최상위 수준에 text_encoder, tokenizer, unet, vae_encoder 및 vae_decoder 폴더가 포함되어야 합니다. SDXL에는 text_encoder_2도 필요합니다.</string>
+    <string name="help_tip_ai_diffusion_description">사진을 만들려면 RealVis 5.1, epiCRealism, AbsoluteReality 또는 ChilloutMix를 사용해 보세요. DreamShaper 8은 일러스트레이션에 적합하고, Anything V5 및 CuteYukiMix는 애니메이션에, QteaMix는 치비 캐릭터에 적합합니다. 모델을 다운로드하거나 압축을 풀지 않고 ZIP 아카이브를 가져오려면 활성 모델을 엽니다. LiteRT 형식의 사용자 정의 Stable Diffusion 모델의 경우 ZIP 아카이브를 사용하세요. ZIP에는 최상위 수준에 text_encoder, tokenizer, unet, vae_encoder 및 vae_decoder 폴더가 포함되어야 합니다. SDXL에는 text_encoder_2도 필요합니다.</string>
     <string name="help_tip_ai_diffusion_step_1">이미지 생성을 선택합니다. 512 × 512에서 시작하여 영어로 장면을 설명합니다(예: \"해가 뜰 때 호수 옆에 있는 나무 오두막\"). 결과를 미리 보려면 만들기를 탭하세요.</string>
     <string name="help_tip_ai_diffusion_source">소스 이미지를 선택하세요. FLUX 또는 Qwen-Image를 사용하여 변경할 내용을 설명합니다(예: \"Change the red car to blue\"). Stable Diffusion, Z-Image 또는 Krea를 사용하여 결과를 설명하고 원본을 더 많이 유지하려면 다시 그리기 강도를 낮춥니다. 텍스트에서 다시 생성하려면 사진을 제거하세요.</string>
     <string name="help_tip_ai_diffusion_step_2">프로세스 이미지에서 사진을 열고 확산 모델을 선택합니다. 확장하려는 측면의 여백을 설정합니다. 배경을 계속하려면 프롬프트를 비워 두세요. PowerPaint v1 또는 SDXL Inpainting을 선택하거나 호환 가능한 SD 1.5 모델에 대해 PowerPaint v2.1을 켭니다. 추가 기능을 가져오거나 삭제하려면 PowerPaint 스위치를 왼쪽으로 스와이프하고, 다운로드 링크를 보려면 오른쪽으로 스와이프하세요.</string>
@@ -10130,7 +10130,7 @@
     <string name="ai_process_images">프로세스 이미지</string>
     <string name="ai_process_images_sub">사진 향상, 배경 제거, 이미지 가장자리 확장</string>
     <string name="sd_txt2img_sub">텍스트에서 이미지를 생성하거나 사진을 편집하세요</string>
-    <string name="only_sd_models">이 목록에서 모델의 ZIP 아카이브를 선택하거나 호환 가능한 Stable Diffusion ONNX 아카이브를 선택하세요</string>
+    <string name="only_sd_models">이 목록에서 모델의 ZIP 아카이브를 선택하거나 호환 가능한 Stable Diffusion LiteRT 아카이브를 선택하세요</string>
     <string name="sd_import_power_paint">%1$s 추가 기능에 대한 ZIP 아카이브를 선택하세요.</string>
     <string name="sd_content_blocked">생성된 이미지가 NSFW 필터에 의해 차단되었습니다.</string>
     <string name="sd_source">소스 이미지</string>

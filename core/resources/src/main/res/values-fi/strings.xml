@@ -1936,9 +1936,9 @@
     <string name="preparing">Valmistellaan</string>
     <string name="active_model">Aktiivinen malli</string>
     <string name="failed_to_open_session">Istunnon avaaminen epäonnistui</string>
-    <string name="only_onnx_models">Vain .onnx/.ort-malleja voidaan tuoda</string>
+    <string name="only_litert_models">Vain .tflite-malleja ja yhteensopivia Stable Diffusion ZIP -arkistoja voidaan tuoda</string>
     <string name="import_model">Tuo malli</string>
-    <string name="import_model_sub">Tuo mukautettu onnx-malli myöhempää käyttöä varten, vain onnx/ort-mallit hyväksytään, tukee melkein kaikkia esrgan-tyyppisiä variantteja</string>
+    <string name="import_model_sub">Valitse .tflite-tiedosto tai yhteensopiva Stable Diffusion ZIP -arkisto. Useimmat ESRGAN-versiot ovat tuettuja</string>
     <string name="imported_models">Tuodut mallit</string>
     <string name="model_scunet_color_15_fp16">Yleinen kohina, värilliset kuvat</string>
     <string name="model_scunet_color_25_fp16">Yleinen kohina, värilliset kuvat, vahvempi</string>
@@ -2318,7 +2318,7 @@
     <string name="debug_menu">Debug-valikko</string>
     <string name="debug_menu_sub">Sovelluksen toimintojen testausvalikko, tämän ei ole tarkoitus näkyä tuotantojulkaisussa</string>
     <string name="provider">Palveluntarjoaja</string>
-    <string name="download_paddle_ocr_description">PaddleOCR vaatii lisää ONNX-malleja laitteellesi. Haluatko ladata %1$s tiedot?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR vaatii lisää LiteRT-malleja laitteellesi. Haluatko ladata %1$s tiedot?</string>
     <string name="paddle_ocr_model_universal">Universaali</string>
     <string name="paddle_ocr_model_korean">korealainen</string>
     <string name="paddle_ocr_model_latin">latina</string>
@@ -2789,7 +2789,7 @@
     <string name="help_tip_ai_models_title">AI-mallin valinta</string>
     <string name="help_tip_ai_models_subtitle">Valitse malli kuvatyypin ja vian mukaan sen sijaan, että valitset ensin suurimman</string>
     <string name="help_tip_ai_models_page_title">Yhdistä malli vaurioon</string>
-    <string name="help_tip_ai_models_description">AI Tools voi ladata tai tuoda erilaisia ONNX/ORT-malleja, ja jokainen malli on koulutettu tietyntyyppiseen ongelmaan. Malli JPEG-lohkoille, animelinjan puhdistukselle, kohinan poistolle, taustan poistamiselle, väritykselle tai skaalauslle voi tuottaa huonompia tuloksia, kun sitä käytetään väärälle kuvatyypille.</string>
+    <string name="help_tip_ai_models_description">AI Tools voi ladata tai tuoda erilaisia LiteRT-malleja, ja jokainen malli on koulutettu tietyntyyppiseen ongelmaan. Malli JPEG-lohkoille, animelinjan puhdistukselle, kohinan poistolle, taustan poistamiselle, väritykselle tai skaalauslle voi tuottaa huonompia tuloksia, kun sitä käytetään väärälle kuvatyypille.</string>
     <string name="help_tip_setting_hugging_face_host_description">Valitse Hugging Facen latauksiin käytettävä isäntä, mukaan lukien tuetut mallit ja ylimääräinen kirjasinkokoelma.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Avaa Asetukset → Käyttäytyminen → Hugging Face Host ja syötä peilipalvelin, esimerkiksi hf-mirror.com. Vahvista ja yritä latausta uudelleen.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Käytä Reset isäntävalintaikkunassa ladataksesi uudelleen osoitteesta huggingface.co.</string>
@@ -2797,7 +2797,7 @@
     <string name="help_tip_ai_models_step_2">Aloita pienemmällä tai tarkemmalla mallilla, kun testaat uutta kuvatyyppiä, ja vertaa sitten raskaampiin malleihin vain, jos tulos ei ole tarpeeksi hyvä.</string>
     <string name="help_tip_ai_models_step_3">Säilytä vain todella käyttämäsi mallit, koska ladatut ja tuodut mallit voivat viedä huomattavan paljon tallennustilaa.</string>
     <string name="help_tip_ai_models_page_2_title">Ymmärrä malliperheet</string>
-    <string name="help_tip_ai_models_page_2_description">Mallien nimet viittaavat usein kohteeseensa: RealESRGAN-tyyliset korkealuokkaiset mallit, SCUNet- ja FBCNN-mallit puhdistavat kohinaa tai pakkausta, taustamallit luovat maskeja ja värisäimet lisäävät väriä harmaasävytuloon. Tuodut mukautetut mallit voivat olla tehokkaita, mutta niiden tulee vastata odotettua tulo/tulostusmuotoa ja käyttää tuettua ONNX- tai ORT-muotoa.</string>
+    <string name="help_tip_ai_models_page_2_description">Mallien nimet viittaavat usein kohteeseensa: RealESRGAN-tyyliset korkealuokkaiset mallit, SCUNet- ja FBCNN-mallit puhdistavat kohinaa tai pakkausta, taustamallit luovat maskeja ja värisäimet lisäävät väriä harmaasävytuloon. Tuodut mukautetut mallit voivat olla tehokkaita, mutta niiden tulee vastata odotettua tulo/tulostusmuotoa ja käyttää tuettua LiteRT-muotoa.</string>
     <string name="help_tip_ai_models_page_2_step_1">Käytä skaalaajia, kun tarvitset enemmän pikseleitä, vaimentimia, kun kuva on rakeinen, ja artefaktien poistajia, kun pakkauslohkot tai raidat ovat pääongelma.</string>
     <string name="help_tip_ai_models_page_2_step_2">Käytä taustamalleja vain kohteiden erottamiseen; ne eivät ole samoja kuin yleinen objektin poisto tai kuvan parantaminen.</string>
     <string name="help_tip_ai_models_page_2_step_3">Tuo mukautettuja malleja vain luotettavista lähteistä ja testaa niitä pienellä kuvalla ennen tärkeiden tiedostojen käyttöä.</string>
@@ -5528,7 +5528,7 @@
     <string name="procedural_dampening">Vaimennus</string>
     <string name="random_color_dispersion">Satunnainen väridispersio</string>
     <string name="lama_model_link">Lataa LaMa-malli</string>
-    <string name="only_lama_onnx_model">Vain .onnx LaMa -malleja voidaan tuoda</string>
+    <string name="only_lama_litert_model">Vain .tflite LaMa -malleja voidaan tuoda</string>
     <string name="delete_lama_model_sub">Poistetaanko LaMa-malli? Voit ladata tai tuoda sen myöhemmin uudelleen</string>
     <string name="crop_preset_summary">Marginaalit: vasen %1$d%%, ylhäällä %2$d%%, oikea %3$d%%, alhaalla %4$d%%</string>
     <string name="crop_presets">Rajaa esiasetukset</string>
@@ -10122,7 +10122,7 @@
     <string name="image_smoothing_sub">Tasaiset pikselin reunat lähennettäessä tai skaalattaessa kuvia</string>
     <string name="help_tip_ai_diffusion_title">Luo, muokkaa ja laajenna kuvia</string>
     <string name="help_tip_ai_diffusion_subtitle">Luo kuva, piirrä valokuva uudelleen tai pidennä sen reunoja</string>
-    <string name="help_tip_ai_diffusion_description">Kokeile valokuviin malleja RealVis 5.1, epiCRealism, AbsoluteReality tai ChilloutMix. DreamShaper 8 sopii hyvin kuvituksiin, Anything V5 ja CuteYukiMix animessa ja QteaMix chibihahmoissa. Avaa Aktiivinen malli ladataksesi mallin tai tuodaksesi sen ZIP-arkiston purkamatta sitä. Jos haluat mukautetun Stable Diffusion-mallin ONNX-muodossa, käytä ZIP-arkistoa. ZIP-tiedoston on sisällettävä kansiot text_encoder, tokenizer, unet, vae_encoder ja vae_decoder ylätasolla. SDXL vaatii myös text_encoder_2:n.</string>
+    <string name="help_tip_ai_diffusion_description">Kokeile valokuviin malleja RealVis 5.1, epiCRealism, AbsoluteReality tai ChilloutMix. DreamShaper 8 sopii hyvin kuvituksiin, Anything V5 ja CuteYukiMix animessa ja QteaMix chibihahmoissa. Avaa Aktiivinen malli ladataksesi mallin tai tuodaksesi sen ZIP-arkiston purkamatta sitä. Jos haluat mukautetun Stable Diffusion-mallin LiteRT-muodossa, käytä ZIP-arkistoa. ZIP-tiedoston on sisällettävä kansiot text_encoder, tokenizer, unet, vae_encoder ja vae_decoder ylätasolla. SDXL vaatii myös text_encoder_2:n.</string>
     <string name="help_tip_ai_diffusion_step_1">Valitse Luo kuva. Aloita koolla 512 × 512 ja kuvaile kohtausta englanniksi, esimerkiksi \"puumökki järven rannalla auringon noustessa\". Napauta Luo esikatsellaksesi tulosta.</string>
     <string name="help_tip_ai_diffusion_source">Valitse lähdekuva. Kuvaa FLUX:n tai Qwen-Image:n osalta, mitä haluat muuttaa, esimerkiksi \"Change the red car to blue\". Kun käytät Stable Diffusion:tä, Z-Image:tä tai Kreaa, kuvaile tulosta ja vähennä uudelleenpiirron voimakkuutta säilyttääksesi enemmän alkuperäistä. Poista kuva, jos haluat taas luoda kuvia tekstistä.</string>
     <string name="help_tip_ai_diffusion_step_2">Avaa valokuva Käsittele kuvia ja valitse diffuusiomalli. Aseta marginaalit sivuille, joita haluat laajentaa. Jätä kehote tyhjäksi jatkaaksesi taustaa. Valitse PowerPaint v1 tai SDXL Inpainting tai ota PowerPaint v2.1 käyttöön yhteensopivassa SD 1.5 -mallissa. Pyyhkäise PowerPaint-kytkin vasemmalle tuodaksesi tai poistaaksesi lisäosan tai oikealle, jos haluat ladata linkin.</string>
@@ -10131,7 +10131,7 @@
     <string name="ai_process_images">Käsittele kuvia</string>
     <string name="ai_process_images_sub">Paranna valokuvia, poista taustat tai pidennä kuvan reunoja</string>
     <string name="sd_txt2img_sub">Luo kuva tekstistä tai muokkaa valokuvaa</string>
-    <string name="only_sd_models">Valitse mallin ZIP-arkisto tästä luettelosta tai yhteensopiva Stable Diffusion ONNX -arkisto</string>
+    <string name="only_sd_models">Valitse mallin ZIP-arkisto tästä luettelosta tai yhteensopiva Stable Diffusion LiteRT -arkisto</string>
     <string name="sd_import_power_paint">Valitse ZIP-arkisto lisäosalle %1$s</string>
     <string name="sd_content_blocked">NSFW-suodatin esti luodun kuvan</string>
     <string name="sd_source">Lähdekuva</string>

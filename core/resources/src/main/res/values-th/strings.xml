@@ -1936,9 +1936,9 @@
     <string name="preparing">กำลังเตรียมตัว</string>
     <string name="active_model">โมเดลที่ใช้งานอยู่</string>
     <string name="failed_to_open_session">ไม่สามารถเปิดเซสชันได้</string>
-    <string name="only_onnx_models">สามารถนำเข้าได้เฉพาะรุ่น .onnx/.ort เท่านั้น</string>
+    <string name="only_litert_models">สามารถนำเข้าได้เฉพาะรุ่น .tflite และไฟล์ ZIP Stable Diffusion ที่เข้ากันได้เท่านั้น</string>
     <string name="import_model">โมเดลนำเข้า</string>
-    <string name="import_model_sub">นำเข้าโมเดล onnx ที่กำหนดเองเพื่อใช้งานต่อไป โดยยอมรับเฉพาะโมเดล onnx/ort เท่านั้น รองรับรูปแบบ esrgan เกือบทั้งหมด</string>
+    <string name="import_model_sub">เลือกไฟล์ .tflite หรือไฟล์ ZIP Stable Diffusion ที่เข้ากันได้ รองรับเวอร์ชัน ESRGAN ส่วนใหญ่</string>
     <string name="imported_models">โมเดลนำเข้า</string>
     <string name="model_scunet_color_15_fp16">สัญญาณรบกวนทั่วไป, ภาพสี</string>
     <string name="model_scunet_color_25_fp16">สัญญาณรบกวนทั่วไป ภาพสี เข้มขึ้น</string>
@@ -2317,7 +2317,7 @@
     <string name="debug_menu">เมนูแก้ไขข้อบกพร่อง</string>
     <string name="debug_menu_sub">เมนูสำหรับทดสอบฟังก์ชันของแอป ไม่ได้ตั้งใจให้แสดงในเวอร์ชันที่ใช้งานจริง</string>
     <string name="provider">ผู้ให้บริการ</string>
-    <string name="download_paddle_ocr_description">PaddleOCR ต้องใช้รุ่น ONNX เพิ่มเติมบนอุปกรณ์ของคุณ คุณต้องการดาวน์โหลดข้อมูล %1$s หรือไม่</string>
+    <string name="download_paddle_ocr_description">PaddleOCR ต้องใช้รุ่น LiteRT เพิ่มเติมบนอุปกรณ์ของคุณ คุณต้องการดาวน์โหลดข้อมูล %1$s หรือไม่</string>
     <string name="paddle_ocr_model_universal">สากล</string>
     <string name="paddle_ocr_model_korean">เกาหลี</string>
     <string name="paddle_ocr_model_latin">ละติน</string>
@@ -2788,7 +2788,7 @@
     <string name="help_tip_ai_models_title">การเลือกโมเดล AI</string>
     <string name="help_tip_ai_models_subtitle">เลือกโมเดลตามประเภทรูปภาพและข้อบกพร่อง แทนที่จะเลือกโมเดลที่ใหญ่ที่สุดก่อน</string>
     <string name="help_tip_ai_models_page_title">จับคู่โมเดลกับความเสียหาย</string>
-    <string name="help_tip_ai_models_description">เครื่องมือ AI สามารถดาวน์โหลดหรือนำเข้าโมเดล ONNX/ORT ที่แตกต่างกัน และแต่ละโมเดลจะได้รับการฝึกอบรมสำหรับปัญหาเฉพาะประเภท แบบจำลองสำหรับการบล็อก JPEG การล้างบรรทัดอนิเมะ การลดสัญญาณรบกวน การลบพื้นหลัง การปรับสี หรือการลดขนาด อาจให้ผลลัพธ์ที่แย่ลงเมื่อใช้กับรูปภาพที่ไม่ถูกต้อง</string>
+    <string name="help_tip_ai_models_description">เครื่องมือ AI สามารถดาวน์โหลดหรือนำเข้าโมเดล LiteRT ที่แตกต่างกัน และแต่ละโมเดลจะได้รับการฝึกอบรมสำหรับปัญหาเฉพาะประเภท แบบจำลองสำหรับการบล็อก JPEG การล้างบรรทัดอนิเมะ การลดสัญญาณรบกวน การลบพื้นหลัง การปรับสี หรือการลดขนาด อาจให้ผลลัพธ์ที่แย่ลงเมื่อใช้กับรูปภาพที่ไม่ถูกต้อง</string>
     <string name="help_tip_setting_hugging_face_host_description">เลือกโฮสต์ที่ใช้สำหรับการดาวน์โหลดจาก Hugging Face รวมถึงรุ่นที่รองรับและคอลเลกชั่นแบบอักษรเพิ่มเติม</string>
     <string name="help_tip_setting_hugging_face_host_step_1">เปิดการตั้งค่า → พฤติกรรม → โฮสต์ Hugging Face และป้อนโฮสต์มิเรอร์ เช่น hf-mirror.com ยืนยันและลองดาวน์โหลดอีกครั้ง</string>
     <string name="help_tip_setting_hugging_face_host_step_2">ใช้รีเซ็ตในกล่องโต้ตอบโฮสต์เพื่อดาวน์โหลดจาก huggingface.co อีกครั้ง</string>
@@ -2796,7 +2796,7 @@
     <string name="help_tip_ai_models_step_2">เริ่มต้นด้วยโมเดลที่เล็กกว่าหรือเฉพาะเจาะจงมากขึ้นเมื่อทดสอบประเภทรูปภาพใหม่ จากนั้นเปรียบเทียบกับโมเดลที่หนักกว่าเฉพาะในกรณีที่ผลลัพธ์ไม่ดีพอ</string>
     <string name="help_tip_ai_models_step_3">เก็บเฉพาะรุ่นที่คุณใช้จริงเท่านั้น เนื่องจากรุ่นที่ดาวน์โหลดและนำเข้าอาจใช้พื้นที่จัดเก็บข้อมูลที่เห็นได้ชัดเจน</string>
     <string name="help_tip_ai_models_page_2_title">ทำความเข้าใจตระกูลตัวอย่าง</string>
-    <string name="help_tip_ai_models_page_2_description">ชื่อโมเดลมักจะบอกเป็นนัยถึงเป้าหมาย: โมเดลสไตล์ RealESRGAN ระดับสูง, โมเดล SCUNet และ FBCNN ขจัดสัญญาณรบกวนหรือการบีบอัด โมเดลพื้นหลังสร้างมาสก์ และตัวกำหนดสีจะเพิ่มสีให้กับอินพุตระดับสีเทา โมเดลแบบกำหนดเองที่นำเข้าอาจมีประสิทธิภาพ แต่ควรตรงกับรูปร่างอินพุต/เอาท์พุตที่คาดหวัง และใช้รูปแบบ ONNX หรือ ORT ที่รองรับ</string>
+    <string name="help_tip_ai_models_page_2_description">ชื่อโมเดลมักจะบอกเป็นนัยถึงเป้าหมาย: โมเดลสไตล์ RealESRGAN ระดับสูง, โมเดล SCUNet และ FBCNN ขจัดสัญญาณรบกวนหรือการบีบอัด โมเดลพื้นหลังสร้างมาสก์ และตัวกำหนดสีจะเพิ่มสีให้กับอินพุตระดับสีเทา โมเดลแบบกำหนดเองที่นำเข้าอาจมีประสิทธิภาพ แต่ควรตรงกับรูปร่างอินพุต/เอาท์พุตที่คาดหวัง และใช้รูปแบบ LiteRT ที่รองรับ</string>
     <string name="help_tip_ai_models_page_2_step_1">ใช้ตัวขยายสเกลเมื่อคุณต้องการพิกเซลมากขึ้น ใช้ตัวลดนอยส์เมื่อภาพมีจุดหยาบ และใช้ตัวลบสิ่งแปลกปลอมเมื่อบล็อกการบีบอัดหรือแถบคาดเป็นปัญหาหลัก</string>
     <string name="help_tip_ai_models_page_2_step_2">ใช้โมเดลพื้นหลังเพื่อการแยกวัตถุเท่านั้น ไม่เหมือนกับการลบวัตถุทั่วไปหรือการปรับปรุงรูปภาพ</string>
     <string name="help_tip_ai_models_page_2_step_3">นำเข้าโมเดลที่กำหนดเองจากแหล่งที่คุณเชื่อถือเท่านั้น และทดสอบกับรูปภาพขนาดเล็กก่อนใช้ไฟล์สำคัญ</string>
@@ -5527,7 +5527,7 @@
     <string name="procedural_dampening">การทำให้หมาด ๆ</string>
     <string name="random_color_dispersion">การกระจายสีแบบสุ่ม</string>
     <string name="lama_model_link">ดาวน์โหลดโมเดลลามะ</string>
-    <string name="only_lama_onnx_model">สามารถนำเข้าได้เฉพาะรุ่น .onnx LaMa เท่านั้น</string>
+    <string name="only_lama_litert_model">สามารถนำเข้าได้เฉพาะรุ่น .tflite LaMa เท่านั้น</string>
     <string name="delete_lama_model_sub">ลบโมเดลลามะ? คุณสามารถดาวน์โหลดหรือนำเข้าอีกครั้งในภายหลังได้</string>
     <string name="crop_preset_summary">ขอบ: ซ้าย %1$d%%, บน %2$d%%, ขวา %3$d%%, ล่าง %4$d%%</string>
     <string name="crop_presets">ครอบตัดที่ตั้งไว้ล่วงหน้า</string>
@@ -10121,7 +10121,7 @@
     <string name="image_smoothing_sub">ขอบพิกเซลเรียบเมื่อซูมเข้าหรือปรับขนาดภาพ</string>
     <string name="help_tip_ai_diffusion_title">สร้าง แก้ไข และขยายภาพ</string>
     <string name="help_tip_ai_diffusion_subtitle">สร้างภาพ วาดภาพใหม่ หรือขยายขอบ</string>
-    <string name="help_tip_ai_diffusion_description">สำหรับรูปภาพ ลอง RealVis 5.1, epiCRealism, AbsoluteReality หรือ ChilloutMix DreamShaper 8 ทำงานได้ดีสำหรับภาพประกอบ Anything V5 และ CuteYukiMix สำหรับอนิเมะ และ QteaMix สำหรับตัวละครจิบิ เปิดโมเดลที่ใช้งานอยู่เพื่อดาวน์โหลดโมเดลหรือนำเข้าไฟล์ ZIP โดยไม่ต้องแตกไฟล์ สำหรับโมเดล Stable Diffusion แบบกำหนดเองในรูปแบบ ONNX ให้ใช้ไฟล์ ZIP โดยต้องมีโฟลเดอร์ text_encoder, tokenizer, unet, vae_encoder และ vae_decoder ที่ระดับบนสุด SDXL ต้องใช้ text_encoder_2 ด้วย</string>
+    <string name="help_tip_ai_diffusion_description">สำหรับรูปภาพ ลอง RealVis 5.1, epiCRealism, AbsoluteReality หรือ ChilloutMix DreamShaper 8 ทำงานได้ดีสำหรับภาพประกอบ Anything V5 และ CuteYukiMix สำหรับอนิเมะ และ QteaMix สำหรับตัวละครจิบิ เปิดโมเดลที่ใช้งานอยู่เพื่อดาวน์โหลดโมเดลหรือนำเข้าไฟล์ ZIP โดยไม่ต้องแตกไฟล์ สำหรับโมเดล Stable Diffusion แบบกำหนดเองในรูปแบบ LiteRT ให้ใช้ไฟล์ ZIP โดยต้องมีโฟลเดอร์ text_encoder, tokenizer, unet, vae_encoder และ vae_decoder ที่ระดับบนสุด SDXL ต้องใช้ text_encoder_2 ด้วย</string>
     <string name="help_tip_ai_diffusion_step_1">เลือกสร้างภาพ เริ่มต้นที่ 512 × 512 และบรรยายฉากเป็นภาษาอังกฤษ เช่น “กระท่อมไม้ริมทะเลสาบยามพระอาทิตย์ขึ้น” แตะสร้างเพื่อดูตัวอย่างผลลัพธ์</string>
     <string name="help_tip_ai_diffusion_source">เลือกรูปภาพต้นฉบับ ด้วย FLUX หรือ Qwen-Image ให้อธิบายสิ่งที่ต้องเปลี่ยนแปลง เช่น “Change the red car to blue” ด้วย Stable Diffusion, Z-Image หรือ Krea ให้อธิบายผลลัพธ์และลดความแรงของการวาดใหม่ลงเพื่อคงต้นฉบับไว้มากขึ้น ลบรูปภาพเพื่อสร้างจากข้อความอีกครั้ง</string>
     <string name="help_tip_ai_diffusion_step_2">เปิดภาพถ่ายในประมวลผลภาพแล้วเลือกแบบจำลองการแพร่กระจาย ตั้งค่าระยะขอบด้านข้างที่คุณต้องการขยาย ปล่อยให้ข้อความแจ้งว่างไว้เพื่อดำเนินการต่อในพื้นหลัง เลือก PowerPaint v1 หรือ SDXL Inpainting หรือเปิด PowerPaint v2.1 สำหรับรุ่น SD 1.5 ที่เข้ากันได้ ปัดสวิตช์ PowerPaint ไปทางซ้ายเพื่อนำเข้าหรือลบส่วนเสริม หรือไปทางขวาเพื่อดูลิงก์ดาวน์โหลด</string>
@@ -10130,7 +10130,7 @@
     <string name="ai_process_images">ประมวลผลภาพ</string>
     <string name="ai_process_images_sub">ปรับปรุงรูปภาพ ลบพื้นหลัง หรือขยายขอบของรูปภาพ</string>
     <string name="sd_txt2img_sub">สร้างภาพจากข้อความหรือแก้ไขภาพ</string>
-    <string name="only_sd_models">เลือกไฟล์ ZIP ของโมเดลจากรายการนี้หรือไฟล์เก็บถาวร Stable Diffusion ONNX ที่เข้ากันได้</string>
+    <string name="only_sd_models">เลือกไฟล์ ZIP ของโมเดลจากรายการนี้หรือไฟล์เก็บถาวร Stable Diffusion LiteRT ที่เข้ากันได้</string>
     <string name="sd_import_power_paint">เลือกไฟล์ ZIP สำหรับส่วนเสริม %1$s</string>
     <string name="sd_content_blocked">รูปภาพที่สร้างขึ้นถูกบล็อกโดยตัวกรอง NSFW</string>
     <string name="sd_source">ที่มาของภาพ</string>

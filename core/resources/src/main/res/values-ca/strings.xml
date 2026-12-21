@@ -1936,9 +1936,9 @@
     <string name="preparing">Preparant</string>
     <string name="active_model">Model actiu</string>
     <string name="failed_to_open_session">No s\'ha pogut obrir la sessió</string>
-    <string name="only_onnx_models">Només es poden importar models .onnx/.ort</string>
+    <string name="only_litert_models">Només es poden importar models .tflite i arxius ZIP compatibles de Stable Diffusion</string>
     <string name="import_model">Model d\'importació</string>
-    <string name="import_model_sub">Importeu el model onnx personalitzat per a un ús posterior, només s\'accepten models onnx/ort, admet gairebé totes les variants semblants a esrgan</string>
+    <string name="import_model_sub">Seleccioneu un fitxer .tflite o un arxiu ZIP compatible de Stable Diffusion. La majoria de variants d\'ESRGAN són compatibles</string>
     <string name="imported_models">Models importats</string>
     <string name="model_scunet_color_15_fp16">Soroll general, imatges de colors</string>
     <string name="model_scunet_color_25_fp16">Soroll general, imatges de colors, més fort</string>
@@ -2318,7 +2318,7 @@
     <string name="debug_menu">Menú depuració</string>
     <string name="debug_menu_sub">Menú per provar les funcions de l\'aplicació, no està pensat que es mostri a la versió de producció</string>
     <string name="provider">Proveïdor</string>
-    <string name="download_paddle_ocr_description">PaddleOCR requereix models ONNX addicionals al vostre dispositiu. Voleu baixar dades %1$s?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR requereix models LiteRT addicionals al vostre dispositiu. Voleu baixar dades %1$s?</string>
     <string name="paddle_ocr_model_universal">Universal</string>
     <string name="paddle_ocr_model_korean">coreà</string>
     <string name="paddle_ocr_model_latin">llatí</string>
@@ -2789,7 +2789,7 @@
     <string name="help_tip_ai_models_title">Elecció del model d\'IA</string>
     <string name="help_tip_ai_models_subtitle">Trieu un model per tipus d\'imatge i defecte en lloc de triar primer el més gran</string>
     <string name="help_tip_ai_models_page_title">Relaciona el model amb el dany</string>
-    <string name="help_tip_ai_models_description">AI Tools pot descarregar o importar diferents models ONNX/ORT, i cada model està entrenat per a un tipus de problema particular. Un model per a blocs JPEG, neteja de línia d\'anime, eliminació de soroll, eliminació de fons, colorització o ampliació d\'escala pot produir pitjors resultats quan s\'utilitza amb un tipus d\'imatge incorrecte.</string>
+    <string name="help_tip_ai_models_description">AI Tools pot descarregar o importar diferents models LiteRT, i cada model està entrenat per a un tipus de problema particular. Un model per a blocs JPEG, neteja de línia d\'anime, eliminació de soroll, eliminació de fons, colorització o ampliació d\'escala pot produir pitjors resultats quan s\'utilitza amb un tipus d\'imatge incorrecte.</string>
     <string name="help_tip_setting_hugging_face_host_description">Trieu l\'amfitrió utilitzat per a les baixades de Hugging Face, inclosos els models compatibles i la col·lecció de fonts addicionals.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Obriu Configuració → Comportament → Servidor de Hugging Face i introduïu l\'amfitrió mirall, per exemple hf-mirror.com. Confirmeu i torneu a provar la descàrrega.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Utilitzeu Restableix al diàleg de l\'amfitrió per tornar a baixar des de huggingface.co.</string>
@@ -2797,7 +2797,7 @@
     <string name="help_tip_ai_models_step_2">Comenceu amb un model més petit o més específic quan proveu un nou tipus d\'imatge i, a continuació, compareu amb models més pesats només si el resultat no és prou bo.</string>
     <string name="help_tip_ai_models_step_3">Conserveu només els models que utilitzeu realment, perquè els models descarregats i importats poden ocupar un espai d\'emmagatzematge notable.</string>
     <string name="help_tip_ai_models_page_2_title">Entendre les famílies model</string>
-    <string name="help_tip_ai_models_page_2_description">Els noms dels models sovint insinuen el seu objectiu: els models d\'estil RealESRGAN d\'alt nivell, els models SCUNet i FBCNN netegen el soroll o la compressió, els models de fons creen màscares i els coloritzadors afegeixen color a l\'entrada en escala de grisos. Els models personalitzats importats poden ser potents, però haurien de coincidir amb la forma d\'entrada/sortida esperada i utilitzar el format ONNX o ORT compatible.</string>
+    <string name="help_tip_ai_models_page_2_description">Els noms dels models sovint insinuen el seu objectiu: els models d\'estil RealESRGAN d\'alt nivell, els models SCUNet i FBCNN netegen el soroll o la compressió, els models de fons creen màscares i els coloritzadors afegeixen color a l\'entrada en escala de grisos. Els models personalitzats importats poden ser potents, però haurien de coincidir amb la forma d\'entrada/sortida esperada i utilitzar el format LiteRT compatible.</string>
     <string name="help_tip_ai_models_page_2_step_1">Utilitzeu augmentadors d\'escala quan necessiteu més píxels, eliminadors de soroll quan la imatge és granulosa i eliminadors d\'artefactes quan els blocs de compressió o les bandes són el problema principal.</string>
     <string name="help_tip_ai_models_page_2_step_2">Utilitzeu models de fons només per a la separació de temes; no són el mateix que l\'eliminació general d\'objectes o la millora de la imatge.</string>
     <string name="help_tip_ai_models_page_2_step_3">Importeu models personalitzats només de fonts de confiança i proveu-los en una imatge petita abans d\'utilitzar fitxers importants.</string>
@@ -5528,7 +5528,7 @@
     <string name="procedural_dampening">Amortiment</string>
     <string name="random_color_dispersion">Dispersió de colors aleatòria</string>
     <string name="lama_model_link">Descarrega el model LaMa</string>
-    <string name="only_lama_onnx_model">Només es poden importar models .onnx LaMa</string>
+    <string name="only_lama_litert_model">Només es poden importar models .tflite LaMa</string>
     <string name="delete_lama_model_sub">Vols suprimir el model LaMa? Podeu descarregar-lo o importar-lo de nou més tard</string>
     <string name="crop_preset_summary">Marges: esquerre %1$d%%, superior %2$d%%, dret %3$d%%, inferior %4$d%%</string>
     <string name="crop_presets">Retalla els valors predefinits</string>
@@ -10122,7 +10122,7 @@
     <string name="image_smoothing_sub">Vores de píxels suaus quan s\'amplia o s\'escala imatges</string>
     <string name="help_tip_ai_diffusion_title">Crear, editar i ampliar imatges</string>
     <string name="help_tip_ai_diffusion_subtitle">Crea una imatge, torna a dibuixar una foto o amplia les vores</string>
-    <string name="help_tip_ai_diffusion_description">Per a fotos, proveu RealVis 5.1, epiCRealism, AbsoluteReality o ChilloutMix. DreamShaper 8 funciona bé per a il·lustracions, Anything V5 i CuteYukiMix per a anime i QteaMix per a personatges chibi. Obriu el model actiu per descarregar un model o importar el seu arxiu ZIP sense desempaquetar-lo. Per a un model Stable Diffusion personalitzat en format ONNX, utilitzeu un arxiu ZIP. El ZIP ha de contenir les carpetes text_encoder, tokenizer, unet, vae_encoder i vae_decoder al nivell superior. SDXL també requereix text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">Per a fotos, proveu RealVis 5.1, epiCRealism, AbsoluteReality o ChilloutMix. DreamShaper 8 funciona bé per a il·lustracions, Anything V5 i CuteYukiMix per a anime i QteaMix per a personatges chibi. Obriu el model actiu per descarregar un model o importar el seu arxiu ZIP sense desempaquetar-lo. Per a un model Stable Diffusion personalitzat en format LiteRT, utilitzeu un arxiu ZIP. El ZIP ha de contenir les carpetes text_encoder, tokenizer, unet, vae_encoder i vae_decoder al nivell superior. SDXL també requereix text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">Trieu Crea una imatge. Comenceu a 512 × 512 i descriu l\'escena en anglès, per exemple \"una cabana de fusta al costat d\'un llac a la sortida del sol\". Toqueu Crea per previsualitzar el resultat.</string>
     <string name="help_tip_ai_diffusion_source">Seleccioneu una imatge d\'origen. Amb FLUX o Qwen-Image, descriviu què heu de canviar, per exemple, \"Change the red car to blue\". Amb Stable Diffusion, Z-Image o Krea, descriviu el resultat i reduïu la intensitat del redibuix per mantenir més de l\'original. Traieu la foto per generar-la a partir del text de nou.</string>
     <string name="help_tip_ai_diffusion_step_2">Obriu una foto a Processa imatges i trieu un model de difusió. Establiu els marges als costats que voleu ampliar. Deixeu el missatge en blanc per continuar amb el fons. Trieu PowerPaint v1 o SDXL Inpainting, o activeu PowerPaint v2.1 per a un model SD 1.5 compatible. Feu lliscar l\'interruptor PowerPaint cap a l\'esquerra per importar o suprimir el complement, o cap a la dreta per obtenir l\'enllaç de descàrrega.</string>
@@ -10131,7 +10131,7 @@
     <string name="ai_process_images">Processar imatges</string>
     <string name="ai_process_images_sub">Millora les fotos, elimina fons o amplia les vores d\'una imatge</string>
     <string name="sd_txt2img_sub">Genera una imatge a partir de text o edita una foto</string>
-    <string name="only_sd_models">Seleccioneu un arxiu ZIP d\'un model d\'aquesta llista o un arxiu Stable Diffusion ONNX compatible</string>
+    <string name="only_sd_models">Seleccioneu un arxiu ZIP d\'un model d\'aquesta llista o un arxiu Stable Diffusion LiteRT compatible</string>
     <string name="sd_import_power_paint">Seleccioneu l\'arxiu ZIP per al complement %1$s</string>
     <string name="sd_content_blocked">La imatge generada va ser bloquejada pel filtre NSFW</string>
     <string name="sd_source">Imatge d\'origen</string>

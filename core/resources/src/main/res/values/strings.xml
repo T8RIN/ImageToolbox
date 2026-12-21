@@ -910,7 +910,7 @@
     <string name="help_tip_ai_models_title">AI model choice</string>
     <string name="help_tip_ai_models_subtitle">Pick a model by image type and defect instead of choosing the largest one first</string>
     <string name="help_tip_ai_models_page_title">Match the model to the damage</string>
-    <string name="help_tip_ai_models_description">AI Tools can download or import ONNX/ORT models for specific tasks: upscaling, cleanup, colorization, background removal, face restoration, document cleanup, style transfer, depth and AI-image detection. Choose by the task and image type rather than file size alone.</string>
+    <string name="help_tip_ai_models_description">AI Tools can download or import LiteRT models for specific tasks: upscaling, cleanup, colorization, background removal, face restoration, document cleanup, style transfer, depth and AI-image detection. Choose by the task and image type rather than file size alone.</string>
     <string name="help_tip_setting_hugging_face_host_description">Choose the host used for downloads from Hugging Face, including supported models and the additional font collection.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Open Settings → Behavior → Hugging Face Host and enter the mirror host, for example hf-mirror.com. Confirm and try the download again.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Use Reset in the host dialog to download from huggingface.co again.</string>
@@ -919,7 +919,7 @@
     <string name="help_tip_ai_models_step_2">Start with a smaller or more specific model when testing a new image type, then compare with heavier models only if the result is not good enough.</string>
     <string name="help_tip_ai_models_step_3">Keep only models you really use, because downloaded and imported models can take noticeable storage space.</string>
     <string name="help_tip_ai_models_page_2_title">Understand model families</string>
-    <string name="help_tip_ai_models_page_2_description">Model names often hint at their target: RealESRGAN-style models upscale, SCUNet and FBCNN models clean noise or compression, background models create masks, and colorizers add color to grayscale input. Imported custom models can be powerful, but they should match the expected input/output shape and use supported ONNX or ORT format.</string>
+    <string name="help_tip_ai_models_page_2_description">Model names often hint at their target: RealESRGAN-style models upscale, SCUNet and FBCNN models clean noise or compression, background models create masks, and colorizers add color to grayscale input. Imported custom models can be powerful, but they should match the expected input/output shape and use supported LiteRT format.</string>
     <string name="help_tip_ai_models_page_2_step_1">Use upscalers when you need more pixels, denoisers when the image is grainy, and artifact removers when compression blocks or banding are the main issue.</string>
     <string name="help_tip_ai_models_page_2_step_2">Use background models only for subject separation; they are not the same as general object removal or image enhancement.</string>
     <string name="help_tip_ai_models_page_2_step_3">Import custom models only from sources you trust and test them on a small image before using important files.</string>
@@ -2258,7 +2258,7 @@
     <string name="paddle_ocr" translatable="false">PaddleOCR</string>
     <string name="paddle_ocr_v5" translatable="false">PaddleOCRv5</string>
     <string name="paddle_ocr_v6" translatable="false">PaddleOCRv6</string>
-    <string name="download_paddle_ocr_description">PaddleOCR requires additional ONNX models on your device. Do you want to download %1$s data?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR requires additional LiteRT models on your device. Do you want to download %1$s data?</string>
     <string name="paddle_ocr_model_universal">Universal</string>
     <string name="paddle_ocr_model_korean">Korean</string>
     <string name="paddle_ocr_model_latin">Latin</string>
@@ -3409,7 +3409,7 @@
     <string name="generative_inpaint">Generative Inpainting</string>
     <string name="generative_inpaint_sub">Allows you to remove objects in an image using an AI model, without relying on OpenCV. To use this feature, app will download the required model (~200 MB) from Hugging Face</string>
     <string name="lama_model_link">Download LaMa model</string>
-    <string name="only_lama_onnx_model">Only .onnx LaMa models can be imported</string>
+    <string name="only_lama_litert_model">Only LaMa models in .tflite format can be imported</string>
     <string name="delete_lama_model_sub">Delete the LaMa model? You can download or import it again later</string>
     <string name="generative_inpaint_ready_sub">Allows you to remove objects in an image using an AI model, without relying on OpenCV. This could be a long running operation</string>
     <string name="error_level_analysis">Error Level Analysis</string>
@@ -3509,9 +3509,9 @@
     <string name="preparing">Preparing</string>
     <string name="active_model">Active model</string>
     <string name="failed_to_open_session">Failed to open session</string>
-    <string name="only_onnx_models">Only .onnx and .ort models or Stable Diffusion ZIP archives can be imported</string>
+    <string name="only_litert_models">Only .tflite models and compatible Stable Diffusion ZIP archives can be imported</string>
     <string name="import_model">Import model</string>
-    <string name="import_model_sub">Select an .onnx or .ort file or a Stable Diffusion ZIP archive. Most ESRGAN variants are supported</string>
+    <string name="import_model_sub">Select a .tflite file or a compatible Stable Diffusion ZIP archive. Most ESRGAN variants are supported</string>
     <string name="imported_models">Imported Models</string>
     <string name="model_scunet_color_15_fp16">General noise, colored images</string>
     <string name="model_scunet_color_25_fp16">General noise, colored images, stronger</string>
@@ -8048,7 +8048,7 @@
     <string name="help_tip_ai_background_models_step_3">Refine the result with erase and restore. Save to a format with transparency such as PNG; removing a background is different from filling an unwanted object with plausible content.</string>
     <string name="help_tip_ai_diffusion_title">Create, edit and extend images</string>
     <string name="help_tip_ai_diffusion_subtitle">Create an image, redraw a photo or extend its edges</string>
-    <string name="help_tip_ai_diffusion_description">For photos, try RealVis 5.1, epiCRealism, AbsoluteReality or ChilloutMix. DreamShaper 8 works well for illustrations, Anything V5 and CuteYukiMix for anime, and QteaMix for chibi characters. Open Active model to download a model or import its ZIP archive without unpacking it. For a custom Stable Diffusion model in ONNX format, use a ZIP archive. The ZIP must contain the text_encoder, tokenizer, unet, vae_encoder and vae_decoder folders at the top level. SDXL also requires text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">For photos, try RealVis 5.1, epiCRealism, AbsoluteReality or ChilloutMix. DreamShaper 8 works well for illustrations, Anything V5 and CuteYukiMix for anime, and QteaMix for chibi characters. Open Active model to download a model or import its ZIP archive without unpacking it. For a custom Stable Diffusion model in LiteRT format, use a ZIP archive. The ZIP must contain the text_encoder, tokenizer, unet, vae_encoder and vae_decoder folders at the top level. SDXL also requires text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">Choose Create an image. Start at 512 × 512 and describe the scene in English, for example “a wooden cabin by a lake at sunrise”. Tap Create to preview the result.</string>
     <string name="help_tip_ai_diffusion_source">Select a source image. With FLUX or Qwen-Image, describe what to change, for example “Change the red car to blue”. With Stable Diffusion, Z-Image or Krea, describe the result and lower Redraw strength to keep more of the original. Remove the photo to generate from text again.</string>
     <string name="help_tip_ai_diffusion_step_2">Open a photo in Process images and choose a Diffusion model. Set the margins on the sides you want to extend. Leave the prompt blank to continue the background. Choose PowerPaint v1 or SDXL Inpainting, or turn on PowerPaint v2.1 for a compatible SD 1.5 model. Swipe the PowerPaint switch to the left to import or delete the add-on, or to the right for the download link.</string>
@@ -10376,7 +10376,7 @@
     <string name="ai_process_images">Process images</string>
     <string name="ai_process_images_sub">Enhance photos, remove backgrounds or extend the edges of an image</string>
     <string name="sd_txt2img_sub">Generate an image from text or edit a photo</string>
-    <string name="only_sd_models">Select a ZIP archive of a model from this list or a compatible Stable Diffusion ONNX archive</string>
+    <string name="only_sd_models">Select a ZIP archive of a model from this list or a compatible Stable Diffusion LiteRT archive</string>
     <string name="sd_import_power_paint">Select the ZIP archive for the %1$s add-on</string>
     <string name="sd_content_blocked">The generated image was blocked by the NSFW filter</string>
     <string name="sd_source">Source image</string>

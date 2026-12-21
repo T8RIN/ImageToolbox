@@ -1936,9 +1936,9 @@
     <string name="preparing">עֲרִיכָה</string>
     <string name="active_model">דגם פעיל</string>
     <string name="failed_to_open_session">פתיחת ההפעלה נכשלה</string>
-    <string name="only_onnx_models">ניתן לייבא רק דגמי .onnx/.ort</string>
+    <string name="only_litert_models">ניתן לייבא רק מודלים בפורמט .tflite וארכיוני ZIP תואמים של Stable Diffusion</string>
     <string name="import_model">דגם ייבוא</string>
-    <string name="import_model_sub">יבא מודל onnx מותאם אישית לשימוש נוסף, רק דגמי onnx/ort מתקבלים, תומך כמעט בכל הגרסאות הדומות ל-esrgan</string>
+    <string name="import_model_sub">בחר קובץ .tflite או ארכיון ZIP תואם של Stable Diffusion. רוב גרסאות ESRGAN נתמכות</string>
     <string name="imported_models">דגמים מיובאים</string>
     <string name="model_scunet_color_15_fp16">רעש כללי, תמונות צבעוניות</string>
     <string name="model_scunet_color_25_fp16">רעש כללי, תמונות צבעוניות, חזק יותר</string>
@@ -2320,7 +2320,7 @@
     <string name="debug_menu">תפריט ניפוי באגים</string>
     <string name="debug_menu_sub">תפריט לבדיקת פונקציות האפליקציה, זה לא נועד להופיע במהדורת הייצור</string>
     <string name="provider">ספק</string>
-    <string name="download_paddle_ocr_description">PaddleOCR דורש דגמי ONNX נוספים במכשיר שלך. האם ברצונך להוריד נתונים %1$s?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR דורש דגמי LiteRT נוספים במכשיר שלך. האם ברצונך להוריד נתונים %1$s?</string>
     <string name="paddle_ocr_model_universal">אוניברסלי</string>
     <string name="paddle_ocr_model_korean">קוריאנית</string>
     <string name="paddle_ocr_model_latin">לטינית</string>
@@ -2796,7 +2796,7 @@
     <string name="help_tip_ai_models_title">בחירת דגם AI</string>
     <string name="help_tip_ai_models_subtitle">בחר דגם לפי סוג התמונה והפגם במקום לבחור תחילה את הגדול ביותר</string>
     <string name="help_tip_ai_models_page_title">התאימו את הדגם לנזק</string>
-    <string name="help_tip_ai_models_description">כלי AI יכולים להוריד או לייבא דגמי ONNX/ORT שונים, וכל דגם מאומן לסוג מסוים של בעיה. מודל עבור בלוקים של JPEG, ניקוי קווי אנימה, הסרת רקע, הסרת רקע, צביעה או שינוי קנה מידה עשוי להניב תוצאות גרועות יותר כאשר משתמשים בסוג התמונה הלא נכון.</string>
+    <string name="help_tip_ai_models_description">כלי AI יכולים להוריד או לייבא דגמי LiteRT שונים, וכל דגם מאומן לסוג מסוים של בעיה. מודל עבור בלוקים של JPEG, ניקוי קווי אנימה, הסרת רקע, הסרת רקע, צביעה או שינוי קנה מידה עשוי להניב תוצאות גרועות יותר כאשר משתמשים בסוג התמונה הלא נכון.</string>
     <string name="help_tip_setting_hugging_face_host_description">בחר את המארח המשמש להורדות מ-Hugging Face, כולל דגמים נתמכים ואוסף הגופנים הנוסף.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">פתח את הגדרות ← התנהגות ← מארח Hugging Face והזן את מארח המראה, למשל hf-mirror.com. אשר ונסה להוריד שוב.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">השתמש באיפוס בתיבת הדו-שיח המארח כדי להוריד שוב מhuggingface.co.</string>
@@ -2805,7 +2805,7 @@
     <string name="help_tip_ai_models_step_2">התחל עם דגם קטן יותר או ספציפי יותר בעת בדיקת סוג תמונה חדש, ולאחר מכן השווה לדגמים כבדים יותר רק אם התוצאה לא מספיק טובה.</string>
     <string name="help_tip_ai_models_step_3">שמור רק דגמים שבהם אתה באמת משתמש, מכיוון שדגמים שהורדו ויובאו יכולים לקחת שטח אחסון ניכר.</string>
     <string name="help_tip_ai_models_page_2_title">להבין משפחות מודל</string>
-    <string name="help_tip_ai_models_page_2_description">שמות דגמים מרמזים לעתים קרובות על היעד שלהם: דגמים יוקרתיים בסגנון RealESRGAN, דגמי SCUNet ו-FBCNN מנקים רעש או דחיסה, דגמי רקע יוצרים מסכות וצבעוני מוסיפים צבע לקלט בגווני אפור. מודלים מותאמים אישית מיובאים יכולים להיות חזקים, אך הם צריכים להתאים לצורת הקלט/פלט הצפויה ולהשתמש בפורמט ONNX או ORT נתמך.</string>
+    <string name="help_tip_ai_models_page_2_description">שמות דגמים מרמזים לעתים קרובות על היעד שלהם: דגמים יוקרתיים בסגנון RealESRGAN, דגמי SCUNet ו-FBCNN מנקים רעש או דחיסה, דגמי רקע יוצרים מסכות וצבעוני מוסיפים צבע לקלט בגווני אפור. מודלים מותאמים אישית מיובאים יכולים להיות חזקים, אך הם צריכים להתאים לצורת הקלט/פלט הצפויה ולהשתמש בפורמט LiteRT נתמך.</string>
     <string name="help_tip_ai_models_page_2_step_1">השתמש ב-upscalers כאשר אתה צריך יותר פיקסלים, denoisers כאשר התמונה מגורען, ומסירי חפצים כאשר בלוקים דחיסה או פסים הם הבעיה העיקרית.</string>
     <string name="help_tip_ai_models_page_2_step_2">השתמש בדגמי רקע רק להפרדת נושאים; הם אינם זהים להסרת אובייקט כללי או שיפור תמונה.</string>
     <string name="help_tip_ai_models_page_2_step_3">ייבא דגמים מותאמים אישית רק ממקורות שאתה סומך עליהם ובדוק אותם על תמונה קטנה לפני השימוש בקבצים חשובים.</string>
@@ -5541,7 +5541,7 @@
     <string name="procedural_dampening">הרטבה</string>
     <string name="random_color_dispersion">פיזור צבע אקראי</string>
     <string name="lama_model_link">הורד את דגם LaMa</string>
-    <string name="only_lama_onnx_model">ניתן לייבא רק דגמי .onnx LaMa</string>
+    <string name="only_lama_litert_model">ניתן לייבא רק דגמי .tflite LaMa</string>
     <string name="delete_lama_model_sub">למחוק את דגם LaMa? תוכל להוריד או לייבא אותו שוב מאוחר יותר</string>
     <string name="crop_preset_summary">שוליים: שמאל %1$d%%, למעלה %2$d%%, ימין %3$d%%, למטה %4$d%%</string>
     <string name="crop_presets">קביעות מראש של חיתוך</string>
@@ -10124,7 +10124,7 @@
     <string name="play_services_unavailable">לא ניתן היה לטעון מודול Google Play. ייתכן שחלק מהתכונות לא יהיו זמינות. אתה עדיין יכול לסרוק מסמכים עם הסורק המובנה.</string>
     <string name="help_tip_ai_diffusion_title">צור, ערוך והרחב תמונות</string>
     <string name="help_tip_ai_diffusion_subtitle">צור תמונה, צייר מחדש תמונה או הרחב את הקצוות שלה</string>
-    <string name="help_tip_ai_diffusion_description">לתמונות, נסה את RealVis 5.1, epiCRealism, AbsoluteReality או ChilloutMix. DreamShaper 8 עובד היטב לאיורים, Anything V5 ו-CuteYukiMix לאנימה, ו-QteaMix לדמויות צ\'יבי. פתח את הדגם הפעיל כדי להוריד דגם או לייבא את ארכיון ה-ZIP שלו מבלי לפרוק אותו. עבור דגם Stable Diffusion מותאם אישית בפורמט ONNX, השתמש בארכיון ZIP. ה-ZIP חייב להכיל את התיקיות text_encoder, tokenizer, unet, vae_encoder ו-vae_decoder ברמה העליונה. SDXL דורש גם text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">לתמונות, נסה את RealVis 5.1, epiCRealism, AbsoluteReality או ChilloutMix. DreamShaper 8 עובד היטב לאיורים, Anything V5 ו-CuteYukiMix לאנימה, ו-QteaMix לדמויות צ\'יבי. פתח את הדגם הפעיל כדי להוריד דגם או לייבא את ארכיון ה-ZIP שלו מבלי לפרוק אותו. עבור דגם Stable Diffusion מותאם אישית בפורמט LiteRT, השתמש בארכיון ZIP. ה-ZIP חייב להכיל את התיקיות text_encoder, tokenizer, unet, vae_encoder ו-vae_decoder ברמה העליונה. SDXL דורש גם text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">בחר צור תמונה. התחל ב-512 × 512 ותאר את הסצנה באנגלית, למשל \"בקתת עץ ליד אגם בזריחה\". הקש על צור כדי להציג את התוצאה בתצוגה מקדימה.</string>
     <string name="help_tip_ai_diffusion_source">בחר תמונת מקור. עם FLUX או Qwen-Image, תאר מה לשנות, למשל \"Change the red car to blue\". עם Stable Diffusion, Z-Image או Krea, תאר את התוצאה והנמיך את חוזק הציור מחדש כדי לשמור יותר מהמקור. הסר את התמונה כדי לחזור ליצירת תמונות מטקסט.</string>
     <string name="help_tip_ai_diffusion_step_2">פתח תמונה ב-Process images ובחר מודל דיפוזיה. הגדר את השוליים בצדדים שברצונך להאריך. השאר את ההנחיה ריקה כדי להמשיך ברקע. בחר PowerPaint v1 או SDXL Inpainting, או הפעל את PowerPaint v2.1 עבור דגם SD 1.5 תואם. החלק את מתג PowerPaint שמאלה כדי לייבא או למחוק את התוסף, או ימינה לקישור ההורדה.</string>
@@ -10133,7 +10133,7 @@
     <string name="ai_process_images">עיבוד תמונות</string>
     <string name="ai_process_images_sub">שפר תמונות, הסר רקעים או הארך את הקצוות של תמונה</string>
     <string name="sd_txt2img_sub">צור תמונה מטקסט או ערוך תמונה</string>
-    <string name="only_sd_models">בחר ארכיון ZIP של דגם מרשימה זו או ארכיון Stable Diffusion ONNX תואם</string>
+    <string name="only_sd_models">בחר ארכיון ZIP של דגם מרשימה זו או ארכיון Stable Diffusion LiteRT תואם</string>
     <string name="sd_import_power_paint">בחר בארכיון ZIP עבור התוסף %1$s</string>
     <string name="sd_content_blocked">התמונה שנוצרה נחסמה על ידי מסנן NSFW</string>
     <string name="sd_source">תמונת מקור</string>

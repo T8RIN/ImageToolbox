@@ -1936,9 +1936,9 @@
     <string name="preparing">準備中</string>
     <string name="active_model">主動模型</string>
     <string name="failed_to_open_session">無法開啟會話</string>
-    <string name="only_onnx_models">只能匯入 .onnx/.ort 模型</string>
+    <string name="only_litert_models">僅可匯入 .tflite 模型和相容的 Stable Diffusion ZIP 壓縮檔</string>
     <string name="import_model">進口型號</string>
-    <string name="import_model_sub">匯入自定義onnx模型以進一步使用，僅接受 onnx/ort 模型，支持幾乎所有 esrgan 之類的變體</string>
+    <string name="import_model_sub">選擇 .tflite 檔案或相容的 Stable Diffusion ZIP 壓縮檔。支援大多數 ESRGAN 變體</string>
     <string name="imported_models">進口型號</string>
     <string name="model_scunet_color_15_fp16">一般噪聲、彩色圖像</string>
     <string name="model_scunet_color_25_fp16">一般噪點，彩色圖像，較強</string>
@@ -2317,7 +2317,7 @@
     <string name="debug_menu">调试菜单</string>
     <string name="debug_menu_sub">用于测试应用程序功能的菜单，这不打算出现在生产版本中</string>
     <string name="provider">提供者</string>
-    <string name="download_paddle_ocr_description">PaddleOCR 需要在您的裝置上安裝額外的 ONNX 模型。您想要下載 %1$s 資料嗎？</string>
+    <string name="download_paddle_ocr_description">PaddleOCR 需要在您的裝置上安裝額外的 LiteRT 模型。您想要下載 %1$s 資料嗎？</string>
     <string name="paddle_ocr_model_universal">普遍的</string>
     <string name="paddle_ocr_model_korean">韓文</string>
     <string name="paddle_ocr_model_latin">拉丁文</string>
@@ -2778,7 +2778,7 @@
     <string name="help_tip_ai_models_title">AI模型選擇</string>
     <string name="help_tip_ai_models_subtitle">根據影像類型和缺陷選擇模型，而不是先選擇最大的模型</string>
     <string name="help_tip_ai_models_page_title">將模型與損壞相匹配</string>
-    <string name="help_tip_ai_models_description">AI Tools 可以下載或匯入不同的 ONNX/ORT 模型，並且每個模型都針對特定類型的問題進行訓練。當用於錯誤的影像類型時，JPEG 區塊、動畫線清理、去噪、背景去除、著色或升級的模型可能會產生更糟糕的結果。</string>
+    <string name="help_tip_ai_models_description">AI Tools 可以下載或匯入不同的 LiteRT 模型，並且每個模型都針對特定類型的問題進行訓練。當用於錯誤的影像類型時，JPEG 區塊、動畫線清理、去噪、背景去除、著色或升級的模型可能會產生更糟糕的結果。</string>
     <string name="help_tip_setting_hugging_face_host_description">選擇用於從 Hugging Face 下載的主機，包括支援的模型和附加字體集合。</string>
     <string name="help_tip_setting_hugging_face_host_step_1">開啟設定→行為→Hugging Face 主機，輸入鏡像主機，例如 hf-mirror.com。確認並再次嘗試下載。</string>
     <string name="help_tip_setting_hugging_face_host_step_2">使用主機對話方塊中的「重置」可再次從 huggingface.co 下載。</string>
@@ -2786,7 +2786,7 @@
     <string name="help_tip_ai_models_step_2">測試新影像類型時從較小或更具體的模型開始，然後僅在結果不夠好時才與較重的模型進行比較。</string>
     <string name="help_tip_ai_models_step_3">僅保留您真正使用的模型，因為下載和匯入的模型會佔用大量儲存空間。</string>
     <string name="help_tip_ai_models_page_2_title">了解模範家庭</string>
-    <string name="help_tip_ai_models_page_2_description">模型名稱通常暗示其目標：RealESRGAN 風格的高檔模型、SCUNet 和 FBCNN 模型清除雜訊或壓縮、背景模型建立掩模、著色器為灰階輸入添加顏色。匯入的自訂模型可能很強大，但它們應該匹配預期的輸入/輸出形狀並使用支援的 ONNX 或 ORT 格式。</string>
+    <string name="help_tip_ai_models_page_2_description">模型名稱通常暗示其目標：RealESRGAN 風格的高檔模型、SCUNet 和 FBCNN 模型清除雜訊或壓縮、背景模型建立掩模、著色器為灰階輸入添加顏色。匯入的自訂模型可能很強大，但它們應該匹配預期的輸入/輸出形狀並使用支援的 LiteRT 格式。</string>
     <string name="help_tip_ai_models_page_2_step_1">當您需要更多像素時，請使用放大器；當影像有顆粒感時，請使用降噪器；當壓縮塊或條帶是主要問題時，請使用偽影去除器。</string>
     <string name="help_tip_ai_models_page_2_step_2">僅使用背景模型來分離主體；它們與一般的物件移除或影像增強不同。</string>
     <string name="help_tip_ai_models_page_2_step_3">僅從您信任的來源匯入自訂模型，並在使用重要檔案之前在小圖像上測試它們。</string>
@@ -5527,7 +5527,7 @@
     <string name="procedural_dampening">阻尼</string>
     <string name="random_color_dispersion">隨機色散</string>
     <string name="lama_model_link">下載喇嘛模型</string>
-    <string name="only_lama_onnx_model">只能匯入 .onnx LaMa 模型</string>
+    <string name="only_lama_litert_model">只能匯入 .tflite LaMa 模型</string>
     <string name="delete_lama_model_sub">刪除LaMa模型？您可以稍後再次下載或匯入</string>
     <string name="crop_preset_summary">頁邊距：左 %1$d%%，上 %2$d%%，右 %3$d%%，下 %4$d%%</string>
     <string name="crop_presets_sub">儲存或重複使用裁切範圍</string>
@@ -10119,7 +10119,7 @@
     <string name="lpips_distance">LPIPS</string>
     <string name="image_smoothing">影像平滑</string>
     <string name="image_smoothing_sub">放大或縮放影像時平滑像素邊緣</string>
-    <string name="help_tip_ai_diffusion_description">對於照片，請嘗試 RealVis 5.1、epiCRealism、AbsoluteReality 或 ChilloutMix。 DreamShaper 8 適用於插圖，Anything V5 和 CuteYukiMix 適用於動漫，QteaMix 適用於Q 版角色。開啟「主動模型」即可下載模型或匯入其 ZIP 存檔，而無需解壓縮。對於 ONNX 格式的自訂 Stable Diffusion 模型，請使用 ZIP 檔案。 ZIP 必須在頂層包含 text_encoder、tokenizer、unet、vae_encoder 和 vae_decoder 資料夾。 SDXL 還需要 text_encoder_2。</string>
+    <string name="help_tip_ai_diffusion_description">對於照片，請嘗試 RealVis 5.1、epiCRealism、AbsoluteReality 或 ChilloutMix。 DreamShaper 8 適用於插圖，Anything V5 和 CuteYukiMix 適用於動漫，QteaMix 適用於Q 版角色。開啟「主動模型」即可下載模型或匯入其 ZIP 存檔，而無需解壓縮。對於 LiteRT 格式的自訂 Stable Diffusion 模型，請使用 ZIP 檔案。 ZIP 必須在頂層包含 text_encoder、tokenizer、unet、vae_encoder 和 vae_decoder 資料夾。 SDXL 還需要 text_encoder_2。</string>
     <string name="help_tip_ai_diffusion_step_1">選擇建立影像。從 512 × 512 開始，用英語描述場景，例如「日出時湖邊的木屋」。点击“创建”以预览结果。</string>
     <string name="help_tip_ai_diffusion_source">選擇來源影像。對於 FLUX 或 Qwen-Image，描述要變更的內容，例如“Change the red car to blue”。使用 Stable Diffusion、Z-Image 或 Krea 描述結果並降低重繪強度以保留更多原始內容。移除照片即可再次根據文字產生圖像。</string>
     <string name="help_tip_ai_diffusion_step_2">在處理影像中開啟照片並選擇擴散模型。設定要延伸的邊的邊距。將提示留空以繼續後台。選擇 PowerPaint v1 或 SDXL Inpainting，或為相容的 SD 1.5 型號開啟 PowerPaint v2.1。將 PowerPaint 開關向左滑動可匯入或刪除插件，或向右滑動可取得下載連結。</string>
@@ -10127,7 +10127,7 @@
     <string name="help_tip_ai_diffusion_market">Market 版本會為每個模型或 PowerPaint v2.1 附加元件下載 NSFW 過濾器。它會在預覽或匯出之前檢查您裝置上的結果。導入 ZIP 不會下載過濾器。</string>
     <string name="ai_process_images">處理影像</string>
     <string name="ai_process_images_sub">增強照片、刪除背景或擴展影像的邊緣</string>
-    <string name="only_sd_models">從此清單中選擇模型的 ZIP 檔案或相容的 Stable Diffusion ONNX 檔案</string>
+    <string name="only_sd_models">從此清單中選擇模型的 ZIP 檔案或相容的 Stable Diffusion LiteRT 檔案</string>
     <string name="sd_import_power_paint">選擇 ZIP 存檔 %1$s 添加在</string>
     <string name="sd_source">來源圖片</string>
     <string name="sd_source_sub">選擇要重畫的照片</string>

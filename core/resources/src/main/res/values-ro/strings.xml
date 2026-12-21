@@ -1936,9 +1936,9 @@
     <string name="preparing">Pregătirea</string>
     <string name="active_model">Model activ</string>
     <string name="failed_to_open_session">Sesiunea nu a putut fi deschisă</string>
-    <string name="only_onnx_models">Numai modelele .onnx/.ort pot fi importate</string>
+    <string name="only_litert_models">Doar modelele .tflite și arhivele compatibile Stable Diffusion ZIP pot fi importate</string>
     <string name="import_model">Import model</string>
-    <string name="import_model_sub">Importați modelul onnx personalizat pentru utilizare ulterioară, sunt acceptate doar modelele onnx/ort, acceptă aproape toate variantele de tip esrgan</string>
+    <string name="import_model_sub">Selectați un fișier .tflite sau o arhivă compatibilă Stable Diffusion ZIP. Cele mai multe variante ESRGAN sunt acceptate</string>
     <string name="imported_models">Modele importate</string>
     <string name="model_scunet_color_15_fp16">Zgomot general, imagini colorate</string>
     <string name="model_scunet_color_25_fp16">Zgomot general, imagini colorate, mai puternice</string>
@@ -2319,7 +2319,7 @@
     <string name="debug_menu">Meniul Depanare</string>
     <string name="debug_menu_sub">Meniu pentru a testa funcțiile aplicației, acesta nu este destinat să apară în versiunea de producție</string>
     <string name="provider">Furnizor</string>
-    <string name="download_paddle_ocr_description">PaddleOCR necesită modele ONNX suplimentare pe dispozitivul dvs. Doriți să descărcați %1$s date?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR necesită modele LiteRT suplimentare pe dispozitivul dvs. Doriți să descărcați %1$s date?</string>
     <string name="paddle_ocr_model_universal">Universal</string>
     <string name="paddle_ocr_model_korean">coreean</string>
     <string name="paddle_ocr_model_latin">latin</string>
@@ -2790,7 +2790,7 @@
     <string name="help_tip_ai_models_title">Alegerea modelului AI</string>
     <string name="help_tip_ai_models_subtitle">Alegeți un model după tipul de imagine și defect, în loc să îl alegeți mai întâi pe cel mai mare</string>
     <string name="help_tip_ai_models_page_title">Potriviți modelul cu deteriorarea</string>
-    <string name="help_tip_ai_models_description">AI Tools poate descărca sau importa diferite modele ONNX/ORT, iar fiecare model este instruit pentru un anumit tip de problemă. Un model pentru blocuri JPEG, curățarea liniilor anime, eliminarea zgomotului, eliminarea fundalului, colorarea sau scalarea poate produce rezultate mai proaste atunci când este utilizat pe un tip de imagine greșit.</string>
+    <string name="help_tip_ai_models_description">AI Tools poate descărca sau importa diferite modele LiteRT, iar fiecare model este instruit pentru un anumit tip de problemă. Un model pentru blocuri JPEG, curățarea liniilor anime, eliminarea zgomotului, eliminarea fundalului, colorarea sau scalarea poate produce rezultate mai proaste atunci când este utilizat pe un tip de imagine greșit.</string>
     <string name="help_tip_setting_hugging_face_host_description">Alegeți gazda folosită pentru descărcări din Hugging Face, inclusiv modelele acceptate și colecția suplimentară de fonturi.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Deschideți Setări → Comportament → Gazdă Hugging Face și introduceți adresa serverului alternativ, de exemplu hf-mirror.com. Confirmați și încercați din nou descărcarea.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Utilizați Resetare în dialogul gazdă pentru a descărca din nou de pe huggingface.co.</string>
@@ -2798,7 +2798,7 @@
     <string name="help_tip_ai_models_step_2">Începeți cu un model mai mic sau mai specific când testați un nou tip de imagine, apoi comparați cu modele mai grele numai dacă rezultatul nu este suficient de bun.</string>
     <string name="help_tip_ai_models_step_3">Păstrați doar modelele pe care le utilizați cu adevărat, deoarece modelele descărcate și importate pot ocupa spațiu de stocare vizibil.</string>
     <string name="help_tip_ai_models_page_2_title">Înțelegeți familiile model</string>
-    <string name="help_tip_ai_models_page_2_description">Numele modelelor sugerează adesea ținta lor: modelele în stil RealESRGAN la nivel superior, modelele SCUNet și FBCNN curăță zgomotul sau compresia, modelele de fundal creează măști, iar coloratoarele adaugă culoare intrării în tonuri de gri. Modelele personalizate importate pot fi puternice, dar ar trebui să se potrivească cu forma de intrare/ieșire așteptată și să utilizeze formatul ONNX sau ORT acceptat.</string>
+    <string name="help_tip_ai_models_page_2_description">Numele modelelor sugerează adesea ținta lor: modelele în stil RealESRGAN la nivel superior, modelele SCUNet și FBCNN curăță zgomotul sau compresia, modelele de fundal creează măști, iar coloratoarele adaugă culoare intrării în tonuri de gri. Modelele personalizate importate pot fi puternice, dar ar trebui să se potrivească cu forma de intrare/ieșire așteptată și să utilizeze formatul LiteRT acceptat.</string>
     <string name="help_tip_ai_models_page_2_step_1">Folosiți aplicații de upscalare atunci când aveți nevoie de mai mulți pixeli, dezgomozători atunci când imaginea este granulată și dispozitive de îndepărtare a artefactelor atunci când blocurile de compresie sau benzile sunt problema principală.</string>
     <string name="help_tip_ai_models_page_2_step_2">Utilizați modele de fundal numai pentru separarea subiectelor; nu sunt la fel cu eliminarea generală a obiectelor sau îmbunătățirea imaginii.</string>
     <string name="help_tip_ai_models_page_2_step_3">Importați modele personalizate numai din surse în care aveți încredere și testați-le pe o imagine mică înainte de a utiliza fișiere importante.</string>
@@ -5529,7 +5529,7 @@
     <string name="procedural_dampening">Amortire</string>
     <string name="random_color_dispersion">Dispersia aleatorie a culorilor</string>
     <string name="lama_model_link">Descărcați modelul LaMa</string>
-    <string name="only_lama_onnx_model">Numai modelele .onnx LaMa pot fi importate</string>
+    <string name="only_lama_litert_model">Numai modelele .tflite LaMa pot fi importate</string>
     <string name="delete_lama_model_sub">Ștergeți modelul LaMa? Îl puteți descărca sau importa din nou mai târziu</string>
     <string name="crop_preset_summary">Margini: stânga %1$d%%, sus %2$d%%, dreapta %3$d%%, jos %4$d%%</string>
     <string name="crop_presets">Decupați presetări</string>
@@ -10123,7 +10123,7 @@
     <string name="image_smoothing_sub">Marginile netede ale pixelilor la mărirea sau scalarea imaginilor</string>
     <string name="help_tip_ai_diffusion_title">Creați, editați și extindeți imagini</string>
     <string name="help_tip_ai_diffusion_subtitle">Creați o imagine, redesenați o fotografie sau extindeți-i marginile</string>
-    <string name="help_tip_ai_diffusion_description">Pentru fotografii, încercați RealVis 5.1, epiCRealism, AbsoluteReality sau ChilloutMix. DreamShaper 8 funcționează bine pentru ilustrații, Anything V5 și CuteYukiMix pentru anime și QteaMix pentru personaje chibi. Deschideți „Model activ” pentru a descărca un model sau pentru a importa arhiva ZIP fără a o dezarhiva. Pentru un model personalizat Stable Diffusion în format ONNX, utilizați o arhivă ZIP. ZIP trebuie să conțină folderele text_encoder, tokenizer, unet, vae_encoder și vae_decoder la nivelul superior. SDXL necesită și text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">Pentru fotografii, încercați RealVis 5.1, epiCRealism, AbsoluteReality sau ChilloutMix. DreamShaper 8 funcționează bine pentru ilustrații, Anything V5 și CuteYukiMix pentru anime și QteaMix pentru personaje chibi. Deschideți „Model activ” pentru a descărca un model sau pentru a importa arhiva ZIP fără a o dezarhiva. Pentru un model personalizat Stable Diffusion în format LiteRT, utilizați o arhivă ZIP. ZIP trebuie să conțină folderele text_encoder, tokenizer, unet, vae_encoder și vae_decoder la nivelul superior. SDXL necesită și text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">Alegeți Creați o imagine. Începeți cu 512 × 512 și descrieți scena în engleză, de exemplu „o cabină de lemn lângă un lac la răsărit”. Atingeți Creare pentru a previzualiza rezultatul.</string>
     <string name="help_tip_ai_diffusion_source">Selectați o imagine sursă. Cu FLUX sau Qwen-Image, descrieți ce să schimbați, de exemplu „Change the red car to blue”. Cu Stable Diffusion, Z-Image sau Krea, descrieți rezultatul și reduceți intensitatea redesenării pentru a păstra mai mult din original. Eliminați fotografia pentru a genera din nou imagini din text.</string>
     <string name="help_tip_ai_diffusion_step_2">Deschideți o fotografie în Procesare imagini și alegeți un model Diffusion. Setați marginile pe laturile pe care doriți să le extindeți. Lăsați promptul gol pentru a continua fundalul. Alegeți PowerPaint v1 sau SDXL Inpainting sau activați PowerPaint v2.1 pentru un model compatibil SD 1.5. Glisați comutatorul PowerPaint spre stânga pentru a importa sau șterge suplimentul sau spre dreapta pentru linkul de descărcare.</string>
@@ -10132,7 +10132,7 @@
     <string name="ai_process_images">Procesați imaginile</string>
     <string name="ai_process_images_sub">Îmbunătățiți fotografiile, eliminați fundalurile sau extindeți marginile unei imagini</string>
     <string name="sd_txt2img_sub">Generați o imagine din text sau editați o fotografie</string>
-    <string name="only_sd_models">Selectați o arhivă ZIP a unui model din această listă sau o arhivă Stable Diffusion ONNX compatibilă</string>
+    <string name="only_sd_models">Selectați o arhivă ZIP a unui model din această listă sau o arhivă Stable Diffusion LiteRT compatibilă</string>
     <string name="sd_import_power_paint">Selectați arhiva ZIP pentru suplimentul %1$s</string>
     <string name="sd_content_blocked">Imaginea generată a fost blocată de filtrul NSFW</string>
     <string name="sd_source">Imagine sursă</string>

@@ -1936,9 +1936,9 @@
     <string name="preparing">Chuẩn bị</string>
     <string name="active_model">Mô hình hoạt động</string>
     <string name="failed_to_open_session">Không mở được phiên</string>
-    <string name="only_onnx_models">Chỉ có thể nhập các mô hình .onnx/.ort</string>
+    <string name="only_litert_models">Chỉ có thể nhập các mô hình .tflite và kho lưu trữ ZIP Stable Diffusion tương thích</string>
     <string name="import_model">Mô hình nhập khẩu</string>
-    <string name="import_model_sub">Nhập mô hình onnx tùy chỉnh để sử dụng tiếp, chỉ các mô hình onnx/ort mới được chấp nhận, hỗ trợ hầu hết tất cả các biến thể giống như esrgan</string>
+    <string name="import_model_sub">Chọn tệp .tflite hoặc kho lưu trữ ZIP Stable Diffusion tương thích. Hầu hết các biến thể ESRGAN đều được hỗ trợ</string>
     <string name="imported_models">Model nhập khẩu</string>
     <string name="model_scunet_color_15_fp16">Tiếng ồn chung, hình ảnh màu</string>
     <string name="model_scunet_color_25_fp16">Nhiễu chung, hình ảnh có màu sắc, mạnh mẽ hơn</string>
@@ -2317,7 +2317,7 @@
     <string name="debug_menu">Trình đơn gỡ lỗi</string>
     <string name="debug_menu_sub">Menu để kiểm tra các chức năng của ứng dụng, mục này không nhằm mục đích hiển thị trong bản phát hành chính thức</string>
     <string name="provider">nhà cung cấp</string>
-    <string name="download_paddle_ocr_description">PaddleOCR yêu cầu các mẫu ONNX bổ sung trên thiết bị của bạn. Bạn có muốn tải xuống dữ liệu %1$s không?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR yêu cầu các mẫu LiteRT bổ sung trên thiết bị của bạn. Bạn có muốn tải xuống dữ liệu %1$s không?</string>
     <string name="paddle_ocr_model_universal">Phổ quát</string>
     <string name="paddle_ocr_model_korean">Tiếng Hàn</string>
     <string name="paddle_ocr_model_latin">tiếng Latinh</string>
@@ -2788,7 +2788,7 @@
     <string name="help_tip_ai_models_title">Lựa chọn mô hình AI</string>
     <string name="help_tip_ai_models_subtitle">Chọn mô hình theo loại hình ảnh và lỗi thay vì chọn mô hình lớn nhất trước</string>
     <string name="help_tip_ai_models_page_title">Ghép mô hình với thiệt hại</string>
-    <string name="help_tip_ai_models_description">Công cụ AI có thể tải xuống hoặc nhập các mô hình ONNX/ORT khác nhau và mỗi mô hình được đào tạo cho một loại vấn đề cụ thể. Mô hình dành cho khối JPEG, dọn dẹp dòng anime, khử nhiễu, xóa nền, tô màu hoặc nâng cấp có thể tạo ra kết quả tồi tệ hơn khi sử dụng trên loại hình ảnh sai.</string>
+    <string name="help_tip_ai_models_description">Công cụ AI có thể tải xuống hoặc nhập các mô hình LiteRT khác nhau và mỗi mô hình được đào tạo cho một loại vấn đề cụ thể. Mô hình dành cho khối JPEG, dọn dẹp dòng anime, khử nhiễu, xóa nền, tô màu hoặc nâng cấp có thể tạo ra kết quả tồi tệ hơn khi sử dụng trên loại hình ảnh sai.</string>
     <string name="help_tip_setting_hugging_face_host_description">Chọn máy chủ được sử dụng để tải xuống từ Hugging Face, bao gồm các mô hình được hỗ trợ và bộ sưu tập phông chữ bổ sung.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Mở Cài đặt → Hành vi → Máy chủ Hugging Face và nhập địa chỉ máy chủ phản chiếu, ví dụ: hf-mirror.com. Xác nhận và thử tải xuống lại.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Sử dụng Đặt lại trong hộp thoại máy chủ để tải xuống lại từ huggingface.co.</string>
@@ -2796,7 +2796,7 @@
     <string name="help_tip_ai_models_step_2">Bắt đầu với mô hình nhỏ hơn hoặc cụ thể hơn khi thử nghiệm loại hình ảnh mới, sau đó chỉ so sánh với các mô hình nặng hơn nếu kết quả không đủ tốt.</string>
     <string name="help_tip_ai_models_step_3">Chỉ giữ lại những mẫu bạn thực sự sử dụng vì các mẫu đã tải xuống và nhập có thể chiếm dung lượng lưu trữ đáng kể.</string>
     <string name="help_tip_ai_models_page_2_title">Thấu hiểu gia đình kiểu mẫu</string>
-    <string name="help_tip_ai_models_page_2_description">Tên mô hình thường gợi ý về mục tiêu của chúng: mô hình kiểu RealESRGAN nâng cấp, mô hình SCUNet và FBCNN loại bỏ tiếng ồn hoặc nén, mô hình nền tạo mặt nạ và bộ tạo màu thêm màu vào đầu vào thang độ xám. Các mô hình tùy chỉnh đã nhập có thể mạnh mẽ nhưng chúng phải phù hợp với hình dạng đầu vào/đầu ra dự kiến và sử dụng định dạng ONNX hoặc ORT được hỗ trợ.</string>
+    <string name="help_tip_ai_models_page_2_description">Tên mô hình thường gợi ý về mục tiêu của chúng: mô hình kiểu RealESRGAN nâng cấp, mô hình SCUNet và FBCNN loại bỏ tiếng ồn hoặc nén, mô hình nền tạo mặt nạ và bộ tạo màu thêm màu vào đầu vào thang độ xám. Các mô hình tùy chỉnh đã nhập có thể mạnh mẽ nhưng chúng phải phù hợp với hình dạng đầu vào/đầu ra dự kiến và sử dụng định dạng LiteRT được hỗ trợ.</string>
     <string name="help_tip_ai_models_page_2_step_1">Sử dụng bộ nâng cấp khi bạn cần nhiều pixel hơn, bộ khử nhiễu khi hình ảnh bị nhiễu hạt và bộ loại bỏ giả tạo khi vấn đề chính là khối nén hoặc tạo dải.</string>
     <string name="help_tip_ai_models_page_2_step_2">Chỉ sử dụng mô hình nền để tách chủ thể; chúng không giống như việc loại bỏ đối tượng hoặc nâng cao hình ảnh nói chung.</string>
     <string name="help_tip_ai_models_page_2_step_3">Chỉ nhập các mô hình tùy chỉnh từ các nguồn bạn tin cậy và kiểm tra chúng trên một hình ảnh nhỏ trước khi sử dụng các tệp quan trọng.</string>
@@ -5527,7 +5527,7 @@
     <string name="procedural_dampening">Giảm chấn</string>
     <string name="random_color_dispersion">Phân tán màu ngẫu nhiên</string>
     <string name="lama_model_link">Tải xuống mô hình LaMa</string>
-    <string name="only_lama_onnx_model">Chỉ có thể nhập các mô hình .onnx LaMa</string>
+    <string name="only_lama_litert_model">Chỉ có thể nhập các mô hình .tflite LaMa</string>
     <string name="delete_lama_model_sub">Xóa mô hình LaMa? Bạn có thể tải xuống hoặc nhập lại sau</string>
     <string name="crop_preset_summary">Lề: trái %1$d%%, trên cùng %2$d%%, phải %3$d%%, dưới %4$d%%</string>
     <string name="crop_presets">Cắt cài đặt trước</string>
@@ -10121,7 +10121,7 @@
     <string name="image_smoothing_sub">Các cạnh pixel mượt mà khi phóng to hoặc chia tỷ lệ hình ảnh</string>
     <string name="help_tip_ai_diffusion_title">Tạo, chỉnh sửa và mở rộng hình ảnh</string>
     <string name="help_tip_ai_diffusion_subtitle">Tạo một hình ảnh, vẽ lại một bức ảnh hoặc mở rộng các cạnh của nó</string>
-    <string name="help_tip_ai_diffusion_description">Đối với ảnh, hãy thử RealVis 5.1, epiCRealism, AbsoluteReality hoặc ChilloutMix. DreamShaper 8 hoạt động tốt cho hình minh họa, Anything V5 và CuteYukiMix cho anime và QteaMix cho nhân vật chibi. Mở “Mô hình hoạt động” để tải xuống mô hình hoặc nhập kho lưu trữ ZIP của nó mà không cần giải nén. Đối với mẫu Stable Diffusion tùy chỉnh ở định dạng ONNX, hãy sử dụng kho lưu trữ ZIP. ZIP phải chứa các thư mục text_encoder, tokenizer, unet, vae_encoder và vae_decoder ở cấp cao nhất. SDXL cũng yêu cầu text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">Đối với ảnh, hãy thử RealVis 5.1, epiCRealism, AbsoluteReality hoặc ChilloutMix. DreamShaper 8 hoạt động tốt cho hình minh họa, Anything V5 và CuteYukiMix cho anime và QteaMix cho nhân vật chibi. Mở “Mô hình hoạt động” để tải xuống mô hình hoặc nhập kho lưu trữ ZIP của nó mà không cần giải nén. Đối với mẫu Stable Diffusion tùy chỉnh ở định dạng LiteRT, hãy sử dụng kho lưu trữ ZIP. ZIP phải chứa các thư mục text_encoder, tokenizer, unet, vae_encoder và vae_decoder ở cấp cao nhất. SDXL cũng yêu cầu text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">Chọn Tạo hình ảnh. Bắt đầu ở kích thước 512 × 512 và mô tả cảnh bằng tiếng Anh, ví dụ: “một cabin gỗ bên hồ lúc mặt trời mọc”. Nhấn vào Tạo để xem trước kết quả.</string>
     <string name="help_tip_ai_diffusion_source">Chọn một hình ảnh nguồn. Với FLUX hoặc Qwen-Image, hãy mô tả nội dung cần thay đổi, ví dụ: “Change the red car to blue”. Với Stable Diffusion, Z-Image hoặc Krea, hãy mô tả kết quả và giảm cường độ Vẽ lại để giữ được nhiều hơn bản gốc. Xóa ảnh để tạo lại từ văn bản.</string>
     <string name="help_tip_ai_diffusion_step_2">Mở ảnh trong Xử lý ảnh và chọn mô hình Khuếch tán. Đặt lề ở các cạnh bạn muốn mở rộng. Để trống lời nhắc để tiếp tục nền. Chọn PowerPaint v1 hoặc SDXL Inpainting hoặc bật PowerPaint v2.1 cho kiểu máy SD 1.5 tương thích. Vuốt công tắc PowerPaint sang trái để nhập hoặc xóa tiện ích bổ sung hoặc sang phải để lấy liên kết tải xuống.</string>
@@ -10130,7 +10130,7 @@
     <string name="ai_process_images">Xử lý hình ảnh</string>
     <string name="ai_process_images_sub">Cải thiện ảnh, xóa nền hoặc mở rộng các cạnh của ảnh</string>
     <string name="sd_txt2img_sub">Tạo hình ảnh từ văn bản hoặc chỉnh sửa ảnh</string>
-    <string name="only_sd_models">Chọn kho lưu trữ ZIP của một mẫu từ danh sách này hoặc kho lưu trữ Stable Diffusion ONNX tương thích</string>
+    <string name="only_sd_models">Chọn kho lưu trữ ZIP của một mẫu từ danh sách này hoặc kho lưu trữ Stable Diffusion LiteRT tương thích</string>
     <string name="sd_import_power_paint">Chọn kho lưu trữ ZIP cho tiện ích bổ sung %1$s</string>
     <string name="sd_content_blocked">Hình ảnh được tạo đã bị chặn bởi bộ lọc NSFW</string>
     <string name="sd_source">Hình ảnh nguồn</string>

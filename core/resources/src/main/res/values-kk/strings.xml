@@ -1936,9 +1936,9 @@
     <string name="preparing">Дайындалуда</string>
     <string name="active_model">Белсенді модель</string>
     <string name="failed_to_open_session">Сеанс ашылмады</string>
-    <string name="only_onnx_models">Тек .onnx/.ort үлгілерін импорттауға болады</string>
+    <string name="only_litert_models">Тек .tflite үлгілері мен үйлесімді Stable Diffusion ZIP мұрағаттарын импорттауға болады</string>
     <string name="import_model">Импорт үлгісі</string>
-    <string name="import_model_sub">Әрі қарай пайдалану үшін пайдаланушы onnx моделін импорттаңыз, тек onnx/ort үлгілері қабылданады, барлық дерлік esrgan сияқты нұсқаларды қолдайды</string>
+    <string name="import_model_sub">.tflite файлын немесе үйлесімді Stable Diffusion ZIP мұрағатын таңдаңыз. ESRGAN нұсқаларының көпшілігіне қолдау көрсетіледі</string>
     <string name="imported_models">Импортталған үлгілер</string>
     <string name="model_scunet_color_15_fp16">Жалпы шу, түрлі-түсті суреттер</string>
     <string name="model_scunet_color_25_fp16">Жалпы шу, түрлі-түсті кескіндер, күштірек</string>
@@ -2318,7 +2318,7 @@
     <string name="debug_menu">Түзету мәзірі</string>
     <string name="debug_menu_sub">Қолданба функцияларын тексеруге арналған мәзір, бұл өндіріс шығарылымында көрсетуге арналмаған</string>
     <string name="provider">Провайдер</string>
-    <string name="download_paddle_ocr_description">PaddleOCR құрылғыңызда қосымша ONNX үлгілерін қажет етеді. %1$s деректерін жүктеп алғыңыз келе ме?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR құрылғыңызда қосымша LiteRT үлгілерін қажет етеді. %1$s деректерін жүктеп алғыңыз келе ме?</string>
     <string name="paddle_ocr_model_universal">Әмбебап</string>
     <string name="paddle_ocr_model_korean">корей</string>
     <string name="paddle_ocr_model_latin">латын</string>
@@ -2794,7 +2794,7 @@
     <string name="help_tip_ai_models_title">AI үлгісін таңдау</string>
     <string name="help_tip_ai_models_subtitle">Алдымен ең үлкенін таңдаудың орнына кескін түрі мен ақауы бойынша үлгіні таңдаңыз</string>
     <string name="help_tip_ai_models_page_title">Модельді зақымға сәйкестендіріңіз</string>
-    <string name="help_tip_ai_models_description">AI құралдары әртүрлі ONNX/ORT үлгілерін жүктеп алуы немесе импорттауы мүмкін және әрбір модель мәселенің белгілі бір түріне үйретілген. JPEG блоктарына, аниме желісін тазалауға, өшіруге, фонды жоюға, бояуға немесе масштабтауға арналған үлгі дұрыс емес кескін түрінде пайдаланылғанда нашар нәтижелер беруі мүмкін.</string>
+    <string name="help_tip_ai_models_description">AI құралдары әртүрлі LiteRT үлгілерін жүктеп алуы немесе импорттауы мүмкін және әрбір модель мәселенің белгілі бір түріне үйретілген. JPEG блоктарына, аниме желісін тазалауға, өшіруге, фонды жоюға, бояуға немесе масштабтауға арналған үлгі дұрыс емес кескін түрінде пайдаланылғанда нашар нәтижелер беруі мүмкін.</string>
     <string name="help_tip_setting_hugging_face_host_description">Қолдау көрсетілетін үлгілерді және қосымша қаріптер жинағын қоса, Hugging Face қолданбасынан жүктеп алу үшін пайдаланылатын хостты таңдаңыз.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Параметрлер → Мінез → Hugging Face хостын ашыңыз және айна хостын енгізіңіз, мысалы hf-mirror.com. Растап, жүктеп алуды қайталап көріңіз.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">huggingface.co сайтынан қайта жүктеп алу үшін хост диалогындағы Қалпына келтіруді пайдаланыңыз.</string>
@@ -2803,7 +2803,7 @@
     <string name="help_tip_ai_models_step_2">Жаңа кескін түрін сынау кезінде кішірек немесе нақтырақ үлгіден бастаңыз, содан кейін нәтиже жеткілікті жақсы болмаса ғана ауыр үлгілермен салыстырыңыз.</string>
     <string name="help_tip_ai_models_step_3">Шын мәнінде пайдаланатын үлгілерді ғана сақтаңыз, себебі жүктеп алынған және импортталған үлгілер айтарлықтай сақтау орнын алуы мүмкін.</string>
     <string name="help_tip_ai_models_page_2_title">Үлгілі отбасыларды түсіну</string>
-    <string name="help_tip_ai_models_page_2_description">Модель атаулары көбінесе олардың мақсатына нұсқайды: RealESRGAN стиліндегі үлгілер жоғары деңгейлі, SCUNet және FBCNN үлгілері шуды немесе қысуды тазартады, фондық үлгілер маска жасайды және бояғыштар сұр реңкті енгізуге түс қосады. Импортталған теңшелетін үлгілер қуатты болуы мүмкін, бірақ олар күтілетін кіріс/шығыс пішініне сәйкес келуі және қолдау көрсетілетін ONNX немесе ORT пішімін пайдалануы керек.</string>
+    <string name="help_tip_ai_models_page_2_description">Модель атаулары көбінесе олардың мақсатына нұсқайды: RealESRGAN стиліндегі үлгілер жоғары деңгейлі, SCUNet және FBCNN үлгілері шуды немесе қысуды тазартады, фондық үлгілер маска жасайды және бояғыштар сұр реңкті енгізуге түс қосады. Импортталған теңшелетін үлгілер қуатты болуы мүмкін, бірақ олар күтілетін кіріс/шығыс пішініне сәйкес келуі және қолдау көрсетілетін LiteRT пішімін пайдалануы керек.</string>
     <string name="help_tip_ai_models_page_2_step_1">Көбірек пиксельдер қажет болғанда кеңейткіштерді, кескін түйіршіктелген кезде декузерлерді және қысу блоктары немесе жолақтар негізгі мәселе болған кезде артефакт кетіргіштерді пайдаланыңыз.</string>
     <string name="help_tip_ai_models_page_2_step_2">Фондық үлгілерді тек нысанды бөлу үшін пайдаланыңыз; олар жалпы нысанды жою немесе кескінді жақсартумен бірдей емес.</string>
     <string name="help_tip_ai_models_page_2_step_3">Пайдаланушы үлгілерін тек сенетін көздерден импорттаңыз және маңызды файлдарды пайдаланбас бұрын оларды шағын кескінде сынап көріңіз.</string>
@@ -5539,7 +5539,7 @@
     <string name="procedural_dampening">Ылғалдандыру</string>
     <string name="random_color_dispersion">Кездейсоқ түсті дисперсия</string>
     <string name="lama_model_link">LaMa үлгісін жүктеп алыңыз</string>
-    <string name="only_lama_onnx_model">Тек .onnx LaMa үлгілерін импорттауға болады</string>
+    <string name="only_lama_litert_model">Тек .tflite LaMa үлгілерін импорттауға болады</string>
     <string name="delete_lama_model_sub">LaMa үлгісін жою керек пе? Оны кейінірек қайта жүктеп алуға немесе импорттауға болады</string>
     <string name="crop_preset_summary">Шеттері: сол %1$d%%, жоғарғы %2$d%%, оң %3$d%%, төменгі %4$d%%</string>
     <string name="crop_presets">Алдын ала орнатуларды қию</string>
@@ -10122,7 +10122,7 @@
     <string name="play_services_unavailable">Google Play модулі жүктелмеді. Кейбір мүмкіндіктер қолжетімсіз болуы мүмкін. Кірістірілген сканер арқылы құжаттарды сканерлеуге болады.</string>
     <string name="help_tip_ai_diffusion_title">Суреттерді жасау, өңдеу және кеңейту</string>
     <string name="help_tip_ai_diffusion_subtitle">Кескін жасаңыз, фотосуретті қайта сызыңыз немесе оның жиектерін кеңейтіңіз</string>
-    <string name="help_tip_ai_diffusion_description">Фотосуреттер үшін RealVis 5.1, epiCRealism, AbsoluteReality немесе ChilloutMix көріңіз. DreamShaper 8 иллюстрациялар үшін, Anything V5 және CuteYukiMix аниме үшін және QteaMix чиби кейіпкерлері үшін жақсы жұмыс істейді. Үлгіні жүктеп алу немесе оның ZIP мұрағатын ашпай импорттау үшін «Белсенді модель» бөлімін ашыңыз. ONNX пішіміндегі пайдаланушы Stable Diffusion үлгісі үшін ZIP мұрағатын пайдаланыңыз. ZIP файлында жоғарғы деңгейдегі text_encoder, tokenizer, unet, vae_encoder және vae_decoder қалталары болуы керек. SDXL сонымен қатар text_encoder_2 талап етеді.</string>
+    <string name="help_tip_ai_diffusion_description">Фотосуреттер үшін RealVis 5.1, epiCRealism, AbsoluteReality немесе ChilloutMix көріңіз. DreamShaper 8 иллюстрациялар үшін, Anything V5 және CuteYukiMix аниме үшін және QteaMix чиби кейіпкерлері үшін жақсы жұмыс істейді. Үлгіні жүктеп алу немесе оның ZIP мұрағатын ашпай импорттау үшін «Белсенді модель» бөлімін ашыңыз. LiteRT пішіміндегі пайдаланушы Stable Diffusion үлгісі үшін ZIP мұрағатын пайдаланыңыз. ZIP файлында жоғарғы деңгейдегі text_encoder, tokenizer, unet, vae_encoder және vae_decoder қалталары болуы керек. SDXL сонымен қатар text_encoder_2 талап етеді.</string>
     <string name="help_tip_ai_diffusion_step_1">Сурет жасау пәрменін таңдаңыз. 512 × 512 өлшемінен бастаңыз және көріністі ағылшын тілінде сипаттаңыз, мысалы, «күн шыққандағы көл жағасындағы ағаш кабина». Нәтижені алдын ала қарау үшін Жасау түймесін түртіңіз.</string>
     <string name="help_tip_ai_diffusion_source">Бастапқы кескінді таңдаңыз. FLUX немесе Qwen-Image көмегімен нені өзгерту керектігін сипаттаңыз, мысалы, “Change the red car to blue”. Stable Diffusion, Z-Image немесе Krea көмегімен нәтижені сипаттаңыз және түпнұсқаны көбірек сақтау үшін қайта сызу күшін төмендетіңіз. Мәтіннен қайта жасау үшін фотосуретті алып тастаңыз.</string>
     <string name="help_tip_ai_diffusion_step_2">Суреттерді өңдеуде фотосуретті ашып, Диффузия үлгісін таңдаңыз. Ұзартқыңыз келетін жақтардың шеттерін орнатыңыз. Фонды жалғастыру үшін сұрауды бос қалдырыңыз. PowerPaint v1 немесе SDXL Inpainting таңдаңыз немесе үйлесімді SD 1.5 үлгісі үшін PowerPaint v2.1 қосыңыз. Қосымшаны импорттау немесе жою үшін PowerPaint қосқышын солға немесе жүктеп алу сілтемесі үшін оңға сырғытыңыз.</string>
@@ -10131,7 +10131,7 @@
     <string name="ai_process_images">Суреттерді өңдеу</string>
     <string name="ai_process_images_sub">Фотосуреттерді жақсартыңыз, фонды алып тастаңыз немесе кескіннің жиектерін кеңейтіңіз</string>
     <string name="sd_txt2img_sub">Мәтіннен сурет жасаңыз немесе фотосуретті өңдеңіз</string>
-    <string name="only_sd_models">Осы тізімнен үлгінің ZIP мұрағатын немесе үйлесімді Stable Diffusion ONNX мұрағатын таңдаңыз</string>
+    <string name="only_sd_models">Осы тізімнен үлгінің ZIP мұрағатын немесе үйлесімді Stable Diffusion LiteRT мұрағатын таңдаңыз</string>
     <string name="sd_import_power_paint">%1$s қосымшасы үшін ZIP мұрағатын таңдаңыз</string>
     <string name="sd_content_blocked">Жасалған кескін NSFW сүзгісі арқылы блокталды</string>
     <string name="sd_source">Бастапқы сурет</string>

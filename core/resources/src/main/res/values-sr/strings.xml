@@ -1936,9 +1936,9 @@
     <string name="preparing">Припрема</string>
     <string name="active_model">Активни модел</string>
     <string name="failed_to_open_session">Отварање сесије није успело</string>
-    <string name="only_onnx_models">Могу се увозити само .оннк/.орт модели</string>
+    <string name="only_litert_models">Могу се увести само .tflite модели и компатибилне ZIP архиве модела Stable Diffusion</string>
     <string name="import_model">Увозни модел</string>
-    <string name="import_model_sub">Увезите прилагођени оннк модел за даљу употребу, прихватају се само оннк/орт модели, подржава скоро све есрган варијанте</string>
+    <string name="import_model_sub">Изаберите .tflite датотеку или компатибилну ZIP архиву модела Stable Diffusion. Већина ESRGAN варијанти је подржана</string>
     <string name="imported_models">Увезени модели</string>
     <string name="model_scunet_color_15_fp16">Општи шум, слике у боји</string>
     <string name="model_scunet_color_25_fp16">Општи шум, слике у боји, јачи</string>
@@ -2319,7 +2319,7 @@
     <string name="debug_menu">Мени за отклањање грешака</string>
     <string name="debug_menu_sub">Мени за тестирање функција апликације, ово није намењено да се прикаже у производном издању</string>
     <string name="provider">Провајдер</string>
-    <string name="download_paddle_ocr_description">ПаддлеОЦР захтева додатне ОННКС моделе на вашем уређају. Да ли желите да преузмете %1$s податке?</string>
+    <string name="download_paddle_ocr_description">ПаддлеОЦР захтева додатне LiteRT моделе на вашем уређају. Да ли желите да преузмете %1$s податке?</string>
     <string name="paddle_ocr_model_universal">Универсал</string>
     <string name="paddle_ocr_model_korean">Кореан</string>
     <string name="paddle_ocr_model_latin">латиница</string>
@@ -2790,7 +2790,7 @@
     <string name="help_tip_ai_models_title">Избор АИ модела</string>
     <string name="help_tip_ai_models_subtitle">Изаберите модел према типу слике и дефекту уместо да прво изаберете највећи</string>
     <string name="help_tip_ai_models_page_title">Успоредите модел са оштећењем</string>
-    <string name="help_tip_ai_models_description">АИ алати могу да преузимају или увозе различите ОННКС/ОРТ моделе, а сваки модел је обучен за одређену врсту проблема. Модел за ЈПЕГ блокове, чишћење аниме линија, уклањање шума, уклањање позадине, колоризацију или повећање величине може да произведе лошије резултате када се користи на погрешном типу слике.</string>
+    <string name="help_tip_ai_models_description">АИ алати могу да преузимају или увозе различите LiteRT моделе, а сваки модел је обучен за одређену врсту проблема. Модел за ЈПЕГ блокове, чишћење аниме линија, уклањање шума, уклањање позадине, колоризацију или повећање величине може да произведе лошије резултате када се користи на погрешном типу слике.</string>
     <string name="help_tip_setting_hugging_face_host_description">Изаберите хост који се користи за преузимања са Hugging Face-а, укључујући подржане моделе и додатну колекцију фонтова.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Отворите Подешавања → Понашање → Hugging Face хост и унесите адресу огледала, на пример hf-mirror.com. Потврдите и покушајте поново да преузмете.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Изаберите „Reset“ у дијалогу домаћина да поново преузмете са huggingface.co.</string>
@@ -2798,7 +2798,7 @@
     <string name="help_tip_ai_models_step_2">Почните са мањим или специфичнијим моделом када тестирате нову врсту слике, а затим упоредите са тежим моделима само ако резултат није довољно добар.</string>
     <string name="help_tip_ai_models_step_3">Задржите само моделе које заиста користите, јер преузети и увезени модели могу заузети значајан простор за складиштење.</string>
     <string name="help_tip_ai_models_page_2_title">Разумети породице модела</string>
-    <string name="help_tip_ai_models_page_2_description">Називи модела често наговештавају њихову мету: модели у стилу РеалЕСРГАН-а унапређују, СЦУНет и ФБЦНН модели чисте шум или компресију, позадински модели креирају маске, а колоризери додају боју уносу у нијансама сиве. Увезени прилагођени модели могу бити моћни, али би требало да одговарају очекиваном улазно/излазном облику и да користе подржани ОННКС или ОРТ формат.</string>
+    <string name="help_tip_ai_models_page_2_description">Називи модела често наговештавају њихову мету: модели у стилу РеалЕСРГАН-а унапређују, СЦУНет и ФБЦНН модели чисте шум или компресију, позадински модели креирају маске, а колоризери додају боју уносу у нијансама сиве. Увезени прилагођени модели могу бити моћни, али би требало да одговарају очекиваном улазно/излазном облику и да користе подржани LiteRT формат.</string>
     <string name="help_tip_ai_models_page_2_step_1">Користите алате за повећање нивоа када вам треба више пиксела, деноисере када је слика зрнаста и средства за уклањање артефаката када су блокови компресије или траке главни проблем.</string>
     <string name="help_tip_ai_models_page_2_step_2">Користите позадинске моделе само за одвајање субјеката; нису исто што и опште уклањање објеката или побољшање слике.</string>
     <string name="help_tip_ai_models_page_2_step_3">Увезите прилагођене моделе само из извора којима верујете и тестирајте их на малој слици пре употребе важних датотека.</string>
@@ -5529,7 +5529,7 @@
     <string name="procedural_dampening">Дампенинг</string>
     <string name="random_color_dispersion">Насумична дисперзија боја</string>
     <string name="lama_model_link">Преузмите модел ЛаМа</string>
-    <string name="only_lama_onnx_model">Могу се увозити само .оннк ЛаМа модели</string>
+    <string name="only_lama_litert_model">Могу се увозити само .tflite LaMa модели</string>
     <string name="delete_lama_model_sub">Избрисати модел ЛаМа? Касније можете поново да га преузмете или увезете</string>
     <string name="crop_preset_summary">Марге: лева %1$d%%, горња %2$d%%, десна %3$d%%, доња %4$d%%</string>
     <string name="crop_presets">Опсецање унапред подешених поставки</string>
@@ -10123,7 +10123,7 @@
     <string name="image_smoothing_sub">Глатке ивице пиксела приликом зумирања или скалирања слика</string>
     <string name="help_tip_ai_diffusion_title">Креирајте, уредите и проширите слике</string>
     <string name="help_tip_ai_diffusion_subtitle">Направите слику, поново нацртајте фотографију или проширите њене ивице</string>
-    <string name="help_tip_ai_diffusion_description">За фотографије испробајте RealVis 5.1, epiCRealism, AbsoluteReality или ChilloutMix. DreamShaper 8 добро функционише за илустрације, Anything V5 и CuteYukiMix за аниме, а QteaMix за чиби ликове. Отворите „Активни модел” да преузмете модел или увезете његову ЗИП архиву без распакивања. За прилагођени модел Stable Diffusion у формату ONNX, користите ЗИП архиву. ЗИП мора да садржи фасцикле text_encoder, tokenizer, unet, vae_encoder и vae_decoder на највишем нивоу. SDXL такође захтева text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">За фотографије испробајте RealVis 5.1, epiCRealism, AbsoluteReality или ChilloutMix. DreamShaper 8 добро функционише за илустрације, Anything V5 и CuteYukiMix за аниме, а QteaMix за чиби ликове. Отворите „Активни модел” да преузмете модел или увезете његову ЗИП архиву без распакивања. За прилагођени модел Stable Diffusion у формату LiteRT, користите ЗИП архиву. ЗИП мора да садржи фасцикле text_encoder, tokenizer, unet, vae_encoder и vae_decoder на највишем нивоу. SDXL такође захтева text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">Изаберите Креирај слику. Почните са 512 × 512 и опишите сцену на енглеском, на пример „дрвена колиба поред језера при изласку сунца“. Додирните Креирај да бисте прегледали резултат.</string>
     <string name="help_tip_ai_diffusion_source">Изаберите изворну слику. Са FLUX или Qwen-Image, опишите шта да промените, на пример „Change the red car to blue“. Са Stable Diffusion, Z-Image или Krea, опишите резултат и смањите снагу поновног цртања да бисте задржали више оригинала. Уклоните фотографију да бисте поново стварали слике на основу текста.</string>
     <string name="help_tip_ai_diffusion_step_2">Отворите фотографију у Обради слике и изаберите модел Дифузије. Поставите маргине на странама које желите да проширите. Оставите упит празан да бисте наставили са позадином. Изаберите ПоверПаинт в1 или СДКСЛ Инпаинтинг или укључите ПоверПаинт в2.1 за компатибилан СД 1.5 модел. Превуците ПоверПаинт прекидач улево да бисте увезли или избрисали додатак, или удесно за везу за преузимање.</string>
@@ -10132,7 +10132,7 @@
     <string name="ai_process_images">Обрадите слике</string>
     <string name="ai_process_images_sub">Побољшајте фотографије, уклоните позадину или проширите ивице слике</string>
     <string name="sd_txt2img_sub">Генеришите слику из текста или уредите фотографију</string>
-    <string name="only_sd_models">Изаберите ЗИП архиву модела са ове листе или компатибилну Stable Diffusion ONNX архиву</string>
+    <string name="only_sd_models">Изаберите ЗИП архиву модела са ове листе или компатибилну Stable Diffusion LiteRT архиву</string>
     <string name="sd_import_power_paint">Изаберите ЗИП архиву за додатак %1$s</string>
     <string name="sd_content_blocked">Генерисана слика је блокирана НСФВ филтером</string>
     <string name="sd_source">Изворна слика</string>

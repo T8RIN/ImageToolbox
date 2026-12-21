@@ -1936,9 +1936,9 @@
     <string name="preparing">آماده سازی</string>
     <string name="active_model">مدل فعال</string>
     <string name="failed_to_open_session">جلسه باز نشد</string>
-    <string name="only_onnx_models">فقط مدل‌های .onnx/.ort می‌توانند وارد شوند</string>
+    <string name="only_litert_models">فقط مدل‌های .tflite و بایگانی‌های ZIP سازگار با Stable Diffusion را می‌توان وارد کرد</string>
     <string name="import_model">مدل وارداتی</string>
-    <string name="import_model_sub">مدل سفارشی onnx را برای استفاده بیشتر وارد کنید، فقط مدل‌های onnx/ort پذیرفته می‌شوند، تقریباً از همه گونه‌های مشابه esrgan پشتیبانی می‌کند</string>
+    <string name="import_model_sub">یک فایل .tflite یا یک بایگانی ZIP سازگار با Stable Diffusion را انتخاب کنید. اکثر انواع ESRGAN پشتیبانی می‌شوند</string>
     <string name="imported_models">مدل های وارداتی</string>
     <string name="model_scunet_color_15_fp16">نویز عمومی، تصاویر رنگی</string>
     <string name="model_scunet_color_25_fp16">نویز عمومی، تصاویر رنگی، قوی تر</string>
@@ -2318,7 +2318,7 @@
     <string name="debug_menu">منوی اشکال زدایی</string>
     <string name="debug_menu_sub">منوی آزمایش عملکردهای برنامه، در نظر گرفته نشده است که در نسخه تولید نشان داده شود</string>
     <string name="provider">ارائه دهنده</string>
-    <string name="download_paddle_ocr_description">PaddleOCR به مدل‌های ONNX اضافی در دستگاه شما نیاز دارد. آیا می خواهید داده های %1$s را دانلود کنید؟</string>
+    <string name="download_paddle_ocr_description">PaddleOCR به مدل‌های LiteRT اضافی در دستگاه شما نیاز دارد. آیا می خواهید داده های %1$s را دانلود کنید؟</string>
     <string name="paddle_ocr_model_universal">جهانی</string>
     <string name="paddle_ocr_model_korean">کره ای</string>
     <string name="paddle_ocr_model_latin">لاتین</string>
@@ -2789,7 +2789,7 @@
     <string name="help_tip_ai_models_title">انتخاب مدل هوش مصنوعی</string>
     <string name="help_tip_ai_models_subtitle">به جای اینکه ابتدا بزرگترین مدل را انتخاب کنید، یک مدل را بر اساس نوع تصویر و نقص انتخاب کنید</string>
     <string name="help_tip_ai_models_page_title">مدل را با آسیب مطابقت دهید</string>
-    <string name="help_tip_ai_models_description">ابزارهای هوش مصنوعی می توانند مدل های مختلف ONNX/ORT را دانلود یا وارد کنند و هر مدل برای نوع خاصی از مشکل آموزش داده شده است. یک مدل برای بلوک‌های JPEG، پاک‌سازی خط انیمه، حذف نویز، حذف پس‌زمینه، رنگ‌آمیزی یا افزایش مقیاس ممکن است در صورت استفاده در نوع تصویر اشتباه، نتایج بدتری ایجاد کند.</string>
+    <string name="help_tip_ai_models_description">ابزارهای هوش مصنوعی می توانند مدل های مختلف LiteRT را دانلود یا وارد کنند و هر مدل برای نوع خاصی از مشکل آموزش داده شده است. یک مدل برای بلوک‌های JPEG، پاک‌سازی خط انیمه، حذف نویز، حذف پس‌زمینه، رنگ‌آمیزی یا افزایش مقیاس ممکن است در صورت استفاده در نوع تصویر اشتباه، نتایج بدتری ایجاد کند.</string>
     <string name="help_tip_setting_hugging_face_host_description">میزبان مورد استفاده برای دانلودها از Hugging Face، از جمله مدل‌های پشتیبانی‌شده و مجموعه فونت‌های اضافی را انتخاب کنید.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">تنظیمات ← رفتار ← میزبان Hugging Face را باز کرده و نام میزبان آینه، مانند hf-mirror.com، را وارد کنید. بارگیری را تأیید کرده و دوباره امتحان کنید.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">برای بارگیری مجدد از huggingface.co از Reset در گفتگوی میزبان استفاده کنید.</string>
@@ -2797,7 +2797,7 @@
     <string name="help_tip_ai_models_step_2">هنگام آزمایش یک نوع تصویر جدید با یک مدل کوچکتر یا خاص تر شروع کنید، سپس فقط در صورتی که نتیجه به اندازه کافی خوب نباشد، با مدل های سنگین تر مقایسه کنید.</string>
     <string name="help_tip_ai_models_step_3">فقط مدل هایی را که واقعا استفاده می کنید نگه دارید، زیرا مدل های دانلود شده و وارد شده می توانند فضای ذخیره سازی قابل توجهی را اشغال کنند.</string>
     <string name="help_tip_ai_models_page_2_title">خانواده های الگو را درک کنید</string>
-    <string name="help_tip_ai_models_page_2_description">نام مدل‌ها اغلب به هدف خود اشاره می‌کنند: مدل‌های به‌سبک RealESRGAN، مدل‌های SCUNet و FBCNN تمیز کردن نویز یا فشرده‌سازی، مدل‌های پس‌زمینه ماسک ایجاد می‌کنند و رنگ‌کننده‌ها به ورودی‌های مقیاس خاکستری رنگ اضافه می‌کنند. مدل‌های سفارشی وارداتی می‌توانند قدرتمند باشند، اما باید با شکل ورودی/خروجی مورد انتظار مطابقت داشته باشند و از فرمت پشتیبانی شده ONNX یا ORT استفاده کنند.</string>
+    <string name="help_tip_ai_models_page_2_description">نام مدل‌ها اغلب به هدف خود اشاره می‌کنند: مدل‌های به‌سبک RealESRGAN، مدل‌های SCUNet و FBCNN تمیز کردن نویز یا فشرده‌سازی، مدل‌های پس‌زمینه ماسک ایجاد می‌کنند و رنگ‌کننده‌ها به ورودی‌های مقیاس خاکستری رنگ اضافه می‌کنند. مدل‌های سفارشی وارداتی می‌توانند قدرتمند باشند، اما باید با شکل ورودی/خروجی مورد انتظار مطابقت داشته باشند و از فرمت پشتیبانی شده LiteRT استفاده کنند.</string>
     <string name="help_tip_ai_models_page_2_step_1">هنگامی که به پیکسل‌های بیشتری نیاز دارید، از حذف‌کننده‌ها در زمانی که تصویر دانه‌دار است، از حذف‌کننده‌های آرتیفکت زمانی که بلوک‌های فشرده‌سازی یا باندینگ مشکل اصلی هستند، استفاده کنید.</string>
     <string name="help_tip_ai_models_page_2_step_2">از مدل های پس زمینه فقط برای جداسازی موضوع استفاده کنید. آنها با حذف کلی شی یا بهبود تصویر یکسان نیستند.</string>
     <string name="help_tip_ai_models_page_2_step_3">مدل‌های سفارشی را فقط از منابعی که به آنها اعتماد دارید وارد کنید و قبل از استفاده از فایل‌های مهم آن‌ها را روی یک تصویر کوچک آزمایش کنید.</string>
@@ -5528,7 +5528,7 @@
     <string name="procedural_dampening">مرطوب کردن</string>
     <string name="random_color_dispersion">پراکندگی رنگ تصادفی</string>
     <string name="lama_model_link">دانلود مدل LaMa</string>
-    <string name="only_lama_onnx_model">فقط مدل‌های .onnx LaMa را می‌توان وارد کرد</string>
+    <string name="only_lama_litert_model">فقط مدل‌های .tflite LaMa را می‌توان وارد کرد</string>
     <string name="delete_lama_model_sub">مدل LaMa حذف شود؟ بعداً می‌توانید دوباره آن را دانلود یا وارد کنید</string>
     <string name="crop_preset_summary">حاشیه: چپ %1$d%%، بالا %2$d%%، سمت راست %3$d%%، پایین %4$d%%</string>
     <string name="crop_presets">از پیش تنظیمات برش</string>
@@ -10122,7 +10122,7 @@
     <string name="image_smoothing_sub">لبه‌های پیکسل صاف هنگام بزرگ‌نمایی یا بزرگ‌نمایی تصاویر</string>
     <string name="help_tip_ai_diffusion_title">ایجاد، ویرایش و گسترش تصاویر</string>
     <string name="help_tip_ai_diffusion_subtitle">یک تصویر ایجاد کنید، یک عکس را دوباره ترسیم کنید یا لبه های آن را گسترش دهید</string>
-    <string name="help_tip_ai_diffusion_description">برای عکس‌ها، RealVis 5.1، epiCRealism، AbsoluteReality یا ChilloutMix را امتحان کنید. DreamShaper 8 برای تصویرسازی، Anything V5 و CuteYukiMix برای انیمه و QteaMix برای شخصیت‌های چیبی به خوبی کار می‌کند. برای دانلود یک مدل یا وارد کردن آرشیو ZIP آن بدون باز کردن بسته، «مدل فعال» را باز کنید. برای مدل سفارشی Stable Diffusion در قالب ONNX، از آرشیو ZIP استفاده کنید. ZIP باید شامل پوشه‌های text_encoder، tokenizer، unet، vae_encoder و vae_decoder در سطح بالا باشد. SDXL همچنین به text_encoder_2 نیاز دارد.</string>
+    <string name="help_tip_ai_diffusion_description">برای عکس‌ها، RealVis 5.1، epiCRealism، AbsoluteReality یا ChilloutMix را امتحان کنید. DreamShaper 8 برای تصویرسازی، Anything V5 و CuteYukiMix برای انیمه و QteaMix برای شخصیت‌های چیبی به خوبی کار می‌کند. برای دانلود یک مدل یا وارد کردن آرشیو ZIP آن بدون باز کردن بسته، «مدل فعال» را باز کنید. برای مدل سفارشی Stable Diffusion در قالب LiteRT، از آرشیو ZIP استفاده کنید. ZIP باید شامل پوشه‌های text_encoder، tokenizer، unet، vae_encoder و vae_decoder در سطح بالا باشد. SDXL همچنین به text_encoder_2 نیاز دارد.</string>
     <string name="help_tip_ai_diffusion_step_1">ایجاد تصویر را انتخاب کنید. از 512 × 512 شروع کنید و صحنه را به انگلیسی توصیف کنید، به عنوان مثال \"یک کابین چوبی در کنار دریاچه در طلوع خورشید\". برای پیش نمایش نتیجه روی Create ضربه بزنید.</string>
     <string name="help_tip_ai_diffusion_source">یک تصویر منبع را انتخاب کنید. با FLUX یا Qwen-Image، توضیح دهید که چه چیزی باید تغییر کند، برای مثال \"Change the red car to blue\". با Stable Diffusion، Z-Image یا Krea، نتیجه را توصیف کنید و قدرت ترسیم مجدد را کاهش دهید تا مقدار بیشتری از نسخه اصلی حفظ شود. برای ساخت دوبارهٔ تصویر از متن، عکس را بردارید.</string>
     <string name="help_tip_ai_diffusion_step_2">یک عکس را در Process images باز کنید و مدل Diffusion را انتخاب کنید. حاشیه ها را در طرف هایی که می خواهید گسترش دهید تنظیم کنید. دستور را برای ادامه پس‌زمینه خالی بگذارید. PowerPaint v1 یا SDXL Inpainting را انتخاب کنید یا PowerPaint v2.1 را برای یک مدل SD 1.5 سازگار روشن کنید. سوئیچ PowerPaint را به سمت چپ بکشید تا افزونه را وارد یا حذف کنید، یا برای پیوند دانلود به سمت راست بکشید.</string>
@@ -10131,7 +10131,7 @@
     <string name="ai_process_images">پردازش تصاویر</string>
     <string name="ai_process_images_sub">عکس‌ها را بهبود ببخشید، پس‌زمینه را حذف کنید یا لبه‌های یک تصویر را گسترش دهید</string>
     <string name="sd_txt2img_sub">یک تصویر از متن ایجاد کنید یا یک عکس را ویرایش کنید</string>
-    <string name="only_sd_models">یک بایگانی ZIP از یک مدل از این لیست یا یک بایگانی Stable Diffusion ONNX سازگار انتخاب کنید</string>
+    <string name="only_sd_models">یک بایگانی ZIP از یک مدل از این لیست یا یک بایگانی Stable Diffusion LiteRT سازگار انتخاب کنید</string>
     <string name="sd_import_power_paint">بایگانی ZIP را برای افزودنی %1$s انتخاب کنید</string>
     <string name="sd_content_blocked">تصویر تولید شده توسط فیلتر NSFW مسدود شد</string>
     <string name="sd_source">تصویر منبع</string>

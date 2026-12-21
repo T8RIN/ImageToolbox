@@ -2318,7 +2318,7 @@
     <string name="generative_inpaint">Генеративная закраска</string>
     <string name="generative_inpaint_sub">Позволяет удалять объекты на изображении с помощью модели ИИ, не полагаясь на OpenCV. Для использования этой функции приложение загрузит необходимую модель (~200 МБ) с Hugging Face</string>
     <string name="lama_model_link">Скачать модель LaMa</string>
-    <string name="only_lama_onnx_model">Можно импортировать только модель LaMa в формате .onnx</string>
+    <string name="only_lama_litert_model">Можно импортировать только модель LaMa в формате .tflite</string>
     <string name="delete_lama_model_sub">Удалить модель LaMa? Позже её можно снова скачать или импортировать</string>
     <string name="generative_inpaint_ready_sub">Позволяет удалять объекты на изображении с помощью модели ИИ, не полагаясь на OpenCV. Это может быть длительная операция</string>
     <string name="error_level_analysis">Анализ уровня ошибок</string>
@@ -2421,9 +2421,9 @@
     <string name="type_enhance">Улучшение</string>
     <string name="type_anime">Аниме</string>
     <string name="type_scans">Сканы</string>
-    <string name="only_onnx_models">Импортировать можно только модели в форматах .onnx и .ort или ZIP-архивы моделей Stable Diffusion</string>
+    <string name="only_litert_models">Импортировать можно только модели .tflite и совместимые ZIP-архивы Stable Diffusion</string>
     <string name="import_model">Импортировать модель</string>
-    <string name="import_model_sub">Выберите файл .onnx, .ort или ZIP-архив Stable Diffusion. Поддерживается большинство моделей на основе ESRGAN</string>
+    <string name="import_model_sub">Выберите файл .tflite или совместимый ZIP-архив Stable Diffusion. Поддерживается большинство моделей на основе ESRGAN</string>
     <string name="imported_models">Импортированные модели</string>
     <string name="model_scunet_color_15_fp16">Общий шум, цветные изображения</string>
     <string name="model_scunet_color_25_fp16">Общий шум, цветные изображения, более интенсивный</string>
@@ -2949,7 +2949,7 @@
     <string name="shader_parse_error_vec2_expected">%1$s должно быть массивом из двух чисел или объектом с x и y.</string>
     <string name="shader_parse_error_vec2_component_count_expected">%1$s должно содержать ровно 2 числа.</string>
     <string name="provider">Поставщик</string>
-    <string name="download_paddle_ocr_description">PaddleOCR требует наличия на вашем устройстве дополнительных моделей ONNX. Вы хотите загрузить данные %1$s?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR требует наличия на вашем устройстве дополнительных моделей LiteRT. Вы хотите загрузить данные %1$s?</string>
     <string name="paddle_ocr_model_universal">Универсальный</string>
     <string name="paddle_ocr_model_korean">корейский</string>
     <string name="paddle_ocr_model_latin">латинский</string>
@@ -3394,7 +3394,7 @@
     <string name="help_tip_ai_models_title">Выбор модели ИИ</string>
     <string name="help_tip_ai_models_subtitle">Выбирайте модель по типу изображения и дефекту вместо того, чтобы сначала выбирать самую большую модель.</string>
     <string name="help_tip_ai_models_page_title">Сопоставьте модель с повреждением</string>
-    <string name="help_tip_ai_models_description">В ИИ-инструментах можно скачивать или импортировать модели ONNX/ORT для отдельных задач: увеличения, очистки, раскрашивания, удаления фона, восстановления лиц, обработки документов, переноса стиля, глубины и обнаружения ИИ-изображений. Выбирайте по задаче и типу снимка, а не только по размеру файла.</string>
+    <string name="help_tip_ai_models_description">В ИИ-инструментах можно скачивать или импортировать модели LiteRT для отдельных задач: увеличения, очистки, раскрашивания, удаления фона, восстановления лиц, обработки документов, переноса стиля, глубины и обнаружения ИИ-изображений. Выбирайте по задаче и типу снимка, а не только по размеру файла.</string>
     <string name="help_tip_setting_hugging_face_host_description">Задайте хост для загрузок с Hugging Face, в том числе поддерживаемых моделей и дополнительных шрифтов.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Откройте «Настройки → Поведение → Хост Hugging Face» и введите адрес зеркала, например hf-mirror.com. Подтвердите и повторите загрузку.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Нажмите «Сброс» в настройке хоста, чтобы снова загружать с huggingface.co.</string>
@@ -3403,7 +3403,7 @@
     <string name="help_tip_ai_models_step_2">При тестировании нового типа изображения начните с меньшей или более конкретной модели, а затем сравнивайте ее с более тяжелыми моделями, только если результат окажется недостаточно хорошим.</string>
     <string name="help_tip_ai_models_step_3">Сохраняйте только те модели, которые вы действительно используете, поскольку загруженные и импортированные модели могут занимать заметное место на диске.</string>
     <string name="help_tip_ai_models_page_2_title">Понимание модельных семейств</string>
-    <string name="help_tip_ai_models_page_2_description">Названия моделей часто подсказывают назначение: RealESRGAN-подобные модели увеличивают изображение, SCUNet и FBCNN чистят шум или сжатие, background-модели создают маски, а colorizer добавляет цвет к grayscale-изображениям. Импортированные модели могут быть мощными, но должны совпадать с ожидаемым входом/выходом и использовать поддерживаемый ONNX или ORT.</string>
+    <string name="help_tip_ai_models_page_2_description">Названия моделей часто подсказывают назначение: RealESRGAN-подобные модели увеличивают изображение, SCUNet и FBCNN чистят шум или сжатие, background-модели создают маски, а colorizer добавляет цвет к grayscale-изображениям. Импортированные модели могут быть мощными, но должны совпадать с ожидаемым входом/выходом и использовать поддерживаемый LiteRT.</string>
     <string name="help_tip_ai_models_page_2_step_1">Используйте апскейлеры, когда вам нужно больше пикселей, шумоподавители, когда изображение зернистое, и средства удаления артефактов, когда основной проблемой являются блоки сжатия или полосы.</string>
     <string name="help_tip_ai_models_page_2_step_2">Используйте фоновые модели только для разделения предметов; это не то же самое, что обычное удаление объектов или улучшение изображения.</string>
     <string name="help_tip_ai_models_page_2_step_3">Импортируйте пользовательские модели только из источников, которым вы доверяете, и проверяйте их на небольшом изображении, прежде чем использовать важные файлы.</string>
@@ -8019,7 +8019,7 @@
     <string name="help_tip_ai_background_models_step_3">Уточните результат стиранием и восстановлением. Сохраните в формат с прозрачностью, например PNG; удаление фона отличается от заполнения ненужного объекта правдоподобным содержимым.</string>
     <string name="help_tip_ai_diffusion_title">Создание, редактирование и расширение изображений</string>
     <string name="help_tip_ai_diffusion_subtitle">Как создать изображение, перерисовать фотографию или дорисовать её края</string>
-    <string name="help_tip_ai_diffusion_description">Для фотографий подойдут RealVis 5.1, epiCRealism, AbsoluteReality и ChilloutMix, для иллюстраций — DreamShaper 8, для аниме — Anything V5 и CuteYukiMix, для чиби — QteaMix. Нажмите «Активная модель», чтобы скачать модель или импортировать ZIP-архив без распаковки. Для импорта своей модели Stable Diffusion в формате ONNX подготовьте ZIP-архив. В корне ZIP-архива должны быть папки text_encoder, tokenizer, unet, vae_encoder и vae_decoder. Для SDXL нужна ещё папка text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">Для фотографий подойдут RealVis 5.1, epiCRealism, AbsoluteReality и ChilloutMix, для иллюстраций — DreamShaper 8, для аниме — Anything V5 и CuteYukiMix, для чиби — QteaMix. Нажмите «Активная модель», чтобы скачать модель или импортировать ZIP-архив без распаковки. Для импорта своей модели Stable Diffusion в формате LiteRT подготовьте ZIP-архив. В корне ZIP-архива должны быть папки text_encoder, tokenizer, unet, vae_encoder и vae_decoder. Для SDXL нужна ещё папка text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">Выберите «Создать изображение». Начните с размера 512 × 512 и опишите сцену на английском, например «a wooden cabin by a lake at sunrise». Нажмите «Создать», чтобы посмотреть результат.</string>
     <string name="help_tip_ai_diffusion_source">Выберите исходное изображение. Для FLUX и Qwen-Image опишите, что изменить, например «Change the red car to blue». Для Stable Diffusion, Z-Image и Krea опишите результат. Чем меньше сила перерисовки, тем ближе он к оригиналу. Уберите фото, чтобы снова создавать изображения по тексту.</string>
     <string name="help_tip_ai_diffusion_step_2">В разделе «Обработать изображения» откройте фото и выберите модель из группы «Диффузия». Укажите отступы с нужных сторон. Чтобы продолжить фон, оставьте промпт пустым. Для расширения подойдут PowerPaint v1 и SDXL Inpainting. У совместимых моделей SD 1.5 можно включить PowerPaint v2.1. Смахните строку PowerPaint влево для импорта или удаления дополнения, вправо — чтобы открыть ссылку на него.</string>
@@ -10332,7 +10332,7 @@
     <string name="ai_process_images">Обработать изображения</string>
     <string name="ai_process_images_sub">Улучшить фотографии, удалить фон или расширить границы изображения</string>
     <string name="sd_txt2img_sub">Создайте изображение по описанию или отредактируйте фото</string>
-    <string name="only_sd_models">Выберите ZIP-архив модели из списка или совместимую модель Stable Diffusion в формате ONNX, упакованную в ZIP</string>
+    <string name="only_sd_models">Выберите ZIP-архив модели из списка или совместимую модель Stable Diffusion в формате LiteRT, упакованную в ZIP</string>
     <string name="sd_import_power_paint">Выберите ZIP-архив дополнения %1$s</string>
     <string name="sd_content_blocked">Фильтр NSFW заблокировал созданное изображение</string>
     <string name="sd_source">Исходное изображение</string>

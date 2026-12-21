@@ -1936,9 +1936,9 @@
     <string name="preparing">Felkészülés</string>
     <string name="active_model">Aktív modell</string>
     <string name="failed_to_open_session">Nem sikerült megnyitni a munkamenetet</string>
-    <string name="only_onnx_models">Csak .onnx/.ort modellek importálhatók</string>
+    <string name="only_litert_models">Csak .tflite modellek és kompatibilis Stable Diffusion ZIP archívumok importálhatók</string>
     <string name="import_model">Import modell</string>
-    <string name="import_model_sub">Egyéni onnx modell importálása további használatra, csak az onnx/ort modellek fogadhatók el, szinte minden esrgan-szerű változatot támogat</string>
+    <string name="import_model_sub">Válasszon ki egy .tflite fájlt vagy egy kompatibilis Stable Diffusion ZIP archívumot. A legtöbb ESRGAN változat támogatott</string>
     <string name="imported_models">Importált modellek</string>
     <string name="model_scunet_color_15_fp16">Általános zaj, színes képek</string>
     <string name="model_scunet_color_25_fp16">Általános zaj, színes képek, erősebbek</string>
@@ -2318,7 +2318,7 @@
     <string name="debug_menu">Hibakeresés menü</string>
     <string name="debug_menu_sub">Az alkalmazás funkcióinak tesztelésére szolgáló menü, ennek nem célja, hogy megjelenjen az éles kiadásban</string>
     <string name="provider">Szolgáltató</string>
-    <string name="download_paddle_ocr_description">A PaddleOCR további ONNX modelleket igényel az eszközön. Szeretné letölteni a %1$s adatot?</string>
+    <string name="download_paddle_ocr_description">A PaddleOCR további LiteRT modelleket igényel az eszközön. Szeretné letölteni a %1$s adatot?</string>
     <string name="paddle_ocr_model_universal">Egyetemes</string>
     <string name="paddle_ocr_model_korean">koreai</string>
     <string name="paddle_ocr_model_latin">latin</string>
@@ -2789,7 +2789,7 @@
     <string name="help_tip_ai_models_title">AI modellválasztás</string>
     <string name="help_tip_ai_models_subtitle">Válasszon modellt képtípus és hiba alapján, ahelyett, hogy először a legnagyobbat választaná</string>
     <string name="help_tip_ai_models_page_title">Párosítsa a modellt a sérüléshez</string>
-    <string name="help_tip_ai_models_description">Az AI Tools különböző ONNX/ORT-modelleket tud letölteni vagy importálni, és mindegyik modell egy adott típusú problémára van kiképezve. A JPEG-blokkok, az anime sortisztítás, a zajtalanítás, a háttér eltávolítása, a színezés vagy a felskálázás modellje rosszabb eredményt adhat, ha nem megfelelő képtípuson használják.</string>
+    <string name="help_tip_ai_models_description">Az AI Tools különböző LiteRT-modelleket tud letölteni vagy importálni, és mindegyik modell egy adott típusú problémára van kiképezve. A JPEG-blokkok, az anime sortisztítás, a zajtalanítás, a háttér eltávolítása, a színezés vagy a felskálázás modellje rosszabb eredményt adhat, ha nem megfelelő képtípuson használják.</string>
     <string name="help_tip_setting_hugging_face_host_description">Válassza ki a Hugging Face letöltéséhez használt gazdagépet, beleértve a támogatott modelleket és a kiegészítő betűkészlet-gyűjteményt.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Nyissa meg a Beállítások → Viselkedés → Hugging Face-kiszolgáló menüpontot, és adja meg a tükörszerver címét, például hf-mirror.com. Erősítse meg, és próbálja meg újra a letöltést.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Használja a Reset parancsot a gazdagép párbeszédpanelen a huggingface.co webhelyről történő letöltéshez.</string>
@@ -2797,7 +2797,7 @@
     <string name="help_tip_ai_models_step_2">Egy új képtípus tesztelésekor kezdjen egy kisebb vagy specifikusabb modellel, majd csak akkor hasonlítsa össze nehezebb modellekkel, ha az eredmény nem elég jó.</string>
     <string name="help_tip_ai_models_step_3">Csak a valóban használt modelleket tartsa meg, mert a letöltött és importált modellek jelentős tárhelyet foglalhatnak.</string>
     <string name="help_tip_ai_models_page_2_title">Ismerje meg a mintacsaládokat</string>
-    <string name="help_tip_ai_models_page_2_description">A modellnevek gyakran utalnak céljukra: a RealESRGAN-stílusú modellek előkelő, a SCUNet és az FBCNN modellek a zajt vagy a tömörítést tisztítják, a háttérmodellek maszkokat hoznak létre, a színezők pedig színesítik a szürkeárnyalatos bemenetet. Az importált egyéni modellek erősek lehetnek, de meg kell felelniük a várt bemeneti/kimeneti alaknak, és támogatott ONNX vagy ORT formátumot kell használniuk.</string>
+    <string name="help_tip_ai_models_page_2_description">A modellnevek gyakran utalnak céljukra: a RealESRGAN-stílusú modellek előkelő, a SCUNet és az FBCNN modellek a zajt vagy a tömörítést tisztítják, a háttérmodellek maszkokat hoznak létre, a színezők pedig színesítik a szürkeárnyalatos bemenetet. Az importált egyéni modellek erősek lehetnek, de meg kell felelniük a várt bemeneti/kimeneti alaknak, és támogatott LiteRT formátumot kell használniuk.</string>
     <string name="help_tip_ai_models_page_2_step_1">Használjon felskálázót, ha több képpontra van szüksége, zajtalanítókat, ha a kép szemcsés, és műtermékeltávolítókat, ha a tömörítési blokkok vagy a sávok jelentik a fő problémát.</string>
     <string name="help_tip_ai_models_page_2_step_2">Csak a téma elválasztásához használjon háttérmodellt; nem azonosak az általános tárgyeltávolítással vagy képjavítással.</string>
     <string name="help_tip_ai_models_page_2_step_3">Csak megbízható forrásokból importáljon egyéni modelleket, és tesztelje őket egy kis képen, mielőtt fontos fájlokat használna.</string>
@@ -5528,7 +5528,7 @@
     <string name="procedural_dampening">Csillapítás</string>
     <string name="random_color_dispersion">Véletlenszerű színszórás</string>
     <string name="lama_model_link">Töltse le a LaMa modellt</string>
-    <string name="only_lama_onnx_model">Csak .onnx LaMa modellek importálhatók</string>
+    <string name="only_lama_litert_model">Csak .tflite LaMa modellek importálhatók</string>
     <string name="delete_lama_model_sub">Törli a LaMa modellt? Később újra letöltheti vagy importálhatja</string>
     <string name="crop_preset_summary">Margók: bal %1$d%%, felül %2$d%%, jobb %3$d%%, lent %4$d%%</string>
     <string name="crop_presets">Előbeállítások kivágása</string>
@@ -10122,7 +10122,7 @@
     <string name="image_smoothing_sub">Sima pixelélek nagyításkor vagy képek méretezésekor</string>
     <string name="help_tip_ai_diffusion_title">Képek létrehozása, szerkesztése és bővítése</string>
     <string name="help_tip_ai_diffusion_subtitle">Hozzon létre egy képet, rajzoljon újra egy fényképet, vagy hosszabbítsa meg a széleit</string>
-    <string name="help_tip_ai_diffusion_description">Fényképekhez próbálja ki a RealVis 5.1, epiCRealism, AbsoluteReality vagy ChilloutMix modellt. A DreamShaper 8 jól használható illusztrációkhoz, az Anything V5 és CuteYukiMix az animékhez, a QteaMix pedig a chibi karakterekhez. Nyissa meg az Aktív modellt a modell letöltéséhez vagy a ZIP archívum importálásához anélkül, hogy kicsomagolná. Egyéni Stable Diffusion modellhez ONNX formátumban használjon ZIP archívumot. A ZIP-nek a legfelső szinten kell tartalmaznia a text_encoder, tokenizer, unet, vae_encoder és vae_decoder mappákat. Az SDXL-hez a text_encoder_2 is szükséges.</string>
+    <string name="help_tip_ai_diffusion_description">Fényképekhez próbálja ki a RealVis 5.1, epiCRealism, AbsoluteReality vagy ChilloutMix modellt. A DreamShaper 8 jól használható illusztrációkhoz, az Anything V5 és CuteYukiMix az animékhez, a QteaMix pedig a chibi karakterekhez. Nyissa meg az Aktív modellt a modell letöltéséhez vagy a ZIP archívum importálásához anélkül, hogy kicsomagolná. Egyéni Stable Diffusion modellhez LiteRT formátumban használjon ZIP archívumot. A ZIP-nek a legfelső szinten kell tartalmaznia a text_encoder, tokenizer, unet, vae_encoder és vae_decoder mappákat. Az SDXL-hez a text_encoder_2 is szükséges.</string>
     <string name="help_tip_ai_diffusion_step_1">Válassza a Kép létrehozása lehetőséget. Kezdje 512 × 512-vel, és írja le a jelenetet angolul, például „egy faház a tó mellett napkeltekor”. Érintse meg a Létrehozás elemet az eredmény előnézetéhez.</string>
     <string name="help_tip_ai_diffusion_source">Válasszon ki egy forrásképet. A FLUX vagy Qwen-Image esetében írja le, hogy mit kell módosítani, például „Change the red car to blue”. A Stable Diffusion, Z-Image vagy Krea esetén írja le az eredményt, és csökkentse az újrarajzolási erősséget, hogy több maradjon meg az eredetiből. Távolítsa el a fotót, hogy újból generáljon szövegből.</string>
     <string name="help_tip_ai_diffusion_step_2">Nyisson meg egy fényképet a Képek feldolgozása alkalmazásban, és válasszon egy diffúziós modellt. Állítsa be a margókat a meghosszabbítani kívánt oldalakon. Hagyja üresen a promptot a háttér folytatásához. Válassza a PowerPaint v1 vagy SDXL Inpainting lehetőséget, vagy kapcsolja be a PowerPaint v2.1-et egy kompatibilis SD 1.5 modellhez. Húzza balra a PowerPaint kapcsolót a bővítmény importálásához vagy törléséhez, vagy jobbra a letöltési hivatkozás megjelenítéséhez.</string>
@@ -10131,7 +10131,7 @@
     <string name="ai_process_images">Képek feldolgozása</string>
     <string name="ai_process_images_sub">Javítsa ki a fényképeket, távolítsa el a háttereket vagy hosszabbítsa meg a kép széleit</string>
     <string name="sd_txt2img_sub">Készítsen képet szövegből vagy szerkessze a fényképet</string>
-    <string name="only_sd_models">Válassza ki a listából egy modell ZIP-archívumát vagy egy kompatibilis Stable Diffusion ONNX archívumot</string>
+    <string name="only_sd_models">Válassza ki a listából egy modell ZIP-archívumát vagy egy kompatibilis Stable Diffusion LiteRT archívumot</string>
     <string name="sd_import_power_paint">Válassza ki a ZIP-archívumot a %1$s bővítményhez</string>
     <string name="sd_content_blocked">A generált képet blokkolta az NSFW szűrő</string>
     <string name="sd_source">Forrás kép</string>

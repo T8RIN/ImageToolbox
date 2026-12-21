@@ -1936,9 +1936,9 @@
     <string name="preparing">సిద్ధమౌతోంది</string>
     <string name="active_model">క్రియాశీల మోడల్</string>
     <string name="failed_to_open_session">సెషన్‌ను తెరవడం విఫలమైంది</string>
-    <string name="only_onnx_models">.onnx/.ort మోడల్‌లను మాత్రమే దిగుమతి చేసుకోవచ్చు</string>
+    <string name="only_litert_models">.tflite మోడల్‌లు మరియు అనుకూలమైన Stable Diffusion ZIP ఆర్కైవ్‌లు మాత్రమే దిగుమతి చేయబడతాయి</string>
     <string name="import_model">దిగుమతి మోడల్</string>
-    <string name="import_model_sub">మరింత ఉపయోగించడానికి అనుకూల onnx మోడల్‌ని దిగుమతి చేయండి, onnx/ort మోడల్‌లు మాత్రమే ఆమోదించబడతాయి, దాదాపు అన్ని esrgan వంటి వేరియంట్‌లకు మద్దతు ఇస్తుంది</string>
+    <string name="import_model_sub">.tflite ఫైల్‌ను లేదా అనుకూలమైన Stable Diffusion ZIP ఆర్కైవ్‌ను ఎంచుకోండి. చాలా ESRGAN వేరియంట్‌లకు మద్దతు ఉంది</string>
     <string name="imported_models">దిగుమతి చేసుకున్న మోడల్స్</string>
     <string name="model_scunet_color_15_fp16">సాధారణ శబ్దం, రంగు చిత్రాలు</string>
     <string name="model_scunet_color_25_fp16">సాధారణ శబ్దం, రంగుల చిత్రాలు, బలమైనవి</string>
@@ -2318,7 +2318,7 @@
     <string name="debug_menu">డీబగ్ మెనూ</string>
     <string name="debug_menu_sub">యాప్ ఫంక్షన్‌లను పరీక్షించడానికి మెనూ, ఇది ప్రొడక్షన్ రిలీజ్‌లో చూపడానికి ఉద్దేశించబడలేదు</string>
     <string name="provider">ప్రొవైడర్</string>
-    <string name="download_paddle_ocr_description">PaddleOCRకి మీ పరికరంలో అదనపు ONNX మోడల్‌లు అవసరం. మీరు %1$s డేటాను డౌన్‌లోడ్ చేయాలనుకుంటున్నారా?</string>
+    <string name="download_paddle_ocr_description">PaddleOCRకి మీ పరికరంలో అదనపు LiteRT మోడల్‌లు అవసరం. మీరు %1$s డేటాను డౌన్‌లోడ్ చేయాలనుకుంటున్నారా?</string>
     <string name="paddle_ocr_model_universal">యూనివర్సల్</string>
     <string name="paddle_ocr_model_korean">కొరియన్</string>
     <string name="paddle_ocr_model_latin">లాటిన్</string>
@@ -2789,7 +2789,7 @@
     <string name="help_tip_ai_models_title">AI మోడల్ ఎంపిక</string>
     <string name="help_tip_ai_models_subtitle">ముందుగా పెద్దదాన్ని ఎంచుకునే బదులు ఇమేజ్ రకం మరియు లోపం ఆధారంగా మోడల్‌ను ఎంచుకోండి</string>
     <string name="help_tip_ai_models_page_title">మోడల్‌ను నష్టానికి సరిపోల్చండి</string>
-    <string name="help_tip_ai_models_description">AI సాధనాలు వేర్వేరు ONNX/ORT మోడళ్లను డౌన్‌లోడ్ చేయగలవు లేదా దిగుమతి చేయగలవు మరియు ప్రతి మోడల్ నిర్దిష్ట రకమైన సమస్య కోసం శిక్షణ పొందుతుంది. JPEG బ్లాక్‌లు, అనిమే లైన్ క్లీనప్, డీనోయిజింగ్, బ్యాక్‌గ్రౌండ్ రిమూవల్, కలరైజేషన్ లేదా అప్‌స్కేలింగ్ కోసం మోడల్ తప్పు ఇమేజ్ టైప్‌లో ఉపయోగించినప్పుడు అధ్వాన్నమైన ఫలితాలను అందించవచ్చు.</string>
+    <string name="help_tip_ai_models_description">AI సాధనాలు వేర్వేరు LiteRT మోడళ్లను డౌన్‌లోడ్ చేయగలవు లేదా దిగుమతి చేయగలవు మరియు ప్రతి మోడల్ నిర్దిష్ట రకమైన సమస్య కోసం శిక్షణ పొందుతుంది. JPEG బ్లాక్‌లు, అనిమే లైన్ క్లీనప్, డీనోయిజింగ్, బ్యాక్‌గ్రౌండ్ రిమూవల్, కలరైజేషన్ లేదా అప్‌స్కేలింగ్ కోసం మోడల్ తప్పు ఇమేజ్ టైప్‌లో ఉపయోగించినప్పుడు అధ్వాన్నమైన ఫలితాలను అందించవచ్చు.</string>
     <string name="help_tip_setting_hugging_face_host_description">మద్దతు ఉన్న మోడల్‌లు మరియు అదనపు ఫాంట్ సేకరణతో సహా హగ్గింగ్ ఫేస్ నుండి డౌన్‌లోడ్‌ల కోసం ఉపయోగించే హోస్ట్‌ను ఎంచుకోండి.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">సెట్టింగ్‌లు → బిహేవియర్ → Hugging Face హోస్ట్‌ని తెరిచి, మిర్రర్ హోస్ట్‌ని నమోదు చేయండి, ఉదాహరణకు hf-mirror.com. నిర్ధారించి, డౌన్‌లోడ్‌ని మళ్లీ ప్రయత్నించండి.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">huggingface.co నుండి మళ్లీ డౌన్‌లోడ్ చేయడానికి హోస్ట్ డైలాగ్‌లో రీసెట్‌ని ఉపయోగించండి.</string>
@@ -2797,7 +2797,7 @@
     <string name="help_tip_ai_models_step_2">కొత్త ఇమేజ్ రకాన్ని పరీక్షించేటప్పుడు చిన్న లేదా మరింత నిర్దిష్టమైన మోడల్‌తో ప్రారంభించండి, ఫలితం తగినంతగా లేకుంటే మాత్రమే భారీ మోడల్‌లతో సరిపోల్చండి.</string>
     <string name="help_tip_ai_models_step_3">మీరు నిజంగా ఉపయోగించే మోడల్‌లను మాత్రమే ఉంచండి, ఎందుకంటే డౌన్‌లోడ్ చేయబడిన మరియు దిగుమతి చేయబడిన మోడల్‌లు గుర్తించదగిన నిల్వ స్థలాన్ని తీసుకుంటాయి.</string>
     <string name="help_tip_ai_models_page_2_title">మోడల్ కుటుంబాలను అర్థం చేసుకోండి</string>
-    <string name="help_tip_ai_models_page_2_description">మోడల్ పేర్లు తరచుగా వారి లక్ష్యాన్ని సూచిస్తాయి: RealESRGAN-శైలి మోడల్‌లు ఉన్నత స్థాయి, SCUNet మరియు FBCNN మోడల్‌లు క్లీన్ నాయిస్ లేదా కంప్రెషన్, బ్యాక్‌గ్రౌండ్ మోడల్‌లు మాస్క్‌లను సృష్టిస్తాయి మరియు కలర్‌రైజర్‌లు గ్రేస్కేల్ ఇన్‌పుట్‌కు రంగును జోడిస్తాయి. దిగుమతి చేసుకున్న కస్టమ్ మోడల్‌లు శక్తివంతంగా ఉంటాయి, కానీ అవి ఊహించిన ఇన్‌పుట్/అవుట్‌పుట్ ఆకృతికి సరిపోలాలి మరియు మద్దతు ఉన్న ONNX లేదా ORT ఆకృతిని ఉపయోగించాలి.</string>
+    <string name="help_tip_ai_models_page_2_description">మోడల్ పేర్లు తరచుగా వారి లక్ష్యాన్ని సూచిస్తాయి: RealESRGAN-శైలి మోడల్‌లు ఉన్నత స్థాయి, SCUNet మరియు FBCNN మోడల్‌లు క్లీన్ నాయిస్ లేదా కంప్రెషన్, బ్యాక్‌గ్రౌండ్ మోడల్‌లు మాస్క్‌లను సృష్టిస్తాయి మరియు కలర్‌రైజర్‌లు గ్రేస్కేల్ ఇన్‌పుట్‌కు రంగును జోడిస్తాయి. దిగుమతి చేసుకున్న కస్టమ్ మోడల్‌లు శక్తివంతంగా ఉంటాయి, కానీ అవి ఊహించిన ఇన్‌పుట్/అవుట్‌పుట్ ఆకృతికి సరిపోలాలి మరియు మద్దతు ఉన్న LiteRT ఆకృతిని ఉపయోగించాలి.</string>
     <string name="help_tip_ai_models_page_2_step_1">మీకు ఎక్కువ పిక్సెల్‌లు అవసరమైనప్పుడు అప్‌స్కేలర్‌లను, చిత్రం గ్రైనీగా ఉన్నప్పుడు డెనోయిజర్‌లను మరియు కంప్రెషన్ బ్లాక్‌లు లేదా బ్యాండింగ్ ప్రధాన సమస్య అయినప్పుడు ఆర్టిఫ్యాక్ట్ రిమూవర్‌లను ఉపయోగించండి.</string>
     <string name="help_tip_ai_models_page_2_step_2">విషయ విభజన కోసం మాత్రమే నేపథ్య నమూనాలను ఉపయోగించండి; అవి సాధారణ ఆబ్జెక్ట్ రిమూవల్ లేదా ఇమేజ్ మెరుగుదల లాంటివి కావు.</string>
     <string name="help_tip_ai_models_page_2_step_3">మీరు విశ్వసించే మూలాధారాల నుండి మాత్రమే అనుకూల నమూనాలను దిగుమతి చేయండి మరియు ముఖ్యమైన ఫైల్‌లను ఉపయోగించే ముందు వాటిని చిన్న చిత్రంపై పరీక్షించండి.</string>
@@ -5528,7 +5528,7 @@
     <string name="procedural_dampening">డంపింగ్</string>
     <string name="random_color_dispersion">యాదృచ్ఛిక రంగు వ్యాప్తి</string>
     <string name="lama_model_link">లామా మోడల్‌ని డౌన్‌లోడ్ చేయండి</string>
-    <string name="only_lama_onnx_model">.onnx LaMa మోడల్‌లను మాత్రమే దిగుమతి చేసుకోవచ్చు</string>
+    <string name="only_lama_litert_model">.tflite LaMa మోడల్‌లను మాత్రమే దిగుమతి చేసుకోవచ్చు</string>
     <string name="delete_lama_model_sub">లామా మోడల్‌ను తొలగించాలా? మీరు దీన్ని తర్వాత మళ్లీ డౌన్‌లోడ్ చేసుకోవచ్చు లేదా దిగుమతి చేసుకోవచ్చు</string>
     <string name="crop_preset_summary">అంచులు: ఎడమ %1$d%%, ఎగువ %2$d%%, కుడి %3$d%%, దిగువ %4$d%%</string>
     <string name="crop_presets">ప్రీసెట్‌లను కత్తిరించండి</string>
@@ -10122,7 +10122,7 @@
     <string name="image_smoothing_sub">చిత్రాలను జూమ్ చేసేటప్పుడు లేదా స్కేలింగ్ చేస్తున్నప్పుడు పిక్సెల్ అంచులను సున్నితంగా చేయండి</string>
     <string name="help_tip_ai_diffusion_title">చిత్రాలను సృష్టించండి, సవరించండి మరియు విస్తరించండి</string>
     <string name="help_tip_ai_diffusion_subtitle">చిత్రాన్ని సృష్టించండి, ఫోటోను మళ్లీ గీయండి లేదా దాని అంచులను విస్తరించండి</string>
-    <string name="help_tip_ai_diffusion_description">ఫోటోల కోసం, RealVis 5.1, epiCRealism, AbsoluteReality లేదా ChilloutMixని ప్రయత్నించండి. DreamShaper 8 ఇలస్ట్రేషన్‌లకు, Anything V5 మరియు CuteYukiMix అనిమే కోసం మరియు QteaMix చిబి క్యారెక్టర్‌లకు బాగా పని చేస్తాయి. మోడల్‌ను డౌన్‌లోడ్ చేయడానికి లేదా దాని జిప్ ఆర్కైవ్‌ను అన్‌ప్యాక్ చేయకుండా దిగుమతి చేయడానికి “క్రియాశీల మోడల్”ని తెరవండి. ONNX ఆకృతిలో అనుకూల Stable Diffusion మోడల్ కోసం, జిప్ ఆర్కైవ్‌ని ఉపయోగించండి. జిప్ తప్పనిసరిగా ఎగువ స్థాయిలో text_encoder, tokenizer, unet, vae_encoder మరియు vae_decoder ఫోల్డర్‌లను కలిగి ఉండాలి. SDXLకి text_encoder_2 కూడా అవసరం.</string>
+    <string name="help_tip_ai_diffusion_description">ఫోటోల కోసం, RealVis 5.1, epiCRealism, AbsoluteReality లేదా ChilloutMixని ప్రయత్నించండి. DreamShaper 8 ఇలస్ట్రేషన్‌లకు, Anything V5 మరియు CuteYukiMix అనిమే కోసం మరియు QteaMix చిబి క్యారెక్టర్‌లకు బాగా పని చేస్తాయి. మోడల్‌ను డౌన్‌లోడ్ చేయడానికి లేదా దాని జిప్ ఆర్కైవ్‌ను అన్‌ప్యాక్ చేయకుండా దిగుమతి చేయడానికి “క్రియాశీల మోడల్”ని తెరవండి. LiteRT ఆకృతిలో అనుకూల Stable Diffusion మోడల్ కోసం, జిప్ ఆర్కైవ్‌ని ఉపయోగించండి. జిప్ తప్పనిసరిగా ఎగువ స్థాయిలో text_encoder, tokenizer, unet, vae_encoder మరియు vae_decoder ఫోల్డర్‌లను కలిగి ఉండాలి. SDXLకి text_encoder_2 కూడా అవసరం.</string>
     <string name="help_tip_ai_diffusion_step_1">చిత్రాన్ని సృష్టించండి ఎంచుకోండి. 512 × 512 వద్ద ప్రారంభించి, దృశ్యాన్ని ఆంగ్లంలో వివరించండి, ఉదాహరణకు \"సూర్యోదయం వద్ద ఒక సరస్సులో చెక్క క్యాబిన్\". ఫలితాన్ని ప్రివ్యూ చేయడానికి సృష్టించు నొక్కండి.</string>
     <string name="help_tip_ai_diffusion_source">మూల చిత్రాన్ని ఎంచుకోండి. FLUX లేదా Qwen-Imageతో, ఏమి మార్చాలో వివరించండి, ఉదాహరణకు \"Change the red car to blue\". Stable Diffusion, Z-Image లేదా Kreaతో, ఫలితాన్ని వివరించండి మరియు అసలైన వాటిని ఎక్కువగా ఉంచడానికి రీడ్రా స్ట్రెంత్‌ను తగ్గించండి. టెక్స్ట్ నుండి మళ్లీ రూపొందించడానికి ఫోటోను తీసివేయండి.</string>
     <string name="help_tip_ai_diffusion_step_2">ప్రాసెస్ ఇమేజ్‌లలో ఫోటోను తెరిచి, డిఫ్యూజన్ మోడల్‌ని ఎంచుకోండి. మీరు విస్తరించాలనుకుంటున్న వైపులా మార్జిన్‌లను సెట్ చేయండి. నేపథ్యాన్ని కొనసాగించడానికి ప్రాంప్ట్‌ను ఖాళీగా ఉంచండి. PowerPaint v1 లేదా SDXL Inpaintingని ఎంచుకోండి లేదా అనుకూలమైన SD 1.5 మోడల్ కోసం PowerPaint v2.1ని ఆన్ చేయండి. యాడ్-ఆన్‌ను దిగుమతి చేయడానికి లేదా తొలగించడానికి పవర్‌పెయింట్ స్విచ్‌ను ఎడమవైపుకు స్వైప్ చేయండి లేదా డౌన్‌లోడ్ లింక్ కోసం కుడివైపుకు స్వైప్ చేయండి.</string>
@@ -10131,7 +10131,7 @@
     <string name="ai_process_images">చిత్రాలను ప్రాసెస్ చేయండి</string>
     <string name="ai_process_images_sub">ఫోటోలను మెరుగుపరచండి, నేపథ్యాలను తీసివేయండి లేదా చిత్రం అంచులను విస్తరించండి</string>
     <string name="sd_txt2img_sub">వచనం నుండి చిత్రాన్ని రూపొందించండి లేదా ఫోటోను సవరించండి</string>
-    <string name="only_sd_models">ఈ జాబితా నుండి మోడల్ యొక్క జిప్ ఆర్కైవ్ లేదా అనుకూలమైన Stable Diffusion ONNX ఆర్కైవ్‌ను ఎంచుకోండి</string>
+    <string name="only_sd_models">ఈ జాబితా నుండి మోడల్ యొక్క జిప్ ఆర్కైవ్ లేదా అనుకూలమైన Stable Diffusion LiteRT ఆర్కైవ్‌ను ఎంచుకోండి</string>
     <string name="sd_import_power_paint">%1$s యాడ్-ఆన్ కోసం జిప్ ఆర్కైవ్‌ను ఎంచుకోండి</string>
     <string name="sd_content_blocked">రూపొందించబడిన చిత్రం NSFW ఫిల్టర్ ద్వారా బ్లాక్ చేయబడింది</string>
     <string name="sd_source">మూల చిత్రం</string>

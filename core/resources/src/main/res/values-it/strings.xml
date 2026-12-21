@@ -1936,9 +1936,9 @@
     <string name="preparing">Preparazione</string>
     <string name="active_model">Modello attivo</string>
     <string name="failed_to_open_session">Impossibile aprire la sessione</string>
-    <string name="only_onnx_models">È possibile importare solo modelli .onnx/.ort</string>
+    <string name="only_litert_models">È possibile importare solo i modelli .tflite e gli archivi ZIP Stable Diffusion compatibili</string>
     <string name="import_model">Importa modello</string>
-    <string name="import_model_sub">Importa il modello onnx personalizzato per un ulteriore utilizzo, sono accettati solo i modelli onnx/ort, supporta quasi tutte le varianti simili a esrgan</string>
+    <string name="import_model_sub">Seleziona un file .tflite o un archivio ZIP Stable Diffusion compatibile. È supportata la maggior parte delle varianti ESRGAN</string>
     <string name="imported_models">Modelli importati</string>
     <string name="model_scunet_color_15_fp16">Rumore generale, immagini colorate</string>
     <string name="model_scunet_color_25_fp16">Rumore generale, immagini colorate, più forti</string>
@@ -2318,7 +2318,7 @@
     <string name="debug_menu">Menù Debug</string>
     <string name="debug_menu_sub">Menu per testare le funzioni dell\'app, non è previsto che venga visualizzato nella versione di produzione</string>
     <string name="provider">Fornitore</string>
-    <string name="download_paddle_ocr_description">PaddleOCR richiede modelli ONNX aggiuntivi sul tuo dispositivo. Vuoi scaricare i dati %1$s?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR richiede modelli LiteRT aggiuntivi sul tuo dispositivo. Vuoi scaricare i dati %1$s?</string>
     <string name="paddle_ocr_model_universal">Universale</string>
     <string name="paddle_ocr_model_korean">coreano</string>
     <string name="paddle_ocr_model_latin">latino</string>
@@ -2794,7 +2794,7 @@
     <string name="help_tip_ai_models_title">Scelta del modello di intelligenza artificiale</string>
     <string name="help_tip_ai_models_subtitle">Scegli un modello in base al tipo di immagine e al difetto invece di scegliere prima quello più grande</string>
     <string name="help_tip_ai_models_page_title">Abbina il modello al danno</string>
-    <string name="help_tip_ai_models_description">Gli strumenti AI possono scaricare o importare diversi modelli ONNX/ORT e ciascun modello è addestrato per un particolare tipo di problema. Un modello per blocchi JPEG, pulizia delle linee anime, rimozione del rumore, rimozione dello sfondo, colorazione o upscaling può produrre risultati peggiori se utilizzato sul tipo di immagine sbagliato.</string>
+    <string name="help_tip_ai_models_description">Gli strumenti AI possono scaricare o importare diversi modelli LiteRT e ciascun modello è addestrato per un particolare tipo di problema. Un modello per blocchi JPEG, pulizia delle linee anime, rimozione del rumore, rimozione dello sfondo, colorazione o upscaling può produrre risultati peggiori se utilizzato sul tipo di immagine sbagliato.</string>
     <string name="help_tip_setting_hugging_face_host_description">Scegli l\'host utilizzato per i download da Hugging Face, inclusi i modelli supportati e la raccolta di caratteri aggiuntiva.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Apri Impostazioni → Comportamento → Host di Hugging Face e inserisci l\'indirizzo del mirror, ad esempio hf-mirror.com. Conferma e riprova a scaricare.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Utilizza Reimposta nella finestra di dialogo dell\'host per scaricare nuovamente da huggingface.co.</string>
@@ -2803,7 +2803,7 @@
     <string name="help_tip_ai_models_step_2">Inizia con un modello più piccolo o più specifico quando provi un nuovo tipo di immagine, quindi confronta con modelli più pesanti solo se il risultato non è abbastanza buono.</string>
     <string name="help_tip_ai_models_step_3">Conserva solo i modelli che usi realmente, perché i modelli scaricati e importati possono occupare molto spazio di archiviazione.</string>
     <string name="help_tip_ai_models_page_2_title">Comprendere le famiglie di modelli</string>
-    <string name="help_tip_ai_models_page_2_description">I nomi dei modelli spesso suggeriscono il loro obiettivo: modelli in stile RealESRGAN di alto livello, modelli SCUNet e FBCNN puliscono il rumore o la compressione, i modelli di sfondo creano maschere e i coloratori aggiungono colore all\'input in scala di grigi. I modelli personalizzati importati possono essere potenti, ma devono corrispondere alla forma di input/output prevista e utilizzare il formato ONNX o ORT supportato.</string>
+    <string name="help_tip_ai_models_page_2_description">I nomi dei modelli spesso suggeriscono il loro obiettivo: modelli in stile RealESRGAN di alto livello, modelli SCUNet e FBCNN puliscono il rumore o la compressione, i modelli di sfondo creano maschere e i coloratori aggiungono colore all\'input in scala di grigi. I modelli personalizzati importati possono essere potenti, ma devono corrispondere alla forma di input/output prevista e utilizzare il formato LiteRT supportato.</string>
     <string name="help_tip_ai_models_page_2_step_1">Utilizza gli upscaler quando hai bisogno di più pixel, i denoiser quando l\'immagine è sgranata e i dispositivi di rimozione degli artefatti quando i blocchi di compressione o le bande sono il problema principale.</string>
     <string name="help_tip_ai_models_page_2_step_2">Utilizzare i modelli di sfondo solo per la separazione dei soggetti; non sono la stessa cosa della rimozione generale di oggetti o del miglioramento delle immagini.</string>
     <string name="help_tip_ai_models_page_2_step_3">Importa modelli personalizzati solo da fonti di cui ti fidi e testali su una piccola immagine prima di utilizzare file importanti.</string>
@@ -5536,7 +5536,7 @@
     <string name="procedural_dampening">Smorzamento</string>
     <string name="random_color_dispersion">Dispersione casuale dei colori</string>
     <string name="lama_model_link">Scarica il modello LaMa</string>
-    <string name="only_lama_onnx_model">È possibile importare solo modelli .onnx LaMa</string>
+    <string name="only_lama_litert_model">È possibile importare solo modelli .tflite LaMa</string>
     <string name="delete_lama_model_sub">Eliminare il modello LaMa? Puoi scaricarlo o importarlo nuovamente in un secondo momento</string>
     <string name="crop_preset_summary">Margini: sinistro %1$d%%, superiore %2$d%%, destro %3$d%%, inferiore %4$d%%</string>
     <string name="crop_presets">Preimpostazioni di ritaglio</string>
@@ -10122,7 +10122,7 @@
     <string name="play_services_unavailable">Impossibile caricare un modulo Google Play. Alcune funzionalità potrebbero non essere disponibili. È comunque possibile scansionare documenti con lo scanner integrato.</string>
     <string name="help_tip_ai_diffusion_title">Crea, modifica ed estendi immagini</string>
     <string name="help_tip_ai_diffusion_subtitle">Crea un\'immagine, ridisegna una foto o estendi i suoi bordi</string>
-    <string name="help_tip_ai_diffusion_description">Per le foto, prova RealVis 5.1, epiCRealism, AbsoluteReality o ChilloutMix. DreamShaper 8 funziona bene per le illustrazioni, Anything V5 e CuteYukiMix per gli anime e QteaMix per i personaggi chibi. Apri Modello attivo per scaricare un modello o importarne l\'archivio ZIP senza decomprimerlo. Per un modello Stable Diffusion personalizzato nel formato ONNX, utilizza un archivio ZIP. Lo ZIP deve contenere le cartelle text_encoder, tokenizer, unet, vae_encoder e vae_decoder al livello superiore. SDXL richiede anche text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">Per le foto, prova RealVis 5.1, epiCRealism, AbsoluteReality o ChilloutMix. DreamShaper 8 funziona bene per le illustrazioni, Anything V5 e CuteYukiMix per gli anime e QteaMix per i personaggi chibi. Apri Modello attivo per scaricare un modello o importarne l\'archivio ZIP senza decomprimerlo. Per un modello Stable Diffusion personalizzato nel formato LiteRT, utilizza un archivio ZIP. Lo ZIP deve contenere le cartelle text_encoder, tokenizer, unet, vae_encoder e vae_decoder al livello superiore. SDXL richiede anche text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">Scegli Crea un\'immagine. Inizia da 512 × 512 e descrivi la scena in inglese, ad esempio \"una capanna di legno in riva a un lago all\'alba\". Tocca Crea per visualizzare in anteprima il risultato.</string>
     <string name="help_tip_ai_diffusion_source">Seleziona un\'immagine di origine. Con FLUX o Qwen-Image, descrivi cosa modificare, ad esempio \"Change the red car to blue\". Con Stable Diffusion, Z-Image o Krea, descrivi il risultato e abbassa la forza del ridisegno per mantenere più dell\'originale. Rimuovi la foto per tornare a generare immagini dal testo.</string>
     <string name="help_tip_ai_diffusion_step_2">Apri una foto in Elabora immagini e scegli un modello Diffusione. Imposta i margini sui lati che desideri estendere. Lasciare vuoto il messaggio per continuare con lo sfondo. Scegli PowerPaint v1 o SDXL Inpainting oppure attiva PowerPaint v2.1 per un modello SD 1.5 compatibile. Scorri l\'interruttore PowerPaint verso sinistra per importare o eliminare il componente aggiuntivo o verso destra per il collegamento per il download.</string>
@@ -10131,7 +10131,7 @@
     <string name="ai_process_images">Elaborare immagini</string>
     <string name="ai_process_images_sub">Migliora le foto, rimuovi sfondi o estendi i bordi di un\'immagine</string>
     <string name="sd_txt2img_sub">Genera un\'immagine dal testo o modifica una foto</string>
-    <string name="only_sd_models">Seleziona un archivio ZIP di un modello da questo elenco o un archivio compatibile Stable Diffusion ONNX</string>
+    <string name="only_sd_models">Seleziona un archivio ZIP di un modello da questo elenco o un archivio compatibile Stable Diffusion LiteRT</string>
     <string name="sd_import_power_paint">Seleziona l\'archivio ZIP per il componente aggiuntivo %1$s</string>
     <string name="sd_content_blocked">L\'immagine generata è stata bloccata dal filtro NSFW</string>
     <string name="sd_source">Immagine di origine</string>

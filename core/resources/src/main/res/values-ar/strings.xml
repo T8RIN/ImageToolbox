@@ -1936,9 +1936,9 @@
     <string name="preparing">تحضير</string>
     <string name="active_model">نموذج نشط</string>
     <string name="failed_to_open_session">فشل فتح الجلسة</string>
-    <string name="only_onnx_models">يمكن استيراد نماذج .onnx/.ort فقط</string>
+    <string name="only_litert_models">يمكن فقط استيراد نماذج .tflite وأرشيفات Stable Diffusion ZIP المتوافقة</string>
     <string name="import_model">استورد نموذج</string>
-    <string name="import_model_sub">استورد نموذج onnx مخصّص لمزيد من الاستخدام، يتم قبول نماذج onnx/ort فقط، ويدعم جميع المتغيرات المشابهة لـ esrgan تقريبًا</string>
+    <string name="import_model_sub">حدد ملف .tflite أو أرشيف Stable Diffusion ZIP متوافق. يتم دعم معظم متغيرات ESRGAN</string>
     <string name="imported_models">نماذج مستوردة</string>
     <string name="model_scunet_color_15_fp16">الضوضاء العامة والصور الملونة</string>
     <string name="model_scunet_color_25_fp16">الضوضاء العامة، الصور الملونة، أقوى</string>
@@ -2322,7 +2322,7 @@
     <string name="debug_menu">قائمة التصحيح</string>
     <string name="debug_menu_sub">قائمة لاختبار وظائف التطبيق، وليس المقصود أن تظهر في إصدار الإنتاج</string>
     <string name="provider">مزود</string>
-    <string name="download_paddle_ocr_description">يتطلب PaddleOCR نماذج ONNX إضافية على جهازك. هل تريد تنزيل بيانات %1$s؟</string>
+    <string name="download_paddle_ocr_description">يتطلب PaddleOCR نماذج LiteRT إضافية على جهازك. هل تريد تنزيل بيانات %1$s؟</string>
     <string name="paddle_ocr_model_universal">عالمي</string>
     <string name="paddle_ocr_model_korean">كوري</string>
     <string name="paddle_ocr_model_latin">اللاتينية</string>
@@ -2793,7 +2793,7 @@
     <string name="help_tip_ai_models_title">اختيار نموذج الذكاء الاصطناعي</string>
     <string name="help_tip_ai_models_subtitle">اختر نموذجًا حسب نوع الصورة والعيب بدلاً من اختيار النموذج الأكبر أولاً</string>
     <string name="help_tip_ai_models_page_title">مطابقة النموذج للضرر</string>
-    <string name="help_tip_ai_models_description">يمكن لأدوات الذكاء الاصطناعي تنزيل أو استيراد نماذج ONNX/ORT المختلفة، ويتم تدريب كل نموذج على نوع معين من المشكلات. قد يؤدي نموذج كتل JPEG، أو تنظيف خط الرسوم المتحركة، أو تقليل الضوضاء، أو إزالة الخلفية، أو التلوين، أو رفع المستوى إلى نتائج أسوأ عند استخدامه على نوع صورة خاطئ.</string>
+    <string name="help_tip_ai_models_description">يمكن لأدوات الذكاء الاصطناعي تنزيل أو استيراد نماذج LiteRT المختلفة، ويتم تدريب كل نموذج على نوع معين من المشكلات. قد يؤدي نموذج كتل JPEG، أو تنظيف خط الرسوم المتحركة، أو تقليل الضوضاء، أو إزالة الخلفية، أو التلوين، أو رفع المستوى إلى نتائج أسوأ عند استخدامه على نوع صورة خاطئ.</string>
     <string name="help_tip_setting_hugging_face_host_description">اختر المضيف المستخدم للتنزيلات من Hugging Face، بما في ذلك النماذج المدعومة ومجموعة الخطوط الإضافية.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">افتح الإعدادات ← السلوك ← مضيف Hugging Face وأدخل اسم المضيف المرآة، على سبيل المثال hf-mirror.com. أكد وحاول التنزيل مرة أخرى.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">استخدم إعادة التعيين في مربع حوار المضيف للتنزيل من huggingface.co مرة أخرى.</string>
@@ -2801,7 +2801,7 @@
     <string name="help_tip_ai_models_step_2">ابدأ بنموذج أصغر أو أكثر تحديدًا عند اختبار نوع صورة جديد، ثم قارنه بالنماذج الأثقل فقط إذا لم تكن النتيجة جيدة بما فيه الكفاية.</string>
     <string name="help_tip_ai_models_step_3">احتفظ فقط بالنماذج التي تستخدمها بالفعل، لأن النماذج التي تم تنزيلها واستيرادها يمكن أن تشغل مساحة تخزين ملحوظة.</string>
     <string name="help_tip_ai_models_page_2_title">فهم الأسر النموذجية</string>
-    <string name="help_tip_ai_models_page_2_description">غالبًا ما تشير أسماء النماذج إلى هدفها: نماذج بنمط RealESRGAN راقية، ونماذج SCUnet وFBCNN تعمل على تنظيف الضوضاء أو الضغط، ونماذج الخلفية تنشئ أقنعة، وتضيف أدوات التلوين اللون إلى مدخلات التدرج الرمادي. يمكن أن تكون النماذج المخصصة المستوردة قوية، ولكن يجب أن تتطابق مع شكل الإدخال/الإخراج المتوقع وتستخدم تنسيق ONNX أو ORT المدعوم.</string>
+    <string name="help_tip_ai_models_page_2_description">غالبًا ما تشير أسماء النماذج إلى هدفها: نماذج بنمط RealESRGAN راقية، ونماذج SCUnet وFBCNN تعمل على تنظيف الضوضاء أو الضغط، ونماذج الخلفية تنشئ أقنعة، وتضيف أدوات التلوين اللون إلى مدخلات التدرج الرمادي. يمكن أن تكون النماذج المخصصة المستوردة قوية، ولكن يجب أن تتطابق مع شكل الإدخال/الإخراج المتوقع وتستخدم تنسيق LiteRT المدعوم.</string>
     <string name="help_tip_ai_models_page_2_step_1">استخدم أدوات رفع المستوى عندما تحتاج إلى المزيد من وحدات البكسل، وأجهزة تقليل الضوضاء عندما تكون الصورة محببة، ومزيلات العناصر عندما تكون الكتل المضغوطة أو النطاقات هي المشكلة الرئيسية.</string>
     <string name="help_tip_ai_models_page_2_step_2">استخدم نماذج الخلفية فقط لفصل الموضوع؛ فهي ليست مثل إزالة الكائنات العامة أو تحسين الصورة.</string>
     <string name="help_tip_ai_models_page_2_step_3">قم باستيراد النماذج المخصصة فقط من المصادر التي تثق بها واختبرها على صورة صغيرة قبل استخدام الملفات المهمة.</string>
@@ -5532,7 +5532,7 @@
     <string name="procedural_dampening">التلطيف</string>
     <string name="random_color_dispersion">تشتت اللون العشوائي</string>
     <string name="lama_model_link">تحميل نموذج لاما</string>
-    <string name="only_lama_onnx_model">يمكن استيراد نماذج .onnx LaMa فقط</string>
+    <string name="only_lama_litert_model">يمكن استيراد نماذج .tflite LaMa فقط</string>
     <string name="delete_lama_model_sub">هل تريد حذف نموذج LaMa؟ ويمكنك تنزيله أو استيراده مرة أخرى لاحقًا</string>
     <string name="crop_preset_summary">الهوامش: يسار %1$d%%، أعلى %2$d%%، يمين %3$d%%، أسفل %4$d%%</string>
     <string name="crop_presets">الإعدادات المسبقة للمحاصيل</string>
@@ -10126,7 +10126,7 @@
     <string name="image_smoothing_sub">حواف بكسل ناعمة عند تكبير الصور أو تغيير حجمها</string>
     <string name="help_tip_ai_diffusion_title">إنشاء وتحرير وتوسيع الصور</string>
     <string name="help_tip_ai_diffusion_subtitle">قم بإنشاء صورة أو إعادة رسمها أو توسيع حوافها</string>
-    <string name="help_tip_ai_diffusion_description">بالنسبة للصور، جرّب RealVis 5.1، epiCRealism، AbsoluteReality أو ChilloutMix. DreamShaper 8 يعمل بشكل جيد مع الرسوم التوضيحية، Anything V5 و CuteYukiMix للأنمي، و QteaMix لشخصيات تشيبي. افتح النموذج النشط لتنزيل نموذج أو استيراد أرشيف ZIP الخاص به دون تفريغه. للحصول على نموذج Stable Diffusion مخصص بتنسيق ONNX، استخدم أرشيف ZIP. يجب أن يحتوي ملف ZIP على المجلدات text_encoder وtokenizer وunet وvae_encoder وvae_decoder في المستوى الأعلى. SDXL يتطلب أيضًا text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">بالنسبة للصور، جرّب RealVis 5.1، epiCRealism، AbsoluteReality أو ChilloutMix. DreamShaper 8 يعمل بشكل جيد مع الرسوم التوضيحية، Anything V5 و CuteYukiMix للأنمي، و QteaMix لشخصيات تشيبي. افتح النموذج النشط لتنزيل نموذج أو استيراد أرشيف ZIP الخاص به دون تفريغه. للحصول على نموذج Stable Diffusion مخصص بتنسيق LiteRT، استخدم أرشيف ZIP. يجب أن يحتوي ملف ZIP على المجلدات text_encoder وtokenizer وunet وvae_encoder وvae_decoder في المستوى الأعلى. SDXL يتطلب أيضًا text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">اختر إنشاء صورة. ابدأ بحجم 512 × 512 وقم بوصف المشهد باللغة الإنجليزية، على سبيل المثال \"كوخ خشبي بجانب البحيرة عند شروق الشمس\". اضغط على \"إنشاء\" لمعاينة النتيجة.</string>
     <string name="help_tip_ai_diffusion_source">حدد صورة المصدر. باستخدام FLUX أو Qwen-Image، قم بوصف ما يجب تغييره، على سبيل المثال \"Change the red car to blue\". باستخدام Stable Diffusion، Z-Image أو Krea، صِف النتيجة وقلّل قوة إعادة الرسم للاحتفاظ بالمزيد من النسخة الأصلية. أزل الصورة لتعود إلى إنشاء الصور من النص.</string>
     <string name="help_tip_ai_diffusion_step_2">افتح صورة في معالجة الصور واختر نموذج الانتشار. اضبط الهوامش على الجوانب التي تريد تمديدها. اترك المطالبة فارغة لمواصلة الخلفية. اختر PowerPaint v1 أو SDXL Inpainting، أو قم بتشغيل PowerPaint v2.1 للحصول على طراز SD 1.5 متوافق. اسحب مفتاح PowerPaint إلى اليسار لاستيراد الوظيفة الإضافية أو حذفها، أو إلى اليمين للحصول على رابط التنزيل.</string>
@@ -10135,7 +10135,7 @@
     <string name="ai_process_images">صور العملية</string>
     <string name="ai_process_images_sub">قم بتحسين الصور أو إزالة الخلفيات أو توسيع حواف الصورة</string>
     <string name="sd_txt2img_sub">إنشاء صورة من النص أو تحرير الصورة</string>
-    <string name="only_sd_models">حدد أرشيف ZIP لنموذج من هذه القائمة أو أرشيف Stable Diffusion ONNX متوافق</string>
+    <string name="only_sd_models">حدد أرشيف ZIP لنموذج من هذه القائمة أو أرشيف Stable Diffusion LiteRT متوافق</string>
     <string name="sd_import_power_paint">حدد أرشيف ZIP للوظيفة الإضافية %1$s</string>
     <string name="sd_content_blocked">تم حظر الصورة التي تم إنشاؤها بواسطة مرشح NSFW</string>
     <string name="sd_source">صورة المصدر</string>

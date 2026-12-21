@@ -1936,9 +1936,9 @@
     <string name="preparing">Príprava</string>
     <string name="active_model">Aktívny model</string>
     <string name="failed_to_open_session">Nepodarilo sa otvoriť reláciu</string>
-    <string name="only_onnx_models">Importovať je možné iba modely .onnx/.ort</string>
+    <string name="only_litert_models">Importovať je možné iba modely .tflite a kompatibilné archívy ZIP Stable Diffusion</string>
     <string name="import_model">Importovať model</string>
-    <string name="import_model_sub">Importujte vlastný model onnx na ďalšie použitie, akceptované sú iba modely onnx/ort, podporuje takmer všetky varianty podobné esrgan</string>
+    <string name="import_model_sub">Vyberte súbor .tflite alebo kompatibilný archív ZIP Stable Diffusion. Väčšina variantov ESRGAN je podporovaná</string>
     <string name="imported_models">Importované modely</string>
     <string name="model_scunet_color_15_fp16">Všeobecný hluk, farebné obrázky</string>
     <string name="model_scunet_color_25_fp16">Všeobecný šum, farebné obrázky, silnejšie</string>
@@ -2320,7 +2320,7 @@
     <string name="debug_menu">Ponuka ladenia</string>
     <string name="debug_menu_sub">Ponuka na testovanie funkcií aplikácie, toto nie je určené na zobrazenie v produkčnom vydaní</string>
     <string name="provider">Poskytovateľ</string>
-    <string name="download_paddle_ocr_description">PaddleOCR vyžaduje na vašom zariadení ďalšie modely ONNX. Chcete stiahnuť %1$s údaje?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR vyžaduje na vašom zariadení ďalšie modely LiteRT. Chcete stiahnuť %1$s údaje?</string>
     <string name="paddle_ocr_model_universal">Univerzálny</string>
     <string name="paddle_ocr_model_korean">kórejský</string>
     <string name="paddle_ocr_model_latin">latinčina</string>
@@ -2796,7 +2796,7 @@
     <string name="help_tip_ai_models_title">Výber modelu AI</string>
     <string name="help_tip_ai_models_subtitle">Vyberte si model podľa typu obrázka a chyby namiesto toho, aby ste najskôr vybrali ten najväčší</string>
     <string name="help_tip_ai_models_page_title">Priraďte model k poškodeniu</string>
-    <string name="help_tip_ai_models_description">Nástroje AI dokážu stiahnuť alebo importovať rôzne modely ONNX/ORT a každý model je vyškolený na konkrétny druh problému. Model pre bloky JPEG, vyčistenie línií anime, odstránenie šumu, odstránenie pozadia, zafarbenie alebo prevzorkovanie môže priniesť horšie výsledky, ak sa použije na nesprávnom type obrázka.</string>
+    <string name="help_tip_ai_models_description">Nástroje AI dokážu stiahnuť alebo importovať rôzne modely LiteRT a každý model je vyškolený na konkrétny druh problému. Model pre bloky JPEG, vyčistenie línií anime, odstránenie šumu, odstránenie pozadia, zafarbenie alebo prevzorkovanie môže priniesť horšie výsledky, ak sa použije na nesprávnom type obrázka.</string>
     <string name="help_tip_setting_hugging_face_host_description">Vyberte hostiteľa používaného na sťahovanie z Hugging Face, vrátane podporovaných modelov a ďalšej kolekcie písiem.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Otvorte Nastavenia → Správanie → Hostiteľ Hugging Face a zadajte adresu zrkadla, napríklad hf-mirror.com. Potvrďte a skúste sťahovanie znova.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Na opätovné stiahnutie z huggingface.co použite Reset v hostiteľskom dialógovom okne.</string>
@@ -2805,7 +2805,7 @@
     <string name="help_tip_ai_models_step_2">Pri testovaní nového typu obrázka začnite s menším alebo špecifickejším modelom a potom porovnávajte s ťažšími modelmi iba v prípade, že výsledok nie je dostatočne dobrý.</string>
     <string name="help_tip_ai_models_step_3">Ponechajte si iba modely, ktoré skutočne používate, pretože stiahnuté a importované modely môžu zaberať značné množstvo úložného priestoru.</string>
     <string name="help_tip_ai_models_page_2_title">Pochopte modelové rodiny</string>
-    <string name="help_tip_ai_models_page_2_description">Názvy modelov často napovedajú o ich cieli: modely v štýle RealESRGAN upscale, modely SCUNet a FBCNN vyčistia šum alebo kompresiu, modely na pozadí vytvárajú masky a kolorizéry pridávajú farbu vstupu v odtieňoch sivej. Importované vlastné modely môžu byť výkonné, ale mali by zodpovedať očakávanému tvaru vstupu/výstupu a používať podporovaný formát ONNX alebo ORT.</string>
+    <string name="help_tip_ai_models_page_2_description">Názvy modelov často napovedajú o ich cieli: modely v štýle RealESRGAN upscale, modely SCUNet a FBCNN vyčistia šum alebo kompresiu, modely na pozadí vytvárajú masky a kolorizéry pridávajú farbu vstupu v odtieňoch sivej. Importované vlastné modely môžu byť výkonné, ale mali by zodpovedať očakávanému tvaru vstupu/výstupu a používať podporovaný formát LiteRT.</string>
     <string name="help_tip_ai_models_page_2_step_1">Použite upscalers, keď potrebujete viac pixelov, potlačenie šumu, keď je obraz zrnitý, a odstraňovače artefaktov, keď sú hlavným problémom kompresné bloky alebo pruhy.</string>
     <string name="help_tip_ai_models_page_2_step_2">Modely pozadia používajte len na oddelenie objektov; nie sú rovnaké ako všeobecné odstránenie objektu alebo vylepšenie obrazu.</string>
     <string name="help_tip_ai_models_page_2_step_3">Importujte vlastné modely iba zo zdrojov, ktorým dôverujete, a pred použitím dôležitých súborov ich otestujte na malom obrázku.</string>
@@ -5541,7 +5541,7 @@
     <string name="procedural_dampening">Tlmenie</string>
     <string name="random_color_dispersion">Náhodná disperzia farieb</string>
     <string name="lama_model_link">Stiahnite si model LaMa</string>
-    <string name="only_lama_onnx_model">Importovať je možné iba modely .onnx LaMa</string>
+    <string name="only_lama_litert_model">Importovať je možné iba modely .tflite LaMa</string>
     <string name="delete_lama_model_sub">Odstrániť model LaMa? Neskôr si ho môžete stiahnuť alebo importovať znova</string>
     <string name="crop_preset_summary">Okraje: vľavo %1$d%%, hore %2$d%%, vpravo %3$d%%, dole %4$d%%</string>
     <string name="crop_presets">Predvoľby orezania</string>
@@ -10120,7 +10120,7 @@
     <string name="play_services_unavailable">Modul Google Play sa nepodarilo načítať. Niektoré funkcie môžu byť nedostupné. Stále môžete skenovať dokumenty pomocou vstavaného skenera.</string>
     <string name="help_tip_ai_diffusion_title">Vytvárajte, upravujte a rozširujte obrázky</string>
     <string name="help_tip_ai_diffusion_subtitle">Vytvorte obrázok, prekreslite fotografiu alebo predĺžte jej okraje</string>
-    <string name="help_tip_ai_diffusion_description">Pre fotografie skúste RealVis 5.1, epiCRealism, AbsoluteReality alebo ChilloutMix. DreamShaper 8 funguje dobre pre ilustrácie, Anything V5 a CuteYukiMix pre anime a QteaMix pre postavy chibi. Otvorte aktívny model a stiahnite si model alebo importujte jeho archív ZIP bez jeho rozbalenia. Pre vlastný model Stable Diffusion vo formáte ONNX použite archív ZIP. ZIP musí obsahovať priečinky text_encoder, tokenizer, unet, vae_encoder a vae_decoder na najvyššej úrovni. SDXL tiež vyžaduje text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">Pre fotografie skúste RealVis 5.1, epiCRealism, AbsoluteReality alebo ChilloutMix. DreamShaper 8 funguje dobre pre ilustrácie, Anything V5 a CuteYukiMix pre anime a QteaMix pre postavy chibi. Otvorte aktívny model a stiahnite si model alebo importujte jeho archív ZIP bez jeho rozbalenia. Pre vlastný model Stable Diffusion vo formáte LiteRT použite archív ZIP. ZIP musí obsahovať priečinky text_encoder, tokenizer, unet, vae_encoder a vae_decoder na najvyššej úrovni. SDXL tiež vyžaduje text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">Vyberte Vytvoriť obrázok. Začnite na 512 × 512 a popíšte scénu v angličtine, napríklad „drevená chatka pri jazere pri východe slnka“. Klepnutím na Vytvoriť zobrazíte ukážku výsledku.</string>
     <string name="help_tip_ai_diffusion_source">Vyberte zdrojový obrázok. Pomocou FLUX alebo Qwen-Image opíšte, čo sa má zmeniť, napríklad „Change the red car to blue“. Pomocou Stable Diffusion, Z-Image alebo Krea opíšte výsledok a znížte silu prekreslenia, aby ste zachovali viac z originálu. Ak chcete znova vytvárať obrázky z textu, odstráňte fotografiu.</string>
     <string name="help_tip_ai_diffusion_step_2">Otvorte fotografiu v aplikácii Process images a vyberte model Diffusion. Nastavte okraje na stranách, ktoré chcete predĺžiť. Ak chcete pokračovať v pozadí, nechajte výzvu prázdnu. Vyberte PowerPaint v1 alebo SDXL Inpainting alebo zapnite PowerPaint v2.1 pre kompatibilný model SD 1.5. Potiahnutím prepínača PowerPaint doľava importujete alebo vymažete doplnok, alebo doprava pre odkaz na stiahnutie.</string>
@@ -10133,7 +10133,7 @@
     <string name="ai_process_images">Spracovať obrázky</string>
     <string name="ai_process_images_sub">Vylepšite fotografie, odstráňte pozadie alebo predĺžte okraje obrázka</string>
     <string name="sd_txt2img_sub">Vytvorte obrázok z textu alebo upravte fotografiu</string>
-    <string name="only_sd_models">Vyberte archív ZIP modelu z tohto zoznamu alebo kompatibilný archív Stable Diffusion ONNX</string>
+    <string name="only_sd_models">Vyberte archív ZIP modelu z tohto zoznamu alebo kompatibilný archív Stable Diffusion LiteRT</string>
     <string name="sd_import_power_paint">Vyberte archív ZIP pre doplnok %1$s</string>
     <string name="sd_content_blocked">Vygenerovaný obrázok bol zablokovaný filtrom NSFW</string>
     <string name="sd_source">Zdrojový obrázok</string>

@@ -1941,9 +1941,9 @@
     <string name="preparing">Preparando</string>
     <string name="active_model">Modelo ativo</string>
     <string name="failed_to_open_session">Falha ao abrir sessão</string>
-    <string name="only_onnx_models">Apenas modelos .onnx/.ort podem ser importados</string>
+    <string name="only_litert_models">Somente modelos .tflite e arquivos ZIP de Stable Diffusion compatíveis podem ser importados</string>
     <string name="import_model">Importar modelo</string>
-    <string name="import_model_sub">Importar o modelo ONNX personalizado para uso posterior. Somente modelos ONNX/ORT são aceitos, com suporte para quase todas as variantes semelhantes ao ESRGAN</string>
+    <string name="import_model_sub">Selecione um arquivo .tflite ou um arquivo ZIP de Stable Diffusion compatível. A maioria das variantes do ESRGAN é compatível</string>
     <string name="imported_models">Modelos Importados</string>
     <string name="model_scunet_color_15_fp16">Ruído geral, imagens coloridas</string>
     <string name="model_scunet_color_25_fp16">Ruído geral, imagens coloridas, mais forte</string>
@@ -2318,7 +2318,7 @@
     <string name="debug_menu">Menu de depuração</string>
     <string name="debug_menu_sub">Menu para testar funções do aplicativo. Não se destina a aparecer na versão de produção</string>
     <string name="provider">Provedor</string>
-    <string name="download_paddle_ocr_description">PaddleOCR requer modelos ONNX adicionais em seu dispositivo. Deseja fazer download de dados de %1$s?</string>
+    <string name="download_paddle_ocr_description">PaddleOCR requer modelos LiteRT adicionais em seu dispositivo. Deseja fazer download de dados de %1$s?</string>
     <string name="paddle_ocr_model_universal">Universal</string>
     <string name="paddle_ocr_model_korean">coreano</string>
     <string name="paddle_ocr_model_latin">Latim</string>
@@ -2794,7 +2794,7 @@
     <string name="help_tip_ai_models_title">Escolha do modelo de IA</string>
     <string name="help_tip_ai_models_subtitle">Escolha um modelo por tipo de imagem e defeito em vez de escolher primeiro o maior</string>
     <string name="help_tip_ai_models_page_title">Combine o modelo com o dano</string>
-    <string name="help_tip_ai_models_description">As ferramentas AI podem baixar ou importar diferentes modelos ONNX/ORT, e cada modelo é treinado para um tipo específico de problema. Um modelo para blocos JPEG, limpeza de linha de anime, remoção de ruído, remoção de fundo, colorização ou aumento de escala pode produzir resultados piores quando usado no tipo de imagem errado.</string>
+    <string name="help_tip_ai_models_description">As ferramentas AI podem baixar ou importar diferentes modelos LiteRT, e cada modelo é treinado para um tipo específico de problema. Um modelo para blocos JPEG, limpeza de linha de anime, remoção de ruído, remoção de fundo, colorização ou aumento de escala pode produzir resultados piores quando usado no tipo de imagem errado.</string>
     <string name="help_tip_setting_hugging_face_host_description">Escolha o host usado para downloads do Hugging Face, incluindo modelos suportados e a coleção de fontes adicional.</string>
     <string name="help_tip_setting_hugging_face_host_step_1">Abra Configurações → Comportamento → Host do Hugging Face e insira o endereço do servidor espelho, por exemplo hf-mirror.com. Confirme e tente o download novamente.</string>
     <string name="help_tip_setting_hugging_face_host_step_2">Use Redefinir na caixa de diálogo do host para fazer download de huggingface.co novamente.</string>
@@ -2803,7 +2803,7 @@
     <string name="help_tip_ai_models_step_2">Comece com um modelo menor ou mais específico ao testar um novo tipo de imagem e compare com modelos mais pesados somente se o resultado não for bom o suficiente.</string>
     <string name="help_tip_ai_models_step_3">Mantenha apenas os modelos que você realmente usa, pois os modelos baixados e importados podem ocupar um espaço de armazenamento considerável.</string>
     <string name="help_tip_ai_models_page_2_title">Compreenda as famílias modelo</string>
-    <string name="help_tip_ai_models_page_2_description">Os nomes dos modelos geralmente sugerem seu alvo: modelos de estilo RealESRGAN sofisticados, modelos SCUNet e FBCNN limpam ruído ou compactação, modelos de fundo criam máscaras e colorizadores adicionam cor à entrada em escala de cinza. Os modelos personalizados importados podem ser poderosos, mas devem corresponder ao formato de entrada/saída esperado e usar o formato ONNX ou ORT compatível.</string>
+    <string name="help_tip_ai_models_page_2_description">Os nomes dos modelos geralmente sugerem seu alvo: modelos de estilo RealESRGAN sofisticados, modelos SCUNet e FBCNN limpam ruído ou compactação, modelos de fundo criam máscaras e colorizadores adicionam cor à entrada em escala de cinza. Os modelos personalizados importados podem ser poderosos, mas devem corresponder ao formato de entrada/saída esperado e usar o formato LiteRT compatível.</string>
     <string name="help_tip_ai_models_page_2_step_1">Use upscalers quando precisar de mais pixels, denoisers quando a imagem estiver granulada e removedores de artefatos quando blocos de compactação ou faixas forem o problema principal.</string>
     <string name="help_tip_ai_models_page_2_step_2">Use modelos de fundo apenas para separação de assuntos; eles não são iguais à remoção geral de objetos ou ao aprimoramento de imagens.</string>
     <string name="help_tip_ai_models_page_2_step_3">Importe modelos personalizados apenas de fontes confiáveis e teste-os em uma imagem pequena antes de usar arquivos importantes.</string>
@@ -5539,7 +5539,7 @@
     <string name="procedural_dampening">Amortecimento</string>
     <string name="random_color_dispersion">Dispersão de cores aleatórias</string>
     <string name="lama_model_link">Baixe o modelo LaMa</string>
-    <string name="only_lama_onnx_model">Somente modelos .onnx LaMa podem ser importados</string>
+    <string name="only_lama_litert_model">Somente modelos .tflite LaMa podem ser importados</string>
     <string name="delete_lama_model_sub">Excluir o modelo LaMa? Você pode baixá-lo ou importá-lo novamente mais tarde</string>
     <string name="crop_preset_summary">Margens: esquerda %1$d%%, superior %2$d%%, direita %3$d%%, inferior %4$d%%</string>
     <string name="crop_presets">Predefinições de corte</string>
@@ -10122,7 +10122,7 @@
     <string name="play_services_unavailable">Não foi possível carregar um módulo do Google Play. Alguns recursos podem estar indisponíveis. Você ainda pode digitalizar documentos com o scanner integrado.</string>
     <string name="help_tip_ai_diffusion_title">Crie, edite e amplie imagens</string>
     <string name="help_tip_ai_diffusion_subtitle">Crie uma imagem, redesenhe uma foto ou amplie suas bordas</string>
-    <string name="help_tip_ai_diffusion_description">Para fotos, tente RealVis 5.1, epiCRealism, AbsoluteReality ou ChilloutMix. DreamShaper 8 funciona bem para ilustrações, Anything V5 e CuteYukiMix para anime e QteaMix para personagens chibi. Abra o modelo ativo para baixar um modelo ou importar seu arquivo ZIP sem descompactá-lo. Para um modelo Stable Diffusion personalizado no formato ONNX, use um arquivo ZIP. O ZIP deve conter as pastas text_encoder, tokenizer, unet, vae_encoder e vae_decoder no nível superior. SDXL também requer text_encoder_2.</string>
+    <string name="help_tip_ai_diffusion_description">Para fotos, tente RealVis 5.1, epiCRealism, AbsoluteReality ou ChilloutMix. DreamShaper 8 funciona bem para ilustrações, Anything V5 e CuteYukiMix para anime e QteaMix para personagens chibi. Abra o modelo ativo para baixar um modelo ou importar seu arquivo ZIP sem descompactá-lo. Para um modelo Stable Diffusion personalizado no formato LiteRT, use um arquivo ZIP. O ZIP deve conter as pastas text_encoder, tokenizer, unet, vae_encoder e vae_decoder no nível superior. SDXL também requer text_encoder_2.</string>
     <string name="help_tip_ai_diffusion_step_1">Escolha Criar uma imagem. Comece em 512 × 512 e descreva a cena em inglês, por exemplo “uma cabana de madeira perto de um lago ao nascer do sol”. Toque em Criar para visualizar o resultado.</string>
     <string name="help_tip_ai_diffusion_source">Selecione uma imagem de origem. Com FLUX ou Qwen-Image, descreva o que alterar, por exemplo “Change the red car to blue”. Com Stable Diffusion, Z-Image ou Krea, descreva o resultado e diminua a força de redesenho para manter mais do original. Remova a foto para gerar a partir do texto novamente.</string>
     <string name="help_tip_ai_diffusion_step_2">Abra uma foto em Processar imagens e escolha um modelo de Difusão. Defina as margens nos lados que deseja estender. Deixe o prompt em branco para continuar o plano de fundo. Escolha PowerPaint v1 ou SDXL Inpainting ou ative o PowerPaint v2.1 para um modelo SD 1.5 compatível. Deslize o botão PowerPaint para a esquerda para importar ou excluir o complemento ou para a direita para obter o link de download.</string>
@@ -10131,7 +10131,7 @@
     <string name="ai_process_images">Processar imagens</string>
     <string name="ai_process_images_sub">Aprimore fotos, remova fundos ou amplie as bordas de uma imagem</string>
     <string name="sd_txt2img_sub">Gere uma imagem a partir de texto ou edite uma foto</string>
-    <string name="only_sd_models">Selecione um arquivo ZIP de um modelo desta lista ou um arquivo Stable Diffusion ONNX compatível</string>
+    <string name="only_sd_models">Selecione um arquivo ZIP de um modelo desta lista ou um arquivo Stable Diffusion LiteRT compatível</string>
     <string name="sd_import_power_paint">Selecione o arquivo ZIP para o complemento %1$s</string>
     <string name="sd_content_blocked">A imagem gerada foi bloqueada pelo filtro NSFW</string>
     <string name="sd_source">Imagem de origem</string>
