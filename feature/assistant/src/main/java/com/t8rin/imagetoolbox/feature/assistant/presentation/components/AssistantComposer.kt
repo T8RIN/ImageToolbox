@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.assistant.presentation.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -162,7 +163,9 @@ internal fun AssistantComposer(
                 Icon(Icons.Rounded.Add, stringResource(R.string.add_image))
             }
             Spacer(Modifier.weight(1f))
-            if (showGameButton) {
+            AnimatedVisibility(
+                visible = showGameButton
+            ) {
                 EnhancedIconButton(
                     onClick = onToggleGame,
                     containerColor = if (showGame) {
