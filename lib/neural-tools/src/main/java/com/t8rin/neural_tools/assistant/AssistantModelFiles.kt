@@ -62,8 +62,8 @@ internal class AssistantModelFiles private constructor(
                 ),
                 ModelFiles.Model(
                     name = "model.onnx",
-                    size = 300_036L,
-                    sha256 = "065babb582852ec304189a4fcb0983276541c95b1144425772756224cb638c64"
+                    size = 300_306L,
+                    sha256 = "2846c9711105af90def4e9d674ab8eeb0ee18f4562da00d9181ca94680aae20c"
                 ),
                 ModelFiles.Model(
                     name = "model.onnx.data",
@@ -88,8 +88,8 @@ internal class AssistantModelFiles private constructor(
                 ),
                 ModelFiles.Model(
                     name = "model.onnx",
-                    size = 300_435L,
-                    sha256 = "a7b541ad764a6ba46af745e70f5bca2840dbd191f2cc05e5832a638b1a45f675"
+                    size = 300_705L,
+                    sha256 = "618922e473f3ac10a63ff628fa186a024ec191bad46169dcba490e44718651ab"
                 ),
                 ModelFiles.Model(
                     name = "model.onnx.data",
@@ -118,13 +118,13 @@ internal class AssistantModelFiles private constructor(
                 ),
                 ModelFiles.Model(
                     name = "model.onnx",
-                    size = 385_431L,
-                    sha256 = "6545b844d3d024003d8236ebb6eee7a2102354512215c113fca1371edc66774f"
+                    size = 387_079L,
+                    sha256 = "2d27705d71e9db11f0a7935b6ae09c12ab4815b74665db6c0ea92522a9076d84"
                 ),
                 ModelFiles.Model(
                     name = "model.onnx.data",
-                    size = 4_373_413_888L,
-                    sha256 = "041b11dd4e54f34e42a64cf59e8be3b940e3f28b08e95aa7b4111cdb2a97e59d"
+                    size = 5_083_136_000L,
+                    sha256 = "8152545a5dd6486859bb903b265d7f4077423c22124554a559a585865fe1801e"
                 )
             )
         )
