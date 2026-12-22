@@ -25,6 +25,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.ReviewHandler
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.PlayServicesDialog
 import com.t8rin.imagetoolbox.core.ui.widget.sheets.ProcessImagesPreferenceSheet
 import com.t8rin.imagetoolbox.core.ui.widget.sheets.UpdateSheet
+import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.ModelMigrationDialog
 import com.t8rin.imagetoolbox.feature.root.presentation.components.dialogs.AppExitDialog
 import com.t8rin.imagetoolbox.feature.root.presentation.components.dialogs.EditPresetsSheet
 import com.t8rin.imagetoolbox.feature.root.presentation.components.dialogs.FirstLaunchSetupDialog
@@ -106,6 +107,8 @@ internal fun RootDialogs(component: RootComponent) {
         onDismiss = component::hideTelegramGroupDialog,
         onRedirected = component::registerTelegramGroupOpen
     )
+
+    ModelMigrationDialog()
 
     SuccessRestoreBackupToastHandler(component)
 
