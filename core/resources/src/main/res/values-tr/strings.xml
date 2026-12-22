@@ -1942,6 +1942,7 @@
     <string name="active_model">Aktif Model</string>
     <string name="failed_to_open_session">Oturum açılamadı</string>
     <string name="only_litert_models">Yalnızca .tflite modelleri ve uyumlu Stable Diffusion ZIP arşivleri içe aktarılabilir</string>
+    <string name="litert_migration">Image Toolbox artık LiteRT kullanıyor. Yer açmak için eski modeller kaldırıldı. Lütfen ihtiyacınız olan modelleri tekrar indirin.</string>
     <string name="import_model">Model içe aktar</string>
     <string name="import_model_sub">Bir .tflite dosyası veya uyumlu bir Stable Diffusion ZIP arşivi seçin. Çoğu ESRGAN çeşidi desteklenir</string>
     <string name="imported_models">İçeri Aktarılan Modeller</string>

@@ -2422,6 +2422,7 @@
     <string name="type_anime">Аниме</string>
     <string name="type_scans">Сканы</string>
     <string name="only_litert_models">Импортировать можно только модели .tflite и совместимые ZIP-архивы Stable Diffusion</string>
+    <string name="litert_migration">Image Toolbox теперь использует LiteRT. Старые модели удалены, чтобы освободить место. Скачайте нужные модели заново.</string>
     <string name="import_model">Импортировать модель</string>
     <string name="import_model_sub">Выберите файл .tflite или совместимый ZIP-архив Stable Diffusion. Поддерживается большинство моделей на основе ESRGAN</string>
     <string name="imported_models">Импортированные модели</string>

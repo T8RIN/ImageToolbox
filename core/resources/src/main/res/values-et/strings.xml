@@ -1937,6 +1937,7 @@
     <string name="active_model">Aktiivne mudel</string>
     <string name="failed_to_open_session">Seansi avamine ebaõnnestus</string>
     <string name="only_litert_models">Importida saab ainult .tflite mudeleid ja ühilduvaid Stable Diffusion ZIP-arhiive</string>
+    <string name="litert_migration">Image Toolbox kasutab nüüd LiteRT-i. Vanad mudelid eemaldati ruumi vabastamiseks. Laadige vajalikud mudelid uuesti alla.</string>
     <string name="import_model">Impordi mudel</string>
     <string name="import_model_sub">Valige .tflite-fail või ühilduv Stable Diffusion ZIP-arhiiv. Enamik ESRGANi variante on toetatud</string>
     <string name="imported_models">Imporditud mudelid</string>

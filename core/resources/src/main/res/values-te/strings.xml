@@ -1937,6 +1937,7 @@
     <string name="active_model">క్రియాశీల మోడల్</string>
     <string name="failed_to_open_session">సెషన్‌ను తెరవడం విఫలమైంది</string>
     <string name="only_litert_models">.tflite మోడల్‌లు మరియు అనుకూలమైన Stable Diffusion ZIP ఆర్కైవ్‌లు మాత్రమే దిగుమతి చేయబడతాయి</string>
+    <string name="litert_migration">Image Toolbox ఇప్పుడు LiteRTని ఉపయోగిస్తోంది. నిల్వ స్థలాన్ని ఖాళీ చేయడానికి పాత మోడల్‌లు తొలగించబడ్డాయి. మీకు అవసరమైన మోడల్‌లను మళ్లీ డౌన్‌లోడ్ చేసుకోండి.</string>
     <string name="import_model">దిగుమతి మోడల్</string>
     <string name="import_model_sub">.tflite ఫైల్‌ను లేదా అనుకూలమైన Stable Diffusion ZIP ఆర్కైవ్‌ను ఎంచుకోండి. చాలా ESRGAN వేరియంట్‌లకు మద్దతు ఉంది</string>
     <string name="imported_models">దిగుమతి చేసుకున్న మోడల్స్</string>

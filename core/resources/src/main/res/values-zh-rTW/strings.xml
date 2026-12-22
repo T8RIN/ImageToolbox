@@ -1937,6 +1937,7 @@
     <string name="active_model">主動模型</string>
     <string name="failed_to_open_session">無法開啟會話</string>
     <string name="only_litert_models">僅可匯入 .tflite 模型和相容的 Stable Diffusion ZIP 壓縮檔</string>
+    <string name="litert_migration">Image Toolbox 現已改用 LiteRT。為了釋出儲存空間，舊模型已移除。請重新下載所需的模型。</string>
     <string name="import_model">進口型號</string>
     <string name="import_model_sub">選擇 .tflite 檔案或相容的 Stable Diffusion ZIP 壓縮檔。支援大多數 ESRGAN 變體</string>
     <string name="imported_models">進口型號</string>

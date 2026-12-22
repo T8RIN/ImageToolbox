@@ -1937,6 +1937,7 @@
     <string name="active_model">செயலில் உள்ள மாதிரி</string>
     <string name="failed_to_open_session">அமர்வைத் திறக்க முடியவில்லை</string>
     <string name="only_litert_models">.tflite மாதிரிகள் மற்றும் இணக்கமான Stable Diffusion ZIP காப்பகங்களை மட்டுமே இறக்குமதி செய்ய முடியும்</string>
+    <string name="litert_migration">Image Toolbox இப்போது LiteRT ஐப் பயன்படுத்துகிறது. சேமிப்பிடத்தைக் காலி செய்ய பழைய மாதிரிகள் அகற்றப்பட்டன. உங்களுக்குத் தேவையான மாதிரிகளை மீண்டும் பதிவிறக்கவும்.</string>
     <string name="import_model">இறக்குமதி மாதிரி</string>
     <string name="import_model_sub">.tflite கோப்பு அல்லது இணக்கமான Stable Diffusion ZIP காப்பகத்தைத் தேர்ந்தெடுக்கவும். பெரும்பாலான ESRGAN வகைகள் ஆதரிக்கப்படுகின்றன</string>
     <string name="imported_models">இறக்குமதி செய்யப்பட்ட மாதிரிகள்</string>

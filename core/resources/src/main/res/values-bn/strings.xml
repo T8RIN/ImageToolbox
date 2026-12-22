@@ -1937,6 +1937,7 @@
     <string name="active_model">সক্রিয় মডেল</string>
     <string name="failed_to_open_session">সেশন খুলতে ব্যর্থ হয়েছে৷</string>
     <string name="only_litert_models">শুধুমাত্র .tflite মডেল এবং সামঞ্জস্যপূর্ণ Stable Diffusion ZIP সংরক্ষণাগার আমদানি করা যেতে পারে</string>
+    <string name="litert_migration">Image Toolbox এখন LiteRT ব্যবহার করে। জায়গা খালি করতে পুরোনো মডেলগুলো সরিয়ে দেওয়া হয়েছে। প্রয়োজনীয় মডেলগুলো আবার ডাউনলোড করুন।</string>
     <string name="import_model">আমদানি মডেল</string>
     <string name="import_model_sub">একটি .tflite ফাইল বা একটি সামঞ্জস্যপূর্ণ Stable Diffusion ZIP সংরক্ষণাগার নির্বাচন করুন৷ বেশিরভাগ ESRGAN রূপগুলি সমর্থিত</string>
     <string name="imported_models">আমদানিকৃত মডেল</string>

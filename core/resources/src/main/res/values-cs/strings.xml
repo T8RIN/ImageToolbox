@@ -1937,6 +1937,7 @@
     <string name="active_model">Aktivní model</string>
     <string name="failed_to_open_session">Otevření relace se nezdařilo</string>
     <string name="only_litert_models">Importovat lze pouze modely .tflite a kompatibilní archivy ZIP Stable Diffusion</string>
+    <string name="litert_migration">Image Toolbox nyní používá LiteRT. Staré modely byly odstraněny, aby se uvolnilo místo. Stáhněte si znovu potřebné modely.</string>
     <string name="import_model">Importovat model</string>
     <string name="import_model_sub">Vyberte soubor .tflite nebo kompatibilní archiv ZIP Stable Diffusion. Většina variant ESRGAN je podporována</string>
     <string name="imported_models">Importované modely</string>

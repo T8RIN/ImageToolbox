@@ -1937,6 +1937,7 @@
     <string name="active_model">Aktív modell</string>
     <string name="failed_to_open_session">Nem sikerült megnyitni a munkamenetet</string>
     <string name="only_litert_models">Csak .tflite modellek és kompatibilis Stable Diffusion ZIP archívumok importálhatók</string>
+    <string name="litert_migration">Az Image Toolbox mostantól a LiteRT-t használja. A régi modelleket eltávolították a hely felszabadítása érdekében. Kérjük, töltse le újra a szükséges modelleket.</string>
     <string name="import_model">Import modell</string>
     <string name="import_model_sub">Válasszon ki egy .tflite fájlt vagy egy kompatibilis Stable Diffusion ZIP archívumot. A legtöbb ESRGAN változat támogatott</string>
     <string name="imported_models">Importált modellek</string>

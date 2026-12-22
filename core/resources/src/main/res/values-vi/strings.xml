@@ -1937,6 +1937,7 @@
     <string name="active_model">Mô hình hoạt động</string>
     <string name="failed_to_open_session">Không mở được phiên</string>
     <string name="only_litert_models">Chỉ có thể nhập các mô hình .tflite và kho lưu trữ ZIP Stable Diffusion tương thích</string>
+    <string name="litert_migration">Image Toolbox hiện sử dụng LiteRT. Các mô hình cũ đã được xóa để giải phóng dung lượng. Vui lòng tải lại các mô hình bạn cần.</string>
     <string name="import_model">Mô hình nhập khẩu</string>
     <string name="import_model_sub">Chọn tệp .tflite hoặc kho lưu trữ ZIP Stable Diffusion tương thích. Hầu hết các biến thể ESRGAN đều được hỗ trợ</string>
     <string name="imported_models">Model nhập khẩu</string>

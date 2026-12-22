@@ -1944,6 +1944,7 @@
     <string name="active_model">Активна модель</string>
     <string name="failed_to_open_session">Не вдалося відкрити сеанс</string>
     <string name="only_litert_models">Можна імпортувати лише моделі .tflite та сумісні ZIP-архіви Stable Diffusion</string>
+    <string name="litert_migration">Image Toolbox тепер використовує LiteRT. Старі моделі прибрали, щоб звільнити місце. Завантажте потрібні моделі ще раз.</string>
     <string name="import_model">Імпорт моделі</string>
     <string name="import_model_sub">Виберіть файл .tflite або сумісний ZIP-архів Stable Diffusion. Підтримується більшість варіантів ESRGAN</string>
     <string name="imported_models">Імпортовані моделі</string>

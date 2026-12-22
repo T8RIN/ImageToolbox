@@ -1937,6 +1937,7 @@
     <string name="active_model">Aktiivinen malli</string>
     <string name="failed_to_open_session">Istunnon avaaminen epäonnistui</string>
     <string name="only_litert_models">Vain .tflite-malleja ja yhteensopivia Stable Diffusion ZIP -arkistoja voidaan tuoda</string>
+    <string name="litert_migration">Image Toolbox käyttää nyt LiteRT:tä. Vanhat mallit poistettiin tilan vapauttamiseksi. Lataa tarvitsemasi mallit uudelleen.</string>
     <string name="import_model">Tuo malli</string>
     <string name="import_model_sub">Valitse .tflite-tiedosto tai yhteensopiva Stable Diffusion ZIP -arkisto. Useimmat ESRGAN-versiot ovat tuettuja</string>
     <string name="imported_models">Tuodut mallit</string>

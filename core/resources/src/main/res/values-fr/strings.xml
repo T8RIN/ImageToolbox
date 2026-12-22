@@ -1937,6 +1937,7 @@
     <string name="active_model">Modèle actif</string>
     <string name="failed_to_open_session">Échec de l\'ouverture de la session</string>
     <string name="only_litert_models">Seuls les modèles .tflite et les archives ZIP Stable Diffusion compatibles peuvent être importés</string>
+    <string name="litert_migration">Image Toolbox utilise désormais LiteRT. Les anciens modèles ont été supprimés pour libérer de l\'espace. Veuillez télécharger à nouveau les modèles dont vous avez besoin.</string>
     <string name="import_model">Modèle d\'importation</string>
     <string name="import_model_sub">Sélectionnez un fichier .tflite ou une archive ZIP Stable Diffusion compatible. La plupart des variantes d\'ESRGAN sont prises en charge</string>
     <string name="imported_models">Modèles importés</string>

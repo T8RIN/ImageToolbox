@@ -1937,6 +1937,7 @@
     <string name="active_model">Активни модел</string>
     <string name="failed_to_open_session">Отварање сесије није успело</string>
     <string name="only_litert_models">Могу се увести само .tflite модели и компатибилне ZIP архиве модела Stable Diffusion</string>
+    <string name="litert_migration">Image Toolbox сада користи LiteRT. Стари модели су уклоњени да би се ослободио простор. Поново преузмите моделе који су вам потребни.</string>
     <string name="import_model">Увозни модел</string>
     <string name="import_model_sub">Изаберите .tflite датотеку или компатибилну ZIP архиву модела Stable Diffusion. Већина ESRGAN варијанти је подржана</string>
     <string name="imported_models">Увезени модели</string>

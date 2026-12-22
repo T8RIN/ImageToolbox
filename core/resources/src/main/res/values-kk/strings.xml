@@ -1937,6 +1937,7 @@
     <string name="active_model">Белсенді модель</string>
     <string name="failed_to_open_session">Сеанс ашылмады</string>
     <string name="only_litert_models">Тек .tflite үлгілері мен үйлесімді Stable Diffusion ZIP мұрағаттарын импорттауға болады</string>
+    <string name="litert_migration">Image Toolbox енді LiteRT технологиясын қолданады. Орын босату үшін ескі модельдер жойылды. Қажетті модельдерді қайта жүктеп алыңыз.</string>
     <string name="import_model">Импорт үлгісі</string>
     <string name="import_model_sub">.tflite файлын немесе үйлесімді Stable Diffusion ZIP мұрағатын таңдаңыз. ESRGAN нұсқаларының көпшілігіне қолдау көрсетіледі</string>
     <string name="imported_models">Импортталған үлгілер</string>

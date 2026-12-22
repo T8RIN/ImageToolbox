@@ -1940,6 +1940,7 @@
     <string name="active_model">启用模型</string>
     <string name="failed_to_open_session">会话打开失败</string>
     <string name="only_litert_models">仅可导入 .tflite 模型和兼容的 Stable Diffusion ZIP 压缩包</string>
+    <string name="litert_migration">Image Toolbox 现已改用 LiteRT。为释放存储空间，旧模型已被删除。请重新下载所需的模型。</string>
     <string name="import_model">导入模型</string>
     <string name="import_model_sub">选择 .tflite 文件或兼容的 Stable Diffusion ZIP 压缩包。支持大多数 ESRGAN 变体</string>
     <string name="imported_models">已导入的模型</string>

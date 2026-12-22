@@ -1937,6 +1937,7 @@
     <string name="active_model">דגם פעיל</string>
     <string name="failed_to_open_session">פתיחת ההפעלה נכשלה</string>
     <string name="only_litert_models">ניתן לייבא רק מודלים בפורמט .tflite וארכיוני ZIP תואמים של Stable Diffusion</string>
+    <string name="litert_migration">Image Toolbox משתמש כעת ב-LiteRT. המודלים הישנים הוסרו כדי לפנות מקום. יש להוריד מחדש את המודלים הדרושים.</string>
     <string name="import_model">דגם ייבוא</string>
     <string name="import_model_sub">בחר קובץ .tflite או ארכיון ZIP תואם של Stable Diffusion. רוב גרסאות ESRGAN נתמכות</string>
     <string name="imported_models">דגמים מיובאים</string>

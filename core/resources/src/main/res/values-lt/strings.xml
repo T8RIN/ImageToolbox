@@ -1937,6 +1937,7 @@
     <string name="active_model">Aktyvus modelis</string>
     <string name="failed_to_open_session">Nepavyko atidaryti seanso</string>
     <string name="only_litert_models">Galima importuoti tik .tflite modelius ir suderinamus Stable Diffusion ZIP archyvus</string>
+    <string name="litert_migration">Image Toolbox dabar naudoja „LiteRT“. Siekiant atlaisvinti vietos, seni modeliai pašalinti. Iš naujo atsisiųskite reikiamus modelius.</string>
     <string name="import_model">Importo modelis</string>
     <string name="import_model_sub">Pasirinkite .tflite failą arba suderinamą Stable Diffusion ZIP archyvą. Palaikoma dauguma ESRGAN variantų</string>
     <string name="imported_models">Importuoti modeliai</string>

@@ -1937,6 +1937,7 @@
     <string name="active_model">Aktibong modelo</string>
     <string name="failed_to_open_session">Nabigong buksan ang session</string>
     <string name="only_litert_models">Tanging mga .tflite na modelo at katugmang Stable Diffusion ZIP archive ang maaaring i-import</string>
+    <string name="litert_migration">Gumagamit na ngayon ang Image Toolbox ng LiteRT. Inalis ang mga lumang modelo para magbakante ng espasyo. Paki-download muli ang mga modelong kailangan mo.</string>
     <string name="import_model">Mag-import ng modelo</string>
     <string name="import_model_sub">Pumili ng .tflite file o isang katugmang Stable Diffusion ZIP archive. Karamihan sa mga variant ng ESRGAN ay sinusuportahan</string>
     <string name="imported_models">Mga na-import na Modelo</string>
