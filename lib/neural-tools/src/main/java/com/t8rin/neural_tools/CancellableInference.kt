@@ -18,6 +18,7 @@
 package com.t8rin.neural_tools
 
 import android.os.CancellationSignal
+import com.t8rin.litert.FloatModel
 import kotlinx.coroutines.suspendCancellableCoroutine
 import org.tensorflow.lite.Interpreter
 import java.io.File
@@ -41,6 +42,20 @@ suspend fun <T> withCancellableInference(
     runCatching { action(signal) }.onSuccess { result ->
         continuation.resume(result) { _, cancelled, _ -> onCancellation(cancelled) }
     }.onFailure(continuation::resumeWithException)
+}
+
+internal fun FloatModel.runCancellable(
+    signal: CancellationSignal?,
+    input: FloatArray,
+    shape: IntArray,
+    outputShape: IntArray,
+    vararg conditions: FloatArray
+): FloatArray = try {
+    signal?.setOnCancelListener(::cancel)
+    signal?.throwIfCanceled()
+    run(input, shape, outputShape, *conditions)
+} finally {
+    signal?.setOnCancelListener(null)
 }
 
 internal suspend fun Interpreter.runCancellable(

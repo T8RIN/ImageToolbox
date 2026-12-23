@@ -103,12 +103,12 @@ internal suspend fun TransformerPipeline.krea(
     start: Int
 ) = tensors {
     val length = tokens.size - 34
-    val embeddings = encodeText(tokens)
-    val text = open("transformer/text").use {
-        it.evaluate(
-            "x" to floats(embeddings, length, 12, 2560)
-        ).values("out")
-    }
+    val text = cachedText(tokens) {
+        val embeddings = encodeText(tokens)
+        open("transformer/text").use {
+            it.evaluate("x" to floats(embeddings, length, 12, 2560))
+        }
+    }.values("out")
     val positions = RotaryEmbedding(length + count)
     repeat(length) { positions.axis(0f, 64) }
     repeat(count) {
@@ -151,10 +151,12 @@ internal suspend fun TransformerPipeline.flux3(
 ) = tensors {
     val length = tokens.size
     val total = length + if (reference == null) count else 2 * count
-    val embeddings = encodeText(tokens)
-    val text = open("transformer/txt").use {
-        it.evaluate("x" to floats(embeddings, 1, length, 20480)).getValue("out")
-    }
+    val text = cachedText(tokens) {
+        val embeddings = encodeText(tokens)
+        open("transformer/txt").use {
+            it.evaluate("x" to floats(embeddings, 1, length, 20480))
+        }
+    }.getValue("out")
     val photo = reference?.let {
         open("transformer/image_cond").use { encoder ->
             encoder.evaluate("x" to floats(it, 1, count, 128)).getValue("out")

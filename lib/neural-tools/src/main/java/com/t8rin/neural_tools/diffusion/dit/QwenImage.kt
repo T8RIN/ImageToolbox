@@ -89,7 +89,7 @@ private suspend fun TransformerPipeline.encodeText(
     tokens: LongArray,
     offset: Int,
     rgb: FloatArray?
-): FloatArray = tensors {
+): Map<String, TransformerTensor> = tensors {
     val patches = count / 4
     val length = if (rgb == null) tokens.size else tokens.size + patches - 1
     val input = if (rgb == null) tokens else LongArray(length) {
@@ -148,7 +148,7 @@ private suspend fun TransformerPipeline.encodeText(
     val hidden = state.copyOfRange(PREFIX * DIM, state.size)
     keep(open("transformer/text_proj")).evaluate(
         "text_embeds" to floats(hidden, 1, length - PREFIX, DIM)
-    ).values("text_tokens")
+    )
 }
 
 private suspend fun TransformerPipeline.encodePhoto(rgb: FloatArray): FloatArray = tensors {
@@ -189,7 +189,10 @@ internal suspend fun TransformerPipeline.qwenImage(
     source: FloatArray?
 ): FloatArray {
     val image = tokens.indexOf(QwenTokenizer.IMAGE)
-    val text = encodeText(tokens, image, source)
+    val encoded = if (source == null) {
+        cachedText(tokens) { encodeText(tokens, image, null) }
+    } else encodeText(tokens, image, source)
+    val text = encoded.values("text_tokens")
     val offset = if (image < 0) -1 else image - PREFIX
     val reference = source?.let { encodePhoto(it) } ?: FloatArray(noise.size)
     tensors {

@@ -41,6 +41,17 @@ class AssistantSettingsTest {
     }
 
     @Test
+    fun gpuIsEnabledByDefaultAndIndependentOfModelSelection() {
+        assertTrue(emptyPreferences().settings().useGpu)
+
+        val preferences = mutablePreferencesOf(USE_GPU to false)
+        AssistantModel.entries.forEach { model ->
+            preferences[AI_ASSISTANT_MODEL_TYPE] = model.ordinal
+            assertFalse(preferences.settings().useGpu)
+        }
+    }
+
+    @Test
     fun storedModelsAndCompletedSetupAreRestored() {
         AssistantModel.entries.forEach { model ->
             val settings = mutablePreferencesOf(

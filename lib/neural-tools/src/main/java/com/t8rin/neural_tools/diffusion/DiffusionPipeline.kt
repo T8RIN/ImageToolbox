@@ -18,8 +18,10 @@
 package com.t8rin.neural_tools.diffusion
 
 import android.util.LruCache
+import com.t8rin.litert.FloatModel
 import com.t8rin.neural_tools.openLiteRtInterpreter
 import com.t8rin.neural_tools.runCancellable
+import com.t8rin.neural_tools.withCancellableInference
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import org.tensorflow.lite.Interpreter
@@ -44,6 +46,16 @@ internal class DiffusionPipeline(
         file = folder.resolve("$name/model.tflite"),
         threads = threads.takeIf { it > 0 } ?: 4
     )
+
+    private fun openNetwork(name: String): AutoCloseable {
+        if (model != DiffusionModel.AbsoluteReality || brush != null) return open(name)
+
+        return FloatModel(
+            file = directory.resolve("$name/model.tflite"),
+            threads = Runtime.getRuntime().availableProcessors()
+                .coerceIn(1, threads.takeIf { it > 0 } ?: 4)
+        )
+    }
 
     private fun Interpreter.values(index: Int = 0): FloatArray {
         val buffer = getOutputTensor(index).asReadOnlyBuffer().asFloatBuffer()
@@ -126,13 +138,34 @@ internal class DiffusionPipeline(
         return prompt to excluded
     }
 
-    private suspend fun Interpreter.denoise(
+    private suspend fun AutoCloseable.denoise(
         sample: FloatArray,
         time: FloatArray,
         text: Embedding,
         tile: DiffusionTile,
         brushNet: Interpreter?
     ): FloatArray {
+        if (this is FloatModel) {
+            val zero = floatArrayOf(0f)
+            val conditions = Array(inputCount - 1) { index ->
+                when (index) {
+                    0 -> time
+                    1 -> text.hidden
+                    else -> zero
+                }
+            }
+            return withCancellableInference { signal ->
+                runCancellable(
+                    signal,
+                    sample,
+                    intArrayOf(1, model.channels, tile.rows, tile.columns),
+                    intArrayOf(1, 4, tile.rows, tile.columns),
+                    *conditions
+                )
+            }
+        }
+
+        check(this is Interpreter)
         val inputs = Array<Buffer>(inputTensorCount) { index ->
             when (index) {
                 0 -> FloatBuffer.wrap(sample, 0, model.channels * tile.area).slice()
@@ -321,7 +354,7 @@ internal class DiffusionPipeline(
             }
         } else null
 
-        open("unet").use { unet ->
+        openNetwork("unet").use { unet ->
             brush?.let { open("brushnet", it) }.use { brushNet ->
                 var completed = 0
                 for (step in startStep until scheduler.steps) {
@@ -372,16 +405,29 @@ internal class DiffusionPipeline(
             }
         }
 
-        open("vae_decoder").use { decoder ->
+        openNetwork("vae_decoder").use { decoder ->
             for (window in windows) {
                 val tile = window.tile
                 val latent = window.latent
                 for (i in latent.indices) latent[i] /= vaeScale
-                val rgb = decoder.runCancellable(
-                    input = latent,
-                    shape = intArrayOf(1, 4, tile.rows, tile.columns),
-                    outputSize = tile.width * tile.height * 3
-                )
+                val shape = intArrayOf(1, 4, tile.rows, tile.columns)
+                val rgb = if (decoder is FloatModel) {
+                    withCancellableInference { signal ->
+                        decoder.runCancellable(
+                            signal = signal,
+                            input = latent,
+                            shape = shape,
+                            outputShape = intArrayOf(1, 3, tile.height, tile.width)
+                        )
+                    }
+                } else {
+                    check(decoder is Interpreter)
+                    decoder.runCancellable(
+                        input = latent,
+                        shape = shape,
+                        outputSize = tile.width * tile.height * 3
+                    )
+                }
                 onResult(tile, rgb)
             }
         }

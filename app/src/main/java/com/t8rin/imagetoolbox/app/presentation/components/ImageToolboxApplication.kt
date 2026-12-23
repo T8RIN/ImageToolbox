@@ -34,6 +34,7 @@ import com.t8rin.imagetoolbox.core.domain.remote.AnalyticsManager
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadManager
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
 import com.t8rin.imagetoolbox.core.resources.emoji.Emoji.initEmoji
+import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.ui.utils.ComposeApplication
 import com.t8rin.imagetoolbox.core.utils.initAppContext
 import com.t8rin.imagetoolbox.feature.media_picker.domain.GalleryIndexScheduler
@@ -49,6 +50,9 @@ class ImageToolboxApplication : ComposeApplication() {
 
     @Inject
     lateinit var appScope: AppScope
+
+    @Inject
+    lateinit var settingsProvider: SettingsProvider
 
     @Inject
     lateinit var downloadManager: DownloadManager

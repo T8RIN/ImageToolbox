@@ -2231,6 +2231,8 @@
     <string name="add_shadow_sub">أضف ظلًا ضبابيًا خلف الطبقة مع لون وإزاحات قابلة للتكوين</string>
     <string name="distortion_filter">تشويه المحتوى المدرك</string>
     <string name="oom_description">لا توجد ذاكرة كافية لإكمال هذا الإجراء. يُرجى محاولة استخدام صورة أصغر أو إغلاق التطبيقات الأخرى أو إعادة تشغيل التطبيق.</string>
+    <string name="use_gpu">استخدم GPU</string>
+    <string name="use_gpu_sub">تسريع نماذج الذكاء الاصطناعي المدعومة. نماذج أخرى تستخدم وحدة المعالجة المركزية.</string>
     <string name="parallel_workers">العمال الموازيون</string>
     <string name="skipped_images_warning">لم يتم حفظ هذه الصور لأن الملفات المحولة ستكون أكبر من الملفات الأصلية. تحقق من هذه القائمة قبل حذف الصور الأصلية.</string>
     <string name="skipped_saving_count">الملفات التي تم تخطيها: %1$s</string>

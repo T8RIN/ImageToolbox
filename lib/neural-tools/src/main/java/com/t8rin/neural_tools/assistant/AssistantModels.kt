@@ -307,13 +307,16 @@ class AssistantModels : NeuralTool() {
         val model = AssistantModelFiles[variant]
         val folder = directory.resolve(variant.id)
         withContext(Dispatchers.IO) { verify(folder, model) }
-        if (activeVariant == variant) return
+        val key = gpuKey(variant)
+        val useGpu = NeuralTool.useGpu() && preferences.getBoolean(key, true)
+        if (activeVariant == variant && useGpu == (activeModel?.engineConfig?.backend is Backend.GPU)) {
+            return
+        }
         closeModel()
 
         val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
         val cpu = Backend.CPU(threadCount = threads)
         val path = folder.resolve(model.name).absolutePath
-        val key = gpuKey(variant)
         val cache = cacheDirectory(variant).resolve(model.sha256)
         val cachePath = if ((cache.isDirectory || cache.mkdirs()) &&
             StatFs(cache.path).availableBytes + cache.walk().filter { it.isFile }
@@ -334,9 +337,10 @@ class AssistantModels : NeuralTool() {
 
         val started = System.nanoTime()
         ExperimentalFlags.enableBenchmark = true
-        val gpu = preferences.getBoolean(key, true) && ModelInfo.from(path).use {
+        val gpu = useGpu && ModelInfo.from(path).use {
             BackendType.GPU in it.supportedBackends(Modality.TEXT)
         }
+        if (useGpu && !gpu) preferences.edit { putBoolean(key, false) }
         currentCoroutineContext().ensureActive()
         val engine = if (gpu) {
             try {
@@ -384,8 +388,9 @@ class AssistantModels : NeuralTool() {
                 runtimeLock.withLock {
                     try {
                         val loadStarted = System.nanoTime()
-                        val cold = activeVariant != variant
+                        val previous = activeModel
                         loadModel(variant)
+                        val cold = previous !== activeModel
                         makeLog(
                             tag = TAG,
                             data = "model=${variant.id} cold=$cold loadMs=${(System.nanoTime() - loadStarted) / 1_000_000} promptChars=${prompt.length} images=${images.size}"

@@ -24,7 +24,9 @@ import android.os.Build
 import androidx.core.content.edit
 import com.google.ai.edge.litert.Accelerator
 import com.google.ai.edge.litert.CompiledModel
+import com.google.ai.edge.litert.LiteRtException
 import com.google.ai.edge.litert.TensorBuffer
+import com.t8rin.litert.FloatModel
 import com.t8rin.logger.Logger
 import com.t8rin.logger.makeLog
 import org.tensorflow.lite.Interpreter
@@ -55,13 +57,32 @@ class LiteRtSession private constructor(
 
     private val context = NeuralTool.application
     private val settings = context.getSharedPreferences("litert", Context.MODE_PRIVATE)
-    private val version = "2.5.0-${Build.FINGERPRINT.hashCode()}"
+    private val gpuPrecision = if (name.startsWith("ai_detector_") || name in FP32_MODELS) {
+        CompiledModel.GpuOptions.Precision.FP32
+    } else CompiledModel.GpuOptions.Precision.FP16
+    private val version = "2.5.0-${Build.FINGERPRINT.hashCode()}-$gpuPrecision"
     private val key = "$version-$checksum"
+
+    private val floatModelThreads = when (name) {
+        "docshadow_sd7k.tflite",
+        "dehazeformer_t.tflite",
+        "ddcolor_paper_tiny.tflite" -> 6
+        "ddcolor_modelscope.tflite", "ddcolor_artistic.tflite" -> 4
+        else -> null
+    }
+
+    val isUsingGpu: Boolean
+        get() = engine?.accelerator == Accelerator.GPU
+
+    val needsGpuVerification: Boolean
+        get() = floatModelThreads == null && NeuralTool.useGpu() && !settings.contains(key)
+
     private val worker = Executors.newSingleThreadExecutor()
     private val threads = Runtime.getRuntime().availableProcessors()
-        .coerceIn(1, requestedThreads.takeIf { it > 0 } ?: 4)
+        .coerceIn(1, requestedThreads.takeIf { it > 0 } ?: floatModelThreads ?: 4)
     private var engine: Engine? = null
     private var interpreter: Interpreter? = null
+    private var cpuModel: FloatModel? = null
 
     fun run(
         input: FloatArray,
@@ -71,7 +92,9 @@ class LiteRtSession private constructor(
     ): FloatArray = try {
         // Keep creation, invocation and destruction on the same thread for OpenGL.
         worker.submit<FloatArray> {
-            if (file != null && engine == null && interpreter == null) verifyModel(file)
+            if (file != null && engine == null && interpreter == null && cpuModel == null) {
+                verifyModel(file)
+            }
 
             if (file != null && name == "birefnet_swin_tiny_v2.tflite") {
                 // Delegation keeps the deformable convolution samples alive across partitions.
@@ -84,26 +107,17 @@ class LiteRtSession private constructor(
                 return@submit output
             }
 
-            if (file != null && (
-                        name.startsWith("ddcolor_") ||
-                                name == "dehazeformer_t.tflite" ||
-                                name == "docshadow_sd7k.tflite"
-                        )
-            ) {
+            if (file != null && floatModelThreads != null) {
                 // CompiledModel 2.5.0 retains the initial allocation for data-dependent outputs.
-                val model = interpreter ?: Interpreter(
-                    file,
-                    Interpreter.Options().setNumThreads(threads)
-                ).also { interpreter = it }
-                model.resizeInput(0, requireNotNull(shape))
-                val output = FloatArray(shape[1] * shape[2] * 3)
-                model.run(FloatBuffer.wrap(input), FloatBuffer.wrap(output))
-                val expected = if (name.startsWith("ddcolor_")) {
+                requireNotNull(shape)
+                val model = cpuModel ?: FloatModel(file, threads).also { cpuModel = it }
+                val outputShape = if (name.startsWith("ddcolor_")) {
                     intArrayOf(1, 3, shape[1], shape[2])
-                } else intArrayOf(1, shape[1], shape[2], 3)
-                check(model.getOutputTensor(0).shape().contentEquals(expected))
-                return@submit output
+                } else shape
+                return@submit model.run(input, shape, outputShape)
             }
+
+            if (!NeuralTool.useGpu()) return@submit runOnCpu(input, shape, control, inputName)
 
             val verified = settings.getBoolean(key, false)
             if (!verified) {
@@ -148,7 +162,21 @@ class LiteRtSession private constructor(
             it.close()
             engine = null
         }
-        return Engine(accelerator).also { engine = it }
+        val sharedKey = "$key-shared"
+        val next = if (accelerator == Accelerator.GPU && settings.getBoolean(sharedKey, true)) {
+            try {
+                Engine(accelerator, shareConstants = true)
+            } catch (error: LiteRtException) {
+                // OpenGL can run the same graph without constant tensor sharing.
+                Engine(accelerator).also {
+                    error.makeLog(TAG, Logger.Level.Warn)
+                    settings.edit { putBoolean(sharedKey, false) }
+                }
+            }
+        } else Engine(accelerator)
+
+        engine = next
+        return next
     }
 
     private fun runOnCpu(
@@ -164,6 +192,7 @@ class LiteRtSession private constructor(
         error.makeLog(TAG, Logger.Level.Warn)
         engine?.close()
         engine = null
+        clearCache(checksum)
     }
 
     private fun verifyModel(file: File) {
@@ -183,6 +212,8 @@ class LiteRtSession private constructor(
     override fun close() {
         if (worker.isShutdown) return
         worker.execute {
+            cpuModel?.close()
+            cpuModel = null
             interpreter?.close()
             interpreter = null
             engine?.close()
@@ -191,17 +222,21 @@ class LiteRtSession private constructor(
         worker.shutdown()
     }
 
-    private inner class Engine(val accelerator: Accelerator) : Closeable {
+    private inner class Engine(
+        val accelerator: Accelerator,
+        shareConstants: Boolean? = null
+    ) : Closeable {
 
         private val options = CompiledModel.Options(accelerator).apply {
             cpuOptions = CompiledModel.CpuOptions(numThreads = threads)
             if (accelerator == Accelerator.GPU) {
-                val directory = File(context.codeCacheDir, "litert/$version").apply(File::mkdirs)
+                val directory = cacheDirectory(checksum).resolve(version).apply(File::mkdirs)
                 gpuOptions = CompiledModel.GpuOptions(
-                    precision = CompiledModel.GpuOptions.Precision.FP16,
+                    precision = gpuPrecision,
                     priority = CompiledModel.GpuOptions.Priority.NORMAL,
                     serializationDir = directory.absolutePath,
-                    modelCacheKey = checksum,
+                    modelCacheKey = if (shareConstants == true) "$checksum-shared" else checksum,
+                    constantTensorSharing = shareConstants,
                     serializeProgramCache = true
                 )
             }
@@ -228,11 +263,16 @@ class LiteRtSession private constructor(
                 size = shape
             }
             if (inputs.isEmpty()) {
+                // Requesting the outputs makes LiteRT update allocations after resizeInputTensor.
+                outputs = model.createOutputBuffers()
                 inputs = model.createInputBuffers()
+                if (shape != null && accelerator == Accelerator.GPU) {
+                    val bytes = model.getInputBufferRequirements(inputName).bufferSize
+                    check(bytes >= input.size * Float.SIZE_BYTES) { "Insufficient GPU buffer for $name" }
+                }
                 val fullGpu = accelerator == Accelerator.GPU && model.isNonCpuFullyAccelerated()
                 "$name backend=$accelerator fullGpu=$fullGpu threads=$threads".makeLog(TAG)
             }
-            if (outputs.isEmpty()) outputs = model.createOutputBuffers()
             check(inputs.size == if (control == null) 1 else 2)
             inputs[0].writeFloat(input)
             if (control != null) inputs[1].writeFloat(control)
@@ -253,10 +293,32 @@ class LiteRtSession private constructor(
         }
     }
 
-    internal companion object {
+    companion object {
         private const val TAG = "LiteRT"
+        private val FP32_MODELS = setOf(
+            "u2net.tflite",
+            "u2netp.tflite",
+            "uvdoc_grid.tflite",
+            "style_mobilenet.tflite",
+            "transformer_separable.tflite",
+            "aesfa_style.tflite",
+            "aesfa_transform.tflite",
+            "RealESRGAN_x2plus.tflite",
+            "2xVHS2HD-RealPLKSR.tflite",
+            "deblurring_nafnet_2025may.tflite",
+            "restormer_deraining.tflite"
+        )
 
-        fun matches(reference: FloatArray, result: FloatArray): Boolean {
+        private fun cacheDirectory(checksum: String) =
+            File(NeuralTool.application.codeCacheDir, "litert/$checksum")
+
+        fun clearCache(checksum: String) {
+            if (checksum.length == 64 && checksum.all { it in '0'..'9' || it in 'a'..'f' }) {
+                cacheDirectory(checksum).deleteRecursively()
+            }
+        }
+
+        internal fun matches(reference: FloatArray, result: FloatArray): Boolean {
             if (reference.size != result.size || result.isEmpty()) return false
             var error = 0.0
             for (index in result.indices) {

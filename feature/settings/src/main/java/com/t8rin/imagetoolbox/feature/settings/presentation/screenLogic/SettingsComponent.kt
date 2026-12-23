@@ -301,6 +301,8 @@ class SettingsComponent @AssistedInject internal constructor(
     fun setSemanticSearchEnabled(enabled: Boolean) =
         settingsScope { setSemanticSearchEnabled(enabled) }
 
+    fun toggleUseGpu() = settingsScope { toggleUseGpu() }
+
     fun setAiAssistantEnabled(enabled: Boolean) =
         settingsScope { setAiAssistantEnabled(enabled) }
 

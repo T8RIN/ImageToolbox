@@ -57,6 +57,7 @@ internal val REMEMBER_GALLERY_DISPLAY_SETTINGS =
     booleanPreferencesKey("REMEMBER_GALLERY_DISPLAY_SETTINGS")
 internal val GALLERY_DISPLAY_SETTINGS = stringPreferencesKey("GALLERY_DISPLAY_SETTINGS")
 internal val SEMANTIC_SEARCH_SETTINGS = stringPreferencesKey("SEMANTIC_SEARCH_SETTINGS")
+internal val USE_GPU = booleanPreferencesKey("USE_GPU")
 internal val AI_ASSISTANT_ENABLED = booleanPreferencesKey("AI_ASSISTANT_ENABLED")
 internal val AI_ASSISTANT_SETUP_COMPLETE = booleanPreferencesKey("AI_ASSISTANT_SETUP_COMPLETE")
 internal val AI_ASSISTANT_MODEL_TYPE = intPreferencesKey("AI_ASSISTANT_MODEL_TYPE")

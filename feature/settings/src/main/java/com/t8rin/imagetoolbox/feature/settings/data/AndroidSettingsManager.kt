@@ -274,6 +274,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_EMOJI_AS_PRIMARY_CO
 import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_FORMATTED_TIMESTAMP
 import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_FULLSCREEN_SETTINGS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_GALLERY_STYLE_SELECTION
+import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_GPU
 import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_OPAQUE_IMAGE_VIEWER_BACKGROUND
 import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_RANDOM_EMOJIS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.VIBRATION_STRENGTH
@@ -461,6 +462,11 @@ internal class AndroidSettingsManager @Inject constructor(
     override suspend fun setSemanticSearchEnabled(enabled: Boolean) = edit {
         it[SEMANTIC_SEARCH_ENABLED] = enabled
     }
+
+    override suspend fun toggleUseGpu() = toggle(
+        key = USE_GPU,
+        defaultValue = default.useGpu
+    )
 
     override suspend fun setAiAssistantEnabled(enabled: Boolean) = edit {
         it[AI_ASSISTANT_ENABLED] = enabled

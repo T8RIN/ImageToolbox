@@ -60,6 +60,7 @@ internal fun Preferences.toSettingsState(
     default: SettingsState,
     jsonParser: JsonParser
 ): SettingsState = SettingsState(
+    useGpu = this[USE_GPU] ?: default.useGpu,
     isAiAssistantEnabled = this[AI_ASSISTANT_ENABLED] ?: default.isAiAssistantEnabled,
     isAiAssistantSetupComplete = this[AI_ASSISTANT_SETUP_COMPLETE]
         ?: default.isAiAssistantSetupComplete,

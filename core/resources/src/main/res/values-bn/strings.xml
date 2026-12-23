@@ -2227,6 +2227,8 @@
     <string name="add_shadow_sub">কনফিগারযোগ্য রঙ এবং অফসেট সহ স্তরের পিছনে অস্পষ্ট ছায়া যোগ করুন</string>
     <string name="distortion_filter">বিষয়বস্তু সচেতন বিকৃতি</string>
     <string name="oom_description">এই ক্রিয়াটি সম্পূর্ণ করার জন্য যথেষ্ট মেমরি নেই৷ অনুগ্রহ করে একটি ছোট ছবি ব্যবহার করার চেষ্টা করুন, অন্যান্য অ্যাপ বন্ধ করে বা অ্যাপটি পুনরায় চালু করার চেষ্টা করুন।</string>
+    <string name="use_gpu">GPU ব্যবহার করুন</string>
+    <string name="use_gpu_sub">সমর্থিত AI মডেলের গতি বাড়ান। অন্যান্য মডেল CPU ব্যবহার করে।</string>
     <string name="parallel_workers">সমান্তরাল শ্রমিক</string>
     <string name="skipped_images_warning">এই ছবিগুলি সংরক্ষণ করা হয়নি কারণ রূপান্তরিত ফাইলগুলি আসলগুলির চেয়ে বড় হবে৷ মূল ছবি মুছে ফেলার আগে এই তালিকা চেক করুন.</string>
     <string name="skipped_saving_count">ফাইলগুলি বাদ দেওয়া হয়েছে: %1$s</string>

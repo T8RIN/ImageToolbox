@@ -22,6 +22,7 @@ import com.t8rin.neural_tools.NeuralTool
 
 internal fun ImageToolboxApplication.initNeuralTool() = NeuralTool.init(
     context = this,
+    useGpu = { settingsProvider.settingsState.value.useGpu },
     downloader = { url, destinationPath, onProgress ->
         var failure: Throwable? = null
 

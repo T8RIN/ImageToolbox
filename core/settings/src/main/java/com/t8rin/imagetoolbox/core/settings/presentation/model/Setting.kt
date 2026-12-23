@@ -242,6 +242,12 @@ sealed class Setting(
     )
 
     @Serializable
+    data object UseGpu : Setting(
+        title = R.string.use_gpu,
+        subtitle = R.string.use_gpu_sub
+    )
+
+    @Serializable
     data object AiAssistant : Setting(
         title = R.string.ai_assistant,
         subtitle = R.string.ai_assistant_subtitle

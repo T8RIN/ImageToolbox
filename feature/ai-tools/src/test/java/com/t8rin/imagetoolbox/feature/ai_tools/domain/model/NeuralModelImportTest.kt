@@ -20,6 +20,7 @@ package com.t8rin.imagetoolbox.feature.ai_tools.domain.model
 import com.t8rin.neural_tools.diffusion.DiffusionModel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -87,13 +88,21 @@ class NeuralModelImportTest {
 
     @Test
     fun renamedDenoiserKeepsItsTileLimit() {
-        val denoiser = requireNotNull(NeuralModel.find("nafnet_sidd_width32.tflite"))
+        val denoiser = requireNotNull(NeuralModel.find("scunet_color_15_fp16.tflite"))
         val model = NeuralModel.forImport("copy.tflite", denoiser.checksum!!, denoiser.downloadSize)
-        assertEquals(768, model.fixedTileSize)
-        assertEquals("nafnet_sidd_width32.tflite", model.name)
+        assertEquals(256, model.fixedTileSize)
+        assertEquals("scunet_color_15_fp16.tflite", model.name)
         assertThrows(IllegalArgumentException::class.java) {
             NeuralModel.forImport(model.name, unknown, 100)
         }
+    }
+
+    @Test
+    fun renamedDenoiserKeepsVariableTileSize() {
+        val denoiser = requireNotNull(NeuralModel.find("nafnet_sidd_width32.tflite"))
+        val model = NeuralModel.forImport("copy.tflite", denoiser.checksum!!, denoiser.downloadSize)
+        assertNull(model.fixedTileSize)
+        assertEquals("nafnet_sidd_width32.tflite", model.name)
     }
 
     @Test

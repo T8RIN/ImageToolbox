@@ -425,6 +425,7 @@ sealed class SettingsGroup(
             Setting.UseCompactSettings,
             Setting.AllowCollapsingSettingsGroups,
             Setting.FastSettingsSide,
+            Setting.UseGpu,
             Setting.AiAssistant,
             Setting.OpenEditInsteadOfPreview,
             Setting.SnowfallMode,

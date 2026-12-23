@@ -633,9 +633,9 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
     private companion object {
         const val ARCHIVE_NAME = "vgg19_optimization_style_transfer_litert.zip"
         const val MODEL_NAME = "vgg19.tflite"
-        const val MODEL_SIZE = 51_868_212L
+        const val MODEL_SIZE = 103_640_972L
         const val MODEL_CHECKSUM =
-            "85e9cef4fc930536367b9517141fc799419862b4b9c0cf0dd9c4697cd6d3f002"
+            "2d723f194c8d4534744a4d591666e16e78d3c0b7c53ad0559390f1594f5d34fc"
         const val RGB_CHANNELS = 3
         const val IMAGE_MULTIPLE = 16
         const val WORKING_PIXEL_BUDGET = 384 * 384

@@ -31,10 +31,15 @@ abstract class NeuralTool {
             get() = _context
                 ?: throw NullPointerException("Call NeuralTool.init() in Application onCreate to use this feature")
 
+        internal lateinit var useGpu: () -> Boolean
+            private set
+
         fun init(
             context: Application,
+            useGpu: () -> Boolean,
             downloader: NeuralToolDownloader
         ) {
+            this.useGpu = useGpu
             _downloader = downloader
             _context = context
         }

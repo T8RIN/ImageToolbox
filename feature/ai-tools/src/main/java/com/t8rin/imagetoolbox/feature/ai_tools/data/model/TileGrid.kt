@@ -17,25 +17,45 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.data.model
 
+import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.AiExtensions.MODEL_ALIGNMENT
+import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.roundedUpTo
 import kotlin.math.ceil
 
 internal data class TileGrid(
     val imageWidth: Int,
     val imageHeight: Int,
-    val tileLimit: Int,
     val overlap: Int,
     val step: Int,
     val columns: Int,
     val rows: Int
 ) {
-    fun tiles(): List<Tile> = buildList {
+    fun tiles(balance: Boolean): List<Tile> = buildList {
+        // Keep one tensor shape across rows, including the right and bottom edges.
+        fun offsets(size: Int, count: Int): IntArray {
+            if (count == 1) return intArrayOf(0, size - overlap)
+            val units = (size - overlap).roundedUpTo(MODEL_ALIGNMENT) / MODEL_ALIGNMENT
+            val base = units / count
+            val extra = units % count
+            return IntArray(count + 1) { index ->
+                when {
+                    index == count -> size - overlap
+                    balance && step % MODEL_ALIGNMENT == 0 ->
+                        (index * base + minOf(index, extra)) * MODEL_ALIGNMENT
+
+                    else -> index * step
+                }
+            }
+        }
+
+        val horizontal = offsets(imageWidth, columns)
+        val vertical = offsets(imageHeight, rows)
         var index = 0
         for (row in 0 until rows) {
             for (column in 0 until columns) {
-                val x = column * step
-                val y = row * step
-                val width = minOf(x + tileLimit, imageWidth) - x
-                val height = minOf(y + tileLimit, imageHeight) - y
+                val x = horizontal[column]
+                val y = vertical[row]
+                val width = horizontal[column + 1] + overlap - x
+                val height = vertical[row + 1] + overlap - y
 
                 if (width > 0 && height > 0) {
                     add(
@@ -81,7 +101,6 @@ internal data class TileGrid(
             return TileGrid(
                 imageWidth = imageWidth,
                 imageHeight = imageHeight,
-                tileLimit = tileLimit,
                 overlap = overlap,
                 step = step,
                 columns = columns,

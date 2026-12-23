@@ -74,6 +74,8 @@ interface SettingsInteractor : SimpleSettingsInteractor {
 
     suspend fun setSemanticSearchSettings(value: SemanticSearchSettings)
 
+    suspend fun toggleUseGpu()
+
     suspend fun setAiAssistantEnabled(enabled: Boolean)
 
     suspend fun setAiAssistantSetupComplete()

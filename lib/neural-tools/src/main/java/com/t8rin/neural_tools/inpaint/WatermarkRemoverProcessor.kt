@@ -156,6 +156,7 @@ object WatermarkRemoverProcessor : NeuralTool() {
 
     fun deleteDownloadedModels() {
         modelFile.delete()
+        LiteRtSession.clearCache(CHECKSUM)
         close()
         _isDownloaded.update { false }
     }

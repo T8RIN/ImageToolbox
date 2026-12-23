@@ -94,7 +94,7 @@ import javax.inject.Inject
 internal class AndroidAiToolsRepository @Inject constructor(
     @ApplicationContext private val context: Context,
     private val dataStore: DataStore<Preferences>,
-    private val appScope: AppScope,
+    appScope: AppScope,
     private val processor: AiProcessor,
     private val aiImageDetectorProcessor: AiImageDetectorProcessor,
     private val depthProcessor: DepthProcessor,
@@ -626,6 +626,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
             model.isStyleTransfer -> styleTransferProcessor.deleteModels(model)
             else -> {
                 model.file.delete()
+                model.checksum?.let(LiteRtSession::clearCache)
                 model.asBgRemover()?.checkModel()
             }
         }

@@ -35,6 +35,7 @@ import com.t8rin.imagetoolbox.feature.ai_tools.data.model.ImageTensor
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.ModelInfo
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.TensorSize
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.Tile
+import com.t8rin.imagetoolbox.feature.ai_tools.data.model.TileArea
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.TileGrid
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.AiExtensions.LOG_TAG
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.AiExtensions.OPAQUE
@@ -47,7 +48,9 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
 import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.LiteRtSession
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -143,23 +146,40 @@ internal class AiProcessor @Inject constructor(
         parallelWorkers: Int,
         preserveAlpha: Boolean,
         listener: AiProgressListener
-    ): Bitmap = coroutineScope {
+    ): Bitmap {
         val grid = TileGrid.from(
             imageWidth = source.width,
             imageHeight = source.height,
             tileLimit = info.tileLimit,
             overlap = info.overlap
         )
-        val tiles = grid.tiles()
+        val tiles = grid.tiles(balance = info.hasDynamicTiles)
         val scale = info.scaleFactor
         val workers = resolveParallelWorkers(parallelWorkers)
         val largest = tiles.first().area
         val tensor = info.tensorSizeFor(TensorSize(largest.width, largest.height))
         val pixels = IntArray(tensor.pixelCount)
+        if (info.hasDynamicTiles && session.needsGpuVerification) {
+            val probe = TensorSize(info.verificationSide, info.verificationSide)
+            if (probe.width < largest.width && probe.height < largest.height) {
+                source.getPixels(
+                    pixels, 0, probe.width,
+                    (source.width - probe.width) / 2, (source.height - probe.height) / 2,
+                    probe.width, probe.height
+                )
+                session.run(
+                    input = pixels.toModelInput(probe, info.inputChannels, info.interleavedInput),
+                    shape = info.inputShape(probe),
+                    control = info.control
+                )
+                currentCoroutineContext().ensureActive()
+            }
+        }
+        val nextPixels = if (preserveAlpha && tiles.size > 1) IntArray(pixels.size) else pixels
         val input = FloatArray(tensor.pixelCount * info.inputChannels)
         val output = IntArray(largest.width * largest.height * scale * scale)
         val result = createBitmap(source.width * scale, source.height * scale)
-        try {
+        return try {
             if (tiles.size > 1) {
                 "Grid ${grid.columns}x${grid.rows}, overlap=${info.overlap}, workers=$workers".makeLog(
                     LOG_TAG
@@ -167,54 +187,72 @@ internal class AiProcessor @Inject constructor(
                 listener.onProgress(0, tiles.size)
             }
 
-            for (tile in tiles) {
-                ensureActive()
-                val area = tile.area
-                val size = info.tensorSizeFor(TensorSize(area.width, area.height))
-                source.getPixels(pixels, 0, size.width, area.x, area.y, area.width, area.height)
-                if (size.width > area.width) {
-                    for (y in 0 until area.height) {
-                        val end = y * size.width + area.width
-                        pixels.fill(pixels[end - 1], end, (y + 1) * size.width)
+            coroutineScope {
+                var writing: Job? = null
+                for (tile in tiles) {
+                    ensureActive()
+                    val area = tile.area
+                    val size = if (info.hasDynamicTiles) tensor else {
+                        info.tensorSizeFor(TensorSize(area.width, area.height))
                     }
-                }
-                if (size.height > area.height) {
-                    val end = area.height * size.width
-                    for (y in area.height until size.height) {
-                        pixels.copyInto(pixels, y * size.width, end - size.width, end)
+                    val buffer = if (tile.index % 2 == 0) pixels else nextPixels
+                    source.readTile(area, size, buffer)
+                    val data = if (input.size == size.pixelCount * info.inputChannels) {
+                        input
+                    } else FloatArray(size.pixelCount * info.inputChannels)
+                    buffer.toModelInput(size, info.inputChannels, info.interleavedInput, data)
+                    val values = session.run(
+                        input = data,
+                        shape = info.inputShape(size),
+                        control = info.control,
+                        inputName = info.inputName
+                    )
+                    writing?.join()
+
+                    suspend fun write() {
+                        result.writeTile(
+                            tile = tile,
+                            info = info,
+                            size = size,
+                            alpha = buffer.takeIf { preserveAlpha },
+                            values = values,
+                            output = output,
+                            workers = workers
+                        )
+
+                        if (tiles.size > 1) {
+                            val done = tile.index + 1
+                            listener.onProgress(done, tiles.size)
+                            service.updateProgress(done = done, total = tiles.size)
+                        }
                     }
-                }
 
-                val data = if (input.size == size.pixelCount * info.inputChannels) {
-                    input
-                } else FloatArray(size.pixelCount * info.inputChannels)
-                pixels.toModelInput(size, info.inputChannels, info.interleavedInput, data)
-                val values = session.run(
-                    input = data,
-                    shape = info.inputShape(size),
-                    control = info.control,
-                    inputName = info.inputName
-                )
-                result.writeTile(
-                    tile = tile,
-                    info = info,
-                    size = size,
-                    alpha = pixels.takeIf { preserveAlpha },
-                    values = values,
-                    output = output,
-                    workers = workers
-                )
-
-                if (tiles.size > 1) {
-                    val done = tile.index + 1
-                    listener.onProgress(done, tiles.size)
-                    service.updateProgress(done = done, total = tiles.size)
+                    // Overlap inference and composition, but blend neighboring tiles in order.
+                    if (session.isUsingGpu && tile.index < tiles.lastIndex) {
+                        writing = launch { write() }
+                    } else write()
                 }
             }
             result
         } catch (error: Throwable) {
             result.recycle()
             throw error
+        }
+    }
+
+    private fun Bitmap.readTile(area: TileArea, size: TensorSize, pixels: IntArray) {
+        getPixels(pixels, 0, size.width, area.x, area.y, area.width, area.height)
+        if (size.width > area.width) {
+            for (y in 0 until area.height) {
+                val end = y * size.width + area.width
+                pixels.fill(pixels[end - 1], end, (y + 1) * size.width)
+            }
+        }
+        if (size.height > area.height) {
+            val end = area.height * size.width
+            for (y in area.height until size.height) {
+                pixels.copyInto(pixels, y * size.width, end - size.width, end)
+            }
         }
     }
 

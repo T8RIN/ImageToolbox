@@ -295,6 +295,10 @@ internal fun SettingItem(
                 )
             }
 
+            Setting.UseGpu -> {
+                UseGpuSettingItem(onClick = component::toggleUseGpu)
+            }
+
             Setting.AiAssistant -> {
                 AiAssistantSettingItem(
                     onValueChange = component::setAiAssistantEnabled

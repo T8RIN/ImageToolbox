@@ -29,10 +29,12 @@ import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
 import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
+import com.t8rin.litert.FloatModel
 import com.t8rin.logger.Logger
 import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.NeuralTool
+import com.t8rin.neural_tools.runCancellable
 import com.t8rin.neural_tools.withCancellableInference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -45,7 +47,6 @@ import kotlinx.coroutines.withContext
 import org.tensorflow.lite.DataType
 import org.tensorflow.lite.Interpreter
 import java.io.File
-import java.nio.FloatBuffer
 import java.security.MessageDigest
 import kotlin.math.roundToInt
 
@@ -59,7 +60,7 @@ object LaMaProcessor : NeuralTool() {
     private const val OVERVIEW_SIZE = 1024
 
     private const val MODEL_NAME = "LaMa_dynamic.tflite"
-    private const val CHECKSUM = "5e50926514286c8bf762c82e16948241011724d301bb4a89f80ea3282d91d88b"
+    private const val CHECKSUM = "91d8bab8434372806485ffe4da5bef46be2ea8cbffd7c044c26c67232076f534"
 
     val modelDownloadLink: String
         get() = "$HF_ORIGIN$HF_LITERT_PATH".replace("*", "inpaint/lama/$MODEL_NAME")
@@ -70,15 +71,10 @@ object LaMaProcessor : NeuralTool() {
     private val modelFile
         get() = File(directory, MODEL_NAME)
 
-    private var sessionHolder: Interpreter? = null
+    private var sessionHolder: FloatModel? = null
     private var sessionThreads = 4
-    private val session: Interpreter
-        get() = sessionHolder ?: Interpreter(
-            modelFile,
-            Interpreter.Options()
-                .setCancellable(true)
-                .setNumThreads(sessionThreads)
-        ).also { sessionHolder = it }
+    private val session: FloatModel
+        get() = sessionHolder ?: FloatModel(modelFile, sessionThreads).also { sessionHolder = it }
 
     private val _isDownloaded = MutableStateFlow(modelFile.exists() && modelFile.length() > 0L)
     val isDownloaded: StateFlow<Boolean> = _isDownloaded
@@ -267,17 +263,12 @@ object LaMaProcessor : NeuralTool() {
         try {
             cancellation?.throwIfCanceled()
             val input = regionInput(inputImage, inputMask, inputRegion, inputWidth, inputHeight)
-            val model = session
-            val output = FloatArray(inputWidth * inputHeight * 3)
-            try {
-                cancellation?.setOnCancelListener { model.setCancelled(true) }
-                cancellation?.throwIfCanceled()
-                model.resizeInput(0, intArrayOf(1, inputHeight, inputWidth, 4))
-                model.run(FloatBuffer.wrap(input), FloatBuffer.wrap(output))
-            } finally {
-                cancellation?.setOnCancelListener(null)
-                if (cancellation?.isCanceled == true) model.setCancelled(false)
-            }
+            val output = session.runCancellable(
+                signal = cancellation,
+                input = input,
+                shape = intArrayOf(1, inputHeight, inputWidth, 4),
+                outputShape = intArrayOf(1, inputHeight, inputWidth, 3)
+            )
             cancellation?.throwIfCanceled()
             val result = createBitmap(width, height)
             val pixels = IntArray(width)

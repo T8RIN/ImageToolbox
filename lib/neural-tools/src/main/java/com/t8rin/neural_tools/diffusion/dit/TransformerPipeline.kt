@@ -17,6 +17,7 @@
 
 package com.t8rin.neural_tools.diffusion.dit
 
+import android.util.LruCache
 import com.t8rin.neural_tools.diffusion.DiffusionModel
 import com.t8rin.neural_tools.diffusion.DiffusionParams
 import com.t8rin.neural_tools.openLiteRtInterpreter
@@ -41,6 +42,14 @@ internal class TransformerPipeline(
     val columns = width / 16
     val rows = height / 16
     val count = columns * rows
+
+    suspend fun cachedText(
+        tokens: LongArray,
+        encode: suspend () -> Map<String, TransformerTensor>
+    ): Map<String, TransformerTensor> {
+        val key = model to tokens.asList()
+        return textCache.get(key) ?: encode().also { textCache.put(key, it) }
+    }
 
     suspend fun open(path: String): Interpreter {
         currentCoroutineContext().ensureActive()
@@ -166,6 +175,10 @@ internal class TransformerPipeline(
             ).values("image")
         }
     }
+
+    private companion object {
+        val textCache = LruCache<Pair<DiffusionModel, List<Long>>, Map<String, TransformerTensor>>(1)
+    }
 }
 
 internal fun schedule(steps: Int, shift: Double) = FloatArray(steps + 1) {
@@ -180,12 +193,14 @@ private suspend fun TransformerPipeline.klein(
 ) {
     val small = model == DiffusionModel.Flux2Klein4B
     val length = tokens.size
-    val mask = LongArray(length) { if (tokens[it] == QwenTokenizer.PAD) 0 else 1 }
-    val text = evaluate(
-        "text_encoder",
-        "input_ids" to ids(tokens, 1, length),
-        "attention_mask" to ids(mask, 1, length)
-    ).getValue("prompt_embeds")
+    val text = cachedText(tokens) {
+        val mask = LongArray(length) { if (tokens[it] == QwenTokenizer.PAD) 0 else 1 }
+        evaluate(
+            "text_encoder",
+            "input_ids" to ids(tokens, 1, length),
+            "attention_mask" to ids(mask, 1, length)
+        )
+    }.getValue("prompt_embeds")
     val size = if (reference == null) count else count * 2
     val image = LongArray(size * 4)
     for (i in 0 until size) {
@@ -229,11 +244,13 @@ private suspend fun TransformerPipeline.zImage(
         }
     }
     val shape = intArrayOf(1, 16, height / 8, width / 8)
-    val text = evaluate(
-        "text_encoder",
-        "input_ids" to ids(tokens, 1, tokens.size),
-        "attention_mask" to ids(LongArray(tokens.size) { 1 }, 1, tokens.size)
-    ).getValue("encoder_hidden_states")
+    val text = cachedText(tokens) {
+        evaluate(
+            "text_encoder",
+            "input_ids" to ids(tokens, 1, tokens.size),
+            "attention_mask" to ids(LongArray(tokens.size) { 1 }, 1, tokens.size)
+        )
+    }.getValue("encoder_hidden_states")
     denoise(noise, schedule(8, 3.0), start, reference) { sigma, _ ->
         val prediction = evaluate(
             "transformer",

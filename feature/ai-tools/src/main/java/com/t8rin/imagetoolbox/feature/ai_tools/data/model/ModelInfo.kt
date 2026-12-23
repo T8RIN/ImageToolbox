@@ -49,13 +49,28 @@ internal class ModelInfo(
     val outputChannels = output?.channels ?: if (model.isInformativeDrawing || isGrayscale) 1 else 3
     private val expectedWidth = input?.width ?: model.fixedTileSize
     private val expectedHeight = input?.height ?: model.fixedTileSize
-    private val isScuNetColor = model.name.startsWith("scunet_color")
+    val hasDynamicTiles = input == null && model.fixedTileSize == null &&
+            !model.isNonChunkable && !model.isImported
+    private val alignment = when (model.name) {
+        "zero_dcepp.tflite" -> 12
+        "nafnet_sidd_width32.tflite", "deblurring_nafnet_2025may.tflite" -> 16
+        else -> MODEL_ALIGNMENT
+    }
+    private val minimumSide = when {
+        model.name.startsWith("scunet_color") -> 256
+        model.name == "deblurring_nafnet_2025may.tflite" -> 384
+        else -> 0
+    }
+    val verificationSide = maxOf(64, minimumSide).roundedUpTo(alignment)
     private val isNonChunkable = model.isNonChunkable ||
             (disableChunking && expectedWidth == null && expectedHeight == null)
 
-    private val minSpatialSize = spatialSizeMap.entries.find {
-        model.name.contains(it.key)
-    }?.value ?: 256
+    // NAFNet uses global pooling. Keep the original context on small images.
+    private val minSpatialSize = when (model.name) {
+        "nafnet_sidd_width32.tflite" -> minOf(chunkSize, 768)
+        "deblurring_nafnet_2025may.tflite" -> chunkSize.coerceIn(minimumSide, 512)
+        else -> minimumSide
+    }
 
     val scaleFactor = if (input?.width != null && input.height != null &&
         output?.width != null && output.height != null
@@ -89,15 +104,10 @@ internal class ModelInfo(
     }
 
     fun tensorSizeFor(source: TensorSize): TensorSize {
-        val useMinimumSide = isScuNetColor || minSpatialSize > 256
-        val width = expectedWidth?.takeIf { it > 0 } ?: run {
-            val aligned = source.width.roundedUpTo(MODEL_ALIGNMENT)
-            if (useMinimumSide) maxOf(aligned, minSpatialSize) else aligned
-        }
-        val height = expectedHeight?.takeIf { it > 0 } ?: run {
-            val aligned = source.height.roundedUpTo(MODEL_ALIGNMENT)
-            if (useMinimumSide) maxOf(aligned, minSpatialSize) else aligned
-        }
+        val width = expectedWidth?.takeIf { it > 0 }
+            ?: maxOf(source.width.roundedUpTo(alignment), minSpatialSize)
+        val height = expectedHeight?.takeIf { it > 0 }
+            ?: maxOf(source.height.roundedUpTo(alignment), minSpatialSize)
         return TensorSize(width, height)
     }
 
@@ -122,7 +132,3 @@ private val scaleMap = buildMap {
         put("${scale}x", scale)
     }
 }
-
-private val spatialSizeMap = mapOf(
-    "nafnet" to 512
-)

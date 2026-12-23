@@ -93,7 +93,10 @@ internal class StyleTransferProcessor @Inject constructor(
     fun deleteModels(model: NeuralModel) {
         val styleModel = StyleTransferModel.from(model) ?: return
         if (sessionModel == styleModel) close()
-        styleModel.files.forEach { File(modelsDir, it.name).delete() }
+        styleModel.files.forEach {
+            File(modelsDir, it.name).delete()
+            LiteRtSession.clearCache(it.checksum)
+        }
     }
 
     suspend fun process(
@@ -351,13 +354,13 @@ internal class StyleTransferProcessor @Inject constructor(
             files = listOf(
                 StyleModelFile(
                     name = "style_mobilenet.tflite",
-                    size = 9_412_760L,
-                    checksum = "b811ad2a87bb6fbdbe8054ff83bfbedf141e7b57eecee84576680203a2170a37"
+                    size = 9_412_560L,
+                    checksum = "5a3c65658bab62247663315accb522ebe9cd2f83749c4f34d6c5b90efb6dee5a"
                 ),
                 StyleModelFile(
                     name = "transformer_separable.tflite",
-                    size = 2_325_236L,
-                    checksum = "5006f5f8fbf0fc0895e4007aa7f192229702ac8b3ab270ac390f56d29ec0fbbb"
+                    size = 2_317_720L,
+                    checksum = "f1759c524cf57c00391ec501ea3b3c92dfb768caa43dd217fba828436b61b943"
                 )
             )
         ),
@@ -381,13 +384,13 @@ internal class StyleTransferProcessor @Inject constructor(
             files = listOf(
                 StyleModelFile(
                     name = "aesfa_style.tflite",
-                    size = 3_321_752L,
-                    checksum = "0ae45a64bf0fcfd726503b96182c1a1cf170342dc6823483f674027873c459fe"
+                    size = 3_321_688L,
+                    checksum = "fd6fa210a4801a79e9a40b91618411e77f79abb5834ff01ba4370c5e6a80b392"
                 ),
                 StyleModelFile(
                     name = "aesfa_transform.tflite",
-                    size = 9_630_576L,
-                    checksum = "d62ef63dbd54dd6c750031e55ec5576f70737e1d89f3ce2bb68207ac4cc6c829"
+                    size = 9_716_976L,
+                    checksum = "846a28d9dc3013b2ae5f276f4af79f5898de00015201348de0ea08f5653e481a"
                 )
             )
         );

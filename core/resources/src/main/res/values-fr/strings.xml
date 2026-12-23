@@ -2227,6 +2227,8 @@
     <string name="add_shadow_sub">Ajoutez une ombre floue derrière le calque avec des couleurs et des décalages configurables</string>
     <string name="distortion_filter">Distorsion sensible au contenu</string>
     <string name="oom_description">Pas assez de mémoire pour terminer cette action. Veuillez essayer d\'utiliser une image plus petite, de fermer d\'autres applications ou de redémarrer l\'application.</string>
+    <string name="use_gpu">Utiliser le GPU</string>
+    <string name="use_gpu_sub">Accélérez les modèles d’IA pris en charge. D\'autres modèles utilisent le processeur.</string>
     <string name="parallel_workers">Travailleurs parallèles</string>
     <string name="skipped_images_warning">Ces images n\'ont pas été enregistrées car les fichiers convertis seraient plus volumineux que les originaux. Vérifiez cette liste avant de supprimer les images originales.</string>
     <string name="skipped_saving_count">Fichiers ignorés : %1$s</string>

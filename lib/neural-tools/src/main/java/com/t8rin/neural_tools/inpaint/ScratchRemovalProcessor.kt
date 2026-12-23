@@ -43,7 +43,7 @@ import kotlin.math.roundToInt
 object ScratchRemovalProcessor : NeuralTool() {
 
     const val SCRATCH_MODEL_NAME = "scratch_detection_fp16w.tflite"
-    private const val CHECKSUM = "63fa06c02d410946bd7cb249fdd2f7b04561711c6f2df71a02e607171d08f3ac"
+    private const val CHECKSUM = "3e08c9eedeecb295b23489df6e2ec99abedae3bb80aaccb54ec886f91900ce15"
 
     val modelFile: File
         get() = File(context.filesDir, "ai_models/$SCRATCH_MODEL_NAME")
@@ -145,6 +145,7 @@ object ScratchRemovalProcessor : NeuralTool() {
     fun deleteDownloadedModels() {
         close()
         modelFile.delete()
+        LiteRtSession.clearCache(CHECKSUM)
         checkModel()
     }
 
