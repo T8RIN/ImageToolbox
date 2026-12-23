@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.assistant.presentation.components
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -316,45 +317,55 @@ private fun AssistantModelItem(
                     }
                 },
                 endIcon = {
-                    when {
-                        checking -> EnhancedCircularProgressIndicator(modifier = Modifier.size(24.dp))
-                        progress != null -> {
-                            Row(
-                                modifier = Modifier.container(
-                                    shape = ShapeDefaults.circle,
-                                    color = MaterialTheme.colorScheme.surface,
-                                    resultPadding = 8.dp
-                                ),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Text(
-                                    text = humanFileSize(
-                                        ((state.downloadSize ?: 0L) * progress).toLong()
-                                    ),
-                                    style = MaterialTheme.typography.bodySmall
-                                )
-                                EnhancedCancellableCircularProgressIndicator(
-                                    progress = {
-                                        if (state.phase == AssistantModels.Phase.Verifying) 0f
-                                        else progress.coerceIn(0f, 1f)
-                                    },
-                                    modifier = Modifier.size(24.dp),
-                                    trackColor = MaterialTheme.colorScheme.primary.copy(0.2f),
-                                    strokeWidth = 3.dp,
-                                    onCancel = { component.cancelDownload(variant) }
-                                )
-                            }
-                        }
+                    AnimatedContent(
+                        targetState = checking to state,
+                        contentKey = { [checking, state] -> checking to state?.progress?.let { it > 0 } }
+                    ) { [checking, state] ->
+                        val progress = state?.progress
 
-                        else -> Icon(
-                            imageVector = when {
-                                selected -> Icons.Rounded.RadioButtonChecked
-                                installed -> Icons.Rounded.RadioButtonUnchecked
-                                else -> Icons.Rounded.DownloadForOffline
-                            },
-                            contentDescription = null
-                        )
+                        when {
+                            checking -> EnhancedCircularProgressIndicator(
+                                modifier = Modifier.size(24.dp)
+                            )
+
+                            progress != null -> {
+                                Row(
+                                    modifier = Modifier.container(
+                                        shape = ShapeDefaults.circle,
+                                        color = MaterialTheme.colorScheme.surface,
+                                        resultPadding = 8.dp
+                                    ),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = humanFileSize(
+                                            ((state.downloadSize ?: 0L) * progress).toLong()
+                                        ),
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                    EnhancedCancellableCircularProgressIndicator(
+                                        progress = {
+                                            if (state.phase == AssistantModels.Phase.Verifying) 0f
+                                            else progress.coerceIn(0f, 1f)
+                                        },
+                                        modifier = Modifier.size(24.dp),
+                                        trackColor = MaterialTheme.colorScheme.primary.copy(0.2f),
+                                        strokeWidth = 3.dp,
+                                        onCancel = { component.cancelDownload(variant) }
+                                    )
+                                }
+                            }
+
+                            else -> Icon(
+                                imageVector = when {
+                                    selected -> Icons.Rounded.RadioButtonChecked
+                                    installed -> Icons.Rounded.RadioButtonUnchecked
+                                    else -> Icons.Rounded.DownloadForOffline
+                                },
+                                contentDescription = null
+                            )
+                        }
                     }
                 },
                 placeBottomContentInside = true,

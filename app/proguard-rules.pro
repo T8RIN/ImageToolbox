@@ -74,6 +74,9 @@
     public static final ** *;
 }
 
+# LiteRT-LM accesses these Java classes and members through JNI.
+-keep class com.google.ai.edge.litertlm.** { *; }
+
 -keep class com.google.firebase.crashlytics.** { *; }
 -keep class com.google.firebase.analytics.** { *; }
 
