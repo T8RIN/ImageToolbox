@@ -27,6 +27,7 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.getSystemService
@@ -34,11 +35,18 @@ import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.logger.makeLog
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.hours
 
 internal class KeepAliveForegroundService : Service() {
 
     private val notificationManager: NotificationManager by lazy {
         getSystemService<NotificationManager>()!!
+    }
+    private val wakeLock by lazy {
+        getSystemService<PowerManager>()?.newWakeLock(
+            PowerManager.PARTIAL_WAKE_LOCK,
+            "ImageToolbox:KeepAlive"
+        )
     }
     private var title = ""
     private var description = ""
@@ -97,7 +105,9 @@ internal class KeepAliveForegroundService : Service() {
 
                 "UPDATE: title = $title, description = $description, progress = $progress".makeLog("KeepAliveForegroundService")
 
-                startForeground()
+                if (startForeground() && wakeLock?.isHeld == false) {
+                    wakeLock?.acquire(1.hours.inWholeMilliseconds)
+                }
             }
 
             ACTION_STOP -> {
@@ -161,6 +171,7 @@ internal class KeepAliveForegroundService : Service() {
 
     @Suppress("DEPRECATION")
     private fun stopForegroundSafe() {
+        if (wakeLock?.isHeld == true) wakeLock?.release()
         stopForeground(
             if (removeNotification) {
                 STOP_FOREGROUND_REMOVE
