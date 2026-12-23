@@ -411,114 +411,104 @@ data class NeuralModel(
                     title = "Depth Anything V2 Small (Q4)",
                     description = R.string.model_depth_anything_v2_small,
                     type = Type.DEPTH,
-                    downloadSize = 27362744,
-                    fixedTileSize = 518,
+                    downloadSize = 27607688,
                     recommendedRamGb = 2,
                     speed = Speed.Normal(2.537f),
-                    checksum = "41c5afb9290b049387210f11f08c5db889c8a8a044a4b2860c6fa9f44caa3f4f"
+                    checksum = "882178c9bf6363bcdd4bef610f061b9f906f33f4bac775576ae430c909425f5a"
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v2_vits_fp32.tflite"),
                     title = "Depth Anything V2 Small (FP32)",
                     description = R.string.model_depth_anything_v2_small_fp32,
                     type = Type.DEPTH,
-                    downloadSize = 98989000,
-                    fixedTileSize = 518,
+                    downloadSize = 99221308,
                     recommendedRamGb = 2,
                     speed = Speed.Normal(4.917f),
-                    checksum = "b70fd0c98127717cbf67ec16b9f89590e3742144c84387a26a36c3ccd3524444"
+                    checksum = "223d9341ef0d7f34f933867450188219377ab4c617bb463a40ce905183fc8f2a"
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v2_vitb_q4.tflite"),
                     title = "Depth Anything V2 Base (Q4)",
                     description = R.string.model_depth_anything_v2_base,
                     type = Type.DEPTH,
-                    downloadSize = 107894692,
-                    fixedTileSize = 518,
+                    downloadSize = 108152884,
                     recommendedRamGb = 3,
                     speed = Speed.Slow(8.147f),
-                    checksum = "14f6f18a98aa91a66b21b9edd1bdd0f68b4e1cbbe24fbc9e6811b8e9fe2d2d30"
+                    checksum = "6b7903a3b77f832bec60f352426bdc6b093b828eba819fd6032d44c3da10a110"
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v2_vitb_fp32.tflite"),
                     title = "Depth Anything V2 Base (FP32)",
                     description = R.string.model_depth_anything_v2_base_fp32,
                     type = Type.DEPTH,
-                    downloadSize = 388845256,
-                    fixedTileSize = 518,
+                    downloadSize = 389077564,
                     recommendedRamGb = 4,
                     speed = Speed.Slow(15.761f),
-                    checksum = "ed4c013162427a21826ae159faa82261e55e9cf9f7546f1db72154c99590aa2e"
+                    checksum = "d434046ac602ce789b38c4df0a2794d667dbc62a2aed3133e3513093767912e8"
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v2_vitl_q4.tflite"),
                     title = "Depth Anything V2 Large (Q4)",
                     description = R.string.model_depth_anything_v2_large,
                     type = Type.DEPTH,
-                    downloadSize = 335870224,
-                    fixedTileSize = 518,
+                    downloadSize = 336170968,
                     recommendedRamGb = 4,
                     speed = Speed.VerySlow(25.274f),
-                    checksum = "11e454446873fbe190779c8b5d638f84197ff1bc4c8f70b20efea4b4288aba3e"
+                    checksum = "466098e8aaeaf46fde71fbccde88cc751e56cf54c49ab3259d90c6f347e3bdcf"
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v2_vitl_fp32.tflite"),
                     title = "Depth Anything V2 Large (FP32)",
                     description = R.string.model_depth_anything_v2_large_fp32,
                     type = Type.DEPTH,
-                    downloadSize = 1336828884,
-                    fixedTileSize = 518,
+                    downloadSize = 1337104836,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(49.386f),
-                    checksum = "fe33e4b179be74697781b9e1b24ea8a77881eb7e419432c5d5dbf8cab3c4a9d5"
+                    checksum = "428b6bbcf8bbb7da417c2e7510c76c8b36e17dd7ba40522c987df3a6601d2dcc"
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_small_int8.tflite"),
                     title = "Depth Anything 3 Small (INT8)",
                     description = R.string.model_depth_anything_v3_small,
                     type = Type.DEPTH,
-                    downloadSize = 32529376,
-                    fixedTileSize = 504,
+                    downloadSize = 27737080,
                     channelsFirstOutput = true,
                     recommendedRamGb = 3,
                     speed = Speed.Normal(4.183f),
-                    checksum = "1a7eab485980a0af51b58921c1df7ad420333572182144ff9a44f4d087487fa4"
+                    checksum = "8ed474da5fc855c650136ee94927be557f29f6203caf989e662cf60bbac71ff0"
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_small_fp32.tflite"),
                     title = "Depth Anything 3 Small (FP32)",
                     description = R.string.model_depth_anything_v3_small_fp32,
                     type = Type.DEPTH,
-                    downloadSize = 141368688,
-                    fixedTileSize = 504,
+                    downloadSize = 100679880,
                     channelsFirstOutput = true,
                     recommendedRamGb = 3,
                     speed = Speed.Normal(5.947f),
-                    checksum = "1f057c8e1732ddaa3c23c9340371c47840d96b28c1b0e96be1436350410b8541"
+                    checksum = "ba75382f62d3e70796740cbdf1574d8b82320bbf44958aef4c7b47f735f86c9b"
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_base_int4.tflite"),
                     title = "Depth Anything 3 Base (INT4)",
                     description = R.string.model_depth_anything_v3_base,
                     type = Type.DEPTH,
-                    downloadSize = 108254304,
-                    fixedTileSize = 504,
+                    downloadSize = 99381392,
                     channelsFirstOutput = true,
                     recommendedRamGb = 3,
                     speed = Speed.Slow(12.443f),
-                    checksum = "4fa0ce7a8d3bb1fccbe040c63f2c993db47823818b2da92a99c4f3f0395b14d3"
+                    checksum = "452e58ca5cf8c809592eb7266d182dd60c439e5d654426767f015cbdc5f0a954"
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_base_fp32.tflite"),
                     title = "Depth Anything 3 Base (FP32)",
                     description = R.string.model_depth_anything_v3_base_fp32,
                     type = Type.DEPTH,
-                    downloadSize = 474667628,
-                    fixedTileSize = 504,
+                    downloadSize = 393975204,
                     channelsFirstOutput = true,
                     recommendedRamGb = 4,
                     speed = Speed.Slow(19.682f),
-                    checksum = "efe8acbdb097e42169aa4887a9208e0431d8bf3bd82bf245378462a81256ba5e"
+                    checksum = "b95c9896b9bc223f5e46eeb9c488ecbeca8011a474ed4cc05224365a8334a85f"
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_large_int4.tflite"),
@@ -537,12 +527,11 @@ data class NeuralModel(
                     title = "Depth Anything 3 Large (FP32)",
                     description = R.string.model_depth_anything_v3_large_fp32,
                     type = Type.DEPTH,
-                    downloadSize = 1499303308,
-                    fixedTileSize = 504,
+                    downloadSize = 1349286140,
                     channelsFirstOutput = true,
                     recommendedRamGb = 6,
                     speed = Speed.VerySlow(58.241f),
-                    checksum = "8c69651aad596e0356f8f21cdc8e55389cc72b25d76ddd39eb4ab60ca213cce3"
+                    checksum = "309ae268c20d1fc7c8fe0b3a4f6a71723687c7a4ec0865f0353b438d818e166a"
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_mono_large_q4.tflite"),
@@ -801,10 +790,10 @@ data class NeuralModel(
                     title = "Zero-DCE++",
                     description = R.string.model_zero_dcepp,
                     type = Type.ENHANCE,
-                    downloadSize = 108548,
+                    downloadSize = 59752,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.002f),
-                    checksum = "3e56ff98fc9a40666fd47e7b5ae1ba6ecb47eb111993bebd7211d0c7c4440ffd"
+                    checksum = "23d5acd2b21d1a081309c2f763f38c46cee7d50abd88475258530b1674a0d3d3"
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x-Anti-Aliasing-fp16.tflite"),

@@ -50,15 +50,15 @@ internal class ModelInfo(
     private val expectedHeight = input?.height ?: model.fixedTileSize
     val reflectEdges = model.name == "scunet_gray_25_fp16.tflite" ||
             model.name == "scunet_gray_50_fp16.tflite"
-    val balanceTiles = !reflectEdges && input == null && model.fixedTileSize == null &&
-            !model.isNonChunkable && !model.isImported
+    val balanceTiles = input == null && model.fixedTileSize == null && !model.isNonChunkable &&
+            !model.isImported && !reflectEdges && model.name != "zero_dcepp.tflite"
     private val alignment = when {
         reflectEdges -> 64
-        model.name == "zero_dcepp.tflite" -> 12
         model.name == "nafnet_sidd_width32.tflite" || model.name == "deblurring_nafnet_2025may.tflite" -> 16
         else -> MODEL_ALIGNMENT
     }
     private val minimumSide = when {
+        model.name == "zero_dcepp.tflite" -> 16
         model.name.startsWith("scunet_color") -> 256
         model.name == "deblurring_nafnet_2025may.tflite" -> 384
         else -> 0

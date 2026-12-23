@@ -70,6 +70,7 @@ class LiteRtSession private constructor(
         "scunet_gray_25_fp16.tflite",
         "scunet_gray_50_fp16.tflite",
         "dehazeformer_t.tflite",
+        "depth_anything_v3_small_int8.tflite",
         "ddcolor_paper_tiny.tflite" -> 6
 
         "zero_dcepp.tflite",

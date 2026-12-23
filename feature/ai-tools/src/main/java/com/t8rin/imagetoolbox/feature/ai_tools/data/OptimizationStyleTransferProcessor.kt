@@ -594,7 +594,25 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
     private data class OptimizationTargets(
         val content: FloatArray,
         val style: List<FloatArray>
-    )
+    ) {
+        override fun equals(other: Any?): Boolean {
+            if (this === other) return true
+            if (javaClass != other?.javaClass) return false
+
+            other as OptimizationTargets
+
+            if (!content.contentEquals(other.content)) return false
+            if (style != other.style) return false
+
+            return true
+        }
+
+        override fun hashCode(): Int {
+            var result = content.contentHashCode()
+            result = 31 * result + style.hashCode()
+            return result
+        }
+    }
 
     private data class OptimizationValue(
         val loss: Double,
