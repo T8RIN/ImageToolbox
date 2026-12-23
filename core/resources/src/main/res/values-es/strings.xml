@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">Algo salió mal: %1$s</string>
     <string name="size">Tamaño %1$s</string>
     <string name="loading">Cargando…</string>
@@ -10093,7 +10092,7 @@
     <string name="help_tip_compare_animation">Para compartir un GIF en bucle, abra Compartir → Animado antes/después. Establezca la duración del bucle y la dirección del movimiento, luego elija si desea mostrar las etiquetas de antes/después.</string>
     <string name="help_tip_document_scanner_local">Si el escáner de servicios de Google Play no está disponible, la aplicación utiliza su escáner integrado. Permita el acceso a la cámara para tomar una nueva foto o importar una existente desde la galería.</string>
     <string name="help_tip_document_scanner_import">Para las páginas que ya están en su galería, importe las fotos juntas. Ajuste las cuatro esquinas de cada página por turno, manteniendo el texto dentro del contorno.</string>
-    <string name="help_tip_gradients_favorites">En el editor de la paleta de degradado, toque el marcador para mantener un degradado en Favoritos. Arrastre favoritos para reordenarlos. Los degradados aplicados también aparecen en Usados ​​recientemente.</string>
+    <string name="help_tip_gradients_favorites">En el editor de la paleta de degradado, toque el marcador para mantener un degradado en Favoritos. Arrastre favoritos para reordenarlos. Los degradados aplicados también aparecen en Usados recientemente.</string>
     <string name="help_tip_ai_models_ram">Verifique la RAM recomendada en la tarjeta del modelo. Si su dispositivo tiene menos memoria, pruebe primero con un modelo más liviano o una imagen más pequeña.</string>
     <string name="help_tip_noise_generation_shuffle">Toca Mezclar junto a la semilla para probar otro patrón con la misma configuración. Para repetir un resultado, mantenga la misma semilla y desactive la aleatorización después de guardar.</string>
     <string name="google_play_services">Servicios de Google Play</string>
