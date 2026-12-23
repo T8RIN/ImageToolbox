@@ -62,6 +62,9 @@ data class NeuralModel(
                 isDocShadow || isScratchRemoval || isInformativeDrawing || isFaceRestoration ||
                 name == "dehazeformer_t.tflite"
 
+    val isScuNet = name.startsWith("scunet_")
+    val maxChunkSize = 512.takeIf { isScuNet }
+
     val downloadUrl: String
         get() = if (isImported || isBundled) downloadLink else "$HF_ORIGIN$downloadLink"
 
@@ -186,10 +189,10 @@ data class NeuralModel(
                     title = "DehazeFormer-T",
                     description = R.string.model_dehazeformer,
                     type = Type.ENHANCE,
-                    downloadSize = 3362484,
+                    downloadSize = 3385356,
                     recommendedRamGb = 4,
                     speed = Speed.VeryFast(0.833f),
-                    checksum = "1facc6ac11502f57415c86494e915aa87c6eec3a20d64d0d434862d7beb64397"
+                    checksum = "9e1ca259ea76e5a06a95b20c8a8194ff882a02acef2547c75337bd78a18f68b7"
                 ),
                 NeuralModel(
                     downloadLink = res("dynamic/docshadow_sd7k.tflite"),
@@ -672,24 +675,20 @@ data class NeuralModel(
                     title = "SCUNet Grayscale 25",
                     description = R.string.model_scunet_gray_25_fp16,
                     type = Type.DENOISE,
-                    downloadSize = 118579220,
-                    fixedTileSize = 256,
-                    channelsFirstOutput = true,
+                    downloadSize = 73548032,
                     recommendedRamGb = 3,
                     speed = Speed.Fast(3.033f),
-                    checksum = "c785bc9febe1ea350ad478fdc1c444bf96110e511ba54e7080cd64eabd20a414"
+                    checksum = "35fb142ee4b43ad1816465c8ad88c534318738647bc36a305cdb996a314606f3"
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/scunet/scunet_gray_50_fp16.tflite"),
                     title = "SCUNet Grayscale 50",
                     description = R.string.model_scunet_gray_50_fp16,
                     type = Type.DENOISE,
-                    downloadSize = 118579220,
-                    fixedTileSize = 256,
-                    channelsFirstOutput = true,
+                    downloadSize = 73548032,
                     recommendedRamGb = 3,
                     speed = Speed.Fast(3.058f),
-                    checksum = "d9e1066062d6e830fef832a6c496fceb89871249410af4732ce098959fdfc5ec"
+                    checksum = "026d124ffaf427f3cdafb530af5b3d19ee72c967960fb12306d8c7f9c8265c86"
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/scunet/scunet_color_15_fp16.tflite"),

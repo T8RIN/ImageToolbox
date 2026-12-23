@@ -20,6 +20,10 @@ package com.t8rin.imagetoolbox.feature.ai_tools.data
 import android.graphics.Bitmap
 import android.graphics.Color
 import androidx.core.graphics.scale
+import com.t8rin.imagetoolbox.feature.ai_tools.data.model.TensorSize
+import com.t8rin.imagetoolbox.feature.ai_tools.data.model.TileArea
+import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.readTile
+import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.toModelInput
 import com.t8rin.neural_tools.LiteRtSession
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
@@ -35,55 +39,67 @@ internal class DocShadowProcessor @Inject constructor() {
         val scaled = source.scale(width, height)
         val inputWidth = (width + 127) / 128 * 128
         val inputHeight = (height + 127) / 128 * 128
-        val size = inputWidth * inputHeight
-        val pixels = IntArray(width * height)
-        scaled.getPixels(pixels, 0, width, 0, 0, width, height)
+        val size = TensorSize(inputWidth, inputHeight)
+        val pixels = IntArray(size.pixelCount)
+        scaled.readTile(TileArea(0, 0, width, height), size, pixels)
         if (scaled !== source) scaled.recycle()
-        val input = FloatArray(size * 3)
-        for (y in 0 until inputHeight) {
-            for (x in 0 until inputWidth) {
-                val color = pixels[y.coerceAtMost(height - 1) * width + x.coerceAtMost(width - 1)]
-                val index = (y * inputWidth + x) * 3
-                input[index] = Color.red(color) / 255f
-                input[index + 1] = Color.green(color) / 255f
-                input[index + 2] = Color.blue(color) / 255f
-            }
-        }
+        val input = pixels.toModelInput(size, channels = 3, interleaved = true)
         val values = session.run(input, intArrayOf(1, inputHeight, inputWidth, 3))
         ensureActive()
-        val gains = Array(3) { channel ->
-            FloatArray(width * height) { index ->
-                val position = ((index / width) * inputWidth + index % width) * 3 + channel
-                (values[position] / input[position].coerceAtLeast(0.03f)).coerceIn(0f, 8f)
+        fun gain(index: Int) = (values[index] / input[index].coerceAtLeast(0.03f)).coerceIn(0f, 8f)
+
+        if (ratio == 1f) {
+            for (y in 0 until height) {
+                ensureActive()
+                for (x in 0 until width) {
+                    val index = y * inputWidth + x
+                    val offset = index * 3
+                    pixels[index] = applyGains(
+                        pixels[index], gain(offset), gain(offset + 1), gain(offset + 2)
+                    )
+                }
+            }
+            return@coroutineScope source.copy(Bitmap.Config.ARGB_8888, true).apply {
+                setPixels(pixels, 0, inputWidth, 0, 0, width, height)
             }
         }
+
+        for (index in values.indices) values[index] = gain(index)
+
+        val left = IntArray(source.width)
+        val right = IntArray(source.width)
+        val mix = FloatArray(source.width)
+        for (x in left.indices) {
+            val position = ((x + 0.5f) * width / source.width - 0.5f).coerceIn(0f, width - 1f)
+            val column = position.toInt()
+            left[x] = column * 3
+            right[x] = minOf(column + 1, width - 1) * 3
+            mix[x] = position - column
+        }
+
         val result = source.copy(Bitmap.Config.ARGB_8888, true)
         val row = IntArray(source.width)
         try {
             for (y in 0 until source.height) {
                 ensureActive()
-                source.getPixels(row, 0, source.width, 0, y, source.width, 1)
+                val position =
+                    ((y + 0.5f) * height / source.height - 0.5f).coerceIn(0f, height - 1f)
+                val top = position.toInt()
+                val first = top * inputWidth * 3
+                val second = minOf(top + 1, height - 1) * inputWidth * 3
+                val ty = position - top
+                source.getPixels(row, 0, row.size, 0, y, row.size, 1)
                 for (x in row.indices) {
-                    val sx = ((x + 0.5f) * width / source.width - 0.5f).coerceIn(
-                        0f,
-                        (width - 1).toFloat()
-                    )
-                    val sy = ((y + 0.5f) * height / source.height - 0.5f).coerceIn(
-                        0f,
-                        (height - 1).toFloat()
-                    )
-                    val color = row[x]
-                    row[x] = Color.argb(
-                        Color.alpha(color),
-                        (Color.red(color) * sample(gains[0], width, height, sx, sy)).roundToInt()
-                            .coerceIn(0, 255),
-                        (Color.green(color) * sample(gains[1], width, height, sx, sy)).roundToInt()
-                            .coerceIn(0, 255),
-                        (Color.blue(color) * sample(gains[2], width, height, sx, sy)).roundToInt()
-                            .coerceIn(0, 255)
-                    )
+                    val tx = mix[x]
+                    fun sample(channel: Int): Float {
+                        val a = left[x] + channel
+                        val b = right[x] + channel
+                        return (values[first + a] * (1 - tx) + values[first + b] * tx) * (1 - ty) +
+                                (values[second + a] * (1 - tx) + values[second + b] * tx) * ty
+                    }
+                    row[x] = applyGains(row[x], sample(0), sample(1), sample(2))
                 }
-                result.setPixels(row, 0, source.width, 0, y, source.width, 1)
+                result.setPixels(row, 0, row.size, 0, y, row.size, 1)
             }
             result
         } catch (error: Throwable) {
@@ -92,14 +108,10 @@ internal class DocShadowProcessor @Inject constructor() {
         }
     }
 
-    private fun sample(values: FloatArray, width: Int, height: Int, x: Float, y: Float): Float {
-        val x0 = x.toInt()
-        val y0 = y.toInt()
-        val x1 = (x0 + 1).coerceAtMost(width - 1)
-        val y1 = (y0 + 1).coerceAtMost(height - 1)
-        val tx = x - x0
-        val ty = y - y0
-        return (values[y0 * width + x0] * (1 - tx) + values[y0 * width + x1] * tx) * (1 - ty) +
-                (values[y1 * width + x0] * (1 - tx) + values[y1 * width + x1] * tx) * ty
-    }
+    private fun applyGains(color: Int, red: Float, green: Float, blue: Float) = Color.argb(
+        Color.alpha(color),
+        (Color.red(color) * red).roundToInt().coerceIn(0, 255),
+        (Color.green(color) * green).roundToInt().coerceIn(0, 255),
+        (Color.blue(color) * blue).roundToInt().coerceIn(0, 255)
+    )
 }

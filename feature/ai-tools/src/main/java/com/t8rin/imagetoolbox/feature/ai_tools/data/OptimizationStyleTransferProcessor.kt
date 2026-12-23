@@ -21,6 +21,9 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
 import androidx.core.graphics.scale
+import com.google.ai.edge.litert.Accelerator
+import com.google.ai.edge.litert.CompiledModel
+import com.google.ai.edge.litert.TensorBuffer
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadManager
@@ -41,8 +44,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.tensorflow.lite.Interpreter
 import java.io.File
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
 import java.nio.FloatBuffer
 import java.security.MessageDigest
 import javax.inject.Inject
@@ -200,43 +201,52 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         strength: Float,
         listener: AiProgressListener,
         totalSteps: Int
-    ): FloatArray = createSession().use { session ->
+    ): FloatArray {
         val image = content.data.copyOf()
-        session.resizeInput(0, intArrayOf(1, RGB_CHANNELS, content.height, content.width))
-        session.resizeInput(1, intArrayOf(1, 512, content.height / 8, content.width / 8))
+        val options = CompiledModel.Options(Accelerator.CPU).apply {
+            cpuOptions = CompiledModel.CpuOptions(numThreads = 4)
+        }
 
-        val imageBuffer = directFloatBuffer(image.size)
-        val gradientBuffer = directFloatBuffer(image.size)
-        val lossBuffer = directFloatBuffer(1)
-        val inputs = buildList {
-            add(imageBuffer)
-            add(targets.content.toDirectFloatBuffer())
-            targets.style.forEach { add(it.toDirectFloatBuffer()) }
-            add(floatArrayOf(strength).toDirectFloatBuffer())
-        }.toTypedArray()
-        val outputs = mapOf(0 to gradientBuffer, 1 to lossBuffer)
-        optimizeLbfgs(
-            image = image,
-            evaluate = { candidate ->
-                currentCoroutineContext().ensureActive()
-                imageBuffer.clear()
-                imageBuffer.put(candidate)
-                inputs.forEach { it.rewind() }
-                gradientBuffer.clear()
-                lossBuffer.clear()
-                session.runForMultipleInputsOutputs(inputs, outputs)
-                gradientBuffer.rewind()
-                lossBuffer.rewind()
-                OptimizationValue(
-                    loss = lossBuffer.get().toDouble(),
-                    gradient = FloatArray(candidate.size).also(gradientBuffer::get)
+        CompiledModel.create(File(modelsDir, MODEL_NAME).absolutePath, options).use { model ->
+            model.resizeInputTensor(
+                "input",
+                intArrayOf(1, RGB_CHANNELS, content.height, content.width)
+            )
+            model.resizeInputTensor(
+                "content_target",
+                intArrayOf(1, 512, content.height / 8, content.width / 8)
+            )
+            val outputs = model.createOutputBuffers()
+            var inputs = emptyList<TensorBuffer>()
+            try {
+                inputs = model.createInputBuffers()
+                inputs[1].writeFloat(targets.content)
+                targets.style.forEachIndexed { index, values ->
+                    inputs[index + 2].writeFloat(values)
+                }
+                inputs.last().writeFloat(floatArrayOf(strength))
+
+                optimizeLbfgs(
+                    image = image,
+                    evaluate = { candidate ->
+                        currentCoroutineContext().ensureActive()
+                        inputs.first().writeFloat(candidate)
+                        model.run(inputs, outputs)
+                        OptimizationValue(
+                            loss = outputs[1].readFloat().single().toDouble(),
+                            gradient = outputs.first().readFloat()
+                        )
+                    },
+                    onIteration = { iteration ->
+                        listener.onProgress(iteration + TARGET_STEPS, totalSteps)
+                    }
                 )
-            },
-            onIteration = { iteration ->
-                listener.onProgress(iteration + TARGET_STEPS, totalSteps)
+            } finally {
+                inputs.forEach(TensorBuffer::close)
+                outputs.forEach(TensorBuffer::close)
             }
-        )
-        image
+        }
+        return image
     }
 
     private suspend fun optimizeLbfgs(
@@ -539,17 +549,7 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         return Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
     }
 
-    private fun FloatArray.toDirectFloatBuffer(): FloatBuffer = directFloatBuffer(size).apply {
-        put(this@toDirectFloatBuffer)
-        rewind()
-    }
-
     private fun Int.roundUpTo(multiple: Int): Int = (this + multiple - 1) / multiple * multiple
-
-    private fun directFloatBuffer(size: Int): FloatBuffer = ByteBuffer
-        .allocateDirect(size * Float.SIZE_BYTES)
-        .order(ByteOrder.nativeOrder())
-        .asFloatBuffer()
 
     private fun File.isValidModel(expectedSize: Long, expectedChecksum: String): Boolean {
         if (!isFile || length() != expectedSize) return false

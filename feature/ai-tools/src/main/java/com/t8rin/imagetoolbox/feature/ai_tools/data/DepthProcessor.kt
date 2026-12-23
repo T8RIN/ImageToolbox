@@ -183,12 +183,17 @@ internal class DepthProcessor @Inject constructor(
         model: NeuralModel,
         source: Bitmap
     ): DepthField {
-        val size = requireNotNull(model.fixedTileSize)
+        val size = model.fixedTileSize
         val contract = requireNotNull(model.depthOutputContract)
         val input = prepareInput(source, size, contract)
         try {
-            val values = session.run(normalizedInput(input.bitmap))
-            val pixels = size * size
+            val width = input.bitmap.width
+            val height = input.bitmap.height
+            val values = session.run(
+                input = normalizedInput(input.bitmap),
+                shape = if (size == null) intArrayOf(1, height, width, 3) else null
+            )
+            val pixels = width * height
             val direct = contract != DepthOutputContract.Disparity
             val depth = if (direct && values.size != pixels) {
                 check(values.size == pixels * 2)
@@ -199,7 +204,7 @@ internal class DepthProcessor @Inject constructor(
                 if (contract == DepthOutputContract.DirectWithSky) {
                     applySkyDepth(depth, extra)
                 } else {
-                    suppressUncertainBackground(depth, extra, size, size)
+                    suppressUncertainBackground(depth, extra, width, height)
                 }
                 depth
             } else {
@@ -216,9 +221,29 @@ internal class DepthProcessor @Inject constructor(
 
     private fun prepareInput(
         source: Bitmap,
-        size: Int,
+        size: Int?,
         contract: DepthOutputContract
     ): InputFrame {
+        if (size == null) {
+            val maxSide = if (contract == DepthOutputContract.Disparity) {
+                DA2_INPUT_MAX_SIDE
+            } else DA3_INPUT_MAX_SIDE
+            val scale = maxSide / max(source.width, source.height).toFloat()
+
+            fun aligned(side: Int) = ((side * scale / MODEL_ALIGNMENT).roundToInt() *
+                    MODEL_ALIGNMENT).coerceIn(MODEL_ALIGNMENT, maxSide)
+
+            val bitmap = source.scale(aligned(source.width), aligned(source.height))
+            return InputFrame(
+                bitmap = bitmap,
+                contentLeft = 0,
+                contentTop = 0,
+                contentWidth = bitmap.width,
+                contentHeight = bitmap.height,
+                edgeInset = 0
+            )
+        }
+
         val scale = min(
             size / source.width.toFloat(),
             size / source.height.toFloat()
@@ -298,14 +323,16 @@ internal class DepthProcessor @Inject constructor(
         bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
 
         FloatArray(planeSize * 3).also { input ->
-            pixels.forEachIndexed { index, color ->
+            var offset = 0
+            for (y in 0 until height) {
                 ensureActive()
-                val start = index * 3
-                input[start] = (Color.red(color) / 255f - IMAGE_MEAN[0]) / IMAGE_STD[0]
-                input[start + 1] =
-                    (Color.green(color) / 255f - IMAGE_MEAN[1]) / IMAGE_STD[1]
-                input[start + 2] =
-                    (Color.blue(color) / 255f - IMAGE_MEAN[2]) / IMAGE_STD[2]
+                val start = y * width
+                for (i in start until start + width) {
+                    val color = pixels[i]
+                    input[offset++] = NORMALIZED_RED[Color.red(color)]
+                    input[offset++] = NORMALIZED_GREEN[Color.green(color)]
+                    input[offset++] = NORMALIZED_BLUE[Color.blue(color)]
+                }
             }
         }
     }
@@ -479,7 +506,7 @@ internal class DepthProcessor @Inject constructor(
     private suspend fun renderDepthMap(
         source: Bitmap,
         depth: DepthField
-    ): Bitmap = renderRows(source, depth) { sourceColor, depthValue, _, _ ->
+    ): Bitmap = renderRows(source, depth) { sourceColor, depthValue ->
         spectralColor(
             value = depthValue,
             alpha = Color.alpha(sourceColor)
@@ -490,7 +517,7 @@ internal class DepthProcessor @Inject constructor(
         source: Bitmap,
         depth: DepthField,
         strength: Float
-    ): Bitmap = renderRows(source, depth) { sourceColor, depthValue, _, _ ->
+    ): Bitmap = renderRows(source, depth) { sourceColor, depthValue ->
         val amount = (1f - depthValue)
             .pow(1.35f)
             .times(strength.coerceIn(0f, 1f))
@@ -592,7 +619,7 @@ internal class DepthProcessor @Inject constructor(
         params: DepthParams
     ): Bitmap {
         val strength = (params.strength / 100f).coerceIn(0f, 1f)
-        return renderRows(source, depth) { sourceColor, depthValue, _, _ ->
+        return renderRows(source, depth) { sourceColor, depthValue ->
             val selection = depthSelection(depthValue, params)
             val background = (1f - selection) * strength
             val grayscale = (
@@ -620,7 +647,7 @@ internal class DepthProcessor @Inject constructor(
         source: Bitmap,
         depth: DepthField,
         strength: Float
-    ): Bitmap = renderRows(source, depth) { sourceColor, depthValue, _, _ ->
+    ): Bitmap = renderRows(source, depth) { sourceColor, depthValue ->
         val grade = mixRgb(
             from = FAR_DEPTH_COLOR,
             to = NEAR_DEPTH_COLOR,
@@ -714,7 +741,7 @@ internal class DepthProcessor @Inject constructor(
 
         val lighting = depth.copy(values = lightField)
         val strength = params.strength / 100f
-        return renderRows(source, lighting) { sourceColor, light, _, _ ->
+        return renderRows(source, lighting) { sourceColor, light ->
             val factor = (1f + light * strength * 0.8f).coerceIn(0.25f, 1.8f)
             Color.argb(
                 Color.alpha(sourceColor),
@@ -811,7 +838,7 @@ internal class DepthProcessor @Inject constructor(
         source: Bitmap,
         depth: DepthField,
         params: DepthParams
-    ): Bitmap = renderRows(source, depth) { sourceColor, depthValue, _, _ ->
+    ): Bitmap = renderRows(source, depth) { sourceColor, depthValue ->
         val selection = depthSelection(depthValue, params)
         val channel = (selection * 255f).roundToInt().coerceIn(0, 255)
         Color.argb(Color.alpha(sourceColor), channel, channel, channel)
@@ -825,7 +852,7 @@ internal class DepthProcessor @Inject constructor(
         source = source,
         field = depth,
         forceAlpha = true
-    ) { sourceColor, depthValue, _, _ ->
+    ) { sourceColor, depthValue ->
         val alpha = (Color.alpha(sourceColor) * depthSelection(depthValue, params))
             .roundToInt()
             .coerceIn(0, 255)
@@ -843,7 +870,7 @@ internal class DepthProcessor @Inject constructor(
         params: DepthParams
     ): Bitmap {
         val strength = (params.strength / 100f).coerceIn(0f, 1f)
-        return renderRows(source, depth) { sourceColor, depthValue, _, _ ->
+        return renderRows(source, depth) { sourceColor, depthValue ->
             val grayscale = (
                     Color.red(sourceColor) * 0.2126f +
                             Color.green(sourceColor) * 0.7152f +
@@ -870,29 +897,31 @@ internal class DepthProcessor @Inject constructor(
         )
     }
 
-    private suspend fun renderRows(
+    private suspend inline fun renderRows(
         source: Bitmap,
         field: DepthField,
         forceAlpha: Boolean = false,
-        transform: (sourceColor: Int, value: Float, x: Int, y: Int) -> Int
-    ): Bitmap = coroutineScope {
+        transform: (sourceColor: Int, value: Float) -> Int
+    ): Bitmap {
+        val context = currentCoroutineContext()
         val output = createOutputBitmap(source, forceAlpha)
-        val sourceRow = IntArray(source.width)
-        val outputRow = IntArray(source.width)
-        val fieldRow = FloatArray(source.width)
-        val sampler = FieldSampler(field, source.width, source.height)
+        val width = source.width
+        val height = source.height
+        val row = IntArray(width)
+        val fieldRow = FloatArray(width)
+        val sampler = FieldSampler(field, width, height)
 
-        for (y in 0 until source.height) {
-            ensureActive()
-            source.getPixels(sourceRow, 0, source.width, 0, y, source.width, 1)
+        for (y in 0 until height) {
+            context.ensureActive()
+            source.getPixels(row, 0, width, 0, y, width, 1)
             sampler.sampleRow(y, fieldRow)
-            for (x in sourceRow.indices) {
-                outputRow[x] = transform(sourceRow[x], fieldRow[x], x, y)
+            for (x in row.indices) {
+                row[x] = transform(row[x], fieldRow[x])
             }
-            output.setPixels(outputRow, 0, source.width, 0, y, source.width, 1)
+            output.setPixels(row, 0, width, 0, y, width, 1)
         }
 
-        output
+        return output
     }
 
     private fun createOutputBitmap(
@@ -1110,15 +1139,18 @@ internal class DepthProcessor @Inject constructor(
             val bottom = (top + 1).coerceAtMost(field.height - 1)
             val verticalMix = verticalPosition - top
 
+            val topRow = top * field.width
+            val bottomRow = bottom * field.width
+            val values = field.values
             output.indices.forEach { x ->
                 val topValue = lerp(
-                    field[left[x], top],
-                    field[right[x], top],
+                    values[topRow + left[x]],
+                    values[topRow + right[x]],
                     horizontalMix[x]
                 )
                 val bottomValue = lerp(
-                    field[left[x], bottom],
-                    field[right[x], bottom],
+                    values[bottomRow + left[x]],
+                    values[bottomRow + right[x]],
                     horizontalMix[x]
                 )
                 output[x] = lerp(topValue, bottomValue, verticalMix)
@@ -1181,11 +1213,12 @@ internal class DepthProcessor @Inject constructor(
             else -> null
         }
 
-
     private companion object {
-        val DEPTH_OUTPUT_NAMES = setOf("predicted_depth", "depth", "output")
         const val TOTAL_STEPS = 2
-        const val CUSTOM_DEPTH_MAP_MAX_SIDE = 518
+        const val MODEL_ALIGNMENT = 14
+        const val DA2_INPUT_MAX_SIDE = 518
+        const val DA3_INPUT_MAX_SIDE = 504
+        const val CUSTOM_DEPTH_MAP_MAX_SIDE = DA2_INPUT_MAX_SIDE
         const val DEPTH_PERCENTILE = 0.02f
         const val MIN_VALID_DEPTH = 1e-6f
         const val MONO_EDGE_INSET = 7
@@ -1201,8 +1234,9 @@ internal class DepthProcessor @Inject constructor(
         const val LUMA_RED = 0.2126f
         const val LUMA_GREEN = 0.7152f
         const val LUMA_BLUE = 0.0722f
-        val IMAGE_MEAN = floatArrayOf(0.485f, 0.456f, 0.406f)
-        val IMAGE_STD = floatArrayOf(0.229f, 0.224f, 0.225f)
+        val NORMALIZED_RED = FloatArray(256) { (it / 255f - 0.485f) / 0.229f }
+        val NORMALIZED_GREEN = FloatArray(256) { (it / 255f - 0.456f) / 0.224f }
+        val NORMALIZED_BLUE = FloatArray(256) { (it / 255f - 0.406f) / 0.225f }
         val FOG_COLOR = Color.rgb(222, 232, 242)
         val FAR_DEPTH_COLOR = Color.rgb(35, 72, 104)
         val NEAR_DEPTH_COLOR = Color.rgb(245, 151, 79)

@@ -200,9 +200,10 @@ internal class AndroidAiToolsRepository @Inject constructor(
 
     private var session: LiteRtSession? = null
 
+    @Synchronized
     private fun NeuralModel.session(threads: Int = 0): LiteRtSession {
         session?.let {
-            if (it.requestedThreads == threads) return it
+            if (it.checksum == checksum && it.requestedThreads == threads) return it
             it.close()
         }
         return LiteRtSession(file, requireNotNull(checksum), threads).also { session = it }
@@ -398,6 +399,15 @@ internal class AndroidAiToolsRepository @Inject constructor(
                     onProgress = listener.withNotificationProgress()::onProgress
                 )
             }
+        }
+    }
+
+    override suspend fun prepareModel(params: NeuralParams) = withContext(ioDispatcher) {
+        val model = selectedModel.value ?: return@withContext
+        if (model.isAiDetector || model.isDocShadow || model.isUvDocUnwarper) {
+            model.session().prepare()
+        } else if (!model.isNonChunkable && !model.isImported) {
+            model.session(params.parallelWorkers).prepare()
         }
     }
 
@@ -634,7 +644,9 @@ internal class AndroidAiToolsRepository @Inject constructor(
         updateFlow.emit(Unit)
     }
 
-    override fun cleanup() {
+    override fun cleanup(keepGpuSession: Boolean) {
+        if (keepGpuSession && session?.canKeepGpuSession == true) return
+
         BgRemover.closeAll()
         WatermarkRemoverProcessor.close()
         ScratchRemovalProcessor.close()
@@ -653,16 +665,17 @@ internal class AndroidAiToolsRepository @Inject constructor(
         if (!forced && model != null && downloadedModels.value.none { it.name == model.name }) return@withContext false
         if (!forGeneration && model != null && model.name == selectedModel.value?.name) return@withContext false
 
+        cleanup()
+
         dataStore.edit {
             it[if (forGeneration) GENERATOR_MODEL else SELECTED_MODEL] = model?.name.orEmpty()
         }
 
-        cleanup()
-
         return@withContext true
     }
 
-    private fun closeSession() {
+    @Synchronized
+    override fun closeSession() {
         session?.close()
         session = null
     }

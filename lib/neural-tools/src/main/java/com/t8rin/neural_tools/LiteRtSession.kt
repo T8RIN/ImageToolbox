@@ -35,13 +35,14 @@ import java.io.File
 import java.nio.FloatBuffer
 import java.security.MessageDigest
 import java.util.concurrent.CancellationException
+import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executors
 import kotlin.math.abs
 
 class LiteRtSession private constructor(
     private val name: String,
-    private val checksum: String,
+    val checksum: String,
     private val file: File?,
     val requestedThreads: Int
 ) : Closeable {
@@ -63,32 +64,75 @@ class LiteRtSession private constructor(
     private val version = "2.5.0-${Build.FINGERPRINT.hashCode()}-$gpuPrecision"
     private val key = "$version-$checksum"
 
+    private val isQuantizedDepth = name == "depth_anything_v3_large_int4.tflite" ||
+            name == "depth_anything_v3_mono_large_q4.tflite"
     private val floatModelThreads = when (name) {
-        "docshadow_sd7k.tflite",
+        "scunet_gray_25_fp16.tflite",
+        "scunet_gray_50_fp16.tflite",
         "dehazeformer_t.tflite",
         "ddcolor_paper_tiny.tflite" -> 6
-        "ddcolor_modelscope.tflite", "ddcolor_artistic.tflite" -> 4
+
+        "zero_dcepp.tflite",
+        "docshadow_sd7k.tflite",
+        "ddcolor_modelscope.tflite",
+        "ddcolor_artistic.tflite" -> 4
         else -> null
     }
 
     val isUsingGpu: Boolean
         get() = engine?.accelerator == Accelerator.GPU
 
+    private val isSmallModel = file != null && file.length() <= 32L * 1024 * 1024
+
+    val canKeepGpuSession: Boolean
+        get() = isSmallModel && isUsingGpu && engine?.hasSmallInput == true &&
+                settings.getBoolean(key, false)
+
     val needsGpuVerification: Boolean
         get() = floatModelThreads == null && NeuralTool.useGpu() && !settings.contains(key)
 
     private val worker = Executors.newSingleThreadExecutor()
-    private val threads = Runtime.getRuntime().availableProcessors()
-        .coerceIn(1, requestedThreads.takeIf { it > 0 } ?: floatModelThreads ?: 4)
+    private val threads = Runtime.getRuntime().availableProcessors().coerceIn(
+        1,
+        when {
+            requestedThreads > 0 -> requestedThreads
+            isQuantizedDepth -> 6
+            else -> floatModelThreads ?: 4
+        }
+    )
     private var engine: Engine? = null
     private var interpreter: Interpreter? = null
     private var cpuModel: FloatModel? = null
+
+    @Synchronized
+    fun prepare() {
+        if (worker.isShutdown) return
+
+        worker.execute {
+            if (engine != null || cpuModel != null || file == null) return@execute
+            try {
+                if (floatModelThreads != null) {
+                    verifyModel(file)
+                    cpuModel = FloatModel(file, threads)
+                } else if (NeuralTool.useGpu() && settings.getBoolean(key, false)) {
+                    verifyModel(file)
+                    engine(Accelerator.GPU)
+                }
+            } catch (error: Exception) {
+                error.makeLog(TAG, Logger.Level.Warn)
+            } catch (error: LinkageError) {
+                if (floatModelThreads == null) blockGpu(error)
+                else error.makeLog(TAG, Logger.Level.Warn)
+            }
+        }
+    }
 
     fun run(
         input: FloatArray,
         shape: IntArray? = null,
         control: FloatArray? = null,
-        inputName: String = "input"
+        inputName: String = "input",
+        verificationTile: Boolean = false
     ): FloatArray = try {
         // Keep creation, invocation and destruction on the same thread for OpenGL.
         worker.submit<FloatArray> {
@@ -107,24 +151,48 @@ class LiteRtSession private constructor(
                 return@submit output
             }
 
-            if (file != null && floatModelThreads != null) {
+            val dynamicDepth = shape != null && name.startsWith("depth_anything_")
+            if (file != null && (floatModelThreads != null || dynamicDepth)) {
                 // CompiledModel 2.5.0 retains the initial allocation for data-dependent outputs.
                 requireNotNull(shape)
                 val model = cpuModel ?: FloatModel(file, threads).also { cpuModel = it }
-                val outputShape = if (name.startsWith("ddcolor_")) {
-                    intArrayOf(1, 3, shape[1], shape[2])
-                } else shape
+                val outputShape = when {
+                    name.startsWith("ddcolor_") -> intArrayOf(1, 3, shape[1], shape[2])
+                    name.startsWith("depth_anything_v2_") -> intArrayOf(1, shape[1], shape[2], 1)
+                    dynamicDepth -> intArrayOf(1, 2, shape[1], shape[2])
+                    else -> shape
+                }
                 return@submit model.run(input, shape, outputShape)
             }
 
-            if (!NeuralTool.useGpu()) return@submit runOnCpu(input, shape, control, inputName)
+            if (!NeuralTool.useGpu()) {
+                return@submit runOnCpu(input, shape, control, inputName)
+            }
 
             val verified = settings.getBoolean(key, false)
             if (!verified) {
-                if (settings.contains(key)) return@submit runOnCpu(input, shape, control, inputName)
+                if (settings.contains(key)) {
+                    return@submit runOnCpu(input, shape, control, inputName)
+                }
+
                 // A native driver crash can terminate the process before we catch an exception.
                 settings.edit(commit = true) { putBoolean(key, false) }
             }
+
+            fun cpuReference() = Engine(Accelerator.CPU).use {
+                it.run(input, shape, control, inputName)
+            }
+
+            // Overlap the reference run with GPU compilation only where peak memory stays low.
+            val parallelCheck = if (verificationTile) {
+                isSmallModel && input.size <= 128 * 128 * 3
+            } else {
+                name == "uvdoc_grid.tflite" || name == "modnet_portrait_matting.tflite" ||
+                        name == "ai_detector_resnet50_fp32.tflite"
+            }
+            val pending = if (!verified && parallelCheck) {
+                CompletableFuture.supplyAsync { cpuReference() }
+            } else null
 
             val result = try {
                 engine(Accelerator.GPU).run(input, shape, control, inputName).also { values ->
@@ -134,15 +202,15 @@ class LiteRtSession private constructor(
                 throw error
             } catch (error: Exception) {
                 blockGpu(error)
-                return@submit runOnCpu(input, shape, control, inputName)
+                return@submit pending?.get() ?: runOnCpu(input, shape, control, inputName)
             } catch (error: LinkageError) {
                 blockGpu(error)
-                return@submit runOnCpu(input, shape, control, inputName)
+                return@submit pending?.get() ?: runOnCpu(input, shape, control, inputName)
             }
 
             if (verified) return@submit result
 
-            val reference = Engine(Accelerator.CPU).use { it.run(input, shape, control, inputName) }
+            val reference = pending?.get() ?: cpuReference()
             if (!matches(reference, result)) {
                 blockGpu(IllegalStateException("GPU output differs for $name"))
                 return@submit reference
@@ -228,7 +296,13 @@ class LiteRtSession private constructor(
     ) : Closeable {
 
         private val options = CompiledModel.Options(accelerator).apply {
-            cpuOptions = CompiledModel.CpuOptions(numThreads = threads)
+            cpuOptions = CompiledModel.CpuOptions(
+                numThreads = threads,
+                xnnPackFlags = if (isQuantizedDepth && accelerator == Accelerator.CPU) {
+                    // QS8, QU8, dynamic fully connected layers and latest XNNPACK operators.
+                    0x4B
+                } else null
+            )
             if (accelerator == Accelerator.GPU) {
                 val directory = cacheDirectory(checksum).resolve(version).apply(File::mkdirs)
                 gpuOptions = CompiledModel.GpuOptions(
@@ -246,6 +320,9 @@ class LiteRtSession private constructor(
         } else {
             CompiledModel.create(context.assets, name, options)
         }
+
+        val hasSmallInput: Boolean
+            get() = size?.all { it in 1..256 } == true
 
         private var size: IntArray? = null
         private var inputs = emptyList<TensorBuffer>()
@@ -299,6 +376,7 @@ class LiteRtSession private constructor(
             "u2net.tflite",
             "u2netp.tflite",
             "uvdoc_grid.tflite",
+            "modnet_portrait_matting.tflite",
             "style_mobilenet.tflite",
             "transformer_separable.tflite",
             "aesfa_style.tflite",

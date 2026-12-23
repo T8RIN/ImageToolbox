@@ -45,15 +45,17 @@ internal class ModelInfo(
     }
     val interleavedOutput = output?.interleaved ?: !model.channelsFirstOutput
     val maxImageSide = 1024.takeIf { model.isInformativeDrawing }
-    private val isScuNet = model.name.startsWith("scunet_")
     val outputChannels = output?.channels ?: if (model.isInformativeDrawing || isGrayscale) 1 else 3
     private val expectedWidth = input?.width ?: model.fixedTileSize
     private val expectedHeight = input?.height ?: model.fixedTileSize
-    val hasDynamicTiles = input == null && model.fixedTileSize == null &&
+    val reflectEdges = model.name == "scunet_gray_25_fp16.tflite" ||
+            model.name == "scunet_gray_50_fp16.tflite"
+    val balanceTiles = !reflectEdges && input == null && model.fixedTileSize == null &&
             !model.isNonChunkable && !model.isImported
-    private val alignment = when (model.name) {
-        "zero_dcepp.tflite" -> 12
-        "nafnet_sidd_width32.tflite", "deblurring_nafnet_2025may.tflite" -> 16
+    private val alignment = when {
+        reflectEdges -> 64
+        model.name == "zero_dcepp.tflite" -> 12
+        model.name == "nafnet_sidd_width32.tflite" || model.name == "deblurring_nafnet_2025may.tflite" -> 16
         else -> MODEL_ALIGNMENT
     }
     private val minimumSide = when {
@@ -86,13 +88,8 @@ internal class ModelInfo(
         if (isNonChunkable) return@run Int.MAX_VALUE
         model.fixedTileSize?.let { return@run it }
 
-        val chunkSize = if (isScuNet) {
-            minOf(chunkSize, 256)
-        } else {
-            chunkSize
-        }
-
-        minOf(chunkSize, expectedWidth ?: chunkSize, expectedHeight ?: chunkSize)
+        val limit = minOf(chunkSize, model.maxChunkSize ?: chunkSize)
+        minOf(limit, expectedWidth ?: limit, expectedHeight ?: limit)
     }
 
     val overlap = if (overlap < tileLimit) overlap else tileLimit / 2

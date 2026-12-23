@@ -59,6 +59,8 @@ interface AiToolsRepository<Image> {
         params: NeuralParams
     ): Image?
 
+    suspend fun prepareModel(params: NeuralParams)
+
     suspend fun processImage(
         image: Image,
         listener: AiProgressListener,
@@ -72,6 +74,8 @@ interface AiToolsRepository<Image> {
 
     suspend fun deleteModel(model: NeuralModel)
 
-    fun cleanup()
+    fun closeSession()
+
+    fun cleanup(keepGpuSession: Boolean = false)
 
 }

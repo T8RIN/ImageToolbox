@@ -67,6 +67,8 @@ internal fun AiToolsControls(component: AiToolsComponent) {
     val isDepthModel = selectedModel?.type == NeuralModel.Type.DEPTH
     val isModelChunkable = !isGenerator && selectedModel?.isNonChunkable != true
     val fixedTileSize = selectedModel?.fixedTileSize
+    val maxChunkSize = selectedModel?.maxChunkSize ?: 2048
+    val chunkSize = fixedTileSize ?: params.chunkSize.coerceAtMost(maxChunkSize)
     val isChunkable = isModelChunkable && (params.enableChunking || fixedTileSize != null)
 
     NeuralModelSelector(
@@ -178,8 +180,8 @@ internal fun AiToolsControls(component: AiToolsComponent) {
         Column {
             Spacer(Modifier.height(8.dp))
 
-            val chunkPowers = remember {
-                generateSequence(128) { it * 2 }.takeWhile { it <= 2048 }.toList()
+            val chunkPowers = remember(maxChunkSize) {
+                generateSequence(128) { it * 2 }.takeWhile { it <= maxChunkSize }.toList()
             }
             val overlapPowers = remember {
                 generateSequence(16) { it * 2 }.takeWhile { it <= 128 }.toList()
@@ -189,12 +191,12 @@ internal fun AiToolsControls(component: AiToolsComponent) {
                 OnlyAllowedSliderItem(
                     label = stringResource(id = R.string.chunk_size),
                     icon = Icons.Outlined.Cube,
-                    value = params.chunkSize,
+                    value = chunkSize,
                     allowed = chunkPowers,
                     onValueChange = { component.updateParams { copy(chunkSize = it) } }
                 )
                 AnimatedVisibility(
-                    visible = params.chunkSize >= 2048,
+                    visible = chunkSize >= 2048,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Box(
@@ -216,7 +218,7 @@ internal fun AiToolsControls(component: AiToolsComponent) {
                 icon = Icons.Outlined.Stacks,
                 value = params.overlap,
                 allowed = overlapPowers,
-                maxAllowed = fixedTileSize ?: params.chunkSize,
+                maxAllowed = chunkSize,
                 onValueChange = { component.updateParams { copy(overlap = it) } }
             )
         }
@@ -251,7 +253,7 @@ internal fun AiToolsControls(component: AiToolsComponent) {
             isDiffusion -> stringResource(R.string.sd_note)
             isChunkable -> stringResource(
                 R.string.note_chunk_info,
-                fixedTileSize ?: params.chunkSize
+                chunkSize
             )
             !isModelChunkable -> stringResource(R.string.current_model_not_chunkable)
             else -> stringResource(R.string.chunking_disabled)

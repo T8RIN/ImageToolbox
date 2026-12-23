@@ -23,9 +23,13 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.core.net.toUri
 import com.arkivanov.decompose.ComponentContext
+import com.arkivanov.essenty.lifecycle.Lifecycle
+import com.arkivanov.essenty.lifecycle.doOnStart
+import com.arkivanov.essenty.lifecycle.doOnStop
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageCompressor
 import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
@@ -71,13 +75,18 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.yield
 import kotlin.math.roundToInt
 
 class AiToolsComponent @AssistedInject internal constructor(
@@ -202,7 +211,10 @@ class AiToolsComponent @AssistedInject internal constructor(
     }
 
     val params: NeuralParams
-        get() = savableParams.withAuxiliaryImage(auxiliaryImage.value).copy(
+        get() = savableParams.withAuxiliaryImage(
+            auxiliaryImage = auxiliaryImage.value,
+            model = selectedModel.value
+        ).copy(
             customDepthMap = customDepthMap.value,
             diffusion = diffusion,
             depthParams = depthParams
@@ -242,6 +254,36 @@ class AiToolsComponent @AssistedInject internal constructor(
                 )
             }
         }
+    }
+
+    init {
+        lifecycle.doOnStart {
+            val preparation = componentScope.launch {
+                snapshotFlow { !isGenerator && !uris.isNullOrEmpty() }
+                    .combine(aiToolsRepository.selectedModel) { ready, model ->
+                        model.takeIf { ready }
+                    }
+                    .distinctUntilChanged()
+                    .dropWhile { it == null }
+                    .onCompletion {
+                        if (saveProgress == null) aiToolsRepository.closeSession()
+                    }
+                    .collect { model ->
+                        if (saveProgress != null) return@collect
+                        if (model == null) aiToolsRepository.closeSession()
+                        else aiToolsRepository.prepareModel(params)
+                    }
+            }
+
+            lifecycle.doOnStop(isOneTime = true) { preparation.cancel() }
+        }
+    }
+
+    private suspend fun finishProcessing() {
+        aiToolsRepository.cleanup(
+            keepGpuSession = currentCoroutineContext().isActive &&
+                    lifecycle.state >= Lifecycle.State.STARTED && !uris.isNullOrEmpty()
+        )
     }
 
     fun selectModel(model: NeuralModel) {
@@ -335,7 +377,7 @@ class AiToolsComponent @AssistedInject internal constructor(
 
     fun detectAiImages() {
         savingJob = trackProgress {
-            delay(400)
+            yield()
             _saveProgress.update {
                 NeuralSaveProgress(
                     doneImages = 0,
@@ -347,6 +389,7 @@ class AiToolsComponent @AssistedInject internal constructor(
 
             val results = mutableListOf<AiDetectionPreviewResult>()
             try {
+                aiToolsRepository.prepareModel(params)
                 uris.orEmpty().forEach { uri ->
                     runSuspendCatching {
                         val image = imageGetter.getImage(uri.toString())?.image
@@ -398,7 +441,7 @@ class AiToolsComponent @AssistedInject internal constructor(
             }
             if (selectedModel.value?.isStyleTransfer == true) aiToolsRepository.cleanup()
             ensureAlphaOutput()
-            delay(400)
+            yield()
             _saveProgress.update {
                 NeuralSaveProgress(
                     doneImages = 0,
@@ -409,57 +452,60 @@ class AiToolsComponent @AssistedInject internal constructor(
             }
 
             val results = mutableListOf<SaveResult>()
-            uris?.forEach { uri ->
-                runSuspendCatching {
-                    val [image, imageInfo] = imageGetter.getImage(uri.toString())
-                        ?: return@runSuspendCatching null
+            try {
+                aiToolsRepository.prepareModel(params)
+                uris?.forEach { uri ->
+                    runSuspendCatching {
+                        val [image, imageInfo] = imageGetter.getImage(uri.toString())
+                            ?: return@runSuspendCatching null
 
-                    aiToolsRepository.processImage(
-                        image = image,
-                        listener = aiProgressListener,
-                        params = params
-                    )?.let {
-                        it to imageInfo.copy(
-                            width = it.width,
-                            height = it.height,
-                            originalUri = uri.toString(),
-                            imageFormat = imageFormat ?: imageInfo.imageFormat
+                        aiToolsRepository.processImage(
+                            image = image,
+                            listener = aiProgressListener,
+                            params = params
+                        )?.let {
+                            it to imageInfo.copy(
+                                width = it.width,
+                                height = it.height,
+                                originalUri = uri.toString(),
+                                imageFormat = imageFormat ?: imageInfo.imageFormat
+                            )
+                        }
+                    }.onFailure {
+                        results.add(
+                            SaveResult.Error.Exception(it)
+                        )
+                    }.getOrNull()?.let { [image, imageInfo] ->
+                        results.add(
+                            fileController.save(
+                                ImageSaveTarget(
+                                    imageInfo = imageInfo,
+                                    originalUri = uri.toString(),
+                                    sequenceNumber = _saveProgress.value?.doneImages?.plus(1),
+                                    data = imageCompressor.compressAndTransform(
+                                        image = image,
+                                        imageInfo = imageInfo
+                                    )
+                                ),
+                                keepOriginalMetadata = false,
+                                oneTimeSaveLocationUri = oneTimeSaveLocationUri
+                            )
                         )
                     }
-                }.onFailure {
-                    results.add(
-                        SaveResult.Error.Exception(it)
-                    )
-                }.getOrNull()?.let { [image, imageInfo] ->
-                    results.add(
-                        fileController.save(
-                            ImageSaveTarget(
-                                imageInfo = imageInfo,
-                                originalUri = uri.toString(),
-                                sequenceNumber = _saveProgress.value?.doneImages?.plus(1),
-                                data = imageCompressor.compressAndTransform(
-                                    image = image,
-                                    imageInfo = imageInfo
-                                )
-                            ),
-                            keepOriginalMetadata = false,
-                            oneTimeSaveLocationUri = oneTimeSaveLocationUri
+
+                    _saveProgress.updateNotNull {
+                        it.copy(
+                            doneImages = it.doneImages + 1,
+                            doneChunks = 0,
+                            totalChunks = 0
                         )
-                    )
+                    }
                 }
-
-                _saveProgress.updateNotNull {
-                    it.copy(
-                        doneImages = it.doneImages + 1,
-                        doneChunks = 0,
-                        totalChunks = 0
-                    )
-                }
+                parseSaveResults(results.onSuccess(::registerSave))
+            } finally {
+                _saveProgress.update { null }
+                finishProcessing()
             }
-            parseSaveResults(results.onSuccess(::registerSave))
-            _saveProgress.update { null }
-
-            aiToolsRepository.cleanup()
         }
     }
 
@@ -545,7 +591,7 @@ class AiToolsComponent @AssistedInject internal constructor(
         }
         if (selectedModel.value?.isStyleTransfer == true) aiToolsRepository.cleanup()
         ensureAlphaOutput()
-        delay(400)
+        yield()
         _saveProgress.update {
             NeuralSaveProgress(
                 doneImages = 0,
@@ -556,6 +602,7 @@ class AiToolsComponent @AssistedInject internal constructor(
         }
 
         try {
+            aiToolsRepository.prepareModel(params)
             uris?.forEach { uri ->
                 runSuspendCatching {
                     val [image, imageInfo] = imageGetter.getImage(uri.toString())
@@ -592,7 +639,7 @@ class AiToolsComponent @AssistedInject internal constructor(
                 }
             }
         } finally {
-            aiToolsRepository.cleanup()
+            finishProcessing()
         }
     }
 

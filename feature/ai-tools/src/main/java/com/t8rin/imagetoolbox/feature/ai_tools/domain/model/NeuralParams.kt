@@ -50,7 +50,7 @@ data class DiffusionOptions(
 
 data class SavableNeuralParams(
     val strength: Float,
-    val chunkSize: Int,
+    val chunkSize: Int?,
     val overlap: Int,
     val enableChunking: Boolean,
     val parallelWorkers: Int = 0
@@ -59,7 +59,7 @@ data class SavableNeuralParams(
         val Default by lazy {
             SavableNeuralParams(
                 strength = 65f,
-                chunkSize = 512,
+                chunkSize = null,
                 overlap = 16,
                 enableChunking = true,
                 parallelWorkers = 0
@@ -68,9 +68,12 @@ data class SavableNeuralParams(
     }
 }
 
-fun SavableNeuralParams.withAuxiliaryImage(auxiliaryImage: String?): NeuralParams = NeuralParams(
+fun SavableNeuralParams.withAuxiliaryImage(
+    auxiliaryImage: String?,
+    model: NeuralModel? = null
+): NeuralParams = NeuralParams(
     strength = strength,
-    chunkSize = chunkSize,
+    chunkSize = chunkSize ?: if (model?.isScuNet == true) 256 else 512,
     overlap = overlap,
     enableChunking = enableChunking,
     parallelWorkers = parallelWorkers,

@@ -23,7 +23,6 @@ import androidx.core.graphics.scale
 import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.toRgbInput
-import kotlin.math.floor
 
 object UvDocUnwarper {
 
@@ -45,28 +44,14 @@ object UvDocUnwarper {
         }
         check(output.size == GRID_WIDTH * GRID_HEIGHT * 2)
 
-        applyGrid(
-            source = image,
-            grid = Grid(
-                x = Array(GRID_HEIGHT) { row ->
-                    FloatArray(GRID_WIDTH) { column ->
-                        output[(row * GRID_WIDTH + column) * 2]
-                    }
-                },
-                y = Array(GRID_HEIGHT) { row ->
-                    FloatArray(GRID_WIDTH) { column ->
-                        output[(row * GRID_WIDTH + column) * 2 + 1]
-                    }
-                }
-            )
-        )
+        applyGrid(image, output)
     }.onFailure {
         it.makeLog(TAG)
     }.getOrNull()
 
     private fun applyGrid(
         source: Bitmap,
-        grid: Grid
+        grid: FloatArray
     ): Bitmap {
         val width = source.width
         val height = source.height
@@ -74,30 +59,37 @@ object UvDocUnwarper {
         val resultPixels = IntArray(width * height)
         source.getPixels(sourcePixels, 0, width, 0, 0, width, height)
 
+        val columns = FloatArray(width) { x ->
+            if (width > 1) x.toFloat() / (width - 1) * (GRID_WIDTH - 1) else 0f
+        }
         for (y in 0 until height) {
-            val gridRow = if (height > 1) {
-                y.toFloat() / (height - 1) * (grid.x.size - 1)
-            } else {
-                0f
-            }
+            val row = if (height > 1) y.toFloat() / (height - 1) * (GRID_HEIGHT - 1) else 0f
+            val top = row.toInt()
+            val bottom = minOf(top + 1, GRID_HEIGHT - 1)
+            val ty = row - top
+            val first = top * GRID_WIDTH * 2
+            val second = bottom * GRID_WIDTH * 2
 
-            for (x in 0 until width) {
-                val gridColumn = if (width > 1) {
-                    x.toFloat() / (width - 1) * (grid.x[0].size - 1)
-                } else {
-                    0f
+            for (x in columns.indices) {
+                val column = columns[x]
+                val left = column.toInt()
+                val right = minOf(left + 1, GRID_WIDTH - 1)
+                val tx = column - left
+
+                fun sample(channel: Int): Float {
+                    val a = left * 2 + channel
+                    val b = right * 2 + channel
+                    val upper = grid[first + a] * (1f - tx) + grid[first + b] * tx
+                    val lower = grid[second + a] * (1f - tx) + grid[second + b] * tx
+                    return upper * (1f - ty) + lower * ty
                 }
-                val normalizedX = sampleGrid(grid.x, gridColumn, gridRow)
-                val normalizedY = sampleGrid(grid.y, gridColumn, gridRow)
-                val sourceX = (normalizedX + 1f) * 0.5f * (width - 1)
-                val sourceY = (normalizedY + 1f) * 0.5f * (height - 1)
 
                 resultPixels[y * width + x] = sampleSourcePixel(
                     pixels = sourcePixels,
                     width = width,
                     height = height,
-                    x = sourceX,
-                    y = sourceY
+                    x = (sample(0) + 1f) * 0.5f * (width - 1),
+                    y = (sample(1) + 1f) * 0.5f * (height - 1)
                 )
             }
         }
@@ -110,23 +102,6 @@ object UvDocUnwarper {
         )
     }
 
-    private fun sampleGrid(
-        grid: Array<FloatArray>,
-        x: Float,
-        y: Float
-    ): Float {
-        val x0 = floor(x).toInt().coerceIn(0, grid[0].lastIndex)
-        val y0 = floor(y).toInt().coerceIn(0, grid.lastIndex)
-        val x1 = (x0 + 1).coerceAtMost(grid[0].lastIndex)
-        val y1 = (y0 + 1).coerceAtMost(grid.lastIndex)
-        val tx = x - x0
-        val ty = y - y0
-
-        val top = grid[y0][x0] * (1f - tx) + grid[y0][x1] * tx
-        val bottom = grid[y1][x0] * (1f - tx) + grid[y1][x1] * tx
-        return top * (1f - ty) + bottom * ty
-    }
-
     private fun sampleSourcePixel(
         pixels: IntArray,
         width: Int,
@@ -136,8 +111,8 @@ object UvDocUnwarper {
     ): Int {
         val safeX = x.coerceIn(0f, (width - 1).toFloat())
         val safeY = y.coerceIn(0f, (height - 1).toFloat())
-        val x0 = floor(safeX).toInt()
-        val y0 = floor(safeY).toInt()
+        val x0 = safeX.toInt()
+        val y0 = safeY.toInt()
         val x1 = (x0 + 1).coerceAtMost(width - 1)
         val y1 = (y0 + 1).coerceAtMost(height - 1)
         val tx = safeX - x0
@@ -156,7 +131,7 @@ object UvDocUnwarper {
         )
     }
 
-    private fun bilinearChannel(
+    private inline fun bilinearChannel(
         topLeft: Int,
         topRight: Int,
         bottomLeft: Int,
@@ -168,28 +143,5 @@ object UvDocUnwarper {
         val top = channel(topLeft) * (1f - tx) + channel(topRight) * tx
         val bottom = channel(bottomLeft) * (1f - tx) + channel(bottomRight) * tx
         return (top * (1f - ty) + bottom * ty).toInt().coerceIn(0, 255)
-    }
-
-    private data class Grid(
-        val x: Array<FloatArray>,
-        val y: Array<FloatArray>
-    ) {
-        override fun equals(other: Any?): Boolean {
-            if (this === other) return true
-            if (javaClass != other?.javaClass) return false
-
-            other as Grid
-
-            if (!x.contentDeepEquals(other.x)) return false
-            if (!y.contentDeepEquals(other.y)) return false
-
-            return true
-        }
-
-        override fun hashCode(): Int {
-            var result = x.contentDeepHashCode()
-            result = 31 * result + y.contentDeepHashCode()
-            return result
-        }
     }
 }

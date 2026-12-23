@@ -98,6 +98,25 @@ class NeuralModelImportTest {
     }
 
     @Test
+    fun renamedGrayscaleDenoiserKeepsDynamicTiles() {
+        for (level in listOf(25, 50)) {
+            val denoiser = requireNotNull(NeuralModel.find("scunet_gray_${level}_fp16.tflite"))
+            val model =
+                NeuralModel.forImport("copy.tflite", denoiser.checksum!!, denoiser.downloadSize)
+            assertNull(model.fixedTileSize)
+            assertEquals(512, model.maxChunkSize)
+            assertFalse(model.channelsFirstOutput)
+
+            val params = SavableNeuralParams.Default
+            assertEquals(256, params.withAuxiliaryImage(null, model).chunkSize)
+            assertEquals(
+                512,
+                params.copy(chunkSize = 512).withAuxiliaryImage(null, model).chunkSize
+            )
+        }
+    }
+
+    @Test
     fun renamedDenoiserKeepsVariableTileSize() {
         val denoiser = requireNotNull(NeuralModel.find("nafnet_sidd_width32.tflite"))
         val model = NeuralModel.forImport("copy.tflite", denoiser.checksum!!, denoiser.downloadSize)
