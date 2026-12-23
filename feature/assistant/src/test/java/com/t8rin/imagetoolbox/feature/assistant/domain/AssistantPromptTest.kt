@@ -30,6 +30,22 @@ import org.junit.Test
 
 class AssistantPromptTest {
     @Test
+    fun preparedInterpretationOnlyIncludesSystemInstructions() {
+        for (model in listOf(AssistantModel.Lite, AssistantModel.Advanced)) {
+            val prefix = assistantInterpretationPrefix(model)
+            val prompt = assistantInterpretationPrompt(
+                request = AssistantRequest("How do I remove a background?"),
+                current = null,
+                model = model,
+                context = "Selected image"
+            )
+            assertTrue(prefix.endsWith("<|im_end|>\n"))
+            assertTrue(prompt.startsWith("${prefix}<|im_start|>user\n"))
+            assertFalse(prefix.contains("Selected image"))
+        }
+    }
+
+    @Test
     fun helpSelectionUsesTheSameLettersForThePromptAndTheReply() {
         val references = listOf("Crop", "Rotate", "Resize").map {
             AssistantReference(it, "Description", it, "tools")

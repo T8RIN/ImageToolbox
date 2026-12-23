@@ -60,6 +60,16 @@ internal fun assistantPrompt(
 private fun String.escapeTemplate(): String = replace("<|", "＜|")
     .replace("<image_soft_token>", "＜image_soft_token>")
 
+internal val AssistantModel.preloadInterpretation: Boolean
+    get() = this == AssistantModel.Lite || this == AssistantModel.Advanced
+
+internal fun assistantInterpretationPrefix(model: AssistantModel): String =
+    assistantInterpretationPrompt(
+        request = AssistantRequest(""),
+        current = null,
+        model = model
+    ).substringBefore("<|im_start|>user")
+
 internal fun assistantInterpretationPrompt(
     request: AssistantRequest,
     current: AssistantGalleryQuery?,

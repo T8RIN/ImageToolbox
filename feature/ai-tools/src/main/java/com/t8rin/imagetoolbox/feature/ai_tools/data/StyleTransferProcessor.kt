@@ -221,6 +221,8 @@ internal class StyleTransferProcessor @Inject constructor(
         predictionSession = LiteRtSession(File(modelsDir, prediction.name), prediction.checksum)
         transformSession =
             LiteRtSession(File(modelsDir, transformation.name), transformation.checksum)
+        predictionSession?.prepare()
+        transformSession?.prepare()
         sessionModel = model
     }
 

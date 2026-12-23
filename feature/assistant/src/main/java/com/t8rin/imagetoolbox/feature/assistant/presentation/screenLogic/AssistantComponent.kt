@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.core.net.toUri
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.essenty.lifecycle.doOnDestroy
+import com.arkivanov.essenty.lifecycle.doOnStart
 import com.arkivanov.essenty.lifecycle.doOnStop
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
@@ -46,6 +47,7 @@ import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantRequest
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantScreenContext
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantSetting
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantTool
+import com.t8rin.imagetoolbox.feature.assistant.domain.preloadInterpretation
 import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.assistant.AssistantModels
 import dagger.assisted.Assisted
@@ -54,6 +56,7 @@ import dagger.assisted.AssistedInject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
@@ -113,6 +116,26 @@ class AssistantComponent @AssistedInject internal constructor(
         )
 
     init {
+        lifecycle.doOnStart {
+            val preparation = componentScope.launch {
+                repository.isLoading.first { !it }
+                val state = settings.settingsState.value
+                val model = state.aiAssistantModel
+                if (!state.useGpu || !model.preloadInterpretation) return@launch
+                val installed = repository.installations.value.any {
+                    it.variant == model && it.installed
+                }
+                if (!installed || repository.isGenerating.value) return@launch
+
+                try {
+                    repository.prepareModel(model)
+                } catch (failure: Exception) {
+                    ensureActive()
+                    failure.makeLog()
+                }
+            }
+            lifecycle.doOnStop(isOneTime = true) { preparation.cancel() }
+        }
         lifecycle.doOnStop { repository.releaseWhenIdle() }
         lifecycle.doOnDestroy { repository.releaseWhenIdle() }
         componentScope.launch {

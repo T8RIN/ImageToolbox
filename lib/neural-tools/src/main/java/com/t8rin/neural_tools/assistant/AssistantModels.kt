@@ -17,12 +17,14 @@
 
 package com.t8rin.neural_tools.assistant
 
+import android.app.ActivityManager
 import android.content.Context
 import android.graphics.Bitmap
 import android.os.Build
 import android.os.Process
 import android.os.StatFs
 import androidx.core.content.edit
+import androidx.core.content.getSystemService
 import androidx.core.graphics.scale
 import com.google.ai.edge.litertlm.Backend
 import com.google.ai.edge.litertlm.BackendType
@@ -101,6 +103,13 @@ class AssistantModels : NeuralTool() {
 
     private var activeConversation: Conversation? = null
     private var activeModel: Engine? = null
+    private var preparedConversation: PreparedConversation? = null
+
+    private class PreparedConversation(
+        val prefix: String,
+        val config: ConversationConfig,
+        val conversation: Conversation
+    )
 
     @Volatile
     private var activeVariant: AssistantModel? = null
@@ -270,13 +279,36 @@ class AssistantModels : NeuralTool() {
         }
     }
 
-    suspend fun prepare(variant: AssistantModel) = withContext(Dispatchers.Default) {
+    suspend fun prepare(
+        variant: AssistantModel,
+        maxOutputTokens: Int = MAX_OUTPUT_TOKENS,
+        prefix: (() -> String)? = null
+    ) = withContext(Dispatchers.Default) {
         check(isSupported()) { unsupportedReason.orEmpty() }
         packageLocks.getValue(variant).withLock {
             check(withContext(Dispatchers.IO) { recover(variant, AssistantModelFiles[variant]) }) {
                 "Assistant model files are missing or invalid"
             }
-            runtimeLock.withLock { loadModel(variant) }
+            runtimeLock.withLock {
+                loadModel(variant)
+                val engine = checkNotNull(activeModel)
+                if (prefix != null && engine.engineConfig.backend is Backend.GPU &&
+                    preparedConversation == null && generationJob == null
+                ) {
+                    currentCoroutineContext().ensureActive()
+                    val instruction = prefix()
+                    val config = conversationConfig(variant, maxOutputTokens, true)
+                    val conversation = probeGpu(gpuKey(variant)) {
+                        engine.createConversation(
+                            config.copy(
+                                systemInstruction = Contents.of(instruction),
+                                prefillPrefaceOnInit = true
+                            )
+                        )
+                    }
+                    preparedConversation = PreparedConversation(instruction, config, conversation)
+                }
+            }
         }
     }
 
@@ -302,17 +334,29 @@ class AssistantModels : NeuralTool() {
         }
     }
 
+    private fun hasVisionGpuMemory(size: Long): Boolean {
+        val memory = ActivityManager.MemoryInfo().apply {
+            context.getSystemService<ActivityManager>()?.getMemoryInfo(this)
+        }
+        // The INT8 vision bundles use FP32 activations on GPU. Leave room for Android.
+        val reserve = maxOf(memory.threshold, 1024L * 1024 * 1024)
+        return !memory.lowMemory && memory.availMem - reserve >= size * Float.SIZE_BYTES
+    }
+
     @OptIn(ExperimentalApi::class)
     private suspend fun loadModel(variant: AssistantModel) {
         val model = AssistantModelFiles[variant]
         val folder = directory.resolve(variant.id)
         withContext(Dispatchers.IO) { verify(folder, model) }
         val key = gpuKey(variant)
-        val useGpu = NeuralTool.useGpu() && preferences.getBoolean(key, true)
-        if (activeVariant == variant && useGpu == (activeModel?.engineConfig?.backend is Backend.GPU)) {
-            return
+        if (activeVariant != variant) closeModel()
+        val onGpu = activeModel?.engineConfig?.backend is Backend.GPU
+        val useGpu = useGpu() && preferences.getBoolean(key, true) &&
+                (onGpu || !variant.supportsVision || hasVisionGpuMemory(model.size))
+        if (activeModel != null) {
+            if (useGpu == onGpu) return
+            closeModel()
         }
-        closeModel()
 
         val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
         val cpu = Backend.CPU(threadCount = threads)
@@ -399,21 +443,8 @@ class AssistantModels : NeuralTool() {
                         val input = if (variant.supportsVision) {
                             Normalizer.normalize(prompt, Normalizer.Form.NFC)
                         } else prompt
-                        val contents = contents(input, images.singleOrNull())
-                        val sampler = if (sample) {
-                            SamplerConfig(
-                                topK = 20,
-                                topP = if (thinking) 0.95 else 0.8,
-                                temperature = if (thinking) 0.6 else 0.7
-                            )
-                        } else SamplerConfig(topK = 1, topP = 1.0, temperature = 0.0)
-                        val config = ConversationConfig(
-                            samplerConfig = sampler,
-                            channels = emptyList(),
-                            maxOutputToken = maxOutputTokens,
-                            thinkingConfig = ThinkingConfig(enableThinking = thinking),
-                            enableResponseFormat = responseGrammar != null,
-                            chatTemplate = template(variant)
+                        val config = conversationConfig(
+                            variant, maxOutputTokens, responseGrammar != null, sample, thinking
                         )
                         val format = responseGrammar?.let { ResponseFormat.json(it) }
                         val penalty = if (repetitionPenalty == 1.0) null else {
@@ -422,9 +453,20 @@ class AssistantModels : NeuralTool() {
                         var emitted = false
                         suspend fun run(): String {
                             currentCoroutineContext().ensureActive()
-                            return checkNotNull(activeModel).createConversation(config).use {
+                            val prepared = preparedConversation
+                            preparedConversation = null
+                            val reuse = prepared?.takeIf {
+                                images.isEmpty() && config == it.config && input.startsWith(it.prefix)
+                            }
+                            if (reuse == null) prepared?.conversation?.close()
+                            val conversation = reuse?.conversation
+                                ?: checkNotNull(activeModel).createConversation(config)
+                            return conversation.use {
+                                val text =
+                                    if (reuse == null) input else input.drop(reuse.prefix.length)
                                 streamTokens(
-                                    it, contents, format, penalty, thinking, stopOnRepetition
+                                    it, contents(text, images.singleOrNull()), format, penalty,
+                                    thinking, stopOnRepetition, reuse != null
                                 ) { delta ->
                                     emitted = true
                                     onToken(delta)
@@ -462,6 +504,27 @@ class AssistantModels : NeuralTool() {
             synchronized(nativeLock) { generationJob = null }
         }
     }
+
+    private fun conversationConfig(
+        variant: AssistantModel,
+        maxOutputTokens: Int,
+        enableResponseFormat: Boolean,
+        sample: Boolean = false,
+        thinking: Boolean = false
+    ) = ConversationConfig(
+        samplerConfig = if (sample) {
+            SamplerConfig(
+                topK = 20,
+                topP = if (thinking) 0.95 else 0.8,
+                temperature = if (thinking) 0.6 else 0.7
+            )
+        } else SamplerConfig(topK = 1, topP = 1.0, temperature = 0.0),
+        channels = emptyList(),
+        maxOutputToken = maxOutputTokens,
+        thinkingConfig = ThinkingConfig(enableThinking = thinking),
+        enableResponseFormat = enableResponseFormat,
+        chatTemplate = template(variant)
+    )
 
     private fun template(variant: AssistantModel): String {
         val image = if (variant == AssistantModel.VisionMax) "<|image|>"
@@ -507,9 +570,11 @@ class AssistantModels : NeuralTool() {
         penalty: RepetitionPenaltyConfig?,
         thinking: Boolean,
         stopOnRepetition: Boolean,
+        prepared: Boolean,
         onToken: suspend (String) -> Unit
     ): String {
         val started = System.nanoTime()
+        val prefixTokens = if (prepared) conversation.getTokenCount() else 0
         val output = StringBuilder()
         var inThought = thinking
         var firstTokenMs: Long? = null
@@ -524,7 +589,7 @@ class AssistantModels : NeuralTool() {
             ).buffer(Channel.UNLIMITED).takeWhile { message ->
                 currentCoroutineContext().ensureActive()
                 if (promptTokens == null) {
-                    val count = conversation.getBenchmarkInfo().lastPrefillTokenCount
+                    val count = prefixTokens + conversation.getBenchmarkInfo().lastPrefillTokenCount
                     if (count > MAX_PROMPT_TOKENS) throw InputTooLongException(count)
                     promptTokens = count
                 }
@@ -584,7 +649,12 @@ class AssistantModels : NeuralTool() {
         val model = activeModel
         activeModel = null
         activeVariant = null
-        model?.close()
+        try {
+            preparedConversation?.conversation?.close()
+        } finally {
+            preparedConversation = null
+            model?.close()
+        }
     }
 
     private fun install(staging: File, target: File) {

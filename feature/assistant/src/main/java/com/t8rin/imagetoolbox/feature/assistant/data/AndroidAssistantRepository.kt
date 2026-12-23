@@ -51,10 +51,12 @@ import com.t8rin.imagetoolbox.feature.assistant.domain.assistantCommandPrompt
 import com.t8rin.imagetoolbox.feature.assistant.domain.assistantGeneralPrompt
 import com.t8rin.imagetoolbox.feature.assistant.domain.assistantHelpReplyPrompt
 import com.t8rin.imagetoolbox.feature.assistant.domain.assistantImagePrompt
+import com.t8rin.imagetoolbox.feature.assistant.domain.assistantInterpretationPrefix
 import com.t8rin.imagetoolbox.feature.assistant.domain.assistantInterpretationPrompt
 import com.t8rin.imagetoolbox.feature.assistant.domain.assistantPrompt
 import com.t8rin.imagetoolbox.feature.assistant.domain.assistantReplyPrompt
 import com.t8rin.imagetoolbox.feature.assistant.domain.documentsSubject
+import com.t8rin.imagetoolbox.feature.assistant.domain.preloadInterpretation
 import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.assistant.AssistantModels
 import kotlinx.coroutines.CancellationException
@@ -602,7 +604,7 @@ internal class AndroidAssistantRepository @Inject constructor(
                     history = history
                 ),
                 grammar = AssistantInterpretation.grammar(variant),
-                tokens = 512,
+                tokens = INTERPRETATION_TOKENS,
                 preview = null
             )
             val interpretation = try {
@@ -922,7 +924,11 @@ internal class AndroidAssistantRepository @Inject constructor(
         if (!enabled || selectedModel != model) return
         releaseRequested = false
         try {
-            models.prepare(model)
+            if (model.preloadInterpretation) {
+                models.prepare(model, INTERPRETATION_TOKENS) {
+                    assistantInterpretationPrefix(model)
+                }
+            } else models.prepare(model)
         } finally {
             if (!isGenerating.value && (releaseRequested || !enabled || selectedModel != model)) {
                 models.release()
@@ -990,6 +996,7 @@ internal class AndroidAssistantRepository @Inject constructor(
     }
 
     private companion object {
+        const val INTERPRETATION_TOKENS = 512
         const val FIRST_TEXT_TIMEOUT_MS = 240_000L
         const val MAX_FIRST_TEXT_TIMEOUT_MS = 360_000L
         const val STREAM_UPDATE_INTERVAL_NS = 40_000_000L
