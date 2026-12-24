@@ -38,7 +38,7 @@ internal object AssistantModelFiles {
         AssistantModel.Max -> ModelFiles.Model(
             name = "model.litertlm",
             size = 4_887_412_736L,
-            sha256 = "ec4b3da2325260d768ef45bce77440de5e554485fc811aaee6cbec97bf069dc0"
+            sha256 = "ad803478f3693395c155210225157d12a2bd544d212864ea341f5a0340dab793"
         )
 
         AssistantModel.VisionLite -> ModelFiles.Model(
