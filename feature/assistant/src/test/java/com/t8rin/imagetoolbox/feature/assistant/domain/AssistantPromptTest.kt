@@ -31,7 +31,8 @@ import org.junit.Test
 class AssistantPromptTest {
     @Test
     fun preparedInterpretationOnlyIncludesSystemInstructions() {
-        for (model in listOf(AssistantModel.Lite, AssistantModel.Advanced)) {
+        for (model in listOf(AssistantModel.Lite, AssistantModel.Advanced, AssistantModel.Max)) {
+            assertTrue(model.preloadInterpretation)
             val prefix = assistantInterpretationPrefix(model)
             val prompt = assistantInterpretationPrompt(
                 request = AssistantRequest("How do I remove a background?"),
@@ -54,7 +55,7 @@ class AssistantPromptTest {
             answer = AssistantAnswer("Previous answer"),
             context = AssistantScreenContext()
         )
-        for (model in listOf(AssistantModel.Lite, AssistantModel.Advanced)) {
+        for (model in listOf(AssistantModel.Lite, AssistantModel.Advanced, AssistantModel.Max)) {
             for (current in listOf(null, search)) {
                 for (topic in listOf(null, "Previous help topic")) {
                     val prefix = assistantInterpretationPrefix(model, current, topic != null)

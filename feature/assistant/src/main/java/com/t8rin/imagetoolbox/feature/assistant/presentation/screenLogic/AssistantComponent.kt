@@ -155,7 +155,7 @@ class AssistantComponent @AssistedInject internal constructor(
         val preparation = componentScope.launch {
             repository.isLoading.first { !it }
             val model = settings.settingsState.value.aiAssistantModel
-            if (model == AssistantModel.Max || model == AssistantModel.VisionMax) return@launch
+            if (model == AssistantModel.VisionMax) return@launch
             val installed = repository.installations.value.any {
                 it.variant == model && it.installed
             }

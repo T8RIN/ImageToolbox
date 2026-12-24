@@ -61,7 +61,7 @@ private fun String.escapeTemplate(): String = replace("<|", "＜|")
     .replace("<image_soft_token>", "＜image_soft_token>")
 
 internal val AssistantModel.preloadInterpretation: Boolean
-    get() = this == AssistantModel.Lite || this == AssistantModel.Advanced
+    get() = !supportsVision
 
 internal fun assistantInterpretationPrefix(
     model: AssistantModel,

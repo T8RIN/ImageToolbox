@@ -290,6 +290,10 @@ class AssistantModels : NeuralTool() {
                 "Assistant model files are missing or invalid"
             }
             runtimeLock.withLock {
+                if (prefix != null && variant == AssistantModel.Max && activeVariant != variant &&
+                    (!useGpu() || gpuModality(variant, AssistantModelFiles[variant].size) == null)
+                ) return@withContext
+
                 loadModel(variant)
                 val engine = checkNotNull(activeModel)
                 if (prefix != null && engine.engineConfig.backend is Backend.GPU && generationJob == null) {
@@ -356,8 +360,8 @@ class AssistantModels : NeuralTool() {
 
         val available = memory.availMem - maxOf(memory.threshold, 1024L * 1024 * 1024)
         return when {
-            // Max also needs space for GPU buffers and the KV cache.
-            variant == AssistantModel.Max -> Modality.TEXT.takeIf { available >= size + size / 2 }
+            // Max uses about 5.8 GiB on GPU with a 4096-token KV cache.
+            variant == AssistantModel.Max -> Modality.TEXT.takeIf { available >= size + size / 3 }
             // The INT8 vision bundles use FP32 activations for text on GPU.
             available >= size * Float.SIZE_BYTES -> Modality.TEXT
             variant != AssistantModel.VisionMax && available >= size -> Modality.VISION
