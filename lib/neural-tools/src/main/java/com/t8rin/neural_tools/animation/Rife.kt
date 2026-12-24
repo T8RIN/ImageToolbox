@@ -21,12 +21,12 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import androidx.core.graphics.scale
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
+import com.t8rin.litert.FloatModel
 import com.t8rin.neural_tools.ModelFiles
-import com.t8rin.neural_tools.openLiteRtInterpreter
 import com.t8rin.neural_tools.runCancellable
+import com.t8rin.neural_tools.withCancellableInference
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import org.tensorflow.lite.Interpreter
 import kotlin.math.roundToInt
 
 object Rife {
@@ -36,17 +36,20 @@ object Rife {
             "rife",
             ModelFiles.Model(
                 name = MODEL,
-                size = 21_438_576L,
-                sha256 = "1e92cd008a7c7f61f65ff142525e0520276ca414a3fc2eb59ae81c2c7345af83"
+                size = 21_425_176L,
+                sha256 = "321a5c106df7872c3ce6012fa87373e503882881f680293eba5ac6b798a1d944"
             ),
             name = "RIFE v4.9"
         )
 
     fun isDownloaded() = model.isDownloaded()
 
-    fun open(): Session = Session(openLiteRtInterpreter(model.file(MODEL)))
+    fun open(): Session {
+        val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
+        return Session(FloatModel(model.file(MODEL), threads))
+    }
 
-    class Session internal constructor(private val session: Interpreter) : AutoCloseable {
+    class Session internal constructor(private val session: FloatModel) : AutoCloseable {
 
         suspend fun interpolate(from: Bitmap, to: Bitmap, reversed: Boolean = false): Bitmap {
             val before = if (reversed) to else from
@@ -86,8 +89,15 @@ object Rife {
                     }
                 }
                 val shape = intArrayOf(1, height, width, 6)
-                val rgb = session.runCancellable(input, shape, size * 3)
-                val alpha = opacityInput?.let { session.runCancellable(it, shape, size * 3) }
+                val outputShape = intArrayOf(1, height, width, 3)
+                val rgb = withCancellableInference { signal ->
+                    session.runCancellable(signal, input, shape, outputShape)
+                }
+                val alpha = opacityInput?.let {
+                    withCancellableInference { signal ->
+                        session.runCancellable(signal, it, shape, outputShape)
+                    }
+                }
                 val pixels = IntArray(size)
                 for (y in 0 until height) {
                     job.ensureActive()

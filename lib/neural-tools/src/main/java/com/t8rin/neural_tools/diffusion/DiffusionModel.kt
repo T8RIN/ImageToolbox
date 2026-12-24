@@ -434,6 +434,6 @@ private fun sdxlFiles(unet: ModelFile) = listOf(
 
 internal val nsfwModel = ModelFile(
     path = "nsfw_vit_tiny_384_int8.tflite",
-    size = 6_612_280L,
-    sha256 = "80cb6736442d44948d6cc33e67a7b1e95916487651e02a165e2f84192a04c75b"
+    size = 6_785_576L,
+    sha256 = "3253129108c39258dc60f1fdec4348f03516c0f462b8da7f9deaf1e0f6a0e66d"
 )

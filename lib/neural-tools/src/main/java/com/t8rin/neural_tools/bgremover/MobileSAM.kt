@@ -22,13 +22,12 @@ import android.graphics.RectF
 import android.os.CancellationSignal
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
+import com.t8rin.litert.FloatModel
 import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.ModelFiles
 import com.t8rin.neural_tools.NeuralTool
-import com.t8rin.neural_tools.openLiteRtInterpreter
-import org.tensorflow.lite.Interpreter
+import com.t8rin.neural_tools.runCancellable
 import java.io.Closeable
-import java.nio.FloatBuffer
 import kotlin.math.exp
 import kotlin.math.roundToInt
 
@@ -47,8 +46,8 @@ object MobileSAM : NeuralTool() {
         ),
         ModelFiles.Model(
             name = DECODER,
-            size = 24_700_556L,
-            sha256 = "e8c031c745b843b5d9bf7488b2e2e62d143c36ce27587b9a39c2fced4f08ef07"
+            size = 24_702_592L,
+            sha256 = "9a1f068f6c2f3663f5378914b2682979ec33087bcca62090cb2f14510da1ee09"
         )
     )
 
@@ -107,7 +106,7 @@ object MobileSAM : NeuralTool() {
         private val width: Int
         private val height: Int
         private val embeddings: FloatArray
-        private val decoder: Interpreter
+        private val decoder: FloatModel
 
         init {
             val scale = 1024f / maxOf(image.width, image.height)
@@ -132,7 +131,8 @@ object MobileSAM : NeuralTool() {
                 it.run(buffer)
             }
             cancellation?.throwIfCanceled()
-            decoder = openLiteRtInterpreter(models.file(DECODER))
+            val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
+            decoder = FloatModel(models.file(DECODER), threads)
         }
 
         fun segment(
@@ -163,19 +163,13 @@ object MobileSAM : NeuralTool() {
                 prompts[offset + 5] = 3f
             }
 
-            val mask = FloatArray(1024 * 1024)
-            try {
-                cancellation?.setOnCancelListener { decoder.setCancelled(true) }
-                cancellation?.throwIfCanceled()
-                decoder.resizeInput(0, intArrayOf(1, count, 1, 3))
-                decoder.runForMultipleInputsOutputs(
-                    arrayOf(FloatBuffer.wrap(prompts), FloatBuffer.wrap(embeddings)),
-                    mapOf(0 to FloatBuffer.wrap(mask))
-                )
-            } finally {
-                cancellation?.setOnCancelListener(null)
-                if (cancellation?.isCanceled == true) decoder.setCancelled(false)
-            }
+            val mask = decoder.runCancellable(
+                cancellation,
+                prompts,
+                intArrayOf(1, count, 1, 3),
+                intArrayOf(1, 1024, 1024, 1),
+                embeddings
+            )
 
             val scale = 1024f / maxOf(outputWidth, outputHeight)
             val cropWidth = (outputWidth * scale).roundToInt().coerceIn(1, 1024)

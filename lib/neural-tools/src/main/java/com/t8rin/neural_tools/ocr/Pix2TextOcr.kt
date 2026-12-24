@@ -41,7 +41,7 @@ import java.nio.FloatBuffer
 object Pix2TextOcr {
     private const val ENCODER = "encoder_model_quantized.tflite"
     private const val ENCODER_CHECKSUM =
-        "14cbb2579c473cb9c7e853c40786367388fc125ded6cbe4bd20debf48ce2bf9c"
+        "15147cf76627a3fa2d341fffa9516a1ece0b5a1c4a16e2316db9e5d0d797b3ea"
     private const val DECODER = "decoder_model_quantized.tflite"
     private const val DECODER_WITH_PAST = "decoder_with_past_model_quantized.tflite"
     private const val TOKENIZER = "tokenizer.json"
@@ -54,18 +54,18 @@ object Pix2TextOcr {
         "pix2text-mfr-int8-kv",
         ModelFiles.Model(
             name = ENCODER,
-            size = 23_658_688L,
+            size = 24_022_768L,
             sha256 = ENCODER_CHECKSUM
         ),
         ModelFiles.Model(
             name = DECODER,
-            size = 8_980_208L,
-            sha256 = "b6d6babfd95d543bdb1849766093f30d6299c59a0fb9dd0205337da3e909fdad"
+            size = 9_104_128L,
+            sha256 = "55d798578ef0abbd7ef3e874f9b396424ce861a948079b9e4313534148bf6641"
         ),
         ModelFiles.Model(
             name = DECODER_WITH_PAST,
-            size = 7_773_384L,
-            sha256 = "d672116e8e944ed68306b7a61914b10d6cf4d6ff7f09fb30cfe72987f1df5467"
+            size = 7_816_472L,
+            sha256 = "c9295b054712d07a135eb2980d912f39075481212c4f485a5738f208f01d3163"
         ),
         ModelFiles.Model(
             name = TOKENIZER,
@@ -106,7 +106,7 @@ object Pix2TextOcr {
 
     suspend fun recognize(source: Bitmap): String {
         val image = prepare(source) ?: return ""
-        val encoded = LiteRtSession(files.file(ENCODER), ENCODER_CHECKSUM).use {
+        val encoded = LiteRtSession(files.file(ENCODER), ENCODER_CHECKSUM, threads = 6).use {
             it.run(image)
         }
         currentCoroutineContext().ensureActive()

@@ -523,11 +523,8 @@ private class TextDetector(
         resizedHeight: Int,
         handler: (TextBox, Float) -> Boolean
     ) {
-        val probMap = Array(resizedHeight) { y ->
-            FloatArray(resizedWidth) { x -> outputArray[y * resizedWidth + x] }
-        }
         val binaryMap = Array(resizedHeight) { y ->
-            BooleanArray(resizedWidth) { x -> probMap[y][x] > 0.3f }
+            BooleanArray(resizedWidth) { x -> outputArray[y * resizedWidth + x] > 0.3f }
         }
         val scaleX = originalWidth.toFloat() / resizedWidth
         val scaleY = originalHeight.toFloat() / resizedHeight
@@ -544,7 +541,7 @@ private class TextDetector(
                 val rect = minimumAreaRectangle(hull, true)
                 if (rect.isEmpty()) return@forEach
 
-                val score = calculateBoxScore(probMap, rect)
+                val score = calculateBoxScore(outputArray, resizedWidth, resizedHeight, rect)
                 if (score < 0.6f) return@forEach
 
                 val expanded = unclipBox(rect, 1.5f)
@@ -563,32 +560,30 @@ private class TextDetector(
     private fun extractConnectedComponents(binaryMap: Array<BooleanArray>): List<List<PointF>> {
         val height = binaryMap.size
         val width = binaryMap.firstOrNull()?.size ?: 0
-        val visited = Array(height) { BooleanArray(width) }
         val components = mutableListOf<List<PointF>>()
-        val stack = ArrayDeque<Pair<Int, Int>>()
+        val stack = ArrayDeque<PointF>()
 
         for (y in 0 until height) {
             for (x in 0 until width) {
-                if (!binaryMap[y][x] || visited[y][x]) continue
+                if (!binaryMap[y][x]) continue
 
                 val points = mutableListOf<PointF>()
-                stack.clear()
-                stack.add(x to y)
-                visited[y][x] = true
+                stack.add(PointF(x.toFloat(), y.toFloat()))
+                binaryMap[y][x] = false
 
                 while (stack.isNotEmpty()) {
-                    val [cx, cy] = stack.removeLast()
-                    points.add(PointF(cx.toFloat(), cy.toFloat()))
+                    val point = stack.removeLast()
+                    points.add(point)
+                    val cx = point.x.toInt()
+                    val cy = point.y.toInt()
 
                     for (dy in -1..1) {
                         for (dx in -1..1) {
                             val nx = cx + dx
                             val ny = cy + dy
-                            if ((dx != 0 || dy != 0) && nx in 0 until width && ny in 0 until height &&
-                                binaryMap[ny][nx] && !visited[ny][nx]
-                            ) {
-                                visited[ny][nx] = true
-                                stack.add(nx to ny)
+                            if (nx in 0 until width && ny in 0 until height && binaryMap[ny][nx]) {
+                                binaryMap[ny][nx] = false
+                                stack.add(PointF(nx.toFloat(), ny.toFloat()))
                             }
                         }
                     }
@@ -599,23 +594,28 @@ private class TextDetector(
         return components
     }
 
-    private fun calculateBoxScore(probMap: Array<FloatArray>, polygon: List<PointF>): Float {
+    private fun calculateBoxScore(
+        probMap: FloatArray,
+        width: Int,
+        height: Int,
+        polygon: List<PointF>
+    ): Float {
         var minX = floor(polygon.minOf { it.x.toDouble() }).toInt()
         var maxX = ceil(polygon.maxOf { it.x.toDouble() }).toInt()
         var minY = floor(polygon.minOf { it.y.toDouble() }).toInt()
         var maxY = ceil(polygon.maxOf { it.y.toDouble() }).toInt()
 
-        minX = min(max(minX, 0), probMap[0].size - 1)
-        maxX = min(max(maxX, 0), probMap[0].size - 1)
-        minY = min(max(minY, 0), probMap.size - 1)
-        maxY = min(max(maxY, 0), probMap.size - 1)
+        minX = min(max(minX, 0), width - 1)
+        maxX = min(max(maxX, 0), width - 1)
+        minY = min(max(minY, 0), height - 1)
+        maxY = min(max(maxY, 0), height - 1)
 
         var sum = 0f
         var count = 0
         for (y in minY..maxY) {
             for (x in minX..maxX) {
                 if (isPointInsideQuad(x + 0.5f, y + 0.5f, polygon)) {
-                    sum += probMap[y][x]
+                    sum += probMap[y * width + x]
                     count++
                 }
             }
@@ -971,16 +971,14 @@ private class TextRecognizer(
         for (y in 0 until 48) {
             val rowOffset = y * targetWidth
             val sourceRowOffset = y * resizedWidth
-            for (x in 0 until targetWidth) {
+            for (x in 0 until resizedWidth) {
                 val pixelIndex = rowOffset + x
-                if (x < resizedWidth) {
-                    val pixel = pixels[sourceRowOffset + x]
-                    outputArray[baseOffset + pixelIndex] = (((pixel and 0xFF) / 255f) - 0.5f) / 0.5f
-                    outputArray[baseOffset + channelStride + pixelIndex] =
-                        ((((pixel shr 8) and 0xFF) / 255f) - 0.5f) / 0.5f
-                    outputArray[baseOffset + 2 * channelStride + pixelIndex] =
-                        ((((pixel shr 16) and 0xFF) / 255f) - 0.5f) / 0.5f
-                }
+                val pixel = pixels[sourceRowOffset + x]
+                outputArray[baseOffset + pixelIndex] = (((pixel and 0xFF) / 255f) - 0.5f) / 0.5f
+                outputArray[baseOffset + channelStride + pixelIndex] =
+                    ((((pixel shr 8) and 0xFF) / 255f) - 0.5f) / 0.5f
+                outputArray[baseOffset + 2 * channelStride + pixelIndex] =
+                    ((((pixel shr 16) and 0xFF) / 255f) - 0.5f) / 0.5f
             }
         }
     }

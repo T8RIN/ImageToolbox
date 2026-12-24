@@ -24,15 +24,13 @@ import android.graphics.RectF
 import androidx.core.graphics.createBitmap
 import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
 import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
+import com.t8rin.neural_tools.CpuModel
 import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.NeuralTool
-import com.t8rin.neural_tools.openLiteRtInterpreter
-import com.t8rin.neural_tools.runCancellable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
-import org.tensorflow.lite.Interpreter
 import java.io.Closeable
 import java.io.File
 import java.security.MessageDigest
@@ -51,13 +49,13 @@ object ClipImageSearch : NeuralTool() {
     private val models = listOf(
         ModelFile(
             name = "visual_quant.tflite",
-            size = 89_143_256L,
-            sha256 = "2079a316f0e8cea06bfe621e4ccacc7cd9fff685f899071c558449f3a300c3b2"
+            size = 89_077_512L,
+            sha256 = "370239b45562ef4d167d27264bcfe34ace6712d1cdab557652c296594767b1a8"
         ),
         ModelFile(
             name = "textual_multilingual_quant.tflite",
-            size = 136_722_888L,
-            sha256 = "7bc8d69a92f3ac6f1ac8677cb061f34f6003d0da645833844e274896c9e30487"
+            size = 136_728_264L,
+            sha256 = "378868830973be2b9bff7026c3abd9599e5d1965f86d0d8f4b3416c442fe2e34"
         ),
         ModelFile(
             name = "vocab.txt",
@@ -137,12 +135,8 @@ object ClipImageSearch : NeuralTool() {
         }
         val tokenizer = ClipTokenizer(vocabulary)
         return TextEncoder(
-            openLiteRtInterpreter(
-                File(
-                    directory,
-                    "textual_multilingual_quant.tflite"
-                )
-            ), tokenizer
+            CpuModel(File(directory, "textual_multilingual_quant.tflite"), threads = 4),
+            tokenizer
         )
     }
 
@@ -216,18 +210,18 @@ object ClipImageSearch : NeuralTool() {
     }
 
     class TextEncoder internal constructor(
-        private val session: Interpreter,
+        private val session: CpuModel,
         private val tokenizer: ClipTokenizer
     ) : Closeable {
 
         suspend fun encode(text: String): FloatArray {
             currentCoroutineContext().ensureActive()
             val tokens = tokenizer.encode(text).inputIds
-            return session.runCancellable(
-                input = FloatArray(tokens.size) { tokens[it].toFloat() },
-                shape = intArrayOf(1, 1, 1, tokens.size),
-                outputSize = 512
-            ).normalizeClipEmbedding()
+            session.resizeInput("input", intArrayOf(1, 1, 1, tokens.size))
+            val input = FloatArray(tokens.size) { tokens[it].toFloat() }
+            val embedding = session.run(input) { it.single().readFloat() }
+            currentCoroutineContext().ensureActive()
+            return embedding.normalizeClipEmbedding()
         }
 
         override fun close() = session.close()
