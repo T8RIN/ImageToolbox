@@ -2235,6 +2235,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">যখন টুল টাইপ দ্বারা গোষ্ঠীবদ্ধ হয় তখন একটি ট্যাব হিসাবে পছন্দসই যোগ করে</string>
     <string name="show_favorite_as_last">শেষ হিসাবে প্রিয় দেখান</string>
     <string name="show_favorite_as_last_sub">প্রিয় টুল ট্যাবটি শেষ পর্যন্ত সরান</string>
+    <string name="floating_navigation_bar">ভাসমান নেভিগেশন বার</string>
+    <string name="floating_navigation_bar_sub">মূল স্ক্রিনের নিচে বা পাশে ভাসমান নেভিগেশন বার দেখান</string>
     <string name="horizontal_spacing">অনুভূমিক ব্যবধান</string>
     <string name="vertical_spacing">উল্লম্ব ব্যবধান</string>
     <string name="seam_carving_backward_energy">পশ্চাৎপদ শক্তি</string>

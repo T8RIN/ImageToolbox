@@ -107,6 +107,7 @@ internal fun Preferences.toSettingsState(
     showFavoriteToolsInGroupedMode = this[SHOW_FAVORITE_TOOLS_IN_GROUPED_MODE]
         ?: default.showFavoriteToolsInGroupedMode,
     showFavoriteAsLast = this[SHOW_FAVORITE_AS_LAST] ?: default.showFavoriteAsLast,
+    useFloatingNavigationBar = this[FLOATING_NAVIGATION_BAR] ?: default.useFloatingNavigationBar,
     addSequenceNumber = this[ADD_SEQ_NUM_TO_FILENAME] ?: default.addSequenceNumber,
     saveFolderUri = this[SAVE_FOLDER_URI],
     saveToOriginalFolder = this[SAVE_TO_ORIGINAL_FOLDER] ?: default.saveToOriginalFolder,

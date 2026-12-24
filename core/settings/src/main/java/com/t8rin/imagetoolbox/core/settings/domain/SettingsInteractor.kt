@@ -134,6 +134,8 @@ interface SettingsInteractor : SimpleSettingsInteractor {
 
     suspend fun toggleShowFavoriteAsLast()
 
+    suspend fun toggleFloatingNavigationBar()
+
     suspend fun toggleRandomizeFilename()
 
     suspend fun createBackupFile(

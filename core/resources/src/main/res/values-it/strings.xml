@@ -2235,6 +2235,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">Aggiunge i preferiti come scheda quando gli strumenti vengono raggruppati per tipo</string>
     <string name="show_favorite_as_last">Mostra preferito come ultimo</string>
     <string name="show_favorite_as_last_sub">Sposta la scheda degli strumenti preferiti alla fine</string>
+    <string name="floating_navigation_bar">Barra di navigazione fluttuante</string>
+    <string name="floating_navigation_bar_sub">Mostra la barra di navigazione inferiore o laterale come barra fluttuante nella schermata principale</string>
     <string name="horizontal_spacing">Spaziatura orizzontale</string>
     <string name="vertical_spacing">Spaziatura verticale</string>
     <string name="seam_carving_backward_energy">Energia all\'indietro</string>

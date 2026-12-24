@@ -2235,6 +2235,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">సాధనాలు రకం ఆధారంగా సమూహం చేయబడినప్పుడు ఇష్టమైన వాటిని ట్యాబ్‌గా జోడిస్తుంది</string>
     <string name="show_favorite_as_last">చివరిగా ఇష్టమైనదాన్ని చూపించు</string>
     <string name="show_favorite_as_last_sub">ఇష్టమైన సాధనాల ట్యాబ్‌ను చివరి వరకు తరలిస్తుంది</string>
+    <string name="floating_navigation_bar">ఫ్లోటింగ్ నావిగేషన్ బార్</string>
+    <string name="floating_navigation_bar_sub">ప్రధాన స్క్రీన్ దిగువన లేదా పక్కన ఫ్లోటింగ్ నావిగేషన్ బార్‌ను చూపించు</string>
     <string name="horizontal_spacing">క్షితిజ సమాంతర అంతరం</string>
     <string name="vertical_spacing">నిలువు అంతరం</string>
     <string name="seam_carving_backward_energy">వెనుకబడిన శక్తి</string>

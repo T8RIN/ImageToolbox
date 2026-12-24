@@ -116,6 +116,7 @@ sealed class SettingsGroup(
             Setting.MotionDurationScale,
             Setting.OpaqueImageViewerBackground,
             Setting.UseCompactSelectors,
+            Setting.FloatingNavigationBar,
             Setting.DragHandleWidth,
             Setting.DialogPosition,
             Setting.CenterAlignDialogButtons,

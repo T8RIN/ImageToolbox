@@ -360,6 +360,8 @@ class SettingsComponent @AssistedInject internal constructor(
 
     fun toggleFavoriteAsLast() = settingsScope { toggleShowFavoriteAsLast() }
 
+    fun toggleFloatingNavigation() = settingsScope { toggleFloatingNavigationBar() }
+
     fun toggleRandomizeFilename() = settingsScope { toggleRandomizeFilename() }
 
     fun createBackup(

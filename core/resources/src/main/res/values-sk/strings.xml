@@ -2237,6 +2237,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">Pridá obľúbené položky ako kartu, keď sú nástroje zoskupené podľa typu</string>
     <string name="show_favorite_as_last">Zobraziť obľúbené ako posledné</string>
     <string name="show_favorite_as_last_sub">Presunie kartu obľúbených nástrojov na koniec</string>
+    <string name="floating_navigation_bar">Plávajúca navigačná lišta</string>
+    <string name="floating_navigation_bar_sub">Zobrazí spodnú alebo bočnú navigačnú lištu nad obsahom hlavnej obrazovky</string>
     <string name="horizontal_spacing">Horizontálne rozostupy</string>
     <string name="vertical_spacing">Vertikálne rozostupy</string>
     <string name="seam_carving_backward_energy">Spätná energia</string>

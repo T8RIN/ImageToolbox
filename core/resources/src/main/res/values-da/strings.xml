@@ -2235,6 +2235,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">Tilføjer favoritter som en fane, når værktøjer er grupperet efter type</string>
     <string name="show_favorite_as_last">Vis favorit som sidst</string>
     <string name="show_favorite_as_last_sub">Flytter fanen favoritværktøjer til slutningen</string>
+    <string name="floating_navigation_bar">Flydende navigationslinje</string>
+    <string name="floating_navigation_bar_sub">Vis navigationslinjen nederst eller i siden som en flydende bjælke på hovedskærmen</string>
     <string name="horizontal_spacing">Vandret afstand</string>
     <string name="vertical_spacing">Lodret mellemrum</string>
     <string name="seam_carving_backward_energy">Baglæns energi</string>

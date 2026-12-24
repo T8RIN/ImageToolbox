@@ -2234,6 +2234,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">เพิ่มรายการโปรดเป็นแท็บเมื่อมีการจัดกลุ่มเครื่องมือตามประเภท</string>
     <string name="show_favorite_as_last">แสดงรายการโปรดเป็นครั้งสุดท้าย</string>
     <string name="show_favorite_as_last_sub">ย้ายแท็บเครื่องมือโปรดไปจนสุด</string>
+    <string name="floating_navigation_bar">แถบนำทางแบบลอยตัว</string>
+    <string name="floating_navigation_bar_sub">ลอยแถบนำทางด้านล่างหรือด้านข้างเหนือหน้าจอหลัก</string>
     <string name="horizontal_spacing">ระยะห่างแนวนอน</string>
     <string name="vertical_spacing">ระยะห่างแนวตั้ง</string>
     <string name="seam_carving_backward_energy">พลังงานถอยหลัง</string>

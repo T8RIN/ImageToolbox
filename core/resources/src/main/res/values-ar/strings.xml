@@ -2239,6 +2239,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">إضافة المفضلة كعلامة تبويب عندما يتم تجميع الأدوات حسب النوع</string>
     <string name="show_favorite_as_last">إظهار المفضلة كآخر</string>
     <string name="show_favorite_as_last_sub">ينقل علامة تبويب الأدوات المفضلة إلى النهاية</string>
+    <string name="floating_navigation_bar">شريط التنقل العائم</string>
+    <string name="floating_navigation_bar_sub">عرض شريط التنقل السفلي أو الجانبي بشكل عائم فوق محتوى الشاشة الرئيسية</string>
     <string name="horizontal_spacing">التباعد الأفقي</string>
     <string name="vertical_spacing">تباعد عمودي</string>
     <string name="seam_carving_backward_energy">طاقة متخلفة</string>

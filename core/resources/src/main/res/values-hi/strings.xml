@@ -2235,6 +2235,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">जब टूल को प्रकार के आधार पर समूहीकृत किया जाता है तो पसंदीदा को एक टैब के रूप में जोड़ता है</string>
     <string name="show_favorite_as_last">पसंदीदा को अंतिम के रूप में दिखाएँ</string>
     <string name="show_favorite_as_last_sub">पसंदीदा टूल टैब को अंत तक ले जाता है</string>
+    <string name="floating_navigation_bar">फ्लोटिंग नेविगेशन बार</string>
+    <string name="floating_navigation_bar_sub">मुख्य स्क्रीन के नीचे या किनारे पर फ़्लोटिंग नेविगेशन बार दिखाएँ</string>
     <string name="horizontal_spacing">क्षैतिज दूरी</string>
     <string name="vertical_spacing">लंबवत रिक्ति</string>
     <string name="seam_carving_backward_energy">पिछड़ी ऊर्जा</string>

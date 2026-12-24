@@ -19,11 +19,16 @@ package com.t8rin.imagetoolbox.feature.main.presentation.components
 
 import android.net.Uri
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
@@ -49,6 +54,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -95,6 +101,7 @@ internal fun MainContentImpl(
         settingsState.groupOptionsByTypes -> Screen.typedEntries.size
         else -> 1
     }
+    val floating = settingsState.useFloatingNavigationBar
     val canSearchScreens = settingsState.screensSearchEnabled
     var showScreenSearch by rememberSaveable(canSearchScreens) { mutableStateOf(false) }
     var screenSearchKeyword by rememberSaveable(canSearchScreens) { mutableStateOf("") }
@@ -218,9 +225,9 @@ internal fun MainContentImpl(
             },
             bottomBar = {
                 AnimatedVisibility(
-                    visible = !isGrid || sheetExpanded || (showScreenSearch && canSearchScreens),
-                    enter = fadeIn() + expandVertically(),
-                    exit = fadeOut() + shrinkVertically()
+                    visible = (!floating && (!isGrid || sheetExpanded)) || (showScreenSearch && canSearchScreens),
+                    enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
+                    exit = fadeOut() + shrinkVertically(shrinkTowards = Alignment.Top)
                 ) {
                     AnimatedContent(
                         targetState = Triple(
@@ -283,14 +290,29 @@ internal fun MainContentImpl(
                     exit = fadeOut() + shrinkHorizontally()
                 ) {
                     AnimatedContent(
-                        targetState = Triple(
+                        targetState = floating to Triple(
                             first = settingsState.groupOptionsByTypes,
                             second = showFavoriteTabInGroupedMode,
                             third = settingsState.showFavoriteAsLast
                         ),
-                        transitionSpec = { fadeIn() togetherWith fadeOut() }
-                    ) { [groupOptionsByTypes, showFavorite, showFavoriteAsLast] ->
-                        if (groupOptionsByTypes) {
+                        transitionSpec = {
+                            if (initialState.first != targetState.first) {
+                                navigationTransition()
+                            } else fadeIn() togetherWith fadeOut()
+                        }
+                    ) { [useFloatingBar, options] ->
+                        val [groupOptionsByTypes, showFavorite, showFavoriteAsLast] = options
+
+                        if (useFloatingBar) {
+                            MainFloatingNavigation(
+                                selectedIndex = selectedNavigationItem,
+                                grouped = groupOptionsByTypes,
+                                showFavorite = showFavorite,
+                                showFavoriteAsLast = showFavoriteAsLast,
+                                vertical = true,
+                                onValueChange = { selectedNavigationItem = it }
+                            )
+                        } else if (groupOptionsByTypes) {
                             MainNavigationRail(
                                 selectedIndex = selectedNavigationItem,
                                 showFavorite = showFavorite,
@@ -326,6 +348,18 @@ internal fun MainContentImpl(
                     isGrid = isGrid,
                     isSheetSlideable = isSheetSlideable,
                     showNavRail = showNavRail,
+                    floatingBar = if (floating && !showScreenSearch && (!isGrid || sheetExpanded)) {
+                        {
+                            MainFloatingNavigation(
+                                selectedIndex = selectedNavigationItem,
+                                grouped = settingsState.groupOptionsByTypes,
+                                showFavorite = showFavoriteTabInGroupedMode,
+                                showFavoriteAsLast = settingsState.showFavoriteAsLast,
+                                vertical = false,
+                                onValueChange = { selectedNavigationItem = it }
+                            )
+                        }
+                    } else null,
                     onChangeShowScreenSearch = {
                         showScreenSearch = it
                     },
@@ -345,4 +379,10 @@ internal fun MainContentImpl(
             }
         }
     }
+}
+
+internal fun AnimatedContentTransitionScope<*>.navigationTransition(): ContentTransform {
+    val spec = tween<Float>(durationMillis = 220, delayMillis = 90)
+    val enter = fadeIn(spec) + scaleIn(animationSpec = spec, initialScale = 0.92f)
+    return (enter togetherWith fadeOut(tween(90))).using(SizeTransform(clip = false))
 }

@@ -224,6 +224,12 @@ sealed class Setting(
     )
 
     @Serializable
+    data object FloatingNavigationBar : Setting(
+        title = R.string.floating_navigation_bar,
+        subtitle = R.string.floating_navigation_bar_sub
+    )
+
+    @Serializable
     data object ShowFavoriteAsLast : Setting(
         title = R.string.show_favorite_as_last,
         subtitle = R.string.show_favorite_as_last_sub
