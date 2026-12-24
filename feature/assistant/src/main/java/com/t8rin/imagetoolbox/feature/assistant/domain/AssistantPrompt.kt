@@ -63,12 +63,16 @@ private fun String.escapeTemplate(): String = replace("<|", "＜|")
 internal val AssistantModel.preloadInterpretation: Boolean
     get() = this == AssistantModel.Lite || this == AssistantModel.Advanced
 
-internal fun assistantInterpretationPrefix(model: AssistantModel): String =
-    assistantInterpretationPrompt(
-        request = AssistantRequest(""),
-        current = null,
-        model = model
-    ).substringBefore("<|im_start|>user")
+internal fun assistantInterpretationPrefix(
+    model: AssistantModel,
+    current: AssistantGalleryQuery? = null,
+    hasDocumentation: Boolean = false
+): String = assistantInterpretationPrompt(
+    request = AssistantRequest(""),
+    current = current,
+    model = model,
+    documentationTopic = if (hasDocumentation) "" else null
+).substringBefore("<|im_start|>user")
 
 internal fun assistantInterpretationPrompt(
     request: AssistantRequest,

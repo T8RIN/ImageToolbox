@@ -118,13 +118,13 @@ class LiteRtSession private constructor(
     private var cpuModel: FloatModel? = null
 
     @Synchronized
-    fun prepare() {
+    fun prepare(dynamicDepth: Boolean = false) {
         if (worker.isShutdown) return
 
         worker.execute {
             if (engine != null || cpuModel != null || file == null) return@execute
             try {
-                if (floatModelThreads != null) {
+                if (floatModelThreads != null || dynamicDepth) {
                     verifyModel(file)
                     cpuModel = FloatModel(file, threads)
                 } else if (NeuralTool.useGpu() && settings.getBoolean(key, false)) {
@@ -134,7 +134,7 @@ class LiteRtSession private constructor(
             } catch (error: Exception) {
                 error.makeLog(TAG, Logger.Level.Warn)
             } catch (error: LinkageError) {
-                if (floatModelThreads == null) blockGpu(error)
+                if (floatModelThreads == null && !dynamicDepth) blockGpu(error)
                 else error.makeLog(TAG, Logger.Level.Warn)
             }
         }

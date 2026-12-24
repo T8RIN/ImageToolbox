@@ -404,7 +404,11 @@ internal class AndroidAiToolsRepository @Inject constructor(
 
     override suspend fun prepareModel(params: NeuralParams) = withContext(ioDispatcher) {
         val model = selectedModel.value ?: return@withContext
-        if (model.isAiDetector || model.isDocShadow || model.isUvDocUnwarper) {
+        if (model.type == NeuralModel.Type.DEPTH) {
+            if (params.customDepthMap == null && !depthProcessor.hasDepthFor(model)) {
+                model.session().prepare(dynamicDepth = model.fixedTileSize == null)
+            }
+        } else if (model.isAiDetector || model.isDocShadow || model.isUvDocUnwarper) {
             model.session().prepare()
         } else if (!model.isNonChunkable && !model.isImported) {
             model.session(params.parallelWorkers).prepare()
@@ -652,7 +656,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
         ScratchRemovalProcessor.close()
         styleTransferProcessor.close()
         optimizationStyleTransferProcessor.close()
-        closeSession()
+        closeSession(keepDepthMap = keepGpuSession)
         System.gc()
     }
 
@@ -674,8 +678,11 @@ internal class AndroidAiToolsRepository @Inject constructor(
         return@withContext true
     }
 
+    override fun closeSession() = closeSession(keepDepthMap = false)
+
     @Synchronized
-    override fun closeSession() {
+    private fun closeSession(keepDepthMap: Boolean) {
+        if (!keepDepthMap) depthProcessor.clearCache()
         session?.close()
         session = null
     }

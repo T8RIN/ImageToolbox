@@ -46,6 +46,35 @@ class AssistantPromptTest {
     }
 
     @Test
+    fun preparedInterpretationMatchesFollowUpsWithoutIncludingUserData() {
+        val search = AssistantGalleryQuery(album = "Private album")
+        val previous = AssistantMessage(
+            id = 1,
+            question = "Previous question",
+            answer = AssistantAnswer("Previous answer"),
+            context = AssistantScreenContext()
+        )
+        for (model in listOf(AssistantModel.Lite, AssistantModel.Advanced)) {
+            for (current in listOf(null, search)) {
+                for (topic in listOf(null, "Previous help topic")) {
+                    val prefix = assistantInterpretationPrefix(model, current, topic != null)
+                    val prompt = assistantInterpretationPrompt(
+                        request = AssistantRequest("Follow-up question"),
+                        current = current,
+                        model = model,
+                        documentationTopic = topic,
+                        history = listOf(previous)
+                    )
+                    assertEquals(prompt.substringBefore("<|im_start|>user"), prefix)
+                    assertFalse(prefix.contains("Private album"))
+                    assertFalse(prefix.contains(previous.question))
+                    assertFalse(prefix.contains("Previous help topic"))
+                }
+            }
+        }
+    }
+
+    @Test
     fun helpSelectionUsesTheSameLettersForThePromptAndTheReply() {
         val references = listOf("Crop", "Rotate", "Resize").map {
             AssistantReference(it, "Description", it, "tools")

@@ -297,25 +297,27 @@ class LiteRtPhotoTest {
             for (name in models) {
                 val model = requireNotNull(NeuralModel.find(name))
                 LiteRtSession(File(folder, name), requireNotNull(model.checksum)).use { session ->
+                    session.prepare(dynamicDepth = model.fixedTileSize == null)
+                    val params = NeuralParams(
+                        strength = 65f,
+                        chunkSize = 128,
+                        overlap = 16,
+                        enableChunking = false
+                    )
                     val result = requireNotNull(
-                        processor.process(
-                            session = session,
-                            model = model,
-                            source = source,
-                            params = NeuralParams(
-                                strength = 65f,
-                                chunkSize = 128,
-                                overlap = 16,
-                                enableChunking = false
-                            ),
-                            listener = listener
-                        )
+                        processor.process(session, model, source, params, listener)
                     )
                     assertEquals(source.width, result.width)
                     assertEquals(source.height, result.height)
                     val pixels = IntArray(result.width * result.height)
                     result.getPixels(pixels, 0, result.width, 0, 0, result.width, result.height)
                     assertTrue(pixels.any { it != pixels.first() })
+                    assertTrue(processor.hasDepthFor(model))
+                    val repeated = requireNotNull(
+                        processor.process(session, model, source, params, listener)
+                    )
+                    assertTrue(result.sameAs(repeated))
+                    repeated.recycle()
                     result.recycle()
                 }
             }

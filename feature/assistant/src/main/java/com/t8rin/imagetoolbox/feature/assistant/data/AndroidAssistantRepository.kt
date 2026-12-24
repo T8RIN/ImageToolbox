@@ -193,10 +193,25 @@ internal class AndroidAssistantRepository @Inject constructor(
             }
         }
         generation = job
-        job.invokeOnCompletion {
+        job.invokeOnCompletion { cause ->
             generation = null
             _progress.value = null
             _isGenerating.value = false
+            if (cause == null && galleryAction == null && variant.preloadInterpretation) {
+                appScope.launch(uiDispatcher) {
+                    if (releaseRequested || isBusy || !settings.settingsState.value.useGpu ||
+                        messages.value.lastOrNull()?.error != null
+                    ) return@launch
+
+                    try {
+                        prepareModel(variant)
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (failure: Exception) {
+                        failure.makeLog()
+                    }
+                }
+            }
         }
         job.start()
         return true
@@ -273,6 +288,17 @@ internal class AndroidAssistantRepository @Inject constructor(
         }
     }
 
+    private fun recentHistory(skipCurrent: Boolean = false) = messages.value.asReversed()
+        .asSequence()
+        .drop(if (skipCurrent) 1 else 0)
+        .filter {
+            it.error == null && !it.answer.isScopeNotice &&
+                    !AssistantCommand.isInternalReply(it.answer.text)
+        }
+        .take(2)
+        .toList()
+        .asReversed()
+
     private inner class AnswerGeneration(
         private val variant: AssistantModel,
         private val id: Long,
@@ -308,12 +334,7 @@ internal class AndroidAssistantRepository @Inject constructor(
                 context = files.context
             )
             updateMessage(id) { it.copy(context = request.context) }
-            val history = messages.value.dropLast(1)
-                .filter {
-                    it.error == null && !it.answer.isScopeNotice && !AssistantCommand.isInternalReply(
-                        it.answer.text
-                    )
-                }.takeLast(2)
+            val history = recentHistory(skipCurrent = true)
             val inputLanguage =
                 stage("language") { knowledge.detectLanguage(request.copy(language = null)) }
             val language = request.language?.takeIf(String::isNotBlank) ?: inputLanguage
@@ -925,8 +946,14 @@ internal class AndroidAssistantRepository @Inject constructor(
         releaseRequested = false
         try {
             if (model.preloadInterpretation) {
+                val current = gallerySearch.currentQuery()
+                val history = recentHistory()
                 models.prepare(model, INTERPRETATION_TOKENS) {
-                    assistantInterpretationPrefix(model)
+                    assistantInterpretationPrefix(
+                        model = model,
+                        current = current,
+                        hasDocumentation = history.any { it.answer.references.isNotEmpty() }
+                    )
                 }
             } else models.prepare(model)
         } finally {

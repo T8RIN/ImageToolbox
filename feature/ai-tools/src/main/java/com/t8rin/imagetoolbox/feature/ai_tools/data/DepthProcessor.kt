@@ -61,6 +61,16 @@ internal class DepthProcessor @Inject constructor(
 
     private var cachedDepthMap: CachedDepthMap? = null
 
+    @Volatile
+    private var inferredDepth: InferredDepth? = null
+
+    fun hasDepthFor(model: NeuralModel): Boolean = inferredDepth?.model == model
+
+    fun clearCache() {
+        inferredDepth = null
+        cachedDepthMap = null
+    }
+
     suspend fun process(
         session: LiteRtSession?,
         model: NeuralModel,
@@ -189,8 +199,15 @@ internal class DepthProcessor @Inject constructor(
         try {
             val width = input.bitmap.width
             val height = input.bitmap.height
+            val colors = IntArray(width * height)
+            input.bitmap.getPixels(colors, 0, width, 0, 0, width, height)
+            inferredDepth?.let {
+                if (it.model == model && it.width == input.contentWidth &&
+                    it.height == input.contentHeight && it.colors.contentEquals(colors)
+                ) return it.field
+            }
             val values = session.run(
-                input = normalizedInput(input.bitmap),
+                input = normalizedInput(colors, width, height),
                 shape = if (size == null) intArrayOf(1, height, width, 3) else null
             )
             val pixels = width * height
@@ -213,6 +230,8 @@ internal class DepthProcessor @Inject constructor(
             }
             return cropDepth(depth, input).also {
                 normalizeDepth(it.values, directDepth = direct)
+                inferredDepth =
+                    InferredDepth(model, input.contentWidth, input.contentHeight, colors, it)
             }
         } finally {
             if (input.bitmap !== source) input.bitmap.recycle()
@@ -315,14 +334,12 @@ internal class DepthProcessor @Inject constructor(
         return DepthField(cropped, croppedWidth, croppedHeight)
     }
 
-    private suspend fun normalizedInput(bitmap: Bitmap): FloatArray = coroutineScope {
-        val width = bitmap.width
-        val height = bitmap.height
-        val planeSize = width * height
-        val pixels = IntArray(planeSize)
-        bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
-
-        FloatArray(planeSize * 3).also { input ->
+    private suspend fun normalizedInput(
+        pixels: IntArray,
+        width: Int,
+        height: Int
+    ): FloatArray = coroutineScope {
+        FloatArray(pixels.size * 3).also { input ->
             var offset = 0
             for (y in 0 until height) {
                 ensureActive()
@@ -1107,6 +1124,14 @@ internal class DepthProcessor @Inject constructor(
             return result
         }
     }
+
+    private class InferredDepth(
+        val model: NeuralModel,
+        val width: Int,
+        val height: Int,
+        val colors: IntArray,
+        val field: DepthField
+    )
 
     private data class CachedDepthMap(
         val uri: String,
