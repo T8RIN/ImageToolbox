@@ -437,31 +437,51 @@ internal fun Bitmap.toRgbInput(): FloatArray {
     return input
 }
 
-internal fun openCpuModel(file: File, threads: Int): CompiledModel {
-    val options = CompiledModel.Options(Accelerator.CPU).apply {
-        cpuOptions = CompiledModel.CpuOptions(
-            numThreads = Runtime.getRuntime().availableProcessors().coerceIn(1, threads)
-        )
-    }
-    return CompiledModel.create(file.absolutePath, options)
-}
-
-internal inline fun <T> CompiledModel.runWithBuffers(
-    vararg values: FloatArray,
-    read: (List<TensorBuffer>) -> T
-): T {
-    // Output allocation applies pending resizes before the input buffers are created.
-    val outputs = createOutputBuffers()
-    try {
-        val inputs = createInputBuffers()
-        try {
-            values.forEachIndexed { index, value -> inputs[index].writeFloat(value) }
-            run(inputs, outputs)
-            return read(outputs)
-        } finally {
-            inputs.forEach(TensorBuffer::close)
+internal class CpuModel(file: File, threads: Int) : Closeable {
+    private val model = CompiledModel.create(
+        file.absolutePath,
+        CompiledModel.Options(Accelerator.CPU).apply {
+            cpuOptions = CompiledModel.CpuOptions(
+                numThreads = Runtime.getRuntime().availableProcessors().coerceIn(1, threads)
+            )
         }
-    } finally {
+    )
+    private val shapes = mutableMapOf<String, IntArray>()
+    private var inputs = emptyList<TensorBuffer>()
+    private var outputs = emptyList<TensorBuffer>()
+
+    fun resizeInput(name: String, shape: IntArray) {
+        if (shape.contentEquals(shapes[name])) return
+        releaseBuffers()
+        model.resizeInputTensor(name, shape)
+        shapes[name] = shape
+    }
+
+    fun <T> run(vararg values: FloatArray, read: (List<TensorBuffer>) -> T): T {
+        if (inputs.isEmpty()) {
+            // Output allocation applies pending resizes before the input buffers are created.
+            outputs = model.createOutputBuffers()
+            try {
+                inputs = model.createInputBuffers()
+            } catch (error: Throwable) {
+                releaseBuffers()
+                throw error
+            }
+        }
+        values.forEachIndexed { index, value -> inputs[index].writeFloat(value) }
+        model.run(inputs, outputs)
+        return read(outputs)
+    }
+
+    private fun releaseBuffers() {
+        inputs.forEach(TensorBuffer::close)
         outputs.forEach(TensorBuffer::close)
+        inputs = emptyList()
+        outputs = emptyList()
+    }
+
+    override fun close() {
+        releaseBuffers()
+        model.close()
     }
 }

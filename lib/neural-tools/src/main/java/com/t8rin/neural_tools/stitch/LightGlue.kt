@@ -22,12 +22,10 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import androidx.core.graphics.createBitmap
-import com.google.ai.edge.litert.CompiledModel
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
+import com.t8rin.neural_tools.CpuModel
 import com.t8rin.neural_tools.ModelFiles
-import com.t8rin.neural_tools.openCpuModel
 import com.t8rin.neural_tools.rgbPlanes
-import com.t8rin.neural_tools.runWithBuffers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.nio.LongBuffer
@@ -53,9 +51,9 @@ object LightGlue {
     fun isDownloaded() = model.isDownloaded()
 
     fun open(): Session {
-        val detector = openCpuModel(model.file(ALIKED), threads = 4)
+        val detector = CpuModel(model.file(ALIKED), threads = 4)
         return try {
-            Session(detector, openCpuModel(model.file(MATCHER), threads = 6))
+            Session(detector, CpuModel(model.file(MATCHER), threads = 6))
         } catch (error: Throwable) {
             detector.close()
             throw error
@@ -90,8 +88,8 @@ object LightGlue {
     }
 
     class Session internal constructor(
-        private val aliked: CompiledModel,
-        private val matcher: CompiledModel
+        private val aliked: CpuModel,
+        private val matcher: CpuModel
     ) : AutoCloseable {
 
         suspend fun extract(image: Bitmap): Features {
@@ -111,7 +109,7 @@ object LightGlue {
                 sample.recycle()
             }
             currentCoroutineContext().ensureActive()
-            val [keypoints, descriptorData] = aliked.runWithBuffers(input) { outputs ->
+            val [keypoints, descriptorData] = aliked.run(input) { outputs ->
                 outputs[0].readFloat() to outputs[1].readFloat()
             }
             currentCoroutineContext().ensureActive()
@@ -148,11 +146,11 @@ object LightGlue {
             val targetCount = target.normalizedPoints.size / 2
             if (sourceCount < 4 || targetCount < 4) return emptyList()
             currentCoroutineContext().ensureActive()
-            matcher.resizeInputTensor("kpts0", intArrayOf(1, sourceCount, 2))
-            matcher.resizeInputTensor("kpts1", intArrayOf(1, targetCount, 2))
-            matcher.resizeInputTensor("desc0", intArrayOf(1, sourceCount, 128))
-            matcher.resizeInputTensor("desc1", intArrayOf(1, targetCount, 128))
-            val targets = matcher.runWithBuffers(
+            matcher.resizeInput("kpts0", intArrayOf(1, sourceCount, 2))
+            matcher.resizeInput("kpts1", intArrayOf(1, targetCount, 2))
+            matcher.resizeInput("desc0", intArrayOf(1, sourceCount, 128))
+            matcher.resizeInput("desc1", intArrayOf(1, targetCount, 128))
+            val targets = matcher.run(
                 source.normalizedPoints,
                 target.normalizedPoints,
                 source.descriptors,

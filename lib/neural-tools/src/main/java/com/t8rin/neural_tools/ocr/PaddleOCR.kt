@@ -26,14 +26,12 @@ import android.graphics.Paint
 import android.graphics.PointF
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
-import com.google.ai.edge.litert.CompiledModel
 import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
 import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.litert.FloatModel
+import com.t8rin.neural_tools.CpuModel
 import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.NeuralTool
-import com.t8rin.neural_tools.openCpuModel
-import com.t8rin.neural_tools.runWithBuffers
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -322,12 +320,12 @@ private class OcrProcessor(
 
     private val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
     private val detectionSession = FloatModel(modelFiles.detectionModel, threads)
-    private val recognitionSession: CompiledModel
+    private val recognitionSession: CpuModel
     private val classificationSession: Interpreter
 
     init {
         try {
-            recognitionSession = openCpuModel(modelFiles.recognitionModel, threads)
+            recognitionSession = CpuModel(modelFiles.recognitionModel, threads)
             try {
                 classificationSession = Interpreter(
                     modelFiles.classificationModel,
@@ -919,7 +917,7 @@ private data class RecognitionResult(
 )
 
 private class TextRecognizer(
-    private val session: CompiledModel,
+    private val session: CpuModel,
     private val characterDict: List<String>
 ) {
 
@@ -950,8 +948,8 @@ private class TextRecognizer(
             preprocessImage(image, inputArray, index, targetWidth)
         }
 
-        session.resizeInputTensor("input", intArrayOf(batchImages.size, 3, 48, targetWidth))
-        val output = session.runWithBuffers(inputArray) { it.single().readFloat() }
+        session.resizeInput("input", intArrayOf(batchImages.size, 3, 48, targetWidth))
+        val output = session.run(inputArray) { it.single().readFloat() }
         return decodeOutput(output, batchImages.size)
     }
 
