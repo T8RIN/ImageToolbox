@@ -52,6 +52,6 @@ jobs:
       - name: Upload Market AAB
         uses: actions/upload-artifact@v7
         with:
-          name: Signed Market AAB
+          archive: false
           path: app/build/outputs/bundle/marketRelease/*.aab
           if-no-files-found: error
