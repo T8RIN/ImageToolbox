@@ -19,8 +19,6 @@
 
 package com.t8rin.neural_tools.bgremover
 
-import android.graphics.Bitmap
-import android.os.CancellationSignal
 import com.t8rin.neural_tools.DownloadProgress
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -40,19 +38,6 @@ internal object U2NetPortableBackgroundRemover : GenericBackgroundRemover(
     override fun startDownload(forced: Boolean): Flow<DownloadProgress> = callbackFlow {
         extract()
         close()
-    }
-
-    override fun removeBackground(
-        image: Bitmap,
-        trainedSize: Int?,
-        cancellation: CancellationSignal?
-    ): Bitmap {
-        extract()
-        return super.removeBackground(
-            image = image,
-            trainedSize = trainedSize,
-            cancellation = cancellation
-        )
     }
 
     override fun checkModel(): Boolean {

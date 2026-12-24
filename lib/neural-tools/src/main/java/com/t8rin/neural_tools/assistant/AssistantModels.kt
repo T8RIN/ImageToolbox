@@ -87,8 +87,8 @@ class AssistantModels : NeuralTool() {
     data class ModelState(
         val variant: AssistantModel,
         val installed: Boolean,
-        val downloadSize: Long?,
-        val installedSize: Long,
+        val downloadSize: Long? = AssistantModelFiles[variant].size,
+        val installedSize: Long = if (installed) downloadSize ?: 0L else 0L,
         val phase: Phase = if (installed) Phase.Installed else Phase.Missing,
         val error: String? = null,
         val progress: Float? = null
@@ -143,18 +143,12 @@ class AssistantModels : NeuralTool() {
                     listOf(
                         directory.resolve(variant.id),
                         directory.resolve(".${variant.id}.previous")
-                    )
-                        .any { folder ->
-                            val file = folder.resolve(modelPackage.name)
-                            file.isFile && file.length() == modelPackage.size
-                        }
+                    ).any { folder ->
+                        val file = folder.resolve(modelPackage.name)
+                        file.isFile && file.length() == modelPackage.size
+                    }
                 }
-                result = ModelState(
-                    variant,
-                    installed,
-                    modelPackage.size,
-                    if (installed) modelPackage.size else 0L
-                )
+                result = ModelState(variant, installed)
             } finally {
                 updateState(variant) { result }
                 lock.unlock()
@@ -199,14 +193,7 @@ class AssistantModels : NeuralTool() {
         try {
             updateState(variant) { it.copy(phase = Phase.Verifying, progress = 0f) }
             if (recover(variant, modelPackage)) {
-                updateState(variant) {
-                    ModelState(
-                        variant,
-                        true,
-                        modelPackage.size,
-                        modelPackage.size
-                    )
-                }
+                updateState(variant) { ModelState(variant, installed = true) }
                 onProgress(DownloadProgress(1f, modelPackage.size))
                 return
             }
@@ -220,11 +207,9 @@ class AssistantModels : NeuralTool() {
                 check(!file.exists() || file.delete())
                 updateState(variant) {
                     ModelState(
-                        variant,
-                        false,
-                        modelPackage.size,
-                        0L,
-                        Phase.Downloading,
+                        variant = variant,
+                        installed = false,
+                        phase = Phase.Downloading,
                         progress = 0f
                     )
                 }
@@ -251,7 +236,7 @@ class AssistantModels : NeuralTool() {
                 install(staging, target)
                 cacheDirectory(variant).deleteRecursively()
             }
-            updateState(variant) { ModelState(variant, true, modelPackage.size, modelPackage.size) }
+            updateState(variant) { ModelState(variant, installed = true) }
         } catch (cancelled: CancellationException) {
             updateState(variant) {
                 it.copy(
@@ -288,17 +273,21 @@ class AssistantModels : NeuralTool() {
                         }
                     cacheDirectory(variant).deleteRecursively()
                     verified.clear()
-                    updateState(variant) {
-                        it.copy(
-                            installed = false,
-                            installedSize = 0L,
-                            phase = Phase.Missing,
-                            error = null
-                        )
-                    }
+                    updateState(variant) { ModelState(variant, installed = false) }
                 }
             }
         }
+    }
+
+    private suspend inline fun <T> withInstalledModel(
+        variant: AssistantModel,
+        action: () -> T
+    ): T = packageLocks.getValue(variant).withLock {
+        val installed = withContext(Dispatchers.IO) {
+            recover(variant, AssistantModelFiles[variant])
+        }
+        check(installed) { "Assistant model files are missing or invalid" }
+        action()
     }
 
     suspend fun prepare(
@@ -307,10 +296,7 @@ class AssistantModels : NeuralTool() {
         prefix: (() -> String)? = null
     ) = withContext(Dispatchers.Default) {
         check(isSupported()) { unsupportedReason.orEmpty() }
-        packageLocks.getValue(variant).withLock {
-            check(withContext(Dispatchers.IO) { recover(variant, AssistantModelFiles[variant]) }) {
-                "Assistant model files are missing or invalid"
-            }
+        withInstalledModel(variant) {
             runtimeLock.withLock {
                 if (prefix != null && variant == AssistantModel.Max && activeVariant != variant &&
                     (!useGpu() || gpuModality(variant, AssistantModelFiles[variant].size) == null)
@@ -346,6 +332,12 @@ class AssistantModels : NeuralTool() {
 
     private fun cacheDirectory(variant: AssistantModel) =
         File(context.codeCacheDir, "assistant/${variant.id}")
+
+    private fun File.hasSpaceFor(size: Long): Boolean {
+        val available = StatFs(path).availableBytes
+        return available >= size || available + walk().filter(File::isFile)
+            .sumOf(File::length) >= size
+    }
 
     private val EngineConfig.gpuModality: Modality?
         get() = when {
@@ -395,7 +387,6 @@ class AssistantModels : NeuralTool() {
     private suspend fun loadModel(variant: AssistantModel, allowGpu: Boolean = useGpu()) {
         val model = AssistantModelFiles[variant]
         val folder = directory.resolve(variant.id)
-        withContext(Dispatchers.IO) { verify(folder, model) }
         if (activeVariant != variant) closeModel()
         val active = activeModel?.engineConfig?.gpuModality
         val modality = if (allowGpu) {
@@ -412,10 +403,9 @@ class AssistantModels : NeuralTool() {
         val cpu = Backend.CPU(threadCount = threads)
         val path = folder.resolve(model.name).absolutePath
         val cache = cacheDirectory(variant).resolve(model.sha256)
-        val cachePath = if ((cache.isDirectory || cache.mkdirs()) &&
-            StatFs(cache.path).availableBytes + cache.walk().filter { it.isFile }
-                .sumOf { it.length() } >= model.size
-        ) cache.absolutePath else ":nocache"
+        val cachePath = cache.takeIf {
+            (it.isDirectory || it.mkdirs()) && it.hasSpaceFor(model.size)
+        }?.absolutePath ?: ":nocache"
 
         fun initialize(backend: Backend): Engine {
             val config = EngineConfig(
@@ -505,7 +495,7 @@ class AssistantModels : NeuralTool() {
             generationJob = job
         }
         try {
-            packageLocks.getValue(variant).withLock {
+            withInstalledModel(variant) {
                 runtimeLock.withLock {
                     try {
                         val loadStarted = System.nanoTime()
@@ -768,7 +758,7 @@ class AssistantModels : NeuralTool() {
         val target = directory.resolve(variant.id)
         val previous = directory.resolve(".${variant.id}.previous")
         if (isInstalled(target, modelPackage)) {
-            previous.deleteRecursively()
+            if (previous.exists()) previous.deleteRecursively()
             return true
         }
         if (!isInstalled(previous, modelPackage)) return false
@@ -787,22 +777,22 @@ class AssistantModels : NeuralTool() {
         check(file.isFile && file.length() == modelPackage.size) {
             "Invalid assistant model file: ${modelPackage.name}"
         }
-        val signature = file.length() to file.lastModified()
-        if (verified[key] == signature) return
+        val modified = file.lastModified()
+        if (verified[key] == modified) return
         val marker = directory.resolve(".verified")
         val stamp =
-            "${modelPackage.name}:${modelPackage.sha256}:${signature.first}:${signature.second}"
+            "${modelPackage.name}:${modelPackage.sha256}:${modelPackage.size}:$modified"
         if (marker.isFile && marker.length() == stamp.toByteArray().size.toLong() &&
             runCatching { marker.readText() == stamp }.getOrDefault(false)
         ) {
-            verified[key] = signature
+            verified[key] = modified
             return
         }
         val checksum = file.modelSha256 { currentCoroutineContext().ensureActive() }
         check(checksum == modelPackage.sha256) {
             "Assistant model checksum mismatch: ${modelPackage.name}"
         }
-        verified[key] = signature
+        verified[key] = modified
         runCatching {
             val temporary = File.createTempFile(".verified-", ".tmp", directory)
             try {
@@ -829,10 +819,9 @@ class AssistantModels : NeuralTool() {
         private val inputLimit = Regex("""maximum number of tokens allowed: (\d+) >=""")
         private val packageLocks = AssistantModel.entries.associateWith { Mutex() }
         private val downloadJobs = ConcurrentHashMap<AssistantModel, Job>()
-        private val verified =
-            ConcurrentHashMap<Pair<File, ModelFiles.Model>, Pair<Long, Long>>()
+        private val verified = ConcurrentHashMap<Pair<File, ModelFiles.Model>, Long>()
         private val _states = MutableStateFlow(
-            AssistantModel.entries.map { ModelState(it, false, AssistantModelFiles[it].size, 0L) }
+            AssistantModel.entries.map { ModelState(it, installed = false) }
         )
 
         fun isSupported(): Boolean = Process.is64Bit() &&

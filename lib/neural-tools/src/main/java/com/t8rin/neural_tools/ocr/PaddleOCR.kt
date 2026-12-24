@@ -21,6 +21,7 @@ package com.t8rin.neural_tools.ocr
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.PointF
@@ -113,12 +114,11 @@ object PaddleOCR : NeuralTool() {
         ),
         UniversalV6(
             "PaddleOCRv6", "paddleocr_v6_medium_litert.zip",
-            "892fbec7cab66dc10f5961e342c9a6c8166ca9e73803d2c36259ca4ad9873b39"
+            "db15e31b8b215f07708820ed9bb418ed25f0e8a22f817fac41c93f743bf36f5d"
         )
     }
 
     private var processor: OcrProcessor? = null
-    private var processorModel: Model? = null
 
     private val directory: File
         get() = File(context.filesDir, "ai_models/paddleocr").apply(File::mkdirs)
@@ -158,7 +158,7 @@ object PaddleOCR : NeuralTool() {
     }
 
     fun deleteModel(model: Model) {
-        if (processorModel == model) close()
+        if (processor?.model == model) close()
         modelDirectory(model).deleteRecursively()
         _isDownloaded.update { isModelDownloaded(Model.CJK) }
     }
@@ -196,10 +196,9 @@ object PaddleOCR : NeuralTool() {
         model: Model = Model.CJK
     ): PaddleOCRResult? {
         val files = checkedFiles(model) ?: return null
-        if (processorModel != model) close()
+        if (processor?.model != model) close()
         val ocrProcessor = processor ?: OcrProcessor(files, model).also {
             processor = it
-            processorModel = model
         }
 
         val result = ocrProcessor.processImage(image)
@@ -214,7 +213,6 @@ object PaddleOCR : NeuralTool() {
     fun close() {
         processor?.close()
         processor = null
-        processorModel = null
     }
 
     private fun unzipModels(
@@ -310,46 +308,41 @@ private fun String.escapeHocr(): String = buildString {
 
 private class OcrProcessor(
     modelFiles: ModelFiles,
-    model: PaddleOCR.Model
+    val model: PaddleOCR.Model
 ) {
 
-    private val characterDict = modelFiles.dictionaryFile.inputStream().use { stream ->
-        stream.bufferedReader().readLines().toMutableList().apply {
-            add(" ")
-        }.let { listOf("blank") + it }
-    }
-
     private val processors = Runtime.getRuntime().availableProcessors()
-    private val detectionSession = FloatModel(
-        modelFiles.detectionModel,
-        processors.coerceAtMost(if (model == PaddleOCR.Model.UniversalV6) 6 else 4)
+    private val classifier = TextClassifier(
+        Interpreter(
+            modelFiles.classificationModel,
+            Interpreter.Options().setNumThreads(processors.coerceAtMost(4))
+        )
     )
-    private val recognitionSession: CpuModel
-    private val classificationSession: Interpreter
-
-    init {
-        try {
-            recognitionSession = CpuModel(
+    private val detector = lazy {
+        TextDetector(
+            FloatModel(
+                modelFiles.detectionModel,
+                processors.coerceAtMost(if (model == PaddleOCR.Model.UniversalV6) 6 else 4)
+            )
+        )
+    }
+    private val recognizer = lazy {
+        val dictionary = buildList {
+            add("blank")
+            modelFiles.dictionaryFile.forEachLine { add(it) }
+            add(" ")
+        }
+        TextRecognizer(
+            session = CpuModel(
                 modelFiles.recognitionModel,
                 threads = if (model == PaddleOCR.Model.Devanagari) 6 else 4
-            )
-            try {
-                classificationSession = Interpreter(
-                    modelFiles.classificationModel,
-                    Interpreter.Options().setNumThreads(processors.coerceAtMost(4))
-                )
-            } catch (throwable: Throwable) {
-                recognitionSession.close()
-                throw throwable
-            }
-        } catch (throwable: Throwable) {
-            detectionSession.close()
-            throw throwable
-        }
+            ),
+            characterDict = dictionary
+        )
     }
 
     fun processImage(bitmap: Bitmap): OcrResult {
-        val detectionResult = TextDetector(detectionSession).detect(bitmap)
+        val detectionResult = detector.value.detect(bitmap)
         if (detectionResult.isEmpty()) {
             return OcrResult(emptyList(), emptyList(), emptyList())
         }
@@ -358,42 +351,36 @@ private class OcrProcessor(
             ImageUtils.cropTextRegion(bitmap, ImageUtils.orderPointsClockwise(box.points))
         }.toMutableList()
 
-        val classificationMask = BooleanArray(croppedImages.size)
-        val rotationStates = BooleanArray(croppedImages.size)
-        val aspectCandidates = croppedImages.mapIndexedNotNull { index, image ->
-            val aspectRatio = image.width.toFloat() / image.height
-            if (aspectRatio < 0.5f) index else null
+        return try {
+            recognize(detectionResult, croppedImages)
+        } finally {
+            croppedImages.forEach(Bitmap::recycle)
         }
-        classifyAndRotateIndices(
-            croppedImages,
-            aspectCandidates,
-            classificationMask,
-            rotationStates
-        )
+    }
 
-        val recognitionResults = TextRecognizer(
-            session = recognitionSession,
-            characterDict = characterDict
-        ).recognize(croppedImages).toMutableList()
-
-        val lowConfidenceIndices = recognitionResults.mapIndexedNotNull { index, result ->
-            if (!classificationMask[index] && result.confidence < 0.65f) index else null
+    private fun recognize(
+        detectionResult: List<TextBox>,
+        croppedImages: MutableList<Bitmap>
+    ): OcrResult {
+        val vertical = croppedImages.indices.filterTo(mutableSetOf()) { index ->
+            val image = croppedImages[index]
+            image.width.toFloat() / image.height < 0.5f
         }
-        if (lowConfidenceIndices.isNotEmpty()) {
-            classifyAndRotateIndices(
-                croppedImages,
-                lowConfidenceIndices,
-                classificationMask,
-                rotationStates
-            )
-            val refreshed = TextRecognizer(recognitionSession, characterDict).recognize(
-                lowConfidenceIndices.map { croppedImages[it] }
-            )
-            lowConfidenceIndices.forEachIndexed { refreshedIndex, originalIndex ->
-                val current = recognitionResults[originalIndex]
-                val updated = refreshed[refreshedIndex]
-                recognitionResults[originalIndex] =
-                    if (updated.confidence > current.confidence) updated else current
+        classifier.rotate(croppedImages, vertical)
+
+        val recognitionResults = recognizer.value.recognize(croppedImages).toMutableList()
+        val uncertain = recognitionResults.indices.filter {
+            it !in vertical && recognitionResults[it].confidence < 0.65f
+        }
+        val rotated = classifier.rotate(croppedImages, uncertain)
+        // A smaller batch may use less padding even when the orientation stays the same.
+        if (uncertain.isNotEmpty() && (rotated || uncertain.size < croppedImages.size)) {
+            val refreshed = recognizer.value.recognize(uncertain.map { croppedImages[it] })
+            uncertain.forEachIndexed { index, original ->
+                val result = refreshed[index]
+                if (result.confidence > recognitionResults[original].confidence) {
+                    recognitionResults[original] = result
+                }
             }
         }
 
@@ -412,71 +399,32 @@ private class OcrProcessor(
         return OcrResult(boxes, texts, scores)
     }
 
-    private fun classifyAndRotateIndices(
-        images: MutableList<Bitmap>,
-        indices: List<Int>,
-        classificationMask: BooleanArray,
-        rotationStates: BooleanArray
-    ) {
-        if (indices.isEmpty()) return
-
-        val outputs = TextClassifier(classificationSession)
-            .classifyAndRotate(indices.map { images[it] })
-
-        indices.forEachIndexed { idx, imageIndex ->
-            classificationMask[imageIndex] = true
-            val output = outputs[idx]
-            val old = images[imageIndex]
-            if (output.rotated) {
-                rotationStates[imageIndex] = !rotationStates[imageIndex]
-            }
-            images[imageIndex] = output.bitmap
-            if (output.rotated && output.bitmap !== old && !old.isRecycled) {
-                old.recycle()
-            }
-        }
-    }
-
     fun close() {
-        detectionSession.close()
-        recognitionSession.close()
-        classificationSession.close()
+        classifier.close()
+        if (detector.isInitialized()) detector.value.close()
+        if (recognizer.isInitialized()) recognizer.value.close()
     }
 }
 
 private class TextDetector(
     private val session: FloatModel
-) {
+) : AutoCloseable by session {
 
     fun detect(bitmap: Bitmap): List<TextBox> {
-        val boxes = mutableListOf<TextBox>()
-        runDetection(bitmap) { box, _ ->
-            boxes.add(box)
-            false
-        }
-        return sortBoxes(boxes)
-    }
-
-    private fun runDetection(
-        bitmap: Bitmap,
-        handler: (TextBox, Float) -> Boolean
-    ) {
-        val originalWidth = bitmap.width
-        val originalHeight = bitmap.height
         val [input, resizedWidth, resizedHeight] = preprocessImage(bitmap)
         val output = session.run(
             input = input,
             shape = intArrayOf(1, 3, resizedHeight, resizedWidth),
             outputShape = intArrayOf(1, 1, resizedHeight, resizedWidth)
         )
-        postprocessDetection(
+        val boxes = postprocessDetection(
             outputArray = output,
-            originalWidth = originalWidth,
-            originalHeight = originalHeight,
+            originalWidth = bitmap.width,
+            originalHeight = bitmap.height,
             resizedWidth = resizedWidth,
-            resizedHeight = resizedHeight,
-            handler = handler
+            resizedHeight = resizedHeight
         )
+        return sortBoxes(boxes)
     }
 
     private fun preprocessImage(bitmap: Bitmap): Triple<FloatArray, Int, Int> {
@@ -486,28 +434,14 @@ private class TextDetector(
         val pixels = IntArray(resizedWidth * resizedHeight)
         resizedBitmap.getPixels(pixels, 0, resizedWidth, 0, 0, resizedWidth, resizedHeight)
 
-        val mean = floatArrayOf(0.485f, 0.456f, 0.406f)
-        val std = floatArrayOf(0.229f, 0.224f, 0.225f)
-        var pixelIndex = 0
+        if (resizedBitmap !== bitmap) resizedBitmap.recycle()
 
-        for (y in 0 until resizedHeight) {
-            for (x in 0 until resizedWidth) {
-                val pixel = pixels[y * resizedWidth + x]
-                val b = (pixel and 0xFF) / 255f
-                val g = ((pixel shr 8) and 0xFF) / 255f
-                val r = ((pixel shr 16) and 0xFF) / 255f
-
-                inputArray[pixelIndex] = (b - mean[0]) / std[0]
-                inputArray[pixelIndex + resizedHeight * resizedWidth] = (g - mean[1]) / std[1]
-                inputArray[pixelIndex + 2 * resizedHeight * resizedWidth] = (r - mean[2]) / std[2]
-                pixelIndex++
-            }
+        val size = pixels.size
+        pixels.forEachIndexed { index, color ->
+            inputArray[index] = (Color.blue(color) / 255f - 0.485f) / 0.229f
+            inputArray[index + size] = (Color.green(color) / 255f - 0.456f) / 0.224f
+            inputArray[index + size * 2] = (Color.red(color) / 255f - 0.406f) / 0.225f
         }
-
-        if (resizedBitmap !== bitmap && !resizedBitmap.isRecycled) {
-            resizedBitmap.recycle()
-        }
-
         return Triple(inputArray, resizedWidth, resizedHeight)
     }
 
@@ -527,40 +461,39 @@ private class TextDetector(
         originalWidth: Int,
         originalHeight: Int,
         resizedWidth: Int,
-        resizedHeight: Int,
-        handler: (TextBox, Float) -> Boolean
-    ) {
+        resizedHeight: Int
+    ): List<TextBox> {
         val binaryMap = Array(resizedHeight) { y ->
             BooleanArray(resizedWidth) { x -> outputArray[y * resizedWidth + x] > 0.3f }
         }
         val scaleX = originalWidth.toFloat() / resizedWidth
         val scaleY = originalHeight.toFloat() / resizedHeight
 
-        extractConnectedComponents(binaryMap)
+        return extractConnectedComponents(binaryMap)
             .sortedByDescending { it.size }
             .take(1000)
-            .forEach { component ->
-                if (component.size < 4) return@forEach
+            .mapNotNull { component ->
+                if (component.size < 4) return@mapNotNull null
 
                 val hull = convexHull(component)
-                if (hull.size < 3) return@forEach
+                if (hull.size < 3) return@mapNotNull null
 
                 val rect = minimumAreaRectangle(hull, true)
-                if (rect.isEmpty()) return@forEach
+                if (rect.isEmpty()) return@mapNotNull null
 
                 val score = calculateBoxScore(outputArray, resizedWidth, resizedHeight, rect)
-                if (score < 0.6f) return@forEach
+                if (score < 0.6f) return@mapNotNull null
 
                 val expanded = unclipBox(rect, 1.5f)
                 val expandedRect = minimumAreaRectangle(expanded, false)
-                if (expandedRect.isEmpty() || getMinSide(expandedRect) < 3f) return@forEach
+                if (expandedRect.isEmpty() || getMinSide(expandedRect) < 3f) return@mapNotNull null
 
                 val points = ImageUtils.orderPointsClockwise(
                     ImageUtils.clipBoxToImageBounds(expandedRect, resizedWidth, resizedHeight)
                         .map { point -> PointF(point.x * scaleX, point.y * scaleY) }
                 )
 
-                if (handler(TextBox(points), score)) return
+                TextBox(points)
             }
     }
 
@@ -849,31 +782,58 @@ private class TextDetector(
     }
 }
 
-private data class ClassificationOutput(
-    val bitmap: Bitmap,
-    val rotated: Boolean
-)
+private fun Bitmap.writeTextInput(
+    outputArray: FloatArray,
+    batchIndex: Int,
+    targetWidth: Int
+) {
+    val resizedWidth =
+        min(ceil(48f * width / height).toInt().coerceAtLeast(1), targetWidth)
+    val resizedBitmap = scale(resizedWidth, 48)
+    val pixels = IntArray(resizedWidth * 48)
+    resizedBitmap.getPixels(pixels, 0, resizedWidth, 0, 0, resizedWidth, 48)
+    if (resizedBitmap !== this) resizedBitmap.recycle()
+
+    val baseOffset = batchIndex * 3 * 48 * targetWidth
+    val channelStride = 48 * targetWidth
+    for (y in 0 until 48) {
+        val rowOffset = y * targetWidth
+        val sourceRowOffset = y * resizedWidth
+        for (x in 0 until resizedWidth) {
+            val pixelIndex = rowOffset + x
+            val pixel = pixels[sourceRowOffset + x]
+            outputArray[baseOffset + pixelIndex] = Color.blue(pixel) / 127.5f - 1f
+            outputArray[baseOffset + channelStride + pixelIndex] = Color.green(pixel) / 127.5f - 1f
+            outputArray[baseOffset + 2 * channelStride + pixelIndex] =
+                Color.red(pixel) / 127.5f - 1f
+        }
+    }
+}
 
 private class TextClassifier(
     private val session: Interpreter
-) {
+) : AutoCloseable by session {
 
-    fun classifyAndRotate(images: List<Bitmap>): List<ClassificationOutput> =
-        images.chunked(6).flatMap { batch ->
-            val flags = classifyBatch(batch)
-            batch.indices.map { index ->
+    fun rotate(images: MutableList<Bitmap>, indices: Collection<Int>): Boolean {
+        var rotated = false
+        indices.chunked(6).forEach { batch ->
+            val flags = classifyBatch(batch.map { images[it] })
+            batch.forEachIndexed { index, original ->
                 if (flags[index]) {
-                    ClassificationOutput(rotateImage180(batch[index]), true)
-                } else {
-                    ClassificationOutput(batch[index], false)
+                    val image = images[original]
+                    images[original] = rotateImage180(image)
+                    image.recycle()
+                    rotated = true
                 }
             }
         }
+        return rotated
+    }
 
     private fun classifyBatch(batchImages: List<Bitmap>): List<Boolean> {
         val inputArray = FloatArray(batchImages.size * 3 * 48 * 192)
         batchImages.forEachIndexed { index, image ->
-            preprocessImage(image, inputArray, index)
+            image.writeTextInput(inputArray, index, 192)
         }
 
         val output = FloatArray(batchImages.size * 2)
@@ -882,33 +842,6 @@ private class TextClassifier(
         return List(batchImages.size) { index ->
             val offset = index * 2
             output[offset + 1] > output[offset] && output[offset + 1] > 0.9f
-        }
-    }
-
-    private fun preprocessImage(bitmap: Bitmap, outputArray: FloatArray, batchIndex: Int) {
-        val resizedWidth =
-            min(ceil(48f * bitmap.width / bitmap.height).toInt().coerceAtLeast(1), 192)
-        val resizedBitmap = bitmap.scale(resizedWidth, 48)
-        val pixels = IntArray(resizedWidth * 48)
-        resizedBitmap.getPixels(pixels, 0, resizedWidth, 0, 0, resizedWidth, 48)
-        if (resizedBitmap !== bitmap && !resizedBitmap.isRecycled) resizedBitmap.recycle()
-
-        val baseOffset = batchIndex * 3 * 48 * 192
-        val channelStride = 48 * 192
-        for (y in 0 until 48) {
-            val rowOffset = y * 192
-            val sourceRowOffset = y * resizedWidth
-            for (x in 0 until 192) {
-                val pixelIndex = rowOffset + x
-                if (x < resizedWidth) {
-                    val pixel = pixels[sourceRowOffset + x]
-                    outputArray[baseOffset + pixelIndex] = (((pixel and 0xFF) / 255f) - 0.5f) / 0.5f
-                    outputArray[baseOffset + channelStride + pixelIndex] =
-                        ((((pixel shr 8) and 0xFF) / 255f) - 0.5f) / 0.5f
-                    outputArray[baseOffset + 2 * channelStride + pixelIndex] =
-                        ((((pixel shr 16) and 0xFF) / 255f) - 0.5f) / 0.5f
-                }
-            }
         }
     }
 
@@ -926,7 +859,7 @@ private data class RecognitionResult(
 private class TextRecognizer(
     private val session: CpuModel,
     private val characterDict: List<String>
-) {
+) : AutoCloseable by session {
 
     fun recognize(images: List<Bitmap>): List<RecognitionResult> {
         if (images.isEmpty()) return emptyList()
@@ -952,42 +885,12 @@ private class TextRecognizer(
         val targetWidth = ceil(48f * maxWhRatio).toInt().coerceAtLeast(1)
         val inputArray = FloatArray(batchImages.size * 3 * 48 * targetWidth)
         batchImages.forEachIndexed { index, image ->
-            preprocessImage(image, inputArray, index, targetWidth)
+            image.writeTextInput(inputArray, index, targetWidth)
         }
 
         session.resizeInput("input", intArrayOf(batchImages.size, 3, 48, targetWidth))
         val output = session.run(inputArray) { it.single().readFloat() }
         return decodeOutput(output, batchImages.size)
-    }
-
-    private fun preprocessImage(
-        bitmap: Bitmap,
-        outputArray: FloatArray,
-        batchIndex: Int,
-        targetWidth: Int
-    ) {
-        val resizedWidth =
-            min(ceil(48f * bitmap.width / bitmap.height).toInt().coerceAtLeast(1), targetWidth)
-        val resizedBitmap = bitmap.scale(resizedWidth, 48)
-        val pixels = IntArray(resizedWidth * 48)
-        resizedBitmap.getPixels(pixels, 0, resizedWidth, 0, 0, resizedWidth, 48)
-        if (resizedBitmap !== bitmap && !resizedBitmap.isRecycled) resizedBitmap.recycle()
-
-        val baseOffset = batchIndex * 3 * 48 * targetWidth
-        val channelStride = 48 * targetWidth
-        for (y in 0 until 48) {
-            val rowOffset = y * targetWidth
-            val sourceRowOffset = y * resizedWidth
-            for (x in 0 until resizedWidth) {
-                val pixelIndex = rowOffset + x
-                val pixel = pixels[sourceRowOffset + x]
-                outputArray[baseOffset + pixelIndex] = (((pixel and 0xFF) / 255f) - 0.5f) / 0.5f
-                outputArray[baseOffset + channelStride + pixelIndex] =
-                    ((((pixel shr 8) and 0xFF) / 255f) - 0.5f) / 0.5f
-                outputArray[baseOffset + 2 * channelStride + pixelIndex] =
-                    ((((pixel shr 16) and 0xFF) / 255f) - 0.5f) / 0.5f
-            }
-        }
     }
 
     private fun decodeOutput(outputArray: FloatArray, batchSize: Int): List<RecognitionResult> {
@@ -996,8 +899,19 @@ private class TextRecognizer(
 
         return List(batchSize) { batch ->
             val batchOffset = batch * seqLen * vocabSize
-            val charIndices = IntArray(seqLen)
-            val probs = FloatArray(seqLen)
+            val text = StringBuilder()
+            var confidence = 0.0
+            var count = 0
+            var previous = 0
+            var probability = 0f
+            var repeats = 0
+
+            fun appendCharacter() {
+                if (previous == 0) return
+                text.append(characterDict[previous])
+                confidence += probability / repeats
+                count++
+            }
 
             for (t in 0 until seqLen) {
                 val timeOffset = batchOffset + t * vocabSize
@@ -1010,45 +924,21 @@ private class TextRecognizer(
                         maxIndex = c
                     }
                 }
-                charIndices[t] = maxIndex
-                probs[t] = maxProb
+                if (maxIndex != previous) {
+                    appendCharacter()
+                    previous = maxIndex
+                    probability = 0f
+                    repeats = 0
+                }
+                probability += maxProb
+                repeats++
             }
-            ctcDecode(charIndices, probs)
+            appendCharacter()
+            RecognitionResult(
+                text = text.toString(),
+                confidence = if (count == 0) 0f else (confidence / count).toFloat()
+            )
         }
-    }
-
-    private fun ctcDecode(charIndices: IntArray, probs: FloatArray): RecognitionResult {
-        val decodedChars = mutableListOf<String>()
-        val decodedProbs = mutableListOf<Float>()
-        var t = 0
-
-        while (t < charIndices.size) {
-            val currentIndex = charIndices[t]
-            if (currentIndex == 0) {
-                t++
-                continue
-            }
-
-            var end = t + 1
-            var probSum = probs[t]
-            var count = 1
-            while (end < charIndices.size && charIndices[end] == currentIndex) {
-                probSum += probs[end]
-                end++
-                count++
-            }
-
-            if (currentIndex < characterDict.size) {
-                decodedChars.add(characterDict[currentIndex])
-                decodedProbs.add(probSum / count)
-            }
-            t = end
-        }
-
-        return RecognitionResult(
-            text = decodedChars.joinToString(""),
-            confidence = decodedProbs.takeIf { it.isNotEmpty() }?.average()?.toFloat() ?: 0f
-        )
     }
 }
 

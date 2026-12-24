@@ -23,22 +23,18 @@ import android.graphics.Color
 import androidx.core.graphics.scale
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
-import com.t8rin.imagetoolbox.core.domain.remote.DownloadManager
-import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.feature.ai_tools.data.model.StyleModelFile
+import com.t8rin.imagetoolbox.feature.ai_tools.data.model.StyleTransferModel
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.roundedUpTo
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralConstants
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
 import com.t8rin.neural_tools.LiteRtSession
-import com.t8rin.neural_tools.isValidModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.channelFlow
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -47,58 +43,16 @@ import javax.inject.Inject
 
 internal class StyleTransferProcessor @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val downloadManager: DownloadManager,
     private val imageGetter: ImageGetter<Bitmap>,
     dispatchersHolder: DispatchersHolder
 ) : DispatchersHolder by dispatchersHolder {
 
     private val mutex = Mutex()
 
-    private var predictionSession: LiteRtSession? = null
-    private var transformSession: LiteRtSession? = null
-    private var sessionModel: StyleTransferModel? = null
-    private var cachedStyleData: Pair<String, FloatArray>? = null
+    private var sessions: Sessions? = null
 
     private val modelsDir: File
         get() = File(context.filesDir, NeuralConstants.DIR).apply(File::mkdirs)
-
-    fun isDownloaded(model: NeuralModel): Boolean = StyleTransferModel.from(model)?.files?.all {
-        File(modelsDir, it.name).isValidModel(
-            expectedSize = it.size,
-            expectedChecksum = it.checksum
-        )
-    } == true
-
-    fun startDownload(model: NeuralModel): Flow<DownloadProgress> = channelFlow {
-        val styleModel = checkNotNull(StyleTransferModel.from(model))
-        var failure: Throwable? = null
-        downloadManager.downloadZip(
-            url = model.downloadUrl,
-            destinationPath = modelsDir.absolutePath,
-            onStart = {},
-            onProgress = { trySend(it) },
-            onFailure = { failure = it },
-            downloadOnlyNewData = false
-        )
-        failure?.let { throw it }
-        if (!isDownloaded(model)) {
-            styleModel.files.forEach { File(modelsDir, it.name).delete() }
-            error("Style transfer model checksum mismatch")
-        }
-    }.flowOn(ioDispatcher)
-
-    fun isModelFile(name: String?): Boolean = StyleTransferModel.entries.any { model ->
-        model.files.any { it.name == name }
-    }
-
-    fun deleteModels(model: NeuralModel) {
-        val styleModel = StyleTransferModel.from(model) ?: return
-        if (sessionModel == styleModel) close()
-        styleModel.files.forEach {
-            File(modelsDir, it.name).delete()
-            LiteRtSession.clearCache(it.checksum)
-        }
-    }
 
     suspend fun process(
         content: Bitmap,
@@ -114,11 +68,12 @@ internal class StyleTransferProcessor @Inject constructor(
             val styleUri = params.auxiliaryImage ?: return@withLock null.also {
                 listener.onError(context.getString(R.string.style_image_not_selected))
             }
-            val styleModel = checkNotNull(StyleTransferModel.from(model))
+            val styleModel = StyleTransferModel.from(model)
 
-            ensureSessions(styleModel)
-            val prediction = checkNotNull(predictionSession)
-            val transformer = checkNotNull(transformSession)
+            val active = sessions?.takeIf { it.model == styleModel } ?: run {
+                close()
+                Sessions(styleModel).also { sessions = it }
+            }
 
             listener.onProgress(0, 1)
             val amount = (params.strength / 100f).coerceIn(0f, 1f)
@@ -129,12 +84,9 @@ internal class StyleTransferProcessor @Inject constructor(
             }
             val preparedContent = content.scaledForInference(maxSize)
             val result = try {
-                transform(
+                active.transform(
                     content = preparedContent,
                     styleUri = styleUri,
-                    model = styleModel,
-                    prediction = prediction,
-                    transformer = transformer,
                     amount = amount,
                     listener = listener
                 )
@@ -153,26 +105,31 @@ internal class StyleTransferProcessor @Inject constructor(
     }
 
     fun close() {
-        predictionSession?.close()
-        transformSession?.close()
-        predictionSession = null
-        transformSession = null
-        sessionModel = null
-        cachedStyleData = null
+        sessions?.prediction?.close()
+        sessions?.transformer?.close()
+        sessions = null
     }
 
-    private suspend fun transform(
+    private inner class Sessions(val model: StyleTransferModel) {
+        val prediction = model.files.first().openSession()
+        val transformer = model.files.last().openSession()
+        var cachedStyle: Pair<String, FloatArray>? = null
+
+        private fun StyleModelFile.openSession() = LiteRtSession(
+            File(modelsDir, name),
+            checksum
+        ).apply { prepare() }
+    }
+
+    private suspend fun Sessions.transform(
         content: Bitmap,
         styleUri: String,
-        model: StyleTransferModel,
-        prediction: LiteRtSession,
-        transformer: LiteRtSession,
         amount: Float,
         listener: AiProgressListener
     ): Bitmap? {
         val arbitrary = model == StyleTransferModel.Arbitrary
         val normalize = model == StyleTransferModel.AesFa
-        val style = cachedStyleData?.takeIf { it.first == styleUri }?.second ?: run {
+        val style = cachedStyle?.takeIf { it.first == styleUri }?.second ?: run {
             val source = if (arbitrary) {
                 imageGetter.getImage(styleUri, STYLE_IMAGE_SIZE)
             } else imageGetter.getImage(styleUri)?.image
@@ -180,7 +137,7 @@ internal class StyleTransferProcessor @Inject constructor(
                 listener.onError(context.getString(R.string.style_image_not_selected))
                 return null
             }
-            prediction.predict(source, normalize).also { cachedStyleData = styleUri to it }
+            prediction.predict(source, normalize).also { cachedStyle = styleUri to it }
         }
         currentCoroutineContext().ensureActive()
         val embedding = if (arbitrary && amount < 1f) {
@@ -190,14 +147,8 @@ internal class StyleTransferProcessor @Inject constructor(
             }
         } else style
 
-        listener.onProgress(0, 1)
-        val multiple = when (model) {
-            StyleTransferModel.Arbitrary -> 1
-            StyleTransferModel.MicroAst -> 4
-            StyleTransferModel.AesFa -> 8
-        }
-        val width = content.width.roundedUpTo(multiple)
-        val height = content.height.roundedUpTo(multiple)
+        val width = content.width.roundedUpTo(model.multiple)
+        val height = content.height.roundedUpTo(model.multiple)
         val result = transformer.run(
             input = content.toInput(width, height, normalize),
             shape = intArrayOf(1, height, width, RGB_CHANNELS),
@@ -213,18 +164,6 @@ internal class StyleTransferProcessor @Inject constructor(
             normalize = normalize,
             amount = if (arbitrary) 1f else amount
         )
-    }
-
-    private fun ensureSessions(model: StyleTransferModel) {
-        if (sessionModel == model) return
-        close()
-        val [prediction, transformation] = model.files
-        predictionSession = LiteRtSession(File(modelsDir, prediction.name), prediction.checksum)
-        transformSession =
-            LiteRtSession(File(modelsDir, transformation.name), transformation.checksum)
-        predictionSession?.prepare()
-        transformSession?.prepare()
-        sessionModel = model
     }
 
     private fun LiteRtSession.predict(source: Bitmap, normalize: Boolean): FloatArray {
@@ -331,69 +270,6 @@ internal class StyleTransferProcessor @Inject constructor(
         }
         return Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
     }
-
-    private enum class StyleTransferModel(
-        val archiveName: String,
-        val files: List<StyleModelFile>
-    ) {
-        Arbitrary(
-            archiveName = "arbitrary_style_transfer_litert.zip",
-            files = listOf(
-                StyleModelFile(
-                    name = "style_mobilenet.tflite",
-                    size = 9_412_560L,
-                    checksum = "5a3c65658bab62247663315accb522ebe9cd2f83749c4f34d6c5b90efb6dee5a"
-                ),
-                StyleModelFile(
-                    name = "transformer_separable.tflite",
-                    size = 2_317_720L,
-                    checksum = "f1759c524cf57c00391ec501ea3b3c92dfb768caa43dd217fba828436b61b943"
-                )
-            )
-        ),
-        MicroAst(
-            archiveName = "microast_style_transfer_litert.zip",
-            files = listOf(
-                StyleModelFile(
-                    name = "microast_style.tflite",
-                    size = 651_008L,
-                    checksum = "b82311ef8b018f7cfa76304e1f4623e631dc17026d46847f113c47d6f73ecda7"
-                ),
-                StyleModelFile(
-                    name = "microast_transform.tflite",
-                    size = 1_263_252L,
-                    checksum = "4b80e374a43e808a472ca944acc927efb71effcce074c9961097300a8fdb49b7"
-                )
-            )
-        ),
-        AesFa(
-            archiveName = "aesfa_style_transfer_litert.zip",
-            files = listOf(
-                StyleModelFile(
-                    name = "aesfa_style.tflite",
-                    size = 3_321_688L,
-                    checksum = "fd6fa210a4801a79e9a40b91618411e77f79abb5834ff01ba4370c5e6a80b392"
-                ),
-                StyleModelFile(
-                    name = "aesfa_transform.tflite",
-                    size = 9_716_976L,
-                    checksum = "846a28d9dc3013b2ae5f276f4af79f5898de00015201348de0ea08f5653e481a"
-                )
-            )
-        );
-
-        companion object {
-            fun from(model: NeuralModel): StyleTransferModel? = entries.find {
-                it.archiveName == model.name
-            }
-        }
-    }
-
-    private data class StyleModelFile(
-        val name: String,
-        val size: Long,
-        val checksum: String
-    )
 
     private companion object {
         const val MAX_CONTENT_SIZE = 2048

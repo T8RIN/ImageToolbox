@@ -74,6 +74,7 @@ internal class AndroidSemanticSearchRepository @Inject constructor(
     private val faceSearchMutex = Mutex()
 
     private val categoryCache = LruCache<CategoryCacheKey, List<SemanticSearchCategoryResult>>(4)
+    private val queryEmbeddings = LruCache<String, FloatArray>(4)
     private val categoryEmbeddings = mutableMapOf<String, FloatArray>()
     private val referenceEmbeddings = mutableMapOf<String, ReferenceEmbedding>()
     private val faceReferences = mutableMapOf<String, FaceReference>()
@@ -273,21 +274,26 @@ internal class AndroidSemanticSearchRepository @Inject constructor(
         perform(searchMutex) {
             SemanticSearchIndex(context).use { index ->
                 if (index.count() == 0) return@use
-                val encoder = modelMutex.withLock {
-                    if (ClipImageSearch.isDownloaded()) ClipImageSearch.openTextEncoder() else null
-                } ?: return@use
-                encoder.use {
-                    val embedding = it.encode(query)
-                    currentCoroutineContext().ensureActive()
-                    result = index.search(
-                        embedding = embedding,
-                        media = media.filter { item -> item.mimeType.startsWith("image/") },
-                        minimumSimilarity = minimumSimilarity
-                    )
-                }
+                val embedding = queryEmbedding(query) ?: return@use
+                currentCoroutineContext().ensureActive()
+                result = index.search(
+                    embedding = embedding,
+                    media = media.filter { it.mimeType.startsWith("image/") },
+                    minimumSimilarity = minimumSimilarity
+                )
             }
         }
         return result
+    }
+
+    private suspend fun queryEmbedding(query: String): FloatArray? {
+        val encoder = modelMutex.withLock {
+            if (!ClipImageSearch.isDownloaded()) return null
+            queryEmbeddings[query]?.let { return it }
+            categoryEmbeddings[query]?.let { return it }
+            ClipImageSearch.openTextEncoder()
+        }
+        return encoder.use { it.encode(query) }.also { queryEmbeddings.put(query, it) }
     }
 
     override suspend fun searchByImage(
@@ -633,6 +639,7 @@ internal class AndroidSemanticSearchRepository @Inject constructor(
                     peopleRevision++
                 }
                 categoryCache.evictAll()
+                queryEmbeddings.evictAll()
                 categoryEmbeddings.clear()
                 referenceEmbeddings.clear()
                 _state.update { SemanticSearchState(indexRevision = it.indexRevision) }

@@ -22,6 +22,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.os.Build
+import android.os.StatFs
 import androidx.core.content.edit
 import androidx.core.content.getSystemService
 import com.google.ai.edge.litert.Accelerator
@@ -45,16 +46,20 @@ class LiteRtSession private constructor(
     private val file: File,
     val checksum: String,
     val requestedThreads: Int,
-    private val models: ModelFiles?
+    private val models: ModelFiles?,
+    private val cacheWeights: Boolean = false
 ) : Closeable {
 
     constructor(file: File, checksum: String, threads: Int = 0) : this(
         file, checksum, threads, null
     )
 
-    internal constructor(models: ModelFiles, name: String, threads: Int = 0) : this(
-        models.file(name), models.model(name).sha256, threads, models
-    )
+    internal constructor(
+        models: ModelFiles,
+        name: String,
+        threads: Int = 0,
+        cacheWeights: Boolean = false
+    ) : this(models.file(name), models.model(name).sha256, threads, models, cacheWeights)
 
     private val name = file.name
     private val context = NeuralTool.application
@@ -63,7 +68,7 @@ class LiteRtSession private constructor(
     private val gpuPrecision = if (isAiDetector || name in FP32_MODELS) {
         CompiledModel.GpuOptions.Precision.FP32
     } else CompiledModel.GpuOptions.Precision.FP16
-    private val version = "2.5.0-${Build.FINGERPRINT.hashCode()}-$gpuPrecision"
+    private val version = "$runtimeVersion-$gpuPrecision"
     private val key = "$version-$checksum"
 
     private val isQuantizedDepth = name == "depth_anything_v3_large_int4.tflite" ||
@@ -125,19 +130,16 @@ class LiteRtSession private constructor(
 
         worker.execute {
             if (engine != null || cpuModel != null) return@execute
+            val useFloatModel = floatModelThreads != null || dynamicDepth
+            if (!useFloatModel && (!useGpu || !settings.getBoolean(key, false))) return@execute
             try {
-                if (floatModelThreads != null || dynamicDepth) {
-                    verifyModel()
-                    cpuModel = FloatModel(file, threads)
-                } else if (useGpu && settings.getBoolean(key, false)) {
-                    verifyModel()
-                    engine(Accelerator.GPU)
-                }
+                verifyModel()
+                if (useFloatModel) cpuModel = FloatModel(file, threads)
+                else engine(Accelerator.GPU)
             } catch (error: Exception) {
                 error.makeLog(TAG, Logger.Level.Warn)
             } catch (error: LinkageError) {
-                if (floatModelThreads == null && !dynamicDepth) blockGpu(error)
-                else error.makeLog(TAG, Logger.Level.Warn)
+                if (useFloatModel) error.makeLog(TAG, Logger.Level.Warn) else blockGpu(error)
             }
         }
     }
@@ -180,21 +182,17 @@ class LiteRtSession private constructor(
                 return@submit model.run(input, shape, outputShape)
             }
 
-            if (!useGpu) {
-                return@submit runOnCpu(input, shape, control, inputName)
+            val verified = settings.getBoolean(key, false)
+            if (!useGpu || (!verified && settings.contains(key))) {
+                return@submit engine(Accelerator.CPU).run(input, shape, control, inputName)
             }
 
-            val verified = settings.getBoolean(key, false)
             if (!verified) {
-                if (settings.contains(key)) {
-                    return@submit runOnCpu(input, shape, control, inputName)
-                }
-
                 // A native driver crash can terminate the process before we catch an exception.
                 settings.edit(commit = true) { putBoolean(key, false) }
             }
 
-            fun cpuReference() = Engine(Accelerator.CPU).use {
+            fun cpuReference() = Engine(Accelerator.CPU, cacheWeights = false).use {
                 it.run(input, shape, control, inputName)
             }
 
@@ -209,6 +207,16 @@ class LiteRtSession private constructor(
                 CompletableFuture.supplyAsync { cpuReference() }
             } else null
 
+            fun fallback(error: Throwable): FloatArray {
+                blockGpu(error)
+                return pending?.get() ?: engine(Accelerator.CPU).run(
+                    input,
+                    shape,
+                    control,
+                    inputName
+                )
+            }
+
             val result = try {
                 engine(Accelerator.GPU).run(input, shape, control, inputName).also { values ->
                     check(values.all { it.isFinite() }) { "Invalid GPU result for $name" }
@@ -216,11 +224,9 @@ class LiteRtSession private constructor(
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                blockGpu(error)
-                return@submit pending?.get() ?: runOnCpu(input, shape, control, inputName)
+                return@submit fallback(error)
             } catch (error: LinkageError) {
-                blockGpu(error)
-                return@submit pending?.get() ?: runOnCpu(input, shape, control, inputName)
+                return@submit fallback(error)
             }
 
             if (verified) return@submit result
@@ -262,14 +268,6 @@ class LiteRtSession private constructor(
         return next
     }
 
-    private fun runOnCpu(
-        input: FloatArray,
-        shape: IntArray?,
-        control: FloatArray?,
-        inputName: String
-    ): FloatArray =
-        engine(Accelerator.CPU).run(input, shape, control, inputName)
-
     private fun blockGpu(error: Throwable) {
         settings.edit { putBoolean(key, false) }
         error.makeLog(TAG, Logger.Level.Warn)
@@ -299,7 +297,8 @@ class LiteRtSession private constructor(
 
     private inner class Engine(
         val accelerator: Accelerator,
-        shareConstants: Boolean? = null
+        shareConstants: Boolean? = null,
+        cacheWeights: Boolean = this@LiteRtSession.cacheWeights
     ) : Closeable {
 
         private val options = CompiledModel.Options(accelerator).apply {
@@ -322,7 +321,9 @@ class LiteRtSession private constructor(
                 )
             }
         }
-        private val model = CompiledModel.create(file.absolutePath, options)
+        private val model = if (cacheWeights && accelerator == Accelerator.CPU) {
+            openWithWeightCache(file, checksum, options)
+        } else CompiledModel.create(file.absolutePath, options)
 
         val hasSmallInput: Boolean
             get() = size?.all { it in 1..256 } == true
@@ -376,6 +377,33 @@ class LiteRtSession private constructor(
             "restormer_deraining.tflite"
         )
 
+        private val runtimeVersion get() = "2.5.0-${Build.FINGERPRINT.hashCode()}"
+
+        internal fun openWithWeightCache(
+            file: File,
+            checksum: String,
+            options: CompiledModel.Options
+        ): CompiledModel {
+            val directory = cacheDirectory(checksum)
+            val weights = File(directory, "$runtimeVersion.xnn")
+            if (!weights.isFile) {
+                val hasSpace = (directory.isDirectory || directory.mkdirs()) &&
+                        StatFs(directory.path).availableBytes >= file.length() * 2
+                if (!hasSpace) return CompiledModel.create(file.absolutePath, options)
+            }
+
+            val cpu = checkNotNull(options.cpuOptions)
+            options.cpuOptions = cpu.copy(xnnPackWeightCachePath = weights.absolutePath)
+            return try {
+                CompiledModel.create(file.absolutePath, options)
+            } catch (error: LiteRtException) {
+                error.makeLog(TAG, Logger.Level.Warn)
+                weights.delete()
+                options.cpuOptions = cpu
+                CompiledModel.create(file.absolutePath, options)
+            }
+        }
+
         private fun cacheDirectory(checksum: String) =
             File(NeuralTool.application.codeCacheDir, "litert/$checksum")
 
@@ -413,6 +441,14 @@ internal fun Bitmap.toRgbInput(): FloatArray {
 internal class CpuModel private constructor(private val model: CompiledModel) : Closeable {
     constructor(file: File, threads: Int) : this(
         CompiledModel.create(file.absolutePath, options(threads))
+    )
+
+    constructor(models: ModelFiles, name: String, threads: Int) : this(
+        LiteRtSession.openWithWeightCache(
+            file = models.file(name),
+            checksum = models.model(name).sha256,
+            options = options(threads)
+        )
     )
 
     constructor(asset: String, threads: Int) : this(

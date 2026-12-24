@@ -104,7 +104,7 @@ object Pix2TextOcr {
 
     suspend fun recognize(source: Bitmap): String {
         val image = prepare(source) ?: return ""
-        val encoded = LiteRtSession(files, ENCODER, threads = 6).use {
+        val encoded = LiteRtSession(files, ENCODER, threads = 6, cacheWeights = true).use {
             it.run(image)
         }
         currentCoroutineContext().ensureActive()

@@ -29,6 +29,7 @@ import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
 import com.t8rin.imagetoolbox.core.domain.model.ExtraDataType
+import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.presentation.model.SettingsGroup
 import com.t8rin.imagetoolbox.core.settings.presentation.model.key
@@ -54,6 +55,7 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -115,9 +117,14 @@ class AssistantComponent @AssistedInject internal constructor(
             parameters = route.parameters
         )
 
+    private var preparation: Job? by smartJob()
+
     init {
         lifecycle.doOnStart { prepareSelectedModel() }
-        lifecycle.doOnStop { repository.releaseWhenIdle() }
+        lifecycle.doOnStop {
+            preparation = null
+            repository.releaseWhenIdle()
+        }
         lifecycle.doOnDestroy { repository.releaseWhenIdle() }
         componentScope.launch {
             repository.messages.collect { _messages.value = it }
@@ -152,7 +159,7 @@ class AssistantComponent @AssistedInject internal constructor(
     }
 
     private fun prepareSelectedModel() {
-        val preparation = componentScope.launch {
+        preparation = componentScope.launch {
             repository.isLoading.first { !it }
             val model = settings.settingsState.value.aiAssistantModel
             if (model == AssistantModel.VisionMax) return@launch
@@ -168,7 +175,6 @@ class AssistantComponent @AssistedInject internal constructor(
                 failure.makeLog()
             }
         }
-        lifecycle.doOnStop(isOneTime = true) { preparation.cancel() }
     }
 
     fun updateSelectedUris(uris: List<String>) {

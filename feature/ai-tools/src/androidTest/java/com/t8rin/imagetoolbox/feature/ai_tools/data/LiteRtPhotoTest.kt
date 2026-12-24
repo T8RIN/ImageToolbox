@@ -30,8 +30,8 @@ import coil3.request.allowHardware
 import com.t8rin.imagetoolbox.core.data.testImageGetter
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
-import com.t8rin.imagetoolbox.core.domain.remote.DownloadManager
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
+import com.t8rin.imagetoolbox.feature.ai_tools.data.model.StyleTransferModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
@@ -52,7 +52,6 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
-import java.lang.reflect.Proxy
 
 @RunWith(AndroidJUnit4::class)
 class LiteRtPhotoTest {
@@ -119,24 +118,16 @@ class LiteRtPhotoTest {
             override val coroutineContext = SupervisorJob() + Dispatchers.Default
         }
         val getter = testImageGetter(context, loader, scope, dispatchers)
-        val downloads = Proxy.newProxyInstance(
-            DownloadManager::class.java.classLoader,
-            arrayOf(DownloadManager::class.java)
-        ) { _, method, _ -> error("Unexpected download: $method") } as DownloadManager
-        val processor = StyleTransferProcessor(context, downloads, getter, dispatchers)
-        val optimization =
-            OptimizationStyleTransferProcessor(context, downloads, getter, dispatchers)
+        val processor = StyleTransferProcessor(context, getter, dispatchers)
+        val optimization = OptimizationStyleTransferProcessor(context, getter, dispatchers)
+        val directory = File(context.filesDir, "ai_models")
         val photo = BitmapFactory.decodeFile(style.absolutePath)
         try {
             val models = NeuralModel.entries.filter(NeuralModel::isStyleTransfer)
             assertEquals(4, models.size)
             for (model in models) {
                 val vgg = model.isOptimizationStyleTransfer
-                assumeTrue(
-                    if (vgg) optimization.isDownloaded(model) else processor.isDownloaded(
-                        model
-                    )
-                )
+                assumeTrue(StyleTransferModel.from(model).isDownloaded(directory))
                 for (width in if (vgg) listOf(32) else listOf(103, 87)) {
                     val source = photo.scale(width, width + 10)
                     val params = NeuralParams(

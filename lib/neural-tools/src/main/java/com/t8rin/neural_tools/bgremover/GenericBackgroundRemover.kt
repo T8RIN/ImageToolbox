@@ -81,10 +81,7 @@ abstract class GenericBackgroundRemover(
         trainedSize: Int? = this.trainedSize,
         cancellation: CancellationSignal? = null
     ): Bitmap {
-        if (!modelFile.exists() || modelFile.length() <= 0) {
-            _isDownloaded.update { false }
-            modelFile.delete()
-            close()
+        if (!checkModel()) {
             throw NotActiveException("Model ${modelFile.name} is not downloaded")
         }
 

@@ -358,33 +358,28 @@ internal class DepthProcessor @Inject constructor(
         values: FloatArray,
         directDepth: Boolean
     ) {
-        val normalizedValues = if (directDepth) {
-            FloatArray(values.size) { index ->
-                values[index]
-                    .takeIf { it.isFinite() && it > MIN_VALID_DEPTH }
-                    ?.let { 1f / it }
-                    ?: Float.NaN
-            }
-        } else {
-            values
-        }
-
         var minimum = Float.POSITIVE_INFINITY
         var maximum = Float.NEGATIVE_INFINITY
 
         if (directDepth) {
-            val finiteValues = FloatArray(normalizedValues.size)
-            var finiteCount = 0
-            normalizedValues.forEach { value ->
-                if (value.isFinite()) finiteValues[finiteCount++] = value
+            val finite = FloatArray(values.size)
+            var count = 0
+            values.forEachIndexed { index, depth ->
+                if (depth.isFinite() && depth > MIN_VALID_DEPTH) {
+                    val disparity = 1f / depth
+                    values[index] = disparity
+                    finite[count++] = disparity
+                } else {
+                    values[index] = Float.NaN
+                }
             }
-            if (finiteCount > 0) {
-                val sorted = finiteValues.copyOf(finiteCount).apply { sort() }
-                minimum = sorted.percentile(DEPTH_PERCENTILE)
-                maximum = sorted.percentile(1f - DEPTH_PERCENTILE)
+            if (count > 0) {
+                finite.sort(0, count)
+                minimum = finite.percentile(DEPTH_PERCENTILE, count)
+                maximum = finite.percentile(1f - DEPTH_PERCENTILE, count)
             }
         } else {
-            normalizedValues.forEach { value ->
+            values.forEach { value ->
                 if (value.isFinite()) {
                     minimum = min(minimum, value)
                     maximum = max(maximum, value)
@@ -399,10 +394,8 @@ internal class DepthProcessor @Inject constructor(
         }
 
         values.indices.forEach { index ->
-            values[index] = ((normalizedValues[index] - minimum) / range)
-                .takeIf(Float::isFinite)
-                ?.coerceIn(0f, 1f)
-                ?: 0f
+            val normalized = (values[index] - minimum) / range
+            values[index] = if (normalized.isFinite()) normalized.coerceIn(0f, 1f) else 0f
         }
     }
 
@@ -424,9 +417,8 @@ internal class DepthProcessor @Inject constructor(
         }
         if (nonSkyCount <= MIN_SKY_PIXELS || skyCount <= MIN_SKY_PIXELS) return
 
-        val farDepth = nonSkyDepth.copyOf(nonSkyCount)
-            .apply { sort() }
-            .percentile(SKY_DEPTH_PERCENTILE)
+        nonSkyDepth.sort(0, nonSkyCount)
+        val farDepth = nonSkyDepth.percentile(SKY_DEPTH_PERCENTILE, nonSkyCount)
         depth.indices.forEach { index ->
             if (sky[index] >= SKY_THRESHOLD) depth[index] = farDepth
         }
@@ -440,10 +432,14 @@ internal class DepthProcessor @Inject constructor(
     ) {
         if (width * height != depth.size) return
 
-        val finiteConfidence = confidence.filter(Float::isFinite).toFloatArray()
-        if (finiteConfidence.size <= MIN_SKY_PIXELS) return
-        finiteConfidence.sort()
-        val threshold = finiteConfidence.percentile(BACKGROUND_CONFIDENCE_PERCENTILE)
+        val samples = FloatArray(depth.size)
+        var count = 0
+        confidence.forEach { value ->
+            if (value.isFinite()) samples[count++] = value
+        }
+        if (count <= MIN_SKY_PIXELS) return
+        samples.sort(0, count)
+        val threshold = samples.percentile(BACKGROUND_CONFIDENCE_PERCENTILE, count)
         val background = BooleanArray(depth.size)
         val queue = IntArray(depth.size)
         var queueStart = 0
@@ -474,28 +470,26 @@ internal class DepthProcessor @Inject constructor(
         }
         if (queueEnd <= MIN_SKY_PIXELS) return
 
-        val foregroundDepth = FloatArray(depth.size - queueEnd)
         var foregroundCount = 0
         depth.indices.forEach { index ->
             val value = depth[index]
             if (!background[index] && value.isFinite()) {
-                foregroundDepth[foregroundCount++] = value
+                samples[foregroundCount++] = value
             }
         }
         if (foregroundCount <= MIN_SKY_PIXELS) return
 
-        val farDepth = foregroundDepth.copyOf(foregroundCount)
-            .apply { sort() }
-            .percentile(SKY_DEPTH_PERCENTILE)
+        samples.sort(0, foregroundCount)
+        val farDepth = samples.percentile(SKY_DEPTH_PERCENTILE, foregroundCount)
         background.indices.forEach { index ->
             if (background[index]) depth[index] = farDepth
         }
     }
 
-    private fun FloatArray.percentile(fraction: Float): Float {
-        val position = (lastIndex * fraction.coerceIn(0f, 1f))
+    private fun FloatArray.percentile(fraction: Float, count: Int): Float {
+        val position = (count - 1) * fraction
         val lowerIndex = position.toInt()
-        val upperIndex = (lowerIndex + 1).coerceAtMost(lastIndex)
+        val upperIndex = (lowerIndex + 1).coerceAtMost(count - 1)
         val amount = position - lowerIndex
         return this[lowerIndex] * (1f - amount) + this[upperIndex] * amount
     }

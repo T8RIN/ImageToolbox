@@ -26,21 +26,15 @@ import com.google.ai.edge.litert.CompiledModel
 import com.google.ai.edge.litert.TensorBuffer
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
-import com.t8rin.imagetoolbox.core.domain.remote.DownloadManager
-import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.feature.ai_tools.data.model.StyleTransferModel
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.roundedUpTo
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralConstants
-import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
-import com.t8rin.neural_tools.isValidModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.channelFlow
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -56,7 +50,6 @@ import kotlin.math.sqrt
 
 internal class OptimizationStyleTransferProcessor @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val downloadManager: DownloadManager,
     private val imageGetter: ImageGetter<Bitmap>,
     dispatchersHolder: DispatchersHolder
 ) : DispatchersHolder by dispatchersHolder {
@@ -64,41 +57,11 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
     private val mutex = Mutex()
     private var cachedStyleTargets: Pair<String, List<FloatArray>>? = null
 
-    private val modelsDir: File
-        get() = File(context.filesDir, NeuralConstants.DIR).apply(File::mkdirs)
-
-    fun supports(model: NeuralModel): Boolean = model.name == ARCHIVE_NAME
-
-    fun isDownloaded(model: NeuralModel): Boolean = supports(model) && File(
-        modelsDir,
-        MODEL_NAME
-    ).isValidModel(MODEL_SIZE, MODEL_CHECKSUM)
-
-    fun startDownload(model: NeuralModel): Flow<DownloadProgress> = channelFlow {
-        check(supports(model))
-        var failure: Throwable? = null
-        downloadManager.downloadZip(
-            url = model.downloadUrl,
-            destinationPath = modelsDir.absolutePath,
-            onStart = {},
-            onProgress = { trySend(it) },
-            onFailure = { failure = it },
-            downloadOnlyNewData = false
-        )
-        failure?.let { throw it }
-        if (!isDownloaded(model)) {
-            File(modelsDir, MODEL_NAME).delete()
-            error("Optimization style transfer model checksum mismatch")
-        }
-    }.flowOn(ioDispatcher)
-
-    fun isModelFile(name: String?): Boolean = name == MODEL_NAME
-
-    fun deleteModels(model: NeuralModel) {
-        if (!supports(model)) return
-        close()
-        File(modelsDir, MODEL_NAME).delete()
-    }
+    private val styleModel = StyleTransferModel.Optimization
+    private val modelFile = File(
+        context.filesDir,
+        "${NeuralConstants.DIR}/${styleModel.files.single().name}"
+    )
 
     suspend fun process(
         content: Bitmap,
@@ -208,7 +171,7 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
             cpuOptions = CompiledModel.CpuOptions(numThreads = 4)
         }
 
-        CompiledModel.create(File(modelsDir, MODEL_NAME).absolutePath, options).use { model ->
+        CompiledModel.create(modelFile.absolutePath, options).use { model ->
             model.resizeInputTensor(
                 "input",
                 intArrayOf(1, RGB_CHANNELS, content.height, content.width)
@@ -498,7 +461,7 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
     }
 
     private fun createSession(): Interpreter = Interpreter(
-        File(modelsDir, MODEL_NAME),
+        modelFile,
         Interpreter.Options().setNumThreads(INFERENCE_THREADS)
     )
 
@@ -506,11 +469,11 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         val scale = sqrt(WORKING_PIXEL_BUDGET.toFloat() / (width.toLong() * height).toFloat())
             .coerceAtMost(1f)
         val targetWidth = (width * scale).roundToInt()
-            .coerceAtLeast(IMAGE_MULTIPLE)
-            .roundedUpTo(IMAGE_MULTIPLE)
+            .coerceAtLeast(styleModel.multiple)
+            .roundedUpTo(styleModel.multiple)
         val targetHeight = (height * scale).roundToInt()
-            .coerceAtLeast(IMAGE_MULTIPLE)
-            .roundedUpTo(IMAGE_MULTIPLE)
+            .coerceAtLeast(styleModel.multiple)
+            .roundedUpTo(styleModel.multiple)
         val prepared = if (targetWidth == width && targetHeight == height) {
             this
         } else {
@@ -550,77 +513,21 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         return Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
     }
 
-    private data class PreparedImage(
+    private class PreparedImage(
         val data: FloatArray,
         val width: Int,
         val height: Int
-    ) {
-        override fun equals(other: Any?): Boolean {
-            if (this === other) return true
-            if (javaClass != other?.javaClass) return false
+    )
 
-            other as PreparedImage
-
-            if (width != other.width) return false
-            if (height != other.height) return false
-            if (!data.contentEquals(other.data)) return false
-
-            return true
-        }
-
-        override fun hashCode(): Int {
-            var result = width
-            result = 31 * result + height
-            result = 31 * result + data.contentHashCode()
-            return result
-        }
-    }
-
-    private data class OptimizationTargets(
+    private class OptimizationTargets(
         val content: FloatArray,
         val style: List<FloatArray>
-    ) {
-        override fun equals(other: Any?): Boolean {
-            if (this === other) return true
-            if (javaClass != other?.javaClass) return false
+    )
 
-            other as OptimizationTargets
-
-            if (!content.contentEquals(other.content)) return false
-            if (style != other.style) return false
-
-            return true
-        }
-
-        override fun hashCode(): Int {
-            var result = content.contentHashCode()
-            result = 31 * result + style.hashCode()
-            return result
-        }
-    }
-
-    private data class OptimizationValue(
+    private class OptimizationValue(
         val loss: Double,
         val gradient: FloatArray
-    ) {
-        override fun equals(other: Any?): Boolean {
-            if (this === other) return true
-            if (javaClass != other?.javaClass) return false
-
-            other as OptimizationValue
-
-            if (loss != other.loss) return false
-            if (!gradient.contentEquals(other.gradient)) return false
-
-            return true
-        }
-
-        override fun hashCode(): Int {
-            var result = loss.hashCode()
-            result = 31 * result + gradient.contentHashCode()
-            return result
-        }
-    }
+    )
 
     private data class LineSearchPoint(
         val step: Double,
@@ -634,13 +541,7 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
     )
 
     private companion object {
-        const val ARCHIVE_NAME = "vgg19_optimization_style_transfer_litert.zip"
-        const val MODEL_NAME = "vgg19.tflite"
-        const val MODEL_SIZE = 103_640_972L
-        const val MODEL_CHECKSUM =
-            "2d723f194c8d4534744a4d591666e16e78d3c0b7c53ad0559390f1594f5d34fc"
         const val RGB_CHANNELS = 3
-        const val IMAGE_MULTIPLE = 16
         const val WORKING_PIXEL_BUDGET = 384 * 384
         const val OPTIMIZATION_STEPS = 240
         const val TARGET_STEPS = 2

@@ -65,17 +65,17 @@ object Rife {
                 val size = width * height
                 val input = FloatArray(size * 6)
                 var opacityInput: FloatArray? = null
-                val row = IntArray(width)
+                val pixels = IntArray(size)
                 val job = currentCoroutineContext()
-                for (y in 0 until height) {
-                    job.ensureActive()
-                    for (frame in 0..1) {
-                        val bitmap = if (frame == 0) first else second
-                        bitmap.getPixels(row, 0, width, 0, y, width, 1)
-                        for (x in row.indices) {
-                            val color = row[x]
+                for (frame in 0..1) {
+                    val bitmap = if (frame == 0) first else second
+                    bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
+                    var offset = frame * 3
+                    for (y in 0 until height) {
+                        job.ensureActive()
+                        for (x in 0 until width) {
+                            val color = pixels[y * width + x]
                             val opacity = Color.alpha(color) / 255f
-                            val offset = (y * width + x) * 6 + frame * 3
                             input[offset] = Color.red(color) * opacity / 255f
                             input[offset + 1] = Color.green(color) * opacity / 255f
                             input[offset + 2] = Color.blue(color) * opacity / 255f
@@ -85,20 +85,18 @@ object Rife {
                                 }
                                 values.fill(opacity, offset, offset + 3)
                             }
+                            offset += 6
                         }
                     }
                 }
                 val shape = intArrayOf(1, height, width, 6)
                 val outputShape = intArrayOf(1, height, width, 3)
-                val rgb = withCancellableInference { signal ->
-                    session.runCancellable(signal, input, shape, outputShape)
+                suspend fun infer(values: FloatArray) = withCancellableInference { signal ->
+                    session.runCancellable(signal, values, shape, outputShape)
                 }
-                val alpha = opacityInput?.let {
-                    withCancellableInference { signal ->
-                        session.runCancellable(signal, it, shape, outputShape)
-                    }
-                }
-                val pixels = IntArray(size)
+
+                val rgb = infer(input)
+                val alpha = opacityInput?.let { infer(it) }
                 for (y in 0 until height) {
                     job.ensureActive()
                     for (x in 0 until width) {

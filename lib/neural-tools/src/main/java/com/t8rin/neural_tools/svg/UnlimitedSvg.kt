@@ -25,10 +25,10 @@ import android.graphics.RectF
 import androidx.core.graphics.createBitmap
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
 import com.t8rin.litert.Q4Decoder
+import com.t8rin.neural_tools.CpuModel
 import com.t8rin.neural_tools.ModelFiles
-import com.t8rin.neural_tools.openLiteRtInterpreter
-import com.t8rin.neural_tools.runCancellable
 import com.t8rin.neural_tools.withCancellableInference
+import com.t8rin.neural_tools.writeRgbPlanes
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
@@ -104,58 +104,43 @@ object UnlimitedSvg {
         decode(features, onProgress)
     }
 
-    private fun buffer(size: Int): ByteBuffer =
-        ByteBuffer.allocateDirect(size).order(ByteOrder.nativeOrder())
-
     private suspend fun encode(bitmap: Bitmap): FloatBuffer {
-        val scale = SIZE.toFloat() / maxOf(bitmap.width, bitmap.height)
-        val x = (SIZE - bitmap.width * scale) / 2
-        val y = (SIZE - bitmap.height * scale) / 2
-        val bounds = RectF(x, y, SIZE - x, SIZE - y)
-        val area = SIZE * SIZE
-        val input = buffer(3 * area * Float.SIZE_BYTES).asFloatBuffer()
-        val square = createBitmap(SIZE, SIZE)
-        try {
-            Canvas(square).apply {
-                drawColor(Color.rgb(127, 127, 127))
-                drawRect(bounds, Paint().apply { color = Color.WHITE })
-                drawBitmap(bitmap, null, bounds, Paint(Paint.FILTER_BITMAP_FLAG))
-            }
-            val row = IntArray(SIZE)
-            for (j in 0 until SIZE) {
-                currentCoroutineContext().ensureActive()
-                square.getPixels(row, 0, SIZE, 0, j, SIZE, 1)
-                for (i in row.indices) {
-                    val p = j * SIZE + i
-                    input.put(p, Color.red(row[i]) / 127.5f - 1f)
-                    input.put(p + area, Color.green(row[i]) / 127.5f - 1f)
-                    input.put(p + 2 * area, Color.blue(row[i]) / 127.5f - 1f)
-                }
-            }
-        } finally {
-            square.recycle()
-        }
-        var features = input
-        var skip: FloatBuffer? = null
+        var features = bitmap.toEncoderInput()
+        var skip: FloatArray? = null
         for (stage in 1..8) {
             currentCoroutineContext().ensureActive()
-            openLiteRtInterpreter(model.file("vision_$stage.tflite")).use { encoder ->
-                val output = buffer(encoder.getOutputTensor(0).numBytes()).asFloatBuffer()
-                encoder.runCancellable {
-                    if (stage == 8) {
-                        runForMultipleInputsOutputs(
-                            arrayOf(features, checkNotNull(skip)),
-                            mapOf(0 to output)
-                        )
-                    } else {
-                        run(features, output)
-                    }
-                }
-                features = output.apply { rewind() }
+            CpuModel(model.file("vision_$stage.tflite"), threads = 6).use { encoder ->
+                val inputs = if (stage == 8) arrayOf(features, checkNotNull(skip))
+                else arrayOf(features)
+                features = encoder.run(*inputs) { it.single().readFloat() }
                 if (stage == 4) skip = features
             }
         }
-        return features
+        return ByteBuffer.allocateDirect(features.size * Float.SIZE_BYTES)
+            .order(ByteOrder.nativeOrder())
+            .asFloatBuffer()
+            .apply {
+                put(features)
+                rewind()
+            }
+    }
+
+    private suspend fun Bitmap.toEncoderInput(): FloatArray {
+        val scale = SIZE.toFloat() / maxOf(width, height)
+        val x = (SIZE - width * scale) / 2
+        val y = (SIZE - height * scale) / 2
+        val bounds = RectF(x, y, SIZE - x, SIZE - y)
+        val square = createBitmap(SIZE, SIZE)
+        return try {
+            Canvas(square).apply {
+                drawColor(Color.rgb(127, 127, 127))
+                drawRect(bounds, Paint().apply { color = Color.WHITE })
+                drawBitmap(this@toEncoderInput, null, bounds, Paint(Paint.FILTER_BITMAP_FLAG))
+            }
+            FloatArray(3 * SIZE * SIZE).also { square.writeRgbPlanes(it, signed = true) }
+        } finally {
+            square.recycle()
+        }
     }
 
     private suspend fun decode(

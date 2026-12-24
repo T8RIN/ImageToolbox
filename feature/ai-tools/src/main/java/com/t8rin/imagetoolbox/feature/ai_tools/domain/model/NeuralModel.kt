@@ -108,7 +108,7 @@ data class NeuralModel(
 
     companion object {
         private const val WATERMARK_REMOVER_MODEL_NAME = "watermark_mit_b5_sigmoid.tflite"
-        private const val OPTIMIZATION_STYLE_TRANSFER_MODEL_NAME =
+        internal const val OPTIMIZATION_STYLE_TRANSFER_MODEL_NAME =
             "vgg19_optimization_style_transfer_litert.zip"
 
         val entries: List<NeuralModel> by lazy {
@@ -570,10 +570,10 @@ data class NeuralModel(
                     title = "MicroAST",
                     description = R.string.model_microast_style_transfer,
                     type = Type.STYLE_TRANSFER,
-                    downloadSize = 1761502,
+                    downloadSize = 1765123,
                     recommendedRamGb = 2,
                     speed = Speed.VeryFast(0.512f),
-                    checksum = "976cfbdf91b92b3416c60cdf740eb617c42995cf0b0c5bb0d53931b9d7a97240"
+                    checksum = "6880e755ab58178d0be6c9025de7d4ce854cb593ebeee7919f9144a7e7ccd5c7"
                 ),
                 NeuralModel(
                     downloadLink = res("style/aesfa_style_transfer_litert.zip"),

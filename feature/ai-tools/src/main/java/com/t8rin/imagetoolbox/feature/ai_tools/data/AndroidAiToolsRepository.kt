@@ -46,6 +46,7 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.extractMessage
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.ImageTensor
+import com.t8rin.imagetoolbox.feature.ai_tools.data.model.StyleTransferModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiToolsRepository
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.AiDetectionResult
@@ -80,8 +81,6 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
-import kotlinx.coroutines.flow.onCompletion
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -227,57 +226,29 @@ internal class AndroidAiToolsRepository @Inject constructor(
                 WatermarkRemoverProcessor.startDownload()
             }
 
-            download
-                .onStart {
-                    trySend(
-                        DownloadProgress(
-                            currentPercent = 0f,
-                            currentTotalSize = model.downloadSize
-                        )
-                    )
-                }
-                .onCompletion { error ->
-                    if (error == null) selectModelForced(model)
-                    close(error)
-                }
-                .collect {
-                    trySend(
-                        DownloadProgress(
-                            currentPercent = it.currentPercent,
-                            currentTotalSize = it.currentTotalSize
-                        )
-                    )
-                }
-        } else if (model.isOptimizationStyleTransfer) {
-            optimizationStyleTransferProcessor.startDownload(model)
-                .onStart {
-                    trySend(
-                        DownloadProgress(
-                            currentPercent = 0f,
-                            currentTotalSize = model.downloadSize
-                        )
-                    )
-                }
-                .onCompletion { error ->
-                    if (error == null) selectModelForced(model)
-                    close(error)
-                }
-                .collect(::trySend)
+            trySend(DownloadProgress(0f, model.downloadSize))
+            download.collect {
+                trySend(DownloadProgress(it.currentPercent, it.currentTotalSize))
+            }
+            selectModelForced(model)
         } else if (model.isStyleTransfer) {
-            styleTransferProcessor.startDownload(model)
-                .onStart {
-                    trySend(
-                        DownloadProgress(
-                            currentPercent = 0f,
-                            currentTotalSize = model.downloadSize
-                        )
-                    )
-                }
-                .onCompletion { error ->
-                    if (error == null) selectModelForced(model)
-                    close(error)
-                }
-                .collect(::trySend)
+            val style = StyleTransferModel.from(model)
+            var failure: Throwable? = null
+            trySend(DownloadProgress(0f, model.downloadSize))
+            downloadManager.downloadZip(
+                url = model.downloadUrl,
+                destinationPath = modelsDir.absolutePath,
+                onStart = {},
+                onProgress = ::trySend,
+                onFailure = { failure = it },
+                downloadOnlyNewData = false
+            )
+            failure?.let { throw it }
+            if (!style.isDownloaded(modelsDir)) {
+                style.files.forEach { File(modelsDir, it.name).delete() }
+                error("Style transfer model checksum mismatch")
+            }
+            selectModelForced(model)
         } else if (model.isBundled) {
             extractU2NetP()
             selectModelForced(model)
@@ -633,11 +604,15 @@ internal class AndroidAiToolsRepository @Inject constructor(
             model.diffusion != null -> DiffusionModels.delete(model.diffusion)
             model.isWatermarkRemover -> WatermarkRemoverProcessor.deleteDownloadedModels()
             model.isScratchRemoval -> ScratchRemovalProcessor.deleteDownloadedModels()
-            model.isOptimizationStyleTransfer -> {
-                optimizationStyleTransferProcessor.deleteModels(model)
+            model.isStyleTransfer -> {
+                if (model.isOptimizationStyleTransfer) optimizationStyleTransferProcessor.close()
+                else styleTransferProcessor.close()
+                StyleTransferModel.from(model).files.forEach {
+                    File(modelsDir, it.name).delete()
+                    LiteRtSession.clearCache(it.checksum)
+                }
             }
 
-            model.isStyleTransfer -> styleTransferProcessor.deleteModels(model)
             else -> {
                 model.file.delete()
                 model.checksum?.let(LiteRtSession::clearCache)
@@ -657,7 +632,6 @@ internal class AndroidAiToolsRepository @Inject constructor(
         styleTransferProcessor.close()
         optimizationStyleTransferProcessor.close()
         closeSession(keepDepthMap = keepGpuSession)
-        System.gc()
     }
 
     override suspend fun selectModel(
@@ -701,21 +675,16 @@ internal class AndroidAiToolsRepository @Inject constructor(
     private suspend fun fetchDownloadedModels(
         onGetFiles: (List<File>) -> Unit
     ) = withContext(ioDispatcher) {
-        modelsDir.listFiles().orEmpty().toList().filter {
-            it.isFile && !it.name.orEmpty()
-                .endsWith(".tmp") && !it.name.isNullOrEmpty() && it.length() > 0
-        }.also(onGetFiles).mapNotNull { file ->
+        val files = modelsDir.listFiles().orEmpty().filter {
+            it.isFile && !it.name.endsWith(".tmp") && it.length() > 0
+        }
+        onGetFiles(files)
+        val installed = files.mapNotNull { file ->
             val name = file.name
-
-            val size = file.length()
-            if (size <= 0) return@mapNotNull null
-
-            if (
-                styleTransferProcessor.isModelFile(name) ||
-                optimizationStyleTransferProcessor.isModelFile(name)
-            ) return@mapNotNull null
-
             if (!name.endsWith(".tflite", ignoreCase = true)) return@mapNotNull null
+            if (StyleTransferModel.entries.any { style -> style.files.any { it.name == name } }) {
+                return@mapNotNull null
+            }
 
             val model = NeuralModel.find(name) ?: NeuralModel.Imported(
                 name = name,
@@ -723,24 +692,12 @@ internal class AndroidAiToolsRepository @Inject constructor(
             )
             if (model.isScratchRemoval && !ScratchRemovalProcessor.isDownloaded.value) return@mapNotNull null
             if (model.isWatermarkRemover && !WatermarkRemoverProcessor.isDownloaded.value) return@mapNotNull null
-            model.copy(installedSize = size)
-        }.let { files ->
-            val installed = files + DiffusionModels.downloaded.value.mapNotNull {
-                it.asNeuralModel()
-            }
-            NeuralModel.entries.filter { it.isStyleTransfer }.fold(installed) { models, model ->
-                val isDownloaded = if (model.isOptimizationStyleTransfer) {
-                    optimizationStyleTransferProcessor.isDownloaded(model)
-                } else {
-                    styleTransferProcessor.isDownloaded(model)
-                }
-                if (isDownloaded) {
-                    if (models.none { it.name == model.name }) models + model else models
-                } else {
-                    models.filter { it.name != model.name }
-                }
-            }
+            model.copy(installedSize = file.length())
         }
+        val styles = NeuralModel.entries.filter {
+            it.isStyleTransfer && StyleTransferModel.from(it).isDownloaded(modelsDir)
+        }
+        installed + DiffusionModels.downloaded.value.mapNotNull { it.asNeuralModel() } + styles
     }
 
     private val NeuralModel.file: File get() = File(modelsDir, name)

@@ -78,11 +78,13 @@ object ClipImageSearch : NeuralTool() {
     fun deleteModels() {
         tokenizer.clear()
         models.delete()
+        LiteRtSession.clearCache(models.model(IMAGE).sha256)
+        LiteRtSession.clearCache(models.model(TEXT).sha256)
     }
 
     fun openImageEncoder(): ImageEncoder {
         check(isDownloaded()) { "CLIP models are not downloaded" }
-        return ImageEncoder(LiteRtSession(models, IMAGE))
+        return ImageEncoder(LiteRtSession(models, IMAGE, cacheWeights = true))
     }
 
     fun openTextEncoder(): TextEncoder {
@@ -93,7 +95,7 @@ object ClipImageSearch : NeuralTool() {
             ClipTokenizer(vocabulary).also { this.tokenizer = SoftReference(it) }
         }
         return TextEncoder(
-            session = CpuModel(models.file(TEXT), threads = 4),
+            session = CpuModel(models, TEXT, threads = 4),
             tokenizer = tokenizer
         )
     }
