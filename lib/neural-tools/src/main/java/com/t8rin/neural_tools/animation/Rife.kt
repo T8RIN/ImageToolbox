@@ -21,12 +21,12 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import androidx.core.graphics.scale
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
-import com.t8rin.litert.FloatModel
 import com.t8rin.neural_tools.ModelFiles
+import com.t8rin.neural_tools.openLiteRtInterpreter
 import com.t8rin.neural_tools.runCancellable
-import com.t8rin.neural_tools.withCancellableInference
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import org.tensorflow.lite.Interpreter
 import kotlin.math.roundToInt
 
 object Rife {
@@ -44,12 +44,9 @@ object Rife {
 
     fun isDownloaded() = model.isDownloaded()
 
-    fun open(): Session {
-        val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 6)
-        return Session(FloatModel(model.file(MODEL), threads))
-    }
+    fun open(): Session = Session(openLiteRtInterpreter(model.file(MODEL)))
 
-    class Session internal constructor(private val session: FloatModel) : AutoCloseable {
+    class Session internal constructor(private val session: Interpreter) : AutoCloseable {
 
         suspend fun interpolate(from: Bitmap, to: Bitmap, reversed: Boolean = false): Bitmap {
             val before = if (reversed) to else from
@@ -89,13 +86,8 @@ object Rife {
                     }
                 }
                 val shape = intArrayOf(1, height, width, 6)
-                val outputShape = intArrayOf(1, height, width, 3)
-                suspend fun interpolatePlane(values: FloatArray) = withCancellableInference { signal ->
-                    session.runCancellable(signal, values, shape, outputShape)
-                }
-
-                val rgb = interpolatePlane(input)
-                val alpha = opacityInput?.let { interpolatePlane(it) }
+                val rgb = session.runCancellable(input, shape, size * 3)
+                val alpha = opacityInput?.let { session.runCancellable(it, shape, size * 3) }
                 val pixels = IntArray(size)
                 for (y in 0 until height) {
                     job.ensureActive()
