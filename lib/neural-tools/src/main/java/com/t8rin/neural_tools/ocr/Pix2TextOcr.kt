@@ -24,7 +24,7 @@ import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.LiteRtSession
 import com.t8rin.neural_tools.ModelFiles
 import com.t8rin.neural_tools.openLiteRtInterpreter
-import com.t8rin.neural_tools.withCancellableInference
+import com.t8rin.neural_tools.runCancellable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -40,8 +40,6 @@ import java.nio.FloatBuffer
 
 object Pix2TextOcr {
     private const val ENCODER = "encoder_model_quantized.tflite"
-    private const val ENCODER_CHECKSUM =
-        "15147cf76627a3fa2d341fffa9516a1ece0b5a1c4a16e2316db9e5d0d797b3ea"
     private const val DECODER = "decoder_model_quantized.tflite"
     private const val DECODER_WITH_PAST = "decoder_with_past_model_quantized.tflite"
     private const val TOKENIZER = "tokenizer.json"
@@ -55,7 +53,7 @@ object Pix2TextOcr {
         ModelFiles.Model(
             name = ENCODER,
             size = 24_022_768L,
-            sha256 = ENCODER_CHECKSUM
+            sha256 = "15147cf76627a3fa2d341fffa9516a1ece0b5a1c4a16e2316db9e5d0d797b3ea"
         ),
         ModelFiles.Model(
             name = DECODER,
@@ -106,25 +104,19 @@ object Pix2TextOcr {
 
     suspend fun recognize(source: Bitmap): String {
         val image = prepare(source) ?: return ""
-        val encoded = LiteRtSession(files.file(ENCODER), ENCODER_CHECKSUM, threads = 6).use {
+        val encoded = LiteRtSession(files, ENCODER, threads = 6).use {
             it.run(image)
         }
         currentCoroutineContext().ensureActive()
         return openLiteRtInterpreter(files.file(DECODER)).use { first ->
-            withCancellableInference { signal ->
-                try {
-                    signal.setOnCancelListener { first.setCancelled(true) }
-                    signal.throwIfCanceled()
-                    first.runForMultipleInputsOutputs(
-                        arrayOf(
-                            FloatBuffer.wrap(floatArrayOf(EOS.toFloat())),
-                            FloatBuffer.wrap(encoded)
-                        ),
-                        emptyMap()
-                    )
-                } finally {
-                    signal.setOnCancelListener(null)
-                }
+            first.runCancellable {
+                runForMultipleInputsOutputs(
+                    arrayOf(
+                        FloatBuffer.wrap(floatArrayOf(EOS.toFloat())),
+                        FloatBuffer.wrap(encoded)
+                    ),
+                    emptyMap()
+                )
             }
             openLiteRtInterpreter(files.file(DECODER_WITH_PAST)).use { step ->
                 decode(first, step)
@@ -224,9 +216,8 @@ object Pix2TextOcr {
                 buffer.flip()
                 inputs[index] = buffer.slice().order(ByteOrder.nativeOrder())
             }
-            for (index in cache.keys) {
-                step.resizeInput(index, intArrayOf(1, 8, length, 32))
-            }
+            val shape = intArrayOf(1, 8, length, 32)
+            for (index in cache.keys) step.resizeInput(index, shape)
             token.put(0, best.toFloat())
             inputs.forEach { it.rewind() }
             step.runForMultipleInputsOutputs(inputs, emptyMap())

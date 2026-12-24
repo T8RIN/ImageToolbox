@@ -20,14 +20,13 @@ package com.t8rin.neural_tools.ocr
 import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
 import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.neural_tools.NeuralTool
+import com.t8rin.neural_tools.modelSha256
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
-import java.io.InputStream
-import java.security.MessageDigest
 import java.util.zip.ZipFile
 
 class GalleryOcrModels(private val directory: File) : NeuralTool() {
@@ -69,8 +68,9 @@ class GalleryOcrModels(private val directory: File) : NeuralTool() {
         if (isInstalled) return@coroutineScope
 
         check(
-            archive.length() == ARCHIVE_SIZE && archive.inputStream()
-                .use { it.sha256() } == SHA256) {
+            archive.length() == ARCHIVE_SIZE &&
+                    archive.modelSha256 { ensureActive() } == SHA256
+        ) {
             "Invalid gallery OCR archive"
         }
 
@@ -187,16 +187,4 @@ class GalleryOcrModels(private val directory: File) : NeuralTool() {
 
         private fun JSONArray.strings() = List(length(), ::getString)
     }
-}
-
-internal suspend fun InputStream.sha256(): String = coroutineScope {
-    val digest = MessageDigest.getInstance("SHA-256")
-    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-    while (true) {
-        currentCoroutineContext().ensureActive()
-        val count = read(buffer)
-        if (count < 0) break
-        digest.update(buffer, 0, count)
-    }
-    return@coroutineScope digest.digest().joinToString("") { "%02x".format(it) }
 }

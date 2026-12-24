@@ -27,14 +27,13 @@ import java.io.Closeable
 import kotlin.math.sqrt
 
 object ArcFace {
-    private const val CHECKSUM = "2d6b55eeabee6f85b8a4bff65efab582c28136f3804243d9fe24a06e66dcee73"
 
     private val models = ModelFiles(
         "faces",
         ModelFiles.Model(
             name = "arcface.tflite",
             size = 136_587_132L,
-            sha256 = CHECKSUM
+            sha256 = "2d6b55eeabee6f85b8a4bff65efab582c28136f3804243d9fe24a06e66dcee73"
         )
     )
 
@@ -44,7 +43,7 @@ object ArcFace {
     fun openEncoder() = Encoder()
 
     class Encoder internal constructor() : Closeable {
-        private val session = LiteRtSession(models.file("arcface.tflite"), CHECKSUM)
+        private val session = LiteRtSession(models, "arcface.tflite")
 
         suspend fun encode(image: Bitmap, face: DetectedFace): FloatArray {
             val box = face.bounds

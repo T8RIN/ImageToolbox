@@ -23,6 +23,7 @@ import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.imagetoolbox.core.domain.utils.Flavor
 import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.NeuralTool
+import com.t8rin.neural_tools.modelSha256
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -95,7 +96,7 @@ object DiffusionModels : NeuralTool() {
                             trySend(DownloadProgress(bytes / total, total))
                         }
                         check(file.length() == nsfwModel.size)
-                        check(file.inputStream().use { it.sha256() } == nsfwModel.sha256)
+                        check(file.modelSha256() == nsfwModel.sha256)
                     }
                 }
             }
@@ -229,15 +230,4 @@ internal suspend fun extractDiffusionModel(
     candidates.singleOrNull { it.files.size == files.size }?.let { return it }
     require(importName != null && files.keys.all(::isDiffusionFile)) { "Incomplete diffusion archive" }
     return importDiffusionModel(staging, importName, files)
-}
-
-private fun InputStream.sha256(): String {
-    val digest = MessageDigest.getInstance("SHA-256")
-    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-    while (true) {
-        val count = read(buffer)
-        if (count < 0) break
-        digest.update(buffer, 0, count)
-    }
-    return digest.digest().toHexString()
 }

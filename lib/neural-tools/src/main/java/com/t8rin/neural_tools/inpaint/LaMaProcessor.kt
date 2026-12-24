@@ -34,9 +34,12 @@ import com.t8rin.logger.Logger
 import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.NeuralTool
+import com.t8rin.neural_tools.modelSha256
 import com.t8rin.neural_tools.runCancellable
 import com.t8rin.neural_tools.withCancellableInference
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -47,7 +50,6 @@ import kotlinx.coroutines.withContext
 import org.tensorflow.lite.DataType
 import org.tensorflow.lite.Interpreter
 import java.io.File
-import java.security.MessageDigest
 import kotlin.math.roundToInt
 
 object LaMaProcessor : NeuralTool() {
@@ -87,16 +89,7 @@ object LaMaProcessor : NeuralTool() {
                 destinationPath = temporary.absolutePath,
                 onProgress = { send(it) }
             )
-            val digest = MessageDigest.getInstance("SHA-256")
-            temporary.inputStream().use { input ->
-                val buffer = ByteArray(64 * 1024)
-                while (true) {
-                    val count = input.read(buffer)
-                    if (count < 0) break
-                    digest.update(buffer, 0, count)
-                }
-            }
-            check(digest.digest().toHexString() == CHECKSUM)
+            check(temporary.modelSha256 { currentCoroutineContext().ensureActive() } == CHECKSUM)
             installModel(temporary)
         } finally {
             temporary.delete()

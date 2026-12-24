@@ -29,7 +29,6 @@ import kotlinx.coroutines.ensureActive
 
 object Lpips {
     private const val MODEL = "lpips_alexnet_v01.tflite"
-    private const val CHECKSUM = "5a7a92080a58fe51e7f615d56afdd7e629c5652e5bf4fb6f4f390c46a4b92d3e"
     private const val SIZE = 400
     val model: DownloadableModel
         field = ModelFiles(
@@ -37,12 +36,12 @@ object Lpips {
             ModelFiles.Model(
                 name = MODEL,
                 size = 9_894_844L,
-                sha256 = CHECKSUM
+                sha256 = "5a7a92080a58fe51e7f615d56afdd7e629c5652e5bf4fb6f4f390c46a4b92d3e"
             ),
             name = "LPIPS AlexNet"
         )
 
-    fun open(): Session = Session(LiteRtSession(model.file(MODEL), CHECKSUM))
+    fun open(): Session = Session(LiteRtSession(model, MODEL))
 
     class Session internal constructor(private val session: LiteRtSession) : AutoCloseable {
         suspend fun distance(first: Bitmap, second: Bitmap): Float {

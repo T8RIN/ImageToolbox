@@ -29,10 +29,12 @@ import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadManager
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.roundedUpTo
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralConstants
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
+import com.t8rin.neural_tools.isValidModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -45,7 +47,6 @@ import kotlinx.coroutines.withContext
 import org.tensorflow.lite.Interpreter
 import java.io.File
 import java.nio.FloatBuffer
-import java.security.MessageDigest
 import javax.inject.Inject
 import kotlin.math.abs
 import kotlin.math.max
@@ -506,10 +507,10 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
             .coerceAtMost(1f)
         val targetWidth = (width * scale).roundToInt()
             .coerceAtLeast(IMAGE_MULTIPLE)
-            .roundUpTo(IMAGE_MULTIPLE)
+            .roundedUpTo(IMAGE_MULTIPLE)
         val targetHeight = (height * scale).roundToInt()
             .coerceAtLeast(IMAGE_MULTIPLE)
-            .roundUpTo(IMAGE_MULTIPLE)
+            .roundedUpTo(IMAGE_MULTIPLE)
         val prepared = if (targetWidth == width && targetHeight == height) {
             this
         } else {
@@ -547,22 +548,6 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
             )
         }
         return Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
-    }
-
-    private fun Int.roundUpTo(multiple: Int): Int = (this + multiple - 1) / multiple * multiple
-
-    private fun File.isValidModel(expectedSize: Long, expectedChecksum: String): Boolean {
-        if (!isFile || length() != expectedSize) return false
-        val digest = MessageDigest.getInstance("SHA-256")
-        inputStream().use { input ->
-            val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-            while (true) {
-                val read = input.read(buffer)
-                if (read < 0) break
-                digest.update(buffer, 0, read)
-            }
-        }
-        return digest.digest().joinToString("") { "%02x".format(it) } == expectedChecksum
     }
 
     private data class PreparedImage(

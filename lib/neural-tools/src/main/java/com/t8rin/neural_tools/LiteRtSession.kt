@@ -35,7 +35,6 @@ import org.tensorflow.lite.Interpreter
 import java.io.Closeable
 import java.io.File
 import java.nio.FloatBuffer
-import java.security.MessageDigest
 import java.util.concurrent.CancellationException
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ExecutionException
@@ -43,21 +42,21 @@ import java.util.concurrent.Executors
 import kotlin.math.abs
 
 class LiteRtSession private constructor(
-    private val name: String,
+    private val file: File,
     val checksum: String,
-    private val file: File?,
-    val requestedThreads: Int
+    val requestedThreads: Int,
+    private val models: ModelFiles?
 ) : Closeable {
 
     constructor(file: File, checksum: String, threads: Int = 0) : this(
-        file.name,
-        checksum,
-        file,
-        threads
+        file, checksum, threads, null
     )
 
-    internal constructor(asset: String, checksum: String) : this(asset, checksum, null, 0)
+    internal constructor(models: ModelFiles, name: String, threads: Int = 0) : this(
+        models.file(name), models.model(name).sha256, threads, models
+    )
 
+    private val name = file.name
     private val context = NeuralTool.application
     private val settings = context.getSharedPreferences("litert", Context.MODE_PRIVATE)
     private val isAiDetector = name.startsWith("ai_detector_")
@@ -87,7 +86,7 @@ class LiteRtSession private constructor(
     val isUsingGpu: Boolean
         get() = engine?.accelerator == Accelerator.GPU
 
-    private val isSmallModel = file != null && file.length() <= 32L * 1024 * 1024
+    private val isSmallModel = file.length() <= 32L * 1024 * 1024
 
     val canKeepGpuSession: Boolean
         get() {
@@ -102,7 +101,7 @@ class LiteRtSession private constructor(
         }
 
     private val useGpu: Boolean
-        get() = name != "version-RFB-320.tflite" && name != "arcface.tflite" && NeuralTool.useGpu()
+        get() = name != "arcface.tflite" && NeuralTool.useGpu()
 
     val needsGpuVerification: Boolean
         get() = floatModelThreads == null && useGpu && !settings.contains(key)
@@ -125,13 +124,13 @@ class LiteRtSession private constructor(
         if (worker.isShutdown) return
 
         worker.execute {
-            if (engine != null || cpuModel != null || file == null) return@execute
+            if (engine != null || cpuModel != null) return@execute
             try {
                 if (floatModelThreads != null || dynamicDepth) {
-                    verifyModel(file)
+                    verifyModel()
                     cpuModel = FloatModel(file, threads)
                 } else if (useGpu && settings.getBoolean(key, false)) {
-                    verifyModel(file)
+                    verifyModel()
                     engine(Accelerator.GPU)
                 }
             } catch (error: Exception) {
@@ -152,11 +151,11 @@ class LiteRtSession private constructor(
     ): FloatArray = try {
         // Keep creation, invocation and destruction on the same thread for OpenGL.
         worker.submit<FloatArray> {
-            if (file != null && engine == null && interpreter == null && cpuModel == null) {
-                verifyModel(file)
+            if (engine == null && interpreter == null && cpuModel == null) {
+                verifyModel()
             }
 
-            if (file != null && name == "birefnet_swin_tiny_v2.tflite") {
+            if (name == "birefnet_swin_tiny_v2.tflite") {
                 // Delegation keeps the deformable convolution samples alive across partitions.
                 val model = interpreter ?: Interpreter(
                     file,
@@ -168,7 +167,7 @@ class LiteRtSession private constructor(
             }
 
             val dynamicDepth = shape != null && name.startsWith("depth_anything_")
-            if (file != null && (floatModelThreads != null || dynamicDepth)) {
+            if (floatModelThreads != null || dynamicDepth) {
                 // CompiledModel 2.5.0 retains the initial allocation for data-dependent outputs.
                 requireNotNull(shape)
                 val model = cpuModel ?: FloatModel(file, threads).also { cpuModel = it }
@@ -279,17 +278,9 @@ class LiteRtSession private constructor(
         clearCache(checksum)
     }
 
-    private fun verifyModel(file: File) {
-        val digest = MessageDigest.getInstance("SHA-256")
-        file.inputStream().use { stream ->
-            val buffer = ByteArray(64 * 1024)
-            while (true) {
-                val count = stream.read(buffer)
-                if (count < 0) break
-                digest.update(buffer, 0, count)
-            }
-        }
-        check(digest.digest().toHexString() == checksum) { "Invalid checksum for $name" }
+    private fun verifyModel() {
+        val valid = models?.let { it.isValid(it.model(name)) } ?: (file.modelSha256() == checksum)
+        check(valid) { "Invalid checksum for $name" }
     }
 
     @Synchronized
@@ -331,18 +322,13 @@ class LiteRtSession private constructor(
                 )
             }
         }
-        private val model = if (file != null) {
-            CompiledModel.create(file.absolutePath, options)
-        } else {
-            CompiledModel.create(context.assets, name, options)
-        }
+        private val model = CompiledModel.create(file.absolutePath, options)
 
         val hasSmallInput: Boolean
             get() = size?.all { it in 1..256 } == true
 
         private var size: IntArray? = null
-        private var inputs = emptyList<TensorBuffer>()
-        private var outputs = emptyList<TensorBuffer>()
+        private val buffers = ModelBuffers(model)
 
         fun run(
             input: FloatArray,
@@ -351,14 +337,11 @@ class LiteRtSession private constructor(
             inputName: String
         ): FloatArray {
             if (shape != null && !shape.contentEquals(size)) {
-                releaseBuffers()
+                buffers.close()
                 model.resizeInputTensor(inputName, shape)
                 size = shape
             }
-            if (inputs.isEmpty()) {
-                // Requesting the outputs makes LiteRT update allocations after resizeInputTensor.
-                outputs = model.createOutputBuffers()
-                inputs = model.createInputBuffers()
+            if (buffers.allocate()) {
                 if (shape != null && accelerator == Accelerator.GPU) {
                     val bytes = model.getInputBufferRequirements(inputName).bufferSize
                     check(bytes >= input.size * Float.SIZE_BYTES) { "Insufficient GPU buffer for $name" }
@@ -366,22 +349,12 @@ class LiteRtSession private constructor(
                 val fullGpu = accelerator == Accelerator.GPU && model.isNonCpuFullyAccelerated()
                 "$name backend=$accelerator fullGpu=$fullGpu threads=$threads".makeLog(TAG)
             }
-            check(inputs.size == if (control == null) 1 else 2)
-            inputs[0].writeFloat(input)
-            if (control != null) inputs[1].writeFloat(control)
-            model.run(inputs, outputs)
-            return outputs.single().readFloat()
-        }
-
-        private fun releaseBuffers() {
-            inputs.forEach(TensorBuffer::close)
-            outputs.forEach(TensorBuffer::close)
-            inputs = emptyList()
-            outputs = emptyList()
+            val values = if (control == null) arrayOf(input) else arrayOf(input, control)
+            return buffers.run(values).single().readFloat()
         }
 
         override fun close() {
-            releaseBuffers()
+            buffers.close()
             model.close()
         }
     }
@@ -437,51 +410,72 @@ internal fun Bitmap.toRgbInput(): FloatArray {
     return input
 }
 
-internal class CpuModel(file: File, threads: Int) : Closeable {
-    private val model = CompiledModel.create(
-        file.absolutePath,
-        CompiledModel.Options(Accelerator.CPU).apply {
-            cpuOptions = CompiledModel.CpuOptions(
-                numThreads = Runtime.getRuntime().availableProcessors().coerceIn(1, threads)
-            )
-        }
+internal class CpuModel private constructor(private val model: CompiledModel) : Closeable {
+    constructor(file: File, threads: Int) : this(
+        CompiledModel.create(file.absolutePath, options(threads))
     )
+
+    constructor(asset: String, threads: Int) : this(
+        CompiledModel.create(NeuralTool.application.assets, asset, options(threads))
+    )
+
     private val shapes = mutableMapOf<String, IntArray>()
-    private var inputs = emptyList<TensorBuffer>()
-    private var outputs = emptyList<TensorBuffer>()
+    private val buffers = ModelBuffers(model)
 
     fun resizeInput(name: String, shape: IntArray) {
         if (shape.contentEquals(shapes[name])) return
-        releaseBuffers()
+        buffers.close()
         model.resizeInputTensor(name, shape)
         shapes[name] = shape
     }
 
     fun <T> run(vararg values: FloatArray, read: (List<TensorBuffer>) -> T): T {
-        if (inputs.isEmpty()) {
-            // Output allocation applies pending resizes before the input buffers are created.
-            outputs = model.createOutputBuffers()
-            try {
-                inputs = model.createInputBuffers()
-            } catch (error: Throwable) {
-                releaseBuffers()
-                throw error
-            }
-        }
-        values.forEachIndexed { index, value -> inputs[index].writeFloat(value) }
-        model.run(inputs, outputs)
-        return read(outputs)
+        buffers.allocate()
+        return read(buffers.run(values))
     }
 
-    private fun releaseBuffers() {
+    override fun close() {
+        buffers.close()
+        model.close()
+    }
+
+    private companion object {
+        fun options(threads: Int) = CompiledModel.Options(Accelerator.CPU).apply {
+            cpuOptions = CompiledModel.CpuOptions(
+                numThreads = Runtime.getRuntime().availableProcessors().coerceIn(1, threads)
+            )
+        }
+    }
+}
+
+private class ModelBuffers(private val model: CompiledModel) : Closeable {
+    private var inputs = emptyList<TensorBuffer>()
+    private var outputs = emptyList<TensorBuffer>()
+
+    fun allocate(): Boolean {
+        if (inputs.isNotEmpty()) return false
+        // Creating outputs applies pending resizes before LiteRT allocates the inputs.
+        outputs = model.createOutputBuffers()
+        try {
+            inputs = model.createInputBuffers()
+        } catch (error: Throwable) {
+            close()
+            throw error
+        }
+        return true
+    }
+
+    fun run(values: Array<out FloatArray>): List<TensorBuffer> {
+        check(inputs.size == values.size)
+        values.forEachIndexed { index, value -> inputs[index].writeFloat(value) }
+        model.run(inputs, outputs)
+        return outputs
+    }
+
+    override fun close() {
         inputs.forEach(TensorBuffer::close)
         outputs.forEach(TensorBuffer::close)
         inputs = emptyList()
         outputs = emptyList()
-    }
-
-    override fun close() {
-        releaseBuffers()
-        model.close()
     }
 }

@@ -85,7 +85,7 @@ object ViTMatte {
             job.ensureActive()
             matte.copyInto(input, 3 * size + y * inputWidth, y * width, (y + 1) * width)
         }
-        val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
+        val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 6)
         val output = FloatModel(model.file(MODEL), threads).use { session ->
             withCancellableInference { signal ->
                 session.runCancellable(

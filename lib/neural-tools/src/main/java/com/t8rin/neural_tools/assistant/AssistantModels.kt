@@ -44,11 +44,13 @@ import com.google.ai.edge.litertlm.ResponseFormat
 import com.google.ai.edge.litertlm.SamplerConfig
 import com.google.ai.edge.litertlm.ThinkingConfig
 import com.t8rin.imagetoolbox.core.domain.HF_ASSISTANT_PATH
+import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
 import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.ModelFiles
 import com.t8rin.neural_tools.NeuralTool
+import com.t8rin.neural_tools.modelSha256
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -69,7 +71,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
-import java.security.MessageDigest
 import java.text.Normalizer
 import java.util.concurrent.ConcurrentHashMap
 
@@ -214,15 +215,36 @@ class AssistantModels : NeuralTool() {
                 currentCoroutineContext().ensureActive()
                 if (file.name != modelPackage.name) check(file.deleteRecursively())
             }
-            updateState(variant) {
-                ModelState(variant, false, modelPackage.size, 0L, Phase.Downloading, progress = 0f)
+            if (!isInstalled(staging, modelPackage)) {
+                val file = staging.resolve(modelPackage.name)
+                check(!file.exists() || file.delete())
+                updateState(variant) {
+                    ModelState(
+                        variant,
+                        false,
+                        modelPackage.size,
+                        0L,
+                        Phase.Downloading,
+                        progress = 0f
+                    )
+                }
+                onProgress(DownloadProgress(0f, modelPackage.size))
+                downloader.download(
+                    url = "$HF_ORIGIN$HF_ASSISTANT_PATH".replace(
+                        "*", "v1/${variant.id}/${modelPackage.name}?download=true"
+                    ),
+                    destinationPath = file.absolutePath,
+                    onProgress = {
+                        currentCoroutineContext().ensureActive()
+                        val progress = it.currentPercent.coerceIn(0f, 1f)
+                        updateState(variant) { state -> state.copy(progress = progress) }
+                        onProgress(DownloadProgress(progress, modelPackage.size))
+                    }
+                )
+                updateState(variant) { it.copy(phase = Phase.Verifying) }
+                verify(staging, modelPackage)
             }
-            files(variant, staging, modelPackage).download { fraction ->
-                updateState(variant) { it.copy(progress = fraction) }
-                onProgress(DownloadProgress(fraction, modelPackage.size))
-            }
-            updateState(variant) { it.copy(phase = Phase.Verifying) }
-            verify(staging, modelPackage)
+            onProgress(DownloadProgress(1f, modelPackage.size))
             currentCoroutineContext().ensureActive()
             runtimeLock.withLock {
                 if (activeVariant == variant) closeModel()
@@ -728,17 +750,6 @@ class AssistantModels : NeuralTool() {
         verified.clear()
     }
 
-    private fun files(
-        variant: AssistantModel,
-        directory: File,
-        modelPackage: ModelFiles.Model
-    ): ModelFiles = ModelFiles(
-        folder = "v1/${variant.id}",
-        modelPath = HF_ASSISTANT_PATH,
-        models = arrayOf(modelPackage),
-        directoryOverride = directory
-    )
-
     private suspend fun isInstalled(directory: File, modelPackage: ModelFiles.Model): Boolean {
         return try {
             verify(directory, modelPackage)
@@ -787,17 +798,8 @@ class AssistantModels : NeuralTool() {
             verified[key] = signature
             return
         }
-        val digest = MessageDigest.getInstance("SHA-256")
-        file.inputStream().use { input ->
-            val buffer = ByteArray(VERIFY_BUFFER_SIZE)
-            while (true) {
-                currentCoroutineContext().ensureActive()
-                val count = input.read(buffer)
-                if (count < 0) break
-                digest.update(buffer, 0, count)
-            }
-        }
-        check(digest.digest().joinToString("") { "%02x".format(it) } == modelPackage.sha256) {
+        val checksum = file.modelSha256 { currentCoroutineContext().ensureActive() }
+        check(checksum == modelPackage.sha256) {
             "Assistant model checksum mismatch: ${modelPackage.name}"
         }
         verified[key] = signature
@@ -825,7 +827,6 @@ class AssistantModels : NeuralTool() {
 
         private const val TAG = "AssistantInference"
         private val inputLimit = Regex("""maximum number of tokens allowed: (\d+) >=""")
-        private const val VERIFY_BUFFER_SIZE = 1024 * 1024
         private val packageLocks = AssistantModel.entries.associateWith { Mutex() }
         private val downloadJobs = ConcurrentHashMap<AssistantModel, Job>()
         private val verified =

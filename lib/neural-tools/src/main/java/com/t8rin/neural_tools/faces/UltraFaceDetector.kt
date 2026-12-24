@@ -20,7 +20,7 @@ package com.t8rin.neural_tools.faces
 import android.graphics.Bitmap
 import android.graphics.RectF
 import androidx.core.graphics.scale
-import com.t8rin.neural_tools.LiteRtSession
+import com.t8rin.neural_tools.CpuModel
 import com.t8rin.neural_tools.NeuralTool
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -28,10 +28,7 @@ import java.io.Closeable
 
 class UltraFaceDetector : NeuralTool(), Closeable {
 
-    private val session = LiteRtSession(
-        asset = "version-RFB-320.tflite",
-        checksum = "f5458d82cef7258dbde195b6492f44f796bc0e11045097aa7677ad7a8921ed03"
-    )
+    private val session = CpuModel("version-RFB-320.tflite", threads = 4)
 
     suspend fun detect(image: Bitmap, minimumConfidence: Float = 0.7f): List<DetectedFace> {
         val resized = image.scale(320, 240)
@@ -45,7 +42,7 @@ class UltraFaceDetector : NeuralTool(), Closeable {
             input[index * 3 + 2] = ((pixel and 255) - 127f) / 128f
         }
         currentCoroutineContext().ensureActive()
-        val faces = session.run(input)
+        val faces = session.run(input) { it.single().readFloat() }
         check(faces.size == 4420 * 6) { "Unexpected UltraFace output dimensions" }
         val candidates = (faces.indices step 6).mapNotNull { index ->
             val confidence = faces[index + 1]

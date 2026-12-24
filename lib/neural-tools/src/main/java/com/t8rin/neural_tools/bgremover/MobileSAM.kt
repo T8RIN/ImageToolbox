@@ -34,15 +34,13 @@ import kotlin.math.roundToInt
 object MobileSAM : NeuralTool() {
     private const val ENCODER = "mobile_sam_image_encoder.tflite"
     private const val DECODER = "sam_mask_decoder_single.tflite"
-    private const val ENCODER_CHECKSUM =
-        "6f57039ed7705712546ab664468a668bb69da58a2cedbe76d6183d3e8b2beaab"
 
     private val models = ModelFiles(
         "mobile_sam",
         ModelFiles.Model(
             name = ENCODER,
             size = 27_897_172L,
-            sha256 = ENCODER_CHECKSUM
+            sha256 = "6f57039ed7705712546ab664468a668bb69da58a2cedbe76d6183d3e8b2beaab"
         ),
         ModelFiles.Model(
             name = DECODER,
@@ -127,7 +125,7 @@ object MobileSAM : NeuralTool() {
                 }
             }
             cancellation?.throwIfCanceled()
-            embeddings = LiteRtSession(models.file(ENCODER), ENCODER_CHECKSUM).use {
+            embeddings = LiteRtSession(models, ENCODER).use {
                 it.run(buffer)
             }
             cancellation?.throwIfCanceled()

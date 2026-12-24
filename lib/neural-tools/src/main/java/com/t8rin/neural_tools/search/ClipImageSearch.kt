@@ -22,18 +22,15 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import androidx.core.graphics.createBitmap
-import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
-import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.neural_tools.CpuModel
 import com.t8rin.neural_tools.LiteRtSession
+import com.t8rin.neural_tools.ModelFiles
 import com.t8rin.neural_tools.NeuralTool
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.withContext
 import java.io.Closeable
 import java.io.File
-import java.security.MessageDigest
+import java.lang.ref.SoftReference
 
 /**
  * OpenAI CLIP ViT-B/32 visual encoder (MIT), with multilingual DistilBERT text embeddings (Apache-2.0).
@@ -46,118 +43,59 @@ import java.security.MessageDigest
 object ClipImageSearch : NeuralTool() {
     const val TEXT_CONTEXT_LENGTH = ClipTokenizer.CONTEXT_LENGTH
 
-    private val models = listOf(
-        ModelFile(
-            name = "visual_quant.tflite",
-            size = 89_077_512L,
-            sha256 = "370239b45562ef4d167d27264bcfe34ace6712d1cdab557652c296594767b1a8"
-        ),
-        ModelFile(
-            name = "textual_multilingual_quant.tflite",
-            size = 136_728_264L,
-            sha256 = "378868830973be2b9bff7026c3abd9599e5d1965f86d0d8f4b3416c442fe2e34"
-        ),
-        ModelFile(
-            name = "vocab.txt",
-            size = 995_526L,
-            sha256 = "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c"
+    private const val IMAGE = "visual_quant.tflite"
+    private const val TEXT = "textual_multilingual_quant.tflite"
+    private const val VOCABULARY = "vocab.txt"
+
+    private val models by lazy {
+        ModelFiles(
+            "clip",
+            ModelFiles.Model(
+                name = IMAGE,
+                size = 89_077_512L,
+                sha256 = "370239b45562ef4d167d27264bcfe34ace6712d1cdab557652c296594767b1a8"
+            ),
+            ModelFiles.Model(
+                name = TEXT,
+                size = 136_728_264L,
+                sha256 = "378868830973be2b9bff7026c3abd9599e5d1965f86d0d8f4b3416c442fe2e34"
+            ),
+            ModelFiles.Model(
+                name = VOCABULARY,
+                size = 995_526L,
+                sha256 = "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c"
+            ),
+            directoryOverride = File(context.filesDir, "ai_models/clip_search")
         )
-    )
-
-
-    private val directory: File
-        get() = File(context.filesDir, "ai_models/clip_search")
-
-    private val verifiedFiles = mutableMapOf<String, Pair<Long, Long>>()
-
-    fun isDownloaded(): Boolean = models.all { isValid(it, File(directory, it.name)) }
-
-    suspend fun download(
-        onProgress: suspend (Float) -> Unit
-    ) = withContext(Dispatchers.IO) {
-        check(directory.mkdirs() || directory.isDirectory)
-        val totalSize = models.sumOf(ModelFile::size)
-        var completedSize = 0L
-        onProgress(0f)
-
-        models.forEach { model ->
-            currentCoroutineContext().ensureActive()
-            val destination = File(directory, model.name)
-            if (!isValid(model, destination)) {
-                val temporary = File.createTempFile(model.name, ".download", directory)
-                try {
-                    downloader.download(
-                        url = "$HF_ORIGIN$HF_LITERT_PATH".replace(
-                            "*",
-                            "clip/${model.name}?download=true"
-                        ),
-                        destinationPath = temporary.absolutePath,
-                        onProgress = { progress ->
-                            currentCoroutineContext().ensureActive()
-                            val downloaded = progress.currentPercent.coerceIn(0f, 1f) * model.size
-                            onProgress((completedSize + downloaded) / totalSize)
-                        }
-                    )
-                    currentCoroutineContext().ensureActive()
-                    check(
-                        isValid(
-                            model,
-                            temporary
-                        )
-                    ) { "Invalid downloaded CLIP file: ${model.name}" }
-                    currentCoroutineContext().ensureActive()
-                    check(temporary.renameTo(destination)) { "Cannot install CLIP file: ${model.name}" }
-                } finally {
-                    synchronized(verifiedFiles) { verifiedFiles.remove(temporary.absolutePath) }
-                    temporary.delete()
-                }
-            }
-            completedSize += model.size
-            onProgress(completedSize.toFloat() / totalSize)
-        }
     }
 
+    private var tokenizer = SoftReference<ClipTokenizer>(null)
+
+    fun isDownloaded(): Boolean = models.isDownloaded()
+
+    suspend fun download(onProgress: suspend (Float) -> Unit) = models.download(onProgress)
+
     fun deleteModels() {
-        check(!directory.exists() || directory.deleteRecursively()) { "Cannot delete CLIP models" }
-        synchronized(verifiedFiles) { verifiedFiles.clear() }
+        tokenizer.clear()
+        models.delete()
     }
 
     fun openImageEncoder(): ImageEncoder {
         check(isDownloaded()) { "CLIP models are not downloaded" }
-        val model = models.first()
-        return ImageEncoder(LiteRtSession(File(directory, model.name), model.sha256))
+        return ImageEncoder(LiteRtSession(models, IMAGE))
     }
 
     fun openTextEncoder(): TextEncoder {
         check(isDownloaded()) { "CLIP models are not downloaded" }
-        val vocabulary = File(directory, "vocab.txt").useLines { lines ->
-            lines.withIndex().associate { it.value to it.index }
+        val tokenizer = tokenizer.get() ?: models.file(VOCABULARY).useLines { lines ->
+            val vocabulary = HashMap<String, Int>()
+            lines.forEachIndexed { index, token -> vocabulary[token] = index }
+            ClipTokenizer(vocabulary).also { this.tokenizer = SoftReference(it) }
         }
-        val tokenizer = ClipTokenizer(vocabulary)
         return TextEncoder(
-            CpuModel(File(directory, "textual_multilingual_quant.tflite"), threads = 4),
-            tokenizer
+            session = CpuModel(models.file(TEXT), threads = 4),
+            tokenizer = tokenizer
         )
-    }
-
-    private fun isValid(model: ModelFile, file: File): Boolean {
-        if (!file.isFile || file.length() != model.size) return false
-        val stamp = file.length() to file.lastModified()
-        synchronized(verifiedFiles) {
-            if (verifiedFiles[file.absolutePath] == stamp) return true
-        }
-        val digest = MessageDigest.getInstance("SHA-256")
-        file.inputStream().buffered().use { input ->
-            val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-            var size = input.read(buffer)
-            while (size >= 0) {
-                digest.update(buffer, 0, size)
-                size = input.read(buffer)
-            }
-        }
-        val valid = digest.digest().joinToString("") { "%02x".format(it) } == model.sha256
-        if (valid) synchronized(verifiedFiles) { verifiedFiles[file.absolutePath] = stamp }
-        return valid
     }
 
     class ImageEncoder internal constructor(
@@ -226,10 +164,4 @@ object ClipImageSearch : NeuralTool() {
 
         override fun close() = session.close()
     }
-
-    private data class ModelFile(
-        val name: String,
-        val size: Long,
-        val sha256: String
-    )
 }

@@ -35,7 +35,8 @@ internal object YoloSegRemover : GenericBackgroundRemover(
         cancellation: CancellationSignal?
     ): Bitmap {
         cancellation?.throwIfCanceled()
-        val resized = image.scale(trainedSize!!, trainedSize)
+        val size = requireNotNull(trainedSize)
+        val resized = image.scale(size, size)
         val output = try {
             runLiteRt(resized)
         } finally {
@@ -45,6 +46,7 @@ internal object YoloSegRemover : GenericBackgroundRemover(
         cancellation?.throwIfCanceled()
         val resultMask = processSegmentation(
             output = output,
+            trainedSize = size,
             width = image.width,
             height = image.height
         )
@@ -56,7 +58,7 @@ internal object YoloSegRemover : GenericBackgroundRemover(
         }
     }
 
-    private data class Detection(
+    private class Detection(
         val cx: Float,
         val cy: Float,
         val w: Float,
@@ -64,38 +66,11 @@ internal object YoloSegRemover : GenericBackgroundRemover(
         val score: Float,
         val classId: Int,
         val coeffs: FloatArray
-    ) {
-        override fun equals(other: Any?): Boolean {
-            if (this === other) return true
-            if (javaClass != other?.javaClass) return false
-
-            other as Detection
-
-            if (cx != other.cx) return false
-            if (cy != other.cy) return false
-            if (w != other.w) return false
-            if (h != other.h) return false
-            if (score != other.score) return false
-            if (classId != other.classId) return false
-            if (!coeffs.contentEquals(other.coeffs)) return false
-
-            return true
-        }
-
-        override fun hashCode(): Int {
-            var result = cx.hashCode()
-            result = 31 * result + cy.hashCode()
-            result = 31 * result + w.hashCode()
-            result = 31 * result + h.hashCode()
-            result = 31 * result + score.hashCode()
-            result = 31 * result + classId
-            result = 31 * result + coeffs.contentHashCode()
-            return result
-        }
-    }
+    )
 
     private fun processSegmentation(
         output: FloatArray,
+        trainedSize: Int,
         width: Int,
         height: Int
     ): Bitmap {
@@ -134,12 +109,12 @@ internal object YoloSegRemover : GenericBackgroundRemover(
             )
         }
 
-        val selected = nms(candidates, 0.5f).take(8)
+        val selected = nms(candidates, iouThreshold = 0.5f, limit = 8)
 
         val mask = FloatArray(protoW * protoH)
 
         selected.forEach { d ->
-            val left = ((d.cx - d.w / 2f) / trainedSize!! * protoW)
+            val left = ((d.cx - d.w / 2f) / trainedSize * protoW)
                 .toInt()
                 .coerceIn(0, protoW - 1)
 
@@ -200,24 +175,15 @@ internal object YoloSegRemover : GenericBackgroundRemover(
 
     private fun nms(
         detections: List<Detection>,
-        iouThreshold: Float
-    ): List<Detection> {
-        val sorted = detections
-            .sortedByDescending { it.score }
-            .toMutableList()
-
-        val result = mutableListOf<Detection>()
-
-        while (sorted.isNotEmpty()) {
-            val best = sorted.removeAt(0)
-            result += best
-
-            sorted.removeAll {
-                it.classId == best.classId && iou(best, it) > iouThreshold
+        iouThreshold: Float,
+        limit: Int
+    ): List<Detection> = buildList {
+        for (candidate in detections.sortedByDescending { it.score }) {
+            if (none { it.classId == candidate.classId && iou(candidate, it) > iouThreshold }) {
+                add(candidate)
+                if (size == limit) break
             }
         }
-
-        return result
     }
 
     private fun iou(a: Detection, b: Detection): Float {

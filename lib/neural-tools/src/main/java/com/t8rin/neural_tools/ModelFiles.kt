@@ -32,12 +32,12 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.security.MessageDigest
+import java.util.concurrent.ConcurrentHashMap
 
 internal class ModelFiles(
     private val folder: String,
     private vararg val models: Model,
     private val directoryOverride: File? = null,
-    private val modelPath: String = HF_LITERT_PATH,
     override val name: String = folder
 ) : NeuralTool(), DownloadableModel {
 
@@ -51,10 +51,10 @@ internal class ModelFiles(
     override val fileCount get() = models.size
     override val totalSize = models.sumOf(Model::size)
     private val lock = Mutex()
-    private val verified = mutableMapOf<String, Pair<Long, Long>>()
+    private val verified = ConcurrentHashMap<Model, Long>()
 
     private val modelUrl: String
-        get() = "$HF_ORIGIN$modelPath"
+        get() = "$HF_ORIGIN$HF_LITERT_PATH"
 
     override val pointerLink: String
         get() = if (models.size == 1) {
@@ -79,26 +79,18 @@ internal class ModelFiles(
 
     fun file(name: String) = File(directory, name)
 
-    fun isDownloaded(): Boolean = models.all { isValid(it, file(it.name)) }
+    fun model(name: String): Model = models.single { it.name == name }
 
-    private fun isValid(model: Model, file: File): Boolean {
+    fun isDownloaded(): Boolean = models.all(::isValid)
+
+    fun isValid(model: Model): Boolean {
+        val file = file(model.name)
         if (!file.isFile || file.length() != model.size) return false
-        val signature = file.length() to file.lastModified()
-        synchronized(verified) {
-            if (verified[file.absolutePath] == signature) return true
-        }
-        val digest = MessageDigest.getInstance("SHA-256")
-        file.inputStream().buffered().use { input ->
-            val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-            var count = input.read(buffer)
-            while (count >= 0) {
-                digest.update(buffer, 0, count)
-                count = input.read(buffer)
-            }
-        }
-        val matches = digest.digest().joinToString("") { "%02x".format(it) } == model.sha256
-        if (matches) synchronized(verified) { verified[file.absolutePath] = signature }
-        return matches
+        val modified = file.lastModified()
+        if (verified[model] == modified) return true
+        if (file.modelSha256() != model.sha256) return false
+        verified[model] = modified
+        return true
     }
 
     override suspend fun download(
@@ -110,8 +102,7 @@ internal class ModelFiles(
             onProgress(0f)
             models.forEach { model ->
                 currentCoroutineContext().ensureActive()
-                val destination = file(model.name)
-                if (!isValid(model, destination)) {
+                if (!isValid(model)) {
                     val temporary = File.createTempFile(model.name, ".download", directory)
                     try {
                         downloader.download(
@@ -124,12 +115,16 @@ internal class ModelFiles(
                             }
                         )
                         currentCoroutineContext().ensureActive()
-                        check(isValid(model, temporary)) { "Invalid model: ${model.name}" }
+                        val checksum =
+                            temporary.modelSha256 { currentCoroutineContext().ensureActive() }
+                        check(temporary.length() == model.size && checksum == model.sha256) {
+                            "Invalid model: ${model.name}"
+                        }
                         currentCoroutineContext().ensureActive()
-                        check(temporary.renameTo(destination)) { "Cannot install model: ${model.name}" }
+                        install(model, temporary)
                         updateMissingSize()
                     } finally {
-                        discardTemporaryFile(temporary)
+                        temporary.delete()
                     }
                 }
                 completedSize += model.size
@@ -145,35 +140,34 @@ internal class ModelFiles(
             val files = mutableListOf<File>()
             try {
                 val maxSize = models.maxOf(Model::size)
+                val imported = mutableMapOf<Model, File>()
                 for (uri in uris) {
                     val temporary = File.createTempFile("model_", ".tmp", directory)
                     files += temporary
-                    copyModel(uri, temporary, maxSize)
+                    val model = copyModel(uri, temporary, maxSize)
+                    require(model !in imported) { "The same model file was selected twice" }
+                    imported[model] = temporary
                 }
-                val imported = files.associateBy { temporary ->
-                    models.singleOrNull { isValid(it, temporary) }
-                        ?: error("This is not a compatible $name model")
-                }
-                require(imported.size == files.size) { "The same model file was selected twice" }
-                val missing = models.filter { it !in imported && !isValid(it, file(it.name)) }
+                val missing = models.filter { it !in imported && !isValid(it) }
                 require(missing.isEmpty()) { "Missing model files: ${missing.joinToString { it.name }}" }
                 currentCoroutineContext().ensureActive()
                 imported.forEach { [model, temporary] ->
-                    check(temporary.renameTo(file(model.name))) { "Cannot install model: ${model.name}" }
+                    install(model, temporary)
                 }
             } finally {
-                files.forEach(::discardTemporaryFile)
+                files.forEach(File::delete)
                 updateMissingSize()
             }
         }
     }
 
-    private fun discardTemporaryFile(file: File) {
-        synchronized(verified) { verified.remove(file.absolutePath) }
-        file.delete()
+    private fun install(model: Model, temporary: File) {
+        val destination = file(model.name)
+        check(temporary.renameTo(destination)) { "Cannot install model: ${model.name}" }
+        verified[model] = destination.lastModified()
     }
 
-    private suspend fun copyModel(uri: String, temporary: File, maxSize: Long) {
+    private suspend fun copyModel(uri: String, temporary: File, maxSize: Long): Model {
         val source = uri.toUri()
         val extension = source.filename(context)?.substringAfterLast('.')
         require(
@@ -181,10 +175,11 @@ internal class ModelFiles(
         ) { "Select a compatible $name model file" }
         val input =
             context.contentResolver.openInputStream(source) ?: error("Unable to open model file")
+        val digest = MessageDigest.getInstance("SHA-256")
+        var size = 0L
         input.use {
             temporary.outputStream().use { output ->
-                val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-                var size = 0L
+                val buffer = ByteArray(256 * 1024)
                 while (true) {
                     currentCoroutineContext().ensureActive()
                     val count = input.read(buffer)
@@ -192,9 +187,13 @@ internal class ModelFiles(
                     size += count
                     require(size <= maxSize) { "This is not a compatible $name model" }
                     output.write(buffer, 0, count)
+                    digest.update(buffer, 0, count)
                 }
             }
         }
+        val checksum = digest.digest().toHexString()
+        return models.singleOrNull { it.size == size && it.sha256 == checksum }
+            ?: error("This is not a compatible $name model")
     }
 
     override suspend fun deleteModel() = withContext(Dispatchers.IO) {
@@ -203,7 +202,24 @@ internal class ModelFiles(
 
     fun delete() {
         check(!directory.exists() || directory.deleteRecursively())
-        synchronized(verified) { verified.clear() }
+        verified.clear()
         updateMissingSize()
     }
+}
+
+fun File.isValidModel(expectedSize: Long, expectedChecksum: String): Boolean =
+    isFile && length() == expectedSize && modelSha256() == expectedChecksum
+
+internal inline fun File.modelSha256(checkCancelled: () -> Unit = {}): String {
+    val digest = MessageDigest.getInstance("SHA-256")
+    inputStream().use { input ->
+        val buffer = ByteArray(256 * 1024)
+        while (true) {
+            checkCancelled()
+            val count = input.read(buffer)
+            if (count < 0) break
+            digest.update(buffer, 0, count)
+        }
+    }
+    return digest.digest().toHexString()
 }

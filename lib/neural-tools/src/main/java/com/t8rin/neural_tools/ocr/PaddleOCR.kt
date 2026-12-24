@@ -32,7 +32,9 @@ import com.t8rin.litert.FloatModel
 import com.t8rin.neural_tools.CpuModel
 import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.NeuralTool
+import com.t8rin.neural_tools.modelSha256
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -148,11 +150,12 @@ object PaddleOCR : NeuralTool() {
 
     fun isModelDownloaded(model: Model = Model.CJK): Boolean = modelFiles(model) != null
 
-    fun checkModel(model: Model = Model.CJK): Boolean =
-        (modelFiles(model) != null).also { downloaded ->
-            _isDownloaded.update { downloaded }
-            if (!downloaded) close()
-        }
+    fun checkModel(model: Model = Model.CJK): Boolean = checkedFiles(model) != null
+
+    private fun checkedFiles(model: Model): ModelFiles? = modelFiles(model).also { files ->
+        _isDownloaded.value = files != null
+        if (files == null) close()
+    }
 
     fun deleteModel(model: Model) {
         if (processorModel == model) close()
@@ -177,7 +180,7 @@ object PaddleOCR : NeuralTool() {
                 destinationPath = zipFile.absolutePath,
                 onProgress = { send(it) }
             )
-            check(zipFile.inputStream().use { it.sha256() } == model.checksum) {
+            check(zipFile.modelSha256 { ensureActive() } == model.checksum) {
                 "Invalid PaddleOCR archive"
             }
             unzipModels(zipFile, targetDirectory)
@@ -192,12 +195,9 @@ object PaddleOCR : NeuralTool() {
         image: Bitmap,
         model: Model = Model.CJK
     ): PaddleOCRResult? {
-        if (!checkModel(model)) return null
-
-        val files = modelFiles(model) ?: return null
-        val ocrProcessor =
-            processor?.takeIf { processorModel == model } ?: OcrProcessor(files).also {
-            close()
+        val files = checkedFiles(model) ?: return null
+        if (processorModel != model) close()
+        val ocrProcessor = processor ?: OcrProcessor(files, model).also {
             processor = it
             processorModel = model
         }
@@ -309,7 +309,8 @@ private fun String.escapeHocr(): String = buildString {
 }
 
 private class OcrProcessor(
-    modelFiles: ModelFiles
+    modelFiles: ModelFiles,
+    model: PaddleOCR.Model
 ) {
 
     private val characterDict = modelFiles.dictionaryFile.inputStream().use { stream ->
@@ -318,18 +319,24 @@ private class OcrProcessor(
         }.let { listOf("blank") + it }
     }
 
-    private val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
-    private val detectionSession = FloatModel(modelFiles.detectionModel, threads)
+    private val processors = Runtime.getRuntime().availableProcessors()
+    private val detectionSession = FloatModel(
+        modelFiles.detectionModel,
+        processors.coerceAtMost(if (model == PaddleOCR.Model.UniversalV6) 6 else 4)
+    )
     private val recognitionSession: CpuModel
     private val classificationSession: Interpreter
 
     init {
         try {
-            recognitionSession = CpuModel(modelFiles.recognitionModel, threads)
+            recognitionSession = CpuModel(
+                modelFiles.recognitionModel,
+                threads = if (model == PaddleOCR.Model.Devanagari) 6 else 4
+            )
             try {
                 classificationSession = Interpreter(
                     modelFiles.classificationModel,
-                    Interpreter.Options().setNumThreads(threads)
+                    Interpreter.Options().setNumThreads(processors.coerceAtMost(4))
                 )
             } catch (throwable: Throwable) {
                 recognitionSession.close()
