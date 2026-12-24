@@ -435,71 +435,28 @@ class AiToolsComponent @AssistedInject internal constructor(
         oneTimeSaveLocationUri: String?
     ) {
         savingJob = trackProgress {
-            if (selectedModel.value?.isStyleTransfer == true && params.auxiliaryImage == null) {
-                AppToastHost.showFailureToast(getString(R.string.style_image_not_selected))
-                return@trackProgress
-            }
-            if (selectedModel.value?.isStyleTransfer == true) aiToolsRepository.cleanup()
-            ensureAlphaOutput()
-            yield()
-            _saveProgress.update {
-                NeuralSaveProgress(
-                    doneImages = 0,
-                    totalImages = uris.orEmpty().size,
-                    doneChunks = 0,
-                    totalChunks = 0
-                )
-            }
+            if (!startProcessing()) return@trackProgress
 
             val results = mutableListOf<SaveResult>()
             try {
-                aiToolsRepository.prepareModel(params)
-                uris?.forEach { uri ->
-                    runSuspendCatching {
-                        val [image, imageInfo] = imageGetter.getImage(uri.toString())
-                            ?: return@runSuspendCatching null
-
-                        aiToolsRepository.processImage(
-                            image = image,
-                            listener = aiProgressListener,
-                            params = params
-                        )?.let {
-                            it to imageInfo.copy(
-                                width = it.width,
-                                height = it.height,
+                processImages(
+                    onFailure = { results.add(SaveResult.Error.Exception(it)) }
+                ) { uri, image, imageInfo ->
+                    results.add(
+                        fileController.save(
+                            ImageSaveTarget(
+                                imageInfo = imageInfo,
                                 originalUri = uri.toString(),
-                                imageFormat = imageFormat ?: imageInfo.imageFormat
-                            )
-                        }
-                    }.onFailure {
-                        results.add(
-                            SaveResult.Error.Exception(it)
+                                sequenceNumber = _saveProgress.value?.doneImages?.plus(1),
+                                data = imageCompressor.compressAndTransform(
+                                    image = image,
+                                    imageInfo = imageInfo
+                                )
+                            ),
+                            keepOriginalMetadata = false,
+                            oneTimeSaveLocationUri = oneTimeSaveLocationUri
                         )
-                    }.getOrNull()?.let { [image, imageInfo] ->
-                        results.add(
-                            fileController.save(
-                                ImageSaveTarget(
-                                    imageInfo = imageInfo,
-                                    originalUri = uri.toString(),
-                                    sequenceNumber = _saveProgress.value?.doneImages?.plus(1),
-                                    data = imageCompressor.compressAndTransform(
-                                        image = image,
-                                        imageInfo = imageInfo
-                                    )
-                                ),
-                                keepOriginalMetadata = false,
-                                oneTimeSaveLocationUri = oneTimeSaveLocationUri
-                            )
-                        )
-                    }
-
-                    _saveProgress.updateNotNull {
-                        it.copy(
-                            doneImages = it.doneImages + 1,
-                            doneChunks = 0,
-                            totalChunks = 0
-                        )
-                    }
+                    )
                 }
                 parseSaveResults(results.onSuccess(::registerSave))
             } finally {
@@ -585,61 +542,71 @@ class AiToolsComponent @AssistedInject internal constructor(
     private suspend fun processImagesToCache(
         onCached: (originalUri: Uri, cachedUri: Uri, imageInfo: ImageInfo) -> Unit
     ) {
-        if (selectedModel.value?.isStyleTransfer == true && params.auxiliaryImage == null) {
-            AppToastHost.showFailureToast(getString(R.string.style_image_not_selected))
-            return
-        }
-        if (selectedModel.value?.isStyleTransfer == true) aiToolsRepository.cleanup()
-        ensureAlphaOutput()
-        yield()
-        _saveProgress.update {
-            NeuralSaveProgress(
-                doneImages = 0,
-                totalImages = uris.orEmpty().size,
-                doneChunks = 0,
-                totalChunks = 0
-            )
-        }
+        if (!startProcessing()) return
 
         try {
-            aiToolsRepository.prepareModel(params)
-            uris?.forEach { uri ->
-                runSuspendCatching {
-                    val [image, imageInfo] = imageGetter.getImage(uri.toString())
-                        ?: return@runSuspendCatching null
-
-                    aiToolsRepository.processImage(
-                        image = image,
-                        listener = aiProgressListener,
-                        params = params
-                    )?.let {
-                        it to imageInfo.copy(
-                            width = it.width,
-                            height = it.height,
-                            originalUri = uri.toString(),
-                            imageFormat = imageFormat ?: imageInfo.imageFormat
-                        )
-                    }
-                }.onFailure(AppToastHost::showFailureToast)
-                    .getOrNull()?.let { [image, imageInfo] ->
-                        shareProvider.cacheImage(
-                            image = image,
-                            imageInfo = imageInfo
-                        )?.let { cachedUri ->
-                            onCached(uri, cachedUri.toUri(), imageInfo)
-                        }
-                    }
-
-                _saveProgress.updateNotNull {
-                    it.copy(
-                        doneImages = it.doneImages + 1,
-                        doneChunks = 0,
-                        totalChunks = 0
-                    )
-                }
+            processImages(onFailure = AppToastHost::showFailureToast) { uri, image, imageInfo ->
+                shareProvider.cacheImage(
+                    image = image,
+                    imageInfo = imageInfo
+                )?.let { cachedUri -> onCached(uri, cachedUri.toUri(), imageInfo) }
             }
         } finally {
             finishProcessing()
+        }
+    }
+
+    private suspend fun startProcessing(): Boolean {
+        if (selectedModel.value?.isStyleTransfer == true) {
+            if (params.auxiliaryImage == null) {
+                AppToastHost.showFailureToast(getString(R.string.style_image_not_selected))
+                return false
+            }
+            aiToolsRepository.cleanup()
+        }
+        ensureAlphaOutput()
+        yield()
+        _saveProgress.value = NeuralSaveProgress(
+            doneImages = 0,
+            totalImages = uris.orEmpty().size,
+            doneChunks = 0,
+            totalChunks = 0
+        )
+        return true
+    }
+
+    private suspend fun processImages(
+        onFailure: (Throwable) -> Unit,
+        onProcessed: suspend (Uri, Bitmap, ImageInfo) -> Unit
+    ) {
+        aiToolsRepository.prepareModel(params)
+        uris?.forEach { uri ->
+            runSuspendCatching {
+                val [image, info] = imageGetter.getImage(uri.toString())
+                    ?: return@runSuspendCatching null
+                val result = aiToolsRepository.processImage(
+                    image = image,
+                    listener = aiProgressListener,
+                    params = params
+                ) ?: return@runSuspendCatching null
+
+                result to info.copy(
+                    width = result.width,
+                    height = result.height,
+                    originalUri = uri.toString(),
+                    imageFormat = imageFormat ?: info.imageFormat
+                )
+            }.onFailure(onFailure).getOrNull()?.let { [image, info] ->
+                onProcessed(uri, image, info)
+            }
+
+            _saveProgress.updateNotNull {
+                it.copy(
+                    doneImages = it.doneImages + 1,
+                    doneChunks = 0,
+                    totalChunks = 0
+                )
+            }
         }
     }
 

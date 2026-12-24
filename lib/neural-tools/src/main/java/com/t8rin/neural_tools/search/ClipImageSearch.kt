@@ -57,8 +57,8 @@ object ClipImageSearch : NeuralTool() {
             ),
             ModelFiles.Model(
                 name = TEXT,
-                size = 137_187_424L,
-                sha256 = "6cd0facc7bb2968becb5ec19dcb7c87a02caa61139fb4ee7ab4c9db445ab175c"
+                size = 137_186_120L,
+                sha256 = "2fb4b8c0e06a60eecab1910a2c7c397d29b9c3f349173d8cce3519e40b69df34"
             ),
             ModelFiles.Model(
                 name = VOCABULARY,

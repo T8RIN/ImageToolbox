@@ -18,13 +18,13 @@
 package com.t8rin.imagetoolbox.feature.ai_tools.data
 
 import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
 import android.os.Build
+import androidx.core.graphics.applyCanvas
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
@@ -72,11 +72,8 @@ internal class AiProcessor @Inject constructor(
     ): Bitmap? = withContext(defaultDispatcher) {
         service.track {
             val info = ModelInfo(
-                strength = params.strength,
-                chunkSize = params.chunkSize,
-                overlap = params.overlap,
                 model = model,
-                disableChunking = !params.enableChunking,
+                params = params,
                 tensors = tensors
             )
             val started = System.nanoTime()
@@ -111,8 +108,8 @@ internal class AiProcessor @Inject constructor(
             else -> source
         }
 
-        return try {
-            val result = processTiles(
+        val result = try {
+            processTiles(
                 source = workingCopy,
                 session = session,
                 info = info,
@@ -120,22 +117,23 @@ internal class AiProcessor @Inject constructor(
                 preserveAlpha = ratio == 1f && workingCopy.hasAlpha(),
                 listener = listener
             )
-            if (ratio == 1f) result else try {
-                val bounds = Rect(0, 0, source.width, source.height)
-                createBitmap(source.width, source.height).apply {
-                    val canvas = Canvas(this)
-                    val paint = Paint(Paint.FILTER_BITMAP_FLAG)
-                    canvas.drawBitmap(result, null, bounds, paint)
-                    if (source.hasAlpha()) {
-                        paint.xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
-                        canvas.drawBitmap(source, null, bounds, paint)
-                    }
-                }
-            } finally {
-                result.recycle()
-            }
         } finally {
             if (workingCopy !== source) workingCopy.recycle()
+        }
+        if (ratio == 1f) return result
+
+        return try {
+            val bounds = Rect(0, 0, source.width, source.height)
+            createBitmap(source.width, source.height).applyCanvas {
+                val paint = Paint(Paint.FILTER_BITMAP_FLAG)
+                drawBitmap(result, null, bounds, paint)
+                if (source.hasAlpha()) {
+                    paint.xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
+                    drawBitmap(source, null, bounds, paint)
+                }
+            }
+        } finally {
+            result.recycle()
         }
     }
 

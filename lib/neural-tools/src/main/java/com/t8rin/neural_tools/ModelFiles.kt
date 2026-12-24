@@ -23,6 +23,7 @@ import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
 import com.t8rin.imagetoolbox.core.utils.filename
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -101,33 +102,40 @@ internal class ModelFiles(
             models.forEach { model ->
                 currentCoroutineContext().ensureActive()
                 if (!isValid(model)) {
-                    val temporary = File.createTempFile(model.name, ".download", directory)
-                    try {
-                        downloader.download(
-                            url = modelUrl.replace("*", "$folder/${model.name}?download=true"),
-                            destinationPath = temporary.absolutePath,
-                            onProgress = {
-                                currentCoroutineContext().ensureActive()
-                                val downloaded = it.currentPercent.coerceIn(0f, 1f) * model.size
-                                onProgress((completedSize + downloaded) / totalSize)
-                            }
-                        )
-                        currentCoroutineContext().ensureActive()
-                        val checksum =
-                            temporary.modelSha256 { currentCoroutineContext().ensureActive() }
-                        check(temporary.length() == model.size && checksum == model.sha256) {
-                            "Invalid model: ${model.name}"
-                        }
-                        currentCoroutineContext().ensureActive()
-                        install(model, temporary)
-                        updateMissingSize()
-                    } finally {
-                        temporary.delete()
+                    downloadModel(model) { downloaded ->
+                        onProgress((completedSize + downloaded) / totalSize)
                     }
                 }
                 completedSize += model.size
                 onProgress(completedSize.toFloat() / totalSize)
             }
+        }
+    }
+
+    private suspend fun downloadModel(
+        model: Model,
+        onBytesDownloaded: suspend (Float) -> Unit
+    ) = coroutineScope {
+        val temporary = File.createTempFile(model.name, ".download", directory)
+        try {
+            downloader.download(
+                url = modelUrl.replace("*", "$folder/${model.name}?download=true"),
+                destinationPath = temporary.absolutePath,
+                onProgress = {
+                    currentCoroutineContext().ensureActive()
+                    onBytesDownloaded(it.currentPercent.coerceIn(0f, 1f) * model.size)
+                }
+            )
+            currentCoroutineContext().ensureActive()
+            val checksum = temporary.modelSha256 { currentCoroutineContext().ensureActive() }
+            check(temporary.length() == model.size && checksum == model.sha256) {
+                "Invalid model: ${model.name}"
+            }
+            currentCoroutineContext().ensureActive()
+            install(model, temporary)
+            updateMissingSize()
+        } finally {
+            temporary.delete()
         }
     }
 

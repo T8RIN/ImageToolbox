@@ -389,13 +389,10 @@ internal class AndroidAiToolsRepository @Inject constructor(
     ): Bitmap? = withContext(defaultDispatcher) {
         "start processing".makeLog()
 
-        val model = selectedModel.value
-
-        when {
-            model == null -> return@withContext listener.failedSession()
-
-            model.diffusion != null -> processImage {
-                withClosedSession {
+        val model = selectedModel.value ?: return@withContext listener.failedSession()
+        processImage {
+            when {
+                model.diffusion != null -> withClosedSession {
                     StableDiffusionProcessor.outpaint(
                         model = model.diffusion,
                         params = params.diffusion.params,
@@ -406,138 +403,95 @@ internal class AndroidAiToolsRepository @Inject constructor(
                         onProgress = listener.withNotificationProgress()::onProgress
                     )
                 }
-            }
 
-            model.type == NeuralModel.Type.REMOVE_BG -> {
-                processImage {
-                    withClosedSession {
-                        withCancellableInference(
-                            onCancellation = Bitmap::recycle
-                        ) { cancellation ->
-                            model.asBgRemover()?.removeBackground(
-                                image = image,
-                                cancellation = cancellation
-                            )!!
-                        }.healAlpha(image)
+                model.type == NeuralModel.Type.REMOVE_BG -> withClosedSession {
+                    withCancellableInference(
+                        onCancellation = Bitmap::recycle
+                    ) { cancellation ->
+                        model.asBgRemover()?.removeBackground(
+                            image = image,
+                            cancellation = cancellation
+                        )!!
+                    }.healAlpha(image)
+                }
+
+                model.isWatermarkRemover || model.isScratchRemoval -> withClosedSession {
+                    val remove = if (model.isScratchRemoval) {
+                        ScratchRemovalProcessor::removeScratches
+                    } else {
+                        WatermarkRemoverProcessor::removeWatermark
+                    }
+                    listener.onProgress(0, 2)
+                    LaMaProcessor.runCancellable { cancellation ->
+                        remove(image, { listener.onProgress(1, 2) }, cancellation)
+                    } ?: run {
+                        listener.onError(getString(R.string.processing_failed))
+                        null
                     }
                 }
-            }
 
-            model.isWatermarkRemover || model.isScratchRemoval -> {
-                val remove = if (model.isScratchRemoval) {
-                    ScratchRemovalProcessor::removeScratches
-                } else {
-                    WatermarkRemoverProcessor::removeWatermark
-                }
-
-                processImage {
-                    withClosedSession {
-                        listener.onProgress(0, 2)
-                        LaMaProcessor.runCancellable { cancellation ->
-                            remove(image, { listener.onProgress(1, 2) }, cancellation)
-                        } ?: run {
-                            listener.onError(getString(R.string.processing_failed))
-                            null
-                        }
-                    }
-                }
-            }
-
-            model.isFaceRestoration -> {
-                processImage {
-                    keepAliveService.track(
-                        action = {
-                            faceRestoreProcessor.process(
-                                source = image,
-                                session = model.session(),
-                                strength = params.strength,
-                                listener = listener.withNotificationProgress()
-                            )
-                        }
-                    )
-                }
-            }
-
-            model.isDocShadow -> {
-                processImage {
-                    keepAliveService.track(
-                        action = {
-                            listener.onProgress(0, 1)
-                            docShadowProcessor.process(image, model.session()).also {
-                                listener.onProgress(1, 1)
-                            }
-                        }
-                    )
-                }
-            }
-
-            model.isUvDocUnwarper -> {
-                processImage {
-                    keepAliveService.track(
-                        action = {
-                            listener.onProgress(0, 1)
-                            UvDocUnwarper.unwarp(
-                                image = image,
-                                session = model.session()
-                            )?.also {
-                                listener.onProgress(1, 1)
-                            } ?: run {
-                                listener.onError(getString(R.string.processing_failed))
-                                null
-                            }
-                        }
-                    )
-                }
-            }
-
-            model.type == NeuralModel.Type.DEPTH -> {
-                processImage {
-                    depthProcessor.process(
-                        getSession = { model.session() },
-                        model = model,
+                model.isFaceRestoration -> keepAliveService.track {
+                    faceRestoreProcessor.process(
                         source = image,
+                        session = model.session(),
+                        strength = params.strength,
+                        listener = listener.withNotificationProgress()
+                    )
+                }
+
+                model.isDocShadow -> keepAliveService.track {
+                    listener.onProgress(0, 1)
+                    docShadowProcessor.process(image, model.session()).also {
+                        listener.onProgress(1, 1)
+                    }
+                }
+
+                model.isUvDocUnwarper -> keepAliveService.track {
+                    listener.onProgress(0, 1)
+                    UvDocUnwarper.unwarp(
+                        image = image,
+                        session = model.session()
+                    )?.also {
+                        listener.onProgress(1, 1)
+                    } ?: run {
+                        listener.onError(getString(R.string.processing_failed))
+                        null
+                    }
+                }
+
+                model.type == NeuralModel.Type.DEPTH -> depthProcessor.process(
+                    getSession = { model.session() },
+                    model = model,
+                    source = image,
+                    params = params,
+                    listener = listener
+                )
+
+                model.isOptimizationStyleTransfer -> withClosedSession {
+                    optimizationStyleTransferProcessor.process(
+                        content = image,
+                        params = params,
+                        listener = listener.withNotificationProgress()
+                    )
+                }
+
+                model.isStyleTransfer -> withClosedSession {
+                    styleTransferProcessor.process(
+                        content = image,
+                        model = model,
                         params = params,
                         listener = listener
                     )
                 }
-            }
 
-            model.isOptimizationStyleTransfer -> {
-                processImage {
-                    withClosedSession {
-                        optimizationStyleTransferProcessor.process(
-                            content = image,
-                            params = params,
-                            listener = listener.withNotificationProgress()
-                        )
-                    }
-                }
-            }
-
-            model.isStyleTransfer -> {
-                processImage {
-                    withClosedSession {
-                        styleTransferProcessor.process(
-                            content = image,
-                            model = model,
-                            params = params,
-                            listener = listener
-                        )
-                    }
-                }
-            }
-
-            else -> {
-                processImage {
-                    processor.processImage(
-                        session = model.session(params.parallelWorkers),
-                        tensors = if (model.isImported) ImageTensor.read(model.file) else null,
-                        inputBitmap = image,
-                        params = params,
-                        listener = listener,
-                        model = model
-                    )
-                }
+                else -> processor.processImage(
+                    session = model.session(params.parallelWorkers),
+                    tensors = if (model.isImported) ImageTensor.read(model.file) else null,
+                    inputBitmap = image,
+                    params = params,
+                    listener = listener,
+                    model = model
+                )
             }
         }
     }
@@ -565,14 +519,11 @@ internal class AndroidAiToolsRepository @Inject constructor(
         }
     }
 
-    private suspend fun withClosedSession(function: suspend () -> Bitmap?): Bitmap? {
+    private suspend fun withClosedSession(
+        action: suspend KeepAliveService.() -> Bitmap?
+    ): Bitmap? {
         closeSession()
-
-        return keepAliveService.track(
-            action = {
-                function()
-            }
-        )
+        return keepAliveService.track(action = action)
     }
 
     private fun <T> AiProgressListener.failedSession(): T? = null.also {

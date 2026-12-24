@@ -22,6 +22,18 @@ import android.graphics.Color
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
+internal fun Bitmap.toRgbInput(): FloatArray {
+    val pixels = IntArray(width * height)
+    getPixels(pixels, 0, width, 0, 0, width, height)
+    val input = FloatArray(pixels.size * 3)
+    pixels.forEachIndexed { index, color ->
+        input[index * 3] = Color.red(color) / 255f
+        input[index * 3 + 1] = Color.green(color) / 255f
+        input[index * 3 + 2] = Color.blue(color) / 255f
+    }
+    return input
+}
+
 internal suspend fun Bitmap.rgbPlanes(): FloatArray =
     FloatArray(width * height * 3).also { writeRgbPlanes(it) }
 

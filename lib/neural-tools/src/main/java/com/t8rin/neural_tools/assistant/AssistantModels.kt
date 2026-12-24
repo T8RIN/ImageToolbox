@@ -288,7 +288,7 @@ class AssistantModels : NeuralTool() {
             recover(variant, AssistantModelFiles[variant])
         }
         check(installed) { "Assistant model files are missing or invalid" }
-        action()
+        runtimeLock.withLock { action() }
     }
 
     suspend fun prepare(
@@ -298,31 +298,31 @@ class AssistantModels : NeuralTool() {
     ) = withContext(Dispatchers.Default) {
         check(isSupported()) { unsupportedReason.orEmpty() }
         withInstalledModel(variant) {
-            runtimeLock.withLock {
-                if (prefix != null && variant == AssistantModel.Max && activeVariant != variant &&
-                    (!useGpu() || gpuModality(variant, AssistantModelFiles[variant].size) == null)
-                ) return@withContext
+            if (prefix != null && variant == AssistantModel.Max && activeVariant != variant &&
+                (!useGpu() || gpuModality(variant, AssistantModelFiles[variant].size) == null)
+            ) return@withContext
 
-                val engine = loadModel(variant)
-                if (prefix != null && engine.engineConfig.backend is Backend.GPU && generationJob == null) {
-                    currentCoroutineContext().ensureActive()
-                    val instruction = prefix()
-                    val config = conversationConfig(variant, maxOutputTokens, true)
-                    val prepared = preparedConversation
-                    if (prepared?.prefix == instruction && prepared.config == config) return@withContext
-                    preparedConversation = null
-                    prepared?.conversation?.close()
-                    val conversation = probeGpu(gpuKey(variant, Modality.TEXT)) {
-                        engine.createConversation(
-                            config.copy(
-                                systemInstruction = Contents.of(instruction),
-                                prefillPrefaceOnInit = true
-                            )
-                        )
-                    }
-                    preparedConversation = PreparedConversation(instruction, config, conversation)
-                }
+            val engine = loadModel(variant)
+            if (prefix == null || engine.engineConfig.backend !is Backend.GPU || generationJob != null) {
+                return@withContext
             }
+
+            currentCoroutineContext().ensureActive()
+            val instruction = prefix()
+            val config = conversationConfig(variant, maxOutputTokens, true)
+            val prepared = preparedConversation
+            if (prepared?.prefix == instruction && prepared.config == config) return@withContext
+            preparedConversation = null
+            prepared?.conversation?.close()
+            val conversation = probeGpu(gpuKey(variant, Modality.TEXT)) {
+                engine.createConversation(
+                    config.copy(
+                        systemInstruction = Contents.of(instruction),
+                        prefillPrefaceOnInit = true
+                    )
+                )
+            }
+            preparedConversation = PreparedConversation(instruction, config, conversation)
         }
     }
 
@@ -489,86 +489,104 @@ class AssistantModels : NeuralTool() {
         require(images.size <= MAX_IMAGES) { "Assistant accepts one image per request" }
         require(images.isEmpty() || variant.supportsVision) { "This assistant model does not support images" }
         require(images.none { it.isRecycled }) { "Assistant image has already been recycled" }
-        val job = coroutineContext.job
+
+        withGeneration(variant) {
+            val loadStarted = System.nanoTime()
+            val previous = activeModel
+            val engine = loadModel(variant)
+            val cold = previous !== engine
+            val loadMs = (System.nanoTime() - loadStarted) / 1_000_000
+            makeLog(
+                tag = TAG,
+                data = "model=${variant.id} cold=$cold loadMs=$loadMs " +
+                        "promptChars=${prompt.length} images=${images.size}"
+            )
+            currentCoroutineContext().ensureActive()
+            val input = if (variant.supportsVision) {
+                Normalizer.normalize(prompt, Normalizer.Form.NFC)
+            } else prompt
+            val config = conversationConfig(
+                variant = variant,
+                maxOutputTokens = maxOutputTokens,
+                enableResponseFormat = responseGrammar != null,
+                sample = sample,
+                thinking = thinking
+            )
+            val format = responseGrammar?.let { ResponseFormat.json(it) }
+            val penalty = if (repetitionPenalty == 1.0) null else {
+                RepetitionPenaltyConfig(repetitionPenalty = repetitionPenalty.toFloat())
+            }
+
+            var emitted = false
+            suspend fun Engine.generateResponse(): String {
+                currentCoroutineContext().ensureActive()
+                val prepared = preparedConversation
+                preparedConversation = null
+                val reuse = prepared?.takeIf {
+                    images.isEmpty() && config == it.config && input.startsWith(it.prefix)
+                }
+                if (reuse == null) prepared?.conversation?.close()
+                val conversation = reuse?.conversation ?: createConversation(config)
+                return conversation.use {
+                    val text = if (reuse == null) input else input.drop(reuse.prefix.length)
+                    streamTokens(
+                        conversation = it,
+                        contents = contents(text, images.singleOrNull()),
+                        format = format,
+                        penalty = penalty,
+                        thinking = thinking,
+                        stopOnRepetition = stopOnRepetition,
+                        prepared = reuse != null
+                    ) { delta ->
+                        emitted = true
+                        onToken(delta)
+                    }
+                }
+            }
+
+            val modality = engine.engineConfig.gpuModality
+            val key = modality?.let { gpuKey(variant, it) }
+            try {
+                val output = if (key != null) {
+                    probeGpu(key) { engine.generateResponse() }
+                } else engine.generateResponse()
+                if (key != null && output.isNotBlank() &&
+                    (modality == Modality.TEXT || images.isNotEmpty())
+                ) {
+                    preferences.edit { putBoolean(key, true) }
+                }
+                output
+            } catch (error: LiteRtLmJniException) {
+                currentCoroutineContext().ensureActive()
+                val size = inputLimit.find(error.message.orEmpty())
+                    ?.groupValues?.get(1)?.toIntOrNull()
+                if (size != null) throw InputTooLongException(size)
+                if (key == null) throw error
+                preferences.edit { putBoolean(key, false) }
+                if (emitted) throw error
+                error.makeLog(TAG)
+                closeModel()
+                loadModel(variant, allowGpu = false).generateResponse()
+            }
+        }
+    }
+
+    private suspend inline fun withGeneration(
+        variant: AssistantModel,
+        action: () -> String
+    ): String {
+        val job = currentCoroutineContext().job
         synchronized(nativeLock) {
             check(generationJob == null) { "Assistant generation is already running" }
             generationJob = job
         }
-        try {
+        return try {
             withInstalledModel(variant) {
-                runtimeLock.withLock {
-                    try {
-                        val loadStarted = System.nanoTime()
-                        val previous = activeModel
-                        val engine = loadModel(variant)
-                        val cold = previous !== engine
-                        makeLog(
-                            tag = TAG,
-                            data = "model=${variant.id} cold=$cold loadMs=${(System.nanoTime() - loadStarted) / 1_000_000} promptChars=${prompt.length} images=${images.size}"
-                        )
-                        currentCoroutineContext().ensureActive()
-                        val input = if (variant.supportsVision) {
-                            Normalizer.normalize(prompt, Normalizer.Form.NFC)
-                        } else prompt
-                        val config = conversationConfig(
-                            variant, maxOutputTokens, responseGrammar != null, sample, thinking
-                        )
-                        val format = responseGrammar?.let { ResponseFormat.json(it) }
-                        val penalty = if (repetitionPenalty == 1.0) null else {
-                            RepetitionPenaltyConfig(repetitionPenalty = repetitionPenalty.toFloat())
-                        }
-                        var emitted = false
-                        suspend fun Engine.generateResponse(): String {
-                            currentCoroutineContext().ensureActive()
-                            val prepared = preparedConversation
-                            preparedConversation = null
-                            val reuse = prepared?.takeIf {
-                                images.isEmpty() && config == it.config && input.startsWith(it.prefix)
-                            }
-                            if (reuse == null) prepared?.conversation?.close()
-                            val conversation = reuse?.conversation
-                                ?: createConversation(config)
-                            return conversation.use {
-                                val text =
-                                    if (reuse == null) input else input.drop(reuse.prefix.length)
-                                streamTokens(
-                                    it, contents(text, images.singleOrNull()), format, penalty,
-                                    thinking, stopOnRepetition, reuse != null
-                                ) { delta ->
-                                    emitted = true
-                                    onToken(delta)
-                                }
-                            }
-                        }
-
-                        val modality = engine.engineConfig.gpuModality
-                        val key = modality?.let { gpuKey(variant, it) }
-                        try {
-                            val output = if (key != null) {
-                                probeGpu(key) { engine.generateResponse() }
-                            } else engine.generateResponse()
-                            if (key != null && output.isNotBlank() &&
-                                (modality == Modality.TEXT || images.isNotEmpty())
-                            ) {
-                                preferences.edit { putBoolean(key, true) }
-                            }
-                            output
-                        } catch (error: LiteRtLmJniException) {
-                            currentCoroutineContext().ensureActive()
-                            val size = inputLimit.find(error.message.orEmpty())
-                                ?.groupValues?.get(1)?.toIntOrNull()
-                            if (size != null) throw InputTooLongException(size)
-                            if (key == null) throw error
-                            preferences.edit { putBoolean(key, false) }
-                            if (emitted) throw error
-                            error.makeLog(TAG)
-                            closeModel()
-                            loadModel(variant, allowGpu = false).generateResponse()
-                        }
-                    } catch (error: Throwable) {
-                        if (error !is InputTooLongException) closeModel()
-                        throw error
-                    }
+                try {
+                    action()
+                } catch (error: Throwable) {
+                    if (error !is InputTooLongException) closeModel()
+                    throw error
                 }
             }
         } finally {

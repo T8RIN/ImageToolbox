@@ -198,23 +198,27 @@ internal class AndroidAssistantRepository @Inject constructor(
             _progress.value = null
             _isGenerating.value = false
             if (cause == null && galleryAction == null && variant.preloadInterpretation) {
-                appScope.launch(uiDispatcher) {
-                    if (releaseRequested || isBusy || !settings.settingsState.value.useGpu ||
-                        messages.value.lastOrNull()?.error != null
-                    ) return@launch
-
-                    try {
-                        prepareModel(variant)
-                    } catch (cancelled: CancellationException) {
-                        throw cancelled
-                    } catch (failure: Exception) {
-                        failure.makeLog()
-                    }
-                }
+                prepareNextReply(variant)
             }
         }
         job.start()
         return true
+    }
+
+    private fun prepareNextReply(model: AssistantModel) {
+        appScope.launch(uiDispatcher) {
+            if (releaseRequested || isBusy || !settings.settingsState.value.useGpu ||
+                messages.value.lastOrNull()?.error != null
+            ) return@launch
+
+            try {
+                prepareModel(model)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                failure.makeLog()
+            }
+        }
     }
 
     private suspend fun generateReply(

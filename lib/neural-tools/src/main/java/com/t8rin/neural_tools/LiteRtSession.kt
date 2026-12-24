@@ -19,8 +19,6 @@ package com.t8rin.neural_tools
 
 import android.app.ActivityManager
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.Color
 import android.os.Build
 import android.os.StatFs
 import androidx.core.content.edit
@@ -71,6 +69,7 @@ class LiteRtSession private constructor(
     private val version = "$runtimeVersion-$gpuPrecision"
     private val key = "$version-$checksum"
 
+    private val isDepth = name.startsWith("depth_anything_")
     private val isQuantizedDepth = name == "depth_anything_v3_large_int4.tflite" ||
             name == "depth_anything_v3_mono_large_q4.tflite"
     private val floatModelThreads = when (name) {
@@ -156,82 +155,102 @@ class LiteRtSession private constructor(
                 verifyModel()
             }
 
-            if (name == "birefnet_swin_tiny_v2.tflite") {
-                val model = interpreter ?: Interpreter(
-                    file,
-                    Interpreter.Options().setNumThreads(threads).setUseXNNPACK(false)
-                ).also { interpreter = it }
-                val output = FloatArray(model.getOutputTensor(0).numElements())
-                model.run(FloatBuffer.wrap(input), FloatBuffer.wrap(output))
-                return@submit output
-            }
-
-            val isDepth = name.startsWith("depth_anything_")
-            if (shape != null && (floatModelThreads != null || isDepth)) {
-                val model = cpuModel ?: FloatModel(file, threads).also { cpuModel = it }
-                val outputShape = when {
-                    name.startsWith("ddcolor_") -> intArrayOf(1, 3, shape[1], shape[2])
-                    name.startsWith("depth_anything_v2_") -> intArrayOf(1, shape[1], shape[2], 1)
-                    isDepth -> intArrayOf(1, 2, shape[1], shape[2])
-                    else -> shape
+            when {
+                name == "birefnet_swin_tiny_v2.tflite" -> {
+                    runBiRefNet(input)
                 }
-                return@submit model.run(input, shape, outputShape)
-            }
-
-            fun Engine.infer() = run(input, shape, control, inputName)
-
-            val verified = settings.getBoolean(key, false)
-            if (!useGpu || (!verified && settings.contains(key))) {
-                return@submit engine(Accelerator.CPU).infer()
-            }
-
-            if (!verified) {
-                settings.edit(commit = true) { putBoolean(key, false) }
-            }
-
-            fun cpuReference() = Engine(Accelerator.CPU).use { it.infer() }
-
-            val parallelCheck = if (verificationTile) {
-                isSmallModel && input.size <= 128 * 128 * 3
-            } else {
-                name == "uvdoc_grid.tflite" || name == "modnet_portrait_matting.tflite" ||
-                        name == "ai_detector_resnet50_fp32.tflite"
-            }
-            val pending = if (!verified && parallelCheck) {
-                CompletableFuture.supplyAsync { cpuReference() }
-            } else null
-
-            fun fallback(error: Throwable): FloatArray {
-                blockGpu(error)
-                return pending?.get() ?: engine(Accelerator.CPU).infer()
-            }
-
-            val result = try {
-                engine(Accelerator.GPU).infer().also { values ->
-                    check(values.all { it.isFinite() }) { "Invalid GPU result for $name" }
+                shape != null && (floatModelThreads != null || isDepth) -> {
+                    runFloatModel(
+                        input = input,
+                        shape = shape
+                    )
                 }
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                return@submit fallback(error)
-            } catch (error: LinkageError) {
-                return@submit fallback(error)
+
+                else -> {
+                    runCompiled(input, shape, control, inputName, verificationTile)
+                }
             }
-
-            if (verified) return@submit result
-
-            val reference = pending?.get() ?: cpuReference()
-            if (!matches(reference, result)) {
-                blockGpu(IllegalStateException("GPU output differs for $name"))
-                return@submit reference
-            }
-
-            settings.edit { putBoolean(key, true) }
-            "GPU output verified for $name".makeLog(TAG)
-            result
         }.get()
     } catch (error: ExecutionException) {
         throw error.cause ?: error
+    }
+
+    private fun runBiRefNet(input: FloatArray): FloatArray {
+        val model = interpreter ?: Interpreter(
+            file,
+            Interpreter.Options().setNumThreads(threads).setUseXNNPACK(false)
+        ).also { interpreter = it }
+        val output = FloatArray(model.getOutputTensor(0).numElements())
+        model.run(FloatBuffer.wrap(input), FloatBuffer.wrap(output))
+        return output
+    }
+
+    private fun runFloatModel(input: FloatArray, shape: IntArray): FloatArray {
+        val model = cpuModel ?: FloatModel(file, threads).also { cpuModel = it }
+        val outputShape = when {
+            name.startsWith("ddcolor_") -> intArrayOf(1, 3, shape[1], shape[2])
+            name.startsWith("depth_anything_v2_") -> intArrayOf(1, shape[1], shape[2], 1)
+            isDepth -> intArrayOf(1, 2, shape[1], shape[2])
+            else -> shape
+        }
+        return model.run(input, shape, outputShape)
+    }
+
+    private fun runCompiled(
+        input: FloatArray,
+        shape: IntArray?,
+        control: FloatArray?,
+        inputName: String,
+        verificationTile: Boolean
+    ): FloatArray {
+        fun Engine.infer() = run(input, shape, control, inputName)
+        fun cpuReference() = Engine(Accelerator.CPU).use { it.infer() }
+
+        val verified = settings.getBoolean(key, false)
+        if (!useGpu || (!verified && settings.contains(key))) {
+            return engine(Accelerator.CPU).infer()
+        }
+
+        if (!verified) settings.edit(commit = true) { putBoolean(key, false) }
+
+        val parallelCheck = if (verificationTile) {
+            isSmallModel && input.size <= 128 * 128 * 3
+        } else {
+            name == "uvdoc_grid.tflite" || name == "modnet_portrait_matting.tflite" ||
+                    name == "ai_detector_resnet50_fp32.tflite"
+        }
+        val pending = if (!verified && parallelCheck) {
+            CompletableFuture.supplyAsync { cpuReference() }
+        } else null
+
+        fun fallback(error: Throwable): FloatArray {
+            blockGpu(error)
+            return pending?.get() ?: engine(Accelerator.CPU).infer()
+        }
+
+        val result = try {
+            engine(Accelerator.GPU).infer().also { values ->
+                check(values.all { it.isFinite() }) { "Invalid GPU result for $name" }
+            }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            return fallback(error)
+        } catch (error: LinkageError) {
+            return fallback(error)
+        }
+
+        if (verified) return result
+
+        val reference = pending?.get() ?: cpuReference()
+        if (!matches(reference, result)) {
+            blockGpu(IllegalStateException("GPU output differs for $name"))
+            return reference
+        }
+
+        settings.edit { putBoolean(key, true) }
+        "GPU output verified for $name".makeLog(TAG)
+        return result
     }
 
     private fun engine(accelerator: Accelerator): Engine {
@@ -411,18 +430,6 @@ class LiteRtSession private constructor(
             return error / result.size < 0.003
         }
     }
-}
-
-internal fun Bitmap.toRgbInput(): FloatArray {
-    val pixels = IntArray(width * height)
-    getPixels(pixels, 0, width, 0, 0, width, height)
-    val input = FloatArray(pixels.size * 3)
-    pixels.forEachIndexed { index, color ->
-        input[index * 3] = Color.red(color) / 255f
-        input[index * 3 + 1] = Color.green(color) / 255f
-        input[index * 3 + 2] = Color.blue(color) / 255f
-    }
-    return input
 }
 
 internal class CpuModel private constructor(private val model: CompiledModel) : Closeable {

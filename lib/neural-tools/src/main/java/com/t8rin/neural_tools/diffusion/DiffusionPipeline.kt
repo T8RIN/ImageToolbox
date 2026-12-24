@@ -73,6 +73,18 @@ internal class DiffusionPipeline(
         val brush: FloatArray? = null
     )
 
+    private suspend fun Interpreter.encodeImage(
+        tile: DiffusionTile,
+        input: FloatArray
+    ): FloatArray {
+        val moments = runCancellable(
+            input = input,
+            shape = intArrayOf(1, 3, tile.height, tile.width),
+            outputSize = tile.area * 8
+        )
+        return FloatArray(tile.area * 4) { moments[it] * vaeScale }
+    }
+
     private suspend fun encodeSdxl(ids: FloatArray): Embedding {
         val first = open("text_encoder").use { it.encode(ids) }
         // The second CLIP encoder pads with zero after the end token.
@@ -216,6 +228,37 @@ internal class DiffusionPipeline(
         var original: FloatArray? = null
         var context: FloatArray? = null
 
+        fun maskPixels(input: FloatArray, threshold: Float, fill: Float) {
+            val area = tile.width * tile.height
+            for (y in 0 until tile.height) {
+                for (x in 0 until tile.width) {
+                    val index = y / VAE_FACTOR * tile.columns + x / VAE_FACTOR
+                    if (mask[index] <= threshold) continue
+                    val i = y * tile.width + x
+                    input[i] = fill
+                    input[i + area] = fill
+                    input[i + area * 2] = fill
+                }
+            }
+        }
+
+        fun sample(channels: Int, threshold: Float, blank: FloatArray?): FloatArray {
+            val sample = FloatArray(channels * tile.area)
+            latent.copyInto(sample)
+            context?.let {
+                // The inpaint graph needs a binary mask. Only the scheduler uses the feather.
+                for (i in mask.indices) {
+                    if (mask[i] > threshold) sample[tile.area * 4 + i] = 1f
+                }
+                it.copyInto(sample, tile.area * 5)
+            }
+            if (blank != null) {
+                sample.fill(1f, tile.area * 4, tile.area * 5)
+                blank.copyInto(sample, tile.area * 5)
+            }
+            return sample
+        }
+
         // Mean difference between adjacent pixels in one VAE cell, in [-1, 1] RGB.
         private fun variation(pixels: FloatArray, index: Int): Float {
             val left = index % tile.columns * VAE_FACTOR
@@ -300,20 +343,11 @@ internal class DiffusionPipeline(
         }
         val blank = if (channels == 9 || pixels != null) {
             open("vae_encoder").use { encoder ->
-                suspend fun encode(tile: DiffusionTile, input: FloatArray): FloatArray {
-                    val moments = encoder.runCancellable(
-                        input = input,
-                        shape = intArrayOf(1, 3, tile.height, tile.width),
-                        outputSize = tile.area * 8
-                    )
-                    return FloatArray(tile.area * 4) { moments[it] * vaeScale }
-                }
-
                 if (pixels != null) {
                     for (window in windows) {
                         val tile = window.tile
                         val input = pixels(tile)
-                        val original = encode(tile, input)
+                        val original = encoder.encodeImage(tile, input)
                         window.original = original
                         if (smoothBackground && (brush != null || lightning)) {
                             // Black padding around a gradient can turn into a picture frame.
@@ -328,18 +362,8 @@ internal class DiffusionPipeline(
                             }
                         } else if (outpaint && channels == 9) {
                             val fill = if (brush != null) -1f else 0f
-                            val area = tile.width * tile.height
-                            for (y in 0 until tile.height) {
-                                for (x in 0 until tile.width) {
-                                    val index = y / VAE_FACTOR * tile.columns + x / VAE_FACTOR
-                                    if (window.mask[index] <= threshold) continue
-                                    val i = y * tile.width + x
-                                    input[i] = fill
-                                    input[i + area] = fill
-                                    input[i + area * 2] = fill
-                                }
-                            }
-                            window.context = encode(tile, input)
+                            window.maskPixels(input, threshold, fill)
+                            window.context = encoder.encodeImage(tile, input)
                         }
                         scheduler.addNoise(startStep, original, window.noise, window.latent)
                     }
@@ -347,7 +371,7 @@ internal class DiffusionPipeline(
                 if (!outpaint && channels == 9) {
                     // An inpainting model expects four extra image channels even with a full mask.
                     val tile = windows.first().tile
-                    encode(tile, FloatArray(3 * tile.width * tile.height))
+                    encoder.encodeImage(tile, FloatArray(3 * tile.width * tile.height))
                 } else null
             }
         } else null
@@ -359,19 +383,7 @@ internal class DiffusionPipeline(
                     val time = floatArrayOf(scheduler.timestep(step).toFloat())
                     for (window in windows) {
                         val tile = window.tile
-                        val sample = FloatArray(channels * tile.area)
-                        window.latent.copyInto(sample)
-                        window.context?.let {
-                            // The inpaint graph needs a binary mask. Only the scheduler uses the feather.
-                            for (i in window.mask.indices) {
-                                if (window.mask[i] > threshold) sample[tile.area * 4 + i] = 1f
-                            }
-                            it.copyInto(sample, tile.area * 5)
-                        }
-                        if (blank != null) {
-                            sample.fill(1f, tile.area * 4, tile.area * 5)
-                            blank.copyInto(sample, tile.area * 5)
-                        }
+                        val sample = window.sample(channels, threshold, blank)
                         val conditional = unet.denoise(sample, time, positive, tile, brushNet)
                         scheduler.advance(
                             index = step,
@@ -396,6 +408,13 @@ internal class DiffusionPipeline(
             }
         }
 
+        decode(windows, onResult)
+    }
+
+    private suspend fun decode(
+        windows: List<Window>,
+        onResult: suspend (DiffusionTile, FloatArray) -> Unit
+    ) {
         openNetwork("vae_decoder").use { decoder ->
             for (window in windows) {
                 val tile = window.tile

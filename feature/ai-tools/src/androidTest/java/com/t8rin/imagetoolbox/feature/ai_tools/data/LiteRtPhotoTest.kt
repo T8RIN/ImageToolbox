@@ -57,6 +57,7 @@ import java.io.File
 class LiteRtPhotoTest {
 
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
+    private val fixtures = File(context.filesDir, "neural-tests")
 
     private val dispatchers = object : DispatchersHolder {
         override val uiDispatcher = Dispatchers.Default
@@ -65,6 +66,7 @@ class LiteRtPhotoTest {
         override val decodingDispatcher = Dispatchers.Default
         override val defaultDispatcher = Dispatchers.Default
     }
+
     private val listener = object : AiProgressListener {
         override fun onError(error: String) = throw AssertionError(error)
         override fun onProgress(currentChunkIndex: Int, totalChunks: Int) = Unit
@@ -89,14 +91,9 @@ class LiteRtPhotoTest {
 
     @Test
     fun lpipsDistinguishesDifferentPhotos() = runBlocking {
-        val style = File(context.filesDir, "neural-tests/portrait.png")
-        assumeTrue(
-            style.isFile && File(
-                context.filesDir,
-                "ai_models/lpips/lpips_alexnet_v01.tflite"
-            ).isFile
-        )
-        val image = BitmapFactory.decodeFile(style.absolutePath)
+        val photo = fixture("portrait.png")
+        assumeTrue(File(context.filesDir, "ai_models/lpips/lpips_alexnet_v01.tflite").isFile)
+        val image = BitmapFactory.decodeFile(photo.absolutePath)
         val blank = createBitmap(67, 55)
         try {
             Lpips.open().use { session ->
@@ -111,8 +108,7 @@ class LiteRtPhotoTest {
 
     @Test
     fun styleTransferWorksOfflineAtDifferentSizes() = runBlocking {
-        val style = File(context.filesDir, "neural-tests/portrait.png")
-        assumeTrue(style.isFile)
+        val style = fixture("portrait.png")
         val loader = ImageLoader.Builder(context).allowHardware(false).build()
         val scope = object : AppScope {
             override val coroutineContext = SupervisorJob() + Dispatchers.Default
@@ -182,8 +178,8 @@ class LiteRtPhotoTest {
 
     @Test
     fun mobileSamReusesEmbeddingForDifferentPointsAndSizes() {
-        val file = File(context.filesDir, "neural-tests/portrait.png")
-        assumeTrue(file.isFile && MobileSAM.isDownloaded())
+        val file = fixture("portrait.png")
+        assumeTrue(MobileSAM.isDownloaded())
         val source = BitmapFactory.decodeFile(file.absolutePath)
         val preview = source.scale(187, 157)
         val points = listOf(MobileSAM.Point(0.5f, 0.5f, true))
@@ -227,8 +223,8 @@ class LiteRtPhotoTest {
 
     private fun checkPortraitMask(type: BgRemover.Type) {
         val remover = BgRemover.getRemover(type)
-        val file = File(context.filesDir, "neural-tests/portrait.png")
-        assumeTrue(file.isFile && remover.modelFile.isFile)
+        val file = fixture("portrait.png")
+        assumeTrue(remover.modelFile.isFile)
         val source = BitmapFactory.decodeFile(file.absolutePath)
         try {
             val result = remover.removeBackground(source)
@@ -247,8 +243,8 @@ class LiteRtPhotoTest {
 
     @Test
     fun detectsAndEncodesFace() = runBlocking {
-        val file = File(context.filesDir, "neural-tests/portrait.png")
-        assumeTrue(file.isFile && ArcFace.isDownloaded())
+        val file = fixture("portrait.png")
+        assumeTrue(ArcFace.isDownloaded())
         val source = BitmapFactory.decodeFile(file.absolutePath)
         val faces = UltraFaceDetector().use { it.detect(source) }
         assertTrue(faces.isNotEmpty())
@@ -262,8 +258,7 @@ class LiteRtPhotoTest {
 
     @Test
     fun rendersQuantizedDepthWithAndWithoutConfidence() = runBlocking {
-        val folder = File(context.filesDir, "neural-tests")
-        val photo = File(folder, "portrait.png")
+        val photo = fixture("portrait.png")
         val models = listOf(
             "depth_anything_v2_vits_q4.tflite",
             "depth_anything_v3_base_int4.tflite",
@@ -271,7 +266,7 @@ class LiteRtPhotoTest {
             "depth_anything_v3_mono_large_q4.tflite",
             "depth_anything_v3_small_int8.tflite"
         )
-        assumeTrue(photo.isFile && models.all { File(folder, it).isFile })
+        assumeTrue(models.all { File(fixtures, it).isFile })
         val loader = ImageLoader.Builder(context).build()
         val scope = object : AppScope {
             override val coroutineContext = SupervisorJob() + Dispatchers.Default
@@ -287,7 +282,7 @@ class LiteRtPhotoTest {
         try {
             for (name in models) {
                 val model = NeuralModel.entries.single { it.name == name }
-                LiteRtSession(File(folder, name), model.checksum).use { session ->
+                LiteRtSession(File(fixtures, name), model.checksum).use { session ->
                     session.prepare(dynamicDepth = model.fixedTileSize == null)
                     val params = NeuralParams(
                         strength = 65f,
@@ -322,8 +317,7 @@ class LiteRtPhotoTest {
     @Test
     fun overlappingTilesKeepAlphaAndMatchAcrossWorkerCounts() = runBlocking {
         val model = NeuralModel.entries.single { it.name == "RealESRGAN-x4v3.tflite" }
-        val file = File(context.filesDir, "neural-tests/${model.name}")
-        assumeTrue(file.isFile)
+        val file = fixture(model.name)
         val processor = AiProcessor(KeepAliveService.EMPTY, dispatchers)
         val source = createBitmap(529, 523)
         val row = IntArray(source.width)
@@ -333,32 +327,16 @@ class LiteRtPhotoTest {
             }
             source.setPixels(row, 0, row.size, 0, y, row.size, 1)
         }
-        val progress = mutableListOf<Int>()
-        val observer = object : AiProgressListener by listener {
-            override fun onProgress(currentChunkIndex: Int, totalChunks: Int) {
-                assertEquals(4, totalChunks)
-                progress.add(currentChunkIndex)
-            }
-        }
+
         LiteRtSession(file, model.checksum).use { session ->
             suspend fun render(workers: Int): Bitmap {
-                progress.clear()
-                val result = checkNotNull(
-                    processor.processImage(
-                        session = session,
-                        inputBitmap = source,
-                        model = model,
-                        params = NeuralParams(
-                            strength = 65f,
-                            chunkSize = 512,
-                            overlap = 16,
-                            enableChunking = true,
-                            parallelWorkers = workers
-                        ),
-                        listener = observer
-                    )
+                val result = processor.renderTiles(
+                    session = session,
+                    model = model,
+                    source = source,
+                    expectedChunks = 4,
+                    workers = workers
                 )
-                assertEquals(listOf(0, 1, 2, 3, 4), progress)
                 assertEquals(source.width * 4, result.width)
                 assertEquals(source.height * 4, result.height)
                 for (y in listOf(0, 495, 496, 505, 511, 512, source.height - 1)) {
@@ -388,33 +366,15 @@ class LiteRtPhotoTest {
         )
         for ([name, scale] in models) {
             val model = NeuralModel.entries.single { it.name == name }
-            val file = File(context.filesDir, "neural-tests/$name")
-            assumeTrue(file.isFile)
-            val progress = mutableListOf<Int>()
-            val observer = object : AiProgressListener by listener {
-                override fun onProgress(currentChunkIndex: Int, totalChunks: Int) {
-                    assertEquals(2, totalChunks)
-                    progress.add(currentChunkIndex)
-                }
-            }
-            LiteRtSession(file, model.checksum).use { session ->
+            LiteRtSession(fixture(name), model.checksum).use { session ->
                 val source = createBitmap(129, 97)
                 source.eraseColor(Color.argb(159, 180, 95, 16))
-                val result = checkNotNull(
-                    processor.processImage(
-                        session = session,
-                        inputBitmap = source,
-                        model = model,
-                        params = NeuralParams(
-                            strength = 65f,
-                            chunkSize = 512,
-                            overlap = 16,
-                            enableChunking = true
-                        ),
-                        listener = observer
-                    )
+                val result = processor.renderTiles(
+                    session = session,
+                    model = model,
+                    source = source,
+                    expectedChunks = 2
                 )
-                assertEquals(listOf(0, 1, 2), progress)
                 assertEquals(source.width * scale, result.width)
                 assertEquals(source.height * scale, result.height)
                 for (x in listOf(0, 112, 120, 127, 128)) {
@@ -430,10 +390,7 @@ class LiteRtPhotoTest {
 
     @Test
     fun restorationKeepsAlphaAndImageBounds() = runBlocking {
-        val processor = AiProcessor(
-            KeepAliveService.EMPTY,
-            dispatchers
-        )
+        val processor = AiProcessor(KeepAliveService.EMPTY, dispatchers)
         val models = listOf(
             "1x-WB-Denoise-fp16.tflite" to 1,
             "zero_dcepp.tflite" to 1,
@@ -452,9 +409,7 @@ class LiteRtPhotoTest {
         )
         for ([name, scale] in models) {
             val model = NeuralModel.entries.single { it.name == name }
-            val file = File(context.filesDir, "neural-tests/$name")
-            assumeTrue(file.isFile)
-            LiteRtSession(file, model.checksum).use { session ->
+            LiteRtSession(fixture(name), model.checksum).use { session ->
                 val colorize = name.startsWith("ddcolor_")
                 val sizes =
                     if (colorize) listOf(128 to 96, 320 to 320) else listOf(101 to 59, 193 to 59)
@@ -491,6 +446,41 @@ class LiteRtPhotoTest {
                     source.recycle()
                 }
             }
+        }
+    }
+
+    private fun fixture(name: String) = File(fixtures, name).also {
+        assumeTrue("Missing fixture: $it", it.isFile)
+    }
+
+    private suspend fun AiProcessor.renderTiles(
+        session: LiteRtSession,
+        model: NeuralModel,
+        source: Bitmap,
+        expectedChunks: Int,
+        workers: Int = 0
+    ): Bitmap {
+        val progress = mutableListOf<Int>()
+        val result = processImage(
+            session = session,
+            inputBitmap = source,
+            model = model,
+            params = NeuralParams(
+                strength = 65f,
+                chunkSize = 512,
+                overlap = 16,
+                enableChunking = true,
+                parallelWorkers = workers
+            ),
+            listener = object : AiProgressListener by listener {
+                override fun onProgress(currentChunkIndex: Int, totalChunks: Int) {
+                    assertEquals(expectedChunks, totalChunks)
+                    progress.add(currentChunkIndex)
+                }
+            }
+        )
+        return checkNotNull(result).also {
+            assertEquals((0..expectedChunks).toList(), progress)
         }
     }
 }

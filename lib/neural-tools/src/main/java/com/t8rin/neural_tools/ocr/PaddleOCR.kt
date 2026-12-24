@@ -114,7 +114,7 @@ object PaddleOCR : NeuralTool() {
         ),
         UniversalV6(
             "PaddleOCRv6", "paddleocr_v6_medium_litert.zip",
-            "db15e31b8b215f07708820ed9bb418ed25f0e8a22f817fac41c93f743bf36f5d"
+            "e719ddea1116eff22329b0a8ac37b72c8b68b9431fbb392900d1ee34bf695248"
         )
     }
 
@@ -322,7 +322,7 @@ private class OcrProcessor(
         TextDetector(
             FloatModel(
                 modelFiles.detectionModel,
-                processors.coerceAtMost(if (model == PaddleOCR.Model.UniversalV6) 6 else 4)
+                processors.coerceAtMost(4)
             )
         )
     }

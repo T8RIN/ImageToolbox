@@ -20,32 +20,32 @@ package com.t8rin.imagetoolbox.feature.ai_tools.data.model
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.AiExtensions.MODEL_ALIGNMENT
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.roundedUpTo
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
+import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
 import com.t8rin.logger.makeLog
 
 internal class ModelInfo(
-    strength: Float,
-    overlap: Int,
-    chunkSize: Int,
-    disableChunking: Boolean,
     model: NeuralModel,
+    params: NeuralParams,
     tensors: Pair<ImageTensor, ImageTensor>? = null
 ) {
     private val input = tensors?.first
     private val output = tensors?.second
-    val inputName = input?.name ?: "input"
-    val interleavedInput = input?.interleaved ?: true
     private val isGrayscale = model.name.startsWith("scunet_gray") ||
             model.name.startsWith("fbcnn_gray") || model.name.startsWith("fbcnn_grey")
+
+    val inputName = input?.name ?: "input"
+    val interleavedInput = input?.interleaved ?: true
     val control = if (input == null && model.name.startsWith("fbcnn_")) {
-        floatArrayOf(strength / 100f)
+        floatArrayOf(params.strength / 100f)
     } else null
     val inputChannels = input?.channels ?: when {
         isGrayscale || model.name.startsWith("1x-SpongeColor") || model.name.startsWith("ddcolor_") -> 1
         else -> 3
     }
     val interleavedOutput = output?.interleaved ?: !model.channelsFirstOutput
-    val maxImageSide = 1024.takeIf { model.isInformativeDrawing }
     val outputChannels = output?.channels ?: if (model.isInformativeDrawing || isGrayscale) 1 else 3
+
+    val maxImageSide = 1024.takeIf { model.isInformativeDrawing }
     private val expectedWidth = input?.width ?: model.fixedTileSize
     private val expectedHeight = input?.height ?: model.fixedTileSize
     val reflectEdges = model.name == "scunet_gray_25_fp16.tflite" ||
@@ -64,12 +64,10 @@ internal class ModelInfo(
         else -> 0
     }
     val verificationSide = maxOf(64, minimumSide).roundedUpTo(alignment)
-    private val isNonChunkable = model.isNonChunkable ||
-            (disableChunking && expectedWidth == null && expectedHeight == null)
 
     private val minSpatialSize = when (model.name) {
-        "nafnet_sidd_width32.tflite" -> minOf(chunkSize, 768)
-        "deblurring_nafnet_2025may.tflite" -> chunkSize.coerceIn(minimumSide, 512)
+        "nafnet_sidd_width32.tflite" -> minOf(params.chunkSize, 768)
+        "deblurring_nafnet_2025may.tflite" -> params.chunkSize.coerceIn(minimumSide, 512)
         else -> minimumSide
     }
 
@@ -83,15 +81,17 @@ internal class ModelInfo(
         model.name.contains(it.key)
     }?.value ?: 1
 
-    val tileLimit = run {
-        if (isNonChunkable) return@run Int.MAX_VALUE
-        model.fixedTileSize?.let { return@run it }
-
-        val limit = minOf(chunkSize, model.maxChunkSize ?: chunkSize)
-        minOf(limit, expectedWidth ?: limit, expectedHeight ?: limit)
+    val tileLimit = when {
+        model.isNonChunkable -> Int.MAX_VALUE
+        !params.enableChunking && expectedWidth == null && expectedHeight == null -> Int.MAX_VALUE
+        model.fixedTileSize != null -> model.fixedTileSize
+        else -> {
+            val limit = minOf(params.chunkSize, model.maxChunkSize ?: params.chunkSize)
+            minOf(limit, expectedWidth ?: limit, expectedHeight ?: limit)
+        }
     }
 
-    val overlap = if (overlap < tileLimit) overlap else tileLimit / 2
+    val overlap = if (params.overlap < tileLimit) params.overlap else tileLimit / 2
 
     fun inputShape(size: TensorSize): IntArray? = when {
         expectedWidth != null && expectedHeight != null -> null
@@ -106,7 +106,7 @@ internal class ModelInfo(
     }
 
     init {
-        "Model chunk=$chunkSize, overlap=$overlap, scale=$scaleFactor".makeLog("ModelInfo")
+        "Model chunk=${params.chunkSize}, overlap=${params.overlap}, scale=$scaleFactor".makeLog("ModelInfo")
 
         val widthText = expectedWidth ?: "dynamic"
         val heightText = expectedHeight ?: "dynamic"
