@@ -84,6 +84,7 @@ class LiteRtSession private constructor(
         "docshadow_sd7k.tflite",
         "ddcolor_modelscope.tflite",
         "ddcolor_artistic.tflite" -> 4
+
         else -> null
     }
 
@@ -159,6 +160,7 @@ class LiteRtSession private constructor(
                 name == "birefnet_swin_tiny_v2.tflite" -> {
                     runBiRefNet(input)
                 }
+
                 shape != null && (floatModelThreads != null || isDepth) -> {
                     runFloatModel(
                         input = input,
@@ -167,7 +169,13 @@ class LiteRtSession private constructor(
                 }
 
                 else -> {
-                    runCompiled(input, shape, control, inputName, verificationTile)
+                    runCompiled(
+                        input = input,
+                        shape = shape,
+                        control = control,
+                        inputName = inputName,
+                        verificationTile = verificationTile
+                    )
                 }
             }
         }.get()
