@@ -1,0 +1,57 @@
+name: Android CI Market AAB
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Set Swap Space
+        uses: pierotofy/set-swap-space@master
+        with:
+          swap-size-gb: 10
+
+      - uses: actions/checkout@v7
+
+      - name: set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          java-package: 'jdk'
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Build Market AAB
+        run: bash ./gradlew :app:bundleMarketRelease --build-cache --max-workers=3 -Pkotlin.daemon.jvmargs=-Xmx4g
+
+      - name: Sign Market AAB
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          ALIAS: ${{ secrets.ALIAS }}
+          KEY_STORE_PASS: ${{ secrets.KEY_STORE_PASS }}
+        run: |
+          keystore="$RUNNER_TEMP/keystore.jks"
+          trap 'rm -f "$keystore"' EXIT
+          echo "$SIGNING_KEY" | base64 --decode > "$keystore"
+          for bundle in app/build/outputs/bundle/marketRelease/*.aab; do
+            jarsigner -keystore "$keystore" \
+              -storepass:env KEY_STORE_PASS \
+              -keypass:env KEY_STORE_PASS \
+              "$bundle" "$ALIAS"
+            jarsigner -verify -strict -keystore "$keystore" \
+              -storepass:env KEY_STORE_PASS \
+              "$bundle" "$ALIAS"
+          done
+
+      - name: Upload Market AAB
+        uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: app/build/outputs/bundle/marketRelease/*.aab
+          if-no-files-found: error
