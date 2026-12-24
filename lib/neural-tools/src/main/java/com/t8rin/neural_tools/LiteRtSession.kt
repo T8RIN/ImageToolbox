@@ -102,7 +102,7 @@ class LiteRtSession private constructor(
         }
 
     private val useGpu: Boolean
-        get() = name != "version-RFB-320.tflite" && NeuralTool.useGpu()
+        get() = name != "version-RFB-320.tflite" && name != "arcface.tflite" && NeuralTool.useGpu()
 
     val needsGpuVerification: Boolean
         get() = floatModelThreads == null && useGpu && !settings.contains(key)
@@ -112,7 +112,7 @@ class LiteRtSession private constructor(
         1,
         when {
             requestedThreads > 0 -> requestedThreads
-            isQuantizedDepth -> 6
+            isQuantizedDepth || name == "arcface.tflite" -> 6
             else -> floatModelThreads ?: 4
         }
     )
@@ -435,4 +435,33 @@ internal fun Bitmap.toRgbInput(): FloatArray {
         input[index * 3 + 2] = Color.blue(color) / 255f
     }
     return input
+}
+
+internal fun openCpuModel(file: File, threads: Int): CompiledModel {
+    val options = CompiledModel.Options(Accelerator.CPU).apply {
+        cpuOptions = CompiledModel.CpuOptions(
+            numThreads = Runtime.getRuntime().availableProcessors().coerceIn(1, threads)
+        )
+    }
+    return CompiledModel.create(file.absolutePath, options)
+}
+
+internal inline fun <T> CompiledModel.runWithBuffers(
+    vararg values: FloatArray,
+    read: (List<TensorBuffer>) -> T
+): T {
+    // Output allocation applies pending resizes before the input buffers are created.
+    val outputs = createOutputBuffers()
+    try {
+        val inputs = createInputBuffers()
+        try {
+            values.forEachIndexed { index, value -> inputs[index].writeFloat(value) }
+            run(inputs, outputs)
+            return read(outputs)
+        } finally {
+            inputs.forEach(TensorBuffer::close)
+        }
+    } finally {
+        outputs.forEach(TensorBuffer::close)
+    }
 }

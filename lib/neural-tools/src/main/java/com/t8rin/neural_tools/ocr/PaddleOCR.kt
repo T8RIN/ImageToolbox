@@ -26,11 +26,14 @@ import android.graphics.Paint
 import android.graphics.PointF
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
+import com.google.ai.edge.litert.CompiledModel
 import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
 import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
 import com.t8rin.litert.FloatModel
 import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.NeuralTool
+import com.t8rin.neural_tools.openCpuModel
+import com.t8rin.neural_tools.runWithBuffers
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -70,7 +73,7 @@ object PaddleOCR : NeuralTool() {
         ),
         Latin(
             "Latin", "paddleocr_v5_latin_litert.zip",
-            "4ed52eed210f7076631f80be3dc32447cd873c26413856b577ea5aac8b6b4035"
+            "4e3b5d3705a17954300af3f76d316c50b16a8c7a105f60605b6cd4f81736daa9"
         ),
         EastSlavic(
             "East Slavic", "paddleocr_v5_eslav_litert.zip",
@@ -78,11 +81,11 @@ object PaddleOCR : NeuralTool() {
         ),
         Thai(
             "Thai", "paddleocr_v5_th_litert.zip",
-            "86e816e9f412c4cbc371d9e751a80dfbc0c1c53efb373205482d134ee5899e89"
+            "ac9299a212f7612cb1f137687724758b14cd3135ba014dde214a40e09a685097"
         ),
         Greek(
             "Greek", "paddleocr_v5_el_litert.zip",
-            "1b6860ad2dd5f39be7646801bd8b1711685cb9bb1b67e429a75cc4b6b3a6a3d6"
+            "0862e3e0fc974998b1a50e8bd9650a9855662089657db414a7e624b9c5639389"
         ),
         English(
             "English", "paddleocr_v5_en_litert.zip",
@@ -94,7 +97,7 @@ object PaddleOCR : NeuralTool() {
         ),
         Arabic(
             "Arabic", "paddleocr_v5_arabic_litert.zip",
-            "2469985d2d7d33eba22c7af330de1719bea1275d69ba2e90ab80e7d04b4c85c8"
+            "6d04add5b4b4a52cfb75c389856896c5a1086797a5202faff18528d9b3dd99e0"
         ),
         Devanagari(
             "Devanagari", "paddleocr_v5_devanagari_litert.zip",
@@ -102,7 +105,7 @@ object PaddleOCR : NeuralTool() {
         ),
         Tamil(
             "Tamil", "paddleocr_v5_ta_litert.zip",
-            "62cf617bdfb73370c79cc8ec3b473244640eed84cc9f5df211a26d81779c10ed"
+            "ff4e91af424a858fcca75c4e64f0b47bd94ef50b2b37ed0b9c4449ddd825d380"
         ),
         Telugu(
             "Telugu", "paddleocr_v5_te_litert.zip",
@@ -319,26 +322,26 @@ private class OcrProcessor(
 
     private val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
     private val detectionSession = FloatModel(modelFiles.detectionModel, threads)
-    private val sessions = run {
-        val options = Interpreter.Options().setNumThreads(threads)
-        val sessions = mutableListOf<Interpreter>()
+    private val recognitionSession: CompiledModel
+    private val classificationSession: Interpreter
+
+    init {
         try {
-            listOf(
-                modelFiles.recognitionModel,
-                modelFiles.classificationModel
-            ).forEach { file ->
-                sessions += Interpreter(file, options)
+            recognitionSession = openCpuModel(modelFiles.recognitionModel, threads)
+            try {
+                classificationSession = Interpreter(
+                    modelFiles.classificationModel,
+                    Interpreter.Options().setNumThreads(threads)
+                )
+            } catch (throwable: Throwable) {
+                recognitionSession.close()
+                throw throwable
             }
-            sessions
         } catch (throwable: Throwable) {
             detectionSession.close()
-            sessions.forEach(Interpreter::close)
             throw throwable
         }
     }
-
-    private val recognitionSession get() = sessions[0]
-    private val classificationSession get() = sessions[1]
 
     fun processImage(bitmap: Bitmap): OcrResult {
         val detectionResult = TextDetector(detectionSession).detect(bitmap)
@@ -431,7 +434,8 @@ private class OcrProcessor(
 
     fun close() {
         detectionSession.close()
-        sessions.forEach(Interpreter::close)
+        recognitionSession.close()
+        classificationSession.close()
     }
 }
 
@@ -915,7 +919,7 @@ private data class RecognitionResult(
 )
 
 private class TextRecognizer(
-    private val session: Interpreter,
+    private val session: CompiledModel,
     private val characterDict: List<String>
 ) {
 
@@ -946,10 +950,9 @@ private class TextRecognizer(
             preprocessImage(image, inputArray, index, targetWidth)
         }
 
-        session.resizeInput(0, intArrayOf(batchImages.size, 3, 48, targetWidth))
-        session.runForMultipleInputsOutputs(arrayOf(FloatBuffer.wrap(inputArray)), emptyMap())
-        val output = session.getOutputTensor(0)
-        return decodeOutput(output.asReadOnlyBuffer().asFloatBuffer(), output.shape())
+        session.resizeInputTensor("input", intArrayOf(batchImages.size, 3, 48, targetWidth))
+        val output = session.runWithBuffers(inputArray) { it.single().readFloat() }
+        return decodeOutput(output, batchImages.size)
     }
 
     private fun preprocessImage(
@@ -984,8 +987,9 @@ private class TextRecognizer(
         }
     }
 
-    private fun decodeOutput(outputArray: FloatBuffer, shape: IntArray): List<RecognitionResult> {
-        val [batchSize, seqLen, vocabSize] = shape
+    private fun decodeOutput(outputArray: FloatArray, batchSize: Int): List<RecognitionResult> {
+        val vocabSize = characterDict.size
+        val seqLen = outputArray.size / (batchSize * vocabSize)
 
         return List(batchSize) { batch ->
             val batchOffset = batch * seqLen * vocabSize

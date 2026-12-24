@@ -22,14 +22,14 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import androidx.core.graphics.createBitmap
+import com.google.ai.edge.litert.CompiledModel
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
 import com.t8rin.neural_tools.ModelFiles
-import com.t8rin.neural_tools.openLiteRtInterpreter
+import com.t8rin.neural_tools.openCpuModel
 import com.t8rin.neural_tools.rgbPlanes
-import com.t8rin.neural_tools.runCancellable
-import org.tensorflow.lite.Interpreter
-import java.nio.FloatBuffer
-import java.nio.IntBuffer
+import com.t8rin.neural_tools.runWithBuffers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import java.nio.LongBuffer
 
 object LightGlue {
@@ -53,9 +53,9 @@ object LightGlue {
     fun isDownloaded() = model.isDownloaded()
 
     fun open(): Session {
-        val detector = openLiteRtInterpreter(model.file(ALIKED))
+        val detector = openCpuModel(model.file(ALIKED), threads = 4)
         return try {
-            Session(detector, openLiteRtInterpreter(model.file(MATCHER)))
+            Session(detector, openCpuModel(model.file(MATCHER), threads = 6))
         } catch (error: Throwable) {
             detector.close()
             throw error
@@ -90,8 +90,8 @@ object LightGlue {
     }
 
     class Session internal constructor(
-        private val aliked: Interpreter,
-        private val matcher: Interpreter
+        private val aliked: CompiledModel,
+        private val matcher: CompiledModel
     ) : AutoCloseable {
 
         suspend fun extract(image: Bitmap): Features {
@@ -110,12 +110,12 @@ object LightGlue {
             } finally {
                 sample.recycle()
             }
-            aliked.runCancellable {
-                runForMultipleInputsOutputs(arrayOf(FloatBuffer.wrap(input)), emptyMap())
+            currentCoroutineContext().ensureActive()
+            val [keypoints, descriptorData] = aliked.runWithBuffers(input) { outputs ->
+                outputs[0].readFloat() to outputs[1].readFloat()
             }
-            val keypoints = aliked.getOutputTensor(0).asReadOnlyBuffer().asFloatBuffer()
-            val descriptorData = aliked.getOutputTensor(1).asReadOnlyBuffer().asFloatBuffer()
-            val count = keypoints.limit() / 2
+            currentCoroutineContext().ensureActive()
+            val count = keypoints.size / 2
             val normalized = FloatArray(count * 2)
             val imagePoints = FloatArray(count * 2)
             val descriptors = FloatArray(count * 128)
@@ -132,8 +132,7 @@ object LightGlue {
                 normalized[used * 2 + 1] = normY
                 imagePoints[used * 2] = x
                 imagePoints[used * 2 + 1] = y
-                descriptorData.position(index * 128)
-                descriptorData.get(descriptors, used * 128, 128)
+                descriptorData.copyInto(descriptors, used * 128, index * 128, (index + 1) * 128)
                 used++
             }
             if (used == count) return Features(normalized, imagePoints, descriptors)
@@ -148,22 +147,18 @@ object LightGlue {
             val sourceCount = source.normalizedPoints.size / 2
             val targetCount = target.normalizedPoints.size / 2
             if (sourceCount < 4 || targetCount < 4) return emptyList()
-            val targets = IntArray(sourceCount)
-            matcher.runCancellable {
-                resizeInput(0, intArrayOf(1, sourceCount, 2))
-                resizeInput(1, intArrayOf(1, targetCount, 2))
-                resizeInput(2, intArrayOf(1, sourceCount, 128))
-                resizeInput(3, intArrayOf(1, targetCount, 128))
-                runForMultipleInputsOutputs(
-                    arrayOf(
-                        FloatBuffer.wrap(source.normalizedPoints),
-                        FloatBuffer.wrap(target.normalizedPoints),
-                        FloatBuffer.wrap(source.descriptors),
-                        FloatBuffer.wrap(target.descriptors)
-                    ),
-                    mapOf(0 to IntBuffer.wrap(targets))
-                )
-            }
+            currentCoroutineContext().ensureActive()
+            matcher.resizeInputTensor("kpts0", intArrayOf(1, sourceCount, 2))
+            matcher.resizeInputTensor("kpts1", intArrayOf(1, targetCount, 2))
+            matcher.resizeInputTensor("desc0", intArrayOf(1, sourceCount, 128))
+            matcher.resizeInputTensor("desc1", intArrayOf(1, targetCount, 128))
+            val targets = matcher.runWithBuffers(
+                source.normalizedPoints,
+                target.normalizedPoints,
+                source.descriptors,
+                target.descriptors
+            ) { it.single().readInt() }
+            currentCoroutineContext().ensureActive()
             val pairs = LongBuffer.allocate(sourceCount * 2)
             targets.forEachIndexed { index, match ->
                 if (match >= 0) pairs.put(index.toLong()).put(match.toLong())
