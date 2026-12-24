@@ -151,14 +151,12 @@ class LiteRtSession private constructor(
         inputName: String = "input",
         verificationTile: Boolean = false
     ): FloatArray = try {
-        // Keep creation, invocation and destruction on the same thread for OpenGL.
         worker.submit<FloatArray> {
             if (engine == null && interpreter == null && cpuModel == null) {
                 verifyModel()
             }
 
             if (name == "birefnet_swin_tiny_v2.tflite") {
-                // Delegation keeps the deformable convolution samples alive across partitions.
                 val model = interpreter ?: Interpreter(
                     file,
                     Interpreter.Options().setNumThreads(threads).setUseXNNPACK(false)
@@ -168,35 +166,31 @@ class LiteRtSession private constructor(
                 return@submit output
             }
 
-            val dynamicDepth = shape != null && name.startsWith("depth_anything_")
-            if (floatModelThreads != null || dynamicDepth) {
-                // CompiledModel 2.5.0 retains the initial allocation for data-dependent outputs.
-                requireNotNull(shape)
+            val isDepth = name.startsWith("depth_anything_")
+            if (shape != null && (floatModelThreads != null || isDepth)) {
                 val model = cpuModel ?: FloatModel(file, threads).also { cpuModel = it }
                 val outputShape = when {
                     name.startsWith("ddcolor_") -> intArrayOf(1, 3, shape[1], shape[2])
                     name.startsWith("depth_anything_v2_") -> intArrayOf(1, shape[1], shape[2], 1)
-                    dynamicDepth -> intArrayOf(1, 2, shape[1], shape[2])
+                    isDepth -> intArrayOf(1, 2, shape[1], shape[2])
                     else -> shape
                 }
                 return@submit model.run(input, shape, outputShape)
             }
 
+            fun Engine.infer() = run(input, shape, control, inputName)
+
             val verified = settings.getBoolean(key, false)
             if (!useGpu || (!verified && settings.contains(key))) {
-                return@submit engine(Accelerator.CPU).run(input, shape, control, inputName)
+                return@submit engine(Accelerator.CPU).infer()
             }
 
             if (!verified) {
-                // A native driver crash can terminate the process before we catch an exception.
                 settings.edit(commit = true) { putBoolean(key, false) }
             }
 
-            fun cpuReference() = Engine(Accelerator.CPU, cacheWeights = false).use {
-                it.run(input, shape, control, inputName)
-            }
+            fun cpuReference() = Engine(Accelerator.CPU).use { it.infer() }
 
-            // Overlap the reference run with GPU compilation only where peak memory stays low.
             val parallelCheck = if (verificationTile) {
                 isSmallModel && input.size <= 128 * 128 * 3
             } else {
@@ -209,16 +203,11 @@ class LiteRtSession private constructor(
 
             fun fallback(error: Throwable): FloatArray {
                 blockGpu(error)
-                return pending?.get() ?: engine(Accelerator.CPU).run(
-                    input,
-                    shape,
-                    control,
-                    inputName
-                )
+                return pending?.get() ?: engine(Accelerator.CPU).infer()
             }
 
             val result = try {
-                engine(Accelerator.GPU).run(input, shape, control, inputName).also { values ->
+                engine(Accelerator.GPU).infer().also { values ->
                     check(values.all { it.isFinite() }) { "Invalid GPU result for $name" }
                 }
             } catch (error: CancellationException) {
@@ -252,20 +241,18 @@ class LiteRtSession private constructor(
             engine = null
         }
         val sharedKey = "$key-shared"
-        val next = if (accelerator == Accelerator.GPU && settings.getBoolean(sharedKey, true)) {
+        return if (accelerator == Accelerator.GPU && settings.getBoolean(sharedKey, true)) {
             try {
                 Engine(accelerator, shareConstants = true)
             } catch (error: LiteRtException) {
-                // OpenGL can run the same graph without constant tensor sharing.
                 Engine(accelerator).also {
                     error.makeLog(TAG, Logger.Level.Warn)
                     settings.edit { putBoolean(sharedKey, false) }
                 }
             }
-        } else Engine(accelerator)
-
-        engine = next
-        return next
+        } else {
+            Engine(accelerator, cacheWeights = cacheWeights)
+        }.also { engine = it }
     }
 
     private fun blockGpu(error: Throwable) {
@@ -298,15 +285,14 @@ class LiteRtSession private constructor(
     private inner class Engine(
         val accelerator: Accelerator,
         shareConstants: Boolean? = null,
-        cacheWeights: Boolean = this@LiteRtSession.cacheWeights
+        cacheWeights: Boolean = false
     ) : Closeable {
 
         private val options = CompiledModel.Options(accelerator).apply {
             cpuOptions = CompiledModel.CpuOptions(
                 numThreads = threads,
                 xnnPackFlags = if (isQuantizedDepth && accelerator == Accelerator.CPU) {
-                    // QS8, QU8, dynamic fully connected layers and latest XNNPACK operators.
-                    0x4B
+                    QUANTIZED_DEPTH_FLAGS
                 } else null
             )
             if (accelerator == Accelerator.GPU) {
@@ -340,7 +326,7 @@ class LiteRtSession private constructor(
             if (shape != null && !shape.contentEquals(size)) {
                 buffers.close()
                 model.resizeInputTensor(inputName, shape)
-                size = shape
+                size = shape.copyOf()
             }
             if (buffers.allocate()) {
                 if (shape != null && accelerator == Accelerator.GPU) {
@@ -362,6 +348,7 @@ class LiteRtSession private constructor(
 
     companion object {
         private const val TAG = "LiteRT"
+        private const val QUANTIZED_DEPTH_FLAGS = 0x4B
         private val FP32_MODELS = setOf(
             "u2net.tflite",
             "u2netp.tflite",
@@ -392,8 +379,8 @@ class LiteRtSession private constructor(
                 if (!hasSpace) return CompiledModel.create(file.absolutePath, options)
             }
 
-            val cpu = checkNotNull(options.cpuOptions)
-            options.cpuOptions = cpu.copy(xnnPackWeightCachePath = weights.absolutePath)
+            val cpu = options.cpuOptions
+            options.cpuOptions = cpu?.copy(xnnPackWeightCachePath = weights.absolutePath)
             return try {
                 CompiledModel.create(file.absolutePath, options)
             } catch (error: LiteRtException) {
@@ -462,7 +449,7 @@ internal class CpuModel private constructor(private val model: CompiledModel) : 
         if (shape.contentEquals(shapes[name])) return
         buffers.close()
         model.resizeInputTensor(name, shape)
-        shapes[name] = shape
+        shapes[name] = shape.copyOf()
     }
 
     fun <T> run(vararg values: FloatArray, read: (List<TensorBuffer>) -> T): T {
@@ -490,7 +477,6 @@ private class ModelBuffers(private val model: CompiledModel) : Closeable {
 
     fun allocate(): Boolean {
         if (inputs.isNotEmpty()) return false
-        // Creating outputs applies pending resizes before LiteRT allocates the inputs.
         outputs = model.createOutputBuffers()
         try {
             inputs = model.createInputBuffers()
@@ -502,7 +488,6 @@ private class ModelBuffers(private val model: CompiledModel) : Closeable {
     }
 
     fun run(values: Array<out FloatArray>): List<TensorBuffer> {
-        check(inputs.size == values.size)
         values.forEachIndexed { index, value -> inputs[index].writeFloat(value) }
         model.run(inputs, outputs)
         return outputs

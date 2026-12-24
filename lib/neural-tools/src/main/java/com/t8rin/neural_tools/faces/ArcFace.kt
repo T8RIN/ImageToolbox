@@ -69,9 +69,8 @@ object ArcFace {
             }
             currentCoroutineContext().ensureActive()
             val vector = session.run(input)
-            check(vector.size == 512 && vector.all(Float::isFinite)) { "Invalid face embedding" }
             val norm = sqrt(vector.sumOf { it.toDouble() * it }).toFloat()
-            check(norm > 0f) { "Empty face embedding" }
+            check(norm.isFinite() && norm > 0f) { "Invalid face embedding" }
             return FloatArray(vector.size) { vector[it] / norm }
         }
 

@@ -66,6 +66,7 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.job
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -161,13 +162,13 @@ class AssistantModels : NeuralTool() {
         variant: AssistantModel,
         onProgress: suspend (DownloadProgress) -> Unit
     ) = withContext(Dispatchers.IO) {
-        val job = checkNotNull(currentCoroutineContext()[Job])
+        val job = coroutineContext.job
         val previous = downloadJobs.putIfAbsent(variant, job)
         if (previous != null) {
             previous.join()
             val state = states.value.single { it.variant == variant }
             check(state.installed) { "Assistant model download did not finish" }
-            onProgress(DownloadProgress(1f, checkNotNull(state.downloadSize)))
+            onProgress(DownloadProgress(1f, state.installedSize))
             return@withContext
         }
         try {
@@ -302,8 +303,7 @@ class AssistantModels : NeuralTool() {
                     (!useGpu() || gpuModality(variant, AssistantModelFiles[variant].size) == null)
                 ) return@withContext
 
-                loadModel(variant)
-                val engine = checkNotNull(activeModel)
+                val engine = loadModel(variant)
                 if (prefix != null && engine.engineConfig.backend is Backend.GPU && generationJob == null) {
                     currentCoroutineContext().ensureActive()
                     val instruction = prefix()
@@ -355,7 +355,6 @@ class AssistantModels : NeuralTool() {
     private inline fun <T> probeGpu(key: String, action: () -> T): T {
         if (preferences.contains(key)) return action()
 
-        // Only a native crash should leave this temporary block in place.
         preferences.edit(commit = true) { putBoolean(key, false) }
         return try {
             action()
@@ -374,9 +373,7 @@ class AssistantModels : NeuralTool() {
 
         val available = memory.availMem - maxOf(memory.threshold, 1024L * 1024 * 1024)
         return when {
-            // Max uses about 5.8 GiB on GPU with a 4096-token KV cache.
             variant == AssistantModel.Max -> Modality.TEXT.takeIf { available >= size + size / 3 }
-            // The INT8 vision bundles use FP32 activations for text on GPU.
             available >= size * Float.SIZE_BYTES -> Modality.TEXT
             variant != AssistantModel.VisionMax && available >= size -> Modality.VISION
             else -> null
@@ -384,7 +381,10 @@ class AssistantModels : NeuralTool() {
     }
 
     @OptIn(ExperimentalApi::class)
-    private suspend fun loadModel(variant: AssistantModel, allowGpu: Boolean = useGpu()) {
+    private suspend fun loadModel(
+        variant: AssistantModel,
+        allowGpu: Boolean = useGpu()
+    ): Engine {
         val model = AssistantModelFiles[variant]
         val folder = directory.resolve(variant.id)
         if (activeVariant != variant) closeModel()
@@ -394,8 +394,8 @@ class AssistantModels : NeuralTool() {
                 preferences.getBoolean(gpuKey(variant, it), true)
             }
         } else null
-        if (activeModel != null) {
-            if (active == modality) return
+        activeModel?.let {
+            if (active == modality) return it
             closeModel()
         }
 
@@ -432,7 +432,6 @@ class AssistantModels : NeuralTool() {
             } else engine.initialize()
 
             if (config.visionBackend is Backend.GPU) {
-                // LiteRT compiles the vision encoder when the first conversation is created.
                 try {
                     engine.createConversation(
                         conversationConfig(variant, MAX_OUTPUT_TOKENS, false)
@@ -469,6 +468,7 @@ class AssistantModels : NeuralTool() {
             tag = TAG,
             data = "model=${variant.id} backend=${engine.engineConfig.backend?.name} vision=${engine.engineConfig.visionBackend?.name} modelInitMs=${(System.nanoTime() - started) / 1_000_000} threads=$threads"
         )
+        return engine
     }
 
     suspend fun generate(
@@ -489,7 +489,7 @@ class AssistantModels : NeuralTool() {
         require(images.size <= MAX_IMAGES) { "Assistant accepts one image per request" }
         require(images.isEmpty() || variant.supportsVision) { "This assistant model does not support images" }
         require(images.none { it.isRecycled }) { "Assistant image has already been recycled" }
-        val job = currentCoroutineContext()[Job]
+        val job = coroutineContext.job
         synchronized(nativeLock) {
             check(generationJob == null) { "Assistant generation is already running" }
             generationJob = job
@@ -500,8 +500,8 @@ class AssistantModels : NeuralTool() {
                     try {
                         val loadStarted = System.nanoTime()
                         val previous = activeModel
-                        loadModel(variant)
-                        val cold = previous !== activeModel
+                        val engine = loadModel(variant)
+                        val cold = previous !== engine
                         makeLog(
                             tag = TAG,
                             data = "model=${variant.id} cold=$cold loadMs=${(System.nanoTime() - loadStarted) / 1_000_000} promptChars=${prompt.length} images=${images.size}"
@@ -518,7 +518,7 @@ class AssistantModels : NeuralTool() {
                             RepetitionPenaltyConfig(repetitionPenalty = repetitionPenalty.toFloat())
                         }
                         var emitted = false
-                        suspend fun run(): String {
+                        suspend fun Engine.generateResponse(): String {
                             currentCoroutineContext().ensureActive()
                             val prepared = preparedConversation
                             preparedConversation = null
@@ -527,7 +527,7 @@ class AssistantModels : NeuralTool() {
                             }
                             if (reuse == null) prepared?.conversation?.close()
                             val conversation = reuse?.conversation
-                                ?: checkNotNull(activeModel).createConversation(config)
+                                ?: createConversation(config)
                             return conversation.use {
                                 val text =
                                     if (reuse == null) input else input.drop(reuse.prefix.length)
@@ -541,10 +541,12 @@ class AssistantModels : NeuralTool() {
                             }
                         }
 
-                        val modality = activeModel?.engineConfig?.gpuModality
+                        val modality = engine.engineConfig.gpuModality
                         val key = modality?.let { gpuKey(variant, it) }
                         try {
-                            val output = if (key != null) probeGpu(key) { run() } else run()
+                            val output = if (key != null) {
+                                probeGpu(key) { engine.generateResponse() }
+                            } else engine.generateResponse()
                             if (key != null && output.isNotBlank() &&
                                 (modality == Modality.TEXT || images.isNotEmpty())
                             ) {
@@ -561,8 +563,7 @@ class AssistantModels : NeuralTool() {
                             if (emitted) throw error
                             error.makeLog(TAG)
                             closeModel()
-                            loadModel(variant, allowGpu = false)
-                            run()
+                            loadModel(variant, allowGpu = false).generateResponse()
                         }
                     } catch (error: Throwable) {
                         if (error !is InputTooLongException) closeModel()
@@ -599,7 +600,6 @@ class AssistantModels : NeuralTool() {
     private fun template(variant: AssistantModel): String {
         val image = if (variant == AssistantModel.VisionMax) "<|image|>"
         else "<|vision_start|><image_soft_token><|vision_end|>"
-        // AssistantPrompt has already formatted the history and the generation prefix.
         return "{% for message in messages %}{% if message.content is string %}{{ message.content }}" +
                 "{% else %}{% for part in message.content %}{% if part.type == 'image' %}" +
                 "{{ '$image' }}{% else %}{{ part.text }}{% endif %}{% endfor %}{% endif %}{% endfor %}"
@@ -608,7 +608,6 @@ class AssistantModels : NeuralTool() {
     private fun contents(prompt: String, image: Bitmap?): Contents {
         if (image == null) return Contents.of(prompt)
         val marker = "<|vision_start|><|image_pad|><|vision_end|>"
-        require(marker in prompt)
         val longestSide = maxOf(image.width, image.height)
         val scaled = if (longestSide > MAX_IMAGE_SIZE) {
             val scale = MAX_IMAGE_SIZE.toFloat() / longestSide

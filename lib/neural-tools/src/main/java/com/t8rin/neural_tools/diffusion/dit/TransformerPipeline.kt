@@ -59,7 +59,6 @@ internal class TransformerPipeline(
         )
     }
 
-    // Load one group of layers at a time so the packed weights aren't all resident together.
     suspend fun evaluate(
         path: String,
         vararg inputs: Pair<String, TransformerTensor>

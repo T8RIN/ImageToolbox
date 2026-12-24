@@ -25,10 +25,11 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.flowOn
 
 internal object MobileSAMBackgroundRemover : GenericBackgroundRemover(
-    path = "mobile_sam/mobile_sam_image_encoder.tflite",
+    path = "mobile_sam/${MobileSAM.encoder.name}",
+    liteRtChecksum = MobileSAM.encoder.sha256,
     trainedSize = 1024
 ) {
-    override fun checkModel(): Boolean = MobileSAM.isDownloaded().also { _isDownloaded.value = it }
+    override fun checkModel(): Boolean = MobileSAM.isDownloaded().also { downloadState.value = it }
 
     override fun startDownload(forced: Boolean) = channelFlow {
         if (forced) MobileSAM.deleteModels()

@@ -33,7 +33,6 @@ private fun attentionBias(
     val mask = FloatArray(length * width)
     for (i in 0 until length) {
         val start = i * width
-        // Android LiteRT cannot bind an empty KV cache. Its first slot is always masked.
         if (past > 0) mask[start] = -10000f
         val end = if (i in image until image + count) image + count else i + 1
         mask.fill(-10000f, start + past + end, start + width)

@@ -66,8 +66,8 @@ class FaceRestorationTest {
         val faces = YuNetFaceDetector.detectWithLandmarks(source)
         assertEquals(2, faces.size)
         val progress = mutableListOf<Pair<Int, Int>>()
-        val model = requireNotNull(NeuralModel.find("gfpgan_v1.4.tflite"))
-        LiteRtSession(fixture(model.name), requireNotNull(model.checksum)).use { session ->
+        val model = NeuralModel.entries.single { it.name == "gfpgan_v1.4.tflite" }
+        LiteRtSession(fixture(model.name), model.checksum).use { session ->
             val started = SystemClock.elapsedRealtime()
             val result = FaceRestoreProcessor().process(
                 source,
@@ -118,8 +118,8 @@ class FaceRestorationTest {
     @Test
     fun strengthBlendsRestorationAndEmptyImagesStayUnchanged() = runBlocking {
         val source = BitmapFactory.decodeFile(fixture("portrait.png").absolutePath)
-        val model = requireNotNull(NeuralModel.find("gfpgan_v1.4.tflite"))
-        LiteRtSession(fixture(model.name), requireNotNull(model.checksum)).use { session ->
+        val model = NeuralModel.entries.single { it.name == "gfpgan_v1.4.tflite" }
+        LiteRtSession(fixture(model.name), model.checksum).use { session ->
             val processor = FaceRestoreProcessor()
             val unchanged = processor.process(source, session, 0f, listener)
             assertTrue(source.sameAs(unchanged))
@@ -176,8 +176,8 @@ class FaceRestorationTest {
 
     @Test
     fun informativeDrawingKeepsFullResolutionAlpha() = runBlocking {
-        val model = requireNotNull(NeuralModel.find("contour.tflite"))
-        LiteRtSession(fixture(model.name), requireNotNull(model.checksum)).use { session ->
+        val model = NeuralModel.entries.single { it.name == "contour.tflite" }
+        LiteRtSession(fixture(model.name), model.checksum).use { session ->
             val source = createBitmap(2048, 64)
             val row = IntArray(source.width) { x -> Color.argb(x % 256, 60, 100, 140) }
             for (y in 0 until source.height) source.setPixels(row, 0, row.size, 0, y, row.size, 1)
@@ -212,9 +212,9 @@ class FaceRestorationTest {
                 source.setPixel(x, y, Color.argb(80 + x % 176, 140 + x % 100, 120 + y % 100, 170))
             }
         }
-        val model = requireNotNull(NeuralModel.find("dehazeformer_t.tflite"))
+        val model = NeuralModel.entries.single { it.name == "dehazeformer_t.tflite" }
         assertTrue(model.isNonChunkable)
-        LiteRtSession(fixture(model.name), requireNotNull(model.checksum)).use { session ->
+        LiteRtSession(fixture(model.name), model.checksum).use { session ->
             for (chunked in listOf(false, true)) {
                 val started = SystemClock.elapsedRealtime()
                 val result = processor.processImage(

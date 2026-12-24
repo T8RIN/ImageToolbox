@@ -32,16 +32,17 @@ import kotlin.math.exp
 import kotlin.math.roundToInt
 
 object MobileSAM : NeuralTool() {
-    private const val ENCODER = "mobile_sam_image_encoder.tflite"
     private const val DECODER = "sam_mask_decoder_single.tflite"
+
+    internal val encoder = ModelFiles.Model(
+        name = "mobile_sam_image_encoder.tflite",
+        size = 27_897_172L,
+        sha256 = "6f57039ed7705712546ab664468a668bb69da58a2cedbe76d6183d3e8b2beaab"
+    )
 
     private val models = ModelFiles(
         "mobile_sam",
-        ModelFiles.Model(
-            name = ENCODER,
-            size = 27_897_172L,
-            sha256 = "6f57039ed7705712546ab664468a668bb69da58a2cedbe76d6183d3e8b2beaab"
-        ),
+        encoder,
         ModelFiles.Model(
             name = DECODER,
             size = 24_702_592L,
@@ -125,7 +126,7 @@ object MobileSAM : NeuralTool() {
                 }
             }
             cancellation?.throwIfCanceled()
-            embeddings = LiteRtSession(models, ENCODER).use {
+            embeddings = LiteRtSession(models, encoder.name).use {
                 it.run(buffer)
             }
             cancellation?.throwIfCanceled()
@@ -174,7 +175,6 @@ object MobileSAM : NeuralTool() {
             val cropHeight = (outputHeight * scale).roundToInt().coerceIn(1, 1024)
             val pixels = IntArray(outputWidth * outputHeight)
             outputImage.getPixels(pixels, 0, outputWidth, 0, 0, outputWidth, outputHeight)
-            // Crop the padded logits and interpolate before sigmoid.
             val columns = FloatArray(outputWidth) {
                 ((it + 0.5f) * cropWidth / outputWidth - 0.5f).coerceIn(0f, cropWidth - 1f)
             }

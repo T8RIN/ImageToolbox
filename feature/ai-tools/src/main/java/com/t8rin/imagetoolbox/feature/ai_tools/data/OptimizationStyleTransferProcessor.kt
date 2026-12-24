@@ -221,8 +221,8 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         val current = evaluate(image)
         var loss = current.loss
         var gradient = current.gradient
-        var direction = FloatArray(image.size)
-        var previousGradient: FloatArray? = null
+        var direction = FloatArray(image.size) { -gradient[it] }
+        var previousGradient = gradient
         var previousStep = 0.0
         val oldDirections = ArrayDeque<FloatArray>()
         val oldSteps = ArrayDeque<FloatArray>()
@@ -231,11 +231,8 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
 
         repeat(OPTIMIZATION_STEPS) { iteration ->
             currentCoroutineContext().ensureActive()
-            if (iteration == 0) {
-                direction = FloatArray(image.size) { -gradient[it] }
-            } else {
-                val oldGradient = checkNotNull(previousGradient)
-                val y = FloatArray(image.size) { gradient[it] - oldGradient[it] }
+            if (iteration > 0) {
+                val y = FloatArray(image.size) { gradient[it] - previousGradient[it] }
                 val s = FloatArray(image.size) { direction[it] * previousStep.toFloat() }
                 val curvature = y.dot(s)
                 if (curvature > MIN_CURVATURE) {
@@ -266,7 +263,7 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
                 }
             }
 
-            previousGradient = gradient.copyOf()
+            previousGradient = gradient
             val directionalDerivative = gradient.dot(direction)
             if (directionalDerivative >= -MIN_DIRECTIONAL_DERIVATIVE) return
             val initialStep = if (iteration == 0) {
@@ -308,7 +305,7 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         var value = evaluateAt(step)
         var derivative = value.gradient.dot(direction)
         var previousStep = 0.0
-        var previousValue = OptimizationValue(loss, gradient.copyOf())
+        var previousValue = OptimizationValue(loss, gradient)
         var previousDerivative = directionalDerivative
         var bracket: List<LineSearchPoint>? = null
         var iteration = 0
@@ -355,7 +352,7 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         }
 
         val points = bracket?.toMutableList() ?: mutableListOf(
-            LineSearchPoint(0.0, OptimizationValue(loss, gradient.copyOf()), directionalDerivative),
+            LineSearchPoint(0.0, OptimizationValue(loss, gradient), directionalDerivative),
             LineSearchPoint(step, value, derivative)
         )
         var insufficientProgress = false

@@ -106,11 +106,11 @@ object UnlimitedSvg {
 
     private suspend fun encode(bitmap: Bitmap): FloatBuffer {
         var features = bitmap.toEncoderInput()
-        var skip: FloatArray? = null
+        lateinit var skip: FloatArray
         for (stage in 1..8) {
             currentCoroutineContext().ensureActive()
             CpuModel(model.file("vision_$stage.tflite"), threads = 6).use { encoder ->
-                val inputs = if (stage == 8) arrayOf(features, checkNotNull(skip))
+                val inputs = if (stage == 8) arrayOf(features, skip)
                 else arrayOf(features)
                 features = encoder.run(*inputs) { it.single().readFloat() }
                 if (stage == 4) skip = features

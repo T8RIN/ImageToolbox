@@ -21,7 +21,6 @@ import android.graphics.Bitmap
 import androidx.core.graphics.scale
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.AiDetectionContract
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.AiDetectionResult
-import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.neural_tools.LiteRtSession
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -35,9 +34,8 @@ internal class AiImageDetectorProcessor @Inject constructor() {
     suspend fun detect(
         session: LiteRtSession,
         source: Bitmap,
-        model: NeuralModel
+        contract: AiDetectionContract
     ): AiDetectionResult {
-        val contract = requireNotNull(model.aiDetectionContract)
         val prepared = source.prepareForDetection(contract)
 
         return try {

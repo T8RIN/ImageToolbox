@@ -66,51 +66,51 @@ object PaddleOCR : NeuralTool() {
     ) {
         CJK(
             "CJK", "paddleocr_v5_litert.zip",
-            "0a672ebade984c749e8481beead95e12c7899aa43c426186636c9e9791611adb"
+            "6c8506d57821cc97d217012ed767bb32a226039658969b5ce3ce6d1e345955a8"
         ),
         Korean(
             "Korean", "paddleocr_v5_korean_litert.zip",
-            "dbaf94c8d1f7f0840af8d8db90453177c2e1a4b5cd18f4d0df9bc314507757c2"
+            "280269b9caa0e2a4502f4ace7232cf69845e82461a256d607e22db5762f8b6be"
         ),
         Latin(
             "Latin", "paddleocr_v5_latin_litert.zip",
-            "4e3b5d3705a17954300af3f76d316c50b16a8c7a105f60605b6cd4f81736daa9"
+            "0aa0b44f7d511a707c3f0318dabf5d67d328baa8569192b88ab03280e1a6302e"
         ),
         EastSlavic(
             "East Slavic", "paddleocr_v5_eslav_litert.zip",
-            "c6e36322be7f925dd32d0706843a60e5262cd606b0f7de34bc20dd375521f748"
+            "c61f4bd5d653f49001092853a73345bd208c5ec8c20315eb2d4e005506b19cce"
         ),
         Thai(
             "Thai", "paddleocr_v5_th_litert.zip",
-            "ac9299a212f7612cb1f137687724758b14cd3135ba014dde214a40e09a685097"
+            "f578d3074852dff231a3245c88c52a314a75ce197174fb28e17ee9c1ee2af96f"
         ),
         Greek(
             "Greek", "paddleocr_v5_el_litert.zip",
-            "0862e3e0fc974998b1a50e8bd9650a9855662089657db414a7e624b9c5639389"
+            "4c27149fe0e55a4847eba0bc87bcf116814eac9a179ea00629e6c9eea00bc77f"
         ),
         English(
             "English", "paddleocr_v5_en_litert.zip",
-            "cff1dbcae1734f4b759523db9f9aaa5ef6672a2c2305362859f4cd7e7dc375c0"
+            "6d5549d648f3f2bf5d2416effd1be1536074feb37db1d0302b6e807d4eb592b9"
         ),
         Cyrillic(
             "Cyrillic", "paddleocr_v5_cyrillic_litert.zip",
-            "c6e36322be7f925dd32d0706843a60e5262cd606b0f7de34bc20dd375521f748"
+            "c61f4bd5d653f49001092853a73345bd208c5ec8c20315eb2d4e005506b19cce"
         ),
         Arabic(
             "Arabic", "paddleocr_v5_arabic_litert.zip",
-            "6d04add5b4b4a52cfb75c389856896c5a1086797a5202faff18528d9b3dd99e0"
+            "42b901508bc25cf0c91f7baf24a9ef4524fb648354cb491dc57d31daadc16f58"
         ),
         Devanagari(
             "Devanagari", "paddleocr_v5_devanagari_litert.zip",
-            "dc5d58b0245e6d3440b292e841b747fd111803ef9d4b82c243c51bef55296c3e"
+            "14d920f5f5d11488c96db77aee12a6c1c0cc28868f75acbbe396cbd9cbc4df89"
         ),
         Tamil(
             "Tamil", "paddleocr_v5_ta_litert.zip",
-            "ff4e91af424a858fcca75c4e64f0b47bd94ef50b2b37ed0b9c4449ddd825d380"
+            "42a6412da2c395432105d77ea022cdd48253720edaf4a70fcd9d000e150f9ea5"
         ),
         Telugu(
             "Telugu", "paddleocr_v5_te_litert.zip",
-            "fc5637d0e564657d2ffbeaf5ed809d80df0a8a7601ee6e406bc6bfb774cc7586"
+            "a115ebc12c4d9519265e24ab27b09f82fad690c81ceabd3d8b9a8144b27275bc"
         ),
         UniversalV6(
             "PaddleOCRv6", "paddleocr_v6_medium_litert.zip",
@@ -373,7 +373,6 @@ private class OcrProcessor(
             it !in vertical && recognitionResults[it].confidence < 0.65f
         }
         val rotated = classifier.rotate(croppedImages, uncertain)
-        // A smaller batch may use less padding even when the orientation stays the same.
         if (uncertain.isNotEmpty() && (rotated || uncertain.size < croppedImages.size)) {
             val refreshed = recognizer.value.recognize(uncertain.map { croppedImages[it] })
             uncertain.forEachIndexed { index, original ->

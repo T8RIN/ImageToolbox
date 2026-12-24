@@ -100,31 +100,33 @@ private suspend fun checkGraphs(directory: File, sdxl: Boolean): Int {
         return openLiteRtInterpreter(directory.resolve("$name/model.tflite")).use(block)
     }
 
-    inspect("text_encoder") {
+    fun Interpreter.checkInput(vararg shape: Int) {
         require(inputTensorCount == 1)
-        getInputTensor(0).checkTensor(1, 1, 1, 77)
+        getInputTensor(0).checkTensor(*shape)
+    }
+
+    inspect("text_encoder") {
+        checkInput(1, 1, 1, 77)
         getOutputTensor(0).checkTensor(1, 77, 768)
     }
     if (sdxl) inspect("text_encoder_2") {
-        require(inputTensorCount == 1)
-        getInputTensor(0).checkTensor(1, 1, 1, 77)
+        checkInput(1, 1, 1, 77)
         getOutputTensor(0).checkTensor(1, 77, 1280)
         getOutputTensor(1).checkTensor(1, 1280)
     }
     inspect("vae_encoder") {
-        require(inputTensorCount == 1)
-        getInputTensor(0).checkTensor(1, 3, -1, -1)
+        checkInput(1, 3, -1, -1)
         getOutputTensor(0).checkTensor(1, 8, -1, -1)
     }
     inspect("vae_decoder") {
-        require(inputTensorCount == 1)
-        getInputTensor(0).checkTensor(1, 4, -1, -1)
+        checkInput(1, 4, -1, -1)
         getOutputTensor(0).checkTensor(1, 3, -1, -1)
     }
     return inspect("unet") {
-        val channels = getInputTensor(0).shape().getOrNull(1)
-        require(channels != null && (channels == 4 || channels == 9))
-        getInputTensor(0).checkTensor(1, channels, -1, -1)
+        val input = getInputTensor(0)
+        val channels = input.shape().getOrNull(1)
+        require(channels == 4 || channels == 9)
+        input.checkTensor(1, channels, -1, -1)
         getInputTensor(1).checkTensor()
         getInputTensor(2).checkTensor(1, 77, if (sdxl) 2048 else 768)
         if (sdxl) {

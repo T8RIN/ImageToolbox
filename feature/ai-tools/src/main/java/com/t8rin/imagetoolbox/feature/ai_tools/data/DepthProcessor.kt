@@ -35,7 +35,6 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.DepthEffect
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.DepthParams
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
-import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel.Type
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
 import com.t8rin.neural_tools.LiteRtSession
 import kotlinx.coroutines.coroutineScope
@@ -72,7 +71,7 @@ internal class DepthProcessor @Inject constructor(
     }
 
     suspend fun process(
-        session: LiteRtSession?,
+        getSession: () -> LiteRtSession,
         model: NeuralModel,
         source: Bitmap,
         params: NeuralParams,
@@ -83,7 +82,7 @@ internal class DepthProcessor @Inject constructor(
                 reportProgress(listener, 0)
                 val depth = if (params.customDepthMap != null) {
                     loadDepthMap(params.customDepthMap)
-                } else inferDepth(requireNotNull(session), model, source)
+                } else inferDepth(getSession(), model, source)
                 reportProgress(listener, 1)
                 renderEffect(
                     source = source,
@@ -194,7 +193,7 @@ internal class DepthProcessor @Inject constructor(
         source: Bitmap
     ): DepthField {
         val size = model.fixedTileSize
-        val contract = requireNotNull(model.depthOutputContract)
+        val contract = model.depthOutputContract
         val input = prepareInput(source, size, contract)
         try {
             val width = input.bitmap.width
@@ -213,7 +212,6 @@ internal class DepthProcessor @Inject constructor(
             val pixels = width * height
             val direct = contract != DepthOutputContract.Disparity
             val depth = if (direct && values.size != pixels) {
-                check(values.size == pixels * 2)
                 val depth = if (model.channelsFirstOutput) values.copyOfRange(0, pixels)
                 else FloatArray(pixels) { values[it * 2] }
                 val extra = if (model.channelsFirstOutput) values.copyOfRange(pixels, values.size)
@@ -224,10 +222,7 @@ internal class DepthProcessor @Inject constructor(
                     suppressUncertainBackground(depth, extra, width, height)
                 }
                 depth
-            } else {
-                check(values.size == pixels && contract != DepthOutputContract.DirectWithSky)
-                values
-            }
+            } else values
             return cropDepth(depth, input).also {
                 normalizeDepth(it.values, directDepth = direct)
                 inferredDepth =
@@ -1223,13 +1218,11 @@ internal class DepthProcessor @Inject constructor(
         DirectWithSky
     }
 
-    private val NeuralModel.depthOutputContract: DepthOutputContract?
+    private val NeuralModel.depthOutputContract: DepthOutputContract
         get() = when {
-            name.startsWith("depth_anything_v2_") -> DepthOutputContract.Disparity
             name.startsWith("depth_anything_v3_mono_") -> DepthOutputContract.DirectWithSky
             name.startsWith("depth_anything_v3_") -> DepthOutputContract.Direct
-            type == Type.DEPTH -> DepthOutputContract.Disparity
-            else -> null
+            else -> DepthOutputContract.Disparity
         }
 
     private companion object {

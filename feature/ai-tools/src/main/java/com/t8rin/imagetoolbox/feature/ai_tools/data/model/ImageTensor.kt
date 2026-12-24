@@ -40,7 +40,7 @@ internal data class ImageTensor(
 
         private fun Tensor.imageTensor(): ImageTensor {
             val shape = shapeSignature()
-            require(dataType() == DataType.FLOAT32 && shape.size == 4 && shape[0] in listOf(1, -1))
+            require(dataType() == DataType.FLOAT32 && shape.size == 4 && (shape[0] == 1 || shape[0] == -1))
             val interleaved = shape[3] == 1 || shape[3] == 3
             val channels = if (interleaved) shape[3] else shape[1]
             require(channels == 1 || channels == 3)

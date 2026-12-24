@@ -29,13 +29,16 @@ import org.junit.Test
 class NeuralModelImportTest {
     private val unknown = "0".repeat(64)
 
+    private fun NeuralModel.importCopy() = NeuralModel.forImport(
+        filename = "copy.tflite",
+        checksum = checksum,
+        size = downloadSize
+    )
+
     @Test
     fun renamedModelIsRecognizedByDigest() {
-        val model = requireNotNull(NeuralModel.find("contour.tflite"))
-        assertSame(
-            model,
-            NeuralModel.forImport("copy.tflite", model.checksum!!, model.downloadSize)
-        )
+        val model = NeuralModel.entries.single { it.name == "contour.tflite" }
+        assertSame(model, model.importCopy())
         assertThrows(IllegalArgumentException::class.java) {
             NeuralModel.forImport("unknown.bin", unknown, model.downloadSize)
         }
@@ -62,7 +65,7 @@ class NeuralModelImportTest {
             assertEquals(diffusion.downloadSize, model.downloadSize)
             assertTrue(requireNotNull(model.speed).speedValue > 0f)
             assertThrows(IllegalArgumentException::class.java) {
-                NeuralModel.forImport("copy.tflite", model.checksum!!, diffusion.archiveSize)
+                NeuralModel.forImport("copy.tflite", model.checksum, diffusion.archiveSize)
             }
         }
     }
@@ -88,8 +91,8 @@ class NeuralModelImportTest {
 
     @Test
     fun renamedDenoiserKeepsItsTileLimit() {
-        val denoiser = requireNotNull(NeuralModel.find("scunet_color_15_fp16.tflite"))
-        val model = NeuralModel.forImport("copy.tflite", denoiser.checksum!!, denoiser.downloadSize)
+        val denoiser = NeuralModel.entries.single { it.name == "scunet_color_15_fp16.tflite" }
+        val model = denoiser.importCopy()
         assertEquals(256, model.fixedTileSize)
         assertEquals("scunet_color_15_fp16.tflite", model.name)
         assertThrows(IllegalArgumentException::class.java) {
@@ -100,9 +103,9 @@ class NeuralModelImportTest {
     @Test
     fun renamedGrayscaleDenoiserKeepsDynamicTiles() {
         for (level in listOf(25, 50)) {
-            val denoiser = requireNotNull(NeuralModel.find("scunet_gray_${level}_fp16.tflite"))
-            val model =
-                NeuralModel.forImport("copy.tflite", denoiser.checksum!!, denoiser.downloadSize)
+            val denoiser =
+                NeuralModel.entries.single { it.name == "scunet_gray_${level}_fp16.tflite" }
+            val model = denoiser.importCopy()
             assertNull(model.fixedTileSize)
             assertEquals(512, model.maxChunkSize)
             assertFalse(model.channelsFirstOutput)
@@ -118,8 +121,8 @@ class NeuralModelImportTest {
 
     @Test
     fun renamedDenoiserKeepsVariableTileSize() {
-        val denoiser = requireNotNull(NeuralModel.find("nafnet_sidd_width32.tflite"))
-        val model = NeuralModel.forImport("copy.tflite", denoiser.checksum!!, denoiser.downloadSize)
+        val denoiser = NeuralModel.entries.single { it.name == "nafnet_sidd_width32.tflite" }
+        val model = denoiser.importCopy()
         assertNull(model.fixedTileSize)
         assertEquals("nafnet_sidd_width32.tflite", model.name)
     }

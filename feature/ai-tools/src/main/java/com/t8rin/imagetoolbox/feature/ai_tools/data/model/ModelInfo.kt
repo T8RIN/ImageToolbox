@@ -50,7 +50,7 @@ internal class ModelInfo(
     private val expectedHeight = input?.height ?: model.fixedTileSize
     val reflectEdges = model.name == "scunet_gray_25_fp16.tflite" ||
             model.name == "scunet_gray_50_fp16.tflite"
-    val balanceTiles = input == null && model.fixedTileSize == null && !model.isNonChunkable &&
+    val balanceTiles = model.fixedTileSize == null && !model.isNonChunkable &&
             !model.isImported && !reflectEdges && model.name != "zero_dcepp.tflite"
     private val alignment = when {
         reflectEdges -> 64
@@ -67,7 +67,6 @@ internal class ModelInfo(
     private val isNonChunkable = model.isNonChunkable ||
             (disableChunking && expectedWidth == null && expectedHeight == null)
 
-    // NAFNet uses global pooling. Keep the original context on small images.
     private val minSpatialSize = when (model.name) {
         "nafnet_sidd_width32.tflite" -> minOf(chunkSize, 768)
         "deblurring_nafnet_2025may.tflite" -> chunkSize.coerceIn(minimumSide, 512)
@@ -101,10 +100,8 @@ internal class ModelInfo(
     }
 
     fun tensorSizeFor(source: TensorSize): TensorSize {
-        val width = expectedWidth?.takeIf { it > 0 }
-            ?: maxOf(source.width.roundedUpTo(alignment), minSpatialSize)
-        val height = expectedHeight?.takeIf { it > 0 }
-            ?: maxOf(source.height.roundedUpTo(alignment), minSpatialSize)
+        val width = expectedWidth ?: maxOf(source.width.roundedUpTo(alignment), minSpatialSize)
+        val height = expectedHeight ?: maxOf(source.height.roundedUpTo(alignment), minSpatialSize)
         return TensorSize(width, height)
     }
 

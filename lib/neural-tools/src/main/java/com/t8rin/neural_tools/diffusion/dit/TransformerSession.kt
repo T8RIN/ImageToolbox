@@ -48,7 +48,6 @@ internal class TransformerSession : AutoCloseable {
 
     fun <T : AutoCloseable> keep(resource: T): T = resource.also { resources.add(it) }
 
-    // Joint states and the image conditioning cache can exceed the Java heap at 1024 px.
     fun buffer(size: Int): FloatBuffer {
         val bytes = size * Float.SIZE_BYTES
         val buffer = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {

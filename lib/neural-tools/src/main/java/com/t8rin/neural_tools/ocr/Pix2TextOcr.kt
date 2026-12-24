@@ -57,13 +57,13 @@ object Pix2TextOcr {
         ),
         ModelFiles.Model(
             name = DECODER,
-            size = 9_104_128L,
-            sha256 = "55d798578ef0abbd7ef3e874f9b396424ce861a948079b9e4313534148bf6641"
+            size = 8_851_440L,
+            sha256 = "5d50c85844e15d67317bfe61cfc28f35ea91486ddcb496a61be6537e0e8d0887"
         ),
         ModelFiles.Model(
             name = DECODER_WITH_PAST,
-            size = 7_816_472L,
-            sha256 = "c9295b054712d07a135eb2980d912f39075481212c4f485a5738f208f01d3163"
+            size = 8_092_296L,
+            sha256 = "cd25b84449a3b7595bae48723ce2e44cac62c750f50d79b71eb33251cfb27f7d"
         ),
         ModelFiles.Model(
             name = TOKENIZER,
@@ -118,8 +118,10 @@ object Pix2TextOcr {
                     emptyMap()
                 )
             }
+            val token = first.nextToken()
+            if (token == EOS) return ""
             openLiteRtInterpreter(files.file(DECODER_WITH_PAST)).use { step ->
-                decode(first, step)
+                decode(first, step, token)
             }
         }
     }
@@ -171,46 +173,47 @@ object Pix2TextOcr {
         return (value * opacity + 255f * (1f - opacity)) / 255f * 2f - 1f
     }
 
-    private suspend fun decode(first: Interpreter, step: Interpreter): String {
+    private fun Interpreter.nextToken(): Int {
+        val scores = getOutputTensor(getOutputIndex("logits")).asReadOnlyBuffer().asFloatBuffer()
+        var best = 0
+        for (i in 1 until scores.limit()) {
+            if (scores[i] > scores[best]) best = i
+        }
+        return best
+    }
+
+    private suspend fun decode(
+        first: Interpreter,
+        step: Interpreter,
+        firstToken: Int
+    ): String {
+        val dictionary = withContext(Dispatchers.IO) { vocabulary }
         val stream = ByteArrayOutputStream()
         val job = currentCoroutineContext()
         val token = FloatBuffer.allocate(1)
         val inputs = Array<Buffer>(step.inputTensorCount) { token }
         val cache = mutableMapOf<Int, ByteBuffer>()
-        val firstOutputs =
-            (0 until first.outputTensorCount).associateBy { first.getOutputTensor(it).name() }
-        val stepOutputs =
-            (0 until step.outputTensorCount).associateBy { step.getOutputTensor(it).name() }
-        val names = (1 until step.inputTensorCount).associateWith {
-            step.getInputTensor(it).name().replaceFirst("past_key_values.", "present.")
+        val names = Array(step.inputTensorCount) { index ->
+            step.getInputTensor(index).name().replaceFirst("past_key_values.", "present.")
         }
-        for ([index, name] in names) {
+        for (index in 1 until inputs.size) {
+            val name = names[index]
             if (".encoder." in name) {
-                inputs[index] =
-                    first.getOutputTensor(firstOutputs.getValue(name)).asReadOnlyBuffer()
+                inputs[index] = first.getOutputTensor(first.getOutputIndex(name)).asReadOnlyBuffer()
             } else {
                 cache[index] = ByteBuffer.allocateDirect(MAX_TOKENS * 8 * 32 * Float.SIZE_BYTES)
-                    .order(ByteOrder.nativeOrder())
             }
         }
-        val dictionary = withContext(Dispatchers.IO) { vocabulary }
+
+        var next = firstToken
         for (length in 1..MAX_TOKENS) {
             job.ensureActive()
-            val previous = if (length == 1) first else step
-            val outputs = if (length == 1) firstOutputs else stepOutputs
-            val scores = previous.getOutputTensor(outputs.getValue("logits"))
-                .asReadOnlyBuffer().asFloatBuffer()
-            var best = 0
-            for (i in 1 until scores.limit()) {
-                if (scores[i] > scores[best]) best = i
-            }
-            if (best == EOS) break
-            if (best >= 5) stream.write(dictionary[best])
+            if (next >= 5) stream.write(dictionary[next])
             if (length == MAX_TOKENS) break
 
-            // Changing the sequence length invalidates the previous output buffers.
+            val previous = if (length == 1) first else step
             for ([index, buffer] in cache) {
-                val slot = outputs.getValue(names.getValue(index))
+                val slot = previous.getOutputIndex(names[index])
                 buffer.clear()
                 buffer.put(previous.getOutputTensor(slot).asReadOnlyBuffer())
                 buffer.flip()
@@ -218,9 +221,11 @@ object Pix2TextOcr {
             }
             val shape = intArrayOf(1, 8, length, 32)
             for (index in cache.keys) step.resizeInput(index, shape)
-            token.put(0, best.toFloat())
+            token.put(0, next.toFloat())
             inputs.forEach { it.rewind() }
             step.runForMultipleInputsOutputs(inputs, emptyMap())
+            next = step.nextToken()
+            if (next == EOS) break
         }
         return stream.toString("UTF-8").trim()
     }

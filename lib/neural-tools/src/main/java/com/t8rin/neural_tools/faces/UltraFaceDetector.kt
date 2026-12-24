@@ -43,7 +43,6 @@ class UltraFaceDetector : NeuralTool(), Closeable {
         }
         currentCoroutineContext().ensureActive()
         val faces = session.run(input) { it.single().readFloat() }
-        check(faces.size == 4420 * 6) { "Unexpected UltraFace output dimensions" }
         val candidates = (faces.indices step 6).mapNotNull { index ->
             val confidence = faces[index + 1]
             if (!confidence.isFinite() || confidence < minimumConfidence) return@mapNotNull null

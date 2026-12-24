@@ -15,8 +15,6 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-@file:Suppress("UNCHECKED_CAST", "PropertyName")
-
 package com.t8rin.neural_tools.bgremover
 
 import android.graphics.Bitmap
@@ -36,6 +34,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.update
@@ -45,8 +44,8 @@ import kotlin.math.roundToInt
 
 abstract class GenericBackgroundRemover(
     private val path: String,
-    open val trainedSize: Int?,
-    private val liteRtChecksum: String? = null
+    val trainedSize: Int,
+    private val liteRtChecksum: String
 ) : NeuralTool() {
 
     private var liteRt: LiteRtSession? = null
@@ -60,19 +59,18 @@ abstract class GenericBackgroundRemover(
             path.substringAfterLast('/')
         )
 
-    protected open val _isDownloaded =
-        MutableStateFlow(modelFile.exists() && modelFile.length() > 0)
-    val isDownloaded: StateFlow<Boolean> = _isDownloaded
+    protected val downloadState = MutableStateFlow(modelFile.length() > 0)
+    val isDownloaded: StateFlow<Boolean> = downloadState.asStateFlow()
 
     open fun checkModel(): Boolean {
-        if (!modelFile.exists() || modelFile.length() <= 0) {
-            _isDownloaded.update { false }
+        if (modelFile.length() <= 0) {
+            downloadState.update { false }
             modelFile.delete()
             close()
             return false
         }
 
-        _isDownloaded.update { true }
+        downloadState.update { true }
         return true
     }
 
@@ -107,7 +105,6 @@ abstract class GenericBackgroundRemover(
             if (scaled !== image) scaled.recycle()
         }
         cancellation?.throwIfCanceled()
-        check(output.size == dstWidth * dstHeight)
 
         val mask = IntArray(output.size) { index ->
             val alpha = (output[index] * 255f).roundToInt().coerceIn(0, 255)
@@ -174,7 +171,7 @@ abstract class GenericBackgroundRemover(
     }
 
     protected fun runLiteRt(image: Bitmap): FloatArray {
-        val model = liteRt ?: LiteRtSession(modelFile, checkNotNull(liteRtChecksum)).also {
+        val model = liteRt ?: LiteRtSession(modelFile, liteRtChecksum).also {
             liteRt = it
         }
         return model.run(image.toRgbInput())

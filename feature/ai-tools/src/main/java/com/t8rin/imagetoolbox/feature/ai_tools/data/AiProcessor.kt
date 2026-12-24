@@ -228,7 +228,6 @@ internal class AiProcessor @Inject constructor(
                         }
                     }
 
-                    // Overlap inference and composition, but blend neighboring tiles in order.
                     if (session.isUsingGpu && tile.index < tiles.lastIndex) {
                         writing = launch { write() }
                     } else write()
@@ -254,7 +253,6 @@ internal class AiProcessor @Inject constructor(
         val tensor = size.scaledBy(scale)
         val plane = tensor.pixelCount
         val channels = info.outputChannels
-        check(values.size == plane * channels)
 
         val targetX = tile.area.x * scale
         val targetY = tile.area.y * scale

@@ -30,7 +30,6 @@ internal data class TileGrid(
     val rows: Int
 ) {
     fun tiles(balance: Boolean): List<Tile> = buildList {
-        // Keep one tensor shape across rows, including the right and bottom edges.
         fun offsets(size: Int, count: Int): IntArray {
             if (count == 1) return intArrayOf(0, size - overlap)
             val units = (size - overlap).roundedUpTo(MODEL_ALIGNMENT) / MODEL_ALIGNMENT

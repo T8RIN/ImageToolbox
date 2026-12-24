@@ -69,7 +69,6 @@ internal fun Bitmap.readTile(
     if (size.width == area.width && size.height == area.height) return
 
     if (reflectEdges) {
-        // SCUNet reflects the edge of the aligned input up to a multiple of 64.
         fun reflect(index: Int, length: Int): Int {
             val period = 2 * (length.roundedUpTo(MODEL_ALIGNMENT) - 1)
             val offset = index % period

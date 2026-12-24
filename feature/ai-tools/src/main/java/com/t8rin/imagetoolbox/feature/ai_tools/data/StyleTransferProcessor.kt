@@ -155,12 +155,9 @@ internal class StyleTransferProcessor @Inject constructor(
             control = embedding
         )
         currentCoroutineContext().ensureActive()
-        val outputWidth = if (arbitrary) width.roundedUpTo(4) else width
-        val outputHeight = if (arbitrary) height.roundedUpTo(4) else height
-        check(result.size == outputWidth * outputHeight * RGB_CHANNELS)
         return result.toBitmap(
             source = content,
-            tensorWidth = outputWidth,
+            tensorWidth = if (arbitrary) width.roundedUpTo(4) else width,
             normalize = normalize,
             amount = if (arbitrary) 1f else amount
         )

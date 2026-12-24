@@ -15,8 +15,6 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-@file:Suppress("UNCHECKED_CAST")
-
 package com.t8rin.neural_tools.bgremover
 
 import com.t8rin.neural_tools.DownloadProgress
@@ -51,6 +49,6 @@ internal object U2NetPortableBackgroundRemover : GenericBackgroundRemover(
                 FileOutputStream(modelFile).use { output -> input.copyTo(output) }
             }
         }
-        _isDownloaded.update { true }
+        downloadState.update { true }
     }
 }

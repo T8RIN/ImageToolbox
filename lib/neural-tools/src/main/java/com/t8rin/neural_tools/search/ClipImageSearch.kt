@@ -52,13 +52,13 @@ object ClipImageSearch : NeuralTool() {
             "clip",
             ModelFiles.Model(
                 name = IMAGE,
-                size = 89_077_512L,
-                sha256 = "370239b45562ef4d167d27264bcfe34ace6712d1cdab557652c296594767b1a8"
+                size = 91_720_320L,
+                sha256 = "c64e49d52da94b1d4491294b50b22c1536b5852fd84a2f3f4a9a9e942b89fe7a"
             ),
             ModelFiles.Model(
                 name = TEXT,
-                size = 136_728_264L,
-                sha256 = "378868830973be2b9bff7026c3abd9599e5d1965f86d0d8f4b3416c442fe2e34"
+                size = 137_187_424L,
+                sha256 = "6cd0facc7bb2968becb5ec19dcb7c87a02caa61139fb4ee7ab4c9db445ab175c"
             ),
             ModelFiles.Model(
                 name = VOCABULARY,
@@ -84,7 +84,7 @@ object ClipImageSearch : NeuralTool() {
 
     fun openImageEncoder(): ImageEncoder {
         check(isDownloaded()) { "CLIP models are not downloaded" }
-        return ImageEncoder(LiteRtSession(models, IMAGE, cacheWeights = true))
+        return ImageEncoder(LiteRtSession(models, IMAGE, threads = 6, cacheWeights = true))
     }
 
     fun openTextEncoder(): TextEncoder {
@@ -95,7 +95,7 @@ object ClipImageSearch : NeuralTool() {
             ClipTokenizer(vocabulary).also { this.tokenizer = SoftReference(it) }
         }
         return TextEncoder(
-            session = CpuModel(models, TEXT, threads = 4),
+            session = CpuModel(models, TEXT, threads = 6),
             tokenizer = tokenizer
         )
     }

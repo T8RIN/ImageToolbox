@@ -410,19 +410,16 @@ class AssistantGenerationInstrumentedTest {
                 downloadAndVerify(models, variant, record)
             }
             val advancedDirectory = File(app.filesDir, "ai_models/assistant/advanced")
-            val advancedSnapshot = advancedDirectory.listFiles()!!.associate {
+            fun snapshot() = checkNotNull(advancedDirectory.listFiles()).associate {
                 it.name to (it.length() to it.lastModified())
             }
+
+            val advancedSnapshot = snapshot()
             models.delete(AssistantModel.Lite)
             val afterDelete = models.installations()
             assertFalse(afterDelete.single { it.variant == AssistantModel.Lite }.installed)
             assertTrue(afterDelete.single { it.variant == AssistantModel.Advanced }.installed)
-            assertEquals(
-                advancedSnapshot,
-                advancedDirectory.listFiles()!!.associate {
-                    it.name to (it.length() to it.lastModified())
-                }
-            )
+            assertEquals(advancedSnapshot, snapshot())
             report.put("independentDeletionPassed", true)
             downloadAndVerify(
                 models,
@@ -542,8 +539,8 @@ class AssistantGenerationInstrumentedTest {
             state.installed
         )
         assertEquals(AssistantModels.Phase.Installed, state.phase)
-        val files = File(app.filesDir, "ai_models/assistant/${variant.id}")
-            .listFiles()!!.filterNot { it.name == ".verified" }
+        val directory = File(app.filesDir, "ai_models/assistant/${variant.id}")
+        val files = checkNotNull(directory.listFiles()).filterNot { it.name == ".verified" }
         assertEquals(setOf("model.litertlm"), files.map(File::getName).toSet())
         assertTrue(files.all(File::isFile))
         assertEquals(state.downloadSize, files.sumOf(File::length))

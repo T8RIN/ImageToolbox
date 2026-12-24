@@ -36,8 +36,8 @@ object Rife {
             "rife",
             ModelFiles.Model(
                 name = MODEL,
-                size = 21_425_176L,
-                sha256 = "321a5c106df7872c3ce6012fa87373e503882881f680293eba5ac6b798a1d944"
+                size = 21_616_732L,
+                sha256 = "d12b81650bac59286e9eba326137c3e14b235f0bea2cedb2f455079a145c7d47"
             ),
             name = "RIFE v4.9"
         )

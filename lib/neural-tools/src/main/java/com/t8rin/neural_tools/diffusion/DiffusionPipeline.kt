@@ -34,17 +34,18 @@ import kotlin.math.abs
 internal class DiffusionPipeline(
     private val directory: File,
     private val model: DiffusionModel,
-    private val threads: Int,
+    threads: Int,
     private val brush: File?
 ) {
     val powerPaint = brush != null || model == DiffusionModel.PowerPaint
 
+    private val threads = threads.takeIf { it > 0 } ?: 4
     private val lightning = model == DiffusionModel.SdxlLightning
     private val vaeScale = if (model.isSdxl) 0.13025f else 0.18215f
 
     private fun open(name: String, folder: File = directory) = openLiteRtInterpreter(
         file = folder.resolve("$name/model.tflite"),
-        threads = threads.takeIf { it > 0 } ?: 4
+        threads = threads
     )
 
     private fun openNetwork(name: String): AutoCloseable {
@@ -52,8 +53,7 @@ internal class DiffusionPipeline(
 
         return FloatModel(
             file = directory.resolve("$name/model.tflite"),
-            threads = Runtime.getRuntime().availableProcessors()
-                .coerceIn(1, threads.takeIf { it > 0 } ?: 4)
+            threads = Runtime.getRuntime().availableProcessors().coerceIn(1, threads)
         )
     }
 
@@ -123,15 +123,20 @@ internal class DiffusionPipeline(
             hidden to negativeIds?.let { encoder.encode(it) }
         }
         // The separate BrushNet encoder only needs the learned task, independent of the prompt.
-        val [brush, negativeBrush] = if (brushNet) {
-            open("brush_encoder", requireNotNull(brush)).use { encoder ->
-                val brush = positive?.brush ?: encoder.encode(tokenizer.encode("", task))
-                brush to negativeIds?.let { encoder.encode(tokenizer.encode("", excludedTask)) }
+        val [positiveBrush, negativeBrush] = if (brush != null) {
+            open("brush_encoder", brush).use { encoder ->
+                val states = positive?.brush ?: encoder.encode(tokenizer.encode("", task))
+                states to negativeIds?.let { encoder.encode(tokenizer.encode("", excludedTask)) }
             }
         } else null to null
 
         val prompt =
-            positive ?: Embedding(hidden, brush = brush).also { textCache.put(positiveKey, it) }
+            positive ?: Embedding(hidden, brush = positiveBrush).also {
+                textCache.put(
+                    positiveKey,
+                    it
+                )
+            }
         val excluded = negative ?: negativeHidden?.let {
             Embedding(it, brush = negativeBrush).also { value -> textCache.put(negativeKey, value) }
         }
@@ -165,8 +170,8 @@ internal class DiffusionPipeline(
             }
         }
 
-        check(this is Interpreter)
-        val inputs = Array<Buffer>(inputTensorCount) { index ->
+        val unet = this as Interpreter
+        val inputs = Array<Buffer>(unet.inputTensorCount) { index ->
             when (index) {
                 0 -> FloatBuffer.wrap(sample, 0, model.channels * tile.area).slice()
                 1 -> FloatBuffer.wrap(time)
@@ -181,27 +186,25 @@ internal class DiffusionPipeline(
             inputs[3] = FloatBuffer.wrap(text.pooled)
             inputs[4] = FloatBuffer.wrap(floatArrayOf(h, w, 0f, 0f, h, w))
         }
-        if (brushNet != null) {
-            val states = requireNotNull(text.brush)
+        if (brushNet != null && text.brush != null) {
             brushNet.runCancellable {
                 resizeInput(0, intArrayOf(1, 9, tile.rows, tile.columns))
                 runForMultipleInputsOutputs(
                     arrayOf(
                         FloatBuffer.wrap(sample),
                         FloatBuffer.wrap(time),
-                        FloatBuffer.wrap(states)
+                        FloatBuffer.wrap(text.brush)
                     ),
                     emptyMap()
                 )
             }
-            // Pass BrushNet residuals directly to the matching UNet inputs.
             repeat(brushNet.outputTensorCount) { index ->
                 val residual = brushNet.getOutputTensor(index)
-                resizeInput(index + 3, residual.shape())
+                unet.resizeInput(index + 3, residual.shape())
                 inputs[index + 3] = residual.asReadOnlyBuffer()
             }
         }
-        return runCancellable {
+        return unet.runCancellable {
             resizeInput(0, intArrayOf(1, model.channels, tile.rows, tile.columns))
             runForMultipleInputsOutputs(inputs, emptyMap())
             values()
@@ -307,7 +310,6 @@ internal class DiffusionPipeline(
                         shape = intArrayOf(1, 3, tile.height, tile.width),
                         outputSize = tile.area * 8
                     )
-                    // The first four channels contain the mean, followed by the log variance.
                     return FloatArray(tile.area * 4) { moments[it] * vaeScale }
                 }
 
@@ -380,15 +382,8 @@ internal class DiffusionPipeline(
                             latent = window.latent,
                             positive = conditional,
                             negative = negative?.let {
-                                unet.denoise(
-                                    sample,
-                                    time,
-                                    it,
-                                    tile,
-                                    brushNet
-                                )
-                            }
-                                ?: conditional,
+                                unet.denoise(sample, time, it, tile, brushNet)
+                            } ?: conditional,
                             guidance = params.guidance,
                             original = window.original,
                             noise = window.noise,
@@ -421,8 +416,7 @@ internal class DiffusionPipeline(
                         )
                     }
                 } else {
-                    check(decoder is Interpreter)
-                    decoder.runCancellable(
+                    (decoder as Interpreter).runCancellable(
                         input = latent,
                         shape = shape,
                         outputSize = tile.width * tile.height * 3

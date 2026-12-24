@@ -286,8 +286,8 @@ class LiteRtPhotoTest {
         portrait.recycle()
         try {
             for (name in models) {
-                val model = requireNotNull(NeuralModel.find(name))
-                LiteRtSession(File(folder, name), requireNotNull(model.checksum)).use { session ->
+                val model = NeuralModel.entries.single { it.name == name }
+                LiteRtSession(File(folder, name), model.checksum).use { session ->
                     session.prepare(dynamicDepth = model.fixedTileSize == null)
                     val params = NeuralParams(
                         strength = 65f,
@@ -296,7 +296,7 @@ class LiteRtPhotoTest {
                         enableChunking = false
                     )
                     val result = requireNotNull(
-                        processor.process(session, model, source, params, listener)
+                        processor.process({ session }, model, source, params, listener)
                     )
                     assertEquals(source.width, result.width)
                     assertEquals(source.height, result.height)
@@ -305,7 +305,7 @@ class LiteRtPhotoTest {
                     assertTrue(pixels.any { it != pixels.first() })
                     assertTrue(processor.hasDepthFor(model))
                     val repeated = requireNotNull(
-                        processor.process(session, model, source, params, listener)
+                        processor.process({ session }, model, source, params, listener)
                     )
                     assertTrue(result.sameAs(repeated))
                     repeated.recycle()
@@ -321,7 +321,7 @@ class LiteRtPhotoTest {
 
     @Test
     fun overlappingTilesKeepAlphaAndMatchAcrossWorkerCounts() = runBlocking {
-        val model = requireNotNull(NeuralModel.find("RealESRGAN-x4v3.tflite"))
+        val model = NeuralModel.entries.single { it.name == "RealESRGAN-x4v3.tflite" }
         val file = File(context.filesDir, "neural-tests/${model.name}")
         assumeTrue(file.isFile)
         val processor = AiProcessor(KeepAliveService.EMPTY, dispatchers)
@@ -340,7 +340,7 @@ class LiteRtPhotoTest {
                 progress.add(currentChunkIndex)
             }
         }
-        LiteRtSession(file, requireNotNull(model.checksum)).use { session ->
+        LiteRtSession(file, model.checksum).use { session ->
             suspend fun render(workers: Int): Bitmap {
                 progress.clear()
                 val result = checkNotNull(
@@ -387,7 +387,7 @@ class LiteRtPhotoTest {
             "BSRGAN_SwinIR-M_x4_GAN.tflite" to 4
         )
         for ([name, scale] in models) {
-            val model = requireNotNull(NeuralModel.find(name))
+            val model = NeuralModel.entries.single { it.name == name }
             val file = File(context.filesDir, "neural-tests/$name")
             assumeTrue(file.isFile)
             val progress = mutableListOf<Int>()
@@ -397,7 +397,7 @@ class LiteRtPhotoTest {
                     progress.add(currentChunkIndex)
                 }
             }
-            LiteRtSession(file, requireNotNull(model.checksum)).use { session ->
+            LiteRtSession(file, model.checksum).use { session ->
                 val source = createBitmap(129, 97)
                 source.eraseColor(Color.argb(159, 180, 95, 16))
                 val result = checkNotNull(
@@ -451,10 +451,10 @@ class LiteRtPhotoTest {
             "swin2SR-x4-bsrgan-psnr.tflite" to 4
         )
         for ([name, scale] in models) {
-            val model = requireNotNull(NeuralModel.find(name))
+            val model = NeuralModel.entries.single { it.name == name }
             val file = File(context.filesDir, "neural-tests/$name")
             assumeTrue(file.isFile)
-            LiteRtSession(file, requireNotNull(model.checksum)).use { session ->
+            LiteRtSession(file, model.checksum).use { session ->
                 val colorize = name.startsWith("ddcolor_")
                 val sizes =
                     if (colorize) listOf(128 to 96, 320 to 320) else listOf(101 to 59, 193 to 59)

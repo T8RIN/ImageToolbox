@@ -263,7 +263,6 @@ object StableDiffusionProcessor {
                     source.offsetTo(dx * index / 2, dy * index / 2)
                     canvas.drawBitmap(this, source, target, paint)
                     scaled.writeRgbPlanes(pixels, signed = true)
-                    // Marqo returns logits in [NSFW, SFW] order.
                     val logits = session.run(pixels)
                     logits[0] >= logits[1]
                 }

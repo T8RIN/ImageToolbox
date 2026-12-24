@@ -205,7 +205,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
             if (it.checksum == checksum && it.requestedThreads == threads) return it
             it.close()
         }
-        return LiteRtSession(file, requireNotNull(checksum), threads).also { session = it }
+        return LiteRtSession(file, checksum, threads).also { session = it }
     }
 
     override fun downloadModel(
@@ -497,7 +497,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
             model.type == NeuralModel.Type.DEPTH -> {
                 processImage {
                     depthProcessor.process(
-                        session = if (params.customDepthMap == null) model.session() else null,
+                        getSession = { model.session() },
                         model = model,
                         source = image,
                         params = params,
@@ -551,8 +551,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
         listener: AiProgressListener
     ): AiDetectionResult? = withContext(defaultDispatcher) {
         val model = selectedModel.value
-            ?.takeIf(NeuralModel::isAiDetector)
-            ?: return@withContext listener.failedSession()
+        val contract = model?.aiDetectionContract ?: return@withContext listener.failedSession()
 
         processImage {
             runCatching {
@@ -560,7 +559,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
                 aiImageDetectorProcessor.detect(
                     session = model.session(),
                     source = image,
-                    model = model
+                    contract = contract
                 ).also {
                     listener.onProgress(1, 1)
                 }
@@ -615,7 +614,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
 
             else -> {
                 model.file.delete()
-                model.checksum?.let(LiteRtSession::clearCache)
+                LiteRtSession.clearCache(model.checksum)
                 model.asBgRemover()?.checkModel()
             }
         }

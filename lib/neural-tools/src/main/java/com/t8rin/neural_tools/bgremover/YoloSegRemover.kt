@@ -35,7 +35,7 @@ internal object YoloSegRemover : GenericBackgroundRemover(
         cancellation: CancellationSignal?
     ): Bitmap {
         cancellation?.throwIfCanceled()
-        val size = requireNotNull(trainedSize)
+        val size = trainedSize ?: this.trainedSize
         val resized = image.scale(size, size)
         val output = try {
             runLiteRt(resized)
@@ -78,9 +78,7 @@ internal object YoloSegRemover : GenericBackgroundRemover(
         val protoH = 256
         val protoW = 256
         val count = 21_504
-        // The export packs [116, count] detections followed by [32, 256, 256] prototypes.
         val protoOffset = 116 * count
-        check(output.size == protoOffset + protoChannels * protoW * protoH)
 
         val candidates = mutableListOf<Detection>()
 

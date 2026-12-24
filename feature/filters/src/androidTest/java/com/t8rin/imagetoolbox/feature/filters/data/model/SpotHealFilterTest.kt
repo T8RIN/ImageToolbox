@@ -54,13 +54,7 @@ class SpotHealFilterTest {
 
     @Test
     fun lamaPreviewCacheDoesNotReplaceOriginalExport() = runBlocking {
-        fixture("LaMa_dynamic.tflite").copyTo(
-            File(
-                context.filesDir,
-                "ai_models/inpaint/LaMa_dynamic.tflite"
-            ).apply { parentFile?.mkdirs() },
-            overwrite = true
-        )
+        installLaMa()
         val source = patternedBitmap(769, 521)
         val mask = Bitmap.createBitmap(source.width, source.height, Bitmap.Config.ARGB_8888)
         Canvas(mask).apply {
@@ -89,13 +83,7 @@ class SpotHealFilterTest {
 
     @Test
     fun lamaOptionsPreserveSizeAndSeparateExportCaches() = runBlocking {
-        fixture("LaMa_dynamic.tflite").copyTo(
-            File(
-                context.filesDir,
-                "ai_models/inpaint/LaMa_dynamic.tflite"
-            ).apply { parentFile?.mkdirs() },
-            overwrite = true
-        )
+        installLaMa()
         val settings = context.entryPoint<SettingsStateEntryPoint>().settingsManager
         val original = settings.getSettingsState()
         val source = patternedBitmap(1153, 257)
@@ -154,6 +142,11 @@ class SpotHealFilterTest {
             source.recycle()
             mask.recycle()
         }
+    }
+
+    private fun installLaMa() {
+        val model = fixture("LaMa_dynamic.tflite")
+        model.copyTo(context.filesDir.resolve("ai_models/inpaint/${model.name}"), overwrite = true)
     }
 
     private fun fixture(name: String): File = File(fixtures, name).also {

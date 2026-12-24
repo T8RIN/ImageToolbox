@@ -42,7 +42,6 @@ object UvDocUnwarper {
         } finally {
             if (inputImage !== image) inputImage.recycle()
         }
-        check(output.size == GRID_WIDTH * GRID_HEIGHT * 2)
 
         applyGrid(image, output)
     }.onFailure {

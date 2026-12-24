@@ -33,7 +33,7 @@ data class NeuralModel(
     val speed: Speed?,
     val downloadSize: Long,
     val recommendedRamGb: Int?,
-    val checksum: String? = null,
+    val checksum: String,
     val aiDetectionContract: AiDetectionContract? = null,
     val fixedTileSize: Int? = null,
     val channelsFirstOutput: Boolean = false,
@@ -54,7 +54,7 @@ data class NeuralModel(
     val isDocShadow = name == "docshadow_sd7k.tflite"
     val isScratchRemoval = name == "scratch_detection_fp16w.tflite"
     val isInformativeDrawing = downloadLink.contains("/informative-drawings/")
-    val isAiDetector = type == Type.AI_DETECTION && aiDetectionContract != null
+    val isAiDetector = aiDetectionContract != null
 
     val isNonChunkable =
         diffusion != null || name.contains("ddcolor") || type == Type.REMOVE_BG || isWatermarkRemover ||
@@ -538,11 +538,11 @@ data class NeuralModel(
                     title = "Depth Anything 3 Mono Large (Q4)",
                     description = R.string.model_depth_anything_v3_mono_large,
                     type = Type.DEPTH,
-                    downloadSize = 289543736,
+                    downloadSize = 295435624,
                     fixedTileSize = 518,
                     recommendedRamGb = 4,
                     speed = Speed.VerySlow(31.684f),
-                    checksum = "b0605a38f37244b94ff74ac3504885454dad4827b04368fe18b7d266cdb28d3a"
+                    checksum = "cae8489530bbb8dd8b4239b393d782915ab333072a924e2c2b3aee2178a6e30a"
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_mono_large_fp32.tflite"),
@@ -1856,21 +1856,10 @@ data class NeuralModel(
                 return it
             }
             val name = filename.orEmpty().substringAfterLast('/').substringAfterLast('\\')
-            val known = find(name)
-            if (known != null) {
-                require(known.checksum.isNullOrBlank() && known.downloadSize == size) {
-                    "File does not match ${known.name}"
-                }
-                return known
-            }
-            val safeName = name.ifBlank { "imported_model_($checksum).tflite" }
-            require(
-                safeName.endsWith(
-                    ".tflite",
-                    ignoreCase = true
-                )
-            ) { "Unsupported file: $safeName" }
-            return Imported(safeName, checksum)
+                .ifBlank { "imported_model_($checksum).tflite" }
+            require(find(name) == null) { "File does not match $name" }
+            require(name.endsWith(".tflite", ignoreCase = true)) { "Unsupported file: $name" }
+            return Imported(name, checksum)
         }
 
         fun Imported(

@@ -192,14 +192,7 @@ class NeuralProcessorsTest {
 
     @Test
     fun lamaKeepsUnmaskedPixelsAndOriginalSize() {
-        val name = "LaMa_dynamic.tflite"
-        fixture(name).copyTo(
-            File(
-                context.filesDir,
-                "ai_models/inpaint/LaMa_dynamic.tflite"
-            ).apply { parentFile?.mkdirs() },
-            overwrite = true
-        )
+        val model = installLaMa()
         val source = patternedBitmap(769, 521)
         val mask = Bitmap.createBitmap(source.width, source.height, Bitmap.Config.ARGB_8888)
         Canvas(mask).apply {
@@ -217,7 +210,11 @@ class NeuralProcessorsTest {
                 val original = source.getPixel(x, y)
                 val pixel = result.getPixel(x, y)
                 if (x !in 140 until 600 || y !in 100 until 400) {
-                    assertEquals("Unmasked pixel changed at $x, $y ($name)", original, pixel)
+                    assertEquals(
+                        "Unmasked pixel changed at $x, $y (${model.name})",
+                        original,
+                        pixel
+                    )
                 } else if (original != pixel) changed++
             }
         }
@@ -229,12 +226,7 @@ class NeuralProcessorsTest {
 
     @Test
     fun transparentAndEmptyMasksKeepEveryPixel() {
-        fixture("LaMa_dynamic.tflite").copyTo(
-            File(
-                context.filesDir,
-                "ai_models/inpaint/LaMa_dynamic.tflite"
-            ).apply { parentFile?.mkdirs() }, overwrite = true
-        )
+        installLaMa()
         val source = patternedBitmap(133, 97)
         for (color in listOf(Color.BLACK, Color.TRANSPARENT)) {
             val mask = Bitmap.createBitmap(source.width, source.height, Bitmap.Config.ARGB_8888)
@@ -249,13 +241,7 @@ class NeuralProcessorsTest {
 
     @Test
     fun lamaKeepsContextForLargeRemovals() {
-        fixture("LaMa_dynamic.tflite").copyTo(
-            File(
-                context.filesDir,
-                "ai_models/inpaint/LaMa_dynamic.tflite"
-            ).apply { parentFile?.mkdirs() },
-            overwrite = true
-        )
+        installLaMa()
         val source = BitmapFactory.decodeFile(fixture("lama-context.jpg").absolutePath)
         val mask = BitmapFactory.decodeFile(fixture("lama-context-mask.png").absolutePath)
         val reference = BitmapFactory.decodeFile(fixture("lama-context-reference.png").absolutePath)
@@ -308,13 +294,7 @@ class NeuralProcessorsTest {
 
     @Test
     fun lamaLimitedExportKeepsOriginalPhotoSize() {
-        fixture("LaMa_dynamic.tflite").copyTo(
-            File(
-                context.filesDir,
-                "ai_models/inpaint/LaMa_dynamic.tflite"
-            ).apply { parentFile?.mkdirs() },
-            overwrite = true
-        )
+        installLaMa()
         val source = BitmapFactory.decodeFile(fixture("lama-context.jpg").path)
         val mask = BitmapFactory.decodeFile(fixture("lama-context-mask.png").path)
         LaMaProcessor.inpaint(source, mask, isPreview = true)!!.recycle()
@@ -357,8 +337,8 @@ class NeuralProcessorsTest {
             240f,
             paint
         )
-        val model = requireNotNull(NeuralModel.find("docshadow_sd7k.tflite"))
-        LiteRtSession(fixture(model.name), requireNotNull(model.checksum)).use { session ->
+        val model = NeuralModel.entries.single { it.name == "docshadow_sd7k.tflite" }
+        LiteRtSession(fixture(model.name), model.checksum).use { session ->
             val result = DocShadowProcessor().process(source, session)
             assertEquals(source.width, result.width)
             assertEquals(source.height, result.height)
@@ -377,6 +357,14 @@ class NeuralProcessorsTest {
             result.recycle()
         }
         source.recycle()
+    }
+
+    private fun installLaMa(): File {
+        val model = fixture("LaMa_dynamic.tflite")
+        return model.copyTo(
+            context.filesDir.resolve("ai_models/inpaint/${model.name}"),
+            overwrite = true
+        )
     }
 
     private fun fixture(name: String): File = File(fixtures, name).also {

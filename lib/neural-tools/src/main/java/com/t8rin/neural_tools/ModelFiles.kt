@@ -66,12 +66,10 @@ internal class ModelFiles(
     private val missingBytes = lazy { MutableStateFlow(missingSize()) }
     override val remainingBytes: StateFlow<Long> get() = missingBytes.value
 
-    private fun missingSize(): Long =
-        models.filterNot {
-            val file = file(it.name)
-            // Verify hashes during installation off the UI thread.
-            file.isFile && file.length() == it.size
-        }.sumOf(Model::size)
+    private fun missingSize(): Long = models.sumOf { model ->
+        val file = file(model.name)
+        if (file.isFile && file.length() == model.size) 0L else model.size
+    }
 
     private fun updateMissingSize() {
         if (missingBytes.isInitialized()) missingBytes.value.value = missingSize()

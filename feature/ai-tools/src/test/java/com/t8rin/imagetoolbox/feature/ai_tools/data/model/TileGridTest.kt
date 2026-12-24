@@ -39,12 +39,12 @@ class TileGridTest {
                         assertEquals(index, tile.index)
                         assertTrue(area.width in 1..minOf(limit, largest.width))
                         assertTrue(area.height in 1..minOf(limit, largest.height))
-                        val left = tiles.getOrNull(index - 1)?.area
                         val top = tiles.getOrNull(index - grid.columns)?.area
                         if (tile.position.column == 0) {
                             assertEquals(0, area.x)
                         } else {
-                            assertEquals(overlap, left!!.x + left.width - area.x)
+                            val left = tiles[index - 1].area
+                            assertEquals(overlap, left.x + left.width - area.x)
                         }
                         if (top == null) {
                             assertEquals(0, area.y)
