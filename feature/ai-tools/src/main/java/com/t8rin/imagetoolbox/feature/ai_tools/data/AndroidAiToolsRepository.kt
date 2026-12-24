@@ -134,11 +134,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
             WatermarkRemoverProcessor.isDownloaded,
             DiffusionModels.downloaded
         ).map {
-            fetchDownloadedModels { files ->
-                occupiedStorageSize.update {
-                    files.sumOf { it.length() } + DiffusionModels.occupiedSize()
-                }
-            }.sortedWith(
+            fetchDownloadedModels().sortedWith(
                 compareBy(
                     { NeuralModel.entries.indexOfFirst { e -> e.name == it.name } },
                     { it.title },
@@ -550,7 +546,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
         image: Bitmap,
         listener: AiProgressListener
     ): AiDetectionResult? = withContext(defaultDispatcher) {
-        val model = selectedModel.value
+        val model = selectedModel.value?.takeIf(NeuralModel::isAiDetector)
         val contract = model?.aiDetectionContract ?: return@withContext listener.failedSession()
 
         processImage {
@@ -671,13 +667,14 @@ internal class AndroidAiToolsRepository @Inject constructor(
         return model?.copy(installedSize = DiffusionModels.occupiedSize(this))
     }
 
-    private suspend fun fetchDownloadedModels(
-        onGetFiles: (List<File>) -> Unit
-    ) = withContext(ioDispatcher) {
+    private suspend fun fetchDownloadedModels() = withContext(ioDispatcher) {
         val files = modelsDir.listFiles().orEmpty().filter {
             it.isFile && !it.name.endsWith(".tmp") && it.length() > 0
         }
-        onGetFiles(files)
+        occupiedStorageSize.update {
+            files.sumOf(File::length) + DiffusionModels.occupiedSize()
+        }
+
         val installed = files.mapNotNull { file ->
             val name = file.name
             if (!name.endsWith(".tflite", ignoreCase = true)) return@mapNotNull null
@@ -718,7 +715,6 @@ internal class AndroidAiToolsRepository @Inject constructor(
     }
 
     private suspend fun extractU2NetP() {
-        //Extraction from assets
         BgRemover.downloadModel(BgRemover.Type.U2NetP).collect()
     }
 

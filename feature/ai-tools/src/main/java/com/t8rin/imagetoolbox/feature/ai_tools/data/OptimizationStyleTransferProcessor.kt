@@ -218,47 +218,43 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         evaluate: suspend (FloatArray) -> OptimizationValue,
         onIteration: (Int) -> Unit
     ) {
-        val current = evaluate(image)
-        var loss = current.loss
-        var gradient = current.gradient
-        var direction = FloatArray(image.size) { -gradient[it] }
-        var previousGradient = gradient
+        var current = evaluate(image)
+        var previousGradient = current.gradient
+        var direction = FloatArray(image.size) { -previousGradient[it] }
         var previousStep = 0.0
-        val oldDirections = ArrayDeque<FloatArray>()
-        val oldSteps = ArrayDeque<FloatArray>()
+        val directions = ArrayDeque<FloatArray>()
+        val steps = ArrayDeque<FloatArray>()
         val inverseCurvatures = ArrayDeque<Double>()
         var hessianScale = 1.0
 
         repeat(OPTIMIZATION_STEPS) { iteration ->
             currentCoroutineContext().ensureActive()
+            val gradient = current.gradient
             if (iteration > 0) {
                 val y = FloatArray(image.size) { gradient[it] - previousGradient[it] }
                 val s = FloatArray(image.size) { direction[it] * previousStep.toFloat() }
                 val curvature = y.dot(s)
                 if (curvature > MIN_CURVATURE) {
-                    if (oldDirections.size == LBFGS_HISTORY_SIZE) {
-                        oldDirections.removeFirst()
-                        oldSteps.removeFirst()
+                    if (directions.size == LBFGS_HISTORY_SIZE) {
+                        directions.removeFirst()
+                        steps.removeFirst()
                         inverseCurvatures.removeFirst()
                     }
-                    oldDirections.addLast(y)
-                    oldSteps.addLast(s)
+                    directions.addLast(y)
+                    steps.addLast(s)
                     inverseCurvatures.addLast(1.0 / curvature)
                     hessianScale = curvature / y.dot(y)
                 }
 
-                val directions = oldDirections.toList()
-                val steps = oldSteps.toList()
-                val curvatures = inverseCurvatures.toList()
                 val alpha = DoubleArray(directions.size)
                 val q = FloatArray(image.size) { -gradient[it] }
                 for (index in directions.indices.reversed()) {
-                    alpha[index] = steps[index].dot(q) * curvatures[index]
+                    alpha[index] = steps[index].dot(q) * inverseCurvatures[index]
                     q.addScaled(directions[index], -alpha[index])
                 }
                 direction = FloatArray(image.size) { (q[it] * hessianScale).toFloat() }
                 for (index in directions.indices) {
-                    val beta = directions[index].dot(direction) * curvatures[index]
+                    val beta = directions[index].dot(direction) * inverseCurvatures[index]
                     direction.addScaled(steps[index], alpha[index] - beta)
                 }
             }
@@ -275,15 +271,13 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
                 image = image,
                 initialStep = initialStep,
                 direction = direction,
-                loss = loss,
-                gradient = gradient,
+                initial = current,
                 directionalDerivative = directionalDerivative,
                 evaluate = evaluate
             )
             image.addScaled(direction, lineSearch.step)
             previousStep = lineSearch.step
-            loss = lineSearch.value.loss
-            gradient = lineSearch.value.gradient
+            current = lineSearch.value
             onIteration(iteration + 1)
         }
     }
@@ -292,8 +286,7 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         image: FloatArray,
         initialStep: Double,
         direction: FloatArray,
-        loss: Double,
-        gradient: FloatArray,
+        initial: OptimizationValue,
         directionalDerivative: Double,
         evaluate: suspend (FloatArray) -> OptimizationValue
     ): LineSearchResult {
@@ -305,14 +298,14 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         var value = evaluateAt(step)
         var derivative = value.gradient.dot(direction)
         var previousStep = 0.0
-        var previousValue = OptimizationValue(loss, gradient)
+        var previousValue = initial
         var previousDerivative = directionalDerivative
         var bracket: List<LineSearchPoint>? = null
         var iteration = 0
 
         while (iteration < MAX_LINE_SEARCH_STEPS) {
             if (
-                value.loss > loss + WOLFE_C1 * step * directionalDerivative ||
+                value.loss > initial.loss + WOLFE_C1 * step * directionalDerivative ||
                 (iteration > 1 && value.loss >= previousValue.loss)
             ) {
                 bracket = listOf(
@@ -352,7 +345,7 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
         }
 
         val points = bracket?.toMutableList() ?: mutableListOf(
-            LineSearchPoint(0.0, OptimizationValue(loss, gradient), directionalDerivative),
+            LineSearchPoint(0.0, initial, directionalDerivative),
             LineSearchPoint(step, value, derivative)
         )
         var insufficientProgress = false
@@ -393,7 +386,7 @@ internal class OptimizationStyleTransferProcessor @Inject constructor(
             derivative = value.gradient.dot(direction)
             iteration++
             if (
-                value.loss > loss + WOLFE_C1 * step * directionalDerivative ||
+                value.loss > initial.loss + WOLFE_C1 * step * directionalDerivative ||
                 value.loss >= low.value.loss
             ) {
                 points[highIndex] = LineSearchPoint(step, value, derivative)

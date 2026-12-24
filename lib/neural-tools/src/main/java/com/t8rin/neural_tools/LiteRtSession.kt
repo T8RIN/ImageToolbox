@@ -488,6 +488,7 @@ private class ModelBuffers(private val model: CompiledModel) : Closeable {
     }
 
     fun run(values: Array<out FloatArray>): List<TensorBuffer> {
+        check(inputs.size == values.size)
         values.forEachIndexed { index, value -> inputs[index].writeFloat(value) }
         model.run(inputs, outputs)
         return outputs

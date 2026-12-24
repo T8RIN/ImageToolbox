@@ -48,7 +48,6 @@ internal data class TileGrid(
 
         val horizontal = offsets(imageWidth, columns)
         val vertical = offsets(imageHeight, rows)
-        var index = 0
         for (row in 0 until rows) {
             for (column in 0 until columns) {
                 val x = horizontal[column]
@@ -59,7 +58,7 @@ internal data class TileGrid(
                 if (width > 0 && height > 0) {
                     add(
                         Tile(
-                            index = index,
+                            index = size,
                             area = TileArea(
                                 x = x,
                                 y = y,
@@ -72,7 +71,6 @@ internal data class TileGrid(
                             )
                         )
                     )
-                    index++
                 }
             }
         }
@@ -86,15 +84,9 @@ internal data class TileGrid(
             overlap: Int
         ): TileGrid {
             val step = tileLimit - overlap
-            val columns = if (imageWidth <= tileLimit) {
-                1
-            } else {
-                ceil((imageWidth - overlap).toFloat() / step).toInt()
-            }
-            val rows = if (imageHeight <= tileLimit) {
-                1
-            } else {
-                ceil((imageHeight - overlap).toFloat() / step).toInt()
+
+            fun count(size: Int) = if (size <= tileLimit) 1 else {
+                ceil((size - overlap).toFloat() / step).toInt()
             }
 
             return TileGrid(
@@ -102,8 +94,8 @@ internal data class TileGrid(
                 imageHeight = imageHeight,
                 overlap = overlap,
                 step = step,
-                columns = columns,
-                rows = rows
+                columns = count(imageWidth),
+                rows = count(imageHeight)
             )
         }
     }

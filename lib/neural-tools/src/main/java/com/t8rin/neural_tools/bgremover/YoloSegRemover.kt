@@ -35,8 +35,10 @@ internal object YoloSegRemover : GenericBackgroundRemover(
         cancellation: CancellationSignal?
     ): Bitmap {
         cancellation?.throwIfCanceled()
-        val size = trainedSize ?: this.trainedSize
-        val resized = image.scale(size, size)
+        val resized = image.scale(
+            width = trainedSize!!,
+            height = trainedSize
+        )
         val output = try {
             runLiteRt(resized)
         } finally {
@@ -46,7 +48,7 @@ internal object YoloSegRemover : GenericBackgroundRemover(
         cancellation?.throwIfCanceled()
         val resultMask = processSegmentation(
             output = output,
-            trainedSize = size,
+            trainedSize = trainedSize,
             width = image.width,
             height = image.height
         )

@@ -54,7 +54,7 @@ data class NeuralModel(
     val isDocShadow = name == "docshadow_sd7k.tflite"
     val isScratchRemoval = name == "scratch_detection_fp16w.tflite"
     val isInformativeDrawing = downloadLink.contains("/informative-drawings/")
-    val isAiDetector = aiDetectionContract != null
+    val isAiDetector = type == Type.AI_DETECTION && aiDetectionContract != null
 
     val isNonChunkable =
         diffusion != null || name.contains("ddcolor") || type == Type.REMOVE_BG || isWatermarkRemover ||

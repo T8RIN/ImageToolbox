@@ -253,6 +253,7 @@ internal class AiProcessor @Inject constructor(
         val tensor = size.scaledBy(scale)
         val plane = tensor.pixelCount
         val channels = info.outputChannels
+        check(values.size == plane * channels)
 
         val targetX = tile.area.x * scale
         val targetY = tile.area.y * scale

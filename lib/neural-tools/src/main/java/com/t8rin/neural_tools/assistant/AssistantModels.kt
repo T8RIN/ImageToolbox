@@ -608,6 +608,9 @@ class AssistantModels : NeuralTool() {
     private fun contents(prompt: String, image: Bitmap?): Contents {
         if (image == null) return Contents.of(prompt)
         val marker = "<|vision_start|><|image_pad|><|vision_end|>"
+        val index = prompt.indexOf(marker)
+        require(index >= 0)
+
         val longestSide = maxOf(image.width, image.height)
         val scaled = if (longestSide > MAX_IMAGE_SIZE) {
             val scale = MAX_IMAGE_SIZE.toFloat() / longestSide
@@ -622,9 +625,9 @@ class AssistantModels : NeuralTool() {
                 "Cannot prepare image for assistant"
             }
             return Contents.of(
-                Content.Text(prompt.substringBefore(marker)),
+                Content.Text(prompt.substring(0, index)),
                 Content.ImageBytes(output.toByteArray()),
-                Content.Text(prompt.substringAfter(marker))
+                Content.Text(prompt.substring(index + marker.length))
             )
         } finally {
             if (scaled !== image) scaled.recycle()

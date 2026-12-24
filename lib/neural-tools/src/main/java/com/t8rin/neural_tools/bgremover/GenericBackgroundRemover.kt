@@ -44,7 +44,7 @@ import kotlin.math.roundToInt
 
 abstract class GenericBackgroundRemover(
     private val path: String,
-    val trainedSize: Int,
+    open val trainedSize: Int?,
     private val liteRtChecksum: String
 ) : NeuralTool() {
 

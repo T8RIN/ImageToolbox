@@ -600,23 +600,19 @@ internal object AssistantCommand {
         model: AssistantModel = AssistantModel.Lite
     ): String {
         val copySource = model != AssistantModel.VisionAdvanced
-        val modes = if (current == null) listOf("new") else listOf("update", "new", "narrow")
+        val modes = if (current == null) listOf("reset")
+        else listOf("update", "reset", "within_results")
         return buildList {
             modes.forEach { mode ->
-                val action = when (mode) {
-                    "new" -> "reset"
-                    "narrow" -> "within_results"
-                    else -> mode
-                }
                 val query = schema(
-                    current.takeUnless { mode == "new" },
+                    current.takeUnless { mode == "reset" },
                     catalog,
                     question,
                     language,
                     copySource,
                     requireFilter = mode != "update"
                 )
-                add("""{"type":"object","properties":{"action":{"const":"search"},"mode":{"const":"$action"},"query":$query},"required":["action","mode","query"],"additionalProperties":false}""")
+                add("""{"type":"object","properties":{"action":{"const":"search"},"mode":{"const":"$mode"},"query":$query},"required":["action","mode","query"],"additionalProperties":false}""")
             }
             add("""{"type":"object","properties":{"action":{"const":"all"}},"required":["action"],"additionalProperties":false}""")
             if (current != null) {

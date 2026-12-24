@@ -130,13 +130,9 @@ internal class DiffusionPipeline(
             }
         } else null to null
 
-        val prompt =
-            positive ?: Embedding(hidden, brush = positiveBrush).also {
-                textCache.put(
-                    positiveKey,
-                    it
-                )
-            }
+        val prompt = positive ?: Embedding(hidden, brush = positiveBrush).also {
+            textCache.put(positiveKey, it)
+        }
         val excluded = negative ?: negativeHidden?.let {
             Embedding(it, brush = negativeBrush).also { value -> textCache.put(negativeKey, value) }
         }
