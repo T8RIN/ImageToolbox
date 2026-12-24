@@ -416,7 +416,7 @@ class AiToolsComponent @AssistedInject internal constructor(
                 _aiDetectionResults.value = results
             } finally {
                 _saveProgress.update { null }
-                aiToolsRepository.cleanup()
+                finishProcessing()
             }
         }
     }

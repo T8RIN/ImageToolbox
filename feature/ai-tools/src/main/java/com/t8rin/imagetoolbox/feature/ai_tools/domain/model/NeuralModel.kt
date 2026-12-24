@@ -1530,11 +1530,11 @@ data class NeuralModel(
                     title = "RealWebPhoto v4 DAT2 x4",
                     description = R.string.model_realwebphoto_v4,
                     type = Type.UPSCALE,
-                    downloadSize = 85518504,
-                    fixedTileSize = 64,
+                    downloadSize = 76276680,
+                    fixedTileSize = 128,
                     recommendedRamGb = 8,
                     speed = Speed.VerySlow(25.959f),
-                    checksum = "9c68e2365a58c87431136ca4c06dbd98d5c722cebc0f42d26d0de1a97b6de861"
+                    checksum = "db78aacbc90496601f00e4527221fd78069c81a0a0033ddd13d236ecbbd66019"
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/DAT_2_x2.tflite"),
@@ -1552,11 +1552,11 @@ data class NeuralModel(
                     title = "DAT2 x3",
                     description = R.string.model_dat_3x,
                     type = Type.UPSCALE,
-                    downloadSize = 85671200,
-                    fixedTileSize = 64,
+                    downloadSize = 76429376,
+                    fixedTileSize = 128,
                     recommendedRamGb = 8,
                     speed = Speed.VerySlow(25.736f),
-                    checksum = "9901973412cefaf10d718c5206302850f202171ba816f3fa3e0e80aa3198f294"
+                    checksum = "3767a202bbf115ed973d62b37e3c03d270aa668c4b6d5bf7ac62bb54cb27bbc2"
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/DAT_2_x4.tflite"),
@@ -1618,11 +1618,11 @@ data class NeuralModel(
                     title = "SwinIR-M BSRGAN GAN x4",
                     description = R.string.model_bsrgan_swinir_m_x4_gan,
                     type = Type.UPSCALE,
-                    downloadSize = 51694160,
-                    fixedTileSize = 64,
+                    downloadSize = 50712340,
+                    fixedTileSize = 128,
                     recommendedRamGb = 8,
                     speed = Speed.Normal(13.116f),
-                    checksum = "e09d80f3545301448a37728969fadda6490f9b53940fe30035a096189fbf12ec"
+                    checksum = "d2bb0bd39bde32e104e00696be3f502128de1dc0ca44cb1aaaf289f5d04e7668"
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/RealESR-AnimeVideo-x4v3.tflite"),

@@ -17,11 +17,13 @@
 
 package com.t8rin.neural_tools
 
+import android.app.ActivityManager
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.os.Build
 import androidx.core.content.edit
+import androidx.core.content.getSystemService
 import com.google.ai.edge.litert.Accelerator
 import com.google.ai.edge.litert.CompiledModel
 import com.google.ai.edge.litert.LiteRtException
@@ -58,7 +60,8 @@ class LiteRtSession private constructor(
 
     private val context = NeuralTool.application
     private val settings = context.getSharedPreferences("litert", Context.MODE_PRIVATE)
-    private val gpuPrecision = if (name.startsWith("ai_detector_") || name in FP32_MODELS) {
+    private val isAiDetector = name.startsWith("ai_detector_")
+    private val gpuPrecision = if (isAiDetector || name in FP32_MODELS) {
         CompiledModel.GpuOptions.Precision.FP32
     } else CompiledModel.GpuOptions.Precision.FP16
     private val version = "2.5.0-${Build.FINGERPRINT.hashCode()}-$gpuPrecision"
@@ -71,6 +74,7 @@ class LiteRtSession private constructor(
         "scunet_gray_50_fp16.tflite",
         "dehazeformer_t.tflite",
         "depth_anything_v3_small_int8.tflite",
+        "depth_anything_v3_base_int4.tflite",
         "ddcolor_paper_tiny.tflite" -> 6
 
         "zero_dcepp.tflite",
@@ -86,8 +90,16 @@ class LiteRtSession private constructor(
     private val isSmallModel = file != null && file.length() <= 32L * 1024 * 1024
 
     val canKeepGpuSession: Boolean
-        get() = isSmallModel && isUsingGpu && engine?.hasSmallInput == true &&
-                settings.getBoolean(key, false)
+        get() {
+            if (!isUsingGpu || !settings.getBoolean(key, false)) return false
+            if (!isAiDetector) return isSmallModel && engine?.hasSmallInput == true
+
+            val manager = context.getSystemService<ActivityManager>() ?: return false
+            if (manager.isLowRamDevice) return false
+            val memory = ActivityManager.MemoryInfo()
+            manager.getMemoryInfo(memory)
+            return !memory.lowMemory
+        }
 
     val needsGpuVerification: Boolean
         get() = floatModelThreads == null && NeuralTool.useGpu() && !settings.contains(key)

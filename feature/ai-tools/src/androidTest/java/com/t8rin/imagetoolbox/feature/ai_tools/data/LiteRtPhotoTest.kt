@@ -386,6 +386,56 @@ class LiteRtPhotoTest {
     }
 
     @Test
+    fun upscalersUseTwoTilesAcrossThe128PixelBoundary() = runBlocking {
+        val processor = AiProcessor(KeepAliveService.EMPTY, dispatchers)
+        val models = listOf(
+            "4xRealWebPhoto_v4_dat2.tflite" to 4,
+            "DAT_2_x3.tflite" to 3,
+            "BSRGAN_SwinIR-M_x4_GAN.tflite" to 4
+        )
+        for ([name, scale] in models) {
+            val model = requireNotNull(NeuralModel.find(name))
+            val file = File(context.filesDir, "neural-tests/$name")
+            assumeTrue(file.isFile)
+            val progress = mutableListOf<Int>()
+            val observer = object : AiProgressListener by listener {
+                override fun onProgress(currentChunkIndex: Int, totalChunks: Int) {
+                    assertEquals(2, totalChunks)
+                    progress.add(currentChunkIndex)
+                }
+            }
+            LiteRtSession(file, requireNotNull(model.checksum)).use { session ->
+                val source = createBitmap(129, 97)
+                source.eraseColor(Color.argb(159, 180, 95, 16))
+                val result = checkNotNull(
+                    processor.processImage(
+                        session = session,
+                        inputBitmap = source,
+                        model = model,
+                        params = NeuralParams(
+                            strength = 65f,
+                            chunkSize = 512,
+                            overlap = 16,
+                            enableChunking = true
+                        ),
+                        listener = observer
+                    )
+                )
+                assertEquals(listOf(0, 1, 2), progress)
+                assertEquals(source.width * scale, result.width)
+                assertEquals(source.height * scale, result.height)
+                for (x in listOf(0, 112, 120, 127, 128)) {
+                    val pixel = result.getPixel(x * scale, result.height - 1)
+                    assertEquals(159, Color.alpha(pixel))
+                    assertTrue(Color.red(pixel) > Color.blue(pixel))
+                }
+                result.recycle()
+                source.recycle()
+            }
+        }
+    }
+
+    @Test
     fun restorationKeepsAlphaAndImageBounds() = runBlocking {
         val processor = AiProcessor(
             KeepAliveService.EMPTY,

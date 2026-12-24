@@ -319,8 +319,24 @@ class AssistantModels : NeuralTool() {
     private fun cacheDirectory(variant: AssistantModel) =
         File(context.codeCacheDir, "assistant/${variant.id}")
 
-    private fun gpuKey(variant: AssistantModel): String =
-        "lm-$RUNTIME_VERSION-${Build.FINGERPRINT.hashCode()}-${AssistantModelFiles[variant].sha256}"
+    private val AssistantModel.gpuModality: Modality
+        get() {
+            if (this != AssistantModel.VisionLite && this != AssistantModel.VisionAdvanced) {
+                return Modality.TEXT
+            }
+            return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && Build.SOC_MODEL == "Tensor G5") {
+                Modality.VISION
+            } else Modality.TEXT
+        }
+
+    private val EngineConfig.usesGpu: Boolean
+        get() = backend is Backend.GPU || visionBackend is Backend.GPU
+
+    private fun gpuKey(variant: AssistantModel): String {
+        val key =
+            "lm-$RUNTIME_VERSION-${Build.FINGERPRINT.hashCode()}-${AssistantModelFiles[variant].sha256}"
+        return if (variant.gpuModality == Modality.VISION) "$key-vision" else key
+    }
 
     private inline fun <T> probeGpu(key: String, action: () -> T): T {
         if (preferences.contains(key)) return action()
@@ -334,13 +350,20 @@ class AssistantModels : NeuralTool() {
         }
     }
 
-    private fun hasVisionGpuMemory(size: Long): Boolean {
+    private fun hasGpuMemory(variant: AssistantModel, size: Long): Boolean {
+        val required = when {
+            variant.gpuModality == Modality.VISION -> size
+            // The INT8 vision bundles use FP32 activations for text on GPU.
+            variant.supportsVision -> size * Float.SIZE_BYTES
+            // Max also needs space for GPU buffers and the KV cache.
+            variant == AssistantModel.Max -> size + size / 2
+            else -> return true
+        }
         val memory = ActivityManager.MemoryInfo().apply {
             context.getSystemService<ActivityManager>()?.getMemoryInfo(this)
         }
-        // The INT8 vision bundles use FP32 activations on GPU. Leave room for Android.
         val reserve = maxOf(memory.threshold, 1024L * 1024 * 1024)
-        return !memory.lowMemory && memory.availMem - reserve >= size * Float.SIZE_BYTES
+        return !memory.lowMemory && memory.availMem - reserve >= required
     }
 
     @OptIn(ExperimentalApi::class)
@@ -350,9 +373,9 @@ class AssistantModels : NeuralTool() {
         withContext(Dispatchers.IO) { verify(folder, model) }
         val key = gpuKey(variant)
         if (activeVariant != variant) closeModel()
-        val onGpu = activeModel?.engineConfig?.backend is Backend.GPU
+        val onGpu = activeModel?.engineConfig?.usesGpu == true
         val useGpu = useGpu() && preferences.getBoolean(key, true) &&
-                (onGpu || !variant.supportsVision || hasVisionGpuMemory(model.size))
+                (onGpu || hasGpuMemory(variant, model.size))
         if (activeModel != null) {
             if (useGpu == onGpu) return
             closeModel()
@@ -370,19 +393,45 @@ class AssistantModels : NeuralTool() {
         fun initialize(backend: Backend): Engine {
             val config = EngineConfig(
                 modelPath = path,
-                backend = backend,
-                visionBackend = if (variant.supportsVision) cpu else null,
+                backend = if (variant.gpuModality == Modality.TEXT) backend else cpu,
+                visionBackend = when {
+                    !variant.supportsVision -> null
+                    variant.gpuModality == Modality.VISION -> backend
+                    else -> cpu
+                },
                 maxNumTokens = MAX_PROMPT_TOKENS + MAX_OUTPUT_TOKENS,
                 maxNumImages = if (variant.supportsVision) MAX_IMAGES else null,
                 cacheDir = cachePath
             )
-            return Engine(config).apply { initialize() }
+            val engine = Engine(config)
+            if (variant == AssistantModel.Max && backend is Backend.CPU) {
+                val previous = ExperimentalFlags.enableYnnpack
+                try {
+                    ExperimentalFlags.enableYnnpack = true
+                    engine.initialize()
+                } finally {
+                    ExperimentalFlags.enableYnnpack = previous
+                }
+            } else engine.initialize()
+
+            if (config.visionBackend is Backend.GPU) {
+                // LiteRT compiles the vision encoder when the first conversation is created.
+                try {
+                    engine.createConversation(
+                        conversationConfig(variant, MAX_OUTPUT_TOKENS, false)
+                    ).close()
+                } catch (error: Exception) {
+                    engine.close()
+                    throw error
+                }
+            }
+            return engine
         }
 
         val started = System.nanoTime()
         ExperimentalFlags.enableBenchmark = true
         val gpu = useGpu && ModelInfo.from(path).use {
-            BackendType.GPU in it.supportedBackends(Modality.TEXT)
+            BackendType.GPU in it.supportedBackends(variant.gpuModality)
         }
         if (useGpu && !gpu) preferences.edit { putBoolean(key, false) }
         currentCoroutineContext().ensureActive()
@@ -400,7 +449,7 @@ class AssistantModels : NeuralTool() {
         activeVariant = variant
         makeLog(
             tag = TAG,
-            data = "model=${variant.id} backend=${engine.engineConfig.backend?.name} modelInitMs=${(System.nanoTime() - started) / 1_000_000} threads=$threads"
+            data = "model=${variant.id} backend=${engine.engineConfig.backend?.name} vision=${engine.engineConfig.visionBackend?.name} modelInitMs=${(System.nanoTime() - started) / 1_000_000} threads=$threads"
         )
     }
 
@@ -474,10 +523,12 @@ class AssistantModels : NeuralTool() {
                             }
                         }
 
-                        val gpu = activeModel?.engineConfig?.backend is Backend.GPU
+                        val gpu = activeModel?.engineConfig?.usesGpu == true
                         try {
                             val output = if (gpu) probeGpu(gpuKey(variant)) { run() } else run()
-                            if (gpu && output.isNotBlank()) {
+                            if (gpu && output.isNotBlank() &&
+                                (variant.gpuModality == Modality.TEXT || images.isNotEmpty())
+                            ) {
                                 preferences.edit { putBoolean(gpuKey(variant), true) }
                             }
                             output

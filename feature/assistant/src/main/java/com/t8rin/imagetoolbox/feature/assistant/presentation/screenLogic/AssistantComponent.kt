@@ -116,26 +116,7 @@ class AssistantComponent @AssistedInject internal constructor(
         )
 
     init {
-        lifecycle.doOnStart {
-            val preparation = componentScope.launch {
-                repository.isLoading.first { !it }
-                val state = settings.settingsState.value
-                val model = state.aiAssistantModel
-                if (!state.useGpu || !model.preloadInterpretation) return@launch
-                val installed = repository.installations.value.any {
-                    it.variant == model && it.installed
-                }
-                if (!installed || repository.isGenerating.value) return@launch
-
-                try {
-                    repository.prepareModel(model)
-                } catch (failure: Exception) {
-                    ensureActive()
-                    failure.makeLog()
-                }
-            }
-            lifecycle.doOnStop(isOneTime = true) { preparation.cancel() }
-        }
+        lifecycle.doOnStart { prepareSelectedModel() }
         lifecycle.doOnStop { repository.releaseWhenIdle() }
         lifecycle.doOnDestroy { repository.releaseWhenIdle() }
         componentScope.launch {
@@ -170,6 +151,26 @@ class AssistantComponent @AssistedInject internal constructor(
         }
     }
 
+    private fun prepareSelectedModel() {
+        val preparation = componentScope.launch {
+            repository.isLoading.first { !it }
+            val model = settings.settingsState.value.aiAssistantModel
+            if (model == AssistantModel.Max || model == AssistantModel.VisionMax) return@launch
+            val installed = repository.installations.value.any {
+                it.variant == model && it.installed
+            }
+            if (!installed || repository.isGenerating.value) return@launch
+
+            try {
+                repository.prepareModel(model)
+            } catch (failure: Exception) {
+                ensureActive()
+                failure.makeLog()
+            }
+        }
+        lifecycle.doOnStop(isOneTime = true) { preparation.cancel() }
+    }
+
     fun updateSelectedUris(uris: List<String>) {
         _selectedUris.value = uris.distinct().take(maxSelectedImages)
     }
@@ -200,6 +201,9 @@ class AssistantComponent @AssistedInject internal constructor(
     fun newConversation() {
         if (!componentScope.isActive || isBusy) return
         repository.newConversation()
+        if (selectedModel.preloadInterpretation && settings.settingsState.value.useGpu) {
+            prepareSelectedModel()
+        }
         _galleryPreviewUri.value = null
         _galleryPreviewUris.value = emptyList()
     }
