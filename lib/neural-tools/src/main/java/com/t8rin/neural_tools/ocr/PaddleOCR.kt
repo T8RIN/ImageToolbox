@@ -28,6 +28,7 @@ import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import com.t8rin.imagetoolbox.core.domain.HF_LITERT_PATH
 import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
+import com.t8rin.litert.FloatModel
 import com.t8rin.neural_tools.DownloadProgress
 import com.t8rin.neural_tools.NeuralTool
 import kotlinx.coroutines.Dispatchers
@@ -316,14 +317,13 @@ private class OcrProcessor(
         }.let { listOf("blank") + it }
     }
 
+    private val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
+    private val detectionSession = FloatModel(modelFiles.detectionModel, threads)
     private val sessions = run {
-        val options = Interpreter.Options().setNumThreads(
-            Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
-        )
+        val options = Interpreter.Options().setNumThreads(threads)
         val sessions = mutableListOf<Interpreter>()
         try {
             listOf(
-                modelFiles.detectionModel,
                 modelFiles.recognitionModel,
                 modelFiles.classificationModel
             ).forEach { file ->
@@ -331,14 +331,14 @@ private class OcrProcessor(
             }
             sessions
         } catch (throwable: Throwable) {
+            detectionSession.close()
             sessions.forEach(Interpreter::close)
             throw throwable
         }
     }
 
-    private val detectionSession get() = sessions[0]
-    private val recognitionSession get() = sessions[1]
-    private val classificationSession get() = sessions[2]
+    private val recognitionSession get() = sessions[0]
+    private val classificationSession get() = sessions[1]
 
     fun processImage(bitmap: Bitmap): OcrResult {
         val detectionResult = TextDetector(detectionSession).detect(bitmap)
@@ -430,12 +430,13 @@ private class OcrProcessor(
     }
 
     fun close() {
+        detectionSession.close()
         sessions.forEach(Interpreter::close)
     }
 }
 
 private class TextDetector(
-    private val session: Interpreter
+    private val session: FloatModel
 ) {
 
     fun detect(bitmap: Bitmap): List<TextBox> {
@@ -454,9 +455,11 @@ private class TextDetector(
         val originalWidth = bitmap.width
         val originalHeight = bitmap.height
         val [input, resizedWidth, resizedHeight] = preprocessImage(bitmap)
-        val output = FloatArray(resizedWidth * resizedHeight)
-        session.resizeInput(0, intArrayOf(1, 3, resizedHeight, resizedWidth))
-        session.run(FloatBuffer.wrap(input), FloatBuffer.wrap(output))
+        val output = session.run(
+            input = input,
+            shape = intArrayOf(1, 3, resizedHeight, resizedWidth),
+            outputShape = intArrayOf(1, 1, resizedHeight, resizedWidth)
+        )
         postprocessDetection(
             outputArray = output,
             originalWidth = originalWidth,

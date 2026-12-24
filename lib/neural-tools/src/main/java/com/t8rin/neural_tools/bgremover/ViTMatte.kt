@@ -25,9 +25,10 @@ import android.graphics.Rect
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
+import com.t8rin.litert.FloatModel
 import com.t8rin.neural_tools.ModelFiles
-import com.t8rin.neural_tools.openLiteRtInterpreter
 import com.t8rin.neural_tools.runCancellable
+import com.t8rin.neural_tools.withCancellableInference
 import com.t8rin.neural_tools.writeRgbPlanes
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -84,8 +85,16 @@ object ViTMatte {
             job.ensureActive()
             matte.copyInto(input, 3 * size + y * inputWidth, y * width, (y + 1) * width)
         }
-        val output = openLiteRtInterpreter(model.file(MODEL)).use { session ->
-            session.runCancellable(input, intArrayOf(1, 4, inputHeight, inputWidth), size)
+        val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
+        val output = FloatModel(model.file(MODEL), threads).use { session ->
+            withCancellableInference { signal ->
+                session.runCancellable(
+                    signal = signal,
+                    input = input,
+                    shape = intArrayOf(1, 4, inputHeight, inputWidth),
+                    outputShape = intArrayOf(1, 1, inputHeight, inputWidth)
+                )
+            }
         }
         val alphaPixels = IntArray(width * height) { index ->
             val value = if (matte[index] == 0.5f) {

@@ -101,8 +101,11 @@ class LiteRtSession private constructor(
             return !memory.lowMemory
         }
 
+    private val useGpu: Boolean
+        get() = name != "version-RFB-320.tflite" && NeuralTool.useGpu()
+
     val needsGpuVerification: Boolean
-        get() = floatModelThreads == null && NeuralTool.useGpu() && !settings.contains(key)
+        get() = floatModelThreads == null && useGpu && !settings.contains(key)
 
     private val worker = Executors.newSingleThreadExecutor()
     private val threads = Runtime.getRuntime().availableProcessors().coerceIn(
@@ -127,7 +130,7 @@ class LiteRtSession private constructor(
                 if (floatModelThreads != null || dynamicDepth) {
                     verifyModel(file)
                     cpuModel = FloatModel(file, threads)
-                } else if (NeuralTool.useGpu() && settings.getBoolean(key, false)) {
+                } else if (useGpu && settings.getBoolean(key, false)) {
                     verifyModel(file)
                     engine(Accelerator.GPU)
                 }
@@ -178,7 +181,7 @@ class LiteRtSession private constructor(
                 return@submit model.run(input, shape, outputShape)
             }
 
-            if (!NeuralTool.useGpu()) {
+            if (!useGpu) {
                 return@submit runOnCpu(input, shape, control, inputName)
             }
 
