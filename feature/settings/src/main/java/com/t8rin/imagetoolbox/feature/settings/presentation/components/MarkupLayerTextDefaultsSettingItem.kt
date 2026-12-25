@@ -73,6 +73,7 @@ import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsS
 import com.t8rin.imagetoolbox.core.ui.theme.inverseByLuma
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.theme.toColor
+import com.t8rin.imagetoolbox.core.ui.widget.controls.TextSpacingControls
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ColorRowSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.FontSelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
@@ -198,6 +199,17 @@ fun MarkupLayerTextDefaultsSettingItem(
                 valueRange = 0.01f..1f,
                 shape = ShapeDefaults.center,
                 containerColor = MaterialTheme.colorScheme.surface
+            )
+            Spacer(Modifier.height(4.dp))
+            TextSpacingControls(
+                lineSpacing = defaults.lineSpacing,
+                wordSpacing = defaults.wordSpacing,
+                letterSpacing = defaults.letterSpacing,
+                textPadding = defaults.textPadding,
+                onLineSpacingChange = { updateDefaults(defaults.copy(lineSpacing = it)) },
+                onWordSpacingChange = { updateDefaults(defaults.copy(wordSpacing = it)) },
+                onLetterSpacingChange = { updateDefaults(defaults.copy(letterSpacing = it)) },
+                onTextPaddingChange = { updateDefaults(defaults.copy(textPadding = it)) }
             )
             Spacer(Modifier.height(4.dp))
             ColorRowSelector(

@@ -41,6 +41,10 @@ internal fun MarkupLayerTextDefaults.toLayerType(text: String): LayerType.Text =
         )
     },
     alignment = LayerType.Text.Alignment.valueOf(alignment.name),
+    lineSpacing = lineSpacing,
+    wordSpacing = wordSpacing,
+    letterSpacing = letterSpacing,
+    textPadding = textPadding,
     geometricTransform = geometricTransform?.let {
         TextGeometricTransform(
             scaleX = it.scaleX,

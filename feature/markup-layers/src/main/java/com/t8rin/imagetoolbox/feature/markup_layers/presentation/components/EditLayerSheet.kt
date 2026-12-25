@@ -37,7 +37,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -64,7 +63,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.FormatAlignCenter
 import com.t8rin.imagetoolbox.core.resources.icons.FormatAlignJustify
 import com.t8rin.imagetoolbox.core.resources.icons.FormatAlignLeft
 import com.t8rin.imagetoolbox.core.resources.icons.FormatAlignRight
-import com.t8rin.imagetoolbox.core.resources.icons.FormatLineSpacing
 import com.t8rin.imagetoolbox.core.resources.icons.Highlighter
 import com.t8rin.imagetoolbox.core.resources.icons.MiniEdit
 import com.t8rin.imagetoolbox.core.resources.icons.MiniEditLarge
@@ -79,6 +77,7 @@ import com.t8rin.imagetoolbox.core.ui.theme.inverseByLuma
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
 import com.t8rin.imagetoolbox.core.ui.theme.toColor
 import com.t8rin.imagetoolbox.core.ui.utils.provider.SafeLocalContainerColor
+import com.t8rin.imagetoolbox.core.ui.widget.controls.TextSpacingControls
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.AlphaSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.BlendingModeSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ColorAndGradientSelector
@@ -95,7 +94,6 @@ import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
-import com.t8rin.imagetoolbox.core.ui.widget.other.ExpandableItem
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.sheets.EmojiSelectionSheet
@@ -444,9 +442,17 @@ internal fun EditLayerSheet(
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         TextSpacingControls(
-                            type = type,
                             expandedState = textSpacingExpanded,
+                            lineSpacing = type.lineSpacing,
+                            wordSpacing = type.wordSpacing,
                             letterSpacing = selected?.letterSpacing ?: type.letterSpacing,
+                            textPadding = type.textPadding,
+                            onLineSpacingChange = {
+                                updateLayerContinuously(layer.copy(type = type.copy(lineSpacing = it)))
+                            },
+                            onWordSpacingChange = {
+                                updateLayerContinuously(layer.copy(type = type.copy(wordSpacing = it)))
+                            },
                             onLetterSpacingChange = { value ->
                                 if (selected != null) {
                                     updateSpan(continuous = true) { span ->
@@ -459,7 +465,9 @@ internal fun EditLayerSheet(
                                     updateLayerContinuously(layer.copy(type = updated))
                                 }
                             },
-                            onValueChange = { updateLayerContinuously(layer.copy(type = it)) },
+                            onTextPaddingChange = {
+                                updateLayerContinuously(layer.copy(type = type.copy(textPadding = it)))
+                            },
                             onValueChangeFinished = { finishContinuousEdit() }
                         )
                         Spacer(modifier = Modifier.height(4.dp))
@@ -944,80 +952,4 @@ internal fun EditLayerSheet(
             }
         }
     }
-}
-
-@Composable
-private fun TextSpacingControls(
-    type: LayerType.Text,
-    expandedState: MutableState<Boolean>,
-    letterSpacing: Float,
-    onLetterSpacingChange: (Float) -> Unit,
-    onValueChange: (LayerType.Text) -> Unit,
-    onValueChangeFinished: (Float) -> Unit
-) {
-    ExpandableItem(
-        modifier = Modifier.fillMaxWidth(),
-        shape = ShapeDefaults.center,
-        color = MaterialTheme.colorScheme.surface,
-        expandedState = expandedState,
-        visibleContent = {
-            TitleItem(
-                text = stringResource(R.string.text_spacing),
-                icon = Icons.Rounded.FormatLineSpacing,
-                modifier = Modifier.padding(8.dp)
-            )
-        },
-        expandableContent = {
-            Column(
-                modifier = Modifier.padding(horizontal = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                val containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                EnhancedSliderItem(
-                    value = type.lineSpacing * 100f,
-                    title = stringResource(R.string.line_spacing),
-                    valueRange = 50f..300f,
-                    valueSuffix = "%",
-                    internalStateTransformation = { it.roundToInt() },
-                    onValueChange = { onValueChange(type.copy(lineSpacing = it.roundToInt() / 100f)) },
-                    onValueChangeFinished = onValueChangeFinished,
-                    shape = ShapeDefaults.top,
-                    containerColor = containerColor
-                )
-                EnhancedSliderItem(
-                    value = type.wordSpacing * 100f,
-                    title = stringResource(R.string.word_spacing),
-                    valueRange = 50f..300f,
-                    valueSuffix = "%",
-                    internalStateTransformation = { it.roundToInt() },
-                    onValueChange = { onValueChange(type.copy(wordSpacing = it.roundToInt() / 100f)) },
-                    onValueChangeFinished = onValueChangeFinished,
-                    shape = ShapeDefaults.center,
-                    containerColor = containerColor
-                )
-                EnhancedSliderItem(
-                    value = letterSpacing * 100f,
-                    title = stringResource(R.string.letter_spacing),
-                    valueRange = -10f..50f,
-                    valueSuffix = "%",
-                    internalStateTransformation = { it.roundToInt() },
-                    onValueChange = { onLetterSpacingChange(it.roundToInt() / 100f) },
-                    onValueChangeFinished = onValueChangeFinished,
-                    shape = ShapeDefaults.center,
-                    containerColor = containerColor
-                )
-                EnhancedSliderItem(
-                    value = type.textPadding * 100f,
-                    title = stringResource(R.string.text_padding),
-                    valueRange = 0f..100f,
-                    valueSuffix = "%",
-                    internalStateTransformation = { it.roundToInt() },
-                    onValueChange = { onValueChange(type.copy(textPadding = it.roundToInt() / 100f)) },
-                    onValueChangeFinished = onValueChangeFinished,
-                    shape = ShapeDefaults.bottom,
-                    containerColor = containerColor
-                )
-            }
-        }
-    )
 }
