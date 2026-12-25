@@ -10149,6 +10149,9 @@
     <string name="sd_negative_prompt">Негативно обавештење</string>
     <string name="sd_guidance">Брзо упутство (ЦФГ)</string>
     <string name="sd_outpaint">Прошири слику</string>
+    <string name="sd_history">Генерисане слике</string>
+    <string name="sd_save_history">Аутоматски сачувајте генерисане слике у историји</string>
+    <string name="sd_delete_history_image">Желите ли да избришете ову слику из историје?</string>
     <string name="sd_txt2img">Направите слику</string>
     <string name="model_realvis">Фотореалистични портрети и пејзажи у природном светлу</string>
     <string name="model_dreamshaper">Дигитално сликарство, фантазијске сцене и стилизовани портрети</string>

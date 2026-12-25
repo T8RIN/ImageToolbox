@@ -10146,6 +10146,9 @@
     <string name="sd_negative_prompt">负面提示</string>
     <string name="sd_guidance">及时指导（CFG）</string>
     <string name="sd_outpaint">扩展图像</string>
+    <string name="sd_history">生成的图像</string>
+    <string name="sd_save_history">自动将生成的图像保存到历史记录中</string>
+    <string name="sd_delete_history_image">从历史记录中删除此图像吗？</string>
     <string name="sd_txt2img">创建图像</string>
     <string name="model_realvis">自然光下逼真的肖像和风景</string>
     <string name="model_dreamshaper">数字绘画、奇幻场景和风格化肖像</string>

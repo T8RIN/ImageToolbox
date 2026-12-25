@@ -10147,6 +10147,9 @@
     <string name="sd_negative_prompt">Perintah negatif</string>
     <string name="sd_guidance">Panduan segera (CFG)</string>
     <string name="sd_outpaint">Perluas gambar</string>
+    <string name="sd_history">Gambar yang dihasilkan</string>
+    <string name="sd_save_history">Simpan gambar yang dihasilkan secara otomatis ke riwayat</string>
+    <string name="sd_delete_history_image">Hapus gambar ini dari riwayat?</string>
     <string name="sd_txt2img">Buat gambar</string>
     <string name="model_realvis">Potret dan lanskap fotorealistik dalam cahaya alami</string>
     <string name="model_dreamshaper">Lukisan digital, adegan fantasi, dan potret bergaya</string>

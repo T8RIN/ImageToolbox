@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">mensaje negativo</string>
     <string name="sd_guidance">Orientación rápida (CFG)</string>
     <string name="sd_outpaint">Ampliar imagen</string>
+    <string name="sd_history">Imágenes generadas</string>
+    <string name="sd_save_history">Guardar automáticamente las imágenes generadas en el historial</string>
+    <string name="sd_delete_history_image">¿Eliminar esta imagen del historial?</string>
     <string name="sd_txt2img">crear una imagen</string>
     <string name="model_realvis">Retratos y paisajes fotorrealistas con luz natural.</string>
     <string name="model_dreamshaper">Pintura digital, escenas de fantasía y retratos estilizados.</string>

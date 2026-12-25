@@ -488,6 +488,45 @@ class AiToolsComponent @AssistedInject internal constructor(
         }
     }
 
+    val generationHistory = aiToolsRepository.generationHistory.map { uris ->
+        uris.map(String::toUri)
+    }
+
+    fun setSaveToHistory(value: Boolean) {
+        _params.update { it.copy(saveToHistory = value) }
+    }
+
+    fun deleteGeneration(uri: Uri) {
+        componentScope.launch {
+            aiToolsRepository.deleteGeneration(uri.toString())
+        }
+    }
+
+    fun saveGeneration(uri: Uri) {
+        componentScope.launch {
+            parseSaveResult(
+                fileController.save(
+                    saveTarget = ImageSaveTarget(
+                        imageInfo = ImageInfo(imageFormat = ImageFormat.Png.Lossless),
+                        originalUri = "",
+                        sequenceNumber = null,
+                        data = fileController.readBytes(uri.toString())
+                    ),
+                    keepOriginalMetadata = false
+                )
+            )
+        }
+    }
+
+    fun shareGeneration(uri: Uri) {
+        componentScope.launch {
+            shareProvider.shareUri(
+                uri = uri.toString(),
+                onComplete = AppToastHost::showConfetti
+            )
+        }
+    }
+
     fun generateToPreview() {
         val request = params
         val model = selectedModel.value?.diffusion ?: return

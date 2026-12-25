@@ -10147,6 +10147,9 @@
     <string name="sd_negative_prompt">พรอมต์เชิงลบ</string>
     <string name="sd_guidance">คำแนะนำทันที (CFG)</string>
     <string name="sd_outpaint">ขยายภาพ</string>
+    <string name="sd_history">ภาพที่สร้างขึ้น</string>
+    <string name="sd_save_history">บันทึกภาพที่สร้างขึ้นลงในประวัติโดยอัตโนมัติ</string>
+    <string name="sd_delete_history_image">ลบรูปภาพนี้ออกจากประวัติใช่ไหม</string>
     <string name="sd_txt2img">สร้างภาพ</string>
     <string name="model_realvis">ภาพบุคคลและทิวทัศน์ที่สมจริงด้วยแสงธรรมชาติ</string>
     <string name="model_dreamshaper">การวาดภาพดิจิตอล ฉากแฟนตาซี และภาพบุคคลที่มีสไตล์</string>

@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">Negatiivinen kehote</string>
     <string name="sd_guidance">Pikaopastus (CFG)</string>
     <string name="sd_outpaint">Laajenna kuvaa</string>
+    <string name="sd_history">Luodut kuvat</string>
+    <string name="sd_save_history">Tallenna luodut kuvat automaattisesti historiaan</string>
+    <string name="sd_delete_history_image">Poistetaanko tämä kuva historiasta?</string>
     <string name="sd_txt2img">Luo kuva</string>
     <string name="model_realvis">Fotorealistisia muotokuvia ja maisemia luonnonvalossa</string>
     <string name="model_dreamshaper">Digimaalausta, fantasiakohtauksia ja tyyliteltyjä muotokuvia</string>

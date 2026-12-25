@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">Avís negatiu</string>
     <string name="sd_guidance">Guia ràpida (CFG)</string>
     <string name="sd_outpaint">Ampliar la imatge</string>
+    <string name="sd_history">Imatges generades</string>
+    <string name="sd_save_history">Desa automàticament les imatges generades a l\'historial</string>
+    <string name="sd_delete_history_image">Vols suprimir aquesta imatge de l\'historial?</string>
     <string name="sd_txt2img">Crea una imatge</string>
     <string name="model_realvis">Retrats fotorealistes i paisatges amb llum natural</string>
     <string name="model_dreamshaper">Pintura digital, escenes de fantasia i retrats estilitzats</string>

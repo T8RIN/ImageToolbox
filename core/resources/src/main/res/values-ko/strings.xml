@@ -10147,6 +10147,9 @@
     <string name="sd_negative_prompt">부정적인 프롬프트</string>
     <string name="sd_guidance">신속한 안내(CFG)</string>
     <string name="sd_outpaint">이미지 확장</string>
+    <string name="sd_history">생성된 이미지</string>
+    <string name="sd_save_history">생성된 이미지를 기록에 자동 저장</string>
+    <string name="sd_delete_history_image">기록에서 이 이미지를 삭제하시겠습니까?</string>
     <string name="sd_txt2img">이미지 만들기</string>
     <string name="model_realvis">자연광을 활용한 사실적인 인물 사진과 풍경</string>
     <string name="model_dreamshaper">디지털 페인팅, 판타지 장면 및 양식화된 인물 사진</string>

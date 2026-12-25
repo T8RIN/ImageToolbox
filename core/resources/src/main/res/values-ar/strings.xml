@@ -10152,6 +10152,9 @@
     <string name="sd_negative_prompt">موجه سلبي</string>
     <string name="sd_guidance">التوجيه الفوري (CFG)</string>
     <string name="sd_outpaint">تمديد الصورة</string>
+    <string name="sd_history">الصور المولدة</string>
+    <string name="sd_save_history">حفظ الصور المولّدة تلقائيًا في السجل</string>
+    <string name="sd_delete_history_image">هل تريد حذف هذه الصورة من السجل؟</string>
     <string name="sd_txt2img">إنشاء صورة</string>
     <string name="model_realvis">صور واقعية ومناظر طبيعية في الضوء الطبيعي</string>
     <string name="model_dreamshaper">الرسم الرقمي والمشاهد الخيالية والصور الشخصية المنمقة</string>

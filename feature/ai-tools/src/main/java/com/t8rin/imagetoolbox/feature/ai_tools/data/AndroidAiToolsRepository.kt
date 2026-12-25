@@ -19,6 +19,8 @@ package com.t8rin.imagetoolbox.feature.ai_tools.data
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.os.FileObserver
+import androidx.core.net.toFile
 import androidx.core.net.toUri
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -78,6 +80,8 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
@@ -168,6 +172,23 @@ internal class AndroidAiToolsRepository @Inject constructor(
         started = SharingStarted.Eagerly,
         initialValue = null
     )
+
+    private val historyDir by lazy {
+        File(context.noBackupFilesDir, "ai_history").apply(File::mkdirs)
+    }
+
+    override val generationHistory: Flow<List<String>> = flow {
+        emitAll(historyDir.observeHasChanges(FileObserver.CLOSE_WRITE or FileObserver.DELETE))
+    }.map {
+        historyDir.listFiles().orEmpty()
+            .sortedByDescending { it.name }
+            .map { it.toUri().toString() }
+    }.flowOn(ioDispatcher)
+
+    override suspend fun deleteGeneration(uri: String) = withContext(ioDispatcher) {
+        val file = uri.toUri().toFile()
+        if (file.parentFile == historyDir) file.delete()
+    }
 
     override val powerPaintModel = object : DownloadableModel {
         private val model = DiffusionModel.PowerPaintV2
@@ -354,7 +375,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
         params: NeuralParams
     ): Bitmap? = withContext(defaultDispatcher) {
         val model = generatorModel.value?.diffusion ?: return@withContext listener.failedSession()
-        processImage {
+        val image = processImage {
             withClosedSession {
                 StableDiffusionProcessor.generate(
                     model = model,
@@ -367,6 +388,14 @@ internal class AndroidAiToolsRepository @Inject constructor(
                 )
             }
         }
+        if (image != null && params.saveToHistory) {
+            val file = File(historyDir, "${System.currentTimeMillis()}.png")
+            val saved = runCatching {
+                file.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            }.getOrDefault(false)
+            if (!saved) file.delete()
+        }
+        image
     }
 
     override suspend fun prepareModel(params: NeuralParams) = withContext(ioDispatcher) {

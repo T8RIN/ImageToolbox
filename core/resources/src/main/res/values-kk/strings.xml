@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">Теріс шақыру</string>
     <string name="sd_guidance">Жедел нұсқаулық (CFG)</string>
     <string name="sd_outpaint">Кескінді кеңейту</string>
+    <string name="sd_history">Жасалған суреттер</string>
+    <string name="sd_save_history">Жасалған суреттерді тарихқа автоматты түрде сақтау</string>
+    <string name="sd_delete_history_image">Бұл суретті тарихтан жою керек пе?</string>
     <string name="sd_txt2img">Кескін жасау</string>
     <string name="model_realvis">Табиғи жарықтағы фотореалистік портреттер мен пейзаждар</string>
     <string name="model_dreamshaper">Сандық кескіндеме, фантастикалық көріністер және стильдендірілген портреттер</string>

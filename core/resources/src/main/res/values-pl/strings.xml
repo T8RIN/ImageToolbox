@@ -10150,6 +10150,9 @@
     <string name="sd_negative_prompt">Podpowiedź negatywna</string>
     <string name="sd_guidance">Szybkie wskazówki (CFG)</string>
     <string name="sd_outpaint">Rozszerz obraz</string>
+    <string name="sd_history">Wygenerowane obrazy</string>
+    <string name="sd_save_history">Automatycznie zapisuj wygenerowane obrazy w historii</string>
+    <string name="sd_delete_history_image">Usunąć ten obraz z historii?</string>
     <string name="sd_txt2img">Utwórz obraz</string>
     <string name="model_realvis">Fotorealistyczne portrety i krajobrazy w naturalnym świetle</string>
     <string name="model_dreamshaper">Malarstwo cyfrowe, sceny fantasy i stylizowane portrety</string>

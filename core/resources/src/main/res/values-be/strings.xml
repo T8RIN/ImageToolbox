@@ -10150,6 +10150,9 @@
     <string name="sd_negative_prompt">Адмоўная падказка</string>
     <string name="sd_guidance">Аператыўнае кіраўніцтва (CFG)</string>
     <string name="sd_outpaint">Пашырыць малюнак</string>
+    <string name="sd_history">Згенераваныя выявы</string>
+    <string name="sd_save_history">Аўтаматычна захоўваць згенераваныя выявы ў гісторыі</string>
+    <string name="sd_delete_history_image">Выдаліць гэту выяву з гісторыі?</string>
     <string name="sd_txt2img">Стварыце вобраз</string>
     <string name="model_realvis">Фотарэалістычныя партрэты і пейзажы пры натуральным асвятленні</string>
     <string name="model_dreamshaper">Лічбавы жывапіс, фантастычныя сцэны і стылізаваныя партрэты</string>

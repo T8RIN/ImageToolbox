@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">Negatív felszólítás</string>
     <string name="sd_guidance">Gyors útmutatás (CFG)</string>
     <string name="sd_outpaint">Kép kiterjesztése</string>
+    <string name="sd_history">Generált képek</string>
+    <string name="sd_save_history">A generált képek automatikus mentése az előzményekbe</string>
+    <string name="sd_delete_history_image">Törli ezt a képet az előzményekből?</string>
     <string name="sd_txt2img">Hozzon létre egy képet</string>
     <string name="model_realvis">Fotorealisztikus portrék és tájképek természetes fényben</string>
     <string name="model_dreamshaper">Digitális festészet, fantáziajelenetek és stilizált portrék</string>

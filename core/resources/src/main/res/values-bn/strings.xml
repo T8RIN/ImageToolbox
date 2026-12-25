@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">নেতিবাচক প্রম্পট</string>
     <string name="sd_guidance">প্রম্পট নির্দেশিকা (CFG)</string>
     <string name="sd_outpaint">ছবি প্রসারিত করুন</string>
+    <string name="sd_history">তৈরি করা ছবি</string>
+    <string name="sd_save_history">তৈরি করা ছবি স্বয়ংক্রিয়ভাবে ইতিহাসে সংরক্ষণ করুন</string>
+    <string name="sd_delete_history_image">ইতিহাস থেকে এই ছবিটি মুছবেন?</string>
     <string name="sd_txt2img">একটি ইমেজ তৈরি করুন</string>
     <string name="model_realvis">প্রাকৃতিক আলোতে ফটোরিয়ালিস্টিক প্রতিকৃতি এবং ল্যান্ডস্কেপ</string>
     <string name="model_dreamshaper">ডিজিটাল পেইন্টিং, ফ্যান্টাসি সিন এবং স্টাইলাইজড পোর্ট্রেট</string>

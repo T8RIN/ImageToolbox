@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">Negatieve prompt</string>
     <string name="sd_guidance">Snelle begeleiding (CFG)</string>
     <string name="sd_outpaint">Afbeelding uitbreiden</string>
+    <string name="sd_history">Gegenereerde afbeeldingen</string>
+    <string name="sd_save_history">Sla gegenereerde afbeeldingen automatisch op in de geschiedenis</string>
+    <string name="sd_delete_history_image">Deze afbeelding uit de geschiedenis verwijderen?</string>
     <string name="sd_txt2img">Maak een afbeelding</string>
     <string name="model_realvis">Fotorealistische portretten en landschappen in natuurlijk licht</string>
     <string name="model_dreamshaper">Digitaal schilderen, fantasiescènes en gestileerde portretten</string>

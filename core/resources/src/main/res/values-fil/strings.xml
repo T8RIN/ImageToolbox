@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">Negatibong prompt</string>
     <string name="sd_guidance">Mabilis na patnubay (CFG)</string>
     <string name="sd_outpaint">Palawakin ang larawan</string>
+    <string name="sd_history">Mga nabuong larawan</string>
+    <string name="sd_save_history">Awtomatikong i-save ang mga nabuong larawan sa kasaysayan</string>
+    <string name="sd_delete_history_image">Tanggalin ang larawang ito sa kasaysayan?</string>
     <string name="sd_txt2img">Lumikha ng isang imahe</string>
     <string name="model_realvis">Photorealistic na mga portrait at landscape sa natural na liwanag</string>
     <string name="model_dreamshaper">Digital na pagpipinta, mga eksena sa pantasya at mga naka-istilong larawan</string>

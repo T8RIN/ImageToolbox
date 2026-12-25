@@ -10150,6 +10150,9 @@
     <string name="sd_negative_prompt">Negativní výzva</string>
     <string name="sd_guidance">Rychlé pokyny (CFG)</string>
     <string name="sd_outpaint">Rozšířit obrázek</string>
+    <string name="sd_history">Vygenerované obrázky</string>
+    <string name="sd_save_history">Automaticky ukládat generované obrázky do historie</string>
+    <string name="sd_delete_history_image">Smazat tento obrázek z historie?</string>
     <string name="sd_txt2img">Vytvořte obrázek</string>
     <string name="model_realvis">Fotorealistické portréty a krajiny v přirozeném světle</string>
     <string name="model_dreamshaper">Digitální malba, fantasy scény a stylizované portréty</string>

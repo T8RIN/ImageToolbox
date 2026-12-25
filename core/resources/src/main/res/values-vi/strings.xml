@@ -10147,6 +10147,9 @@
     <string name="sd_negative_prompt">Lời nhắc phủ định</string>
     <string name="sd_guidance">Hướng dẫn kịp thời (CFG)</string>
     <string name="sd_outpaint">Mở rộng hình ảnh</string>
+    <string name="sd_history">Hình ảnh được tạo</string>
+    <string name="sd_save_history">Tự động lưu hình ảnh được tạo vào lịch sử</string>
+    <string name="sd_delete_history_image">Xóa hình ảnh này khỏi lịch sử?</string>
     <string name="sd_txt2img">Tạo một hình ảnh</string>
     <string name="model_realvis">Chân dung và phong cảnh chân thực trong ánh sáng tự nhiên</string>
     <string name="model_dreamshaper">Tranh kỹ thuật số, cảnh giả tưởng và chân dung cách điệu</string>

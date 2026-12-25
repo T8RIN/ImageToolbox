@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.History
 import com.t8rin.imagetoolbox.core.resources.icons.ImageSearch
 import com.t8rin.imagetoolbox.core.resources.icons.Preview
 import com.t8rin.imagetoolbox.core.resources.icons.Save
@@ -58,6 +59,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeImagePickingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeSaveLocationSelectionDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBadge
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedFloatingActionButton
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImagePager
 import com.t8rin.imagetoolbox.core.ui.widget.image.UrisPreview
 import com.t8rin.imagetoolbox.core.ui.widget.image.urisPreview
@@ -71,6 +73,7 @@ import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiToolsCo
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiToolsNoDataControls
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiToolsResultCompareSheet
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.AiToolsResultsPreview
+import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.GenerationHistorySheet
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.NeuralSaveProgressDialog
 import com.t8rin.imagetoolbox.feature.ai_tools.presentation.screenLogic.AiToolsComponent
 
@@ -209,6 +212,29 @@ fun AiToolsContent(
                         onDismiss = {
                             editSheetData = emptyList()
                         },
+                        onNavigate = component.onNavigate
+                    )
+                } else if (showGenerateButton) {
+                    var showSheet by rememberSaveable { mutableStateOf(false) }
+                    val history by component.generationHistory.collectAsStateWithLifecycle(emptyList())
+
+                    EnhancedIconButton(
+                        onClick = { showSheet = true }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.History,
+                            contentDescription = null
+                        )
+                    }
+                    GenerationHistorySheet(
+                        visible = showSheet,
+                        onDismiss = { showSheet = it },
+                        history = history,
+                        saveToHistory = component.params.saveToHistory,
+                        onSaveToHistoryChange = component::setSaveToHistory,
+                        onSave = component::saveGeneration,
+                        onDelete = component::deleteGeneration,
+                        onShare = component::shareGeneration,
                         onNavigate = component.onNavigate
                     )
                 }

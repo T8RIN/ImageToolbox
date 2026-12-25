@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">எதிர்மறை தூண்டுதல்</string>
     <string name="sd_guidance">உடனடி வழிகாட்டுதல் (CFG)</string>
     <string name="sd_outpaint">படத்தை நீட்டவும்</string>
+    <string name="sd_history">உருவாக்கப்பட்ட படங்கள்</string>
+    <string name="sd_save_history">உருவாக்கப்பட்ட படங்களை வரலாற்றில் தானாகச் சேமிக்கவும்</string>
+    <string name="sd_delete_history_image">வரலாற்றிலிருந்து இந்தப் படத்தை நீக்கவா?</string>
     <string name="sd_txt2img">ஒரு படத்தை உருவாக்கவும்</string>
     <string name="model_realvis">ஃபோட்டோரியலிஸ்டிக் ஓவியங்கள் மற்றும் இயற்கை ஒளியில் இயற்கைக்காட்சிகள்</string>
     <string name="model_dreamshaper">டிஜிட்டல் ஓவியம், கற்பனைக் காட்சிகள் மற்றும் பகட்டான ஓவியங்கள்</string>

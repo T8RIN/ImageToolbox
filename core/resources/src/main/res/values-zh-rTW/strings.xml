@@ -10143,6 +10143,9 @@
     <string name="sd_negative_prompt">負面提示</string>
     <string name="sd_guidance">及時指導（CFG）</string>
     <string name="sd_outpaint">擴充影像</string>
+    <string name="sd_history">產生的圖片</string>
+    <string name="sd_save_history">自動將產生的圖片儲存到歷史記錄中</string>
+    <string name="sd_delete_history_image">要從歷史記錄中刪除這張圖片嗎？</string>
     <string name="sd_txt2img">創建圖像</string>
     <string name="model_anything">動漫和漫畫具有清晰的輪廓和詳細的背景</string>
     <string name="model_chillout_mix">具有柔和陰影和精細面部細節的工作室肖像</string>

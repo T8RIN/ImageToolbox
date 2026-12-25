@@ -31,7 +31,8 @@ data class NeuralParams(
     val auxiliaryImage: String? = null,
     val customDepthMap: String? = null,
     val depthParams: DepthParams = DepthParams.Default,
-    val diffusion: DiffusionOptions = DiffusionOptions()
+    val diffusion: DiffusionOptions = DiffusionOptions(),
+    val saveToHistory: Boolean = false
 )
 
 data class DiffusionOptions(
@@ -53,7 +54,8 @@ data class SavableNeuralParams(
     val chunkSize: Int?,
     val overlap: Int,
     val enableChunking: Boolean,
-    val parallelWorkers: Int = 0
+    val parallelWorkers: Int = 0,
+    val saveToHistory: Boolean = false
 ) {
     companion object {
         val Default by lazy {
@@ -77,5 +79,6 @@ fun SavableNeuralParams.withAuxiliaryImage(
     overlap = overlap,
     enableChunking = enableChunking,
     parallelWorkers = parallelWorkers,
-    auxiliaryImage = auxiliaryImage
+    auxiliaryImage = auxiliaryImage,
+    saveToHistory = saveToHistory
 )

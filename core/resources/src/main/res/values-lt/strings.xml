@@ -10150,6 +10150,9 @@
     <string name="sd_negative_prompt">Neigiamas raginimas</string>
     <string name="sd_guidance">Greitas nurodymas (CFG)</string>
     <string name="sd_outpaint">Išplėsti vaizdą</string>
+    <string name="sd_history">Sugeneruoti vaizdai</string>
+    <string name="sd_save_history">Automatiškai išsaugoti sugeneruotus vaizdus istorijoje</string>
+    <string name="sd_delete_history_image">Ištrinti šį vaizdą iš istorijos?</string>
     <string name="sd_txt2img">Sukurkite vaizdą</string>
     <string name="model_realvis">Fotorealistiniai portretai ir peizažai natūralioje šviesoje</string>
     <string name="model_dreamshaper">Skaitmeninė tapyba, fantazijos scenos ir stilizuoti portretai</string>

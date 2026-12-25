@@ -10150,6 +10150,9 @@
     <string name="sd_negative_prompt">הנחיה שלילית</string>
     <string name="sd_guidance">הדרכה מהירה (CFG)</string>
     <string name="sd_outpaint">הרחבת תמונה</string>
+    <string name="sd_history">תמונות שנוצרו</string>
+    <string name="sd_save_history">שמירה אוטומטית של התמונות שנוצרו בהיסטוריה</string>
+    <string name="sd_delete_history_image">למחוק את התמונה הזו מההיסטוריה?</string>
     <string name="sd_txt2img">צור תמונה</string>
     <string name="model_realvis">פורטרטים ונופים פוטוריאליסטיים באור טבעי</string>
     <string name="model_dreamshaper">ציור דיגיטלי, סצנות פנטזיה ופורטרטים מסוגננים</string>

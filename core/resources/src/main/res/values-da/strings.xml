@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">Negativ prompt</string>
     <string name="sd_guidance">Hurtig vejledning (CFG)</string>
     <string name="sd_outpaint">Udvid billedet</string>
+    <string name="sd_history">Genererede billeder</string>
+    <string name="sd_save_history">Gem genererede billeder automatisk i historikken</string>
+    <string name="sd_delete_history_image">Vil du slette dette billede fra historikken?</string>
     <string name="sd_txt2img">Opret et billede</string>
     <string name="model_realvis">Fotorealistiske portrætter og landskaber i naturligt lys</string>
     <string name="model_dreamshaper">Digitalt maleri, fantasy-scener og stiliserede portrætter</string>

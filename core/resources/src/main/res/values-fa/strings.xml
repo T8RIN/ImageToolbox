@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">اخطار منفی</string>
     <string name="sd_guidance">راهنمایی سریع (CFG)</string>
     <string name="sd_outpaint">تصویر را گسترش دهید</string>
+    <string name="sd_history">تصاویر تولیدشده</string>
+    <string name="sd_save_history">ذخیرهٔ خودکار تصاویر تولیدشده در تاریخچه</string>
+    <string name="sd_delete_history_image">این تصویر از تاریخچه حذف شود؟</string>
     <string name="sd_txt2img">یک تصویر ایجاد کنید</string>
     <string name="model_realvis">پرتره ها و مناظر فوتورئالیستی در نور طبیعی</string>
     <string name="model_dreamshaper">نقاشی دیجیتال، صحنه های فانتزی و پرتره های سبک</string>

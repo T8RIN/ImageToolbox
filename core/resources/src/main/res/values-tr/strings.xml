@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">Olumsuz istem</string>
     <string name="sd_guidance">Hızlı rehberlik (CFG)</string>
     <string name="sd_outpaint">Resmi genişlet</string>
+    <string name="sd_history">Oluşturulan görseller</string>
+    <string name="sd_save_history">Oluşturulan görselleri otomatik olarak geçmişe kaydet</string>
+    <string name="sd_delete_history_image">Bu görsel geçmişten silinsin mi?</string>
     <string name="sd_txt2img">Bir resim oluştur</string>
     <string name="model_realvis">Doğal ışıkta fotogerçekçi portreler ve manzaralar</string>
     <string name="model_dreamshaper">Dijital boyama, fantastik sahneler ve stilize edilmiş portreler</string>

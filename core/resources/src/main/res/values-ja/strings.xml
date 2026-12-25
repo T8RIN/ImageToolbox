@@ -10147,6 +10147,9 @@
     <string name="sd_negative_prompt">否定的なプロンプト</string>
     <string name="sd_guidance">即時ガイダンス（CFG）</string>
     <string name="sd_outpaint">画像を拡張する</string>
+    <string name="sd_history">生成した画像</string>
+    <string name="sd_save_history">生成した画像を履歴に自動保存</string>
+    <string name="sd_delete_history_image">この画像を履歴から削除しますか？</string>
     <string name="sd_txt2img">画像を作成する</string>
     <string name="model_realvis">自然光で写実的なポートレートや風景を撮影</string>
     <string name="model_dreamshaper">デジタルペインティング、ファンタジーシーン、様式化されたポートレート</string>

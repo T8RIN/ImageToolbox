@@ -37,6 +37,10 @@ interface AiToolsRepository<Image> {
 
     val powerPaintModel: DownloadableModel
 
+    val generationHistory: Flow<List<String>>
+
+    suspend fun deleteGeneration(uri: String)
+
     suspend fun selectModel(
         model: NeuralModel?,
         forced: Boolean = false,

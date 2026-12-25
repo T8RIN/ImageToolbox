@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">Negatiivne viip</string>
     <string name="sd_guidance">Kiire juhendamine (CFG)</string>
     <string name="sd_outpaint">Laiendage pilti</string>
+    <string name="sd_history">Loodud pildid</string>
+    <string name="sd_save_history">Salvesta loodud pildid automaatselt ajalukku</string>
+    <string name="sd_delete_history_image">Kas kustutada see pilt ajaloost?</string>
     <string name="sd_txt2img">Loo pilt</string>
     <string name="model_realvis">Fotorealistlikud portreed ja maastikud loomulikus valguses</string>
     <string name="model_dreamshaper">Digimaal, fantaasiastseenid ja stiliseeritud portreed</string>

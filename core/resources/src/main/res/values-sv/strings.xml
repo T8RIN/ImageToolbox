@@ -10147,6 +10147,9 @@
     <string name="sd_negative_prompt">Negativ uppmaning</string>
     <string name="sd_guidance">Snabb vägledning (CFG)</string>
     <string name="sd_outpaint">Utöka bilden</string>
+    <string name="sd_history">Genererade bilder</string>
+    <string name="sd_save_history">Spara genererade bilder automatiskt i historiken</string>
+    <string name="sd_delete_history_image">Vill du ta bort den här bilden från historiken?</string>
     <string name="sd_txt2img">Skapa en bild</string>
     <string name="model_realvis">Fotorealistiska porträtt och landskap i naturligt ljus</string>
     <string name="model_dreamshaper">Digitalt måleri, fantasyscener och stiliserade porträtt</string>

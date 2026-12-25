@@ -10149,6 +10149,9 @@
     <string name="sd_negative_prompt">Prompt negativ</string>
     <string name="sd_guidance">Îndrumare promptă (CFG)</string>
     <string name="sd_outpaint">Extinde imaginea</string>
+    <string name="sd_history">Imagini generate</string>
+    <string name="sd_save_history">Salvați automat imaginile generate în istoric</string>
+    <string name="sd_delete_history_image">Ștergeți această imagine din istoric?</string>
     <string name="sd_txt2img">Creați o imagine</string>
     <string name="model_realvis">Portrete fotorealiste și peisaje în lumină naturală</string>
     <string name="model_dreamshaper">Pictură digitală, scene fantezie și portrete stilizate</string>

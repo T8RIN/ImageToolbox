@@ -10393,6 +10393,9 @@
     <string name="sd_negative_prompt">Negative prompt</string>
     <string name="sd_guidance">Prompt guidance (CFG)</string>
     <string name="sd_outpaint">Extend image</string>
+    <string name="sd_history">Generated images</string>
+    <string name="sd_save_history">Automatically save generated images to history</string>
+    <string name="sd_delete_history_image">Delete this image from history?</string>
     <string name="sd_txt2img">Create an image</string>
     <string name="model_realvis">Photorealistic portraits and landscapes in natural light</string>
     <string name="model_dreamshaper">Digital painting, fantasy scenes and stylized portraits</string>

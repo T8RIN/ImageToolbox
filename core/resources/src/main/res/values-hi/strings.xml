@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">नकारात्मक संकेत</string>
     <string name="sd_guidance">शीघ्र मार्गदर्शन (सीएफजी)</string>
     <string name="sd_outpaint">छवि बढ़ाएँ</string>
+    <string name="sd_history">बनाई गई छवियाँ</string>
+    <string name="sd_save_history">बनाई गई छवियों को अपने आप इतिहास में सहेजें</string>
+    <string name="sd_delete_history_image">इतिहास से यह छवि हटाएँ?</string>
     <string name="sd_txt2img">एक छवि बनाएं</string>
     <string name="model_realvis">प्राकृतिक प्रकाश में फोटोयथार्थवादी चित्र और परिदृश्य</string>
     <string name="model_dreamshaper">डिजिटल पेंटिंग, काल्पनिक दृश्य और शैलीबद्ध चित्र</string>

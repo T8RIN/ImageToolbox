@@ -10148,6 +10148,9 @@
     <string name="sd_negative_prompt">ప్రతికూల ప్రాంప్ట్</string>
     <string name="sd_guidance">తక్షణ మార్గదర్శకత్వం (CFG)</string>
     <string name="sd_outpaint">చిత్రాన్ని విస్తరించండి</string>
+    <string name="sd_history">రూపొందించిన చిత్రాలు</string>
+    <string name="sd_save_history">రూపొందించిన చిత్రాలను చరిత్రలో స్వయంచాలకంగా సేవ్ చేయండి</string>
+    <string name="sd_delete_history_image">చరిత్ర నుండి ఈ చిత్రాన్ని తొలగించాలా?</string>
     <string name="sd_txt2img">చిత్రాన్ని సృష్టించండి</string>
     <string name="model_realvis">సహజ కాంతిలో ఫోటోరియలిస్టిక్ పోర్ట్రెయిట్‌లు మరియు ప్రకృతి దృశ్యాలు</string>
     <string name="model_dreamshaper">డిజిటల్ పెయింటింగ్, ఫాంటసీ దృశ్యాలు మరియు శైలీకృత పోర్ట్రెయిట్‌లు</string>

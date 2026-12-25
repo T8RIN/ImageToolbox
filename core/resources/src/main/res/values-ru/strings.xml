@@ -10349,6 +10349,9 @@
     <string name="sd_negative_prompt">Негативный промпт</string>
     <string name="sd_guidance">Влияние промпта (CFG)</string>
     <string name="sd_outpaint">Расширение изображения</string>
+    <string name="sd_history">История генераций</string>
+    <string name="sd_save_history">Автоматически сохранять изображения в историю</string>
+    <string name="sd_delete_history_image">Удалить это изображение из истории?</string>
     <string name="sd_txt2img">Создать изображение</string>
     <string name="model_realvis">Фотореалистичные портреты и пейзажи с естественным освещением</string>
     <string name="model_dreamshaper">Цифровая живопись, фэнтези и стилизованные портреты</string>
