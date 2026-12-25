@@ -475,7 +475,7 @@ fun FilterTemplateManager(
                 textAlign = TextAlign.Center
             )
         },
-        confirmButton = {
+        dismissButton = {
             EnhancedButton(
                 containerColor = MaterialTheme.colorScheme.errorContainer,
                 onClick = {
@@ -487,7 +487,7 @@ fun FilterTemplateManager(
                 Text(stringResource(R.string.delete))
             }
         },
-        dismissButton = {
+        confirmButton = {
             EnhancedButton(onClick = { showDeleteDialog = false }) {
                 Text(stringResource(R.string.cancel))
             }

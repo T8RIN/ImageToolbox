@@ -119,27 +119,32 @@ internal fun MediaActionHandler(component: MediaPickerComponent) {
         },
         confirmButton = {
             EnhancedButton(
-                containerColor = if (deleting) MaterialTheme.colorScheme.error
-                else MaterialTheme.colorScheme.primary,
-                onClick = component::confirmMediaAction
+                onClick = if (restoring) component::confirmMediaAction
+                else component::dismissMediaAction
             ) {
                 Text(
                     text = stringResource(
-                        when {
-                            deleting -> R.string.delete
-                            restoring -> R.string.gallery_restore
-                            else -> R.string.gallery_move_to_trash
-                        }
+                        if (restoring) R.string.gallery_restore else R.string.cancel
                     )
                 )
             }
         },
         dismissButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                onClick = component::dismissMediaAction
+                containerColor = if (restoring) MaterialTheme.colorScheme.secondaryContainer
+                else MaterialTheme.colorScheme.errorContainer,
+                onClick = if (restoring) component::dismissMediaAction
+                else component::confirmMediaAction
             ) {
-                Text(text = stringResource(R.string.cancel))
+                Text(
+                    text = stringResource(
+                        when {
+                            deleting -> R.string.delete
+                            restoring -> R.string.cancel
+                            else -> R.string.gallery_move_to_trash
+                        }
+                    )
+                )
             }
         }
     )

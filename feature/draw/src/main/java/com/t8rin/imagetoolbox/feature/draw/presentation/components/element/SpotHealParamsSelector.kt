@@ -158,8 +158,9 @@ internal fun SpotHealParamsSelector(
             title = { Text(stringResource(R.string.delete)) },
             text = { Text(stringResource(R.string.delete_lama_model_sub)) },
             onDismissRequest = { showDeleteDialog = false },
-            confirmButton = {
+            dismissButton = {
                 EnhancedButton(
+                    containerColor = MaterialTheme.colorScheme.errorContainer,
                     onClick = {
                         showDeleteDialog = false
                         if (modelJob == null && downloadJob == null) {
@@ -180,9 +181,8 @@ internal fun SpotHealParamsSelector(
                     Text(stringResource(R.string.confirm))
                 }
             },
-            dismissButton = {
+            confirmButton = {
                 EnhancedButton(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
                     onClick = { showDeleteDialog = false }
                 ) {
                     Text(stringResource(R.string.cancel))

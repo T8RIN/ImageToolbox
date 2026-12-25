@@ -221,7 +221,8 @@ fun ArcadeStatisticsContent(component: ArcadeStatisticsComponent) {
         },
         title = stringResource(R.string.arcade_reset_statistics),
         text = stringResource(R.string.arcade_reset_statistics_sub),
-        icon = Icons.Outlined.DeleteSweep
+        icon = Icons.Outlined.DeleteSweep,
+        dismissButtonColor = MaterialTheme.colorScheme.errorContainer
     )
 }
 

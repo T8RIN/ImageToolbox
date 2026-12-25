@@ -153,8 +153,9 @@ private fun DeleteCropPresetDialog(
             )
         },
         onDismissRequest = onDismiss,
-        confirmButton = {
+        dismissButton = {
             EnhancedButton(
+                containerColor = MaterialTheme.colorScheme.errorContainer,
                 onClick = {
                     preset?.let(onConfirm)
                     onDismiss()
@@ -163,9 +164,8 @@ private fun DeleteCropPresetDialog(
                 Text(stringResource(R.string.confirm))
             }
         },
-        dismissButton = {
+        confirmButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 onClick = onDismiss
             ) {
                 Text(stringResource(R.string.cancel))

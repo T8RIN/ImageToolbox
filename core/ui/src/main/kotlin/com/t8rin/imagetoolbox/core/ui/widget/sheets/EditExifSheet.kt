@@ -319,7 +319,7 @@ fun EditExifSheet(
             },
             dismissButton = {
                 EnhancedButton(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    containerColor = MaterialTheme.colorScheme.errorContainer,
                     onClick = {
                         showClearExifDialog = false
                         onClearExif()

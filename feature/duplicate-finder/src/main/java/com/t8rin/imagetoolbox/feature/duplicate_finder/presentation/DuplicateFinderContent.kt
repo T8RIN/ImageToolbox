@@ -252,8 +252,9 @@ fun DuplicateFinderContent(
         text = {
             Text(stringResource(R.string.confirm_duplicate_deletion_text))
         },
-        confirmButton = {
+        dismissButton = {
             EnhancedButton(
+                containerColor = MaterialTheme.colorScheme.errorContainer,
                 onClick = {
                     showDeleteConfirmation = false
                     component.deleteSelected()
@@ -262,10 +263,9 @@ fun DuplicateFinderContent(
                 Text(stringResource(R.string.delete))
             }
         },
-        dismissButton = {
+        confirmButton = {
             EnhancedButton(
-                onClick = { showDeleteConfirmation = false },
-                containerColor = MaterialTheme.colorScheme.secondaryContainer
+                onClick = { showDeleteConfirmation = false }
             ) {
                 Text(stringResource(R.string.cancel))
             }

@@ -181,15 +181,19 @@ internal fun AssistantModelSheet(
                 )
             )
         },
-        confirmButton = {
-            EnhancedButton(onClick = {
-                deleteModel?.let(component::deleteModel)
-                deleteModel = null
-            }) { Text(stringResource(R.string.confirm)) }
-        },
         dismissButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                containerColor = MaterialTheme.colorScheme.errorContainer,
+                onClick = {
+                    deleteModel?.let(component::deleteModel)
+                    deleteModel = null
+                }
+            ) {
+                Text(stringResource(R.string.confirm))
+            }
+        },
+        confirmButton = {
+            EnhancedButton(
                 onClick = { deleteModel = null }
             ) {
                 Text(stringResource(R.string.cancel))

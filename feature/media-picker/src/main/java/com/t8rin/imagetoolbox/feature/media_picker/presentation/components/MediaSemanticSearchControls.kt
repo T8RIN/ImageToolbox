@@ -386,9 +386,9 @@ internal fun MediaSemanticSearchControls(
         icon = { Icon(Icons.Outlined.Delete, contentDescription = null) },
         title = { Text(stringResource(R.string.gallery_search_clear)) },
         text = { Text(stringResource(R.string.gallery_search_clear_description)) },
-        confirmButton = {
+        dismissButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.error,
+                containerColor = MaterialTheme.colorScheme.errorContainer,
                 onClick = {
                     showClearConfirmation = false
                     component.clearSemanticSearch()
@@ -397,9 +397,8 @@ internal fun MediaSemanticSearchControls(
                 Text(stringResource(R.string.delete))
             }
         },
-        dismissButton = {
+        confirmButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 onClick = { showClearConfirmation = false }
             ) {
                 Text(stringResource(R.string.cancel))

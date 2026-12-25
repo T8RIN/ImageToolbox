@@ -53,9 +53,9 @@ internal fun DeletePaddleOCRModelDialog(
             )
         },
         onDismissRequest = onDismiss,
-        confirmButton = {
+        dismissButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.error,
+                containerColor = MaterialTheme.colorScheme.errorContainer,
                 onClick = {
                     modelToDelete?.let(onDeleteModel)
                     onDismiss()
@@ -64,9 +64,8 @@ internal fun DeletePaddleOCRModelDialog(
                 Text(stringResource(R.string.delete))
             }
         },
-        dismissButton = {
+        confirmButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 onClick = onDismiss
             ) {
                 Text(stringResource(R.string.cancel))

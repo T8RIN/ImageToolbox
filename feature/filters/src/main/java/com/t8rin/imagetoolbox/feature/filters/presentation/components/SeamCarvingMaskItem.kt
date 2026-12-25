@@ -150,7 +150,7 @@ internal fun SeamCarvingMaskItem(
             },
             dismissButton = {
                 EnhancedButton(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    containerColor = MaterialTheme.colorScheme.errorContainer,
                     onClick = {
                         showMaskRemoveDialog = false
                         onRemoveMask()

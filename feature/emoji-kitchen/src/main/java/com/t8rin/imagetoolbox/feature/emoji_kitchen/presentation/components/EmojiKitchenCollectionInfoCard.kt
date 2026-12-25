@@ -185,8 +185,9 @@ internal fun EmojiKitchenCollectionInfoCard(
                 )
             )
         },
-        confirmButton = {
+        dismissButton = {
             EnhancedButton(
+                containerColor = MaterialTheme.colorScheme.errorContainer,
                 onClick = {
                     component.deleteCollection()
                     showDelete = false
@@ -197,10 +198,9 @@ internal fun EmojiKitchenCollectionInfoCard(
                 )
             }
         },
-        dismissButton = {
+        confirmButton = {
             EnhancedButton(
-                onClick = { showDelete = false },
-                containerColor = MaterialTheme.colorScheme.secondaryContainer
+                onClick = { showDelete = false }
             ) {
                 Text(
                     text = stringResource(R.string.cancel)

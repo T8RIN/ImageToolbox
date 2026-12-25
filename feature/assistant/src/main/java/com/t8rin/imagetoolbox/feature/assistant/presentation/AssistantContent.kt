@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -206,6 +207,7 @@ fun AssistantContent(
         dismissText = stringResource(R.string.clear),
         title = stringResource(R.string.assistant_clear_conversation),
         text = stringResource(R.string.assistant_clear_conversation_question),
-        icon = Icons.Outlined.DeleteSweep
+        icon = Icons.Outlined.DeleteSweep,
+        dismissButtonColor = MaterialTheme.colorScheme.errorContainer
     )
 }

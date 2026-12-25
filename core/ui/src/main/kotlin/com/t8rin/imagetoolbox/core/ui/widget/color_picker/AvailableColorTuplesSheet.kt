@@ -149,7 +149,7 @@ fun AvailableColorTuplesSheet(
                 },
                 dismissButton = {
                     EnhancedButton(
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        containerColor = MaterialTheme.colorScheme.errorContainer,
                         onClick = {
                             showConfirmDeleteDialog = false
                             if ((colorTupleList - currentColorTuple).isEmpty()) {

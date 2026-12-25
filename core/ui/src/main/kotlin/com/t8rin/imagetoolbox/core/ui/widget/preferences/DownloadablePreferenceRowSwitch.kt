@@ -101,8 +101,9 @@ fun DownloadablePreferenceRowSwitch(
         },
         title = { Text(stringResource(R.string.delete)) },
         text = { Text(stringResource(R.string.delete_model_sub, model.name)) },
-        confirmButton = {
+        dismissButton = {
             EnhancedButton(
+                containerColor = MaterialTheme.colorScheme.errorContainer,
                 onClick = {
                     showDeleteDialog = false
                     model.delete { onCheckedChange(false) }
@@ -111,9 +112,8 @@ fun DownloadablePreferenceRowSwitch(
                 Text(stringResource(R.string.confirm))
             }
         },
-        dismissButton = {
+        confirmButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 onClick = { showDeleteDialog = false }
             ) {
                 Text(stringResource(R.string.cancel))

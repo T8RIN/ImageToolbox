@@ -17,12 +17,12 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.presentation.components
 
-import com.t8rin.imagetoolbox.core.resources.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Delete
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
@@ -53,8 +53,9 @@ internal fun DeleteModelDialog(
             )
         },
         onDismissRequest = onDismiss,
-        confirmButton = {
+        dismissButton = {
             EnhancedButton(
+                containerColor = MaterialTheme.colorScheme.errorContainer,
                 onClick = {
                     model?.let(onDeleteModel)
                     onDismiss()
@@ -63,9 +64,8 @@ internal fun DeleteModelDialog(
                 Text(stringResource(R.string.confirm))
             }
         },
-        dismissButton = {
+        confirmButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 onClick = onDismiss
             ) {
                 Text(stringResource(R.string.cancel))

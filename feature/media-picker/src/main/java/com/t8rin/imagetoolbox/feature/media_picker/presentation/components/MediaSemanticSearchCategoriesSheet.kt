@@ -474,9 +474,9 @@ internal fun SemanticSearchCategoryEditor(
                 )
             )
         },
-        confirmButton = {
+        dismissButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.error,
+                containerColor = MaterialTheme.colorScheme.errorContainer,
                 onClick = {
                     component.updateSemanticSearchSettings { current ->
                         current.copy(customCategories = current.customCategories.filterNot { it.id == id })
@@ -488,9 +488,8 @@ internal fun SemanticSearchCategoryEditor(
                 Text(stringResource(R.string.delete))
             }
         },
-        dismissButton = {
+        confirmButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 onClick = { showDeleteConfirmation = false }
             ) {
                 Text(stringResource(R.string.cancel))

@@ -23,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.t8rin.imagetoolbox.core.resources.Icons
@@ -42,7 +43,8 @@ fun ResetDialog(
     dismissText: String? = null,
     title: String = stringResource(R.string.reset_image),
     text: String = stringResource(R.string.reset_image_sub),
-    icon: ImageVector = Icons.Rounded.ImageReset
+    icon: ImageVector = Icons.Rounded.ImageReset,
+    dismissButtonColor: Color = MaterialTheme.colorScheme.secondaryContainer
 ) {
     EnhancedAlertDialog(
         visible = visible,
@@ -69,7 +71,7 @@ fun ResetDialog(
         },
         dismissButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                containerColor = dismissButtonColor,
                 onClick = {
                     onReset()
                     onDismiss()

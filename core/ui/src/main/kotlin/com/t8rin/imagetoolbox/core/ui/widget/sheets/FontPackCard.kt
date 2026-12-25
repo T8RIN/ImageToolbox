@@ -105,8 +105,9 @@ internal fun FontPackCard(
         },
         title = { Text(stringResource(R.string.delete)) },
         text = { Text(stringResource(R.string.delete_font_pack_sub)) },
-        confirmButton = {
+        dismissButton = {
             EnhancedButton(
+                containerColor = MaterialTheme.colorScheme.errorContainer,
                 onClick = {
                     showDeleteDialog = false
                     scope.launch {
@@ -120,9 +121,8 @@ internal fun FontPackCard(
                 Text(stringResource(R.string.confirm))
             }
         },
-        dismissButton = {
+        confirmButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 onClick = { showDeleteDialog = false }
             ) {
                 Text(stringResource(R.string.cancel))

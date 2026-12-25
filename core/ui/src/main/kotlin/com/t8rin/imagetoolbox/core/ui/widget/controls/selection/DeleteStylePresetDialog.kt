@@ -56,8 +56,9 @@ internal fun DeleteStylePresetDialog(
             )
         },
         onDismissRequest = onDismiss,
-        confirmButton = {
+        dismissButton = {
             EnhancedButton(
+                containerColor = MaterialTheme.colorScheme.errorContainer,
                 onClick = {
                     onConfirm(name)
                     onDismiss()
@@ -66,9 +67,8 @@ internal fun DeleteStylePresetDialog(
                 Text(stringResource(R.string.delete))
             }
         },
-        dismissButton = {
+        confirmButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 onClick = onDismiss
             ) {
                 Text(stringResource(R.string.cancel))

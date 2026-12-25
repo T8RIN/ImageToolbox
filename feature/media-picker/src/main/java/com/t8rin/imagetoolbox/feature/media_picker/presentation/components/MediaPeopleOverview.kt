@@ -604,8 +604,9 @@ internal fun PeopleGroupSettings(
                 )
             )
         },
-        confirmButton = {
+        dismissButton = {
             EnhancedButton(
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 onClick = {
                     showHideConfirmation = false
                     save { component.setPersonHidden(person.personId, true) }
@@ -614,9 +615,8 @@ internal fun PeopleGroupSettings(
                 Text(stringResource(R.string.gallery_people_hide))
             }
         },
-        dismissButton = {
+        confirmButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 onClick = { showHideConfirmation = false }
             ) {
                 Text(stringResource(R.string.cancel))

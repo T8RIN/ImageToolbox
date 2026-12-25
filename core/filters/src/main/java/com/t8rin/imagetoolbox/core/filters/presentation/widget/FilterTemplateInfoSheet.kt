@@ -246,7 +246,7 @@ internal fun FilterTemplateInfoSheet(
             },
             dismissButton = {
                 EnhancedButton(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    containerColor = MaterialTheme.colorScheme.errorContainer,
                     onClick = {
                         onRemoveTemplateFilter(templateFilter)
                         onDismiss(false)

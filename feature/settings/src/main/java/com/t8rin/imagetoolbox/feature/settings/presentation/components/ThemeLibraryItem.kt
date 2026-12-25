@@ -225,7 +225,7 @@ internal fun DeleteAppThemeDialog(
         },
         dismissButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                containerColor = MaterialTheme.colorScheme.errorContainer,
                 onClick = onConfirm
             ) {
                 Text(stringResource(R.string.delete))

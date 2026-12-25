@@ -64,6 +64,7 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -308,44 +309,33 @@ private fun EnhancedAlertDialogContent(
                     }
                 }
             }
+            val alignment = if (icon == null) Alignment.Start else Alignment.CenterHorizontally
+            val textAlign = if (icon == null) TextAlign.Start else TextAlign.Center
+
             title?.let {
                 ProvideContentColorTextStyle(
                     contentColor = titleContentColor,
-                    textStyle = MaterialTheme.typography.headlineSmall
+                    textStyle = MaterialTheme.typography.headlineSmall.copy(textAlign = textAlign)
                 ) {
                     Box(
-                        // Align the title to the center when an icon is present.
                         Modifier
                             .padding(TitlePadding)
-                            .align(
-                                if (icon == null) {
-                                    Alignment.Start
-                                } else {
-                                    Alignment.CenterHorizontally
-                                }
-                            )
+                            .align(alignment)
                     ) {
                         title()
                     }
                 }
             }
             text?.let {
-                val textStyle = MaterialTheme.typography.bodyMedium
                 ProvideContentColorTextStyle(
                     contentColor = textContentColor,
-                    textStyle = textStyle
+                    textStyle = MaterialTheme.typography.bodyMedium.copy(textAlign = textAlign)
                 ) {
                     Box(
                         Modifier
                             .weight(weight = 1f, fill = false)
                             .padding(TextPadding)
-                            .align(
-                                if (icon == null) {
-                                    Alignment.Start
-                                } else {
-                                    Alignment.CenterHorizontally
-                                }
-                            )
+                            .align(alignment)
                     ) {
                         text()
                     }

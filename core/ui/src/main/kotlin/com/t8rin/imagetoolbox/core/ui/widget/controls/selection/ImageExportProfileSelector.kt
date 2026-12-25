@@ -376,8 +376,9 @@ fun ImageExportProfileSelector(
             )
         },
         onDismissRequest = { profileToDelete = null },
-        confirmButton = {
+        dismissButton = {
             EnhancedButton(
+                containerColor = MaterialTheme.colorScheme.errorContainer,
                 onClick = {
                     profileToDelete?.let { profile ->
                         imageExportProfilesHolder.deleteProfile(profile)
@@ -392,9 +393,8 @@ fun ImageExportProfileSelector(
                 Text(stringResource(R.string.confirm))
             }
         },
-        dismissButton = {
+        confirmButton = {
             EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 onClick = { profileToDelete = null }
             ) {
                 Text(stringResource(R.string.cancel))

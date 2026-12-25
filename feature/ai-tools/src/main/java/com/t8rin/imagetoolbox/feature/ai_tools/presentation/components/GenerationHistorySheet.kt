@@ -199,7 +199,7 @@ internal fun GenerationHistorySheet(
             },
             dismissButton = {
                 EnhancedButton(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    containerColor = MaterialTheme.colorScheme.errorContainer,
                     onClick = {
                         imageToDelete?.let(onDelete)
                         imageToDelete = null
