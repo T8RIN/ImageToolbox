@@ -269,6 +269,10 @@ internal fun SettingItem(
                 FontScaleSettingItem(onValueChange = component::setFontScale)
             }
 
+            Setting.FloatingNavigationBar -> {
+                FloatingNavigationBarSettingItem(onClick = component::toggleFloatingNavigation)
+            }
+
             Setting.GroupOptions -> {
                 GroupOptionsSettingItem(onClick = component::toggleGroupOptionsByType)
             }

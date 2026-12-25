@@ -2238,6 +2238,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">Құралдар түрі бойынша топтастырылған кезде таңдаулыларды қойынды ретінде қосады</string>
     <string name="show_favorite_as_last">Таңдаулыны соңғы ретінде көрсету</string>
     <string name="show_favorite_as_last_sub">Таңдаулы құралдар қойындысын соңына дейін жылжытады</string>
+    <string name="floating_navigation_bar">Қалқымалы шарлау жолағы</string>
+    <string name="floating_navigation_bar_sub">Негізгі экранның төменгі жағында немесе бүйірінде қалқымалы шарлау жолағын көрсетеді</string>
     <string name="horizontal_spacing">Көлденең аралық</string>
     <string name="vertical_spacing">Тік аралық</string>
     <string name="seam_carving_backward_energy">Кері энергия</string>

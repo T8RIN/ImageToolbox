@@ -42,7 +42,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.DrawerDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -58,6 +57,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Bookmark
 import com.t8rin.imagetoolbox.core.resources.icons.ServiceToolbox
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedNavigationRailItem
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.longPress
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
@@ -155,7 +155,7 @@ private fun FavoriteNavigationRailItem(
     onValueChange: (Int) -> Unit
 ) {
     val haptics = LocalHapticFeedback.current
-    NavigationRailItem(
+    EnhancedNavigationRailItem(
         modifier = Modifier
             .height(height = 56.dp)
             .width(100.dp),
@@ -193,7 +193,7 @@ private fun ToolsNavigationRailItem(
     onValueChange: (Int) -> Unit
 ) {
     val haptics = LocalHapticFeedback.current
-    NavigationRailItem(
+    EnhancedNavigationRailItem(
         modifier = Modifier
             .height(height = 56.dp)
             .width(100.dp),

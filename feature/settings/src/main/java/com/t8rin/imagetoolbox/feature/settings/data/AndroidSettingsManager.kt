@@ -165,6 +165,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.FILENAME_PATTERN
 import com.t8rin.imagetoolbox.feature.settings.data.keys.FILENAME_PREFIX
 import com.t8rin.imagetoolbox.feature.settings.data.keys.FILENAME_SUFFIX
 import com.t8rin.imagetoolbox.feature.settings.data.keys.FLING_TYPE
+import com.t8rin.imagetoolbox.feature.settings.data.keys.FLOATING_NAVIGATION_BAR
 import com.t8rin.imagetoolbox.feature.settings.data.keys.FONT_ORDER
 import com.t8rin.imagetoolbox.feature.settings.data.keys.FONT_PACK_ENABLED
 import com.t8rin.imagetoolbox.feature.settings.data.keys.FONT_SCALE
@@ -670,6 +671,11 @@ internal class AndroidSettingsManager @Inject constructor(
     override suspend fun toggleShowFavoriteAsLast() = toggle(
         key = SHOW_FAVORITE_AS_LAST,
         defaultValue = default.showFavoriteAsLast
+    )
+
+    override suspend fun toggleFloatingNavigationBar() = toggle(
+        key = FLOATING_NAVIGATION_BAR,
+        defaultValue = default.useFloatingNavigationBar
     )
 
     override suspend fun toggleRandomizeFilename() = toggleFilenameBehavior(

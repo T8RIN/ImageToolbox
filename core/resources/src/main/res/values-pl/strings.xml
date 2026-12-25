@@ -2240,6 +2240,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">Dodaje ulubione jako kartę, gdy narzędzia są pogrupowane według typu</string>
     <string name="show_favorite_as_last">Pokaż ulubione jako ostatnie</string>
     <string name="show_favorite_as_last_sub">Przenosi zakładkę ulubionych narzędzi na koniec</string>
+    <string name="floating_navigation_bar">Pływający pasek nawigacyjny</string>
+    <string name="floating_navigation_bar_sub">Umieść dolny lub boczny pasek nawigacyjny nad ekranem głównym</string>
     <string name="horizontal_spacing">Odstępy poziome</string>
     <string name="vertical_spacing">Odstęp pionowy</string>
     <string name="seam_carving_backward_energy">Energia wsteczna</string>

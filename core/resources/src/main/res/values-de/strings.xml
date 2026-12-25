@@ -2238,6 +2238,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">Fügt Favoriten als Registerkarte hinzu, wenn Werkzeuge nach Typ gruppiert werden</string>
     <string name="show_favorite_as_last">Favorit als letztes anzeigen</string>
     <string name="show_favorite_as_last_sub">Verschiebt die Registerkarte „Favoriten-Tools“ ans Ende</string>
+    <string name="floating_navigation_bar">Schwebende Navigationsleiste</string>
+    <string name="floating_navigation_bar_sub">Lassen Sie die untere oder seitliche Navigationsleiste über dem Hauptbildschirm schweben</string>
     <string name="horizontal_spacing">Horizontaler Abstand</string>
     <string name="vertical_spacing">Vertikaler Abstand</string>
     <string name="seam_carving_backward_energy">Rückwärts gerichtete Energie</string>

@@ -45,6 +45,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.MeasureResult
@@ -62,8 +63,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastFirst
 import androidx.compose.ui.util.fastFirstOrNull
 import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
+import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.AutoCornersShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.materialShadow
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shapeByInteraction
 import kotlin.math.roundToInt
 
@@ -180,7 +183,7 @@ fun RowScope.EnhancedNavigationBarItem(
                     Modifier
                         .layoutId(IndicatorLayoutIdTag)
                         .graphicsLayer { alpha = alphaAnimationProgress.value }
-                        .background(
+                        .navigationIndicator(
                             color = colors.selectedIndicatorColor,
                             shape = indicatorShape
                         )
@@ -197,6 +200,23 @@ fun RowScope.EnhancedNavigationBarItem(
             sizeAnimationProgress = { sizeAnimationProgress.value },
         )
     }
+}
+
+@Composable
+internal fun Modifier.navigationIndicator(
+    color: Color,
+    shape: Shape
+): Modifier {
+    val settingsState = LocalSettingsState.current
+    return this
+        .materialShadow(
+            shape = shape,
+            elevation = 0.5.dp,
+            enabled = settingsState.drawButtonShadows &&
+                    settingsState.borderWidth <= 0.dp && color.alpha > 0f,
+            isClipped = color.alpha < 1f
+        )
+        .background(color = color, shape = shape)
 }
 
 @Composable

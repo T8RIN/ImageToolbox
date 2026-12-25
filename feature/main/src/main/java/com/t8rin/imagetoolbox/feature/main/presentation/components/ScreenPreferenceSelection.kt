@@ -23,10 +23,12 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
@@ -69,7 +71,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -125,6 +129,7 @@ internal fun RowScope.ScreenPreferenceSelection(
     onReorderScreens: (List<Screen>) -> Unit,
     onReorderDragStateChange: (Boolean) -> Unit,
     showNavRail: Boolean,
+    floatingBar: (@Composable () -> Unit)?,
     lastUsedTools: List<UiLastUsedTool>
 ) {
     val settingsState = LocalSettingsState.current
@@ -157,6 +162,8 @@ internal fun RowScope.ScreenPreferenceSelection(
                 ((clipboardData.isNotEmpty() && allowAutoPaste) || !allowAutoPaste)
         val showSearchButton = hasScreens && !showScreenSearch && canSearchScreens
         val showBottomActions = showClipButton || settingsState.isAiAssistantEnabled
+        val density = LocalDensity.current
+        var floatingBarHeight by remember(density, floatingBar != null) { mutableStateOf(0.dp) }
         Box(modifier = Modifier.fillMaxSize()) {
             if (hasScreens) {
                 val layoutDirection = LocalLayoutDirection.current
@@ -166,7 +173,7 @@ internal fun RowScope.ScreenPreferenceSelection(
                     .calculateBottomPadding()
 
                 val contentPadding by remember(
-                    isGrid, navBarsPadding,
+                    isGrid, navBarsPadding, floatingBarHeight,
                     showClipButton, showSearchButton,
                     isSheetSlideable, layoutDirection,
                     cutout, showNavRail, isScreenSelectionLauncherMode,
@@ -174,13 +181,15 @@ internal fun RowScope.ScreenPreferenceSelection(
                 ) {
                     derivedStateOf {
                         val vertical = if (isScreenSelectionLauncherMode) 12.dp else 0.dp
-                        val firstBottomPart = if (isGrid) {
-                            navBarsPadding
-                        } else {
-                            0.dp
+                        val firstBottomPart = when {
+                            floatingBarHeight > 0.dp -> floatingBarHeight
+                            isGrid -> navBarsPadding
+                            else -> 0.dp
                         }
 
-                        val secondBottomPart = if (showBottomActions && showSearchButton) {
+                        val secondBottomPart = if (floatingBarHeight > 0.dp) {
+                            0.dp
+                        } else if (showBottomActions && showSearchButton) {
                             76.dp + 48.dp
                         } else if (showClipButton || showSearchButton || settingsState.isAiAssistantEnabled) {
                             76.dp
@@ -405,7 +414,9 @@ internal fun RowScope.ScreenPreferenceSelection(
             } else {
                 if (!isSearching && noFavorites) {
                     Column(
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(bottom = floatingBarHeight),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
@@ -480,14 +491,7 @@ internal fun RowScope.ScreenPreferenceSelection(
             val clipboardManager = remember(context) {
                 context.getSystemService<ClipboardManager>()
             }
-            Column(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(16.dp)
-                    .then(if (showNavRail) Modifier.navigationBarsPadding() else Modifier),
-                horizontalAlignment = Alignment.End,
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            val actions = @Composable {
                 BoxAnimatedVisibility(
                     visible = showSearchButton,
                     enter = fadeIn() + scaleIn(),
@@ -508,7 +512,11 @@ internal fun RowScope.ScreenPreferenceSelection(
                         )
                     }
                 }
-                AnimatedVisibility(visible = showBottomActions) {
+                BoxAnimatedVisibility(
+                    visible = showBottomActions,
+                    enter = fadeIn() + expandVertically(),
+                    exit = shrinkVertically() + fadeOut()
+                ) {
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -575,6 +583,36 @@ internal fun RowScope.ScreenPreferenceSelection(
                                 }
                             }
                         }
+                    }
+                }
+            }
+            AnimatedContent(
+                targetState = floatingBar,
+                modifier = Modifier.align(Alignment.BottomEnd),
+                contentKey = { it != null },
+                contentAlignment = Alignment.BottomEnd,
+                transitionSpec = { navigationTransition() }
+            ) { navigation ->
+                if (navigation != null) {
+                    FloatingNavigationRow(
+                        modifier = Modifier
+                            .onSizeChanged {
+                                if (floatingBar != null) {
+                                    floatingBarHeight = with(density) { it.height.toDp() }
+                                }
+                            },
+                        navigation = navigation,
+                        actions = actions
+                    )
+                } else {
+                    Column(
+                        modifier = Modifier
+                            .padding(if (showNavRail && settingsState.useFloatingNavigationBar) 20.dp else 16.dp)
+                            .then(if (showNavRail) Modifier.navigationBarsPadding() else Modifier),
+                        horizontalAlignment = Alignment.End,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        actions()
                     }
                 }
             }

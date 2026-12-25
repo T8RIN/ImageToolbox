@@ -2240,6 +2240,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">Prideda parankinius kaip skirtuką, kai įrankiai sugrupuojami pagal tipą</string>
     <string name="show_favorite_as_last">Rodyti mėgstamiausią kaip paskutinį</string>
     <string name="show_favorite_as_last_sub">Perkelia mėgstamiausių įrankių skirtuką į pabaigą</string>
+    <string name="floating_navigation_bar">Slankioji naršymo juosta</string>
+    <string name="floating_navigation_bar_sub">Rodyti slankiąją naršymo juostą pagrindinio ekrano apačioje arba šone</string>
     <string name="horizontal_spacing">Horizontalus atstumas</string>
     <string name="vertical_spacing">Vertikalus tarpas</string>
     <string name="seam_carving_backward_energy">Atgalinė energija</string>

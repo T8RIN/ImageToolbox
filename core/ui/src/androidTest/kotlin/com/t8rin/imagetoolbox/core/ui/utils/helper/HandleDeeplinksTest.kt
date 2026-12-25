@@ -115,6 +115,21 @@ class HandleDeeplinksTest {
         )
     }
 
+    @Test
+    fun sharingProjectsFromFileManagerOpensTheirEditors() {
+        fun share(uri: Uri) = Intent(Intent.ACTION_SEND).apply {
+            type = "application/octet-stream"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            clipData = ClipData.newRawUri("Project", uri)
+        }
+
+        val markup = "content://external.provider/layers.itp".toUri()
+        val collage = "content://external.provider/collage.itc".toUri()
+
+        assertRoute(share(markup), screen = Screen.MarkupLayers(markup))
+        assertRoute(share(collage), screen = Screen.CollageMaker(projectUri = collage))
+    }
+
     private fun assertRoute(
         intent: Intent,
         screen: Screen? = null,

@@ -21,7 +21,6 @@ package com.t8rin.imagetoolbox.core.ui.widget.enhanced
 
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -185,7 +184,10 @@ fun EnhancedNavigationRailItem(
                     Modifier
                         .layoutId(IndicatorLayoutIdTag)
                         .graphicsLayer { alpha = alphaAnimationProgress.value }
-                        .background(color = colors.indicatorColor, shape = indicatorShape)
+                        .navigationIndicator(
+                            color = colors.indicatorColor,
+                            shape = indicatorShape
+                        )
                 )
             }
 

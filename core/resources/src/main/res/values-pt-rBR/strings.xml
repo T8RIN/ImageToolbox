@@ -2238,6 +2238,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">Adiciona favoritos como uma guia quando as ferramentas são agrupadas por tipo</string>
     <string name="show_favorite_as_last">Mostrar favorito como último</string>
     <string name="show_favorite_as_last_sub">Move a aba de ferramentas favoritas para o final</string>
+    <string name="floating_navigation_bar">Barra de navegação flutuante</string>
+    <string name="floating_navigation_bar_sub">Flutue a barra de navegação inferior ou lateral acima da tela principal</string>
     <string name="horizontal_spacing">Espaçamento horizontal</string>
     <string name="vertical_spacing">Espaçamento vertical</string>
     <string name="seam_carving_backward_energy">Energia retrógrada</string>

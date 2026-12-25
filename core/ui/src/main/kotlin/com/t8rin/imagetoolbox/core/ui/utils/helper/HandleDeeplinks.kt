@@ -93,9 +93,7 @@ fun Intent?.handleDeeplinks(
                 filename()?.extraImageExtension() != null
 
         val isImage = type?.startsWith("image/") == true || data?.isExtraImage() == true ||
-                clipData?.clipList(canMoveToCache = false)?.any {
-                    it.isExtraImage() || it.toString().isEndsWith(".itp")
-                } == true
+                clipData?.clipList(canMoveToCache = false)?.any { it.isExtraImage() } == true
 
         when {
             data.isCollageProject() -> onNavigate(Screen.CollageMaker(projectUri = data))
@@ -206,6 +204,11 @@ fun Intent?.handleDeeplinks(
 
                         Intent.ACTION_SEND -> {
                             intent.parcelable<Uri>(Intent.EXTRA_STREAM)?.let {
+                                if (it.isCollageProject()) {
+                                    onNavigate(Screen.CollageMaker(projectUri = it))
+                                    return
+                                }
+
                                 if (it.isMarkupProject()) {
                                     onNavigate(Screen.MarkupLayers(it))
                                     return
@@ -245,6 +248,11 @@ fun Intent?.handleDeeplinks(
 
                             if (uris.size == 1) {
                                 val uri = uris.first()
+
+                                if (uri.isCollageProject()) {
+                                    onNavigate(Screen.CollageMaker(projectUri = uri))
+                                    return
+                                }
 
                                 if (uri.isMarkupProject()) {
                                     onNavigate(Screen.MarkupLayers(uri))

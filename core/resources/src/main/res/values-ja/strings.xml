@@ -2237,6 +2237,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">ツールがタイプ別にグループ化されている場合に、お気に入りをタブとして追加します</string>
     <string name="show_favorite_as_last">お気に入りを最後に表示</string>
     <string name="show_favorite_as_last_sub">お気に入りツールタブを最後に移動します</string>
+    <string name="floating_navigation_bar">フローティングナビゲーションバー</string>
+    <string name="floating_navigation_bar_sub">メイン画面の下部または側面にナビゲーションバーを浮かせて表示します</string>
     <string name="horizontal_spacing">水平方向の間隔</string>
     <string name="vertical_spacing">垂直方向の間隔</string>
     <string name="seam_carving_backward_energy">逆方向エネルギー</string>

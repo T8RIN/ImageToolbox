@@ -2238,6 +2238,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">Voegt favorieten toe als tabblad wanneer tools op type zijn gegroepeerd</string>
     <string name="show_favorite_as_last">Toon favoriet als laatste</string>
     <string name="show_favorite_as_last_sub">Verplaatst het tabblad met favoriete hulpmiddelen naar het einde</string>
+    <string name="floating_navigation_bar">Zwevende navigatiebalk</string>
+    <string name="floating_navigation_bar_sub">Laat de navigatiebalk onderaan of aan de zijkant boven het hoofdscherm zweven</string>
     <string name="horizontal_spacing">Horizontale afstand</string>
     <string name="vertical_spacing">Verticale afstand</string>
     <string name="seam_carving_backward_energy">Achterwaartse energie</string>

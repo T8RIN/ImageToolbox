@@ -2237,6 +2237,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">도구가 유형별로 그룹화되면 즐겨찾기를 탭으로 추가합니다.</string>
     <string name="show_favorite_as_last">즐겨찾기를 마지막으로 표시</string>
     <string name="show_favorite_as_last_sub">즐겨찾는 도구 탭을 끝으로 이동합니다.</string>
+    <string name="floating_navigation_bar">플로팅 내비게이션 바</string>
+    <string name="floating_navigation_bar_sub">기본 화면 하단이나 측면에 내비게이션 바를 띄웁니다</string>
     <string name="horizontal_spacing">가로 간격</string>
     <string name="vertical_spacing">수직 간격</string>
     <string name="seam_carving_backward_energy">역방향 에너지</string>

@@ -2237,6 +2237,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">Lägger till favoriter som en flik när verktyg är grupperade efter typ</string>
     <string name="show_favorite_as_last">Visa favorit som sist</string>
     <string name="show_favorite_as_last_sub">Flyttar fliken favoritverktyg till slutet</string>
+    <string name="floating_navigation_bar">Flytande navigeringsfält</string>
+    <string name="floating_navigation_bar_sub">Visa ett flytande navigeringsfält längst ned eller på sidan av huvudskärmen</string>
     <string name="horizontal_spacing">Horisontellt avstånd</string>
     <string name="vertical_spacing">Vertikalt avstånd</string>
     <string name="seam_carving_backward_energy">Bakåt energi</string>

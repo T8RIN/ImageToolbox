@@ -73,6 +73,7 @@ import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -564,6 +565,23 @@ class MarkupProjectRegressionTest {
                 } else {
                     line.union(left, y, right, y + 1)
                 }
+            }
+        }
+    }
+
+    @Test
+    fun reportsFailureWhenProjectCannotBeSerialized() {
+        val project = MarkupProject(
+            background = ProjectBackground.Color(width = 400, height = 400, color = Color.WHITE),
+            layers = listOf(textLayer(widthRatio = Float.NaN)),
+            lastLayers = emptyList(),
+            undoneLayers = emptyList()
+        )
+        val archive = temporary.newFile("invalid.itp")
+
+        assertThrows(IllegalArgumentException::class.java) {
+            runBlocking {
+                FileWriteable(archive).use { applier.saveProject(it, project) }
             }
         }
     }

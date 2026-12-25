@@ -2239,6 +2239,8 @@
     <string name="favorite_tools_in_grouped_mode_sub">Adaugă favorite ca filă atunci când instrumentele sunt grupate după tip</string>
     <string name="show_favorite_as_last">Afișează preferatul ca ultimul</string>
     <string name="show_favorite_as_last_sub">Mută fila instrumente preferate până la sfârșit</string>
+    <string name="floating_navigation_bar">Bara de navigare plutitoare</string>
+    <string name="floating_navigation_bar_sub">Afișează bara de navigare flotantă în partea de jos sau laterală a ecranului principal</string>
     <string name="horizontal_spacing">Spațiere orizontală</string>
     <string name="vertical_spacing">Spațiere verticală</string>
     <string name="seam_carving_backward_energy">Energie înapoi</string>

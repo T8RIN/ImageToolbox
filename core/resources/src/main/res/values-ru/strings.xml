@@ -1746,6 +1746,8 @@
     <string name="favorite_tools_in_grouped_mode">Избранное при группировке</string>
     <string name="show_favorite_as_last">Show favorite as last</string>
     <string name="show_favorite_as_last_sub">Перемещает вкладку избранных инструментов в конец</string>
+    <string name="floating_navigation_bar">Плавающая панель навигации</string>
+    <string name="floating_navigation_bar_sub">Показывает панель поверх содержимого главного экрана внизу или сбоку</string>
     <string name="default_values">Значения по умолчанию</string>
     <string name="system_bars_visibility">Видимость системных панелей</string>
     <string name="show_system_bars_by_swipe">Показывать системные панели по свайпу</string>

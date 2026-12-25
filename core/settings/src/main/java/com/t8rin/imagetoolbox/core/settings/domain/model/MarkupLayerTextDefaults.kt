@@ -25,6 +25,10 @@ data class MarkupLayerTextDefaults(
     val decorations: List<MarkupLayerTextDecoration> = emptyList(),
     val outline: MarkupLayerOutline? = null,
     val alignment: MarkupLayerTextAlignment = MarkupLayerTextAlignment.Start,
+    val lineSpacing: Float = 1f,
+    val wordSpacing: Float = 1f,
+    val letterSpacing: Float = 0f,
+    val textPadding: Float = 0f,
     val geometricTransform: MarkupLayerTextGeometricTransform? = null,
     val shadow: MarkupLayerDropShadow? = null
 ) {
