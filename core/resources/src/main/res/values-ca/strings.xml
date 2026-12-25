@@ -10399,8 +10399,14 @@
     <string name="non_commercial">No comercial</string>
     <string name="model_license_apache">Es permet l\'ús comercial. Quan compartiu els pesos, incloeu la llicència, conserveu els avisos i marqueu els canvis.</string>
     <string name="model_license_mit">Es permet l\'ús comercial. Conserveu els avisos de copyright i llicència quan compartiu els pesos.</string>
+    <string name="model_license_bsd">Conserveu l\'avís de drets d\'autor, els termes de la llicència i l\'exempció de responsabilitat. No utilitzeu els noms dels autors o col·laboradors per a la promoció sense permís.</string>
+    <string name="model_license_gpl">Es permet l\'ús comercial. En distribuir el model, proporcioneu la llicència i el codi font corresponent. Mantingueu la mateixa llicència per a les versions modificades.</string>
+    <string name="model_license_unrestricted">Podeu utilitzar, modificar i compartir el model, fins i tot amb finalitats comercials.</string>
     <string name="model_license_by">Es permet l\'ús comercial. Acreditar l\'autor, enllaçar a la llicència i indicar qualsevol canvi en compartir els pesos.</string>
+    <string name="model_license_by_sa">Es permet l\'ús comercial. Acrediteu l\'autor, enllaceu a la llicència i enumereu els vostres canvis. Compartiu els pesos modificats sota la mateixa llicència.</string>
     <string name="model_license_by_nc">Només per a ús no comercial. Acreditar l\'autor, enllaçar a la llicència i indicar qualsevol canvi en compartir els pesos.</string>
+    <string name="model_license_by_nc_sa">Només per a ús no comercial. Acrediteu l\'autor, enllaceu a la llicència i enumereu els vostres canvis. Compartiu els pesos modificats sota la mateixa llicència.</string>
+    <string name="model_license_academic">L\'autor permet l\'ús d\'aquests pesos només per a la recerca acadèmica.</string>
     <string name="model_license_bria">L\'ús comercial requereix un acord separat amb BRIA.</string>
     <string name="model_license_agpl">L\'ús comercial està permès sota l\'AGPL. Compartir el model o oferir una versió modificada a través d\'una xarxa requereix que el codi font corresponent estigui disponible.</string>
     <string name="model_license_rail">La llicència prohibeix els usos nocius, inclòs l\'assetjament i la discriminació. Mantingueu les restriccions d\'ús quan compartiu els pesos.</string>

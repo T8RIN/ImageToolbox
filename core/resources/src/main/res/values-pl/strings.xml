@@ -10401,8 +10401,14 @@
     <string name="non_commercial">Niekomercyjne</string>
     <string name="model_license_apache">Dozwolone jest wykorzystanie komercyjne. Udostępniając wagi, dołącz licencję, zachowaj informacje prawne i zaznacz wszelkie zmiany.</string>
     <string name="model_license_mit">Dozwolone jest wykorzystanie komercyjne. Podczas udostępniania wag należy zachować informacje o prawach autorskich i licencji.</string>
+    <string name="model_license_bsd">Zachowaj informację o prawach autorskich, warunki licencji i wyłączenie odpowiedzialności. Nie używaj nazwisk autorów lub współpracowników w celach promocyjnych bez pozwolenia.</string>
+    <string name="model_license_gpl">Dozwolone jest wykorzystanie komercyjne. Dystrybuując model, należy podać licencję i odpowiedni kod źródłowy. Zachowaj tę samą licencję dla zmodyfikowanych wersji.</string>
+    <string name="model_license_unrestricted">Model możesz wykorzystywać, modyfikować i udostępniać, także w celach komercyjnych.</string>
     <string name="model_license_by">Dozwolone jest wykorzystanie komercyjne. Wskaż autora, podaj link do licencji i wskaż ewentualne zmiany przy udostępnianiu wag.</string>
+    <string name="model_license_by_sa">Dozwolone jest wykorzystanie komercyjne. Podaj autora, link do licencji i listę wprowadzonych zmian. Udostępniaj zmodyfikowane wagi w ramach tej samej licencji.</string>
     <string name="model_license_by_nc">Tylko do użytku niekomercyjnego. Wskaż autora, podaj link do licencji i wskaż ewentualne zmiany przy udostępnianiu wag.</string>
+    <string name="model_license_by_nc_sa">Tylko do użytku niekomercyjnego. Podaj autora, link do licencji i listę wprowadzonych zmian. Udostępniaj zmodyfikowane wagi w ramach tej samej licencji.</string>
+    <string name="model_license_academic">Autor dopuszcza wykorzystanie tych wag wyłącznie do celów naukowych.</string>
     <string name="model_license_bria">Użytek komercyjny wymaga osobnej umowy z BRIA.</string>
     <string name="model_license_agpl">Wykorzystanie komercyjne jest dozwolone na mocy umowy AGPL. Udostępnianie modelu lub oferowanie zmodyfikowanej wersji w sieci wymaga udostępnienia odpowiedniego kodu źródłowego.</string>
     <string name="model_license_rail">Licencja zabrania szkodliwego użytkowania, w tym nękania i dyskryminacji. Podczas udostępniania wag modelu należy przestrzegać ograniczeń użytkowania.</string>

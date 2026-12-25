@@ -10399,8 +10399,14 @@
     <string name="non_commercial">Non commercial</string>
     <string name="model_license_apache">L\'utilisation commerciale est autorisée. Lorsque vous partagez les poids, incluez la licence, conservez les avis et marquez tout changement.</string>
     <string name="model_license_mit">L\'utilisation commerciale est autorisée. Conservez les avis de droit d’auteur et de licence lorsque vous partagez les poids.</string>
+    <string name="model_license_bsd">Conservez l’avis de droit d’auteur, les conditions de licence et la clause de non-responsabilité. N\'utilisez pas les noms des auteurs ou des contributeurs à des fins de promotion sans autorisation.</string>
+    <string name="model_license_gpl">L\'utilisation commerciale est autorisée. Lors de la distribution du modèle, fournissez la licence et le code source correspondant. Conservez la même licence pour les versions modifiées.</string>
+    <string name="model_license_unrestricted">Vous pouvez utiliser, modifier et partager le modèle, y compris à des fins commerciales.</string>
     <string name="model_license_by">L\'utilisation commerciale est autorisée. Créditez l\'auteur, créez un lien vers la licence et indiquez tout changement lors du partage des poids.</string>
+    <string name="model_license_by_sa">L\'utilisation commerciale est autorisée. Citez l’auteur, ajoutez un lien vers la licence et indiquez vos modifications. Partagez les poids modifiés du modèle sous la même licence.</string>
     <string name="model_license_by_nc">Utilisation non commerciale uniquement. Créditez l\'auteur, créez un lien vers la licence et indiquez tout changement lors du partage des poids.</string>
+    <string name="model_license_by_nc_sa">Utilisation non commerciale uniquement. Citez l’auteur, ajoutez un lien vers la licence et indiquez vos modifications. Partagez les poids modifiés du modèle sous la même licence.</string>
+    <string name="model_license_academic">L\'auteur autorise l\'utilisation de ces poids uniquement à des fins de recherche académique.</string>
     <string name="model_license_bria">L\'utilisation commerciale nécessite un accord séparé avec BRIA.</string>
     <string name="model_license_agpl">L’utilisation commerciale est autorisée en vertu de l’AGPL. Partager le modèle ou proposer une version modifiée sur un réseau nécessite de rendre disponible le code source correspondant.</string>
     <string name="model_license_rail">La licence interdit les utilisations nuisibles, y compris le harcèlement et la discrimination. Conservez les restrictions d\'utilisation lors du partage des poids.</string>

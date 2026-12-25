@@ -10399,8 +10399,14 @@
     <string name="non_commercial">Di-komersyal</string>
     <string name="model_license_apache">Pinapayagan ang komersyal na paggamit. Kapag nagbabahagi ng mga timbang, isama ang lisensya, panatilihin ang mga abiso at markahan ang anumang mga pagbabago.</string>
     <string name="model_license_mit">Pinapayagan ang komersyal na paggamit. Panatilihin ang mga abiso sa copyright at lisensya kapag nagbabahagi ng mga timbang.</string>
+    <string name="model_license_bsd">Panatilihin ang abiso sa copyright, mga tuntunin ng lisensya at disclaimer. Huwag gamitin ang mga pangalan ng mga may-akda o nag-ambag para sa promosyon nang walang pahintulot.</string>
+    <string name="model_license_gpl">Pinapayagan ang komersyal na paggamit. Kapag namamahagi ng modelo, ibigay ang lisensya at kaukulang source code. Panatilihin ang parehong lisensya para sa mga binagong bersyon.</string>
+    <string name="model_license_unrestricted">Maaari mong gamitin, baguhin at ibahagi ang modelo, kabilang ang para sa komersyal na layunin.</string>
     <string name="model_license_by">Pinapayagan ang komersyal na paggamit. I-credit ang may-akda, i-link sa lisensya at ipahiwatig ang anumang mga pagbabago kapag nagbabahagi ng mga timbang.</string>
+    <string name="model_license_by_sa">Pinapayagan ang komersyal na paggamit. I-credit ang may-akda, ilagay ang link sa lisensya at ilista ang iyong mga pagbabago. Ibahagi ang mga binagong model weights sa ilalim ng parehong lisensya.</string>
     <string name="model_license_by_nc">Hindi pangkomersyal na paggamit lamang. I-credit ang may-akda, i-link sa lisensya at ipahiwatig ang anumang mga pagbabago kapag nagbabahagi ng mga timbang.</string>
+    <string name="model_license_by_nc_sa">Hindi pangkomersyal na paggamit lamang. I-credit ang may-akda, ilagay ang link sa lisensya at ilista ang iyong mga pagbabago. Ibahagi ang mga binagong model weights sa ilalim ng parehong lisensya.</string>
+    <string name="model_license_academic">Pinapayagan lamang ng may-akda ang paggamit ng mga model weight na ito para sa akademikong pananaliksik.</string>
     <string name="model_license_bria">Ang komersyal na paggamit ay nangangailangan ng isang hiwalay na kasunduan sa BRIA.</string>
     <string name="model_license_agpl">Ang komersyal na paggamit ay pinapayagan sa ilalim ng AGPL. Ang pagbabahagi ng modelo o pag-aalok ng binagong bersyon sa isang network ay nangangailangan ng paggawa ng kaukulang source code na magagamit.</string>
     <string name="model_license_rail">Ipinagbabawal ng lisensya ang mga mapaminsalang paggamit, kabilang ang panliligalig at diskriminasyon. Panatilihin ang mga paghihigpit sa paggamit kapag nagbabahagi ng mga timbang.</string>

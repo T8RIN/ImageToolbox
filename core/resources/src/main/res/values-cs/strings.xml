@@ -10401,8 +10401,14 @@
     <string name="non_commercial">Nekomerční</string>
     <string name="model_license_apache">Komerční využití je povoleno. Při sdílení vah modelu přiložte licenci, uschovejte si upozornění a označte případné změny.</string>
     <string name="model_license_mit">Komerční využití je povoleno. Při sdílení vah modelu dodržujte autorská práva a upozornění na licenci.</string>
+    <string name="model_license_bsd">Uschovejte si upozornění na autorská práva, licenční podmínky a vyloučení odpovědnosti. Bez svolení nepoužívejte jména autorů nebo přispěvatelů k propagaci.</string>
+    <string name="model_license_gpl">Komerční využití je povoleno. Při distribuci modelu poskytněte licenci a odpovídající zdrojový kód. Pro upravené verze zachovejte stejnou licenci.</string>
+    <string name="model_license_unrestricted">Model můžete používat, upravovat a sdílet, a to i pro komerční účely.</string>
     <string name="model_license_by">Komerční využití je povoleno. Při sdílení vah modelu uveďte autora, odkaz na licenci a provedené změny.</string>
+    <string name="model_license_by_sa">Komerční využití je povoleno. Uveďte autora, odkaz na licenci a provedené změny. Upravené váhy modelu šiřte pod stejnou licencí.</string>
     <string name="model_license_by_nc">Pouze pro nekomerční použití. Při sdílení vah modelu uveďte autora, odkaz na licenci a provedené změny.</string>
+    <string name="model_license_by_nc_sa">Pouze pro nekomerční použití. Uveďte autora, odkaz na licenci a provedené změny. Upravené váhy modelu šiřte pod stejnou licencí.</string>
+    <string name="model_license_academic">Autor povoluje použití vah modelu pouze pro akademický výzkum.</string>
     <string name="model_license_bria">Komerční použití vyžaduje samostatnou smlouvu se společností BRIA.</string>
     <string name="model_license_agpl">Komerční použití je povoleno podle AGPL. Sdílení modelu nebo nabízení upravené verze přes síť vyžaduje zpřístupnění odpovídajícího zdrojového kódu.</string>
     <string name="model_license_rail">Licence zakazuje škodlivé použití, včetně obtěžování a diskriminace. Při sdílení vah modelu dodržujte omezení použití.</string>

@@ -10399,8 +10399,14 @@
     <string name="non_commercial">Ikke-kommerciel</string>
     <string name="model_license_apache">Kommerciel brug er tilladt. Når du deler vægtene, skal du inkludere licensen, opbevare meddelelserne og markere eventuelle ændringer.</string>
     <string name="model_license_mit">Kommerciel brug er tilladt. Bevar copyright- og licensmeddelelserne, når du deler vægtene.</string>
+    <string name="model_license_bsd">Bevar meddelelsen om ophavsret, licensvilkår og ansvarsfraskrivelse. Brug ikke navnene på forfatterne eller bidragyderne til promovering uden tilladelse.</string>
+    <string name="model_license_gpl">Kommerciel brug er tilladt. Når du distribuerer modellen, skal du angive licensen og den tilhørende kildekode. Behold den samme licens for ændrede versioner.</string>
+    <string name="model_license_unrestricted">Du kan bruge, ændre og dele modellen, herunder til kommercielle formål.</string>
     <string name="model_license_by">Kommerciel brug er tilladt. Kreditér forfatteren, link til licensen og angiv eventuelle ændringer, når du deler vægtene.</string>
+    <string name="model_license_by_sa">Kommerciel brug er tilladt. Krediter forfatteren, link til licensen og angiv dine ændringer. Del ændrede vægte under samme licens.</string>
     <string name="model_license_by_nc">Kun ikke-kommerciel brug. Kreditér forfatteren, link til licensen og angiv eventuelle ændringer, når du deler vægtene.</string>
+    <string name="model_license_by_nc_sa">Kun ikke-kommerciel brug. Krediter forfatteren, link til licensen og angiv dine ændringer. Del ændrede vægte under samme licens.</string>
+    <string name="model_license_academic">Forfatteren tillader kun brugen af disse modelvægte til akademisk forskning.</string>
     <string name="model_license_bria">Kommerciel brug kræver en separat aftale med BRIA.</string>
     <string name="model_license_agpl">Kommerciel brug er tilladt under AGPL. At dele modellen eller tilbyde en modificeret version over et netværk kræver, at den tilsvarende kildekode er tilgængelig.</string>
     <string name="model_license_rail">Licensen forbyder skadelig brug, herunder chikane og diskrimination. Overhold brugsbegrænsningerne, når du deler vægtene.</string>

@@ -10400,8 +10400,14 @@
     <string name="non_commercial">Necomercial</string>
     <string name="model_license_apache">Utilizarea comercială este permisă. Când distribuiți ponderile modelului, includeți licența, păstrați notificările și marcați orice modificări.</string>
     <string name="model_license_mit">Utilizarea comercială este permisă. Păstrați notificările privind drepturile de autor și licența atunci când distribuiți ponderile modelului.</string>
+    <string name="model_license_bsd">Păstrați notificarea privind drepturile de autor, termenii licenței și declinarea răspunderii. Nu folosiți numele autorilor sau colaboratorilor pentru promovare fără permisiune.</string>
+    <string name="model_license_gpl">Utilizarea comercială este permisă. Când distribuiți modelul, furnizați licența și codul sursă corespunzător. Păstrați aceeași licență pentru versiunile modificate.</string>
+    <string name="model_license_unrestricted">Puteți utiliza, modifica și partaja modelul, inclusiv în scopuri comerciale.</string>
     <string name="model_license_by">Utilizarea comercială este permisă. Creditați autorul, trimiteți un link către licență și indicați orice modificări atunci când distribuiți ponderile.</string>
+    <string name="model_license_by_sa">Utilizarea comercială este permisă. Menționați autorul, includeți un link către licență și enumerați modificările. Distribuiți ponderile modificate sub aceeași licență.</string>
     <string name="model_license_by_nc">Numai pentru utilizare necomercială. Creditați autorul, trimiteți un link către licență și indicați orice modificări atunci când distribuiți ponderile.</string>
+    <string name="model_license_by_nc_sa">Numai pentru utilizare necomercială. Menționați autorul, includeți un link către licență și enumerați modificările. Distribuiți ponderile modificate sub aceeași licență.</string>
+    <string name="model_license_academic">Autorul permite utilizarea acestor ponderi numai pentru cercetarea academică.</string>
     <string name="model_license_bria">Utilizarea comercială necesită un acord separat cu BRIA.</string>
     <string name="model_license_agpl">Utilizarea comercială este permisă în conformitate cu AGPL. Partajarea modelului sau oferirea unei versiuni modificate într-o rețea necesită punerea la dispoziție a codului sursă corespunzător.</string>
     <string name="model_license_rail">Licența interzice utilizările dăunătoare, inclusiv hărțuirea și discriminarea. Păstrați restricțiile de utilizare atunci când distribuiți ponderile modelului.</string>

@@ -119,8 +119,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("informative-drawings/contour.tflite"),
                     source = ModelSource(
-                        "https://github.com/carolineec/informative-drawings",
-                        ModelLicense.MIT
+                        path = "https://github.com/carolineec/informative-drawings",
+                        license = ModelLicense.MIT
                     ),
                     title = "Informative Drawings (Contour)",
                     description = R.string.model_informative_drawings,
@@ -133,8 +133,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("informative-drawings/anime.tflite"),
                     source = ModelSource(
-                        "https://github.com/carolineec/informative-drawings",
-                        ModelLicense.MIT
+                        path = "https://github.com/carolineec/informative-drawings",
+                        license = ModelLicense.MIT
                     ),
                     title = "Informative Drawings (Anime)",
                     description = R.string.model_informative_drawings,
@@ -147,8 +147,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("informative-drawings/opensketch.tflite"),
                     source = ModelSource(
-                        "https://github.com/carolineec/informative-drawings",
-                        ModelLicense.MIT
+                        path = "https://github.com/carolineec/informative-drawings",
+                        license = ModelLicense.MIT
                     ),
                     title = "Informative Drawings (OpenSketch)",
                     description = R.string.model_informative_drawings,
@@ -161,8 +161,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("scratch-detection/scratch_detection_fp16w.tflite"),
                     source = ModelSource(
-                        "https://github.com/microsoft/Bringing-Old-Photos-Back-to-Life",
-                        ModelLicense.MIT
+                        path = "https://github.com/microsoft/Bringing-Old-Photos-Back-to-Life",
+                        license = ModelLicense.MIT
                     ),
                     title = "Old Photo Scratch Removal",
                     description = R.string.model_scratch_removal,
@@ -175,8 +175,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("restoration/nafnet_sidd_width32.tflite"),
                     source = ModelSource(
-                        "https://github.com/megvii-research/NAFNet",
-                        ModelLicense.MIT
+                        path = "https://github.com/megvii-research/NAFNet",
+                        license = ModelLicense.MIT
                     ),
                     title = "NAFNet SIDD (Width 32)",
                     description = R.string.model_nafnet_sidd,
@@ -188,7 +188,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("restoration/1xDeH264_realplksr.tflite"),
-                    source = ModelSource("Phips/1xDeH264_realplksr", ModelLicense.Attribution),
+                    source = ModelSource(
+                        path = "Phips/1xDeH264_realplksr",
+                        license = ModelLicense.Attribution
+                    ),
                     title = "DeH264 (RealPLKSR)",
                     description = R.string.model_deh264_realplksr,
                     type = Type.ARTIFACTS,
@@ -199,6 +202,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("gfpgan_v1.4.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/TencentARC/GFPGAN",
+                        license = ModelLicense.Apache
+                    ),
                     title = "GFPGAN v1.4",
                     description = R.string.model_gfpgan,
                     type = Type.ENHANCE,
@@ -210,6 +217,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("dynamic/dehazeformer_t.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/IDKiro/DehazeFormer",
+                        license = ModelLicense.MIT
+                    ),
                     title = "DehazeFormer-T",
                     description = R.string.model_dehazeformer,
                     type = Type.ENHANCE,
@@ -220,6 +231,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("dynamic/docshadow_sd7k.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/CXH-Research/DocShadow-SD7K",
+                        license = ModelLicense.MIT
+                    ),
                     title = "DocShadow SD7K",
                     description = R.string.model_docshadow,
                     type = Type.SCANS,
@@ -231,8 +246,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("detectors/ai_detector_mirage_siglip2_base_fp16.tflite"),
                     source = ModelSource(
-                        "prithivMLmods/Mirage-Photo-Classifier",
-                        ModelLicense.Apache
+                        path = "prithivMLmods/Mirage-Photo-Classifier",
+                        license = ModelLicense.Apache
                     ),
                     title = "Mirage SigLIP2 Base (FP16)",
                     description = R.string.model_ai_detector_mirage,
@@ -253,8 +268,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("detectors/ai_detector_mirage_siglip2_base_fp32.tflite"),
                     source = ModelSource(
-                        "prithivMLmods/Mirage-Photo-Classifier",
-                        ModelLicense.Apache
+                        path = "prithivMLmods/Mirage-Photo-Classifier",
+                        license = ModelLicense.Apache
                     ),
                     title = "Mirage SigLIP2 Base (FP32)",
                     description = R.string.model_ai_detector_mirage_fp32,
@@ -274,6 +289,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("detectors/ai_detector_lpx_swinv2_large_fp32.tflite"),
+                    source = ModelSource(
+                        path = "haywoodsloan/ai-image-detector-deploy",
+                        license = ModelLicense.Apache
+                    ),
                     title = "LPX AI Detector SwinV2 Large",
                     description = R.string.model_ai_detector_lpx_swinv2,
                     type = Type.AI_DETECTION,
@@ -292,6 +311,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("detectors/ai_detector_convnext_tiny_fp32.tflite"),
+                    source = ModelSource(
+                        path = "mmanikanta/ConvNeXT_AI_image_detector",
+                        license = ModelLicense.Apache
+                    ),
                     title = "ConvNeXT Tiny AI Detector",
                     description = R.string.model_ai_detector_convnext,
                     type = Type.AI_DETECTION,
@@ -312,6 +335,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("detectors/ai_detector_resnet50_fp32.tflite"),
+                    source = ModelSource(
+                        path = "mmanikanta/ResNet_AI_image_detector",
+                        license = ModelLicense.Apache
+                    ),
                     title = "ResNet-50 AI Detector",
                     description = R.string.model_ai_detector_resnet,
                     type = Type.AI_DETECTION,
@@ -332,6 +359,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("detectors/ai_detector_ai_vs_deepfake_vs_real_fp32.tflite"),
+                    source = ModelSource(
+                        path = "prithivMLmods/AI-vs-Deepfake-vs-Real",
+                        license = ModelLicense.Apache
+                    ),
                     title = "AI vs Deepfake vs Real",
                     description = R.string.model_ai_detector_ai_vs_deepfake,
                     type = Type.AI_DETECTION,
@@ -350,6 +381,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("detectors/ai_detector_capcheck_vit_base_fp32.tflite"),
+                    source = ModelSource(
+                        path = "aaronkantrowitz/ai-image-detection",
+                        license = ModelLicense.Apache
+                    ),
                     title = "CapCheck AI Image Detection",
                     description = R.string.model_ai_detector_capcheck,
                     type = Type.AI_DETECTION,
@@ -368,6 +403,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("detectors/ai_detector_deepfake_v2_vit_base_fp32.tflite"),
+                    source = ModelSource(
+                        path = "prithivMLmods/Deep-Fake-Detector-v2-Model",
+                        license = ModelLicense.Apache
+                    ),
                     title = "Deep Fake Detector V2",
                     description = R.string.model_ai_detector_deepfake_v2,
                     type = Type.AI_DETECTION,
@@ -386,6 +425,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("detectors/ai_detector_distilled_vit_small_fp32.tflite"),
+                    source = ModelSource(
+                        path = "jacoballessio/ai-image-detect-distilled",
+                        license = ModelLicense.MIT
+                    ),
                     title = "AI Image Detect Distilled",
                     description = R.string.model_ai_detector_distilled,
                     type = Type.AI_DETECTION,
@@ -404,7 +447,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("detectors/ai_detector_community_forensics_vit_small_384_fp32.tflite"),
-                    source = ModelSource("OwensLab/commfor-model-384", ModelLicense.MIT),
+                    source = ModelSource(
+                        path = "OwensLab/commfor-model-384",
+                        license = ModelLicense.MIT
+                    ),
                     title = "Community Forensics ViT-S/384",
                     description = R.string.model_ai_detector_community_forensics,
                     type = Type.AI_DETECTION,
@@ -423,6 +469,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("detectors/ai_detector_smogy_swin_base_fp32.tflite"),
+                    source = ModelSource(
+                        path = "Smogy/SMOGY-Ai-images-detector",
+                        license = ModelLicense.AttributionNonCommercial
+                    ),
                     title = "SMOGY Swin Base",
                     description = R.string.model_ai_detector_smogy,
                     type = Type.AI_DETECTION,
@@ -442,8 +492,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v2_vits_q4.tflite"),
                     source = ModelSource(
-                        "depth-anything/Depth-Anything-V2-Small",
-                        ModelLicense.Apache
+                        path = "depth-anything/Depth-Anything-V2-Small",
+                        license = ModelLicense.Apache
                     ),
                     title = "Depth Anything V2 Small (Q4)",
                     description = R.string.model_depth_anything_v2_small,
@@ -456,8 +506,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v2_vits_fp32.tflite"),
                     source = ModelSource(
-                        "depth-anything/Depth-Anything-V2-Small",
-                        ModelLicense.Apache
+                        path = "depth-anything/Depth-Anything-V2-Small",
+                        license = ModelLicense.Apache
                     ),
                     title = "Depth Anything V2 Small (FP32)",
                     description = R.string.model_depth_anything_v2_small_fp32,
@@ -470,8 +520,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v2_vitb_q4.tflite"),
                     source = ModelSource(
-                        "depth-anything/Depth-Anything-V2-Base",
-                        ModelLicense.AttributionNonCommercial
+                        path = "depth-anything/Depth-Anything-V2-Base",
+                        license = ModelLicense.AttributionNonCommercial
                     ),
                     title = "Depth Anything V2 Base (Q4)",
                     description = R.string.model_depth_anything_v2_base,
@@ -484,8 +534,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v2_vitb_fp32.tflite"),
                     source = ModelSource(
-                        "depth-anything/Depth-Anything-V2-Base",
-                        ModelLicense.AttributionNonCommercial
+                        path = "depth-anything/Depth-Anything-V2-Base",
+                        license = ModelLicense.AttributionNonCommercial
                     ),
                     title = "Depth Anything V2 Base (FP32)",
                     description = R.string.model_depth_anything_v2_base_fp32,
@@ -498,8 +548,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v2_vitl_q4.tflite"),
                     source = ModelSource(
-                        "depth-anything/Depth-Anything-V2-Large",
-                        ModelLicense.AttributionNonCommercial
+                        path = "depth-anything/Depth-Anything-V2-Large",
+                        license = ModelLicense.AttributionNonCommercial
                     ),
                     title = "Depth Anything V2 Large (Q4)",
                     description = R.string.model_depth_anything_v2_large,
@@ -512,8 +562,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v2_vitl_fp32.tflite"),
                     source = ModelSource(
-                        "depth-anything/Depth-Anything-V2-Large",
-                        ModelLicense.AttributionNonCommercial
+                        path = "depth-anything/Depth-Anything-V2-Large",
+                        license = ModelLicense.AttributionNonCommercial
                     ),
                     title = "Depth Anything V2 Large (FP32)",
                     description = R.string.model_depth_anything_v2_large_fp32,
@@ -525,7 +575,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_small_int8.tflite"),
-                    source = ModelSource("depth-anything/DA3-SMALL", ModelLicense.Apache),
+                    source = ModelSource(
+                        path = "depth-anything/DA3-SMALL",
+                        license = ModelLicense.Apache
+                    ),
                     title = "Depth Anything 3 Small (INT8)",
                     description = R.string.model_depth_anything_v3_small,
                     type = Type.DEPTH,
@@ -537,7 +590,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_small_fp32.tflite"),
-                    source = ModelSource("depth-anything/DA3-SMALL", ModelLicense.Apache),
+                    source = ModelSource(
+                        path = "depth-anything/DA3-SMALL",
+                        license = ModelLicense.Apache
+                    ),
                     title = "Depth Anything 3 Small (FP32)",
                     description = R.string.model_depth_anything_v3_small_fp32,
                     type = Type.DEPTH,
@@ -549,7 +605,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_base_int4.tflite"),
-                    source = ModelSource("depth-anything/DA3-BASE", ModelLicense.Apache),
+                    source = ModelSource(
+                        path = "depth-anything/DA3-BASE",
+                        license = ModelLicense.Apache
+                    ),
                     title = "Depth Anything 3 Base (INT4)",
                     description = R.string.model_depth_anything_v3_base,
                     type = Type.DEPTH,
@@ -561,7 +620,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_base_fp32.tflite"),
-                    source = ModelSource("depth-anything/DA3-BASE", ModelLicense.Apache),
+                    source = ModelSource(
+                        path = "depth-anything/DA3-BASE",
+                        license = ModelLicense.Apache
+                    ),
                     title = "Depth Anything 3 Base (FP32)",
                     description = R.string.model_depth_anything_v3_base_fp32,
                     type = Type.DEPTH,
@@ -574,8 +636,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_large_int4.tflite"),
                     source = ModelSource(
-                        "depth-anything/DA3-LARGE",
-                        ModelLicense.AttributionNonCommercial
+                        path = "depth-anything/DA3-LARGE",
+                        license = ModelLicense.AttributionNonCommercial
                     ),
                     title = "Depth Anything 3 Large (INT4)",
                     description = R.string.model_depth_anything_v3_large,
@@ -590,8 +652,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_large_fp32.tflite"),
                     source = ModelSource(
-                        "depth-anything/DA3-LARGE",
-                        ModelLicense.AttributionNonCommercial
+                        path = "depth-anything/DA3-LARGE",
+                        license = ModelLicense.AttributionNonCommercial
                     ),
                     title = "Depth Anything 3 Large (FP32)",
                     description = R.string.model_depth_anything_v3_large_fp32,
@@ -604,7 +666,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_mono_large_q4.tflite"),
-                    source = ModelSource("depth-anything/DA3MONO-LARGE", ModelLicense.Apache),
+                    source = ModelSource(
+                        path = "depth-anything/DA3MONO-LARGE",
+                        license = ModelLicense.Apache
+                    ),
                     title = "Depth Anything 3 Mono Large (Q4)",
                     description = R.string.model_depth_anything_v3_mono_large,
                     type = Type.DEPTH,
@@ -616,7 +681,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("depth/depth_anything_v3_mono_large_fp32.tflite"),
-                    source = ModelSource("depth-anything/DA3MONO-LARGE", ModelLicense.Apache),
+                    source = ModelSource(
+                        path = "depth-anything/DA3MONO-LARGE",
+                        license = ModelLicense.Apache
+                    ),
                     title = "Depth Anything 3 Mono Large (FP32)",
                     description = R.string.model_depth_anything_v3_mono_large_fp32,
                     type = Type.DEPTH,
@@ -628,6 +696,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("style/arbitrary_style_transfer_litert.zip"),
+                    source = ModelSource(
+                        path = "https://www.kaggle.com/models/google/arbitrary-image-stylization-v1",
+                        license = ModelLicense.Apache
+                    ),
                     title = "Arbitrary Style Transfer",
                     description = R.string.model_arbitrary_style_transfer,
                     type = Type.STYLE_TRANSFER,
@@ -638,6 +710,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("style/microast_style_transfer_litert.zip"),
+                    source = ModelSource(
+                        path = "https://github.com/EndyWon/MicroAST",
+                        license = ModelLicense.MIT
+                    ),
                     title = "MicroAST",
                     description = R.string.model_microast_style_transfer,
                     type = Type.STYLE_TRANSFER,
@@ -648,6 +724,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("style/aesfa_style_transfer_litert.zip"),
+                    source = ModelSource(
+                        path = "https://github.com/Sooyyoungg/AesFA",
+                        license = ModelLicense.MIT
+                    ),
                     title = "AesFA",
                     description = R.string.model_aesfa_style_transfer,
                     type = Type.STYLE_TRANSFER,
@@ -658,6 +738,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("style/$OPTIMIZATION_STYLE_TRANSFER_MODEL_NAME"),
+                    source = ModelSource(
+                        path = "timm/vgg19.tv_in1k",
+                        license = ModelLicense.BSD3
+                    ),
                     title = "VGG19 Optimization",
                     description = R.string.model_vgg19_optimization_style_transfer,
                     type = Type.STYLE_TRANSFER,
@@ -668,6 +752,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/fbcnn/fbcnn_color_fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/jiaxi-jiang/FBCNN",
+                        license = ModelLicense.Apache
+                    ),
                     title = "FBCNN Color",
                     description = R.string.model_fbcnn_color_fp16,
                     type = Type.DE_JPEG,
@@ -678,6 +766,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/fbcnn/fbcnn_grey_fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/jiaxi-jiang/FBCNN",
+                        license = ModelLicense.Apache
+                    ),
                     title = "FBCNN Grayscale",
                     description = R.string.model_fbcnn_gray_fp16,
                     type = Type.DE_JPEG,
@@ -688,6 +780,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/fbcnn/fbcnn_gray_double_fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/jiaxi-jiang/FBCNN",
+                        license = ModelLicense.Apache
+                    ),
                     title = "FBCNN Grayscale Strong",
                     description = R.string.model_fbcnn_gray_double_fp16,
                     type = Type.DE_JPEG,
@@ -698,6 +794,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/scunet/scunet_color-GAN.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/cszn/SCUNet",
+                        license = ModelLicense.Apache
+                    ),
                     title = "SCUNet Color GAN",
                     description = R.string.model_scunet_color_gan_fp16,
                     type = Type.DENOISE,
@@ -709,6 +809,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/scunet/scunet_color-PSNR.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/cszn/SCUNet",
+                        license = ModelLicense.Apache
+                    ),
                     title = "SCUNet Color PSNR",
                     description = R.string.model_scunet_color_psnr_fp16,
                     type = Type.DENOISE,
@@ -720,6 +824,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/scunet/scunet_gray_15_fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/cszn/SCUNet",
+                        license = ModelLicense.Apache
+                    ),
                     title = "SCUNet Grayscale 15",
                     description = R.string.model_scunet_gray_15_fp16,
                     type = Type.DENOISE,
@@ -732,6 +840,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/scunet/scunet_gray_25_fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/cszn/SCUNet",
+                        license = ModelLicense.Apache
+                    ),
                     title = "SCUNet Grayscale 25",
                     description = R.string.model_scunet_gray_25_fp16,
                     type = Type.DENOISE,
@@ -742,6 +854,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/scunet/scunet_gray_50_fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/cszn/SCUNet",
+                        license = ModelLicense.Apache
+                    ),
                     title = "SCUNet Grayscale 50",
                     description = R.string.model_scunet_gray_50_fp16,
                     type = Type.DENOISE,
@@ -752,6 +868,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/scunet/scunet_color_15_fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/cszn/SCUNet",
+                        license = ModelLicense.Apache
+                    ),
                     title = "SCUNet Color 15",
                     description = R.string.model_scunet_color_15_fp16,
                     type = Type.DENOISE,
@@ -764,6 +884,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/scunet/scunet_color_25_fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/cszn/SCUNet",
+                        license = ModelLicense.Apache
+                    ),
                     title = "SCUNet Color 25",
                     description = R.string.model_scunet_color_25_fp16,
                     type = Type.DENOISE,
@@ -776,6 +900,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/scunet/scunet_color_50_fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/cszn/SCUNet",
+                        license = ModelLicense.Apache
+                    ),
                     title = "SCUNet Color 50",
                     description = R.string.model_scunet_color_50_fp16,
                     type = Type.DENOISE,
@@ -788,6 +916,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/nanomodels/1x-AnimeUndeint-Compact-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-AnimeUndeint-Compact",
+                        license = ModelLicense.WTFPL
+                    ),
                     title = "Anime Undeint",
                     description = R.string.model_anime_undeint,
                     type = Type.ANIME,
@@ -798,6 +930,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/nanomodels/1x-BroadcastToStudio_Compact-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-BroadcastToStudio-Compact",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "Broadcast To Studio",
                     description = R.string.model_broadcast,
                     type = Type.ARTIFACTS,
@@ -808,6 +944,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/nanomodels/1x-RGB-max-Denoise-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-RGB-max-Denoise",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "RGB Max Denoise",
                     description = R.string.model_rgb_max_denoise_fp16,
                     type = Type.DENOISE,
@@ -818,6 +958,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/nanomodels/1x-WB-Denoise-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-BW-Denoise",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "WB Denoise",
                     description = R.string.model_wb_denoise,
                     type = Type.DENOISE,
@@ -828,6 +972,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/nanomodels/1x-span-anime-pretrain-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-span-anime-pretrain",
+                        license = ModelLicense.CC0
+                    ),
                     title = "SPAN Anime Pretrain",
                     description = R.string.model_span_anime_pretrain,
                     type = Type.ANIME,
@@ -838,6 +986,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/nanomodels/1xBook-Compact-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-Book-Compact",
+                        license = ModelLicense.AttributionShareAlike
+                    ),
                     title = "Book Scan",
                     description = R.string.model_book_scan,
                     type = Type.SCANS,
@@ -848,6 +1000,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/nanomodels/1xOverExposureCorrection_compact-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-OverExposureCorrection-compact",
+                        license = ModelLicense.Attribution
+                    ),
                     title = "Overexposure Correction",
                     description = R.string.model_overexposure,
                     type = Type.ENHANCE,
@@ -858,6 +1014,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("zero_dcepp.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/Li-Chongyi/Zero-DCE_extension/issues/30",
+                        license = ModelLicense.ZeroDce
+                    ),
                     title = "Zero-DCE++",
                     description = R.string.model_zero_dcepp,
                     type = Type.ENHANCE,
@@ -868,6 +1028,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x-Anti-Aliasing-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-Anti-Aliasing",
+                        license = ModelLicense.AttributionNonCommercial
+                    ),
                     title = "Anti-Aliasing",
                     description = R.string.model_antialias,
                     type = Type.ARTIFACTS,
@@ -878,6 +1042,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_ColorizerV2_22000G-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-BS-Colorizer",
+                        license = ModelLicense.GPL
+                    ),
                     title = "Colorizer",
                     description = R.string.model_colorizer,
                     type = Type.COLORIZE,
@@ -888,6 +1056,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_DeSharpen-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-DeSharpen",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "DeSharpen",
                     description = R.string.model_desharpen,
                     type = Type.ENHANCE,
@@ -898,6 +1070,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_DeEdge-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-DeEdge",
+                        license = ModelLicense.WTFPL
+                    ),
                     title = "DeEdge",
                     description = R.string.model_deedge,
                     type = Type.ARTIFACTS,
@@ -908,6 +1084,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_GainresV4-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-GainRESV4",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "GainRes",
                     description = R.string.model_gainres,
                     type = Type.ENHANCE,
@@ -918,6 +1098,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x-DeBink-v4.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-DeBink-v4",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "DeBink v4",
                     description = R.string.model_debink_v4,
                     type = Type.ENHANCE,
@@ -928,6 +1112,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x-DeBink-v5.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-DeBink-v5",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "DeBink v5",
                     description = R.string.model_debink_v5,
                     type = Type.ENHANCE,
@@ -938,6 +1126,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x-DeBink-v6.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-DeBink-v6",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "DeBink v6",
                     description = R.string.model_debink_v6,
                     type = Type.ENHANCE,
@@ -958,6 +1150,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x-NMKD-Jaywreck3-Lite-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-NMKD-Jaywreck3-Lite",
+                        license = ModelLicense.WTFPL
+                    ),
                     title = "NMKD Jaywreck3 Lite",
                     description = R.string.model_nmkd_jaywreck3_lite,
                     type = Type.ENHANCE,
@@ -968,6 +1164,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x-SpongeColor-Lite-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-SpongeColor-Lite",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "SpongeColor Lite",
                     description = R.string.model_spongecolor_lite,
                     type = Type.COLORIZE,
@@ -978,6 +1178,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x-cinepak-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-cinepak",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "Cinepak",
                     description = R.string.model_cinepak,
                     type = Type.ARTIFACTS,
@@ -988,6 +1192,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_BCGone-DetailedV2_40-60_115000_G-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-BCGone-DetailedV2-40-60",
+                        license = ModelLicense.WTFPL
+                    ),
                     title = "BCGone Detailed V2",
                     description = R.string.model_bcgone_detailed_v2,
                     type = Type.ENHANCE,
@@ -998,6 +1206,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_BCGone_Smooth_110000_G-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-BCGone-Smooth",
+                        license = ModelLicense.WTFPL
+                    ),
                     title = "BCGone Smooth",
                     description = R.string.model_bcgone_smooth,
                     type = Type.ENHANCE,
@@ -1008,6 +1220,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_Bandage-Smooth-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-Bandage-Smooth",
+                        license = ModelLicense.WTFPL
+                    ),
                     title = "Bandage Smooth",
                     description = R.string.model_bandage_smooth,
                     type = Type.ARTIFACTS,
@@ -1018,6 +1234,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_Bendel_Halftone-fp32.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-Bendel-Halftone",
+                        license = ModelLicense.Attribution
+                    ),
                     title = "Bendel Halftone",
                     description = R.string.model_bendel_halftone,
                     type = Type.ARTIFACTS,
@@ -1030,6 +1250,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_DitherDeleterV3-Smooth-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-DitherDeleterV3-Smooth",
+                        license = ModelLicense.WTFPL
+                    ),
                     title = "Dither Deleter V3 Smooth",
                     description = R.string.model_dither_deleter_v3_smooth,
                     type = Type.ENHANCE,
@@ -1040,6 +1264,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_JPEGDestroyerV2_96000G-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-JPEGDestroyer",
+                        license = ModelLicense.GPL
+                    ),
                     title = "JPEG Destroyer V2",
                     description = R.string.model_jpeg_destroyer_v2,
                     type = Type.DE_JPEG,
@@ -1050,6 +1278,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_NMKD-h264Texturize-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-NMKD-h264Texturize",
+                        license = ModelLicense.WTFPL
+                    ),
                     title = "NMKD H264 Texturize",
                     description = R.string.model_nmkd_h264_texturize,
                     type = Type.ARTIFACTS,
@@ -1060,6 +1292,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/VHS-Sharpen-1x_46000_G-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-VHS-Sharpen",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "VHS Sharpen",
                     description = R.string.model_vhs_sharpen,
                     type = Type.ENHANCE,
@@ -1070,6 +1306,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_artifacts_dithering_alsa-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-artifacts-dithering-alsa",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "Artifacts Dithering ALSA",
                     description = R.string.model_artifacts_dithering_alsa,
                     type = Type.ARTIFACTS,
@@ -1110,6 +1350,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_NoiseToner-Poisson-Detailed_108000_G-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-NoiseToner-Poisson-Detailed",
+                        license = ModelLicense.WTFPL
+                    ),
                     title = "Noise Toner Poisson Detailed",
                     description = R.string.model_noise_toner_poisson_detailed,
                     type = Type.DENOISE,
@@ -1160,6 +1404,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x-Debandurh-FS-Ultra-lite-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-Debandurh-FS-Ultra-lite",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "Debandurh FS Ultra Lite",
                     description = R.string.model_debandurh_fs_ultra_lite,
                     type = Type.ENHANCE,
@@ -1170,6 +1418,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_JPEG_00-20.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-JPG-00-20",
+                        license = ModelLicense.AttributionNonCommercial
+                    ),
                     title = "JPEG 0-20",
                     description = R.string.model_jpeg_0_20,
                     type = Type.DE_JPEG,
@@ -1180,6 +1432,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_JPEG_20-40.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-JPG-20-40",
+                        license = ModelLicense.AttributionNonCommercial
+                    ),
                     title = "JPEG 20-40",
                     description = R.string.model_jpeg_20_40,
                     type = Type.DE_JPEG,
@@ -1190,6 +1446,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_JPEG_40-60.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-JPG-40-60",
+                        license = ModelLicense.AttributionNonCommercial
+                    ),
                     title = "JPEG 40-60",
                     description = R.string.model_jpeg_40_60,
                     type = Type.DE_JPEG,
@@ -1200,6 +1460,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_JPEG_60-80.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-JPG-60-80",
+                        license = ModelLicense.AttributionNonCommercial
+                    ),
                     title = "JPEG 60-80",
                     description = R.string.model_jpeg_60_80,
                     type = Type.DE_JPEG,
@@ -1210,6 +1474,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_JPEG_80-100.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-JPG-80-100",
+                        license = ModelLicense.AttributionNonCommercial
+                    ),
                     title = "JPEG 80-100",
                     description = R.string.model_jpeg_80_100,
                     type = Type.DE_JPEG,
@@ -1230,6 +1498,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_artifacts_jpg_00_20_alsa-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-JPG-00-20-alsa",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "JPEG Artifacts 0-20",
                     description = R.string.model_artifacts_jpg_0_20,
                     type = Type.DE_JPEG,
@@ -1240,6 +1512,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_artifacts_jpg_20_40_alsa-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-JPG-20-40-alsa",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "JPEG Artifacts 20-40",
                     description = R.string.model_artifacts_jpg_20_40,
                     type = Type.DE_JPEG,
@@ -1250,6 +1526,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_artifacts_jpg_40_60_alsa-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-JPG-40-60-alsa",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "JPEG Artifacts 40-60",
                     description = R.string.model_artifacts_jpg_40_60,
                     type = Type.DE_JPEG,
@@ -1260,6 +1540,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_artifacts_jpg_60_80_alsa-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-JPG-60-80-alsa",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "JPEG Artifacts 60-80",
                     description = R.string.model_artifacts_jpg_60_80,
                     type = Type.DE_JPEG,
@@ -1270,6 +1554,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_artifacts_jpg_80_100_alsa-fp16.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-JPG-80-100-alsa",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "JPEG Artifacts 80-100",
                     description = R.string.model_artifacts_jpg_80_100,
                     type = Type.DE_JPEG,
@@ -1290,6 +1578,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x-ITF-SkinDiffDetail-Lite-v1.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-ITF-SkinDiffDetail-Lite-v1",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "ITF Skin DiffDetail Lite",
                     description = R.string.model_itf_skin_diffdetail_lite,
                     type = Type.ENHANCE,
@@ -1300,6 +1592,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_SBDV-DeJPEG-Lite_130000_G.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-SBDV-DeJPEG-Lite",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "SBDV DeJPEG",
                     description = R.string.model_sbdv_dejpeg,
                     type = Type.DE_JPEG,
@@ -1310,6 +1606,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/1x_ISO_denoise_v1.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-ISO-denoise-v1",
+                        license = ModelLicense.WTFPL
+                    ),
                     title = "ISO Denoise v1",
                     description = R.string.model_iso_denoise_v1,
                     type = Type.DENOISE,
@@ -1330,6 +1630,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/other-models/ddcolor_paper_tiny.tflite"),
+                    source = ModelSource(
+                        path = "piddnad/ddcolor_paper_tiny",
+                        license = ModelLicense.Apache
+                    ),
                     title = "DDColor Tiny",
                     description = R.string.model_ddcolor_tiny,
                     type = Type.COLORIZE,
@@ -1341,6 +1645,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/upscale/RealESRGAN-x4v3.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/4x-realesr-general-x4v3",
+                        license = ModelLicense.BSD3
+                    ),
                     title = "RealESRGAN x4v3",
                     description = R.string.model_realesrgan_x4v3,
                     type = Type.UPSCALE,
@@ -1351,6 +1659,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/upscale/RealESRGAN_x2plus.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/2x-realesrgan-x2plus",
+                        license = ModelLicense.BSD3
+                    ),
                     title = "RealESRGAN x2 Plus",
                     description = R.string.model_realesrgan_x2plus,
                     type = Type.UPSCALE,
@@ -1361,6 +1673,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/upscale/RealESRGAN_x4plus.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/4x-realesrgan-x4plus",
+                        license = ModelLicense.BSD3
+                    ),
                     title = "RealESRGAN x4 Plus",
                     description = R.string.model_realesrgan_x4plus,
                     type = Type.UPSCALE,
@@ -1371,6 +1687,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/upscale/RealESRGAN_x4plus_anime_6B.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/4x-realesrgan-x4plus-anime-6b",
+                        license = ModelLicense.BSD3
+                    ),
                     title = "RealESRGAN x4 Plus Anime 6B",
                     description = R.string.model_realesrgan_x4plus_anime,
                     type = Type.UPSCALE,
@@ -1381,6 +1701,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/upscale/RealESRNet_x4plus.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.1.1",
+                        license = ModelLicense.BSD3
+                    ),
                     title = "RealESRNet x4 Plus",
                     description = R.string.model_realesrnet_x4plus,
                     type = Type.UPSCALE,
@@ -1401,6 +1725,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/upscale/x4-UltraSharpV2_fp32_op17.tflite"),
+                    source = ModelSource(
+                        path = "Kim2091/UltraSharpV2",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "UltraSharp x4 V2",
                     description = R.string.model_ultrasharp_v2_x4,
                     type = Type.UPSCALE,
@@ -1412,6 +1740,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("enhance/upscale/x4-UltraSharpV2_Lite_fp16_op17.tflite"),
+                    source = ModelSource(
+                        path = "Kim2091/UltraSharpV2",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "UltraSharp x4 V2 Lite",
                     description = R.string.model_ultrasharp_v2_lite_x4,
                     type = Type.UPSCALE,
@@ -1422,7 +1754,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("bgremove/RMBG_1.4.tflite"),
-                    source = ModelSource("briaai/RMBG-1.4", ModelLicense.Bria),
+                    source = ModelSource(
+                        path = "briaai/RMBG-1.4",
+                        license = ModelLicense.Bria
+                    ),
                     title = "RMBG 1.4",
                     description = R.string.model_rmbg_1_4,
                     type = Type.REMOVE_BG,
@@ -1433,6 +1768,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("bgremove/inspyrenet.tflite"),
+                    source = ModelSource(
+                        path = "OS-Software/InSPyReNet-SwinB-Plus-Ultra-ONNX",
+                        license = ModelLicense.MIT
+                    ),
                     title = "InSPyReNet",
                     description = R.string.model_inspyrenet,
                     type = Type.REMOVE_BG,
@@ -1444,6 +1783,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("bgremove/u2net.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/xuebinqin/U-2-Net",
+                        license = ModelLicense.Apache
+                    ),
                     title = "U2Net",
                     description = R.string.model_u2net,
                     type = Type.REMOVE_BG,
@@ -1454,6 +1797,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = "https://github.com/xuebinqin/U-2-Net",
+                    source = ModelSource(
+                        path = "https://github.com/xuebinqin/U-2-Net",
+                        license = ModelLicense.Apache
+                    ),
                     name = "u2netp.tflite",
                     title = "U2NetP",
                     description = R.string.model_u2netp,
@@ -1465,6 +1812,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("ddcolor_modelscope.tflite"),
+                    source = ModelSource(
+                        path = "piddnad/ddcolor_modelscope",
+                        license = ModelLicense.Apache
+                    ),
                     title = "DDColor",
                     description = R.string.model_ddcolor,
                     type = Type.COLORIZE,
@@ -1476,6 +1827,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("ddcolor_artistic.tflite"),
+                    source = ModelSource(
+                        path = "piddnad/ddcolor_artistic",
+                        license = ModelLicense.Apache
+                    ),
                     title = "DDColor Artistic",
                     description = R.string.model_ddcolor_artistic,
                     type = Type.COLORIZE,
@@ -1487,7 +1842,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("birefnet_swin_tiny_v2.tflite"),
-                    source = ModelSource("ZhengPeng7/BiRefNet_lite", ModelLicense.MIT),
+                    source = ModelSource(
+                        path = "ZhengPeng7/BiRefNet_lite",
+                        license = ModelLicense.MIT
+                    ),
                     title = "BiRefNet",
                     description = R.string.model_birefnet,
                     type = Type.REMOVE_BG,
@@ -1498,6 +1856,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("modnet_portrait_matting.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/ZHKKKe/MODNet",
+                        license = ModelLicense.Apache
+                    ),
                     title = "MODNet",
                     description = R.string.model_modnet,
                     type = Type.REMOVE_BG,
@@ -1528,6 +1890,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/1x-Fatality-DeBlur.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-Fatality-DeBlur",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "Fatality DeBlur",
                     description = R.string.model_fatality_deblur,
                     type = Type.ARTIFACTS,
@@ -1538,6 +1904,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/1x-UnResize-V3.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/1x-UnResize-V3",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "UnResize V3",
                     description = R.string.model_unresize_v3,
                     type = Type.ARTIFACTS,
@@ -1548,6 +1918,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/2xLiveActionV1_SPAN_490000.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/2x-LiveActionV1-SPAN",
+                        license = ModelLicense.AttributionNonCommercialShareAlike
+                    ),
                     title = "LiveAction V1 SPAN x2",
                     description = R.string.model_liveaction_v1_span,
                     type = Type.UPSCALE,
@@ -1558,6 +1932,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/2xVHS2HD-RealPLKSR.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/2x-VHS2HD",
+                        license = ModelLicense.AttributionShareAlike
+                    ),
                     title = "VHS to HD x2",
                     description = R.string.model_vhs2hd_realplksr,
                     type = Type.UPSCALE,
@@ -1568,6 +1946,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/2x_Text2HD_v.1-RealPLKSR.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/2x-Text2HD-v-1",
+                        license = ModelLicense.AttributionShareAlike
+                    ),
                     title = "Text2HD x2",
                     description = R.string.model_text2hd_v1,
                     type = Type.UPSCALE,
@@ -1578,6 +1960,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/4x-FrankendataPretrainer_SRFormer400K.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/4x-FrankendataPretainer-SRFormer",
+                        license = ModelLicense.AttributionShareAlike
+                    ),
                     title = "SRFormer x4",
                     description = R.string.model_frankendata_pretrainer,
                     type = Type.UPSCALE,
@@ -1589,6 +1975,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/4xRealWebPhoto_v2_rgt_s.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/4x-RealWebPhoto-v2-rgt-s",
+                        license = ModelLicense.Attribution
+                    ),
                     title = "RealWebPhoto v2 RGT-S x4",
                     description = R.string.model_realwebphoto_v2,
                     type = Type.UPSCALE,
@@ -1600,6 +1990,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/4xRealWebPhoto_v4_dat2.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/4x-RealWebPhoto-v4-dat2",
+                        license = ModelLicense.Attribution
+                    ),
                     title = "RealWebPhoto v4 DAT2 x4",
                     description = R.string.model_realwebphoto_v4,
                     type = Type.UPSCALE,
@@ -1611,6 +2005,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/DAT_2_x2.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/2x-DAT-2",
+                        license = ModelLicense.Apache
+                    ),
                     title = "DAT2 x2",
                     description = R.string.model_dat_2x,
                     type = Type.UPSCALE,
@@ -1622,6 +2020,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/DAT_2_x3.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/3x-DAT-2",
+                        license = ModelLicense.Apache
+                    ),
                     title = "DAT2 x3",
                     description = R.string.model_dat_3x,
                     type = Type.UPSCALE,
@@ -1633,6 +2035,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/DAT_2_x4.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/4x-DAT-2",
+                        license = ModelLicense.Apache
+                    ),
                     title = "DAT2 x4",
                     description = R.string.model_dat_4x,
                     type = Type.UPSCALE,
@@ -1644,6 +2050,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("deblurring_nafnet_2025may.tflite"),
+                    source = ModelSource(
+                        path = "opencv/deblurring_nafnet",
+                        license = ModelLicense.MIT
+                    ),
                     title = "NAFNET deblurring",
                     description = R.string.model_nafnet_deblurring,
                     type = Type.DENOISE,
@@ -1655,6 +2065,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("restormer_deraining.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/swz30/Restormer",
+                        license = ModelLicense.MIT
+                    ),
                     title = "Restormer Deraining",
                     description = R.string.model_restormer_deraining,
                     type = Type.ENHANCE,
@@ -1667,6 +2081,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("uvdoc_grid.tflite"),
+                    source = ModelSource(
+                        path = "https://github.com/tanguymagne/UVDoc",
+                        license = ModelLicense.MIT
+                    ),
                     title = "UVDOC Grid",
                     description = R.string.model_uvdoc_grid,
                     type = Type.SCANS,
@@ -1677,6 +2095,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/swin2SR-x4-bsrgan-psnr.tflite"),
+                    source = ModelSource(
+                        path = "caidas/swin2SR-realworld-sr-x4-64-bsrgan-psnr",
+                        license = ModelLicense.Apache
+                    ),
                     title = "Swin2SR BSRGAN PSNR x4",
                     description = R.string.model_swin2sr_x4_bsrgan_psnr,
                     type = Type.UPSCALE,
@@ -1688,6 +2110,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/BSRGAN_SwinIR-M_x4_GAN.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/4x-realSR-BSRGAN-DFO-s64w8-SwinIR-M-x4-GAN",
+                        license = ModelLicense.Apache
+                    ),
                     title = "SwinIR-M BSRGAN GAN x4",
                     description = R.string.model_bsrgan_swinir_m_x4_gan,
                     type = Type.UPSCALE,
@@ -1699,6 +2125,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("upscalers/RealESR-AnimeVideo-x4v3.tflite"),
+                    source = ModelSource(
+                        path = "https://openmodeldb.info/models/4x-realesr-animevideo-v3",
+                        license = ModelLicense.BSD3
+                    ),
                     title = "RealESR AnimeVideo x4v3",
                     description = R.string.model_realesr_animevideo_v3x4,
                     type = Type.UPSCALE,
@@ -1709,7 +2139,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = res("yolo11x-seg.tflite"),
-                    source = ModelSource("Ultralytics/YOLO11", ModelLicense.AGPL),
+                    source = ModelSource(
+                        path = "Ultralytics/YOLO11",
+                        license = ModelLicense.AGPL
+                    ),
                     title = "YOLO v11",
                     description = R.string.model_yolo,
                     type = Type.REMOVE_BG,
@@ -1721,8 +2154,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = DiffusionModel.RealVis.downloadPath,
                     source = ModelSource(
-                        "Uminosachi/realisticVisionV51_v51VAE-inpainting",
-                        ModelLicense.OpenRail
+                        path = "Uminosachi/realisticVisionV51_v51VAE-inpainting",
+                        license = ModelLicense.OpenRail
                     ),
                     title = "Realistic Vision 5.1 Inpainting",
                     description = R.string.model_realvis,
@@ -1735,7 +2168,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = DiffusionModel.EpicRealism.downloadPath,
-                    source = ModelSource("emilianJR/epiCRealism", ModelLicense.OpenRail),
+                    source = ModelSource(
+                        path = "emilianJR/epiCRealism",
+                        license = ModelLicense.OpenRail
+                    ),
                     title = "epiCRealism",
                     description = R.string.model_epic,
                     type = Type.DIFFUSION,
@@ -1747,7 +2183,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = DiffusionModel.DreamShaper.downloadPath,
-                    source = ModelSource("Lykon/dreamshaper-8", ModelLicense.OpenRail),
+                    source = ModelSource(
+                        path = "Lykon/dreamshaper-8",
+                        license = ModelLicense.OpenRail
+                    ),
                     title = "DreamShaper 8",
                     description = R.string.model_dreamshaper,
                     type = Type.DIFFUSION,
@@ -1759,7 +2198,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = DiffusionModel.Anything.downloadPath,
-                    source = ModelSource("stablediffusionapi/anything-v5", ModelLicense.OpenRail),
+                    source = ModelSource(
+                        path = "stablediffusionapi/anything-v5",
+                        license = ModelLicense.OpenRail
+                    ),
                     title = "Anything V5",
                     description = R.string.model_anything,
                     type = Type.DIFFUSION,
@@ -1771,7 +2213,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = DiffusionModel.AbsoluteReality.downloadPath,
-                    source = ModelSource("https://civitai.com/models/81458", ModelLicense.OpenRail),
+                    source = ModelSource(
+                        path = "https://civitai.com/models/81458",
+                        license = ModelLicense.OpenRail
+                    ),
                     title = "AbsoluteReality 1.8.1",
                     description = R.string.model_absolute_reality,
                     type = Type.DIFFUSION,
@@ -1784,8 +2229,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = DiffusionModel.ChilloutMix.downloadPath,
                     source = ModelSource(
-                        "naonovn/chilloutmix_NiPrunedFp32Fix",
-                        ModelLicense.ChilloutMix
+                        path = "naonovn/chilloutmix_NiPrunedFp32Fix",
+                        license = ModelLicense.ChilloutMix
                     ),
                     title = "ChilloutMix Ni",
                     description = R.string.model_chillout_mix,
@@ -1798,7 +2243,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = DiffusionModel.QteaMix.downloadPath,
-                    source = ModelSource("chenxluo/QteaMix", ModelLicense.QteaMix),
+                    source = ModelSource(
+                        path = "chenxluo/QteaMix",
+                        license = ModelLicense.QteaMix
+                    ),
                     title = "QteaMix Omega",
                     description = R.string.model_qtea_mix,
                     type = Type.DIFFUSION,
@@ -1811,8 +2259,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = DiffusionModel.CuteYukiMix.downloadPath,
                     source = ModelSource(
-                        "eienmojiki/CuteYukiMix-kemiaomiao",
-                        ModelLicense.OpenRail
+                        path = "eienmojiki/CuteYukiMix-kemiaomiao",
+                        license = ModelLicense.OpenRail
                     ),
                     title = "CuteYukiMix Kemiaomiao",
                     description = R.string.model_cute_yuki_mix,
@@ -1825,6 +2273,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = DiffusionModel.PowerPaint.downloadPath,
+                    source = ModelSource(
+                        path = "JunhaoZhuang/PowerPaint-v1",
+                        license = ModelLicense.OpenRail
+                    ),
                     title = "PowerPaint v1",
                     description = R.string.model_power_paint,
                     type = Type.DIFFUSION,
@@ -1836,7 +2288,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = DiffusionModel.SdxlLightning.downloadPath,
-                    source = ModelSource("ByteDance/SDXL-Lightning", ModelLicense.OpenRailPlus),
+                    source = ModelSource(
+                        path = "ByteDance/SDXL-Lightning",
+                        license = ModelLicense.OpenRailPlus
+                    ),
                     title = "SDXL-Lightning 4-step",
                     description = R.string.model_sdxl_lightning,
                     type = Type.DIFFUSION,
@@ -1849,8 +2304,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = DiffusionModel.SdxlInpainting.downloadPath,
                     source = ModelSource(
-                        "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
-                        ModelLicense.OpenRailPlus
+                        path = "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+                        license = ModelLicense.OpenRailPlus
                     ),
                     title = "SDXL Inpainting 0.1",
                     description = R.string.model_sdxl_inpainting,
@@ -1863,7 +2318,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = DiffusionModel.Flux2Klein4B.downloadPath,
-                    source = ModelSource("black-forest-labs/FLUX.2-klein-4B", ModelLicense.Apache),
+                    source = ModelSource(
+                        path = "black-forest-labs/FLUX.2-klein-4B",
+                        license = ModelLicense.Apache
+                    ),
                     title = DiffusionModel.Flux2Klein4B.title,
                     description = R.string.model_flux_2_klein,
                     type = Type.DIFFUSION,
@@ -1876,8 +2334,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = DiffusionModel.Flux2Klein9B.downloadPath,
                     source = ModelSource(
-                        "black-forest-labs/FLUX.2-klein-9B",
-                        ModelLicense.FluxNonCommercial
+                        path = "black-forest-labs/FLUX.2-klein-9B",
+                        license = ModelLicense.FluxNonCommercial
                     ),
                     title = DiffusionModel.Flux2Klein9B.title,
                     description = R.string.model_flux_2_klein_9b,
@@ -1891,8 +2349,8 @@ data class NeuralModel(
                 NeuralModel(
                     downloadLink = DiffusionModel.Flux3Klein.downloadPath,
                     source = ModelSource(
-                        "black-forest-labs/flux-3-image-klein",
-                        ModelLicense.FluxKommunity
+                        path = "black-forest-labs/flux-3-image-klein",
+                        license = ModelLicense.FluxKommunity
                     ),
                     title = DiffusionModel.Flux3Klein.title,
                     description = R.string.model_flux_3_klein,
@@ -1905,7 +2363,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = DiffusionModel.ZImageTurbo.downloadPath,
-                    source = ModelSource("Tongyi-MAI/Z-Image-Turbo", ModelLicense.Apache),
+                    source = ModelSource(
+                        path = "Tongyi-MAI/Z-Image-Turbo",
+                        license = ModelLicense.Apache
+                    ),
                     title = DiffusionModel.ZImageTurbo.title,
                     description = R.string.model_z_image_turbo,
                     type = Type.DIFFUSION,
@@ -1917,7 +2378,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = DiffusionModel.Krea2Turbo.downloadPath,
-                    source = ModelSource("krea/Krea-2-Turbo", ModelLicense.Krea),
+                    source = ModelSource(
+                        path = "krea/Krea-2-Turbo",
+                        license = ModelLicense.Krea
+                    ),
                     title = DiffusionModel.Krea2Turbo.title,
                     description = R.string.model_krea_2_turbo,
                     type = Type.DIFFUSION,
@@ -1929,7 +2393,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = DiffusionModel.QwenImage.downloadPath,
-                    source = ModelSource("Qwen/Qwen-Image-2.1", ModelLicense.Qwen),
+                    source = ModelSource(
+                        path = "Qwen/Qwen-Image-2.1",
+                        license = ModelLicense.Qwen
+                    ),
                     title = DiffusionModel.QwenImage.title,
                     description = R.string.model_qwen_image,
                     type = Type.DIFFUSION,
@@ -1941,7 +2408,10 @@ data class NeuralModel(
                 ),
                 NeuralModel(
                     downloadLink = DiffusionModel.QwenImageTurbo.downloadPath,
-                    source = ModelSource("Qwen/Qwen-Image-2.1-Turbo", ModelLicense.Qwen),
+                    source = ModelSource(
+                        path = "Qwen/Qwen-Image-2.1-Turbo",
+                        license = ModelLicense.Qwen
+                    ),
                     title = DiffusionModel.QwenImageTurbo.title,
                     description = R.string.model_qwen_image_turbo,
                     type = Type.DIFFUSION,

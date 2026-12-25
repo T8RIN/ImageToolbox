@@ -10398,8 +10398,14 @@
     <string name="non_commercial">Nonkomersial</string>
     <string name="model_license_apache">Penggunaan komersial diperbolehkan. Saat berbagi bobot, sertakan lisensi, simpan pemberitahuan dan tandai setiap perubahan.</string>
     <string name="model_license_mit">Penggunaan komersial diperbolehkan. Simpan pemberitahuan hak cipta dan lisensi saat membagikan bobot.</string>
+    <string name="model_license_bsd">Simpan pemberitahuan hak cipta, persyaratan lisensi, dan penafian. Jangan menggunakan nama penulis atau kontributor untuk promosi tanpa izin.</string>
+    <string name="model_license_gpl">Penggunaan komersial diperbolehkan. Saat mendistribusikan model, berikan lisensi dan kode sumber yang sesuai. Pertahankan lisensi yang sama untuk versi yang dimodifikasi.</string>
+    <string name="model_license_unrestricted">Anda dapat menggunakan, memodifikasi, dan membagikan model tersebut, termasuk untuk tujuan komersial.</string>
     <string name="model_license_by">Penggunaan komersial diperbolehkan. Beri penghargaan pada penulis, tautkan ke lisensi, dan tunjukkan perubahan apa pun saat membagikan bobot.</string>
+    <string name="model_license_by_sa">Penggunaan komersial diperbolehkan. Cantumkan nama pembuat, tautan lisensi, dan perubahan Anda. Bagikan bobot yang dimodifikasi di bawah lisensi yang sama.</string>
     <string name="model_license_by_nc">Hanya untuk penggunaan non-komersial. Beri penghargaan pada penulis, tautkan ke lisensi, dan tunjukkan perubahan apa pun saat membagikan bobot.</string>
+    <string name="model_license_by_nc_sa">Hanya untuk penggunaan nonkomersial. Cantumkan nama pembuat, tautan lisensi, dan perubahan Anda. Bagikan bobot yang dimodifikasi di bawah lisensi yang sama.</string>
+    <string name="model_license_academic">Penulis mengizinkan penggunaan bobot tersebut hanya untuk penelitian akademis.</string>
     <string name="model_license_bria">Penggunaan komersial memerlukan perjanjian tersendiri dengan BRIA.</string>
     <string name="model_license_agpl">Penggunaan komersial diperbolehkan berdasarkan AGPL. Berbagi model atau menawarkan versi modifikasi melalui jaringan memerlukan ketersediaan kode sumber yang sesuai.</string>
     <string name="model_license_rail">Lisensi ini melarang penggunaan yang merugikan, termasuk pelecehan dan diskriminasi. Pertahankan batasan penggunaan saat berbagi bobot model.</string>

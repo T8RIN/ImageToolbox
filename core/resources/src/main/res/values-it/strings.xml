@@ -10399,8 +10399,14 @@
     <string name="non_commercial">Non commerciale</string>
     <string name="model_license_apache">L\'uso commerciale è consentito. Nella condivisione dei pesi allegare la licenza, conservare gli avvisi e segnare eventuali modifiche.</string>
     <string name="model_license_mit">L\'uso commerciale è consentito. Conservare gli avvisi di copyright e licenza quando si condividono i pesi.</string>
+    <string name="model_license_bsd">Conservare l\'avviso di copyright, i termini di licenza e la clausola di esclusione della responsabilità. Non utilizzare i nomi degli autori o dei contributori per la promozione senza autorizzazione.</string>
+    <string name="model_license_gpl">L\'uso commerciale è consentito. Quando si distribuisce il modello, fornire la licenza e il codice sorgente corrispondente. Mantenere la stessa licenza per le versioni modificate.</string>
+    <string name="model_license_unrestricted">È possibile utilizzare, modificare e condividere il modello, anche per scopi commerciali.</string>
     <string name="model_license_by">L\'uso commerciale è consentito. Cita l\'autore, inserisci un link alla licenza e indica eventuali modifiche nella condivisione dei pesi.</string>
+    <string name="model_license_by_sa">L\'uso commerciale è consentito. Citare l\'autore, includere il link alla licenza ed elencare le modifiche. Distribuire i pesi modificati con la stessa licenza.</string>
     <string name="model_license_by_nc">Solo per uso non commerciale. Cita l\'autore, inserisci un link alla licenza e indica eventuali modifiche nella condivisione dei pesi.</string>
+    <string name="model_license_by_nc_sa">Solo per uso non commerciale. Citare l\'autore, includere il link alla licenza ed elencare le modifiche. Distribuire i pesi modificati con la stessa licenza.</string>
+    <string name="model_license_academic">L\'autore consente l\'uso di questi pesi solo per la ricerca accademica.</string>
     <string name="model_license_bria">L\'uso commerciale richiede un accordo separato con BRIA.</string>
     <string name="model_license_agpl">L\'uso commerciale è consentito dall\'AGPL. Condividere il modello o offrire una versione modificata su una rete richiede di rendere disponibile il codice sorgente corrispondente.</string>
     <string name="model_license_rail">La licenza vieta usi dannosi, comprese molestie e discriminazioni. Mantenere le limitazioni d\'uso durante la condivisione dei pesi.</string>

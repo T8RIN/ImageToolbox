@@ -10399,8 +10399,14 @@
     <string name="non_commercial">Nicht kommerziell</string>
     <string name="model_license_apache">Kommerzielle Nutzung ist erlaubt. Geben Sie bei der Weitergabe der Gewichte die Lizenz an, bewahren Sie die Hinweise auf und markieren Sie etwaige Änderungen.</string>
     <string name="model_license_mit">Kommerzielle Nutzung ist erlaubt. Behalten Sie bei der Weitergabe der Modellgewichte die Urheberrechts- und Lizenzhinweise bei.</string>
+    <string name="model_license_bsd">Bewahren Sie den Urheberrechtshinweis, die Lizenzbedingungen und den Haftungsausschluss auf. Verwenden Sie die Namen der Autoren oder Mitwirkenden nicht ohne Genehmigung zu Werbezwecken.</string>
+    <string name="model_license_gpl">Kommerzielle Nutzung ist erlaubt. Geben Sie bei der Weitergabe des Modells die Lizenz und den entsprechenden Quellcode an. Behalten Sie die gleiche Lizenz für geänderte Versionen bei.</string>
+    <string name="model_license_unrestricted">Sie können das Modell verwenden, ändern und weitergeben, auch für kommerzielle Zwecke.</string>
     <string name="model_license_by">Kommerzielle Nutzung ist erlaubt. Nennen Sie den Autor, verlinken Sie auf die Lizenz und geben Sie etwaige Änderungen an, wenn Sie die Gewichte teilen.</string>
+    <string name="model_license_by_sa">Kommerzielle Nutzung ist erlaubt. Nennen Sie den Autor, verlinken Sie auf die Lizenz und listen Sie Ihre Änderungen auf. Teilen Sie geänderte Modellgewichte unter derselben Lizenz.</string>
     <string name="model_license_by_nc">Nur für nichtkommerzielle Nutzung. Nennen Sie den Autor, verlinken Sie auf die Lizenz und geben Sie etwaige Änderungen an, wenn Sie die Gewichte teilen.</string>
+    <string name="model_license_by_nc_sa">Nur für nichtkommerzielle Nutzung. Nennen Sie den Autor, verlinken Sie auf die Lizenz und listen Sie Ihre Änderungen auf. Teilen Sie geänderte Modellgewichte unter derselben Lizenz.</string>
+    <string name="model_license_academic">Der Autor erlaubt die Verwendung dieser Modellgewichte nur für akademische Forschungszwecke.</string>
     <string name="model_license_bria">Eine gewerbliche Nutzung bedarf einer gesonderten Vereinbarung mit BRIA.</string>
     <string name="model_license_agpl">Die kommerzielle Nutzung ist gemäß der AGPL gestattet. Um das Modell zu teilen oder eine modifizierte Version über ein Netzwerk anzubieten, muss der entsprechende Quellcode verfügbar gemacht werden.</string>
     <string name="model_license_rail">Die Lizenz verbietet schädliche Nutzungen, einschließlich Belästigung und Diskriminierung. Beachten Sie beim Teilen der Gewichte die Nutzungsbeschränkungen.</string>

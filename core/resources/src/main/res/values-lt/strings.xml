@@ -10401,8 +10401,14 @@
     <string name="non_commercial">Nekomercinis</string>
     <string name="model_license_apache">Leidžiama naudoti komerciniais tikslais. Dalindamiesi svoriais pridėkite licenciją, išsaugokite pranešimus ir pažymėkite visus pakeitimus.</string>
     <string name="model_license_mit">Leidžiama naudoti komerciniais tikslais. Dalindamiesi svoriais išsaugokite autorių teisių ir licencijų įspėjimus.</string>
+    <string name="model_license_bsd">Išsaugokite autorių teisių pranešimą, licencijos sąlygas ir atsakomybės atsisakymą. Nenaudokite autorių ar bendradarbių vardų reklamai be leidimo.</string>
+    <string name="model_license_gpl">Leidžiama naudoti komerciniais tikslais. Platindami modelį pateikite licenciją ir atitinkamą pirminį kodą. Išsaugokite tą pačią licenciją modifikuotoms versijoms.</string>
+    <string name="model_license_unrestricted">Galite naudoti, modifikuoti ir bendrinti modelį, taip pat ir komerciniais tikslais.</string>
     <string name="model_license_by">Leidžiama naudoti komerciniais tikslais. Dalindamiesi svoriais nurodykite autorių, nuorodą į licenciją ir nurodykite pakeitimus.</string>
+    <string name="model_license_by_sa">Leidžiama naudoti komerciniais tikslais. Nurodykite autorių, licencijos nuorodą ir pakeitimus. Dalykitės pakeistais svoriais pagal tą pačią licenciją.</string>
     <string name="model_license_by_nc">Tik nekomerciniam naudojimui. Dalindamiesi svoriais nurodykite autorių, nuorodą į licenciją ir nurodykite pakeitimus.</string>
+    <string name="model_license_by_nc_sa">Tik nekomerciniam naudojimui. Nurodykite autorių, licencijos nuorodą ir pakeitimus. Dalykitės pakeistais svoriais pagal tą pačią licenciją.</string>
+    <string name="model_license_academic">Autorius leidžia naudoti šiuos svorius tik akademiniams tyrimams.</string>
     <string name="model_license_bria">Komerciniam naudojimui reikalinga atskira sutartis su BRIA.</string>
     <string name="model_license_agpl">Komercinis naudojimas leidžiamas pagal AGPL. Norint bendrinti modelį arba siūlyti modifikuotą versiją tinkle, reikia padaryti prieinamą atitinkamą pirminį kodą.</string>
     <string name="model_license_rail">Licencija draudžia žalingą naudojimą, įskaitant priekabiavimą ir diskriminaciją. Dalindamiesi svoriais laikykitės naudojimo apribojimų.</string>

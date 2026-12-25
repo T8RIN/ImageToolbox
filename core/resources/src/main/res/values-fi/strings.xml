@@ -10399,8 +10399,14 @@
     <string name="non_commercial">Ei-kaupallinen</string>
     <string name="model_license_apache">Kaupallinen käyttö on sallittua. Kun jaat painoja, liitä mukaan lisenssi, säilytä ilmoitukset ja merkitse muutokset.</string>
     <string name="model_license_mit">Kaupallinen käyttö on sallittua. Säilytä tekijänoikeus- ja lisenssiilmoitukset painoja jakaessasi.</string>
+    <string name="model_license_bsd">Säilytä tekijänoikeusilmoitus, lisenssiehdot ja vastuuvapauslauseke. Älä käytä tekijöiden tai avustajien nimiä mainontaan ilman lupaa.</string>
+    <string name="model_license_gpl">Kaupallinen käyttö on sallittua. Kun jaat mallia, anna lisenssi ja vastaava lähdekoodi. Säilytä sama lisenssi muokatuille versioille.</string>
+    <string name="model_license_unrestricted">Voit käyttää, muokata ja jakaa mallia, myös kaupallisiin tarkoituksiin.</string>
     <string name="model_license_by">Kaupallinen käyttö on sallittua. Mainitse tekijä, linkitä lisenssiin ja ilmoita muutoksista painoja jaettaessa.</string>
+    <string name="model_license_by_sa">Kaupallinen käyttö on sallittua. Mainitse tekijä, lisää linkki lisenssiin ja luettele muutokset. Jaa muokatut painot samalla lisenssillä.</string>
     <string name="model_license_by_nc">Vain ei-kaupalliseen käyttöön. Mainitse tekijä, linkitä lisenssiin ja ilmoita muutoksista painoja jaettaessa.</string>
+    <string name="model_license_by_nc_sa">Vain ei-kaupalliseen käyttöön. Mainitse tekijä, lisää linkki lisenssiin ja luettele muutokset. Jaa muokatut painot samalla lisenssillä.</string>
+    <string name="model_license_academic">Tekijä sallii näiden painojen käytön vain akateemisessa tutkimuksessa.</string>
     <string name="model_license_bria">Kaupallinen käyttö vaatii erillisen sopimuksen BRIA:n kanssa.</string>
     <string name="model_license_agpl">Kaupallinen käyttö on sallittua AGPL:n mukaisesti. Mallin jakaminen tai muokatun version tarjoaminen verkon kautta edellyttää, että vastaava lähdekoodi on saatavilla.</string>
     <string name="model_license_rail">Lisenssi kieltää haitallisen käytön, mukaan lukien häirinnän ja syrjinnän. Noudata käyttörajoituksia painoja jaettaessa.</string>

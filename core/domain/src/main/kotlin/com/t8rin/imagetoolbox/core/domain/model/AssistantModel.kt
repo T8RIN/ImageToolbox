@@ -31,7 +31,10 @@ enum class AssistantModel(
     VisionAdvanced("vision_advanced", "Qwen3.5 2B", "Qwen/Qwen3.5-2B", 6, true),
     VisionMax("vision_max", "Qwen3.5 9B", "Qwen/Qwen3.5-9B", 12, true);
 
-    val source = ModelSource(sourcePath, ModelLicense.Apache)
+    val source = ModelSource(
+        path = sourcePath,
+        license = ModelLicense.Apache
+    )
 
     companion object {
         fun fromOrdinal(ordinal: Int?): AssistantModel? = ordinal?.let(entries::getOrNull)

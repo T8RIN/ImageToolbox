@@ -10398,8 +10398,14 @@
     <string name="non_commercial">非商用</string>
     <string name="model_license_apache">商用利用は許可されています。重みを共有する場合は、ライセンスを含め、通知を保管し、変更があればマークしてください。</string>
     <string name="model_license_mit">商用利用は許可されています。重みを共有するときは、著作権とライセンス通知を守ってください。</string>
+    <string name="model_license_bsd">著作権表示、ライセンス条項、免責事項を残してください。著者または寄稿者の名前を許可なく宣伝に使用しないでください。</string>
+    <string name="model_license_gpl">商用利用は許可されています。モデルを配布する場合は、ライセンスと対応するソースコードを提供してください。変更したバージョンにも同じライセンスを適用してください。</string>
+    <string name="model_license_unrestricted">商用目的を含め、モデルを使用、変更、共有することができます。</string>
     <string name="model_license_by">商用利用は許可されています。重みを共有する際には、著者のクレジットを表示し、ライセンスへのリンクを表示し、変更があった場合はそれを示します。</string>
+    <string name="model_license_by_sa">商用利用は許可されています。作者名、ライセンスへのリンク、変更点を明記してください。変更したモデルの重みは同じライセンスで配布してください。</string>
     <string name="model_license_by_nc">非営利使用のみ。重みを共有する際には、著者のクレジットを表示し、ライセンスへのリンクを表示し、変更があった場合はそれを示します。</string>
+    <string name="model_license_by_nc_sa">非商用利用に限ります。作者名、ライセンスへのリンク、変更点を明記してください。変更したモデルの重みは同じライセンスで配布してください。</string>
+    <string name="model_license_academic">著者は、これらの重みの使用を学術研究にのみ許可します。</string>
     <string name="model_license_bria">商用利用にはBRIAとの別途契約が必要です。</string>
     <string name="model_license_agpl">商用利用は AGPL に基づいて許可されています。ネットワーク上でモデルを共有したり、修正されたバージョンを提供したりするには、対応するソースコードを利用可能にする必要があります。</string>
     <string name="model_license_rail">このライセンスは、嫌がらせや差別を含む有害な使用を禁止しています。重みを共有する場合は使用制限を守ってください。</string>

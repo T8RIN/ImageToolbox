@@ -10399,8 +10399,14 @@
     <string name="non_commercial">Niet-commercieel</string>
     <string name="model_license_apache">Commercieel gebruik is toegestaan. Voeg bij het delen van de gewichten de licentie toe, bewaar de mededelingen en markeer eventuele wijzigingen.</string>
     <string name="model_license_mit">Commercieel gebruik is toegestaan. Bewaar de copyright- en licentievermeldingen wanneer u de gewichten deelt.</string>
+    <string name="model_license_bsd">Behoud de auteursrechtvermelding, de licentievoorwaarden en de disclaimer. Gebruik de namen van de auteurs of bijdragers niet zonder toestemming voor promotie.</string>
+    <string name="model_license_gpl">Commercieel gebruik is toegestaan. Geef bij het distribueren van het model de licentie en de bijbehorende broncode op. Behoud dezelfde licentie voor gewijzigde versies.</string>
+    <string name="model_license_unrestricted">U kunt het model gebruiken, wijzigen en delen, ook voor commerciële doeleinden.</string>
     <string name="model_license_by">Commercieel gebruik is toegestaan. Vermeld de auteur, link naar de licentie en geef eventuele wijzigingen aan bij het delen van de gewichten.</string>
+    <string name="model_license_by_sa">Commercieel gebruik is toegestaan. Vermeld de auteur, link naar de licentie en vermeld uw wijzigingen. Deel gewijzigde modelgewichten onder dezelfde licentie.</string>
     <string name="model_license_by_nc">Uitsluitend niet-commercieel gebruik. Vermeld de auteur, link naar de licentie en geef eventuele wijzigingen aan bij het delen van de gewichten.</string>
+    <string name="model_license_by_nc_sa">Uitsluitend niet-commercieel gebruik. Vermeld de auteur, link naar de licentie en vermeld uw wijzigingen. Deel gewijzigde modelgewichten onder dezelfde licentie.</string>
+    <string name="model_license_academic">De auteur staat het gebruik van deze gewichten alleen toe voor wetenschappelijk onderzoek.</string>
     <string name="model_license_bria">Voor commercieel gebruik is een afzonderlijke overeenkomst met BRIA vereist.</string>
     <string name="model_license_agpl">Commercieel gebruik is toegestaan onder de AGPL. Het delen van het model of het aanbieden van een aangepaste versie via een netwerk vereist het beschikbaar stellen van de bijbehorende broncode.</string>
     <string name="model_license_rail">De licentie verbiedt schadelijk gebruik, inclusief intimidatie en discriminatie. Houd u aan de gebruiksbeperkingen bij het delen van de gewichten.</string>

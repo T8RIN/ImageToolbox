@@ -10399,8 +10399,14 @@
     <string name="non_commercial">Ticari değil</string>
     <string name="model_license_apache">Ticari kullanıma izin verilmektedir. Ağırlıkları paylaşırken lisansı ekleyin, bildirimleri saklayın ve değişiklikleri işaretleyin.</string>
     <string name="model_license_mit">Ticari kullanıma izin verilmektedir. Ağırlıkları paylaşırken telif hakkı ve lisans bildirimlerini saklayın.</string>
+    <string name="model_license_bsd">Telif hakkı bildirimini, lisans koşullarını ve sorumluluk reddi beyanını saklayın. Yazarların veya katkıda bulunanların adlarını izinsiz tanıtım amacıyla kullanmayın.</string>
+    <string name="model_license_gpl">Ticari kullanıma izin verilmektedir. Modeli dağıtırken lisansı ve ilgili kaynak kodunu sağlayın. Değiştirilen sürümler için aynı lisansı koruyun.</string>
+    <string name="model_license_unrestricted">Modeli ticari amaçlar da dahil olmak üzere kullanabilir, değiştirebilir ve paylaşabilirsiniz.</string>
     <string name="model_license_by">Ticari kullanıma izin verilmektedir. Yazarı belirtin, lisansa bağlantı verin ve ağırlıkları paylaşırken değişiklikleri belirtin.</string>
+    <string name="model_license_by_sa">Ticari kullanıma izin verilmektedir. Yazarı belirtin, lisansa bağlantı verin ve değişikliklerinizi listeleyin. Değiştirilen model ağırlıklarını aynı lisans altında paylaşın.</string>
     <string name="model_license_by_nc">Yalnızca ticari olmayan kullanım. Yazarı belirtin, lisansa bağlantı verin ve ağırlıkları paylaşırken değişiklikleri belirtin.</string>
+    <string name="model_license_by_nc_sa">Yalnızca ticari olmayan kullanım. Yazarı belirtin, lisansa bağlantı verin ve değişikliklerinizi listeleyin. Değiştirilen model ağırlıklarını aynı lisans altında paylaşın.</string>
+    <string name="model_license_academic">Yazar bu ağırlıkların yalnızca akademik araştırmalar için kullanılmasına izin vermektedir.</string>
     <string name="model_license_bria">Ticari kullanım, BRIA ile ayrı bir anlaşma yapılmasını gerektirir.</string>
     <string name="model_license_agpl">AGPL kapsamında ticari kullanıma izin verilmektedir. Modelin paylaşılması veya değiştirilmiş bir versiyonun ağ üzerinden sunulması, ilgili kaynak kodunun kullanılabilir hale getirilmesini gerektirir.</string>
     <string name="model_license_rail">Lisans, taciz ve ayrımcılık da dahil olmak üzere zararlı kullanımları yasaklamaktadır. Ağırlıkları paylaşırken kullanım kısıtlamalarına uyun.</string>

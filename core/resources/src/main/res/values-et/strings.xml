@@ -10399,8 +10399,14 @@
     <string name="non_commercial">Mitteäriline</string>
     <string name="model_license_apache">Kommertskasutus on lubatud. Kaalude jagamisel lisage litsents, säilitage teated ja märkige muudatused.</string>
     <string name="model_license_mit">Kommertskasutus on lubatud. Hoidke kaalude jagamisel alles autoriõiguse ja litsentsi teatised.</string>
+    <string name="model_license_bsd">Hoidke autoriõiguse märge, litsentsitingimused ja lahtiütlus alles. Ärge kasutage reklaamimiseks autorite või kaastöötajate nimesid ilma loata.</string>
+    <string name="model_license_gpl">Kommertskasutus on lubatud. Mudeli levitamisel esitage litsents ja vastav lähtekood. Säilitage muudetud versioonide jaoks sama litsents.</string>
+    <string name="model_license_unrestricted">Saate mudelit kasutada, muuta ja jagada, sealhulgas ärilistel eesmärkidel.</string>
     <string name="model_license_by">Kommertskasutus on lubatud. Kaalude jagamisel mainige autorit, linkige litsentsile ja märkige kõik muudatused.</string>
+    <string name="model_license_by_sa">Kommertskasutus on lubatud. Märkige autor, lisage litsentsi link ja loetlege muudatused. Jagage muudetud mudelikaale sama litsentsi alusel.</string>
     <string name="model_license_by_nc">Ainult mitteäriliseks kasutamiseks. Kaalude jagamisel mainige autorit, linkige litsentsile ja märkige kõik muudatused.</string>
+    <string name="model_license_by_nc_sa">Ainult mitteäriliseks kasutamiseks. Märkige autor, lisage litsentsi link ja loetlege muudatused. Jagage muudetud mudelikaale sama litsentsi alusel.</string>
+    <string name="model_license_academic">Autor lubab mudeli kaale kasutada ainult akadeemiliste uuringute jaoks.</string>
     <string name="model_license_bria">Kommertskasutus nõuab eraldi lepingut BRIA-ga.</string>
     <string name="model_license_agpl">Kommertskasutus on AGPL-i alusel lubatud. Mudeli jagamine või muudetud versiooni pakkumine võrgu kaudu nõuab vastava lähtekoodi kättesaadavaks tegemist.</string>
     <string name="model_license_rail">Litsents keelab kahjuliku kasutamise, sealhulgas ahistamise ja diskrimineerimise. Järgige kaalude jagamisel kasutuspiiranguid.</string>

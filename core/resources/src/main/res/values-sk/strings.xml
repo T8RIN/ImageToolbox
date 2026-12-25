@@ -10401,8 +10401,14 @@
     <string name="non_commercial">Nekomerčné</string>
     <string name="model_license_apache">Komerčné využitie je povolené. Pri zdieľaní váh modelu priložte licenciu, uschovajte si upozornenia a označte prípadné zmeny.</string>
     <string name="model_license_mit">Komerčné využitie je povolené. Pri zdieľaní váh modelu si ponechajte upozornenia o autorských právach a licenciách.</string>
+    <string name="model_license_bsd">Uschovajte si upozornenie o autorských právach, licenčné podmienky a vylúčenie zodpovednosti. Bez súhlasu nepoužívajte mená autorov alebo prispievateľov na propagáciu.</string>
+    <string name="model_license_gpl">Komerčné využitie je povolené. Pri distribúcii modelu poskytnite licenciu a zodpovedajúci zdrojový kód. Pre upravené verzie si ponechajte rovnakú licenciu.</string>
+    <string name="model_license_unrestricted">Model môžete používať, upravovať a zdieľať, a to aj na komerčné účely.</string>
     <string name="model_license_by">Komerčné využitie je povolené. Uveďte autora, odkaz na licenciu a uveďte prípadné zmeny pri zdieľaní váh.</string>
+    <string name="model_license_by_sa">Komerčné využitie je povolené. Uveďte autora, odkaz na licenciu a vykonané zmeny. Upravené váhy modelu šírte pod rovnakou licenciou.</string>
     <string name="model_license_by_nc">Len na nekomerčné použitie. Uveďte autora, odkaz na licenciu a uveďte prípadné zmeny pri zdieľaní váh.</string>
+    <string name="model_license_by_nc_sa">Len na nekomerčné použitie. Uveďte autora, odkaz na licenciu a vykonané zmeny. Upravené váhy modelu šírte pod rovnakou licenciou.</string>
+    <string name="model_license_academic">Autor povoľuje použitie týchto váh len na akademický výskum.</string>
     <string name="model_license_bria">Komerčné použitie vyžaduje samostatnú dohodu so spoločnosťou BRIA.</string>
     <string name="model_license_agpl">Komerčné použitie je povolené podľa AGPL. Zdieľanie modelu alebo ponuka upravenej verzie cez sieť si vyžaduje sprístupnenie príslušného zdrojového kódu.</string>
     <string name="model_license_rail">Licencia zakazuje škodlivé použitie vrátane obťažovania a diskriminácie. Pri zdieľaní váh modelu dodržujte obmedzenia používania.</string>

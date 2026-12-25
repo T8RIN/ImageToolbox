@@ -10399,8 +10399,14 @@
     <string name="non_commercial">Icke-kommersiell</string>
     <string name="model_license_apache">Kommersiell användning är tillåten. När du delar vikterna, inkludera licensen, spara meddelandena och markera eventuella ändringar.</string>
     <string name="model_license_mit">Kommersiell användning är tillåten. Behåll copyright- och licensmeddelanden när du delar vikterna.</string>
+    <string name="model_license_bsd">Behåll upphovsrättsmeddelandet, licensvillkoren och ansvarsfriskrivningen. Använd inte namnen på författarna eller bidragsgivarna för marknadsföring utan tillstånd.</string>
+    <string name="model_license_gpl">Kommersiell användning är tillåten. När du distribuerar modellen, tillhandahåll licensen och motsvarande källkod. Behåll samma licens för modifierade versioner.</string>
+    <string name="model_license_unrestricted">Du kan använda, ändra och dela modellen, inklusive för kommersiella ändamål.</string>
     <string name="model_license_by">Kommersiell användning är tillåten. Kreditera författaren, länka till licensen och ange eventuella ändringar när du delar vikterna.</string>
+    <string name="model_license_by_sa">Kommersiell användning är tillåten. Ange upphovspersonen, länka till licensen och lista dina ändringar. Dela ändrade modellvikter under samma licens.</string>
     <string name="model_license_by_nc">Endast icke-kommersiell användning. Kreditera författaren, länka till licensen och ange eventuella ändringar när du delar vikterna.</string>
+    <string name="model_license_by_nc_sa">Endast icke-kommersiell användning. Ange upphovspersonen, länka till licensen och lista dina ändringar. Dela ändrade modellvikter under samma licens.</string>
+    <string name="model_license_academic">Författaren tillåter användning av dessa vikter endast för akademisk forskning.</string>
     <string name="model_license_bria">Kommersiell användning kräver ett separat avtal med BRIA.</string>
     <string name="model_license_agpl">Kommersiell användning är tillåten enligt AGPL. Att dela modellen eller erbjuda en modifierad version över ett nätverk kräver att motsvarande källkod är tillgänglig.</string>
     <string name="model_license_rail">Licensen förbjuder skadlig användning, inklusive trakasserier och diskriminering. Håll användningsbegränsningarna när du delar vikterna.</string>

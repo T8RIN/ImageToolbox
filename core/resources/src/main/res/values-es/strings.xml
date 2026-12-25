@@ -10400,8 +10400,14 @@
     <string name="non_commercial">No comercial</string>
     <string name="model_license_apache">Se permite el uso comercial. Al compartir los pesos, incluya la licencia, conserve los avisos y marque cualquier cambio.</string>
     <string name="model_license_mit">Se permite el uso comercial. Conserve los avisos de licencia y derechos de autor cuando comparta los pesos.</string>
+    <string name="model_license_bsd">Conserve el aviso de derechos de autor, los términos de la licencia y el descargo de responsabilidad. No utilice los nombres de los autores o contribuyentes para promoción sin permiso.</string>
+    <string name="model_license_gpl">Se permite el uso comercial. Al distribuir el modelo, proporcione la licencia y el código fuente correspondiente. Mantenga la misma licencia para las versiones modificadas.</string>
+    <string name="model_license_unrestricted">Puede utilizar, modificar y compartir el modelo, incluso con fines comerciales.</string>
     <string name="model_license_by">Se permite el uso comercial. Dé crédito al autor, enlace a la licencia e indique cualquier cambio al compartir los pesos.</string>
+    <string name="model_license_by_sa">Se permite el uso comercial. Dé crédito al autor, enlace a la licencia y enumere sus cambios. Comparta los pesos modificados del modelo bajo la misma licencia.</string>
     <string name="model_license_by_nc">Sólo uso no comercial. Dé crédito al autor, enlace a la licencia e indique cualquier cambio al compartir los pesos.</string>
+    <string name="model_license_by_nc_sa">Solo para uso no comercial. Dé crédito al autor, enlace a la licencia y enumere sus cambios. Comparta los pesos modificados del modelo bajo la misma licencia.</string>
+    <string name="model_license_academic">El autor permite el uso de estos pesos solo para investigaciones académicas.</string>
     <string name="model_license_bria">El uso comercial requiere un acuerdo independiente con BRIA.</string>
     <string name="model_license_agpl">El uso comercial está permitido según la AGPL. Compartir el modelo u ofrecer una versión modificada a través de una red requiere que el código fuente correspondiente esté disponible.</string>
     <string name="model_license_rail">La licencia prohíbe usos nocivos, incluidos el acoso y la discriminación. Mantenga las restricciones de uso al compartir los pesos.</string>

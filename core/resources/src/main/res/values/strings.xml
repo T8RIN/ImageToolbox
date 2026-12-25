@@ -10445,8 +10445,14 @@
     <string name="non_commercial">Non-commercial</string>
     <string name="model_license_apache">Commercial use is allowed. When sharing the weights, include the license, keep the notices and mark any changes.</string>
     <string name="model_license_mit">Commercial use is allowed. Keep the copyright and license notices when sharing the weights.</string>
+    <string name="model_license_bsd">Keep the copyright notice, license terms and disclaimer. Do not use the names of the authors or contributors for promotion without permission.</string>
+    <string name="model_license_gpl">Commercial use is allowed. When distributing the model, provide the license and corresponding source code. Keep the same license for modified versions.</string>
+    <string name="model_license_unrestricted">You can use, modify and share the model, including for commercial purposes.</string>
     <string name="model_license_by">Commercial use is allowed. Credit the author, link to the license and indicate any changes when sharing the weights.</string>
+    <string name="model_license_by_sa">Commercial use is allowed. Credit the author, link to the license and list your changes. Share modified weights under the same license.</string>
     <string name="model_license_by_nc">Non-commercial use only. Credit the author, link to the license and indicate any changes when sharing the weights.</string>
+    <string name="model_license_by_nc_sa">Non-commercial use only. Credit the author, link to the license and list your changes. Share modified weights under the same license.</string>
+    <string name="model_license_academic">The author allows the use of these weights only for academic research.</string>
     <string name="model_license_bria">Commercial use requires a separate agreement with BRIA.</string>
     <string name="model_license_agpl">Commercial use is allowed under the AGPL. Sharing the model or offering a modified version over a network requires making the corresponding source available.</string>
     <string name="model_license_rail">The license prohibits harmful uses, including harassment and discrimination. Keep the use restrictions when sharing the weights.</string>

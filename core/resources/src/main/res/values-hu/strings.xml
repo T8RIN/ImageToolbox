@@ -10399,8 +10399,14 @@
     <string name="non_commercial">Nem kereskedelmi</string>
     <string name="model_license_apache">A kereskedelmi felhasználás megengedett. A súlyok megosztása során mellékelje az engedélyt, őrizze meg a figyelmeztetéseket és jelölje meg az esetleges változtatásokat.</string>
     <string name="model_license_mit">A kereskedelmi felhasználás megengedett. A súlyok megosztása során őrizze meg a szerzői jogokra és a licencekre vonatkozó megjegyzéseket.</string>
+    <string name="model_license_bsd">Őrizze meg a szerzői jogi nyilatkozatot, a licencfeltételeket és a felelősség kizárását. Ne használja a szerzők vagy közreműködők nevét promócióhoz engedély nélkül.</string>
+    <string name="model_license_gpl">A kereskedelmi felhasználás megengedett. A modell terjesztésekor adja meg a licencet és a megfelelő forráskódot. Tartsa meg ugyanazt a licencet a módosított verziókhoz.</string>
+    <string name="model_license_unrestricted">Használhatja, módosíthatja és megoszthatja a modellt, beleértve a kereskedelmi célokat is.</string>
     <string name="model_license_by">A kereskedelmi felhasználás megengedett. Jelölje meg a szerzőt, linkelje a licencet, és jelezze a változásokat a súlyok megosztása során.</string>
+    <string name="model_license_by_sa">A kereskedelmi felhasználás megengedett. Tüntesse fel a szerzőt, hivatkozzon a licencre, és sorolja fel a változtatásokat. Ossza meg a módosított súlyokat ugyanazon licenc alatt.</string>
     <string name="model_license_by_nc">Csak nem kereskedelmi használatra. Jelölje meg a szerzőt, linkelje a licencet, és jelezze a változásokat a súlyok megosztása során.</string>
+    <string name="model_license_by_nc_sa">Csak nem kereskedelmi használatra. Tüntesse fel a szerzőt, hivatkozzon a licencre, és sorolja fel a változtatásokat. Ossza meg a módosított súlyokat ugyanazon licenc alatt.</string>
+    <string name="model_license_academic">A szerző ezeknek a súlyoknak a használatát csak tudományos kutatáshoz engedélyezi.</string>
     <string name="model_license_bria">A kereskedelmi felhasználáshoz külön megállapodás szükséges a BRIA-val.</string>
     <string name="model_license_agpl">A kereskedelmi felhasználás az AGPL értelmében megengedett. A modell megosztásához vagy a módosított verzió hálózaton keresztüli felajánlásához a megfelelő forráskód elérhetővé tétele szükséges.</string>
     <string name="model_license_rail">A licenc tiltja a káros felhasználást, beleértve a zaklatást és a diszkriminációt. Tartsa be a használati korlátozásokat a súlyok megosztása során.</string>

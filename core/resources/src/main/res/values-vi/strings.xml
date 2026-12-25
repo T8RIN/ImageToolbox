@@ -10398,8 +10398,14 @@
     <string name="non_commercial">Phi thương mại</string>
     <string name="model_license_apache">Sử dụng thương mại được cho phép. Khi chia sẻ trọng số, hãy kèm theo giấy phép, giữ lại các thông báo và đánh dấu mọi thay đổi.</string>
     <string name="model_license_mit">Sử dụng thương mại được cho phép. Giữ các thông báo về bản quyền và giấy phép khi chia sẻ trọng số.</string>
+    <string name="model_license_bsd">Giữ thông báo bản quyền, điều khoản cấp phép và tuyên bố từ chối trách nhiệm. Không sử dụng tên của tác giả hoặc người đóng góp để quảng bá mà không được phép.</string>
+    <string name="model_license_gpl">Được phép sử dụng cho mục đích thương mại. Khi phân phối mô hình, hãy cung cấp giấy phép và mã nguồn tương ứng. Giữ nguyên giấy phép cho các phiên bản sửa đổi.</string>
+    <string name="model_license_unrestricted">Bạn có thể sử dụng, sửa đổi và chia sẻ mô hình, kể cả cho mục đích thương mại.</string>
     <string name="model_license_by">Sử dụng thương mại được cho phép. Ghi công tác giả, liên kết đến giấy phép và cho biết bất kỳ thay đổi nào khi chia sẻ trọng số.</string>
+    <string name="model_license_by_sa">Được phép sử dụng cho mục đích thương mại. Ghi công tác giả, liên kết tới giấy phép và liệt kê các thay đổi của bạn. Chia sẻ trọng số mô hình đã sửa đổi theo cùng một giấy phép.</string>
     <string name="model_license_by_nc">Chỉ sử dụng phi thương mại. Ghi công tác giả, liên kết đến giấy phép và cho biết bất kỳ thay đổi nào khi chia sẻ trọng số.</string>
+    <string name="model_license_by_nc_sa">Chỉ sử dụng phi thương mại. Ghi công tác giả, liên kết tới giấy phép và liệt kê các thay đổi của bạn. Chia sẻ trọng số mô hình đã sửa đổi theo cùng một giấy phép.</string>
+    <string name="model_license_academic">Tác giả chỉ cho phép sử dụng các trọng số này cho nghiên cứu học thuật.</string>
     <string name="model_license_bria">Việc sử dụng thương mại cần có thỏa thuận riêng với BRIA.</string>
     <string name="model_license_agpl">Việc sử dụng thương mại được cho phép theo AGPL. Chia sẻ mô hình hoặc cung cấp phiên bản sửa đổi qua mạng yêu cầu cung cấp mã nguồn tương ứng.</string>
     <string name="model_license_rail">Giấy phép nghiêm cấm việc sử dụng có hại, bao gồm quấy rối và phân biệt đối xử. Giữ các hạn chế sử dụng khi chia sẻ trọng số.</string>

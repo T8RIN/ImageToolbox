@@ -10398,8 +10398,14 @@
     <string name="non_commercial">非商业用途</string>
     <string name="model_license_apache">允许商业用途。共享权重时，请包含许可证、保留通知并标记任何更改。</string>
     <string name="model_license_mit">允许商业用途。共享权重时保留版权和许可声明。</string>
+    <string name="model_license_bsd">保留版权声明、许可条款和免责声明。未经许可，不得使用作者或贡献者姓名进行宣传。</string>
+    <string name="model_license_gpl">允许商业用途。分发模型时，请提供许可证和相应的源代码。为修改后的版本保留相同的许可证。</string>
+    <string name="model_license_unrestricted">您可以使用、修改和共享模型，包括用于商业目的。</string>
     <string name="model_license_by">允许商业用途。注明作者、链接到许可证并在共享权重时指出任何更改。</string>
+    <string name="model_license_by_sa">允许商业用途。请注明作者，附上许可证链接并列出所做的更改。在同一许可证下共享修改后的权重。</string>
     <string name="model_license_by_nc">仅限非商业用途。注明作者、链接到许可证并在共享权重时指出任何更改。</string>
+    <string name="model_license_by_nc_sa">仅限非商业用途。请注明作者，附上许可证链接并列出所做的更改。在同一许可证下共享修改后的权重。</string>
+    <string name="model_license_academic">作者仅允许将这些权重用于学术研究。</string>
     <string name="model_license_bria">商业用途需要与 BRIA 签订单独协议。</string>
     <string name="model_license_agpl">AGPL 允许商业用途。通过网络共享模型或提供修改版本需要提供相应的源代码。</string>
     <string name="model_license_rail">该许可证禁止有害使用，包括骚扰和歧视。共享权重时请遵守使用限制。</string>

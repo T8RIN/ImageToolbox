@@ -10398,8 +10398,14 @@
     <string name="non_commercial">비상업용</string>
     <string name="model_license_apache">상업적인 사용이 허용됩니다. 가중치를 공유할 때 라이선스를 포함하고 공지 사항을 유지하며 변경 사항을 표시하십시오.</string>
     <string name="model_license_mit">상업적인 사용이 허용됩니다. 가중치를 공유할 때 저작권 및 라이선스 고지를 유지하십시오.</string>
+    <string name="model_license_bsd">저작권 고지, 라이선스 조건 및 면책 조항을 보관하십시오. 허가 없이 홍보를 위해 저자나 기여자의 이름을 사용하지 마십시오.</string>
+    <string name="model_license_gpl">상업적인 사용이 허용됩니다. 모델을 배포할 때 라이선스와 해당 소스코드를 제공하세요. 수정된 버전에 대해 동일한 라이선스를 유지하십시오.</string>
+    <string name="model_license_unrestricted">상업적 목적을 포함하여 모델을 사용, 수정 및 공유할 수 있습니다.</string>
     <string name="model_license_by">상업적인 사용이 허용됩니다. 저자를 밝히고, 라이선스에 연결하고, 가중치를 공유할 때 변경 사항을 표시하세요.</string>
+    <string name="model_license_by_sa">상업적인 사용이 허용됩니다. 저작자와 라이선스 링크, 변경 사항을 명시하세요. 수정한 모델 가중치는 동일한 라이선스로 배포하세요.</string>
     <string name="model_license_by_nc">비상업적인 용도로만 사용 가능합니다. 저자를 밝히고, 라이선스에 연결하고, 가중치를 공유할 때 변경 사항을 표시하세요.</string>
+    <string name="model_license_by_nc_sa">비상업적인 용도로만 사용 가능합니다. 저작자와 라이선스 링크, 변경 사항을 명시하세요. 수정한 모델 가중치는 동일한 라이선스로 배포하세요.</string>
+    <string name="model_license_academic">저작자는 학술 연구 목적으로만 이 모델의 가중치 사용을 허용합니다.</string>
     <string name="model_license_bria">상업적으로 사용하려면 BRIA와 별도의 계약이 필요합니다.</string>
     <string name="model_license_agpl">AGPL에 따라 상업적 사용이 허용됩니다. 네트워크를 통해 모델을 공유하거나 수정된 버전을 제공하려면 해당 소스 코드를 사용할 수 있도록 해야 합니다.</string>
     <string name="model_license_rail">라이선스는 괴롭힘과 차별을 포함한 유해한 사용을 금지합니다. 가중치를 공유할 때 사용 제한을 유지하십시오.</string>
