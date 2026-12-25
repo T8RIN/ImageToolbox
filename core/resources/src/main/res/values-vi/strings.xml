@@ -10390,4 +10390,8 @@
     <string name="svg_analysis">Phân tích</string>
     <string name="svg_generation">Đang tạo</string>
     <string name="svg_generation_step">Bước %1$d</string>
+    <string name="project_history">Lịch sử dự án</string>
+    <string name="save_project_history">Tự động lưu dự án vào lịch sử</string>
+    <string name="delete_history_project">Xóa dự án này khỏi lịch sử?</string>
+    <string name="clear_project_history">Xóa tất cả dự án khỏi lịch sử này?</string>
 </resources>

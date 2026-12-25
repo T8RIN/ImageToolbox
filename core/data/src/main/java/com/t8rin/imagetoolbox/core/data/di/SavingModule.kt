@@ -18,11 +18,13 @@
 package com.t8rin.imagetoolbox.core.data.di
 
 import com.t8rin.imagetoolbox.core.data.history.AppHistoryRepositoryImpl
+import com.t8rin.imagetoolbox.core.data.history.ProjectHistoryRepositoryImpl
 import com.t8rin.imagetoolbox.core.data.saving.AndroidFileController
 import com.t8rin.imagetoolbox.core.data.saving.AndroidFilenameCreator
 import com.t8rin.imagetoolbox.core.data.saving.AndroidKeepAliveService
 import com.t8rin.imagetoolbox.core.data.saving.OriginalFileDeletionHelper
 import com.t8rin.imagetoolbox.core.domain.history.AppHistoryRepository
+import com.t8rin.imagetoolbox.core.domain.history.ProjectHistoryRepository
 import com.t8rin.imagetoolbox.core.domain.image.MetadataProvider
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.FileController.Companion.toMetadataProvider
@@ -68,6 +70,11 @@ internal interface SavingModule {
     fun history(
         impl: AppHistoryRepositoryImpl
     ): AppHistoryRepository
+
+    @Binds
+    fun projectHistory(
+        impl: ProjectHistoryRepositoryImpl
+    ): ProjectHistoryRepository
 
     companion object {
         @Singleton

@@ -10391,4 +10391,8 @@
     <string name="svg_analysis">Талдау</string>
     <string name="svg_generation">Жасалуда</string>
     <string name="svg_generation_step">Қадам %1$d</string>
+    <string name="project_history">Жоба тарихы</string>
+    <string name="save_project_history">Жобаларды тарихқа автоматты түрде сақтаңыз</string>
+    <string name="delete_history_project">Бұл жобаны тарихтан жою қажет пе?</string>
+    <string name="clear_project_history">Осы тарихтан барлық жобаларды жою қажет пе?</string>
 </resources>

@@ -10390,4 +10390,8 @@
     <string name="svg_analysis">分析中</string>
     <string name="svg_generation">生成中</string>
     <string name="svg_generation_step">ステップ %1$d</string>
+    <string name="project_history">プロジェクトの歴史</string>
+    <string name="save_project_history">プロジェクトを履歴に自動的に保存する</string>
+    <string name="delete_history_project">このプロジェクトを履歴から削除しますか?</string>
+    <string name="clear_project_history">この履歴からすべてのプロジェクトを削除しますか?</string>
 </resources>

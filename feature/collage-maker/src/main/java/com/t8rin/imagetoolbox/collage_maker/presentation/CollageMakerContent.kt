@@ -69,7 +69,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.dialogs.ResetDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBadge
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.scaleOnTap
-import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
+import com.t8rin.imagetoolbox.core.ui.widget.sheets.ProjectHistoryButton
 import com.t8rin.imagetoolbox.core.ui.widget.text.TopAppBarTitle
 import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
 import com.t8rin.imagetoolbox.core.utils.getString
@@ -235,9 +235,13 @@ fun CollageMakerContent(
             )
         },
         topAppBarPersistentActions = {
-            if (component.uris.isNullOrEmpty()) {
-                TopAppBarEmoji()
-            } else {
+            ProjectHistoryButton(
+                history = component.projectHistory,
+                mimeType = MimeType.CollageProject,
+                haveChanges = component.haveChanges,
+                onOpen = component::openProject
+            )
+            if (canShowScreenData) {
                 var showResetDialog by rememberSaveable {
                     mutableStateOf(false)
                 }

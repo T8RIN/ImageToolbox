@@ -18,18 +18,25 @@
 package com.t8rin.imagetoolbox.collage_maker.data
 
 import android.content.Context
+import androidx.compose.ui.graphics.Color
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
+import com.t8rin.collages.components.renderPreview
 import com.t8rin.collages.layout.CollageLayoutStore
 import com.t8rin.imagetoolbox.collage_maker.data.project.CollageProjectFile
 import com.t8rin.imagetoolbox.collage_maker.data.project.toFile
 import com.t8rin.imagetoolbox.collage_maker.data.project.toProject
 import com.t8rin.imagetoolbox.collage_maker.domain.CollageProject
 import com.t8rin.imagetoolbox.collage_maker.domain.CollageProjectRepository
+import com.t8rin.imagetoolbox.collage_maker.domain.CollageProjectSnapshot
+import com.t8rin.imagetoolbox.core.data.image.utils.createShader
+import com.t8rin.imagetoolbox.core.data.utils.PROJECT_PREVIEW_SIZE
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
+import com.t8rin.imagetoolbox.core.data.utils.putProjectPreview
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.json.JsonParser
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
+import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.createZip
 import com.t8rin.imagetoolbox.core.utils.extension
@@ -63,12 +70,14 @@ internal class AndroidCollageProjectRepository @Inject constructor(
         project: CollageProject
     ) = withContext(ioDispatcher) {
         val assets = linkedMapOf<String, Int>()
-        val projectFile = project.toFile(assets)
+        val preview = runSuspendCatching { project.current.renderPreview() }.getOrNull()
+        val projectFile = project.toFile(assets).copy(previewImageId = preview?.let { assets.size })
         val json = requireNotNull(jsonParser.toJson(projectFile, CollageProjectFile::class.java))
 
         destination.outputStream().createZip { zip ->
             zip.setLevel(Deflater.NO_COMPRESSION)
             zip.putEntry(ProjectEntry) { it.write(json.encodeToByteArray()) }
+            preview?.let { zip.putProjectPreview(it, "images/${projectFile.previewImageId}.png") }
             assets.forEach { [asset, index] ->
                 val uri = asset.toUri()
                 val extension = uri.filename(context)?.substringAfterLast('.', "")
@@ -83,6 +92,27 @@ internal class AndroidCollageProjectRepository @Inject constructor(
             }
         }
     }
+
+    private suspend fun CollageProjectSnapshot.renderPreview() = collageState?.renderPreview(
+        context = context,
+        size = PROJECT_PREVIEW_SIZE,
+        aspectRatio = aspectRatio.value,
+        backgroundColor = Color(backgroundColor),
+        backgroundShader = backgroundGradient?.let { gradient ->
+            { width, height -> gradient.createShader(width, height) }
+        },
+        spacing = params.spacing,
+        cornerRadius = params.cornerRadius,
+        outerPadding = params.outerPadding,
+        slotStyles = collageState.images.indices.map(params::slotStyle),
+        slotBorderShaders = collageState.images.indices.map { index ->
+            params.slotBorderGradient(index)?.let { gradient ->
+                { width, height -> gradient.createShader(width, height) }
+            }
+        },
+        transition = params.transition,
+        transitionWidth = params.transitionWidth
+    )
 
     override suspend fun open(uri: String): CollageProject {
         val directory = File(cacheDirectory, UUID.randomUUID().toString())
@@ -158,9 +188,9 @@ internal class AndroidCollageProjectRepository @Inject constructor(
         var total = 0L
         while (true) {
             currentCoroutineContext().ensureActive()
-            val count = read(buffer)
+            val count = withContext(ioDispatcher) { read(buffer) }
             if (count < 0) return total
-            output.write(buffer, 0, count)
+            withContext(ioDispatcher) { output.write(buffer, 0, count)}
             total += count
         }
     }

@@ -66,9 +66,11 @@ fun ToneCurvesEditOption(
     onDismiss: () -> Unit,
     useScaffold: Boolean,
     bitmap: Bitmap?,
-    onGetBitmap: (Bitmap) -> Unit,
+    onGetBitmap: ((Bitmap) -> Unit)? = null,
     editorState: ImageCurvesEditorState,
-    onResetState: () -> Unit
+    onResetState: () -> Unit,
+    onStateChange: ((ImageCurvesEditorState) -> Unit)? = null,
+    onApply: (() -> Unit)? = null
 ) {
     bitmap?.let {
         val scaffoldState = rememberBottomSheetScaffoldState()
@@ -144,7 +146,12 @@ fun ToneCurvesEditOption(
                         EnhancedIconButton(
                             containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                             onClick = {
-                                imageObtainingTrigger = true
+                                if (onApply == null) {
+                                    imageObtainingTrigger = true
+                                } else {
+                                    onApply()
+                                    onDismiss()
+                                }
                             },
                             enabled = !showOriginal
                         ) {
@@ -176,7 +183,7 @@ fun ToneCurvesEditOption(
                     imageObtainingTrigger = imageObtainingTrigger,
                     onImageObtained = {
                         imageObtainingTrigger = false
-                        onGetBitmap(it)
+                        onGetBitmap?.invoke(it)
                         onResetState()
                         onDismiss()
                     },
@@ -199,6 +206,7 @@ fun ToneCurvesEditOption(
                     onStateChange = {
                         currentEditorState = it
                         isDefault = it.isDefault()
+                        onStateChange?.invoke(it)
                     }
                 )
             }

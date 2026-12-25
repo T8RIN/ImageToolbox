@@ -10349,6 +10349,10 @@
     <string name="sd_negative_prompt">Негативный промпт</string>
     <string name="sd_guidance">Влияние промпта (CFG)</string>
     <string name="sd_outpaint">Расширение изображения</string>
+    <string name="project_history">История проектов</string>
+    <string name="save_project_history">Автоматически сохранять проекты в историю</string>
+    <string name="delete_history_project">Удалить этот проект из истории?</string>
+    <string name="clear_project_history">Удалить все проекты из этой истории?</string>
     <string name="sd_history">История генераций</string>
     <string name="sd_save_history">Автоматически сохранять изображения в историю</string>
     <string name="sd_delete_history_image">Удалить это изображение из истории?</string>

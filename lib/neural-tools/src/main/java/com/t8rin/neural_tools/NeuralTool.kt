@@ -23,11 +23,13 @@ abstract class NeuralTool {
     protected val context get() = application
 
     companion object {
-        internal lateinit var downloader: NeuralToolDownloader
-            private set
+        private var _downloader: NeuralToolDownloader? = null
+        internal val downloader: NeuralToolDownloader get() = checkNotNull(_downloader)
 
-        internal lateinit var application: Application
-            private set
+        private var _context: Application? = null
+        internal val application: Application
+            get() = _context
+                ?: throw NullPointerException("Call NeuralTool.init() in Application onCreate to use this feature")
 
         internal lateinit var useGpu: () -> Boolean
             private set
@@ -38,8 +40,8 @@ abstract class NeuralTool {
             downloader: NeuralToolDownloader
         ) {
             this.useGpu = useGpu
-            this.downloader = downloader
-            application = context
+            _downloader = downloader
+            _context = context
         }
     }
 }

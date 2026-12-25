@@ -27,6 +27,7 @@ internal const val CollageProjectVersion = 1
 
 internal data class CollageProjectFile(
     val version: Int = CollageProjectVersion,
+    val previewImageId: Int? = null,
     val current: CollageProjectSnapshotFile,
     val history: List<CollageProjectSnapshotFile> = emptyList(),
     val redoHistory: List<CollageProjectSnapshotFile> = emptyList()

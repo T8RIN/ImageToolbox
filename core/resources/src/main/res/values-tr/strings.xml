@@ -10391,4 +10391,8 @@
     <string name="svg_analysis">Analiz ediliyor</string>
     <string name="svg_generation">Üretiliyor</string>
     <string name="svg_generation_step">Adım %1$d</string>
+    <string name="project_history">Proje geçmişi</string>
+    <string name="save_project_history">Projeleri otomatik olarak tarihe kaydet</string>
+    <string name="delete_history_project">Bu proje geçmişten silinsin mi?</string>
+    <string name="clear_project_history">Bu geçmişteki tüm projeler silinsin mi?</string>
 </resources>

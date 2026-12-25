@@ -21,9 +21,11 @@ import android.content.Context
 import android.graphics.Bitmap
 import androidx.core.net.toUri
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
+import com.t8rin.imagetoolbox.core.data.utils.putProjectPreview
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.json.JsonParser
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
+import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.createZip
 import com.t8rin.imagetoolbox.core.utils.putEntry
@@ -76,18 +78,27 @@ internal class AndroidMarkupLayersApplier @Inject constructor(
         destination: Writeable,
         project: MarkupProject
     ) = withContext(ioDispatcher) {
-        writeProjectArchive(
-            destination = destination,
-            archive = project.toArchive()
-        )
+        val archive = project.toArchive()
+        val preview = runSuspendCatching { renderer.renderPreview(project) }.getOrNull()
+        destination.outputStream().createZip { zip ->
+            zip.putEntry(MarkupProjectJsonEntry) {
+                it.write(archive.projectJson.toByteArray())
+            }
+            preview?.let { zip.putProjectPreview(it) }
+            archive.assets.forEach { asset ->
+                zip.putEntry(asset.entryName) { entry ->
+                    openSourceStream(asset.source)?.use { input ->
+                        input.copyTo(entry)
+                    }
+                }
+            }
+        }
     }
 
     override suspend fun openProject(uri: String): MarkupProjectResult = withContext(ioDispatcher) {
-        clearProjectCache()
-        try {
-            val extractionDir =
-                File(projectCacheRoot, UUID.randomUUID().toString()).apply(File::mkdirs)
-
+        val extractionDir = File(projectCacheRoot, UUID.randomUUID().toString())
+        val result = try {
+            extractionDir.mkdirs()
             val loadResult = loadProjectFile(
                 uri = uri,
                 extractionDir = extractionDir
@@ -101,7 +112,6 @@ internal class AndroidMarkupLayersApplier @Inject constructor(
                 )
             }
         } catch (t: Throwable) {
-            clearProjectCache()
             if (t is ZipException) {
                 invalidArchiveError()
             } else {
@@ -112,6 +122,15 @@ internal class AndroidMarkupLayersApplier @Inject constructor(
                 )
             }
         }
+
+        if (result is MarkupProjectResult.Success) {
+            projectCacheRoot.listFiles().orEmpty()
+                .filterNot { it == extractionDir }
+                .forEach(File::deleteRecursively)
+        } else {
+            extractionDir.deleteRecursively()
+        }
+        result
     }
 
     override fun clearProjectCache() {
@@ -167,24 +186,6 @@ internal class AndroidMarkupLayersApplier @Inject constructor(
         return MarkupProjectResult.Error.InvalidArchive(
             message = context.getString(R.string.markup_project_open_failed)
         )
-    }
-
-    private fun writeProjectArchive(
-        destination: Writeable,
-        archive: ProjectArchive
-    ) {
-        destination.outputStream().createZip { zip ->
-            zip.putEntry(MarkupProjectJsonEntry) {
-                it.write(archive.projectJson.toByteArray())
-            }
-            archive.assets.forEach { asset ->
-                zip.putEntry(asset.entryName) { entry ->
-                    openSourceStream(asset.source)?.use { input ->
-                        input.copyTo(entry)
-                    }
-                }
-            }
-        }
     }
 
     private fun extractProjectArchive(

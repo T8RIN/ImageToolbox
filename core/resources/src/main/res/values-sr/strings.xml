@@ -10392,4 +10392,8 @@
     <string name="svg_analysis">Анализирање</string>
     <string name="svg_generation">Генерисање</string>
     <string name="svg_generation_step">Корак %1$d</string>
+    <string name="project_history">Историја пројекта</string>
+    <string name="save_project_history">Аутоматски сачувајте пројекте у историји</string>
+    <string name="delete_history_project">Желите ли да избришете овај пројекат из историје?</string>
+    <string name="clear_project_history">Желите ли да избришете све пројекте из ове историје?</string>
 </resources>

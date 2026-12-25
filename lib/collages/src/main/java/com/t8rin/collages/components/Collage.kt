@@ -17,10 +17,12 @@
 
 package com.t8rin.collages.components
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Shader
 import android.graphics.drawable.Drawable
 import android.net.Uri
+import android.view.View.MeasureSpec
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -52,6 +54,8 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.zIndex
+import androidx.core.view.drawToBitmap
+import com.t8rin.collages.geometry.collageOutputDimensions
 import com.t8rin.collages.gesture.CollageTouchDispatcher
 import com.t8rin.collages.layout.CollageLayoutStore
 import com.t8rin.collages.model.CollageSlotStyle
@@ -60,6 +64,9 @@ import com.t8rin.collages.model.CollageTransition
 import com.t8rin.collages.model.CollageType
 import com.t8rin.collages.view.FramePhotoLayout
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -324,6 +331,57 @@ fun Collage(
                 }
             }
         }
+    }
+}
+
+suspend fun CollageState.renderPreview(
+    context: Context,
+    size: Int,
+    aspectRatio: Float,
+    backgroundColor: Color,
+    backgroundShader: ((Float, Float) -> Shader)?,
+    spacing: Float,
+    cornerRadius: Float,
+    outerPadding: Float,
+    slotStyles: List<CollageSlotStyle>,
+    slotBorderShaders: List<((Float, Float) -> Shader)?>,
+    transition: CollageTransition,
+    transitionWidth: Float
+): Bitmap? = withContext(Dispatchers.Main.immediate) {
+    val layout = CollageLayoutStore.getLayout(layoutId, layoutParams, design)?.layout
+        ?: return@withContext null
+    val [width, height] = collageOutputDimensions(
+        sourceSize = size,
+        aspectRatio = aspectRatio,
+        scale = 1f,
+        maxPixels = size.toLong() * size
+    )
+    val scale = min(width, height) / 1000f
+    val view = FramePhotoLayout(context, layout.photoItemList, maxImageZoom = 16f)
+    try {
+        view.setStateListeners(layoutId, null, null)
+        view.setBackgroundColor(backgroundColor)
+        view.setBackgroundShader(backgroundShader)
+        view.outerPadding = outerPadding * scale
+        view.slotStyles = slotStyles
+        view.slotBorderShaders = slotBorderShaders
+        view.setTransition(transition, transitionWidth)
+        view.build(width, height, spacing * scale, cornerRadius * scale)
+        view.setSpace(spacing * scale, cornerRadius * scale)
+        view.restoreState(this@renderPreview)
+        if (!view.imagesReady) {
+            val ready = CompletableDeferred<Unit>()
+            view.onImagesLoaded = { ready.complete(Unit) }
+            ready.await()
+        }
+        view.measure(
+            MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY),
+            MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY)
+        )
+        view.layout(0, 0, width, height)
+        view.drawToBitmap()
+    } finally {
+        view.release()
     }
 }
 

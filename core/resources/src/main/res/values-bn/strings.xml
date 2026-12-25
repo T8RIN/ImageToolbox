@@ -10391,4 +10391,8 @@
     <string name="svg_analysis">বিশ্লেষণ করছে</string>
     <string name="svg_generation">উৎপন্ন হচ্ছে</string>
     <string name="svg_generation_step">ধাপ %1$d</string>
+    <string name="project_history">প্রকল্পের ইতিহাস</string>
+    <string name="save_project_history">স্বয়ংক্রিয়ভাবে ইতিহাসে প্রকল্প সংরক্ষণ করুন</string>
+    <string name="delete_history_project">ইতিহাস থেকে এই প্রকল্প মুছে ফেলবেন?</string>
+    <string name="clear_project_history">এই ইতিহাস থেকে সব প্রকল্প মুছে ফেলবেন?</string>
 </resources>

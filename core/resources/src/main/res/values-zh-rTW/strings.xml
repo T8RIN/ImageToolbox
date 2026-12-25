@@ -10390,4 +10390,8 @@
     <string name="svg_analysis">分析中</string>
     <string name="svg_generation">產生</string>
     <string name="svg_generation_step">步驟 %1$d</string>
+    <string name="project_history">專案歷史</string>
+    <string name="save_project_history">自動將項目儲存到歷史記錄</string>
+    <string name="delete_history_project">從歷史記錄中刪除該項目嗎？</string>
+    <string name="clear_project_history">從該歷史記錄中刪除所有項目嗎？</string>
 </resources>

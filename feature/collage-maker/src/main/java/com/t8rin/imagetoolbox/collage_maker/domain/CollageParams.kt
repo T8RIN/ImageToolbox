@@ -38,14 +38,20 @@ data class CollageParams(
     val transition: CollageTransition = CollageTransition.None,
     val transitionWidth: Float = 20f
 ) {
-    fun swapPhotos(first: Int, second: Int, imageCount: Int): CollageParams {
-        if (first !in 0 until imageCount || second !in 0 until imageCount || first == second) return this
-        val defaultStyle = CollageSlotStyle(
+    fun slotStyle(index: Int): CollageSlotStyle = slotStyles.getOrNull(index)
+        ?: CollageSlotStyle(
             borderWidth = borderWidth,
             borderColor = borderColor,
             shadowRadius = shadowRadius,
             shadowColor = shadowColor
         )
+
+    fun slotBorderGradient(index: Int): GradientFill? =
+        if (index in slotBorderGradients.indices) slotBorderGradients[index]
+        else borderGradient
+
+    fun swapPhotos(first: Int, second: Int, imageCount: Int): CollageParams {
+        if (first !in 0 until imageCount || second !in 0 until imageCount || first == second) return this
         val indices = List(imageCount) { index ->
             when (index) {
                 first -> second
@@ -54,10 +60,8 @@ data class CollageParams(
             }
         }
         return copy(
-            slotStyles = indices.map { slotStyles.getOrNull(it) ?: defaultStyle },
-            slotBorderGradients = indices.map {
-                if (it in slotBorderGradients.indices) slotBorderGradients[it] else borderGradient
-            }
+            slotStyles = indices.map(::slotStyle),
+            slotBorderGradients = indices.map(::slotBorderGradient)
         )
     }
 }

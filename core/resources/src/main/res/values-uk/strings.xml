@@ -10393,4 +10393,8 @@
     <string name="svg_analysis">Аналізуючи</string>
     <string name="svg_generation">Генерація</string>
     <string name="svg_generation_step">Крок %1$d</string>
+    <string name="project_history">Історія проекту</string>
+    <string name="save_project_history">Автоматичне збереження проектів в історію</string>
+    <string name="delete_history_project">Видалити цей проект з історії?</string>
+    <string name="clear_project_history">Видалити всі проекти з цієї історії?</string>
 </resources>

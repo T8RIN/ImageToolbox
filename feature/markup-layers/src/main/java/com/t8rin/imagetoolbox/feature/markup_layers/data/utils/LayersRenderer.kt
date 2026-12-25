@@ -47,10 +47,13 @@ import androidx.core.graphics.withSave
 import coil3.ImageLoader
 import coil3.request.ImageRequest
 import coil3.request.allowHardware
+import coil3.size.Scale
 import coil3.toBitmap
 import com.t8rin.imagetoolbox.core.data.image.utils.createShader
+import com.t8rin.imagetoolbox.core.data.image.utils.drawBackground
 import com.t8rin.imagetoolbox.core.data.image.utils.static
 import com.t8rin.imagetoolbox.core.data.image.utils.toPaint
+import com.t8rin.imagetoolbox.core.data.utils.PROJECT_PREVIEW_SIZE
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.model.BlendingMode
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
@@ -58,6 +61,10 @@ import com.t8rin.imagetoolbox.core.settings.presentation.model.asUi
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerType
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupLayer
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupProject
+import com.t8rin.imagetoolbox.feature.markup_layers.domain.ProjectBackground
+import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.asUi
+import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.flattenToDomain
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -74,6 +81,29 @@ internal class LayersRenderer @Inject constructor(
     private val imageLoader: ImageLoader,
     dispatchersHolder: DispatchersHolder
 ) : DispatchersHolder by dispatchersHolder {
+
+    suspend fun renderPreview(project: MarkupProject): Bitmap? {
+        val image = when (val background = project.background) {
+            is ProjectBackground.Image -> loadPictureBitmap(background.uri, PROJECT_PREVIEW_SIZE)
+            is ProjectBackground.Color -> {
+                val scale =
+                    PROJECT_PREVIEW_SIZE.toFloat() / maxOf(background.width, background.height)
+                createBitmap(
+                    (background.width * scale).roundToInt().coerceAtLeast(1),
+                    (background.height * scale).roundToInt().coerceAtLeast(1)
+                ).applyCanvas { drawBackground(background.color, background.gradient) }
+            }
+
+            ProjectBackground.None -> null
+        } ?: return null
+
+        return render(
+            backgroundImage = image,
+            layers = project.layers.flatMap {
+                if (it.groupedLayers.isEmpty()) listOf(it) else it.asUi().flattenToDomain()
+            }
+        )
+    }
 
     suspend fun render(
         backgroundImage: Bitmap,
@@ -281,13 +311,15 @@ internal class LayersRenderer @Inject constructor(
     }
 
     private suspend fun loadPictureBitmap(
-        imageData: Any
+        imageData: Any,
+        size: Int = 1600
     ): Bitmap? = imageLoader.execute(
             ImageRequest.Builder(appContext)
                 .data(imageData)
                 .static()
                 .allowHardware(false)
-                .size(1600)
+                .size(size)
+                .scale(Scale.FIT)
                 .build()
     ).image?.toBitmap()
 

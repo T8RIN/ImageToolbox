@@ -10393,4 +10393,8 @@
     <string name="svg_analysis">מנתח</string>
     <string name="svg_generation">יוצר</string>
     <string name="svg_generation_step">שלב %1$d</string>
+    <string name="project_history">היסטוריית הפרויקט</string>
+    <string name="save_project_history">שמור פרויקטים באופן אוטומטי בהיסטוריה</string>
+    <string name="delete_history_project">למחוק את הפרויקט הזה מההיסטוריה?</string>
+    <string name="clear_project_history">למחוק את כל הפרויקטים מההיסטוריה הזו?</string>
 </resources>

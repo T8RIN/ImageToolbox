@@ -29,6 +29,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.DeleteSweep
@@ -37,8 +38,8 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.Clipboard
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.ShareButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
-import com.t8rin.imagetoolbox.core.ui.widget.other.TopAppBarEmoji
 import com.t8rin.imagetoolbox.core.ui.widget.sheets.ProcessImagesPreferenceSheet
+import com.t8rin.imagetoolbox.core.ui.widget.sheets.ProjectHistoryButton
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.BackgroundBehavior
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.screenLogic.MarkupLayersComponent
 import kotlinx.coroutines.launch
@@ -52,8 +53,13 @@ internal fun MarkupLayersTopAppBarActions(
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
 
-    if (component.backgroundBehavior == BackgroundBehavior.None) TopAppBarEmoji()
-    else {
+    ProjectHistoryButton(
+        history = component.projectHistory,
+        mimeType = MimeType.MarkupProject,
+        haveChanges = component.haveChanges,
+        onOpen = component::setUri
+    )
+    if (component.backgroundBehavior != BackgroundBehavior.None) {
         if (isPortrait) {
             EnhancedIconButton(
                 onClick = {

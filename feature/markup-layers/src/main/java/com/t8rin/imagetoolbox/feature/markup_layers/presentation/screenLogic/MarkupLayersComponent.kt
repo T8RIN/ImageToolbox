@@ -25,6 +25,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.applyCanvas
@@ -32,30 +33,43 @@ import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.childContext
+import com.arkivanov.essenty.lifecycle.doOnDestroy
 import com.t8rin.imagetoolbox.core.data.image.utils.drawBackground
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
+import com.t8rin.imagetoolbox.core.domain.history.ProjectHistoryRepository
 import com.t8rin.imagetoolbox.core.domain.image.ImageCompressor
 import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
 import com.t8rin.imagetoolbox.core.domain.image.ImageScaler
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
+import com.t8rin.imagetoolbox.core.domain.image.ImageTransformer
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.model.GradientFill
+import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.filters.domain.FilterProvider
-import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
+import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
+import com.t8rin.imagetoolbox.core.filters.domain.model.FilterValues
+import com.t8rin.imagetoolbox.core.filters.domain.model.createFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterTemplateCreationSheetComponent
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters.AddFiltersSheetComponent
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
+import com.t8rin.imagetoolbox.core.ui.utils.ProjectHistory
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.HelperGridParams
 import com.t8rin.imagetoolbox.core.utils.filename
+import com.t8rin.imagetoolbox.feature.draw.domain.DrawBehavior
+import com.t8rin.imagetoolbox.feature.draw.domain.ImageDrawApplier
+import com.t8rin.imagetoolbox.feature.erase_background.domain.AutoBackgroundRemover
+import com.t8rin.imagetoolbox.feature.erase_background.domain.model.BgModelType
 import com.t8rin.imagetoolbox.feature.markup_layers.data.project.MarkupProjectExtension
 import com.t8rin.imagetoolbox.feature.markup_layers.data.project.isMarkupProject
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerType
@@ -68,6 +82,7 @@ import com.t8rin.imagetoolbox.feature.markup_layers.domain.MarkupProjectResult
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.ProjectBackground
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.asLayer
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.EditBoxState
+import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.ImageLayerTool
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.BackgroundBehavior
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.UiMarkupLayer
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.UiMarkupLayerSnapshot
@@ -103,21 +118,34 @@ class MarkupLayersComponent @AssistedInject internal constructor(
     @Assisted val onNavigate: (Screen) -> Unit,
     dispatchersHolder: DispatchersHolder,
     private val fileController: FileController,
+    projectHistoryRepository: ProjectHistoryRepository,
     private val imageCompressor: ImageCompressor<Bitmap>,
     private val imageGetter: ImageGetter<Bitmap>,
     private val imageScaler: ImageScaler<Bitmap>,
     private val shareProvider: ImageShareProvider<Bitmap>,
     private val markupLayersApplier: MarkupLayersApplier<Bitmap>,
+    private val imageTransformer: ImageTransformer<Bitmap>,
+    private val imageDrawApplier: ImageDrawApplier<Bitmap, Path, Color>,
+    private val settingsManager: SettingsManager,
+    internal val autoBackgroundRemover: AutoBackgroundRemover<Bitmap>,
     private val filterProvider: FilterProvider<Bitmap>,
     addFiltersSheetComponentFactory: AddFiltersSheetComponent.Factory,
     filterTemplateCreationSheetComponentFactory: FilterTemplateCreationSheetComponent.Factory,
 ) : BaseComponent(dispatchersHolder, componentContext) {
 
     init {
+        doOnDestroy { autoBackgroundRemover.cleanup() }
         debounce {
             initialUri?.let(::setUri)
         }
     }
+
+    internal val projectHistory = ProjectHistory(
+        extension = MarkupProjectExtension,
+        repository = projectHistoryRepository,
+        fileController = fileController,
+        scope = componentScope
+    )
 
     internal val addFiltersSheetComponent by lazy {
         addFiltersSheetComponentFactory(componentContext.childContext("addFiltersMarkup"))
@@ -125,6 +153,40 @@ class MarkupLayersComponent @AssistedInject internal constructor(
 
     internal val filterTemplateCreationSheetComponent by lazy {
         filterTemplateCreationSheetComponentFactory(componentContext.childContext("filterTemplateMarkup"))
+    }
+
+    private val _imageEditor = mutableStateOf<ImageLayerEditor?>(null)
+    internal val imageEditor by _imageEditor
+
+    private var imageEditorJob: Job? by smartJob()
+
+    internal fun openImageEditor(layerId: Long, tool: ImageLayerTool) {
+        _imageEditor.value = ImageLayerEditor(
+            layerId = layerId,
+            tool = tool,
+            settings = settingsManager.settingsState.value
+        )
+    }
+
+    internal fun closeImageEditor() {
+        imageEditorJob = null
+        _imageEditor.value = null
+    }
+
+    internal fun detectDrawFaces(bitmap: Bitmap, useYuNet: Boolean) {
+        val editor = imageEditor ?: return
+        if (editor.isDetectingFaces) return
+
+        imageEditorJob = componentScope.launch {
+            editor.detectFaces(bitmap, useYuNet, defaultDispatcher)
+        }
+    }
+
+    private val _helperGridParams = fileController.savable(componentScope, HelperGridParams())
+    internal val helperGridParams by _helperGridParams
+
+    internal fun updateHelperGridParams(params: HelperGridParams) {
+        _helperGridParams.set(params)
     }
 
     private var _params by fileController.savable(
@@ -627,21 +689,18 @@ class MarkupLayersComponent @AssistedInject internal constructor(
     }
 
     fun saveProject(uri: Uri) {
+        finalizePendingHistoryTransaction()
+        val project = createProject()
+        _isSaving.value = true
         savingJob = trackProgress {
-            _isSaving.value = true
-            finalizePendingHistoryTransaction()
-
-            fileController.writeBytes(uri.toString()) { output ->
-                markupLayersApplier.saveProject(
-                    destination = output,
-                    project = createProject()
-                )
-            }.onSuccess {
-                registerSave()
-                AppToastHost.showConfetti()
-            }.let(::parseSaveResult)
-
-            _isSaving.value = false
+            try {
+                val result = projectHistory.saveProject(uri) { output ->
+                    markupLayersApplier.saveProject(output, project)
+                }
+                parseSaveResult(result.onSuccess(::registerSave))
+            } finally {
+                _isSaving.value = false
+            }
         }
     }
 
@@ -733,6 +792,7 @@ class MarkupLayersComponent @AssistedInject internal constructor(
     }
 
     override fun resetState() {
+        closeImageEditor()
         markupLayersApplier.clearProjectCache()
         _bitmap.value = null
         _backgroundBehavior.update {
@@ -823,47 +883,124 @@ class MarkupLayersComponent @AssistedInject internal constructor(
     internal suspend fun loadImage(uri: Uri): Bitmap? = imageGetter.getImage(data = uri)
 
     internal suspend fun loadImagePreview(uri: Uri): Bitmap? = imageScaler.scaleUntilCanShow(
-        imageGetter.getImage(
-            uri = uri.toString(),
-            originalSize = false,
-            onFailure = AppToastHost::showFailureToast
-        )?.image
+        imageGetter.getImage(data = uri, size = 1600)
     )
 
-    internal fun mapFilters(filters: List<UiFilter<*>>) =
+    internal suspend fun filter(
+        bitmap: Bitmap,
+        filters: List<Filter<*>>
+    ): Bitmap? = imageTransformer.transform(
+        image = bitmap,
+        transformations = mapFilters(filters),
+        size = IntegerSize(bitmap.width, bitmap.height)
+    )
+
+    internal fun mapFilters(filters: List<Filter<*>>) =
         filters.map { filterProvider.filterToTransformation(it) }
 
     internal fun editImageLayer(
         layer: UiMarkupLayer,
-        uri: Uri,
-        filters: List<UiFilter<*>> = emptyList()
+        uri: Uri
     ) {
-        if (layer.isBackground) return
+        val index = layers.indexOfFirst { it.id == layer.id }
+        val current = layers.getOrNull(index) ?: return
+        if (current.isBackground) return
+        val type = current.type as? LayerType.Picture.Image ?: return
+        updateLayerAt(index, current.copy(type = type.withEditedImage(uri)))
+    }
 
+    internal fun applyImageLayerDrawing(layer: UiMarkupLayer) {
+        val paths = imageEditor?.paths ?: return
+        cacheImageLayer(layer) { uri ->
+            imageDrawApplier.applyDrawToImage(
+                drawBehavior = DrawBehavior.Image(orientation = 0),
+                pathPaints = paths,
+                imageUri = uri
+            )
+        }
+    }
+
+    internal fun applyImageLayerFilters(layer: UiMarkupLayer) {
+        val editor = imageEditor ?: return
+        val filters = if (editor.tool == ImageLayerTool.Curves) {
+            if (editor.curves.isDefault()) return
+            listOf(
+                createFilter<Filter.ToneCurves.Value, Filter.ToneCurves>(
+                    FilterValues.toneCurves(editor.curves.controlPoints)
+                )
+            )
+        } else editor.filters
+        if (filters.isEmpty()) return
+
+        cacheImageLayer(layer) { uri ->
+            imageGetter.getImageWithTransformations(
+                data = uri,
+                transformations = mapFilters(filters),
+                size = null
+            )
+        }
+    }
+
+    private suspend fun ImageLayerEditor.getErasedBitmap(uri: String): Bitmap? {
+        val image = autoErasedBitmap ?: imageGetter.getImage(data = uri) ?: return null
+        if (paths.isEmpty()) return image
+
+        return imageDrawApplier.applyEraseToImage(
+            pathPaints = paths,
+            image = image,
+            shaderSourceUri = uri
+        )
+    }
+
+    internal fun autoEraseImageLayer(
+        layer: UiMarkupLayer,
+        modelType: BgModelType,
+        refineEdges: Boolean
+    ) {
+        val editor = imageEditor ?: return
+        if (editor.isErasing) return
+        val type = layer.type as? LayerType.Picture.Image ?: return
+
+        imageEditorJob = componentScope.launch(defaultDispatcher) {
+            editor.autoEraseBackground(
+                modelType = modelType,
+                refineEdges = refineEdges,
+                remover = autoBackgroundRemover,
+                getImage = { editor.getErasedBitmap(type.imageData.toString()) }
+            )
+        }
+    }
+
+    internal fun applyImageLayerErasing(layer: UiMarkupLayer, trimImage: Boolean) {
+        val editor = imageEditor ?: return
+        cacheImageLayer(layer) { uri ->
+            val image = editor.getErasedBitmap(uri) ?: return@cacheImageLayer null
+            if (trimImage) autoBackgroundRemover.trimEmptyParts(image) else image
+        }
+    }
+
+    private fun cacheImageLayer(
+        layer: UiMarkupLayer,
+        getImage: suspend (String) -> Bitmap?
+    ) {
+        val type = layer.type as? LayerType.Picture.Image ?: return
         savingJob = trackProgress {
             _isSaving.value = true
             try {
-                val result = if (filters.isEmpty()) uri else {
-                    val image = imageGetter.getImageWithTransformations(
-                        data = uri,
-                        transformations = mapFilters(filters),
-                        size = null
-                    ) ?: return@trackProgress
+                val image = withContext(defaultDispatcher) {
+                    getImage(type.imageData.toString())
+                } ?: return@trackProgress
+                val uri = shareProvider.cacheImage(
+                    image = image,
+                    imageInfo = ImageInfo(
+                        imageFormat = ImageFormat.Png.Lossless,
+                        width = image.width,
+                        height = image.height
+                    )
+                )
+                    ?: return@trackProgress AppToastHost.showFailureToast(R.string.something_went_wrong)
 
-                    shareProvider.cacheImage(
-                        image = image,
-                        imageInfo = ImageInfo(
-                            imageFormat = ImageFormat.Png.Lossless,
-                            width = image.width,
-                            height = image.height
-                        )
-                    )?.toUri()
-                        ?: return@trackProgress AppToastHost.showFailureToast(R.string.something_went_wrong)
-                }
-                val index = layers.indexOfFirst { it.id == layer.id }
-                val current = layers.getOrNull(index) ?: return@trackProgress
-                val type = current.type as? LayerType.Picture.Image ?: return@trackProgress
-                updateLayerAt(index, current.copy(type = type.withEditedImage(result)))
+                editImageLayer(layer, uri.toUri())
             } finally {
                 _isSaving.value = false
             }

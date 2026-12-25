@@ -10391,4 +10391,8 @@
     <string name="svg_analysis">का विश्लेषण</string>
     <string name="svg_generation">उत्पादक</string>
     <string name="svg_generation_step">चरण %1$d</string>
+    <string name="project_history">परियोजना का इतिहास</string>
+    <string name="save_project_history">परियोजनाओं को स्वचालित रूप से इतिहास में सहेजें</string>
+    <string name="delete_history_project">इस प्रोजेक्ट को इतिहास से हटाएं?</string>
+    <string name="clear_project_history">इस इतिहास से सभी प्रोजेक्ट हटाएं?</string>
 </resources>

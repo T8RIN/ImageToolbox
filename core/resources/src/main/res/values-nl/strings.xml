@@ -10391,4 +10391,8 @@
     <string name="svg_analysis">Analyseren</string>
     <string name="svg_generation">Genereren</string>
     <string name="svg_generation_step">Stap %1$d</string>
+    <string name="project_history">Projectgeschiedenis</string>
+    <string name="save_project_history">Sla projecten automatisch op in de geschiedenis</string>
+    <string name="delete_history_project">Dit project uit de geschiedenis verwijderen?</string>
+    <string name="clear_project_history">Alle projecten uit deze geschiedenis verwijderen?</string>
 </resources>

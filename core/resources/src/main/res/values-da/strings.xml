@@ -10391,4 +10391,8 @@
     <string name="svg_analysis">Analyserer</string>
     <string name="svg_generation">Genererer</string>
     <string name="svg_generation_step">Trin %1$d</string>
+    <string name="project_history">Projektets historie</string>
+    <string name="save_project_history">Gem automatisk projekter i historikken</string>
+    <string name="delete_history_project">Vil du slette dette projekt fra historikken?</string>
+    <string name="clear_project_history">Vil du slette alle projekter fra denne historie?</string>
 </resources>

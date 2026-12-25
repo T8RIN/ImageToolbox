@@ -46,7 +46,7 @@ class LiteRtSession private constructor(
     val requestedThreads: Int,
     private val models: ModelFiles?,
     private val cacheWeights: Boolean = false
-) : Closeable {
+) : Closeable, NeuralTool() {
 
     constructor(file: File, checksum: String, threads: Int = 0) : this(
         file, checksum, threads, null
@@ -60,7 +60,6 @@ class LiteRtSession private constructor(
     ) : this(models.file(name), models.model(name).sha256, threads, models, cacheWeights)
 
     private val name = file.name
-    private val context = NeuralTool.application
     private val settings = context.getSharedPreferences("litert", Context.MODE_PRIVATE)
 
     private val isAiDetector = name.startsWith("ai_detector_")
@@ -362,7 +361,7 @@ class LiteRtSession private constructor(
         }
     }
 
-    companion object {
+    companion object : NeuralTool() {
         private const val TAG = "LiteRT"
         private const val QUANTIZED_DEPTH_FLAGS = 0x4B
 
@@ -428,7 +427,7 @@ class LiteRtSession private constructor(
         }
 
         private fun cacheDirectory(checksum: String) =
-            File(NeuralTool.application.codeCacheDir, "litert/$checksum")
+            File(context.codeCacheDir, "litert/$checksum")
 
         fun clearCache(checksum: String) {
             if (checksum.length == 64 && checksum.all { it in '0'..'9' || it in 'a'..'f' }) {
@@ -449,7 +448,9 @@ class LiteRtSession private constructor(
     }
 }
 
-internal class CpuModel private constructor(private val model: CompiledModel) : Closeable {
+internal class CpuModel private constructor(
+    private val model: CompiledModel
+) : Closeable {
     constructor(file: File, threads: Int) : this(
         CompiledModel.create(file.absolutePath, options(threads))
     )
@@ -462,8 +463,8 @@ internal class CpuModel private constructor(private val model: CompiledModel) : 
         )
     )
 
-    constructor(asset: String, threads: Int) : this(
-        CompiledModel.create(NeuralTool.application.assets, asset, options(threads))
+    constructor(asset: String, threads: Int, context: Context) : this(
+        CompiledModel.create(context.assets, asset, options(threads))
     )
 
     private val shapes = mutableMapOf<String, IntArray>()

@@ -10390,4 +10390,8 @@
     <string name="svg_analysis">กำลังวิเคราะห์</string>
     <string name="svg_generation">กำลังสร้าง</string>
     <string name="svg_generation_step">ขั้นตอนที่ %1$d</string>
+    <string name="project_history">ประวัติโครงการ</string>
+    <string name="save_project_history">บันทึกโครงการลงในประวัติโดยอัตโนมัติ</string>
+    <string name="delete_history_project">ลบโปรเจ็กต์นี้ออกจากประวัติใช่ไหม</string>
+    <string name="clear_project_history">ลบโปรเจ็กต์ทั้งหมดออกจากประวัตินี้ใช่ไหม</string>
 </resources>

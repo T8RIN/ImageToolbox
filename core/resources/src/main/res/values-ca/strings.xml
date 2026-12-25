@@ -10391,4 +10391,8 @@
     <string name="svg_analysis">Analitzant</string>
     <string name="svg_generation">Generant</string>
     <string name="svg_generation_step">Pas %1$d</string>
+    <string name="project_history">Història del projecte</string>
+    <string name="save_project_history">Desa automàticament els projectes a l\'historial</string>
+    <string name="delete_history_project">Vols suprimir aquest projecte de l\'historial?</string>
+    <string name="clear_project_history">Vols suprimir tots els projectes d\'aquest historial?</string>
 </resources>

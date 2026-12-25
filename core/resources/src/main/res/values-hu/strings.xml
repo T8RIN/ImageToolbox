@@ -10391,4 +10391,8 @@
     <string name="svg_analysis">Elemzés</string>
     <string name="svg_generation">Generálás</string>
     <string name="svg_generation_step">%1$d lépés</string>
+    <string name="project_history">Projekttörténet</string>
+    <string name="save_project_history">Projektek automatikus mentése az előzményekbe</string>
+    <string name="delete_history_project">Törli ezt a projektet az előzményekből?</string>
+    <string name="clear_project_history">Törli az összes projektet ebből az előzményből?</string>
 </resources>

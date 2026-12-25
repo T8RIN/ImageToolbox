@@ -10395,4 +10395,8 @@
     <string name="svg_analysis">تحليل</string>
     <string name="svg_generation">توليد</string>
     <string name="svg_generation_step">الخطوة %1$d</string>
+    <string name="project_history">تاريخ المشروع</string>
+    <string name="save_project_history">حفظ المشاريع تلقائيا إلى التاريخ</string>
+    <string name="delete_history_project">هل تريد حذف هذا المشروع من السجل؟</string>
+    <string name="clear_project_history">هل تريد حذف جميع المشاريع من هذا السجل؟</string>
 </resources>

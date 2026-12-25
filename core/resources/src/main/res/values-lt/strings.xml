@@ -10393,4 +10393,8 @@
     <string name="svg_analysis">Analizuojant</string>
     <string name="svg_generation">Generavimas</string>
     <string name="svg_generation_step">%1$d veiksmas</string>
+    <string name="project_history">Projekto istorija</string>
+    <string name="save_project_history">Automatiškai išsaugokite projektus istorijoje</string>
+    <string name="delete_history_project">Ištrinti šį projektą iš istorijos?</string>
+    <string name="clear_project_history">Ištrinti visus projektus iš šios istorijos?</string>
 </resources>

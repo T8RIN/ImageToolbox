@@ -44,6 +44,7 @@ import com.t8rin.imagetoolbox.collage_maker.domain.SavedCollageStyle
 import com.t8rin.imagetoolbox.collage_maker.domain.applyTo
 import com.t8rin.imagetoolbox.core.domain.COLLAGE_PROJECT_EXT
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
+import com.t8rin.imagetoolbox.core.domain.history.ProjectHistoryRepository
 import com.t8rin.imagetoolbox.core.domain.image.ImageCompressor
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
@@ -59,6 +60,7 @@ import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseHistoryComponent
+import com.t8rin.imagetoolbox.core.ui.utils.ProjectHistory
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
@@ -76,6 +78,7 @@ class CollageMakerComponent @AssistedInject internal constructor(
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
     private val fileController: FileController,
+    projectHistoryRepository: ProjectHistoryRepository,
     private val projectRepository: CollageProjectRepository,
     private val imageCompressor: ImageCompressor<Bitmap>,
     private val shareProvider: ImageShareProvider<Bitmap>,
@@ -85,6 +88,13 @@ class CollageMakerComponent @AssistedInject internal constructor(
     dispatchersHolder = dispatchersHolder,
     componentContext = componentContext
 ) {
+
+    internal val projectHistory = ProjectHistory(
+        extension = COLLAGE_PROJECT_EXT,
+        repository = projectHistoryRepository,
+        fileController = fileController,
+        scope = componentScope
+    )
 
     private val savedLibrary = fileController.savable(componentScope, CollageLibrary())
     val library get() = savedLibrary.get()
@@ -147,17 +157,9 @@ class CollageMakerComponent @AssistedInject internal constructor(
         backgroundGradient = style.gradient
     }
 
-    fun slotStyle(index: Int): CollageSlotStyle = params.slotStyles.getOrNull(index)
-        ?: CollageSlotStyle(
-            borderWidth = params.borderWidth,
-            borderColor = params.borderColor,
-            shadowRadius = params.shadowRadius,
-            shadowColor = params.shadowColor
-        )
+    fun slotStyle(index: Int): CollageSlotStyle = params.slotStyle(index)
 
-    fun slotBorderGradient(index: Int): GradientFill? =
-        if (index in params.slotBorderGradients.indices) params.slotBorderGradients[index]
-        else params.borderGradient
+    fun slotBorderGradient(index: Int): GradientFill? = params.slotBorderGradient(index)
 
     fun setSlotBorderGradient(index: Int, gradient: GradientFill?) {
         if (index !in uris.orEmpty().indices) return
@@ -397,12 +399,10 @@ class CollageMakerComponent @AssistedInject internal constructor(
         _isSaving.value = true
         savingJob = trackProgress {
             try {
-                fileController.writeBytes(uri.toString()) { output ->
+                val result = projectHistory.saveProject(uri) { output ->
                     projectRepository.save(output, project)
-                }.onSuccess {
-                    registerSave()
-                    AppToastHost.showConfetti()
-                }.let(::parseSaveResult)
+                }
+                parseSaveResult(result.onSuccess(::registerSave))
             } finally {
                 _isSaving.value = false
             }

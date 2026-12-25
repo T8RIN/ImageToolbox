@@ -10390,4 +10390,8 @@
     <string name="svg_analysis">Menganalisis</string>
     <string name="svg_generation">Menghasilkan</string>
     <string name="svg_generation_step">Langkah %1$d</string>
+    <string name="project_history">Sejarah proyek</string>
+    <string name="save_project_history">Secara otomatis menyimpan proyek ke riwayat</string>
+    <string name="delete_history_project">Hapus proyek ini dari riwayat?</string>
+    <string name="clear_project_history">Hapus semua proyek dari riwayat ini?</string>
 </resources>

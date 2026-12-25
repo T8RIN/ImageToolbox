@@ -10391,4 +10391,8 @@
     <string name="svg_analysis">విశ్లేషిస్తున్నారు</string>
     <string name="svg_generation">ఉత్పత్తి చేస్తోంది</string>
     <string name="svg_generation_step">దశ %1$d</string>
+    <string name="project_history">ప్రాజెక్ట్ చరిత్ర</string>
+    <string name="save_project_history">ప్రాజెక్ట్‌లను స్వయంచాలకంగా చరిత్రకు సేవ్ చేయండి</string>
+    <string name="delete_history_project">చరిత్ర నుండి ఈ ప్రాజెక్ట్‌ను తొలగించాలా?</string>
+    <string name="clear_project_history">ఈ చరిత్ర నుండి అన్ని ప్రాజెక్ట్‌లను తొలగించాలా?</string>
 </resources>

@@ -10392,4 +10392,8 @@
     <string name="svg_analysis">Analizând</string>
     <string name="svg_generation">Generarea</string>
     <string name="svg_generation_step">Pasul %1$d</string>
+    <string name="project_history">Istoricul proiectului</string>
+    <string name="save_project_history">Salvați automat proiectele în istoric</string>
+    <string name="delete_history_project">Ștergeți acest proiect din istoric?</string>
+    <string name="clear_project_history">Ștergeți toate proiectele din acest istoric?</string>
 </resources>

@@ -10391,4 +10391,8 @@
     <string name="svg_analysis">در حال تجزیه و تحلیل</string>
     <string name="svg_generation">در حال تولید</string>
     <string name="svg_generation_step">مرحله %1$d</string>
+    <string name="project_history">تاریخچه پروژه</string>
+    <string name="save_project_history">ذخیره خودکار پروژه ها در تاریخ</string>
+    <string name="delete_history_project">این پروژه از تاریخ حذف شود؟</string>
+    <string name="clear_project_history">همه پروژه‌ها از این سابقه حذف شوند؟</string>
 </resources>

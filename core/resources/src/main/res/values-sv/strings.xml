@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -14,7 +13,9 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  --><resources xmlns:tools="http://schemas.android.com/tools">
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">Något gick fel: %1$s</string>
     <string name="size">Storlek %1$s</string>
     <string name="loading">Laddar…</string>
@@ -10390,4 +10391,8 @@
     <string name="svg_analysis">Analyserar</string>
     <string name="svg_generation">Genererar</string>
     <string name="svg_generation_step">Steg %1$d</string>
+    <string name="project_history">Projektets historia</string>
+    <string name="save_project_history">Spara projekt automatiskt i historiken</string>
+    <string name="delete_history_project">Ta bort det här projektet från historiken?</string>
+    <string name="clear_project_history">Ta bort alla projekt från den här historiken?</string>
 </resources>

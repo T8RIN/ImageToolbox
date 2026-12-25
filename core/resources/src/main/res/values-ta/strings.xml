@@ -10391,4 +10391,8 @@
     <string name="svg_analysis">பகுப்பாய்வு செய்கிறது</string>
     <string name="svg_generation">உருவாக்குகிறது</string>
     <string name="svg_generation_step">படி %1$d</string>
+    <string name="project_history">திட்ட வரலாறு</string>
+    <string name="save_project_history">திட்டப்பணிகளை வரலாற்றில் தானாகவே சேமிக்கவும்</string>
+    <string name="delete_history_project">வரலாற்றிலிருந்து இந்தத் திட்டத்தை நீக்கவா?</string>
+    <string name="clear_project_history">இந்த வரலாற்றிலிருந்து எல்லா திட்டப்பணிகளையும் நீக்கவா?</string>
 </resources>

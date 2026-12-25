@@ -28,7 +28,11 @@ import java.io.Closeable
 
 class UltraFaceDetector : NeuralTool(), Closeable {
 
-    private val session = CpuModel("version-RFB-320.tflite", threads = 4)
+    private val session = CpuModel(
+        asset = "version-RFB-320.tflite",
+        threads = 4,
+        context = context
+    )
 
     suspend fun detect(image: Bitmap, minimumConfidence: Float = 0.7f): List<DetectedFace> {
         val resized = image.scale(320, 240)
@@ -65,7 +69,9 @@ class UltraFaceDetector : NeuralTool(), Closeable {
         val width = (minOf(a.right, b.right) - maxOf(a.left, b.left)).coerceAtLeast(0f)
         val height = (minOf(a.bottom, b.bottom) - maxOf(a.top, b.top)).coerceAtLeast(0f)
         val intersection = width * height
-        return intersection / (a.width() * a.height() + b.width() * b.height() - intersection).coerceAtLeast(1e-6f)
+        return intersection / (a.width() * a.height() + b.width() * b.height() - intersection).coerceAtLeast(
+            1e-6f
+        )
     }
 
     override fun close() = session.close()

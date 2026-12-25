@@ -10391,4 +10391,8 @@
     <string name="svg_analysis">Analüüsimine</string>
     <string name="svg_generation">Tekib</string>
     <string name="svg_generation_step">Samm %1$d</string>
+    <string name="project_history">Projekti ajalugu</string>
+    <string name="save_project_history">Salvestage projektid automaatselt ajalukku</string>
+    <string name="delete_history_project">Kas kustutada see projekt ajaloost?</string>
+    <string name="clear_project_history">Kas kustutada kõik projektid sellest ajaloost?</string>
 </resources>

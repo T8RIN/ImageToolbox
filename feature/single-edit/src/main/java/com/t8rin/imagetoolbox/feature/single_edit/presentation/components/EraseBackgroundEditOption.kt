@@ -89,6 +89,7 @@ import com.t8rin.imagetoolbox.feature.draw.presentation.components.DrawPathModeS
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.LineWidthSelector
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.UiPathPaint
 import com.t8rin.imagetoolbox.feature.erase_background.domain.AutoBackgroundRemover
+import com.t8rin.imagetoolbox.feature.erase_background.domain.model.BgModelType
 import com.t8rin.imagetoolbox.feature.erase_background.presentation.components.AutoEraseBackgroundCard
 import com.t8rin.imagetoolbox.feature.erase_background.presentation.components.BitmapEraser
 import com.t8rin.imagetoolbox.feature.erase_background.presentation.components.OriginalImagePreviewAlphaSelector
@@ -103,7 +104,7 @@ fun EraseBackgroundEditOption(
     onDismiss: () -> Unit,
     useScaffold: Boolean,
     bitmap: Bitmap?,
-    onGetBitmap: (Bitmap, Boolean) -> Unit,
+    onGetBitmap: ((Bitmap, Boolean) -> Unit)? = null,
     clearErasing: (Boolean) -> Unit,
     undo: () -> Unit,
     redo: () -> Unit,
@@ -116,6 +117,11 @@ fun EraseBackgroundEditOption(
     autoBackgroundRemover: AutoBackgroundRemover<Bitmap>,
     helperGridParams: HelperGridParams,
     onUpdateHelperGridParams: (HelperGridParams) -> Unit,
+    autoErasedBitmap: Bitmap? = null,
+    isErasing: Boolean = false,
+    onAutoErase: ((BgModelType, Boolean) -> Unit)? = null,
+    onResetAutoErase: (() -> Unit)? = null,
+    onApply: ((trimImage: Boolean) -> Unit)? = null
 ) {
     val scope = rememberCoroutineScope()
 
@@ -206,9 +212,10 @@ fun EraseBackgroundEditOption(
         var loading by remember { mutableStateOf(false) }
 
         var autoErased by remember { mutableStateOf(false) }
+        val hasChanges = paths.isNotEmpty() || autoErased || autoErasedBitmap != null
 
         FullscreenEditOption(
-            canGoBack = paths.isEmpty() && !autoErased,
+            canGoBack = !hasChanges,
             visible = visible,
             onDismiss = onDismiss,
             useScaffold = useScaffold,
@@ -228,6 +235,10 @@ fun EraseBackgroundEditOption(
                             scope.launch {
                                 scaffoldState?.bottomSheetState?.partialExpand()
                             }
+                            if (onAutoErase != null) {
+                                onAutoErase(modelType, refineEdges)
+                                return@AutoEraseBackgroundCard
+                            }
                             loading = true
                             autoBackgroundRemover.removeBackgroundFromImage(
                                 image = erasedBitmap,
@@ -246,7 +257,7 @@ fun EraseBackgroundEditOption(
                                 }
                             )
                         },
-                        onReset = {
+                        onReset = onResetAutoErase ?: {
                             bitmapState = bitmap
                             autoErased = true
                         }
@@ -336,13 +347,19 @@ fun EraseBackgroundEditOption(
                     navigationIcon = closeButton,
                     actions = {
                         AnimatedVisibility(
-                            visible = paths.isNotEmpty() || autoErased,
+                            visible = hasChanges,
                             enter = fadeIn() + scaleIn(),
                             exit = fadeOut() + scaleOut()
                         ) {
                             EnhancedIconButton(
                                 containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                                enabled = !isErasing,
                                 onClick = {
+                                    if (onApply != null) {
+                                        onApply(trimImage)
+                                        onDismiss()
+                                        return@EnhancedIconButton
+                                    }
                                     scope.launch {
                                         val trimmed = if (trimImage) {
                                             autoBackgroundRemover.trimEmptyParts(
@@ -352,7 +369,7 @@ fun EraseBackgroundEditOption(
                                             erasedBitmap
                                         }
 
-                                        onGetBitmap(
+                                        onGetBitmap?.invoke(
                                             trimmed,
                                             trimmed.width == erasedBitmap.width && trimmed.height == erasedBitmap.height
                                         )
@@ -378,10 +395,11 @@ fun EraseBackgroundEditOption(
             }
         ) {
             Box(contentAlignment = Alignment.Center) {
+                val image = autoErasedBitmap ?: bitmapState
                 AnimatedContent(
-                    targetState = remember(bitmapState) {
+                    targetState = remember(image) {
                         derivedStateOf {
-                            bitmapState.copy(Bitmap.Config.ARGB_8888, true).asImageBitmap()
+                            image.copy(Bitmap.Config.ARGB_8888, true).asImageBitmap()
                         }
                     }.value,
                     transitionSpec = { fadeIn() togetherWith fadeOut() }
@@ -415,7 +433,7 @@ fun EraseBackgroundEditOption(
                 }
 
                 AnimatedVisibility(
-                    visible = loading,
+                    visible = loading || isErasing,
                     modifier = Modifier.fillMaxSize(),
                     enter = fadeIn(),
                     exit = fadeOut()

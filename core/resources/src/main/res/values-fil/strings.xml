@@ -10391,4 +10391,8 @@
     <string name="svg_analysis">Pagsusuri</string>
     <string name="svg_generation">Bumubuo</string>
     <string name="svg_generation_step">Hakbang %1$d</string>
+    <string name="project_history">Kasaysayan ng proyekto</string>
+    <string name="save_project_history">Awtomatikong i-save ang mga proyekto sa kasaysayan</string>
+    <string name="delete_history_project">Tanggalin ang proyektong ito sa kasaysayan?</string>
+    <string name="clear_project_history">Tanggalin ang lahat ng proyekto mula sa kasaysayang ito?</string>
 </resources>

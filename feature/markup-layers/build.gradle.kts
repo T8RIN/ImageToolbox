@@ -26,6 +26,9 @@ android.namespace = "com.t8rin.imagetoolbox.feature.markup_layers"
 
 dependencies {
     implementation(projects.core.filters)
+    implementation(projects.feature.draw)
+    implementation(projects.feature.eraseBackground)
     implementation(projects.feature.singleEdit)
+    implementation(projects.lib.curves)
     implementation(projects.lib.cropper)
 }

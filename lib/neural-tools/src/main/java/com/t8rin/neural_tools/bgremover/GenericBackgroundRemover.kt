@@ -106,49 +106,50 @@ abstract class GenericBackgroundRemover(
         }
         cancellation?.throwIfCanceled()
 
-        val mask = IntArray(output.size) { index ->
-            val alpha = (output[index] * 255f).roundToInt().coerceIn(0, 255)
-            Color.argb(alpha, 255, 255, 255)
+        val mask = createBitmap(dstWidth, dstHeight)
+        val row = IntArray(dstWidth)
+        for (y in 0 until dstHeight) {
+            for (x in row.indices) {
+                val alpha = (output[y * dstWidth + x] * 255f).roundToInt().coerceIn(0, 255)
+                row[x] = Color.argb(alpha, 255, 255, 255)
+            }
+            mask.setPixels(row, 0, dstWidth, 0, y, dstWidth, 1)
         }
-        val maskPixels = if (dstWidth == image.width && dstHeight == image.height) {
+
+        val result = if (dstWidth == image.width && dstHeight == image.height) {
             mask
         } else {
-            val bitmap = Bitmap.createBitmap(mask, dstWidth, dstHeight, Bitmap.Config.ARGB_8888)
-            val resized = try {
+            try {
                 Aire.scale(
-                    bitmap = bitmap,
+                    bitmap = mask,
                     dstWidth = image.width,
                     dstHeight = image.height,
                     scaleMode = ResizeFunction.Bilinear,
                     colorSpace = ScaleColorSpace.SRGB
                 )
             } finally {
-                bitmap.recycle()
+                mask.recycle()
             }
-            try {
-                IntArray(image.width * image.height).also {
-                    resized.getPixels(it, 0, image.width, 0, 0, image.width, image.height)
+        }
+
+        try {
+            val colorsRow = IntArray(image.width)
+            val alphaRow = IntArray(image.width)
+            for (y in 0 until image.height) {
+                cancellation?.throwIfCanceled()
+                image.getPixels(colorsRow, 0, image.width, 0, y, image.width, 1)
+                result.getPixels(alphaRow, 0, image.width, 0, y, image.width, 1)
+                for (x in colorsRow.indices) {
+                    val alpha = Color.alpha(alphaRow[x])
+                    colorsRow[x] = (alpha shl 24) or (colorsRow[x] and 0x00ffffff)
                 }
-            } finally {
-                resized.recycle()
+                result.setPixels(colorsRow, 0, image.width, 0, y, image.width, 1)
             }
+            return result
+        } catch (error: Throwable) {
+            result.recycle()
+            throw error
         }
-
-        val pixels = IntArray(image.width * image.height)
-        image.getPixels(pixels, 0, image.width, 0, 0, image.width, image.height)
-
-        for (idx in pixels.indices) {
-            val alpha = Color.alpha(maskPixels[idx])
-            val src = pixels[idx]
-            pixels[idx] =
-                Color.argb(alpha, Color.red(src), Color.green(src), Color.blue(src))
-        }
-
-        val result = createBitmap(image.width, image.height)
-        result.setPixels(pixels, 0, image.width, 0, 0, image.width, image.height)
-        result.setHasAlpha(true)
-
-        return result
     }
 
     open fun startDownload(forced: Boolean = false): Flow<DownloadProgress> = channelFlow {

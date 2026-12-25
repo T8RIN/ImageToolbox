@@ -42,12 +42,12 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.scale
 import androidx.core.net.toUri
 import com.t8rin.cropper.model.AspectRatio
 import com.t8rin.cropper.model.OutlineType
@@ -55,25 +55,30 @@ import com.t8rin.cropper.model.RectCropShape
 import com.t8rin.cropper.settings.CropDefaults
 import com.t8rin.cropper.settings.CropOutlineProperty
 import com.t8rin.imagetoolbox.core.domain.model.DomainAspectRatio
-import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.resources.Icons
-import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.AutoFixHigh
 import com.t8rin.imagetoolbox.core.resources.icons.CropSmall
+import com.t8rin.imagetoolbox.core.resources.icons.Curve
+import com.t8rin.imagetoolbox.core.resources.icons.Draw
+import com.t8rin.imagetoolbox.core.resources.icons.Eraser
 import com.t8rin.imagetoolbox.core.resources.icons.RestartAlt
-import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.theme.mixedContainer
+import com.t8rin.imagetoolbox.core.ui.theme.onMixedContainer
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ImageSelector
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.LoadingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
-import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.utils.imageSize
 import com.t8rin.imagetoolbox.feature.markup_layers.domain.LayerType
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.UiMarkupLayer
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.screenLogic.MarkupLayersComponent
 import com.t8rin.imagetoolbox.feature.single_edit.presentation.components.CropEditOption
+import com.t8rin.imagetoolbox.feature.single_edit.presentation.components.DrawEditOption
+import com.t8rin.imagetoolbox.feature.single_edit.presentation.components.EraseBackgroundEditOption
 import com.t8rin.imagetoolbox.feature.single_edit.presentation.components.FilterEditOption
+import com.t8rin.imagetoolbox.feature.single_edit.presentation.components.ToneCurvesEditOption
 import com.t8rin.modalsheet.FullscreenPopup
 import kotlinx.coroutines.withContext
 
@@ -84,7 +89,6 @@ internal fun ImageLayerControls(
     onImageChange: (Any) -> Unit
 ) {
     val type = layer.type as? LayerType.Picture.Image ?: return
-    var option by rememberSaveable(layer.id) { mutableStateOf<Int?>(null) }
 
     val original = type.originalImageData
     Row(
@@ -124,29 +128,35 @@ internal fun ImageLayerControls(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(IntrinsicSize.Max),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+            .container(
+                shape = ShapeDefaults.bottom,
+                color = MaterialTheme.colorScheme.surface,
+                resultPadding = 8.dp
+            ),
+        horizontalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-        PreferenceItem(
-            title = stringResource(R.string.crop),
-            startIcon = Icons.Rounded.CropSmall,
-            onClick = { option = R.string.crop },
-            shape = ShapeDefaults.bottomStart,
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-        )
-        PreferenceItem(
-            title = stringResource(R.string.filters),
-            startIcon = Icons.Outlined.AutoFixHigh,
-            onClick = { option = R.string.filters },
-            shape = ShapeDefaults.bottomEnd,
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-        )
+        val tools = ImageLayerTool.entries
+        val center = ShapeDefaults.center
+        val edge = ShapeDefaults.mini
+        tools.forEachIndexed { index, tool ->
+            EnhancedIconButton(
+                modifier = Modifier.weight(1f),
+                onClick = { component.openImageEditor(layer.id, tool) },
+                shape = when (index) {
+                    0 -> center.copy(bottomStart = edge.bottomStart)
+                    tools.lastIndex -> center.copy(bottomEnd = edge.bottomEnd)
+                    else -> center
+                },
+                containerColor = MaterialTheme.colorScheme.mixedContainer,
+                contentColor = MaterialTheme.colorScheme.onMixedContainer,
+                forceMinimumInteractiveComponentSize = false
+            ) {
+                Icon(
+                    imageVector = tool.icon,
+                    contentDescription = null
+                )
+            }
+        }
     }
 
     val uri = remember(type.imageData) { type.imageData.toString().toUri() }
@@ -160,10 +170,11 @@ internal fun ImageLayerControls(
             }
         }
     }
-    val dismiss = { option = null }
+    val editor = component.imageEditor?.takeIf { it.layerId == layer.id }
+    val dismiss = component::closeImageEditor
     val visibility = remember { MutableTransitionState(false) }
-    visibility.targetState = option != null
-    if (option == null && visibility.isIdle && !visibility.currentState) return
+    visibility.targetState = editor != null
+    if (editor == null && visibility.isIdle && !visibility.currentState) return
 
     val isPortrait by isPortraitOrientationAsState()
     FullscreenPopup {
@@ -173,12 +184,12 @@ internal fun ImageLayerControls(
             enter = fadeIn(tween(400)),
             exit = fadeOut(tween(400))
         ) {
-            val action = remember { option }
+            val state = remember { editor } ?: return@AnimatedVisibility
             val source = remember { uri }
             val image by remember { preview }
             val [bitmap, size] = image ?: run {
                 LoadingDialog(
-                    visible = option != null,
+                    visible = editor != null,
                     onCancelLoading = dismiss,
                     isForSaving = false
                 )
@@ -188,8 +199,8 @@ internal fun ImageLayerControls(
                 LaunchedEffect(Unit) { dismiss() }
                 return@AnimatedVisibility
             }
-            when (action) {
-                R.string.crop -> ImageLayerCrop(
+            when (state.tool) {
+                ImageLayerTool.Crop -> ImageLayerCrop(
                     component = component,
                     uri = source,
                     bitmap = bitmap,
@@ -199,40 +210,95 @@ internal fun ImageLayerControls(
                     onCrop = { component.editImageLayer(layer, it) }
                 )
 
-                R.string.filters -> {
-                    var filters by remember { mutableStateOf(listOf<UiFilter<*>>()) }
-                    FilterEditOption(
-                        visible = true,
-                        autoOpenFilterSheet = visibility.currentState,
-                        onDismiss = dismiss,
-                        useScaffold = isPortrait,
-                        bitmap = bitmap,
-                        onGetBitmap = {
-                            if (filters.isNotEmpty()) component.editImageLayer(
-                                layer,
-                                source,
-                                filters
-                            )
-                        },
-                        onRequestMappingFilters = component::mapFilters,
-                        filterList = filters,
-                        updateOrder = { filters = it },
-                        updateFilter = { value, index ->
-                            filters = filters.toMutableList().apply {
-                                this[index] = runCatching { this[index].copy(value) }.getOrElse {
-                                    AppToastHost.showFailureToast(it)
-                                    this[index].newInstance()
-                                }
+                ImageLayerTool.Curves -> ToneCurvesEditOption(
+                    visible = true,
+                    onDismiss = dismiss,
+                    useScaffold = isPortrait,
+                    bitmap = bitmap,
+                    editorState = state.curves,
+                    onStateChange = state::updateCurves,
+                    onResetState = state::resetCurves,
+                    onApply = { component.applyImageLayerFilters(layer) }
+                )
+
+                ImageLayerTool.Filters -> FilterEditOption(
+                    visible = true,
+                    autoOpenFilterSheet = visibility.currentState,
+                    onDismiss = dismiss,
+                    useScaffold = isPortrait,
+                    bitmap = bitmap,
+                    onGetBitmap = { component.applyImageLayerFilters(layer) },
+                    onRequestMappingFilters = component::mapFilters,
+                    filterList = state.filters,
+                    updateOrder = state::updateFilters,
+                    updateFilter = state::updateFilter,
+                    removeAt = state::removeFilterAt,
+                    addFilter = state::addFilter,
+                    filterTemplateCreationSheetComponent = component.filterTemplateCreationSheetComponent,
+                    addFilterSheetComponent = component.addFiltersSheetComponent
+                )
+
+                ImageLayerTool.Draw -> DrawEditOption(
+                    visible = true,
+                    onDismiss = dismiss,
+                    useScaffold = isPortrait,
+                    bitmap = bitmap,
+                    onGetBitmap = { component.applyImageLayerDrawing(layer) },
+                    undo = state::undo,
+                    redo = state::redo,
+                    paths = state.paths,
+                    lastPaths = state.lastPaths,
+                    undonePaths = state.undonePaths,
+                    addPath = state::addPath,
+                    onRemovePath = state::removePath,
+                    onApplySpotHeal = state::applySpotHeal,
+                    drawMode = state.drawMode,
+                    onUpdateDrawMode = state::updateDrawMode,
+                    drawPathMode = state.drawPathMode,
+                    onUpdateDrawPathMode = state::updateDrawPathMode,
+                    drawLineStyle = state.drawLineStyle,
+                    onUpdateDrawLineStyle = state::updateDrawLineStyle,
+                    renderCache = state.drawRenderCache,
+                    isDetectingFaces = state.isDetectingFaces,
+                    onDetectFaces = component::detectDrawFaces,
+                    helperGridParams = component.helperGridParams,
+                    onUpdateHelperGridParams = component::updateHelperGridParams,
+                    onRequestFiltering = component::filter,
+                    addFiltersSheetComponent = component.addFiltersSheetComponent,
+                    filterTemplateCreationSheetComponent = component.filterTemplateCreationSheetComponent
+                )
+
+                ImageLayerTool.EraseBackground -> EraseBackgroundEditOption(
+                    visible = true,
+                    onDismiss = dismiss,
+                    useScaffold = isPortrait,
+                    bitmap = bitmap,
+                    onApply = { component.applyImageLayerErasing(layer, it) },
+                    autoErasedBitmap = state.autoErasedBitmap?.let { erased ->
+                        produceState<Bitmap?>(null, erased, bitmap) {
+                            value = withContext(component.defaultDispatcher) {
+                                erased.scale(bitmap.width, bitmap.height)
                             }
-                        },
-                        removeAt = { index ->
-                            filters = filters.toMutableList().apply { removeAt(index) }
-                        },
-                        addFilter = { filters = filters + it },
-                        filterTemplateCreationSheetComponent = component.filterTemplateCreationSheetComponent,
-                        addFilterSheetComponent = component.addFiltersSheetComponent
-                    )
-                }
+                        }.value
+                    },
+                    isErasing = state.isErasing,
+                    onAutoErase = { modelType, refineEdges ->
+                        component.autoEraseImageLayer(layer, modelType, refineEdges)
+                    },
+                    onResetAutoErase = state::resetAutoErasing,
+                    clearErasing = state::clearErasing,
+                    undo = state::undo,
+                    redo = state::redo,
+                    paths = state.paths,
+                    lastPaths = state.lastPaths,
+                    undonePaths = state.undonePaths,
+                    drawPathMode = state.drawPathMode,
+                    onUpdateDrawPathMode = state::updateDrawPathMode,
+                    addPath = state::addPath,
+                    autoBackgroundRemover = component.autoBackgroundRemover,
+                    helperGridParams = component.helperGridParams,
+                    onUpdateHelperGridParams = component::updateHelperGridParams
+                )
             }
         }
     }
@@ -282,4 +348,12 @@ private fun ImageLayerCrop(
         loadImage = component::loadImage,
         loadImagePreview = component::loadImagePreview
     )
+}
+
+internal enum class ImageLayerTool(val icon: ImageVector) {
+    Crop(Icons.Rounded.CropSmall),
+    Curves(Icons.Outlined.Curve),
+    Filters(Icons.Rounded.AutoFixHigh),
+    Draw(Icons.Rounded.Draw),
+    EraseBackground(Icons.Rounded.Eraser)
 }

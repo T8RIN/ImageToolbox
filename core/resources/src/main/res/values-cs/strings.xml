@@ -10393,4 +10393,8 @@
     <string name="svg_analysis">Analýza</string>
     <string name="svg_generation">Generování</string>
     <string name="svg_generation_step">Krok %1$d</string>
+    <string name="project_history">Historie projektu</string>
+    <string name="save_project_history">Automaticky ukládat projekty do historie</string>
+    <string name="delete_history_project">Smazat tento projekt z historie?</string>
+    <string name="clear_project_history">Smazat všechny projekty z této historie?</string>
 </resources>

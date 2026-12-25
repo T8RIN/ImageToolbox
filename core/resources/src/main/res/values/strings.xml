@@ -10393,6 +10393,10 @@
     <string name="sd_negative_prompt">Negative prompt</string>
     <string name="sd_guidance">Prompt guidance (CFG)</string>
     <string name="sd_outpaint">Extend image</string>
+    <string name="project_history">Project history</string>
+    <string name="save_project_history">Automatically save projects to history</string>
+    <string name="delete_history_project">Delete this project from history?</string>
+    <string name="clear_project_history">Delete all projects from this history?</string>
     <string name="sd_history">Generated images</string>
     <string name="sd_save_history">Automatically save generated images to history</string>
     <string name="sd_delete_history_image">Delete this image from history?</string>
