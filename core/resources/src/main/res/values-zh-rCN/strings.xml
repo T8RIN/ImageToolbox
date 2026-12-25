@@ -2411,7 +2411,7 @@
     <string name="help_category_image_editing_sub">调整大小、裁剪、过滤、删除背景、绘制图像和水印图像</string>
     <string name="help_category_files_metadata">文件和元数据</string>
     <string name="help_category_files_metadata_sub">转换格式、比较输出、保护隐私和控制文件名</string>
-    <string name="help_category_pdf_documents">PDF 和文档</string>
+    <string name="help_category_pdf_documents">PDF和文档</string>
     <string name="help_category_pdf_documents_sub">创建 PDF、扫描文档、OCR 页面并准备文件以供共享</string>
     <string name="help_category_text_data">文本，QR码和数据</string>
     <string name="help_category_text_data_sub">识别文本、扫描代码、Base64 编码、检查哈希值和打包文件</string>
@@ -2577,7 +2577,7 @@
     <string name="help_tip_format_conversion_title">转换图像格式</string>
     <string name="help_tip_format_conversion_subtitle">创建 JPEG、PNG、WebP、AVIF、JXL 和其他副本，无需手动编辑像素</string>
     <string name="help_tip_format_conversion_page_title">选择作业的格式</string>
-    <string name="help_tip_format_conversion_description">不同的格式更有利于照片、屏幕截图、透明度、压缩或兼容性。当您了解目标应用程序支持什么以及源是否包含您想要保留的 Alpha、动画或元数据时，转换是最安全的。</string>
+    <string name="help_tip_format_conversion_description">ImageToolbox 支持将图像导出为 JPEG/JPG、PNG、WebP、AVIF、HEIC/HEIF、JPEG XL、JPEG 2000、TIFF、BMP、QOI、ICO 和 GIF。专用解码器还可打开 SVG、PSD、DjVu、PDF 页面以及受支持的相机 RAW 文件。输入和输出格式不同：例如，能打开 PSD 并不意味着能保存分层 PSD 文件。PNG 和 WebP 会保留透明度；JPEG/JPG 不支持透明度。请根据兼容性、动画以及需要保留的元数据选择输出格式。</string>
     <string name="help_tip_format_conversion_step_1">使用 JPEG 来兼容照片，使用 PNG 来表示无损图像和 Alpha，使用 WebP 来进行紧凑共享。</string>
     <string name="help_tip_format_conversion_step_2">当格式支持时调整质量；较低的值会减小尺寸，但会增加伪影。</string>
     <string name="help_tip_format_conversion_step_3">保留原始文件，直到您验证转换后的文件在目标应用程序中正确打开。</string>
@@ -3399,7 +3399,7 @@
     <string name="texture_plasma">等离子体</string>
     <string name="texture_quilt">被子</string>
     <string name="texture_wood">木头</string>
-    <string name="grid_random">随机的</string>
+    <string name="grid_random">随机</string>
     <string name="grid_square">正方形</string>
     <string name="grid_hexagonal">六角形</string>
     <string name="grid_octagonal">八角形</string>
@@ -5090,7 +5090,7 @@
     <string name="jxl_type_merge">合并JXL</string>
     <string name="jxl_type_merge_sub">将多个动画 JXL 剪辑合并为一个动画</string>
     <string name="animation_clips_order">动画剪辑顺序</string>
-    <string name="palette_pdf">调色板 PDF</string>
+    <string name="palette_pdf">调色板PDF</string>
     <string name="palette_pdf_sub">在 PDF 联系表中排列调色板颜色和可选源图像</string>
     <string name="palette_pdf_include_image">包括源图像</string>
     <string name="palette_pdf_include_image_sub">将源图像放置在第一页的颜色网格上方</string>
@@ -9954,7 +9954,7 @@
     <string name="magnifier_dot_size">网点尺寸</string>
     <string name="pick_files_to_start">选择要启动的文件</string>
     <string name="files_count">文件：%d</string>
-    <string name="svg_editor">SVG 编辑器</string>
+    <string name="svg_editor">SVG编辑器</string>
     <string name="svg_editor_sub">通过实时预览编辑 SVG 源代码</string>
     <string name="create_svg_sub">带有单个圆圈的 SVG 模板</string>
     <string name="invalid_svg">无法预览此 SVG</string>
@@ -10188,7 +10188,7 @@
     <string name="saving">保存</string>
     <string name="more_behavior">更多行为</string>
     <string name="maintenance">维护</string>
-    <string name="tiff_tools">TIFF 工具</string>
+    <string name="tiff_tools">TIFF工具</string>
     <string name="tiff_tools_sub">创建多页 TIFF 或提取选定页面作为图像</string>
     <string name="tiff_type_to_tiff">图像转为 TIFF</string>
     <string name="tiff_type_to_tiff_sub">将图像合并为多页 TIFF 文件</string>
@@ -10206,9 +10206,9 @@
     <string name="help_tip_svg_optimizer_description">SVGO 简化了路径、对数字进行舍入并删除了冗余标记和元数据。原始文件在保存之前保持不变。</string>
     <string name="help_tip_svg_optimizer_step_1">选择一个或多个 SVG 文件。使用网格添加或删除文件，然后调整精度并选择要运行的 SVGO 插件。</string>
     <string name="help_tip_svg_optimizer_step_2">使用撤消和重做来恢复设置和文件选择。将结果保存或共享为 SVG 文件或文本文件中的数据 URI。</string>
-    <string name="svg_tools">SVG 工具</string>
+    <string name="svg_tools">SVG工具</string>
     <string name="svg_tools_sub">描摹图像、编辑 SVG 代码或优化 SVG 文件</string>
-    <string name="svg_optimizer">SVG 优化器</string>
+    <string name="svg_optimizer">SVG优化器</string>
     <string name="svg_optimizer_sub">通过简化路径和删除冗余代码来减小 SVG 文件大小</string>
     <string name="svg_multipass">多轮优化</string>
     <string name="svg_multipass_sub">当文件变小时重复优化，最多 10 次</string>
