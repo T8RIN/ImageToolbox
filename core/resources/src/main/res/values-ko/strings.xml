@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="pick_image">이미지 선택</string>
     <string name="width">너비 %1$s</string>
     <string name="height">높이 %1$s</string>
@@ -8625,7 +8624,7 @@
     <string name="play">놀다</string>
     <string name="show_loading_game_button">기다리는 동안 게임</string>
     <string name="show_loading_game_button_sub">로딩 대화상자에 게임 버튼을 표시합니다.</string>
-    <string name="arcade_games">계략</string>
+    <string name="arcade_games">게임</string>
     <string name="arcade_exit_title">게임을 종료하시겠습니까?</string>
     <string name="arcade_exit_sub">현재 게임이 종료됩니다. 당신의 최고 점수가 저장됩니다.</string>
     <string name="arcade_games_sub">다양한 아케이드 미니게임을 플레이해보세요</string>
