@@ -33,6 +33,7 @@ import com.t8rin.imagetoolbox.core.data.utils.computeFromReadable
 import com.t8rin.imagetoolbox.core.data.utils.observeHasChanges
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
+import com.t8rin.imagetoolbox.core.domain.json.JsonParser
 import com.t8rin.imagetoolbox.core.domain.model.HashingType
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadManager
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
@@ -52,6 +53,7 @@ import com.t8rin.imagetoolbox.feature.ai_tools.data.model.StyleTransferModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiToolsRepository
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.AiDetectionResult
+import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.GenerationInfo
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralConstants
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
@@ -93,6 +95,7 @@ import java.io.File
 import java.security.DigestOutputStream
 import java.security.MessageDigest
 import javax.inject.Inject
+import kotlin.random.Random
 
 internal class AndroidAiToolsRepository @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -109,6 +112,7 @@ internal class AndroidAiToolsRepository @Inject constructor(
     dispatchersHolder: DispatchersHolder,
     resourceManager: ResourceManager,
     private val downloadManager: DownloadManager,
+    private val jsonParser: JsonParser,
     private val fileController: FileController
 ) : AiToolsRepository<Bitmap>,
     DispatchersHolder by dispatchersHolder,
@@ -177,17 +181,35 @@ internal class AndroidAiToolsRepository @Inject constructor(
         File(context.noBackupFilesDir, "ai_history").apply(File::mkdirs)
     }
 
+    private val File.infoFile
+        get() = File(historyDir, "$nameWithoutExtension.json")
+
     override val generationHistory: Flow<List<String>> = flow {
-        emitAll(historyDir.observeHasChanges(FileObserver.CLOSE_WRITE or FileObserver.DELETE))
+        emitAll(historyDir.observeHasChanges(FileObserver.MOVED_TO or FileObserver.DELETE))
     }.map {
         historyDir.listFiles().orEmpty()
+            .filter { it.extension == "png" && it.infoFile.isFile }
             .sortedByDescending { it.name }
             .map { it.toUri().toString() }
     }.flowOn(ioDispatcher)
 
+    override suspend fun getGenerationInfo(uri: String): GenerationInfo? =
+        withContext(ioDispatcher) {
+            val file = uri.toUri().toFile()
+            if (file.parentFile != historyDir) return@withContext null
+            runCatching {
+                jsonParser.fromJson<GenerationInfo>(
+                    json = file.infoFile.readText(),
+                    type = GenerationInfo::class.java
+                )
+            }.getOrNull()
+        }
+
     override suspend fun deleteGeneration(uri: String) = withContext(ioDispatcher) {
         val file = uri.toUri().toFile()
-        if (file.parentFile == historyDir) file.delete()
+        if (file.parentFile == historyDir && file.delete()) {
+            file.infoFile.delete()
+        }
     }
 
     override val powerPaintModel = object : DownloadableModel {
@@ -375,27 +397,56 @@ internal class AndroidAiToolsRepository @Inject constructor(
         params: NeuralParams
     ): Bitmap? = withContext(defaultDispatcher) {
         val model = generatorModel.value?.diffusion ?: return@withContext listener.failedSession()
+        val options = params.diffusion
+        val settings = options.params.copy(
+            seed = options.params.seed ?: Random.nextInt(Int.MAX_VALUE),
+            steps = model.steps(options.params)
+        )
         val image = processImage {
             withClosedSession {
                 StableDiffusionProcessor.generate(
                     model = model,
-                    params = params.diffusion.params,
-                    size = params.diffusion.size,
+                    params = settings,
+                    size = options.size,
                     source = source,
-                    strength = params.diffusion.strength,
+                    strength = options.strength,
                     threads = params.parallelWorkers,
                     onProgress = listener.withNotificationProgress()::onProgress
                 )
             }
         }
         if (image != null && params.saveToHistory) {
-            val file = File(historyDir, "${System.currentTimeMillis()}.png")
-            val saved = runCatching {
-                file.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
-            }.getOrDefault(false)
-            if (!saved) file.delete()
+            saveGeneration(
+                image = image,
+                info = GenerationInfo(
+                    modelId = model.id,
+                    modelTitle = model.title,
+                    diffusion = options.copy(params = settings),
+                    parallelWorkers = params.parallelWorkers
+                )
+            )
         }
         image
+    }
+
+    private suspend fun saveGeneration(
+        image: Bitmap,
+        info: GenerationInfo
+    ) = withContext(ioDispatcher) {
+        val json = jsonParser.toJson(info, GenerationInfo::class.java) ?: return@withContext
+        val name = System.currentTimeMillis()
+        val file = File(historyDir, "$name.png")
+        val pending = File(historyDir, "$name.tmp")
+        val saved = runCatching {
+            file.infoFile.writeText(json)
+            pending.outputStream().use {
+                image.compress(Bitmap.CompressFormat.PNG, 100, it)
+            } && pending.renameTo(file)
+        }.getOrDefault(false)
+        if (!saved) {
+            pending.delete()
+            file.infoFile.delete()
+        }
     }
 
     override suspend fun prepareModel(params: NeuralParams) = withContext(ioDispatcher) {

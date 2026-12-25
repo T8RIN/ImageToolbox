@@ -10396,4 +10396,17 @@
     <string name="save_project_history">Guardar proyectos automáticamente en el historial</string>
     <string name="delete_history_project">¿Eliminar este proyecto del historial?</string>
     <string name="clear_project_history">¿Eliminar todos los proyectos de este historial?</string>
+    <string name="model_source">Fuente del modelo</string>
+    <string name="non_commercial">No comercial</string>
+    <string name="model_license_apache">Se permite el uso comercial. Al compartir los pesos, incluya la licencia, conserve los avisos y marque cualquier cambio.</string>
+    <string name="model_license_mit">Se permite el uso comercial. Conserve los avisos de licencia y derechos de autor cuando comparta los pesos.</string>
+    <string name="model_license_by">Se permite el uso comercial. Dé crédito al autor, enlace a la licencia e indique cualquier cambio al compartir los pesos.</string>
+    <string name="model_license_by_nc">Sólo uso no comercial. Dé crédito al autor, enlace a la licencia e indique cualquier cambio al compartir los pesos.</string>
+    <string name="model_license_bria">El uso comercial requiere un acuerdo independiente con BRIA.</string>
+    <string name="model_license_agpl">El uso comercial está permitido según la AGPL. Compartir el modelo u ofrecer una versión modificada a través de una red requiere que el código fuente correspondiente esté disponible.</string>
+    <string name="model_license_rail">La licencia prohíbe usos nocivos, incluidos el acoso y la discriminación. Mantenga las restricciones de uso al compartir los pesos.</string>
+    <string name="model_license_flux">El modelo es sólo para uso no comercial. Puede vender imágenes generadas, pero no puede utilizarlas para entrenar modelos de la competencia.</string>
+    <string name="model_license_flux_kommunity">El uso comercial de las imágenes generadas requiere ingresos anuales inferiores a 5 millones de dólares, incluidos los afiliados, o una licencia independiente.</string>
+    <string name="model_license_krea">El uso comercial requiere ingresos del grupo inferiores a 1 millón de dólares en los últimos 12 meses o una licencia empresarial.</string>
+    <string name="model_license_qwen">Sólo para investigación y evaluación no comercial. El uso comercial requiere una licencia separada.</string>
 </resources>

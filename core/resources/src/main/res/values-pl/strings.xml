@@ -10397,4 +10397,17 @@
     <string name="save_project_history">Automatycznie zapisuj projekty w historii</string>
     <string name="delete_history_project">Usunąć ten projekt z historii?</string>
     <string name="clear_project_history">Usunąć wszystkie projekty z tej historii?</string>
+    <string name="model_source">Źródło modelu</string>
+    <string name="non_commercial">Niekomercyjne</string>
+    <string name="model_license_apache">Dozwolone jest wykorzystanie komercyjne. Udostępniając wagi, dołącz licencję, zachowaj informacje prawne i zaznacz wszelkie zmiany.</string>
+    <string name="model_license_mit">Dozwolone jest wykorzystanie komercyjne. Podczas udostępniania wag należy zachować informacje o prawach autorskich i licencji.</string>
+    <string name="model_license_by">Dozwolone jest wykorzystanie komercyjne. Wskaż autora, podaj link do licencji i wskaż ewentualne zmiany przy udostępnianiu wag.</string>
+    <string name="model_license_by_nc">Tylko do użytku niekomercyjnego. Wskaż autora, podaj link do licencji i wskaż ewentualne zmiany przy udostępnianiu wag.</string>
+    <string name="model_license_bria">Użytek komercyjny wymaga osobnej umowy z BRIA.</string>
+    <string name="model_license_agpl">Wykorzystanie komercyjne jest dozwolone na mocy umowy AGPL. Udostępnianie modelu lub oferowanie zmodyfikowanej wersji w sieci wymaga udostępnienia odpowiedniego kodu źródłowego.</string>
+    <string name="model_license_rail">Licencja zabrania szkodliwego użytkowania, w tym nękania i dyskryminacji. Podczas udostępniania wag modelu należy przestrzegać ograniczeń użytkowania.</string>
+    <string name="model_license_flux">Model przeznaczony jest wyłącznie do użytku niekomercyjnego. Możesz sprzedawać wygenerowane obrazy, ale nie możesz ich używać do trenowania konkurencyjnych modeli.</string>
+    <string name="model_license_flux_kommunity">Komercyjne wykorzystanie wygenerowanych obrazów wymaga rocznych przychodów poniżej 5 milionów USD, łącznie z podmiotami stowarzyszonymi, lub osobnej licencji.</string>
+    <string name="model_license_krea">Do użytku komercyjnego wymagane są przychody grupy poniżej 1 miliona USD w ciągu ostatnich 12 miesięcy lub licencja dla przedsiębiorstw.</string>
+    <string name="model_license_qwen">Wyłącznie do celów niekomercyjnych badań i ocen. Wykorzystanie komercyjne wymaga osobnej licencji.</string>
 </resources>

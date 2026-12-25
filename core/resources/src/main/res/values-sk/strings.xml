@@ -10397,4 +10397,17 @@
     <string name="save_project_history">Automaticky ukladať projekty do histórie</string>
     <string name="delete_history_project">Odstrániť tento projekt z histórie?</string>
     <string name="clear_project_history">Odstrániť všetky projekty z tejto histórie?</string>
+    <string name="model_source">Zdroj modelu</string>
+    <string name="non_commercial">Nekomerčné</string>
+    <string name="model_license_apache">Komerčné využitie je povolené. Pri zdieľaní váh modelu priložte licenciu, uschovajte si upozornenia a označte prípadné zmeny.</string>
+    <string name="model_license_mit">Komerčné využitie je povolené. Pri zdieľaní váh modelu si ponechajte upozornenia o autorských právach a licenciách.</string>
+    <string name="model_license_by">Komerčné využitie je povolené. Uveďte autora, odkaz na licenciu a uveďte prípadné zmeny pri zdieľaní váh.</string>
+    <string name="model_license_by_nc">Len na nekomerčné použitie. Uveďte autora, odkaz na licenciu a uveďte prípadné zmeny pri zdieľaní váh.</string>
+    <string name="model_license_bria">Komerčné použitie vyžaduje samostatnú dohodu so spoločnosťou BRIA.</string>
+    <string name="model_license_agpl">Komerčné použitie je povolené podľa AGPL. Zdieľanie modelu alebo ponuka upravenej verzie cez sieť si vyžaduje sprístupnenie príslušného zdrojového kódu.</string>
+    <string name="model_license_rail">Licencia zakazuje škodlivé použitie vrátane obťažovania a diskriminácie. Pri zdieľaní váh modelu dodržujte obmedzenia používania.</string>
+    <string name="model_license_flux">Model je určený len na nekomerčné použitie. Môžete predávať vygenerované obrázky, ale nemôžete ich použiť na trénovanie konkurenčných modelov.</string>
+    <string name="model_license_flux_kommunity">Komerčné využitie vygenerovaných obrázkov si vyžaduje ročný príjem nižší ako 5 miliónov USD vrátane pridružených spoločností alebo samostatnú licenciu.</string>
+    <string name="model_license_krea">Komerčné použitie vyžaduje príjem skupiny nižší ako 1 milión USD za posledných 12 mesiacov alebo podnikovú licenciu.</string>
+    <string name="model_license_qwen">Len na nekomerčný výskum a hodnotenie. Komerčné použitie vyžaduje samostatnú licenciu.</string>
 </resources>

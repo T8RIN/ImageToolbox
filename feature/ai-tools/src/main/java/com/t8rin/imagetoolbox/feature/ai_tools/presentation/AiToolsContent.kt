@@ -94,6 +94,7 @@ fun AiToolsContent(
 
     var showExitDialog by rememberSaveable { mutableStateOf(false) }
     var showPreviewExitDialog by rememberSaveable { mutableStateOf(false) }
+    var showHistory by rememberSaveable { mutableStateOf(false) }
     var compareUris by remember { mutableStateOf<Pair<Uri, Uri>?>(null) }
     var previewUri by remember { mutableStateOf<Uri?>(null) }
     val context = LocalContext.current
@@ -223,28 +224,14 @@ fun AiToolsContent(
                         onNavigate = component.onNavigate
                     )
                 } else if (showGenerateButton) {
-                    var showSheet by rememberSaveable { mutableStateOf(false) }
-                    val history by component.generationHistory.collectAsStateWithLifecycle(emptyList())
-
                     EnhancedIconButton(
-                        onClick = { showSheet = true }
+                        onClick = { showHistory = true }
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.History,
                             contentDescription = null
                         )
                     }
-                    GenerationHistorySheet(
-                        visible = showSheet,
-                        onDismiss = { showSheet = it },
-                        history = history,
-                        saveToHistory = component.params.saveToHistory,
-                        onSaveToHistoryChange = component::setSaveToHistory,
-                        onSave = component::saveGeneration,
-                        onDelete = component::deleteGeneration,
-                        onShare = component::shareGeneration,
-                        onNavigate = component.onNavigate
-                    )
                 }
             },
             showImagePreviewAsStickyHeader = false,
@@ -371,6 +358,22 @@ fun AiToolsContent(
                 }
             },
             canShowScreenData = !isNoData
+        )
+    }
+
+    if (isGenerator) {
+        GenerationHistorySheet(
+            visible = showHistory,
+            onDismiss = { showHistory = it },
+            history = component.generationHistory,
+            saveToHistory = component.params.saveToHistory,
+            onSaveToHistoryChange = component::setSaveToHistory,
+            getGenerationInfo = component::getGenerationInfo,
+            onRestore = component::restoreGeneration,
+            onSave = component::saveGeneration,
+            onDelete = component::deleteGeneration,
+            onShare = component::shareGeneration,
+            onNavigate = component.onNavigate
         )
     }
 

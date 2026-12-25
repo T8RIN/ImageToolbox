@@ -10395,4 +10395,17 @@
     <string name="save_project_history">Projeleri otomatik olarak tarihe kaydet</string>
     <string name="delete_history_project">Bu proje geçmişten silinsin mi?</string>
     <string name="clear_project_history">Bu geçmişteki tüm projeler silinsin mi?</string>
+    <string name="model_source">Model kaynağı</string>
+    <string name="non_commercial">Ticari değil</string>
+    <string name="model_license_apache">Ticari kullanıma izin verilmektedir. Ağırlıkları paylaşırken lisansı ekleyin, bildirimleri saklayın ve değişiklikleri işaretleyin.</string>
+    <string name="model_license_mit">Ticari kullanıma izin verilmektedir. Ağırlıkları paylaşırken telif hakkı ve lisans bildirimlerini saklayın.</string>
+    <string name="model_license_by">Ticari kullanıma izin verilmektedir. Yazarı belirtin, lisansa bağlantı verin ve ağırlıkları paylaşırken değişiklikleri belirtin.</string>
+    <string name="model_license_by_nc">Yalnızca ticari olmayan kullanım. Yazarı belirtin, lisansa bağlantı verin ve ağırlıkları paylaşırken değişiklikleri belirtin.</string>
+    <string name="model_license_bria">Ticari kullanım, BRIA ile ayrı bir anlaşma yapılmasını gerektirir.</string>
+    <string name="model_license_agpl">AGPL kapsamında ticari kullanıma izin verilmektedir. Modelin paylaşılması veya değiştirilmiş bir versiyonun ağ üzerinden sunulması, ilgili kaynak kodunun kullanılabilir hale getirilmesini gerektirir.</string>
+    <string name="model_license_rail">Lisans, taciz ve ayrımcılık da dahil olmak üzere zararlı kullanımları yasaklamaktadır. Ağırlıkları paylaşırken kullanım kısıtlamalarına uyun.</string>
+    <string name="model_license_flux">Model yalnızca ticari olmayan kullanım içindir. Oluşturulan görselleri satabilirsiniz ancak bunları rakip modelleri eğitmek için kullanamazsınız.</string>
+    <string name="model_license_flux_kommunity">Oluşturulan görsellerin ticari kullanımı, bağlı kuruluşlar da dahil olmak üzere yıllık 5 milyon ABD dolarının altında gelir veya ayrı bir lisans gerektirir.</string>
+    <string name="model_license_krea">Ticari kullanım için son 12 ayda grup gelirinin 1 milyon ABD dolarının altında olması veya işletme lisansı gerekir.</string>
+    <string name="model_license_qwen">Yalnızca ticari olmayan araştırma ve değerlendirme içindir. Ticari kullanım ayrı bir lisans gerektirir.</string>
 </resources>

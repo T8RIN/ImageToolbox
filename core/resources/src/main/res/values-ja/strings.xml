@@ -10394,4 +10394,17 @@
     <string name="save_project_history">プロジェクトを履歴に自動的に保存する</string>
     <string name="delete_history_project">このプロジェクトを履歴から削除しますか?</string>
     <string name="clear_project_history">この履歴からすべてのプロジェクトを削除しますか?</string>
+    <string name="model_source">モデルの配布元</string>
+    <string name="non_commercial">非商用</string>
+    <string name="model_license_apache">商用利用は許可されています。重みを共有する場合は、ライセンスを含め、通知を保管し、変更があればマークしてください。</string>
+    <string name="model_license_mit">商用利用は許可されています。重みを共有するときは、著作権とライセンス通知を守ってください。</string>
+    <string name="model_license_by">商用利用は許可されています。重みを共有する際には、著者のクレジットを表示し、ライセンスへのリンクを表示し、変更があった場合はそれを示します。</string>
+    <string name="model_license_by_nc">非営利使用のみ。重みを共有する際には、著者のクレジットを表示し、ライセンスへのリンクを表示し、変更があった場合はそれを示します。</string>
+    <string name="model_license_bria">商用利用にはBRIAとの別途契約が必要です。</string>
+    <string name="model_license_agpl">商用利用は AGPL に基づいて許可されています。ネットワーク上でモデルを共有したり、修正されたバージョンを提供したりするには、対応するソースコードを利用可能にする必要があります。</string>
+    <string name="model_license_rail">このライセンスは、嫌がらせや差別を含む有害な使用を禁止しています。重みを共有する場合は使用制限を守ってください。</string>
+    <string name="model_license_flux">モデルは非営利目的でのみ使用できます。生成されたイメージを販売することはできますが、競合するモデルをトレーニングするために使用することはできません。</string>
+    <string name="model_license_flux_kommunity">生成された画像を商業的に使用するには、関連会社を含む年間収益が 500 万ドル未満であるか、別のライセンスが必要です。</string>
+    <string name="model_license_krea">商用利用には、過去 12 か月のグループ収益が 100 万ドル未満であるか、エンタープライズ ライセンスが必要です。</string>
+    <string name="model_license_qwen">非営利の研究および評価のみを目的としています。商用利用には別途ライセンスが必要です。</string>
 </resources>

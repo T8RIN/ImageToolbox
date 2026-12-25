@@ -10395,4 +10395,17 @@
     <string name="save_project_history">Salvestage projektid automaatselt ajalukku</string>
     <string name="delete_history_project">Kas kustutada see projekt ajaloost?</string>
     <string name="clear_project_history">Kas kustutada kõik projektid sellest ajaloost?</string>
+    <string name="model_source">Mudeli allikas</string>
+    <string name="non_commercial">Mitteäriline</string>
+    <string name="model_license_apache">Kommertskasutus on lubatud. Kaalude jagamisel lisage litsents, säilitage teated ja märkige muudatused.</string>
+    <string name="model_license_mit">Kommertskasutus on lubatud. Hoidke kaalude jagamisel alles autoriõiguse ja litsentsi teatised.</string>
+    <string name="model_license_by">Kommertskasutus on lubatud. Kaalude jagamisel mainige autorit, linkige litsentsile ja märkige kõik muudatused.</string>
+    <string name="model_license_by_nc">Ainult mitteäriliseks kasutamiseks. Kaalude jagamisel mainige autorit, linkige litsentsile ja märkige kõik muudatused.</string>
+    <string name="model_license_bria">Kommertskasutus nõuab eraldi lepingut BRIA-ga.</string>
+    <string name="model_license_agpl">Kommertskasutus on AGPL-i alusel lubatud. Mudeli jagamine või muudetud versiooni pakkumine võrgu kaudu nõuab vastava lähtekoodi kättesaadavaks tegemist.</string>
+    <string name="model_license_rail">Litsents keelab kahjuliku kasutamise, sealhulgas ahistamise ja diskrimineerimise. Järgige kaalude jagamisel kasutuspiiranguid.</string>
+    <string name="model_license_flux">Mudel on mõeldud ainult mitteäriliseks kasutamiseks. Võite müüa loodud pilte, kuid te ei tohi neid kasutada konkureerivate mudelite treenimiseks.</string>
+    <string name="model_license_flux_kommunity">Loodud piltide äriliseks kasutamiseks on vaja alla 5 miljoni USA dollari aastast tulu, sealhulgas sidusettevõtted, või eraldi litsentsi.</string>
+    <string name="model_license_krea">Kommertskasutus eeldab grupi tulu alla 1 miljoni USA dollari viimase 12 kuu jooksul või ettevõtte litsentsi.</string>
+    <string name="model_license_qwen">Ainult mitteäriliseks uurimiseks ja hindamiseks. Äriliseks kasutamiseks on vaja eraldi litsentsi.</string>
 </resources>

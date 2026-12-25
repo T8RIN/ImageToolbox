@@ -10395,4 +10395,17 @@
     <string name="save_project_history">Sla projecten automatisch op in de geschiedenis</string>
     <string name="delete_history_project">Dit project uit de geschiedenis verwijderen?</string>
     <string name="clear_project_history">Alle projecten uit deze geschiedenis verwijderen?</string>
+    <string name="model_source">Modelbron</string>
+    <string name="non_commercial">Niet-commercieel</string>
+    <string name="model_license_apache">Commercieel gebruik is toegestaan. Voeg bij het delen van de gewichten de licentie toe, bewaar de mededelingen en markeer eventuele wijzigingen.</string>
+    <string name="model_license_mit">Commercieel gebruik is toegestaan. Bewaar de copyright- en licentievermeldingen wanneer u de gewichten deelt.</string>
+    <string name="model_license_by">Commercieel gebruik is toegestaan. Vermeld de auteur, link naar de licentie en geef eventuele wijzigingen aan bij het delen van de gewichten.</string>
+    <string name="model_license_by_nc">Uitsluitend niet-commercieel gebruik. Vermeld de auteur, link naar de licentie en geef eventuele wijzigingen aan bij het delen van de gewichten.</string>
+    <string name="model_license_bria">Voor commercieel gebruik is een afzonderlijke overeenkomst met BRIA vereist.</string>
+    <string name="model_license_agpl">Commercieel gebruik is toegestaan onder de AGPL. Het delen van het model of het aanbieden van een aangepaste versie via een netwerk vereist het beschikbaar stellen van de bijbehorende broncode.</string>
+    <string name="model_license_rail">De licentie verbiedt schadelijk gebruik, inclusief intimidatie en discriminatie. Houd u aan de gebruiksbeperkingen bij het delen van de gewichten.</string>
+    <string name="model_license_flux">Het model is uitsluitend bedoeld voor niet-commercieel gebruik. U mag gegenereerde afbeeldingen verkopen, maar u mag deze niet gebruiken om concurrerende modellen te trainen.</string>
+    <string name="model_license_flux_kommunity">Commercieel gebruik van gegenereerde afbeeldingen vereist een jaarlijkse omzet van minder dan $ 5 miljoen, inclusief aangesloten bedrijven, of een afzonderlijke licentie.</string>
+    <string name="model_license_krea">Commercieel gebruik vereist een groepsomzet van minder dan $ 1 miljoen over de afgelopen 12 maanden of een bedrijfslicentie.</string>
+    <string name="model_license_qwen">Alleen voor niet-commercieel onderzoek en evaluatie. Voor commercieel gebruik is een aparte licentie vereist.</string>
 </resources>

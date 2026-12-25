@@ -10395,4 +10395,17 @@
     <string name="save_project_history">ذخیره خودکار پروژه ها در تاریخ</string>
     <string name="delete_history_project">این پروژه از تاریخ حذف شود؟</string>
     <string name="clear_project_history">همه پروژه‌ها از این سابقه حذف شوند؟</string>
+    <string name="model_source">منبع مدل</string>
+    <string name="non_commercial">غیرتجاری</string>
+    <string name="model_license_apache">استفاده تجاری مجاز است. هنگام اشتراک‌گذاری وزن‌ها، مجوز را درج کنید، اعلامیه‌ها را نگه دارید و هرگونه تغییر را علامت بزنید.</string>
+    <string name="model_license_mit">استفاده تجاری مجاز است. هنگام اشتراک گذاری اوزان، حق چاپ و اعلامیه های مجوز را حفظ کنید.</string>
+    <string name="model_license_by">استفاده تجاری مجاز است. اعتبار نویسنده، پیوند به مجوز و نشان دادن هرگونه تغییر در هنگام اشتراک گذاری وزن ها.</string>
+    <string name="model_license_by_nc">فقط برای استفادهٔ غیرتجاری. اعتبار نویسنده، پیوند به مجوز و نشان دادن هرگونه تغییر در هنگام اشتراک گذاری وزن ها.</string>
+    <string name="model_license_bria">استفاده تجاری مستلزم یک توافق جداگانه با BRIA است.</string>
+    <string name="model_license_agpl">استفاده تجاری تحت AGPL مجاز است. به اشتراک گذاری مدل یا ارائه نسخه اصلاح شده از طریق شبکه مستلزم در دسترس قرار دادن کد منبع مربوطه است.</string>
+    <string name="model_license_rail">مجوز استفاده های مضر از جمله آزار و اذیت و تبعیض را ممنوع می کند. هنگام اشتراک گذاری وزن‌های مدل، محدودیت های استفاده را رعایت کنید.</string>
+    <string name="model_license_flux">این مدل فقط برای استفاده غیرتجاری است. می‌توانید تصاویر تولیدشده را بفروشید، اما استفاده از آن‌ها برای آموزش مدل‌های رقیب ممنوع است.</string>
+    <string name="model_license_flux_kommunity">استفاده تجاری از تصاویر تولید شده مستلزم درآمد سالانه کمتر از 5 میلیون دلار، از جمله شرکت های وابسته، یا مجوز جداگانه است.</string>
+    <string name="model_license_krea">استفاده تجاری مستلزم درآمد گروه زیر 1 میلیون دلار در 12 ماه گذشته یا مجوز شرکت است.</string>
+    <string name="model_license_qwen">فقط برای تحقیق و ارزیابی غیرتجاری. استفاده تجاری نیاز به مجوز جداگانه دارد.</string>
 </resources>

@@ -10395,4 +10395,17 @@
     <string name="save_project_history">Enregistrer automatiquement les projets dans l\'historique</string>
     <string name="delete_history_project">Supprimer ce projet de l\'historique ?</string>
     <string name="clear_project_history">Supprimer tous les projets de cet historique ?</string>
+    <string name="model_source">Origine du modèle</string>
+    <string name="non_commercial">Non commercial</string>
+    <string name="model_license_apache">L\'utilisation commerciale est autorisée. Lorsque vous partagez les poids, incluez la licence, conservez les avis et marquez tout changement.</string>
+    <string name="model_license_mit">L\'utilisation commerciale est autorisée. Conservez les avis de droit d’auteur et de licence lorsque vous partagez les poids.</string>
+    <string name="model_license_by">L\'utilisation commerciale est autorisée. Créditez l\'auteur, créez un lien vers la licence et indiquez tout changement lors du partage des poids.</string>
+    <string name="model_license_by_nc">Utilisation non commerciale uniquement. Créditez l\'auteur, créez un lien vers la licence et indiquez tout changement lors du partage des poids.</string>
+    <string name="model_license_bria">L\'utilisation commerciale nécessite un accord séparé avec BRIA.</string>
+    <string name="model_license_agpl">L’utilisation commerciale est autorisée en vertu de l’AGPL. Partager le modèle ou proposer une version modifiée sur un réseau nécessite de rendre disponible le code source correspondant.</string>
+    <string name="model_license_rail">La licence interdit les utilisations nuisibles, y compris le harcèlement et la discrimination. Conservez les restrictions d\'utilisation lors du partage des poids.</string>
+    <string name="model_license_flux">Le modèle est destiné à un usage non commercial uniquement. Vous pouvez vendre des images générées, mais vous ne pouvez pas les utiliser pour entraîner des modèles concurrents.</string>
+    <string name="model_license_flux_kommunity">L\'utilisation commerciale des images générées nécessite un revenu annuel inférieur à 5 millions de dollars, y compris les affiliés, ou une licence distincte.</string>
+    <string name="model_license_krea">L\'utilisation commerciale nécessite un chiffre d\'affaires de groupe inférieur à 1 million de dollars au cours des 12 derniers mois ou une licence d\'entreprise.</string>
+    <string name="model_license_qwen">Pour la recherche et l’évaluation non commerciales uniquement. L\'utilisation commerciale nécessite une licence distincte.</string>
 </resources>

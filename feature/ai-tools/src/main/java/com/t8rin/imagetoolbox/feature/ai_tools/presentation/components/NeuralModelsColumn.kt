@@ -50,7 +50,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -64,7 +63,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.DownloadDone
 import com.t8rin.imagetoolbox.core.resources.icons.DownloadForOffline
 import com.t8rin.imagetoolbox.core.resources.icons.File
 import com.t8rin.imagetoolbox.core.resources.icons.FileImport
-import com.t8rin.imagetoolbox.core.resources.icons.Link
 import com.t8rin.imagetoolbox.core.resources.icons.ModelTraining
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonChecked
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonUnchecked
@@ -81,6 +79,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.other.ModelSourceActions
 import com.t8rin.imagetoolbox.core.ui.widget.other.RevealDirection
 import com.t8rin.imagetoolbox.core.ui.widget.other.RevealValue
 import com.t8rin.imagetoolbox.core.ui.widget.other.SwipeToReveal
@@ -327,6 +326,7 @@ internal fun NeuralModelsColumn(
             )
             SwipeToReveal(
                 state = state,
+                maxRevealStartDp = if (model.source == null) 75.dp else 120.dp,
                 modifier = Modifier.animateItem(),
                 revealedContentEnd = {
                     Box(
@@ -357,35 +357,14 @@ internal fun NeuralModelsColumn(
                     }
                 },
                 revealedContentStart = {
-                    val uriHandler = LocalUriHandler.current
-                    Box(
-                        Modifier
-                            .fillMaxSize()
-                            .container(
-                                color = MaterialTheme.colorScheme.tertiaryContainer.copy(
-                                    0.5f
-                                ),
-                                shape = shape,
-                                autoShadowElevation = 0.dp,
-                                resultPadding = 0.dp
-                            )
-                            .hapticsClickable {
-                                scope.launch {
-                                    state.animateTo(RevealValue.Default)
-                                }
-                                uriHandler.openUri(model.pointerLink)
-                            }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Link,
-                            contentDescription = "link",
-                            modifier = Modifier
-                                .padding(16.dp)
-                                .padding(start = 8.dp)
-                                .align(Alignment.CenterStart),
-                            tint = MaterialTheme.colorScheme.onTertiaryContainer
-                        )
-                    }
+                    ModelSourceActions(
+                        shape = shape,
+                        url = model.pointerLink,
+                        source = model.source,
+                        onDismiss = {
+                            scope.launch { state.animateTo(RevealValue.Default) }
+                        }
+                    )
                 },
                 directions = setOf(
                     RevealDirection.StartToEnd,
@@ -461,37 +440,17 @@ internal fun NeuralModelsColumn(
             )
             SwipeToReveal(
                 state = state,
+                maxRevealStartDp = if (model.source == null) 75.dp else 120.dp,
                 modifier = Modifier.animateItem(),
                 revealedContentStart = {
-                    val uriHandler = LocalUriHandler.current
-                    Box(
-                        Modifier
-                            .fillMaxSize()
-                            .container(
-                                color = MaterialTheme.colorScheme.tertiaryContainer.copy(
-                                    0.5f
-                                ),
-                                shape = shape,
-                                autoShadowElevation = 0.dp,
-                                resultPadding = 0.dp
-                            )
-                            .hapticsClickable {
-                                scope.launch {
-                                    state.animateTo(RevealValue.Default)
-                                }
-                                uriHandler.openUri(model.pointerLink)
-                            }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Link,
-                            contentDescription = "link",
-                            modifier = Modifier
-                                .padding(16.dp)
-                                .padding(start = 8.dp)
-                                .align(Alignment.CenterStart),
-                            tint = MaterialTheme.colorScheme.onTertiaryContainer
-                        )
-                    }
+                    ModelSourceActions(
+                        shape = shape,
+                        url = model.pointerLink,
+                        source = model.source,
+                        onDismiss = {
+                            scope.launch { state.animateTo(RevealValue.Default) }
+                        }
+                    )
                 },
                 directions = setOf(RevealDirection.StartToEnd),
                 swipeableContent = {

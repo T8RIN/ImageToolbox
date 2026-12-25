@@ -153,6 +153,10 @@
 -keep class com.t8rin.imagetoolbox.color_library.presentation.components.FavoriteColors { *; }
 -keep class com.t8rin.imagetoolbox.feature.image_stitch.domain.SavableCombiningParams { *; }
 -keep class com.t8rin.imagetoolbox.feature.ai_tools.domain.model.SavableNeuralParams { *; }
+-keep class com.t8rin.imagetoolbox.feature.ai_tools.domain.model.GenerationInfo { *; }
+-keep class com.t8rin.imagetoolbox.feature.ai_tools.domain.model.DiffusionOptions { *; }
+-keep class com.t8rin.neural_tools.diffusion.DiffusionParams { *; }
+-keep class com.t8rin.neural_tools.diffusion.OutpaintMargins { *; }
 -keep class com.t8rin.imagetoolbox.feature.ai_tools.domain.model.DepthParams { *; }
 -keep class com.t8rin.imagetoolbox.collage_maker.domain.CollageParams { *; }
 -keep class com.t8rin.imagetoolbox.collage_maker.domain.CollageLibrary { *; }

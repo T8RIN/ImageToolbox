@@ -10395,4 +10395,17 @@
     <string name="save_project_history">Tallenna projektit automaattisesti historiaan</string>
     <string name="delete_history_project">Poistetaanko tämä projekti historiasta?</string>
     <string name="clear_project_history">Poistetaanko kaikki projektit tästä historiasta?</string>
+    <string name="model_source">Mallin lähde</string>
+    <string name="non_commercial">Ei-kaupallinen</string>
+    <string name="model_license_apache">Kaupallinen käyttö on sallittua. Kun jaat painoja, liitä mukaan lisenssi, säilytä ilmoitukset ja merkitse muutokset.</string>
+    <string name="model_license_mit">Kaupallinen käyttö on sallittua. Säilytä tekijänoikeus- ja lisenssiilmoitukset painoja jakaessasi.</string>
+    <string name="model_license_by">Kaupallinen käyttö on sallittua. Mainitse tekijä, linkitä lisenssiin ja ilmoita muutoksista painoja jaettaessa.</string>
+    <string name="model_license_by_nc">Vain ei-kaupalliseen käyttöön. Mainitse tekijä, linkitä lisenssiin ja ilmoita muutoksista painoja jaettaessa.</string>
+    <string name="model_license_bria">Kaupallinen käyttö vaatii erillisen sopimuksen BRIA:n kanssa.</string>
+    <string name="model_license_agpl">Kaupallinen käyttö on sallittua AGPL:n mukaisesti. Mallin jakaminen tai muokatun version tarjoaminen verkon kautta edellyttää, että vastaava lähdekoodi on saatavilla.</string>
+    <string name="model_license_rail">Lisenssi kieltää haitallisen käytön, mukaan lukien häirinnän ja syrjinnän. Noudata käyttörajoituksia painoja jaettaessa.</string>
+    <string name="model_license_flux">Malli on tarkoitettu vain ei-kaupalliseen käyttöön. Voit myydä luotuja kuvia, mutta et saa käyttää niitä kilpailevien mallien kouluttamiseen.</string>
+    <string name="model_license_flux_kommunity">Luotujen kuvien kaupallinen käyttö edellyttää alle 5 miljoonan Yhdysvaltain dollarin vuosituloa, mukaan lukien tytäryhtiöt, tai erillisen lisenssin.</string>
+    <string name="model_license_krea">Kaupallinen käyttö edellyttää konsernin alle miljoonan USD:n liikevaihtoa viimeisen 12 kuukauden ajalta tai yrityslisenssin.</string>
+    <string name="model_license_qwen">Vain ei-kaupalliseen tutkimukseen ja arviointiin. Kaupallinen käyttö vaatii erillisen lisenssin.</string>
 </resources>

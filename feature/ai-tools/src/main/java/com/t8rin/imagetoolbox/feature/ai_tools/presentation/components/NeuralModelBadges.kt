@@ -23,7 +23,12 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.t8rin.imagetoolbox.core.resources.Icons
+import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.License
+import com.t8rin.imagetoolbox.core.ui.widget.other.ModelBadge
 import com.t8rin.imagetoolbox.core.ui.widget.other.ModelRamBadge
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 
@@ -55,6 +60,13 @@ internal fun NeuralModelBadges(
             NeuralModelSizeBadge(
                 model = model,
                 isInverted = isInverted == true
+            )
+        }
+        if (model.source?.license?.nonCommercial == true) {
+            ModelBadge(
+                text = stringResource(R.string.non_commercial),
+                icon = Icons.Outlined.License,
+                selected = isInverted == true
             )
         }
         model.recommendedRamGb?.let {

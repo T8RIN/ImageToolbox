@@ -10396,4 +10396,17 @@
     <string name="save_project_history">Salvați automat proiectele în istoric</string>
     <string name="delete_history_project">Ștergeți acest proiect din istoric?</string>
     <string name="clear_project_history">Ștergeți toate proiectele din acest istoric?</string>
+    <string name="model_source">Sursa modelului</string>
+    <string name="non_commercial">Necomercial</string>
+    <string name="model_license_apache">Utilizarea comercială este permisă. Când distribuiți ponderile modelului, includeți licența, păstrați notificările și marcați orice modificări.</string>
+    <string name="model_license_mit">Utilizarea comercială este permisă. Păstrați notificările privind drepturile de autor și licența atunci când distribuiți ponderile modelului.</string>
+    <string name="model_license_by">Utilizarea comercială este permisă. Creditați autorul, trimiteți un link către licență și indicați orice modificări atunci când distribuiți ponderile.</string>
+    <string name="model_license_by_nc">Numai pentru utilizare necomercială. Creditați autorul, trimiteți un link către licență și indicați orice modificări atunci când distribuiți ponderile.</string>
+    <string name="model_license_bria">Utilizarea comercială necesită un acord separat cu BRIA.</string>
+    <string name="model_license_agpl">Utilizarea comercială este permisă în conformitate cu AGPL. Partajarea modelului sau oferirea unei versiuni modificate într-o rețea necesită punerea la dispoziție a codului sursă corespunzător.</string>
+    <string name="model_license_rail">Licența interzice utilizările dăunătoare, inclusiv hărțuirea și discriminarea. Păstrați restricțiile de utilizare atunci când distribuiți ponderile modelului.</string>
+    <string name="model_license_flux">Modelul este doar pentru uz necomercial. Puteți vinde imagini generate, dar nu le puteți folosi pentru a antrena modele concurente.</string>
+    <string name="model_license_flux_kommunity">Utilizarea comercială a imaginilor generate necesită venituri anuale sub 5 milioane USD, inclusiv afiliații, sau o licență separată.</string>
+    <string name="model_license_krea">Utilizarea comercială necesită venituri ale grupului sub 1 milion USD în ultimele 12 luni sau o licență de întreprindere.</string>
+    <string name="model_license_qwen">Numai pentru cercetare și evaluare necomercială. Utilizarea comercială necesită o licență separată.</string>
 </resources>

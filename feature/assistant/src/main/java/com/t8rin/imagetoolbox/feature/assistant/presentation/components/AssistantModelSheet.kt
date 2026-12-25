@@ -42,7 +42,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
@@ -55,7 +54,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.Download
 import com.t8rin.imagetoolbox.core.resources.icons.DownloadDone
 import com.t8rin.imagetoolbox.core.resources.icons.DownloadForOffline
 import com.t8rin.imagetoolbox.core.resources.icons.File
-import com.t8rin.imagetoolbox.core.resources.icons.Link
 import com.t8rin.imagetoolbox.core.resources.icons.Neurology
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonChecked
 import com.t8rin.imagetoolbox.core.resources.icons.RadioButtonUnchecked
@@ -74,6 +72,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.other.ModelBadge
 import com.t8rin.imagetoolbox.core.ui.widget.other.ModelRamBadge
+import com.t8rin.imagetoolbox.core.ui.widget.other.ModelSourceActions
 import com.t8rin.imagetoolbox.core.ui.widget.other.RevealDirection
 import com.t8rin.imagetoolbox.core.ui.widget.other.RevealValue
 import com.t8rin.imagetoolbox.core.ui.widget.other.SwipeToReveal
@@ -232,36 +231,20 @@ private fun AssistantModelItem(
 
     SwipeToReveal(
         state = revealState,
+        maxRevealStartDp = 120.dp,
         interactionSource = interactionSource,
         directions = if (canDelete) {
             setOf(RevealDirection.StartToEnd, RevealDirection.EndToStart)
         } else setOf(RevealDirection.StartToEnd),
         revealedContentStart = {
-            val uriHandler = LocalUriHandler.current
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .container(
-                        color = MaterialTheme.colorScheme.tertiaryContainer.copy(0.5f),
-                        shape = shape,
-                        autoShadowElevation = 0.dp,
-                        resultPadding = 0.dp
-                    )
-                    .hapticsClickable {
-                        scope.launch { revealState.animateTo(RevealValue.Default) }
-                        uriHandler.openUri(variant.sourceUrl)
-                    }
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Link,
-                    contentDescription = stringResource(R.string.website),
-                    tint = MaterialTheme.colorScheme.onTertiaryContainer,
-                    modifier = Modifier
-                        .padding(16.dp)
-                        .padding(start = 8.dp)
-                        .align(Alignment.CenterStart)
-                )
-            }
+            ModelSourceActions(
+                shape = shape,
+                url = variant.source.url,
+                source = variant.source,
+                onDismiss = {
+                    scope.launch { revealState.animateTo(RevealValue.Default) }
+                }
+            )
         },
         revealedContentEnd = {
             Box(

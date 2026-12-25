@@ -10395,4 +10395,17 @@
     <string name="save_project_history">Desa automàticament els projectes a l\'historial</string>
     <string name="delete_history_project">Vols suprimir aquest projecte de l\'historial?</string>
     <string name="clear_project_history">Vols suprimir tots els projectes d\'aquest historial?</string>
+    <string name="model_source">Font del model</string>
+    <string name="non_commercial">No comercial</string>
+    <string name="model_license_apache">Es permet l\'ús comercial. Quan compartiu els pesos, incloeu la llicència, conserveu els avisos i marqueu els canvis.</string>
+    <string name="model_license_mit">Es permet l\'ús comercial. Conserveu els avisos de copyright i llicència quan compartiu els pesos.</string>
+    <string name="model_license_by">Es permet l\'ús comercial. Acreditar l\'autor, enllaçar a la llicència i indicar qualsevol canvi en compartir els pesos.</string>
+    <string name="model_license_by_nc">Només per a ús no comercial. Acreditar l\'autor, enllaçar a la llicència i indicar qualsevol canvi en compartir els pesos.</string>
+    <string name="model_license_bria">L\'ús comercial requereix un acord separat amb BRIA.</string>
+    <string name="model_license_agpl">L\'ús comercial està permès sota l\'AGPL. Compartir el model o oferir una versió modificada a través d\'una xarxa requereix que el codi font corresponent estigui disponible.</string>
+    <string name="model_license_rail">La llicència prohibeix els usos nocius, inclòs l\'assetjament i la discriminació. Mantingueu les restriccions d\'ús quan compartiu els pesos.</string>
+    <string name="model_license_flux">El model només és per a ús no comercial. Podeu vendre imatges generades, però no les podeu utilitzar per entrenar models competidors.</string>
+    <string name="model_license_flux_kommunity">L\'ús comercial de les imatges generades requereix ingressos anuals inferiors a 5 milions de dòlars, inclosos els afiliats, o una llicència independent.</string>
+    <string name="model_license_krea">L\'ús comercial requereix ingressos del grup inferiors a 1 milió de dòlars durant els darrers 12 mesos o una llicència empresarial.</string>
+    <string name="model_license_qwen">Només per a investigació i avaluació no comercials. L\'ús comercial requereix una llicència separada.</string>
 </resources>

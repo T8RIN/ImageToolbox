@@ -10397,4 +10397,17 @@
     <string name="save_project_history">Automatiškai išsaugokite projektus istorijoje</string>
     <string name="delete_history_project">Ištrinti šį projektą iš istorijos?</string>
     <string name="clear_project_history">Ištrinti visus projektus iš šios istorijos?</string>
+    <string name="model_source">Modelio šaltinis</string>
+    <string name="non_commercial">Nekomercinis</string>
+    <string name="model_license_apache">Leidžiama naudoti komerciniais tikslais. Dalindamiesi svoriais pridėkite licenciją, išsaugokite pranešimus ir pažymėkite visus pakeitimus.</string>
+    <string name="model_license_mit">Leidžiama naudoti komerciniais tikslais. Dalindamiesi svoriais išsaugokite autorių teisių ir licencijų įspėjimus.</string>
+    <string name="model_license_by">Leidžiama naudoti komerciniais tikslais. Dalindamiesi svoriais nurodykite autorių, nuorodą į licenciją ir nurodykite pakeitimus.</string>
+    <string name="model_license_by_nc">Tik nekomerciniam naudojimui. Dalindamiesi svoriais nurodykite autorių, nuorodą į licenciją ir nurodykite pakeitimus.</string>
+    <string name="model_license_bria">Komerciniam naudojimui reikalinga atskira sutartis su BRIA.</string>
+    <string name="model_license_agpl">Komercinis naudojimas leidžiamas pagal AGPL. Norint bendrinti modelį arba siūlyti modifikuotą versiją tinkle, reikia padaryti prieinamą atitinkamą pirminį kodą.</string>
+    <string name="model_license_rail">Licencija draudžia žalingą naudojimą, įskaitant priekabiavimą ir diskriminaciją. Dalindamiesi svoriais laikykitės naudojimo apribojimų.</string>
+    <string name="model_license_flux">Modelis skirtas tik nekomerciniam naudojimui. Galite parduoti sukurtus vaizdus, bet negalite jų naudoti mokydami konkuruojančius modelius.</string>
+    <string name="model_license_flux_kommunity">Komerciniam sugeneruotų vaizdų naudojimui reikalingos mažesnės nei 5 mln. USD metinės pajamos, įskaitant filialus, arba atskira licencija.</string>
+    <string name="model_license_krea">Komerciniam naudojimui reikia, kad grupės pajamos būtų mažesnės nei 1 mln. USD per pastaruosius 12 mėnesių arba įmonės licencija.</string>
+    <string name="model_license_qwen">Tik nekomerciniams tyrimams ir vertinimams. Komerciniam naudojimui reikalinga atskira licencija.</string>
 </resources>

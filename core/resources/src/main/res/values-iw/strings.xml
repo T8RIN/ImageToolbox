@@ -10397,4 +10397,17 @@
     <string name="save_project_history">שמור פרויקטים באופן אוטומטי בהיסטוריה</string>
     <string name="delete_history_project">למחוק את הפרויקט הזה מההיסטוריה?</string>
     <string name="clear_project_history">למחוק את כל הפרויקטים מההיסטוריה הזו?</string>
+    <string name="model_source">מקור המודל</string>
+    <string name="non_commercial">לא מסחרי</string>
+    <string name="model_license_apache">שימוש מסחרי מותר. בעת שיתוף משקלי המודל, כלול את הרישיון, שמור את ההודעות וסמן כל שינוי.</string>
+    <string name="model_license_mit">שימוש מסחרי מותר. שמור את זכויות היוצרים והרישיון בעת שיתוף משקלי המודל.</string>
+    <string name="model_license_by">שימוש מסחרי מותר. ציין את שם המחבר, הוסף קישור לרישיון וציין כל שינוי בעת שיתוף משקלי המודל.</string>
+    <string name="model_license_by_nc">שימוש לא מסחרי בלבד. ציין את שם המחבר, הוסף קישור לרישיון וציין כל שינוי בעת שיתוף משקלי המודל.</string>
+    <string name="model_license_bria">שימוש מסחרי מחייב הסכם נפרד עם BRIA.</string>
+    <string name="model_license_agpl">שימוש מסחרי מותר במסגרת ה-AGPL. שיתוף המודל או הצעת גרסה שונה דרך רשת מצריך הפיכת קוד המקור המתאים לזמין.</string>
+    <string name="model_license_rail">הרישיון אוסר על שימושים מזיקים, לרבות הטרדה ואפליה. שמור על מגבלות השימוש בעת שיתוף משקלי המודל.</string>
+    <string name="model_license_flux">המודל מיועד לשימוש לא מסחרי בלבד. אתה יכול למכור תמונות שנוצרו, אבל אסור להשתמש בהן כדי לאמן מודלים מתחרים.</string>
+    <string name="model_license_flux_kommunity">שימוש מסחרי בתמונות שנוצרו דורש הכנסה שנתית מתחת ל-5 מיליון דולר, כולל שותפים, או רישיון נפרד.</string>
+    <string name="model_license_krea">שימוש מסחרי מצריך הכנסה קבוצתית מתחת למיליון דולר ב-12 החודשים האחרונים או רישיון ארגוני.</string>
+    <string name="model_license_qwen">למחקר והערכה לא מסחריים בלבד. שימוש מסחרי מצריך רישיון נפרד.</string>
 </resources>

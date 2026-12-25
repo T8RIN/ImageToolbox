@@ -10394,4 +10394,17 @@
     <string name="save_project_history">프로젝트를 자동으로 기록에 저장</string>
     <string name="delete_history_project">이 프로젝트를 기록에서 삭제하시겠습니까?</string>
     <string name="clear_project_history">이 기록에서 모든 프로젝트를 삭제하시겠습니까?</string>
+    <string name="model_source">모델 소스</string>
+    <string name="non_commercial">비상업용</string>
+    <string name="model_license_apache">상업적인 사용이 허용됩니다. 가중치를 공유할 때 라이선스를 포함하고 공지 사항을 유지하며 변경 사항을 표시하십시오.</string>
+    <string name="model_license_mit">상업적인 사용이 허용됩니다. 가중치를 공유할 때 저작권 및 라이선스 고지를 유지하십시오.</string>
+    <string name="model_license_by">상업적인 사용이 허용됩니다. 저자를 밝히고, 라이선스에 연결하고, 가중치를 공유할 때 변경 사항을 표시하세요.</string>
+    <string name="model_license_by_nc">비상업적인 용도로만 사용 가능합니다. 저자를 밝히고, 라이선스에 연결하고, 가중치를 공유할 때 변경 사항을 표시하세요.</string>
+    <string name="model_license_bria">상업적으로 사용하려면 BRIA와 별도의 계약이 필요합니다.</string>
+    <string name="model_license_agpl">AGPL에 따라 상업적 사용이 허용됩니다. 네트워크를 통해 모델을 공유하거나 수정된 버전을 제공하려면 해당 소스 코드를 사용할 수 있도록 해야 합니다.</string>
+    <string name="model_license_rail">라이선스는 괴롭힘과 차별을 포함한 유해한 사용을 금지합니다. 가중치를 공유할 때 사용 제한을 유지하십시오.</string>
+    <string name="model_license_flux">해당 모델은 비상업적 용도로만 사용됩니다. 생성된 이미지를 판매할 수는 있지만 경쟁 모델을 학습하는 데 사용할 수는 없습니다.</string>
+    <string name="model_license_flux_kommunity">생성된 이미지를 상업적으로 사용하려면 계열사를 포함하여 연 매출 500만 달러 미만 또는 별도의 라이선스가 필요합니다.</string>
+    <string name="model_license_krea">상업적으로 사용하려면 지난 12개월간 그룹 수익이 100만 달러 미만이거나 기업 라이선스가 필요합니다.</string>
+    <string name="model_license_qwen">비상업적 연구 및 평가용으로만 사용됩니다. 상업적으로 이용하려면 별도의 라이선스가 필요합니다.</string>
 </resources>

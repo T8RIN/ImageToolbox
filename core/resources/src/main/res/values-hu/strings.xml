@@ -10395,4 +10395,17 @@
     <string name="save_project_history">Projektek automatikus mentése az előzményekbe</string>
     <string name="delete_history_project">Törli ezt a projektet az előzményekből?</string>
     <string name="clear_project_history">Törli az összes projektet ebből az előzményből?</string>
+    <string name="model_source">Modellforrás</string>
+    <string name="non_commercial">Nem kereskedelmi</string>
+    <string name="model_license_apache">A kereskedelmi felhasználás megengedett. A súlyok megosztása során mellékelje az engedélyt, őrizze meg a figyelmeztetéseket és jelölje meg az esetleges változtatásokat.</string>
+    <string name="model_license_mit">A kereskedelmi felhasználás megengedett. A súlyok megosztása során őrizze meg a szerzői jogokra és a licencekre vonatkozó megjegyzéseket.</string>
+    <string name="model_license_by">A kereskedelmi felhasználás megengedett. Jelölje meg a szerzőt, linkelje a licencet, és jelezze a változásokat a súlyok megosztása során.</string>
+    <string name="model_license_by_nc">Csak nem kereskedelmi használatra. Jelölje meg a szerzőt, linkelje a licencet, és jelezze a változásokat a súlyok megosztása során.</string>
+    <string name="model_license_bria">A kereskedelmi felhasználáshoz külön megállapodás szükséges a BRIA-val.</string>
+    <string name="model_license_agpl">A kereskedelmi felhasználás az AGPL értelmében megengedett. A modell megosztásához vagy a módosított verzió hálózaton keresztüli felajánlásához a megfelelő forráskód elérhetővé tétele szükséges.</string>
+    <string name="model_license_rail">A licenc tiltja a káros felhasználást, beleértve a zaklatást és a diszkriminációt. Tartsa be a használati korlátozásokat a súlyok megosztása során.</string>
+    <string name="model_license_flux">A modell csak nem kereskedelmi használatra szolgál. Eladhat generált képeket, de nem használhatja őket versengő modellek betanítására.</string>
+    <string name="model_license_flux_kommunity">Az előállított képek kereskedelmi felhasználása 5 millió USD alatti éves bevételt igényel, beleértve a leányvállalatokat, vagy külön licencet igényel.</string>
+    <string name="model_license_krea">A kereskedelmi felhasználáshoz az elmúlt 12 hónapban 1 millió USD alatti csoport bevételre vagy vállalati licencre van szükség.</string>
+    <string name="model_license_qwen">Csak nem kereskedelmi kutatásra és értékelésre. A kereskedelmi felhasználáshoz külön engedély szükséges.</string>
 </resources>

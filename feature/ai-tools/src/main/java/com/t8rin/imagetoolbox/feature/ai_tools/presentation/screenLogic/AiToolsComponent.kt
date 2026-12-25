@@ -63,6 +63,7 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiToolsRepository
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.DepthEffect
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.DepthParams
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.DiffusionOptions
+import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.GenerationInfo
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.SavableNeuralParams
@@ -496,6 +497,24 @@ class AiToolsComponent @AssistedInject internal constructor(
         _params.update { it.copy(saveToHistory = value) }
     }
 
+    suspend fun getGenerationInfo(uri: Uri): GenerationInfo? =
+        aiToolsRepository.getGenerationInfo(uri.toString())
+
+    suspend fun restoreGeneration(info: GenerationInfo): Boolean {
+        val model = downloadedModels.value.find { it.diffusion?.id == info.modelId }
+        if (model == null) {
+            AppToastHost.showFailureToast(R.string.assistant_model_not_installed)
+            return false
+        }
+        if (!aiToolsRepository.selectModel(model, forGeneration = true)) return false
+
+        _params.update { it.copy(parallelWorkers = info.parallelWorkers) }
+        _diffusion.value = info.diffusion
+        clearResults()
+        registerChanges()
+        return true
+    }
+
     fun deleteGeneration(uri: Uri) {
         componentScope.launch {
             aiToolsRepository.deleteGeneration(uri.toString())
@@ -536,8 +555,9 @@ class AiToolsComponent @AssistedInject internal constructor(
             try {
                 runSuspendCatching {
                     val source = request.diffusion.sourceUri?.let {
-                        imageGetter.getImage(it, request.diffusion.size)
-                            ?: return@runSuspendCatching
+                        checkNotNull(imageGetter.getImage(it, request.diffusion.size)) {
+                            getString(R.string.file_not_found)
+                        }
                     }
                     val bitmap =
                         aiToolsRepository.generateImage(source, aiProgressListener, request)

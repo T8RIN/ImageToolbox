@@ -10399,4 +10399,17 @@
     <string name="save_project_history">حفظ المشاريع تلقائيا إلى التاريخ</string>
     <string name="delete_history_project">هل تريد حذف هذا المشروع من السجل؟</string>
     <string name="clear_project_history">هل تريد حذف جميع المشاريع من هذا السجل؟</string>
+    <string name="model_source">مصدر النموذج</string>
+    <string name="non_commercial">غير تجاري</string>
+    <string name="model_license_apache">الاستخدام التجاري مسموح به. عند مشاركة الأوزان، قم بتضمين الترخيص، واحتفظ بالإشعارات وقم بوضع علامة على أي تغييرات.</string>
+    <string name="model_license_mit">الاستخدام التجاري مسموح به. احتفظ بإشعارات حقوق النشر والترخيص عند مشاركة الأوزان.</string>
+    <string name="model_license_by">الاستخدام التجاري مسموح به. اذكر المؤلف وأضف رابط الترخيص وبيّن أي تغييرات عند مشاركة الأوزان.</string>
+    <string name="model_license_by_nc">الاستخدام غير التجاري فقط. اذكر المؤلف وأضف رابط الترخيص وبيّن أي تغييرات عند مشاركة الأوزان.</string>
+    <string name="model_license_bria">يتطلب الاستخدام التجاري اتفاقية منفصلة مع BRIA.</string>
+    <string name="model_license_agpl">الاستخدام التجاري مسموح به بموجب AGPL. تتطلب مشاركة النموذج أو تقديم نسخة معدلة عبر الشبكة إتاحة المصدر المقابل.</string>
+    <string name="model_license_rail">يحظر الترخيص الاستخدامات الضارة، بما في ذلك المضايقة والتمييز. حافظ على قيود الاستخدام عند مشاركة الأوزان.</string>
+    <string name="model_license_flux">النموذج مخصص للاستخدام غير التجاري فقط. يجوز لك بيع الصور التي تم إنشاؤها، ولكن لا يجوز لك استخدامها لتدريب النماذج المنافسة.</string>
+    <string name="model_license_flux_kommunity">يتطلب الاستخدام التجاري للصور التي تم إنشاؤها إيرادات سنوية تقل عن 5 ملايين دولار أمريكي، بما في ذلك الشركات التابعة، أو ترخيصًا منفصلاً.</string>
+    <string name="model_license_krea">يتطلب الاستخدام التجاري إيرادات المجموعة أقل من مليون دولار أمريكي خلال آخر 12 شهرًا أو الحصول على ترخيص مؤسسة.</string>
+    <string name="model_license_qwen">للبحث والتقييم غير التجاري فقط. يتطلب الاستخدام التجاري ترخيصًا منفصلاً.</string>
 </resources>

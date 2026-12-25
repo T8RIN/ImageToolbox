@@ -10394,4 +10394,17 @@
     <string name="save_project_history">自動將項目儲存到歷史記錄</string>
     <string name="delete_history_project">從歷史記錄中刪除該項目嗎？</string>
     <string name="clear_project_history">從該歷史記錄中刪除所有項目嗎？</string>
+    <string name="model_source">模型來源</string>
+    <string name="non_commercial">非商業用途</string>
+    <string name="model_license_apache">允許商業用途。分享權重時，請附上授權條款、保留聲明並註明所有修改。</string>
+    <string name="model_license_mit">允許商業用途。共享權重時保留版權和許可聲明。</string>
+    <string name="model_license_by">允許商業用途。分享權重時，請註明作者、提供授權條款連結並列出所有修改。</string>
+    <string name="model_license_by_nc">僅限非商業用途。分享權重時，請註明作者、提供授權條款連結並列出所有修改。</string>
+    <string name="model_license_bria">商業用途需要與 BRIA 簽訂單獨協議。</string>
+    <string name="model_license_agpl">AGPL 允許商業用途。分享模型或透過網路提供修改後的版本時，必須提供對應的原始碼。</string>
+    <string name="model_license_rail">授權條款禁止有害用途，包括騷擾及歧視。分享權重時，請保留使用限制。</string>
+    <string name="model_license_flux">此模型僅供非商業用途。您可以出售生成的圖像，但不得用於訓練競爭模型。</string>
+    <string name="model_license_flux_kommunity">生成圖像的商業用途需要年收入低於 500 萬美元（包括附屬公司）或單獨的許可證。</string>
+    <string name="model_license_krea">商業用途需要過去 12 個月的集團收入低於 100 萬美元或企業許可證。</string>
+    <string name="model_license_qwen">僅用於非商業研究和評估。商業用途需要單獨的許可證。</string>
 </resources>

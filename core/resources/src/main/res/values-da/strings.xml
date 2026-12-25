@@ -10395,4 +10395,17 @@
     <string name="save_project_history">Gem automatisk projekter i historikken</string>
     <string name="delete_history_project">Vil du slette dette projekt fra historikken?</string>
     <string name="clear_project_history">Vil du slette alle projekter fra denne historie?</string>
+    <string name="model_source">Modelkilde</string>
+    <string name="non_commercial">Ikke-kommerciel</string>
+    <string name="model_license_apache">Kommerciel brug er tilladt. Når du deler vægtene, skal du inkludere licensen, opbevare meddelelserne og markere eventuelle ændringer.</string>
+    <string name="model_license_mit">Kommerciel brug er tilladt. Bevar copyright- og licensmeddelelserne, når du deler vægtene.</string>
+    <string name="model_license_by">Kommerciel brug er tilladt. Kreditér forfatteren, link til licensen og angiv eventuelle ændringer, når du deler vægtene.</string>
+    <string name="model_license_by_nc">Kun ikke-kommerciel brug. Kreditér forfatteren, link til licensen og angiv eventuelle ændringer, når du deler vægtene.</string>
+    <string name="model_license_bria">Kommerciel brug kræver en separat aftale med BRIA.</string>
+    <string name="model_license_agpl">Kommerciel brug er tilladt under AGPL. At dele modellen eller tilbyde en modificeret version over et netværk kræver, at den tilsvarende kildekode er tilgængelig.</string>
+    <string name="model_license_rail">Licensen forbyder skadelig brug, herunder chikane og diskrimination. Overhold brugsbegrænsningerne, når du deler vægtene.</string>
+    <string name="model_license_flux">Modellen er kun til ikke-kommerciel brug. Du må sælge genererede billeder, men du må ikke bruge dem til at træne konkurrerende modeller.</string>
+    <string name="model_license_flux_kommunity">Kommerciel brug af genererede billeder kræver en årlig omsætning på under 5 millioner USD, inklusive tilknyttede selskaber, eller en separat licens.</string>
+    <string name="model_license_krea">Kommerciel brug kræver en koncernomsætning på under 1 mio. USD over de sidste 12 måneder eller en virksomhedslicens.</string>
+    <string name="model_license_qwen">Kun til ikke-kommerciel forskning og evaluering. Kommerciel brug kræver en separat licens.</string>
 </resources>

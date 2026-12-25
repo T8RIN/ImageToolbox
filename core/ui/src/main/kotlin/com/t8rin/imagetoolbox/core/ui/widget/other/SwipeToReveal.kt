@@ -57,6 +57,7 @@ fun SwipeToReveal(
     enableSwipe: Boolean = true,
     alphaEasing: Easing = AlphaEasing,
     maxRevealDp: Dp = 75.dp,
+    maxRevealStartDp: Dp = maxRevealDp,
     maxAmountOfOverflow: Dp = 250.dp,
     directions: Set<RevealDirection> = setOf(
         RevealDirection.StartToEnd,
@@ -71,6 +72,7 @@ fun SwipeToReveal(
 ) {
     Box(modifier) {
         val maxRevealPx = with(LocalDensity.current) { maxRevealDp.toPx() }
+        val maxRevealStartPx = with(LocalDensity.current) { maxRevealStartDp.toPx() }
 
         // non swipable with hidden content
         Box(
@@ -86,7 +88,8 @@ fun SwipeToReveal(
                         .weight(1f)
                         .fillMaxHeight()
                         .graphicsLayer {
-                            val progress = if (enableSwipe) state.offset.value / maxRevealPx else 0f
+                            val progress =
+                                if (enableSwipe) state.offset.value / maxRevealStartPx else 0f
                             alpha = alphaEasing.transform(progress.coerceIn(0f, 1f))
                         },
                     contentAlignment = Alignment.CenterStart,
@@ -121,6 +124,7 @@ fun SwipeToReveal(
                             .revealSwipeable(
                                 state = state,
                                 maxRevealPx = maxRevealPx,
+                                maxRevealStartPx = maxRevealStartPx,
                                 maxAmountOfOverflowPx = with(LocalDensity.current) { maxAmountOfOverflow.toPx() },
                                 layoutDirection = LocalLayoutDirection.current,
                                 directions = directions,
@@ -137,6 +141,7 @@ fun SwipeToReveal(
 
 fun Modifier.revealSwipeable(
     maxRevealPx: Float,
+    maxRevealStartPx: Float = maxRevealPx,
     maxAmountOfOverflowPx: Float,
     layoutDirection: LayoutDirection,
     directions: Set<RevealDirection>,
@@ -148,7 +153,7 @@ fun Modifier.revealSwipeable(
 
     val anchors = mutableMapOf(0f to RevealValue.Default)
 
-    if (RevealDirection.StartToEnd in directions) anchors += maxRevealPx to RevealValue.FullyRevealedEnd
+    if (RevealDirection.StartToEnd in directions) anchors += maxRevealStartPx to RevealValue.FullyRevealedEnd
     if (RevealDirection.EndToStart in directions) anchors += -maxRevealPx to RevealValue.FullyRevealedStart
 
     val thresholds = { _: RevealValue, _: RevealValue ->

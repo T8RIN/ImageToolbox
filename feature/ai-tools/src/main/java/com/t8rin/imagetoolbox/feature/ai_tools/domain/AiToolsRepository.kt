@@ -21,6 +21,7 @@ import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.AiDetectionResult
+import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.GenerationInfo
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
 import kotlinx.coroutines.flow.Flow
@@ -38,6 +39,8 @@ interface AiToolsRepository<Image> {
     val powerPaintModel: DownloadableModel
 
     val generationHistory: Flow<List<String>>
+
+    suspend fun getGenerationInfo(uri: String): GenerationInfo?
 
     suspend fun deleteGeneration(uri: String)
 

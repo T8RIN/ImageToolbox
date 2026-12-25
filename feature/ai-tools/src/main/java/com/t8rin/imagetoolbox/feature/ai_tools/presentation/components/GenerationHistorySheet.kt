@@ -30,52 +30,74 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.t8rin.imagetoolbox.core.resources.HistoryToggleOff
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Delete
 import com.t8rin.imagetoolbox.core.resources.icons.History
+import com.t8rin.imagetoolbox.core.resources.icons.Info
 import com.t8rin.imagetoolbox.core.resources.icons.Save
+import com.t8rin.imagetoolbox.core.ui.utils.helper.Clipboard
+import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.rememberFilename
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedVerticalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImagePager
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.animateContentSizeNoClip
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
+import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.GenerationInfo
+import com.t8rin.neural_tools.diffusion.DiffusionModel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 
 @Composable
 internal fun GenerationHistorySheet(
     visible: Boolean,
     onDismiss: (Boolean) -> Unit,
-    history: List<Uri>,
+    history: Flow<List<Uri>>,
     saveToHistory: Boolean,
     onSaveToHistoryChange: (Boolean) -> Unit,
+    getGenerationInfo: suspend (Uri) -> GenerationInfo?,
+    onRestore: suspend (GenerationInfo) -> Boolean,
     onSave: (Uri) -> Unit,
     onDelete: (Uri) -> Unit,
     onShare: (Uri) -> Unit,
     onNavigate: (Screen) -> Unit
 ) {
     var selectedUri by rememberSaveable { mutableStateOf<Uri?>(null) }
+    var imageToDelete by rememberSaveable { mutableStateOf<Uri?>(null) }
+    var infoUri by rememberSaveable { mutableStateOf<Uri?>(null) }
 
     EnhancedModalBottomSheet(
         visible = visible,
@@ -96,7 +118,7 @@ internal fun GenerationHistorySheet(
             }
         }
     ) {
-        var imageToDelete by rememberSaveable { mutableStateOf<Uri?>(null) }
+        val uris by history.collectAsStateWithLifecycle(emptyList())
 
         PreferenceRowSwitch(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
@@ -115,14 +137,14 @@ internal fun GenerationHistorySheet(
             contentPadding = PaddingValues(
                 start = 16.dp,
                 end = 16.dp,
-                bottom = if (history.isNotEmpty()) 12.dp else 0.dp
+                bottom = if (uris.isNotEmpty()) 12.dp else 0.dp
             ),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             flingBehavior = enhancedFlingBehavior()
         ) {
             items(
-                items = history,
+                items = uris,
                 key = { it }
             ) { uri ->
                 Box(
@@ -143,11 +165,24 @@ internal fun GenerationHistorySheet(
                         horizontalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
                         EnhancedIconButton(
-                            onClick = { onSave(uri) },
+                            onClick = { infoUri = uri },
                             containerColor = MaterialTheme.colorScheme.secondaryContainer,
                             modifier = Modifier.size(32.dp),
                             forceMinimumInteractiveComponentSize = false,
                             shape = ShapeDefaults.smallStart
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Info,
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                        EnhancedIconButton(
+                            onClick = { onSave(uri) },
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            modifier = Modifier.size(32.dp),
+                            forceMinimumInteractiveComponentSize = false,
+                            shape = ShapeDefaults.center
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.Save,
@@ -176,7 +211,7 @@ internal fun GenerationHistorySheet(
         ImagePager(
             visible = selectedUri != null,
             selectedUri = selectedUri,
-            uris = history,
+            uris = uris,
             onNavigate = {
                 selectedUri = null
                 onDismiss(false)
@@ -185,6 +220,44 @@ internal fun GenerationHistorySheet(
             onUriSelected = { selectedUri = it },
             onShare = onShare,
             onDismiss = { selectedUri = null }
+        )
+
+        val info by produceState<GenerationInfo?>(null, infoUri) {
+            value = infoUri?.let { getGenerationInfo(it) }
+        }
+        val scope = rememberCoroutineScope()
+
+        EnhancedAlertDialog(
+            visible = info != null,
+            onDismissRequest = { infoUri = null },
+            confirmButton = {
+                EnhancedButton(
+                    onClick = {
+                        val generation = info ?: return@EnhancedButton
+                        scope.launch {
+                            if (onRestore(generation)) {
+                                infoUri = null
+                                onDismiss(false)
+                            }
+                        }
+                    }
+                ) {
+                    Text(stringResource(R.string.gallery_restore))
+                }
+            },
+            dismissButton = {
+                EnhancedButton(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    onClick = { infoUri = null }
+                ) {
+                    Text(stringResource(R.string.close))
+                }
+            },
+            title = { Text(stringResource(R.string.exif_generation_settings)) },
+            icon = { Icon(Icons.Outlined.Info, null) },
+            text = {
+                remember { info }?.let { GenerationInfoContent(it) }
+            }
         )
 
         EnhancedAlertDialog(
@@ -229,5 +302,64 @@ internal fun GenerationHistorySheet(
                 }
             }
         )
+    }
+}
+
+@Composable
+private fun GenerationInfoContent(info: GenerationInfo) {
+    val options = info.diffusion
+    val params = options.params
+    val model = DiffusionModel.entries.find { it.id == info.modelId }
+    val source = options.sourceUri?.let { rememberFilename(it.toUri()) }
+    val auto = stringResource(R.string.auto)
+    val fields = remember(info, source, auto) {
+        buildList {
+            add(R.string.tag_model to info.modelTitle)
+            if (params.prompt.isNotBlank()) add(R.string.sd_prompt to params.prompt)
+            if (model?.fixedSteps == null && params.negativePrompt.isNotBlank()) {
+                add(R.string.sd_negative_prompt to params.negativePrompt)
+            }
+            add(R.string.seed to params.seed.toString())
+            add(R.string.resolution to "${options.size.width} × ${options.size.height}")
+            add(R.string.steps to params.steps.toString())
+            if (model?.fixedSteps == null) add(R.string.sd_guidance to params.guidance.toString())
+            if (source != null) {
+                add(R.string.sd_source to source)
+                if (model?.usesInstructions != true) {
+                    add(R.string.sd_strength to options.strength.toString())
+                }
+            }
+            val workers = if (info.parallelWorkers == 0) auto else info.parallelWorkers.toString()
+            add(R.string.parallel_workers to workers)
+        }
+    }
+    val scrollState = rememberScrollState()
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .fadingEdges(
+                scrollableState = scrollState,
+                isVertical = true
+            )
+            .enhancedVerticalScroll(scrollState),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        fields.forEachIndexed { index, [title, value] ->
+            PreferenceItem(
+                title = stringResource(title),
+                subtitle = value,
+                shape = ShapeDefaults.byIndex(
+                    index = index,
+                    size = fields.size
+                ),
+                titleFontStyle = PreferenceItemDefaults.TitleFontStyle.copy(
+                    textAlign = TextAlign.Start
+                ),
+                subtitleFontStyle = PreferenceItemDefaults.SubtitleFontStyleMedium,
+                onClick = { Clipboard.copy(value) },
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
     }
 }

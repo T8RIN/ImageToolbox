@@ -10395,4 +10395,17 @@
     <string name="save_project_history">Awtomatikong i-save ang mga proyekto sa kasaysayan</string>
     <string name="delete_history_project">Tanggalin ang proyektong ito sa kasaysayan?</string>
     <string name="clear_project_history">Tanggalin ang lahat ng proyekto mula sa kasaysayang ito?</string>
+    <string name="model_source">Pinagmulan ng modelo</string>
+    <string name="non_commercial">Di-komersyal</string>
+    <string name="model_license_apache">Pinapayagan ang komersyal na paggamit. Kapag nagbabahagi ng mga timbang, isama ang lisensya, panatilihin ang mga abiso at markahan ang anumang mga pagbabago.</string>
+    <string name="model_license_mit">Pinapayagan ang komersyal na paggamit. Panatilihin ang mga abiso sa copyright at lisensya kapag nagbabahagi ng mga timbang.</string>
+    <string name="model_license_by">Pinapayagan ang komersyal na paggamit. I-credit ang may-akda, i-link sa lisensya at ipahiwatig ang anumang mga pagbabago kapag nagbabahagi ng mga timbang.</string>
+    <string name="model_license_by_nc">Hindi pangkomersyal na paggamit lamang. I-credit ang may-akda, i-link sa lisensya at ipahiwatig ang anumang mga pagbabago kapag nagbabahagi ng mga timbang.</string>
+    <string name="model_license_bria">Ang komersyal na paggamit ay nangangailangan ng isang hiwalay na kasunduan sa BRIA.</string>
+    <string name="model_license_agpl">Ang komersyal na paggamit ay pinapayagan sa ilalim ng AGPL. Ang pagbabahagi ng modelo o pag-aalok ng binagong bersyon sa isang network ay nangangailangan ng paggawa ng kaukulang source code na magagamit.</string>
+    <string name="model_license_rail">Ipinagbabawal ng lisensya ang mga mapaminsalang paggamit, kabilang ang panliligalig at diskriminasyon. Panatilihin ang mga paghihigpit sa paggamit kapag nagbabahagi ng mga timbang.</string>
+    <string name="model_license_flux">Ang modelo ay para sa hindi pangkomersyal na paggamit lamang. Maaari kang magbenta ng mga nabuong larawan, ngunit hindi mo maaaring gamitin ang mga ito upang sanayin ang mga nakikipagkumpitensyang modelo.</string>
+    <string name="model_license_flux_kommunity">Ang komersyal na paggamit ng mga nabuong larawan ay nangangailangan ng taunang kita na mas mababa sa USD 5 milyon, kabilang ang mga kaakibat, o isang hiwalay na lisensya.</string>
+    <string name="model_license_krea">Nangangailangan ang komersyal na paggamit ng kita ng grupo na mababa sa USD 1 milyon sa nakalipas na 12 buwan o isang lisensya ng enterprise.</string>
+    <string name="model_license_qwen">Para sa di-komersyal na pananaliksik at pagsusuri lamang. Ang komersyal na paggamit ay nangangailangan ng isang hiwalay na lisensya.</string>
 </resources>

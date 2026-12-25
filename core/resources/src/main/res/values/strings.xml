@@ -10441,4 +10441,17 @@
     <string name="help_tip_tiff_extract_pages_step_1">Open a TIFF file. All pages are selected initially.</string>
     <string name="help_tip_tiff_extract_pages_step_2">Clear the selection and tap the pages you want, or leave all pages selected.</string>
     <string name="help_tip_tiff_extract_pages_step_3">Choose an output format and save. Use PNG to avoid further compression loss.</string>
+    <string name="model_source">Model source</string>
+    <string name="non_commercial">Non-commercial</string>
+    <string name="model_license_apache">Commercial use is allowed. When sharing the weights, include the license, keep the notices and mark any changes.</string>
+    <string name="model_license_mit">Commercial use is allowed. Keep the copyright and license notices when sharing the weights.</string>
+    <string name="model_license_by">Commercial use is allowed. Credit the author, link to the license and indicate any changes when sharing the weights.</string>
+    <string name="model_license_by_nc">Non-commercial use only. Credit the author, link to the license and indicate any changes when sharing the weights.</string>
+    <string name="model_license_bria">Commercial use requires a separate agreement with BRIA.</string>
+    <string name="model_license_agpl">Commercial use is allowed under the AGPL. Sharing the model or offering a modified version over a network requires making the corresponding source available.</string>
+    <string name="model_license_rail">The license prohibits harmful uses, including harassment and discrimination. Keep the use restrictions when sharing the weights.</string>
+    <string name="model_license_flux">The model is for non-commercial use only. You may sell generated images, but you may not use them to train competing models.</string>
+    <string name="model_license_flux_kommunity">Commercial use of generated images requires annual revenue below USD 5 million, including affiliates, or a separate license.</string>
+    <string name="model_license_krea">Commercial use requires group revenue below USD 1 million over the last 12 months or an enterprise license.</string>
+    <string name="model_license_qwen">For non-commercial research and evaluation only. Commercial use requires a separate license.</string>
 </resources>

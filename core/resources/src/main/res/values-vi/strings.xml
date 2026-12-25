@@ -10394,4 +10394,17 @@
     <string name="save_project_history">Tự động lưu dự án vào lịch sử</string>
     <string name="delete_history_project">Xóa dự án này khỏi lịch sử?</string>
     <string name="clear_project_history">Xóa tất cả dự án khỏi lịch sử này?</string>
+    <string name="model_source">Nguồn mô hình</string>
+    <string name="non_commercial">Phi thương mại</string>
+    <string name="model_license_apache">Sử dụng thương mại được cho phép. Khi chia sẻ trọng số, hãy kèm theo giấy phép, giữ lại các thông báo và đánh dấu mọi thay đổi.</string>
+    <string name="model_license_mit">Sử dụng thương mại được cho phép. Giữ các thông báo về bản quyền và giấy phép khi chia sẻ trọng số.</string>
+    <string name="model_license_by">Sử dụng thương mại được cho phép. Ghi công tác giả, liên kết đến giấy phép và cho biết bất kỳ thay đổi nào khi chia sẻ trọng số.</string>
+    <string name="model_license_by_nc">Chỉ sử dụng phi thương mại. Ghi công tác giả, liên kết đến giấy phép và cho biết bất kỳ thay đổi nào khi chia sẻ trọng số.</string>
+    <string name="model_license_bria">Việc sử dụng thương mại cần có thỏa thuận riêng với BRIA.</string>
+    <string name="model_license_agpl">Việc sử dụng thương mại được cho phép theo AGPL. Chia sẻ mô hình hoặc cung cấp phiên bản sửa đổi qua mạng yêu cầu cung cấp mã nguồn tương ứng.</string>
+    <string name="model_license_rail">Giấy phép nghiêm cấm việc sử dụng có hại, bao gồm quấy rối và phân biệt đối xử. Giữ các hạn chế sử dụng khi chia sẻ trọng số.</string>
+    <string name="model_license_flux">Mô hình này chỉ dành cho mục đích phi thương mại. Bạn có thể bán hình ảnh được tạo nhưng không được sử dụng chúng để huấn luyện các mô hình cạnh tranh.</string>
+    <string name="model_license_flux_kommunity">Việc sử dụng hình ảnh được tạo ra cho mục đích thương mại yêu cầu doanh thu hàng năm dưới 5 triệu USD, tính cả các công ty liên kết, hoặc cần giấy phép riêng.</string>
+    <string name="model_license_krea">Việc sử dụng thương mại yêu cầu doanh thu của nhóm dưới 1 triệu USD trong 12 tháng qua hoặc giấy phép doanh nghiệp.</string>
+    <string name="model_license_qwen">Chỉ dành cho nghiên cứu và đánh giá phi thương mại. Việc sử dụng thương mại cần có giấy phép riêng.</string>
 </resources>

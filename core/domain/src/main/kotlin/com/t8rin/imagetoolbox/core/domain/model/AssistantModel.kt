@@ -17,12 +17,10 @@
 
 package com.t8rin.imagetoolbox.core.domain.model
 
-import com.t8rin.imagetoolbox.core.domain.HF_ORIGIN
-
 enum class AssistantModel(
     val id: String,
     val displayName: String,
-    private val sourcePath: String,
+    sourcePath: String,
     val recommendedRamGb: Int,
     val supportsVision: Boolean = false
 ) {
@@ -33,8 +31,7 @@ enum class AssistantModel(
     VisionAdvanced("vision_advanced", "Qwen3.5 2B", "Qwen/Qwen3.5-2B", 6, true),
     VisionMax("vision_max", "Qwen3.5 9B", "Qwen/Qwen3.5-9B", 12, true);
 
-    val sourceUrl: String
-        get() = "$HF_ORIGIN/$sourcePath"
+    val source = ModelSource(sourcePath, ModelLicense.Apache)
 
     companion object {
         fun fromOrdinal(ordinal: Int?): AssistantModel? = ordinal?.let(entries::getOrNull)
