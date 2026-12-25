@@ -32,6 +32,8 @@ import com.t8rin.neural_tools.withCancellableInference
 import com.t8rin.neural_tools.writeRgbPlanes
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.opencv.android.OpenCVLoader
 import org.opencv.android.Utils
 import org.opencv.core.Core
@@ -44,6 +46,9 @@ object ViTMatte {
     private const val MODEL = "vitmatte_small_int8.tflite"
     private const val LONGEST_SIDE = 768
     private val openCvReady by lazy(OpenCVLoader::initLocal)
+    private val sessionLock = Mutex()
+    private var session: FloatModel? = null
+
     val model: DownloadableModel
         field = ModelFiles(
             "vitmatte",
@@ -85,17 +90,7 @@ object ViTMatte {
             job.ensureActive()
             matte.copyInto(input, 3 * size + y * inputWidth, y * width, (y + 1) * width)
         }
-        val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 6)
-        val output = FloatModel(model.file(MODEL), threads).use { session ->
-            withCancellableInference { signal ->
-                session.runCancellable(
-                    signal = signal,
-                    input = input,
-                    shape = intArrayOf(1, 4, inputHeight, inputWidth),
-                    outputShape = intArrayOf(1, 1, inputHeight, inputWidth)
-                )
-            }
-        }
+        val output = predict(input, inputWidth, inputHeight)
         val alphaPixels = IntArray(width * height) { index ->
             val value = if (matte[index] == 0.5f) {
                 output[(index / width) * inputWidth + index % width]
@@ -131,6 +126,38 @@ object ViTMatte {
             result.recycle()
             throw error
         }
+    }
+
+    private suspend fun predict(
+        input: FloatArray,
+        width: Int,
+        height: Int
+    ): FloatArray = sessionLock.withLock {
+        val current = session ?: FloatModel(
+            model.file(MODEL),
+            Runtime.getRuntime().availableProcessors().coerceIn(1, 6)
+        ).also { session = it }
+
+        try {
+            withCancellableInference { signal ->
+                current.runCancellable(
+                    signal = signal,
+                    input = input,
+                    shape = intArrayOf(1, 4, height, width),
+                    outputShape = intArrayOf(1, 1, height, width)
+                )
+            }
+        } catch (error: Throwable) {
+            closeSession()
+            throw error
+        }
+    }
+
+    suspend fun close() = sessionLock.withLock { closeSession() }
+
+    private fun closeSession() {
+        session?.close()
+        session = null
     }
 
     private fun trimap(cutout: Bitmap): FloatArray {

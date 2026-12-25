@@ -85,6 +85,9 @@ internal class AndroidAutoBackgroundRemover @Inject constructor(
         }
     }
 
-    override fun cleanup() = BgRemover.closeAll()
+    override fun cleanup() {
+        BgRemover.closeAll()
+        appScope.launch { ViTMatte.close() }
+    }
 
 }

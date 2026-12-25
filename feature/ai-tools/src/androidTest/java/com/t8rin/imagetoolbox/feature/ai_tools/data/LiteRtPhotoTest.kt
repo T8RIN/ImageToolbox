@@ -169,8 +169,12 @@ class LiteRtPhotoTest {
             assertEquals(source.height, refined.height)
             assertEquals(Color.RED, refined.getPixel(12, 12))
             assertEquals(0, Color.alpha(refined.getPixel(200, 80)))
+            val repeated = requireNotNull(ViTMatte.refine(source, cutout))
+            assertTrue(refined.sameAs(repeated))
+            repeated.recycle()
             refined.recycle()
         } finally {
+            ViTMatte.close()
             source.recycle()
             cutout.recycle()
         }
