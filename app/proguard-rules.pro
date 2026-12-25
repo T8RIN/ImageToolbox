@@ -169,6 +169,7 @@
 -keep class com.t8rin.imagetoolbox.feature.markup_layers.data.project.LayerSnapshot { *; }
 -keep class com.t8rin.imagetoolbox.feature.markup_layers.data.project.PositionSnapshot { *; }
 -keep class com.t8rin.imagetoolbox.feature.markup_layers.data.project.TextSnapshot { *; }
+-keep class com.t8rin.imagetoolbox.feature.markup_layers.data.project.TextSpanSnapshot { *; }
 -keep class com.t8rin.imagetoolbox.feature.markup_layers.data.project.PictureSnapshot { *; }
 -keep class com.t8rin.imagetoolbox.feature.markup_layers.data.project.ShapeSnapshot { *; }
 -keep class com.t8rin.imagetoolbox.feature.markup_layers.data.project.FontSnapshot { *; }

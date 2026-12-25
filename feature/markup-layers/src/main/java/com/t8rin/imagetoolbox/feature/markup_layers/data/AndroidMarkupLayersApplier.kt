@@ -78,7 +78,7 @@ internal class AndroidMarkupLayersApplier @Inject constructor(
     ) = withContext(ioDispatcher) {
         writeProjectArchive(
             destination = destination,
-            archive = project.toArchive() ?: return@withContext
+            archive = project.toArchive()
         )
     }
 
@@ -118,7 +118,7 @@ internal class AndroidMarkupLayersApplier @Inject constructor(
         projectCacheRoot.listFiles().orEmpty().forEach(File::deleteRecursively)
     }
 
-    private fun MarkupProject.toArchive(): ProjectArchive? {
+    private fun MarkupProject.toArchive(): ProjectArchive {
         val assetRegistry = AssetRegistry()
         val projectJson = jsonParser.toJson(
             obj = mapper.map(
@@ -126,10 +126,10 @@ internal class AndroidMarkupLayersApplier @Inject constructor(
                 registry = assetRegistry
             ),
             type = MarkupProjectFile::class.java
-        ) ?: return null
+        )
 
         return ProjectArchive(
-            projectJson = projectJson,
+            projectJson = requireNotNull(projectJson),
             assets = assetRegistry.entries()
         )
     }
