@@ -19,6 +19,9 @@ package com.t8rin.imagetoolbox.feature.ai_tools.presentation
 
 import android.net.Uri
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -172,7 +175,12 @@ fun AiToolsContent(
                     )
                     EnhancedBadge(
                         content = {
-                            Text(modelCount.toString())
+                            AnimatedContent(
+                                targetState = modelCount,
+                                transitionSpec = { fadeIn() togetherWith fadeOut() }
+                            ) {
+                                Text(it.toString())
+                            }
                         },
                         containerColor = MaterialTheme.colorScheme.tertiary,
                         contentColor = MaterialTheme.colorScheme.onTertiary,

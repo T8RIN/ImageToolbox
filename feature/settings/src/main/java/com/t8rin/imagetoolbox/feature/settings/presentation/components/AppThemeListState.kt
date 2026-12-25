@@ -64,12 +64,7 @@ internal fun rememberAppThemeOrder(
     themes: List<AppTheme>,
     reorderScroll: ReorderScroll
 ): Pair<MutableState<List<AppTheme>>, ReorderableLazyListState> {
-    val order = remember { mutableStateOf(themes) }
-    remember(themes) {
-        if (order.value != themes) {
-            order.value = themes
-        }
-    }
+    val order = remember(themes) { mutableStateOf(themes) }
 
     val haptics = LocalHapticFeedback.current
     val state = rememberReorderableLazyListState(

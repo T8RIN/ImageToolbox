@@ -16,8 +16,11 @@
  */
 
 import com.android.build.api.dsl.LibraryExtension
+import com.android.build.gradle.internal.scope.InternalArtifactType
+import com.android.build.gradle.tasks.MergeResources
 import com.t8rin.imagetoolbox.CompressReleaseResourcesTask
 import com.t8rin.imagetoolbox.GenerateHelpResourcesTask
+import com.t8rin.imagetoolbox.PackStringsTask
 
 plugins {
     alias(libs.plugins.image.toolbox.library)
@@ -29,6 +32,22 @@ val generateHelpResources = tasks.register<GenerateHelpResourcesTask>("generateH
     description = "Generates localized string tables from Weblate strings."
     sourceDirectory.set(layout.projectDirectory.dir("src/main/res"))
     outputDirectory.set(helpResourcesDirectory)
+    markersFile.set(layout.buildDirectory.file("generated/helpResources/markers.properties"))
+}
+
+androidComponents.onVariants { variant ->
+    val variantName = variant.name.replaceFirstChar(Char::uppercase)
+    val packStrings = tasks.register<PackStringsTask>("pack${variantName}Strings") {
+        sourceDirectory.set(
+            tasks.named<MergeResources>("package${variantName}Resources").flatMap { it.outputDir }
+        )
+        markersFile.set(generateHelpResources.flatMap { it.markersFile })
+    }
+
+    // Studio and Lint need the original strings. Only packaged resources use markers.
+    variant.artifacts.use(packStrings)
+        .wiredWith(PackStringsTask::outputDirectory)
+        .toCreate(InternalArtifactType.PACKAGED_RES)
 }
 
 androidComponents.onVariants(androidComponents.selector().withBuildType("release")) { variant ->
@@ -50,12 +69,8 @@ extensions.configure<LibraryExtension> {
 
     defaultConfig.vectorDrawables.useSupportLibrary = true
 
-    // Keep strings.xml as the Weblate source and package generated resources instead.
     sourceSets.named("main") {
-        res.directories.apply {
-            clear()
-            add(helpResourcesDirectory.get().asFile.path)
-        }
+        res.directories.add(helpResourcesDirectory.get().asFile.path)
     }
 
     buildFeatures {

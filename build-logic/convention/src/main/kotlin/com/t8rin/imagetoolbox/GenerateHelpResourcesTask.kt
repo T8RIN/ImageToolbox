@@ -20,19 +20,16 @@ package com.t8rin.imagetoolbox
 import com.android.aaptcompiler.XmlStringBuilder
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
-import org.gradle.api.file.FileSystemOperations
+import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.w3c.dom.Element
-import javax.inject.Inject
 import javax.xml.parsers.DocumentBuilderFactory
-import javax.xml.transform.TransformerFactory
-import javax.xml.transform.dom.DOMSource
-import javax.xml.transform.stream.StreamResult
 
 @CacheableTask
 abstract class GenerateHelpResourcesTask : DefaultTask() {
@@ -44,21 +41,17 @@ abstract class GenerateHelpResourcesTask : DefaultTask() {
     @get:OutputDirectory
     abstract val outputDirectory: DirectoryProperty
 
-    @get:Inject
-    abstract val fileSystemOperations: FileSystemOperations
+    @get:OutputFile
+    abstract val markersFile: RegularFileProperty
 
     @TaskAction
     fun generate() {
-        fileSystemOperations.sync {
-            from(sourceDirectory)
-            into(outputDirectory)
-        }
-
         val directory = outputDirectory.get().asFile
+        directory.deleteRecursively()
         val parser = DocumentBuilderFactory.newInstance().apply {
             setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
         }.newDocumentBuilder()
-        val translations = directory.listFiles().orEmpty()
+        val translations = sourceDirectory.get().asFile.listFiles().orEmpty()
             .filter { it.isDirectory && (it.name == "values" || it.name.startsWith("values-")) }
             .mapNotNull { folder ->
                 val file = folder.resolve("strings.xml").takeIf { it.isFile }
@@ -70,34 +63,24 @@ abstract class GenerateHelpResourcesTask : DefaultTask() {
                     .filterNot { it.getAttribute("translatable") == "false" }
                     .groupBy { PackedStrings.forName(it.getAttribute("name")) }
                 val values = PackedStrings.entries.associateWith { group ->
-                    val elements = packed[group].orEmpty()
-                    val texts = elements.associate { element ->
+                    packed[group].orEmpty().associate { element ->
                         val builder = XmlStringBuilder().append(element.textContent)
                         val value = builder.getFlattenedXml()
                         check(value.success) { "${file.path}: ${builder.error}" }
                         element.getAttribute("name") to value.styleString.str
                     }
-
-                    elements.forEachIndexed { index, element ->
-                        if (folder.name == "values") {
-                            // Keep R.string IDs for texts stored in raw resources.
-                            element.textContent = group.marker(index)
-                            element.setAttribute("translatable", "false")
-                            element.removeAttribute("formatted")
-                        } else {
-                            element.parentNode.removeChild(element)
-                        }
-                    }
-                    texts
                 }
-                TransformerFactory.newInstance().newTransformer().transform(
-                    DOMSource(document),
-                    StreamResult(file)
-                )
                 folder.name to values
             }.toMap()
 
         val fallback = checkNotNull(translations["values"])
+        markersFile.get().asFile.bufferedWriter().use { writer ->
+            fallback.forEach { entry ->
+                entry.value.keys.forEachIndexed { index, name ->
+                    writer.appendLine("$name=${entry.key.marker(index)}")
+                }
+            }
+        }
         translations.forEach { (qualifiers, values) ->
             val raw = directory.resolve(qualifiers.replaceFirst("values", "raw"))
             raw.mkdirs()

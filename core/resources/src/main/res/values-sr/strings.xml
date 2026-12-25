@@ -8616,10 +8616,10 @@
     <string name="collage_fit_sub">Прикажите целу фотографију уместо исецања да бисте попунили место</string>
     <string name="collage_global_corners">Користите углове колажа</string>
     <string name="collage_shadow">Схадов</string>
-    <string name="collage_style_summary">Фотографије: __ПХ_0__ · Размак: __ПХ_1__ · Маргине: __ПХ_2__ · Углови: __ПХ_3__</string>
+    <string name="collage_style_summary">Фотографије: %1$d · Размак: %2$d · Маргине: %3$d · Углови: %4$d</string>
     <string name="collage_style_apply_full">Примени све</string>
     <string name="collage_style_apply_full_sub">Вратите изглед, положаје разделника и стил фотографије.</string>
-    <string name="collage_style_apply_layout_unavailable">Захтева __ПХ_0__ фотографија; ваш колаж има __ПХ_1__. Још увек можете применити стил испод.</string>
+    <string name="collage_style_apply_layout_unavailable">Број фотографија за овај распоред је %1$d, а у вашем колажу их је %2$d. И даље можете да примените само стил помоћу опције испод.</string>
     <string name="collage_style_apply_appearance">Само стил</string>
     <string name="collage_style_apply_appearance_sub">Задржите тренутни изглед. Примените подешавања изгледа и фотографије према редоследу места.</string>
     <string name="gallery_style_selection">Избор у стилу галерије</string>
@@ -8706,7 +8706,7 @@
     <string name="arcade_paused">Паузирано</string>
     <string name="arcade_game_over">Игра је готова</string>
     <string name="arcade_new_record">Нови рекорд!</string>
-    <string name="arcade_previous_best">Претходно најбоље: __ПХ_0__</string>
+    <string name="arcade_previous_best">Претходни рекорд: %1$d</string>
     <string name="arcade_finish">Заврши игру</string>
     <string name="arcade_random_favorite">Насумично од фаворита</string>
     <string name="arcade_statistics">Статистика игре</string>
@@ -8717,7 +8717,7 @@
     <string name="arcade_reset_statistics_sub">Број рунди, најбољи резултати и датуми последњег играња биће обрисани.</string>
     <string name="arcade_rounds_started">Почеле су рунде</string>
     <string name="arcade_rounds_finished">Рунди су завршени</string>
-    <string name="arcade_rounds_subtitle">__ПХ_0__/__ПХ_1__ рунди</string>
+    <string name="arcade_rounds_subtitle">Завршене рунде: %1$d/%2$d</string>
     <string name="arcade_return">Повратак</string>
     <string name="arcade_templeescape">Темпле Есцапе</string>
     <string name="arcade_templeescape_sub">Превуците прстом да бисте трчали од зида до зида и попните се до излаза пре него што вас лава ухвати. Избегавајте шиљке и чуваре, сакупљајте реликвије и користите штитове да бисте преживели погодак</string>
@@ -8732,7 +8732,7 @@
     <string name="gallery_ocr_sub">Пронађите слике по речима на знаковима, у документима и на снимцима екрана.</string>
     <string name="gallery_ocr_download_hint">Преузима 228 МБ при првој употреби.</string>
     <string name="gallery_ocr_permission">Дозволите приступ фотографији индексном тексту</string>
-    <string name="gallery_ocr_progress">Индексирање текста на фотографијама: __ПХ_0__ од __ПХ_1__</string>
+    <string name="gallery_ocr_progress">Индексирање текста на фотографијама: %1$d од %2$d</string>
     <string name="gallery_ocr_disabled">Укључите претрагу текста на фотографијама да бисте пронашли слике према речима које садрже.</string>
     <string name="gallery_search_content_hint">Име датотеке, опис или текст</string>
     <string name="gallery_faces_queued">Чека се припрема лица…</string>
@@ -9063,7 +9063,7 @@
     <string name="filename_pattern_date_zone">Називи и помаци временских зона</string>
     <string name="filename_pattern_date_iso_zone">ИСО 8601 офсет</string>
     <string name="filename_pattern_literals">Текст и сепаратори</string>
-    <string name="filename_pattern_save_setting">У извозима ово поље је доступно када је „__ПХ_0__“ укључено.</string>
+    <string name="filename_pattern_save_setting">При извозу је ово поље доступно када је укључена опција „%1$s“.</string>
     <string name="filename_pattern_help_name">\\о даје оригинално име датотеке без екстензије. доњи и горњи промените велика и мала слова сваког слова и задржите постојеће сепараторе. \\О је кратак облик \\о{горњег}. наслов пише велико почетно слово сваке речи, а остало мало и раздваја речи размацима.</string>
     <string name="filename_pattern_help_word_styles">Речи се деле на размаке, интерпункцију и мењају се по падежима. спацес их спаја једним простором и чува њихов случај. змија придружује мала слова подвлакама, ћевап цртицама. камел и паскал спајају речи без сепаратора, пишу сваку реч великим словима осим прве у камел.</string>
     <string name="filename_pattern_help_name_parts">У \\о{старт:енд}, бројање почиње од 0. Исечак укључује почетак и зауставља се непосредно пре краја. Изоставите почетак да почиње првим знаком или крај да бисте задржали остатак имена. Негативне позиције се рачунају од краја, тако да је -1 последњи знак. Са \\О, име се пише великим словима пре сечења.</string>
@@ -9954,7 +9954,7 @@
     <string name="magnifier_dot_sub">Помаже да се прецизно одреди где додирујете слику</string>
     <string name="magnifier_dot_size">Величина тачке</string>
     <string name="pick_files_to_start">Изаберите датотеке за почетак</string>
-    <string name="files_count">Фајлови: __ПХ_0__</string>
+    <string name="files_count">Број датотека: %d</string>
     <string name="svg_editor">СВГ Едитор</string>
     <string name="svg_editor_sub">Уредите СВГ изворни код са прегледом уживо</string>
     <string name="create_svg_sub">СВГ шаблон са једним кругом</string>
