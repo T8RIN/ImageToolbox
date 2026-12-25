@@ -35,6 +35,7 @@ import com.t8rin.imagetoolbox.feature.ai_tools.data.model.ImageTensor
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.ModelInfo
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.TensorSize
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.Tile
+import com.t8rin.imagetoolbox.feature.ai_tools.data.model.TileArea
 import com.t8rin.imagetoolbox.feature.ai_tools.data.model.TileGrid
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.AiExtensions.LOG_TAG
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.AiExtensions.OPAQUE
@@ -155,25 +156,17 @@ internal class AiProcessor @Inject constructor(
         val scale = info.scaleFactor
         val workers = resolveParallelWorkers(parallelWorkers)
         val largest = tiles.first().area
-        val tensor = info.tensorSizeFor(TensorSize(largest.width, largest.height))
+        val tensor = info.tensorSizeFor(largest)
         val pixels = IntArray(tensor.pixelCount)
         if (info.balanceTiles && session.needsGpuVerification) {
-            val probe = TensorSize(info.verificationSide, info.verificationSide)
-            if (probe.width < largest.width && probe.height < largest.height) {
-                source.getPixels(
-                    pixels, 0, probe.width,
-                    (source.width - probe.width) / 2, (source.height - probe.height) / 2,
-                    probe.width, probe.height
-                )
-                session.run(
-                    input = pixels.toModelInput(probe, info.inputChannels, info.interleavedInput),
-                    shape = info.inputShape(probe),
-                    control = info.control,
-                    verificationTile = true
-                )
-                currentCoroutineContext().ensureActive()
-            }
+            session.verifyGpu(
+                source = source,
+                info = info,
+                area = largest,
+                pixels = pixels
+            )
         }
+
         val nextPixels = if (preserveAlpha && tiles.size > 1) IntArray(pixels.size) else pixels
         val input = FloatArray(tensor.pixelCount * info.inputChannels)
         val output = IntArray(largest.width * largest.height * scale * scale)
@@ -191,9 +184,7 @@ internal class AiProcessor @Inject constructor(
                 for (tile in tiles) {
                     ensureActive()
                     val area = tile.area
-                    val size = if (info.balanceTiles) tensor else {
-                        info.tensorSizeFor(TensorSize(area.width, area.height))
-                    }
+                    val size = if (info.balanceTiles) tensor else info.tensorSizeFor(area)
                     val buffer = if (tile.index % 2 == 0) pixels else nextPixels
                     source.readTile(area, size, buffer, info.reflectEdges)
                     val data = if (input.size == size.pixelCount * info.inputChannels) {
@@ -238,6 +229,30 @@ internal class AiProcessor @Inject constructor(
         }
     }
 
+    private suspend fun LiteRtSession.verifyGpu(
+        source: Bitmap,
+        info: ModelInfo,
+        area: TileArea,
+        pixels: IntArray
+    ) {
+        val side = info.verificationSide
+        if (side >= area.width || side >= area.height) return
+
+        val size = TensorSize(side, side)
+        source.getPixels(
+            pixels, 0, side,
+            (source.width - side) / 2, (source.height - side) / 2,
+            side, side
+        )
+        run(
+            input = pixels.toModelInput(size, info.inputChannels, info.interleavedInput),
+            shape = info.inputShape(size),
+            control = info.control,
+            verificationTile = true
+        )
+        currentCoroutineContext().ensureActive()
+    }
+
     private suspend fun Bitmap.writeTile(
         tile: Tile,
         info: ModelInfo,
@@ -246,7 +261,7 @@ internal class AiProcessor @Inject constructor(
         values: FloatArray,
         output: IntArray,
         workers: Int
-    ) = coroutineScope {
+    ) {
         val scale = info.scaleFactor
         val tensor = size.scaledBy(scale)
         val plane = tensor.pixelCount
@@ -268,8 +283,9 @@ internal class AiProcessor @Inject constructor(
         val step = if (info.interleavedOutput) channels else 1
         val stride = if (info.interleavedOutput) 1 else plane
         if (scale == 1 && step == 3 && top == 0 && left == 0 && width * height <= 256 * 256) {
+            val context = currentCoroutineContext()
             for (y in 0 until height) {
-                ensureActive()
+                context.ensureActive()
                 val row = y * size.width
                 var offset = row * 3
                 for (x in 0 until width) {
@@ -283,7 +299,7 @@ internal class AiProcessor @Inject constructor(
                 }
             }
             setPixels(output, 0, width, targetX, targetY, width, height)
-            return@coroutineScope
+            return
         }
 
         val rows = (height + workers - 1) / workers

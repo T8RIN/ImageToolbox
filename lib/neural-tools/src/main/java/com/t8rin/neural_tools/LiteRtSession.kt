@@ -62,36 +62,38 @@ class LiteRtSession private constructor(
     private val name = file.name
     private val context = NeuralTool.application
     private val settings = context.getSharedPreferences("litert", Context.MODE_PRIVATE)
+
     private val isAiDetector = name.startsWith("ai_detector_")
+    private val isArcFace = name == "arcface.tflite"
+    private val isDepth = name.startsWith("depth_anything_")
+    private val isQuantizedDepth = name == "depth_anything_v3_large_int4.tflite" ||
+            name == "depth_anything_v3_mono_large_q4.tflite"
+    private val isSmallModel = file.length() <= 32L * 1024 * 1024
+
+    private val floatModelThreads = FLOAT_MODEL_THREADS[name]
+    private val threads = Runtime.getRuntime().availableProcessors().coerceIn(
+        1,
+        when {
+            requestedThreads > 0 -> requestedThreads
+            isQuantizedDepth || isArcFace -> 6
+            else -> floatModelThreads ?: 4
+        }
+    )
+
     private val gpuPrecision = if (isAiDetector || name in FP32_MODELS) {
         CompiledModel.GpuOptions.Precision.FP32
     } else CompiledModel.GpuOptions.Precision.FP16
     private val version = "$runtimeVersion-$gpuPrecision"
     private val key = "$version-$checksum"
 
-    private val isDepth = name.startsWith("depth_anything_")
-    private val isQuantizedDepth = name == "depth_anything_v3_large_int4.tflite" ||
-            name == "depth_anything_v3_mono_large_q4.tflite"
-    private val floatModelThreads = when (name) {
-        "scunet_gray_25_fp16.tflite",
-        "scunet_gray_50_fp16.tflite",
-        "dehazeformer_t.tflite",
-        "depth_anything_v3_small_int8.tflite",
-        "depth_anything_v3_base_int4.tflite",
-        "ddcolor_paper_tiny.tflite" -> 6
+    private val useGpu: Boolean
+        get() = !isArcFace && NeuralTool.useGpu()
 
-        "zero_dcepp.tflite",
-        "docshadow_sd7k.tflite",
-        "ddcolor_modelscope.tflite",
-        "ddcolor_artistic.tflite" -> 4
-
-        else -> null
-    }
+    val needsGpuVerification: Boolean
+        get() = floatModelThreads == null && useGpu && !settings.contains(key)
 
     val isUsingGpu: Boolean
         get() = engine?.accelerator == Accelerator.GPU
-
-    private val isSmallModel = file.length() <= 32L * 1024 * 1024
 
     val canKeepGpuSession: Boolean
         get() {
@@ -105,21 +107,7 @@ class LiteRtSession private constructor(
             return !memory.lowMemory
         }
 
-    private val useGpu: Boolean
-        get() = name != "arcface.tflite" && NeuralTool.useGpu()
-
-    val needsGpuVerification: Boolean
-        get() = floatModelThreads == null && useGpu && !settings.contains(key)
-
     private val worker = Executors.newSingleThreadExecutor()
-    private val threads = Runtime.getRuntime().availableProcessors().coerceIn(
-        1,
-        when {
-            requestedThreads > 0 -> requestedThreads
-            isQuantizedDepth || name == "arcface.tflite" -> 6
-            else -> floatModelThreads ?: 4
-        }
-    )
     private var engine: Engine? = null
     private var interpreter: Interpreter? = null
     private var cpuModel: FloatModel? = null
@@ -134,7 +122,7 @@ class LiteRtSession private constructor(
             if (!useFloatModel && (!useGpu || !settings.getBoolean(key, false))) return@execute
             try {
                 verifyModel()
-                if (useFloatModel) cpuModel = FloatModel(file, threads)
+                if (useFloatModel) floatModel()
                 else engine(Accelerator.GPU)
             } catch (error: Exception) {
                 error.makeLog(TAG, Logger.Level.Warn)
@@ -193,8 +181,10 @@ class LiteRtSession private constructor(
         return output
     }
 
+    private fun floatModel() = cpuModel ?: FloatModel(file, threads).also { cpuModel = it }
+
     private fun runFloatModel(input: FloatArray, shape: IntArray): FloatArray {
-        val model = cpuModel ?: FloatModel(file, threads).also { cpuModel = it }
+        val model = floatModel()
         val outputShape = when {
             name.startsWith("ddcolor_") -> intArrayOf(1, 3, shape[1], shape[2])
             name.startsWith("depth_anything_v2_") -> intArrayOf(1, shape[1], shape[2], 1)
@@ -202,6 +192,11 @@ class LiteRtSession private constructor(
             else -> shape
         }
         return model.run(input, shape, outputShape)
+    }
+
+    private fun canVerifyInParallel(verificationTile: Boolean, inputSize: Int): Boolean {
+        if (verificationTile) return isSmallModel && inputSize <= 128 * 128 * 3
+        return name in PARALLEL_VERIFICATION_MODELS
     }
 
     private fun runCompiled(
@@ -221,13 +216,7 @@ class LiteRtSession private constructor(
 
         if (!verified) settings.edit(commit = true) { putBoolean(key, false) }
 
-        val parallelCheck = if (verificationTile) {
-            isSmallModel && input.size <= 128 * 128 * 3
-        } else {
-            name == "uvdoc_grid.tflite" || name == "modnet_portrait_matting.tflite" ||
-                    name == "ai_detector_resnet50_fp32.tflite"
-        }
-        val pending = if (!verified && parallelCheck) {
+        val pending = if (!verified && canVerifyInParallel(verificationTile, input.size)) {
             CompletableFuture.supplyAsync { cpuReference() }
         } else null
 
@@ -376,6 +365,26 @@ class LiteRtSession private constructor(
     companion object {
         private const val TAG = "LiteRT"
         private const val QUANTIZED_DEPTH_FLAGS = 0x4B
+
+        private val FLOAT_MODEL_THREADS = mapOf(
+            "scunet_gray_25_fp16.tflite" to 6,
+            "scunet_gray_50_fp16.tflite" to 6,
+            "dehazeformer_t.tflite" to 6,
+            "depth_anything_v3_small_int8.tflite" to 6,
+            "depth_anything_v3_base_int4.tflite" to 6,
+            "ddcolor_paper_tiny.tflite" to 6,
+            "zero_dcepp.tflite" to 4,
+            "docshadow_sd7k.tflite" to 4,
+            "ddcolor_modelscope.tflite" to 4,
+            "ddcolor_artistic.tflite" to 4
+        )
+
+        private val PARALLEL_VERIFICATION_MODELS = setOf(
+            "uvdoc_grid.tflite",
+            "modnet_portrait_matting.tflite",
+            "ai_detector_resnet50_fp32.tflite"
+        )
+
         private val FP32_MODELS = setOf(
             "u2net.tflite",
             "u2netp.tflite",

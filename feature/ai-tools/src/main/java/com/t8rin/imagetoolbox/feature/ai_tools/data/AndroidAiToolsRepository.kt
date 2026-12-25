@@ -405,13 +405,15 @@ internal class AndroidAiToolsRepository @Inject constructor(
                 }
 
                 model.type == NeuralModel.Type.REMOVE_BG -> withClosedSession {
+                    val remover =
+                        model.asBgRemover() ?: return@withClosedSession listener.failedSession()
                     withCancellableInference(
                         onCancellation = Bitmap::recycle
                     ) { cancellation ->
-                        model.asBgRemover()?.removeBackground(
+                        remover.removeBackground(
                             image = image,
                             cancellation = cancellation
-                        )!!
+                        )
                     }.healAlpha(image)
                 }
 

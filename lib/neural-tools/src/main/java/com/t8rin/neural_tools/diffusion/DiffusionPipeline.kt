@@ -48,14 +48,10 @@ internal class DiffusionPipeline(
         threads = threads
     )
 
-    private fun openNetwork(name: String): AutoCloseable {
-        if (model != DiffusionModel.AbsoluteReality || brush != null) return open(name)
-
-        return FloatModel(
-            file = directory.resolve("$name/model.tflite"),
-            threads = Runtime.getRuntime().availableProcessors().coerceIn(1, threads)
-        )
-    }
+    private fun openFloatModel(name: String) = FloatModel(
+        file = directory.resolve("$name/model.tflite"),
+        threads = Runtime.getRuntime().availableProcessors().coerceIn(1, threads)
+    )
 
     private fun Interpreter.values(index: Int = 0): FloatArray {
         val buffer = getOutputTensor(index).asReadOnlyBuffer().asFloatBuffer()
@@ -151,35 +147,39 @@ internal class DiffusionPipeline(
         return prompt to excluded
     }
 
-    private suspend fun AutoCloseable.denoise(
+    private suspend fun FloatModel.predict(
+        sample: FloatArray,
+        time: FloatArray,
+        text: Embedding,
+        tile: DiffusionTile
+    ): FloatArray {
+        val zero = floatArrayOf(0f)
+        val conditions = Array(inputCount - 1) { index ->
+            when (index) {
+                0 -> time
+                1 -> text.hidden
+                else -> zero
+            }
+        }
+        return withCancellableInference { signal ->
+            runCancellable(
+                signal,
+                sample,
+                intArrayOf(1, model.channels, tile.rows, tile.columns),
+                intArrayOf(1, 4, tile.rows, tile.columns),
+                *conditions
+            )
+        }
+    }
+
+    private suspend fun Interpreter.predict(
         sample: FloatArray,
         time: FloatArray,
         text: Embedding,
         tile: DiffusionTile,
         brushNet: Interpreter?
     ): FloatArray {
-        if (this is FloatModel) {
-            val zero = floatArrayOf(0f)
-            val conditions = Array(inputCount - 1) { index ->
-                when (index) {
-                    0 -> time
-                    1 -> text.hidden
-                    else -> zero
-                }
-            }
-            return withCancellableInference { signal ->
-                runCancellable(
-                    signal,
-                    sample,
-                    intArrayOf(1, model.channels, tile.rows, tile.columns),
-                    intArrayOf(1, 4, tile.rows, tile.columns),
-                    *conditions
-                )
-            }
-        }
-
-        val unet = this as Interpreter
-        val inputs = Array<Buffer>(unet.inputTensorCount) { index ->
+        val inputs = Array<Buffer>(inputTensorCount) { index ->
             when (index) {
                 0 -> FloatBuffer.wrap(sample, 0, model.channels * tile.area).slice()
                 1 -> FloatBuffer.wrap(time)
@@ -208,11 +208,11 @@ internal class DiffusionPipeline(
             }
             repeat(brushNet.outputTensorCount) { index ->
                 val residual = brushNet.getOutputTensor(index)
-                unet.resizeInput(index + 3, residual.shape())
+                resizeInput(index + 3, residual.shape())
                 inputs[index + 3] = residual.asReadOnlyBuffer()
             }
         }
-        return unet.runCancellable {
+        return runCancellable {
             resizeInput(0, intArrayOf(1, model.channels, tile.rows, tile.columns))
             runForMultipleInputsOutputs(inputs, emptyMap())
             values()
@@ -376,53 +376,47 @@ internal class DiffusionPipeline(
             }
         } else null
 
-        openNetwork("unet").use { unet ->
-            brush?.let { open("brushnet", it) }.use { brushNet ->
-                var completed = 0
-                for (step in startStep until scheduler.steps) {
-                    val time = floatArrayOf(scheduler.timestep(step).toFloat())
-                    for (window in windows) {
-                        val tile = window.tile
-                        val sample = window.sample(channels, threshold, blank)
-                        val conditional = unet.denoise(sample, time, positive, tile, brushNet)
-                        scheduler.advance(
-                            index = step,
-                            latent = window.latent,
-                            positive = conditional,
-                            negative = negative?.let {
-                                unet.denoise(sample, time, it, tile, brushNet)
-                            } ?: conditional,
-                            guidance = params.guidance,
-                            original = window.original,
-                            noise = window.noise,
-                            mask = window.mask
-                        )
-                        onProgress(++completed, total)
-                    }
-                    if (windows.size > 1) {
-                        canvas.beginStep()
-                        for (window in windows) canvas.write(window.tile, window.latent)
-                        for (window in windows) canvas.read(window.tile, window.latent)
-                    }
+        suspend fun denoise(
+            predict: suspend (FloatArray, FloatArray, Embedding, DiffusionTile) -> FloatArray
+        ) {
+            var completed = 0
+            for (step in startStep until scheduler.steps) {
+                val time = floatArrayOf(scheduler.timestep(step).toFloat())
+                for (window in windows) {
+                    val tile = window.tile
+                    val sample = window.sample(channels, threshold, blank)
+                    val conditional = predict(sample, time, positive, tile)
+                    scheduler.advance(
+                        index = step,
+                        latent = window.latent,
+                        positive = conditional,
+                        negative = negative?.let {
+                            predict(sample, time, it, tile)
+                        } ?: conditional,
+                        guidance = params.guidance,
+                        original = window.original,
+                        noise = window.noise,
+                        mask = window.mask
+                    )
+                    onProgress(++completed, total)
+                }
+                if (windows.size > 1) {
+                    canvas.beginStep()
+                    for (window in windows) canvas.write(window.tile, window.latent)
+                    for (window in windows) canvas.read(window.tile, window.latent)
                 }
             }
         }
 
-        decode(windows, onResult)
-    }
-
-    private suspend fun decode(
-        windows: List<Window>,
-        onResult: suspend (DiffusionTile, FloatArray) -> Unit
-    ) {
-        openNetwork("vae_decoder").use { decoder ->
-            for (window in windows) {
-                val tile = window.tile
-                val latent = window.latent
-                for (i in latent.indices) latent[i] /= vaeScale
-                val shape = intArrayOf(1, 4, tile.rows, tile.columns)
-                val rgb = if (decoder is FloatModel) {
-                    withCancellableInference { signal ->
+        if (model == DiffusionModel.AbsoluteReality && brush == null) {
+            openFloatModel("unet").use { unet ->
+                denoise { sample, time, text, tile ->
+                    unet.predict(sample, time, text, tile)
+                }
+            }
+            openFloatModel("vae_decoder").use { decoder ->
+                forEachLatent(windows) { tile, latent, shape ->
+                    val rgb = withCancellableInference { signal ->
                         decoder.runCancellable(
                             signal = signal,
                             input = latent,
@@ -430,15 +424,40 @@ internal class DiffusionPipeline(
                             outputShape = intArrayOf(1, 3, tile.height, tile.width)
                         )
                     }
-                } else {
-                    (decoder as Interpreter).runCancellable(
+                    onResult(tile, rgb)
+                }
+            }
+        } else {
+            open("unet").use { unet ->
+                brush?.let { open("brushnet", it) }.use { brushNet ->
+                    denoise { sample, time, text, tile ->
+                        unet.predict(sample, time, text, tile, brushNet)
+                    }
+                }
+            }
+            open("vae_decoder").use { decoder ->
+                forEachLatent(windows) { tile, latent, shape ->
+                    val rgb = decoder.runCancellable(
                         input = latent,
                         shape = shape,
                         outputSize = tile.width * tile.height * 3
                     )
+                    onResult(tile, rgb)
                 }
-                onResult(tile, rgb)
             }
+        }
+    }
+
+    private inline fun forEachLatent(
+        windows: List<Window>,
+        action: (DiffusionTile, FloatArray, IntArray) -> Unit
+    ) {
+        for (window in windows) {
+            val tile = window.tile
+            val latent = window.latent
+            for (i in latent.indices) latent[i] /= vaeScale
+            val shape = intArrayOf(1, 4, tile.rows, tile.columns)
+            action(tile, latent, shape)
         }
     }
 

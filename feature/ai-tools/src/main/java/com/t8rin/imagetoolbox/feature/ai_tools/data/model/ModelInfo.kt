@@ -48,26 +48,32 @@ internal class ModelInfo(
     val maxImageSide = 1024.takeIf { model.isInformativeDrawing }
     private val expectedWidth = input?.width ?: model.fixedTileSize
     private val expectedHeight = input?.height ?: model.fixedTileSize
+
+    private val isZeroDce = model.name == "zero_dcepp.tflite"
+    private val isNafNetSidd = model.name == "nafnet_sidd_width32.tflite"
+    private val isNafNetDeblur = model.name == "deblurring_nafnet_2025may.tflite"
+
     val reflectEdges = model.name == "scunet_gray_25_fp16.tflite" ||
             model.name == "scunet_gray_50_fp16.tflite"
     val balanceTiles = model.fixedTileSize == null && !model.isNonChunkable &&
-            !model.isImported && !reflectEdges && model.name != "zero_dcepp.tflite"
+            !model.isImported && !reflectEdges && !isZeroDce
+
     private val alignment = when {
         reflectEdges -> 64
-        model.name == "nafnet_sidd_width32.tflite" || model.name == "deblurring_nafnet_2025may.tflite" -> 16
+        isNafNetSidd || isNafNetDeblur -> 16
         else -> MODEL_ALIGNMENT
     }
     private val minimumSide = when {
-        model.name == "zero_dcepp.tflite" -> 16
+        isZeroDce -> 16
         model.name.startsWith("scunet_color") -> 256
-        model.name == "deblurring_nafnet_2025may.tflite" -> 384
+        isNafNetDeblur -> 384
         else -> 0
     }
     val verificationSide = maxOf(64, minimumSide).roundedUpTo(alignment)
 
-    private val minSpatialSize = when (model.name) {
-        "nafnet_sidd_width32.tflite" -> minOf(params.chunkSize, 768)
-        "deblurring_nafnet_2025may.tflite" -> params.chunkSize.coerceIn(minimumSide, 512)
+    private val minSpatialSize = when {
+        isNafNetSidd -> minOf(params.chunkSize, 768)
+        isNafNetDeblur -> params.chunkSize.coerceIn(minimumSide, 512)
         else -> minimumSide
     }
 
@@ -99,9 +105,9 @@ internal class ModelInfo(
         else -> intArrayOf(1, inputChannels, size.height, size.width)
     }
 
-    fun tensorSizeFor(source: TensorSize): TensorSize {
-        val width = expectedWidth ?: maxOf(source.width.roundedUpTo(alignment), minSpatialSize)
-        val height = expectedHeight ?: maxOf(source.height.roundedUpTo(alignment), minSpatialSize)
+    fun tensorSizeFor(area: TileArea): TensorSize {
+        val width = expectedWidth ?: maxOf(area.width.roundedUpTo(alignment), minSpatialSize)
+        val height = expectedHeight ?: maxOf(area.height.roundedUpTo(alignment), minSpatialSize)
         return TensorSize(width, height)
     }
 

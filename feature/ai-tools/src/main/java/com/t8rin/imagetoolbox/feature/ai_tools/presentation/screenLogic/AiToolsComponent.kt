@@ -476,12 +476,15 @@ class AiToolsComponent @AssistedInject internal constructor(
         onComplete: (List<Uri>) -> Unit
     ) {
         savingJob = trackProgress {
-            val list = mutableListOf<Uri>()
-            processImagesToCache { _, cachedUri, _ ->
-                list.add(cachedUri)
+            try {
+                val list = mutableListOf<Uri>()
+                processImagesToCache { _, cachedUri, _ ->
+                    list.add(cachedUri)
+                }
+                onComplete(list)
+            } finally {
+                _saveProgress.update { null }
             }
-            onComplete(list)
-            _saveProgress.update { null }
         }
     }
 
@@ -524,18 +527,21 @@ class AiToolsComponent @AssistedInject internal constructor(
 
     fun processToPreview() {
         savingJob = trackProgress {
-            val results = mutableListOf<AiToolsPreviewResult>()
-            processImagesToCache { originalUri, cachedUri, imageInfo ->
-                results.add(
-                    AiToolsPreviewResult(
-                        originalUri = originalUri,
-                        cachedUri = cachedUri,
-                        imageInfo = imageInfo
+            try {
+                val results = mutableListOf<AiToolsPreviewResult>()
+                processImagesToCache { originalUri, cachedUri, imageInfo ->
+                    results.add(
+                        AiToolsPreviewResult(
+                            originalUri = originalUri,
+                            cachedUri = cachedUri,
+                            imageInfo = imageInfo
+                        )
                     )
-                )
+                }
+                _previewResults.value = results
+            } finally {
+                _saveProgress.update { null }
             }
-            _previewResults.value = results
-            _saveProgress.update { null }
         }
     }
 

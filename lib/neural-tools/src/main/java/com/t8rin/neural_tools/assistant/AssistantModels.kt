@@ -380,79 +380,67 @@ class AssistantModels : NeuralTool() {
         }
     }
 
-    @OptIn(ExperimentalApi::class)
     private suspend fun loadModel(
         variant: AssistantModel,
         allowGpu: Boolean = useGpu()
     ): Engine {
-        val model = AssistantModelFiles[variant]
-        val folder = directory.resolve(variant.id)
         if (activeVariant != variant) closeModel()
+
+        val model = AssistantModelFiles[variant]
         val active = activeModel?.engineConfig?.gpuModality
         val modality = if (allowGpu) {
             (active ?: gpuModality(variant, model.size))?.takeIf {
                 preferences.getBoolean(gpuKey(variant, it), true)
             }
         } else null
+
         activeModel?.let {
             if (active == modality) return it
             closeModel()
         }
 
+        val engine = openEngine(variant, model, modality)
+        activeModel = engine
+        activeVariant = variant
+        return engine
+    }
+
+    @OptIn(ExperimentalApi::class)
+    private suspend fun openEngine(
+        variant: AssistantModel,
+        model: ModelFiles.Model,
+        modality: Modality?
+    ): Engine {
         val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
         val cpu = Backend.CPU(threadCount = threads)
-        val path = folder.resolve(model.name).absolutePath
+        val path = directory.resolve(variant.id).resolve(model.name).absolutePath
         val cache = cacheDirectory(variant).resolve(model.sha256)
         val cachePath = cache.takeIf {
             (it.isDirectory || it.mkdirs()) && it.hasSpaceFor(model.size)
         }?.absolutePath ?: ":nocache"
 
-        fun initialize(backend: Backend): Engine {
-            val config = EngineConfig(
-                modelPath = path,
-                backend = if (modality == Modality.TEXT) backend else cpu,
-                visionBackend = when {
-                    !variant.supportsVision -> null
-                    modality == Modality.VISION -> backend
-                    else -> cpu
-                },
-                maxNumTokens = MAX_PROMPT_TOKENS + MAX_OUTPUT_TOKENS,
-                maxNumImages = if (variant.supportsVision) MAX_IMAGES else null,
-                cacheDir = cachePath
-            )
-            val engine = Engine(config)
-            if (variant == AssistantModel.Max && backend is Backend.CPU) {
-                val previous = ExperimentalFlags.enableYnnpack
-                try {
-                    ExperimentalFlags.enableYnnpack = true
-                    engine.initialize()
-                } finally {
-                    ExperimentalFlags.enableYnnpack = previous
-                }
-            } else engine.initialize()
-
-            if (config.visionBackend is Backend.GPU) {
-                try {
-                    engine.createConversation(
-                        conversationConfig(variant, MAX_OUTPUT_TOKENS, false)
-                    ).close()
-                } catch (error: Exception) {
-                    engine.close()
-                    throw error
-                }
-            }
-            return engine
-        }
+        fun initialize(backend: Backend) = EngineConfig(
+            modelPath = path,
+            backend = if (modality == Modality.TEXT) backend else cpu,
+            visionBackend = when {
+                !variant.supportsVision -> null
+                modality == Modality.VISION -> backend
+                else -> cpu
+            },
+            maxNumTokens = MAX_PROMPT_TOKENS + MAX_OUTPUT_TOKENS,
+            maxNumImages = if (variant.supportsVision) MAX_IMAGES else null,
+            cacheDir = cachePath
+        ).createEngine(variant)
 
         val started = System.nanoTime()
         ExperimentalFlags.enableBenchmark = true
         val key = modality?.let { gpuKey(variant, it) }
-        val gpu = modality != null && ModelInfo.from(path).use {
+        val supportsGpu = modality != null && ModelInfo.from(path).use {
             BackendType.GPU in it.supportedBackends(modality)
         }
-        if (key != null && !gpu) preferences.edit { putBoolean(key, false) }
+        if (key != null && !supportsGpu) preferences.edit { putBoolean(key, false) }
         currentCoroutineContext().ensureActive()
-        val engine = if (gpu && key != null) {
+        val engine = if (supportsGpu && key != null) {
             try {
                 probeGpu(key) { initialize(Backend.GPU()) }
             } catch (error: Exception) {
@@ -462,12 +450,40 @@ class AssistantModels : NeuralTool() {
                 initialize(cpu)
             }
         } else initialize(cpu)
-        activeModel = engine
-        activeVariant = variant
+
+        val config = engine.engineConfig
+        val elapsed = (System.nanoTime() - started) / 1_000_000
         makeLog(
             tag = TAG,
-            data = "model=${variant.id} backend=${engine.engineConfig.backend?.name} vision=${engine.engineConfig.visionBackend?.name} modelInitMs=${(System.nanoTime() - started) / 1_000_000} threads=$threads"
+            data = "model=${variant.id} backend=${config.backend?.name} " +
+                    "vision=${config.visionBackend?.name} modelInitMs=$elapsed threads=$threads"
         )
+        return engine
+    }
+
+    @OptIn(ExperimentalApi::class)
+    private fun EngineConfig.createEngine(variant: AssistantModel): Engine {
+        val engine = Engine(this)
+        if (variant == AssistantModel.Max && backend is Backend.CPU) {
+            val previous = ExperimentalFlags.enableYnnpack
+            try {
+                ExperimentalFlags.enableYnnpack = true
+                engine.initialize()
+            } finally {
+                ExperimentalFlags.enableYnnpack = previous
+            }
+        } else engine.initialize()
+
+        if (visionBackend is Backend.GPU) {
+            try {
+                engine.createConversation(
+                    conversationConfig(variant, MAX_OUTPUT_TOKENS, false)
+                ).close()
+            } catch (error: Exception) {
+                engine.close()
+                throw error
+            }
+        }
         return engine
     }
 
