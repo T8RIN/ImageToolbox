@@ -2315,8 +2315,6 @@ or click one of the badges below.
 - [GPU Image](https://github.com/cats-oss/android-gpuimage) for creating and applying filters to the
   images.
 
-- [DeJpeg](https://github.com/jeeneo/dejpeg) for start of AI tools
-
 - [AVIF Coder](https://github.com/awxkee/avif-coder)
   and [JXL Coder](https://github.com/awxkee/jxl-coder) libraries which provide avif, heic, heif and
   jxl support.
