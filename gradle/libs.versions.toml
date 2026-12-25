@@ -12,7 +12,7 @@ jvmTarget = "21"
 
 imageToolboxLibs = "9.0.0"
 imageToolboxLiteRT = "1.1.0"
-trickle = "2.2.0"
+trickle = "2.2.1"
 evaluator = "1.0.0"
 quickie = "1.19.1"
 fadingEdges = "1.0.4"
