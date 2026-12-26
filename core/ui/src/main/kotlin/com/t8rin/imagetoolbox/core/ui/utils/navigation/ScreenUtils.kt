@@ -421,7 +421,7 @@ internal fun Screen.icon(): ImageVector? = when (this) {
     is VideoTools.ToAnimation -> Icons.Outlined.AnimatedImages
     is VideoTools.FromAnimation -> Icons.Outlined.Movie
     is VideoTools.Adjust -> Icons.Outlined.PaletteSwatch
-    is VideoTools.Filters -> Icons.Rounded.FilterBAndW
+    is VideoTools.Filters -> Icons.Outlined.AutoFixHigh
     is VideoTools.Blur -> Icons.Outlined.BlurCircular
     is VideoTools.Fade -> Icons.Outlined.Gradient
     is VideoTools.Volume -> Icons.Outlined.GraphicEq
@@ -563,7 +563,7 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is VideoTools.ToAnimation -> Icons.TwoTone.AnimatedImages
     is VideoTools.FromAnimation -> Icons.TwoTone.Movie
     is VideoTools.Adjust -> Icons.TwoTone.PaletteSwatch
-    is VideoTools.Filters -> Icons.TwoTone.FilterBAndW
+    is VideoTools.Filters -> Icons.TwoTone.AutoFixHigh
     is VideoTools.Blur -> Icons.TwoTone.BlurCircular
     is VideoTools.Fade -> Icons.TwoTone.Gradient
     is VideoTools.Volume -> Icons.Outlined.GraphicEq
