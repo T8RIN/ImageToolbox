@@ -58,7 +58,6 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.handleDeeplinks
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
-import com.t8rin.imagetoolbox.core.utils.isNeedUpdate
 import com.t8rin.imagetoolbox.core.utils.parseChangelog
 import com.t8rin.imagetoolbox.core.utils.toImageModel
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.ChildProvider
@@ -280,27 +279,23 @@ class RootComponent @AssistedInject internal constructor(
     ) = withContext(defaultDispatcher) {
         "start updates check".makeLog("checkForUpdates")
         runCatching {
-            val [tag, changelog] = client
+            val update = client
                 .get(APP_CHANGELOG).bodyAsChannel().toInputStream()
-                .use { it.parseChangelog() }
+                .use { it.parseChangelog(allowBetas = settingsState.allowBetas) }
+                .makeLog("checkForUpdates") { "isNeedUpdate = ${it != null}" }
 
-            _tag.update { tag }
-            _changelog.update { changelog }
-
-            val isNeedUpdate = isNeedUpdate(
-                updateName = tag,
-                allowBetas = settingsState.allowBetas
-            ).makeLog("checkForUpdates") { "isNeedUpdate = $it" }
-
-            if (isNeedUpdate) {
-                withContext(uiDispatcher) {
-                    _isUpdateAvailable.value = true
+            withContext(uiDispatcher) {
+                _isUpdateAvailable.value = update != null
+                if (update != null) {
+                    _tag.value = update.tag
+                    _changelog.value = update.changelog
                     if (!_isUpdateCancelled.value || isNewRequest) {
                         _showUpdateDialog.value = showDialog
                     }
+                } else {
+                    _showUpdateDialog.value = false
+                    onNoUpdates()
                 }
-            } else {
-                onNoUpdates()
             }
         }.onFailure {
             it.makeLog("checkForUpdates")

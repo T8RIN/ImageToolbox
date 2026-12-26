@@ -23,11 +23,11 @@ import org.w3c.dom.Element
 import java.io.InputStream
 import javax.xml.parsers.DocumentBuilderFactory
 
-fun isNeedUpdate(
+private fun isNeedUpdate(
+    currentName: String,
     updateName: String,
     allowBetas: Boolean
 ): Boolean {
-    val currentName = BuildConfig.VERSION_NAME
     val betaList = listOf(
         "alpha", "beta", "rc"
     )
@@ -40,38 +40,34 @@ fun isNeedUpdate(
     val currentVersionCode = currentVersionCodeString.padEnd(maxLength, '0').toIntOrNull() ?: -1
     val updateVersionCode = updateVersionCodeString.padEnd(maxLength, '0').toIntOrNull() ?: -1
 
-    return if (!updateName.startsWith(currentName)) {
-        if (betaList.all { it !in updateName }) {
-            updateVersionCode > currentVersionCode
-        } else {
-            if (allowBetas || betaList.any { it in currentName }) {
-                updateVersionCode > currentVersionCode
-            } else false
-        }
-    } else false
+    return !updateName.startsWith(currentName) && if (betaList.all { it !in updateName }) {
+        updateVersionCode > currentVersionCode
+    } else {
+        (allowBetas || betaList.any { it in currentName }) && updateVersionCode > currentVersionCode
+    }
 }
 
-fun InputStream.parseChangelog(): Changelog {
-    var tag = ""
-    var changelog = ""
-
-    val tree = DocumentBuilderFactory.newInstance()
+fun InputStream.parseChangelog(
+    allowBetas: Boolean,
+    currentName: String = BuildConfig.VERSION_NAME
+): Changelog? {
+    val entries = DocumentBuilderFactory.newInstance()
         .newDocumentBuilder().parse(this)
-        .getElementsByTagName("feed")
+        .getElementsByTagName("entry")
 
-    repeat(tree.length) {
-        val line = tree.item(it).cast<Element>()
-            .getElementsByTagName("entry").item(0)
-            .cast<Element>()
+    for (index in 0 until entries.length) {
+        val entry = entries.item(index).cast<Element>()
+        val tag = entry.getElementsByTagName("title").item(0)?.textContent ?: continue
 
-        tag = line.getElementsByTagName("title").item(0).textContent
-        changelog = line.getElementsByTagName("content").item(0).textContent
+        if (isNeedUpdate(currentName, tag, allowBetas)) {
+            return Changelog(
+                tag = tag,
+                changelog = entry.getElementsByTagName("content").item(0)?.textContent.orEmpty()
+            )
+        }
     }
 
-    return Changelog(
-        tag = tag,
-        changelog = changelog
-    )
+    return null
 }
 
 data class Changelog(
