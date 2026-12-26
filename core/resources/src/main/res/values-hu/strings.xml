@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="sharpen">Élesítés</string>
     <string name="palette">Paletta</string>
     <string name="size">Méret%1$s</string>
@@ -74,7 +73,7 @@
     <string name="restart_app">App újraindítása</string>
     <string name="pick_two_images">Két kép kiválasztása a kezdéshez</string>
     <string name="replace_sequence_number_sub">Ha engedélyezett, kicseréli a hagyományos időbélyeget a kép sorszámára, ha kötegelt feldolgozást használ</string>
-    <string name="image_not_saved">Mentés…</string>
+    <string name="image_not_saved">Mentés</string>
     <string name="emojis_count">Hangulatjelek száma</string>
     <string name="edit">Szerkesztés</string>
     <string name="unsupported_type">Nem támogatott típus: %1$s</string>
@@ -143,7 +142,7 @@
     <string name="single_edit">Egyedüli Szerkesztés</string>
     <string name="solarize">Megéget</string>
     <string name="dilation">Tágulás</string>
-    <string name="image_preview_sub">Bármijen kép előnézete: GIF, SVG, és így tovább…</string>
+    <string name="image_preview_sub">Bármijen kép előnézete: GIF, SVG, és így tovább</string>
     <string name="color_copied">Szín másolva</string>
     <string name="flexible">Rugalmas</string>
     <string name="image_preview">Kép Előnézet</string>
@@ -1999,7 +1998,7 @@
     <string name="vertical_border_thickness">Függőleges határvastagság</string>
     <plurals name="color_count">
         <item quantity="one">%1$s szín</item>
-        <item quantity="other">%1$s szín</item>
+        <item quantity="other">%1$s színek</item>
     </plurals>
     <string name="current_model_not_chunkable">A jelenlegi modell nem támogatja a darabolást, a kép az eredeti méretekben kerül feldolgozásra, ami nagy memóriafogyasztást és problémákat okozhat az alsó kategóriás eszközökkel</string>
     <string name="chunking_disabled">A darabolás le van tiltva, a kép az eredeti méretekben kerül feldolgozásra, ami nagy memóriafogyasztást és problémákat okozhat az alsó kategóriás eszközökkel, de jobb eredményeket ad a következtetéseknél</string>
@@ -8262,7 +8261,7 @@
     <string name="style_presets_sub">Stílus mentése vagy alkalmazása</string>
     <string name="save_style_preset">Stílus mentése</string>
     <string name="delete_style_preset">Stílus törlése</string>
-    <string name="delete_style_preset_sub">Törli a „%1$s” stílust?</string>
+    <string name="delete_style_preset_sub">Törli a „%1$s” stílust a mentett stílusok közül? Jelenlegi beállításai változatlanul maradnak.</string>
     <string name="code_preview_transparent_background">Átlátszó háttér</string>
     <string name="filter_help_adaptive_binarization">Egyenetlen megvilágítás mellett is szétválasztja a tintát és a papírt a helyi fényerőstatisztikával.</string>
     <string name="filter_help_agx_tone_mapping">Az analitikus AgX tónusgörbével leállítja a kiemeléseket és szabályozza a telítettséget.</string>
@@ -9802,7 +9801,7 @@
     <string name="texture_param_tooth_profile">Fogprofil</string>
     <string name="texture_param_grease_depth">Zsírmélység</string>
     <string name="texture_param_lamp_pitch">Lámpamagasság</string>
-    <string name="texture_param_halo_radius">Helló sugár!</string>
+    <string name="texture_param_halo_radius">Halo sugár</string>
     <string name="texture_param_brightness_variation">Fényerő változás</string>
     <string name="texture_param_arc_height">Ív magasság</string>
     <string name="texture_param_strand_thickness">A szál vastagsága</string>
