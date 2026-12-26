@@ -136,7 +136,7 @@
     <string name="nothing_found_by_search">با درخواست شما چیزی پیدا نشد</string>
     <string name="search_here">اینجا جستجو کنید</string>
     <string name="dynamic_colors_sub">اگر فعال باشد، رنگ‌های برنامه برای رنگ‌های کاغذدیواری استفاده می‌شوند</string>
-    <string name="failed_to_save">ذخیره %d تصویر(ها) ناموفق بود</string>
+    <string name="failed_to_save">تعداد تصاویر ذخیره‌نشده: %d</string>
     <string name="failed_to_save_files">تعداد فایل‌های ذخیره‌نشده: %d</string>
     <string name="email">رایانامه</string>
     <string name="tertiary">سومین</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">نویز یکنواخت ملایم برای بافت ظریف و ظاهری صاف.</string>
     <string name="model_repainter">نواحی آسیب دیده یا ناهموار را با رنگ آمیزی مجدد مصنوعات و بهبود ثبات تصویر ترمیم می کند.</string>
     <string name="model_debandurh_fs_ultra_lite">مدل بندکشی سبک که باندهای رنگی را با حداقل هزینه عملکرد حذف می کند.</string>
-    <string name="model_jpeg_0_20" formatted="false">تصاویر را با فشرده سازی بسیار بالا (کیفیت 0-20٪) برای وضوح بهتر بهینه می کند.</string>
-    <string name="model_jpeg_20_40" formatted="false">تصاویر را با آرتیفکت های فشرده سازی بالا (کیفیت 20-40٪)، بازیابی جزئیات و کاهش نویز بهبود می بخشد.</string>
-    <string name="model_jpeg_40_60" formatted="false">تصاویر را با فشرده سازی متوسط (کیفیت 40-60٪)، متعادل کردن وضوح و صافی بهبود می بخشد.</string>
-    <string name="model_jpeg_60_80" formatted="false">تصاویر را با فشرده سازی نور (کیفیت 60-80٪) برای بهبود جزئیات و بافت های ظریف اصلاح می کند.</string>
+    <string name="model_jpeg_0_20" formatted="false">تصاویر را با فشرده سازی بسیار بالا (کیفیت 0–20٪) برای وضوح بهتر بهینه می کند.</string>
+    <string name="model_jpeg_20_40" formatted="false">تصاویر را با آرتیفکت های فشرده سازی بالا (کیفیت 20–40٪)، بازیابی جزئیات و کاهش نویز بهبود می بخشد.</string>
+    <string name="model_jpeg_40_60" formatted="false">تصاویر را با فشرده سازی متوسط (کیفیت 40–60٪)، متعادل کردن وضوح و صافی بهبود می بخشد.</string>
+    <string name="model_jpeg_60_80" formatted="false">تصاویر را با فشرده سازی نور (کیفیت 60–80٪) برای بهبود جزئیات و بافت های ظریف اصلاح می کند.</string>
     <string name="model_jpeg_80_100" formatted="false">تصاویر تقریباً بدون اتلاف (کیفیت 80 تا 100٪) را کمی بهبود می بخشد و در عین حال ظاهر و جزئیات طبیعی را حفظ می کند.</string>
     <string name="model_spongecolor_lite">رنگ آمیزی ساده و سریع، کارتون، ایده آل نیست</string>
     <string name="model_deblr">کمی تاری تصویر را کاهش می دهد و وضوح را بدون معرفی مصنوعات بهبود می بخشد.</string>
     <string name="processing_channel">عملیات طولانی مدت</string>
     <string name="processing_image">پردازش تصویر</string>
     <string name="processing">پردازش</string>
-    <string name="model_artifacts_jpg_0_20">آرتیفکت های فشرده فشرده سازی JPEG را در تصاویر با کیفیت بسیار پایین (0-20٪) حذف می کند.</string>
-    <string name="model_artifacts_jpg_20_40">آرتیفکت های JPEG قوی را در تصاویر بسیار فشرده (20-40٪) کاهش می دهد.</string>
-    <string name="model_artifacts_jpg_40_60">مصنوعات JPEG متوسط را با حفظ جزئیات تصویر (40-60٪) پاک می کند.</string>
-    <string name="model_artifacts_jpg_60_80">مصنوعات سبک JPEG را در تصاویر با کیفیت نسبتاً بالا (60-80٪) اصلاح می کند.</string>
-    <string name="model_artifacts_jpg_80_100">به طور نامحسوس مصنوعات JPEG جزئی را در تصاویر تقریباً بدون اتلاف (80-100٪) کاهش می دهد.</string>
+    <string name="model_artifacts_jpg_0_20">آرتیفکت های فشرده فشرده سازی JPEG را در تصاویر با کیفیت بسیار پایین (0–20٪) حذف می کند.</string>
+    <string name="model_artifacts_jpg_20_40">آرتیفکت های JPEG قوی را در تصاویر بسیار فشرده (20–40٪) کاهش می دهد.</string>
+    <string name="model_artifacts_jpg_40_60">مصنوعات JPEG متوسط را با حفظ جزئیات تصویر (40–60٪) پاک می کند.</string>
+    <string name="model_artifacts_jpg_60_80">مصنوعات سبک JPEG را در تصاویر با کیفیت نسبتاً بالا (60–80٪) اصلاح می کند.</string>
+    <string name="model_artifacts_jpg_80_100">به طور نامحسوس مصنوعات JPEG جزئی را در تصاویر تقریباً بدون اتلاف (80–100٪) کاهش می دهد.</string>
     <string name="model_redetail_v2">جزئیات و بافت های ظریف را بهبود می بخشد و وضوح درک شده را بدون آثار سنگین بهبود می بخشد.</string>
     <string name="processing_finished">پردازش به پایان رسید</string>
     <string name="processing_failed">پردازش انجام نشد</string>
@@ -2346,7 +2346,7 @@
     <string name="new_shader">سایه زن جدید</string>
     <string name="shader_file">فایل سایه زن</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d پارامترها</string>
+    <string name="shader_params_count">پارامترها: %1$d</string>
     <string name="shader_source">منبع سایه زن</string>
     <string name="shader_main_body_info">فقط بدنه void main() را بنویسید. از textureCoordinate برای مختصات UV و inputImageTexture به عنوان نمونه‌بردار منبع استفاده کنید.</string>
     <string name="shader_helper_code">توابع</string>
@@ -3236,7 +3236,7 @@
     <string name="data_saved">داده ها ذخیره شد</string>
     <string name="top_format">فرمت برتر</string>
     <string name="tools_used">ابزارهای مورد استفاده</string>
-    <string name="tool_usage_subtitle">%1$d باز می شود • %2$s</string>
+    <string name="tool_usage_subtitle">تعداد دفعات باز شدن: %1$d • %2$s</string>
     <string name="no_usage_statistics">هنوز آمار استفاده وجود ندارد</string>
     <string name="no_usage_statistics_sub">چند ابزار را باز کنید و آنها به طور خودکار در اینجا ظاهر می شوند</string>
     <string name="usage_statistics_info">آمار استفاده شما فقط به صورت محلی در دستگاه شما ذخیره می شود. ImageToolbox از آنها فقط برای نشان دادن فعالیت شخصی، ابزارهای مورد علاقه و اطلاعات اطلاعات ذخیره شده شما استفاده می کند</string>
@@ -3780,9 +3780,9 @@
     <string name="select_all_except_best">همه به جز توصیه شده را انتخاب کنید</string>
     <string name="no_duplicates_found">تکراری یافت نشد</string>
     <string name="no_duplicates_found_sub">سعی کنید تصاویر بیشتری اضافه کنید یا حساسیت شباهت را افزایش دهید</string>
-    <string name="duplicate_analysis_errors">نمی توان %1$d تصویر(ها) را خواند</string>
+    <string name="duplicate_analysis_errors">تصاویر ناخوانا: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s قابل بازیابی</string>
-    <string name="duplicate_groups_summary">%1$d گروه • %2$s قابل بازیابی</string>
+    <string name="duplicate_groups_summary">%1$d گروه • فضای قابل آزادسازی: %2$s</string>
     <string name="duplicate_selected_summary">%1$d انتخاب شده • %2$s</string>
     <string name="confirm_duplicate_deletion_text">این قابل واگرد نیست. ممکن است اندروید از شما بخواهد که حذف را در یک گفتگوی سیستم تأیید کنید.</string>
     <string name="not_found">یافت نشد</string>
@@ -4019,7 +4019,7 @@
     <string name="exif_preset_privacy">حریم خصوصی</string>
     <string name="exif_preset_location_only">فقط مکان</string>
     <string name="exif_preset_keep_date_copyright">تاریخ ها و حق چاپ را حفظ کنید</string>
-    <string name="exif_tags_selected">%1$s • برچسب های %2$d</string>
+    <string name="exif_tags_selected">%1$s • برچسب‌ها: %2$d</string>
     <string name="exif_tag_count">%1$d برچسب</string>
     <string name="duplicate_scan_mode">حالت اسکن</string>
     <string name="duplicate_scan_exact_only">فقط کپی های دقیق</string>
@@ -4936,7 +4936,7 @@
     <string name="gmic_filter_blocks_3d">بلوک های سه بعدی</string>
     <string name="gmic_commands_info">دستورات و پارامترها</string>
     <string name="gmic_commands_title">دستورات</string>
-    <string name="gmic_commands_count">%1$s · دستورات %2$d</string>
+    <string name="gmic_commands_count">%1$s · دستورات: %2$d</string>
     <string name="gmic_parameters">پارامترها</string>
     <string name="gmic_default_value">پیش فرض: %1$s</string>
     <string name="gmic_value_range">محدوده: %1$s…%2$s</string>
@@ -5226,7 +5226,7 @@
     <string name="template_filters_count">فیلترها: %1$d</string>
     <string name="template_copy_name">%1$s کپی کنید</string>
     <string name="delete_templates">حذف قالب ها</string>
-    <string name="delete_templates_warning">%1$d الگو(های) انتخابی حذف شود؟ این قابل واگرد نیست.</string>
+    <string name="delete_templates_warning">الگوهای انتخاب‌شده (%1$d) حذف شوند؟ این کار قابل بازگشت نیست.</string>
     <string name="fractal_generation">فراکتال ها</string>
     <string name="fractal_generation_sub">ایجاد و ذخیره تصاویر فراکتال</string>
     <string name="search_keywords_fractal_generation">فراکتال Mandelbrot Julia Burning Ship Tricorn Multibrot Multicorn Celtic Buffalo Phoenix Nova Newton Magnet Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternion 3D مولد زوم عمیق بینهایت</string>
@@ -5387,7 +5387,7 @@
     <string name="fractal_formula_alpha_mandelbrot">آلفا ماندلبروت</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">آلفا ماندلبروت جولیا</string>
     <string name="fractal_formula_mandelbrot_sine">سینوس ماندلبروت</string>
-    <string name="fractal_formula_julia_sine">مال جولیا</string>
+    <string name="fractal_formula_julia_sine">جولیا sin</string>
     <string name="fractal_formula_spider">عنکبوت</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">لامبدا</string>
@@ -5396,8 +5396,8 @@
     <string name="fractal_formula_barnsley_iii">بارنزلی سوم</string>
     <string name="fractal_formula_mandelbrot_cosine">کسینوس ماندلبروت</string>
     <string name="fractal_formula_julia_cosine">جولیا کسینوس</string>
-    <string name="fractal_formula_mandelbrot_sinh">ماندلبروت متولد شد</string>
-    <string name="fractal_formula_julia_sinh">جولیا به دنیا آمد</string>
+    <string name="fractal_formula_mandelbrot_sinh">ماندلبروت sinh</string>
+    <string name="fractal_formula_julia_sinh">جولیا sinh</string>
     <string name="fractal_formula_feather">پر</string>
     <string name="fractal_formula_cactus">کاکتوس</string>
     <string name="fractal_formula_zubieta">پل</string>
@@ -6413,7 +6413,7 @@
     <string name="help_tip_setting_shape_type_step_1">Shapes Type را باز کنید و یک خانواده شکل را از برگه انتخاب کنید.</string>
     <string name="help_tip_setting_shape_type_step_2">از Corners Size برای تنظیم قدرت آن پس از انتخاب خانواده استفاده کنید. قدرت موجود با تغییر خانواده حفظ می شود.</string>
     <string name="help_tip_setting_corners_size_description">قدرت گوشه، شکل رابط انتخابی را به جای گوشه های تصویر تنظیم می کند.</string>
-    <string name="help_tip_setting_corners_size_step_1">ابتدا Shapes Type را انتخاب کنید، سپس Corners Size را در محدوده 0-2 آن حرکت دهید.</string>
+    <string name="help_tip_setting_corners_size_step_1">ابتدا Shapes Type را انتخاب کنید، سپس Corners Size را در محدوده 0–2 آن حرکت دهید.</string>
     <string name="help_tip_setting_corners_size_step_2">کارت ها و دکمه ها را بررسی کنید تا یک طرح کلی راحت پیدا کنید. از یک ابزار ویرایش تصویر برای گرد کردن تصویر صادر شده استفاده کنید.</string>
     <string name="help_tip_setting_shape_by_interaction_throttle_description">دریچه گاز تغییر می کند که با چه سرعتی تغییرات شکل مبتنی بر تعامل می تواند تکرار شود.</string>
     <string name="help_tip_setting_shape_by_interaction_throttle_step_1">دریچه گاز انیمیشن گوشه ها را از 0 تا 500 میلی ثانیه تنظیم کنید.</string>
@@ -6623,7 +6623,7 @@
     <string name="help_tip_setting_auto_pin_clipboard_only_clip_step_1">ابتدا پین خودکار را فعال کنید، سپس فقط کلیپ را فعال کنید.</string>
     <string name="help_tip_setting_auto_pin_clipboard_only_clip_step_2">زمانی از آن استفاده کنید که نتیجه کلیپ بورد کافی باشد. اگر به یک فایل تصویری دائمی در پوشه خروجی نیاز دارید، قبل از ذخیره آن را غیرفعال کنید.</string>
     <string name="help_tip_setting_vibration_strength_description">قدرت لمسی بازخورد ارتعاش برنامه را در جایی که پشتیبانی می شود تنظیم می کند.</string>
-    <string name="help_tip_setting_vibration_strength_step_1">حرکت قدرت ارتعاش در محدوده 0-2. صفر بازخورد برنامه را غیرفعال می کند.</string>
+    <string name="help_tip_setting_vibration_strength_step_1">حرکت قدرت ارتعاش در محدوده 0–2. صفر بازخورد برنامه را غیرفعال می کند.</string>
     <string name="help_tip_setting_vibration_strength_step_2">کنترلی را امتحان کنید که هاپتیک تولید می کند و قدرت دستگاه خود را تنظیم کنید. محدودیت‌های سیستم یا دستگاه ممکن است همچنان از لرزش جلوگیری کند.</string>
     <string name="help_tip_setting_brightness_enforcement_description">اعمال روشنایی در هر ابزار به جای اینکه یک نوار لغزنده روشنایی جهانی باشد انتخاب می شود.</string>
     <string name="help_tip_setting_brightness_enforcement_step_1">Brightness Enforcement را باز کنید و ابزارهایی را انتخاب کنید که باید از روشنایی اجباری استفاده کنند.</string>
@@ -7978,13 +7978,13 @@
     <string name="help_tip_format_png_step_3">از ابزارهای APNG برای انیمیشن استفاده کنید. صادرات PNG معمولی یک تصویر ثابت را ذخیره می کند.</string>
     <string name="help_tip_format_png_lossy_title">PNG Lossy</string>
     <string name="help_tip_format_png_lossy_subtitle">قبل از نوشتن PNG رنگ ها را کاهش دهید</string>
-    <string name="help_tip_format_png_lossy_description">PNG Lossy یک PNG معمولی ایجاد می کند اما ابتدا رنگ های تصویر را کاهش می دهد. ظرف PNG خود بدون تلفات باقی می ماند. کوانتیزاسیون پالت قبلی پیکسل ها را تغییر می دهد. این اغلب به تصاویر و گرافیک‌های ساده کمک می‌کند، در حالی که عکس‌ها و شیب‌های صاف ممکن است باند یا پراکنده شوند. این برنامه محدودیت رنگ 2-1024 و تلاش فشرده سازی 0-9 را نشان می دهد. شفافیت پشتیبانی می شود، اما لبه های نرم را پس از کوانتیزاسیون بررسی کنید.</string>
+    <string name="help_tip_format_png_lossy_description">PNG Lossy یک PNG معمولی ایجاد می کند اما ابتدا رنگ های تصویر را کاهش می دهد. ظرف PNG خود بدون تلفات باقی می ماند. کوانتیزاسیون پالت قبلی پیکسل ها را تغییر می دهد. این اغلب به تصاویر و گرافیک‌های ساده کمک می‌کند، در حالی که عکس‌ها و شیب‌های صاف ممکن است باند یا پراکنده شوند. این برنامه محدودیت رنگ 2–1024 و تلاش فشرده سازی 0–9 را نشان می دهد. شفافیت پشتیبانی می شود، اما لبه های نرم را پس از کوانتیزاسیون بررسی کنید.</string>
     <string name="help_tip_format_png_lossy_step_1">محدودیت رنگ را به تدریج کاهش دهید و گرادیان ها، سایه ها و لبه های شفاف را با هم مقایسه کنید.</string>
     <string name="help_tip_format_png_lossy_step_2">تلاش فشرده سازی کار رمزگذاری را تغییر می دهد، نه تعداد رنگ ها را. تلاش بیشتر جزئیات کوانتیزه را بازیابی نمی کند.</string>
     <string name="help_tip_format_png_lossy_step_3">وقتی رنگ‌های دقیق اهمیت دارند، PNG Lossless را انتخاب کنید، یا ImageQuant را برای رویکرد کاهش رنگ دیگری مقایسه کنید.</string>
     <string name="help_tip_format_oxipng_title">OxiPNG</string>
     <string name="help_tip_format_oxipng_subtitle">فشرده سازی PNG را بدون کاهش پالت بهینه کنید</string>
-    <string name="help_tip_format_oxipng_description">OxiPNG PNG را با استفاده از یک بهینه ساز بدون اتلاف می نویسد. وقتی می‌خواهید خروجی کوچک‌تری داشته باشید بدون اینکه اطلاعات پیکسلی را عمداً کنار بگذارید، برای اسکرین‌شات‌ها، نمادها و گرافیک‌ها مفید است. تلاش 0-6 کار بهینه سازی را کنترل می کند. تنظیمات بالاتر می تواند کندتر باشد و یک فایل کوچکتر را برای هر تصویر تضمین نمی کند. آلفا پشتیبانی می شود و EXIF پشتیبانی شده را می توان حفظ کرد. خروجی همچنان یک PNG استاندارد است.</string>
+    <string name="help_tip_format_oxipng_description">OxiPNG PNG را با استفاده از یک بهینه ساز بدون اتلاف می نویسد. وقتی می‌خواهید خروجی کوچک‌تری داشته باشید بدون اینکه اطلاعات پیکسلی را عمداً کنار بگذارید، برای اسکرین‌شات‌ها، نمادها و گرافیک‌ها مفید است. تلاش 0–6 کار بهینه سازی را کنترل می کند. تنظیمات بالاتر می تواند کندتر باشد و یک فایل کوچکتر را برای هر تصویر تضمین نمی کند. آلفا پشتیبانی می شود و EXIF پشتیبانی شده را می توان حفظ کرد. خروجی همچنان یک PNG استاندارد است.</string>
     <string name="help_tip_format_oxipng_step_1">با تلاش متوسط شروع کنید و اندازه واقعی فایل را قبل از انتخاب کندترین تنظیم مقایسه کنید.</string>
     <string name="help_tip_format_oxipng_step_2">تنها در صورتی از PNG Lossy یا ImageQuant استفاده کنید که کاهش رنگ ها قابل قبول باشد. OxiPNG هدف متفاوتی دارد.</string>
     <string name="help_tip_format_oxipng_step_3">گزینه های متادیتا و پس زمینه برنامه را بررسی کنید زیرا می توانند فایل نهایی را مستقل از فشرده سازی تغییر دهند.</string>
@@ -7996,37 +7996,37 @@
     <string name="help_tip_format_imagequant_step_3">PNG Lossless یا OxiPNG را برای خروجی پیکسل دقیق انتخاب کنید و قبل از کمی کردن، نسخه اصلی را نگه دارید.</string>
     <string name="help_tip_format_webp_title">WebP Lossy / Lossless</string>
     <string name="help_tip_format_webp_subtitle">تصاویر استاتیک فشرده، آلفا، و گردش کار انیمیشن جداگانه</string>
-    <string name="help_tip_format_webp_description">WebP از تصاویر بدون اتلاف و بدون اتلاف با شفافیت پشتیبانی می کند. Lossy WebP از کیفیت 0-100 برای مبادله جزئیات با اندازه استفاده می کند. در حالت Lossless، کنترل 0-100 تلاش فشرده سازی است: پیکسل ها بدون تلفات باقی می مانند و کار بیشتر ممکن است اندازه را کاهش دهد. EXIF پشتیبانی شده را می توان حفظ کرد. تبدیل فرمت معمولی یک WebP ثابت می نویسد. ابزارهای WebP انیمیشن ها را با زمان بندی فریم و کنترل های حلقه ایجاد، استخراج، ادغام و تبدیل می کنند.</string>
+    <string name="help_tip_format_webp_description">WebP از تصاویر بدون اتلاف و بدون اتلاف با شفافیت پشتیبانی می کند. Lossy WebP از کیفیت 0–100 برای مبادله جزئیات با اندازه استفاده می کند. در حالت Lossless، کنترل 0–100 تلاش فشرده سازی است: پیکسل ها بدون تلفات باقی می مانند و کار بیشتر ممکن است اندازه را کاهش دهد. EXIF پشتیبانی شده را می توان حفظ کرد. تبدیل فرمت معمولی یک WebP ثابت می نویسد. ابزارهای WebP انیمیشن ها را با زمان بندی فریم و کنترل های حلقه ایجاد، استخراج، ادغام و تبدیل می کنند.</string>
     <string name="help_tip_format_webp_step_1">از Lossless برای دارایی های شفاف شفاف استفاده کنید و Lossy را برای عکس ها یا پیش نمایش های کوچکتر مقایسه کنید.</string>
     <string name="help_tip_format_webp_step_2">بعد از صادرات، لبه‌های شفاف را بررسی کنید و زمانی که باید آلفا باقی بماند، پر کردن پس‌زمینه را غیرفعال کنید.</string>
     <string name="help_tip_format_webp_step_3">از ابزار WebP برای تصاویر متحرک استفاده کنید. تبدیل یک فریم نمایش داده شده با یک ابزار ثابت، انیمیشن کامل را حفظ نمی کند.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">فشرده سازی مدرن با کنترل های کروما و تلاش</string>
-    <string name="help_tip_format_avif_description">گزینه های AV1 تصاویر .avif را در حالت بدون اتلاف یا با اتلاف ایجاد می کنند. آنها از شفافیت و حفظ ابرداده های پشتیبانی شده پشتیبانی می کنند. کیفیت اتلاف از 1 تا 100 متغیر است. تلاش 0-2 کار رمزگذاری را کنترل می کند. تنظیمات کروما بر جزئیات رنگ تأثیر می‌گذارد: 4:2:0 فشرده است، 4:4:4 اطلاعات رنگ فضایی بیشتری را حفظ می‌کند و تک رنگ رنگ را حذف می‌کند. کدگذاری محتوای صفحه برای AV1 در دسترس است. پشتیبانی از فرمت مدرن در برنامه های دریافت کننده متفاوت است.</string>
+    <string name="help_tip_format_avif_description">گزینه های AV1 تصاویر .avif را در حالت بدون اتلاف یا با اتلاف ایجاد می کنند. آنها از شفافیت و حفظ ابرداده های پشتیبانی شده پشتیبانی می کنند. کیفیت اتلاف از 1 تا 100 متغیر است. تلاش 0–3 کار رمزگذاری را کنترل می کند. تنظیمات کروما بر جزئیات رنگ تأثیر می‌گذارد: 4:2:0 فشرده است، 4:4:4 اطلاعات رنگ فضایی بیشتری را حفظ می‌کند و تک رنگ رنگ را حذف می‌کند. کدگذاری محتوای صفحه برای AV1 در دسترس است. پشتیبانی از فرمت مدرن در برنامه های دریافت کننده متفاوت است.</string>
     <string name="help_tip_format_avif_step_1">4:4:4 را برای متن های رنگی و لبه های تیز رابط کاربری مقایسه کنید. به جای انتخاب تنها با کیفیت، نتیجه را بررسی کنید.</string>
     <string name="help_tip_format_avif_step_2">برای کار با پیکسل دقیق، Lossless و یک حالت کروما مناسب را انتخاب کنید. نمونه‌برداری فرعی رنگی می‌تواند جزئیات رنگ را کنار بگذارد.</string>
     <string name="help_tip_format_avif_step_3">قبل از تبدیل یک دسته بزرگ، یک نمونه را در برنامه مقصد باز کنید، به خصوص هنگام استفاده از تنظیمات آلفا یا کروما غیر معمول.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">رمزگذاری جایگزین AVIF با سازگاری محدود</string>
-    <string name="help_tip_format_av2_description">گزینه های AV2 از یک کدک متفاوت در داخل یک ظرف .avif استفاده می کنند. افزونه به تنهایی آنها را با رمزگشاهای AV1 سازگار نمی کند. هر دو حالت اتلاف و بدون اتلاف با مدیریت آلفا و متادیتای پشتیبانی شده در دسترس هستند. کیفیت 1-100، تلاش 0-2، و کنترل‌های رنگی در معرض نمایش قرار می‌گیرند. سوئیچ کدگذاری محتوای صفحه AV1 برای AV2 اعمال نمی شود. زمانی که می توانید رمزگشای دریافت کننده را تأیید کنید، این حالت را انتخاب کنید.</string>
+    <string name="help_tip_format_av2_description">گزینه های AV2 از یک کدک متفاوت در داخل یک ظرف .avif استفاده می کنند. افزونه به تنهایی آنها را با رمزگشاهای AV1 سازگار نمی کند. هر دو حالت اتلاف و بدون اتلاف با مدیریت آلفا و متادیتای پشتیبانی شده در دسترس هستند. کیفیت 1–100، تلاش 0–3، و کنترل‌های رنگی در معرض نمایش قرار می‌گیرند. سوئیچ کدگذاری محتوای صفحه AV1 برای AV2 اعمال نمی شود. زمانی که می توانید رمزگشای دریافت کننده را تأیید کنید، این حالت را انتخاب کنید.</string>
     <string name="help_tip_format_av2_step_1">یک فایل AV2 صادر شده را در مقصد واقعی آزمایش کنید. پخش موفق AVIF/AV1 پشتیبانی AV2 را ایجاد نمی کند.</string>
     <string name="help_tip_format_av2_step_2">اندازه، زمان رمزگذاری و جزئیات لبه را با AV1 در همان ابعاد مقایسه کنید.</string>
     <string name="help_tip_format_av2_step_3">یک کپی AV1، JPEG یا PNG را برای گیرندگانی که نرم افزار آنها نمی تواند AV2 را رمزگشایی کند، نگه دارید.</string>
     <string name="help_tip_format_heic_title">HEIC / HEIF</string>
     <string name="help_tip_format_heic_subtitle">تصاویر HEVC با انتخاب های با اتلاف و بدون ضرر</string>
-    <string name="help_tip_format_heic_description">HEIF یک خانواده کانتینری است. گزینه های HEIC و HEIF برنامه هر دو از رمزگذاری HEVC استفاده می کنند و از نظر پسوند و نوع MIME متفاوت هستند. کیفیت از دست دادن 0-100 است. Chroma 4:2:0، 4:2:2، و 4:4:4، کدگذاری محتوای صفحه و یک گزینه GBR بدون ضرر در دسترس هستند. آلفا و EXIF پشتیبانی شده قابل کنترل هستند، اما سازگاری به رمزگشا و نمایه بستگی دارد. عملیات کدک بدون اتلاف و حفظ پیکسل های RGB در صورت تبدیل رنگ یا نمونه برداری فرعی قابل تعویض نیستند.</string>
+    <string name="help_tip_format_heic_description">HEIF یک خانواده کانتینری است. گزینه های HEIC و HEIF برنامه هر دو از رمزگذاری HEVC استفاده می کنند و از نظر پسوند و نوع MIME متفاوت هستند. کیفیت از دست دادن 0–100 است. Chroma 4:2:0، 4:2:2، و 4:4:4، کدگذاری محتوای صفحه و یک گزینه GBR بدون ضرر در دسترس هستند. آلفا و EXIF پشتیبانی شده قابل کنترل هستند، اما سازگاری به رمزگشا و نمایه بستگی دارد. عملیات کدک بدون اتلاف و حفظ پیکسل های RGB در صورت تبدیل رنگ یا نمونه برداری فرعی قابل تعویض نیستند.</string>
     <string name="help_tip_format_heic_step_1">برای جزئیات رنگی واضح از 4:4:4 استفاده کنید و پشتیبانی برنامه مقصد را مقایسه کنید.</string>
     <string name="help_tip_format_heic_step_2">برای حفظ پیکسل RGB، گزینه GBRlessless را بررسی کنید و نتیجه صادر شده را به جای تکیه بر برچسب Lossless تأیید کنید.</string>
     <string name="help_tip_format_heic_step_3">از HEIC یا HEIF مطابق با الزامات برنامه دریافت کننده استفاده کنید. تغییر پسوند نام فایل باعث تغییر کدک نمی شود.</string>
     <string name="help_tip_format_vvc_title">VVC / H.266</string>
     <string name="help_tip_format_vvc_subtitle">HEIF با کد VVC با عمق بیت قابل انتخاب</string>
-    <string name="help_tip_format_vvc_description">گزینه های VVC تصاویر کد H.266 را در فایل های .heif ذخیره می کنند. این برنامه همچنین جریان های خام VVC پشتیبانی شده را در هنگام واردات شناسایی می کند. خروجی می تواند با تلفات یا بدون تلفات باشد. کیفیت از دست دادن 1-100 است. گزینه های کروما شامل تک رنگ، 4:2:0، 4:2:2، و 4:4:4 با رمزگذاری 8، 10، یا 12 بیتی است. عمق بیت بالاتر، دقت گم شده از منبع را بازیابی نمی کند. متادیتا و آلفا پشتیبانی شده به مسیر رمزگذاری انتخابی و نرم افزار دریافت بستگی دارد.</string>
+    <string name="help_tip_format_vvc_description">گزینه های VVC تصاویر کد H.266 را در فایل های .heif ذخیره می کنند. این برنامه همچنین جریان های خام VVC پشتیبانی شده را در هنگام واردات شناسایی می کند. خروجی می تواند با تلفات یا بدون تلفات باشد. کیفیت از دست دادن 1–100 است. گزینه های کروما شامل تک رنگ، 4:2:0، 4:2:2، و 4:4:4 با رمزگذاری 8، 10، یا 12 بیتی است. عمق بیت بالاتر، دقت گم شده از منبع را بازیابی نمی کند. متادیتا و آلفا پشتیبانی شده به مسیر رمزگذاری انتخابی و نرم افزار دریافت بستگی دارد.</string>
     <string name="help_tip_format_vvc_step_1">تأیید کنید که مقصد از VVC در داخل HEIF پشتیبانی می کند. پشتیبانی معمولی HEIC کافی نیست.</string>
     <string name="help_tip_format_vvc_step_2">تنها زمانی که رنگ غیر ضروری است از تک رنگ استفاده کنید و برای لبه های رنگی ظریف 4:4:4 را مقایسه کنید.</string>
     <string name="help_tip_format_vvc_step_3">یک نسخه کاملاً سازگار را نگه دارید و قبل از صادرات یک دسته بزرگ، عمق بیت انتخابی را آزمایش کنید.</string>
     <string name="help_tip_format_jxl_title">JPEG XL / JXL</string>
     <string name="help_tip_format_jxl_subtitle">پیکسل های بدون اتلاف، عکس های با اتلاف، انیمیشن و بازسازی JPEG</string>
-    <string name="help_tip_format_jxl_description">گزینه های JXL از libjxl برای نوشتن JPEG XL با کیفیت 1-100 در حالت اتلاف، تلاش 1-10 و سرعت رمزگشایی 0-4 استفاده می کنند. سرعت رمزگشایی بالاتر از رمزگذار می خواهد که رمزگشایی آسان تر را ترجیح دهد. جدا از تلاش رمزگذاری است. کانال ها می توانند RGBA، RGB یا تک رنگ باشند. ابرداده های پشتیبانی شده را می توان حفظ کرد. ابزارهای JXL همچنین از انیمیشن ها و فشرده سازی مجدد JPEG قابل برگشت پشتیبانی می کنند. تبدیل استاتیک معمولی یک انیمیشن کامل را حفظ نمی کند.</string>
+    <string name="help_tip_format_jxl_description">گزینه های JXL از libjxl برای نوشتن JPEG XL با کیفیت 1–100 در حالت اتلاف، تلاش 1–10 و سرعت رمزگشایی 0–4 استفاده می کنند. سرعت رمزگشایی بالاتر از رمزگذار می خواهد که رمزگشایی آسان تر را ترجیح دهد. جدا از تلاش رمزگذاری است. کانال ها می توانند RGBA، RGB یا تک رنگ باشند. ابرداده های پشتیبانی شده را می توان حفظ کرد. ابزارهای JXL همچنین از انیمیشن ها و فشرده سازی مجدد JPEG قابل برگشت پشتیبانی می کنند. تبدیل استاتیک معمولی یک انیمیشن کامل را حفظ نمی کند.</string>
     <string name="help_tip_format_jxl_step_1">از RGBA برای حفظ شفافیت استفاده کنید. RGB و تک رنگ آلفا را حذف می کنند و تک رنگ نیز رنگ را حذف می کند.</string>
     <string name="help_tip_format_jxl_step_2">از JPEG به JXL در ابزارهای JXL برای حفظ داده های بازسازی JPEG استفاده کنید. فقط فایل هایی با آن داده ها می توانند بایت های اصلی JPEG را بازیابی کنند.</string>
     <string name="help_tip_format_jxl_step_3">از ابزارهای JXL برای زمان بندی فریم، تعداد حلقه ها، استخراج و ادغام استفاده کنید. یک کپی سازگار برای برنامه های بدون پشتیبانی JPEG XL نگه دارید.</string>
@@ -8038,7 +8038,7 @@
     <string name="help_tip_format_jixel_step_3">در اندروید 14 و نسخه‌های جدیدتر، تغییر اندازه پشتیبانی شده می‌تواند نقشه بهره پیوست شده را برای صادرات حمل کند. فایل ذخیره شده را در یک نمایشگر با قابلیت HDR بررسی کنید.</string>
     <string name="help_tip_format_jp2_title">JPEG 2000 / JP2</string>
     <string name="help_tip_format_jp2_subtitle">فشرده سازی موجک در یک محفظه با قابلیت فراداده</string>
-    <string name="help_tip_format_jp2_description">JP2 یک جریان کد JPEG 2000 را در یک ظرف پیچیده می کند. این فرمت جدا از JPEG/JPG است و به یک نمایشگر سازگار نیاز دارد. این برنامه کیفیت 20-100 را نشان می دهد و از حفظ ابرداده آلفا و پشتیبانی شده پشتیبانی می کند. فشرده سازی موجک دارای آرتیفکت های متفاوتی از JPEG است، بنابراین بافت و لبه های ظریف را بررسی کنید. هنگامی که اطلاعات قالب اطراف یا ابرداده اهمیت دارد، ظرف به J2K خام ترجیح داده می شود.</string>
+    <string name="help_tip_format_jp2_description">JP2 یک جریان کد JPEG 2000 را در یک ظرف پیچیده می کند. این فرمت جدا از JPEG/JPG است و به یک نمایشگر سازگار نیاز دارد. این برنامه کیفیت 20–100 را نشان می دهد و از حفظ ابرداده آلفا و پشتیبانی شده پشتیبانی می کند. فشرده سازی موجک دارای آرتیفکت های متفاوتی از JPEG است، بنابراین بافت و لبه های ظریف را بررسی کنید. هنگامی که اطلاعات قالب اطراف یا ابرداده اهمیت دارد، ظرف به J2K خام ترجیح داده می شود.</string>
     <string name="help_tip_format_jp2_step_1">قبل از استفاده از JP2 برای تحویل، پشتیبانی از JPEG 2000 مقصد را آزمایش کنید.</string>
     <string name="help_tip_format_jp2_step_2">مقایسه تنظیمات کیفیت در متن و الگوهای خوب. یک عدد با کیفیت بالا به تنهایی دلیلی بر یک رفت و برگشت دقیق پیکسلی نیست.</string>
     <string name="help_tip_format_jp2_step_3">هنگامی که به ابرداده مورد نیاز است از JP2 استفاده کنید و هنگامی که بازسازی آرشیوی دقیق مهم است، اصل را حفظ کنید.</string>
@@ -9076,7 +9076,7 @@
     <string name="filename_pattern_help_size_auto">\\z یک واحد را بر اساس اندازه فایل منبع انتخاب می کند و آن را بعد از شماره اضافه می کند. فایل های کوچکتر از 1024 بایت از B استفاده می کنند. اندازه های بزرگتر از واحدهای کیلوبایت، مگابایت و بالاتر استفاده می کنند. \\Z واحد را بزرگ می کند.</string>
     <string name="filename_pattern_help_random">\\r چهار رقم اعشاری تولید می کند. طول در پرانتز تعداد کاراکترها را تعیین می‌کند و یک نام اختیاری پس از دو نقطه، الفبا را انتخاب می‌کند. طول 0 یک رشته خالی می دهد. حداکثر 500 کاراکتر است. هر طول صریح یک نمونه جدید تولید می کند، حتی زمانی که الگوی تکرار می شود.</string>
     <string name="filename_pattern_help_random_letters">پایین از حروف لاتین کوچک a-z و در بالا از حروف بزرگ A-Z استفاده می کند. تساوی های ترکیبی از هر دو الفبا. در طول 2 یا بیشتر، مخلوط شامل حداقل یک حرف کوچک و یک حرف بزرگ در موقعیت‌های تصادفی است.</string>
-    <string name="filename_pattern_help_number_bases">باینری فقط از 0 و 1 استفاده می کند. hex از 16 رقم هگزادسیمال 0-9 و a-f استفاده می کند. HEX از حروف بزرگ A–F برای همان مقادیر استفاده می کند. طول، نویسه‌های جداگانه، از جمله صفرهای ابتدایی را می‌شمارد.</string>
+    <string name="filename_pattern_help_number_bases">باینری فقط از 0 و 1 استفاده می کند. hex از 16 رقم هگزادسیمال 0–9 و a-f استفاده می کند. HEX از حروف بزرگ A–F برای همان مقادیر استفاده می کند. طول، نویسه‌های جداگانه، از جمله صفرهای ابتدایی را می‌شمارد.</string>
     <string name="filename_pattern_mixed_groups">Lowernum از حروف و اعداد کوچک لاتین استفاده می کند، uppernum از حروف و ارقام لاتین بزرگ استفاده می کند و alnum از هر دو حروف و اعداد استفاده می کند. طول حداقل 2 شامل هر دو گروه برای عدد پایین و بالای عدد است. طول حداقل 3 شامل هر سه گروه برای alnum می شود. ترتیب آنها تصادفی است.</string>
     <string name="filename_pattern_custom_characters">حروف و ارقام مجاز را در پرانتز قرار دهید. یک مجموعه می تواند حروف الفبا، از جمله سیریلیک را ترکیب کند. ورودی های تکراری یک بار شمارش می شوند و کاراکترها می توانند در نتیجه تکرار شوند. یک مجموعه خالی یا یک مجموعه حاوی فاصله، علائم نگارشی یا سایر نویسه‌های پشتیبانی نشده به ارقام اعشاری برمی‌گردد.</string>
     <string name="filename_pattern_base58_characters">base58 از 58 حرف و رقم لاتین استفاده می کند. برای سهولت خواندن نتیجه، الفبای آن رقم 0، حروف بزرگ O و I و حرف کوچک l را حذف می کند.</string>
@@ -9085,10 +9085,10 @@
     <string name="filename_pattern_help_date_watermark">قالب را مستقیماً در واترمارک وارد کنید. Android تاریخ و زمان فعلی را در منطقه زمانی دستگاه نشان می دهد. نام ماه‌ها و روزهای هفته، ارقام و شماره‌گذاری هفته‌ها از محلی فعلی پیروی می‌کنند.</string>
     <string name="filename_pattern_help_date_years">G دوره را نام می برد. در تقویم میلادی، y سال را در آن دوره نشان می دهد. دقیقاً دو حرف (yy) دو رقم آخر خود را حفظ می کند. برای اکثر اعداد، تکرار یک حرف حداقل عرض را تعیین می کند و در صورت نیاز صفرهای ابتدایی را اضافه می کند.</string>
     <string name="filename_pattern_help_date_months">M و MM یک عدد ماه از 1 تا 12 می دهند. MMM نام اختصاری، MMMM نام کامل و MMMMM باریک ترین شکل آن را می دهد. از M در تاریخ و از L برای یک ماه به تنهایی استفاده کنید. L از همان عرض ها پیروی می کند. این دو شکل می توانند در زبان هایی با موارد دستوری متفاوت باشند.</string>
-    <string name="filename_pattern_help_date_days">d روز ماه است (1-31). D روزها را از 1 ژانویه (1 تا 365 یا 366 در یک سال کبیسه) می شمارد. F موارد این روز هفته را در ماه شمارش می کند. مثلاً شنبه دوم 2 می دهد.</string>
+    <string name="filename_pattern_help_date_days">d روز ماه است (1–31). D روزها را از 1 ژانویه (1 تا 365 یا 366 در یک سال کبیسه) می شمارد. F موارد این روز هفته را در ماه شمارش می کند. مثلاً شنبه دوم 2 می دهد.</string>
     <string name="filename_pattern_help_date_weekdays">E، EE و EEE یک نام کوتاه روز هفته، EEEE نام کامل و EEEEE باریک ترین شکل آن را می دهند. در اندروید، c نام روز هفته مستقل را با همان عرض ها می دهد. از u برای شماره آن از دوشنبه (1) تا یکشنبه (7) استفاده کنید.</string>
     <string name="filename_pattern_help_date_weeks">w هفته ها را در سال و W هفته ها را در ماه می شمارد. منطقه، اولین روز هفته و چند روز هفته اول را تعیین می کند. روزهای قبل از هفته 1 ماه می توانند در هفته 0 قرار گیرند. از Y با w استفاده کنید. نزدیک به سال نو، آن هفته می تواند متعلق به سال قبل یا بعد باشد، حتی زمانی که y ثابت بماند.</string>
-    <string name="filename_pattern_help_date_seconds">m دقیقه و s ثانیه می دهد (0-59). در اندروید، S دهم دهم ثانیه، SS صدم و SSS هر سه رقم میلی ثانیه را می دهد. S چهارم یک صفر انتهایی اضافه می کند. ارقام بیشتر دقت ساعت را افزایش نمی دهد.</string>
+    <string name="filename_pattern_help_date_seconds">m دقیقه و s ثانیه می دهد (0–59). در اندروید، S دهم دهم ثانیه، SS صدم و SSS هر سه رقم میلی ثانیه را می دهد. S چهارم یک صفر انتهایی اضافه می کند. ارقام بیشتر دقت ساعت را افزایش نمی دهد.</string>
     <string name="filename_pattern_help_date_zone">z یک نام منطقه کوتاه و zzzz یک نام طولانی می دهد. اگر نام در دسترس نباشد، Android افست GMT را نشان می دهد. افست شامل زمان صرفه جویی در روز در صورت اعمال می شود. Z، ZZ و ZZZ ساعت ها و دقیقه ها را بدون دو نقطه می دهند. در Android، ZZZZ GMT و دو نقطه اضافه می کند، در حالی که ZZZZZ کولون را به تنهایی نگه می دارد.</string>
     <string name="filename_pattern_help_date_iso_zone">X علامت و ساعت های کامل را نشان می دهد و هر دقیقه افست را حذف می کند. XX شامل دقیقه است و XXX آنها را با دو نقطه جدا می کند. در UTC هر سه حرف Z را می دهند. چهار حرف X یا بیشتر نامعتبر هستند. یک فیلد ناحیه، افست موجود را نمایش می دهد و زمان را در منطقه اصلی خود می گذارد.</string>
     <string name="filename_pattern_default_date">مُهر زمانی نام فایل پیش‌فرض</string>

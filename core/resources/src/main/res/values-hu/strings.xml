@@ -1953,21 +1953,21 @@
     <string name="model_noise_toner_uniform_soft">Gyengéd, egyenletes zajtónus a finom textúra és sima megjelenés érdekében.</string>
     <string name="model_repainter">Javítja a sérült vagy egyenetlen területeket a műtermékek újrafestésével és a kép konzisztenciájának javításával.</string>
     <string name="model_debandurh_fs_ultra_lite">Könnyű sávbontású modell, amely minimális teljesítményköltséggel távolítja el a színsávokat.</string>
-    <string name="model_jpeg_0_20" formatted="false">Optimalizálja a képeket nagyon nagy tömörítésű műtermékekkel (0-20%-os minőség) a jobb tisztaság érdekében.</string>
-    <string name="model_jpeg_20_40" formatted="false">Javítja a képeket nagy tömörítésű műtermékekkel (20-40%-os minőség), visszaállítja a részleteket és csökkenti a zajt.</string>
-    <string name="model_jpeg_40_60" formatted="false">Javítja a képeket mérsékelt tömörítéssel (40-60%-os minőség), egyensúlyban tartva az élességet és a simaságot.</string>
-    <string name="model_jpeg_60_80" formatted="false">Finomítja a képeket enyhe tömörítéssel (60-80%-os minőség), hogy javítsa a finom részleteket és textúrákat.</string>
-    <string name="model_jpeg_80_100" formatted="false">Kissé javítja a szinte veszteségmentes képeket (80-100%-os minőség), miközben megőrzi a természetes megjelenést és a részleteket.</string>
+    <string name="model_jpeg_0_20" formatted="false">Optimalizálja a képeket nagyon nagy tömörítésű műtermékekkel (0–20%-os minőség) a jobb tisztaság érdekében.</string>
+    <string name="model_jpeg_20_40" formatted="false">Javítja a képeket nagy tömörítésű műtermékekkel (20–40%-os minőség), visszaállítja a részleteket és csökkenti a zajt.</string>
+    <string name="model_jpeg_40_60" formatted="false">Javítja a képeket mérsékelt tömörítéssel (40–60%-os minőség), egyensúlyban tartva az élességet és a simaságot.</string>
+    <string name="model_jpeg_60_80" formatted="false">Finomítja a képeket enyhe tömörítéssel (60–80%-os minőség), hogy javítsa a finom részleteket és textúrákat.</string>
+    <string name="model_jpeg_80_100" formatted="false">Kissé javítja a szinte veszteségmentes képeket (80–100%-os minőség), miközben megőrzi a természetes megjelenést és a részleteket.</string>
     <string name="model_spongecolor_lite">Egyszerű és gyors színezés, rajzfilmek, nem ideális</string>
     <string name="model_deblr">Kissé csökkenti a kép elmosódását, javítja az élességet anélkül, hogy műtermékeket okozna.</string>
     <string name="processing_channel">Hosszú távú műveletek</string>
     <string name="processing_image">Kép feldolgozása</string>
     <string name="processing">Feldolgozás</string>
-    <string name="model_artifacts_jpg_0_20">Eltávolítja a nehéz JPEG tömörítési műtermékeket a nagyon gyenge minőségű képekről (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Csökkenti az erős JPEG műtermékeket az erősen tömörített képeken (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Megtisztítja a közepes JPEG műtermékeket, miközben megőrzi a kép részleteit (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Finomítja a könnyű JPEG műtermékeket meglehetősen jó minőségű képeken (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Finoman csökkenti a kisebb JPEG műtermékeket a szinte veszteségmentes képeken (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Eltávolítja a nehéz JPEG tömörítési műtermékeket a nagyon gyenge minőségű képekről (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Csökkenti az erős JPEG műtermékeket az erősen tömörített képeken (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Megtisztítja a közepes JPEG műtermékeket, miközben megőrzi a kép részleteit (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Finomítja a könnyű JPEG műtermékeket meglehetősen jó minőségű képeken (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Finoman csökkenti a kisebb JPEG műtermékeket a szinte veszteségmentes képeken (80–100%).</string>
     <string name="model_redetail_v2">Javítja a finom részleteket és textúrákat, javítja az észlelt élességet súlyos műtermékek nélkül.</string>
     <string name="processing_finished">A feldolgozás befejeződött</string>
     <string name="processing_failed">A feldolgozás sikertelen</string>
@@ -2345,7 +2345,7 @@
     <string name="new_shader">Új shader</string>
     <string name="shader_file">Shader fájl</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d paraméterek</string>
+    <string name="shader_params_count">Paraméterek: %1$d</string>
     <string name="shader_source">Shader forrás</string>
     <string name="shader_main_body_info">Csak a void main() törzsét írja be. Használja a textureCoordinate-ot az UV-koordinátákhoz és az inputImageTexture-t forrásmintavevőként.</string>
     <string name="shader_helper_code">Funkciók</string>
@@ -3235,7 +3235,7 @@
     <string name="data_saved">Adatok mentve</string>
     <string name="top_format">Top formátum</string>
     <string name="tools_used">Használt eszközök</string>
-    <string name="tool_usage_subtitle">%1$d nyílik • %2$s</string>
+    <string name="tool_usage_subtitle">Megnyitások száma: %1$d • %2$s</string>
     <string name="no_usage_statistics">Még nincs használati statisztika</string>
     <string name="no_usage_statistics_sub">Nyisson meg néhány eszközt, és azok automatikusan megjelennek itt</string>
     <string name="usage_statistics_info">A használati statisztikát csak helyileg tároljuk az eszközön. Az ImageToolbox csak az Ön személyes tevékenységének, kedvenc eszközeinek és mentett adatok betekintésének megjelenítésére használja őket</string>
@@ -3781,7 +3781,7 @@
     <string name="no_duplicates_found_sub">Próbáljon meg több képet hozzáadni, vagy növelje a hasonlóság érzékenységét</string>
     <string name="duplicate_analysis_errors">%1$d kép nem olvasható</string>
     <string name="duplicate_group_summary">%1$s • %2$s visszaigényelhető</string>
-    <string name="duplicate_groups_summary">%1$d csoport • %2$s visszaigényelhető</string>
+    <string name="duplicate_groups_summary">%1$d csoport • %2$s szabadítható fel</string>
     <string name="duplicate_selected_summary">%1$d kiválasztva • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Ezt nem lehet visszavonni. Az Android rendszer párbeszédpanelen kérheti a törlés megerősítését.</string>
     <string name="not_found">Nem található</string>
@@ -4018,7 +4018,7 @@
     <string name="exif_preset_privacy">Magánélet</string>
     <string name="exif_preset_location_only">Csak hely</string>
     <string name="exif_preset_keep_date_copyright">Tartsa meg a dátumokat és a szerzői jogokat</string>
-    <string name="exif_tags_selected">%1$s • %2$d címkék</string>
+    <string name="exif_tags_selected">%1$s • Címkék: %2$d</string>
     <string name="exif_tag_count">%1$d címke</string>
     <string name="duplicate_scan_mode">Szkennelési mód</string>
     <string name="duplicate_scan_exact_only">Csak pontos másolatok</string>
@@ -4935,7 +4935,7 @@
     <string name="gmic_filter_blocks_3d">3D blokkok</string>
     <string name="gmic_commands_info">Parancsok és paraméterek</string>
     <string name="gmic_commands_title">Parancsok</string>
-    <string name="gmic_commands_count">%1$s · %2$d parancsok</string>
+    <string name="gmic_commands_count">%1$s · Parancsok: %2$d</string>
     <string name="gmic_parameters">Paraméterek</string>
     <string name="gmic_default_value">Alapértelmezett: %1$s</string>
     <string name="gmic_value_range">Tartomány: %1$s…%2$s</string>
@@ -5225,7 +5225,7 @@
     <string name="template_filters_count">Szűrők: %1$d</string>
     <string name="template_copy_name">%1$s Másolás</string>
     <string name="delete_templates">Sablonok törlése</string>
-    <string name="delete_templates_warning">Töröl %1$d kiválasztott sablont? Ezt nem lehet visszavonni.</string>
+    <string name="delete_templates_warning">Törli a kijelölt sablonokat (%1$d)? Ezt nem lehet visszavonni.</string>
     <string name="fractal_generation">Fraktálok</string>
     <string name="fractal_generation_sub">Fraktálképek létrehozása és mentése</string>
     <string name="search_keywords_fractal_generation">fraktál Mandelbrot Julia Burning Ship Tricorn Multibrot Multicorn Celtic Buffalo Phoenix Nova Newton mágnes Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternion 3D végtelen mély zoom generátor</string>
@@ -5386,7 +5386,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alfa Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Mandelbrot sine</string>
-    <string name="fractal_formula_julia_sine">Juliáé</string>
+    <string name="fractal_formula_julia_sine">Julia sin</string>
     <string name="fractal_formula_spider">Pók</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5395,8 +5395,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Mandelbrot koszinusz</string>
     <string name="fractal_formula_julia_cosine">Julia koszinusz</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot megszületett</string>
-    <string name="fractal_formula_julia_sinh">Julia megszületett</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Madártoll</string>
     <string name="fractal_formula_cactus">Kaktusz</string>
     <string name="fractal_formula_zubieta">Híd</string>
@@ -7940,7 +7940,7 @@
     <string name="help_tip_model_arabic">Az arab íráshoz válassza az arabot. Ellenőrizze az olvasási sorrendet, ha a jobbról balra haladó sor számokat vagy latin szavakat tartalmaz.</string>
     <string name="help_tip_model_devanagari">Válassza a dévanagari nyelvet hindi vagy marathi nyelven, ami ebben a szkriptben van írva. A betűk tetején lévő vízszintes vonal sértetlen maradjon.</string>
     <string name="help_tip_model_tamil">Válassza a tamil nyelvet a tamil szkripthez. Nagyítsa ki az eredményt, és ellenőrizze a magánhangzók jeleit a mássalhangzók mindkét oldalán.</string>
-    <string name="help_tip_model_telugu">Használja a telugu telugu szkriptet. Tartsa meg a vonal teljes magasságát, hogy a betűk alatti jelek láthatóak maradjanak.</string>
+    <string name="help_tip_model_telugu">Telugu íráshoz válassza a Telugu modellt. Hagyja meg a sor teljes magasságát, hogy a betűk alatti jelek is láthatók maradjanak.</string>
     <string name="help_tip_depth_effects_page_2_title">Mélységi modellek és egyedi térképek</string>
     <string name="help_tip_depth_effects_page_2_description">A Depth Anything V2 kis, alap és nagy modelleket kínál Q4 és FP32 verziókban. A Depth Anything 3 többféle méretet és pontosságot is kínál, köztük a Mono Large-t. Az alkalmazás normalizált relatív mélységet használ az effektusokhoz, nem pedig méterben kalibrált távolságméréseket.</string>
     <string name="help_tip_depth_effects_page_2_step_1">Kezdje egy kicsi vagy kvantált modellel, majd hasonlítson össze egy nagyobb változatot ugyanazon a fényképen, ha a határok vagy a vékony tárgyak hiányoznak.</string>
@@ -8018,25 +8018,25 @@
     <string name="help_tip_format_webp_step_3">WebP eszközök használata mozgóképekhez; egy megjelenített képkocka statikus eszközzel való konvertálása nem őrzi meg a teljes animációt.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Modern tömörítés szín- és erőszabályzókkal</string>
-    <string name="help_tip_format_avif_description">Az AV1 opciók veszteségmentes vagy veszteséges módban hoznak létre .avif képeket. Támogatják az átláthatóságot és a támogatott metaadatok megőrzését. A veszteséges minőség 1 és 100 között van; erőfeszítés 0–2 vezérli a kódolási munkát. A színárnyalat beállításai befolyásolják a színek részleteit: a 4:2:0 kompakt, a 4:4:4 több térbeli színinformációt tart meg, a monokróm pedig eltávolítja a színeket. A képernyőtartalom kódolása elérhető az AV1-hez. A modern formátumtámogatás a fogadó alkalmazásoktól függően eltérő.</string>
+    <string name="help_tip_format_avif_description">Az AV1 opciók veszteségmentes vagy veszteséges módban hoznak létre .avif képeket. Támogatják az átláthatóságot és a támogatott metaadatok megőrzését. A veszteséges minőség 1 és 100 között van; erőfeszítés 0–3 vezérli a kódolási munkát. A színárnyalat beállításai befolyásolják a színek részleteit: a 4:2:0 kompakt, a 4:4:4 több térbeli színinformációt tart meg, a monokróm pedig eltávolítja a színeket. A képernyőtartalom kódolása elérhető az AV1-hez. A modern formátumtámogatás a fogadó alkalmazásoktól függően eltérő.</string>
     <string name="help_tip_format_avif_step_1">Hasonlítsa össze a 4:4:4 arányt a színes szöveghez és az éles felhasználói felület élekhez; ellenőrizze az eredményt, ahelyett, hogy pusztán a minőség alapján választana.</string>
     <string name="help_tip_format_avif_step_2">A pontos képpontos munkához válassza a Lossless lehetőséget és egy megfelelő színmódot; A chroma almintavétel elveheti a színrészleteket.</string>
     <string name="help_tip_format_avif_step_3">Nagy köteg konvertálása előtt nyissa meg a mintát a célalkalmazásban, különösen alfa- vagy szokatlan színbeállítások használatakor.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Alternatív AVIF kódolás korlátozott kompatibilitással</string>
-    <string name="help_tip_format_av2_description">Az AV2 opciók más kodeket használnak egy .avif tárolóban. A kiterjesztés önmagában nem teszi kompatibilissé az AV1 dekóderekkel. Veszteséges és veszteségmentes mód is elérhető alfa- és támogatott metaadatkezeléssel. A minőség 1–100, az erőkifejtés 0–2 és a színellenőrzés látható. Az AV1 képernyőtartalom kódolási kapcsolója nem vonatkozik az AV2-re. Válassza ezt a módot, ha ellenőrizni tudja a fogadó dekódert.</string>
+    <string name="help_tip_format_av2_description">Az AV2 opciók más kodeket használnak egy .avif tárolóban. A kiterjesztés önmagában nem teszi kompatibilissé az AV1 dekóderekkel. Veszteséges és veszteségmentes mód is elérhető alfa- és támogatott metaadatkezeléssel. A minőség 1–100, az erőkifejtés 0–3 és a színellenőrzés látható. Az AV1 képernyőtartalom kódolási kapcsolója nem vonatkozik az AV2-re. Válassza ezt a módot, ha ellenőrizni tudja a fogadó dekódert.</string>
     <string name="help_tip_format_av2_step_1">Teszteljen egy exportált AV2 fájlt a tényleges célhelyen; a sikeres AVIF/AV1 lejátszás nem hoz létre AV2 támogatást.</string>
     <string name="help_tip_format_av2_step_2">Hasonlítsa össze a méretet, a kódolási időt és az élrészleteket az AV1-gyel azonos méretekben.</string>
     <string name="help_tip_format_av2_step_3">Őrizzen meg egy AV1, JPEG vagy PNG másolatot azoknak a címzetteknek, akiknek a szoftvere nem tudja dekódolni az AV2-t.</string>
     <string name="help_tip_format_heic_title">HEIC / HEIF</string>
     <string name="help_tip_format_heic_subtitle">HEVC képek veszteséges és veszteségmentes választási lehetőségekkel</string>
-    <string name="help_tip_format_heic_description">A HEIF egy konténercsalád; az alkalmazás HEIC és HEIF beállításai egyaránt HEVC kódolást használnak, és eltérnek a kiterjesztésben és a MIME típusban. A veszteséges minőség 0-100. Chroma 4:2:0, 4:2:2 és 4:4:4, képernyőtartalom kódolás és GBR veszteségmentes opció érhető el. Az alfa és a támogatott EXIF kezelhető, de a kompatibilitás a dekódertől és a profiltól függ. A veszteségmentes kodek működése és az RGB pixelek megőrzése nem cserélhető fel színkonverzió vagy részmintavétel esetén.</string>
+    <string name="help_tip_format_heic_description">A HEIF egy konténercsalád; az alkalmazás HEIC és HEIF beállításai egyaránt HEVC kódolást használnak, és eltérnek a kiterjesztésben és a MIME típusban. A veszteséges minőség 0–100. Chroma 4:2:0, 4:2:2 és 4:4:4, képernyőtartalom kódolás és GBR veszteségmentes opció érhető el. Az alfa és a támogatott EXIF kezelhető, de a kompatibilitás a dekódertől és a profiltól függ. A veszteségmentes kodek működése és az RGB pixelek megőrzése nem cserélhető fel színkonverzió vagy részmintavétel esetén.</string>
     <string name="help_tip_format_heic_step_1">Használja a 4:4:4 arányt az éles színű részletekért, és hasonlítsa össze a célalkalmazás támogatását.</string>
     <string name="help_tip_format_heic_step_2">Az RGB képpontok megőrzéséhez tekintse át a GBR veszteségmentes beállítást, és ellenőrizze az exportált eredményt, ne hagyatkozzon csak a veszteségmentes címkére.</string>
     <string name="help_tip_format_heic_step_3">Használja a HEIC-et vagy a HEIF-et a fogadó alkalmazás követelményeinek megfelelően; a fájlnév-kiterjesztés módosítása nem változtatja meg a kodeket.</string>
     <string name="help_tip_format_vvc_title">VVC / H.266</string>
     <string name="help_tip_format_vvc_subtitle">VVC-kódolt HEIF választható bitmélységgel</string>
-    <string name="help_tip_format_vvc_description">A VVC opciók a H.266 kódolású képeket .heif fájlba mentik. Az alkalmazás importáláskor is felismeri a támogatott nyers VVC adatfolyamokat. A kimenet lehet veszteséges vagy veszteségmentes; a veszteséges minőség 1-100. A Chroma lehetőségek közé tartozik a monokróm, 4:2:0, 4:2:2 és 4:4:4, 8, 10 vagy 12 bites kódolással. A nagyobb bitmélység nem állítja vissza a forrásból hiányzó pontosságot. A támogatott metaadatok és alfa a választott kódolási útvonaltól és a fogadó szoftvertől függenek.</string>
+    <string name="help_tip_format_vvc_description">A VVC opciók a H.266 kódolású képeket .heif fájlba mentik. Az alkalmazás importáláskor is felismeri a támogatott nyers VVC adatfolyamokat. A kimenet lehet veszteséges vagy veszteségmentes; a veszteséges minőség 1–100. A Chroma lehetőségek közé tartozik a monokróm, 4:2:0, 4:2:2 és 4:4:4, 8, 10 vagy 12 bites kódolással. A nagyobb bitmélység nem állítja vissza a forrásból hiányzó pontosságot. A támogatott metaadatok és alfa a választott kódolási útvonaltól és a fogadó szoftvertől függenek.</string>
     <string name="help_tip_format_vvc_step_1">Győződjön meg arról, hogy a cél támogatja a VVC-t a HEIF-en belül; a szokásos HEIC támogatás nem elegendő.</string>
     <string name="help_tip_format_vvc_step_2">Csak akkor használja a monokróm színt, ha a szín nem szükséges, és hasonlítsa össze a 4:4:4 arányt a finom színű élekhez.</string>
     <string name="help_tip_format_vvc_step_3">Tartson meg egy széles körben kompatibilis másolatot, és tesztelje a kiválasztott bitmélységet, mielőtt nagy tételt exportálna.</string>
@@ -9100,10 +9100,10 @@
     <string name="filename_pattern_help_date_watermark">Írja be a formátumot közvetlenül a vízjelbe. Az Android megjeleníti az aktuális dátumot és időt az eszköz időzónájában. A hónapok és hétköznapok nevei, a számok és a hetek számozása az aktuális területi beállítást követi.</string>
     <string name="filename_pattern_help_date_years">G megnevezi a korszakot. A Gergely-naptárban y az adott korszakon belüli évet adja meg. Pontosan két betű (yy) tartja meg az utolsó két számjegyet. A legtöbb szám esetében egy betű ismétlése beállítja a minimális szélességet, és szükség szerint hozzáadja a kezdő nullákat.</string>
     <string name="filename_pattern_help_date_months">M és MM egy hónap számot ad 1-től 12-ig. Az MMM a rövidített nevet, az MMMM a teljes nevet, az MMMMM pedig a legszűkebb alakját adja. Használja az M-t randevúban és L-t egy hónapig önmagában. L ugyanazokat a szélességeket követi. A két forma nyelvenként eltérhet a nyelvtani esetekkel.</string>
-    <string name="filename_pattern_help_date_days">d a hónap napja (1–31). D január 1-től számolja a napokat (1-365, vagy 366 szökőévben). F számolja a hónap ezen hétköznapjainak előfordulásait. Például a második szombat 2-t ad.</string>
+    <string name="filename_pattern_help_date_days">d a hónap napja (1–31). D január 1-től számolja a napokat (1–365, vagy 366 szökőévben). F számolja a hónap ezen hétköznapjainak előfordulásait. Például a második szombat 2-t ad.</string>
     <string name="filename_pattern_help_date_weekdays">Az E, EE és EEE a hétköznapok rövid nevét, az EEEE a teljes nevet, az EEEEE pedig a legszűkebb alakját adja. Androidon a c megadja az önálló hétnap nevét azonos szélességgel. Használja az u számot hétfőtől (1) vasárnapig (7).</string>
     <string name="filename_pattern_help_date_weeks">w az év heteit számolja, W pedig a hónap heteit. A területi beállítás határozza meg a hét első napját, és azt, hogy hány napból áll az első hét. A hónap 1. hetét megelőző napok a 0. hétre eshetnek. Használja az Y-t w-vel. Az újév közelében az a hét tartozhat az előző vagy a következő évhez, még akkor is, ha y ugyanaz marad.</string>
-    <string name="filename_pattern_help_date_seconds">m percet, s másodpercet ad (0-59). Androidon az S a tizedmásodperceket, az SS századokat, az SSS pedig mind a három ezredmásodperc számjegyét adja meg. A negyedik S egy záró nullát ad hozzá. Több számjegy nem növeli az óra pontosságát.</string>
+    <string name="filename_pattern_help_date_seconds">m percet, s másodpercet ad (0–59). Androidon az S a tizedmásodperceket, az SS századokat, az SSS pedig mind a három ezredmásodperc számjegyét adja meg. A negyedik S egy záró nullát ad hozzá. Több számjegy nem növeli az óra pontosságát.</string>
     <string name="filename_pattern_help_date_zone">A z rövid zónanevet ad, a zzzz pedig egy hosszút. Ha a név nem elérhető, az Android a GMT eltolást mutatja. Az eltolás magában foglalja a nyári időszámítást is, ha érvényes. Z, ZZ és ZZZ órákat és perceket ad meg kettőspont nélkül. Androidon a ZZZZ hozzáadja a GMT-t és a kettőspontot, míg a ZZZZZ egyedül a kettőspontot tartja meg.</string>
     <string name="filename_pattern_help_date_iso_zone">X mutatja az előjelet és az egész órákat, az esetleges eltolási perceket eldobva. Az XX a perceket tartalmazza, az XXX pedig kettősponttal választja el őket. UTC-n mindhárom Z-t ad. Négy vagy több X betű érvénytelen. Egy zóna mező megjeleníti a meglévő eltolást, és az időt az eredeti zónában hagyja.</string>
     <string name="filename_pattern_default_date">Alapértelmezett fájlnév időbélyegzője</string>
@@ -10195,7 +10195,7 @@
     <string name="tiff_type_to_tiff_sub">Kombinálja a képeket egy többoldalas TIFF-fájlba</string>
     <string name="tiff_type_to_image">TIFF a képekhez</string>
     <string name="tiff_type_to_image_sub">A kiválasztott TIFF oldalak kibontása külön képként</string>
-    <string name="search_keywords_tiff_tools">tiff tiff többoldalas oldalak kivonata kombinálja a szkenneléseket</string>
+    <string name="search_keywords_tiff_tools">tif tiff többoldalas oldalak kinyerése egyesítés beolvasott képek</string>
     <string name="help_tip_tiff_from_images_description">Minden kép egy oldal lesz a TIFF fájlban. Az oldalak különböző méretűek és tájolásúak lehetnek.</string>
     <string name="help_tip_tiff_from_images_step_1">Válassza ki a képeket, és húzza a bélyegképeket olvasási sorrendbe.</string>
     <string name="help_tip_tiff_from_images_step_2">Válassza az LZW vagy a Deflate lehetőséget a veszteségmentes tömörítéshez. Csak fekete-fehér oldalak esetén használja a faxtömörítést.</string>

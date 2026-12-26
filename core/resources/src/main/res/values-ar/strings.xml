@@ -118,7 +118,7 @@
     <string name="help_translate_sub">تصحيح أخطاء الترجمة أو ترجمة المشروع إلى لغات أخرى</string>
     <string name="nothing_found_by_search">لم يُعثر على شيء من خلال استعلامك</string>
     <string name="dynamic_colors_sub">إذا فعّلته، فسيتم تكييف ألوان التطبيق مع ألوان خلفية الشاشة</string>
-    <string name="failed_to_save">فشل حفظ %d صورة (صور)</string>
+    <string name="failed_to_save">عدد الصور التي تعذّر حفظها: %d</string>
     <string name="failed_to_save_files">عدد الملفات التي تعذّر حفظها: %d</string>
     <string name="surface">سطح</string>
     <string name="donation_sub">هذا التطبيق مجاني تمامًا، ولكن إذا كنت ترغب في دعم تطوير المشروع، يمكنك النقر هنا</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">نغمة ضوضاء موحدة لطيفة للحصول على ملمس رقيق ومظهر ناعم.</string>
     <string name="model_repainter">إصلاح المناطق التالفة أو غير المستوية عن طريق إعادة طلاء القطع الأثرية وتحسين تناسق الصورة.</string>
     <string name="model_debandurh_fs_ultra_lite">نموذج debanding خفيف الوزن يزيل نطاقات الألوان بأقل تكلفة للأداء.</string>
-    <string name="model_jpeg_0_20" formatted="false">يعمل على تحسين الصور باستخدام عناصر ضغط عالية جدًا (جودة 0-20%) لتحسين الوضوح.</string>
-    <string name="model_jpeg_20_40" formatted="false">تحسين الصور بتأثيرات ضغط عالية (جودة 20-40%)، واستعادة التفاصيل وتقليل التشويش.</string>
-    <string name="model_jpeg_40_60" formatted="false">يعمل على تحسين الصور بالضغط المعتدل (جودة 40-60%)، وموازنة الحدة والنعومة.</string>
-    <string name="model_jpeg_60_80" formatted="false">ينقي الصور بضغط خفيف (جودة 60-80%) لتحسين التفاصيل والأنسجة الدقيقة.</string>
-    <string name="model_jpeg_80_100" formatted="false">يعمل على تحسين الصور التي لا يمكن فقدانها تقريبًا (جودة 80-100%) مع الحفاظ على المظهر والتفاصيل الطبيعية.</string>
+    <string name="model_jpeg_0_20" formatted="false">يعمل على تحسين الصور باستخدام عناصر ضغط عالية جدًا (جودة 0–20%) لتحسين الوضوح.</string>
+    <string name="model_jpeg_20_40" formatted="false">تحسين الصور بتأثيرات ضغط عالية (جودة 20–40%)، واستعادة التفاصيل وتقليل التشويش.</string>
+    <string name="model_jpeg_40_60" formatted="false">يعمل على تحسين الصور بالضغط المعتدل (جودة 40–60%)، وموازنة الحدة والنعومة.</string>
+    <string name="model_jpeg_60_80" formatted="false">ينقي الصور بضغط خفيف (جودة 60–80%) لتحسين التفاصيل والأنسجة الدقيقة.</string>
+    <string name="model_jpeg_80_100" formatted="false">يعمل على تحسين الصور التي لا يمكن فقدانها تقريبًا (جودة 80–100%) مع الحفاظ على المظهر والتفاصيل الطبيعية.</string>
     <string name="model_spongecolor_lite">تلوين بسيط وسريع، رسوم متحركة، ليست مثالية</string>
     <string name="model_deblr">يقلل من ضبابية الصورة قليلاً، ويحسن الحدة دون إدخال أي تشويش.</string>
     <string name="processing_channel">عمليات تشغيل طويلة</string>
     <string name="processing_image">معالجة الصورة</string>
     <string name="processing">يعالج</string>
-    <string name="model_artifacts_jpg_0_20">يزيل آثار ضغط JPEG الثقيلة في الصور ذات الجودة المنخفضة جدًا (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">يقلل من آثار JPEG القوية في الصور المضغوطة للغاية (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">ينظف عناصر JPEG المعتدلة مع الحفاظ على تفاصيل الصورة (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">ينقي عناصر JPEG الخفيفة في صور ذات جودة عالية إلى حد ما (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">يقلل بمهارة من آثار JPEG البسيطة في الصور التي لا تفقد البيانات تقريبًا (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">يزيل آثار ضغط JPEG الثقيلة في الصور ذات الجودة المنخفضة جدًا (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">يقلل من آثار JPEG القوية في الصور المضغوطة للغاية (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">ينظف عناصر JPEG المعتدلة مع الحفاظ على تفاصيل الصورة (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">ينقي عناصر JPEG الخفيفة في صور ذات جودة عالية إلى حد ما (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">يقلل بمهارة من آثار JPEG البسيطة في الصور التي لا تفقد البيانات تقريبًا (80–100%).</string>
     <string name="model_redetail_v2">يعزز التفاصيل الدقيقة والأنسجة، مما يحسن الحدة الملموسة دون المؤثرات الثقيلة.</string>
     <string name="processing_finished">انتهت المعالجة</string>
     <string name="processing_failed">فشلت المعالجة</string>
@@ -2350,7 +2350,7 @@
     <string name="new_shader">تظليل جديد</string>
     <string name="shader_file">ملف شادر</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d المعلمات</string>
+    <string name="shader_params_count">المعلمات: %1$d</string>
     <string name="shader_source">مصدر شادر</string>
     <string name="shader_main_body_info">اكتب فقط نص void main(). استخدم textureCoordinate لإحداثيات الأشعة فوق البنفسجية وinputImageTexture كعينة مصدر.</string>
     <string name="shader_helper_code">وظائف</string>
@@ -3235,7 +3235,7 @@
     <string name="app_opens">فتح التطبيق</string>
     <string name="tool_opens">فتح الأدوات</string>
     <string name="last_tool_opened">آخر أداة</string>
-    <string name="tool_usage_subtitle">%1$d يفتح • %2$s</string>
+    <string name="tool_usage_subtitle">عدد مرات الفتح: %1$d • %2$s</string>
     <string name="no_usage_statistics">لا توجد إحصائيات استخدام حتى الآن</string>
     <string name="no_usage_statistics_sub">افتح بعض الأدوات وستظهر هنا تلقائيًا</string>
     <string name="successful_saves">تصديات ناجحة</string>
@@ -3784,9 +3784,9 @@
     <string name="select_all_except_best">حدد الكل باستثناء الموصى به</string>
     <string name="no_duplicates_found">لم يتم العثور على التكرارات</string>
     <string name="no_duplicates_found_sub">حاول إضافة المزيد من الصور أو زيادة حساسية التشابه</string>
-    <string name="duplicate_analysis_errors">تعذر قراءة %1$d صورة (صور)</string>
+    <string name="duplicate_analysis_errors">عدد الصور التي تعذّرت قراءتها: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s قابلة للاسترداد</string>
-    <string name="duplicate_groups_summary">%1$d المجموعات • %2$s قابلة للاسترداد</string>
+    <string name="duplicate_groups_summary">المجموعات: %1$d • يمكن توفير %2$s</string>
     <string name="duplicate_selected_summary">%1$d تم التحديد • %2$s</string>
     <string name="confirm_duplicate_deletion_text">لا يمكن التراجع عن هذا. قد يطلب منك Android تأكيد الحذف في مربع حوار النظام.</string>
     <string name="not_found">لم يتم العثور عليه</string>
@@ -4023,8 +4023,8 @@
     <string name="exif_preset_privacy">خصوصية</string>
     <string name="exif_preset_location_only">الموقع فقط</string>
     <string name="exif_preset_keep_date_copyright">الحفاظ على التواريخ وحقوق النشر</string>
-    <string name="exif_tags_selected">%1$s • %2$d العلامات</string>
-    <string name="exif_tag_count">%1$d وسم</string>
+    <string name="exif_tags_selected">%1$s • عدد الوسوم: %2$d</string>
+    <string name="exif_tag_count">عدد الوسوم: %1$d</string>
     <string name="duplicate_scan_mode">وضع المسح</string>
     <string name="duplicate_scan_exact_only">النسخ الدقيقة فقط</string>
     <string name="duplicate_scan_exact_and_similar">بالضبط وما شابه</string>
@@ -4940,7 +4940,7 @@
     <string name="gmic_filter_blocks_3d">كتل ثلاثية الأبعاد</string>
     <string name="gmic_commands_info">الأوامر والمعلمات</string>
     <string name="gmic_commands_title">الأوامر</string>
-    <string name="gmic_commands_count">%1$s · %2$d الأوامر</string>
+    <string name="gmic_commands_count">%1$s · الأوامر: %2$d</string>
     <string name="gmic_parameters">حدود</string>
     <string name="gmic_default_value">الافتراضي: %1$s</string>
     <string name="gmic_value_range">النطاق: %1$s…%2$s</string>
@@ -5158,7 +5158,7 @@
     <string name="compression_level">مستوى الضغط</string>
     <string name="archive_contents">محتويات الأرشيف</string>
     <string name="archive_contents_sub">عرض واختيار الملفات لاستخراجها</string>
-    <string name="archive_files_selected">تم تحديد %1$d من %2$d من الملفات</string>
+    <string name="archive_files_selected">الملفات المحددة: %1$d من %2$d</string>
     <string name="archive_contains_no_files">الأرشيف لا يحتوي على ملفات</string>
     <string name="archive_contents_load_failed">لا يمكن قراءة محتويات الأرشيف</string>
     <string name="select_all">حدد الكل</string>
@@ -5230,7 +5230,7 @@
     <string name="template_filters_count">المرشحات: %1$d</string>
     <string name="template_copy_name">%1$s نسخ</string>
     <string name="delete_templates">حذف القوالب</string>
-    <string name="delete_templates_warning">هل تريد حذف %1$d من النماذج المحددة؟ لا يمكن التراجع عن هذا.</string>
+    <string name="delete_templates_warning">هل تريد حذف القوالب المحددة (%1$d)؟ لا يمكن التراجع عن هذا.</string>
     <string name="fractal_generation">فركتلات</string>
     <string name="fractal_generation_sub">إنشاء وحفظ الصور النمطية الكسورية</string>
     <string name="search_keywords_fractal_generation">التعرض الطويل حركة الضوء مسارات النجوم الفركتلات ماندلبروت جوليا السفينة المحترقة تريكورن مولتيبروت مولتيكورن الكلتية البوفالو الفينيق نوفا نيوتن المغناطيس ليابونوف سيربينسكي كليفورد دي يونغ إيكيدا تينكربيل غوموفسكي ميرا بارنسلي ألفا الجيب جيب التمام دالة sinh العنكبوت البحري لامبدا الشوكة الريشة الصبار زوبييتا التترية السرخس التنين الغصن شجرة عيد الميلاد فيكسيك فيثاغورس H -شجرة كوخ هيلبرت ماندلبولب ماندلبوكس مينجر كواتيرنيون ثلاثي الأبعاد RGB CMYK مولد التكبير اللامتناهي العميق</string>
@@ -5391,7 +5391,7 @@
     <string name="fractal_formula_alpha_mandelbrot">ألفا ماندلبروت</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">ألفا ماندلبروت جوليا</string>
     <string name="fractal_formula_mandelbrot_sine">ماندلبروت جيب</string>
-    <string name="fractal_formula_julia_sine">جوليا</string>
+    <string name="fractal_formula_julia_sine">جوليا sin</string>
     <string name="fractal_formula_spider">العنكبوت</string>
     <string name="fractal_formula_man_o_war">رجل الحرب</string>
     <string name="fractal_formula_lambda">لامدا</string>
@@ -5400,8 +5400,8 @@
     <string name="fractal_formula_barnsley_iii">بارنسلي الثالث</string>
     <string name="fractal_formula_mandelbrot_cosine">ماندلبروت جيب التمام</string>
     <string name="fractal_formula_julia_cosine">جوليا جيب التمام</string>
-    <string name="fractal_formula_mandelbrot_sinh">ولد ماندلبروت</string>
-    <string name="fractal_formula_julia_sinh">ولدت جوليا</string>
+    <string name="fractal_formula_mandelbrot_sinh">ماندلبروت sinh</string>
+    <string name="fractal_formula_julia_sinh">جوليا sinh</string>
     <string name="fractal_formula_feather">ريشة</string>
     <string name="fractal_formula_cactus">صبار</string>
     <string name="fractal_formula_zubieta">كوبري</string>
@@ -5692,10 +5692,10 @@
     <string name="gallery_search_download_hint">يتطلب البحث في محتويات الصور تنزيلًا لمرة واحدة يبلغ حجمه حوالي 227 ميجابايت.</string>
     <string name="gallery_search_description">ابحث عن الصور حسب ما تحتويه وتصفح الفئات التلقائية. البحث عن اسم الملف يعمل دائمًا.</string>
     <string name="gallery_search_hint">اسم الملف أو الوصف</string>
-    <string name="gallery_search_downloading">جارٍ تنزيل الملفات لتحليل الصور...</string>
+    <string name="gallery_search_downloading">جارٍ تنزيل الملفات لتحليل الصور…</string>
     <string name="gallery_search_indexing">جارٍ تحضير الصور: %1$d من %2$d</string>
     <string name="gallery_search_indexed">الصور المعدة: %1$d</string>
-    <string name="gallery_search_searching">جارٍ البحث في محتويات الصورة...</string>
+    <string name="gallery_search_searching">جارٍ البحث في محتويات الصورة…</string>
     <string name="gallery_search_clear">حذف بيانات البحث</string>
     <string name="gallery_search_clear_description">هل تريد إيقاف البحث عن الصور الدلالية وحذف الملفات التي تم تنزيلها وبيانات البحث المحفوظة؟ سيتم الاحتفاظ بالصور والفئات وإعدادات العتبة. سيظل البحث عن اسم الملف يعمل.</string>
     <string name="snap_to_grid">التقط على الشبكة</string>
@@ -5839,7 +5839,7 @@
     <string name="help_tip_multi_frame_fusion_title">دمج التعرض والتركيز والحركة</string>
     <string name="help_tip_multi_frame_fusion_subtitle">اجمع بين الاندفاع في دمج التعريض الضوئي، أو تكديس التركيز البؤري، أو تقليل الضوضاء، أو مسارات الإضاءة</string>
     <string name="help_tip_multi_frame_fusion_page_title">قم بإعداد سلسلة متوافقة</string>
-    <string name="help_tip_multi_frame_fusion_description">يجمع Multi-frame Fusion بين 2-12 صورة فوتوغرافية لنفس المشهد. يعمل وضع التعريض على موازنة الإطارات المكشوفة بشكل مختلف، ويختار التركيز مناطق حادة، ويمنع الوسيط التفاصيل المتغيرة، وتنشئ أوضاع الحركة تعريضًا طويلًا أو تأثيرات أثر.</string>
+    <string name="help_tip_multi_frame_fusion_description">يجمع Multi-frame Fusion بين 2–12 صورة فوتوغرافية لنفس المشهد. يعمل وضع التعريض على موازنة الإطارات المكشوفة بشكل مختلف، ويختار التركيز مناطق حادة، ويمنع الوسيط التفاصيل المتغيرة، وتنشئ أوضاع الحركة تعريضًا طويلًا أو تأثيرات أثر.</string>
     <string name="help_tip_multi_frame_fusion_step_1">اختر صورًا ذات إطارات مماثلة. حافظ على ثبات الكاميرا؛ من الصعب مواءمة تغييرات وجهة النظر الكبيرة واختلاف المنظر.</string>
     <string name="help_tip_multi_frame_fusion_step_2">تمكين المحاذاة لتحولات الكاميرا الصغيرة. يؤدي الاقتصاص للتداخل إلى إزالة الحدود التي لم تتم مشاركتها بواسطة جميع الإطارات المحاذاة.</string>
     <string name="help_tip_multi_frame_fusion_step_3">اختر الوضع لسلسلة المصدر: تحتاج أقواس التعريض أو التركيز المتغير أو الاندفاع الثابت أو الأضواء المتحركة إلى معالجة مختلفة.</string>
@@ -6627,7 +6627,7 @@
     <string name="help_tip_setting_auto_pin_clipboard_only_clip_step_1">قم بتمكين التثبيت التلقائي أولاً، ثم قم بتمكين المقطع فقط.</string>
     <string name="help_tip_setting_auto_pin_clipboard_only_clip_step_2">استخدمه عندما تكون نتيجة الحافظة كافية؛ قم بتعطيله قبل الحفظ إذا كنت بحاجة إلى ملف صورة ثابت في مجلد الإخراج.</string>
     <string name="help_tip_setting_vibration_strength_description">تعمل قوة اللمس على ضبط ردود الفعل الاهتزازية للتطبيق حيثما تكون مدعومة.</string>
-    <string name="help_tip_setting_vibration_strength_step_1">تحريك قوة الاهتزاز في النطاق 0-2؛ صفر يعطل تعليقات التطبيق.</string>
+    <string name="help_tip_setting_vibration_strength_step_1">تحريك قوة الاهتزاز في النطاق 0–2؛ صفر يعطل تعليقات التطبيق.</string>
     <string name="help_tip_setting_vibration_strength_step_2">جرب عنصر التحكم الذي ينتج اللمسات واضبط قوة جهازك. قد تظل قيود النظام أو الجهاز تمنع الاهتزاز.</string>
     <string name="help_tip_setting_brightness_enforcement_description">يتم تحديد فرض السطوع لكل أداة بدلاً من أن يكون شريط تمرير سطوع عالمي.</string>
     <string name="help_tip_setting_brightness_enforcement_step_1">افتح تطبيق السطوع وحدد الأدوات التي يجب أن تستخدم السطوع المفروض.</string>
@@ -7962,7 +7962,7 @@
     <string name="help_tip_format_jpeg_title">جبيغ / جبغ</string>
     <string name="help_tip_format_jpeg_subtitle">صور متوافقة مع ضغط ضائع قابل للتعديل</string>
     <string name="help_tip_format_jpeg_description">JPEG وJPG هما امتدادان لنفس التنسيق. إنه يناسب الصور الفوتوغرافية وانتقالات الألوان السلسة، لكن الضغط مع فقدان البيانات يمكن أن يضيف كتلًا وهالات حول النص والحواف الحادة. لا يحتوي JPEG على قناة ألفا: تتلقى المناطق الشفافة لون الخلفية الذي تم تكوينه. يمكن لـ Image Toolbox نسخ بيانات تعريف EXIF المدعومة عند تمكين الاحتفاظ بالبيانات التعريفية؛ يعتمد حجم الملف أيضًا على الأبعاد والبيانات الوصفية، وليس الجودة فقط.</string>
-    <string name="help_tip_format_jpeg_step_1">استخدم الجودة 0-100 لتحقيق التوازن بين الحجم والتحف المرئية. لا تؤدي القيمة 100 إلى استعادة التفاصيل المفقودة بالفعل في ملف JPEG المصدر.</string>
+    <string name="help_tip_format_jpeg_step_1">استخدم الجودة 0–100 لتحقيق التوازن بين الحجم والتحف المرئية. لا تؤدي القيمة 100 إلى استعادة التفاصيل المفقودة بالفعل في ملف JPEG المصدر.</string>
     <string name="help_tip_format_jpeg_step_2">اختر لون الخلفية قبل تصدير الصور الشفافة. استخدم PNG أو WebP إذا كان يجب الحفاظ على الشفافية.</string>
     <string name="help_tip_format_jpeg_step_3">تجنب عمليات الحفظ الخاسرة المتكررة. احتفظ بالصورة الأصلية وقارن الصورة المصدرة بحجم العرض المقصود.</string>
     <string name="help_tip_format_mozjpeg_title">موزJPEG</string>
@@ -7997,7 +7997,7 @@
     <string name="help_tip_format_oxipng_step_3">تحقق من البيانات الوصفية للتطبيق وخيارات الخلفية لأنها يمكن أن تغير الملف النهائي بشكل مستقل عن الضغط.</string>
     <string name="help_tip_format_imagequant_title">ImageQuant</string>
     <string name="help_tip_format_imagequant_subtitle">تحسين لوحة PNG مع التحكم في الجودة والسرعة</string>
-    <string name="help_tip_format_imagequant_description">يقوم ImageQuant بتقليل الألوان وحفظ النتيجة بصيغة PNG. على عكس تحسين PNG بدون فقدان البيانات، يمكن أن يؤدي تقليل حجم اللوحة إلى تغيير وحدات البكسل. وهو مفيد للرسوم التوضيحية وأصول واجهة المستخدم والرسومات الشفافة؛ الصور والتدرجات الدقيقة تحتاج إلى فحص دقيق. تتضمن عناصر التحكم الجودة 0-100 والسرعة 1-10 والحد الأقصى للألوان. يمكن أن يؤدي التشفير الأسرع إلى قضاء وقت أقل في العثور على لوحة ألوان جيدة. يمكن نسخ البيانات التعريفية المدعومة بشكل منفصل.</string>
+    <string name="help_tip_format_imagequant_description">يقوم ImageQuant بتقليل الألوان وحفظ النتيجة بصيغة PNG. على عكس تحسين PNG بدون فقدان البيانات، يمكن أن يؤدي تقليل حجم اللوحة إلى تغيير وحدات البكسل. وهو مفيد للرسوم التوضيحية وأصول واجهة المستخدم والرسومات الشفافة؛ الصور والتدرجات الدقيقة تحتاج إلى فحص دقيق. تتضمن عناصر التحكم الجودة 0–100 والسرعة 1–10 والحد الأقصى للألوان. يمكن أن يؤدي التشفير الأسرع إلى قضاء وقت أقل في العثور على لوحة ألوان جيدة. يمكن نسخ البيانات التعريفية المدعومة بشكل منفصل.</string>
     <string name="help_tip_format_imagequant_step_1">توازن الجودة والحد الأقصى من الألوان معًا؛ يمكن للوحة المقيدة أن تحد من النتيجة حتى في إعدادات الجودة العالية.</string>
     <string name="help_tip_format_imagequant_step_2">قارن الخطوط العريضة والتدرجات الشفافة على الخلفيات الفاتحة والداكنة.</string>
     <string name="help_tip_format_imagequant_step_3">اختر PNG Lossless أو OxiPNG لإخراج البكسل الدقيق، واحتفظ بالأصل قبل القياس الكمي.</string>
@@ -8009,25 +8009,25 @@
     <string name="help_tip_format_webp_step_3">استخدم أدوات WebP لتحريك الصور؛ لا يؤدي تحويل الإطار المعروض باستخدام أداة ثابتة إلى الحفاظ على الرسوم المتحركة الكاملة.</string>
     <string name="help_tip_format_avif_title">أفيف/AV1</string>
     <string name="help_tip_format_avif_subtitle">الضغط الحديث مع التحكم في اللون والجهد</string>
-    <string name="help_tip_format_avif_description">تقوم خيارات AV1 بإنشاء صور بتنسيق .avif في وضع فقدان البيانات أو فقدانها. أنها تدعم الشفافية والاحتفاظ بالبيانات الوصفية المدعومة. تتراوح جودة الفقد من 1 إلى 100؛ الجهد 0-2 يتحكم في عمل الترميز. تؤثر إعدادات Chroma على تفاصيل اللون: 4:2:0 مضغوط، 4:4:4 يحتفظ بمزيد من معلومات الألوان المكانية، وأحادية اللون تزيل اللون. يتوفر ترميز محتوى الشاشة لـ AV1. يختلف دعم التنسيق الحديث عبر التطبيقات المتلقية.</string>
+    <string name="help_tip_format_avif_description">تقوم خيارات AV1 بإنشاء صور بتنسيق .avif في وضع فقدان البيانات أو فقدانها. أنها تدعم الشفافية والاحتفاظ بالبيانات الوصفية المدعومة. تتراوح جودة الفقد من 1 إلى 100؛ الجهد 0–3 يتحكم في عمل الترميز. تؤثر إعدادات Chroma على تفاصيل اللون: 4:2:0 مضغوط، 4:4:4 يحتفظ بمزيد من معلومات الألوان المكانية، وأحادية اللون تزيل اللون. يتوفر ترميز محتوى الشاشة لـ AV1. يختلف دعم التنسيق الحديث عبر التطبيقات المتلقية.</string>
     <string name="help_tip_format_avif_step_1">قارن 4:4:4 للنص الملون وحواف واجهة المستخدم الحادة؛ فحص النتيجة بدلاً من الاختيار حسب الجودة وحدها.</string>
     <string name="help_tip_format_avif_step_2">للحصول على عمل دقيق للبكسل، اختر Lossless ووضع chroma المناسب؛ يمكن أن يؤدي أخذ عينات فرعية من اللون إلى تجاهل تفاصيل اللون.</string>
     <string name="help_tip_format_avif_step_3">افتح عينة في التطبيق الوجهة قبل تحويل دفعة كبيرة، خاصة عند استخدام ألفا أو إعدادات صفاء اللون غير العادية.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">ترميز AVIF بديل بتوافق محدود</string>
-    <string name="help_tip_format_av2_description">تستخدم خيارات AV2 برنامج ترميز مختلف داخل حاوية .avif. الامتداد وحده لا يجعله متوافقًا مع أجهزة فك التشفير AV1. يتوفر كل من الوضعين المفقودين وغير المفقودين، مع معالجة البيانات التعريفية المدعومة وألفا. يتم الكشف عن الجودة 1-100، والجهد 0-2، وعناصر التحكم في اللون. لا ينطبق مفتاح ترميز محتوى الشاشة AV1 على AV2. اختر هذا الوضع عندما يمكنك التحقق من وحدة فك التشفير المتلقية.</string>
+    <string name="help_tip_format_av2_description">تستخدم خيارات AV2 برنامج ترميز مختلف داخل حاوية .avif. الامتداد وحده لا يجعله متوافقًا مع أجهزة فك التشفير AV1. يتوفر كل من الوضعين المفقودين وغير المفقودين، مع معالجة البيانات التعريفية المدعومة وألفا. يتم الكشف عن الجودة 1–100، والجهد 0–3، وعناصر التحكم في اللون. لا ينطبق مفتاح ترميز محتوى الشاشة AV1 على AV2. اختر هذا الوضع عندما يمكنك التحقق من وحدة فك التشفير المتلقية.</string>
     <string name="help_tip_format_av2_step_1">اختبار ملف AV2 واحد تم تصديره في الوجهة الفعلية؛ لا يؤدي تشغيل AVIF/AV1 الناجح إلى دعم AV2.</string>
     <string name="help_tip_format_av2_step_2">قارن الحجم ووقت التشفير وتفاصيل الحافة مع AV1 بنفس الأبعاد.</string>
     <string name="help_tip_format_av2_step_3">احتفظ بنسخة AV1 أو JPEG أو PNG للمستلمين الذين لا تستطيع برامجهم فك تشفير AV2.</string>
     <string name="help_tip_format_heic_title">هيك / هييف</string>
     <string name="help_tip_format_heic_subtitle">صور HEVC مع خيارات ضياع وغير ضياع</string>
-    <string name="help_tip_format_heic_description">HEIF هي عائلة حاوية؛ يستخدم كل من خياري HEIC وHEIF الخاصين بالتطبيق تشفير HEVC ويختلفان في الامتداد ونوع MIME. الجودة المفقودة هي 0-100. يتوفر Chroma 4:2:0 و4:2:2 و4:4:4 وترميز محتوى الشاشة وخيار GBR بدون فقدان البيانات. يمكن التعامل مع Alpha وEXIF المدعوم، لكن التوافق يعتمد على وحدة فك التشفير والملف الشخصي. لا يمكن التبديل بين تشغيل برنامج الترميز بدون فقدان والحفاظ على وحدات بكسل RGB عند حدوث تحويل الألوان أو أخذ عينات فرعية.</string>
+    <string name="help_tip_format_heic_description">HEIF هي عائلة حاوية؛ يستخدم كل من خياري HEIC وHEIF الخاصين بالتطبيق تشفير HEVC ويختلفان في الامتداد ونوع MIME. الجودة المفقودة هي 0–100. يتوفر Chroma 4:2:0 و4:2:2 و4:4:4 وترميز محتوى الشاشة وخيار GBR بدون فقدان البيانات. يمكن التعامل مع Alpha وEXIF المدعوم، لكن التوافق يعتمد على وحدة فك التشفير والملف الشخصي. لا يمكن التبديل بين تشغيل برنامج الترميز بدون فقدان والحفاظ على وحدات بكسل RGB عند حدوث تحويل الألوان أو أخذ عينات فرعية.</string>
     <string name="help_tip_format_heic_step_1">استخدم 4:4:4 للحصول على تفاصيل ملونة حادة وقارن دعم التطبيق الوجهة.</string>
     <string name="help_tip_format_heic_step_2">للحفاظ على وحدات بكسل RGB، قم بمراجعة خيار GBR بدون فقدان البيانات وتحقق من النتيجة المصدرة بدلاً من الاعتماد فقط على ملصق Lossless.</string>
     <string name="help_tip_format_heic_step_3">استخدم HEIC أو HEIF وفقًا لمتطلبات التطبيق المتلقي؛ لا يؤدي تغيير ملحق اسم الملف إلى تغيير برنامج الترميز.</string>
     <string name="help_tip_format_vvc_title">في في سي/H.266</string>
     <string name="help_tip_format_vvc_subtitle">HEIF مرمز بـ VVC مع عمق بت قابل للتحديد</string>
-    <string name="help_tip_format_vvc_description">تقوم خيارات VVC بحفظ الصور ذات الترميز H.266 في ملفات .heif. يتعرف التطبيق أيضًا على تدفقات VVC الخام المدعومة عند الاستيراد. يمكن أن يكون الإخراج ضياع أو ضياع؛ الجودة المفقودة هي 1-100. تتضمن خيارات Chroma أحادية اللون، و4:2:0، و4:2:2، و4:4:4، مع تشفير 8 أو 10 أو 12 بت. لا يؤدي عمق البت الأعلى إلى استعادة الدقة المفقودة من المصدر. تعتمد بيانات التعريف وبيانات ألفا المدعومة على مسار التشفير المختار وبرنامج الاستقبال.</string>
+    <string name="help_tip_format_vvc_description">تقوم خيارات VVC بحفظ الصور ذات الترميز H.266 في ملفات .heif. يتعرف التطبيق أيضًا على تدفقات VVC الخام المدعومة عند الاستيراد. يمكن أن يكون الإخراج ضياع أو ضياع؛ الجودة المفقودة هي 1–100. تتضمن خيارات Chroma أحادية اللون، و4:2:0، و4:2:2، و4:4:4، مع تشفير 8 أو 10 أو 12 بت. لا يؤدي عمق البت الأعلى إلى استعادة الدقة المفقودة من المصدر. تعتمد بيانات التعريف وبيانات ألفا المدعومة على مسار التشفير المختار وبرنامج الاستقبال.</string>
     <string name="help_tip_format_vvc_step_1">تأكد من أن الوجهة تدعم VVC داخل HEIF؛ دعم HEIC العادي ليس كافيًا.</string>
     <string name="help_tip_format_vvc_step_2">استخدم اللون الأحادي فقط عندما يكون اللون غير ضروري، وقارن 4:4:4 للحصول على حواف ملونة دقيقة.</string>
     <string name="help_tip_format_vvc_step_3">احتفظ بنسخة متوافقة على نطاق واسع واختبر عمق البت المختار قبل تصدير دفعة كبيرة.</string>
@@ -8039,19 +8039,19 @@
     <string name="help_tip_format_jxl_step_3">استخدم أدوات JXL لتوقيت الإطارات، وعدد الحلقات، والاستخراج، والدمج؛ احتفظ بنسخة متوافقة للتطبيقات التي لا تدعم JPEG XL.</string>
     <string name="help_tip_format_jixel_title">جيكسل</string>
     <string name="help_tip_format_jixel_subtitle">جهاز تشفير JXL بديل مزود بستة أوضاع للسرعة وخرائط مكاسب HDR</string>
-    <string name="help_tip_format_jixel_description">تقوم Jixel بإنتاج ملفات ‎.jxl قياسية باستخدام برنامج تشفير مختلف. يحافظ فقدان البيانات على وحدات البكسل وألفا المشفرة؛ يستخدم Lossy الجودة 1-100. تتوفر ستة أوضاع: الأسرع، والسريع جدًا، والسريع، والمتوسط، والمتوسط البطيء، والبطيء. تحتفظ التحديدات السريعة والبطيئة الموجودة بمعناها. في نظام التشغيل Android 14+، يحتفظ برنامج التشفير بصورة نقطية مرفقة لخريطة مكاسب HDR في حاوية JXL.</string>
+    <string name="help_tip_format_jixel_description">تقوم Jixel بإنتاج ملفات ‎.jxl قياسية باستخدام برنامج تشفير مختلف. يحافظ فقدان البيانات على وحدات البكسل وألفا المشفرة؛ يستخدم Lossy الجودة 1–100. تتوفر ستة أوضاع: الأسرع، والسريع جدًا، والسريع، والمتوسط، والمتوسط البطيء، والبطيء. تحتفظ التحديدات السريعة والبطيئة الموجودة بمعناها. في نظام التشغيل Android 14+، يحتفظ برنامج التشفير بصورة نقطية مرفقة لخريطة مكاسب HDR في حاوية JXL.</string>
     <string name="help_tip_format_jixel_step_1">الجهد 1 سريع، 2 بطيء، 3 فائق السرعة، 4 الأسرع، 5 متوسط، 6 متوسط بطيء. مقارنة وقت الترميز الفعلي وحجم الملف؛ لا تعني القيمة الأكبر دائمًا تشفيرًا أبطأ.</string>
     <string name="help_tip_format_jixel_step_2">اختر Lossless للحفاظ على وحدات البكسل المشفرة، أو اضبط الجودة في وضع Lossy للصور الأصغر حجمًا. حدد وضع الضغط بشكل صريح بدلاً من الاعتماد على قيمة الجودة 100.</string>
     <string name="help_tip_format_jixel_step_3">في نظام التشغيل Android 14 والإصدارات الأحدث، يمكن لتغيير الحجم المدعوم أن يحمل خريطة الكسب المرفقة للتصدير. تحقق من الملف المحفوظ في عارض يدعم تقنية HDR.</string>
     <string name="help_tip_format_jp2_title">جى بي إي جي 2000 / جى بى 2</string>
     <string name="help_tip_format_jp2_subtitle">ضغط المويجات في حاوية قادرة على البيانات الوصفية</string>
-    <string name="help_tip_format_jp2_description">يقوم JP2 بتغليف تدفق التعليمات البرمجية JPEG 2000 في حاوية. وهو تنسيق منفصل عن JPEG/JPG ويتطلب عارضًا متوافقًا. يعرض التطبيق جودة 20-100 ويدعم الاحتفاظ ببيانات التعريف المدعومة وألفا. يحتوي ضغط المويجات على عناصر مختلفة عن JPEG، لذا قم بفحص الملمس والحواف الدقيقة. تُفضل الحاوية على J2K الخام عندما تكون معلومات التنسيق أو البيانات التعريفية المحيطة مهمة.</string>
+    <string name="help_tip_format_jp2_description">يقوم JP2 بتغليف تدفق التعليمات البرمجية JPEG 2000 في حاوية. وهو تنسيق منفصل عن JPEG/JPG ويتطلب عارضًا متوافقًا. يعرض التطبيق جودة 20–100 ويدعم الاحتفاظ ببيانات التعريف المدعومة وألفا. يحتوي ضغط المويجات على عناصر مختلفة عن JPEG، لذا قم بفحص الملمس والحواف الدقيقة. تُفضل الحاوية على J2K الخام عندما تكون معلومات التنسيق أو البيانات التعريفية المحيطة مهمة.</string>
     <string name="help_tip_format_jp2_step_1">اختبر دعم JPEG 2000 الخاص بالوجهة قبل استخدام JP2 للتسليم.</string>
     <string name="help_tip_format_jp2_step_2">مقارنة إعدادات الجودة على النص والأنماط الدقيقة؛ لا يعد الرقم عالي الجودة وحده دليلاً على رحلة ذهابًا وإيابًا دقيقة بالبكسل.</string>
     <string name="help_tip_format_jp2_step_3">استخدم JP2 عند الحاجة إلى بيانات التعريف واحتفظ بالنسخة الأصلية عندما تكون عملية إعادة الإعمار الدقيقة للأرشيف مهمة.</string>
     <string name="help_tip_format_j2k_title">جى بي إي جي 2000 / J2K</string>
     <string name="help_tip_format_j2k_subtitle">تدفق كود JPEG 2000 الخام لسير العمل المتخصص</string>
-    <string name="help_tip_format_j2k_description">يقوم J2K بتخزين تدفق التعليمات البرمجية JPEG 2000 بدون حاوية JP2. يستخدم نطاق جودة التطبيق 20-100 ويمكنه حمل مكونات الصورة بما في ذلك ألفا، لكن العديد من المشاهدين للأغراض العامة لا يفتحونه. يختلف دعم بيانات تعريف الحاوية عن JP2؛ لا تفترض أن معلومات EXIF أو الألوان موجودة لدى كل مستهلك. يكون هذا مفيدًا بشكل أساسي عندما تتوقع أداة أخرى بشكل صريح تدفق JPEG 2000 خام.</string>
+    <string name="help_tip_format_j2k_description">يقوم J2K بتخزين تدفق التعليمات البرمجية JPEG 2000 بدون حاوية JP2. يستخدم نطاق جودة التطبيق 20–100 ويمكنه حمل مكونات الصورة بما في ذلك ألفا، لكن العديد من المشاهدين للأغراض العامة لا يفتحونه. يختلف دعم بيانات تعريف الحاوية عن JP2؛ لا تفترض أن معلومات EXIF أو الألوان موجودة لدى كل مستهلك. يكون هذا مفيدًا بشكل أساسي عندما تتوقع أداة أخرى بشكل صريح تدفق JPEG 2000 خام.</string>
     <string name="help_tip_format_j2k_step_1">اختر J2K فقط عندما تطلب الوجهة تدفق تعليمات برمجية أولية؛ خلاف ذلك مقارنة JP2.</string>
     <string name="help_tip_format_j2k_step_2">التحقق من الشفافية والألوان في برنامج الاستلام الفعلي.</string>
     <string name="help_tip_format_j2k_step_3">احتفظ بالبيانات التعريفية بشكل منفصل عند الحاجة واحتفظ بالمصدر حتى يتم التحقق من النتيجة المستوردة.</string>
@@ -8130,7 +8130,7 @@
     <string name="help_tip_face_privacy_step_2">انقر فوق اكتشاف الوجوه لوضع علامة على الوجوه تلقائيًا. اختر YuNet أو UltraFace؛ قد يحتاج الكاشف إلى تنزيل النموذج الخاص به عند الاستخدام الأول. التحقق من النتيجة لأن الكشف يمكن أن يخطئ الوجوه.</string>
     <string name="help_tip_face_privacy_step_3">ارسم على أي وجوه مفقودة أو مناطق أخرى يدويًا. ضبط نصف قطر التمويه أو حجم البكسل، والتراجع عن العلامات غير الصحيحة. بالنسبة للنصوص ولوحات الترخيص، استخدم فرشاة غير شفافة لتغطية التفاصيل بالكامل.</string>
     <string name="help_tip_face_privacy_step_4">قم بفحص كل منطقة مغطاة بالحجم الكامل، ثم احفظ النسخة المعدلة وشاركها. احتفظ بالنسخة الأصلية منفصلة إذا كانت لا تزال تحتوي على معلومات خاصة.</string>
-    <string name="assistant_thinking">جاري تحضير الجواب...</string>
+    <string name="assistant_thinking">جاري تحضير الجواب…</string>
     <string name="assistant_generation_timeout">استغرق الجواب وقتا طويلا. جرب نموذجًا أصغر أو سؤالًا أقصر.</string>
     <string name="assistant_file_size_already_fits">حجم الملف %1$s بايت وهو ضمن الحد %2$s (%3$s بايت) بالفعل. لا حاجة إلى ضغطه.</string>
     <string name="assistant_clarification">ما الذي تريد تغييره أو معرفته؟ أضف صورة أو اسم الأداة أو السياق الذي ورد فيه المصطلح.</string>
@@ -8622,7 +8622,7 @@
     <string name="collage_style_summary">الصور: %1$d · التباعد: %2$d · الهوامش: %3$d · الزوايا: %4$d</string>
     <string name="collage_style_apply_full">تطبيق كل شيء</string>
     <string name="collage_style_apply_full_sub">استعادة التخطيط ومواضع المقسم وتصميم الصور.</string>
-    <string name="collage_style_apply_layout_unavailable">يتطلب %1$d الصور؛ تحتوي الصورة المجمعة على %2$d. لا يزال بإمكانك تطبيق النمط أدناه.</string>
+    <string name="collage_style_apply_layout_unavailable">الصور المطلوبة: %1$d. تحتوي الصورة المجمعة على %2$d. لا يزال بإمكانك تطبيق النمط أدناه.</string>
     <string name="collage_style_apply_appearance">النمط فقط</string>
     <string name="collage_style_apply_appearance_sub">احتفظ بالتخطيط الحالي. قم بتطبيق إعدادات المظهر والصورة حسب ترتيب الفتحة.</string>
     <string name="gallery_style_selection">اختيار نمط المعرض</string>
@@ -8720,7 +8720,7 @@
     <string name="arcade_reset_statistics_sub">سيتم مسح عدد الجولات والنتائج العالية وتواريخ آخر لعب.</string>
     <string name="arcade_rounds_started">بدأت الجولات</string>
     <string name="arcade_rounds_finished">انتهت الجولات</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d جولات</string>
+    <string name="arcade_rounds_subtitle">الجولات: %1$d/%2$d</string>
     <string name="arcade_return">يعود</string>
     <string name="arcade_templeescape">الهروب من المعبد</string>
     <string name="arcade_templeescape_sub">اسحب للاندفاع من جدار إلى آخر وتسلق إلى المخرج قبل أن تمسك بك الحمم البركانية. دودج المسامير والأوصياء، وجمع الآثار واستخدام الدروع للبقاء على قيد الحياة</string>
@@ -9089,10 +9089,10 @@
     <string name="filename_pattern_help_date_watermark">أدخل التنسيق مباشرة في العلامة المائية. يعرض Android التاريخ والوقت الحاليين في المنطقة الزمنية للجهاز. أسماء الأشهر وأيام الأسبوع والأرقام وترقيم الأسابيع تتبع اللغة الحالية.</string>
     <string name="filename_pattern_help_date_years">G يسمي العصر. في التقويم الغريغوري، y يعطي السنة خلال تلك الحقبة. بالضبط حرفين (yy) يحتفظان بآخر رقمين. بالنسبة لمعظم الأرقام، يؤدي تكرار الحرف إلى تعيين الحد الأدنى للعرض وإضافة الأصفار البادئة حسب الحاجة.</string>
     <string name="filename_pattern_help_date_months">M وMM يعطيان رقم شهر من 1 إلى 12. MMM يعطي الاسم المختصر، MMMM الاسم الكامل وMMMM هو الشكل الأضيق. استخدم M في التاريخ وL لمدة شهر بمفرده. L يتبع نفس العرض. يمكن أن يختلف النموذجان في اللغات ذات الحالات النحوية.</string>
-    <string name="filename_pattern_help_date_days">د هو اليوم من الشهر (1-31). D يحسب الأيام من 1 يناير (1-365، أو 366 في سنة كبيسة). F تحسب تكرارات هذا اليوم من أيام الأسبوع في الشهر. على سبيل المثال، السبت الثاني يعطي 2.</string>
+    <string name="filename_pattern_help_date_days">د هو اليوم من الشهر (1–31). D يحسب الأيام من 1 يناير (1–365، أو 366 في سنة كبيسة). F تحسب تكرارات هذا اليوم من أيام الأسبوع في الشهر. على سبيل المثال، السبت الثاني يعطي 2.</string>
     <string name="filename_pattern_help_date_weekdays">E وEE وEEE تعطي اسمًا قصيرًا لأيام الأسبوع، وEEEE الاسم الكامل وEEEE بأضيق أشكاله. على Android، يعطي c اسمًا مستقلاً لأيام الأسبوع بنفس العرض. استخدم u لرقمه من الاثنين (1) إلى الأحد (7).</string>
     <string name="filename_pattern_help_date_weeks">w يحسب الأسابيع في السنة ويحسب W الأسابيع في الشهر. تحدد اللغة اليوم الأول من الأسبوع وعدد الأيام التي تشكل الأسبوع الأول. الأيام التي تسبق الأسبوع الأول من الشهر يمكن أن تقع في الأسبوع 0. استخدم Y مع w. بالقرب من رأس السنة الجديدة، يمكن أن ينتمي هذا الأسبوع إلى العام السابق أو العام التالي، حتى عندما يظل y كما هو.</string>
-    <string name="filename_pattern_help_date_seconds">m يعطي الدقائق و s يعطي الثواني (0-59). على نظام التشغيل Android، يعطي S أعشارًا من الثانية، وأجزاء SS من المئات، وSSS جميع الأرقام الثلاثة بالمللي ثانية. ويضيف حرف S الرابع صفرًا زائدًا. المزيد من الأرقام لا يزيد من دقة الساعة.</string>
+    <string name="filename_pattern_help_date_seconds">m يعطي الدقائق و s يعطي الثواني (0–59). على نظام التشغيل Android، يعطي S أعشارًا من الثانية، وأجزاء SS من المئات، وSSS جميع الأرقام الثلاثة بالمللي ثانية. ويضيف حرف S الرابع صفرًا زائدًا. المزيد من الأرقام لا يزيد من دقة الساعة.</string>
     <string name="filename_pattern_help_date_zone">z يعطي اسم منطقة قصير وzzzz اسمًا طويلًا. إذا كان الاسم غير متاح، فسيعرض Android إزاحة GMT. تتضمن الإزاحة التوقيت الصيفي عندما يكون ساري المفعول. Z وZZ وZZZ تعطي الساعات والدقائق بدون نقطتين. على نظام التشغيل Android، يضيف ZZZZ توقيت جرينتش والنقطتين، بينما يحتفظ ZZZZZ بالنقطتين وحدهما.</string>
     <string name="filename_pattern_help_date_iso_zone">تُظهر X العلامة والساعات الكاملة، مع إسقاط أي دقائق إزاحة. يتضمن XX الدقائق ويفصلها XXX بنقطتين. في التوقيت العالمي المنسق (UTC)، يعطي الثلاثة Z. أربعة أحرف X أو أكثر غير صالحة. يعرض حقل المنطقة الإزاحة الموجودة ويترك الوقت في منطقته الأصلية.</string>
     <string name="filename_pattern_default_date">الطابع الزمني لاسم الملف الافتراضي</string>

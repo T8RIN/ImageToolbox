@@ -118,7 +118,7 @@
     <string name="help_translate_sub">Ayusin ang mga pagkakamali sa pagsasalin o isalin ang proyekto sa iba pang wika</string>
     <string name="nothing_found_by_search">Walang nakitang tugma sa query mo</string>
     <string name="dynamic_colors_sub">Kung nakabukas, aangkop ang kulay ng app sa kulay ng wallpaper</string>
-    <string name="failed_to_save">Nagkaproblema sa pag-save ng %d larawan</string>
+    <string name="failed_to_save">Hindi na-save ang mga larawan: %d</string>
     <string name="failed_to_save_files">Hindi na-save ang %d file</string>
     <string name="primary">Pangunahin</string>
     <string name="tertiary">Tersiyaryo</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">Magiliw na pare-parehong ingay toning para sa banayad na texture at makinis na hitsura.</string>
     <string name="model_repainter">Nag-aayos ng mga nasira o hindi pantay na lugar sa pamamagitan ng muling pagpipinta ng mga artifact at pagpapabuti ng pagkakapare-pareho ng imahe.</string>
     <string name="model_debandurh_fs_ultra_lite">Lightweight debanding model na nag-aalis ng color banding na may kaunting gastos sa performance.</string>
-    <string name="model_jpeg_0_20" formatted="false">Ino-optimize ang mga larawang may napakataas na compression artifact (0-20% na kalidad) para sa pinahusay na kalinawan.</string>
-    <string name="model_jpeg_20_40" formatted="false">Pinapahusay ang mga larawang may mataas na compression artifact (20-40% na kalidad), pagpapanumbalik ng mga detalye at pagbabawas ng ingay.</string>
-    <string name="model_jpeg_40_60" formatted="false">Pinapabuti ang mga larawang may katamtamang compression (40-60% na kalidad), binabalanse ang sharpness at smoothness.</string>
-    <string name="model_jpeg_60_80" formatted="false">Pinipino ang mga larawan na may magaan na compression (60-80% na kalidad) para mapahusay ang mga banayad na detalye at texture.</string>
-    <string name="model_jpeg_80_100" formatted="false">Bahagyang pinapaganda ang halos walang pagkawalang mga larawan (80-100% kalidad) habang pinapanatili ang natural na hitsura at mga detalye.</string>
+    <string name="model_jpeg_0_20" formatted="false">Ino-optimize ang mga larawang may napakataas na compression artifact (0–20% na kalidad) para sa pinahusay na kalinawan.</string>
+    <string name="model_jpeg_20_40" formatted="false">Pinapahusay ang mga larawang may mataas na compression artifact (20–40% na kalidad), pagpapanumbalik ng mga detalye at pagbabawas ng ingay.</string>
+    <string name="model_jpeg_40_60" formatted="false">Pinapabuti ang mga larawang may katamtamang compression (40–60% na kalidad), binabalanse ang sharpness at smoothness.</string>
+    <string name="model_jpeg_60_80" formatted="false">Pinipino ang mga larawan na may magaan na compression (60–80% na kalidad) para mapahusay ang mga banayad na detalye at texture.</string>
+    <string name="model_jpeg_80_100" formatted="false">Bahagyang pinapaganda ang halos walang pagkawalang mga larawan (80–100% kalidad) habang pinapanatili ang natural na hitsura at mga detalye.</string>
     <string name="model_spongecolor_lite">Simple at mabilis na colorization, cartoons, hindi perpekto</string>
     <string name="model_deblr">Bahagyang binabawasan ang blur ng imahe, pinapabuti ang sharpness nang hindi nagpapakilala ng mga artifact.</string>
     <string name="processing_channel">Mahabang tumatakbong operasyon</string>
     <string name="processing_image">Pinoproseso ang imahe</string>
     <string name="processing">Pinoproseso</string>
-    <string name="model_artifacts_jpg_0_20">Nag-aalis ng mabibigat na JPEG compression artifact sa napakababang kalidad ng mga larawan (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Binabawasan ang malalakas na JPEG artifact sa mataas na naka-compress na mga larawan (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Nililinis ang mga katamtamang JPEG artifact habang pinapanatili ang mga detalye ng larawan (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Pinipino ang mga magaan na JPEG artifact sa medyo mataas na kalidad na mga larawan (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Bahagyang binabawasan ang mga menor de edad na JPEG artifact sa halos walang pagkawala na mga larawan (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Nag-aalis ng mabibigat na JPEG compression artifact sa napakababang kalidad ng mga larawan (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Binabawasan ang malalakas na JPEG artifact sa mataas na naka-compress na mga larawan (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Nililinis ang mga katamtamang JPEG artifact habang pinapanatili ang mga detalye ng larawan (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Pinipino ang mga magaan na JPEG artifact sa medyo mataas na kalidad na mga larawan (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Bahagyang binabawasan ang mga menor de edad na JPEG artifact sa halos walang pagkawala na mga larawan (80–100%).</string>
     <string name="model_redetail_v2">Pinapahusay ang mga pinong detalye at texture, pinapabuti ang nakikitang sharpness nang walang mabibigat na artifact.</string>
     <string name="processing_finished">Tapos na ang pagproseso</string>
     <string name="processing_failed">Nabigo ang pagproseso</string>
@@ -3236,7 +3236,7 @@
     <string name="data_saved">Na-save ang data</string>
     <string name="top_format">Nangungunang format</string>
     <string name="tools_used">Mga gamit na ginamit</string>
-    <string name="tool_usage_subtitle">%1$d ay bubukas • %2$s</string>
+    <string name="tool_usage_subtitle">Bilang ng pagbukas: %1$d • %2$s</string>
     <string name="no_usage_statistics">Wala pang istatistika ng paggamit</string>
     <string name="no_usage_statistics_sub">Magbukas ng ilang tool at awtomatikong lilitaw ang mga ito dito</string>
     <string name="usage_statistics_info">Ang iyong mga istatistika sa paggamit ay lokal lamang na naka-imbak sa iyong device. Ginagamit lang sila ng ImageToolbox para ipakita ang iyong personal na aktibidad, mga paboritong tool, at mga naka-save na insight sa data</string>
@@ -3780,9 +3780,9 @@
     <string name="select_all_except_best">Piliin ang lahat maliban sa inirerekomenda</string>
     <string name="no_duplicates_found">Walang nakitang mga duplicate</string>
     <string name="no_duplicates_found_sub">Subukang magdagdag ng higit pang mga larawan o pataasin ang pagiging sensitibo ng pagkakatulad</string>
-    <string name="duplicate_analysis_errors">Hindi mabasa ang %1$d (mga) larawan</string>
+    <string name="duplicate_analysis_errors">Mga hindi nababasang larawan: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s maaaring i-reclaim</string>
-    <string name="duplicate_groups_summary">%1$d mga grupo • %2$s na maaaring i-reclaim</string>
+    <string name="duplicate_groups_summary">Mga Pangkat: %1$d • %2$s ang puwedeng mabakante</string>
     <string name="duplicate_selected_summary">%1$d pinili • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Hindi na ito maaaring bawiin. Maaaring hilingin sa iyo ng Android na kumpirmahin ang pagtanggal sa isang dialog ng system.</string>
     <string name="not_found">Hindi Nahanap</string>
@@ -5226,7 +5226,7 @@
     <string name="template_filters_count">Mga Filter: %1$d</string>
     <string name="template_copy_name">%1$s Kopyahin</string>
     <string name="delete_templates">Tanggalin ang Mga Template</string>
-    <string name="delete_templates_warning">Tanggalin ang %1$d (mga) napiling template? Hindi na ito maaaring bawiin.</string>
+    <string name="delete_templates_warning">Tanggalin ang mga napiling template (%1$d)? Hindi na ito maaaring bawiin.</string>
     <string name="fractal_generation">Fractal</string>
     <string name="fractal_generation_sub">Lumikha at mag-save ng mga fractal na larawan</string>
     <string name="search_keywords_fractal_generation">fractal Mandelbrot Julia Burning Ship Tricorn Multibrot Multicorn Celtic Buffalo Phoenix Nova Newton Magnet Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternion 3D infinite deep zoom generator</string>
@@ -5387,7 +5387,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alpha Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alpha Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Mandelbrot sine</string>
-    <string name="fractal_formula_julia_sine">kay Julia</string>
+    <string name="fractal_formula_julia_sine">Julia sin</string>
     <string name="fractal_formula_spider">Gagamba</string>
     <string name="fractal_formula_man_o_war">Man-o\'-Digmaan</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5396,8 +5396,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Mandelbrot cosine</string>
     <string name="fractal_formula_julia_cosine">Julia cosine</string>
-    <string name="fractal_formula_mandelbrot_sinh">Ipinanganak si Mandelbrot</string>
-    <string name="fractal_formula_julia_sinh">Ipinanganak si Julia</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Balahibo</string>
     <string name="fractal_formula_cactus">Cactus</string>
     <string name="fractal_formula_zubieta">tulay</string>
@@ -5680,18 +5680,18 @@
     <string name="gallery_category_sunset">Paglubog ng araw</string>
     <string name="gallery_search_auto">Semantic na paghahanap ng larawan</string>
     <string name="gallery_search_auto_sub">Maghanap ng mga larawan ayon sa kung ano ang nasa mga ito at mag-browse ng mga awtomatikong kategorya sa Gallery at Naka-embed na Picker. Ang unang pag-setup ay nangangailangan ng pag-download ng humigit-kumulang 227 MB.</string>
-    <string name="gallery_search_queued">Naghihintay na maghanda ng mga larawan...</string>
-    <string name="gallery_search_update_queued">Naghihintay na i-update ang paghahanap ng larawan...</string>
+    <string name="gallery_search_queued">Naghihintay na maghanda ng mga larawan…</string>
+    <string name="gallery_search_update_queued">Naghihintay na i-update ang paghahanap ng larawan…</string>
     <string name="gallery_search_permission">Payagan ang pag-access ng larawan para sa semantic na paghahanap</string>
     <string name="gallery_search_contents">Semantic na paghahanap ng larawan</string>
     <string name="gallery_search_settings">Mga setting ng paghahanap</string>
     <string name="gallery_search_download_hint">Ang paghahanap ng mga nilalaman ng larawan ay nangangailangan ng isang beses na pag-download na humigit-kumulang 227 MB.</string>
     <string name="gallery_search_description">Maghanap ng mga larawan ayon sa kung ano ang nasa mga ito at mag-browse ng mga awtomatikong kategorya. Palaging gumagana ang paghahanap ng pangalan ng file.</string>
     <string name="gallery_search_hint">Pangalan ng file o paglalarawan</string>
-    <string name="gallery_search_downloading">Nagda-download ng mga file para sa pagsusuri ng larawan...</string>
+    <string name="gallery_search_downloading">Nagda-download ng mga file para sa pagsusuri ng larawan…</string>
     <string name="gallery_search_indexing">Inihahanda ang mga larawan: %1$d ng %2$d</string>
     <string name="gallery_search_indexed">Inihanda ang mga larawan: %1$d</string>
-    <string name="gallery_search_searching">Naghahanap ng mga nilalaman ng larawan...</string>
+    <string name="gallery_search_searching">Naghahanap ng mga nilalaman ng larawan…</string>
     <string name="gallery_search_clear">Tanggalin ang data sa paghahanap</string>
     <string name="gallery_search_clear_description">I-off ang Semantic na paghahanap ng larawan at tanggalin ang mga na-download na file nito at naka-save na data sa paghahanap? Ang iyong mga larawan, kategorya, at mga setting ng threshold ay pananatilihin. Gagana pa rin ang paghahanap ng pangalan ng file.</string>
     <string name="snap_to_grid">Mag-snap sa grid</string>
@@ -8035,13 +8035,13 @@
     <string name="help_tip_format_webp_step_3">Gumamit ng mga tool sa WebP para sa mga gumagalaw na larawan; ang pag-convert ng ipinapakitang frame gamit ang isang static na tool ay hindi nagpapanatili ng buong animation.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Modernong compression na may mga kontrol sa chroma at effort</string>
-    <string name="help_tip_format_avif_description">Lumilikha ang mga opsyon ng AV1 ng mga .avif na larawan sa lossless o lossy mode. Sinusuportahan nila ang transparency at pagpapanatili ng sinusuportahang metadata. Ang pagkawala ng kalidad ay mula 1 hanggang 100; Kinokontrol ng pagsisikap 0–2 ang gawaing pag-encode. Ang mga setting ng Chroma ay nakakaapekto sa detalye ng kulay: 4:2:0 ay compact, 4:4:4 ay nagpapanatili ng higit pang spatial na impormasyon ng kulay, at ang monochrome ay nag-aalis ng kulay. Available ang screen content coding para sa AV1. Ang suporta sa modernong format ay nag-iiba-iba sa lahat ng pagtanggap ng mga app.</string>
+    <string name="help_tip_format_avif_description">Lumilikha ang mga opsyon ng AV1 ng mga .avif na larawan sa lossless o lossy mode. Sinusuportahan nila ang transparency at pagpapanatili ng sinusuportahang metadata. Ang pagkawala ng kalidad ay mula 1 hanggang 100; Kinokontrol ng pagsisikap 0–3 ang gawaing pag-encode. Ang mga setting ng Chroma ay nakakaapekto sa detalye ng kulay: 4:2:0 ay compact, 4:4:4 ay nagpapanatili ng higit pang spatial na impormasyon ng kulay, at ang monochrome ay nag-aalis ng kulay. Available ang screen content coding para sa AV1. Ang suporta sa modernong format ay nag-iiba-iba sa lahat ng pagtanggap ng mga app.</string>
     <string name="help_tip_format_avif_step_1">Ihambing ang 4:4:4 para sa may kulay na teksto at matalim na mga gilid ng UI; siyasatin ang resulta sa halip na pumili sa pamamagitan ng kalidad lamang.</string>
     <string name="help_tip_format_avif_step_2">Para sa eksaktong-pixel na trabaho, piliin ang Lossless at isang naaangkop na chroma mode; Maaaring itapon ng chroma subsampling ang detalye ng kulay.</string>
     <string name="help_tip_format_avif_step_3">Magbukas ng sample sa patutunguhang app bago mag-convert ng malaking batch, lalo na kapag gumagamit ng alpha o hindi pangkaraniwang mga setting ng chroma.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Alternatibong AVIF encoding na may limitadong compatibility</string>
-    <string name="help_tip_format_av2_description">Gumagamit ang mga opsyon ng AV2 ng ibang codec sa loob ng .avif container. Ang extension lamang ay hindi ginagawang tugma ang mga ito sa mga AV1 decoder. Parehong available ang lossy at lossless mode, na may alpha at suportadong paghawak ng metadata. Ang kalidad 1–100, pagsisikap 0–2, at mga kontrol ng chroma ay nakalantad. Ang AV1 screen content coding switch ay hindi nalalapat sa AV2. Piliin ang mode na ito kapag maaari mong i-verify ang receiving decoder.</string>
+    <string name="help_tip_format_av2_description">Gumagamit ang mga opsyon ng AV2 ng ibang codec sa loob ng .avif container. Ang extension lamang ay hindi ginagawang tugma ang mga ito sa mga AV1 decoder. Parehong available ang lossy at lossless mode, na may alpha at suportadong paghawak ng metadata. Ang kalidad 1–100, pagsisikap 0–3, at mga kontrol ng chroma ay nakalantad. Ang AV1 screen content coding switch ay hindi nalalapat sa AV2. Piliin ang mode na ito kapag maaari mong i-verify ang receiving decoder.</string>
     <string name="help_tip_format_av2_step_1">Subukan ang isang na-export na AV2 file sa aktwal na destinasyon; ang matagumpay na pag-playback ng AVIF/AV1 ay hindi nagtatag ng suporta sa AV2.</string>
     <string name="help_tip_format_av2_step_2">Ihambing ang laki, oras ng pag-encode, at detalye ng gilid sa AV1 sa parehong mga dimensyon.</string>
     <string name="help_tip_format_av2_step_3">Panatilihin ang isang AV1, JPEG, o PNG na kopya para sa mga tatanggap na hindi ma-decode ng software ang AV2.</string>
@@ -8764,11 +8764,11 @@
     <string name="gallery_ocr_download_hint">Nagda-download ng 228 MB sa unang paggamit.</string>
     <string name="gallery_ocr_permission">Payagan ang pag-access ng larawan sa index ng teksto</string>
     <string name="gallery_ocr_progress">Pag-index ng teksto sa mga larawan: %1$d ng %2$d</string>
-    <string name="gallery_ocr_pending">Inihahanda ang paghahanap ng teksto...</string>
+    <string name="gallery_ocr_pending">Inihahanda ang paghahanap ng teksto…</string>
     <string name="gallery_ocr_disabled">I-on ang paghahanap ng teksto sa mga larawan upang makahanap ng mga larawan sa pamamagitan ng mga salitang naglalaman ng mga ito.</string>
     <string name="gallery_ocr_search_hint">Pangalan ng file o teksto</string>
     <string name="gallery_search_content_hint">Pangalan ng file, paglalarawan o teksto</string>
-    <string name="gallery_faces_queued">Naghihintay na ihanda ang mga mukha...</string>
+    <string name="gallery_faces_queued">Naghihintay na ihanda ang mga mukha…</string>
     <string name="help_tip_gallery_search_query_types">Ang parehong field ay naghahanap ng mga pangalan ng file at, kapag pinagana, kinikilala ang mga nilalaman ng teksto at larawan. Maglagay ng salita mula sa isang senyas upang makahanap ng nababasang teksto, o ilarawan ang eksena upang makahanap ng mga larawang may kaugnayan sa paningin.</string>
     <string name="help_tip_gallery_search_index_progress">Buksan ang mga setting ng Paghahanap upang makita ang pag-unlad sa tabi ng bawat feature. Habang ini-index ang mga larawan, lalabas din ang pag-unlad sa isang notification kung pinapayagan ang mga notification. I-tap ang indicator ng pag-download para kanselahin ang pag-download ng modelo.</string>
     <string name="help_tip_gallery_search_resume_index">Kung huminto ang paghahanda pagkatapos ng isang error, tingnan ang access sa larawan at libreng espasyo. Ang mga pag-download ng modelo ay nangangailangan din ng internet access. I-off at i-on muli ang apektadong feature para ipagpatuloy ang paghahanda.</string>

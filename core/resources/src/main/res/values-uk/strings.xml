@@ -118,7 +118,7 @@
     <string name="help_translate_sub">Виправте помилки перекладу або перекладіть проєкт іншими мовами</string>
     <string name="nothing_found_by_search">За вашим запитом нічого не знайдено</string>
     <string name="dynamic_colors_sub">Якщо ввімкнено, то кольори додатку підлаштуються під шпалери</string>
-    <string name="failed_to_save">Не вдалося зберегти %d зображення</string>
+    <string name="failed_to_save">Не збережено зображень: %d</string>
     <string name="failed_to_save_files">Не збережено файлів: %d</string>
     <string name="primary">Первинний</string>
     <string name="tertiary">Третинний</string>
@@ -1961,20 +1961,20 @@
     <string name="model_noise_toner_uniform_soft">Ніжне рівномірне тонування шуму для витонченої текстури та гладкого вигляду.</string>
     <string name="model_repainter">Відновлює пошкоджені або нерівні ділянки, перефарбовуючи артефакти та покращуючи узгодженість зображення.</string>
     <string name="model_debandurh_fs_ultra_lite">Легка модель для видалення кольорових смуг з мінімальними витратами на продуктивність.</string>
-    <string name="model_jpeg_0_20" formatted="false">Оптимізує зображення з дуже високими артефактами стиснення (якість 0-20%) для покращення чіткості.</string>
-    <string name="model_jpeg_20_40" formatted="false">Покращує зображення з артефактами високого стиснення (якість 20-40%), відновлюючи деталі та зменшуючи шум.</string>
-    <string name="model_jpeg_40_60" formatted="false">Покращує зображення з помірним стисненням (якість 40-60%), балансуючи різкість та плавність.</string>
-    <string name="model_jpeg_60_80" formatted="false">Удосконалює зображення за допомогою легкого стиснення (якість 60-80%) для покращення тонких деталей та текстур.</string>
-    <string name="model_jpeg_80_100" formatted="false">Трохи покращує зображення майже без втрат якості (якість 80-100%), зберігаючи при цьому природний вигляд і деталі.</string>
+    <string name="model_jpeg_0_20" formatted="false">Оптимізує зображення з дуже високими артефактами стиснення (якість 0–20%) для покращення чіткості.</string>
+    <string name="model_jpeg_20_40" formatted="false">Покращує зображення з артефактами високого стиснення (якість 20–40%), відновлюючи деталі та зменшуючи шум.</string>
+    <string name="model_jpeg_40_60" formatted="false">Покращує зображення з помірним стисненням (якість 40–60%), балансуючи різкість та плавність.</string>
+    <string name="model_jpeg_60_80" formatted="false">Удосконалює зображення за допомогою легкого стиснення (якість 60–80%) для покращення тонких деталей та текстур.</string>
+    <string name="model_jpeg_80_100" formatted="false">Трохи покращує зображення майже без втрат якості (якість 80–100%), зберігаючи при цьому природний вигляд і деталі.</string>
     <string name="model_deblr">Трохи зменшує розмиття зображення, покращуючи різкість без появи артефактів.</string>
     <string name="processing_channel">Тривалі операції</string>
     <string name="processing_image">Обробка зображення</string>
     <string name="processing">Обробка</string>
-    <string name="model_artifacts_jpg_0_20">Видаляє значні артефакти стиснення JPEG у зображеннях дуже низької якості (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Зменшує сильні артефакти JPEG у сильно стиснутих зображеннях (на 20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Видаляє помірні артефакти JPEG, зберігаючи деталі зображення (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Удосконалює світлі артефакти JPEG у зображеннях досить високої якості (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Незначно зменшує незначні артефакти JPEG у зображеннях майже без втрат якості (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Видаляє значні артефакти стиснення JPEG у зображеннях дуже низької якості (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Зменшує сильні артефакти JPEG у сильно стиснутих зображеннях (на 20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Видаляє помірні артефакти JPEG, зберігаючи деталі зображення (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Удосконалює світлі артефакти JPEG у зображеннях досить високої якості (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Незначно зменшує незначні артефакти JPEG у зображеннях майже без втрат якості (80–100%).</string>
     <string name="model_redetail_v2">Покращує дрібні деталі та текстури, покращуючи сприйняття різкості без значних артефактів.</string>
     <string name="processing_finished">Обробку завершено</string>
     <string name="processing_failed">Обробка не вдалася</string>
@@ -2348,7 +2348,7 @@
     <string name="new_shader">Новий шейдер</string>
     <string name="shader_file">Файл шейдера</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d параметрів</string>
+    <string name="shader_params_count">Параметри: %1$d</string>
     <string name="shader_source">Джерело шейдера</string>
     <string name="shader_main_body_info">Напишіть лише тіло void main(). Використовуйте textureCoordinate для UV-координат і inputImageTexture як джерело вибірки.</string>
     <string name="shader_helper_code">Функції</string>
@@ -3238,7 +3238,7 @@
     <string name="data_saved">Дані збережено</string>
     <string name="top_format">Топовий формат</string>
     <string name="tools_used">Використані інструменти</string>
-    <string name="tool_usage_subtitle">%1$d відкривається • %2$s</string>
+    <string name="tool_usage_subtitle">Кількість відкриттів: %1$d • %2$s</string>
     <string name="no_usage_statistics">Статистики використання ще немає</string>
     <string name="no_usage_statistics_sub">Відкрийте кілька інструментів, і вони з’являться тут автоматично</string>
     <string name="usage_statistics_info">Ваша статистика використання зберігається лише локально на вашому пристрої. ImageToolbox використовує їх лише для відображення вашої особистої діяльності, улюблених інструментів і збережених даних</string>
@@ -3782,9 +3782,9 @@
     <string name="select_all_except_best">Виберіть усі, крім рекомендованих</string>
     <string name="no_duplicates_found">Дублікатів не знайдено</string>
     <string name="no_duplicates_found_sub">Спробуйте додати більше зображень або збільшити чутливість до схожості</string>
-    <string name="duplicate_analysis_errors">Не вдалося прочитати %1$d зображень</string>
+    <string name="duplicate_analysis_errors">Нечитабельних зображень: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s можна повернути</string>
-    <string name="duplicate_groups_summary">%1$d груп • %2$s можна відновити</string>
+    <string name="duplicate_groups_summary">Груп: %1$d • можна звільнити %2$s</string>
     <string name="duplicate_selected_summary">%1$d вибрано • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Це неможливо скасувати. Android може попросити вас підтвердити видалення в системному діалоговому вікні.</string>
     <string name="not_found">Не знайдено</string>
@@ -4021,8 +4021,8 @@
     <string name="exif_preset_privacy">Конфіденційність</string>
     <string name="exif_preset_location_only">Лише розташування</string>
     <string name="exif_preset_keep_date_copyright">Зберігайте дати та авторські права</string>
-    <string name="exif_tags_selected">%1$s • %2$d тегів</string>
-    <string name="exif_tag_count">%1$d тегу</string>
+    <string name="exif_tags_selected">%1$s • Тегів: %2$d</string>
+    <string name="exif_tag_count">Тегів: %1$d</string>
     <string name="duplicate_scan_mode">Режим сканування</string>
     <string name="duplicate_scan_exact_only">Тільки точні копії</string>
     <string name="duplicate_scan_exact_and_similar">Точно і схоже</string>
@@ -4938,7 +4938,7 @@
     <string name="gmic_filter_blocks_3d">3D блоки</string>
     <string name="gmic_commands_info">Команди та параметри</string>
     <string name="gmic_commands_title">Команди</string>
-    <string name="gmic_commands_count">%1$s · %2$d команд</string>
+    <string name="gmic_commands_count">%1$s · Команд: %2$d</string>
     <string name="gmic_parameters">Параметри</string>
     <string name="gmic_default_value">За замовчуванням: %1$s</string>
     <string name="gmic_value_range">Діапазон: %1$s…%2$s</string>
@@ -5156,7 +5156,7 @@
     <string name="compression_level">Рівень стиснення</string>
     <string name="archive_contents">Вміст архіву</string>
     <string name="archive_contents_sub">Перегляньте та виберіть файли для вилучення</string>
-    <string name="archive_files_selected">Вибрано %1$d з %2$d файлів</string>
+    <string name="archive_files_selected">Вибрано файлів: %1$d з %2$d</string>
     <string name="archive_contains_no_files">Архів не містить файлів</string>
     <string name="archive_contents_load_failed">Не вдалося прочитати вміст архіву</string>
     <string name="select_all">Вибрати все</string>
@@ -5228,7 +5228,7 @@
     <string name="template_filters_count">Фільтри: %1$d</string>
     <string name="template_copy_name">%1$s Копія</string>
     <string name="delete_templates">Видалити шаблони</string>
-    <string name="delete_templates_warning">Видалити %1$d вибраних шаблонів? Це неможливо скасувати.</string>
+    <string name="delete_templates_warning">Видалити вибрані шаблони (%1$d)? Це неможливо скасувати.</string>
     <string name="fractal_generation">Фрактали</string>
     <string name="fractal_generation_sub">Створюйте та зберігайте фрактальні зображення</string>
     <string name="search_keywords_fractal_generation">фрактал Мандельброт Джулія Палаючий корабель Трирогий Мультибрат Багаторогий Кельтський буйвол Фенікс Нова Ньютон Магніт Ляпунов Серпінський Мандельбульба Мандельбокс Менгер Кватерніон 3D нескінченний генератор глибокого масштабування</string>
@@ -5389,7 +5389,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Альфа Мандельброт</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Альфа Мандельброт Юлія</string>
     <string name="fractal_formula_mandelbrot_sine">Синус Мандельброта</string>
-    <string name="fractal_formula_julia_sine">Юлія</string>
+    <string name="fractal_formula_julia_sine">Жуліа sin</string>
     <string name="fractal_formula_spider">Павук</string>
     <string name="fractal_formula_man_o_war">Людина війни</string>
     <string name="fractal_formula_lambda">Лямбда</string>
@@ -5398,8 +5398,8 @@
     <string name="fractal_formula_barnsley_iii">Барнслі III</string>
     <string name="fractal_formula_mandelbrot_cosine">Косинус Мандельброта</string>
     <string name="fractal_formula_julia_cosine">Юлія косинус</string>
-    <string name="fractal_formula_mandelbrot_sinh">Народився Мандельброт</string>
-    <string name="fractal_formula_julia_sinh">Народилася Юля</string>
+    <string name="fractal_formula_mandelbrot_sinh">Мандельброт sinh</string>
+    <string name="fractal_formula_julia_sinh">Жуліа sinh</string>
     <string name="fractal_formula_feather">Перо</string>
     <string name="fractal_formula_cactus">Кактус</string>
     <string name="fractal_formula_zubieta">Міст</string>
@@ -8007,13 +8007,13 @@
     <string name="help_tip_format_webp_step_3">Використовуйте інструменти WebP для рухомих зображень; перетворення відображеного кадру за допомогою статичного інструменту не зберігає повну анімацію.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Сучасне стиснення з контролем кольоровості та посилення</string>
-    <string name="help_tip_format_avif_description">Параметри AV1 створюють зображення .avif у режимі без втрат або з втратами. Вони підтримують прозорість і збереження підтримуваних метаданих. Якість із втратами коливається від 1 до 100; зусилля 0–2 контролює роботу кодування. Параметри кольоровості впливають на деталізацію кольорів: 4:2:0 є компактним, 4:4:4 зберігає більше просторової інформації про колір, а монохромність видаляє колір. Кодування вмісту екрана доступне для AV1. Підтримка сучасних форматів залежить від програми-одержувача.</string>
+    <string name="help_tip_format_avif_description">Параметри AV1 створюють зображення .avif у режимі без втрат або з втратами. Вони підтримують прозорість і збереження підтримуваних метаданих. Якість із втратами коливається від 1 до 100; зусилля 0–3 контролює роботу кодування. Параметри кольоровості впливають на деталізацію кольорів: 4:2:0 є компактним, 4:4:4 зберігає більше просторової інформації про колір, а монохромність видаляє колір. Кодування вмісту екрана доступне для AV1. Підтримка сучасних форматів залежить від програми-одержувача.</string>
     <string name="help_tip_format_avif_step_1">Порівняйте 4:4:4 для кольорового тексту та чітких країв інтерфейсу; перевіряйте результат, а не вибирайте лише за якістю.</string>
     <string name="help_tip_format_avif_step_2">Для точної роботи пікселів виберіть Lossless і відповідний режим кольоровості; підвибірка кольоровості може скасувати деталі кольору.</string>
     <string name="help_tip_format_avif_step_3">Відкрийте зразок у цільовій програмі перед перетворенням великої партії, особливо якщо використовуються параметри альфа- або незвичайного кольору.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Альтернативне кодування AVIF з обмеженою сумісністю</string>
-    <string name="help_tip_format_av2_description">Параметри AV2 використовують інший кодек у контейнері .avif. Саме розширення не робить їх сумісними з декодерами AV1. Доступні як режими з втратами, так і без втрат, з альфа-версією та підтримуваною обробкою метаданих. Відкрито якість 1–100, зусилля 0–2 і контроль кольоровості. Перемикач кодування вмісту екрана AV1 не застосовується до AV2. Виберіть цей режим, коли ви можете перевірити приймальний декодер.</string>
+    <string name="help_tip_format_av2_description">Параметри AV2 використовують інший кодек у контейнері .avif. Саме розширення не робить їх сумісними з декодерами AV1. Доступні як режими з втратами, так і без втрат, з альфа-версією та підтримуваною обробкою метаданих. Відкрито якість 1–100, зусилля 0–3 і контроль кольоровості. Перемикач кодування вмісту екрана AV1 не застосовується до AV2. Виберіть цей режим, коли ви можете перевірити приймальний декодер.</string>
     <string name="help_tip_format_av2_step_1">Перевірте один експортований файл AV2 у фактичному місці призначення; успішне відтворення AVIF/AV1 не забезпечує підтримку AV2.</string>
     <string name="help_tip_format_av2_step_2">Порівняйте розмір, час кодування та деталізацію країв із AV1 за тих самих розмірів.</string>
     <string name="help_tip_format_av2_step_3">Зберігайте копію AV1, JPEG або PNG для одержувачів, чиє програмне забезпечення не може декодувати AV2.</string>
@@ -8620,7 +8620,7 @@
     <string name="collage_style_summary">Фотографії: %1$d · Інтервал: %2$d · Поля: %3$d · Кути: %4$d</string>
     <string name="collage_style_apply_full">Застосувати все</string>
     <string name="collage_style_apply_full_sub">Відновіть макет, положення роздільників і стиль фотографій.</string>
-    <string name="collage_style_apply_layout_unavailable">Потрібно %1$d фотографій; ваш колаж має %2$d. Ви все ще можете застосувати наведений нижче стиль.</string>
+    <string name="collage_style_apply_layout_unavailable">Потрібно фото: %1$d. У вашому колажі — %2$d. Ви все одно можете застосувати стиль нижче.</string>
     <string name="collage_style_apply_appearance">Тільки стиль</string>
     <string name="collage_style_apply_appearance_sub">Зберегти поточний макет. Застосуйте налаштування зовнішнього вигляду та фотографій у порядку слотів.</string>
     <string name="gallery_style_selection">Вибір стилю галереї</string>
@@ -8718,7 +8718,7 @@
     <string name="arcade_reset_statistics_sub">Підрахунки раундів, найкращі бали та дати останньої гри будуть видалені.</string>
     <string name="arcade_rounds_started">Почалися раунди</string>
     <string name="arcade_rounds_finished">Раунди закінчено</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d раундів</string>
+    <string name="arcade_rounds_subtitle">Раундів: %1$d/%2$d</string>
     <string name="arcade_return">Повернення</string>
     <string name="arcade_templeescape">Втеча з храму</string>
     <string name="arcade_templeescape_sub">Проведіть пальцем, щоб кинутися від стіни до стіни та піднятися до виходу, перш ніж лава захопить вас. Ухиляйтеся від шипів і охоронців, збирайте реліквії та використовуйте щити, щоб вижити після удару</string>
@@ -9003,9 +9003,9 @@
     <string name="font_group_outline">Контурні</string>
     <string name="font_group_techno">Техно</string>
     <string name="font_pack">Шрифти для завантаження</string>
-    <string name="font_pack_installed">Встановлено · %1$d шрифтів</string>
+    <string name="font_pack_installed">Установлено · Шрифтів: %1$d</string>
     <string name="delete_font_pack_sub">Видалити завантажений набір шрифтів? Його можна завантажити знову будь-коли.</string>
-    <string name="font_pack_sub">%1$d шрифтів · %2$s\nВаріативні, піксельні, кольорові та багатомовні шрифти</string>
+    <string name="font_pack_sub">Шрифтів: %1$d · %2$s\nВаріативні, піксельні, кольорові та багатомовні шрифти</string>
     <string name="font_script_latin">Латиниця</string>
     <string name="font_script_cyrillic">Кирилиця</string>
     <string name="font_script_han">Китайські ієрогліфи</string>

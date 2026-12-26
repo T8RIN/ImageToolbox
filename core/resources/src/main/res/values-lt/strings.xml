@@ -149,7 +149,7 @@
     <string name="help_translate">Padėkite išversti</string>
     <string name="help_translate_sub">Ištaisykite vertimo klaidas arba lokalizuokite projektą kitomis kalbomis</string>
     <string name="dynamic_colors_sub">Jei įjungta, programos spalvos bus pritaikytos ekrano fono spalvoms</string>
-    <string name="failed_to_save">Nepavyko išsaugoti %d vaizdo (-ų)</string>
+    <string name="failed_to_save">Vaizdai neišsaugoti: %d</string>
     <string name="failed_to_save_files">Nepavyko išsaugoti failų: %d</string>
     <string name="email">El. paštas</string>
     <string name="primary">Pirminis</string>
@@ -2348,7 +2348,7 @@
     <string name="new_shader">Naujas šešėliuotojas</string>
     <string name="shader_file">Shader failas</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d parametrai</string>
+    <string name="shader_params_count">Parametrai: %1$d</string>
     <string name="shader_source">Shader šaltinis</string>
     <string name="shader_main_body_info">Parašykite tik void main() turinį. Naudokite textureCoordinate UV koordinatėms ir inputImageTexture kaip šaltinio mėginių ėmimo priemonę.</string>
     <string name="shader_helper_code">Funkcijos</string>
@@ -3239,7 +3239,7 @@
     <string name="data_saved">Duomenys išsaugoti</string>
     <string name="top_format">Aukščiausias formatas</string>
     <string name="tools_used">Naudoti įrankiai</string>
-    <string name="tool_usage_subtitle">%1$d atsidaro • %2$s</string>
+    <string name="tool_usage_subtitle">Atidarymų skaičius: %1$d • %2$s</string>
     <string name="no_usage_statistics">Kol kas nėra naudojimo statistikos</string>
     <string name="no_usage_statistics_sub">Atidarykite kelis įrankius ir jie čia pasirodys automatiškai</string>
     <string name="usage_statistics_info">Jūsų naudojimo statistika saugoma tik lokaliai jūsų įrenginyje. „ImageToolbox“ juos naudoja tik jūsų asmeninei veiklai, mėgstamiems įrankiams ir išsaugotų duomenų įžvalgoms rodyti</string>
@@ -3783,9 +3783,9 @@
     <string name="select_all_except_best">Pasirinkite visus, išskyrus rekomenduojamus</string>
     <string name="no_duplicates_found">Pasikartojančių nerasta</string>
     <string name="no_duplicates_found_sub">Pabandykite pridėti daugiau vaizdų arba padidinti panašumo jautrumą</string>
-    <string name="duplicate_analysis_errors">Nepavyko perskaityti %1$d vaizdo (-ų)</string>
+    <string name="duplicate_analysis_errors">Neįskaitomi vaizdai: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s galima susigrąžinti</string>
-    <string name="duplicate_groups_summary">%1$d grupės • %2$s galima grąžinti</string>
+    <string name="duplicate_groups_summary">Grupės: %1$d • galima atlaisvinti %2$s</string>
     <string name="duplicate_selected_summary">%1$d pasirinkta • %2$s</string>
     <string name="confirm_duplicate_deletion_text">To negalima anuliuoti. „Android“ gali paprašyti patvirtinti ištrynimą sistemos dialogo lange.</string>
     <string name="not_found">Nerasta</string>
@@ -4022,8 +4022,8 @@
     <string name="exif_preset_privacy">Privatumas</string>
     <string name="exif_preset_location_only">Tik vieta</string>
     <string name="exif_preset_keep_date_copyright">Išsaugokite datas ir autorių teises</string>
-    <string name="exif_tags_selected">%1$s • %2$d žymos</string>
-    <string name="exif_tag_count">%1$d žymų</string>
+    <string name="exif_tags_selected">%1$s • Žymos: %2$d</string>
+    <string name="exif_tag_count">Žymos: %1$d</string>
     <string name="duplicate_scan_mode">Nuskaitymo režimas</string>
     <string name="duplicate_scan_exact_only">Tik tikslios kopijos</string>
     <string name="duplicate_scan_exact_and_similar">Tikslūs ir panašūs</string>
@@ -4939,7 +4939,7 @@
     <string name="gmic_filter_blocks_3d">3D blokai</string>
     <string name="gmic_commands_info">Komandos ir parametrai</string>
     <string name="gmic_commands_title">Komandos</string>
-    <string name="gmic_commands_count">%1$s · %2$d komandos</string>
+    <string name="gmic_commands_count">%1$s · Komandos: %2$d</string>
     <string name="gmic_parameters">Parametrai</string>
     <string name="gmic_default_value">Numatytasis: %1$s</string>
     <string name="gmic_value_range">Diapazonas: %1$s…%2$s</string>
@@ -5157,7 +5157,7 @@
     <string name="compression_level">Suspaudimo lygis</string>
     <string name="archive_contents">Archyvo turinys</string>
     <string name="archive_contents_sub">Peržiūrėkite ir pasirinkite failus, kuriuos norite išskleisti</string>
-    <string name="archive_files_selected">Pasirinkta %1$d iš %2$d failų</string>
+    <string name="archive_files_selected">Pasirinkta failų: %1$d iš %2$d</string>
     <string name="archive_contains_no_files">Archyve nėra failų</string>
     <string name="archive_contents_load_failed">Nepavyko perskaityti archyvo turinio</string>
     <string name="select_all">Pasirinkite viską</string>
@@ -5229,7 +5229,7 @@
     <string name="template_filters_count">Filtrai: %1$d</string>
     <string name="template_copy_name">%1$s Kopijuoti</string>
     <string name="delete_templates">Ištrinti šablonus</string>
-    <string name="delete_templates_warning">Ištrinti %1$d pasirinktus šablonus? To negalima anuliuoti.</string>
+    <string name="delete_templates_warning">Ištrinti pasirinktus šablonus (%1$d)? To negalima anuliuoti.</string>
     <string name="fractal_generation">Fraktalai</string>
     <string name="fractal_generation_sub">Kurkite ir išsaugokite fraktalinius vaizdus</string>
     <string name="search_keywords_fractal_generation">Fraktalas Mandelbrot Julia Burning Ship Tricorn Multibrot Multicorn Keltų Buffalo Phoenix Nova Newton magnetas Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternion 3D begalinio gilaus priartinimo generatorius</string>
@@ -5390,7 +5390,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrotas</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alfa Mandelbrotas Julija</string>
     <string name="fractal_formula_mandelbrot_sine">Mandelbroto sinusas</string>
-    <string name="fractal_formula_julia_sine">Julijos</string>
+    <string name="fractal_formula_julia_sine">Julia sin</string>
     <string name="fractal_formula_spider">Voras</string>
     <string name="fractal_formula_man_o_war">Žmogus-karas</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5399,8 +5399,8 @@
     <string name="fractal_formula_barnsley_iii">Barnslis III</string>
     <string name="fractal_formula_mandelbrot_cosine">Mandelbroto kosinusas</string>
     <string name="fractal_formula_julia_cosine">Julija kosinusas</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrotas gimė</string>
-    <string name="fractal_formula_julia_sinh">Gimė Julija</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrotas sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Plunksna</string>
     <string name="fractal_formula_cactus">Kaktusas</string>
     <string name="fractal_formula_zubieta">Tiltas</string>
@@ -5691,7 +5691,7 @@
     <string name="gallery_search_download_hint">Norint ieškoti nuotraukų turinio, reikia vieną kartą atsisiųsti apie 227 MB.</string>
     <string name="gallery_search_description">Raskite nuotraukas pagal tai, kas jose yra, ir naršykite automatines kategorijas. Failų vardų paieška visada veikia.</string>
     <string name="gallery_search_hint">Failo pavadinimas arba aprašymas</string>
-    <string name="gallery_search_downloading">Atsisiunčiami failai nuotraukų analizei...</string>
+    <string name="gallery_search_downloading">Atsisiunčiami failai nuotraukų analizei…</string>
     <string name="gallery_search_indexing">Ruošiamos nuotraukos: %1$d iš %2$d</string>
     <string name="gallery_search_indexed">Nuotraukos paruoštos: %1$d</string>
     <string name="gallery_search_searching">Ieškoma nuotraukų turinio…</string>
@@ -8009,13 +8009,13 @@
     <string name="help_tip_format_webp_step_3">Naudokite WebP įrankius vaizdams judinti; konvertuojant rodomą kadrą su statiniu įrankiu neišsaugoma visa animacija.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Šiuolaikinis suspaudimas su chromos ir pastangų valdikliais</string>
-    <string name="help_tip_format_avif_description">AV1 parinktys sukuria .avif vaizdus be nuostolių arba nuostolingo režimo. Jie palaiko skaidrumą ir palaikomų metaduomenų išsaugojimą. Nuostolių kokybė svyruoja nuo 1 iki 100; pastangos 0–2 valdo kodavimo darbą. Chromos nustatymai turi įtakos spalvų detalumui: 4:2:0 yra kompaktiškas, 4:4:4 išlaiko daugiau erdvinės spalvų informacijos, o vienspalvis pašalina spalvas. AV1 galimas ekrano turinio kodavimas. Šiuolaikinio formato palaikymas įvairiose priimančiose programose skiriasi.</string>
+    <string name="help_tip_format_avif_description">AV1 parinktys sukuria .avif vaizdus be nuostolių arba nuostolingo režimo. Jie palaiko skaidrumą ir palaikomų metaduomenų išsaugojimą. Nuostolių kokybė svyruoja nuo 1 iki 100; pastangos 0–3 valdo kodavimo darbą. Chromos nustatymai turi įtakos spalvų detalumui: 4:2:0 yra kompaktiškas, 4:4:4 išlaiko daugiau erdvinės spalvų informacijos, o vienspalvis pašalina spalvas. AV1 galimas ekrano turinio kodavimas. Šiuolaikinio formato palaikymas įvairiose priimančiose programose skiriasi.</string>
     <string name="help_tip_format_avif_step_1">Palyginkite 4:4:4, kad gautumėte spalvotą tekstą ir ryškius vartotojo sąsajos kraštus; apžiūrėkite rezultatą, o ne rinkitės vien pagal kokybę.</string>
     <string name="help_tip_format_avif_step_2">Tiksliam pikselių darbui pasirinkite Lossless ir atitinkamą chromos režimą; chromos atranka gali atmesti spalvų detales.</string>
     <string name="help_tip_format_avif_step_3">Atidarykite pavyzdį paskirties programoje prieš konvertuodami didelę partiją, ypač kai naudojate alfa arba neįprastus chromos nustatymus.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Alternatyvi AVIF koduotė su ribotu suderinamumu</string>
-    <string name="help_tip_format_av2_description">AV2 parinktys naudoja kitą kodeką .avif konteineryje. Vien dėl plėtinio jie nesuderinami su AV1 dekoderiais. Galimi ir nuostolingi, ir be nuostolių režimai su alfa ir palaikomu metaduomenų tvarkymu. Rodoma kokybė 1–100, pastangos 0–2 ir chromos valdikliai. AV1 ekrano turinio kodavimo jungiklis netaikomas AV2. Pasirinkite šį režimą, kai galite patikrinti priimantį dekoderį.</string>
+    <string name="help_tip_format_av2_description">AV2 parinktys naudoja kitą kodeką .avif konteineryje. Vien dėl plėtinio jie nesuderinami su AV1 dekoderiais. Galimi ir nuostolingi, ir be nuostolių režimai su alfa ir palaikomu metaduomenų tvarkymu. Rodoma kokybė 1–100, pastangos 0–3 ir chromos valdikliai. AV1 ekrano turinio kodavimo jungiklis netaikomas AV2. Pasirinkite šį režimą, kai galite patikrinti priimantį dekoderį.</string>
     <string name="help_tip_format_av2_step_1">Išbandykite vieną eksportuotą AV2 failą tikroje paskirties vietoje; sėkmingas AVIF/AV1 atkūrimas nesukuria AV2 palaikymo.</string>
     <string name="help_tip_format_av2_step_2">Palyginkite dydį, kodavimo laiką ir briaunų detales su AV1 tais pačiais matmenimis.</string>
     <string name="help_tip_format_av2_step_3">Išsaugokite AV1, JPEG arba PNG kopiją gavėjams, kurių programinė įranga negali iššifruoti AV2.</string>
@@ -8622,7 +8622,7 @@
     <string name="collage_style_summary">Nuotraukos: %1$d · Tarpai: %2$d · Paraštės: %3$d · Kampai: %4$d</string>
     <string name="collage_style_apply_full">Taikykite viską</string>
     <string name="collage_style_apply_full_sub">Atkurkite išdėstymą, skirstytuvų pozicijas ir nuotraukos stilių.</string>
-    <string name="collage_style_apply_layout_unavailable">Reikia %1$d nuotraukų; jūsų koliažas turi %2$d. Vis tiek galite taikyti toliau pateiktą stilių.</string>
+    <string name="collage_style_apply_layout_unavailable">Reikalingos nuotraukos: %1$d. Jūsų koliaže yra %2$d. Vis tiek galite taikyti toliau pateiktą stilių.</string>
     <string name="collage_style_apply_appearance">Tik stilius</string>
     <string name="collage_style_apply_appearance_sub">Palikite dabartinį išdėstymą. Taikykite išvaizdos ir nuotraukos nustatymus pagal lizdų tvarką.</string>
     <string name="gallery_style_selection">Galerijos stiliaus pasirinkimas</string>
@@ -8720,7 +8720,7 @@
     <string name="arcade_reset_statistics_sub">Raundų skaičiai, aukšti rezultatai ir paskutinių žaidimų datos bus išvalytos.</string>
     <string name="arcade_rounds_started">Prasidėjo raundai</string>
     <string name="arcade_rounds_finished">Raundai baigti</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d raundų</string>
+    <string name="arcade_rounds_subtitle">Raundai: %1$d/%2$d</string>
     <string name="arcade_return">Grįžti</string>
     <string name="arcade_templeescape">Šventyklos pabėgimas</string>
     <string name="arcade_templeescape_sub">Braukite, kad brūkšnytumėte nuo sienos iki sienos ir lipkite iki išėjimo, kol lava jus užklumpa. Venkite smaigalių ir globėjų, rinkite relikvijas ir naudokite skydus, kad išgyventumėte nuo smūgio</string>
@@ -9005,9 +9005,9 @@
     <string name="font_group_outline">Kontūras</string>
     <string name="font_group_techno">Techno</string>
     <string name="font_pack">Atsisiunčiami šriftai</string>
-    <string name="font_pack_installed">Įdiegta · %1$d šriftų</string>
+    <string name="font_pack_installed">Įdiegta · Šriftai: %1$d</string>
     <string name="delete_font_pack_sub">Ištrinti atsisiųstą šriftų kolekciją? Galite bet kada atsisiųsti iš naujo.</string>
-    <string name="font_pack_sub">%1$d šriftų · %2$s\nKintamieji, pikseliniai, spalvoti ir daugiakalbiai šriftai</string>
+    <string name="font_pack_sub">Šriftų: %1$d · %2$s\nKintamieji, pikseliniai, spalvoti ir daugiakalbiai šriftai</string>
     <string name="font_script_latin">lotynų kalba</string>
     <string name="font_script_cyrillic">Kirilica</string>
     <string name="font_script_han">Han</string>

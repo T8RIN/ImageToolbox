@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">การปรับสีเสียงรบกวนที่สม่ำเสมออย่างอ่อนโยนเพื่อเนื้อสัมผัสที่ละเอียดอ่อนและรูปลักษณ์ที่เรียบเนียน</string>
     <string name="model_repainter">ซ่อมแซมพื้นที่ที่เสียหายหรือไม่สม่ำเสมอด้วยการทาสีสิ่งประดิษฐ์ใหม่และปรับปรุงความสม่ำเสมอของภาพ</string>
     <string name="model_debandurh_fs_ultra_lite">รุ่นลอกแถบน้ำหนักเบาที่ช่วยขจัดแถบสีโดยมีค่าใช้จ่ายด้านประสิทธิภาพน้อยที่สุด</string>
-    <string name="model_jpeg_0_20" formatted="false">ปรับภาพให้เหมาะสมด้วยการบีบอัดที่สูงมาก (คุณภาพ 0-20%) เพื่อความชัดเจนที่ดีขึ้น</string>
-    <string name="model_jpeg_20_40" formatted="false">ปรับปรุงภาพด้วยการบีบอัดข้อมูลสูง (คุณภาพ 20-40%) คืนรายละเอียดและลดสัญญาณรบกวน</string>
-    <string name="model_jpeg_40_60" formatted="false">ปรับปรุงภาพด้วยการบีบอัดปานกลาง (คุณภาพ 40-60%) ปรับสมดุลความคมชัดและความเรียบเนียน</string>
-    <string name="model_jpeg_60_80" formatted="false">ปรับแต่งภาพด้วยการบีบอัดแสง (คุณภาพ 60-80%) เพื่อเพิ่มรายละเอียดและพื้นผิวที่ละเอียดอ่อน</string>
-    <string name="model_jpeg_80_100" formatted="false">ปรับปรุงภาพที่เกือบไม่มีการสูญเสียเล็กน้อย (คุณภาพ 80-100%) ในขณะที่ยังคงรูปลักษณ์และรายละเอียดที่เป็นธรรมชาติ</string>
+    <string name="model_jpeg_0_20" formatted="false">ปรับภาพให้เหมาะสมด้วยการบีบอัดที่สูงมาก (คุณภาพ 0–20%) เพื่อความชัดเจนที่ดีขึ้น</string>
+    <string name="model_jpeg_20_40" formatted="false">ปรับปรุงภาพด้วยการบีบอัดข้อมูลสูง (คุณภาพ 20–40%) คืนรายละเอียดและลดสัญญาณรบกวน</string>
+    <string name="model_jpeg_40_60" formatted="false">ปรับปรุงภาพด้วยการบีบอัดปานกลาง (คุณภาพ 40–60%) ปรับสมดุลความคมชัดและความเรียบเนียน</string>
+    <string name="model_jpeg_60_80" formatted="false">ปรับแต่งภาพด้วยการบีบอัดแสง (คุณภาพ 60–80%) เพื่อเพิ่มรายละเอียดและพื้นผิวที่ละเอียดอ่อน</string>
+    <string name="model_jpeg_80_100" formatted="false">ปรับปรุงภาพที่เกือบไม่มีการสูญเสียเล็กน้อย (คุณภาพ 80–100%) ในขณะที่ยังคงรูปลักษณ์และรายละเอียดที่เป็นธรรมชาติ</string>
     <string name="model_spongecolor_lite">การระบายสีการ์ตูนที่ง่ายและรวดเร็วไม่เหมาะ</string>
     <string name="model_deblr">ลดความเบลอของภาพลงเล็กน้อย ปรับปรุงความคมชัดโดยไม่ทำให้เกิดสิ่งแปลกปลอม</string>
     <string name="processing_channel">การดำเนินงานที่ยาวนาน</string>
     <string name="processing_image">กำลังประมวลผลภาพ</string>
     <string name="processing">กำลังประมวลผล</string>
-    <string name="model_artifacts_jpg_0_20">ลบสิ่งแปลกปลอมในการบีบอัด JPEG จำนวนมากในภาพคุณภาพต่ำมาก (0-20%)</string>
-    <string name="model_artifacts_jpg_20_40">ลดข้อผิดพลาด JPEG ที่แข็งแกร่งในภาพที่มีการบีบอัดสูง (20-40%)</string>
-    <string name="model_artifacts_jpg_40_60">ทำความสะอาดสิ่งประดิษฐ์ JPEG ระดับปานกลางในขณะที่รักษารายละเอียดของภาพ (40-60%)</string>
-    <string name="model_artifacts_jpg_60_80">ปรับแต่งสิ่งประดิษฐ์ JPEG แบบแสงในภาพคุณภาพสูงพอสมควร (60-80%)</string>
-    <string name="model_artifacts_jpg_80_100">ลดขนาดภาพ JPEG เล็กน้อยในภาพที่ไม่มีการสูญเสียข้อมูล (80-100%) อย่างละเอียด</string>
+    <string name="model_artifacts_jpg_0_20">ลบสิ่งแปลกปลอมในการบีบอัด JPEG จำนวนมากในภาพคุณภาพต่ำมาก (0–20%)</string>
+    <string name="model_artifacts_jpg_20_40">ลดข้อผิดพลาด JPEG ที่แข็งแกร่งในภาพที่มีการบีบอัดสูง (20–40%)</string>
+    <string name="model_artifacts_jpg_40_60">ทำความสะอาดสิ่งประดิษฐ์ JPEG ระดับปานกลางในขณะที่รักษารายละเอียดของภาพ (40–60%)</string>
+    <string name="model_artifacts_jpg_60_80">ปรับแต่งสิ่งประดิษฐ์ JPEG แบบแสงในภาพคุณภาพสูงพอสมควร (60–80%)</string>
+    <string name="model_artifacts_jpg_80_100">ลดขนาดภาพ JPEG เล็กน้อยในภาพที่ไม่มีการสูญเสียข้อมูล (80–100%) อย่างละเอียด</string>
     <string name="model_redetail_v2">ปรับปรุงรายละเอียดและพื้นผิวที่ละเอียดอ่อน ปรับปรุงความคมชัดในการรับรู้โดยไม่มีสิ่งแปลกปลอมที่หนักหน่วง</string>
     <string name="processing_finished">การประมวลผลเสร็จสิ้น</string>
     <string name="processing_failed">การประมวลผลล้มเหลว</string>
@@ -3235,7 +3235,7 @@
     <string name="data_saved">บันทึกข้อมูลแล้ว</string>
     <string name="top_format">รูปแบบยอดนิยม</string>
     <string name="tools_used">เครื่องมือที่ใช้</string>
-    <string name="tool_usage_subtitle">%1$d เปิด • %2$s</string>
+    <string name="tool_usage_subtitle">จำนวนครั้งที่เปิด: %1$d • %2$s</string>
     <string name="no_usage_statistics">ยังไม่มีสถิติการใช้งาน</string>
     <string name="no_usage_statistics_sub">เปิดเครื่องมือบางอย่างแล้วเครื่องมือเหล่านั้นจะปรากฏที่นี่โดยอัตโนมัติ</string>
     <string name="usage_statistics_info">สถิติการใช้งานของคุณจะถูกจัดเก็บไว้ในอุปกรณ์ของคุณเท่านั้น ImageToolbox ใช้เพื่อแสดงกิจกรรมส่วนตัว เครื่องมือโปรด และข้อมูลเชิงลึกของข้อมูลที่บันทึกไว้เท่านั้น</string>
@@ -3781,7 +3781,7 @@
     <string name="no_duplicates_found_sub">ลองเพิ่มรูปภาพเพิ่มเติมหรือเพิ่มความละเอียดอ่อนของความคล้ายคลึงกัน</string>
     <string name="duplicate_analysis_errors">ไม่สามารถอ่าน %1$d รูปภาพ</string>
     <string name="duplicate_group_summary">%1$s • %2$s เรียกคืนได้</string>
-    <string name="duplicate_groups_summary">%1$d กลุ่ม • %2$s เรียกคืนได้</string>
+    <string name="duplicate_groups_summary">%1$d กลุ่ม • เพิ่มพื้นที่ว่างได้ %2$s</string>
     <string name="duplicate_selected_summary">%1$d เลือกแล้ว • %2$s</string>
     <string name="confirm_duplicate_deletion_text">สิ่งนี้ไม่สามารถยกเลิกได้ Android อาจขอให้คุณยืนยันการลบในกล่องโต้ตอบของระบบ</string>
     <string name="not_found">ไม่พบ</string>
@@ -5386,7 +5386,7 @@
     <string name="fractal_formula_alpha_mandelbrot">อัลฟ่า แมนเดลโบรต์</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">อัลฟ่า มานเดลโบรต์ จูเลีย</string>
     <string name="fractal_formula_mandelbrot_sine">มานเดลโบรต์ ไซน์</string>
-    <string name="fractal_formula_julia_sine">ของจูเลีย</string>
+    <string name="fractal_formula_julia_sine">จูเลีย sin</string>
     <string name="fractal_formula_spider">แมงมุม</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">แลมบ์ดา</string>
@@ -5395,8 +5395,8 @@
     <string name="fractal_formula_barnsley_iii">บาร์นสลีย์ที่ 3</string>
     <string name="fractal_formula_mandelbrot_cosine">โคไซน์แมนเดลบรอต</string>
     <string name="fractal_formula_julia_cosine">จูเลีย โคไซน์</string>
-    <string name="fractal_formula_mandelbrot_sinh">แมนเดลบรอตถือกำเนิด</string>
-    <string name="fractal_formula_julia_sinh">จูเลียเกิด</string>
+    <string name="fractal_formula_mandelbrot_sinh">แมนเดลบรอต sinh</string>
+    <string name="fractal_formula_julia_sinh">จูเลีย sinh</string>
     <string name="fractal_formula_feather">ขนนก</string>
     <string name="fractal_formula_cactus">กระบองเพชร</string>
     <string name="fractal_formula_zubieta">สะพาน</string>
@@ -5679,18 +5679,18 @@
     <string name="gallery_category_sunset">พระอาทิตย์ตก</string>
     <string name="gallery_search_auto">การค้นหาภาพถ่ายเชิงความหมาย</string>
     <string name="gallery_search_auto_sub">ค้นหารูปภาพตามสิ่งที่อยู่ในรูปภาพและเรียกดูหมวดหมู่อัตโนมัติในแกลเลอรีและเครื่องมือเลือกแบบฝัง การตั้งค่าครั้งแรกต้องดาวน์โหลดประมาณ 227 MB</string>
-    <string name="gallery_search_queued">กำลังรอเตรียมรูปภาพ...</string>
-    <string name="gallery_search_update_queued">กำลังรออัปเดตการค้นหารูปภาพ...</string>
+    <string name="gallery_search_queued">กำลังรอเตรียมรูปภาพ…</string>
+    <string name="gallery_search_update_queued">กำลังรออัปเดตการค้นหารูปภาพ…</string>
     <string name="gallery_search_permission">อนุญาตให้เข้าถึงรูปภาพเพื่อการค้นหาความหมาย</string>
     <string name="gallery_search_contents">การค้นหาภาพถ่ายเชิงความหมาย</string>
     <string name="gallery_search_settings">การตั้งค่าการค้นหา</string>
     <string name="gallery_search_download_hint">การค้นหาเนื้อหาภาพถ่ายจำเป็นต้องดาวน์โหลดครั้งเดียวประมาณ 227 MB</string>
     <string name="gallery_search_description">ค้นหารูปภาพตามสิ่งที่อยู่ในรูปภาพและเรียกดูหมวดหมู่อัตโนมัติ การค้นหาชื่อไฟล์จะทำงานเสมอ</string>
     <string name="gallery_search_hint">ชื่อไฟล์หรือคำอธิบาย</string>
-    <string name="gallery_search_downloading">กำลังดาวน์โหลดไฟล์สำหรับการวิเคราะห์ภาพถ่าย...</string>
+    <string name="gallery_search_downloading">กำลังดาวน์โหลดไฟล์สำหรับการวิเคราะห์ภาพถ่าย…</string>
     <string name="gallery_search_indexing">กำลังเตรียมรูปภาพ: %1$d จาก %2$d</string>
     <string name="gallery_search_indexed">เตรียมรูปถ่าย: %1$d</string>
-    <string name="gallery_search_searching">กำลังค้นหาเนื้อหารูปภาพ...</string>
+    <string name="gallery_search_searching">กำลังค้นหาเนื้อหารูปภาพ…</string>
     <string name="gallery_search_clear">ลบข้อมูลการค้นหา</string>
     <string name="gallery_search_clear_description">ปิดการค้นหารูปภาพเชิงความหมายและลบไฟล์ที่ดาวน์โหลดและข้อมูลการค้นหาที่บันทึกไว้หรือไม่ รูปภาพ หมวดหมู่ และการตั้งค่าเกณฑ์ของคุณจะถูกเก็บไว้ การค้นหาชื่อไฟล์จะยังคงทำงาน</string>
     <string name="snap_to_grid">สแน็ปไปที่ตาราง</string>
@@ -7974,13 +7974,13 @@
     <string name="help_tip_format_webp_step_3">ใช้เครื่องมือ WebP สำหรับภาพเคลื่อนไหว การแปลงเฟรมที่แสดงด้วยเครื่องมือคงที่จะไม่รักษาภาพเคลื่อนไหวทั้งหมดไว้</string>
     <string name="help_tip_format_avif_title">AVIF/AV1</string>
     <string name="help_tip_format_avif_subtitle">การบีบอัดที่ทันสมัยพร้อมการควบคุมสีและความพยายาม</string>
-    <string name="help_tip_format_avif_description">ตัวเลือก AV1 จะสร้างภาพ .avif ในโหมด lossless หรือ lossy สนับสนุนความโปร่งใสและการเก็บรักษาข้อมูลเมตาที่รองรับ คุณภาพที่สูญเสียมีตั้งแต่ 1 ถึง 100; ความพยายาม 0–2 ควบคุมงานการเข้ารหัส การตั้งค่า Chroma ส่งผลต่อรายละเอียดสี: 4:2:0 มีขนาดกะทัดรัด 4:4:4 จะเก็บข้อมูลสีเชิงพื้นที่มากขึ้น และขาวดำจะลบสี การเข้ารหัสเนื้อหาหน้าจอใช้ได้กับ AV1 การรองรับรูปแบบสมัยใหม่จะแตกต่างกันไปตามแอปที่รับ</string>
+    <string name="help_tip_format_avif_description">ตัวเลือก AV1 จะสร้างภาพ .avif ในโหมด lossless หรือ lossy สนับสนุนความโปร่งใสและการเก็บรักษาข้อมูลเมตาที่รองรับ คุณภาพที่สูญเสียมีตั้งแต่ 1 ถึง 100; ความพยายาม 0–3 ควบคุมงานการเข้ารหัส การตั้งค่า Chroma ส่งผลต่อรายละเอียดสี: 4:2:0 มีขนาดกะทัดรัด 4:4:4 จะเก็บข้อมูลสีเชิงพื้นที่มากขึ้น และขาวดำจะลบสี การเข้ารหัสเนื้อหาหน้าจอใช้ได้กับ AV1 การรองรับรูปแบบสมัยใหม่จะแตกต่างกันไปตามแอปที่รับ</string>
     <string name="help_tip_format_avif_step_1">เปรียบเทียบ 4:4:4 สำหรับข้อความสีและขอบ UI ที่คมชัด ตรวจสอบผลลัพธ์แทนการเลือกตามคุณภาพเพียงอย่างเดียว</string>
     <string name="help_tip_format_avif_step_2">สำหรับงานที่มีพิกเซลแน่นอน ให้เลือก Lossless และโหมดโครม่าที่เหมาะสม การสุ่มตัวอย่างด้วยสีสามารถละทิ้งรายละเอียดสีได้</string>
     <string name="help_tip_format_avif_step_3">เปิดตัวอย่างในแอปปลายทางก่อนที่จะแปลงชุดข้อมูลจำนวนมาก โดยเฉพาะอย่างยิ่งเมื่อใช้การตั้งค่าอัลฟ่าหรือโครมาที่ผิดปกติ</string>
     <string name="help_tip_format_av2_title">เอวี2</string>
     <string name="help_tip_format_av2_subtitle">การเข้ารหัส AVIF ทางเลือกที่มีความเข้ากันได้จำกัด</string>
-    <string name="help_tip_format_av2_description">ตัวเลือก AV2 ใช้ตัวแปลงสัญญาณที่แตกต่างกันภายในคอนเทนเนอร์ .avif ส่วนขยายเพียงอย่างเดียวไม่สามารถใช้งานร่วมกับตัวถอดรหัส AV1 ได้ มีทั้งโหมด lossy และ lossless พร้อมการจัดการอัลฟ่าและเมตาดาต้าที่รองรับ คุณภาพ 1–100 ความพยายาม 0–2 และการควบคุมโครมาถูกเปิดเผย สวิตช์การเข้ารหัสเนื้อหาหน้าจอ AV1 ใช้ไม่ได้กับ AV2 เลือกโหมดนี้เมื่อคุณสามารถตรวจสอบตัวถอดรหัสที่ได้รับได้</string>
+    <string name="help_tip_format_av2_description">ตัวเลือก AV2 ใช้ตัวแปลงสัญญาณที่แตกต่างกันภายในคอนเทนเนอร์ .avif ส่วนขยายเพียงอย่างเดียวไม่สามารถใช้งานร่วมกับตัวถอดรหัส AV1 ได้ มีทั้งโหมด lossy และ lossless พร้อมการจัดการอัลฟ่าและเมตาดาต้าที่รองรับ คุณภาพ 1–100 ความพยายาม 0–3 และการควบคุมโครมาถูกเปิดเผย สวิตช์การเข้ารหัสเนื้อหาหน้าจอ AV1 ใช้ไม่ได้กับ AV2 เลือกโหมดนี้เมื่อคุณสามารถตรวจสอบตัวถอดรหัสที่ได้รับได้</string>
     <string name="help_tip_format_av2_step_1">ทดสอบไฟล์ AV2 ที่ส่งออกหนึ่งไฟล์ในปลายทางจริง การเล่น AVIF/AV1 ที่ประสบความสำเร็จไม่ได้สร้างการรองรับ AV2</string>
     <string name="help_tip_format_av2_step_2">เปรียบเทียบขนาด เวลาในการเข้ารหัส และรายละเอียดขอบกับ AV1 ในขนาดเดียวกัน</string>
     <string name="help_tip_format_av2_step_3">เก็บสำเนา AV1, JPEG หรือ PNG ไว้สำหรับผู้รับที่ซอฟต์แวร์ไม่สามารถถอดรหัส AV2 ได้</string>
@@ -8095,7 +8095,7 @@
     <string name="help_tip_face_privacy_step_2">แตะ ตรวจจับใบหน้า เพื่อทำเครื่องหมายใบหน้าโดยอัตโนมัติ เลือก YuNet หรือ UltraFace อุปกรณ์ตรวจจับอาจต้องดาวน์โหลดโมเดลเมื่อใช้งานครั้งแรก ตรวจสอบผลลัพธ์เพราะการตรวจจับอาจพลาดใบหน้าได้</string>
     <string name="help_tip_face_privacy_step_3">วาดบนใบหน้าที่พลาดหรือพื้นที่อื่นๆ ด้วยตนเอง ปรับรัศมีความเบลอหรือขนาดพิกเซล และเลิกทำเครื่องหมายที่ไม่ถูกต้อง สำหรับข้อความและป้ายทะเบียน ให้ใช้แปรงทึบแสงเพื่อปกปิดรายละเอียดทั้งหมด</string>
     <string name="help_tip_face_privacy_step_4">ตรวจสอบทุกพื้นที่ที่ครอบคลุมในขนาดเต็ม จากนั้นบันทึกและแชร์สำเนาที่แก้ไขแล้ว เก็บต้นฉบับไว้ต่างหากหากยังมีข้อมูลส่วนตัวอยู่</string>
-    <string name="assistant_thinking">กำลังเตรียมคำตอบ...</string>
+    <string name="assistant_thinking">กำลังเตรียมคำตอบ…</string>
     <string name="assistant_generation_timeout">คำตอบใช้เวลานานเกินไป ลองใช้โมเดลที่เล็กกว่าหรือคำถามที่สั้นกว่านี้</string>
     <string name="assistant_scope">ฉันช่วยเกี่ยวกับ ImageToolbox: แก้ไขรูปภาพและไฟล์ เลือกเครื่องมือ และเปลี่ยนการตั้งค่าแอป</string>
     <string name="assistant_gallery_disabled">การค้นหาภาพถ่ายถูกปิดใช้งาน เปิดการตั้งค่า เปิดใช้งาน จากนั้นกลับมาที่นี่และค้นหาซ้ำ</string>
@@ -8732,11 +8732,11 @@
     <string name="gallery_ocr_download_hint">ดาวน์โหลด 228 MB เมื่อใช้ครั้งแรก</string>
     <string name="gallery_ocr_permission">อนุญาตให้รูปภาพเข้าถึงข้อความดัชนี</string>
     <string name="gallery_ocr_progress">การจัดทำดัชนีข้อความในรูปภาพ: %1$d จาก %2$d</string>
-    <string name="gallery_ocr_pending">กำลังเตรียมการค้นหาข้อความ...</string>
+    <string name="gallery_ocr_pending">กำลังเตรียมการค้นหาข้อความ…</string>
     <string name="gallery_ocr_disabled">เปิดการค้นหาข้อความในรูปภาพเพื่อค้นหารูปภาพจากคำที่มีอยู่</string>
     <string name="gallery_ocr_search_hint">ชื่อไฟล์หรือข้อความ</string>
     <string name="gallery_search_content_hint">ชื่อไฟล์ คำอธิบาย หรือข้อความ</string>
-    <string name="gallery_faces_queued">กำลังรอเตรียมใบหน้า...</string>
+    <string name="gallery_faces_queued">กำลังรอเตรียมใบหน้า…</string>
     <string name="help_tip_gallery_search_query_types">ช่องเดียวกันจะค้นหาชื่อไฟล์และเมื่อเปิดใช้งาน จะจดจำเนื้อหาข้อความและรูปภาพได้ ป้อนคำจากป้ายเพื่อค้นหาข้อความที่อ่านได้ หรืออธิบายฉากเพื่อค้นหารูปภาพที่เกี่ยวข้องกับภาพ</string>
     <string name="help_tip_gallery_search_index_progress">เปิดการตั้งค่าการค้นหาเพื่อดูความคืบหน้าข้างแต่ละฟีเจอร์ ขณะที่รูปภาพกำลังจัดทำดัชนี ความคืบหน้าจะปรากฏในการแจ้งเตือนด้วยหากอนุญาตให้มีการแจ้งเตือน แตะตัวบ่งชี้การดาวน์โหลดเพื่อยกเลิกการดาวน์โหลดโมเดล</string>
     <string name="help_tip_gallery_search_resume_index">หากการจัดเตรียมหยุดลงหลังจากเกิดข้อผิดพลาด ให้ตรวจสอบการเข้าถึงรูปภาพและพื้นที่ว่าง การดาวน์โหลดโมเดลจำเป็นต้องเชื่อมต่ออินเทอร์เน็ตด้วย ปิดและเปิดคุณสมบัติที่ได้รับผลกระทบอีกครั้งเพื่อเตรียมการต่อ</string>

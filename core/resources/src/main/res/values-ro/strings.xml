@@ -118,8 +118,8 @@
     <string name="help_translate_sub">Corectarea greșelilor de traducere sau localizarea proiectului în alte limbi</string>
     <string name="nothing_found_by_search">Interogarea dvs. nu a găsit nimic</string>
     <string name="dynamic_colors_sub">Dacă este activată, atunci culorile aplicației vor fi adoptate la culorile fundalului</string>
-    <string name="failed_to_save">Nu a reușit să salveze imagini %d</string>
-    <string name="failed_to_save_files">Nu s-au salvat %d fișiere</string>
+    <string name="failed_to_save">Imaginile nu au fost salvate: %d</string>
+    <string name="failed_to_save_files">Fișierele nu au fost salvate: %d</string>
     <string name="surface">Suprafață</string>
     <string name="primary">Principal</string>
     <string name="tertiary">Terțiar</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">Tonifiere uniformă de zgomot blând pentru o textură subtilă și un aspect neted.</string>
     <string name="model_repainter">Repara zonele deteriorate sau neuniforme prin revopsirea artefactelor și îmbunătățirea consistenței imaginii.</string>
     <string name="model_debandurh_fs_ultra_lite">Model ușor de debandare care elimină benzile de culoare cu costuri minime de performanță.</string>
-    <string name="model_jpeg_0_20" formatted="false">Optimizează imaginile cu artefacte de compresie foarte ridicate (calitate 0-20%) pentru o claritate îmbunătățită.</string>
-    <string name="model_jpeg_20_40" formatted="false">Îmbunătățește imaginile cu artefacte de compresie ridicată (20-40% calitate), restabilind detaliile și reducând zgomotul.</string>
-    <string name="model_jpeg_40_60" formatted="false">Îmbunătățește imaginile cu compresie moderată (40-60% calitate), echilibrând claritatea și netezimea.</string>
-    <string name="model_jpeg_60_80" formatted="false">Rafinează imaginile cu compresie ușoară (60-80% calitate) pentru a îmbunătăți detaliile și texturile subtile.</string>
-    <string name="model_jpeg_80_100" formatted="false">Îmbunătățește ușor imaginile aproape fără pierderi (calitate 80-100%), păstrând în același timp aspectul și detaliile naturale.</string>
+    <string name="model_jpeg_0_20" formatted="false">Optimizează imaginile cu artefacte de compresie foarte ridicate (calitate 0–20%) pentru o claritate îmbunătățită.</string>
+    <string name="model_jpeg_20_40" formatted="false">Îmbunătățește imaginile cu artefacte de compresie ridicată (20–40% calitate), restabilind detaliile și reducând zgomotul.</string>
+    <string name="model_jpeg_40_60" formatted="false">Îmbunătățește imaginile cu compresie moderată (40–60% calitate), echilibrând claritatea și netezimea.</string>
+    <string name="model_jpeg_60_80" formatted="false">Rafinează imaginile cu compresie ușoară (60–80% calitate) pentru a îmbunătăți detaliile și texturile subtile.</string>
+    <string name="model_jpeg_80_100" formatted="false">Îmbunătățește ușor imaginile aproape fără pierderi (calitate 80–100%), păstrând în același timp aspectul și detaliile naturale.</string>
     <string name="model_spongecolor_lite">Colorare simpla si rapida, desene animate, nu ideala</string>
     <string name="model_deblr">Reduce ușor neclaritatea imaginii, îmbunătățind claritatea fără a introduce artefacte.</string>
     <string name="processing_channel">Operațiuni de lungă durată</string>
     <string name="processing_image">Procesarea imaginii</string>
     <string name="processing">Prelucrare</string>
-    <string name="model_artifacts_jpg_0_20">Îndepărtează artefactele mari de compresie JPEG în imagini de calitate foarte scăzută (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Reduce artefactele JPEG puternice în imaginile foarte comprimate (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Curăță artefactele JPEG moderate, păstrând în același timp detaliile imaginii (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Rafinează artefactele JPEG ușoare în imagini de calitate destul de înaltă (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Reduce subtil artefactele JPEG minore în imagini aproape fără pierderi (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Îndepărtează artefactele mari de compresie JPEG în imagini de calitate foarte scăzută (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Reduce artefactele JPEG puternice în imaginile foarte comprimate (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Curăță artefactele JPEG moderate, păstrând în același timp detaliile imaginii (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Rafinează artefactele JPEG ușoare în imagini de calitate destul de înaltă (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Reduce subtil artefactele JPEG minore în imagini aproape fără pierderi (80–100%).</string>
     <string name="model_redetail_v2">Îmbunătățește detaliile și texturile fine, îmbunătățind claritatea percepută fără artefacte grele.</string>
     <string name="processing_finished">Procesare terminată</string>
     <string name="processing_failed">Procesarea nu a reușit</string>
@@ -2347,7 +2347,7 @@
     <string name="new_shader">Shader nou</string>
     <string name="shader_file">Fișier Shader</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d parametri</string>
+    <string name="shader_params_count">Parametri: %1$d</string>
     <string name="shader_source">Sursa de umbrire</string>
     <string name="shader_main_body_info">Scrieți numai corpul lui void main(). Utilizați textureCoordinate pentru coordonatele UV și inputImageTexture ca eșantionare sursă.</string>
     <string name="shader_helper_code">Funcții</string>
@@ -3237,7 +3237,7 @@
     <string name="data_saved">Datele salvate</string>
     <string name="top_format">Format de top</string>
     <string name="tools_used">Instrumente folosite</string>
-    <string name="tool_usage_subtitle">%1$d se deschide • %2$s</string>
+    <string name="tool_usage_subtitle">Număr de deschideri: %1$d • %2$s</string>
     <string name="no_usage_statistics">Nu există încă statistici de utilizare</string>
     <string name="no_usage_statistics_sub">Deschideți câteva instrumente și acestea vor apărea aici automat</string>
     <string name="usage_statistics_info">Statisticile dvs. de utilizare sunt stocate numai local pe dispozitivul dvs. ImageToolbox le folosește numai pentru a vă afișa activitatea personală, instrumentele preferate și informațiile despre datele salvate</string>
@@ -3781,9 +3781,9 @@
     <string name="select_all_except_best">Selectați toate, cu excepția celor recomandate</string>
     <string name="no_duplicates_found">Nu s-au găsit duplicate</string>
     <string name="no_duplicates_found_sub">Încercați să adăugați mai multe imagini sau să creșteți sensibilitatea la similaritate</string>
-    <string name="duplicate_analysis_errors">Nu s-au putut citi %1$d imagini</string>
+    <string name="duplicate_analysis_errors">Imagini care nu pot fi citite: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s recuperabil</string>
-    <string name="duplicate_groups_summary">%1$d grupuri • %2$s recuperabile</string>
+    <string name="duplicate_groups_summary">Grupuri: %1$d • se pot elibera %2$s</string>
     <string name="duplicate_selected_summary">%1$d selectat • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Acest lucru nu poate fi anulat. Android vă poate cere să confirmați ștergerea într-un dialog de sistem.</string>
     <string name="not_found">Nu a fost găsit</string>
@@ -4020,8 +4020,8 @@
     <string name="exif_preset_privacy">Confidențialitate</string>
     <string name="exif_preset_location_only">Doar locație</string>
     <string name="exif_preset_keep_date_copyright">Păstrați datele și drepturile de autor</string>
-    <string name="exif_tags_selected">%1$s • %2$d etichete</string>
-    <string name="exif_tag_count">%1$d de etichete</string>
+    <string name="exif_tags_selected">%1$s • Etichete: %2$d</string>
+    <string name="exif_tag_count">Etichete: %1$d</string>
     <string name="duplicate_scan_mode">Modul de scanare</string>
     <string name="duplicate_scan_exact_only">Numai copii exacte</string>
     <string name="duplicate_scan_exact_and_similar">Exact și asemănător</string>
@@ -4937,7 +4937,7 @@
     <string name="gmic_filter_blocks_3d">Blocuri 3D</string>
     <string name="gmic_commands_info">Comenzi și parametri</string>
     <string name="gmic_commands_title">Comenzi</string>
-    <string name="gmic_commands_count">%1$s · %2$d comenzi</string>
+    <string name="gmic_commands_count">%1$s · Comenzi: %2$d</string>
     <string name="gmic_parameters">Parametrii</string>
     <string name="gmic_default_value">Implicit: %1$s</string>
     <string name="gmic_value_range">Interval: %1$s…%2$s</string>
@@ -5155,7 +5155,7 @@
     <string name="compression_level">Nivel de compresie</string>
     <string name="archive_contents">Arhivarea conținutului</string>
     <string name="archive_contents_sub">Vizualizați și alegeți fișierele de extras</string>
-    <string name="archive_files_selected">%1$d din %2$d fișiere selectate</string>
+    <string name="archive_files_selected">Fișiere selectate: %1$d din %2$d</string>
     <string name="archive_contains_no_files">Arhiva nu conține fișiere</string>
     <string name="archive_contents_load_failed">Nu s-a putut citi conținutul arhivei</string>
     <string name="select_all">Selectați toate</string>
@@ -5227,7 +5227,7 @@
     <string name="template_filters_count">Filtre: %1$d</string>
     <string name="template_copy_name">%1$s Copiați</string>
     <string name="delete_templates">Ștergeți șabloanele</string>
-    <string name="delete_templates_warning">Ștergeți %1$d șabloane selectate? Acest lucru nu poate fi anulat.</string>
+    <string name="delete_templates_warning">Ștergeți șabloanele selectate (%1$d)? Acest lucru nu poate fi anulat.</string>
     <string name="fractal_generation">Fractali</string>
     <string name="fractal_generation_sub">Creați și salvați imagini fractale</string>
     <string name="search_keywords_fractal_generation">fractal Mandelbrot Julia Navă arzătoare Tricorn Multibrot Multicorn Bivol celtic Phoenix Nova Newton Magnet Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternion Generator de zoom profund infinit 3D</string>
@@ -5388,7 +5388,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alpha Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Sinusul Mandelbrot</string>
-    <string name="fractal_formula_julia_sine">a Iuliei</string>
+    <string name="fractal_formula_julia_sine">Julia sin</string>
     <string name="fractal_formula_spider">Păianjen</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5397,8 +5397,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">cosinus Mandelbrot</string>
     <string name="fractal_formula_julia_cosine">Julia cosinus</string>
-    <string name="fractal_formula_mandelbrot_sinh">S-a născut Mandelbrot</string>
-    <string name="fractal_formula_julia_sinh">S-a născut Julia</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Pană</string>
     <string name="fractal_formula_cactus">Cactus</string>
     <string name="fractal_formula_zubieta">Pod</string>
@@ -5681,18 +5681,18 @@
     <string name="gallery_category_sunset">Apus de soare</string>
     <string name="gallery_search_auto">Căutare semantică de fotografii</string>
     <string name="gallery_search_auto_sub">Găsiți fotografii după ce se află în ele și răsfoiți categoriile automate în Galerie și Selector încorporat. Prima instalare necesită o descărcare de aproximativ 227 MB.</string>
-    <string name="gallery_search_queued">Asteptam pregatirea pozelor...</string>
-    <string name="gallery_search_update_queued">Se așteaptă actualizarea căutării de fotografii...</string>
+    <string name="gallery_search_queued">Asteptam pregatirea pozelor…</string>
+    <string name="gallery_search_update_queued">Se așteaptă actualizarea căutării de fotografii…</string>
     <string name="gallery_search_permission">Permite accesul la fotografii pentru căutarea semantică</string>
     <string name="gallery_search_contents">Căutare semantică de fotografii</string>
     <string name="gallery_search_settings">Setări de căutare</string>
     <string name="gallery_search_download_hint">Căutarea conținutului foto necesită o descărcare unică de aproximativ 227 MB.</string>
     <string name="gallery_search_description">Găsiți fotografii după ce se află în ele și răsfoiți categoriile automate. Căutarea numelor de fișier funcționează întotdeauna.</string>
     <string name="gallery_search_hint">Numele fișierului sau descrierea</string>
-    <string name="gallery_search_downloading">Se descarcă fișiere pentru analiza foto...</string>
+    <string name="gallery_search_downloading">Se descarcă fișiere pentru analiza foto…</string>
     <string name="gallery_search_indexing">Se pregătesc fotografii: %1$d din %2$d</string>
     <string name="gallery_search_indexed">Fotografii pregătite: %1$d</string>
-    <string name="gallery_search_searching">Se caută conținut foto...</string>
+    <string name="gallery_search_searching">Se caută conținut foto…</string>
     <string name="gallery_search_clear">Ștergeți datele de căutare</string>
     <string name="gallery_search_clear_description">Dezactivați căutarea semantică de fotografii și ștergeți fișierele descărcate și datele de căutare salvate? Fotografiile, categoriile și setările de prag vor fi păstrate. Căutarea numelor de fișier va funcționa în continuare.</string>
     <string name="snap_to_grid">Fixați pe grilă</string>
@@ -5836,7 +5836,7 @@
     <string name="help_tip_multi_frame_fusion_title">Îmbina expunerile, focalizarea și mișcarea</string>
     <string name="help_tip_multi_frame_fusion_subtitle">Combinați o explozie în fuziunea expunerii, stivuirea focalizării, reducerea zgomotului sau trasee luminoase</string>
     <string name="help_tip_multi_frame_fusion_page_title">Pregătiți o serie compatibilă</string>
-    <string name="help_tip_multi_frame_fusion_description">Multi-frame Fusion combină 2-12 fotografii ale aceleiași scene. Modul de expunere echilibrează cadrele expuse diferit, Focus alege regiuni clare, Median suprimă detaliile care se schimbă, iar modurile de mișcare creează efecte de expunere lungă sau de traseu.</string>
+    <string name="help_tip_multi_frame_fusion_description">Multi-frame Fusion combină 2–12 fotografii ale aceleiași scene. Modul de expunere echilibrează cadrele expuse diferit, Focus alege regiuni clare, Median suprimă detaliile care se schimbă, iar modurile de mișcare creează efecte de expunere lungă sau de traseu.</string>
     <string name="help_tip_multi_frame_fusion_step_1">Alegeți imagini cu încadrare similară. Țineți camera stabilă; schimbările mari de punct de vedere și paralaxa sunt greu de aliniat.</string>
     <string name="help_tip_multi_frame_fusion_step_2">Activați alinierea pentru deplasări mici ale camerei. Decuparea pentru a se suprapune elimină marginile care nu sunt partajate de toate cadrele aliniate.</string>
     <string name="help_tip_multi_frame_fusion_step_3">Alegeți modul pentru seria sursă: parantezele de expunere, focalizarea deplasată, o explozie stabilă sau luminile în mișcare necesită procesare diferită.</string>
@@ -6624,7 +6624,7 @@
     <string name="help_tip_setting_auto_pin_clipboard_only_clip_step_1">Activați mai întâi fixarea automată, apoi activați Numai clip.</string>
     <string name="help_tip_setting_auto_pin_clipboard_only_clip_step_2">Utilizați-l atunci când un rezultat din clipboard este suficient; dezactivați-l înainte de a salva dacă aveți nevoie de un fișier imagine persistent în folderul de ieșire.</string>
     <string name="help_tip_setting_vibration_strength_description">Puterea haptică ajustează feedback-ul de vibrație al aplicației acolo unde este acceptat.</string>
-    <string name="help_tip_setting_vibration_strength_step_1">Mutați puterea vibrațiilor în intervalul 0-2; zero dezactivează feedback-ul aplicației.</string>
+    <string name="help_tip_setting_vibration_strength_step_1">Mutați puterea vibrațiilor în intervalul 0–2; zero dezactivează feedback-ul aplicației.</string>
     <string name="help_tip_setting_vibration_strength_step_2">Încercați un control care produce haptică și ajustați puterea dispozitivului dvs. Restricțiile de sistem sau dispozitiv pot preveni în continuare vibrațiile.</string>
     <string name="help_tip_setting_brightness_enforcement_description">Aplicarea luminozității este selectată pentru fiecare instrument în loc să fie un glisor de luminozitate global.</string>
     <string name="help_tip_setting_brightness_enforcement_step_1">Deschideți Brightness Enforcement și selectați instrumentele care ar trebui să utilizeze luminozitatea forțată.</string>
@@ -8006,25 +8006,25 @@
     <string name="help_tip_format_webp_step_3">Utilizați instrumente WebP pentru imagini în mișcare; convertirea unui cadru afișat cu un instrument static nu păstrează animația completă.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Compresie modernă cu controale de croma și efort</string>
-    <string name="help_tip_format_avif_description">Opțiunile AV1 creează imagini .avif în modul fără pierderi sau cu pierderi. Aceștia sprijină transparența și păstrarea metadatelor acceptate. Calitatea cu pierderi variază de la 1 la 100; efortul 0–2 controlează munca de codificare. Setările cromatice afectează detaliile de culoare: 4:2:0 este compact, 4:4:4 păstrează mai multe informații spațiale despre culoare, iar monocromul elimină culoarea. Codarea conținutului ecranului este disponibilă pentru AV1. Suportul formatului modern variază în funcție de aplicațiile care primesc.</string>
+    <string name="help_tip_format_avif_description">Opțiunile AV1 creează imagini .avif în modul fără pierderi sau cu pierderi. Aceștia sprijină transparența și păstrarea metadatelor acceptate. Calitatea cu pierderi variază de la 1 la 100; efortul 0–3 controlează munca de codificare. Setările cromatice afectează detaliile de culoare: 4:2:0 este compact, 4:4:4 păstrează mai multe informații spațiale despre culoare, iar monocromul elimină culoarea. Codarea conținutului ecranului este disponibilă pentru AV1. Suportul formatului modern variază în funcție de aplicațiile care primesc.</string>
     <string name="help_tip_format_avif_step_1">Comparați 4:4:4 pentru text colorat și margini clare ale interfeței; inspectați rezultatul în loc să alegeți numai după calitate.</string>
     <string name="help_tip_format_avif_step_2">Pentru lucru cu pixeli exacti, alegeți Lossless și un mod chroma adecvat; subeșantionarea cromatică poate elimina detaliile de culoare.</string>
     <string name="help_tip_format_avif_step_3">Deschideți o mostră în aplicația de destinație înainte de a converti un lot mare, mai ales când utilizați setări alfa sau croma neobișnuite.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Codificare AVIF alternativă cu compatibilitate limitată</string>
-    <string name="help_tip_format_av2_description">Opțiunile AV2 folosesc un codec diferit în interiorul unui container .avif. Numai extensia nu le face compatibile cu decodoarele AV1. Sunt disponibile atât modurile cu pierderi, cât și cele fără pierderi, cu gestionarea metadatelor alfa și acceptată. Calitatea 1–100, efortul 0–2 și controalele cromatice sunt expuse. Comutatorul de codificare a conținutului ecranului AV1 nu se aplică pentru AV2. Alegeți acest mod când puteți verifica decodorul de recepție.</string>
+    <string name="help_tip_format_av2_description">Opțiunile AV2 folosesc un codec diferit în interiorul unui container .avif. Numai extensia nu le face compatibile cu decodoarele AV1. Sunt disponibile atât modurile cu pierderi, cât și cele fără pierderi, cu gestionarea metadatelor alfa și acceptată. Calitatea 1–100, efortul 0–3 și controalele cromatice sunt expuse. Comutatorul de codificare a conținutului ecranului AV1 nu se aplică pentru AV2. Alegeți acest mod când puteți verifica decodorul de recepție.</string>
     <string name="help_tip_format_av2_step_1">Testați un fișier AV2 exportat în destinația reală; redarea cu succes AVIF/AV1 nu stabilește suportul AV2.</string>
     <string name="help_tip_format_av2_step_2">Comparați dimensiunea, timpul de codificare și detaliile marginilor cu AV1 la aceleași dimensiuni.</string>
     <string name="help_tip_format_av2_step_3">Păstrați o copie AV1, JPEG sau PNG pentru destinatarii al căror software nu poate decoda AV2.</string>
     <string name="help_tip_format_heic_title">HEIC / HEIF</string>
     <string name="help_tip_format_heic_subtitle">Imagini HEVC cu opțiuni cu pierderi și fără pierderi</string>
-    <string name="help_tip_format_heic_description">HEIF este o familie de containere; opțiunile HEIC și HEIF ale aplicației folosesc ambele codificare HEVC și diferă în extensie și tip MIME. Calitatea cu pierderi este 0-100. Sunt disponibile Chroma 4:2:0, 4:2:2 și 4:4:4, codarea conținutului ecranului și o opțiune fără pierderi GBR. Alpha și EXIF acceptat pot fi gestionate, dar compatibilitatea depinde de decodor și profil. Funcționarea codecului fără pierderi și conservarea pixelilor RGB nu sunt interschimbabile atunci când are loc conversia sau subeșantionarea culorilor.</string>
+    <string name="help_tip_format_heic_description">HEIF este o familie de containere; opțiunile HEIC și HEIF ale aplicației folosesc ambele codificare HEVC și diferă în extensie și tip MIME. Calitatea cu pierderi este 0–100. Sunt disponibile Chroma 4:2:0, 4:2:2 și 4:4:4, codarea conținutului ecranului și o opțiune fără pierderi GBR. Alpha și EXIF acceptat pot fi gestionate, dar compatibilitatea depinde de decodor și profil. Funcționarea codecului fără pierderi și conservarea pixelilor RGB nu sunt interschimbabile atunci când are loc conversia sau subeșantionarea culorilor.</string>
     <string name="help_tip_format_heic_step_1">Utilizați 4:4:4 pentru detalii clare colorate și comparați suportul aplicației de destinație.</string>
     <string name="help_tip_format_heic_step_2">Pentru păstrarea pixelilor RGB, examinați opțiunea GBR fără pierderi și verificați rezultatul exportat, în loc să vă bazați doar pe eticheta Lossless.</string>
     <string name="help_tip_format_heic_step_3">Folosiți HEIC sau HEIF conform cerințelor aplicației destinatare; modificarea extensiei numelui de fișier nu schimbă codecul.</string>
     <string name="help_tip_format_vvc_title">VVC / H.266</string>
     <string name="help_tip_format_vvc_subtitle">HEIF codificat VVC cu adâncime de biți selectabilă</string>
-    <string name="help_tip_format_vvc_description">Opțiunile VVC salvează imaginile codificate H.266 în fișiere .heif. Aplicația recunoaște, de asemenea, fluxurile VVC brute acceptate la import. Ieșirea poate fi cu pierderi sau fără pierderi; calitatea cu pierderi este 1-100. Opțiunile Chroma includ monocrom, 4:2:0, 4:2:2 și 4:4:4, cu codare pe 8, 10 sau 12 biți. O adâncime mai mare de biți nu restabilește precizia lipsă de la sursă. Metadatele și alfa acceptate depind de calea de codificare aleasă și de software-ul de recepție.</string>
+    <string name="help_tip_format_vvc_description">Opțiunile VVC salvează imaginile codificate H.266 în fișiere .heif. Aplicația recunoaște, de asemenea, fluxurile VVC brute acceptate la import. Ieșirea poate fi cu pierderi sau fără pierderi; calitatea cu pierderi este 1–100. Opțiunile Chroma includ monocrom, 4:2:0, 4:2:2 și 4:4:4, cu codare pe 8, 10 sau 12 biți. O adâncime mai mare de biți nu restabilește precizia lipsă de la sursă. Metadatele și alfa acceptate depind de calea de codificare aleasă și de software-ul de recepție.</string>
     <string name="help_tip_format_vvc_step_1">Confirmați că destinația acceptă VVC în interiorul HEIF; suportul HEIC obișnuit nu este suficient.</string>
     <string name="help_tip_format_vvc_step_2">Folosiți monocrom numai atunci când culoarea nu este necesară și comparați 4:4:4 pentru marginile fine colorate.</string>
     <string name="help_tip_format_vvc_step_3">Păstrați o copie compatibilă și testați adâncimea de biți aleasă înainte de a exporta un lot mare.</string>
@@ -8042,13 +8042,13 @@
     <string name="help_tip_format_jixel_step_3">Pe Android 14 și versiuni ulterioare, redimensionarea acceptată poate transporta harta de câștig atașată până la export. Verificați fișierul salvat într-un vizualizator compatibil HDR.</string>
     <string name="help_tip_format_jp2_title">JPEG 2000 / JP2</string>
     <string name="help_tip_format_jp2_subtitle">Compresie wavelet într-un container capabil de metadate</string>
-    <string name="help_tip_format_jp2_description">JP2 împachetează un flux de cod JPEG 2000 într-un container. Este un format separat de JPEG/JPG și necesită un vizualizator compatibil. Aplicația expune calitatea 20-100 și acceptă reținerea metadatelor alfa și acceptată. Compresia Wavelet are artefacte diferite față de JPEG, așa că inspectați textura și marginile fine. Containerul este de preferat J2K brut atunci când informațiile de format din jur sau metadatele contează.</string>
+    <string name="help_tip_format_jp2_description">JP2 împachetează un flux de cod JPEG 2000 într-un container. Este un format separat de JPEG/JPG și necesită un vizualizator compatibil. Aplicația expune calitatea 20–100 și acceptă reținerea metadatelor alfa și acceptată. Compresia Wavelet are artefacte diferite față de JPEG, așa că inspectați textura și marginile fine. Containerul este de preferat J2K brut atunci când informațiile de format din jur sau metadatele contează.</string>
     <string name="help_tip_format_jp2_step_1">Testați suportul JPEG 2000 al destinației înainte de a utiliza JP2 pentru livrare.</string>
     <string name="help_tip_format_jp2_step_2">Comparați setările de calitate pentru text și modelele fine; Numai un număr de înaltă calitate nu este dovada unei călătorii dus-întors exacte la pixeli.</string>
     <string name="help_tip_format_jp2_step_3">Utilizați JP2 atunci când sunt necesare metadate și păstrați originalul atunci când este importantă reconstrucția arhivă exactă.</string>
     <string name="help_tip_format_j2k_title">JPEG 2000 / J2K</string>
     <string name="help_tip_format_j2k_subtitle">Flux de cod JPEG 2000 brut pentru fluxuri de lucru specializate</string>
-    <string name="help_tip_format_j2k_description">J2K stochează fluxul de cod JPEG 2000 fără containerul JP2. Utilizează gama de calitate a aplicației 20-100 și poate transporta componente de imagine, inclusiv alfa, dar mulți vizualizatori de uz general nu o deschid. Suportul pentru metadatele containerului diferă de JP2; nu presupuneți că informațiile EXIF sau culorile supraviețuiesc la fiecare consumator. Este util în principal atunci când un alt instrument așteaptă în mod explicit un flux JPEG 2000 brut.</string>
+    <string name="help_tip_format_j2k_description">J2K stochează fluxul de cod JPEG 2000 fără containerul JP2. Utilizează gama de calitate a aplicației 20–100 și poate transporta componente de imagine, inclusiv alfa, dar mulți vizualizatori de uz general nu o deschid. Suportul pentru metadatele containerului diferă de JP2; nu presupuneți că informațiile EXIF sau culorile supraviețuiesc la fiecare consumator. Este util în principal atunci când un alt instrument așteaptă în mod explicit un flux JPEG 2000 brut.</string>
     <string name="help_tip_format_j2k_step_1">Alegeți J2K numai atunci când destinația solicită un flux de cod brut; altfel compara JP2.</string>
     <string name="help_tip_format_j2k_step_2">Validați transparența și culorile în programul de recepție propriu-zis.</string>
     <string name="help_tip_format_j2k_step_3">Păstrați metadatele separat atunci când este necesar și păstrați sursa până când rezultatul importat este verificat.</string>
@@ -8127,7 +8127,7 @@
     <string name="help_tip_face_privacy_step_2">Atingeți Detectați fețele pentru a marca automat fețele. Alegeți YuNet sau UltraFace; detectorul poate avea nevoie să-și descarce modelul la prima utilizare. Verificați rezultatul deoarece detectarea poate rata fețe.</string>
     <string name="help_tip_face_privacy_step_3">Desenați manual peste orice fețe ratate sau alte zone. Reglați raza de estompare sau dimensiunea pixelilor și anulați marcajele incorecte. Pentru text și plăcuțele de înmatriculare, utilizați o perie opacă pentru a acoperi întregul detaliu.</string>
     <string name="help_tip_face_privacy_step_4">Inspectați fiecare zonă acoperită la dimensiunea maximă, apoi salvați și partajați copia editată. Păstrați originalul separat dacă încă conține informații private.</string>
-    <string name="assistant_thinking">Pregătesc un răspuns...</string>
+    <string name="assistant_thinking">Pregătesc un răspuns…</string>
     <string name="assistant_generation_timeout">Răspunsul a durat prea mult. Încercați un model mai mic sau o întrebare mai scurtă.</string>
     <string name="assistant_scope">Ajut cu ImageToolbox: editarea imaginilor și fișierelor, alegerea instrumentelor și modificarea setărilor aplicației.</string>
     <string name="assistant_gallery_disabled">Căutarea fotografiilor este dezactivată. Deschideți setarea, activați-o, apoi reveniți aici și repetați căutarea.</string>
@@ -8619,7 +8619,7 @@
     <string name="collage_style_summary">Fotografii: %1$d · Spațiere: %2$d · Margini: %3$d · Colțuri: %4$d</string>
     <string name="collage_style_apply_full">Aplica totul</string>
     <string name="collage_style_apply_full_sub">Restabiliți aspectul, pozițiile separatorului și stilul fotografiilor.</string>
-    <string name="collage_style_apply_layout_unavailable">Necesită %1$d fotografii; Colajul tău are %2$d. Puteți aplica în continuare stilul de mai jos.</string>
+    <string name="collage_style_apply_layout_unavailable">Fotografii necesare: %1$d. Colajul tău conține %2$d. Poți aplica în continuare stilul de mai jos.</string>
     <string name="collage_style_apply_appearance">Doar stil</string>
     <string name="collage_style_apply_appearance_sub">Păstrați aspectul curent. Aplicați setările de aspect și fotografie în ordinea slotului.</string>
     <string name="gallery_style_selection">Selecție în stil galerie</string>
@@ -8717,7 +8717,7 @@
     <string name="arcade_reset_statistics_sub">Numărările rundelor, scorurile mari și ultimele date jucate vor fi șterse.</string>
     <string name="arcade_rounds_started">Au început rundele</string>
     <string name="arcade_rounds_finished">Runde terminate</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d runde</string>
+    <string name="arcade_rounds_subtitle">Runde: %1$d/%2$d</string>
     <string name="arcade_return">Reveni</string>
     <string name="arcade_templeescape">Evadare din templu</string>
     <string name="arcade_templeescape_sub">Glisați pentru a alerga de la perete la perete și urcați la ieșire înainte ca lava să vă prindă. Evita vârfurile și gardienii, strânge relicve și folosește scuturi pentru a supraviețui unei lovituri</string>
@@ -8734,11 +8734,11 @@
     <string name="gallery_ocr_download_hint">Descărcă 228 MB la prima utilizare.</string>
     <string name="gallery_ocr_permission">Permite accesul fotografiilor la textul index</string>
     <string name="gallery_ocr_progress">Indexarea textului în fotografii: %1$d din %2$d</string>
-    <string name="gallery_ocr_pending">Se pregătește căutarea text...</string>
+    <string name="gallery_ocr_pending">Se pregătește căutarea text…</string>
     <string name="gallery_ocr_disabled">Activați căutarea textului în fotografii pentru a găsi imagini după cuvintele pe care le conțin.</string>
     <string name="gallery_ocr_search_hint">Nume fișier sau text</string>
     <string name="gallery_search_content_hint">Nume fișier, descriere sau text</string>
-    <string name="gallery_faces_queued">Aștept să pregătesc fețele...</string>
+    <string name="gallery_faces_queued">Aștept să pregătesc fețele…</string>
     <string name="help_tip_gallery_search_query_types">Același câmp caută numele fișierelor și, atunci când este activat, conținutul de text și fotografie recunoscut. Introduceți un cuvânt dintr-un semn pentru a găsi text care poate fi citit sau descrieți scena pentru a găsi fotografii relevante din punct de vedere vizual.</string>
     <string name="help_tip_gallery_search_index_progress">Deschideți setările de căutare pentru a vedea progresul de lângă fiecare funcție. În timp ce fotografiile sunt indexate, progresul apare și într-o notificare dacă notificările sunt permise. Atingeți indicatorul de descărcare pentru a anula descărcarea unui model.</string>
     <string name="help_tip_gallery_search_resume_index">Dacă pregătirea se oprește după o eroare, verificați accesul la fotografii și spațiul liber. Descărcările de modele necesită și acces la internet. Opriți și reporniți funcția afectată pentru a relua pregătirea.</string>
@@ -9002,9 +9002,9 @@
     <string name="font_group_outline">Contur</string>
     <string name="font_group_techno">Tehno</string>
     <string name="font_pack">Fonturi descărcabile</string>
-    <string name="font_pack_installed">Instalat · %1$d fonturi</string>
+    <string name="font_pack_installed">Instalat · Fonturi: %1$d</string>
     <string name="delete_font_pack_sub">Ștergeți colecția de fonturi descărcată? O puteți descărca din nou oricând.</string>
-    <string name="font_pack_sub">%1$d fonturi · %2$s\nFonturi variabile, pixelate, color și multilingve</string>
+    <string name="font_pack_sub">Fonturi: %1$d · %2$s\nFonturi variabile, pixelate, color și multilingve</string>
     <string name="font_script_latin">latin</string>
     <string name="font_script_cyrillic">chirilic</string>
     <string name="font_script_han">Han</string>

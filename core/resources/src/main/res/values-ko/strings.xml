@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">미묘한 질감과 부드러운 외관을 위한 부드럽고 균일한 노이즈 토닝.</string>
     <string name="model_repainter">아티팩트를 다시 칠하고 이미지 일관성을 개선하여 손상되거나 고르지 않은 영역을 복구합니다.</string>
     <string name="model_debandurh_fs_ultra_lite">최소한의 성능 비용으로 컬러 밴딩을 제거하는 경량 디밴딩 모델입니다.</string>
-    <string name="model_jpeg_0_20" formatted="false">선명도 향상을 위해 매우 높은 압축 아티팩트(0-20% 품질)로 이미지를 최적화합니다.</string>
-    <string name="model_jpeg_20_40" formatted="false">고압축 아티팩트(20-40% 품질)로 이미지를 향상하여 세부 사항을 복원하고 노이즈를 줄입니다.</string>
-    <string name="model_jpeg_40_60" formatted="false">선명도와 부드러움의 균형을 유지하면서 적당한 압축(40-60% 품질)으로 이미지를 개선합니다.</string>
-    <string name="model_jpeg_60_80" formatted="false">가벼운 압축(60-80% 품질)으로 이미지를 개선하여 미묘한 디테일과 질감을 향상합니다.</string>
-    <string name="model_jpeg_80_100" formatted="false">자연스러운 모양과 디테일을 유지하면서 거의 무손실 이미지(80-100% 품질)를 약간 향상시킵니다.</string>
+    <string name="model_jpeg_0_20" formatted="false">선명도 향상을 위해 매우 높은 압축 아티팩트(0–20% 품질)로 이미지를 최적화합니다.</string>
+    <string name="model_jpeg_20_40" formatted="false">고압축 아티팩트(20–40% 품질)로 이미지를 향상하여 세부 사항을 복원하고 노이즈를 줄입니다.</string>
+    <string name="model_jpeg_40_60" formatted="false">선명도와 부드러움의 균형을 유지하면서 적당한 압축(40–60% 품질)으로 이미지를 개선합니다.</string>
+    <string name="model_jpeg_60_80" formatted="false">가벼운 압축(60–80% 품질)으로 이미지를 개선하여 미묘한 디테일과 질감을 향상합니다.</string>
+    <string name="model_jpeg_80_100" formatted="false">자연스러운 모양과 디테일을 유지하면서 거의 무손실 이미지(80–100% 품질)를 약간 향상시킵니다.</string>
     <string name="model_spongecolor_lite">간단하고 빠른 채색, 만화, 이상적이지 않음</string>
     <string name="model_deblr">이미지 흐림을 약간 줄여 아티팩트 없이 선명도를 향상시킵니다.</string>
     <string name="processing_channel">장기 실행 작업</string>
     <string name="processing_image">이미지 처리 중</string>
     <string name="processing">처리</string>
-    <string name="model_artifacts_jpg_0_20">매우 낮은 품질의 이미지(0-20%)에서 심한 JPEG 압축 아티팩트를 제거합니다.</string>
-    <string name="model_artifacts_jpg_20_40">압축률이 높은 이미지에서 강한 JPEG 아티팩트를 줄입니다(20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">이미지 세부 정보(40-60%)를 유지하면서 적당한 JPEG 아티팩트를 정리합니다.</string>
-    <string name="model_artifacts_jpg_60_80">상당히 높은 품질의 이미지(60-80%)에서 가벼운 JPEG 아티팩트를 개선합니다.</string>
-    <string name="model_artifacts_jpg_80_100">거의 무손실 이미지(80-100%)에서 사소한 JPEG 아티팩트를 미묘하게 줄입니다.</string>
+    <string name="model_artifacts_jpg_0_20">매우 낮은 품질의 이미지(0–20%)에서 심한 JPEG 압축 아티팩트를 제거합니다.</string>
+    <string name="model_artifacts_jpg_20_40">압축률이 높은 이미지에서 강한 JPEG 아티팩트를 줄입니다(20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">이미지 세부 정보(40–60%)를 유지하면서 적당한 JPEG 아티팩트를 정리합니다.</string>
+    <string name="model_artifacts_jpg_60_80">상당히 높은 품질의 이미지(60–80%)에서 가벼운 JPEG 아티팩트를 개선합니다.</string>
+    <string name="model_artifacts_jpg_80_100">거의 무손실 이미지(80–100%)에서 사소한 JPEG 아티팩트를 미묘하게 줄입니다.</string>
     <string name="model_redetail_v2">미세한 디테일과 질감을 향상시켜 큰 아티팩트 없이 인지된 선명도를 향상시킵니다.</string>
     <string name="processing_finished">처리 완료</string>
     <string name="processing_failed">처리 실패</string>
@@ -3235,7 +3235,7 @@
     <string name="data_saved">저장된 데이터</string>
     <string name="top_format">최고 형식</string>
     <string name="tools_used">사용된 도구</string>
-    <string name="tool_usage_subtitle">%1$d 열림 • %2$s</string>
+    <string name="tool_usage_subtitle">열어 본 횟수: %1$d • %2$s</string>
     <string name="no_usage_statistics">아직 사용 통계가 없습니다.</string>
     <string name="no_usage_statistics_sub">몇 가지 도구를 열면 여기에 자동으로 표시됩니다.</string>
     <string name="usage_statistics_info">귀하의 사용 통계는 귀하의 장치에 로컬로만 저장됩니다. ImageToolbox는 이를 개인 활동, 즐겨찾는 도구 및 저장된 데이터 통찰력을 표시하는 데에만 사용합니다.</string>
@@ -3781,7 +3781,7 @@
     <string name="no_duplicates_found_sub">이미지를 더 추가하거나 유사성 민감도를 높여보세요.</string>
     <string name="duplicate_analysis_errors">%1$d 이미지를 읽을 수 없습니다.</string>
     <string name="duplicate_group_summary">%1$s • %2$s 회수 가능</string>
-    <string name="duplicate_groups_summary">%1$d 그룹 • %2$s 회수 가능</string>
+    <string name="duplicate_groups_summary">%1$d 그룹 • %2$s 확보 가능</string>
     <string name="duplicate_selected_summary">%1$d 선택됨 • %2$s</string>
     <string name="confirm_duplicate_deletion_text">이 작업은 취소할 수 없습니다. Android는 시스템 대화상자에서 삭제 확인을 요청할 수 있습니다.</string>
     <string name="not_found">찾을 수 없음</string>
@@ -5386,7 +5386,7 @@
     <string name="fractal_formula_alpha_mandelbrot">알파 만델브로트</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">알파 만델브로트 줄리아</string>
     <string name="fractal_formula_mandelbrot_sine">만델브로트 사인</string>
-    <string name="fractal_formula_julia_sine">줄리아스</string>
+    <string name="fractal_formula_julia_sine">줄리아 사인</string>
     <string name="fractal_formula_spider">거미</string>
     <string name="fractal_formula_man_o_war">맨오워</string>
     <string name="fractal_formula_lambda">람다</string>
@@ -5395,8 +5395,8 @@
     <string name="fractal_formula_barnsley_iii">반슬리 3세</string>
     <string name="fractal_formula_mandelbrot_cosine">만델브로트 코사인</string>
     <string name="fractal_formula_julia_cosine">줄리아 코사인</string>
-    <string name="fractal_formula_mandelbrot_sinh">만델브로가 태어났다</string>
-    <string name="fractal_formula_julia_sinh">줄리아가 태어났어요</string>
+    <string name="fractal_formula_mandelbrot_sinh">만델브로트 sinh</string>
+    <string name="fractal_formula_julia_sinh">줄리아 sinh</string>
     <string name="fractal_formula_feather">깃털</string>
     <string name="fractal_formula_cactus">선인장</string>
     <string name="fractal_formula_zubieta">다리</string>
@@ -6412,7 +6412,7 @@
     <string name="help_tip_setting_shape_type_step_1">모양 유형을 열고 시트에서 모양 모음을 선택합니다.</string>
     <string name="help_tip_setting_shape_type_step_2">패밀리를 선택한 후 모서리 크기를 사용하여 강도를 조정합니다. 패밀리를 전환해도 기존 강도는 유지됩니다.</string>
     <string name="help_tip_setting_corners_size_description">모서리 강도는 이미지 모서리가 아닌 선택한 인터페이스 모양을 조정합니다.</string>
-    <string name="help_tip_setting_corners_size_step_1">먼저 모양 유형을 선택한 다음 모서리 크기를 0-2 범위로 이동합니다.</string>
+    <string name="help_tip_setting_corners_size_step_1">먼저 모양 유형을 선택한 다음 모서리 크기를 0–2 범위로 이동합니다.</string>
     <string name="help_tip_setting_corners_size_step_2">카드와 버튼을 검사하여 편안한 윤곽선을 찾으세요. 이미지 편집 도구를 사용하여 내보낸 이미지를 둥글게 만듭니다.</string>
     <string name="help_tip_setting_shape_by_interaction_throttle_description">스로틀은 상호 작용에 따른 모양 변경이 반복되는 속도를 변경합니다.</string>
     <string name="help_tip_setting_shape_by_interaction_throttle_step_1">모서리 애니메이션 스로틀을 0에서 500ms까지 조정합니다.</string>
@@ -6622,7 +6622,7 @@
     <string name="help_tip_setting_auto_pin_clipboard_only_clip_step_1">먼저 자동 핀을 활성화한 다음 클립만 활성화합니다.</string>
     <string name="help_tip_setting_auto_pin_clipboard_only_clip_step_2">클립보드 결과가 충분할 때 사용하세요. 출력 폴더에 영구 이미지 파일이 필요한 경우 저장하기 전에 비활성화하십시오.</string>
     <string name="help_tip_setting_vibration_strength_description">햅틱 강도는 지원되는 앱의 진동 피드백을 조정합니다.</string>
-    <string name="help_tip_setting_vibration_strength_step_1">진동 강도를 0-2 범위로 이동합니다. 0은 앱 피드백을 비활성화합니다.</string>
+    <string name="help_tip_setting_vibration_strength_step_1">진동 강도를 0–2 범위로 이동합니다. 0은 앱 피드백을 비활성화합니다.</string>
     <string name="help_tip_setting_vibration_strength_step_2">햅틱을 생성하는 컨트롤을 사용해 보고 장치의 강도를 조정하세요. 시스템 또는 장치 제한으로 인해 여전히 진동이 방지될 수 있습니다.</string>
     <string name="help_tip_setting_brightness_enforcement_description">전체 밝기 슬라이더 대신 밝기 적용이 도구별로 선택됩니다.</string>
     <string name="help_tip_setting_brightness_enforcement_step_1">밝기 적용을 열고 강제 밝기를 사용해야 하는 도구를 선택합니다.</string>
@@ -7986,7 +7986,7 @@
     <string name="help_tip_format_png_lossy_step_3">정확한 색상이 중요할 경우 PNG 무손실을 선택하거나 다른 색상 감소 접근 방식을 위해 ImageQuant를 비교하십시오.</string>
     <string name="help_tip_format_oxipng_title">옥시PNG</string>
     <string name="help_tip_format_oxipng_subtitle">팔레트 축소 없이 PNG 압축 최적화</string>
-    <string name="help_tip_format_oxipng_description">OxiPNG는 무손실 최적화 프로그램을 사용하여 PNG를 작성합니다. 의도적으로 픽셀 정보를 삭제하지 않고 더 작은 출력을 원할 때 스크린샷, 아이콘 및 그래픽에 유용합니다. 노력 0-6은 최적화 작업을 제어합니다. 설정이 높을수록 속도가 느려질 수 있으며 모든 이미지에 대해 더 작은 파일이 보장되지는 않습니다. 알파가 지원되며 지원되는 EXIF를 유지할 수 있습니다. 출력은 여전히 표준 PNG입니다.</string>
+    <string name="help_tip_format_oxipng_description">OxiPNG는 무손실 최적화 프로그램을 사용하여 PNG를 작성합니다. 의도적으로 픽셀 정보를 삭제하지 않고 더 작은 출력을 원할 때 스크린샷, 아이콘 및 그래픽에 유용합니다. 노력 0–6은 최적화 작업을 제어합니다. 설정이 높을수록 속도가 느려질 수 있으며 모든 이미지에 대해 더 작은 파일이 보장되지는 않습니다. 알파가 지원되며 지원되는 EXIF를 유지할 수 있습니다. 출력은 여전히 표준 PNG입니다.</string>
     <string name="help_tip_format_oxipng_step_1">가장 느린 설정을 선택하기 전에 적당한 노력으로 시작하고 실제 파일 크기를 비교하십시오.</string>
     <string name="help_tip_format_oxipng_step_2">색상 감소가 허용되는 경우에만 PNG Lossy 또는 ImageQuant를 사용하십시오. OxiPNG는 다른 목적으로 사용됩니다.</string>
     <string name="help_tip_format_oxipng_step_3">압축과 관계없이 최종 파일을 변경할 수 있으므로 앱의 메타데이터 및 배경 옵션을 확인하세요.</string>
@@ -7998,19 +7998,19 @@
     <string name="help_tip_format_imagequant_step_3">정확한 픽셀 출력을 위해 PNG Lossless 또는 OxiPNG를 선택하고 양자화하기 전에 원본을 유지하십시오.</string>
     <string name="help_tip_format_webp_title">WebP 손실/무손실</string>
     <string name="help_tip_format_webp_subtitle">컴팩트한 정적 이미지, 알파 및 별도의 애니메이션 작업 흐름</string>
-    <string name="help_tip_format_webp_description">WebP는 투명성을 갖춘 손실 이미지와 무손실 이미지를 모두 지원합니다. Lossy WebP는 품질 0-100을 사용하여 크기에 대한 세부 정보를 교환합니다. 무손실 모드에서 0-100 컨트롤은 압축 노력입니다. 픽셀은 무손실로 유지되며 더 많은 작업을 수행하면 크기가 줄어들 수 있습니다. 지원되는 EXIF를 유지할 수 있습니다. 일반 형식 변환은 정적 WebP를 작성합니다. WebP 도구는 프레임 타이밍 및 루프 제어를 사용하여 애니메이션을 생성, 추출, 병합 및 변환합니다.</string>
+    <string name="help_tip_format_webp_description">WebP는 투명성을 갖춘 손실 이미지와 무손실 이미지를 모두 지원합니다. Lossy WebP는 품질 0–100을 사용하여 크기에 대한 세부 정보를 교환합니다. 무손실 모드에서 0–100 컨트롤은 압축 노력입니다. 픽셀은 무손실로 유지되며 더 많은 작업을 수행하면 크기가 줄어들 수 있습니다. 지원되는 EXIF를 유지할 수 있습니다. 일반 형식 변환은 정적 WebP를 작성합니다. WebP 도구는 프레임 타이밍 및 루프 제어를 사용하여 애니메이션을 생성, 추출, 병합 및 변환합니다.</string>
     <string name="help_tip_format_webp_step_1">선명하고 투명한 자산에는 무손실을 사용하고 사진이나 더 작은 미리 보기에는 손실을 비교하세요.</string>
     <string name="help_tip_format_webp_step_2">내보낸 후 부분적으로 투명한 가장자리를 확인하고 알파가 남아 있어야 하는 경우 배경 채우기를 비활성화합니다.</string>
     <string name="help_tip_format_webp_step_3">움직이는 이미지에는 WebP 도구를 사용하세요. 정적 도구를 사용하여 표시된 프레임을 변환하면 전체 애니메이션이 유지되지 않습니다.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">채도 및 노력 제어 기능을 갖춘 최신 압축</string>
-    <string name="help_tip_format_avif_description">AV1 옵션은 무손실 또는 손실 모드에서 .avif 이미지를 생성합니다. 지원되는 메타데이터의 투명성과 보존을 지원합니다. 손실 품질 범위는 1부터 100까지입니다. 노력 0-2는 인코딩 작업을 제어합니다. 채도 설정은 색상 세부 사항에 영향을 미칩니다. 4:2:0은 컴팩트하고, 4:4:4는 더 많은 공간적 색상 정보를 유지하며, 단색은 색상을 제거합니다. AV1에서는 화면 콘텐츠 코딩을 사용할 수 있습니다. 최신 형식 지원은 수신 앱에 따라 다릅니다.</string>
+    <string name="help_tip_format_avif_description">AV1 옵션은 무손실 또는 손실 모드에서 .avif 이미지를 생성합니다. 지원되는 메타데이터의 투명성과 보존을 지원합니다. 손실 품질 범위는 1부터 100까지입니다. 노력 0–3는 인코딩 작업을 제어합니다. 채도 설정은 색상 세부 사항에 영향을 미칩니다. 4:2:0은 컴팩트하고, 4:4:4는 더 많은 공간적 색상 정보를 유지하며, 단색은 색상을 제거합니다. AV1에서는 화면 콘텐츠 코딩을 사용할 수 있습니다. 최신 형식 지원은 수신 앱에 따라 다릅니다.</string>
     <string name="help_tip_format_avif_step_1">컬러 텍스트와 선명한 UI 가장자리는 4:4:4를 비교하세요. 품질만 보고 선택하지 말고 결과를 살펴보세요.</string>
     <string name="help_tip_format_avif_step_2">정확한 픽셀 작업을 위해서는 무손실 및 적절한 크로마 모드를 선택하십시오. 크로마 서브샘플링은 색상 디테일을 버릴 수 있습니다.</string>
     <string name="help_tip_format_avif_step_3">특히 알파 또는 특이한 크로마 설정을 사용하는 경우 대규모 배치를 변환하기 전에 대상 앱에서 샘플을 엽니다.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">호환성이 제한된 대체 AVIF 인코딩</string>
-    <string name="help_tip_format_av2_description">AV2 옵션은 .avif 컨테이너 내에서 다른 코덱을 사용합니다. 확장만으로는 AV1 디코더와 호환되지 않습니다. 알파 및 지원되는 메타데이터 처리와 함께 손실 및 무손실 모드를 모두 사용할 수 있습니다. 품질 1~100, 노력 0~2, 크로마 컨트롤이 노출됩니다. AV1 화면 콘텐츠 코딩 스위치는 AV2에는 적용되지 않습니다. 수신 디코더를 확인할 수 있는 경우 이 모드를 선택하십시오.</string>
+    <string name="help_tip_format_av2_description">AV2 옵션은 .avif 컨테이너 내에서 다른 코덱을 사용합니다. 확장만으로는 AV1 디코더와 호환되지 않습니다. 알파 및 지원되는 메타데이터 처리와 함께 손실 및 무손실 모드를 모두 사용할 수 있습니다. 품질 1~100, 노력 0~3, 크로마 컨트롤이 노출됩니다. AV1 화면 콘텐츠 코딩 스위치는 AV2에는 적용되지 않습니다. 수신 디코더를 확인할 수 있는 경우 이 모드를 선택하십시오.</string>
     <string name="help_tip_format_av2_step_1">실제 대상에서 내보낸 AV2 파일 하나를 테스트합니다. 성공적인 AVIF/AV1 재생은 AV2 지원을 설정하지 않습니다.</string>
     <string name="help_tip_format_av2_step_2">크기, 인코딩 시간, 가장자리 세부정보를 동일한 차원에서 AV1과 비교하세요.</string>
     <string name="help_tip_format_av2_step_3">소프트웨어가 AV2를 디코딩할 수 없는 수신자를 위해 AV1, JPEG 또는 PNG 사본을 보관하십시오.</string>
@@ -9087,7 +9087,7 @@
     <string name="filename_pattern_help_date_days">d는 날짜(1~31)입니다. D는 1월 1일부터 일수를 계산합니다(1~365, 윤년의 경우 366). F는 해당 월의 이번 평일 발생 횟수를 계산합니다. 예를 들어, 두 번째 토요일은 2를 제공합니다.</string>
     <string name="filename_pattern_help_date_weekdays">E, EE 및 EEE는 짧은 요일 이름을 제공하고, EEEE는 전체 이름을, EEEEE는 가장 좁은 형식을 나타냅니다. Android에서 c는 동일한 너비의 독립형 요일 이름을 제공합니다. 월요일(1)부터 일요일(7)까지의 숫자로 u를 사용합니다.</string>
     <string name="filename_pattern_help_date_weeks">w는 연도의 주 수를 계산하고 W는 월의 주 수를 계산합니다. 로캘에 따라 주의 첫 번째 날과 첫 번째 주를 구성하는 일수가 결정됩니다. 매월 1주 이전의 날짜는 0주에 속할 수 있습니다. w와 함께 Y를 사용하세요. 새해가 가까운 주는 y가 동일하게 유지되는 경우에도 이전 또는 다음 해에 속할 수 있습니다.</string>
-    <string name="filename_pattern_help_date_seconds">m은 분을 제공하고 s는 초(0-59)를 제공합니다. Android에서 S는 10분의 1초, SS는 1/100초, SSS는 모두 3밀리초 자리를 제공합니다. 네 번째 S는 뒤에 0을 추가합니다. 숫자가 많아진다고 해서 시계의 정밀도가 높아지지는 않습니다.</string>
+    <string name="filename_pattern_help_date_seconds">m은 분을 제공하고 s는 초(0–59)를 제공합니다. Android에서 S는 10분의 1초, SS는 1/100초, SSS는 모두 3밀리초 자리를 제공합니다. 네 번째 S는 뒤에 0을 추가합니다. 숫자가 많아진다고 해서 시계의 정밀도가 높아지지는 않습니다.</string>
     <string name="filename_pattern_help_date_zone">z는 짧은 영역 이름을 제공하고 zzzz는 긴 영역 이름을 제공합니다. 이름을 사용할 수 없는 경우 Android에서는 GMT 오프셋을 표시합니다. 오프셋에는 적용되는 일광 절약 시간이 포함됩니다. Z, ZZ 및 ZZZ는 콜론 없이 시간과 분을 나타냅니다. Android에서 ZZZZ는 GMT와 콜론을 추가하는 반면 ZZZZZ는 콜론만 유지합니다.</string>
     <string name="filename_pattern_help_date_iso_zone">X는 부호와 전체 시간을 표시하며 오프셋 분은 삭제됩니다. XX에는 분이 포함되며 XXX는 콜론으로 구분됩니다. UTC에서는 세 문자 모두 Z를 제공합니다. 4개 이상의 X 문자는 유효하지 않습니다. 구역 필드는 기존 오프셋을 표시하고 시간을 원래 구역에 둡니다.</string>
     <string name="filename_pattern_default_date">기본 파일 이름 타임스탬프</string>

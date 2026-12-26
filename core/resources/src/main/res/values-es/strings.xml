@@ -118,8 +118,8 @@
     <string name="pick_images">Elegir imágenes</string>
     <string name="nothing_found_by_search">No se ha encontrado nada con tu consulta</string>
     <string name="dynamic_colors_sub">Si está habilitado, los colores de la aplicación se adaptarán a los colores del fondo de pantalla</string>
-    <string name="failed_to_save">Error al guardar %d imagen(es)</string>
-    <string name="failed_to_save_files">Error al guardar %d archivo(s)</string>
+    <string name="failed_to_save">Imágenes no guardadas: %d</string>
+    <string name="failed_to_save_files">Archivos no guardados: %d</string>
     <string name="primary">Primario</string>
     <string name="tertiary">Terciario</string>
     <string name="secondary">Secundario</string>
@@ -1955,20 +1955,20 @@
     <string name="model_repainter">Repara áreas dañadas o irregulares repintando artefactos y mejorando la consistencia de la imagen.</string>
     <string name="model_debandurh_fs_ultra_lite">Modelo de eliminación de bandas liviano que elimina las bandas de color con un costo de rendimiento mínimo.</string>
     <string name="model_jpeg_0_20" formatted="false">Optimiza imágenes con artefactos de compresión muy alta (calidad del 0 al 20 %) para mejorar la claridad.</string>
-    <string name="model_jpeg_20_40" formatted="false">Mejora las imágenes con artefactos de alta compresión (20-40% de calidad), restaurando detalles y reduciendo el ruido.</string>
-    <string name="model_jpeg_40_60" formatted="false">Mejora las imágenes con una compresión moderada (40-60% de calidad), equilibrando la nitidez y la suavidad.</string>
-    <string name="model_jpeg_60_80" formatted="false">Refina las imágenes con una ligera compresión (60-80 % de calidad) para mejorar los detalles y texturas sutiles.</string>
-    <string name="model_jpeg_80_100" formatted="false">Mejora ligeramente las imágenes casi sin pérdidas (80-100 % de calidad) y al mismo tiempo conserva el aspecto y los detalles naturales.</string>
+    <string name="model_jpeg_20_40" formatted="false">Mejora las imágenes con artefactos de alta compresión (20–40% de calidad), restaurando detalles y reduciendo el ruido.</string>
+    <string name="model_jpeg_40_60" formatted="false">Mejora las imágenes con una compresión moderada (40–60% de calidad), equilibrando la nitidez y la suavidad.</string>
+    <string name="model_jpeg_60_80" formatted="false">Refina las imágenes con una ligera compresión (60–80 % de calidad) para mejorar los detalles y texturas sutiles.</string>
+    <string name="model_jpeg_80_100" formatted="false">Mejora ligeramente las imágenes casi sin pérdidas (80–100 % de calidad) y al mismo tiempo conserva el aspecto y los detalles naturales.</string>
     <string name="model_spongecolor_lite">Colorización simple y rápida, dibujos animados, no es ideal.</string>
     <string name="model_deblr">Reduce ligeramente el desenfoque de la imagen, mejorando la nitidez sin introducir artefactos.</string>
     <string name="processing_channel">Operaciones de larga duración</string>
     <string name="processing_image">Procesando imagen</string>
     <string name="processing">Tratamiento</string>
-    <string name="model_artifacts_jpg_0_20">Elimina fuertes artefactos de compresión JPEG en imágenes de muy baja calidad (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Reduce fuertes artefactos JPEG en imágenes muy comprimidas (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Limpia artefactos JPEG moderados conservando los detalles de la imagen (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Refina los artefactos JPEG ligeros en imágenes de calidad bastante alta (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Reduce sutilmente pequeños artefactos JPEG en imágenes casi sin pérdidas (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Elimina fuertes artefactos de compresión JPEG en imágenes de muy baja calidad (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Reduce fuertes artefactos JPEG en imágenes muy comprimidas (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Limpia artefactos JPEG moderados conservando los detalles de la imagen (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Refina los artefactos JPEG ligeros en imágenes de calidad bastante alta (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Reduce sutilmente pequeños artefactos JPEG en imágenes casi sin pérdidas (80–100%).</string>
     <string name="model_redetail_v2">Mejora los detalles finos y las texturas, mejorando la nitidez percibida sin artefactos pesados.</string>
     <string name="processing_finished">Procesamiento terminado</string>
     <string name="processing_failed">Error de procesamiento</string>
@@ -2347,7 +2347,7 @@
     <string name="new_shader">Nuevo sombreador</string>
     <string name="shader_file">Archivo de sombreado</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d parámetros</string>
+    <string name="shader_params_count">Parámetros: %1$d</string>
     <string name="shader_source">Fuente de sombreado</string>
     <string name="shader_main_body_info">Escriba solo el cuerpo de void main(). Utilice textureCoordinate para las coordenadas UV y inputImageTexture como muestra de origen.</string>
     <string name="shader_helper_code">Funciones</string>
@@ -3237,7 +3237,7 @@
     <string name="data_saved">Datos guardados</string>
     <string name="top_format">formato superior</string>
     <string name="tools_used">Herramientas utilizadas</string>
-    <string name="tool_usage_subtitle">%1$d abre • %2$s</string>
+    <string name="tool_usage_subtitle">Veces que se ha abierto: %1$d • %2$s</string>
     <string name="no_usage_statistics">Aún no hay estadísticas de uso</string>
     <string name="no_usage_statistics_sub">Abra algunas herramientas y aparecerán aquí automáticamente.</string>
     <string name="usage_statistics_info">Sus estadísticas de uso se almacenan solo localmente en su dispositivo. ImageToolbox los usa solo para mostrar su actividad personal, herramientas favoritas e información sobre datos guardados.</string>
@@ -3781,9 +3781,9 @@
     <string name="select_all_except_best">Seleccionar todo excepto recomendado</string>
     <string name="no_duplicates_found">No se encontraron duplicados</string>
     <string name="no_duplicates_found_sub">Intente agregar más imágenes o aumentar la sensibilidad a la similitud</string>
-    <string name="duplicate_analysis_errors">No se pudieron leer %1$d imágenes</string>
+    <string name="duplicate_analysis_errors">Imágenes ilegibles: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s recuperable</string>
-    <string name="duplicate_groups_summary">%1$d grupos • %2$s recuperable</string>
+    <string name="duplicate_groups_summary">Grupos: %1$d • se pueden liberar %2$s</string>
     <string name="duplicate_selected_summary">%1$d seleccionado • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Esto no se puede deshacer. Es posible que Android le solicite que confirme la eliminación en un cuadro de diálogo del sistema.</string>
     <string name="not_found">Extraviado</string>
@@ -4020,8 +4020,8 @@
     <string name="exif_preset_privacy">Privacidad</string>
     <string name="exif_preset_location_only">Solo ubicación</string>
     <string name="exif_preset_keep_date_copyright">Mantener fechas y derechos de autor</string>
-    <string name="exif_tags_selected">%1$s • %2$d etiquetas</string>
-    <string name="exif_tag_count">%1$d etiquetas</string>
+    <string name="exif_tags_selected">%1$s • Etiquetas: %2$d</string>
+    <string name="exif_tag_count">Etiquetas: %1$d</string>
     <string name="duplicate_scan_mode">Modo de escaneo</string>
     <string name="duplicate_scan_exact_only">Sólo copias exactas</string>
     <string name="duplicate_scan_exact_and_similar">Exactos y similares</string>
@@ -4937,7 +4937,7 @@
     <string name="gmic_filter_blocks_3d">Bloques 3D</string>
     <string name="gmic_commands_info">Comandos y parámetros</string>
     <string name="gmic_commands_title">Comandos</string>
-    <string name="gmic_commands_count">%1$s · %2$d comandos</string>
+    <string name="gmic_commands_count">%1$s · Comandos: %2$d</string>
     <string name="gmic_parameters">Parámetros</string>
     <string name="gmic_default_value">Predeterminado: %1$s</string>
     <string name="gmic_value_range">Rango: %1$s…%2$s</string>
@@ -5155,7 +5155,7 @@
     <string name="compression_level">Nivel de compresión</string>
     <string name="archive_contents">Contenidos del archivo</string>
     <string name="archive_contents_sub">Ver y elegir archivos para extraer</string>
-    <string name="archive_files_selected">%1$d de %2$d archivos seleccionados</string>
+    <string name="archive_files_selected">Archivos seleccionados: %1$d de %2$d</string>
     <string name="archive_contains_no_files">El archivo no contiene archivos.</string>
     <string name="archive_contents_load_failed">No se pudo leer el contenido del archivo</string>
     <string name="select_all">Seleccionar todo</string>
@@ -5227,7 +5227,7 @@
     <string name="template_filters_count">Filtros: %1$d</string>
     <string name="template_copy_name">%1$s Copiar</string>
     <string name="delete_templates">Eliminar plantillas</string>
-    <string name="delete_templates_warning">¿Eliminar %1$d plantillas seleccionadas? Esto no se puede deshacer.</string>
+    <string name="delete_templates_warning">¿Eliminar las plantillas seleccionadas (%1$d)? Esto no se puede deshacer.</string>
     <string name="fractal_generation">Fractales</string>
     <string name="fractal_generation_sub">Crea y guarda imágenes fractales.</string>
     <string name="search_keywords_fractal_generation">fractal Mandelbrot Julia Barco en llamas Tricornio Multibrot Multicorn Búfalo celta Fénix Nova Newton Imán Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternion Generador de zoom profundo infinito 3D</string>
@@ -5388,7 +5388,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alfa Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">seno de mandelbrot</string>
-    <string name="fractal_formula_julia_sine">julia</string>
+    <string name="fractal_formula_julia_sine">Seno de Julia</string>
     <string name="fractal_formula_spider">Araña</string>
     <string name="fractal_formula_man_o_war">Hombre de guerra</string>
     <string name="fractal_formula_lambda">lambda</string>
@@ -5397,8 +5397,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">coseno de mandelbrot</string>
     <string name="fractal_formula_julia_cosine">coseno de julia</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot nació</string>
-    <string name="fractal_formula_julia_sinh">nacio julia</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Pluma</string>
     <string name="fractal_formula_cactus">Cactus</string>
     <string name="fractal_formula_zubieta">Puente</string>
@@ -5836,7 +5836,7 @@
     <string name="help_tip_multi_frame_fusion_title">Fusionar exposiciones, enfoque y movimiento</string>
     <string name="help_tip_multi_frame_fusion_subtitle">Combine una ráfaga con fusión de exposición, apilamiento de enfoque, eliminación de ruido o estelas de luz</string>
     <string name="help_tip_multi_frame_fusion_page_title">Preparar una serie compatible</string>
-    <string name="help_tip_multi_frame_fusion_description">Multi-frame Fusion combina de 2 a 12 fotografías de la misma escena. El modo de exposición equilibra fotogramas con diferente exposición, Focus elige regiones nítidas, Median suprime los detalles cambiantes y los modos de movimiento crean efectos de larga exposición o de estela.</string>
+    <string name="help_tip_multi_frame_fusion_description">La fusión de cuadros múltiples combina de 2 a 12 fotografías de la misma escena. El modo de exposición equilibra las diferencias de luminosidad, el de enfoque selecciona las zonas nítidas y el de mediana elimina los detalles que cambian entre tomas. Los modos de movimiento crean efectos de larga exposición o estelas.</string>
     <string name="help_tip_multi_frame_fusion_step_1">Elija imágenes con encuadres similares. Mantenga la cámara fija; Los grandes cambios de puntos de vista y el paralaje son difíciles de alinear.</string>
     <string name="help_tip_multi_frame_fusion_step_2">Habilite la alineación para pequeños cambios de cámara. Recortar para superponer elimina los bordes que no comparten todos los marcos alineados.</string>
     <string name="help_tip_multi_frame_fusion_step_3">Elija el modo para la serie fuente: los intervalos de exposición, el enfoque desplazado, una ráfaga estable o luces en movimiento necesitan un procesamiento diferente.</string>
@@ -5965,7 +5965,7 @@
     <string name="help_tip_drawing_notes_title">Texto y anotaciones</string>
     <string name="help_tip_drawing_notes_description">Elija la fuente en la herramienta de texto. Cambiar la fuente de la aplicación deja las letras de la imagen sin cambios.</string>
     <string name="help_tip_drawing_workflow_step_1">Elija el modo de dibujo y comience con un ancho de línea apropiado para las dimensiones de la imagen original. Inspeccione la marca después de alejar el zoom.</string>
-    <string name="help_tip_drawing_workflow_arrow">Escala de longitud de cabeza cambia la punta de flecha sin mover ninguno de los puntos finales. Para una línea de dimensión, elija una flecha doble. Para una línea discontinua, configure el Tamaño del guión y el Tamaño del espacio por separado.</string>
+    <string name="help_tip_drawing_workflow_arrow">La escala de la punta de la flecha cambia su longitud sin mover los extremos. Para una línea de cota, elija una flecha doble. Para una línea discontinua, ajuste por separado la longitud del trazo y el espacio entre trazos.</string>
     <string name="help_tip_drawing_workflow_shape">Para un polígono regular, Vértices establece el número de esquinas. Para una estrella, reduzca la relación del radio interior para alargar las puntas. Utilice la versión delineada para dejar el centro visible.</string>
     <string name="help_tip_drawing_brushes">Utilice Lápiz para líneas sólidas, Resaltador para marcas translúcidas o Neón para darle brillo. Elija Imagen para pintar con una imagen o Filtro para aplicar un efecto a lo largo del trazo.</string>
     <string name="help_tip_drawing_paths">Para un trazo a mano alzada, elija Dibujo libre. Para Spray, configure Densidad y pruebe con Partículas cuadradas. El relleno de inundación colorea un área conectada. Lasso rellena la forma que trazas.</string>
@@ -7934,7 +7934,7 @@
     <string name="help_tip_model_english">Elija inglés para ver una página completamente en inglés. Si los nombres extranjeros pierden su acento, pruebe con el latín.</string>
     <string name="help_tip_model_cyrillic">Elija cirílico para textos como búlgaro o serbio escritos en cirílico. Verifique las letras específicas del idioma en el resultado.</string>
     <string name="help_tip_model_arabic">Elija árabe para la escritura árabe. Verifique el orden de lectura cuando una línea de derecha a izquierda contenga números o palabras latinas.</string>
-    <string name="help_tip_model_devanagari">Elija Devanagari para hindi o marathi escrito en este guión. Mantenga intacta la línea horizontal que cruza la parte superior de las letras.</string>
+    <string name="help_tip_model_devanagari">Elija Devanagari para textos en hindi o maratí escritos en este sistema de escritura. Mantenga intacta la línea horizontal que une las letras por arriba.</string>
     <string name="help_tip_model_tamil">Elija tamil para la escritura tamil. Amplíe el resultado y compruebe los signos vocales a ambos lados de las consonantes.</string>
     <string name="help_tip_model_telugu">Utilice Telugu para la escritura Telugu. Mantenga toda la altura de la línea para que los signos debajo de las letras permanezcan visibles.</string>
     <string name="help_tip_depth_effects_page_2_title">Modelos de profundidad y mapas personalizados.</string>
@@ -8008,19 +8008,19 @@
     <string name="help_tip_format_imagequant_step_3">Elija PNG Lossless u OxiPNG para obtener una salida de píxeles exactos y conserve el original antes de cuantificar.</string>
     <string name="help_tip_format_webp_title">WebP con pérdida/sin pérdida</string>
     <string name="help_tip_format_webp_subtitle">Imágenes estáticas compactas, alfa y un flujo de trabajo de animación independiente</string>
-    <string name="help_tip_format_webp_description">WebP admite imágenes con y sin pérdida con transparencia. Lossy WebP utiliza una calidad de 0 a 100 para intercambiar detalles por tamaño. En el modo Lossless, el control 0-100 es el esfuerzo de compresión: los píxeles permanecen sin pérdidas y más trabajo puede reducir el tamaño. Se puede conservar el EXIF compatible. La conversión de formato normal escribe un WebP estático; Las herramientas WebP crean, extraen, fusionan y convierten animaciones con controles de bucle y sincronización de fotogramas.</string>
+    <string name="help_tip_format_webp_description">WebP admite imágenes con y sin pérdida con transparencia. Lossy WebP utiliza una calidad de 0 a 100 para intercambiar detalles por tamaño. En el modo Lossless, el control 0–100 es el esfuerzo de compresión: los píxeles permanecen sin pérdidas y más trabajo puede reducir el tamaño. Se puede conservar el EXIF compatible. La conversión de formato normal escribe un WebP estático; Las herramientas WebP crean, extraen, fusionan y convierten animaciones con controles de bucle y sincronización de fotogramas.</string>
     <string name="help_tip_format_webp_step_1">Utilice Lossless para recursos transparentes y nítidos y compare Lossy para fotos o vistas previas más pequeñas.</string>
     <string name="help_tip_format_webp_step_2">Verifique los bordes parcialmente transparentes después de la exportación y desactive el relleno de fondo cuando deba permanecer el alfa.</string>
     <string name="help_tip_format_webp_step_3">Utilice herramientas WebP para imágenes en movimiento; La conversión de un fotograma mostrado con una herramienta estática no conserva la animación completa.</string>
     <string name="help_tip_format_avif_title">AVIF/AV1</string>
     <string name="help_tip_format_avif_subtitle">Compresión moderna con controles de croma y esfuerzo.</string>
-    <string name="help_tip_format_avif_description">Las opciones de AV1 crean imágenes .avif en modo sin pérdidas o con pérdida. Apoyan la transparencia y la retención de metadatos admitidos. La calidad con pérdida varía de 1 a 100; El esfuerzo 0-2 controla el trabajo de codificación. La configuración de croma afecta los detalles del color: 4:2:0 es compacto, 4:4:4 mantiene más información de color espacial y monocromo elimina el color. La codificación del contenido de la pantalla está disponible para AV1. La compatibilidad con formatos modernos varía según las aplicaciones receptoras.</string>
+    <string name="help_tip_format_avif_description">Las opciones de AV1 crean imágenes .avif en modo sin pérdidas o con pérdida. Apoyan la transparencia y la retención de metadatos admitidos. La calidad con pérdida varía de 1 a 100; El esfuerzo 0–3 controla el trabajo de codificación. La configuración de croma afecta los detalles del color: 4:2:0 es compacto, 4:4:4 mantiene más información de color espacial y monocromo elimina el color. La codificación del contenido de la pantalla está disponible para AV1. La compatibilidad con formatos modernos varía según las aplicaciones receptoras.</string>
     <string name="help_tip_format_avif_step_1">Compare 4:4:4 para texto en color y bordes de interfaz de usuario nítidos; Inspeccione el resultado en lugar de elegir solo por la calidad.</string>
     <string name="help_tip_format_avif_step_2">Para trabajar con píxeles exactos, elija Lossless y un modo de croma apropiado; El submuestreo de croma puede descartar detalles de color.</string>
     <string name="help_tip_format_avif_step_3">Abra una muestra en la aplicación de destino antes de convertir un lote grande, especialmente cuando utilice configuraciones alfa o croma inusuales.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Codificación AVIF alternativa con compatibilidad limitada</string>
-    <string name="help_tip_format_av2_description">Las opciones de AV2 utilizan un códec diferente dentro de un contenedor .avif. La extensión por sí sola no los hace compatibles con los decodificadores AV1. Están disponibles modos con y sin pérdidas, con manejo de metadatos alfa y compatible. Se exponen la calidad 1 a 100, el esfuerzo 0 a 2 y los controles de croma. El interruptor de codificación de contenido de pantalla AV1 no se aplica a AV2. Elija este modo cuando pueda verificar el decodificador receptor.</string>
+    <string name="help_tip_format_av2_description">Las opciones de AV2 utilizan un códec diferente dentro de un contenedor .avif. La extensión por sí sola no los hace compatibles con los decodificadores AV1. Están disponibles modos con y sin pérdidas, con manejo de metadatos alfa y compatible. Se exponen la calidad 1 a 100, el esfuerzo 0 a 3 y los controles de croma. El interruptor de codificación de contenido de pantalla AV1 no se aplica a AV2. Elija este modo cuando pueda verificar el decodificador receptor.</string>
     <string name="help_tip_format_av2_step_1">Pruebe un archivo AV2 exportado en el destino real; La reproducción exitosa de AVIF/AV1 no establece la compatibilidad con AV2.</string>
     <string name="help_tip_format_av2_step_2">Compare el tamaño, el tiempo de codificación y el detalle de los bordes con AV1 en las mismas dimensiones.</string>
     <string name="help_tip_format_av2_step_3">Guarde una copia AV1, JPEG o PNG para los destinatarios cuyo software no pueda decodificar AV2.</string>
@@ -8628,7 +8628,7 @@
     <string name="collage_style_summary">Fotos: %1$d · Espaciado: %2$d · Márgenes: %3$d · Esquinas: %4$d</string>
     <string name="collage_style_apply_full">Aplicar todo</string>
     <string name="collage_style_apply_full_sub">Restaure el diseño, las posiciones de los divisores y el estilo de las fotografías.</string>
-    <string name="collage_style_apply_layout_unavailable">Requiere %1$d fotos; tu collage tiene %2$d. Aún puedes aplicar el estilo a continuación.</string>
+    <string name="collage_style_apply_layout_unavailable">Fotos requeridas: %1$d. Tu collage tiene %2$d. Aún puedes aplicar el estilo a continuación.</string>
     <string name="collage_style_apply_appearance">Solo estilo</string>
     <string name="collage_style_apply_appearance_sub">Mantenga el diseño actual. Aplique la configuración de apariencia y fotografía por orden de espacio.</string>
     <string name="gallery_style_selection">Selección estilo galería</string>
@@ -8726,7 +8726,7 @@
     <string name="arcade_reset_statistics_sub">Se borrarán los recuentos de rondas, las puntuaciones más altas y las últimas fechas jugadas.</string>
     <string name="arcade_rounds_started">Rondas iniciadas</string>
     <string name="arcade_rounds_finished">Rondas terminadas</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d rondas</string>
+    <string name="arcade_rounds_subtitle">Rondas: %1$d/%2$d</string>
     <string name="arcade_return">Devolver</string>
     <string name="arcade_templeescape">Escape del templo</string>
     <string name="arcade_templeescape_sub">Desliza el dedo para correr de pared en pared y sube hasta la salida antes de que la lava te atrape. Esquiva picos y guardianes, recoge reliquias y usa escudos para sobrevivir a un golpe.</string>
@@ -8915,7 +8915,7 @@
     <string name="texture_asanoha">Buena suerte</string>
     <string name="texture_houndstooth">pata de gallo</string>
     <string name="texture_jigsaw">Rompecabezas</string>
-    <string name="texture_tree_bark">corteza de arbol</string>
+    <string name="texture_tree_bark">Corteza de árbol</string>
     <string name="texture_pine_cone">Cono de pino</string>
     <string name="texture_zebra_stripes">Rayas de cebra</string>
     <string name="texture_leopard_spots">Manchas de leopardo</string>
@@ -9011,7 +9011,7 @@
     <string name="font_group_outline">De contorno</string>
     <string name="font_group_techno">tecno</string>
     <string name="font_pack">Fuentes descargables</string>
-    <string name="font_pack_installed">Instaladas · %1$d fuentes</string>
+    <string name="font_pack_installed">Instalado · Fuentes: %1$d</string>
     <string name="delete_font_pack_sub">¿Eliminar la colección de fuentes descargada? Puedes volver a descargarla en cualquier momento.</string>
     <string name="font_pack_sub">%1$d fuentes · %2$s\nFuentes variables, pixeladas, de color y multilingües</string>
     <string name="font_script_latin">latín</string>
@@ -9102,8 +9102,8 @@
     <string name="filename_pattern_help_date_zone">z da un nombre de zona corto y zzzz uno largo. Si el nombre no está disponible, Android muestra la diferencia GMT. La compensación incluye el horario de verano cuando esté vigente. Z, ZZ y ZZZ indican horas y minutos sin dos puntos. En Android, ZZZZ agrega GMT y dos puntos, mientras que ZZZZZ mantiene solo los dos puntos.</string>
     <string name="filename_pattern_help_date_iso_zone">X muestra el signo y las horas completas, eliminando los minutos compensados. XX incluye minutos y XXX los separa con dos puntos. En UTC los tres dan Z. Cuatro o más letras X no son válidas. Un campo de zona muestra el desplazamiento existente y deja la hora en su zona original.</string>
     <string name="filename_pattern_default_date">Marca de tiempo predeterminada del nombre de archivo</string>
-    <string name="filename_pattern_help_default_date">Al guardar, habilite Agregar marca de tiempo para incluir una fecha. Sin llaves, \\d da milisegundos desde la época de Unix. Active la marca de tiempo formateada para aaaa-MM-dd_HH-mm-ss seguida de un guión bajo y cuatro dígitos aleatorios. En Batch Rename, \\d formatea la fuente de fecha seleccionada como se muestra a continuación.</string>
-    <string name="filename_pattern_help_date_literals">Las letras latinas sin comillas están reservadas para campos y distinguen entre mayúsculas y minúsculas. Coloque palabras o letras fijas como T entre comillas simples. Dos comillas simples imprimen un apóstrofe. Los espacios, dígitos y separadores como un guión o un punto se copian tal como están escritos. Una letra de campo desconocida o una cita sin cerrar hacen que la aplicación utilice el tiempo actual de Unix en milisegundos.</string>
+    <string name="filename_pattern_help_default_date">Al guardar, habilite Agregar marca de tiempo para incluir una fecha. Sin llaves, \\d da milisegundos desde la época de Unix. Active la marca de tiempo formateada para yyyy-MM-dd_HH-mm-ss seguida de un guion bajo y cuatro dígitos aleatorios. En Batch Rename, \\d formatea la fuente de fecha seleccionada como se muestra a continuación.</string>
+    <string name="filename_pattern_help_date_literals">Las letras latinas sin comillas están reservadas para campos y distinguen entre mayúsculas y minúsculas. Coloque palabras o letras fijas como T entre comillas simples. Dos comillas simples imprimen un apóstrofe. Los espacios, dígitos y separadores como un guion o un punto se copian tal como están escritos. Una letra de campo desconocida o una cita sin cerrar hacen que la aplicación utilice el tiempo actual de Unix en milisegundos.</string>
     <string name="geometry_pattern_description">Relación de aspecto, orientación o megapíxeles, según el ancho y alto de la imagen.</string>
     <string name="texture_ember_veil">Velo de ascuas</string>
     <string name="texture_polar_mist">Niebla polar</string>
@@ -10106,7 +10106,7 @@
     <string name="help_tip_compression_lpips">Active LPIPS antes de ejecutar la comparación. Entre archivos de tamaño similar, una puntuación LPIPS más baja significa que el resultado se parece más al original. Verifique el texto pequeño y las líneas finas en la vista previa.</string>
     <string name="help_tip_code_preview_history">Utilice Deshacer y Rehacer para comparar los cambios con la vista previa.</string>
     <string name="help_tip_color_tools_export">Expanda las armonías de colores o la mezcla y toque el botón exportar. Elija un formato de paleta y guarde el archivo, o toque Copiar para obtener los valores HEX.</string>
-    <string name="help_tip_drawing_gradient_lines">Para dibujar una línea discontinua multicolor, elija un degradado para el trazo y seleccione Discontinuo o Punto discontinuo en los estilos de línea. Para Discontinuo, ajuste el tamaño del guión.</string>
+    <string name="help_tip_drawing_gradient_lines">Para dibujar una línea discontinua multicolor, elija un degradado para el trazo y seleccione un estilo de guiones o de punto y raya. Si elige guiones, ajuste la longitud del trazo.</string>
     <string name="help_tip_drawing_gradient_mirror">La longitud del degradado establece la distancia a la que cambian los colores. Active Mirror para invertir los colores en cada dos pasadas.</string>
     <string name="help_tip_markup_layer_handles">Seleccione una capa y arrastre sus controladores para cambiar su tamaño o rotarla. Arrastre dentro de la capa para moverla.</string>
     <string name="help_tip_markup_text_spacing">Para una capa de texto, ajuste el espaciado entre letras, entre palabras y entre líneas. Utilice Justificar para alinear un párrafo con ambos bordes del cuadro de texto.</string>

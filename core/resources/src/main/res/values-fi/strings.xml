@@ -118,8 +118,8 @@
     <string name="nothing_found_by_search">Kyselysi ei tuottanut tulosta</string>
     <string name="search_here">Etsi täältä</string>
     <string name="dynamic_colors_sub">Jos käytössä, sovelluksen värit mukautuvat taustakuvan väriin</string>
-    <string name="failed_to_save">%d tallentaminen epäonnistui</string>
-    <string name="failed_to_save_files">%d tiedoston tallentaminen epäonnistui</string>
+    <string name="failed_to_save">Kuvia ei tallennettu: %d</string>
+    <string name="failed_to_save_files">Tiedostoja ei tallennettu: %d</string>
     <string name="email">Sähköpostiosoite</string>
     <string name="primary">Ensisijainen</string>
     <string name="tertiary">Kolmannen asteen</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">Hellävarainen tasainen kohinan sävytys hienovaraisen koostumuksen ja sileän ulkonäön saavuttamiseksi.</string>
     <string name="model_repainter">Korjaa vaurioituneet tai epätasaiset alueet maalaamalla esineitä uudelleen ja parantamalla kuvan yhtenäisyyttä.</string>
     <string name="model_debandurh_fs_ultra_lite">Kevyt kaistanpoistomalli, joka poistaa värijuovat minimaalisilla suorituskustannuksilla.</string>
-    <string name="model_jpeg_0_20" formatted="false">Optimoi kuvat, joissa on erittäin korkea pakkausvirhe (0-20 % laatu) selkeyden parantamiseksi.</string>
-    <string name="model_jpeg_20_40" formatted="false">Parantaa kuvia korkean pakkauksen artefakteilla (20-40 % laatu), palauttaa yksityiskohtia ja vähentää kohinaa.</string>
-    <string name="model_jpeg_40_60" formatted="false">Parantaa kuvia kohtuullisella pakkauksella (laatu 40-60 %) ja tasapainottaa terävyyttä ja tasaisuutta.</string>
-    <string name="model_jpeg_60_80" formatted="false">Tarkoittaa kuvia kevyellä pakkauksella (60-80 % laatu) parantaakseen hienovaraisia yksityiskohtia ja tekstuureja.</string>
-    <string name="model_jpeg_80_100" formatted="false">Parantaa hieman lähes häviöttömiä kuvia (80-100 % laatu) säilyttäen samalla luonnollisen ilmeen ja yksityiskohdat.</string>
+    <string name="model_jpeg_0_20" formatted="false">Optimoi kuvat, joissa on erittäin korkea pakkausvirhe (0–20 % laatu) selkeyden parantamiseksi.</string>
+    <string name="model_jpeg_20_40" formatted="false">Parantaa kuvia korkean pakkauksen artefakteilla (20–40 % laatu), palauttaa yksityiskohtia ja vähentää kohinaa.</string>
+    <string name="model_jpeg_40_60" formatted="false">Parantaa kuvia kohtuullisella pakkauksella (laatu 40–60 %) ja tasapainottaa terävyyttä ja tasaisuutta.</string>
+    <string name="model_jpeg_60_80" formatted="false">Tarkoittaa kuvia kevyellä pakkauksella (60–80 % laatu) parantaakseen hienovaraisia yksityiskohtia ja tekstuureja.</string>
+    <string name="model_jpeg_80_100" formatted="false">Parantaa hieman lähes häviöttömiä kuvia (80–100 % laatu) säilyttäen samalla luonnollisen ilmeen ja yksityiskohdat.</string>
     <string name="model_spongecolor_lite">Yksinkertainen ja nopea väritys, sarjakuvia, ei ihanteellinen</string>
     <string name="model_deblr">Vähentää hieman kuvan epäterävyyttä ja parantaa terävyyttä ilman artefakteja.</string>
     <string name="processing_channel">Pitkät toiminnot</string>
     <string name="processing_image">Käsitellään kuvaa</string>
     <string name="processing">Käsittely</string>
-    <string name="model_artifacts_jpg_0_20">Poistaa raskaat JPEG-pakkausartefaktit erittäin huonolaatuisista kuvista (0-20 %).</string>
-    <string name="model_artifacts_jpg_20_40">Vähentää vahvoja JPEG-artefakteja erittäin pakatuissa kuvissa (20-40 %).</string>
-    <string name="model_artifacts_jpg_40_60">Puhdistaa kohtalaiset JPEG-artefaktit säilyttäen samalla kuvan yksityiskohdat (40-60 %).</string>
-    <string name="model_artifacts_jpg_60_80">Tarkoittaa kevyitä JPEG-artefakteja melko korkealaatuisissa kuvissa (60-80 %).</string>
-    <string name="model_artifacts_jpg_80_100">Vähentää hienovaraisesti pieniä JPEG-virheitä lähes häviöttömissä kuvissa (80-100 %).</string>
+    <string name="model_artifacts_jpg_0_20">Poistaa raskaat JPEG-pakkausartefaktit erittäin huonolaatuisista kuvista (0–20 %).</string>
+    <string name="model_artifacts_jpg_20_40">Vähentää vahvoja JPEG-artefakteja erittäin pakatuissa kuvissa (20–40 %).</string>
+    <string name="model_artifacts_jpg_40_60">Puhdistaa kohtalaiset JPEG-artefaktit säilyttäen samalla kuvan yksityiskohdat (40–60 %).</string>
+    <string name="model_artifacts_jpg_60_80">Tarkoittaa kevyitä JPEG-artefakteja melko korkealaatuisissa kuvissa (60–80 %).</string>
+    <string name="model_artifacts_jpg_80_100">Vähentää hienovaraisesti pieniä JPEG-virheitä lähes häviöttömissä kuvissa (80–100 %).</string>
     <string name="model_redetail_v2">Korostaa hienoja yksityiskohtia ja tekstuureja parantaen havaittua terävyyttä ilman raskaita esineitä.</string>
     <string name="processing_finished">Käsittely valmis</string>
     <string name="processing_failed">Käsittely epäonnistui</string>
@@ -2346,7 +2346,7 @@
     <string name="new_shader">Uusi varjostin</string>
     <string name="shader_file">Shader-tiedosto</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d parametreja</string>
+    <string name="shader_params_count">Parametrit: %1$d</string>
     <string name="shader_source">Varjostimen lähde</string>
     <string name="shader_main_body_info">Kirjoita vain void main() -teksti. Käytä textureCoordinatea UV-koordinaateille ja inputImageTexture lähdenäytteenottimena.</string>
     <string name="shader_helper_code">Toiminnot</string>
@@ -3236,7 +3236,7 @@
     <string name="data_saved">Tiedot tallennettu</string>
     <string name="top_format">Huippumuoto</string>
     <string name="tools_used">Käytetyt työkalut</string>
-    <string name="tool_usage_subtitle">%1$d avautuu • %2$s</string>
+    <string name="tool_usage_subtitle">Avauskerrat: %1$d • %2$s</string>
     <string name="no_usage_statistics">Ei vielä käyttötilastoja</string>
     <string name="no_usage_statistics_sub">Avaa muutama työkalu, niin ne näkyvät täällä automaattisesti</string>
     <string name="usage_statistics_info">Käyttötilastot tallennetaan vain paikallisesti laitteellesi. ImageToolbox käyttää niitä vain näyttääkseen henkilökohtaisen toimintasi, suosikkityökalusi ja tallennetut tiedot</string>
@@ -3780,9 +3780,9 @@
     <string name="select_all_except_best">Valitse kaikki paitsi suositellut</string>
     <string name="no_duplicates_found">Kopioita ei löytynyt</string>
     <string name="no_duplicates_found_sub">Yritä lisätä kuvia tai lisätä samankaltaisuusherkkyyttä</string>
-    <string name="duplicate_analysis_errors">Ei voitu lukea %1$d kuvaa</string>
+    <string name="duplicate_analysis_errors">Lukemattomat kuvat: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s palautettavissa</string>
-    <string name="duplicate_groups_summary">%1$d ryhmät • %2$s palautettavissa</string>
+    <string name="duplicate_groups_summary">Ryhmät: %1$d • vapautettavissa %2$s</string>
     <string name="duplicate_selected_summary">%1$d valittu • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Tätä ei voi kumota. Android voi pyytää sinua vahvistamaan poiston järjestelmävalintaikkunassa.</string>
     <string name="not_found">Ei löydy</string>
@@ -4019,8 +4019,8 @@
     <string name="exif_preset_privacy">Yksityisyys</string>
     <string name="exif_preset_location_only">Vain sijainti</string>
     <string name="exif_preset_keep_date_copyright">Pidä päivämäärät ja tekijänoikeudet</string>
-    <string name="exif_tags_selected">%1$s • %2$d -tunnisteet</string>
-    <string name="exif_tag_count">%1$d tunnistetta</string>
+    <string name="exif_tags_selected">%1$s • Tunnisteet: %2$d</string>
+    <string name="exif_tag_count">Tunnisteet: %1$d</string>
     <string name="duplicate_scan_mode">Skannaustila</string>
     <string name="duplicate_scan_exact_only">Vain tarkat kopiot</string>
     <string name="duplicate_scan_exact_and_similar">Tarkkaa ja vastaavaa</string>
@@ -4936,7 +4936,7 @@
     <string name="gmic_filter_blocks_3d">3D-lohkot</string>
     <string name="gmic_commands_info">Komennot ja parametrit</string>
     <string name="gmic_commands_title">komennot</string>
-    <string name="gmic_commands_count">%1$s · %2$d komennot</string>
+    <string name="gmic_commands_count">%1$s · Komennot: %2$d</string>
     <string name="gmic_parameters">Parametrit</string>
     <string name="gmic_default_value">Oletus: %1$s</string>
     <string name="gmic_value_range">Alue: %1$s…%2$s</string>
@@ -5154,7 +5154,7 @@
     <string name="compression_level">Pakkaustaso</string>
     <string name="archive_contents">Arkiston sisältö</string>
     <string name="archive_contents_sub">Tarkastele ja valitse purettavia tiedostoja</string>
-    <string name="archive_files_selected">%1$d / %2$d tiedostoa valittu</string>
+    <string name="archive_files_selected">Valitut tiedostot: %1$d / %2$d</string>
     <string name="archive_contains_no_files">Arkisto ei sisällä tiedostoja</string>
     <string name="archive_contents_load_failed">Arkiston sisältöä ei voitu lukea</string>
     <string name="select_all">Valitse kaikki</string>
@@ -5226,7 +5226,7 @@
     <string name="template_filters_count">Suodattimet: %1$d</string>
     <string name="template_copy_name">%1$s Kopioi</string>
     <string name="delete_templates">Poista mallit</string>
-    <string name="delete_templates_warning">Poistetaanko %1$d valittua mallia? Tätä ei voi kumota.</string>
+    <string name="delete_templates_warning">Poistetaanko valitut mallit (%1$d)? Tätä ei voi kumota.</string>
     <string name="fractal_generation">Fraktaaleja</string>
     <string name="fractal_generation_sub">Luo ja tallenna fraktaalikuvia</string>
     <string name="search_keywords_fractal_generation">fraktaali Mandelbrot Julia Burning Ship Tricorn Multibrot Multicorn Celtic Buffalo Phoenix Nova Newton Magneetti Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternion 3D ääretön syväzoomausgeneraattori</string>
@@ -5387,7 +5387,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alfa Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Mandelbrotin sini</string>
-    <string name="fractal_formula_julia_sine">Julian</string>
+    <string name="fractal_formula_julia_sine">Julia sin</string>
     <string name="fractal_formula_spider">Hämähäkki</string>
     <string name="fractal_formula_man_o_war">Mies-o\'-Sota</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5396,8 +5396,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Mandelbrotin kosini</string>
     <string name="fractal_formula_julia_cosine">Julia kosini</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot syntyi</string>
-    <string name="fractal_formula_julia_sinh">Julia syntyi</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Sulka</string>
     <string name="fractal_formula_cactus">Kaktus</string>
     <string name="fractal_formula_zubieta">Silta</string>
@@ -6416,7 +6416,7 @@
     <string name="help_tip_setting_corners_size_step_1">Valitse ensin Muodot ja siirrä sitten kulmien kokoa sen 0–2 välillä.</string>
     <string name="help_tip_setting_corners_size_step_2">Tarkista kortit ja painikkeet löytääksesi mukavat ääriviivat; käytä kuvankäsittelytyökalua viedyn kuvan pyöristämiseen.</string>
     <string name="help_tip_setting_shape_by_interaction_throttle_description">Kaasu muuttaa sitä, kuinka nopeasti vuorovaikutuksesta johtuvat muodonmuutokset voivat toistua.</string>
-    <string name="help_tip_setting_shape_by_interaction_throttle_step_1">Säädä Corners Animation Throttle 0 - 500 ms.</string>
+    <string name="help_tip_setting_shape_by_interaction_throttle_step_1">Säädä Corners Animation Throttle 0–500 ms.</string>
     <string name="help_tip_setting_shape_by_interaction_throttle_step_2">Kokeile toistuvia napautuksia säätimissä: pidennä väliä, jos muodonmuutos tuntuu liian tiheältä, tai lyhennä sitä nopeuttaaksesi reaktioita.</string>
     <string name="help_tip_setting_fling_type_description">Heittokäyttäytyminen ohjaa sitä, kuinka luettelot jatkavat liikkumista pyyhkäisyn jälkeen.</string>
     <string name="help_tip_setting_fling_type_step_1">Avaa Fling Type ja valitse jokin käytettävissä olevista toiminnoista.</string>
@@ -6425,7 +6425,7 @@
     <string name="help_tip_setting_overscroll_type_step_1">Avaa Asetukset → Asettelu → Ylivieritystehoste. Valitse tehoste, kuten Spring, Glow tai Zoom Out, ja kokeile sitä vetämällä luettelon reunan ohi.</string>
     <string name="help_tip_setting_overscroll_type_step_2">Oletus valitsee tehosteen Android-version ja sovelluksen taustan perusteella. Valitse Ei käytössä lopettaaksesi vierityksen reunassa.</string>
     <string name="help_tip_setting_drag_handle_width_description">Leveysliukusäädin muuttaa vedettävien arkkien käyttämää kahvaa.</string>
-    <string name="help_tip_setting_drag_handle_width_step_1">Siirrä vetokahvan leveyttä välillä 0 - 128 dp.</string>
+    <string name="help_tip_setting_drag_handle_width_step_1">Siirrä vetokahvan leveyttä välillä 0–128 dp.</string>
     <string name="help_tip_setting_drag_handle_width_step_2">Avaa vaihtoehto-arkki ja tarkista tulos. Käytä Sheet-eleitä erikseen salliaksesi tai estääksesi vedämisen.</string>
     <string name="help_tip_setting_dialog_position_description">Valintaikkunat voidaan sijoittaa paikkoihin, joissa ne on helpompi tavoittaa näytölläsi.</string>
     <string name="help_tip_setting_dialog_position_step_1">Avaa valintaikkunan sijainti ja valitse sijainti esikatseluikkunassa.</string>
@@ -6639,7 +6639,7 @@
     <string name="help_tip_setting_emoji_step_2">Valitse ei-emoji-kohde piilottaaksesi koristeen; laskenta- ja animaatiosäätimet tulevat saataville, kun emoji valitaan.</string>
     <string name="help_tip_setting_emojis_count_description">Emojien määrä määrittää, kuinka monta koristeellista emojia näkyy yhdessä käyttöliittymässä.</string>
     <string name="help_tip_setting_emojis_count_step_1">Valitse ensin emoji, jotta lukumäärän säädin on käytettävissä.</string>
-    <string name="help_tip_setting_emojis_count_step_2">Valitse luku väliltä 1-5; tämä muuttaa käyttöliittymän sisustusta sen sijaan, että lisäisi emojia vietyihin kuviin.</string>
+    <string name="help_tip_setting_emojis_count_step_2">Valitse luku väliltä 1–5; tämä muuttaa käyttöliittymän sisustusta sen sijaan, että lisäisi emojia vietyihin kuviin.</string>
     <string name="help_tip_setting_use_animated_emojis_description">Animoitu emoji käyttää valitun koristeen animoitua muunnelmaa, kun sellainen on saatavilla.</string>
     <string name="help_tip_setting_use_animated_emojis_step_1">Valitse emoji ja ota sitten animoidut emojit käyttöön.</string>
     <string name="help_tip_setting_use_animated_emojis_step_2">Poista kytkin käytöstä staattista koristelua varten; Joillakin hymiöillä ei välttämättä ole animoitua muunnelmaa.</string>
@@ -6700,7 +6700,7 @@
     <string name="help_tip_setting_raw_highlight_preservation_step_2">Vertaa sitä yhdessä Exposure Compensation -toimintoon samalla RAW:lla; tämä säädin on erillinen Highlight Recovery -tilasta.</string>
     <string name="help_tip_setting_raw_auto_brightness_description">Automaattinen kirkkaus antaa RAW-kehityksen valita kirkkauden; sen sammuttaminen paljastaa manuaalisen kertoimen.</string>
     <string name="help_tip_setting_raw_auto_brightness_step_1">Poista Embedded Preview käytöstä ja ota automaattinen kirkkaus käyttöön automaattista säätöä varten.</string>
-    <string name="help_tip_setting_raw_auto_brightness_step_2">Sammuta se asettaaksesi kirkkausarvoksi 0,1 - 4; vertaa tulosta ennen kuin käytät muita valotuskorjauksia.</string>
+    <string name="help_tip_setting_raw_auto_brightness_step_2">Sammuta se asettaaksesi kirkkausarvoksi 0,1–4; vertaa tulosta ennen kuin käytät muita valotuskorjauksia.</string>
     <string name="help_tip_setting_raw_demosaic_quality_description">Demosaicining valitsee algoritmin, joka rekonstruoi värit RAW-anturinäytteistä.</string>
     <string name="help_tip_setting_raw_demosaic_quality_step_1">Poista Embedded Preview käytöstä ja valitse sitten Linear, VNG, PPG, AHD, DCB, DHT tai AAHD Demosaic Quality -kohdassa.</string>
     <string name="help_tip_setting_raw_demosaic_quality_step_2">Vertaa kamerasi tiedostojen hienoja reunoja, värivirheitä ja käsittelyaikaa. Valitse kuviisi sopiva tulos sen sijaan, että käsittelet luetteloa tiedostolaatuprosentteina.</string>
@@ -7986,19 +7986,19 @@
     <string name="help_tip_format_webp_step_3">Käytä WebP-työkaluja liikkuviin kuviin; näytetyn kehyksen muuntaminen staattisella työkalulla ei säilytä koko animaatiota.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Moderni pakkaus kroma- ja voimasäätimillä</string>
-    <string name="help_tip_format_avif_description">AV1-vaihtoehdot luovat .avif-kuvia häviöttömässä tai häviöttömässä tilassa. Ne tukevat läpinäkyvyyttä ja tuettujen metatietojen säilyttämistä. Häviöllinen laatu vaihtelee välillä 1-100; ponnistus 0–2 ohjaa koodaustyötä. Kroma-asetukset vaikuttavat värien yksityiskohtiin: 4:2:0 on kompakti, 4:4:4 säilyttää enemmän spatiaalisia väritietoja ja yksivärinen poistaa värit. Näytön sisällön koodaus on saatavilla AV1:lle. Nykyaikainen muototuki vaihtelee vastaanottavien sovellusten välillä.</string>
+    <string name="help_tip_format_avif_description">AV1-vaihtoehdot luovat .avif-kuvia häviöttömässä tai häviöttömässä tilassa. Ne tukevat läpinäkyvyyttä ja tuettujen metatietojen säilyttämistä. Häviöllinen laatu vaihtelee välillä 1–100; ponnistus 0–3 ohjaa koodaustyötä. Kroma-asetukset vaikuttavat värien yksityiskohtiin: 4:2:0 on kompakti, 4:4:4 säilyttää enemmän spatiaalisia väritietoja ja yksivärinen poistaa värit. Näytön sisällön koodaus on saatavilla AV1:lle. Nykyaikainen muototuki vaihtelee vastaanottavien sovellusten välillä.</string>
     <string name="help_tip_format_avif_step_1">Vertaa 4:4:4 värillistä tekstiä ja teräviä käyttöliittymän reunoja; Tarkista tulos sen sijaan, että valitset pelkästään laadun perusteella.</string>
     <string name="help_tip_format_avif_step_2">Jos haluat käyttää tarkkaa pikseliä, valitse Lossless ja sopiva väritila; chroma-alinäytteenotto voi hylätä värin yksityiskohdat.</string>
     <string name="help_tip_format_avif_step_3">Avaa näyte kohdesovelluksessa ennen suuren erän muuntamista, erityisesti käytettäessä alfa- tai epätavallisia väriasetuksia.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Vaihtoehtoinen AVIF-koodaus, jonka yhteensopivuus on rajoitettu</string>
-    <string name="help_tip_format_av2_description">AV2-vaihtoehdot käyttävät eri koodekkia .avif-säilön sisällä. Pelkkä laajennus ei tee niistä yhteensopivia AV1-dekooderien kanssa. Saatavilla on sekä häviölliset että häviöttömät tilat, joissa on alfa- ja tuettu metatietojen käsittely. Laatu 1–100, rasitus 0–2 ja värisäätimet näkyvät. AV1-näytön sisällön koodauskytkin ei koske AV2:ta. Valitse tämä tila, kun voit vahvistaa vastaanottavan dekooderin.</string>
+    <string name="help_tip_format_av2_description">AV2-vaihtoehdot käyttävät eri koodekkia .avif-säilön sisällä. Pelkkä laajennus ei tee niistä yhteensopivia AV1-dekooderien kanssa. Saatavilla on sekä häviölliset että häviöttömät tilat, joissa on alfa- ja tuettu metatietojen käsittely. Laatu 1–100, rasitus 0–3 ja värisäätimet näkyvät. AV1-näytön sisällön koodauskytkin ei koske AV2:ta. Valitse tämä tila, kun voit vahvistaa vastaanottavan dekooderin.</string>
     <string name="help_tip_format_av2_step_1">Testaa yksi viety AV2-tiedosto todellisessa kohteessa; onnistunut AVIF/AV1-toisto ei muodosta AV2-tukea.</string>
     <string name="help_tip_format_av2_step_2">Vertaa kokoa, koodausaikaa ja reunan yksityiskohtia AV1:een samoilla mitoilla.</string>
     <string name="help_tip_format_av2_step_3">Säilytä AV1-, JPEG- tai PNG-kopio vastaanottajille, joiden ohjelmisto ei voi purkaa AV2:ta.</string>
     <string name="help_tip_format_heic_title">HEIC / HEIF</string>
     <string name="help_tip_format_heic_subtitle">HEVC-kuvat häviöllisillä ja häviöttömällä valinnalla</string>
-    <string name="help_tip_format_heic_description">HEIF on konttiperhe; Sovelluksen HEIC- ja HEIF-vaihtoehdot käyttävät molemmat HEVC-koodausta ja eroavat laajennuksesta ja MIME-tyypistä. Häviöllinen laatu on 0-100. Saatavilla on Chroma 4:2:0, 4:2:2 ja 4:4:4, näytön sisällön koodaus ja häviötön GBR-vaihtoehto. Alfa ja tuettu EXIF voidaan käsitellä, mutta yhteensopivuus riippuu dekooderista ja profiilista. Häviötön koodekkitoiminta ja RGB-pikseleiden säilyttäminen eivät ole keskenään vaihdettavissa, kun tapahtuu värimuunnos tai alinäytteenotto.</string>
+    <string name="help_tip_format_heic_description">HEIF on konttiperhe; Sovelluksen HEIC- ja HEIF-vaihtoehdot käyttävät molemmat HEVC-koodausta ja eroavat laajennuksesta ja MIME-tyypistä. Häviöllinen laatu on 0–100. Saatavilla on Chroma 4:2:0, 4:2:2 ja 4:4:4, näytön sisällön koodaus ja häviötön GBR-vaihtoehto. Alfa ja tuettu EXIF voidaan käsitellä, mutta yhteensopivuus riippuu dekooderista ja profiilista. Häviötön koodekkitoiminta ja RGB-pikseleiden säilyttäminen eivät ole keskenään vaihdettavissa, kun tapahtuu värimuunnos tai alinäytteenotto.</string>
     <string name="help_tip_format_heic_step_1">Käytä kuvasuhdetta 4:4:4 saadaksesi teräviä värillisiä yksityiskohtia ja vertaa kohdesovelluksen tukea.</string>
     <string name="help_tip_format_heic_step_2">Tarkista RGB-pikseleiden säilyttämistä varten GBR-häviötön vaihtoehto ja tarkista viety tulos sen sijaan, että luottaisit vain Lossless-tarraan.</string>
     <string name="help_tip_format_heic_step_3">Käytä HEIC:tä tai HEIF:ää vastaanottavan sovelluksen vaatimusten mukaisesti; tiedostotunnisteen muuttaminen ei muuta koodekkia.</string>
@@ -8618,7 +8618,7 @@
     <string name="collage_style_summary">Valokuvat: %1$d · Väli: %2$d · Marginaalit: %3$d · Kulmat: %4$d</string>
     <string name="collage_style_apply_full">Käytä kaikkea</string>
     <string name="collage_style_apply_full_sub">Palauta asettelu, jakajien sijainnit ja valokuvatyyli.</string>
-    <string name="collage_style_apply_layout_unavailable">Vaatii %1$d valokuvaa; kollaasissasi on %2$d. Voit silti käyttää alla olevaa tyyliä.</string>
+    <string name="collage_style_apply_layout_unavailable">Valokuvia vaaditaan: %1$d. Kollaasissasi on %2$d. Voit silti käyttää alla olevaa tyyliä.</string>
     <string name="collage_style_apply_appearance">Vain tyyli</string>
     <string name="collage_style_apply_appearance_sub">Säilytä nykyinen asettelu. Käytä ulkoasua ja valokuva-asetuksia paikkajärjestyksessä.</string>
     <string name="gallery_style_selection">Galleriatyylinen valinta</string>
@@ -8716,7 +8716,7 @@
     <string name="arcade_reset_statistics_sub">Kierrosten määrät, huippupisteet ja viimeksi pelatut päivämäärät tyhjennetään.</string>
     <string name="arcade_rounds_started">Kierrokset alkoivat</string>
     <string name="arcade_rounds_finished">Kierrokset päättyneet</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d kierrosta</string>
+    <string name="arcade_rounds_subtitle">Kierrokset: %1$d/%2$d</string>
     <string name="arcade_return">Palata</string>
     <string name="arcade_templeescape">Temppelin pako</string>
     <string name="arcade_templeescape_sub">Pyyhkäise seinästä seinään ja kiipeä uloskäynnille ennen kuin laava tarttuu sinuun. Vältä piikkejä ja vartijoita, kerää jäänteitä ja käytä kilpiä selviytyäksesi osumasta</string>
@@ -9001,7 +9001,7 @@
     <string name="font_group_outline">Ääriviivafontit</string>
     <string name="font_group_techno">Techno</string>
     <string name="font_pack">Ladattavat fontit</string>
-    <string name="font_pack_installed">Asennettu · %1$d fonttia</string>
+    <string name="font_pack_installed">Asennettu · Fontit: %1$d</string>
     <string name="delete_font_pack_sub">Poistetaanko ladattu fonttikokoelma? Voit ladata sen uudelleen milloin tahansa.</string>
     <string name="font_pack_sub">%1$d fonttia · %2$s\nMuuttuvat, pikseli-, väri- ja monikieliset fontit</string>
     <string name="font_script_latin">latina</string>
@@ -9081,10 +9081,10 @@
     <string name="filename_pattern_custom_characters">Laita sallitut kirjaimet ja numerot hakasulkeisiin. Sarjassa voidaan sekoittaa aakkosia, mukaan lukien kyrillinen. Päällekkäiset merkinnät lasketaan kerran, ja merkit voivat toistua tuloksessa. Tyhjä joukko tai joukko, joka sisältää välilyöntejä, välimerkkejä tai muita ei-tuettuja merkkejä, laskee takaisin desimaalilukuihin.</string>
     <string name="filename_pattern_base58_characters">base58 käyttää 58 latinalaista kirjainta ja numeroa. Tuloksen lukemisen helpottamiseksi sen aakkosista jätetään pois numero 0, isot kirjaimet O ja I sekä pieni kirjain l.</string>
     <string name="filename_pattern_help_date">Lisää tiedostonimessä päivämäärän muoto \\d{…}-kohtaan. Käytä \\D{…} tulostaaksesi isoja kirjaimia. Android muotoilee päivämäärän laitteen aikavyöhykkeellä. Kuukausien ja arkipäivien nimet, numerot ja viikkojen numerointi noudattavat nykyistä aluetta.</string>
-    <string name="filename_pattern_help_date_time">H laskee tunnit 0 - 23, k 1 - 24. Keskiyön tunnin aikana H antaa 0:n ja k 24:n. 12 tunnin kellolla K laskee 0 - 11 ja h 1 - 12. Lisää a AM tai PM. Keskipäivällä nämä kellot näyttävät 0 PM ja 12 PM vastaavasti.</string>
+    <string name="filename_pattern_help_date_time">H laskee tunnit 0–23, k 1–24. Keskiyön tunnin aikana H antaa 0:n ja k 24:n. 12 tunnin kellolla K laskee 0–11 ja h 1–12. Lisää a AM tai PM. Keskipäivällä nämä kellot näyttävät 0 PM ja 12 PM vastaavasti.</string>
     <string name="filename_pattern_help_date_watermark">Syötä muoto suoraan vesileimaan. Android näyttää nykyisen päivämäärän ja kellonajan laitteen aikavyöhykkeellä. Kuukausien ja arkipäivien nimet, numerot ja viikkojen numerointi noudattavat nykyistä aluetta.</string>
     <string name="filename_pattern_help_date_years">G nimeää aikakauden. Gregoriaanisessa kalenterissa y ilmoittaa kyseisen aikakauden vuoden. Täsmälleen kaksi kirjainta (yy) säilyttää kaksi viimeistä numeroa. Useimmille numeroille kirjaimen toistaminen asettaa vähimmäisleveyden ja lisää alkunollia tarpeen mukaan.</string>
-    <string name="filename_pattern_help_date_months">M ja MM antavat kuukauden numeron 1-12. MMM antaa lyhennetyn nimen, MMMM koko nimen ja MMMMM kapeimman muodon. Käytä M:ää treffeissä ja L:ää kuukauden ajan yksinään. L seuraa samoja leveyksiä. Nämä kaksi muotoa voivat erota kielissä kieliopillisten tapausten kanssa.</string>
+    <string name="filename_pattern_help_date_months">M ja MM antavat kuukauden numeron 1–12. MMM antaa lyhennetyn nimen, MMMM koko nimen ja MMMMM kapeimman muodon. Käytä M:ää treffeissä ja L:ää kuukauden ajan yksinään. L seuraa samoja leveyksiä. Nämä kaksi muotoa voivat erota kielissä kieliopillisten tapausten kanssa.</string>
     <string name="filename_pattern_help_date_days">d on kuukauden päivä (1–31). D laskee päivät 1. tammikuuta (1–365 tai 366 karkausvuonna). F laskee tämän viikonpäivän esiintymät kuukaudessa. Esimerkiksi toinen lauantai antaa 2.</string>
     <string name="filename_pattern_help_date_weekdays">E, EE ja EEE antavat lyhyen arkipäivänimen, EEEE koko nimen ja EEEEE sen kapeamman muodon. Androidissa c antaa erillisen viikonpäivän nimen samalla leveydellä. Käytä numeroa u maanantaista (1) sunnuntaihin (7).</string>
     <string name="filename_pattern_help_date_weeks">w laskee viikot vuodesta ja W laskee viikot kuukaudessa. Maa-asetus määrittää viikon ensimmäisen päivän ja kuinka monta päivää muodostaa ensimmäisen viikon. Päivät ennen viikkoa 1 kuukaudesta voivat osua viikolle 0. Käytä Y:tä w:n kanssa. Lähellä uutta vuotta tuo viikko voi kuulua edelliseen tai seuraavaan vuoteen, vaikka y pysyisi samana.</string>

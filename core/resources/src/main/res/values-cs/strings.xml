@@ -119,7 +119,7 @@
     <string name="nothing_found_by_search">Na základě vašeho dotazu nebylo nic nalezeno</string>
     <string name="search_here">Hledejte zde</string>
     <string name="dynamic_colors_sub">Pokud je tato možnost povolena, barvy aplikace se přizpůsobí barvám tapety.</string>
-    <string name="failed_to_save">Nepodařilo se uložit obrázek (obrázky) %d</string>
+    <string name="failed_to_save">Neuložené obrázky: %d</string>
     <string name="failed_to_save_files">Neuložené soubory: %d</string>
     <string name="primary">Primární</string>
     <string name="tertiary">Terciární</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">Jemné jednotné tónování šumu pro jemnou texturu a hladký vzhled.</string>
     <string name="model_repainter">Opravuje poškozené nebo nerovné oblasti překreslením artefaktů a zlepšením konzistence obrazu.</string>
     <string name="model_debandurh_fs_ultra_lite">Lehký model pro odstraňování pásů, který odstraňuje barevné pruhy s minimálními náklady na výkon.</string>
-    <string name="model_jpeg_0_20" formatted="false">Optimalizuje obrazy s velmi vysokou kompresí artefaktů (0-20% kvalita) pro lepší jasnost.</string>
-    <string name="model_jpeg_20_40" formatted="false">Vylepšuje obrázky pomocí artefaktů s vysokou kompresí (20-40% kvalita), obnovuje detaily a snižuje šum.</string>
-    <string name="model_jpeg_40_60" formatted="false">Zlepšuje snímky s mírnou kompresí (40-60% kvalita), vyvážením ostrosti a plynulosti.</string>
-    <string name="model_jpeg_60_80" formatted="false">Upřesňuje obrázky pomocí lehké komprese (60-80% kvalita) pro vylepšení jemných detailů a textur.</string>
-    <string name="model_jpeg_80_100" formatted="false">Mírně vylepšuje téměř bezeztrátový obraz (80-100% kvalita) při zachování přirozeného vzhledu a detailů.</string>
+    <string name="model_jpeg_0_20" formatted="false">Optimalizuje obrazy s velmi vysokou kompresí artefaktů (0–20% kvalita) pro lepší jasnost.</string>
+    <string name="model_jpeg_20_40" formatted="false">Vylepšuje obrázky pomocí artefaktů s vysokou kompresí (20–40% kvalita), obnovuje detaily a snižuje šum.</string>
+    <string name="model_jpeg_40_60" formatted="false">Zlepšuje snímky s mírnou kompresí (40–60% kvalita), vyvážením ostrosti a plynulosti.</string>
+    <string name="model_jpeg_60_80" formatted="false">Upřesňuje obrázky pomocí lehké komprese (60–80% kvalita) pro vylepšení jemných detailů a textur.</string>
+    <string name="model_jpeg_80_100" formatted="false">Mírně vylepšuje téměř bezeztrátový obraz (80–100% kvalita) při zachování přirozeného vzhledu a detailů.</string>
     <string name="model_spongecolor_lite">Jednoduché a rychlé kolorování, kreslené, není ideální</string>
     <string name="model_deblr">Mírně snižuje rozmazání obrazu a zlepšuje ostrost bez vnášení artefaktů.</string>
     <string name="processing_channel">Dlouho běžící operace</string>
     <string name="processing_image">Zpracování obrázku</string>
     <string name="processing">Zpracování</string>
-    <string name="model_artifacts_jpg_0_20">Odstraňuje těžké artefakty komprese JPEG v obrazech velmi nízké kvality (0-20 %).</string>
-    <string name="model_artifacts_jpg_20_40">Snižuje silné JPEG artefakty ve vysoce komprimovaných obrázcích (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Vyčistí mírné JPEG artefakty při zachování detailů obrazu (40-60 %).</string>
-    <string name="model_artifacts_jpg_60_80">Zjemňuje světlé JPEG artefakty v poměrně vysoké kvalitě obrázků (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Jemně redukuje drobné JPEG artefakty v téměř bezeztrátových obrázcích (80-100 %).</string>
+    <string name="model_artifacts_jpg_0_20">Odstraňuje těžké artefakty komprese JPEG v obrazech velmi nízké kvality (0–20 %).</string>
+    <string name="model_artifacts_jpg_20_40">Snižuje silné JPEG artefakty ve vysoce komprimovaných obrázcích (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Vyčistí mírné JPEG artefakty při zachování detailů obrazu (40–60 %).</string>
+    <string name="model_artifacts_jpg_60_80">Zjemňuje světlé JPEG artefakty v poměrně vysoké kvalitě obrázků (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Jemně redukuje drobné JPEG artefakty v téměř bezeztrátových obrázcích (80–100 %).</string>
     <string name="model_redetail_v2">Vylepšuje jemné detaily a textury a zlepšuje vnímanou ostrost bez těžkých artefaktů.</string>
     <string name="processing_finished">Zpracování dokončeno</string>
     <string name="processing_failed">Zpracování se nezdařilo</string>
@@ -2348,7 +2348,7 @@
     <string name="new_shader">Nový shader</string>
     <string name="shader_file">Shader soubor</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d parametry</string>
+    <string name="shader_params_count">Parametry: %1$d</string>
     <string name="shader_source">Shader zdroj</string>
     <string name="shader_main_body_info">Zapište pouze tělo void main(). Použijte textureCoordinate pro UV souřadnice a inputImageTexture jako zdrojový vzorkovač.</string>
     <string name="shader_helper_code">Funkce</string>
@@ -3238,7 +3238,7 @@
     <string name="data_saved">Data uložena</string>
     <string name="top_format">Špičkový formát</string>
     <string name="tools_used">Použité nástroje</string>
-    <string name="tool_usage_subtitle">%1$d se otevře • %2$s</string>
+    <string name="tool_usage_subtitle">Počet otevření: %1$d • %2$s</string>
     <string name="no_usage_statistics">Zatím žádné statistiky využití</string>
     <string name="no_usage_statistics_sub">Otevřete několik nástrojů a automaticky se zde zobrazí</string>
     <string name="usage_statistics_info">Vaše statistiky využití jsou uloženy pouze lokálně ve vašem zařízení. ImageToolbox je používá pouze k zobrazení vaší osobní aktivity, oblíbených nástrojů a statistik uložených dat</string>
@@ -3782,9 +3782,9 @@
     <string name="select_all_except_best">Vyberte vše kromě doporučených</string>
     <string name="no_duplicates_found">Nebyly nalezeny žádné duplikáty</string>
     <string name="no_duplicates_found_sub">Zkuste přidat více obrázků nebo zvýšit citlivost na podobnost</string>
-    <string name="duplicate_analysis_errors">Nelze přečíst %1$d obrázky</string>
+    <string name="duplicate_analysis_errors">Nečitelné obrázky: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s lze získat zpět</string>
-    <string name="duplicate_groups_summary">%1$d skupin • %2$s lze získat zpět</string>
+    <string name="duplicate_groups_summary">Skupiny: %1$d • lze uvolnit %2$s</string>
     <string name="duplicate_selected_summary">%1$d vybráno • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Toto nelze vrátit zpět. Android vás může požádat o potvrzení smazání v dialogovém okně systému.</string>
     <string name="not_found">Nenalezeno</string>
@@ -4021,8 +4021,8 @@
     <string name="exif_preset_privacy">Soukromí</string>
     <string name="exif_preset_location_only">Pouze umístění</string>
     <string name="exif_preset_keep_date_copyright">Dodržujte data a autorská práva</string>
-    <string name="exif_tags_selected">%1$s • %2$d tagů</string>
-    <string name="exif_tag_count">%1$d značek</string>
+    <string name="exif_tags_selected">%1$s • Štítky: %2$d</string>
+    <string name="exif_tag_count">Štítky: %1$d</string>
     <string name="duplicate_scan_mode">Režim skenování</string>
     <string name="duplicate_scan_exact_only">Pouze přesné kopie</string>
     <string name="duplicate_scan_exact_and_similar">Přesné a podobné</string>
@@ -4938,7 +4938,7 @@
     <string name="gmic_filter_blocks_3d">3D bloky</string>
     <string name="gmic_commands_info">Příkazy a parametry</string>
     <string name="gmic_commands_title">Příkazy</string>
-    <string name="gmic_commands_count">%1$s · %2$d příkazy</string>
+    <string name="gmic_commands_count">%1$s · Příkazy: %2$d</string>
     <string name="gmic_parameters">Parametry</string>
     <string name="gmic_default_value">Výchozí: %1$s</string>
     <string name="gmic_value_range">Rozsah: %1$s…%2$s</string>
@@ -5156,7 +5156,7 @@
     <string name="compression_level">Úroveň komprese</string>
     <string name="archive_contents">Obsah archivu</string>
     <string name="archive_contents_sub">Zobrazte a vyberte soubory k extrahování</string>
-    <string name="archive_files_selected">Vybráno %1$d z %2$d souborů</string>
+    <string name="archive_files_selected">Vybrané soubory: %1$d z %2$d</string>
     <string name="archive_contains_no_files">Archiv neobsahuje žádné soubory</string>
     <string name="archive_contents_load_failed">Obsah archivu nelze přečíst</string>
     <string name="select_all">Vyberte vše</string>
@@ -5228,7 +5228,7 @@
     <string name="template_filters_count">Filtry: %1$d</string>
     <string name="template_copy_name">%1$s Kopírovat</string>
     <string name="delete_templates">Smazat šablony</string>
-    <string name="delete_templates_warning">Smazat %1$d vybrané šablony? Toto nelze vrátit zpět.</string>
+    <string name="delete_templates_warning">Smazat vybrané šablony (%1$d)? Toto nelze vrátit zpět.</string>
     <string name="fractal_generation">Fraktály</string>
     <string name="fractal_generation_sub">Vytvářejte a ukládejte fraktální obrázky</string>
     <string name="search_keywords_fractal_generation">fraktál Mandelbrot Julia Hořící loď Tricorn Multibrot Multicorn Keltský Buvol Phoenix Nova Newton Magnet Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternion generátor 3D nekonečného hlubokého zoomu</string>
@@ -5389,7 +5389,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alfa Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Mandelbrot sinus</string>
-    <string name="fractal_formula_julia_sine">Julii</string>
+    <string name="fractal_formula_julia_sine">Julia sin</string>
     <string name="fractal_formula_spider">Pavouk</string>
     <string name="fractal_formula_man_o_war">Muž-o\'-válka</string>
     <string name="fractal_formula_lambda">lambda</string>
@@ -5398,8 +5398,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Mandelbrotův kosinus</string>
     <string name="fractal_formula_julia_cosine">Julia kosinus</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot se narodil</string>
-    <string name="fractal_formula_julia_sinh">Julia se narodila</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Peří</string>
     <string name="fractal_formula_cactus">Kaktus</string>
     <string name="fractal_formula_zubieta">Most</string>
@@ -7980,13 +7980,13 @@
     <string name="help_tip_format_webp_step_3">Používejte nástroje WebP pro pohyblivé obrázky; převod zobrazeného snímku pomocí statického nástroje nezachová plnou animaci.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Moderní komprese s ovládáním barevnosti a intenzity</string>
-    <string name="help_tip_format_avif_description">Volby AV1 vytvářejí obrazy .avif v bezztrátovém nebo ztrátovém režimu. Podporují transparentnost a uchovávání podporovaných metadat. Ztrátová kvalita se pohybuje od 1 do 100; úsilí 0–2 řídí práci při kódování. Nastavení barevnosti ovlivňuje detaily barev: 4:2:0 je kompaktní, 4:4:4 zachovává více prostorových barevných informací a monochromatický odstraňuje barvy. Pro AV1 je k dispozici kódování obsahu obrazovky. Podpora moderních formátů se u různých přijímajících aplikací liší.</string>
+    <string name="help_tip_format_avif_description">Volby AV1 vytvářejí obrazy .avif v bezztrátovém nebo ztrátovém režimu. Podporují transparentnost a uchovávání podporovaných metadat. Ztrátová kvalita se pohybuje od 1 do 100; úsilí 0–3 řídí práci při kódování. Nastavení barevnosti ovlivňuje detaily barev: 4:2:0 je kompaktní, 4:4:4 zachovává více prostorových barevných informací a monochromatický odstraňuje barvy. Pro AV1 je k dispozici kódování obsahu obrazovky. Podpora moderních formátů se u různých přijímajících aplikací liší.</string>
     <string name="help_tip_format_avif_step_1">Porovnejte poměr 4:4:4 pro barevný text a ostré okraje uživatelského rozhraní; prohlédněte si výsledek namísto výběru pouze podle kvality.</string>
     <string name="help_tip_format_avif_step_2">Pro práci s přesnými pixely zvolte Lossless a vhodný režim chroma; chroma subsampling může zahodit barevné detaily.</string>
     <string name="help_tip_format_avif_step_3">Před převodem velké dávky otevřete vzorek v cílové aplikaci, zejména při použití alfa nebo neobvyklého nastavení barevnosti.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Alternativní kódování AVIF s omezenou kompatibilitou</string>
-    <string name="help_tip_format_av2_description">Volby AV2 používají v kontejneru .avif jiný kodek. Samotné rozšíření je nečiní kompatibilními s dekodéry AV1. K dispozici jsou jak ztrátové, tak bezztrátové režimy s alfa a podporovaným zpracováním metadat. Jsou vystaveny kontroly kvality 1–100, úsilí 0–2 a chroma. Přepínač kódování obsahu obrazovky AV1 se nevztahuje na AV2. Tento režim zvolte, pokud můžete ověřit přijímající dekodér.</string>
+    <string name="help_tip_format_av2_description">Volby AV2 používají v kontejneru .avif jiný kodek. Samotné rozšíření je nečiní kompatibilními s dekodéry AV1. K dispozici jsou jak ztrátové, tak bezztrátové režimy s alfa a podporovaným zpracováním metadat. Jsou vystaveny kontroly kvality 1–100, úsilí 0–3 a chroma. Přepínač kódování obsahu obrazovky AV1 se nevztahuje na AV2. Tento režim zvolte, pokud můžete ověřit přijímající dekodér.</string>
     <string name="help_tip_format_av2_step_1">Otestujte jeden exportovaný soubor AV2 ve skutečném cíli; úspěšné přehrávání AVIF/AV1 nezakládá podporu AV2.</string>
     <string name="help_tip_format_av2_step_2">Porovnejte velikost, čas kódování a detaily okraje s AV1 při stejných rozměrech.</string>
     <string name="help_tip_format_av2_step_3">Uschovejte kopii AV1, JPEG nebo PNG pro příjemce, jejichž software nedokáže dekódovat AV2.</string>
@@ -8620,7 +8620,7 @@
     <string name="collage_style_summary">Fotky: %1$d · Mezery: %2$d · Okraje: %3$d · Rohy: %4$d</string>
     <string name="collage_style_apply_full">Aplikujte vše</string>
     <string name="collage_style_apply_full_sub">Obnovte rozvržení, pozice rozdělovačů a styl fotografie.</string>
-    <string name="collage_style_apply_layout_unavailable">Vyžaduje %1$d fotografií; vaše koláž má %2$d. Stále můžete použít styl níže.</string>
+    <string name="collage_style_apply_layout_unavailable">Požadované fotografie: %1$d. Vaše koláž má %2$d. Stále můžete použít styl níže.</string>
     <string name="collage_style_apply_appearance">Pouze styl</string>
     <string name="collage_style_apply_appearance_sub">Zachovat aktuální rozložení. Použijte nastavení vzhledu a fotografií podle pořadí slotů.</string>
     <string name="gallery_style_selection">Výběr ve stylu galerie</string>
@@ -8718,7 +8718,7 @@
     <string name="arcade_reset_statistics_sub">Počty kol, nejvyšší skóre a data posledního hraní budou vymazána.</string>
     <string name="arcade_rounds_started">Začala kola</string>
     <string name="arcade_rounds_finished">Kola ukončena</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d kol</string>
+    <string name="arcade_rounds_subtitle">Kola: %1$d/%2$d</string>
     <string name="arcade_return">Návrat</string>
     <string name="arcade_templeescape">Útěk z chrámu</string>
     <string name="arcade_templeescape_sub">Přejeďte prstem od stěny ke stěně a vylezte k východu, než vás láva chytí. Vyhýbejte se hrotům a strážcům, sbírejte relikvie a používejte štíty, abyste přežili zásah</string>
@@ -9003,7 +9003,7 @@
     <string name="font_group_outline">Obrysové</string>
     <string name="font_group_techno">Techno</string>
     <string name="font_pack">Fonty ke stažení</string>
-    <string name="font_pack_installed">Nainstalováno · %1$d písem</string>
+    <string name="font_pack_installed">Nainstalováno · Počet písem: %1$d</string>
     <string name="delete_font_pack_sub">Smazat staženou sadu písem? Kdykoli si ji můžete stáhnout znovu.</string>
     <string name="font_pack_sub">%1$d písem · %2$s\nVariabilní, pixelová, barevná a vícejazyčná písma</string>
     <string name="font_script_latin">Latinka</string>

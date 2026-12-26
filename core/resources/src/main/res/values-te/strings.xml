@@ -55,8 +55,8 @@
     <string name="clipboard_paste_invalid_color_code">చెల్లుబాటు అయ్యే aRGB-కోడ్ ని అతికించండి.</string>
     <string name="help_translate">అనువదించడానికి సహాయపదండి</string>
     <string name="help_translate_sub">అనువాద తప్పులను సరిచేయండి లేదా అనువర్తనాన్ని మరొక భాషలోకి స్థానికరించండి</string>
-    <string name="failed_to_save">%d చిత్రాలను నిల్వ ఉంచడం లో విఫలం</string>
-    <string name="failed_to_save_files">%d ఫైల్‌లను సేవ్ చేయడం సాధ్యపడలేదు</string>
+    <string name="failed_to_save">చిత్రాలు సేవ్ చేయబడలేదు: %d</string>
+    <string name="failed_to_save_files">ఫైల్‌లు సేవ్ చేయబడలేదు: %d</string>
     <string name="border_thickness">సరిహద్దు మందం</string>
     <string name="grant_permission_manual">సరిగ్గా పనిచేయుటకు అనువర్తననికి ఈ అనుమతి అవసరం, దయచేసి మానవీయంగా మంజూరు చేయండి</string>
     <string name="check_updates">నవీకరణల కోసం వెతకండి</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">సూక్ష్మ ఆకృతి మరియు మృదువైన ప్రదర్శన కోసం సున్నితమైన ఏకరీతి నాయిస్ టోనింగ్.</string>
     <string name="model_repainter">కళాఖండాలను మళ్లీ పెయింట్ చేయడం మరియు ఇమేజ్ స్థిరత్వాన్ని మెరుగుపరచడం ద్వారా దెబ్బతిన్న లేదా అసమాన ప్రాంతాలను రిపేర్ చేస్తుంది.</string>
     <string name="model_debandurh_fs_ultra_lite">కనిష్ట పనితీరు ఖర్చుతో కలర్ బ్యాండింగ్‌ను తీసివేసే తేలికపాటి డీబాండింగ్ మోడల్.</string>
-    <string name="model_jpeg_0_20" formatted="false">మెరుగైన స్పష్టత కోసం చాలా ఎక్కువ కంప్రెషన్ ఆర్టిఫ్యాక్ట్‌లతో (0-20% నాణ్యత) చిత్రాలను ఆప్టిమైజ్ చేస్తుంది.</string>
-    <string name="model_jpeg_20_40" formatted="false">అధిక కుదింపు కళాఖండాలతో చిత్రాలను మెరుగుపరుస్తుంది (20-40% నాణ్యత), వివరాలను పునరుద్ధరించడం మరియు శబ్దాన్ని తగ్గించడం.</string>
-    <string name="model_jpeg_40_60" formatted="false">మోడరేట్ కంప్రెషన్ (40-60% నాణ్యత), బ్యాలెన్సింగ్ షార్ప్‌నెస్ మరియు స్మూత్‌నెస్‌తో ఇమేజ్‌లను మెరుగుపరుస్తుంది.</string>
-    <string name="model_jpeg_60_80" formatted="false">సూక్ష్మ వివరాలు మరియు అల్లికలను మెరుగుపరచడానికి లైట్ కంప్రెషన్ (60-80% నాణ్యత)తో చిత్రాలను మెరుగుపరుస్తుంది.</string>
-    <string name="model_jpeg_80_100" formatted="false">సహజమైన రూపాన్ని మరియు వివరాలను సంరక్షించేటప్పుడు నష్టం లేని చిత్రాలను (80-100% నాణ్యత) కొద్దిగా మెరుగుపరుస్తుంది.</string>
+    <string name="model_jpeg_0_20" formatted="false">మెరుగైన స్పష్టత కోసం చాలా ఎక్కువ కంప్రెషన్ ఆర్టిఫ్యాక్ట్‌లతో (0–20% నాణ్యత) చిత్రాలను ఆప్టిమైజ్ చేస్తుంది.</string>
+    <string name="model_jpeg_20_40" formatted="false">అధిక కుదింపు కళాఖండాలతో చిత్రాలను మెరుగుపరుస్తుంది (20–40% నాణ్యత), వివరాలను పునరుద్ధరించడం మరియు శబ్దాన్ని తగ్గించడం.</string>
+    <string name="model_jpeg_40_60" formatted="false">మోడరేట్ కంప్రెషన్ (40–60% నాణ్యత), బ్యాలెన్సింగ్ షార్ప్‌నెస్ మరియు స్మూత్‌నెస్‌తో ఇమేజ్‌లను మెరుగుపరుస్తుంది.</string>
+    <string name="model_jpeg_60_80" formatted="false">సూక్ష్మ వివరాలు మరియు అల్లికలను మెరుగుపరచడానికి లైట్ కంప్రెషన్ (60–80% నాణ్యత)తో చిత్రాలను మెరుగుపరుస్తుంది.</string>
+    <string name="model_jpeg_80_100" formatted="false">సహజమైన రూపాన్ని మరియు వివరాలను సంరక్షించేటప్పుడు నష్టం లేని చిత్రాలను (80–100% నాణ్యత) కొద్దిగా మెరుగుపరుస్తుంది.</string>
     <string name="model_spongecolor_lite">సాధారణ మరియు వేగవంతమైన రంగులు, కార్టూన్లు, ఆదర్శం కాదు</string>
     <string name="model_deblr">చిత్ర అస్పష్టతను కొద్దిగా తగ్గిస్తుంది, కళాఖండాలను పరిచయం చేయకుండా పదును మెరుగుపరుస్తుంది.</string>
     <string name="processing_channel">దీర్ఘకాలిక కార్యకలాపాలు</string>
     <string name="processing_image">చిత్రాన్ని ప్రాసెస్ చేస్తోంది</string>
     <string name="processing">ప్రాసెసింగ్</string>
-    <string name="model_artifacts_jpg_0_20">చాలా తక్కువ నాణ్యత గల చిత్రాలలో (0-20%) భారీ JPEG కంప్రెషన్ కళాఖండాలను తొలగిస్తుంది.</string>
-    <string name="model_artifacts_jpg_20_40">అత్యంత కుదించబడిన చిత్రాలలో (20-40%) బలమైన JPEG కళాఖండాలను తగ్గిస్తుంది.</string>
-    <string name="model_artifacts_jpg_40_60">ఇమేజ్ వివరాలను (40-60%) భద్రపరిచేటప్పుడు మోడరేట్ JPEG కళాఖండాలను శుభ్రపరుస్తుంది.</string>
-    <string name="model_artifacts_jpg_60_80">తేలికపాటి JPEG కళాఖండాలను అధిక నాణ్యత గల చిత్రాలలో (60-80%) మెరుగుపరుస్తుంది.</string>
-    <string name="model_artifacts_jpg_80_100">దాదాపు నష్టం లేని చిత్రాలలో (80-100%) చిన్న JPEG కళాఖండాలను సూక్ష్మంగా తగ్గిస్తుంది.</string>
+    <string name="model_artifacts_jpg_0_20">చాలా తక్కువ నాణ్యత గల చిత్రాలలో (0–20%) భారీ JPEG కంప్రెషన్ కళాఖండాలను తొలగిస్తుంది.</string>
+    <string name="model_artifacts_jpg_20_40">అత్యంత కుదించబడిన చిత్రాలలో (20–40%) బలమైన JPEG కళాఖండాలను తగ్గిస్తుంది.</string>
+    <string name="model_artifacts_jpg_40_60">ఇమేజ్ వివరాలను (40–60%) భద్రపరిచేటప్పుడు మోడరేట్ JPEG కళాఖండాలను శుభ్రపరుస్తుంది.</string>
+    <string name="model_artifacts_jpg_60_80">తేలికపాటి JPEG కళాఖండాలను అధిక నాణ్యత గల చిత్రాలలో (60–80%) మెరుగుపరుస్తుంది.</string>
+    <string name="model_artifacts_jpg_80_100">దాదాపు నష్టం లేని చిత్రాలలో (80–100%) చిన్న JPEG కళాఖండాలను సూక్ష్మంగా తగ్గిస్తుంది.</string>
     <string name="model_redetail_v2">చక్కటి వివరాలు మరియు అల్లికలను మెరుగుపరుస్తుంది, భారీ కళాఖండాలు లేకుండా గ్రహించిన పదును మెరుగుపరుస్తుంది.</string>
     <string name="processing_finished">ప్రాసెసింగ్ పూర్తయింది</string>
     <string name="processing_failed">ప్రాసెసింగ్ విఫలమైంది</string>
@@ -2346,7 +2346,7 @@
     <string name="new_shader">కొత్త షేడర్</string>
     <string name="shader_file">షేడర్ ఫైల్</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d పారాములు</string>
+    <string name="shader_params_count">పారామితులు: %1$d</string>
     <string name="shader_source">షేడర్ మూలం</string>
     <string name="shader_main_body_info">void main() బాడీని మాత్రమే వ్రాయండి. UV కోఆర్డినేట్‌ల కోసం textureCoordinate మరియు సోర్స్ శాంప్లర్‌గా inputImageTextureని ఉపయోగించండి.</string>
     <string name="shader_helper_code">విధులు</string>
@@ -3236,7 +3236,7 @@
     <string name="data_saved">డేటా సేవ్ చేయబడింది</string>
     <string name="top_format">టాప్ ఫార్మాట్</string>
     <string name="tools_used">ఉపయోగించిన సాధనాలు</string>
-    <string name="tool_usage_subtitle">%1$d తెరవబడుతుంది • %2$s</string>
+    <string name="tool_usage_subtitle">తెరిచిన సార్లు: %1$d • %2$s</string>
     <string name="no_usage_statistics">ఇంకా వినియోగ గణాంకాలు లేవు</string>
     <string name="no_usage_statistics_sub">కొన్ని సాధనాలను తెరవండి మరియు అవి స్వయంచాలకంగా ఇక్కడ కనిపిస్తాయి</string>
     <string name="usage_statistics_info">మీ వినియోగ గణాంకాలు మీ పరికరంలో స్థానికంగా మాత్రమే నిల్వ చేయబడతాయి. ImageToolbox మీ వ్యక్తిగత కార్యాచరణ, ఇష్టమైన సాధనాలు మరియు సేవ్ చేసిన డేటా అంతర్దృష్టులను చూపడానికి మాత్రమే వాటిని ఉపయోగిస్తుంది</string>
@@ -3780,9 +3780,9 @@
     <string name="select_all_except_best">సిఫార్సు మినహా అన్నింటినీ ఎంచుకోండి</string>
     <string name="no_duplicates_found">నకిలీలు ఏవీ కనుగొనబడలేదు</string>
     <string name="no_duplicates_found_sub">మరిన్ని చిత్రాలను జోడించడానికి లేదా సారూప్యత సున్నితత్వాన్ని పెంచడానికి ప్రయత్నించండి</string>
-    <string name="duplicate_analysis_errors">%1$d చిత్రం(లు) చదవడం సాధ్యపడలేదు</string>
+    <string name="duplicate_analysis_errors">చదవలేని చిత్రాలు: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s తిరిగి పొందదగినది</string>
-    <string name="duplicate_groups_summary">%1$d సమూహాలు • %2$s తిరిగి పొందదగినవి</string>
+    <string name="duplicate_groups_summary">సమూహాలు: %1$d • %2$s ఖాళీ చేయవచ్చు</string>
     <string name="duplicate_selected_summary">%1$d ఎంచుకోబడింది • %2$s</string>
     <string name="confirm_duplicate_deletion_text">ఇది రద్దు చేయబడదు. సిస్టమ్ డైలాగ్‌లో తొలగింపును నిర్ధారించమని Android మిమ్మల్ని అడగవచ్చు.</string>
     <string name="not_found">దొరకలేదు</string>
@@ -4019,8 +4019,8 @@
     <string name="exif_preset_privacy">గోప్యత</string>
     <string name="exif_preset_location_only">స్థానం మాత్రమే</string>
     <string name="exif_preset_keep_date_copyright">తేదీలు మరియు కాపీరైట్ ఉంచండి</string>
-    <string name="exif_tags_selected">%1$s • %2$d ట్యాగ్‌లు</string>
-    <string name="exif_tag_count">%1$d ట్యాగ్‌లు</string>
+    <string name="exif_tags_selected">%1$s • ట్యాగ్‌లు: %2$d</string>
+    <string name="exif_tag_count">ట్యాగ్‌లు: %1$d</string>
     <string name="duplicate_scan_mode">స్కాన్ మోడ్</string>
     <string name="duplicate_scan_exact_only">ఖచ్చితమైన కాపీలు మాత్రమే</string>
     <string name="duplicate_scan_exact_and_similar">ఖచ్చితమైన మరియు సారూప్యమైనది</string>
@@ -4936,7 +4936,7 @@
     <string name="gmic_filter_blocks_3d">3D బ్లాక్‌లు</string>
     <string name="gmic_commands_info">ఆదేశాలు మరియు పారామితులు</string>
     <string name="gmic_commands_title">ఆదేశాలు</string>
-    <string name="gmic_commands_count">%1$s · %2$d ఆదేశాలు</string>
+    <string name="gmic_commands_count">%1$s · ఆదేశాలు: %2$d</string>
     <string name="gmic_parameters">పారామితులు</string>
     <string name="gmic_default_value">డిఫాల్ట్: %1$s</string>
     <string name="gmic_value_range">పరిధి: %1$s%2$s</string>
@@ -5154,7 +5154,7 @@
     <string name="compression_level">కుదింపు స్థాయి</string>
     <string name="archive_contents">విషయాలను ఆర్కైవ్ చేయండి</string>
     <string name="archive_contents_sub">సంగ్రహించడానికి ఫైల్‌లను వీక్షించండి మరియు ఎంచుకోండి</string>
-    <string name="archive_files_selected">%2$dలో %1$d ఫైల్‌లు ఎంచుకోబడ్డాయి</string>
+    <string name="archive_files_selected">ఎంచుకున్న ఫైల్‌లు: %1$d/%2$d</string>
     <string name="archive_contains_no_files">ఆర్కైవ్‌లో ఫైల్‌లు లేవు</string>
     <string name="archive_contents_load_failed">ఆర్కైవ్ కంటెంట్‌లను చదవడం సాధ్యపడలేదు</string>
     <string name="select_all">అన్నింటినీ ఎంచుకోండి</string>
@@ -5226,7 +5226,7 @@
     <string name="template_filters_count">ఫిల్టర్‌లు: %1$d</string>
     <string name="template_copy_name">%1$s కాపీ</string>
     <string name="delete_templates">టెంప్లేట్‌లను తొలగించండి</string>
-    <string name="delete_templates_warning">%1$d ఎంచుకున్న టెంప్లేట్(ల)ని తొలగించాలా? ఇది రద్దు చేయబడదు.</string>
+    <string name="delete_templates_warning">ఎంచుకున్న టెంప్లేట్‌లను తొలగించాలా (%1$d)? ఇది రద్దు చేయబడదు.</string>
     <string name="fractal_generation">ఫ్రాక్టల్స్</string>
     <string name="fractal_generation_sub">ఫ్రాక్టల్ చిత్రాలను సృష్టించండి మరియు సేవ్ చేయండి</string>
     <string name="search_keywords_fractal_generation">ఫ్రాక్టల్ మాండెల్‌బ్రోట్ జూలియా బర్నింగ్ షిప్ ట్రైకార్న్ మల్టీబ్రోట్ మల్టీకార్న్ సెల్టిక్ బఫెలో ఫీనిక్స్ నోవా న్యూటన్ మాగ్నెట్ లియాపునోవ్ సియర్‌పిన్స్‌కి మాండెల్‌బల్బ్ మాండెల్‌బాక్స్ మెంగర్ క్వాటర్నియన్ 3D అనంతమైన డీప్ జూమ్ జనరేటర్</string>
@@ -5387,7 +5387,7 @@
     <string name="fractal_formula_alpha_mandelbrot">ఆల్ఫా మాండెల్‌బ్రోట్</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">ఆల్ఫా మాండెల్‌బ్రోట్ జూలియా</string>
     <string name="fractal_formula_mandelbrot_sine">మాండెల్‌బ్రోట్ సైన్</string>
-    <string name="fractal_formula_julia_sine">జూలియా యొక్క</string>
+    <string name="fractal_formula_julia_sine">జూలియా sin</string>
     <string name="fractal_formula_spider">స్పైడర్</string>
     <string name="fractal_formula_man_o_war">మ్యాన్-ఓ\'-వార్</string>
     <string name="fractal_formula_lambda">లాంబ్డా</string>
@@ -5396,8 +5396,8 @@
     <string name="fractal_formula_barnsley_iii">బార్న్స్లీ III</string>
     <string name="fractal_formula_mandelbrot_cosine">మాండెల్‌బ్రోట్ కొసైన్</string>
     <string name="fractal_formula_julia_cosine">జూలియా కొసైన్</string>
-    <string name="fractal_formula_mandelbrot_sinh">మాండెల్‌బ్రోట్ జన్మించాడు</string>
-    <string name="fractal_formula_julia_sinh">జూలియా జన్మించింది</string>
+    <string name="fractal_formula_mandelbrot_sinh">మాండెల్‌బ్రోట్ sinh</string>
+    <string name="fractal_formula_julia_sinh">జూలియా sinh</string>
     <string name="fractal_formula_feather">ఈక</string>
     <string name="fractal_formula_cactus">కాక్టస్</string>
     <string name="fractal_formula_zubieta">వంతెన</string>
@@ -5680,18 +5680,18 @@
     <string name="gallery_category_sunset">సూర్యాస్తమయం</string>
     <string name="gallery_search_auto">సెమాంటిక్ ఫోటో శోధన</string>
     <string name="gallery_search_auto_sub">వాటిలో ఉన్న వాటి ద్వారా ఫోటోలను కనుగొనండి మరియు గ్యాలరీ మరియు ఎంబెడెడ్ పిక్కర్‌లో ఆటోమేటిక్ వర్గాలను బ్రౌజ్ చేయండి. మొదటి సెటప్‌కు దాదాపు 227 MB డౌన్‌లోడ్ అవసరం.</string>
-    <string name="gallery_search_queued">ఫోటోలను సిద్ధం చేయడానికి వేచి ఉంది...</string>
-    <string name="gallery_search_update_queued">ఫోటో శోధనను నవీకరించడానికి వేచి ఉంది...</string>
+    <string name="gallery_search_queued">ఫోటోలను సిద్ధం చేయడానికి వేచి ఉంది…</string>
+    <string name="gallery_search_update_queued">ఫోటో శోధనను నవీకరించడానికి వేచి ఉంది…</string>
     <string name="gallery_search_permission">సెమాంటిక్ శోధన కోసం ఫోటో యాక్సెస్‌ను అనుమతించండి</string>
     <string name="gallery_search_contents">సెమాంటిక్ ఫోటో శోధన</string>
     <string name="gallery_search_settings">శోధన సెట్టింగ్‌లు</string>
     <string name="gallery_search_download_hint">ఫోటో కంటెంట్‌లను శోధించడానికి దాదాపు 227 MB వన్-టైమ్ డౌన్‌లోడ్ అవసరం.</string>
     <string name="gallery_search_description">వాటిలో ఉన్న వాటి ద్వారా ఫోటోలను కనుగొనండి మరియు ఆటోమేటిక్ వర్గాలను బ్రౌజ్ చేయండి. ఫైల్ పేరు శోధన ఎల్లప్పుడూ పని చేస్తుంది.</string>
     <string name="gallery_search_hint">ఫైల్ పేరు లేదా వివరణ</string>
-    <string name="gallery_search_downloading">ఫోటో విశ్లేషణ కోసం ఫైల్‌లను డౌన్‌లోడ్ చేస్తోంది...</string>
+    <string name="gallery_search_downloading">ఫోటో విశ్లేషణ కోసం ఫైల్‌లను డౌన్‌లోడ్ చేస్తోంది…</string>
     <string name="gallery_search_indexing">ఫోటోలను సిద్ధం చేస్తోంది: %1$dలో %2$d</string>
     <string name="gallery_search_indexed">ఫోటోలు సిద్ధం చేయబడ్డాయి: %1$d</string>
-    <string name="gallery_search_searching">ఫోటో కంటెంట్‌లను శోధిస్తోంది...</string>
+    <string name="gallery_search_searching">ఫోటో కంటెంట్‌లను శోధిస్తోంది…</string>
     <string name="gallery_search_clear">శోధన డేటాను తొలగించండి</string>
     <string name="gallery_search_clear_description">సెమాంటిక్ ఫోటో శోధనను ఆఫ్ చేసి, దాని డౌన్‌లోడ్ చేసిన ఫైల్‌లను మరియు సేవ్ చేసిన శోధన డేటాను తొలగించాలా? మీ ఫోటోలు, వర్గాలు మరియు థ్రెషోల్డ్ సెట్టింగ్‌లు ఉంచబడతాయి. ఫైల్ పేరు శోధన ఇప్పటికీ పని చేస్తుంది.</string>
     <string name="snap_to_grid">గ్రిడ్‌కి స్నాప్ చేయండి</string>
@@ -8005,13 +8005,13 @@
     <string name="help_tip_format_webp_step_3">చిత్రాలను తరలించడానికి WebP సాధనాలను ఉపయోగించండి; ప్రదర్శించబడిన ఫ్రేమ్‌ను స్టాటిక్ టూల్‌తో మార్చడం పూర్తి యానిమేషన్‌ను భద్రపరచదు.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">క్రోమా మరియు ప్రయత్న నియంత్రణలతో ఆధునిక కుదింపు</string>
-    <string name="help_tip_format_avif_description">AV1 ఎంపికలు లాస్‌లెస్ లేదా లాస్సీ మోడ్‌లో .avif చిత్రాలను సృష్టిస్తాయి. వారు మద్దతు ఉన్న మెటాడేటా యొక్క పారదర్శకత మరియు నిలుపుదలకి మద్దతు ఇస్తారు. నష్ట నాణ్యత 1 నుండి 100 వరకు ఉంటుంది; ప్రయత్నం 0–2 ఎన్‌కోడింగ్ పనిని నియంత్రిస్తుంది. క్రోమా సెట్టింగ్‌లు రంగు వివరాలను ప్రభావితం చేస్తాయి: 4:2:0 కాంపాక్ట్, 4:4:4 మరింత ప్రాదేశిక రంగు సమాచారాన్ని ఉంచుతుంది మరియు మోనోక్రోమ్ రంగును తొలగిస్తుంది. AV1 కోసం స్క్రీన్ కంటెంట్ కోడింగ్ అందుబాటులో ఉంది. స్వీకరించే యాప్‌లలో ఆధునిక ఫార్మాట్ మద్దతు మారుతూ ఉంటుంది.</string>
+    <string name="help_tip_format_avif_description">AV1 ఎంపికలు లాస్‌లెస్ లేదా లాస్సీ మోడ్‌లో .avif చిత్రాలను సృష్టిస్తాయి. వారు మద్దతు ఉన్న మెటాడేటా యొక్క పారదర్శకత మరియు నిలుపుదలకి మద్దతు ఇస్తారు. నష్ట నాణ్యత 1 నుండి 100 వరకు ఉంటుంది; ప్రయత్నం 0–3 ఎన్‌కోడింగ్ పనిని నియంత్రిస్తుంది. క్రోమా సెట్టింగ్‌లు రంగు వివరాలను ప్రభావితం చేస్తాయి: 4:2:0 కాంపాక్ట్, 4:4:4 మరింత ప్రాదేశిక రంగు సమాచారాన్ని ఉంచుతుంది మరియు మోనోక్రోమ్ రంగును తొలగిస్తుంది. AV1 కోసం స్క్రీన్ కంటెంట్ కోడింగ్ అందుబాటులో ఉంది. స్వీకరించే యాప్‌లలో ఆధునిక ఫార్మాట్ మద్దతు మారుతూ ఉంటుంది.</string>
     <string name="help_tip_format_avif_step_1">రంగుల వచనం మరియు పదునైన UI అంచుల కోసం 4:4:4 సరిపోల్చండి; నాణ్యతను మాత్రమే ఎంచుకోవడానికి బదులుగా ఫలితాన్ని తనిఖీ చేయండి.</string>
     <string name="help_tip_format_avif_step_2">ఖచ్చితమైన-పిక్సెల్ పని కోసం, లాస్‌లెస్ మరియు తగిన క్రోమా మోడ్‌ను ఎంచుకోండి; క్రోమా ఉప నమూనా రంగు వివరాలను విస్మరించగలదు.</string>
     <string name="help_tip_format_avif_step_3">పెద్ద బ్యాచ్‌ని మార్చడానికి ముందు డెస్టినేషన్ యాప్‌లో నమూనాను తెరవండి, ముఖ్యంగా ఆల్ఫా లేదా అసాధారణ క్రోమా సెట్టింగ్‌లను ఉపయోగిస్తున్నప్పుడు.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">పరిమిత అనుకూలతతో ప్రత్యామ్నాయ AVIF ఎన్‌కోడింగ్</string>
-    <string name="help_tip_format_av2_description">AV2 ఎంపికలు .avif కంటైనర్‌లో వేరే కోడెక్‌ని ఉపయోగిస్తాయి. పొడిగింపు మాత్రమే వాటిని AV1 డీకోడర్‌లకు అనుకూలంగా చేయదు. ఆల్ఫా మరియు సపోర్టెడ్ మెటాడేటా హ్యాండ్లింగ్‌తో లాస్సీ మరియు లాస్‌లెస్ మోడ్‌లు రెండూ అందుబాటులో ఉన్నాయి. నాణ్యత 1–100, ప్రయత్నం 0–2 మరియు క్రోమా నియంత్రణలు బహిర్గతమవుతాయి. AV1 స్క్రీన్ కంటెంట్ కోడింగ్ స్విచ్ AV2కి వర్తించదు. మీరు స్వీకరించే డీకోడర్‌ను ధృవీకరించగలిగినప్పుడు ఈ మోడ్‌ను ఎంచుకోండి.</string>
+    <string name="help_tip_format_av2_description">AV2 ఎంపికలు .avif కంటైనర్‌లో వేరే కోడెక్‌ని ఉపయోగిస్తాయి. పొడిగింపు మాత్రమే వాటిని AV1 డీకోడర్‌లకు అనుకూలంగా చేయదు. ఆల్ఫా మరియు సపోర్టెడ్ మెటాడేటా హ్యాండ్లింగ్‌తో లాస్సీ మరియు లాస్‌లెస్ మోడ్‌లు రెండూ అందుబాటులో ఉన్నాయి. నాణ్యత 1–100, ప్రయత్నం 0–3 మరియు క్రోమా నియంత్రణలు బహిర్గతమవుతాయి. AV1 స్క్రీన్ కంటెంట్ కోడింగ్ స్విచ్ AV2కి వర్తించదు. మీరు స్వీకరించే డీకోడర్‌ను ధృవీకరించగలిగినప్పుడు ఈ మోడ్‌ను ఎంచుకోండి.</string>
     <string name="help_tip_format_av2_step_1">ఒక ఎగుమతి చేసిన AV2 ఫైల్‌ను వాస్తవ గమ్యస్థానంలో పరీక్షించండి; విజయవంతమైన AVIF/AV1 ప్లేబ్యాక్ AV2 మద్దతును ఏర్పాటు చేయలేదు.</string>
     <string name="help_tip_format_av2_step_2">పరిమాణం, ఎన్‌కోడింగ్ సమయం మరియు అంచు వివరాలను AV1తో ఒకే కొలతలతో సరిపోల్చండి.</string>
     <string name="help_tip_format_av2_step_3">AV2ని డీకోడ్ చేయలేని సాఫ్ట్‌వేర్ గ్రహీతల కోసం AV1, JPEG లేదా PNG కాపీని ఉంచండి.</string>
@@ -8618,7 +8618,7 @@
     <string name="collage_style_summary">ఫోటోలు: %1$d · అంతరం: %2$d · అంచులు: %3$d · మూలలు: %4$d</string>
     <string name="collage_style_apply_full">ప్రతిదీ వర్తించు</string>
     <string name="collage_style_apply_full_sub">లేఅవుట్, డివైడర్ స్థానాలు మరియు ఫోటో స్టైలింగ్‌ను పునరుద్ధరించండి.</string>
-    <string name="collage_style_apply_layout_unavailable">%1$d ఫోటోలు అవసరం; మీ దృశ్య రూపకల్పనలో %2$d ఉంది. మీరు ఇప్పటికీ దిగువ శైలిని వర్తింపజేయవచ్చు.</string>
+    <string name="collage_style_apply_layout_unavailable">ఫోటోలు అవసరం: %1$d. మీ కోల్లెజ్‌లో %2$d ఉంది. మీరు ఇప్పటికీ దిగువ శైలిని వర్తింపజేయవచ్చు.</string>
     <string name="collage_style_apply_appearance">శైలి మాత్రమే</string>
     <string name="collage_style_apply_appearance_sub">ప్రస్తుత లేఅవుట్‌ను ఉంచండి. స్లాట్ ఆర్డర్ ద్వారా ప్రదర్శన మరియు ఫోటో సెట్టింగ్‌లను వర్తింపజేయండి.</string>
     <string name="gallery_style_selection">గ్యాలరీ-శైలి ఎంపిక</string>
@@ -8716,7 +8716,7 @@
     <string name="arcade_reset_statistics_sub">రౌండ్ గణనలు, అధిక స్కోర్లు మరియు చివరిగా ఆడిన తేదీలు క్లియర్ చేయబడతాయి.</string>
     <string name="arcade_rounds_started">రౌండ్లు ప్రారంభమయ్యాయి</string>
     <string name="arcade_rounds_finished">రౌండ్లు పూర్తయ్యాయి</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d రౌండ్లు</string>
+    <string name="arcade_rounds_subtitle">రౌండ్లు: %1$d/%2$d</string>
     <string name="arcade_return">తిరిగి</string>
     <string name="arcade_templeescape">టెంపుల్ ఎస్కేప్</string>
     <string name="arcade_templeescape_sub">లావా మిమ్మల్ని పట్టుకునేలోపు గోడ నుండి గోడకు డాష్ చేయడానికి స్వైప్ చేయండి మరియు నిష్క్రమణకు ఎక్కండి. స్పైక్‌లు మరియు సంరక్షకులను డాడ్జ్ చేయండి, అవశేషాలను సేకరించండి మరియు హిట్‌ను తట్టుకోవడానికి షీల్డ్‌లను ఉపయోగించండి</string>
@@ -8733,7 +8733,7 @@
     <string name="gallery_ocr_download_hint">మొదటి ఉపయోగంలో 228 MB డౌన్‌లోడ్ అవుతుంది.</string>
     <string name="gallery_ocr_permission">సూచిక వచనానికి ఫోటో యాక్సెస్‌ను అనుమతించండి</string>
     <string name="gallery_ocr_progress">ఫోటోలలో వచనాన్ని సూచిక చేయడం: %2$dలో %1$d</string>
-    <string name="gallery_ocr_pending">వచన శోధనను సిద్ధం చేస్తోంది...</string>
+    <string name="gallery_ocr_pending">వచన శోధనను సిద్ధం చేస్తోంది…</string>
     <string name="gallery_ocr_disabled">ఫోటోలు కలిగి ఉన్న పదాల ద్వారా చిత్రాలను కనుగొనడానికి వాటిలో వచన శోధనను ఆన్ చేయండి.</string>
     <string name="gallery_ocr_search_hint">ఫైల్ పేరు లేదా టెక్స్ట్</string>
     <string name="gallery_search_content_hint">ఫైల్ పేరు, వివరణ లేదా వచనం</string>
@@ -9001,7 +9001,7 @@
     <string name="font_group_outline">రూపురేఖలు</string>
     <string name="font_group_techno">టెక్నో</string>
     <string name="font_pack">డౌన్‌లోడ్ చేయదగిన ఫాంట్‌లు</string>
-    <string name="font_pack_installed">ఇన్‌స్టాల్ చేయబడింది · %1$d ఫాంట్‌లు</string>
+    <string name="font_pack_installed">ఇన్‌స్టాల్ చేయబడింది · ఫాంట్‌లు: %1$d</string>
     <string name="delete_font_pack_sub">డౌన్‌లోడ్ చేసిన ఫాంట్ సేకరణను తొలగించాలా? మీరు దీన్ని ఎప్పుడైనా మళ్లీ డౌన్‌లోడ్ చేసుకోవచ్చు.</string>
     <string name="font_pack_sub">%1$d ఫాంట్‌లు · %2$s\nవేరియబుల్, పిక్సెల్, రంగుల మరియు బహుభాషా ఫాంట్‌లు</string>
     <string name="font_script_latin">లాటిన్</string>

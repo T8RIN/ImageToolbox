@@ -205,8 +205,8 @@
     <string name="nothing_found_by_search">De zoekopdracht heeft niets opgeleverd</string>
     <string name="search_here">Zoek hier</string>
     <string name="dynamic_colors_sub">Indien ingeschakeld, worden app-kleuren overgenomen in achtergrondkleuren</string>
-    <string name="failed_to_save">Kan %d afbeelding(en) niet opslaan</string>
-    <string name="failed_to_save_files">Kan %d bestand(en) niet opslaan</string>
+    <string name="failed_to_save">Afbeeldingen niet opgeslagen: %d</string>
+    <string name="failed_to_save_files">Bestanden niet opgeslagen: %d</string>
     <string name="email">E-mail</string>
     <string name="primary">Primair</string>
     <string name="tertiary">Tertiair</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">Zachte uniforme ruistoning voor subtiele textuur en een glad uiterlijk.</string>
     <string name="model_repainter">Repareert beschadigde of oneffen gebieden door artefacten opnieuw te schilderen en de beeldconsistentie te verbeteren.</string>
     <string name="model_debandurh_fs_ultra_lite">Lichtgewicht ontbandingsmodel dat kleurbanden verwijdert met minimale prestatiekosten.</string>
-    <string name="model_jpeg_0_20" formatted="false">Optimaliseert afbeeldingen met zeer hoge compressieartefacten (0-20% kwaliteit) voor verbeterde helderheid.</string>
-    <string name="model_jpeg_20_40" formatted="false">Verbetert afbeeldingen met hoge compressieartefacten (20-40% kwaliteit), waardoor details worden hersteld en ruis wordt verminderd.</string>
-    <string name="model_jpeg_40_60" formatted="false">Verbetert afbeeldingen met gematigde compressie (40-60% kwaliteit), waarbij scherpte en vloeiendheid in evenwicht worden gebracht.</string>
-    <string name="model_jpeg_60_80" formatted="false">Verfijnt afbeeldingen met lichte compressie (60-80% kwaliteit) om subtiele details en texturen te verbeteren.</string>
-    <string name="model_jpeg_80_100" formatted="false">Verbetert vrijwel verliesvrije beelden enigszins (80-100% kwaliteit) terwijl de natuurlijke uitstraling en details behouden blijven.</string>
+    <string name="model_jpeg_0_20" formatted="false">Optimaliseert afbeeldingen met zeer hoge compressieartefacten (0–20% kwaliteit) voor verbeterde helderheid.</string>
+    <string name="model_jpeg_20_40" formatted="false">Verbetert afbeeldingen met hoge compressieartefacten (20–40% kwaliteit), waardoor details worden hersteld en ruis wordt verminderd.</string>
+    <string name="model_jpeg_40_60" formatted="false">Verbetert afbeeldingen met gematigde compressie (40–60% kwaliteit), waarbij scherpte en vloeiendheid in evenwicht worden gebracht.</string>
+    <string name="model_jpeg_60_80" formatted="false">Verfijnt afbeeldingen met lichte compressie (60–80% kwaliteit) om subtiele details en texturen te verbeteren.</string>
+    <string name="model_jpeg_80_100" formatted="false">Verbetert vrijwel verliesvrije beelden enigszins (80–100% kwaliteit) terwijl de natuurlijke uitstraling en details behouden blijven.</string>
     <string name="model_spongecolor_lite">Eenvoudige en snelle inkleuring, tekenfilms, niet ideaal</string>
     <string name="model_deblr">Vermindert beeldonscherpte enigszins, waardoor de scherpte wordt verbeterd zonder artefacten te introduceren.</string>
     <string name="processing_channel">Langlopende operaties</string>
     <string name="processing_image">Beeld verwerken</string>
     <string name="processing">Verwerking</string>
-    <string name="model_artifacts_jpg_0_20">Verwijdert zware JPEG-compressieartefacten in afbeeldingen van zeer lage kwaliteit (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Vermindert sterke JPEG-artefacten in sterk gecomprimeerde afbeeldingen (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Ruimt gemiddelde JPEG-artefacten op terwijl de beelddetails behouden blijven (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Verfijnt lichte JPEG-artefacten in afbeeldingen van redelijk hoge kwaliteit (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Vermindert op subtiele wijze kleine JPEG-artefacten in vrijwel verliesvrije beelden (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Verwijdert zware JPEG-compressieartefacten in afbeeldingen van zeer lage kwaliteit (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Vermindert sterke JPEG-artefacten in sterk gecomprimeerde afbeeldingen (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Ruimt gemiddelde JPEG-artefacten op terwijl de beelddetails behouden blijven (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Verfijnt lichte JPEG-artefacten in afbeeldingen van redelijk hoge kwaliteit (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Vermindert op subtiele wijze kleine JPEG-artefacten in vrijwel verliesvrije beelden (80–100%).</string>
     <string name="model_redetail_v2">Verbetert fijne details en texturen, waardoor de waargenomen scherpte wordt verbeterd zonder zware artefacten.</string>
     <string name="processing_finished">Verwerking voltooid</string>
     <string name="processing_failed">Verwerking mislukt</string>
@@ -2346,7 +2346,7 @@
     <string name="new_shader">Nieuwe schaduw</string>
     <string name="shader_file">Shader-bestand</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d parameters</string>
+    <string name="shader_params_count">Parameters: %1$d</string>
     <string name="shader_source">Shader-bron</string>
     <string name="shader_main_body_info">Schrijf alleen de hoofdtekst van void main(). Gebruik textureCoordinate voor UV-coördinaten en inputImageTexture als bronsampler.</string>
     <string name="shader_helper_code">Functies</string>
@@ -3246,7 +3246,7 @@
     <string name="data_saved">Gegevens opgeslagen</string>
     <string name="top_format">Topformaat</string>
     <string name="tools_used">Gebruikt gereedschap</string>
-    <string name="tool_usage_subtitle">%1$d opent • %2$s</string>
+    <string name="tool_usage_subtitle">Aantal keer geopend: %1$d • %2$s</string>
     <string name="no_usage_statistics">Nog geen gebruiksstatistieken</string>
     <string name="no_usage_statistics_sub">Open een paar tools en ze verschijnen hier automatisch</string>
     <string name="usage_statistics_info">Uw gebruiksstatistieken worden alleen lokaal op uw apparaat opgeslagen. ImageToolbox gebruikt ze alleen om uw persoonlijke activiteit, favoriete tools en opgeslagen gegevensinzichten te tonen</string>
@@ -3790,9 +3790,9 @@
     <string name="select_all_except_best">Selecteer alles behalve aanbevolen</string>
     <string name="no_duplicates_found">Geen duplicaten gevonden</string>
     <string name="no_duplicates_found_sub">Probeer meer afbeeldingen toe te voegen of de gelijkenisgevoeligheid te verhogen</string>
-    <string name="duplicate_analysis_errors">Kon %1$d afbeelding(en) niet lezen</string>
+    <string name="duplicate_analysis_errors">Onleesbare afbeeldingen: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s terugvorderbaar</string>
-    <string name="duplicate_groups_summary">%1$d groepen • %2$s terugvorderbaar</string>
+    <string name="duplicate_groups_summary">Groepen: %1$d • %2$s vrij te maken</string>
     <string name="duplicate_selected_summary">%1$d geselecteerd • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Dit kan niet ongedaan worden gemaakt. Android kan u vragen om de verwijdering te bevestigen in een systeemdialoog.</string>
     <string name="not_found">Niet gevonden</string>
@@ -4029,8 +4029,8 @@
     <string name="exif_preset_privacy">Privacy</string>
     <string name="exif_preset_location_only">Alleen locatie</string>
     <string name="exif_preset_keep_date_copyright">Houd data en copyright bij</string>
-    <string name="exif_tags_selected">%1$s • %2$d tags</string>
-    <string name="exif_tag_count">%1$d tags</string>
+    <string name="exif_tags_selected">%1$s • Tags: %2$d</string>
+    <string name="exif_tag_count">Tags: %1$d</string>
     <string name="duplicate_scan_mode">Scanmodus</string>
     <string name="duplicate_scan_exact_only">Alleen exacte kopieën</string>
     <string name="duplicate_scan_exact_and_similar">Exact en vergelijkbaar</string>
@@ -4947,7 +4947,7 @@
     <string name="gmic_filter_blocks_3d">3D-blokken</string>
     <string name="gmic_commands_info">Commando\'s en parameters</string>
     <string name="gmic_commands_title">Commando\'s</string>
-    <string name="gmic_commands_count">%1$s · %2$d opdrachten</string>
+    <string name="gmic_commands_count">%1$s · Commando\'s: %2$d</string>
     <string name="gmic_parameters">Parameters</string>
     <string name="gmic_default_value">Standaard: %1$s</string>
     <string name="gmic_value_range">Bereik: %1$s…%2$s</string>
@@ -5165,7 +5165,7 @@
     <string name="compression_level">Compressieniveau</string>
     <string name="archive_contents">Inhoud archiveren</string>
     <string name="archive_contents_sub">Bekijk en kies bestanden om uit te pakken</string>
-    <string name="archive_files_selected">%1$d van %2$d bestanden geselecteerd</string>
+    <string name="archive_files_selected">Geselecteerde bestanden: %1$d van %2$d</string>
     <string name="archive_contains_no_files">Het archief bevat geen bestanden</string>
     <string name="archive_contents_load_failed">Kon de archiefinhoud niet lezen</string>
     <string name="select_all">Selecteer alles</string>
@@ -5237,7 +5237,7 @@
     <string name="template_filters_count">Filters: %1$d</string>
     <string name="template_copy_name">%1$s Kopiëren</string>
     <string name="delete_templates">Sjablonen verwijderen</string>
-    <string name="delete_templates_warning">%1$d geselecteerde sjabloon(s) verwijderen? Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="delete_templates_warning">Geselecteerde sjablonen verwijderen (%1$d)? Dit kan niet ongedaan worden gemaakt.</string>
     <string name="fractal_generation">Fractals</string>
     <string name="fractal_generation_sub">Creëer en bewaar fractalafbeeldingen</string>
     <string name="search_keywords_fractal_generation">fractal Mandelbrot Julia Burning Ship Tricorn Multibrot Multicorn Celtic Buffalo Phoenix Nova Newton Magneet Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternion 3D oneindige diepe zoomgenerator</string>
@@ -5398,7 +5398,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alfa Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Mandelbrot sinus</string>
-    <string name="fractal_formula_julia_sine">Julia\'s</string>
+    <string name="fractal_formula_julia_sine">Julia sin</string>
     <string name="fractal_formula_spider">Spin</string>
     <string name="fractal_formula_man_o_war">Man-o’-War</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5407,8 +5407,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Mandelbrot-cosinus</string>
     <string name="fractal_formula_julia_cosine">Julia cosinus</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot werd geboren</string>
-    <string name="fractal_formula_julia_sinh">Julia werd geboren</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Veerkracht</string>
     <string name="fractal_formula_cactus">Cactus</string>
     <string name="fractal_formula_zubieta">Brug</string>
@@ -5691,7 +5691,7 @@
     <string name="gallery_category_sunset">Zonsondergang</string>
     <string name="gallery_search_auto">Semantische fotozoekopdracht</string>
     <string name="gallery_search_auto_sub">Zoek foto\'s op basis van wat erop staat en blader door automatische categorieën in Galerij en Ingebouwde kiezer. Voor de eerste installatie is een download van ongeveer 227 MB vereist.</string>
-    <string name="gallery_search_queued">Wachten met het voorbereiden van foto\'s...</string>
+    <string name="gallery_search_queued">Wachten met het voorbereiden van foto\'s…</string>
     <string name="gallery_search_update_queued">Wachten op updaten van fotozoekopdracht…</string>
     <string name="gallery_search_permission">Sta fototoegang toe voor semantisch zoeken</string>
     <string name="gallery_search_contents">Semantische fotozoekopdracht</string>
@@ -8041,19 +8041,19 @@
     <string name="help_tip_format_imagequant_step_3">Kies PNG Lossless of OxiPNG voor uitvoer met exacte pixels en bewaar het origineel voordat u het kwantiseert.</string>
     <string name="help_tip_format_webp_title">WebP verlies/verliesloos</string>
     <string name="help_tip_format_webp_subtitle">Compacte statische afbeeldingen, alfa en een aparte animatieworkflow</string>
-    <string name="help_tip_format_webp_description">WebP ondersteunt zowel lossy als lossless afbeeldingen met transparantie. Lossy WebP gebruikt kwaliteit 0–100 om details in te ruilen voor grootte. In de Lossless-modus is de 0-100-regeling compressie-inspanning: pixels blijven verliesvrij en meer werk kan de grootte verkleinen. Ondersteunde EXIF kunnen worden behouden. Gewone formaatconversie schrijft een statische WebP; WebP-tools creëren, extraheren, samenvoegen en converteren animaties met frametiming en loop-controls.</string>
+    <string name="help_tip_format_webp_description">WebP ondersteunt zowel lossy als lossless afbeeldingen met transparantie. Lossy WebP gebruikt kwaliteit 0–100 om details in te ruilen voor grootte. In de Lossless-modus is de 0–100-regeling compressie-inspanning: pixels blijven verliesvrij en meer werk kan de grootte verkleinen. Ondersteunde EXIF kunnen worden behouden. Gewone formaatconversie schrijft een statische WebP; WebP-tools creëren, extraheren, samenvoegen en converteren animaties met frametiming en loop-controls.</string>
     <string name="help_tip_format_webp_step_1">Gebruik Lossless voor scherpe transparante assets en vergelijk Lossy voor foto\'s of kleinere previews.</string>
     <string name="help_tip_format_webp_step_2">Controleer gedeeltelijk transparante randen na het exporteren en schakel achtergrondvulling uit als alpha moet blijven.</string>
     <string name="help_tip_format_webp_step_3">Gebruik WebP-tools voor het verplaatsen van beelden; het converteren van een weergegeven frame met een statisch hulpmiddel behoudt niet de volledige animatie.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Moderne compressie met chroma- en inspanningsregeling</string>
-    <string name="help_tip_format_avif_description">De AV1-opties creëren .avif-afbeeldingen in lossless of lossy modus. Ze ondersteunen transparantie en behoud van ondersteunde metadata. Kwaliteit met verlies varieert van 1 tot 100; inspanning 0–2 regelt het coderingswerk. Chroma-instellingen zijn van invloed op kleurdetails: 4:2:0 is compact, 4:4:4 behoudt meer ruimtelijke kleurinformatie en zwart-wit verwijdert kleur. Scherminhoudcodering is beschikbaar voor AV1. Ondersteuning voor moderne formaten varieert per ontvangende app.</string>
+    <string name="help_tip_format_avif_description">De AV1-opties creëren .avif-afbeeldingen in lossless of lossy modus. Ze ondersteunen transparantie en behoud van ondersteunde metadata. Kwaliteit met verlies varieert van 1 tot 100; inspanning 0–3 regelt het coderingswerk. Chroma-instellingen zijn van invloed op kleurdetails: 4:2:0 is compact, 4:4:4 behoudt meer ruimtelijke kleurinformatie en zwart-wit verwijdert kleur. Scherminhoudcodering is beschikbaar voor AV1. Ondersteuning voor moderne formaten varieert per ontvangende app.</string>
     <string name="help_tip_format_avif_step_1">Vergelijk 4:4:4 voor gekleurde tekst en scherpe UI-randen; inspecteer het resultaat in plaats van alleen op kwaliteit te kiezen.</string>
     <string name="help_tip_format_avif_step_2">Voor exact pixelwerk kiest u Lossless en een geschikte chromamodus; chroma-subsampling kan kleurdetails wegnemen.</string>
     <string name="help_tip_format_avif_step_3">Open een voorbeeld in de doelapp voordat u een grote batch converteert, vooral als u alfa- of ongebruikelijke chroma-instellingen gebruikt.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Alternatieve AVIF-codering met beperkte compatibiliteit</string>
-    <string name="help_tip_format_av2_description">De AV2-opties gebruiken een andere codec in een .avif-container. De uitbreiding alleen maakt ze niet compatibel met AV1-decoders. Er zijn zowel lossy als lossless modi beschikbaar, met alfa- en ondersteunde metadata-verwerking. Kwaliteit 1–100, inspanning 0–2 en chromacontroles zijn zichtbaar. De AV1-schakelaar voor scherminhoudcodering is niet van toepassing op AV2. Kies deze modus als u de ontvangende decoder kunt verifiëren.</string>
+    <string name="help_tip_format_av2_description">De AV2-opties gebruiken een andere codec in een .avif-container. De uitbreiding alleen maakt ze niet compatibel met AV1-decoders. Er zijn zowel lossy als lossless modi beschikbaar, met alfa- en ondersteunde metadata-verwerking. Kwaliteit 1–100, inspanning 0–3 en chromacontroles zijn zichtbaar. De AV1-schakelaar voor scherminhoudcodering is niet van toepassing op AV2. Kies deze modus als u de ontvangende decoder kunt verifiëren.</string>
     <string name="help_tip_format_av2_step_1">Test één geëxporteerd AV2-bestand op de daadwerkelijke bestemming; succesvolle AVIF/AV1-weergave brengt geen AV2-ondersteuning tot stand.</string>
     <string name="help_tip_format_av2_step_2">Vergelijk grootte, coderingstijd en randdetails met AV1 met dezelfde afmetingen.</string>
     <string name="help_tip_format_av2_step_3">Bewaar een AV1-, JPEG- of PNG-kopie voor ontvangers wier software AV2 niet kan decoderen.</string>
@@ -8089,7 +8089,7 @@
     <string name="help_tip_format_jp2_step_3">Gebruik JP2 wanneer metadata nodig is en bewaar het origineel wanneer exacte archiefreconstructie van belang is.</string>
     <string name="help_tip_format_j2k_title">JPEG2000/J2K</string>
     <string name="help_tip_format_j2k_subtitle">Raw JPEG 2000-codestream voor gespecialiseerde workflows</string>
-    <string name="help_tip_format_j2k_description">J2K slaat de JPEG 2000-codestream op zonder de JP2-container. Het gebruikt het kwaliteitsbereik van de app 20-100 en kan beeldcomponenten bevatten, waaronder alfa, maar veel algemene kijkers openen de app niet. Ondersteuning voor containermetadata verschilt van JP2; ga er niet vanuit dat EXIF- of kleurinformatie bij elke consument overleeft. Het is vooral handig als een ander hulpmiddel expliciet een onbewerkte JPEG 2000-stream verwacht.</string>
+    <string name="help_tip_format_j2k_description">J2K slaat de JPEG 2000-codestream op zonder de JP2-container. Het gebruikt het kwaliteitsbereik van de app 20–100 en kan beeldcomponenten bevatten, waaronder alfa, maar veel algemene kijkers openen de app niet. Ondersteuning voor containermetadata verschilt van JP2; ga er niet vanuit dat EXIF- of kleurinformatie bij elke consument overleeft. Het is vooral handig als een ander hulpmiddel expliciet een onbewerkte JPEG 2000-stream verwacht.</string>
     <string name="help_tip_format_j2k_step_1">Kies alleen J2K als de bestemming om een onbewerkte codestream vraagt; vergelijk anders JP2.</string>
     <string name="help_tip_format_j2k_step_2">Valideer de transparantie en kleuren in het daadwerkelijke ontvangstprogramma.</string>
     <string name="help_tip_format_j2k_step_3">Bewaar metadata indien nodig apart en bewaar de bron totdat het geïmporteerde resultaat is geverifieerd.</string>
@@ -8661,7 +8661,7 @@
     <string name="collage_style_summary">Foto\'s: %1$d · Afstand: %2$d · Marges: %3$d · Hoeken: %4$d</string>
     <string name="collage_style_apply_full">Pas alles toe</string>
     <string name="collage_style_apply_full_sub">Herstel de lay-out, scheidingsposities en fotostyling.</string>
-    <string name="collage_style_apply_layout_unavailable">Vereist %1$d foto\'s; je collage heeft %2$d. Je kunt onderstaande stijl nog steeds toepassen.</string>
+    <string name="collage_style_apply_layout_unavailable">Foto\'s vereist: %1$d. Je collage heeft %2$d. Je kunt onderstaande stijl nog steeds toepassen.</string>
     <string name="collage_style_apply_appearance">Alleen stijl</string>
     <string name="collage_style_apply_appearance_sub">Behoud de huidige indeling. Pas de weergave- en foto-instellingen toe per slotvolgorde.</string>
     <string name="gallery_style_selection">Selectie in galerijstijl</string>
@@ -8759,7 +8759,7 @@
     <string name="arcade_reset_statistics_sub">Rondetellingen, hoogste scores en laatst gespeelde datums worden gewist.</string>
     <string name="arcade_rounds_started">Rondes begonnen</string>
     <string name="arcade_rounds_finished">Rondes afgelopen</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d rondes</string>
+    <string name="arcade_rounds_subtitle">Rondes: %1$d/%2$d</string>
     <string name="arcade_return">Opbrengst</string>
     <string name="arcade_templeescape">Tempel ontsnapping</string>
     <string name="arcade_templeescape_sub">Veeg om van muur naar muur te rennen en klim naar de uitgang voordat de lava je te pakken krijgt. Ontwijk pieken en bewakers, verzamel relikwieën en gebruik schilden om een ​​treffer te overleven</string>
@@ -8780,7 +8780,7 @@
     <string name="gallery_ocr_disabled">Schakel tekstzoeken in foto\'s in om afbeeldingen te vinden op basis van de woorden die ze bevatten.</string>
     <string name="gallery_ocr_search_hint">Bestandsnaam of tekst</string>
     <string name="gallery_search_content_hint">Bestandsnaam, beschrijving of tekst</string>
-    <string name="gallery_faces_queued">Wachten om gezichten voor te bereiden...</string>
+    <string name="gallery_faces_queued">Wachten om gezichten voor te bereiden…</string>
     <string name="help_tip_gallery_search_query_types">Hetzelfde veld zoekt naar bestandsnamen en, indien ingeschakeld, naar herkende tekst- en foto-inhoud. Voer een woord uit een bord in om leesbare tekst te vinden, of beschrijf de scène om visueel relevante foto\'s te vinden.</string>
     <string name="help_tip_gallery_search_index_progress">Open de zoekinstellingen om de voortgang naast elke functie te bekijken. Terwijl foto\'s worden geïndexeerd, wordt de voortgang ook weergegeven in een melding als meldingen zijn toegestaan. Tik op de downloadindicator om een ​​modeldownload te annuleren.</string>
     <string name="help_tip_gallery_search_resume_index">Als de voorbereiding stopt na een fout, controleer dan de fototoegang en vrije ruimte. Modeldownloads hebben ook internettoegang nodig. Schakel de betrokken functie uit en weer in om de voorbereiding te hervatten.</string>
@@ -9045,7 +9045,7 @@
     <string name="font_group_outline">Contourletters</string>
     <string name="font_group_techno">Techno</string>
     <string name="font_pack">Downloadbare lettertypen</string>
-    <string name="font_pack_installed">Geïnstalleerd · %1$d lettertypen</string>
+    <string name="font_pack_installed">Geïnstalleerd · Lettertypen: %1$d</string>
     <string name="delete_font_pack_sub">De gedownloade lettertypeverzameling verwijderen? Je kunt die op elk gewenst moment opnieuw downloaden.</string>
     <string name="font_pack_sub">%1$d lettertypen · %2$s\nVariabele, pixel-, kleur- en meertalige lettertypen</string>
     <string name="font_script_latin">Latijns</string>

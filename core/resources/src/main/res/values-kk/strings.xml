@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">Нәзік текстура мен тегіс көрініс үшін жұмсақ біркелкі шуды сергітеді.</string>
     <string name="model_repainter">Артефактілерді қайта бояу және кескіннің үйлесімділігін жақсарту арқылы зақымдалған немесе тегіс емес жерлерді жөндейді.</string>
     <string name="model_debandurh_fs_ultra_lite">Ең аз өнімділік құнымен түс жолағын жоятын жеңіл жолақты жою үлгісі.</string>
-    <string name="model_jpeg_0_20" formatted="false">Жақсартылған айқындық үшін өте жоғары қысу артефактілері (0-20% сапа) бар кескіндерді оңтайландырады.</string>
-    <string name="model_jpeg_20_40" formatted="false">Суреттерді жоғары қысу артефактілерімен жақсартады (20-40% сапа), мәліметтерді қалпына келтіреді және шуды азайтады.</string>
-    <string name="model_jpeg_40_60" formatted="false">Орташа қысумен (40-60% сапа) кескіндерді жақсартады, айқындық пен тегістікті теңестіреді.</string>
-    <string name="model_jpeg_60_80" formatted="false">Нәзік бөлшектер мен текстураларды жақсарту үшін жеңіл қысумен (60-80% сапа) кескіндерді нақтылайды.</string>
-    <string name="model_jpeg_80_100" formatted="false">Табиғи көрініс пен бөлшектерді сақтай отырып, жоғалмайтын кескіндерді (80-100% сапа) аздап жақсартады.</string>
+    <string name="model_jpeg_0_20" formatted="false">Жақсартылған айқындық үшін өте жоғары қысу артефактілері (0–20% сапа) бар кескіндерді оңтайландырады.</string>
+    <string name="model_jpeg_20_40" formatted="false">Суреттерді жоғары қысу артефактілерімен жақсартады (20–40% сапа), мәліметтерді қалпына келтіреді және шуды азайтады.</string>
+    <string name="model_jpeg_40_60" formatted="false">Орташа қысумен (40–60% сапа) кескіндерді жақсартады, айқындық пен тегістікті теңестіреді.</string>
+    <string name="model_jpeg_60_80" formatted="false">Нәзік бөлшектер мен текстураларды жақсарту үшін жеңіл қысумен (60–80% сапа) кескіндерді нақтылайды.</string>
+    <string name="model_jpeg_80_100" formatted="false">Табиғи көрініс пен бөлшектерді сақтай отырып, жоғалмайтын кескіндерді (80–100% сапа) аздап жақсартады.</string>
     <string name="model_spongecolor_lite">Қарапайым және жылдам бояу, мультфильмдер, идеалды емес</string>
     <string name="model_deblr">Кескіннің бұлыңғырлығын аздап азайтады, артефактілерді енгізбестен айқындықты жақсартады.</string>
     <string name="processing_channel">Ұзақ мерзімді операциялар</string>
     <string name="processing_image">Кескінді өңдеу</string>
     <string name="processing">Өңдеу</string>
-    <string name="model_artifacts_jpg_0_20">Өте төмен сапалы кескіндердегі ауыр JPEG қысу артефактілерін жояды (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Жоғары қысылған кескіндердегі күшті JPEG артефактілерін азайтады (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Кескін мәліметтерін сақтай отырып, қалыпты JPEG артефактілерін тазартады (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Жеткілікті жоғары сапалы кескіндердегі жеңіл JPEG артефактілерін нақтылайды (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Жоғалмайтын кескіндердегі кішігірім JPEG артефактілерін (80-100%) азайтады.</string>
+    <string name="model_artifacts_jpg_0_20">Өте төмен сапалы кескіндердегі ауыр JPEG қысу артефактілерін жояды (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Жоғары қысылған кескіндердегі күшті JPEG артефактілерін азайтады (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Кескін мәліметтерін сақтай отырып, қалыпты JPEG артефактілерін тазартады (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Жеткілікті жоғары сапалы кескіндердегі жеңіл JPEG артефактілерін нақтылайды (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Жоғалмайтын кескіндердегі кішігірім JPEG артефактілерін (80–100%) азайтады.</string>
     <string name="model_redetail_v2">Ауыр артефактілерсіз қабылданатын айқындықты жақсарта отырып, ұсақ бөлшектер мен текстураларды жақсартады.</string>
     <string name="processing_finished">Өңдеу аяқталды</string>
     <string name="processing_failed">Өңдеу сәтсіз аяқталды</string>
@@ -2346,7 +2346,7 @@
     <string name="new_shader">Жаңа шейдер</string>
     <string name="shader_file">Шейдер файлы</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d параметрлер</string>
+    <string name="shader_params_count">Параметрлер: %1$d</string>
     <string name="shader_source">Шейдер көзі</string>
     <string name="shader_main_body_info">void main() мәтінін ғана жазыңыз. UV координаттары үшін textureCoordinate және бастапқы үлгі ретінде inputImageTexture пайдаланыңыз.</string>
     <string name="shader_helper_code">Функциялар</string>
@@ -3246,7 +3246,7 @@
     <string name="data_saved">Деректер сақталды</string>
     <string name="top_format">Жоғарғы формат</string>
     <string name="tools_used">Қолданылатын құралдар</string>
-    <string name="tool_usage_subtitle">%1$d ашылады • %2$s</string>
+    <string name="tool_usage_subtitle">Ашылу саны: %1$d • %2$s</string>
     <string name="no_usage_statistics">Қолдану статистикасы әлі жоқ</string>
     <string name="no_usage_statistics_sub">Бірнеше құралдарды ашыңыз және олар осы жерде автоматты түрде пайда болады</string>
     <string name="usage_statistics_info">Пайдалану статистикасы құрылғыңызда тек жергілікті түрде сақталады. ImageToolbox оларды жеке әрекетті, таңдаулы құралдарды және сақталған деректер туралы түсініктерді көрсету үшін ғана пайдаланады</string>
@@ -3792,7 +3792,7 @@
     <string name="no_duplicates_found_sub">Қосымша кескіндерді қосып көріңіз немесе ұқсастық сезімталдығын арттырыңыз</string>
     <string name="duplicate_analysis_errors">%1$d суретті оқу мүмкін емес</string>
     <string name="duplicate_group_summary">%1$s • %2$s қалпына келтіруге болады</string>
-    <string name="duplicate_groups_summary">%1$d топтар • %2$s қалпына келтіруге болады</string>
+    <string name="duplicate_groups_summary">Топтар: %1$d • %2$s босатуға болады</string>
     <string name="duplicate_selected_summary">%1$d таңдалды • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Бұл әрекетті қайтару мүмкін емес. Android жүйе диалогында жоюды растауды сұрауы мүмкін.</string>
     <string name="not_found">Табылмады</string>
@@ -4029,7 +4029,7 @@
     <string name="exif_preset_privacy">Құпиялық</string>
     <string name="exif_preset_location_only">Тек орналасқан жері</string>
     <string name="exif_preset_keep_date_copyright">Күндерді және авторлық құқықты сақтаңыз</string>
-    <string name="exif_tags_selected">%1$s • %2$d тегтері</string>
+    <string name="exif_tags_selected">%1$s • Тегтер: %2$d</string>
     <string name="exif_tag_count">%1$d тег</string>
     <string name="duplicate_scan_mode">Сканерлеу режимі</string>
     <string name="duplicate_scan_exact_only">Тек нақты көшірмелер</string>
@@ -4947,7 +4947,7 @@
     <string name="gmic_filter_blocks_3d">3D блоктары</string>
     <string name="gmic_commands_info">Командалар мен параметрлер</string>
     <string name="gmic_commands_title">Командалар</string>
-    <string name="gmic_commands_count">%1$s · %2$d пәрмендері</string>
+    <string name="gmic_commands_count">%1$s · Пәрмендер: %2$d</string>
     <string name="gmic_parameters">Параметрлер</string>
     <string name="gmic_default_value">Әдепкі: %1$s</string>
     <string name="gmic_value_range">Ауқым: %1$s…%2$s</string>
@@ -5237,7 +5237,7 @@
     <string name="template_filters_count">Сүзгілер: %1$d</string>
     <string name="template_copy_name">%1$s Көшіру</string>
     <string name="delete_templates">Үлгілерді жою</string>
-    <string name="delete_templates_warning">%1$d таңдалған үлгі(лер) жойылсын ба? Бұл әрекетті қайтару мүмкін емес.</string>
+    <string name="delete_templates_warning">Таңдалған үлгілерді (%1$d) жою қажет пе? Бұл әрекетті қайтару мүмкін емес.</string>
     <string name="fractal_generation">Фракталдар</string>
     <string name="fractal_generation_sub">Фракталды кескіндерді жасаңыз және сақтаңыз</string>
     <string name="search_keywords_fractal_generation">фракталдық Манделброт Джулия жанып тұрған кеме Трикорн Мультиброт Мультипорн Селтик Буффало Феникс Нова Ньютон Магнит Ляпунов Сиерпински Мандельбулб Мандельбокс Менгер Кватернион 3D шексіз терең масштабтау генераторы</string>
@@ -5398,7 +5398,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Альфа Мандельброт</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Альфа Мандельброт Джулия</string>
     <string name="fractal_formula_mandelbrot_sine">Мандельброт синусы</string>
-    <string name="fractal_formula_julia_sine">Джулияныкі</string>
+    <string name="fractal_formula_julia_sine">Жюлиа sin</string>
     <string name="fractal_formula_spider">Өрмекші</string>
     <string name="fractal_formula_man_o_war">Ман-о\'-Соғыс</string>
     <string name="fractal_formula_lambda">Ламбда</string>
@@ -5407,8 +5407,8 @@
     <string name="fractal_formula_barnsley_iii">Барнсли III</string>
     <string name="fractal_formula_mandelbrot_cosine">Мандельброт косинусы</string>
     <string name="fractal_formula_julia_cosine">Юлия косинус</string>
-    <string name="fractal_formula_mandelbrot_sinh">Мандельброт дүниеге келді</string>
-    <string name="fractal_formula_julia_sinh">Юлия дүниеге келді</string>
+    <string name="fractal_formula_mandelbrot_sinh">Мандельброт sinh</string>
+    <string name="fractal_formula_julia_sinh">Жюлиа sinh</string>
     <string name="fractal_formula_feather">Қауырсын</string>
     <string name="fractal_formula_cactus">Кактус</string>
     <string name="fractal_formula_zubieta">Көпір</string>
@@ -8047,37 +8047,37 @@
     <string name="help_tip_format_webp_step_3">Суреттерді жылжыту үшін WebP құралдарын пайдаланыңыз; көрсетілген кадрды статикалық құралмен түрлендіру толық анимацияны сақтамайды.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Хрома және күш басқару элементтері бар заманауи қысу</string>
-    <string name="help_tip_format_avif_description">AV1 опциялары .avif кескіндерін жоғалтпау немесе жоғалту режимінде жасайды. Олар қолдау көрсетілетін метадеректердің ашықтығын және сақталуын қолдайды. Жоғалту сапасы 1-ден 100-ге дейін; күш 0–2 кодтау жұмысын басқарады. Chroma параметрлері түс егжей-тегжейіне әсер етеді: 4:2:0 ықшам, 4:4:4 кеңістіктік түс ақпаратын көбірек сақтайды және монохромды түсті жояды. Экран мазмұнын кодтау AV1 үшін қолжетімді. Заманауи форматты қолдау қолданбаларды қабылдауда әр түрлі болады.</string>
+    <string name="help_tip_format_avif_description">AV1 опциялары .avif кескіндерін жоғалтпау немесе жоғалту режимінде жасайды. Олар қолдау көрсетілетін метадеректердің ашықтығын және сақталуын қолдайды. Жоғалту сапасы 1-ден 100-ге дейін; күш 0–3 кодтау жұмысын басқарады. Chroma параметрлері түс егжей-тегжейіне әсер етеді: 4:2:0 ықшам, 4:4:4 кеңістіктік түс ақпаратын көбірек сақтайды және монохромды түсті жояды. Экран мазмұнын кодтау AV1 үшін қолжетімді. Заманауи форматты қолдау қолданбаларды қабылдауда әр түрлі болады.</string>
     <string name="help_tip_format_avif_step_1">Түсті мәтін мен өткір UI жиектері үшін 4:4:4 салыстырыңыз; тек сапа бойынша таңдаудың орнына нәтижені тексеріңіз.</string>
     <string name="help_tip_format_avif_step_2">Нақты пиксельдік жұмыс үшін Lossless және сәйкес хрома режимін таңдаңыз; хрома ішкі үлгілері түс мәліметтерін жоққа шығаруы мүмкін.</string>
     <string name="help_tip_format_avif_step_3">Үлкен топтаманы түрлендіру алдында, әсіресе альфа немесе әдеттен тыс хрома параметрлерін пайдаланған кезде үлгіні тағайындалған қолданбада ашыңыз.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Шектеулі үйлесімділігі бар балама AVIF кодтауы</string>
-    <string name="help_tip_format_av2_description">AV2 опциялары .avif контейнеріндегі басқа кодектерді пайдаланады. Жалғыз кеңейтім оларды AV1 декодерлерімен үйлесімді етпейді. Альфа және метадеректерді өңдеуге қолдау көрсетілетін жоғалтатын және жоғалтпайтын режимдер қол жетімді. Сапа 1–100, күш 0–2 және хроманы басқару элементтері көрсетіледі. AV1 экран мазмұнын кодтау қосқышы AV2 үшін қолданылмайды. Қабылдаушы декодерді тексеруге болатын кезде осы режимді таңдаңыз.</string>
+    <string name="help_tip_format_av2_description">AV2 опциялары .avif контейнеріндегі басқа кодектерді пайдаланады. Жалғыз кеңейтім оларды AV1 декодерлерімен үйлесімді етпейді. Альфа және метадеректерді өңдеуге қолдау көрсетілетін жоғалтатын және жоғалтпайтын режимдер қол жетімді. Сапа 1–100, күш 0–3 және хроманы басқару элементтері көрсетіледі. AV1 экран мазмұнын кодтау қосқышы AV2 үшін қолданылмайды. Қабылдаушы декодерді тексеруге болатын кезде осы режимді таңдаңыз.</string>
     <string name="help_tip_format_av2_step_1">Бір экспортталған AV2 файлын нақты тағайындалған жерде тексеріңіз; сәтті AVIF/AV1 ойнату AV2 қолдауын орнатпайды.</string>
     <string name="help_tip_format_av2_step_2">Өлшемді, кодтау уақытын және жиек мәліметтерін AV1 өлшемімен бірдей өлшемдерде салыстырыңыз.</string>
     <string name="help_tip_format_av2_step_3">Бағдарламалық құрал AV2 кодын шеше алмайтын алушылар үшін AV1, JPEG немесе PNG көшірмесін сақтаңыз.</string>
     <string name="help_tip_format_heic_title">HEIC / HEIF</string>
     <string name="help_tip_format_heic_subtitle">Жоғалтылған және жоғалтпайтын таңдаулары бар HEVC кескіндері</string>
-    <string name="help_tip_format_heic_description">HEIF – контейнерлер тобы; қолданбаның HEIC және HEIF опциялары екеуі де HEVC кодтауын пайдаланады және кеңейтім мен MIME түрі бойынша ерекшеленеді. Жоғалту сапасы 0-100. Chroma 4:2:0, 4:2:2 және 4:4:4, экран мазмұнын кодтау және GBR жоғалтпай опциясы қолжетімді. Альфа және қолдау көрсетілетін EXIF файлдарын өңдеуге болады, бірақ үйлесімділік декодер мен профильге байланысты. Түсті түрлендіру немесе ішкі үлгілеу орын алған кезде жоғалтпай кодек жұмысы және RGB пикселдерінің сақталуы бір-бірін алмастырмайды.</string>
+    <string name="help_tip_format_heic_description">HEIF – контейнерлер тобы; қолданбаның HEIC және HEIF опциялары екеуі де HEVC кодтауын пайдаланады және кеңейтім мен MIME түрі бойынша ерекшеленеді. Жоғалту сапасы 0–100. Chroma 4:2:0, 4:2:2 және 4:4:4, экран мазмұнын кодтау және GBR жоғалтпай опциясы қолжетімді. Альфа және қолдау көрсетілетін EXIF файлдарын өңдеуге болады, бірақ үйлесімділік декодер мен профильге байланысты. Түсті түрлендіру немесе ішкі үлгілеу орын алған кезде жоғалтпай кодек жұмысы және RGB пикселдерінің сақталуы бір-бірін алмастырмайды.</string>
     <string name="help_tip_format_heic_step_1">Ашық түсті мәліметтер үшін 4:4:4 пайдаланыңыз және тағайындалған қолданбаның қолдауын салыстырыңыз.</string>
     <string name="help_tip_format_heic_step_2">RGB пикселін сақтау үшін GBR жоғалтпай опциясын қарап шығыңыз және тек Lossless белгісіне сенбей, экспортталған нәтижені тексеріңіз.</string>
     <string name="help_tip_format_heic_step_3">Қабылдаушы қолданбаның талаптарына сәйкес HEIC немесе HEIF пайдаланыңыз; файл атауының кеңейтімін өзгерту кодектерді өзгертпейді.</string>
     <string name="help_tip_format_vvc_title">VVC / H.266</string>
     <string name="help_tip_format_vvc_subtitle">Таңдалатын бит тереңдігі бар VVC кодталған HEIF</string>
-    <string name="help_tip_format_vvc_description">VVC опциялары H.266 кодталған кескіндерді .heif файлдарында сақтайды. Қолданба сонымен қатар импортта қолдау көрсетілетін шикі VVC ағындарын таниды. Шығару шығынды немесе шығынсыз болуы мүмкін; жоғалту сапасы 1-100. Chroma опциялары монохромды, 4:2:0, 4:2:2 және 4:4:4, 8-, 10- немесе 12-биттік кодтауды қамтиды. Жоғары бит тереңдігі көзден жетіспейтін дәлдікті қалпына келтірмейді. Қолдау көрсетілетін метадеректер мен альфа таңдалған кодтау жолына және қабылдау бағдарламалық құралына байланысты.</string>
+    <string name="help_tip_format_vvc_description">VVC опциялары H.266 кодталған кескіндерді .heif файлдарында сақтайды. Қолданба сонымен қатар импортта қолдау көрсетілетін шикі VVC ағындарын таниды. Шығару шығынды немесе шығынсыз болуы мүмкін; жоғалту сапасы 1–100. Chroma опциялары монохромды, 4:2:0, 4:2:2 және 4:4:4, 8-, 10- немесе 12-биттік кодтауды қамтиды. Жоғары бит тереңдігі көзден жетіспейтін дәлдікті қалпына келтірмейді. Қолдау көрсетілетін метадеректер мен альфа таңдалған кодтау жолына және қабылдау бағдарламалық құралына байланысты.</string>
     <string name="help_tip_format_vvc_step_1">Тағайындалған орынның HEIF ішіндегі VVC қолдайтынын растаңыз; қарапайым HEIC қолдауы жеткіліксіз.</string>
     <string name="help_tip_format_vvc_step_2">Түс қажет емес болғанда ғана монохромды пайдаланыңыз және жұқа түсті жиектер үшін 4:4:4 салыстырыңыз.</string>
     <string name="help_tip_format_vvc_step_3">Кең үйлесімді көшірмені сақтаңыз және үлкен топтаманы экспорттамас бұрын таңдалған бит тереңдігін тексеріңіз.</string>
     <string name="help_tip_format_jxl_title">JPEG XL / JXL</string>
     <string name="help_tip_format_jxl_subtitle">Жоғалмайтын пикселдер, жоғалған фотосуреттер, анимация және JPEG қайта құру</string>
-    <string name="help_tip_format_jxl_description">JXL опциялары жоғалту режимінде 1-100 сапасымен JPEG XL жазу үшін libjxl пайдаланады, күш 1-10 және кодты шешу жылдамдығы 0-4. Жоғарырақ декодтау жылдамдығы кодтауыштан оңай декодтауды қолдауды сұрайды; ол кодтау күшінен бөлек. Арналар RGBA, RGB немесе монохромды болуы мүмкін. Қолдау көрсетілетін метадеректер сақталуы мүмкін. JXL құралдары сонымен қатар анимациялар мен қайтымды JPEG қайта қысуды қолдайды. Кәдімгі статикалық түрлендіру толық анимацияны сақтамайды.</string>
+    <string name="help_tip_format_jxl_description">JXL опциялары жоғалту режимінде 1–100 сапасымен JPEG XL жазу үшін libjxl пайдаланады, күш 1–10 және кодты шешу жылдамдығы 0–4. Жоғарырақ декодтау жылдамдығы кодтауыштан оңай декодтауды қолдауды сұрайды; ол кодтау күшінен бөлек. Арналар RGBA, RGB немесе монохромды болуы мүмкін. Қолдау көрсетілетін метадеректер сақталуы мүмкін. JXL құралдары сонымен қатар анимациялар мен қайтымды JPEG қайта қысуды қолдайды. Кәдімгі статикалық түрлендіру толық анимацияны сақтамайды.</string>
     <string name="help_tip_format_jxl_step_1">Мөлдірлікті сақтау үшін RGBA пайдаланыңыз. RGB және монохром альфаны жояды, ал монохром да түсті жояды.</string>
     <string name="help_tip_format_jxl_step_2">JPEG қалпына келтіру деректерін сақтау үшін JXL құралдарында JPEG - JXL пайдаланыңыз. Тек сол деректері бар файлдар бастапқы JPEG байттарын қалпына келтіре алады.</string>
     <string name="help_tip_format_jxl_step_3">Жақтау уақытын белгілеу, цикл санау, шығару және біріктіру үшін JXL құралдарын пайдаланыңыз; JPEG XL қолдауы жоқ қолданбалар үшін үйлесімді көшірмені сақтаңыз.</string>
     <string name="help_tip_format_jixel_title">Jixel</string>
     <string name="help_tip_format_jixel_subtitle">Алты жылдамдық режимі және HDR алу карталары бар баламалы JXL кодтаушысы</string>
-    <string name="help_tip_format_jixel_description">Jixel стандартты .jxl файлдарын басқа кодтауыш арқылы шығарады. Кодталған пикселдер мен альфаны жоғалтпай сақтайды; Lossy 1-100 сапасын пайдаланады. Алты режим қол жетімді: Ең жылдам, өте жылдам, жылдам, орташа, орташа баяу және баяу. Бар Жылдам және Баяу таңдаулары өз мағынасын сақтайды. Android 14+ нұсқасында кодтаушы JXL контейнерінде бекітілген нүктелік HDR алу картасын сақтайды.</string>
+    <string name="help_tip_format_jixel_description">Jixel стандартты .jxl файлдарын басқа кодтауыш арқылы шығарады. Кодталған пикселдер мен альфаны жоғалтпай сақтайды; Lossy 1–100 сапасын пайдаланады. Алты режим қол жетімді: Ең жылдам, өте жылдам, жылдам, орташа, орташа баяу және баяу. Бар Жылдам және Баяу таңдаулары өз мағынасын сақтайды. Android 14+ нұсқасында кодтаушы JXL контейнерінде бекітілген нүктелік HDR алу картасын сақтайды.</string>
     <string name="help_tip_format_jixel_step_1">1-күш - жылдам, 2 баяу, 3 ультра жылдам, 4 ең жылдам, 5 орташа және 6 орташа баяу. Нақты кодтау уақыты мен файл өлшемін салыстырыңыз; үлкен мән әрқашан баяу кодтауды білдірмейді.</string>
     <string name="help_tip_format_jixel_step_2">Кодталған пикселдерді сақтау үшін Lossless опциясын таңдаңыз немесе кішірек фотосуреттер үшін Lossy режимінде сапаны реттеңіз. 100 сапа мәніне сенбей, қысу режимін анық таңдаңыз.</string>
     <string name="help_tip_format_jixel_step_3">Android 14 және одан кейінгі нұсқаларында қолдау көрсетілетін өлшемді өзгерту тіркелген кіріс картасын экспорттау арқылы тасымалдай алады. HDR мүмкіндігі бар қарау құралында сақталған файлды тексеріңіз.</string>
@@ -8089,7 +8089,7 @@
     <string name="help_tip_format_jp2_step_3">Метадеректер қажет болғанда JP2 пайдаланыңыз және нақты мұрағатты қайта құру қажет болғанда түпнұсқаны сақтаңыз.</string>
     <string name="help_tip_format_j2k_title">JPEG 2000 / J2K</string>
     <string name="help_tip_format_j2k_subtitle">Мамандандырылған жұмыс процестеріне арналған шикі JPEG 2000 код ағыны</string>
-    <string name="help_tip_format_j2k_description">J2K JPEG 2000 код ағынын JP2 контейнерінсіз сақтайды. Ол қолданбаның 20-100 сапа диапазонын пайдаланады және альфаны қоса, кескін құрамдастарын тасымалдай алады, бірақ көптеген жалпы мақсаттағы көрушілер оны ашпайды. Контейнер метадеректерін қолдау JP2-ден ерекшеленеді; EXIF немесе түсті ақпарат әрбір тұтынушыда сақталады деп ойламаңыз. Бұл негізінен басқа құрал өңделмеген JPEG 2000 ағынын күткенде пайдалы.</string>
+    <string name="help_tip_format_j2k_description">J2K JPEG 2000 код ағынын JP2 контейнерінсіз сақтайды. Ол қолданбаның 20–100 сапа диапазонын пайдаланады және альфаны қоса, кескін құрамдастарын тасымалдай алады, бірақ көптеген жалпы мақсаттағы көрушілер оны ашпайды. Контейнер метадеректерін қолдау JP2-ден ерекшеленеді; EXIF немесе түсті ақпарат әрбір тұтынушыда сақталады деп ойламаңыз. Бұл негізінен басқа құрал өңделмеген JPEG 2000 ағынын күткенде пайдалы.</string>
     <string name="help_tip_format_j2k_step_1">Тағайындалған орын шикі код ағынын сұрағанда ғана J2K таңдаңыз; әйтпесе JP2 салыстырыңыз.</string>
     <string name="help_tip_format_j2k_step_2">Нақты қабылдау бағдарламасындағы мөлдірлік пен түстерді тексеріңіз.</string>
     <string name="help_tip_format_j2k_step_3">Қажет болғанда метадеректерді бөлек сақтаңыз және импортталған нәтиже расталғанша көзді сақтаңыз.</string>

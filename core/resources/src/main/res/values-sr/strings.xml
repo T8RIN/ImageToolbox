@@ -108,7 +108,7 @@
     <string name="permission">Dozvola</string>
     <string name="grant">Grant</string>
     <string name="permission_sub">App nužda pristup na tvoj spremište na spremati image, free i neodložan, without da free moći ne rad, naime please grant dozvola on the budući dialog</string>
-    <string name="failed_to_save">Zakazati na spremati %d image(s)</string>
+    <string name="failed_to_save">Број несачуваних слика: %d</string>
     <string name="failed_to_save_files">Број несачуваних датотека: %d</string>
     <string name="grant_permission_manual">App nužda this dozvola na rad, please grant free manually</string>
     <string name="external_storage">Vanjski spremište</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">Нежно равномерно тонирање буке за суптилну текстуру и гладак изглед.</string>
     <string name="model_repainter">Поправља оштећена или неравна подручја префарбавањем артефаката и побољшањем конзистентности слике.</string>
     <string name="model_debandurh_fs_ultra_lite">Лагани модел за уклањање трака који уклања траке у боји уз минималне трошкове перформанси.</string>
-    <string name="model_jpeg_0_20" formatted="false">Оптимизује слике са веома високим артефактима компресије (0-20% квалитета) за побољшану јасноћу.</string>
-    <string name="model_jpeg_20_40" formatted="false">Побољшава слике са високим артефактима компресије (20-40% квалитета), враћајући детаље и смањујући шум.</string>
-    <string name="model_jpeg_40_60" formatted="false">Побољшава слике умереном компресијом (40-60% квалитета), балансирајући оштрину и глаткоћу.</string>
-    <string name="model_jpeg_60_80" formatted="false">Рафинира слике лаганом компресијом (60-80% квалитета) како би побољшао суптилне детаље и текстуре.</string>
-    <string name="model_jpeg_80_100" formatted="false">Мало побољшава слике скоро без губитака (80-100% квалитета) уз очување природног изгледа и детаља.</string>
+    <string name="model_jpeg_0_20" formatted="false">Оптимизује слике са веома високим артефактима компресије (0–20% квалитета) за побољшану јасноћу.</string>
+    <string name="model_jpeg_20_40" formatted="false">Побољшава слике са високим артефактима компресије (20–40% квалитета), враћајући детаље и смањујући шум.</string>
+    <string name="model_jpeg_40_60" formatted="false">Побољшава слике умереном компресијом (40–60% квалитета), балансирајући оштрину и глаткоћу.</string>
+    <string name="model_jpeg_60_80" formatted="false">Рафинира слике лаганом компресијом (60–80% квалитета) како би побољшао суптилне детаље и текстуре.</string>
+    <string name="model_jpeg_80_100" formatted="false">Мало побољшава слике скоро без губитака (80–100% квалитета) уз очување природног изгледа и детаља.</string>
     <string name="model_spongecolor_lite">Једноставна и брза колоризација, цртани, није идеално</string>
     <string name="model_deblr">Благо смањује замућење слике, побољшавајући оштрину без уношења артефаката.</string>
     <string name="processing_channel">Дуготрајне операције</string>
     <string name="processing_image">Обрада слике</string>
     <string name="processing">Обрада</string>
-    <string name="model_artifacts_jpg_0_20">Уклања тешке артефакте ЈПЕГ компресије на сликама веома лошег квалитета (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Смањује јаке ЈПЕГ артефакте у високо компресованим сликама (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Чисти умерене ЈПЕГ артефакте уз очување детаља слике (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Рафинира лаке ЈПЕГ артефакте у сликама прилично високог квалитета (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Суптилно смањује мање ЈПЕГ артефакте у сликама скоро без губитака (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Уклања тешке артефакте ЈПЕГ компресије на сликама веома лошег квалитета (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Смањује јаке ЈПЕГ артефакте у високо компресованим сликама (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Чисти умерене ЈПЕГ артефакте уз очување детаља слике (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Рафинира лаке ЈПЕГ артефакте у сликама прилично високог квалитета (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Суптилно смањује мање ЈПЕГ артефакте у сликама скоро без губитака (80–100%).</string>
     <string name="model_redetail_v2">Побољшава фине детаље и текстуре, побољшавајући перципирану оштрину без тешких артефаката.</string>
     <string name="processing_finished">Обрада је завршена</string>
     <string name="processing_failed">Обрада није успела</string>
@@ -2347,7 +2347,7 @@
     <string name="new_shader">Нови схадер</string>
     <string name="shader_file">Схадер фајл</string>
     <string name="itshader_json">.итсхадер ЈСОН</string>
-    <string name="shader_params_count">%1$d парамс</string>
+    <string name="shader_params_count">Параметри: %1$d</string>
     <string name="shader_source">Извор схадера</string>
     <string name="shader_main_body_info">Напишите само тело void main(). Користите textureCoordinate за УВ координате и inputImageTexture као изворни узоркивач.</string>
     <string name="shader_helper_code">Функције</string>
@@ -3237,7 +3237,7 @@
     <string name="data_saved">Подаци су сачувани</string>
     <string name="top_format">Топ формат</string>
     <string name="tools_used">Коришћени алати</string>
-    <string name="tool_usage_subtitle">%1$d отвара • %2$s</string>
+    <string name="tool_usage_subtitle">Број отварања: %1$d • %2$s</string>
     <string name="no_usage_statistics">Још увек нема статистике коришћења</string>
     <string name="no_usage_statistics_sub">Отворите неколико алата и они ће се аутоматски појавити овде</string>
     <string name="usage_statistics_info">Ваша статистика коришћења се чува само локално на вашем уређају. ИмагеТоолбок их користи само за приказ ваших личних активности, омиљених алата и увида у сачуване податке</string>
@@ -3781,9 +3781,9 @@
     <string name="select_all_except_best">Изаберите све осим препоручених</string>
     <string name="no_duplicates_found">Није пронађен ниједан дупликат</string>
     <string name="no_duplicates_found_sub">Покушајте да додате више слика или повећате осетљивост на сличност</string>
-    <string name="duplicate_analysis_errors">Није могуће прочитати %1$d слике</string>
+    <string name="duplicate_analysis_errors">Број нечитљивих слика: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s може се повратити</string>
-    <string name="duplicate_groups_summary">%1$d групе • %2$s које се могу повратити</string>
+    <string name="duplicate_groups_summary">Групе: %1$d • може се ослободити %2$s</string>
     <string name="duplicate_selected_summary">%1$d изабрано • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Ово се не може поништити. Андроид може од вас тражити да потврдите брисање у системском дијалогу.</string>
     <string name="not_found">Није пронађено</string>
@@ -4020,8 +4020,8 @@
     <string name="exif_preset_privacy">Приватност</string>
     <string name="exif_preset_location_only">Само локација</string>
     <string name="exif_preset_keep_date_copyright">Чувајте датуме и ауторска права</string>
-    <string name="exif_tags_selected">%1$s • %2$d ознаке</string>
-    <string name="exif_tag_count">%1$d ознака</string>
+    <string name="exif_tags_selected">%1$s • Ознаке: %2$d</string>
+    <string name="exif_tag_count">Ознаке: %1$d</string>
     <string name="duplicate_scan_mode">Режим скенирања</string>
     <string name="duplicate_scan_exact_only">Само тачне копије</string>
     <string name="duplicate_scan_exact_and_similar">Тачно и слично</string>
@@ -4937,7 +4937,7 @@
     <string name="gmic_filter_blocks_3d">3Д Блоцкс</string>
     <string name="gmic_commands_info">Команде и параметри</string>
     <string name="gmic_commands_title">Команде</string>
-    <string name="gmic_commands_count">%1$s · %2$d команде</string>
+    <string name="gmic_commands_count">%1$s · Команде: %2$d</string>
     <string name="gmic_parameters">Параметерс</string>
     <string name="gmic_default_value">Подразумевано: %1$s</string>
     <string name="gmic_value_range">Опсег: %1$s…%2$s</string>
@@ -5155,7 +5155,7 @@
     <string name="compression_level">Ниво компресије</string>
     <string name="archive_contents">Садржај архиве</string>
     <string name="archive_contents_sub">Прегледајте и изаберите датотеке за распакивање</string>
-    <string name="archive_files_selected">Изабрано је %1$d од %2$d датотека</string>
+    <string name="archive_files_selected">Изабране датотеке: %1$d од %2$d</string>
     <string name="archive_contains_no_files">Архива не садржи датотеке</string>
     <string name="archive_contents_load_failed">Није могуће прочитати садржај архиве</string>
     <string name="select_all">Изаберите све</string>
@@ -5227,7 +5227,7 @@
     <string name="template_filters_count">Филтери: %1$d</string>
     <string name="template_copy_name">%1$s Копирај</string>
     <string name="delete_templates">Делете Темплатес</string>
-    <string name="delete_templates_warning">Желите ли да избришете %1$d изабране шаблоне? Ово се не може поништити.</string>
+    <string name="delete_templates_warning">Избрисати изабране шаблоне (%1$d)? Ово се не може поништити.</string>
     <string name="fractal_generation">Фрактали</string>
     <string name="fractal_generation_sub">Креирајте и сачувајте фракталне слике</string>
     <string name="search_keywords_fractal_generation">фрактал Манделброт Јулиа Бурнинг Схип Трицорн Мултиброт Мултицорн Целтиц Буффало Пхоеник Нова Невтон Магнет Лиапунов Сиерпински Манделбулб Манделбок Менгер Куатернион 3Д генератор бесконачног дубоког зума</string>
@@ -5388,7 +5388,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Алпха Манделброт</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Алфа Манделброт Јулиа</string>
     <string name="fractal_formula_mandelbrot_sine">Манделброт сине</string>
-    <string name="fractal_formula_julia_sine">Јулиа\'с</string>
+    <string name="fractal_formula_julia_sine">Жилија sin</string>
     <string name="fractal_formula_spider">Паук</string>
     <string name="fractal_formula_man_o_war">Ман-о\'-Вар</string>
     <string name="fractal_formula_lambda">Ламбда</string>
@@ -5397,8 +5397,8 @@
     <string name="fractal_formula_barnsley_iii">Барнсли ИИИ</string>
     <string name="fractal_formula_mandelbrot_cosine">Манделбротов косинус</string>
     <string name="fractal_formula_julia_cosine">Јулиа косинус</string>
-    <string name="fractal_formula_mandelbrot_sinh">Манделброт је рођен</string>
-    <string name="fractal_formula_julia_sinh">Јулија је рођена</string>
+    <string name="fractal_formula_mandelbrot_sinh">Манделброт sinh</string>
+    <string name="fractal_formula_julia_sinh">Жилија sinh</string>
     <string name="fractal_formula_feather">Перо</string>
     <string name="fractal_formula_cactus">Цацтус</string>
     <string name="fractal_formula_zubieta">Мост</string>
@@ -8006,13 +8006,13 @@
     <string name="help_tip_format_webp_step_3">Користите ВебП алате за покретне слике; претварање приказаног кадра помоћу статичког алата не чува пуну анимацију.</string>
     <string name="help_tip_format_avif_title">АВИФ / АВ1</string>
     <string name="help_tip_format_avif_subtitle">Модерна компресија са контролама боје и напора</string>
-    <string name="help_tip_format_avif_description">АВ1 опције креирају .авиф слике у режиму без губитака или са губицима. Они подржавају транспарентност и задржавање подржаних метаподатака. Губитак квалитета се креће од 1 до 100; напор 0–2 контролише рад кодирања. Подешавања боје утичу на детаље у боји: 4:2:0 је компактно, 4:4:4 задржава више информација о просторној боји, а монохроматско уклања боју. Кодирање садржаја екрана је доступно за АВ1. Подршка за модеран формат варира у зависности од апликације која прима.</string>
+    <string name="help_tip_format_avif_description">АВ1 опције креирају .авиф слике у режиму без губитака или са губицима. Они подржавају транспарентност и задржавање подржаних метаподатака. Губитак квалитета се креће од 1 до 100; напор 0–3 контролише рад кодирања. Подешавања боје утичу на детаље у боји: 4:2:0 је компактно, 4:4:4 задржава више информација о просторној боји, а монохроматско уклања боју. Кодирање садржаја екрана је доступно за АВ1. Подршка за модеран формат варира у зависности од апликације која прима.</string>
     <string name="help_tip_format_avif_step_1">Упоредите 4:4:4 за текст у боји и оштре ивице корисничког интерфејса; прегледајте резултат уместо да бирате само по квалитету.</string>
     <string name="help_tip_format_avif_step_2">За рад са тачним пикселима, изаберите Лосслесс и одговарајући режим боје; Подузорковање хрома може одбацити детаље боје.</string>
     <string name="help_tip_format_avif_step_3">Отворите узорак у одредишној апликацији пре конвертовања велике серије, посебно када користите алфа или необична подешавања боје.</string>
     <string name="help_tip_format_av2_title">АВ2</string>
     <string name="help_tip_format_av2_subtitle">Алтернативно АВИФ кодирање са ограниченом компатибилношћу</string>
-    <string name="help_tip_format_av2_description">АВ2 опције користе другачији кодек унутар .авиф контејнера. Само проширење их не чини компатибилним са АВ1 декодерима. Доступни су и режими са губицима и без губитака, са алфа и подржаним руковањем метаподацима. Квалитет 1–100, напор 0–2 и контроле боје су изложене. Прекидач за кодирање садржаја АВ1 екрана не важи за АВ2. Изаберите овај режим када можете да проверите пријемни декодер.</string>
+    <string name="help_tip_format_av2_description">АВ2 опције користе другачији кодек унутар .авиф контејнера. Само проширење их не чини компатибилним са АВ1 декодерима. Доступни су и режими са губицима и без губитака, са алфа и подржаним руковањем метаподацима. Квалитет 1–100, напор 0–3 и контроле боје су изложене. Прекидач за кодирање садржаја АВ1 екрана не важи за АВ2. Изаберите овај режим када можете да проверите пријемни декодер.</string>
     <string name="help_tip_format_av2_step_1">Тестирајте једну извезену АВ2 датотеку на стварном одредишту; успешна АВИФ/АВ1 репродукција не успоставља АВ2 подршку.</string>
     <string name="help_tip_format_av2_step_2">Упоредите величину, време кодирања и детаље ивице са АВ1 на истим димензијама.</string>
     <string name="help_tip_format_av2_step_3">Задржите АВ1, ЈПЕГ или ПНГ копију за примаоце чији софтвер не може да декодира АВ2.</string>
@@ -8999,9 +8999,9 @@
     <string name="font_group_outline">Контурни</string>
     <string name="font_group_techno">Техно</string>
     <string name="font_pack">Фонтови за преузимање</string>
-    <string name="font_pack_installed">Инсталирано · %1$d фонтова</string>
+    <string name="font_pack_installed">Инсталирано · Фонтови: %1$d</string>
     <string name="delete_font_pack_sub">Избрисати преузету збирку фонтова? Можете је поново преузети у било ком тренутку.</string>
-    <string name="font_pack_sub">%1$d фонтова · %2$s\nПроменљиви, пикселски, вишебојни и вишејезични фонтови</string>
+    <string name="font_pack_sub">Број фонтова: %1$d · %2$s\nПроменљиви, пикселски, вишебојни и вишејезични фонтови</string>
     <string name="font_script_latin">латиница</string>
     <string name="font_script_cyrillic">ћирилица</string>
     <string name="font_script_han">Хан</string>

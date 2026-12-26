@@ -1960,20 +1960,20 @@
     <string name="model_noise_toner_uniform_soft">Hafif ve düzgün bir doku ve pürüzsüz bir görünüm için hafif ve düzgün bir gürültü tonlaması.</string>
     <string name="model_repainter">Artefaktları yeniden boyayarak ve görüntü tutarlılığını iyileştirerek hasarlı veya düzensiz alanları onarır.</string>
     <string name="model_debandurh_fs_ultra_lite">Performans maliyetini en aza indirerek renk bantlamasını ortadan kaldıran hafif debanding modeli.</string>
-    <string name="model_jpeg_0_20" formatted="false">Görüntüleri çok yüksek sıkıştırma artefaktları (kalite %0-20) ile optimize ederek netliği artırır.</string>
-    <string name="model_jpeg_20_40" formatted="false">Yüksek sıkıştırma artefaktları olan görüntüleri iyileştirir (kalite %20-40), ayrıntıları geri yükler ve gürültüyü azaltır.</string>
-    <string name="model_jpeg_40_60" formatted="false">Görüntüleri orta düzeyde sıkıştırma (kalite %40-60) ile iyileştirir, keskinlik ve pürüzsüzlük arasında denge sağlar.</string>
-    <string name="model_jpeg_60_80" formatted="false">Hafif sıkıştırma (kalite %60-80) ile görüntüleri iyileştirerek ince ayrıntıları ve dokuları güçlendirir.</string>
-    <string name="model_jpeg_80_100" formatted="false">Doğal görünümü ve ayrıntıları korurken, neredeyse kayıpsız görüntüleri (kalite %80-100) hafifçe iyileştirir.</string>
+    <string name="model_jpeg_0_20" formatted="false">Görüntüleri çok yüksek sıkıştırma artefaktları (kalite %0–20) ile optimize ederek netliği artırır.</string>
+    <string name="model_jpeg_20_40" formatted="false">Yüksek sıkıştırma artefaktları olan görüntüleri iyileştirir (kalite %20–40), ayrıntıları geri yükler ve gürültüyü azaltır.</string>
+    <string name="model_jpeg_40_60" formatted="false">Görüntüleri orta düzeyde sıkıştırma (kalite %40–60) ile iyileştirir, keskinlik ve pürüzsüzlük arasında denge sağlar.</string>
+    <string name="model_jpeg_60_80" formatted="false">Hafif sıkıştırma (kalite %60–80) ile görüntüleri iyileştirerek ince ayrıntıları ve dokuları güçlendirir.</string>
+    <string name="model_jpeg_80_100" formatted="false">Doğal görünümü ve ayrıntıları korurken, neredeyse kayıpsız görüntüleri (kalite %80–100) hafifçe iyileştirir.</string>
     <string name="model_deblr">Görüntü bulanıklığını hafifçe azaltır, artefakt oluşturmadan keskinliği artırır.</string>
     <string name="processing_channel">Uzun süreli işlemler</string>
     <string name="processing_image">Resim işleniyor</string>
     <string name="processing">İşleniyor</string>
-    <string name="model_artifacts_jpg_0_20">Çok düşük kaliteli görüntülerdeki (0-20%) ağır JPEG sıkıştırma artefaktlarını giderir.</string>
-    <string name="model_artifacts_jpg_20_40">Yüksek oranda sıkıştırılmış görüntülerdeki güçlü JPEG artefaktlarını azaltır (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Görüntü ayrıntılarını korurken orta derecede JPEG artefaktlarını temizler (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Oldukça yüksek kaliteli görüntülerde (60-80%) hafif JPEG artefaktlarını iyileştirir.</string>
-    <string name="model_artifacts_jpg_80_100">Neredeyse kayıpsız görüntülerdeki (80-100%) küçük JPEG artefaktlarını ince bir şekilde azaltır.</string>
+    <string name="model_artifacts_jpg_0_20">Çok düşük kaliteli görüntülerdeki (0–20%) ağır JPEG sıkıştırma artefaktlarını giderir.</string>
+    <string name="model_artifacts_jpg_20_40">Yüksek oranda sıkıştırılmış görüntülerdeki güçlü JPEG artefaktlarını azaltır (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Görüntü ayrıntılarını korurken orta derecede JPEG artefaktlarını temizler (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Oldukça yüksek kaliteli görüntülerde (60–80%) hafif JPEG artefaktlarını iyileştirir.</string>
+    <string name="model_artifacts_jpg_80_100">Neredeyse kayıpsız görüntülerdeki (80–100%) küçük JPEG artefaktlarını ince bir şekilde azaltır.</string>
     <string name="model_redetail_v2">İnce ayrıntıları ve dokuları geliştirerek, ağır yapaylık olmadan algılanan keskinliği artırır.</string>
     <string name="processing_finished">İşleme bitti</string>
     <string name="processing_failed">İşleme başarısız</string>
@@ -2346,7 +2346,7 @@
     <string name="new_shader">Yeni gölgelendirici</string>
     <string name="shader_file">Gölgelendirici dosyası</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d parametreleri</string>
+    <string name="shader_params_count">Parametreler: %1$d</string>
     <string name="shader_source">Gölgelendirici kaynağı</string>
     <string name="shader_main_body_info">void main()\'in yalnızca gövdesini yazın. UV koordinatları için textureCoordinate\'ı ve kaynak örnekleyici olarak inputImageTexture\'ı kullanın.</string>
     <string name="shader_helper_code">Fonksiyonlar</string>
@@ -3236,7 +3236,7 @@
     <string name="data_saved">Veriler kaydedildi</string>
     <string name="top_format">En iyi format</string>
     <string name="tools_used">Kullanılan araçlar</string>
-    <string name="tool_usage_subtitle">%1$d açılıyor • %2$s</string>
+    <string name="tool_usage_subtitle">Açılma sayısı: %1$d • %2$s</string>
     <string name="no_usage_statistics">Henüz kullanım istatistiği yok</string>
     <string name="no_usage_statistics_sub">Birkaç araç açın, burada otomatik olarak görünecekler</string>
     <string name="usage_statistics_info">Kullanım istatistikleriniz yalnızca yerel olarak cihazınızda saklanır. ImageToolbox bunları yalnızca kişisel etkinliğinizi, favori araçlarınızı ve kayıtlı veri öngörülerinizi göstermek için kullanır</string>
@@ -3782,7 +3782,7 @@
     <string name="no_duplicates_found_sub">Daha fazla resim eklemeyi veya benzerlik hassasiyetini artırmayı deneyin</string>
     <string name="duplicate_analysis_errors">%1$d resim okunamadı</string>
     <string name="duplicate_group_summary">%1$s • %2$s geri kazanılabilir</string>
-    <string name="duplicate_groups_summary">%1$d grup • %2$s geri kazanılabilir</string>
+    <string name="duplicate_groups_summary">%1$d grup • %2$s alan boşaltılabilir</string>
     <string name="duplicate_selected_summary">%1$d seçildi • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Bu geri alınamaz. Android, sistem iletişim kutusunda silme işlemini onaylamanızı isteyebilir.</string>
     <string name="not_found">Bulunamadı</string>
@@ -4019,7 +4019,7 @@
     <string name="exif_preset_privacy">Mahremiyet</string>
     <string name="exif_preset_location_only">Yalnızca konum</string>
     <string name="exif_preset_keep_date_copyright">Tarihleri ve telif haklarını koruyun</string>
-    <string name="exif_tags_selected">%1$s • %2$d etiketleri</string>
+    <string name="exif_tags_selected">%1$s • Etiketler: %2$d</string>
     <string name="exif_tag_count">%1$d etiket</string>
     <string name="duplicate_scan_mode">Tarama modu</string>
     <string name="duplicate_scan_exact_only">Yalnızca tam kopyalar</string>
@@ -4695,7 +4695,7 @@
     <string name="first_pdf">İlk PDF</string>
     <string name="second_pdf">İkinci PDF</string>
     <string name="resize_pdf_pages">PDF Sayfalarını Yeniden Boyutlandır</string>
-    <string name="resize_pdf_pages_sub">Her sayfayı seçilen kağıt boyutuna göre ölçeklendirin</string>
+    <string name="resize_pdf_pages_sub">Her sayfayı seçilen kâğıt boyutuna göre ölçeklendirin</string>
     <string name="sanitize_pdf">PDF\'yi sterilize edin</string>
     <string name="sanitize_pdf_sub">Özel ve potansiyel olarak etkin belge verilerini kaldırın</string>
     <string name="pdf_forms">Formlar</string>
@@ -4936,7 +4936,7 @@
     <string name="gmic_filter_blocks_3d">3D Bloklar</string>
     <string name="gmic_commands_info">Komutlar ve parametreler</string>
     <string name="gmic_commands_title">Komutlar</string>
-    <string name="gmic_commands_count">%1$s · %2$d komutları</string>
+    <string name="gmic_commands_count">%1$s · Komutlar: %2$d</string>
     <string name="gmic_parameters">Parametreler</string>
     <string name="gmic_default_value">Varsayılan: %1$s</string>
     <string name="gmic_value_range">Aralık: %1$s…%2$s</string>
@@ -5189,7 +5189,7 @@
     <string name="code_background_lime">Kireç</string>
     <string name="code_background_ember">Kor</string>
     <string name="code_background_graphite">Grafit</string>
-    <string name="code_background_paper">Kağıt</string>
+    <string name="code_background_paper">Kâğıt</string>
     <string name="code_background_electric">Elektrik</string>
     <string name="code_background_midnight">Gece yarısı</string>
     <string name="code_background_synthwave">Sentetik dalga</string>
@@ -5387,7 +5387,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alfa Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Mandelbrot sinüsü</string>
-    <string name="fractal_formula_julia_sine">Julia\'nın</string>
+    <string name="fractal_formula_julia_sine">Julia sin</string>
     <string name="fractal_formula_spider">Örümcek</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5396,8 +5396,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Mandelbrot kosinüs</string>
     <string name="fractal_formula_julia_cosine">Julia kosinüs</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot doğdu</string>
-    <string name="fractal_formula_julia_sinh">Julia doğdu</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Tüy</string>
     <string name="fractal_formula_cactus">Kaktüs</string>
     <string name="fractal_formula_zubieta">Köprü</string>
@@ -5835,7 +5835,7 @@
     <string name="help_tip_multi_frame_fusion_title">Pozlamaları, odağı ve hareketi birleştirme</string>
     <string name="help_tip_multi_frame_fusion_subtitle">Patlamayı pozlama füzyonu, odak istifleme, gürültü giderme veya ışık izleri ile birleştirin</string>
     <string name="help_tip_multi_frame_fusion_page_title">Uyumlu bir seri hazırlayın</string>
-    <string name="help_tip_multi_frame_fusion_description">Çoklu Çerçeve Füzyon, aynı sahnenin 2-12 fotoğrafını birleştirir. Pozlama modu farklı pozlanmış kareleri dengeler, Odak keskin bölgeleri seçer, Ortanca değişen ayrıntıları bastırır ve hareket modları uzun pozlama veya iz efektleri oluşturur.</string>
+    <string name="help_tip_multi_frame_fusion_description">Çoklu Çerçeve Füzyon, aynı sahnenin 2–12 fotoğrafını birleştirir. Pozlama modu farklı pozlanmış kareleri dengeler, Odak keskin bölgeleri seçer, Ortanca değişen ayrıntıları bastırır ve hareket modları uzun pozlama veya iz efektleri oluşturur.</string>
     <string name="help_tip_multi_frame_fusion_step_1">Benzer çerçeveye sahip görselleri seçin. Kamerayı sabit tutun; büyük bakış açısı değişiklikleri ve paralaksın hizalanması zordur.</string>
     <string name="help_tip_multi_frame_fusion_step_2">Küçük kamera değişimleri için hizalamayı etkinleştirin. Üst üste gelecek şekilde kırpma, tüm hizalanmış çerçeveler tarafından paylaşılmayan kenarlıkları kaldırır.</string>
     <string name="help_tip_multi_frame_fusion_step_3">Kaynak serisi için modu seçin: pozlama çerçeveleri, kaydırılmış odak, sabit bir patlama veya hareketli ışıklar farklı işleme gerektirir.</string>
@@ -6017,14 +6017,14 @@
     <string name="help_tip_pdf_comparison_step_1">İki sürümü amaçlanan sırayla seçin ve karşılık gelen sayfaların benzer boyut ve yönelime sahip olup olmadığını kontrol edin.</string>
     <string name="help_tip_pdf_comparison_step_2">Mevcut karşılaştırma ayarlarını seçin ve rengi vurgulayın. Küçük değişiklikler, ifadeler değişmese bile birçok farklılık yaratabilir.</string>
     <string name="help_tip_pdf_comparison_step_3">PDF raporunu dışa aktarın ve vurgulanan alanları inceleyin. Anlam veya ihmal edilen içerikle ilgili kararlar için orijinal belgeleri kullanın.</string>
-    <string name="help_tip_pdf_page_resizing_title">PDF sayfalarını kağıt formatına göre yeniden boyutlandırın</string>
+    <string name="help_tip_pdf_page_resizing_title">PDF sayfalarını kâğıt formatına göre yeniden boyutlandırın</string>
     <string name="help_tip_pdf_page_resizing_subtitle">Okunabilir içeriği korurken sayfa boyutunu normalleştirin</string>
     <string name="help_tip_pdf_page_resizing_page_title">Sayfa boyutu ve içerik ölçeği</string>
-    <string name="help_tip_pdf_page_resizing_description">Kağıt ve orijinal sayfa farklı oranlara sahip olduğunda ölçek modu, kenarların görünür kalıp kalmayacağını ve içeriğin genişleyip genişlemeyeceğini belirler.</string>
+    <string name="help_tip_pdf_page_resizing_description">Kâğıt ve orijinal sayfa farklı oranlara sahip olduğunda ölçek modu, kenarların görünür kalıp kalmayacağını ve içeriğin genişleyip genişlemeyeceğini belirler.</string>
     <string name="help_tip_pdf_page_resizing_step_1">Hedef sayfa boyutunu ve mevcut sığdırma seçeneklerini seçin. Belgeye uygulamadan önce dikey ve yatay örnekleri kontrol edin.</string>
     <string name="help_tip_pdf_page_resizing_modes">Fit tüm sayfayı korur ve kenar boşlukları bırakabilir. Doldurma yeni sayfayı kaplar ve kenarları kırpabilir. Esnetme genişliği ve yüksekliği bağımsız olarak değiştirir, böylece bir daire oval olabilir.</string>
     <string name="help_tip_pdf_page_resizing_step_2">Sonuçtaki küçük metni ve sayfa kenarlarını inceleyin. Büyük bir teknik çizimi küçük bir sayfaya küçültmek, etiketleri okunmaz hale getirebilir.</string>
-    <string name="help_tip_pdf_page_resizing_step_3">Bir kopyasını kaydedin ve görüntüleyicinizde veya yazdırma iletişim kutusunda sayfa boyutunu doğrulayın. Farklı bir kağıt boyutu için gerekiyorsa orijinali saklayın.</string>
+    <string name="help_tip_pdf_page_resizing_step_3">Bir kopyasını kaydedin ve görüntüleyicinizde veya yazdırma iletişim kutusunda sayfa boyutunu doğrulayın. Farklı bir kâğıt boyutu için gerekiyorsa orijinali saklayın.</string>
     <string name="help_tip_pdf_sanitizing_title">Özel ve etkin PDF verilerini temizleyin</string>
     <string name="help_tip_pdf_sanitizing_subtitle">Bir kopyasını paylaşmadan önce belge temizleme seçeneklerini inceleyin</string>
     <string name="help_tip_pdf_sanitizing_page_title">Temizleme görünür redaksiyon değil</string>
@@ -6240,7 +6240,7 @@
     <string name="help_tip_pdf_comic_archive_step_2">İki sayfaya yayılmak için Geniş sayfaları böl seçeneğini etkinleştirin ve soldan sağa veya sağdan sola okumayı seçin.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Yalnızca bu arşiv için uygun olduğunda Ters sayfa sırasını veya Kapağı atla seçeneğini kullanın. İlk sayfaları ve bölünmüş formayı kaydedin ve kontrol edin.</string>
     <string name="help_tip_pdf_print_layout_description">PDF Yazdır, her sayfada bir veya daha fazla kaynak sayfa içeren yeni bir düzen oluşturur. Sayfaları görüntü olarak işler, böylece çıktı kalitesi hem okunabilirliği hem de dosya boyutunu etkiler.</string>
-    <string name="help_tip_pdf_print_layout_step_1">Yaprak başına sayfayı, kağıt boyutunu ve yönünü seçin. Yaprak başına daha fazla sayfa, her sayfayı küçültür.</string>
+    <string name="help_tip_pdf_print_layout_step_1">Yaprak başına sayfayı, kâğıt boyutunu ve yönünü seçin. Yaprak başına daha fazla sayfa, her sayfayı küçültür.</string>
     <string name="help_tip_pdf_print_layout_step_2">Kenar boşluklarını ve kaliteyi ayarlayın, ardından önizlemede küçük metni inceleyin.</string>
     <string name="help_tip_pdf_print_layout_step_3">Hazırlanan PDF\'yi kaydedin veya paylaşın ve yazdırmadan önce kontrol edin. Seçilebilir metin gerekiyorsa orijinali saklayın.</string>
     <string name="help_tip_pdf_preview_search_description">Önizleme, bir işlemi seçmeden önce PDF\'yi incelemenizi sağlar. Metin araması bir metin katmanına bağlıdır; Yalnızca taramadan oluşan bir sayfa okunabilir görünebilir ancak aranacak hiçbir şeyi olmayabilir.</string>
@@ -6413,7 +6413,7 @@
     <string name="help_tip_setting_shape_type_step_1">Şekil Türü\'nü açın ve sayfadan bir şekil ailesi seçin.</string>
     <string name="help_tip_setting_shape_type_step_2">Aileyi seçtikten sonra gücünü ayarlamak için Köşe Boyutunu kullanın; Aile değiştirdiğinizde mevcut güç korunur.</string>
     <string name="help_tip_setting_corners_size_description">Köşe kuvveti, görüntünün köşeleri yerine seçilen arayüz şeklini ayarlar.</string>
-    <string name="help_tip_setting_corners_size_step_1">Önce Şekil Türü\'nü seçin, ardından Köşe Boyutu\'nu 0-2 aralığına taşıyın.</string>
+    <string name="help_tip_setting_corners_size_step_1">Önce Şekil Türü\'nü seçin, ardından Köşe Boyutu\'nu 0–2 aralığına taşıyın.</string>
     <string name="help_tip_setting_corners_size_step_2">Rahat bir taslak bulmak için kartları ve düğmeleri inceleyin; Dışa aktarılan bir görüntüyü yuvarlamak için bir görüntü düzenleme aracı kullanın.</string>
     <string name="help_tip_setting_shape_by_interaction_throttle_description">Kısma, etkileşime dayalı şekil değişikliklerinin ne kadar hızlı tekrarlanabileceğini değiştirir.</string>
     <string name="help_tip_setting_shape_by_interaction_throttle_step_1">Köşe Animasyon Kısıtlamasını 0\'dan 500 ms\'ye ayarlayın.</string>
@@ -6913,7 +6913,7 @@
     <string name="filter_help_gmic_filter_crt_scanlines">Parlak alanların etrafına ayarlanabilir parlama ile CRT tarzı tarama çizgileri ekler. Yükseltme faktörü çıktı ölçeğini kontrol ederken çiçeklenme eşiği ve şekli parıltıyı belirler.</string>
     <string name="filter_help_gmic_filter_cube_frame">Görüntüyü küp benzeri bir çerçeveye genişletir. Derinlik perspektif izlenimini kontrol ederken, her bir yüzün orta konumu ve yönelimi çevredeki kenarların nasıl düzenleneceğini belirler.</string>
     <string name="filter_help_gmic_filter_cubism">Açısal işaretlerden kübist tarzda bir kompozisyon oluşturur. Yoğunluk, kalınlık ve açı parçaları şekillendirir; yinelemeler, opaklık ve yumuşatma, orijinali ne kadar güçlü bir şekilde kapladıklarını kontrol eder.</string>
-    <string name="filter_help_gmic_filter_cutout">Resmi düz kesilmiş kağıt benzeri renkli şekiller halinde basitleştirir. Seviyeler ton sayısını kontrol eder; Kenar sadeliği ve aslına uygunluk, temiz hatlarla korunan ayrıntılar arasında denge sağlar.</string>
+    <string name="filter_help_gmic_filter_cutout">Resmi düz kesilmiş kâğıt benzeri renkli şekiller halinde basitleştirir. Seviyeler ton sayısını kontrol eder; Kenar sadeliği ve aslına uygunluk, temiz hatlarla korunan ayrıntılar arasında denge sağlar.</string>
     <string name="filter_help_gmic_filter_dcp_dehaze">Karanlık kanal tabanlı bir tahmin kullanarak bulanıklığı azaltır. Ölçek ve güç kontrolü düzeltmesi; geçirgenlik haritası seçeneği, bitmiş fotoğraf yerine tahmini bulanıklık dağılımını görüntüler.</string>
     <string name="filter_help_gmic_filter_deblur">Yinelemeli yeniden yapılandırma yoluyla bulanıklığı azaltmaya çalışır. Gürültü ve çınlamaya karşı yarıçap, yineleme sayısı ve düzenleme dengesi keskinleşiyor; kaybolan ayrıntıların kurtarılmasını garanti edemez.</string>
     <string name="filter_help_gmic_filter_denoise_smooth">Yapılandırılabilir bir mahalle içindeki gürültüyü yumuşatır. Daha geniş yumuşatma için yarıçapı artırın ve daha güçlü düzeltme için miktarı artırın; doku ve küçük harflerin okunabilir kaldığını kontrol edin.</string>
@@ -7343,7 +7343,7 @@
     <string name="help_tip_ai_document_cleanup_title">Sayfaları düzeltin ve belge gölgelerini kaldırın</string>
     <string name="help_tip_ai_document_cleanup_subtitle">UVDOC Izgarası ve DocShadow SD7K</string>
     <string name="help_tip_ai_document_cleanup_description">UVDOC Grid, sayfa deformasyonunu tahmin eder ve fotoğrafı çekilen bir belgeyi düzeltir. DocShadow SD7K düzensiz aydınlatmayı ve gölgeleri düzeltir. Bu işlemler bir sayfa görüntüsü hazırlar; metni tanımazlar veya kendi başlarına aranabilir bir PDF oluşturmazlar.</string>
-    <string name="help_tip_ai_document_cleanup_step_1">Sayfayı izole etmek için Belge Tarayıcıyı veya Kırpma\'yı kullanın. Kağıt basitçe döndürülmek yerine kavisli olduğunda UVDOC Grid\'i deneyin.</string>
+    <string name="help_tip_ai_document_cleanup_step_1">Sayfayı izole etmek için Belge Tarayıcıyı veya Kırpma\'yı kullanın. Kâğıt basitçe döndürülmek yerine kavisli olduğunda UVDOC Grid\'i deneyin.</string>
     <string name="help_tip_ai_document_cleanup_step_2">Metni geçen gölgeler veya eşit olmayan ışıklandırma için DocShadow SD7K\'yi deneyin. Kaydetmeden önce önizlemedeki ince harfleri, tabloları ve soluk işaretleri kontrol edin.</string>
     <string name="help_tip_ai_document_cleanup_step_3">Temizlenen görüntüyü PDF\'ye Metin veya Görüntüleri Tanı\'ya aktarın. Kaynak bulanıksa veya kırpılmışsa, temizleme işleminin eksik metni yeniden oluşturmasını beklemek yerine kaynağı yeniden çekin.</string>
     <string name="help_tip_ai_style_transfer_title">Sinir stili aktarımı</string>
@@ -7411,7 +7411,7 @@
     <string name="help_tip_texture_ice">Don, buzun altındaki ayrıntıları gizler. Çatlakları genişletin ve talaşları ortaya çıkarmak için ışıltı ekleyin.</string>
     <string name="help_tip_texture_lava">Kabuk lavları akarsulara böler. Bozulma onların yollarını büker ve parıltı sıcak noktaları seçer.</string>
     <string name="help_tip_texture_nebula">Türbülans gaz bulutlarını kıvırır. Yoğun bir nebulanın önünde yıldızları ortaya çıkarmak için parlaklık ve kontrastı kullanın.</string>
-    <string name="help_tip_texture_paper">Yoğunluk, kağıt liflerinin sayısını belirler ve güç, bunların görünürlüğünü kontrol eder. Tahıl ve lekeler çarşafı yaşlandırır.</string>
+    <string name="help_tip_texture_paper">Yoğunluk, kâğıt liflerinin sayısını belirler ve güç, bunların görünürlüğünü kontrol eder. Tahıl ve lekeler çarşafı yaşlandırır.</string>
     <string name="help_tip_texture_rust">Korozyon pas kapsamını kontrol eder. Çukurlaşma küçük boşluklar ekler ve pullar metalin soyulduğunu gösterir.</string>
     <string name="help_tip_texture_sand">Rüzgar açısı kum tepelerini döndürüyor. Daha yüksek frekans tepeleri yakınlaştırır ve dalgalar yamaçlara daha küçük dalgalar ekler.</string>
     <string name="help_tip_texture_smoke">Yoğunluk duman perdesi oluşturur. Türbülans onu kıvırır ve tutamlar kenarları kırar.</string>
@@ -7727,7 +7727,7 @@
     <string name="help_tip_texture_tassel_trim">Uzunluk ve genişlik püskülleri şekillendirir. Satır yoğunluğu saçakları birbirine yaklaştırır.</string>
     <string name="help_tip_texture_millefiori_canes">Petal sayısı cam çiçek bölümlerini değiştirir. Çap değişimi ve sıkışma komşu rozetleri deforme eder.</string>
     <string name="help_tip_texture_greek_meander">Menderes perdesi tekrarlanan dönüşleri uzatır. Kenarlık yüksekliği ve çizgi genişliği bant oranlarını belirler.</string>
-    <string name="help_tip_texture_paper_chain_garland">Kesilen uzunluk ve yarık açıklığı kağıt ağını gerer. Köprü genişliği kalan kağıt şeritlerini ayarlar.</string>
+    <string name="help_tip_texture_paper_chain_garland">Kesilen uzunluk ve yarık açıklığı kâğıt ağını gerer. Köprü genişliği kalan kâğıt şeritlerini ayarlar.</string>
     <string name="help_tip_texture_ribbon_cockade">Kıvrım sayısı kokartı ışınlara böler. Derinlik vadileri gölgeler ve genişlik vurgularını vurgular.</string>
     <string name="help_tip_texture_venetian_shutters">Çıta eğimi ve genişlik kontrolü örtüşüyor. Işık boşluğu panjurların arasında parlak şeritler bırakır.</string>
     <string name="help_tip_texture_sandstone_arcade">Yarıçap kemeri kavislendirir. Voussoir sayısı ve derz genişliği onu bloklara ayırır.</string>
@@ -7775,7 +7775,7 @@
     <string name="help_tip_texture_salmon_marbling">Katman aralığı somon bantlarını ayırır. Yağ genişliği ve çatallar ebruyu şekillendirir.</string>
     <string name="help_tip_texture_pomegranate_cut">Tane boyutu ve bölme genişliği narın yapısını oluşturur. Parlaklık, sulu ete yansımalar katar.</string>
     <string name="help_tip_texture_letterpress_overprint">Ofset, mürekkep baskılarını ayırır. X ve Y aşamaları kaydı değiştirmeden baskının tamamını taşır.</string>
-    <string name="help_tip_texture_paper_quilling">Bobin boyutu kağıdın spiral çapını ayarlar. Sarma adımı ve kağıt ölçüsü kontrol boşlukları.</string>
+    <string name="help_tip_texture_paper_quilling">Bobin boyutu kağıdın spiral çapını ayarlar. Sarma adımı ve kâğıt ölçüsü kontrol boşlukları.</string>
     <string name="help_tip_texture_gold_leaf_transfer">Yaprak boyutu boşlukları yaldız dikişleri. Kırışıklıklar yansımaları kırar ve aşınma tabanı ortaya çıkarır.</string>
     <string name="help_tip_texture_cane_webbing">Kamış genişliği sekizgen açıklıklarla değişmektedir. Dokuma derinliği ve lif dokusu örtüşmeleri vurgular.</string>
     <string name="help_tip_texture_pleated_hand_fan">Kağıdı kıvrım aralığı ve derinliği ile katlayın. Faset önyargısı aydınlatılmış ve gölgeli tarafları dengeler.</string>
@@ -7831,12 +7831,12 @@
     <string name="help_tip_texture_ben_day_dots">Ekran aralığı ve açısı Ben-Day noktalarını düzenler. Mürekkep kapsamı, noktaları boşluklara göre boyutlandırır.</string>
     <string name="help_tip_texture_split_fountain_ink">Karışım genişliği mürekkep geçişini ayarlar. Silindir aralığı ve mürekkep atlamaları baskı izleri bırakıyor.</string>
     <string name="help_tip_texture_stipple_aquatint">Reçine tanesi, su rengi noktalamalar oluşturur. Aşındırma derinliği tonu derinleştirir ve duraklama soluk adaları korur.</string>
-    <string name="help_tip_texture_chine_colle">Parça boyutu ve katlı kenarlar kağıt kolajını şekillendirir. Mürekkep perdesi basılı katmanları birleştirir.</string>
+    <string name="help_tip_texture_chine_colle">Parça boyutu ve katlı kenarlar kâğıt kolajını şekillendirir. Mürekkep perdesi basılı katmanları birleştirir.</string>
     <string name="help_tip_texture_deckled_pulp">Lif uzunluğu ve hamur kümeleri tabakayı dokulandırır. Renkli lifler görünür kalıntılar ekler.</string>
     <string name="help_tip_texture_leather_basket_stamp">Damga perdesi sepet örgüsünü deri üzerinde tekrarlar. Her şeritte alet derinliği ve diş sayısı dokusu.</string>
     <string name="help_tip_texture_adze_hewn_oak">Adze genişliği her meşe çentiğini kapsıyor. Kesim derinliği ve yırtık damarlar takım izlerini vurgular.</string>
     <string name="help_tip_texture_cloisonne_cells">Hücre boyutu ve tel ölçüsü emaye bölmeleri oluşturur. Eğrilik emaye dolgusunu yuvarlar.</string>
-    <string name="help_tip_texture_laid_paper_watermark">Yerleştirilen adım ve zincir aralığı kağıt ızgarasını ayarlar. Opaklık filigran görünürlüğünü kontrol eder.</string>
+    <string name="help_tip_texture_laid_paper_watermark">Yerleştirilen adım ve zincir aralığı kâğıt ızgarasını ayarlar. Opaklık filigran görünürlüğünü kontrol eder.</string>
     <string name="help_tip_texture_shellac_checkering">Çatlak aralığı gomalakı böler. Açık çatlaklar, renkli sırın altındaki tabanı ortaya çıkarıyor.</string>
     <string name="help_tip_texture_combed_slip">Tarak adımını ve kayma derinliğini oyuk çizin. Kayma oranı iki rengi dengeler.</string>
     <string name="help_tip_texture_parquet_de_versailles">Panel aralığı Versailles parke karelerini tanımlar. Çerçeve ve çıta genişlikleri iç kafesi yeniden şekillendirir.</string>
@@ -7958,7 +7958,7 @@
     <string name="help_tip_format_jpeg_title">JPEG / JPG</string>
     <string name="help_tip_format_jpeg_subtitle">Ayarlanabilir kayıplı sıkıştırmayla uyumlu fotoğraflar</string>
     <string name="help_tip_format_jpeg_description">JPEG ve JPG aynı formatın iki uzantısıdır. Fotoğraflara ve yumuşak renk geçişlerine uygundur ancak kayıplı sıkıştırma, metnin ve keskin kenarların etrafına bloklar ve haleler ekleyebilir. JPEG\'in alfa kanalı yoktur: şeffaf alanlar yapılandırılmış arka plan rengini alır. Image Toolbox, meta veri saklama etkinleştirildiğinde desteklenen EXIF meta verilerini kopyalayabilir; dosya boyutu yalnızca kaliteye değil boyutlara ve meta verilere de bağlıdır.</string>
-    <string name="help_tip_format_jpeg_step_1">Boyutu ve görünür eserleri dengelemek için 0-100 kalitesini kullanın. 100 değeri, kaynak JPEG\'de zaten kaybolmuş olan ayrıntıları geri yüklemez.</string>
+    <string name="help_tip_format_jpeg_step_1">Boyutu ve görünür eserleri dengelemek için 0–100 kalitesini kullanın. 100 değeri, kaynak JPEG\'de zaten kaybolmuş olan ayrıntıları geri yüklemez.</string>
     <string name="help_tip_format_jpeg_step_2">Şeffaf görüntüleri dışa aktarmadan önce arka plan rengini seçin. Şeffaflığın korunması gerekiyorsa PNG veya WebP kullanın.</string>
     <string name="help_tip_format_jpeg_step_3">Tekrarlanan, kayıplı tasarruflardan kaçının. Orijinali saklayın ve dışa aktarılan fotoğrafı amaçlanan ekran boyutunda karşılaştırın.</string>
     <string name="help_tip_format_mozjpeg_title">MozJPEG</string>
@@ -7981,37 +7981,37 @@
     <string name="help_tip_format_png_step_3">Animasyon için APNG araçlarını kullanın; sıradan PNG dışa aktarımı statik bir görüntüyü kaydeder.</string>
     <string name="help_tip_format_png_lossy_title">PNG Kayıplı</string>
     <string name="help_tip_format_png_lossy_subtitle">PNG yazmadan önce renkleri azaltın</string>
-    <string name="help_tip_format_png_lossy_description">PNG Lossy normal bir PNG oluşturur ancak önce görüntünün renklerini azaltır. PNG konteynerinin kendisi kayıpsız kalır; önceki palet nicelemesi pikselleri değiştirir. Bu genellikle illüstrasyonlara ve basit grafiklere yardımcı olurken, fotoğraflar ve yumuşak geçişler şeritlenme veya renk taklidi oluşmasına neden olabilir. Uygulama, 2-1024 arasında bir renk sınırı ve 0-9 arasında sıkıştırma çabası gösterir. Şeffaflık desteklenir, ancak niceleme sonrasında yumuşak kenarları inceleyin.</string>
+    <string name="help_tip_format_png_lossy_description">PNG Lossy normal bir PNG oluşturur ancak önce görüntünün renklerini azaltır. PNG konteynerinin kendisi kayıpsız kalır; önceki palet nicelemesi pikselleri değiştirir. Bu genellikle illüstrasyonlara ve basit grafiklere yardımcı olurken, fotoğraflar ve yumuşak geçişler şeritlenme veya renk taklidi oluşmasına neden olabilir. Uygulama, 2–1024 arasında bir renk sınırı ve 0–9 arasında sıkıştırma çabası gösterir. Şeffaflık desteklenir, ancak niceleme sonrasında yumuşak kenarları inceleyin.</string>
     <string name="help_tip_format_png_lossy_step_1">Renk sınırını kademeli olarak azaltın ve degradeleri, gölgeleri ve şeffaf kenarları karşılaştırın.</string>
     <string name="help_tip_format_png_lossy_step_2">Sıkıştırma çabası, renk sayısını değil, kodlama işini değiştirir. Daha yüksek çaba, nicelenmiş ayrıntıları kurtarmaz.</string>
     <string name="help_tip_format_png_lossy_step_3">Tam renklerin önemli olduğu durumlarda PNG Lossless\'ı seçin veya başka bir renk azaltma yaklaşımı için ImageQuant\'ı karşılaştırın.</string>
     <string name="help_tip_format_oxipng_title">OxiPNG</string>
     <string name="help_tip_format_oxipng_subtitle">Palet azaltma olmadan PNG sıkıştırmasını optimize edin</string>
-    <string name="help_tip_format_oxipng_description">OxiPNG PNG\'yi kayıpsız bir optimize edici kullanarak yazar. Piksel bilgilerini kasıtlı olarak atmadan daha küçük çıktılar istediğinizde ekran görüntüleri, simgeler ve grafikler için kullanışlıdır. Çaba 0-6, optimizasyon çalışmasını kontrol eder; daha yüksek ayarlar daha yavaş olabilir ve her görüntü için daha küçük bir dosya garanti etmez. Alfa desteklenir ve desteklenen EXIF tutulabilir. Çıktı hala standart bir PNG\'dir.</string>
+    <string name="help_tip_format_oxipng_description">OxiPNG PNG\'yi kayıpsız bir optimize edici kullanarak yazar. Piksel bilgilerini kasıtlı olarak atmadan daha küçük çıktılar istediğinizde ekran görüntüleri, simgeler ve grafikler için kullanışlıdır. Çaba 0–6, optimizasyon çalışmasını kontrol eder; daha yüksek ayarlar daha yavaş olabilir ve her görüntü için daha küçük bir dosya garanti etmez. Alfa desteklenir ve desteklenen EXIF tutulabilir. Çıktı hala standart bir PNG\'dir.</string>
     <string name="help_tip_format_oxipng_step_1">Orta düzeyde bir çabayla başlayın ve en yavaş ayarı seçmeden önce gerçek dosya boyutunu karşılaştırın.</string>
     <string name="help_tip_format_oxipng_step_2">PNG Lossy veya ImageQuant\'ı yalnızca renkleri azaltmanın kabul edilebilir olduğu durumlarda kullanın; OxiPNG farklı bir amaca hizmet ediyor.</string>
     <string name="help_tip_format_oxipng_step_3">Uygulamanın meta verilerini ve arka plan seçeneklerini kontrol edin çünkü bunlar son dosyayı sıkıştırmadan bağımsız olarak değiştirebilir.</string>
     <string name="help_tip_format_imagequant_title">ImageQuant</string>
     <string name="help_tip_format_imagequant_subtitle">Kalite ve hız kontrolleriyle PNG paleti optimizasyonu</string>
-    <string name="help_tip_format_imagequant_description">ImageQuant renkleri azaltır ve sonucu PNG olarak kaydeder. Kayıpsız PNG optimizasyonunun aksine, palet küçültme pikselleri değiştirebilir. Çizimler, kullanıcı arayüzü varlıkları ve şeffaf grafikler için kullanışlıdır; fotoğrafların ve ince gradyanların daha yakından incelenmesi gerekir. Kontroller arasında kalite 0-100, hız 1-10 ve maksimum renkler bulunur. Daha hızlı kodlama, iyi bir palet bulmak için daha az zaman harcayabilir. Desteklenen meta veriler ayrı olarak kopyalanabilir.</string>
+    <string name="help_tip_format_imagequant_description">ImageQuant renkleri azaltır ve sonucu PNG olarak kaydeder. Kayıpsız PNG optimizasyonunun aksine, palet küçültme pikselleri değiştirebilir. Çizimler, kullanıcı arayüzü varlıkları ve şeffaf grafikler için kullanışlıdır; fotoğrafların ve ince gradyanların daha yakından incelenmesi gerekir. Kontroller arasında kalite 0–100, hız 1–10 ve maksimum renkler bulunur. Daha hızlı kodlama, iyi bir palet bulmak için daha az zaman harcayabilir. Desteklenen meta veriler ayrı olarak kopyalanabilir.</string>
     <string name="help_tip_format_imagequant_step_1">Kaliteyi ve maksimum renkleri bir arada dengeleyin; kısıtlayıcı bir palet, yüksek kaliteli bir ayarda bile sonucu sınırlayabilir.</string>
     <string name="help_tip_format_imagequant_step_2">Hem açık hem de koyu arka planlardaki şeffaf ana hatları ve degradeleri karşılaştırın.</string>
     <string name="help_tip_format_imagequant_step_3">Tam piksel çıktısı için PNG Lossless veya OxiPNG\'yi seçin ve nicelemeden önce orijinali saklayın.</string>
     <string name="help_tip_format_webp_title">WebP Kayıplı / Kayıpsız</string>
     <string name="help_tip_format_webp_subtitle">Kompakt statik görüntüler, alfa ve ayrı bir animasyon iş akışı</string>
-    <string name="help_tip_format_webp_description">WebP, şeffaflığa sahip hem kayıplı hem de kayıpsız görüntüleri destekler. Kayıplı WebP, ayrıntıyı boyuta göre değiştirmek için 0-100 kalitesini kullanır. Kayıpsız modda, 0-100 kontrolü sıkıştırma çabasıdır: pikseller kayıpsız kalır ve daha fazla çalışma boyutu azaltabilir. Desteklenen EXIF saklanabilir. Sıradan format dönüştürme, statik bir WebP yazar; WebP araçları, kare zamanlaması ve döngü kontrolleriyle animasyonlar oluşturur, çıkarır, birleştirir ve dönüştürür.</string>
+    <string name="help_tip_format_webp_description">WebP, şeffaflığa sahip hem kayıplı hem de kayıpsız görüntüleri destekler. Kayıplı WebP, ayrıntıyı boyuta göre değiştirmek için 0–100 kalitesini kullanır. Kayıpsız modda, 0–100 kontrolü sıkıştırma çabasıdır: pikseller kayıpsız kalır ve daha fazla çalışma boyutu azaltabilir. Desteklenen EXIF saklanabilir. Sıradan format dönüştürme, statik bir WebP yazar; WebP araçları, kare zamanlaması ve döngü kontrolleriyle animasyonlar oluşturur, çıkarır, birleştirir ve dönüştürür.</string>
     <string name="help_tip_format_webp_step_1">Keskin şeffaf varlıklar için Kayıpsız\'ı kullanın ve fotoğraflar veya daha küçük önizlemeler için Kayıplı\'yı karşılaştırın.</string>
     <string name="help_tip_format_webp_step_2">Dışa aktarma sonrasında kısmen şeffaf kenarları kontrol edin ve alfanın kalması gerektiğinde arka plan doldurmayı devre dışı bırakın.</string>
     <string name="help_tip_format_webp_step_3">Görüntüleri taşımak için WebP araçlarını kullanın; Görüntülenen bir karenin statik bir araçla dönüştürülmesi animasyonun tamamını korumaz.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Kroma ve efor kontrolleriyle modern sıkıştırma</string>
-    <string name="help_tip_format_avif_description">AV1 seçenekleri, kayıpsız veya kayıplı modda .avif görüntüleri oluşturur. Desteklenen meta verilerin şeffaflığını ve saklanmasını desteklerler. Kayıplı kalite 1 ile 100 arasında değişir; çaba 0-2 kodlama işini kontrol eder. Kroma ayarları renk ayrıntılarını etkiler: 4:2:0 kompakttır, 4:4:4 daha fazla uzamsal renk bilgisi tutar ve monokrom rengi kaldırır. AV1 için ekran içeriği kodlaması mevcuttur. Modern format desteği, alınan uygulamalara göre değişiklik gösterir.</string>
+    <string name="help_tip_format_avif_description">AV1 seçenekleri, kayıpsız veya kayıplı modda .avif görüntüleri oluşturur. Desteklenen meta verilerin şeffaflığını ve saklanmasını desteklerler. Kayıplı kalite 1 ile 100 arasında değişir; çaba 0–3 kodlama işini kontrol eder. Kroma ayarları renk ayrıntılarını etkiler: 4:2:0 kompakttır, 4:4:4 daha fazla uzamsal renk bilgisi tutar ve monokrom rengi kaldırır. AV1 için ekran içeriği kodlaması mevcuttur. Modern format desteği, alınan uygulamalara göre değişiklik gösterir.</string>
     <string name="help_tip_format_avif_step_1">Renkli metin ve keskin kullanıcı arayüzü kenarları için 4:4:4\'ü karşılaştırın; Yalnızca kaliteye göre seçim yapmak yerine sonucu inceleyin.</string>
     <string name="help_tip_format_avif_step_2">Tam piksel çalışması için Kayıpsız\'ı ve uygun bir renk modu seçin; Kroma alt örneklemesi renk ayrıntılarını göz ardı edebilir.</string>
     <string name="help_tip_format_avif_step_3">Özellikle alfa veya alışılmadık renk ayarları kullanıldığında, büyük bir toplu işlemi dönüştürmeden önce hedef uygulamada bir örnek açın.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Sınırlı uyumluluğa sahip alternatif AVIF kodlaması</string>
-    <string name="help_tip_format_av2_description">AV2 seçenekleri, .avif kapsayıcısının içinde farklı bir codec bileşeni kullanır. Uzantı tek başına onları AV1 kod çözücülerle uyumlu hale getirmez. Alfa ve desteklenen meta veri işlemeyle hem kayıplı hem de kayıpsız modlar mevcuttur. Kalite 1-100, efor 0-2 ve renk kontrolleri gösterilir. AV1 ekranı içerik kodlama anahtarı AV2 için geçerli değildir. Alıcı kod çözücüyü doğrulayabildiğiniz zaman bu modu seçin.</string>
+    <string name="help_tip_format_av2_description">AV2 seçenekleri, .avif kapsayıcısının içinde farklı bir codec bileşeni kullanır. Uzantı tek başına onları AV1 kod çözücülerle uyumlu hale getirmez. Alfa ve desteklenen meta veri işlemeyle hem kayıplı hem de kayıpsız modlar mevcuttur. Kalite 1–100, efor 0–3 ve renk kontrolleri gösterilir. AV1 ekranı içerik kodlama anahtarı AV2 için geçerli değildir. Alıcı kod çözücüyü doğrulayabildiğiniz zaman bu modu seçin.</string>
     <string name="help_tip_format_av2_step_1">Dışa aktarılan bir AV2 dosyasını gerçek hedefte test edin; Başarılı AVIF/AV1 oynatımı AV2 desteğini sağlamaz.</string>
     <string name="help_tip_format_av2_step_2">Boyutu, kodlama süresini ve kenar ayrıntısını AV1 ile aynı boyutlarda karşılaştırın.</string>
     <string name="help_tip_format_av2_step_3">Yazılımı AV2\'nin kodunu çözemeyen alıcılar için bir AV1, JPEG veya PNG kopyasını saklayın.</string>
@@ -8029,25 +8029,25 @@
     <string name="help_tip_format_vvc_step_3">Geniş çapta uyumlu bir kopya bulundurun ve büyük bir partiyi dışa aktarmadan önce seçilen bit derinliğini test edin.</string>
     <string name="help_tip_format_jxl_title">JPEGXL/JXL</string>
     <string name="help_tip_format_jxl_subtitle">Kayıpsız pikseller, kayıplı fotoğraflar, animasyon ve JPEG yeniden oluşturma</string>
-    <string name="help_tip_format_jxl_description">JXL seçenekleri, kayıplı modda 1-100 kalite, 1-10 çaba ve kod çözme hızı 0-4 ile JPEG XL yazmak için libjxl\'yi kullanır. Daha yüksek kod çözme hızı, kodlayıcının daha kolay kod çözmeyi tercih etmesini ister; kodlama çabasından farklıdır. Kanallar RGBA, RGB veya monokrom olabilir. Desteklenen meta veriler saklanabilir. JXL araçları ayrıca animasyonları ve tersine çevrilebilir JPEG yeniden sıkıştırmayı da destekler. Sıradan statik dönüştürme, animasyonun tamamını korumaz.</string>
+    <string name="help_tip_format_jxl_description">JXL seçenekleri, kayıplı modda 1–100 kalite, 1–10 çaba ve kod çözme hızı 0–4 ile JPEG XL yazmak için libjxl\'yi kullanır. Daha yüksek kod çözme hızı, kodlayıcının daha kolay kod çözmeyi tercih etmesini ister; kodlama çabasından farklıdır. Kanallar RGBA, RGB veya monokrom olabilir. Desteklenen meta veriler saklanabilir. JXL araçları ayrıca animasyonları ve tersine çevrilebilir JPEG yeniden sıkıştırmayı da destekler. Sıradan statik dönüştürme, animasyonun tamamını korumaz.</string>
     <string name="help_tip_format_jxl_step_1">Şeffaflığı korumak için RGBA\'yı kullanın. RGB ve monokrom alfayı kaldırır ve monokrom da rengi kaldırır.</string>
     <string name="help_tip_format_jxl_step_2">JPEG yeniden yapılandırma verilerini korumak için JXL araçlarında JPEG\'den JXL\'e kullanın. Yalnızca bu verilere sahip dosyalar orijinal JPEG baytlarını geri yükleyebilir.</string>
     <string name="help_tip_format_jxl_step_3">Kare zamanlaması, döngü sayıları, çıkarma ve birleştirme için JXL araçlarını kullanın; JPEG XL desteği olmayan uygulamalar için uyumlu bir kopya saklayın.</string>
     <string name="help_tip_format_jixel_title">Jixel</string>
     <string name="help_tip_format_jixel_subtitle">Altı hız moduna ve HDR kazanç haritalarına sahip alternatif JXL kodlayıcı</string>
-    <string name="help_tip_format_jixel_description">Jixel, farklı bir kodlayıcı kullanarak standart .jxl dosyaları üretir. Kayıpsız kodlanmış pikselleri ve alfayı korur; Kayıplı kalite 1-100\'ü kullanır. Altı mod mevcuttur: En Hızlı, Ultra Hızlı, Hızlı, Orta, Orta Yavaş ve Yavaş. Mevcut Hızlı ve Yavaş seçimleri anlamlarını korur. Android 14+ sürümlerinde kodlayıcı, JXL kapsayıcısında ekli bir bitmap HDR kazanç haritasını korur.</string>
+    <string name="help_tip_format_jixel_description">Jixel, farklı bir kodlayıcı kullanarak standart .jxl dosyaları üretir. Kayıpsız kodlanmış pikselleri ve alfayı korur; Kayıplı kalite 1–100\'ü kullanır. Altı mod mevcuttur: En Hızlı, Ultra Hızlı, Hızlı, Orta, Orta Yavaş ve Yavaş. Mevcut Hızlı ve Yavaş seçimleri anlamlarını korur. Android 14+ sürümlerinde kodlayıcı, JXL kapsayıcısında ekli bir bitmap HDR kazanç haritasını korur.</string>
     <string name="help_tip_format_jixel_step_1">Çaba 1 Hızlı, 2 Yavaş, 3 Ultra hızlı, 4 En Hızlı, 5 Orta ve 6 Orta yavaştır. Gerçek kodlama süresini ve dosya boyutunu karşılaştırın; daha büyük bir değer her zaman daha yavaş kodlama anlamına gelmez.</string>
     <string name="help_tip_format_jixel_step_2">Kodlanmış pikselleri korumak için Kayıpsız\'ı seçin veya daha küçük fotoğraflar için Kayıplı modda kaliteyi ayarlayın. 100 kalite değerine güvenmek yerine sıkıştırma modunu açıkça seçin.</string>
     <string name="help_tip_format_jixel_step_3">Android 14 ve sonraki sürümlerde desteklenen yeniden boyutlandırma, ekli kazanç haritasını dışa aktarmaya taşıyabilir. Kaydedilen dosyayı HDR özellikli bir görüntüleyicide kontrol edin.</string>
     <string name="help_tip_format_jp2_title">JPEG2000 / JP2</string>
     <string name="help_tip_format_jp2_subtitle">Meta veri özellikli bir kapta dalgacık sıkıştırması</string>
-    <string name="help_tip_format_jp2_description">JP2, JPEG 2000 kod akışını bir kapsayıcıya sarar. JPEG/JPG\'den ayrı bir formattır ve uyumlu bir görüntüleyici gerektirir. Uygulama, kaliteyi 20-100 arası gösterir ve alfa ve desteklenen meta veri saklamayı destekler. Dalgacık sıkıştırmanın JPEG\'den farklı yapaylıkları vardır, bu nedenle ince dokuyu ve kenarları inceleyin. Çevreleyen format bilgileri veya meta veriler önemli olduğunda kapsayıcı, ham J2K\'ye tercih edilir.</string>
+    <string name="help_tip_format_jp2_description">JP2, JPEG 2000 kod akışını bir kapsayıcıya sarar. JPEG/JPG\'den ayrı bir formattır ve uyumlu bir görüntüleyici gerektirir. Uygulama, kaliteyi 20–100 arası gösterir ve alfa ve desteklenen meta veri saklamayı destekler. Dalgacık sıkıştırmanın JPEG\'den farklı yapaylıkları vardır, bu nedenle ince dokuyu ve kenarları inceleyin. Çevreleyen format bilgileri veya meta veriler önemli olduğunda kapsayıcı, ham J2K\'ye tercih edilir.</string>
     <string name="help_tip_format_jp2_step_1">Teslimat için JP2\'yi kullanmadan önce hedefin JPEG 2000 desteğini test edin.</string>
     <string name="help_tip_format_jp2_step_2">Metin ve ince desenlerdeki kalite ayarlarını karşılaştırın; Yüksek kaliteli bir sayı tek başına piksel düzeyinde bir gidiş-dönüş yolculuğunun kanıtı değildir.</string>
     <string name="help_tip_format_jp2_step_3">Meta verilere ihtiyaç duyulduğunda JP2 kullanın ve arşivin tam olarak yeniden yapılandırılması önemli olduğunda orijinali koruyun.</string>
     <string name="help_tip_format_j2k_title">JPEG2000 / J2K</string>
     <string name="help_tip_format_j2k_subtitle">Özel iş akışları için ham JPEG 2000 kod akışı</string>
-    <string name="help_tip_format_j2k_description">J2K, JPEG 2000 kod akışını JP2 kabı olmadan saklar. Uygulamanın 20-100 kalite aralığını kullanır ve alfa dahil görüntü bileşenlerini taşıyabilir, ancak birçok genel amaçlı görüntüleyici bunu açmaz. Konteyner meta veri desteği JP2\'den farklıdır; EXIF veya renk bilgilerinin her tüketicide varlığını sürdürdüğünü varsaymayın. Başka bir aracın açık bir şekilde ham JPEG 2000 akışını beklediği durumlarda bu özellikle kullanışlıdır.</string>
+    <string name="help_tip_format_j2k_description">J2K, JPEG 2000 kod akışını JP2 kabı olmadan saklar. Uygulamanın 20–100 kalite aralığını kullanır ve alfa dahil görüntü bileşenlerini taşıyabilir, ancak birçok genel amaçlı görüntüleyici bunu açmaz. Konteyner meta veri desteği JP2\'den farklıdır; EXIF veya renk bilgilerinin her tüketicide varlığını sürdürdüğünü varsaymayın. Başka bir aracın açık bir şekilde ham JPEG 2000 akışını beklediği durumlarda bu özellikle kullanışlıdır.</string>
     <string name="help_tip_format_j2k_step_1">J2K\'yi yalnızca hedef ham kod akışı istediğinde seçin; aksi takdirde JP2\'yi karşılaştırın.</string>
     <string name="help_tip_format_j2k_step_2">Gerçek alıcı programdaki şeffaflığı ve renkleri doğrulayın.</string>
     <string name="help_tip_format_j2k_step_3">Gerektiğinde meta verileri ayrı tutun ve içe aktarılan sonuç doğrulanana kadar kaynağı saklayın.</string>
@@ -8256,7 +8256,7 @@
     <string name="filter_help_anisotropic_kuwahara">Görüntü yapısı boyunca resimsel bir etki yaratmak için dokuyu yönlendirilmiş mahallelerle yumuşatır.</string>
     <string name="filter_help_autostereogram">Tekrarlanan rastgele nokta deseninin içindeki görüntü parlaklığını temel alan bir kabartmayı gizler.</string>
     <string name="filter_help_bayer_sensor">Renk örtüşmesi ve isteğe bağlı sensör gürültüsü üretmek için sanal bir Bayer sensörü örnekleri ve demoları.</string>
-    <string name="filter_help_capillary_ink_bleed">Simüle edilmiş kağıt kurudukça pigmenti dokulu bir fiber alanı boyunca yayar.</string>
+    <string name="filter_help_capillary_ink_bleed">Simüle edilmiş kâğıt kurudukça pigmenti dokulu bir fiber alanı boyunca yayar.</string>
     <string name="filter_help_cmyk_press">Yarım ton açıları, nokta kazanımı ve mürekkep limitleriyle dört ofset baskı plakasını simüle eder.</string>
     <string name="filter_help_contour_hatching">Çapraz çizgili kalem desenini görüntü tonlarıyla büker ve gölgelerde konturlar oluşturur.</string>
     <string name="filter_help_contrast_preserving_grayscale">Gri tonlamaya dönüştürüldüğünde benzer parlaklığa sahip farklı renkler arasındaki ayrımı korur.</string>
@@ -8271,7 +8271,7 @@
     <string name="filter_help_fourier_phase_scramble">Spektral genlikleri korurken seçilen bir frekans bandındaki eşlenik faz çiftlerini rastgele hale getirir.</string>
     <string name="filter_help_guided_smoothing">Kılavuz olarak parlaklık veya bireysel kanalları kullanarak sınırları korurken ince dokuyu yumuşatır.</string>
     <string name="filter_help_l0_smoothing">Güçlü kenarları korurken zayıf parlaklık gradyanlarını daha büyük bölgelere düzleştirir.</string>
-    <string name="filter_help_layered_paper_cut">Parlaklık bölgelerini eğimli, gölgeli ve grenli yığılmış kağıt şekillerine dönüştürür.</string>
+    <string name="filter_help_layered_paper_cut">Parlaklık bölgelerini eğimli, gölgeli ve grenli yığılmış kâğıt şekillerine dönüştürür.</string>
     <string name="filter_help_lcd_subpixels">RGB veya BGR alt piksel şeritlerini, siyah matrisi ve eksen dışı renk kaymalarını işler.</string>
     <string name="filter_help_non_local_means">Bir arama penceresi içindeki benzer yamaların ortalamasını alarak parlaklığı ve renk gürültüsünü azaltır.</string>
     <string name="filter_help_pal_composite">Alternatif renk fazı, hat gecikmesi telafisi ve ayarlanabilir girişim ile sanal bir PAL sinyalini kodlar ve kodunu çözer.</string>
@@ -8280,7 +8280,7 @@
     <string name="filter_help_retro_hardware">Çözünürlüğü ve renkleri Game Boy paleti veya ZX Spectrum özellik hücreleriyle sınırlar.</string>
     <string name="filter_help_rf_reception">Zayıf TV alımından kaynaklanan gecikmeli sinyal yansımalarını, çapraz paraziti ve gürültüyü ekler.</string>
     <string name="filter_help_rgb_channel_registration">Gradyan faz korelasyonunu kullanarak kırmızı ve maviyi yeşille hizalar ve belirsiz kaymaları reddeder.</string>
-    <string name="filter_help_risograph">Bir fotoğrafı, kağıt grenli ve ayarlanabilir kayıtla iki yarı tonlu mürekkebe ayırır.</string>
+    <string name="filter_help_risograph">Bir fotoğrafı, kâğıt grenli ve ayarlanabilir kayıtla iki yarı tonlu mürekkebe ayırır.</string>
     <string name="filter_help_rolling_guidance">Seçilen ölçekte ayrıntıları kaldırır ve tekrarlanan eklem çift taraflı filtrelemeyle daha büyük kenarları geri yükler.</string>
     <string name="filter_help_secam">Hat sıralı FM rengini ve SECAM televizyonun yumuşak veya dengesiz kromasını simüle eder.</string>
     <string name="filter_help_signed_distance_field">Eşikli bir silüete olan mesafeyi bir degrade, parlaklık veya tekrarlanan konturlarla eşler.</string>
@@ -8349,7 +8349,7 @@
     <string name="blue_and_pink">Mavi ve pembe</string>
     <string name="blue_and_green">Mavi ve yeşil</string>
     <string name="green_and_pink">Yeşil ve pembe</string>
-    <string name="paper_grain">Kağıt tanesi</string>
+    <string name="paper_grain">Kâğıt tanesi</string>
     <string name="cmyk_press">CMYK Basın</string>
     <string name="black_generation">Siyah nesil</string>
     <string name="ink_limit">Mürekkep sınırı</string>
@@ -8429,7 +8429,7 @@
     <string name="fiber_direction">Elyaf yönü</string>
     <string name="ink_spread">Mürekkep yayılması</string>
     <string name="steps">Adımlar</string>
-    <string name="layered_paper_cut">Katmanlı Kağıt Kesimi</string>
+    <string name="layered_paper_cut">Katmanlı Kâğıt Kesimi</string>
     <string name="smoothness">Pürüzsüzlük</string>
     <string name="anisotropic_kuwahara">Anizotropik Kaplama</string>
     <string name="anisotropy">Anizotropi</string>
@@ -8475,7 +8475,7 @@
     <string name="detail">Detay</string>
     <string name="hilbert_ribbon">Hilbert Kurdelesi</string>
     <string name="filter_help_hilbert_ribbon">Genişliği görüntünün koyuluğuyla kontrol edilen bir sürekli Hilbert şeridi çizin.</string>
-    <string name="paper_color">Kağıt</string>
+    <string name="paper_color">Kâğıt</string>
     <string name="maze_portrait">Labirent portresi</string>
     <string name="filter_help_maze_portrait">Rotaları ve duvar genişlikleri görüntü parlaklığını takip eden bağlantılı bir labirent oluşturun.</string>
     <string name="cell_size">Hücre boyutu</string>
@@ -8487,7 +8487,7 @@
     <string name="yarn_width">İplik genişliği</string>
     <string name="twist">Büküm</string>
     <string name="origami_relief">Origami Rölyefi</string>
-    <string name="filter_help_origami_relief">Görüntüyü, aydınlatılmış yüzleri ve kırışıkları olan sürekli bir üçgen kağıt kabartması halinde katlayın.</string>
+    <string name="filter_help_origami_relief">Görüntüyü, aydınlatılmış yüzleri ve kırışıkları olan sürekli bir üçgen kâğıt kabartması halinde katlayın.</string>
     <string name="fold_height">Katlama yüksekliği</string>
     <string name="crease">Kırışık derinliği</string>
     <string name="page_curl">Sayfa Kıvrılması</string>
@@ -8523,12 +8523,12 @@
     <string name="nails">Çiviler</string>
     <string name="threads">Konu segmentleri</string>
     <string name="folded_book">Katlanmış Kitap</string>
-    <string name="filter_help_folded_book">Yakın aralıklı kitap sayfalarının ön kenarlarını, görünür kağıt kenarları ve gölgeli boşluklar içeren, görüntü kılavuzlu bir kabartma halinde katlayın.</string>
+    <string name="filter_help_folded_book">Yakın aralıklı kitap sayfalarının ön kenarlarını, görünür kâğıt kenarları ve gölgeli boşluklar içeren, görüntü kılavuzlu bir kabartma halinde katlayın.</string>
     <string name="view_angle">Görüş açısı</string>
-    <string name="paper_quilling">Kağıt Quilling</string>
-    <string name="filter_help_paper_quilling">Görüntüyü dik spiral kağıt şeritler, renkli kenarlar ve kabartma gölgelerle yeniden oluşturun.</string>
+    <string name="paper_quilling">Kâğıt Quilling</string>
+    <string name="filter_help_paper_quilling">Görüntüyü dik spiral kâğıt şeritler, renkli kenarlar ve kabartma gölgelerle yeniden oluşturun.</string>
     <string name="turns">Dönüşler</string>
-    <string name="strip_width">Kağıt şerit genişliği</string>
+    <string name="strip_width">Kâğıt şerit genişliği</string>
     <string name="lenticular_print">Lentiküler Baskı</string>
     <string name="filter_help_lenticular_print">Görünür distorsiyonu kontrol eden görüntüleme açısı ve lens dönüşü ile görüntüyü bir silindirik lens tabakası aracılığıyla kırın.</string>
     <string name="lens_width">Mercek genişliği</string>
@@ -8599,10 +8599,10 @@
     <string name="gallery_show_file_extension">Dosya formatını göster</string>
     <string name="gallery_show_file_size_sub">Dosya boyutunu görsel küçük resimlerinde gösterin.</string>
     <string name="gallery_show_file_extension_sub">Dosya formatını görsel küçük resimlerinde gösterin.</string>
-    <string name="help_tip_gallery_workflow_grid_settings">Izgarayı Otomatik olarak ayarlamak veya 1-20 sütun seçmek için Ayarlar → Galeri\'yi açın. Izgarayı kapatana kadar yeniden boyutlandırmak için iki parmağınızla sıkıştırın. Dosya boyutu ve format etiketleri ayrı ayrı kapatılabilir.</string>
+    <string name="help_tip_gallery_workflow_grid_settings">Izgarayı Otomatik olarak ayarlamak veya 1–20 sütun seçmek için Ayarlar → Galeri\'yi açın. Izgarayı kapatana kadar yeniden boyutlandırmak için iki parmağınızla sıkıştırın. Dosya boyutu ve format etiketleri ayrı ayrı kapatılabilir.</string>
     <string name="help_tip_gallery_workflow_fast_scroll">Sağdaki tutamacı ortaya çıkarmak için kaydırın. Galeride tarih ve saate göre gezinmek için sürükleyin.</string>
     <string name="save_collage_project_sub">Düzeni, orijinal görselleri ve düzenleme geçmişini düzenlenebilir bir proje dosyasında saklayın</string>
-    <string name="help_tip_setting_gallery_columns_description">Galeri ve Katıştırılmış Seçici\'de kaç sütunun görüneceğini seçin. Daha fazla sütun daha küçük küçük resimleri gösterir.</string>
+    <string name="help_tip_setting_gallery_columns_description">Galeri ve Katıştırılmış Seçici\'de kaç sütunun görüneceğini seçin. Sütun sayısı arttıkça küçük resimlerin boyutu azalır.</string>
     <string name="help_tip_setting_gallery_columns_step">Ayarlar → Galeri → Sütun Sayısı\'nı açın. Ekrana sığdırmak için Otomatik\'i veya 1\'den 20\'ye kadar sabit bir sayıyı seçin.</string>
     <string name="help_tip_setting_gallery_file_size_step">Ayarlar → Galeri\'yi açın ve Dosya boyutunu göster seçeneğini açın. Bu, dosyaları değiştirmeden veya sıkıştırmadan küçük resim etiketlerini değiştirir.</string>
     <string name="help_tip_setting_gallery_file_extension_step">Ayarlar → Galeri\'yi açın ve Dosya formatını göster seçeneğini açın. Bu, dosyaları yeniden adlandırmadan veya dönüştürmeden küçük resim etiketlerini değiştirir.</string>
@@ -9085,7 +9085,7 @@
     <string name="filename_pattern_help_date_watermark">Formatı doğrudan filigrana girin. Android, cihazın saat diliminde geçerli tarih ve saati gösterir. Ayların ve haftanın günlerinin adları, rakamlar ve hafta numaralandırması mevcut yerel ayarı takip eder.</string>
     <string name="filename_pattern_help_date_years">G dönemi adlandırır. Gregoryen takviminde y o dönemin içindeki yılı verir. Tam olarak iki harf (yy) son iki rakamını koruyor. Çoğu sayı için, bir harfin tekrarlanması minimum genişliği ayarlar ve gerektiği gibi baştaki sıfırları ekler.</string>
     <string name="filename_pattern_help_date_months">M ve MM, 1\'den 12\'ye kadar bir ay sayısı verir. MMM kısaltılmış adı, MMMM tam adı ve MMMMM en dar biçimini verir. M\'yi bir tarihte ve L\'yi tek başına bir ay boyunca kullanın. L aynı genişlikleri takip eder. Dilbilgisel durumları olan dillerde iki biçim farklılık gösterebilir.</string>
-    <string name="filename_pattern_help_date_days">d ayın günüdür (1-31). D, 1 Ocak\'tan itibaren günleri sayar (1-365 veya artık yılda 366). F, ay içinde haftanın bu gününün oluşumlarını sayar. Örneğin ikinci cumartesi 2 verir.</string>
+    <string name="filename_pattern_help_date_days">d ayın günüdür (1–31). D, 1 Ocak\'tan itibaren günleri sayar (1–365 veya artık yılda 366). F, ay içinde haftanın bu gününün oluşumlarını sayar. Örneğin ikinci cumartesi 2 verir.</string>
     <string name="filename_pattern_help_date_weekdays">E, EE ve EEE haftanın kısa bir günü adını, EEEE tam adını ve EEEEE en dar biçimini verir. Android\'de c, aynı genişlikte bağımsız hafta içi gününün adını verir. Pazartesi (1)\'den Pazar (7)\'ye kadar numarası için u\'yu kullanın.</string>
     <string name="filename_pattern_help_date_weeks">w yıldaki haftaları sayar ve W aydaki haftaları sayar. Yerel ayar haftanın ilk gününü ve ilk haftanın kaç günden oluştuğunu belirler. Ayın 1. haftasından önceki günler 0. haftaya denk gelebilir. Y\'yi w ile birlikte kullanın. Yeni Yıla yakın bir hafta, y aynı kalsa bile bir önceki veya bir sonraki yıla ait olabilir.</string>
     <string name="filename_pattern_help_date_seconds">m dakikayı, s ise saniyeyi verir (0–59). Android\'de S saniyenin onda birini, SS yüzde birini ve SSS üç milisaniye rakamının tamamını verir. Dördüncü S, sondaki sıfırı ekler. Daha fazla rakam saatin hassasiyetini arttırmaz.</string>
@@ -9156,14 +9156,14 @@
     <string name="texture_ant_galleries">Karınca galerileri</string>
     <string name="texture_pitcher_plants">Sürahi bitkileri</string>
     <string name="texture_pole_fold_shibori">Direğe sarılı shibori</string>
-    <string name="texture_peacock_marbling">Tavus kuşu ebrulu kağıt</string>
+    <string name="texture_peacock_marbling">Tavus kuşu ebrulu kâğıt</string>
     <string name="texture_log_cabin_quilt">Günlük kabin yorganı</string>
     <string name="texture_coiled_rag_rug">Sarmal bez kilim</string>
     <string name="texture_button_tufting">Püsküllü döşeme</string>
     <string name="texture_torn_poster_wall">Yırtık poster katmanları</string>
     <string name="texture_salmon_marbling">Somon ebru</string>
     <string name="texture_letterpress_overprint">Tipo üst baskı</string>
-    <string name="texture_paper_quilling">Tüylü kağıt bukleler</string>
+    <string name="texture_paper_quilling">Tüylü kâğıt bukleler</string>
     <string name="texture_cane_webbing">Sekizgen kamış dokuma</string>
     <string name="texture_tailor_tape">Terzi bandı</string>
     <string name="texture_palmette_frieze">Friz palmetleri</string>
@@ -9195,7 +9195,7 @@
     <string name="texture_comet_plume">Kuyruklu Yıldız Filamentleri</string>
     <string name="texture_balloon_festival">Dikişli Balon İpek</string>
     <string name="texture_harbor_light">Yivli Lens Camı</string>
-    <string name="texture_paper_lanterns">Nervürlü Kağıt Abajur</string>
+    <string name="texture_paper_lanterns">Nervürlü Kâğıt Abajur</string>
     <string name="texture_parasol_market">Şemsiye Sektörleri</string>
     <string name="texture_backgammon_points">Kama Kakmacılığı</string>
     <string name="texture_domino_table">Kemik Kakma</string>
@@ -9237,7 +9237,7 @@
     <string name="texture_latte_rosetta">Kahve Kreması</string>
     <string name="texture_pomegranate_cut">Nar Taneleri</string>
     <string name="texture_gold_leaf_transfer">Yaldızlı Yaprak</string>
-    <string name="texture_pleated_hand_fan">Kağıt Pileler</string>
+    <string name="texture_pleated_hand_fan">Kâğıt Pileler</string>
     <string name="texture_switchyard">Demiryolu Balastı</string>
     <string name="texture_suspension_span">Çelik Halat</string>
     <string name="texture_rain_crosswalk">Aşınmış Yol İşaretleri</string>
@@ -9327,7 +9327,7 @@
     <string name="texture_param_stitch_pitch">Dikiş Aralığı</string>
     <string name="texture_param_flute_pitch">Flüt Perdesi</string>
     <string name="texture_param_rib_pitch">Kaburga Aralığı</string>
-    <string name="texture_param_paper_density">Kağıt Yoğunluğu</string>
+    <string name="texture_param_paper_density">Kâğıt Yoğunluğu</string>
     <string name="texture_param_translucency">Yarı saydamlık</string>
     <string name="texture_param_panel_count">Panel Sayısı</string>
     <string name="texture_param_pleat_depth">Plise Derinliği</string>
@@ -9487,7 +9487,7 @@
     <string name="texture_param_diamond_aspect">Elmas yönü</string>
     <string name="texture_param_tuft_depth">Püskül derinliği</string>
     <string name="texture_param_button_diameter">Düğme çapı</string>
-    <string name="texture_param_paper_layers">Kağıt katmanları</string>
+    <string name="texture_param_paper_layers">Kâğıt katmanları</string>
     <string name="texture_param_tear_size">Yırtılma boyutu</string>
     <string name="texture_param_edge_fibers">Kenar lifleri</string>
     <string name="texture_param_bubble_size">Kabarcık boyutu</string>
@@ -9501,7 +9501,7 @@
     <string name="texture_param_ink_misregistration">Mürekkep yanlış kaydı</string>
     <string name="texture_param_roll_size">Rulo boyutu</string>
     <string name="texture_param_winding_pitch">Sarma aralığı</string>
-    <string name="texture_param_paper_thickness">Kağıt kalınlığı</string>
+    <string name="texture_param_paper_thickness">Kâğıt kalınlığı</string>
     <string name="texture_param_leaf_wear">Yaprak aşınması</string>
     <string name="texture_param_crease_relief">Kırışık giderme</string>
     <string name="texture_param_leaf_size">Yaprak boyutu</string>
@@ -9643,7 +9643,7 @@
     <string name="texture_param_rosin_grain">Reçine Tahıl</string>
     <string name="texture_param_bite_depth">Isırık Derinliği</string>
     <string name="texture_param_stopout_area">Mola Alanı</string>
-    <string name="texture_param_paper_fragment_size">Kağıt Parça Boyutu</string>
+    <string name="texture_param_paper_fragment_size">Kâğıt Parça Boyutu</string>
     <string name="texture_param_deckle_depth">Güverte Derinliği</string>
     <string name="texture_param_ink_veil">Mürekkep Peçe</string>
     <string name="texture_param_fibre_length">Elyaf Uzunluğu</string>
@@ -9849,18 +9849,18 @@
     <string name="texture_chenille_rows">Şönil Kes</string>
     <string name="texture_spanish_blackwork">Siyah İş Nakış</string>
     <string name="texture_shingle_fishscale">Taraklı Zona</string>
-    <string name="texture_twisted_paper_cord">Bükülmüş Kağıt Kordonu</string>
+    <string name="texture_twisted_paper_cord">Bükülmüş Kâğıt Kordonu</string>
     <string name="texture_drypoint_burr">Kuru Nokta Çapağı</string>
     <string name="texture_mezzotint_rocker">Mezzotint Salıncak</string>
     <string name="texture_ben_day_dots">Ben Day Renkli Ekranlar</string>
     <string name="texture_split_fountain_ink">Bölünmüş Çeşme Mürekkebi</string>
     <string name="texture_stipple_aquatint">Aquatint Adaları</string>
     <string name="texture_chine_colle">Çin Tutkalı</string>
-    <string name="texture_deckled_pulp">Katlanmış Kağıt Hamuru</string>
+    <string name="texture_deckled_pulp">Katlanmış Kâğıt Hamuru</string>
     <string name="texture_leather_basket_stamp">Sepet Damgalı Deri</string>
     <string name="texture_adze_hewn_oak">Adze Kesme Meşe</string>
     <string name="texture_cloisonne_cells">Emaye işi Emaye</string>
-    <string name="texture_laid_paper_watermark">Yerleştirilmiş Kağıt Filigranı</string>
+    <string name="texture_laid_paper_watermark">Yerleştirilmiş Kâğıt Filigranı</string>
     <string name="texture_shellac_checkering">Fransız Polonyalı Çılgın</string>
     <string name="texture_combed_slip">Penye Slipware</string>
     <string name="texture_parquet_de_versailles">Versay Parke</string>
@@ -9962,7 +9962,7 @@
     <string name="collage_transition_width">Geçiş genişliği</string>
     <string name="collage_transition_none">Hiçbiri</string>
     <string name="collage_transition_halftone">Yarım ton</string>
-    <string name="collage_transition_torn_paper">Yırtık kağıt</string>
+    <string name="collage_transition_torn_paper">Yırtık kâğıt</string>
     <string name="collage_transition_light_leak">Işık sızıntısı</string>
     <string name="collage_transition_comic">komik</string>
     <string name="collage_transition_hearts">Kalpler</string>

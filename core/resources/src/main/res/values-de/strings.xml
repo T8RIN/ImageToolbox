@@ -118,7 +118,7 @@
     <string name="help_translate_sub">Verbessere Übersetzungsfehler oder übersetze die App in andere Sprachen</string>
     <string name="nothing_found_by_search">Deine Suchanfrage hat nichts gefunden</string>
     <string name="dynamic_colors_sub">Wenn aktiviert, werden die Farben der Anwendung an die Farben des Hintergrundbildes angepasst.</string>
-    <string name="failed_to_save">Fehler beim Speichern von %d-Bildern</string>
+    <string name="failed_to_save">Bilder nicht gespeichert: %d</string>
     <string name="failed_to_save_files">Nicht gespeicherte Dateien: %d</string>
     <string name="surface">Oberfläche</string>
     <string name="values">Werte</string>
@@ -1956,7 +1956,7 @@
     <string name="model_debandurh_fs_ultra_lite">Leichtes Debanding-Modell, das Farbstreifen mit minimalen Leistungseinbußen entfernt.</string>
     <string name="model_jpeg_0_20" formatted="false">Optimiert Bilder mit sehr hohen Komprimierungsartefakten (0–20 % Qualität) für verbesserte Klarheit.</string>
     <string name="model_jpeg_20_40" formatted="false">Verbessert Bilder mit hohen Komprimierungsartefakten (20–40 % Qualität), stellt Details wieder her und reduziert Rauschen.</string>
-    <string name="model_jpeg_40_60" formatted="false">Verbessert Bilder mit mäßiger Komprimierung (40-60 % Qualität) und gleicht Schärfe und Glätte aus.</string>
+    <string name="model_jpeg_40_60" formatted="false">Verbessert Bilder mit mäßiger Komprimierung (40–60 % Qualität) und gleicht Schärfe und Glätte aus.</string>
     <string name="model_jpeg_60_80" formatted="false">Verfeinert Bilder mit leichter Komprimierung (60–80 % Qualität), um subtile Details und Texturen hervorzuheben.</string>
     <string name="model_jpeg_80_100" formatted="false">Verbessert nahezu verlustfreie Bilder leicht (80–100 % Qualität) und behält gleichzeitig das natürliche Aussehen und die Details bei.</string>
     <string name="model_spongecolor_lite">Einfache und schnelle Kolorierung, Cartoons, nicht ideal</string>
@@ -3236,7 +3236,7 @@
     <string name="data_saved">Daten gespeichert</string>
     <string name="top_format">Top-Format</string>
     <string name="tools_used">Verwendete Werkzeuge</string>
-    <string name="tool_usage_subtitle">%1$d Öffnungen • %2$s</string>
+    <string name="tool_usage_subtitle">Öffnungen: %1$d • %2$s</string>
     <string name="no_usage_statistics">Noch keine Nutzungsstatistiken</string>
     <string name="no_usage_statistics_sub">Öffnen Sie einige Tools und sie werden hier automatisch angezeigt</string>
     <string name="usage_statistics_info">Ihre Nutzungsstatistiken werden nur lokal auf Ihrem Gerät gespeichert. ImageToolbox verwendet sie nur, um Ihre persönlichen Aktivitäten, bevorzugten Tools und gespeicherten Dateneinblicke anzuzeigen</string>
@@ -3780,9 +3780,9 @@
     <string name="select_all_except_best">Wählen Sie alle außer den empfohlenen aus</string>
     <string name="no_duplicates_found">Keine Duplikate gefunden</string>
     <string name="no_duplicates_found_sub">Versuchen Sie, weitere Bilder hinzuzufügen oder die Ähnlichkeitsempfindlichkeit zu erhöhen</string>
-    <string name="duplicate_analysis_errors">%1$d Bild(er) konnten nicht gelesen werden.</string>
+    <string name="duplicate_analysis_errors">Nicht lesbare Bilder: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s rückforderbar</string>
-    <string name="duplicate_groups_summary">%1$d Gruppen • %2$s rückgewinnbar</string>
+    <string name="duplicate_groups_summary">Gruppen: %1$d • %2$s können freigegeben werden</string>
     <string name="duplicate_selected_summary">%1$d ausgewählt • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Dies kann nicht rückgängig gemacht werden. Android fordert Sie möglicherweise in einem Systemdialog auf, den Löschvorgang zu bestätigen.</string>
     <string name="not_found">Nicht gefunden</string>
@@ -4019,8 +4019,8 @@
     <string name="exif_preset_privacy">Privatsphäre</string>
     <string name="exif_preset_location_only">Nur Standort</string>
     <string name="exif_preset_keep_date_copyright">Termine und Urheberrecht einhalten</string>
-    <string name="exif_tags_selected">%1$s • %2$d Tags</string>
-    <string name="exif_tag_count">%1$d Tags</string>
+    <string name="exif_tags_selected">%1$s • Tags: %2$d</string>
+    <string name="exif_tag_count">Tags: %1$d</string>
     <string name="duplicate_scan_mode">Scanmodus</string>
     <string name="duplicate_scan_exact_only">Nur exakte Kopien</string>
     <string name="duplicate_scan_exact_and_similar">Genau und ähnlich</string>
@@ -4936,7 +4936,7 @@
     <string name="gmic_filter_blocks_3d">3D-Blöcke</string>
     <string name="gmic_commands_info">Befehle und Parameter</string>
     <string name="gmic_commands_title">Befehle</string>
-    <string name="gmic_commands_count">%1$s · %2$d Befehle</string>
+    <string name="gmic_commands_count">%1$s · Befehle: %2$d</string>
     <string name="gmic_parameters">Parameter</string>
     <string name="gmic_default_value">Standard: %1$s</string>
     <string name="gmic_value_range">Bereich: %1$s…%2$s</string>
@@ -5154,7 +5154,7 @@
     <string name="compression_level">Komprimierungsstufe</string>
     <string name="archive_contents">Archivinhalte</string>
     <string name="archive_contents_sub">Zeigen Sie die zu extrahierenden Dateien an und wählen Sie sie aus</string>
-    <string name="archive_files_selected">%1$d von %2$d Dateien ausgewählt</string>
+    <string name="archive_files_selected">Ausgewählte Dateien: %1$d von %2$d</string>
     <string name="archive_contains_no_files">Das Archiv enthält keine Dateien</string>
     <string name="archive_contents_load_failed">Der Archivinhalt konnte nicht gelesen werden</string>
     <string name="select_all">Alles auswählen</string>
@@ -5226,7 +5226,7 @@
     <string name="template_filters_count">Filter: %1$d</string>
     <string name="template_copy_name">%1$s Kopie</string>
     <string name="delete_templates">Vorlagen löschen</string>
-    <string name="delete_templates_warning">%1$d ausgewählte Vorlage(n) löschen? Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="delete_templates_warning">Ausgewählte Vorlagen löschen (%1$d)? Dies kann nicht rückgängig gemacht werden.</string>
     <string name="fractal_generation">Fraktale</string>
     <string name="fractal_generation_sub">Erstellen und speichern Sie Fraktalbilder</string>
     <string name="search_keywords_fractal_generation">Fraktal Mandelbrot Julia Brennendes Schiff Tricorn Multibrot Multicorn Keltisch Büffel Phönix Nova Newton Magnet Lyapunov Sierpinski Clifford De Jong Ikeda Tinkerbell Gumowski Mira Barnsley Alpha Sinus Kosinus Sinh Spinnenkrake Lambda Dorn Feder Kaktus Zubieta Tetration Farn Drache Zweig Weihnachtsbaum Vicsek Pythagoras H -Baum Koch Hilbert Mandelbulb Mandelbox Menger Quaternion 3D RGB CMYK Generator für unendlichen Deep-Zoom</string>
@@ -5387,7 +5387,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alpha Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alpha Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Mandelbrot-Sinus</string>
-    <string name="fractal_formula_julia_sine">Julias</string>
+    <string name="fractal_formula_julia_sine">Julia-Sinus</string>
     <string name="fractal_formula_spider">Spinne</string>
     <string name="fractal_formula_man_o_war">Kriegsmann</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5396,8 +5396,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Mandelbrot-Kosinus</string>
     <string name="fractal_formula_julia_cosine">Julia-Kosinus</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot wurde geboren</string>
-    <string name="fractal_formula_julia_sinh">Julia wurde geboren</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Feder</string>
     <string name="fractal_formula_cactus">Kaktus</string>
     <string name="fractal_formula_zubieta">Brücke</string>
@@ -8012,13 +8012,13 @@
     <string name="help_tip_format_webp_step_3">Verwenden Sie WebP-Tools zum Bewegtbild; Beim Konvertieren eines angezeigten Frames mit einem statischen Werkzeug bleibt nicht die vollständige Animation erhalten.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Moderne Komprimierung mit Chroma- und Aufwandskontrolle</string>
-    <string name="help_tip_format_avif_description">Die AV1-Optionen erstellen .avif-Bilder im verlustfreien oder verlustbehafteten Modus. Sie unterstützen die Transparenz und Aufbewahrung der unterstützten Metadaten. Die verlustbehaftete Qualität liegt zwischen 1 und 100; Aufwand 0–2 steuert die Kodierungsarbeit. Chroma-Einstellungen wirken sich auf Farbdetails aus: 4:2:0 ist kompakt, 4:4:4 behält mehr räumliche Farbinformationen bei und Monochrom entfernt Farbe. Für AV1 ist eine Codierung des Bildschirminhalts verfügbar. Die Unterstützung moderner Formate variiert je nach empfangender App.</string>
+    <string name="help_tip_format_avif_description">Die AV1-Optionen erstellen .avif-Bilder im verlustfreien oder verlustbehafteten Modus. Sie unterstützen die Transparenz und Aufbewahrung der unterstützten Metadaten. Die verlustbehaftete Qualität liegt zwischen 1 und 100; Aufwand 0–3 steuert die Kodierungsarbeit. Chroma-Einstellungen wirken sich auf Farbdetails aus: 4:2:0 ist kompakt, 4:4:4 behält mehr räumliche Farbinformationen bei und Monochrom entfernt Farbe. Für AV1 ist eine Codierung des Bildschirminhalts verfügbar. Die Unterstützung moderner Formate variiert je nach empfangender App.</string>
     <string name="help_tip_format_avif_step_1">Vergleichen Sie 4:4:4 für farbigen Text und scharfe UI-Kanten; Überprüfen Sie das Ergebnis, anstatt nur aufgrund der Qualität zu entscheiden.</string>
     <string name="help_tip_format_avif_step_2">Wählen Sie für eine pixelgenaue Arbeit „Lossless“ und einen geeigneten Chroma-Modus. Bei der Chroma-Unterabtastung können Farbdetails verworfen werden.</string>
     <string name="help_tip_format_avif_step_3">Öffnen Sie ein Beispiel in der Ziel-App, bevor Sie einen großen Stapel konvertieren, insbesondere wenn Sie Alpha- oder ungewöhnliche Chroma-Einstellungen verwenden.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Alternative AVIF-Kodierung mit eingeschränkter Kompatibilität</string>
-    <string name="help_tip_format_av2_description">Die AV2-Optionen verwenden einen anderen Codec innerhalb eines .avif-Containers. Die Erweiterung allein macht sie nicht mit AV1-Decodern kompatibel. Es stehen sowohl verlustbehaftete als auch verlustfreie Modi mit Alpha und unterstützter Metadatenverarbeitung zur Verfügung. Qualität 1–100, Aufwand 0–2 und Chroma-Kontrollen werden angezeigt. Der AV1-Bildschirminhaltscodierungsschalter gilt nicht für AV2. Wählen Sie diesen Modus, wenn Sie den empfangenden Decoder überprüfen können.</string>
+    <string name="help_tip_format_av2_description">Die AV2-Optionen verwenden einen anderen Codec innerhalb eines .avif-Containers. Die Erweiterung allein macht sie nicht mit AV1-Decodern kompatibel. Es stehen sowohl verlustbehaftete als auch verlustfreie Modi mit Alpha und unterstützter Metadatenverarbeitung zur Verfügung. Qualität 1–100, Aufwand 0–3 und Chroma-Kontrollen werden angezeigt. Der AV1-Bildschirminhaltscodierungsschalter gilt nicht für AV2. Wählen Sie diesen Modus, wenn Sie den empfangenden Decoder überprüfen können.</string>
     <string name="help_tip_format_av2_step_1">Testen Sie eine exportierte AV2-Datei am tatsächlichen Ziel; Bei erfolgreicher AVIF/AV1-Wiedergabe wird keine AV2-Unterstützung hergestellt.</string>
     <string name="help_tip_format_av2_step_2">Vergleichen Sie Größe, Kodierungszeit und Kantendetails mit AV1 bei gleichen Abmessungen.</string>
     <string name="help_tip_format_av2_step_3">Bewahren Sie eine AV1-, JPEG- oder PNG-Kopie für Empfänger auf, deren Software AV2 nicht dekodieren kann.</string>
@@ -8626,7 +8626,7 @@
     <string name="collage_style_summary">Fotos: %1$d · Abstand: %2$d · Ränder: %3$d · Ecken: %4$d</string>
     <string name="collage_style_apply_full">Alles anwenden</string>
     <string name="collage_style_apply_full_sub">Stellen Sie das Layout, die Trennlinienpositionen und den Fotostil wieder her.</string>
-    <string name="collage_style_apply_layout_unavailable">Erfordert %1$d Fotos; Ihre Collage hat %2$d. Sie können den folgenden Stil weiterhin anwenden.</string>
+    <string name="collage_style_apply_layout_unavailable">Erforderliche Fotos: %1$d. Ihre Collage hat %2$d. Sie können den folgenden Stil weiterhin anwenden.</string>
     <string name="collage_style_apply_appearance">Nur Stil</string>
     <string name="collage_style_apply_appearance_sub">Behalten Sie das aktuelle Layout bei. Wenden Sie die Darstellungs- und Fotoeinstellungen nach Slot-Reihenfolge an.</string>
     <string name="gallery_style_selection">Auswahl im Galeriestil</string>
@@ -8724,7 +8724,7 @@
     <string name="arcade_reset_statistics_sub">Rundenzählungen, Highscores und zuletzt gespielte Daten werden gelöscht.</string>
     <string name="arcade_rounds_started">Die Runden begannen</string>
     <string name="arcade_rounds_finished">Runden beendet</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d Runden</string>
+    <string name="arcade_rounds_subtitle">Runden: %1$d/%2$d</string>
     <string name="arcade_return">Zurückkehren</string>
     <string name="arcade_templeescape">Tempelflucht</string>
     <string name="arcade_templeescape_sub">Wischen Sie, um von Wand zu Wand zu rennen und zum Ausgang zu klettern, bevor die Lava Sie erwischt. Weiche Stacheln und Wächtern aus, sammle Relikte und nutze Schilde, um einen Treffer zu überleben</string>
@@ -9006,7 +9006,7 @@
     <string name="font_group_outline">Konturschriften</string>
     <string name="font_group_techno">Techno</string>
     <string name="font_pack">Herunterladbare Schriftarten</string>
-    <string name="font_pack_installed">Installiert · %1$d Schriftarten</string>
+    <string name="font_pack_installed">Installiert · Schriftarten: %1$d</string>
     <string name="delete_font_pack_sub">Heruntergeladene Schriftartensammlung löschen? Sie können sie jederzeit erneut herunterladen.</string>
     <string name="font_pack_sub">%1$d Schriftarten · %2$s\nVariable, Pixel-, Farb- und mehrsprachige Schriftarten</string>
     <string name="font_script_latin">lateinisch</string>

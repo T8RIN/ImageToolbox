@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">柔和均勻的噪音色調，帶來微妙的紋理和光滑的外觀。</string>
     <string name="model_repainter">通過重新繪製偽影並提高圖像一致性來修復損壞或不均勻的區域。</string>
     <string name="model_debandurh_fs_ultra_lite">輕量級去帶模型，以最小的性能成本消除色帶。</string>
-    <string name="model_jpeg_0_20" formatted="false">最佳化具有非常高壓縮偽影（0-20% 品質）的圖像，以提高清晰度。</string>
-    <string name="model_jpeg_20_40" formatted="false">增強具有高壓縮偽影（20-40% 品質）的圖像，恢復細節並減少噪點。</string>
-    <string name="model_jpeg_40_60" formatted="false">通過適度壓縮（40-60% 品質）改進圖像，平衡清晰度和平滑度。</string>
-    <string name="model_jpeg_60_80" formatted="false">通過輕度壓縮（60-80% 品質）細化圖像，以增強微妙的細節和紋理。</string>
-    <string name="model_jpeg_80_100" formatted="false">稍微增強近乎無損的圖像（80-100% 品質），同時保留自然的外觀和細節。</string>
+    <string name="model_jpeg_0_20" formatted="false">最佳化具有非常高壓縮偽影（0–20% 品質）的圖像，以提高清晰度。</string>
+    <string name="model_jpeg_20_40" formatted="false">增強具有高壓縮偽影（20–40% 品質）的圖像，恢復細節並減少噪點。</string>
+    <string name="model_jpeg_40_60" formatted="false">通過適度壓縮（40–60% 品質）改進圖像，平衡清晰度和平滑度。</string>
+    <string name="model_jpeg_60_80" formatted="false">通過輕度壓縮（60–80% 品質）細化圖像，以增強微妙的細節和紋理。</string>
+    <string name="model_jpeg_80_100" formatted="false">稍微增強近乎無損的圖像（80–100% 品質），同時保留自然的外觀和細節。</string>
     <string name="model_spongecolor_lite">著色簡單快速，卡通，不理想</string>
     <string name="model_deblr">稍微減少圖像模糊，提高清晰度，而不會引入偽影。</string>
     <string name="processing_channel">長時間運行的操作</string>
     <string name="processing_image">處理圖像</string>
     <string name="processing">加工</string>
-    <string name="model_artifacts_jpg_0_20">消除品質極低的圖像 (0-20%) 中嚴重的 JPEG 壓縮偽影。</string>
-    <string name="model_artifacts_jpg_20_40">減少高度壓縮圖像中強烈的 JPEG 偽影 (20-40%)。</string>
-    <string name="model_artifacts_jpg_40_60">清除中等程度的 JPEG 偽影，同時保留圖像細節 (40-60%)。</string>
-    <string name="model_artifacts_jpg_60_80">改善相當高品質圖像 (60-80%) 中的輕微 JPEG 偽影。</string>
-    <string name="model_artifacts_jpg_80_100">巧妙地減少近乎無損圖像中的輕微 JPEG 偽影 (80-100%)。</string>
+    <string name="model_artifacts_jpg_0_20">消除品質極低的圖像 (0–20%) 中嚴重的 JPEG 壓縮偽影。</string>
+    <string name="model_artifacts_jpg_20_40">減少高度壓縮圖像中強烈的 JPEG 偽影 (20–40%)。</string>
+    <string name="model_artifacts_jpg_40_60">清除中等程度的 JPEG 偽影，同時保留圖像細節 (40–60%)。</string>
+    <string name="model_artifacts_jpg_60_80">改善相當高品質圖像 (60–80%) 中的輕微 JPEG 偽影。</string>
+    <string name="model_artifacts_jpg_80_100">巧妙地減少近乎無損圖像中的輕微 JPEG 偽影 (80–100%)。</string>
     <string name="model_redetail_v2">增強精細細節和紋理，提高感知清晰度，而不會出現嚴重偽影。</string>
     <string name="processing_finished">加工完成</string>
     <string name="processing_failed">處理失敗</string>
@@ -3237,7 +3237,7 @@
     <string name="no_usage_statistics">尚無使用統計</string>
     <string name="no_usage_statistics_sub">打開一些工具，它們會自動出現在這裡</string>
     <string name="show_recent_tools">顯示最近使用的工具</string>
-    <string name="tool_usage_subtitle">%1$d 開啟 • %2$s</string>
+    <string name="tool_usage_subtitle">開啟次數：%1$d • %2$s</string>
     <string name="usage_statistics_info">您的使用情況統計資料僅儲存在您的裝置本機。 ImageToolbox 僅使用它們來顯示您的個人活動、最喜歡的工具和保存的資料見解</string>
     <string name="neutral_variant">中性變體</string>
     <string name="error">錯誤</string>
@@ -3780,7 +3780,7 @@
     <string name="no_duplicates_found_sub">嘗試新增更多影像或提高相似度敏感度</string>
     <string name="duplicate_analysis_errors">無法讀取 %1$d 影像</string>
     <string name="duplicate_group_summary">%1$s • %2$s 可回收</string>
-    <string name="duplicate_groups_summary">%1$d 組 • %2$s 可回收</string>
+    <string name="duplicate_groups_summary">%1$d 組 • 可釋放 %2$s</string>
     <string name="duplicate_selected_summary">已選擇 %1$d • %2$s</string>
     <string name="confirm_duplicate_deletion_text">此操作無法撤銷。 Android 可能會要求您在系統對話方塊中確認刪除。</string>
     <string name="not_found">未找到</string>
@@ -5366,7 +5366,7 @@
     <string name="fractal_iteration_policy_adaptive">自適應</string>
     <string name="gmic_auxiliary_images">輔助圖片</string>
     <string name="gmic_auxiliary_images_empty_sub">附加一張或多張圖像以供命令使用</string>
-    <string name="gmic_auxiliary_images_usage_sub">處理後的影像為[0]。附件影像依顯示順序為 [1]、[2]、...</string>
+    <string name="gmic_auxiliary_images_usage_sub">處理後的影像為[0]。附件影像依顯示順序為 [1]、[2]、…</string>
     <string name="gradient_map">漸變圖</string>
     <string name="fractal_formula_clifford">克利福德吸引子</string>
     <string name="fractal_formula_de_jong">德容吸引子</string>
@@ -5386,7 +5386,7 @@
     <string name="fractal_formula_alpha_mandelbrot">阿爾法·曼德布羅特</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">阿爾法·曼德布羅特·朱莉婭</string>
     <string name="fractal_formula_mandelbrot_sine">曼德布羅特正弦</string>
-    <string name="fractal_formula_julia_sine">茱莉亞的</string>
+    <string name="fractal_formula_julia_sine">茱莉亞正弦</string>
     <string name="fractal_formula_spider">蜘蛛</string>
     <string name="fractal_formula_man_o_war">戰艦戰爭</string>
     <string name="fractal_formula_lambda">拉姆達</string>
@@ -5395,8 +5395,8 @@
     <string name="fractal_formula_barnsley_iii">巴恩斯利三世</string>
     <string name="fractal_formula_mandelbrot_cosine">曼德布餘弦</string>
     <string name="fractal_formula_julia_cosine">茱莉亞餘弦</string>
-    <string name="fractal_formula_mandelbrot_sinh">曼德布羅特出生</string>
-    <string name="fractal_formula_julia_sinh">茱莉亞出生</string>
+    <string name="fractal_formula_mandelbrot_sinh">曼德布羅特 sinh</string>
+    <string name="fractal_formula_julia_sinh">茱莉亞 sinh</string>
     <string name="fractal_formula_feather">羽毛</string>
     <string name="fractal_formula_cactus">仙人掌</string>
     <string name="fractal_formula_zubieta">橋</string>
@@ -5834,7 +5834,7 @@
     <string name="help_tip_multi_frame_fusion_title">合併曝光、焦點和運動</string>
     <string name="help_tip_multi_frame_fusion_subtitle">將突發組合到曝光融合、焦點堆疊、去雜訊或光跡中</string>
     <string name="help_tip_multi_frame_fusion_page_title">準備相容系列</string>
-    <string name="help_tip_multi_frame_fusion_description">多幀融合結合了同一場景的 2-12 張照片。曝光模式平衡不同曝光的幀，焦點選擇銳利區域，中位數抑制變化的細節，運動模式創造長曝光或拖尾效果。</string>
+    <string name="help_tip_multi_frame_fusion_description">多幀融合結合了同一場景的 2–12 張照片。曝光模式平衡不同曝光的幀，焦點選擇銳利區域，中位數抑制變化的細節，運動模式創造長曝光或拖尾效果。</string>
     <string name="help_tip_multi_frame_fusion_step_1">選擇具有相似框架的影像。保持相機穩定；大的視點變化和視差很難對齊。</string>
     <string name="help_tip_multi_frame_fusion_step_2">啟用小相機移動對齊。裁切重疊會刪除所有對齊框架未共用的邊框。</string>
     <string name="help_tip_multi_frame_fusion_step_3">選擇來源系列的模式：包圍曝光、焦點偏移、穩定連拍或移動燈光需要不同的處理。</string>
@@ -6395,7 +6395,7 @@
     <string name="help_tip_setting_shape_type_step_1">開啟“形狀類型”並從工作表中選擇一個形狀系列。</string>
     <string name="help_tip_setting_shape_type_step_2">選擇族後，使用「角大小」調整其強度；當您更換家庭時，現有的實力將被保留。</string>
     <string name="help_tip_setting_corners_size_description">角強度調整選定的界面形狀而不是影像的角。</string>
-    <string name="help_tip_setting_corners_size_step_1">首先選擇“形狀類型”，然後在 0-2 範圍內移動“角落大小”。</string>
+    <string name="help_tip_setting_corners_size_step_1">首先選擇“形狀類型”，然後在 0–2 範圍內移動“角落大小”。</string>
     <string name="help_tip_setting_corners_size_step_2">檢查卡片和按鈕，找到舒適的輪廓；使用影像編輯工具對導出的影像進行四捨五入。</string>
     <string name="help_tip_setting_shape_by_interaction_throttle_description">油門會改變互動驅動的形狀變化重複的速度。</string>
     <string name="help_tip_setting_shape_by_interaction_throttle_step_1">將角點動畫油門調整為 0 到 500 毫秒。</string>
@@ -7963,13 +7963,13 @@
     <string name="help_tip_format_png_step_3">使用APNG工具製作動畫；普通 PNG 匯出儲存的是靜態影像。</string>
     <string name="help_tip_format_png_lossy_title">PNG 有損</string>
     <string name="help_tip_format_png_lossy_subtitle">在寫入 PNG 之前減少顏色</string>
-    <string name="help_tip_format_png_lossy_description">PNG Lossy 創建一個普通的 PNG，但首先減少圖像的顏色。 PNG容器本身保持無損；前面的調色板量化會改變像素。這通常有助於插圖和簡單圖形，而照片和平滑漸變可能會產生條帶或抖動。該應用程式公開了 2-1024 的顏色限制和 0-9 的壓縮力度。支援透明度，但在量化後檢查軟邊緣。</string>
+    <string name="help_tip_format_png_lossy_description">PNG Lossy 創建一個普通的 PNG，但首先減少圖像的顏色。 PNG容器本身保持無損；前面的調色板量化會改變像素。這通常有助於插圖和簡單圖形，而照片和平滑漸變可能會產生條帶或抖動。該應用程式公開了 2–1024 的顏色限制和 0–9 的壓縮力度。支援透明度，但在量化後檢查軟邊緣。</string>
     <string name="help_tip_format_png_lossy_step_1">逐漸降低顏色限制並比較漸層、陰影和透明邊緣。</string>
     <string name="help_tip_format_png_lossy_step_2">壓縮工作會改變編碼工作，而不是顏色數量。更高的努力並不能恢復量化的細節。</string>
     <string name="help_tip_format_png_lossy_step_3">當精確的顏色很重要時，請選擇 PNG Lossless，或比較 ImageQuant 以獲得另一種顏色減少方法。</string>
     <string name="help_tip_format_oxipng_title">氧化巴布亞紐幾內亞</string>
     <string name="help_tip_format_oxipng_subtitle">優化 PNG 壓縮而不減少調色板</string>
-    <string name="help_tip_format_oxipng_description">OxiPNG 使用無損優化器寫入 PNG。當您想要較小的輸出而不故意丟棄像素資訊時，它對於螢幕截圖、圖示和圖形非常有用。 Effort 0-6控制優化工作；較高的設定可能會較慢，並且不能保證每個影像的檔案較小。支援Alpha並且支援EXIF可以保留。輸出仍然是標準 PNG。</string>
+    <string name="help_tip_format_oxipng_description">OxiPNG 使用無損優化器寫入 PNG。當您想要較小的輸出而不故意丟棄像素資訊時，它對於螢幕截圖、圖示和圖形非常有用。 Effort 0–6控制優化工作；較高的設定可能會較慢，並且不能保證每個影像的檔案較小。支援Alpha並且支援EXIF可以保留。輸出仍然是標準 PNG。</string>
     <string name="help_tip_format_oxipng_step_1">從適度的努力開始，在選擇最慢的設定之前比較實際檔案大小。</string>
     <string name="help_tip_format_oxipng_step_2">僅在減少顏色可接受時才使用 PNG Lossy 或 ImageQuant； OxiPNG 有不同的用途。</string>
     <string name="help_tip_format_oxipng_step_3">檢查應用程式的元資料和背景選項，因為它們可以獨立於壓縮而改變最終檔案。</string>
@@ -7981,19 +7981,19 @@
     <string name="help_tip_format_imagequant_step_3">選擇 PNG Lossless 或 OxiPNG 進行精確像素輸出，並在量化之前保留原始檔案。</string>
     <string name="help_tip_format_webp_title">WebP 有損/無損</string>
     <string name="help_tip_format_webp_subtitle">緊湊的靜態圖像、Alpha 和單獨的動畫工作流程</string>
-    <string name="help_tip_format_webp_description">WebP 支援具有透明度的有損和無損影像。有損 WebP 使用質量 0-100 來交換細節以換取大小。在無損模式下，0-100 控制是壓縮工作：像素保持無損，更多工作可能會減少尺寸。可以保留支援的 EXIF。普通格式轉換寫入靜態WebP； WebP 工具使用幀定時和循環控制來建立、提取、合併和轉換動畫。</string>
+    <string name="help_tip_format_webp_description">WebP 支援具有透明度的有損和無損影像。有損 WebP 使用質量 0–100 來交換細節以換取大小。在無損模式下，0–100 控制是壓縮工作：像素保持無損，更多工作可能會減少尺寸。可以保留支援的 EXIF。普通格式轉換寫入靜態WebP； WebP 工具使用幀定時和循環控制來建立、提取、合併和轉換動畫。</string>
     <string name="help_tip_format_webp_step_1">對清晰的透明資源使用“無損”，對照片或較小的預覽使用“有損”。</string>
     <string name="help_tip_format_webp_step_2">匯出後檢查部分透明的邊緣，並在必須保留 Alpha 時停用背景填充。</string>
     <string name="help_tip_format_webp_step_3">使用WebP工具製作動態影像；使用靜態工具轉換顯示的影格不會保留完整的動畫。</string>
     <string name="help_tip_format_avif_title">AVIF/AV1</string>
     <string name="help_tip_format_avif_subtitle">具有色度和力度控制的現代壓縮</string>
-    <string name="help_tip_format_avif_description">AV1 選項以無損或有損模式建立 .avif 影像。它們支援透明度和保留受支援的元資料。有損品質範圍從 1 到 100；努力 0-2 控制編碼工作。色度設定影響顏色細節：4:2:0 比較緊湊，4:4:4 保留更多空間顏色訊息，單色會消除顏色。螢幕內容編碼適用於 AV1。現代格式支援因接收應用程式而異。</string>
+    <string name="help_tip_format_avif_description">AV1 選項以無損或有損模式建立 .avif 影像。它們支援透明度和保留受支援的元資料。有損品質範圍從 1 到 100；努力 0–3 控制編碼工作。色度設定影響顏色細節：4:2:0 比較緊湊，4:4:4 保留更多空間顏色訊息，單色會消除顏色。螢幕內容編碼適用於 AV1。現代格式支援因接收應用程式而異。</string>
     <string name="help_tip_format_avif_step_1">比較 4:4:4 的彩色文字和銳利的 UI 邊緣；檢查結果而不是僅根據品質進行選擇。</string>
     <string name="help_tip_format_avif_step_2">對於精確像素工作，請選擇無損和適當的色度模式；色度子取樣會丟棄顏色細節。</string>
     <string name="help_tip_format_avif_step_3">在進行大量轉換之前，請在目標應用程式中開啟範例，尤其是在使用 Alpha 或異常色度設定時。</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">相容性有限的替代 AVIF 編碼</string>
-    <string name="help_tip_format_av2_description">AV2 選項在 .avif 容器內使用不同的編解碼器。僅擴充並不能使它們與 AV1 解碼器相容。有損和無損模式均可用，並具有 alpha 和受支援的元資料處理。品質 1-100、工作量 0-2 和色度控制均已公開。 AV1螢幕內容編碼開關不適用於AV2。當您可以驗證接收解碼器時，請選擇此模式。</string>
+    <string name="help_tip_format_av2_description">AV2 選項在 .avif 容器內使用不同的編解碼器。僅擴充並不能使它們與 AV1 解碼器相容。有損和無損模式均可用，並具有 alpha 和受支援的元資料處理。品質 1–100、工作量 0–3 和色度控制均已公開。 AV1螢幕內容編碼開關不適用於AV2。當您可以驗證接收解碼器時，請選擇此模式。</string>
     <string name="help_tip_format_av2_step_1">在實際目的地測試一個匯出的 AV2 檔案；成功的 AVIF/AV1 播放並沒有建立 AV2 支援。</string>
     <string name="help_tip_format_av2_step_2">將大小、編碼時間和邊緣細節與相同尺寸的 AV1 進行比較。</string>
     <string name="help_tip_format_av2_step_3">為軟體無法解碼 AV2 的收件者保留 AV1、JPEG 或 PNG 副本。</string>
@@ -8011,7 +8011,7 @@
     <string name="help_tip_format_vvc_step_3">在匯出大批次之前，保留廣泛相容的副本並測試所選的位元深度。</string>
     <string name="help_tip_format_jxl_title">JPEG XL / JXL</string>
     <string name="help_tip_format_jxl_subtitle">無損像素、有損照片、動畫和 JPEG 重建</string>
-    <string name="help_tip_format_jxl_description">JXL 選項使用 libjxl 在有損模式下寫入質量為 1-100、工作 1-10、解碼速度為 0-4 的 JPEG XL。更高的解碼速度要求編碼器更容易解碼；它與編碼工作是分開的。頻道可以是 RGBA、RGB 或單色。可以保留支援的元資料。 JXL 工具還支援動畫和可逆 JPEG 重新壓縮。普通靜態轉換不會保留整個動畫。</string>
+    <string name="help_tip_format_jxl_description">JXL 選項使用 libjxl 在有損模式下寫入質量為 1–100、工作 1–10、解碼速度為 0–4 的 JPEG XL。更高的解碼速度要求編碼器更容易解碼；它與編碼工作是分開的。頻道可以是 RGBA、RGB 或單色。可以保留支援的元資料。 JXL 工具還支援動畫和可逆 JPEG 重新壓縮。普通靜態轉換不會保留整個動畫。</string>
     <string name="help_tip_format_jxl_step_1">使用 RGBA 來保持透明度。 RGB 和單色會刪除 alpha，單色也會刪除顏色。</string>
     <string name="help_tip_format_jxl_step_2">在 JXL 工具中使用 JPEG to JXL 來保存 JPEG 重建資料。只有具有該資料的檔案才能恢復原始 JPEG 位元組。</string>
     <string name="help_tip_format_jxl_step_3">使用 JXL 工具進行幀計時、循環計數、提取和合併；為不支援 JPEG XL 的應用程式保留相容副本。</string>
@@ -8023,13 +8023,13 @@
     <string name="help_tip_format_jixel_step_3">在 Android 14 及更高版本上，支援的調整大小可以攜帶附加的增益圖進行匯出。在支援 HDR 的檢視器中檢查已儲存的檔案。</string>
     <string name="help_tip_format_jp2_title">JPEG 2000/JP2</string>
     <string name="help_tip_format_jp2_subtitle">支援元資料的容器中的小波壓縮</string>
-    <string name="help_tip_format_jp2_description">JP2 將 JPEG 2000 碼流包裝在容器中。它是獨立於 JPEG/JPG 的格式，需要相容的檢視器。該應用程式公開品質 20-100，並支援 alpha 和支援的元資料保留。小波壓縮具有與 JPEG 不同的偽影，因此請檢查精細紋理和邊緣。當周圍的格式資訊或元資料很重要時，容器比原始 J2K 更好。</string>
+    <string name="help_tip_format_jp2_description">JP2 將 JPEG 2000 碼流包裝在容器中。它是獨立於 JPEG/JPG 的格式，需要相容的檢視器。該應用程式公開品質 20–100，並支援 alpha 和支援的元資料保留。小波壓縮具有與 JPEG 不同的偽影，因此請檢查精細紋理和邊緣。當周圍的格式資訊或元資料很重要時，容器比原始 J2K 更好。</string>
     <string name="help_tip_format_jp2_step_1">在使用 JP2 傳送之前測試目的地的 JPEG 2000 支援。</string>
     <string name="help_tip_format_jp2_step_2">比較文字和精細圖案的品質設定；單獨的高品質數字並不能證明像素精確的往返。</string>
     <string name="help_tip_format_jp2_step_3">當需要元資料時使用 JP2，當精確的檔案重建很重要時保留原始資料。</string>
     <string name="help_tip_format_j2k_title">JPEG 2000/J2K</string>
     <string name="help_tip_format_j2k_subtitle">用於專業工作流程的原始 JPEG 2000 碼流</string>
-    <string name="help_tip_format_j2k_description">J2K 在沒有 JP2 容器的情況下儲存 JPEG 2000 碼流。它使用應用程式的品質範圍 20-100，並且可以攜帶包括 Alpha 在內的圖像組件，但許多通用檢視器不會打開它。容器元資料支援與JP2不同；不要假設 EXIF 或顏色資訊存在於每個消費者中。當另一個工具明確需要原始 JPEG 2000 流時，它主要有用。</string>
+    <string name="help_tip_format_j2k_description">J2K 在沒有 JP2 容器的情況下儲存 JPEG 2000 碼流。它使用應用程式的品質範圍 20–100，並且可以攜帶包括 Alpha 在內的圖像組件，但許多通用檢視器不會打開它。容器元資料支援與JP2不同；不要假設 EXIF 或顏色資訊存在於每個消費者中。當另一個工具明確需要原始 JPEG 2000 流時，它主要有用。</string>
     <string name="help_tip_format_j2k_step_1">僅當目的地要求原始碼流時才選擇 J2K；否則比較JP2。</string>
     <string name="help_tip_format_j2k_step_2">驗證實際接收程序中的透明度和顏色。</string>
     <string name="help_tip_format_j2k_step_3">需要時單獨保存元數據，並保留來源直到驗證導入的結果。</string>
@@ -9079,7 +9079,7 @@
     <string name="filename_pattern_mixed_groups">lowernum 使用小寫拉丁字母和數字，uppernum 使用大寫拉丁字母和數字，alnum 同時使用大小寫和數字。長度至少為 2 包含 lowernum 和 uppernum 組。長度至少為 3 包括 alnum 的所有三組。他們的順序是隨機的。</string>
     <string name="filename_pattern_custom_characters">將允許的字母和數字括在方括號中。一組可以混合字母，包括西里爾字母。重複的條目計數一次，並且字元可以在結果中重複。空集或包含空格、標點符號或其他不受支援的字元的集合將回退為十進位數字。</string>
     <string name="filename_pattern_base58_characters">base58 使用 58 個拉丁字母和數字。為了使結果更容易閱讀，其字母省略了數字 0、大寫字母 O 和 I 以及小寫字母 l。</string>
-    <string name="filename_pattern_help_date">在檔案名稱中，將日期格式放在 \\d{...} 內。使用 \\D{...} 將結果大寫。 Android 將日期格式化為裝置時區。月份和工作日的名稱、數字和周編號遵循當前區域設定。</string>
+    <string name="filename_pattern_help_date">在檔案名稱中，將日期格式放在 \\d{…} 內。使用 \\D{…} 將結果大寫。 Android 將日期格式化為裝置時區。月份和工作日的名稱、數字和周編號遵循當前區域設定。</string>
     <string name="filename_pattern_help_date_time">H 從 0 到 23 計算小時，k 從 1 到 24。在午夜，H 給 0，k 給出 24。對於 12 小時制，K 從 0 計算到 11，h 從 1 到 12。對於 AM 或 PM 新增 a。中午，這些時鐘分別顯示下午 0 點和中午 12 點。</string>
     <string name="filename_pattern_help_date_watermark">直接在水印中輸入格式。 Android 顯示裝置時區的目前日期和時間。月份和工作日的名稱、數字和周編號遵循當前區域設定。</string>
     <string name="filename_pattern_help_date_years">G 命名時代。在公曆中，y 給出該時代的年份。恰好兩個字母 (yy) 保留其最後兩位數字。對於大多數數字，重複字母會設定最小寬度並根據需要添加前導零。</string>

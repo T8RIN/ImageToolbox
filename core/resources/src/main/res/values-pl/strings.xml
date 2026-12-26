@@ -118,7 +118,7 @@
     <string name="help_translate_sub">Popraw błędy w tłumaczeniu lub przetłumacz projekt na nowe języki</string>
     <string name="nothing_found_by_search">Nic nie znaleziono na podstawie Twojego zapytania</string>
     <string name="dynamic_colors_sub">Jeśli opcja ta jest włączona, kolory aplikacji zostaną dostosowane do koloru tapety</string>
-    <string name="failed_to_save">Nie udało się zapisać %d obrazów</string>
+    <string name="failed_to_save">Liczba niezapisanych obrazów: %d</string>
     <string name="failed_to_save_files">Liczba niezapisanych plików: %d</string>
     <string name="surface">Powierzchnia</string>
     <string name="fab_alignment">Wyrównanie przycisków pływających</string>
@@ -1970,11 +1970,11 @@
     <string name="processing_channel">Długotrwałe operacje</string>
     <string name="processing_image">Przetwarzanie obrazu</string>
     <string name="processing">Przetwarzanie</string>
-    <string name="model_artifacts_jpg_0_20">Usuwa duże artefakty kompresji JPEG z obrazów o bardzo niskiej jakości (0-20%).</string>
+    <string name="model_artifacts_jpg_0_20">Usuwa duże artefakty kompresji JPEG z obrazów o bardzo niskiej jakości (0–20%).</string>
     <string name="model_artifacts_jpg_20_40">Redukuje silne artefakty JPEG w obrazach o dużej kompresji (20–40%).</string>
     <string name="model_artifacts_jpg_40_60">Usuwa umiarkowane artefakty JPEG, zachowując szczegóły obrazu (40–60%).</string>
     <string name="model_artifacts_jpg_60_80">Poprawia jasne artefakty JPEG w obrazach o dość wysokiej jakości (60–80%).</string>
-    <string name="model_artifacts_jpg_80_100">Subtelnie redukuje drobne artefakty JPEG w niemal bezstratnych obrazach (80-100%).</string>
+    <string name="model_artifacts_jpg_80_100">Subtelnie redukuje drobne artefakty JPEG w niemal bezstratnych obrazach (80–100%).</string>
     <string name="model_redetail_v2">Uwydatnia drobne szczegóły i tekstury, poprawiając postrzeganą ostrość bez ciężkich artefaktów.</string>
     <string name="processing_finished">Przetwarzanie zakończone</string>
     <string name="processing_failed">Przetwarzanie nie powiodło się</string>
@@ -2348,7 +2348,7 @@
     <string name="new_shader">Nowy shader</string>
     <string name="shader_file">Plik shadera</string>
     <string name="itshader_json">.itsshader JSON</string>
-    <string name="shader_params_count">%1$d parametry</string>
+    <string name="shader_params_count">Parametry: %1$d</string>
     <string name="shader_source">Źródło shaderów</string>
     <string name="shader_main_body_info">Zapisz tylko treść void main(). Użyj textureCoordinate dla współrzędnych UV i inputImageTexture jako próbnika źródłowego.</string>
     <string name="shader_helper_code">Funkcje</string>
@@ -3240,7 +3240,7 @@
     <string name="data_saved">Dane zapisane</string>
     <string name="top_format">Najlepszy format</string>
     <string name="tools_used">Używane narzędzia</string>
-    <string name="tool_usage_subtitle">%1$d otwiera • %2$s</string>
+    <string name="tool_usage_subtitle">Liczba otwarć: %1$d • %2$s</string>
     <string name="no_usage_statistics">Nie ma jeszcze statystyk użytkowania</string>
     <string name="no_usage_statistics_sub">Otwórz kilka narzędzi, a pojawią się one tutaj automatycznie</string>
     <string name="usage_statistics_info">Twoje statystyki użytkowania są przechowywane wyłącznie lokalnie na Twoim urządzeniu. ImageToolbox używa ich wyłącznie do pokazywania Twojej osobistej aktywności, ulubionych narzędzi i zapisanych statystyk</string>
@@ -3784,9 +3784,9 @@
     <string name="select_all_except_best">Wybierz wszystkie oprócz zalecanych</string>
     <string name="no_duplicates_found">Nie znaleziono duplikatów</string>
     <string name="no_duplicates_found_sub">Spróbuj dodać więcej obrazów lub zwiększyć czułość podobieństwa</string>
-    <string name="duplicate_analysis_errors">Nie można odczytać obrazów %1$d</string>
+    <string name="duplicate_analysis_errors">Nie można odczytać obrazów: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s podlega recyklingowi</string>
-    <string name="duplicate_groups_summary">grupy %1$d • %2$s podlegają recyklingowi</string>
+    <string name="duplicate_groups_summary">Grupy: %1$d • można zwolnić %2$s</string>
     <string name="duplicate_selected_summary">%1$d wybrane • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Tego nie można cofnąć. Android może poprosić Cię o potwierdzenie usunięcia w oknie dialogowym systemu.</string>
     <string name="not_found">Nie znaleziono</string>
@@ -4023,8 +4023,8 @@
     <string name="exif_preset_privacy">Prywatność</string>
     <string name="exif_preset_location_only">Tylko lokalizacja</string>
     <string name="exif_preset_keep_date_copyright">Zachowaj daty i prawa autorskie</string>
-    <string name="exif_tags_selected">%1$s • %2$d tagi</string>
-    <string name="exif_tag_count">%1$d tagów</string>
+    <string name="exif_tags_selected">%1$s • Tagi: %2$d</string>
+    <string name="exif_tag_count">Tagi: %1$d</string>
     <string name="duplicate_scan_mode">Tryb skanowania</string>
     <string name="duplicate_scan_exact_only">Tylko dokładne kopie</string>
     <string name="duplicate_scan_exact_and_similar">Dokładne i podobne</string>
@@ -4940,7 +4940,7 @@
     <string name="gmic_filter_blocks_3d">Bloki 3D</string>
     <string name="gmic_commands_info">Polecenia i parametry</string>
     <string name="gmic_commands_title">Polecenia</string>
-    <string name="gmic_commands_count">%1$s · %2$d polecenia</string>
+    <string name="gmic_commands_count">%1$s · Polecenia: %2$d</string>
     <string name="gmic_parameters">Parametry</string>
     <string name="gmic_default_value">Wartość domyślna: %1$s</string>
     <string name="gmic_value_range">Zakres: %1$s…%2$s</string>
@@ -5158,7 +5158,7 @@
     <string name="compression_level">Poziom kompresji</string>
     <string name="archive_contents">Zawartość archiwum</string>
     <string name="archive_contents_sub">Wyświetl i wybierz pliki do wyodrębnienia</string>
-    <string name="archive_files_selected">Wybrano %1$d z %2$d plików</string>
+    <string name="archive_files_selected">Wybrane pliki: %1$d z %2$d</string>
     <string name="archive_contains_no_files">Archiwum nie zawiera plików</string>
     <string name="archive_contents_load_failed">Nie można odczytać zawartości archiwum</string>
     <string name="select_all">Zaznacz wszystko</string>
@@ -5230,7 +5230,7 @@
     <string name="template_filters_count">Filtry: %1$d</string>
     <string name="template_copy_name">%1$s Kopia</string>
     <string name="delete_templates">Usuń szablony</string>
-    <string name="delete_templates_warning">Usunąć %1$d wybrane szablony? Tego nie można cofnąć.</string>
+    <string name="delete_templates_warning">Usunąć wybrane szablony (%1$d)? Tego nie można cofnąć.</string>
     <string name="fractal_generation">Fraktale</string>
     <string name="fractal_generation_sub">Twórz i zapisuj obrazy fraktalne</string>
     <string name="search_keywords_fractal_generation">fraktal Mandelbrota Julii Płonący statek Tricorn Multibrot Multicorn celtycki Bizon Feniks Nova Newton Magnes Liapunowa Sierpińskiego Clifforda De Jonga Ikedy Dzwoneczka Gumowskiego Mira Barnsley Alpha sinus cosinus sinh Pająk morski Lambda Cierń Pióro Kaktus Zubieta Tetracja paproć smok gałązka choinka Vicseka Pitagorasa H -Drzewo Kocha Hilberta Mandelbulb Mandelbox Mengera kwaternion 3D RGB CMYK generator nieskończonego głębokiego powiększenia</string>
@@ -5391,7 +5391,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrota</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alfa Mandelbrota Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Sinus Mandelbrota</string>
-    <string name="fractal_formula_julia_sine">Julii</string>
+    <string name="fractal_formula_julia_sine">Julia sin</string>
     <string name="fractal_formula_spider">Pająk</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5400,8 +5400,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Cosinus Mandelbrota</string>
     <string name="fractal_formula_julia_cosine">Cosinus Julii</string>
-    <string name="fractal_formula_mandelbrot_sinh">Urodził się Mandelbrot</string>
-    <string name="fractal_formula_julia_sinh">Urodziła się Julka</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Pióro</string>
     <string name="fractal_formula_cactus">Kaktus</string>
     <string name="fractal_formula_zubieta">Most</string>
@@ -8035,13 +8035,13 @@
     <string name="help_tip_format_webp_step_3">Użyj narzędzi WebP do ruchomych obrazów; konwersja wyświetlanej klatki za pomocą narzędzia statycznego nie powoduje zachowania pełnej animacji.</string>
     <string name="help_tip_format_avif_title">AVIF/AV1</string>
     <string name="help_tip_format_avif_subtitle">Nowoczesna kompresja z kontrolą chrominancji i wysiłku</string>
-    <string name="help_tip_format_avif_description">Opcje AV1 tworzą obrazy .avif w trybie bezstratnym lub stratnym. Wspierają przejrzystość i zachowanie obsługiwanych metadanych. Jakość stratna waha się od 1 do 100; wysiłek 0–2 kontroluje pracę kodowania. Ustawienia chrominancji wpływają na szczegóły kolorów: 4:2:0 jest zwarte, 4:4:4 przechowuje więcej przestrzennych informacji o kolorach, a tryb monochromatyczny usuwa kolory. Kodowanie zawartości ekranu jest dostępne dla AV1. Obsługa nowoczesnych formatów różni się w zależności od aplikacji odbierających.</string>
+    <string name="help_tip_format_avif_description">Opcje AV1 tworzą obrazy .avif w trybie bezstratnym lub stratnym. Wspierają przejrzystość i zachowanie obsługiwanych metadanych. Jakość stratna waha się od 1 do 100; wysiłek 0–3 kontroluje pracę kodowania. Ustawienia chrominancji wpływają na szczegóły kolorów: 4:2:0 jest zwarte, 4:4:4 przechowuje więcej przestrzennych informacji o kolorach, a tryb monochromatyczny usuwa kolory. Kodowanie zawartości ekranu jest dostępne dla AV1. Obsługa nowoczesnych formatów różni się w zależności od aplikacji odbierających.</string>
     <string name="help_tip_format_avif_step_1">Porównaj 4:4:4, aby uzyskać kolorowy tekst i ostre krawędzie interfejsu użytkownika; sprawdź wynik, zamiast wybierać wyłącznie na podstawie jakości.</string>
     <string name="help_tip_format_avif_step_2">Aby uzyskać dokładne piksele, wybierz opcję Lossless i odpowiedni tryb chrominancji; podpróbkowanie chrominancji może odrzucić szczegóły kolorów.</string>
     <string name="help_tip_format_avif_step_3">Otwórz próbkę w aplikacji docelowej przed konwersją dużej partii, szczególnie w przypadku korzystania z ustawień alfa lub nietypowych ustawień chrominancji.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Alternatywne kodowanie AVIF z ograniczoną kompatybilnością</string>
-    <string name="help_tip_format_av2_description">Opcje AV2 używają innego kodeka w kontenerze .avif. Samo rozszerzenie nie zapewnia kompatybilności z dekoderami AV1. Dostępne są zarówno tryby stratne, jak i bezstratne, z obsługą wersji alfa i obsługi metadanych. Jakość 1–100, wysiłek 0–2 i kontrola chrominancji są widoczne. Przełącznik kodowania zawartości ekranu AV1 nie ma zastosowania do AV2. Wybierz ten tryb, jeśli możesz zweryfikować dekoder odbierający.</string>
+    <string name="help_tip_format_av2_description">Opcje AV2 używają innego kodeka w kontenerze .avif. Samo rozszerzenie nie zapewnia kompatybilności z dekoderami AV1. Dostępne są zarówno tryby stratne, jak i bezstratne, z obsługą wersji alfa i obsługi metadanych. Jakość 1–100, wysiłek 0–3 i kontrola chrominancji są widoczne. Przełącznik kodowania zawartości ekranu AV1 nie ma zastosowania do AV2. Wybierz ten tryb, jeśli możesz zweryfikować dekoder odbierający.</string>
     <string name="help_tip_format_av2_step_1">Przetestuj jeden wyeksportowany plik AV2 w rzeczywistym miejscu docelowym; pomyślne odtwarzanie AVIF/AV1 nie zapewnia obsługi AV2.</string>
     <string name="help_tip_format_av2_step_2">Porównaj rozmiar, czas kodowania i szczegóły krawędzi z AV1 przy tych samych wymiarach.</string>
     <string name="help_tip_format_av2_step_3">Zachowaj kopię AV1, JPEG lub PNG dla odbiorców, których oprogramowanie nie może dekodować AV2.</string>
@@ -8649,7 +8649,7 @@
     <string name="collage_style_summary">Zdjęcia: %1$d · Odstępy: %2$d · Marginesy: %3$d · Narożniki: %4$d</string>
     <string name="collage_style_apply_full">Zastosuj wszystko</string>
     <string name="collage_style_apply_full_sub">Przywróć układ, pozycje rozdzielaczy i styl zdjęć.</string>
-    <string name="collage_style_apply_layout_unavailable">Wymaga %1$d zdjęć; Twój kolaż zawiera %2$d. Nadal możesz zastosować poniższy styl.</string>
+    <string name="collage_style_apply_layout_unavailable">Wymagane zdjęcia: %1$d. Twój kolaż zawiera %2$d. Nadal możesz zastosować poniższy styl.</string>
     <string name="collage_style_apply_appearance">Tylko styl</string>
     <string name="collage_style_apply_appearance_sub">Zachowaj bieżący układ. Zastosuj ustawienia wyglądu i zdjęć według kolejności gniazd.</string>
     <string name="gallery_style_selection">Wybór w stylu galerii</string>
@@ -8747,7 +8747,7 @@
     <string name="arcade_reset_statistics_sub">Liczniki rund, najlepsze wyniki i daty ostatniej rozgrywki zostaną usunięte.</string>
     <string name="arcade_rounds_started">Rozpoczęły się rundy</string>
     <string name="arcade_rounds_finished">Rundy zakończone</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d rund</string>
+    <string name="arcade_rounds_subtitle">Rundy: %1$d/%2$d</string>
     <string name="arcade_return">Powrót</string>
     <string name="arcade_templeescape">Ucieczka ze świątyni</string>
     <string name="arcade_templeescape_sub">Przesuń, aby biegać od ściany do ściany i wspiąć się do wyjścia, zanim złapie cię lawa. Unikaj kolców i strażników, zbieraj relikty i używaj tarcz, aby przetrwać trafienie</string>
@@ -9032,7 +9032,7 @@
     <string name="font_group_outline">Konturowe</string>
     <string name="font_group_techno">Techno</string>
     <string name="font_pack">Czcionki do pobrania</string>
-    <string name="font_pack_installed">Zainstalowano · %1$d czcionek</string>
+    <string name="font_pack_installed">Zainstalowano · Liczba czcionek: %1$d</string>
     <string name="delete_font_pack_sub">Usunąć pobrany zbiór czcionek? Możesz pobrać go ponownie w dowolnym momencie.</string>
     <string name="font_pack_sub">Liczba czcionek: %1$d · %2$s\nKroje zmienne, pikselowe, kolorowe i wielojęzyczne</string>
     <string name="font_script_latin">Alfabet łaciński</string>

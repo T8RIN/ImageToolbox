@@ -1077,8 +1077,8 @@
     <string name="nothing_found_by_search">Nothing found by your query</string>
     <string name="search_here">Search here</string>
     <string name="dynamic_colors_sub">If enabled, then app colors will be adopted to wallpaper colors</string>
-    <string name="failed_to_save">Failed to save %d image(s)</string>
-    <string name="failed_to_save_files">Failed to save %d file(s)</string>
+    <string name="failed_to_save">Images not saved: %d</string>
+    <string name="failed_to_save_files">Files not saved: %d</string>
     <string name="telegram" translatable="false">Telegram</string>
     <string name="email">Email</string>
     <string name="github" translatable="false">GitHub</string>
@@ -1900,8 +1900,8 @@
     <string name="exif_preset_privacy">Privacy</string>
     <string name="exif_preset_location_only">Location only</string>
     <string name="exif_preset_keep_date_copyright">Keep dates and copyright</string>
-    <string name="exif_tags_selected">%1$s • %2$d tags</string>
-    <string name="exif_tag_count">%1$d tags</string>
+    <string name="exif_tags_selected">%1$s • Tags: %2$d</string>
+    <string name="exif_tag_count">Tags: %1$d</string>
     <string name="replace_exif">Replace EXIF</string>
     <string name="exif_camera_profile">Camera profile</string>
     <string name="exif_profile_smartphone">Smartphone</string>
@@ -1957,7 +1957,7 @@
     <string name="archive_password_required_sub">Enter the archive password to extract its contents</string>
     <string name="archive_contents">Archive contents</string>
     <string name="archive_contents_sub">View and choose files to extract</string>
-    <string name="archive_files_selected">%1$d of %2$d files selected</string>
+    <string name="archive_files_selected">Files selected: %1$d of %2$d</string>
     <string name="archive_contains_no_files">The archive contains no files</string>
     <string name="archive_contents_load_failed">Could not read the archive contents</string>
     <string name="select_all">Select all</string>
@@ -2488,7 +2488,7 @@
     <string name="template_filters_count">Filters: %1$d</string>
     <string name="template_copy_name">%1$s Copy</string>
     <string name="delete_templates">Delete Templates</string>
-    <string name="delete_templates_warning">Delete %1$d selected template(s)? This cannot be undone.</string>
+    <string name="delete_templates_warning">Delete selected templates (%1$d)? This cannot be undone.</string>
     <string name="create_new">Create New</string>
     <string name="scanned_qr_code_isnt_filter_template">The scanned QR code is not a valid filter template</string>
     <string name="scan_qr_code">Scan QR code</string>
@@ -3000,7 +3000,7 @@
     <string name="font_group_outline">Outline</string>
     <string name="font_group_techno">Techno</string>
     <string name="font_pack">Downloadable fonts</string>
-    <string name="font_pack_installed">Installed · %1$d fonts</string>
+    <string name="font_pack_installed">Installed · Fonts: %1$d</string>
     <string name="delete_font_pack_sub">Delete the downloaded font collection? You can download it again at any time.</string>
     <string name="font_pack_sub">%1$d fonts · %2$s\nVariable, pixel, color and multilingual typefaces</string>
     <string name="font_script_latin">Latin</string>
@@ -3531,21 +3531,21 @@
     <string name="model_noise_toner_uniform_soft">Gentle uniform noise toning for subtle texture and smooth appearance.</string>
     <string name="model_repainter">Repairs damaged or uneven areas by repainting artifacts and improving image consistency.</string>
     <string name="model_debandurh_fs_ultra_lite">Lightweight debanding model that removes color banding with minimal performance cost.</string>
-    <string name="model_jpeg_0_20" formatted="false">Optimizes images with very high compression artifacts (0-20% quality) for improved clarity.</string>
-    <string name="model_jpeg_20_40" formatted="false">Enhances images with high compression artifacts (20-40% quality), restoring details and reducing noise.</string>
-    <string name="model_jpeg_40_60" formatted="false">Improves images with moderate compression (40-60% quality), balancing sharpness and smoothness.</string>
-    <string name="model_jpeg_60_80" formatted="false">Refines images with light compression (60-80% quality) to enhance subtle details and textures.</string>
-    <string name="model_jpeg_80_100" formatted="false">Slightly enhances near-lossless images (80-100% quality) while preserving natural look and details.</string>
+    <string name="model_jpeg_0_20" formatted="false">Optimizes images with very high compression artifacts (0–20% quality) for improved clarity.</string>
+    <string name="model_jpeg_20_40" formatted="false">Enhances images with high compression artifacts (20–40% quality), restoring details and reducing noise.</string>
+    <string name="model_jpeg_40_60" formatted="false">Improves images with moderate compression (40–60% quality), balancing sharpness and smoothness.</string>
+    <string name="model_jpeg_60_80" formatted="false">Refines images with light compression (60–80% quality) to enhance subtle details and textures.</string>
+    <string name="model_jpeg_80_100" formatted="false">Slightly enhances near-lossless images (80–100% quality) while preserving natural look and details.</string>
     <string name="model_spongecolor_lite">Simple and fast colorization, cartoons, not ideal</string>
     <string name="model_deblr">Slightly reduces image blur, improving sharpness without introducing artifacts.</string>
     <string name="processing_channel">Long running operations</string>
     <string name="processing_image">Processing image</string>
     <string name="processing">Processing</string>
-    <string name="model_artifacts_jpg_0_20">Removes heavy JPEG compression artifacts in very low quality images (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Reduces strong JPEG artifacts in highly compressed images (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Cleans up moderate JPEG artifacts while preserving image details (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Refines light JPEG artifacts in fairly high quality images (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Subtly reduces minor JPEG artifacts in near-lossless images (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Removes heavy JPEG compression artifacts in very low quality images (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Reduces strong JPEG artifacts in highly compressed images (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Cleans up moderate JPEG artifacts while preserving image details (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Refines light JPEG artifacts in fairly high quality images (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Subtly reduces minor JPEG artifacts in near-lossless images (80–100%).</string>
     <string name="model_redetail_v2">Enhances fine details and textures, improving perceived sharpness without heavy artifacts.</string>
     <string name="processing_finished">Processing finished</string>
     <string name="processing_failed">Processing failed</string>
@@ -3990,7 +3990,7 @@
     <string name="new_shader">New shader</string>
     <string name="shader_file">Shader file</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d params</string>
+    <string name="shader_params_count">Parameters: %1$d</string>
     <string name="shader_source">Shader source</string>
     <string name="shader_main_body_info">Write only the body of void main(). Use textureCoordinate for UV coordinates and inputImageTexture as the source sampler.</string>
     <string name="shader_helper_code">Functions</string>
@@ -4057,7 +4057,7 @@
     <string name="data_saved">Data saved</string>
     <string name="top_format">Top format</string>
     <string name="tools_used">Tools used</string>
-    <string name="tool_usage_subtitle">%1$d opens • %2$s</string>
+    <string name="tool_usage_subtitle">Times opened: %1$d • %2$s</string>
     <string name="no_usage_statistics">No usage statistics yet</string>
     <string name="no_usage_statistics_sub">Open a few tools and they will appear here automatically</string>
     <string name="usage_statistics_info">Your usage statistics are stored only locally on your device. ImageToolbox uses them only to show your personal activity, favorite tools, and saved data insights</string>
@@ -4847,10 +4847,10 @@
     <string name="no_duplicates_found">No duplicates found</string>
     <string name="no_duplicates_found_sub">Try adding more images or increasing similarity sensitivity</string>
     <string name="no_exact_duplicates_found_sub">Try adding more images or include visually similar images</string>
-    <string name="duplicate_analysis_errors">Could not read %1$d image(s)</string>
+    <string name="duplicate_analysis_errors">Unreadable images: %1$d</string>
     <string name="unable_to_decode_image">Unable to decode %1$s</string>
     <string name="duplicate_group_summary">%1$s • %2$s reclaimable</string>
-    <string name="duplicate_groups_summary">%1$d groups • %2$s reclaimable</string>
+    <string name="duplicate_groups_summary">Groups: %1$d • %2$s reclaimable</string>
     <string name="duplicate_selected_summary">%1$d selected • %2$s</string>
     <string name="confirm_duplicate_deletion_text">This cannot be undone. Android may ask you to confirm deletion in a system dialog.</string>
     <string name="not_found">Not Found</string>
@@ -5530,7 +5530,7 @@
     <string name="gmic_auxiliary_images_empty_sub">Attach one or more images for use by the command</string>
     <string name="gmic_auxiliary_images_usage_sub">The processed image is [0]. Attached images are [1], [2], … in the displayed order</string>
     <string name="gmic_commands_title">Commands</string>
-    <string name="gmic_commands_count">%1$s · %2$d commands</string>
+    <string name="gmic_commands_count">%1$s · Commands: %2$d</string>
     <string name="gmic_parameters">Parameters</string>
     <string name="gmic_default_value">Default: %1$s</string>
     <string name="gmic_value_range">Range: %1$s…%2$s</string>
@@ -9235,7 +9235,7 @@
     <string name="collage_style_summary">Photos: %1$d · Spacing: %2$d · Margins: %3$d · Corners: %4$d</string>
     <string name="collage_style_apply_full">Apply everything</string>
     <string name="collage_style_apply_full_sub">Restore the layout, divider positions and photo styling.</string>
-    <string name="collage_style_apply_layout_unavailable">Requires %1$d photos; your collage has %2$d. You can still apply the style below.</string>
+    <string name="collage_style_apply_layout_unavailable">Photos required: %1$d. Your collage has %2$d. You can still apply the style below.</string>
     <string name="collage_style_apply_appearance">Style only</string>
     <string name="collage_style_apply_appearance_sub">Keep the current layout. Apply the appearance and photo settings by slot order.</string>
     <string name="arcade_paused">Paused</string>
@@ -9256,7 +9256,7 @@
     <string name="arcade_reset_statistics_sub">Round counts, high scores, and last-played dates will be cleared.</string>
     <string name="arcade_rounds_started">Rounds started</string>
     <string name="arcade_rounds_finished">Rounds finished</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d rounds</string>
+    <string name="arcade_rounds_subtitle">Rounds: %1$d/%2$d</string>
     <string name="arcade_return">Return</string>
     <string name="arcade_exit_title">Leave the game?</string>
     <string name="arcade_exit_sub">The current game will end. Your high score will be saved.</string>

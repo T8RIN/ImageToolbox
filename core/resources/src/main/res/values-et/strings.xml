@@ -88,8 +88,8 @@
     <string name="color_blue">Sinine</string>
     <string name="clipboard_paste_invalid_color_code">Aseta korrektne aRGB värvikood</string>
     <string name="clipboard_paste_invalid_empty">Pole mitte midagi asetada</string>
-    <string name="failed_to_save">%d pildi salvestamine ei õnnestunud</string>
-    <string name="failed_to_save_files">%d faili salvestamine ebaõnnestus</string>
+    <string name="failed_to_save">Salvestamata pildid: %d</string>
+    <string name="failed_to_save_files">Salvestamata failid: %d</string>
     <string name="email">E-post</string>
     <string name="compare">Võrdle</string>
     <string name="settings">Seadistused</string>
@@ -1956,9 +1956,9 @@
     <string name="model_debandurh_fs_ultra_lite">Kerge eraldusmudel, mis eemaldab värviribad minimaalse jõudluskuluga.</string>
     <string name="model_jpeg_0_20" formatted="false">Optimeerib väga suure tihendusartefaktidega pilte (0–20% kvaliteet), et parandada selgust.</string>
     <string name="model_jpeg_20_40" formatted="false">Täiustab pilte suure tihendusartefaktidega (20–40% kvaliteet), taastades detailid ja vähendades müra.</string>
-    <string name="model_jpeg_40_60" formatted="false">Parandab mõõduka tihendusega pilte (40-60% kvaliteet), tasakaalustades teravust ja sujuvust.</string>
+    <string name="model_jpeg_40_60" formatted="false">Parandab mõõduka tihendusega pilte (40–60% kvaliteet), tasakaalustades teravust ja sujuvust.</string>
     <string name="model_jpeg_60_80" formatted="false">Täiustab pilte kerge tihendusega (60–80% kvaliteet), et täiustada peeneid detaile ja tekstuure.</string>
-    <string name="model_jpeg_80_100" formatted="false">Parandab veidi peaaegu kadudeta pilte (80-100% kvaliteet), säilitades samal ajal loomuliku välimuse ja detailid.</string>
+    <string name="model_jpeg_80_100" formatted="false">Parandab veidi peaaegu kadudeta pilte (80–100% kvaliteet), säilitades samal ajal loomuliku välimuse ja detailid.</string>
     <string name="model_spongecolor_lite">Lihtne ja kiire värvimine, multikad, pole ideaalne</string>
     <string name="model_deblr">Vähendab veidi pildi hägusust, parandades teravust ilma artefakte lisamata.</string>
     <string name="processing_channel">Pikaajalised operatsioonid</string>
@@ -2346,7 +2346,7 @@
     <string name="new_shader">Uus varjutaja</string>
     <string name="shader_file">Shader fail</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d parameetrid</string>
+    <string name="shader_params_count">Parameetrid: %1$d</string>
     <string name="shader_source">Varjutaja allikas</string>
     <string name="shader_main_body_info">Kirjutage ainult void main() keha. Kasutage UV-koordinaatide jaoks textureCoordinate\'i ja allika proovivõtturina inputImageTexture.</string>
     <string name="shader_helper_code">Funktsioonid</string>
@@ -3236,7 +3236,7 @@
     <string name="data_saved">Andmed salvestatud</string>
     <string name="top_format">Tippformaat</string>
     <string name="tools_used">Kasutatud tööriistad</string>
-    <string name="tool_usage_subtitle">%1$d avaneb • %2$s</string>
+    <string name="tool_usage_subtitle">Avamiste arv: %1$d • %2$s</string>
     <string name="no_usage_statistics">Kasutusstatistikat veel pole</string>
     <string name="no_usage_statistics_sub">Avage mõned tööriistad ja need kuvatakse siin automaatselt</string>
     <string name="usage_statistics_info">Teie kasutusstatistika salvestatakse teie seadmesse ainult kohapeal. ImageToolbox kasutab neid ainult teie isikliku tegevuse, lemmiktööriistade ja salvestatud andmete ülevaate kuvamiseks</string>
@@ -3780,9 +3780,9 @@
     <string name="select_all_except_best">Valige kõik, välja arvatud soovitatav</string>
     <string name="no_duplicates_found">Duplikaate ei leitud</string>
     <string name="no_duplicates_found_sub">Proovige lisada rohkem pilte või suurendada sarnasuse tundlikkust</string>
-    <string name="duplicate_analysis_errors">%1$d pilti ei õnnestunud lugeda</string>
+    <string name="duplicate_analysis_errors">Loetamatud pildid: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s tagasinõutav</string>
-    <string name="duplicate_groups_summary">%1$d rühmad • %2$s tagasinõutavad</string>
+    <string name="duplicate_groups_summary">Grupid: %1$d • vabastatav ruum: %2$s</string>
     <string name="duplicate_selected_summary">%1$d valitud • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Seda ei saa tagasi võtta. Android võib paluda teil süsteemi dialoogiaknas kustutamise kinnitada.</string>
     <string name="not_found">Ei leitud</string>
@@ -4019,8 +4019,8 @@
     <string name="exif_preset_privacy">Privaatsus</string>
     <string name="exif_preset_location_only">Ainult asukoht</string>
     <string name="exif_preset_keep_date_copyright">Hoidke kuupäevi ja autoriõigusi</string>
-    <string name="exif_tags_selected">%1$s • %2$d silte</string>
-    <string name="exif_tag_count">%1$d silti</string>
+    <string name="exif_tags_selected">%1$s • Sildid: %2$d</string>
+    <string name="exif_tag_count">Sildid: %1$d</string>
     <string name="duplicate_scan_mode">Skannimisrežiim</string>
     <string name="duplicate_scan_exact_only">Ainult täpsed koopiad</string>
     <string name="duplicate_scan_exact_and_similar">Täpne ja sarnane</string>
@@ -4936,7 +4936,7 @@
     <string name="gmic_filter_blocks_3d">3D plokid</string>
     <string name="gmic_commands_info">Käsud ja parameetrid</string>
     <string name="gmic_commands_title">Käsud</string>
-    <string name="gmic_commands_count">%1$s · %2$d käsud</string>
+    <string name="gmic_commands_count">%1$s · Käsud: %2$d</string>
     <string name="gmic_parameters">Parameetrid</string>
     <string name="gmic_default_value">Vaikimisi: %1$s</string>
     <string name="gmic_value_range">Vahemik: %1$s…%2$s</string>
@@ -5154,7 +5154,7 @@
     <string name="compression_level">Kompressioonitase</string>
     <string name="archive_contents">Arhiivi sisu</string>
     <string name="archive_contents_sub">Vaadake ja valige ekstraktitavad failid</string>
-    <string name="archive_files_selected">Valitud on %1$d %2$d-st failist</string>
+    <string name="archive_files_selected">Valitud failid: %1$d/%2$d</string>
     <string name="archive_contains_no_files">Arhiiv ei sisalda faile</string>
     <string name="archive_contents_load_failed">Arhiivi sisu ei õnnestunud lugeda</string>
     <string name="select_all">Valige kõik</string>
@@ -5226,7 +5226,7 @@
     <string name="template_filters_count">Filtrid: %1$d</string>
     <string name="template_copy_name">%1$s Kopeeri</string>
     <string name="delete_templates">Kustuta mallid</string>
-    <string name="delete_templates_warning">Kas kustutada %1$d valitud malli(d)? Seda ei saa tagasi võtta.</string>
+    <string name="delete_templates_warning">Kas kustutada valitud mallid (%1$d)? Seda ei saa tagasi võtta.</string>
     <string name="fractal_generation">Fraktaalid</string>
     <string name="fractal_generation_sub">Looge ja salvestage fraktaalpilte</string>
     <string name="search_keywords_fractal_generation">fraktal Mandelbrot Julia Põlev Laev Tricorn Multibrot Multicorn Celtic Buffalo Phoenix Nova Newton Magnet Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternion 3D lõpmatu sügavsuumi generaator</string>
@@ -5387,7 +5387,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alfa Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Mandelbroti siinus</string>
-    <string name="fractal_formula_julia_sine">Julia oma</string>
+    <string name="fractal_formula_julia_sine">Julia sin</string>
     <string name="fractal_formula_spider">Ämblik</string>
     <string name="fractal_formula_man_o_war">Man-o\'-Sõda</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5396,8 +5396,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Mandelbroti koosinus</string>
     <string name="fractal_formula_julia_cosine">Julia koosinus</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sündis</string>
-    <string name="fractal_formula_julia_sinh">Julia sündis</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Sulg</string>
     <string name="fractal_formula_cactus">Kaktus</string>
     <string name="fractal_formula_zubieta">Sild</string>
@@ -8005,13 +8005,13 @@
     <string name="help_tip_format_webp_step_3">Kasutage liikuvate piltide jaoks WebP tööriistu; kuvatava kaadri teisendamine staatilise tööriistaga ei säilita täielikku animatsiooni.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Kaasaegne tihendus koos kroomi ja pingutuse juhtelementidega</string>
-    <string name="help_tip_format_avif_description">AV1 valikud loovad .avif-kujutisi kadudeta või kadudeta režiimis. Need toetavad läbipaistvust ja toetatud metaandmete säilitamist. Kadude kvaliteet on vahemikus 1 kuni 100; pingutus 0–2 juhib kodeerimistööd. Kroomisätted mõjutavad värvide detaile: 4:2:0 on kompaktne, 4:4:4 säilitab rohkem ruumilist värviteavet ja mustvalge eemaldab värvid. AV1 jaoks on saadaval ekraani sisu kodeerimine. Kaasaegse vormingu tugi on vastuvõtvate rakenduste lõikes erinev.</string>
+    <string name="help_tip_format_avif_description">AV1 valikud loovad .avif-kujutisi kadudeta või kadudeta režiimis. Need toetavad läbipaistvust ja toetatud metaandmete säilitamist. Kadude kvaliteet on vahemikus 1 kuni 100; pingutus 0–3 juhib kodeerimistööd. Kroomisätted mõjutavad värvide detaile: 4:2:0 on kompaktne, 4:4:4 säilitab rohkem ruumilist värviteavet ja mustvalge eemaldab värvid. AV1 jaoks on saadaval ekraani sisu kodeerimine. Kaasaegse vormingu tugi on vastuvõtvate rakenduste lõikes erinev.</string>
     <string name="help_tip_format_avif_step_1">Võrrelge 4:4:4 värvilise teksti ja teravate kasutajaliidese servade jaoks; kontrollige tulemust selle asemel, et valida ainult kvaliteedi järgi.</string>
     <string name="help_tip_format_avif_step_2">Täpsete pikslite tööks valige Lossless ja sobiv kromarežiim; chroma subsampling võib värvide üksikasjad kõrvale jätta.</string>
     <string name="help_tip_format_avif_step_3">Enne suure partii teisendamist avage sihtrakenduses näidis, eriti kui kasutate alfa- või ebatavalisi kromasätteid.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Piiratud ühilduvusega alternatiivne AVIF-kodeering</string>
-    <string name="help_tip_format_av2_description">AV2 suvandid kasutavad .avif konteineris teist kodekit. Ainuüksi laiendus ei muuda neid AV1 dekooderitega ühilduvaks. Saadaval on nii kadudeta kui ka kadudeta režiimid alfa- ja toetatud metaandmete töötlemisega. Kvaliteet 1–100, pingutus 0–2 ja kromatuse juhtelemendid on eksponeeritud. AV1 ekraani sisu kodeerimise lüliti ei kehti AV2 puhul. Valige see režiim, kui saate kontrollida vastuvõtvat dekoodrit.</string>
+    <string name="help_tip_format_av2_description">AV2 suvandid kasutavad .avif konteineris teist kodekit. Ainuüksi laiendus ei muuda neid AV1 dekooderitega ühilduvaks. Saadaval on nii kadudeta kui ka kadudeta režiimid alfa- ja toetatud metaandmete töötlemisega. Kvaliteet 1–100, pingutus 0–3 ja kromatuse juhtelemendid on eksponeeritud. AV1 ekraani sisu kodeerimise lüliti ei kehti AV2 puhul. Valige see režiim, kui saate kontrollida vastuvõtvat dekoodrit.</string>
     <string name="help_tip_format_av2_step_1">Testige ühte eksporditud AV2-faili tegelikus sihtkohas; edukas AVIF/AV1 taasesitus ei loo AV2 tuge.</string>
     <string name="help_tip_format_av2_step_2">Võrrelge suurust, kodeerimisaega ja servade detaile samade mõõtmetega AV1-ga.</string>
     <string name="help_tip_format_av2_step_3">Hoidke AV1, JPEG või PNG koopia adressaatide jaoks, kelle tarkvara ei suuda AV2 dekodeerida.</string>
@@ -8618,7 +8618,7 @@
     <string name="collage_style_summary">Fotod: %1$d · Vahed: %2$d · Veerised: %3$d · Nurgad: %4$d</string>
     <string name="collage_style_apply_full">Rakenda kõike</string>
     <string name="collage_style_apply_full_sub">Taastage paigutus, jaoturite asukohad ja foto stiil.</string>
-    <string name="collage_style_apply_layout_unavailable">Nõuab %1$d fotot; teie kollaažil on %2$d. Allolevat stiili saate siiski rakendada.</string>
+    <string name="collage_style_apply_layout_unavailable">Vajalikud fotod: %1$d. Teie kollaaž sisaldab %2$d. Allolevat stiili saate endiselt rakendada.</string>
     <string name="collage_style_apply_appearance">Ainult stiil</string>
     <string name="collage_style_apply_appearance_sub">Säilitage praegune paigutus. Rakenda välimus ja foto seaded pesa järjekorras.</string>
     <string name="gallery_style_selection">Galerii stiilis valik</string>
@@ -8716,7 +8716,7 @@
     <string name="arcade_reset_statistics_sub">Voorude arvud, rekordid ja viimati mängitud kuupäevad kustutatakse.</string>
     <string name="arcade_rounds_started">Ringid algasid</string>
     <string name="arcade_rounds_finished">Ringid lõppenud</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d vooru</string>
+    <string name="arcade_rounds_subtitle">Voorud: %1$d/%2$d</string>
     <string name="arcade_return">Tagasi</string>
     <string name="arcade_templeescape">Templi põgenemine</string>
     <string name="arcade_templeescape_sub">Pühkige seinast seina ja ronige väljapääsuni, enne kui laava teid haarab. Vältige naelu ja eestkostjaid, koguge säilmeid ja kasutage löögi üleelamiseks kilpe</string>
@@ -9001,7 +9001,7 @@
     <string name="font_group_outline">Kontuur</string>
     <string name="font_group_techno">Tehno</string>
     <string name="font_pack">Allalaaditavad fondid</string>
-    <string name="font_pack_installed">Installitud · %1$d fonti</string>
+    <string name="font_pack_installed">Installitud · Fondid: %1$d</string>
     <string name="delete_font_pack_sub">Kas kustutada allalaaditud fondikogu? Saate selle igal ajal uuesti alla laadida.</string>
     <string name="font_pack_sub">%1$d fonti · %2$s\nMuutuvad, piksli-, värvi- ja mitmekeelsed fondid</string>
     <string name="font_script_latin">ladina keel</string>

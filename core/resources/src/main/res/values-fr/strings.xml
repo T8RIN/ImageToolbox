@@ -118,8 +118,8 @@
     <string name="help_translate_sub">Corriger les erreurs de traduction ou localiser le projet dans une autre langue</string>
     <string name="nothing_found_by_search">Rien n\'a été trouvé lors de votre recherche</string>
     <string name="dynamic_colors_sub">Si cette option est activée, les couleurs de l’application seront adoptées pour les couleurs du fond d’écran.</string>
-    <string name="failed_to_save">Echec de l’enregistrement des images %d</string>
-    <string name="failed_to_save_files">Impossible d\'enregistrer %d fichier(s)</string>
+    <string name="failed_to_save">Images non enregistrées : %d</string>
+    <string name="failed_to_save_files">Fichiers non enregistrés : %d</string>
     <string name="surface">Surface</string>
     <string name="donation_sub">Cette application est entièrement gratuite, mais si vous souhaitez soutenir le développement du projet, vous pouvez cliquer ici</string>
     <string name="primary">Primaire</string>
@@ -1954,7 +1954,7 @@
     <string name="model_noise_toner_uniform_soft">Tonification sonore douce et uniforme pour une texture subtile et un aspect lisse.</string>
     <string name="model_repainter">Répare les zones endommagées ou inégales en repeignant les artefacts et en améliorant la cohérence de l\'image.</string>
     <string name="model_debandurh_fs_ultra_lite">Modèle de débandage léger qui supprime les bandes de couleur avec un coût de performance minimal.</string>
-    <string name="model_jpeg_0_20" formatted="false">Optimise les images avec des artefacts de compression très élevés (qualité 0-20 %) pour une clarté améliorée.</string>
+    <string name="model_jpeg_0_20" formatted="false">Optimise les images avec des artefacts de compression très élevés (qualité 0–20 %) pour une clarté améliorée.</string>
     <string name="model_jpeg_20_40" formatted="false">Améliore les images avec des artefacts de compression élevés (qualité de 20 à 40 %), en restaurant les détails et en réduisant le bruit.</string>
     <string name="model_jpeg_40_60" formatted="false">Améliore les images avec une compression modérée (qualité de 40 à 60 %), en équilibrant la netteté et la douceur.</string>
     <string name="model_jpeg_60_80" formatted="false">Affine les images avec une légère compression (qualité de 60 à 80 %) pour améliorer les détails et les textures subtiles.</string>
@@ -1964,10 +1964,10 @@
     <string name="processing_channel">Opérations de longue durée</string>
     <string name="processing_image">Traitement de l\'image</string>
     <string name="processing">Traitement</string>
-    <string name="model_artifacts_jpg_0_20">Supprime les artefacts de compression JPEG importants dans les images de très faible qualité (0-20 %).</string>
+    <string name="model_artifacts_jpg_0_20">Supprime les artefacts de compression JPEG importants dans les images de très faible qualité (0–20 %).</string>
     <string name="model_artifacts_jpg_20_40">Réduit les forts artefacts JPEG dans les images hautement compressées (20 à 40 %).</string>
     <string name="model_artifacts_jpg_40_60">Nettoie les artefacts JPEG modérés tout en préservant les détails de l\'image (40 à 60 %).</string>
-    <string name="model_artifacts_jpg_60_80">Affine les artefacts JPEG légers dans des images d\'assez haute qualité (60-80%).</string>
+    <string name="model_artifacts_jpg_60_80">Affine les artefacts JPEG légers dans des images d\'assez haute qualité (60–80%).</string>
     <string name="model_artifacts_jpg_80_100">Réduit subtilement les artefacts JPEG mineurs dans les images presque sans perte (80 à 100 %).</string>
     <string name="model_redetail_v2">Améliore les détails et les textures fins, améliorant ainsi la netteté perçue sans artefacts lourds.</string>
     <string name="processing_finished">Traitement terminé</string>
@@ -1999,6 +1999,7 @@
     <string name="vertical_border_thickness">Épaisseur de la bordure verticale</string>
     <plurals name="color_count">
         <item quantity="one">%1$s couleur</item>
+        <item quantity="many">%1$s couleurs</item>
         <item quantity="other">%1$s couleurs</item>
     </plurals>
     <string name="current_model_not_chunkable">Le modèle actuel ne prend pas en charge le chunking, l\'image sera traitée dans ses dimensions d\'origine, cela peut entraîner une consommation de mémoire élevée et des problèmes avec les appareils bas de gamme.</string>
@@ -2346,7 +2347,7 @@
     <string name="new_shader">Nouveau shader</string>
     <string name="shader_file">Fichier de shader</string>
     <string name="itshader_json">.itshaderJSON</string>
-    <string name="shader_params_count">Paramètres %1$d</string>
+    <string name="shader_params_count">Paramètres : %1$d</string>
     <string name="shader_source">Source du shader</string>
     <string name="shader_main_body_info">Écrivez uniquement le corps de void main(). Utilisez textureCoordinate pour les coordonnées UV et inputImageTexture comme échantillonneur source.</string>
     <string name="shader_helper_code">Fonctions</string>
@@ -3242,7 +3243,7 @@
     <string name="data_saved">Données enregistrées</string>
     <string name="top_format">Format supérieur</string>
     <string name="tools_used">Outils utilisés</string>
-    <string name="tool_usage_subtitle">%1$d ouvre • %2$s</string>
+    <string name="tool_usage_subtitle">Ouvertures : %1$d • %2$s</string>
     <string name="no_usage_statistics">Aucune statistique d\'utilisation pour l\'instant</string>
     <string name="no_usage_statistics_sub">Ouvrez quelques outils et ils apparaîtront ici automatiquement</string>
     <string name="usage_statistics_info">Vos statistiques d\'utilisation sont stockées uniquement localement sur votre appareil. ImageToolbox les utilise uniquement pour afficher votre activité personnelle, vos outils favoris et les informations sur les données enregistrées</string>
@@ -3786,9 +3787,9 @@
     <string name="select_all_except_best">Sélectionner tout sauf recommandé</string>
     <string name="no_duplicates_found">Aucun doublon trouvé</string>
     <string name="no_duplicates_found_sub">Essayez d\'ajouter plus d\'images ou d\'augmenter la sensibilité de similarité</string>
-    <string name="duplicate_analysis_errors">Impossible de lire %1$d image(s)</string>
+    <string name="duplicate_analysis_errors">Images illisibles : %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s récupérable</string>
-    <string name="duplicate_groups_summary">%1$d groupes • %2$s récupérables</string>
+    <string name="duplicate_groups_summary">Groupes : %1$d • %2$s à libérer</string>
     <string name="duplicate_selected_summary">%1$d sélectionné • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Cela ne peut pas être annulé. Android peut vous demander de confirmer la suppression dans une boîte de dialogue système.</string>
     <string name="not_found">Introuvable</string>
@@ -4025,8 +4026,8 @@
     <string name="exif_preset_privacy">Confidentialité</string>
     <string name="exif_preset_location_only">Localisation uniquement</string>
     <string name="exif_preset_keep_date_copyright">Conserver les dates et les droits d\'auteur</string>
-    <string name="exif_tags_selected">%1$s • %2$d balises</string>
-    <string name="exif_tag_count">%1$d balises</string>
+    <string name="exif_tags_selected">%1$s • Balises : %2$d</string>
+    <string name="exif_tag_count">Balises : %1$d</string>
     <string name="duplicate_scan_mode">Mode de numérisation</string>
     <string name="duplicate_scan_exact_only">Copies exactes uniquement</string>
     <string name="duplicate_scan_exact_and_similar">Exact et similaire</string>
@@ -4942,7 +4943,7 @@
     <string name="gmic_filter_blocks_3d">Blocs 3D</string>
     <string name="gmic_commands_info">Commandes et paramètres</string>
     <string name="gmic_commands_title">Commandes</string>
-    <string name="gmic_commands_count">%1$s · %2$d commandes</string>
+    <string name="gmic_commands_count">%1$s · Commandes : %2$d</string>
     <string name="gmic_parameters">Paramètres</string>
     <string name="gmic_default_value">Par défaut : %1$s</string>
     <string name="gmic_value_range">Plage : %1$s…%2$s</string>
@@ -5160,7 +5161,7 @@
     <string name="compression_level">Niveau de compression</string>
     <string name="archive_contents">Archiver le contenu</string>
     <string name="archive_contents_sub">Afficher et choisir les fichiers à extraire</string>
-    <string name="archive_files_selected">%1$d fichiers sur %2$d sélectionnés</string>
+    <string name="archive_files_selected">Fichiers sélectionnés : %1$d sur %2$d</string>
     <string name="archive_contains_no_files">L\'archive ne contient aucun fichier</string>
     <string name="archive_contents_load_failed">Impossible de lire le contenu de l\'archive</string>
     <string name="select_all">Tout sélectionner</string>
@@ -5232,7 +5233,7 @@
     <string name="template_filters_count">Filtres : %1$d</string>
     <string name="template_copy_name">%1$s Copie</string>
     <string name="delete_templates">Supprimer des modèles</string>
-    <string name="delete_templates_warning">Supprimer %1$d modèle(s) sélectionné(s) ? Cela ne peut pas être annulé.</string>
+    <string name="delete_templates_warning">Supprimer les modèles sélectionnés (%1$d) ? Cela ne peut pas être annulé.</string>
     <string name="fractal_generation">Fractales</string>
     <string name="fractal_generation_sub">Créer et enregistrer des images fractales</string>
     <string name="search_keywords_fractal_generation">fractale Mandelbrot Julia Burning Ship Tricorn Multibrot Multicorn Celtic Buffalo Phoenix Nova Newton Magnet Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternion Générateur de zoom profond infini 3D</string>
@@ -5393,7 +5394,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alpha Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alpha Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Mandelbrot sinus</string>
-    <string name="fractal_formula_julia_sine">celle de Julia</string>
+    <string name="fractal_formula_julia_sine">Sinus de Julia</string>
     <string name="fractal_formula_spider">Araignée</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5402,8 +5403,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Cosinus de Mandelbrot</string>
     <string name="fractal_formula_julia_cosine">Julia cosinus</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot est né</string>
-    <string name="fractal_formula_julia_sinh">Julie est née</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Plume</string>
     <string name="fractal_formula_cactus">Cactus</string>
     <string name="fractal_formula_zubieta">Pont</string>
@@ -8042,13 +8043,13 @@
     <string name="help_tip_format_webp_step_3">Utilisez les outils WebP pour déplacer des images ; la conversion d\'une image affichée avec un outil statique ne préserve pas l\'animation complète.</string>
     <string name="help_tip_format_avif_title">AVIF/AV1</string>
     <string name="help_tip_format_avif_subtitle">Compression moderne avec contrôles de chrominance et d\'effort</string>
-    <string name="help_tip_format_avif_description">Les options AV1 créent des images .avif en mode sans perte ou avec perte. Ils prennent en charge la transparence et la conservation des métadonnées prises en charge. La qualité avec perte varie de 1 à 100 ; l\'effort 0–2 contrôle le travail d\'encodage. Les paramètres de chrominance affectent les détails des couleurs : 4:2:0 est compact, 4:4:4 conserve davantage d\'informations spatiales sur les couleurs et le monochrome supprime la couleur. Le codage du contenu de l\'écran est disponible pour AV1. La prise en charge des formats modernes varie selon les applications réceptrices.</string>
+    <string name="help_tip_format_avif_description">Les options AV1 créent des images .avif en mode sans perte ou avec perte. Ils prennent en charge la transparence et la conservation des métadonnées prises en charge. La qualité avec perte varie de 1 à 100 ; l\'effort 0–3 contrôle le travail d\'encodage. Les paramètres de chrominance affectent les détails des couleurs : 4:2:0 est compact, 4:4:4 conserve davantage d\'informations spatiales sur les couleurs et le monochrome supprime la couleur. Le codage du contenu de l\'écran est disponible pour AV1. La prise en charge des formats modernes varie selon les applications réceptrices.</string>
     <string name="help_tip_format_avif_step_1">Comparez 4:4:4 pour le texte coloré et les bords nets de l\'interface utilisateur ; inspectez le résultat au lieu de choisir uniquement en fonction de la qualité.</string>
     <string name="help_tip_format_avif_step_2">Pour un travail au pixel près, choisissez Sans perte et un mode chrominance approprié ; le sous-échantillonnage de la chrominance peut éliminer les détails des couleurs.</string>
     <string name="help_tip_format_avif_step_3">Ouvrez un échantillon dans l\'application de destination avant de convertir un lot important, en particulier lorsque vous utilisez des paramètres alpha ou de chrominance inhabituels.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Encodage AVIF alternatif avec une compatibilité limitée</string>
-    <string name="help_tip_format_av2_description">Les options AV2 utilisent un codec différent dans un conteneur .avif. L\'extension seule ne les rend pas compatibles avec les décodeurs AV1. Les modes avec et sans perte sont disponibles, avec gestion des métadonnées alpha et prises en charge. La qualité 1 à 100, l\'effort 0 à 2 et les contrôles de chrominance sont exposés. Le commutateur de codage du contenu de l\'écran AV1 ne s\'applique pas à AV2. Choisissez ce mode lorsque vous pouvez vérifier le décodeur de réception.</string>
+    <string name="help_tip_format_av2_description">Les options AV2 utilisent un codec différent dans un conteneur .avif. L\'extension seule ne les rend pas compatibles avec les décodeurs AV1. Les modes avec et sans perte sont disponibles, avec gestion des métadonnées alpha et prises en charge. La qualité 1 à 100, l\'effort 0 à 3 et les contrôles de chrominance sont exposés. Le commutateur de codage du contenu de l\'écran AV1 ne s\'applique pas à AV2. Choisissez ce mode lorsque vous pouvez vérifier le décodeur de réception.</string>
     <string name="help_tip_format_av2_step_1">Testez un fichier AV2 exporté dans la destination réelle ; Une lecture AVIF/AV1 réussie n’établit pas la prise en charge AV2.</string>
     <string name="help_tip_format_av2_step_2">Comparez la taille, le temps d\'encodage et les détails des bords avec AV1 aux mêmes dimensions.</string>
     <string name="help_tip_format_av2_step_3">Conservez une copie AV1, JPEG ou PNG pour les destinataires dont le logiciel ne peut pas décoder AV2.</string>
@@ -8656,7 +8657,7 @@
     <string name="collage_style_summary">Photos : %1$d · Espacement : %2$d · Marges : %3$d · Coins : %4$d</string>
     <string name="collage_style_apply_full">Appliquer tout</string>
     <string name="collage_style_apply_full_sub">Restaurez la mise en page, les positions des séparateurs et le style des photos.</string>
-    <string name="collage_style_apply_layout_unavailable">Nécessite %1$d photos ; votre collage contient %2$d. Vous pouvez toujours appliquer le style ci-dessous.</string>
+    <string name="collage_style_apply_layout_unavailable">Photos requises : %1$d. Votre collage en contient %2$d. Vous pouvez tout de même appliquer le style ci-dessous.</string>
     <string name="collage_style_apply_appearance">Style uniquement</string>
     <string name="collage_style_apply_appearance_sub">Conserver la mise en page actuelle. Appliquez les paramètres d\'apparence et de photo par ordre d\'emplacement.</string>
     <string name="gallery_style_selection">Sélection de style galerie</string>
@@ -8754,7 +8755,7 @@
     <string name="arcade_reset_statistics_sub">Le décompte des tours, les meilleurs scores et les dates des dernières parties jouées seront effacés.</string>
     <string name="arcade_rounds_started">Les tours ont commencé</string>
     <string name="arcade_rounds_finished">Tours terminés</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d tours</string>
+    <string name="arcade_rounds_subtitle">Tours : %1$d/%2$d</string>
     <string name="arcade_return">Retour</string>
     <string name="arcade_templeescape">Évasion du temple</string>
     <string name="arcade_templeescape_sub">Glissez pour vous précipiter d\'un mur à l\'autre et grimpez jusqu\'à la sortie avant que la lave ne vous attrape. Esquivez les pointes et les gardiens, collectez des reliques et utilisez des boucliers pour survivre à un coup</string>
@@ -9040,7 +9041,7 @@
     <string name="font_group_outline">Contour</string>
     <string name="font_group_techno">Techno</string>
     <string name="font_pack">Polices téléchargeables</string>
-    <string name="font_pack_installed">Installées · %1$d polices</string>
+    <string name="font_pack_installed">Installé · Polices : %1$d</string>
     <string name="delete_font_pack_sub">Supprimer la collection de polices téléchargée ? Vous pourrez la télécharger à nouveau à tout moment.</string>
     <string name="font_pack_sub">%1$d polices · %2$s\nPolices variables, pixelisées, en couleur et multilingues</string>
     <string name="font_script_latin">latin</string>

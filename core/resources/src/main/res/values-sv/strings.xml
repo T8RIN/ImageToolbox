@@ -257,8 +257,8 @@
     <string name="nothing_found_by_search">Din fråga gav inga svar</string>
     <string name="search_here">Sök här</string>
     <string name="dynamic_colors_sub">Om aktiverad kommer appens färger att anpassas till bakgrundsbildens färger</string>
-    <string name="failed_to_save">Lyckades inte spara %d bild(er)</string>
-    <string name="failed_to_save_files">Det gick inte att spara %d fil(er)</string>
+    <string name="failed_to_save">Bilder inte sparade: %d</string>
+    <string name="failed_to_save_files">Filer inte sparade: %d</string>
     <string name="email">Email</string>
     <string name="primary">Främsta</string>
     <string name="tertiary">I tredje hand</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">Mild enhetlig brustoning för subtil textur och mjukt utseende.</string>
     <string name="model_repainter">Reparerar skadade eller ojämna områden genom att måla om artefakter och förbättra bildens konsistens.</string>
     <string name="model_debandurh_fs_ultra_lite">Lättviktsmodell som tar bort färgband med minimal prestandakostnad.</string>
-    <string name="model_jpeg_0_20" formatted="false">Optimerar bilder med mycket höga komprimeringsartefakter (0-20 % kvalitet) för förbättrad skärpa.</string>
-    <string name="model_jpeg_20_40" formatted="false">Förbättrar bilder med artefakter med hög komprimering (20-40 % kvalitet), återställer detaljer och minskar brus.</string>
-    <string name="model_jpeg_40_60" formatted="false">Förbättrar bilder med måttlig komprimering (40-60 % kvalitet), balanserar skärpa och jämnhet.</string>
-    <string name="model_jpeg_60_80" formatted="false">Förfinar bilder med lätt komprimering (60-80 % kvalitet) för att förbättra subtila detaljer och texturer.</string>
-    <string name="model_jpeg_80_100" formatted="false">Förbättrar nästan förlustfria bilder något (80-100 % kvalitet) samtidigt som det naturliga utseendet och detaljerna bevaras.</string>
+    <string name="model_jpeg_0_20" formatted="false">Optimerar bilder med mycket höga komprimeringsartefakter (0–20 % kvalitet) för förbättrad skärpa.</string>
+    <string name="model_jpeg_20_40" formatted="false">Förbättrar bilder med artefakter med hög komprimering (20–40 % kvalitet), återställer detaljer och minskar brus.</string>
+    <string name="model_jpeg_40_60" formatted="false">Förbättrar bilder med måttlig komprimering (40–60 % kvalitet), balanserar skärpa och jämnhet.</string>
+    <string name="model_jpeg_60_80" formatted="false">Förfinar bilder med lätt komprimering (60–80 % kvalitet) för att förbättra subtila detaljer och texturer.</string>
+    <string name="model_jpeg_80_100" formatted="false">Förbättrar nästan förlustfria bilder något (80–100 % kvalitet) samtidigt som det naturliga utseendet och detaljerna bevaras.</string>
     <string name="model_spongecolor_lite">Enkel och snabb färgsättning, tecknade serier, inte idealiskt</string>
     <string name="model_deblr">Reducerar bildens oskärpa något, förbättrar skärpan utan att introducera artefakter.</string>
     <string name="processing_channel">Långa operationer</string>
     <string name="processing_image">Bearbetar bild</string>
     <string name="processing">Bearbetning</string>
-    <string name="model_artifacts_jpg_0_20">Tar bort tunga JPEG-komprimeringsartefakter i bilder med mycket låg kvalitet (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Reducerar starka JPEG-artefakter i mycket komprimerade bilder (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Rensar upp måttliga JPEG-artefakter samtidigt som bilddetaljerna bevaras (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Förfinar lätta JPEG-artefakter i bilder av ganska hög kvalitet (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Reducerar subtilt mindre JPEG-artefakter i nästan förlustfria bilder (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Tar bort tunga JPEG-komprimeringsartefakter i bilder med mycket låg kvalitet (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Reducerar starka JPEG-artefakter i mycket komprimerade bilder (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Rensar upp måttliga JPEG-artefakter samtidigt som bilddetaljerna bevaras (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Förfinar lätta JPEG-artefakter i bilder av ganska hög kvalitet (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Reducerar subtilt mindre JPEG-artefakter i nästan förlustfria bilder (80–100%).</string>
     <string name="model_redetail_v2">Förbättrar fina detaljer och texturer, förbättrar upplevd skärpa utan tunga artefakter.</string>
     <string name="processing_finished">Bearbetningen avslutad</string>
     <string name="processing_failed">Bearbetningen misslyckades</string>
@@ -2346,7 +2346,7 @@
     <string name="new_shader">Ny shader</string>
     <string name="shader_file">Shader-fil</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d parametrar</string>
+    <string name="shader_params_count">Parametrar: %1$d</string>
     <string name="shader_source">Shader källa</string>
     <string name="shader_main_body_info">Skriv bara texten i void main(). Använd textureCoordinate för UV-koordinater och inputImageTexture som källprovtagare.</string>
     <string name="shader_helper_code">Funktioner</string>
@@ -3246,7 +3246,7 @@
     <string name="data_saved">Data sparas</string>
     <string name="top_format">Toppformat</string>
     <string name="tools_used">Använda verktyg</string>
-    <string name="tool_usage_subtitle">%1$d öppnas • %2$s</string>
+    <string name="tool_usage_subtitle">Antal öppningar: %1$d • %2$s</string>
     <string name="no_usage_statistics">Ingen användningsstatistik ännu</string>
     <string name="no_usage_statistics_sub">Öppna några verktyg så visas de här automatiskt</string>
     <string name="usage_statistics_info">Din användningsstatistik lagras endast lokalt på din enhet. ImageToolbox använder dem endast för att visa din personliga aktivitet, favoritverktyg och sparade datainsikter</string>
@@ -3790,9 +3790,9 @@
     <string name="select_all_except_best">Välj alla utom rekommenderade</string>
     <string name="no_duplicates_found">Inga dubbletter hittades</string>
     <string name="no_duplicates_found_sub">Försök att lägga till fler bilder eller öka likhetskänsligheten</string>
-    <string name="duplicate_analysis_errors">Kunde inte läsa %1$d bild(er)</string>
+    <string name="duplicate_analysis_errors">Oläsbara bilder: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s kan återvinnas</string>
-    <string name="duplicate_groups_summary">%1$d grupper • %2$s kan återvinnas</string>
+    <string name="duplicate_groups_summary">Grupper: %1$d • %2$s kan frigöras</string>
     <string name="duplicate_selected_summary">%1$d har valts • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Detta kan inte ångras. Android kan be dig bekräfta borttagningen i en systemdialogruta.</string>
     <string name="not_found">Hittade inte</string>
@@ -4029,8 +4029,8 @@
     <string name="exif_preset_privacy">Privatliv</string>
     <string name="exif_preset_location_only">Endast plats</string>
     <string name="exif_preset_keep_date_copyright">Håll datum och upphovsrätt</string>
-    <string name="exif_tags_selected">%1$s • %2$d taggar</string>
-    <string name="exif_tag_count">%1$d taggar</string>
+    <string name="exif_tags_selected">%1$s • Taggar: %2$d</string>
+    <string name="exif_tag_count">Taggar: %1$d</string>
     <string name="duplicate_scan_mode">Skanningsläge</string>
     <string name="duplicate_scan_exact_only">Endast exakta kopior</string>
     <string name="duplicate_scan_exact_and_similar">Exakt och liknande</string>
@@ -4947,7 +4947,7 @@
     <string name="gmic_filter_blocks_3d">3D-block</string>
     <string name="gmic_commands_info">Kommandon och parametrar</string>
     <string name="gmic_commands_title">Kommandon</string>
-    <string name="gmic_commands_count">%1$s · %2$d kommandon</string>
+    <string name="gmic_commands_count">%1$s · Kommandon: %2$d</string>
     <string name="gmic_parameters">Parametrar</string>
     <string name="gmic_default_value">Standard: %1$s</string>
     <string name="gmic_value_range">Område: %1$s…%2$s</string>
@@ -5164,7 +5164,7 @@
     <string name="compression_level">Kompressionsnivå</string>
     <string name="archive_contents">Arkivinnehåll</string>
     <string name="archive_contents_sub">Visa och välj filer att extrahera</string>
-    <string name="archive_files_selected">%1$d av %2$d filer har valts</string>
+    <string name="archive_files_selected">Valda filer: %1$d av %2$d</string>
     <string name="archive_contains_no_files">Arkivet innehåller inga filer</string>
     <string name="archive_contents_load_failed">Kunde inte läsa arkivinnehållet</string>
     <string name="select_all">Välj alla</string>
@@ -5236,7 +5236,7 @@
     <string name="template_filters_count">Filter: %1$d</string>
     <string name="template_copy_name">%1$s Kopiera</string>
     <string name="delete_templates">Ta bort mallar</string>
-    <string name="delete_templates_warning">Ta bort %1$d valda mall(ar)? Detta kan inte ångras.</string>
+    <string name="delete_templates_warning">Vill du ta bort valda mallar (%1$d)? Detta kan inte ångras.</string>
     <string name="fractal_generation">Fraktaler</string>
     <string name="fractal_generation_sub">Skapa och spara fraktalbilder</string>
     <string name="search_keywords_fractal_generation">fraktal Mandelbrot Julia Burning Ship Tricorn Multibrot Multicorn Celtic Buffalo Phoenix Nova Newton Magnet Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternion 3D oändlig djup zoomgenerator</string>
@@ -5398,7 +5398,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alpha Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Mandelbrot sine</string>
-    <string name="fractal_formula_julia_sine">Julias</string>
+    <string name="fractal_formula_julia_sine">Julia sin</string>
     <string name="fractal_formula_spider">Spindel</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5407,8 +5407,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Mandelbrot cosinus</string>
     <string name="fractal_formula_julia_cosine">Julia cosinus</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot föddes</string>
-    <string name="fractal_formula_julia_sinh">Julia föddes</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Fjäder</string>
     <string name="fractal_formula_cactus">Kaktus</string>
     <string name="fractal_formula_zubieta">Bro</string>
@@ -5691,18 +5691,18 @@
     <string name="gallery_category_sunset">Solnedgång</string>
     <string name="gallery_search_auto">Semantisk fotosökning</string>
     <string name="gallery_search_auto_sub">Hitta foton efter vad som finns i dem och bläddra bland automatiska kategorier i Galleri och Embedded Picker. Första installationen kräver en nedladdning på cirka 227 MB.</string>
-    <string name="gallery_search_queued">Väntar på att förbereda bilder...</string>
-    <string name="gallery_search_update_queued">Väntar på att uppdatera fotosökning...</string>
+    <string name="gallery_search_queued">Väntar på att förbereda bilder…</string>
+    <string name="gallery_search_update_queued">Väntar på att uppdatera fotosökning…</string>
     <string name="gallery_search_permission">Tillåt fotoåtkomst för semantisk sökning</string>
     <string name="gallery_search_contents">Semantisk fotosökning</string>
     <string name="gallery_search_settings">Sökinställningar</string>
     <string name="gallery_search_download_hint">Att söka fotoinnehåll kräver en engångsnedladdning på cirka 227 MB.</string>
     <string name="gallery_search_description">Hitta foton efter vad som finns i dem och bläddra bland automatiska kategorier. Filnamnssökning fungerar alltid.</string>
     <string name="gallery_search_hint">Filnamn eller beskrivning</string>
-    <string name="gallery_search_downloading">Laddar ned filer för fotoanalys...</string>
+    <string name="gallery_search_downloading">Laddar ned filer för fotoanalys…</string>
     <string name="gallery_search_indexing">Förbereder foton: %1$d av %2$d</string>
     <string name="gallery_search_indexed">Foton förberedda: %1$d</string>
-    <string name="gallery_search_searching">Söker fotoinnehåll...</string>
+    <string name="gallery_search_searching">Söker fotoinnehåll…</string>
     <string name="gallery_search_clear">Radera sökdata</string>
     <string name="gallery_search_clear_description">Vill du stänga av Semantisk fotosökning och radera nedladdade filer och sparade sökdata? Dina foton, kategorier och tröskelinställningar kommer att behållas. Filnamnssökning kommer fortfarande att fungera.</string>
     <string name="snap_to_grid">Fäst till rutnät</string>
@@ -8043,13 +8043,13 @@
     <string name="help_tip_format_webp_step_3">Använd WebP-verktyg för rörliga bilder; Att konvertera en visad ram med ett statiskt verktyg bevarar inte hela animeringen.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Modern kompression med chroma- och ansträngningskontroller</string>
-    <string name="help_tip_format_avif_description">AV1-alternativen skapar .avif-bilder i förlustfritt eller förlustfritt läge. De stöder transparens och lagring av stödd metadata. Förlustkvalitet varierar från 1 till 100; ansträngning 0–2 styr kodningsarbetet. Chroma-inställningar påverkar färgdetaljer: 4:2:0 är kompakt, 4:4:4 behåller mer rumslig färginformation och monokrom tar bort färg. Skärminnehållskodning är tillgänglig för AV1. Modernt formatstöd varierar mellan mottagande appar.</string>
+    <string name="help_tip_format_avif_description">AV1-alternativen skapar .avif-bilder i förlustfritt eller förlustfritt läge. De stöder transparens och lagring av stödd metadata. Förlustkvalitet varierar från 1 till 100; ansträngning 0–3 styr kodningsarbetet. Chroma-inställningar påverkar färgdetaljer: 4:2:0 är kompakt, 4:4:4 behåller mer rumslig färginformation och monokrom tar bort färg. Skärminnehållskodning är tillgänglig för AV1. Modernt formatstöd varierar mellan mottagande appar.</string>
     <string name="help_tip_format_avif_step_1">Jämför 4:4:4 för färgad text och skarpa gränssnittskanter; inspektera resultatet istället för att välja enbart efter kvalitet.</string>
     <string name="help_tip_format_avif_step_2">För exakt pixelarbete, välj Lossless och ett lämpligt chroma-läge; chroma subsampling kan kassera färgdetaljer.</string>
     <string name="help_tip_format_avif_step_3">Öppna ett prov i destinationsappen innan du konverterar en stor batch, särskilt när du använder alfa- eller ovanliga chroma-inställningar.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Alternativ AVIF-kodning med begränsad kompatibilitet</string>
-    <string name="help_tip_format_av2_description">AV2-alternativen använder en annan codec inuti en .avif-behållare. Enbart tillägget gör dem inte kompatibla med AV1-avkodare. Både förlustfria och förlustfria lägen är tillgängliga, med alfa- och metadatahantering som stöds. Kvalitet 1–100, ansträngning 0–2 och färgkontroller exponeras. Omkopplaren för kodning av skärminnehåll för AV1 gäller inte för AV2. Välj detta läge när du kan verifiera den mottagande avkodaren.</string>
+    <string name="help_tip_format_av2_description">AV2-alternativen använder en annan codec inuti en .avif-behållare. Enbart tillägget gör dem inte kompatibla med AV1-avkodare. Både förlustfria och förlustfria lägen är tillgängliga, med alfa- och metadatahantering som stöds. Kvalitet 1–100, ansträngning 0–3 och färgkontroller exponeras. Omkopplaren för kodning av skärminnehåll för AV1 gäller inte för AV2. Välj detta läge när du kan verifiera den mottagande avkodaren.</string>
     <string name="help_tip_format_av2_step_1">Testa en exporterad AV2-fil i den faktiska destinationen; framgångsrik AVIF/AV1-uppspelning etablerar inte AV2-stöd.</string>
     <string name="help_tip_format_av2_step_2">Jämför storlek, kodningstid och kantdetaljer med AV1 i samma dimensioner.</string>
     <string name="help_tip_format_av2_step_3">Spara en AV1-, JPEG- eller PNG-kopia för mottagare vars programvara inte kan avkoda AV2.</string>
@@ -8164,7 +8164,7 @@
     <string name="help_tip_face_privacy_step_2">Tryck på Identifiera ansikten för att markera ansikten automatiskt. Välj YuNet eller UltraFace; detektorn kan behöva ladda ner sin modell vid första användningen. Kontrollera resultatet eftersom detektering kan missa ansikten.</string>
     <string name="help_tip_face_privacy_step_3">Rita över eventuella missade ansikten eller andra områden manuellt. Justera oskärpa radie eller pixelstorlek och ångra felaktiga markeringar. För text och registreringsskyltar, använd en ogenomskinlig borste för att täcka hela detaljen.</string>
     <string name="help_tip_face_privacy_step_4">Inspektera varje täckt område i full storlek, spara och dela sedan den redigerade kopian. Håll originalet separat om det fortfarande innehåller privat information.</string>
-    <string name="assistant_thinking">Förbereder ett svar...</string>
+    <string name="assistant_thinking">Förbereder ett svar…</string>
     <string name="assistant_generation_timeout">Svaret tog för lång tid. Prova en mindre modell eller en kortare fråga.</string>
     <string name="assistant_scope">Jag hjälper till med ImageToolbox: redigera bilder och filer, välja verktyg och ändra appinställningar.</string>
     <string name="assistant_gallery_disabled">Fotosökning är inaktiverad. Öppna dess inställning, aktivera den, återvänd sedan hit och upprepa sökningen.</string>
@@ -8661,7 +8661,7 @@
     <string name="collage_style_summary">Foton: %1$d · Avstånd: %2$d · Marginaler: %3$d · Hörn: %4$d</string>
     <string name="collage_style_apply_full">Applicera allt</string>
     <string name="collage_style_apply_full_sub">Återställ layouten, avdelarens positioner och fotostilen.</string>
-    <string name="collage_style_apply_layout_unavailable">Kräver %1$d foton; ditt collage har %2$d. Du kan fortfarande använda stilen nedan.</string>
+    <string name="collage_style_apply_layout_unavailable">Foton krävs: %1$d. Ditt collage har %2$d. Du kan fortfarande använda stilen nedan.</string>
     <string name="collage_style_apply_appearance">Endast stil</string>
     <string name="collage_style_apply_appearance_sub">Behåll den nuvarande layouten. Tillämpa inställningarna för utseende och foto efter platsordning.</string>
     <string name="gallery_style_selection">Urval i galleristil</string>
@@ -8759,7 +8759,7 @@
     <string name="arcade_reset_statistics_sub">Antal omgångar, höga poäng och senast spelade datum kommer att raderas.</string>
     <string name="arcade_rounds_started">Omgångarna startade</string>
     <string name="arcade_rounds_finished">Omgångarna avslutade</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d omgångar</string>
+    <string name="arcade_rounds_subtitle">Omgångar: %1$d/%2$d</string>
     <string name="arcade_return">Återvända</string>
     <string name="arcade_templeescape">Temple Escape</string>
     <string name="arcade_templeescape_sub">Svep för att rusa från vägg till vägg och klättra till utgången innan lavan fångar dig. Undvik spikar och väktare, samla reliker och använd sköldar för att överleva en träff</string>
@@ -8776,11 +8776,11 @@
     <string name="gallery_ocr_download_hint">Nedladdningar 228 MB vid första användningen.</string>
     <string name="gallery_ocr_permission">Tillåt fotoåtkomst till indextext</string>
     <string name="gallery_ocr_progress">Indexering av text i foton: %1$d av %2$d</string>
-    <string name="gallery_ocr_pending">Förbereder textsökning...</string>
+    <string name="gallery_ocr_pending">Förbereder textsökning…</string>
     <string name="gallery_ocr_disabled">Aktivera textsökning i foton för att hitta bilder efter orden de innehåller.</string>
     <string name="gallery_ocr_search_hint">Filnamn eller text</string>
     <string name="gallery_search_content_hint">Filnamn, beskrivning eller text</string>
-    <string name="gallery_faces_queued">Väntar på att förbereda ansikten...</string>
+    <string name="gallery_faces_queued">Väntar på att förbereda ansikten…</string>
     <string name="help_tip_gallery_search_query_types">Samma fält söker efter filnamn och, när det är aktiverat, igenkänd text och fotoinnehåll. Skriv in ett ord från en skylt för att hitta läsbar text, eller beskriv scenen för att hitta visuellt relevanta foton.</string>
     <string name="help_tip_gallery_search_index_progress">Öppna sökinställningarna för att se framstegen bredvid varje funktion. Medan foton indexeras visas även framsteg i ett meddelande om aviseringar är tillåtna. Tryck på nedladdningsindikatorn för att avbryta en modellnedladdning.</string>
     <string name="help_tip_gallery_search_resume_index">Om förberedelserna avbryts efter ett fel, kontrollera bildåtkomst och ledigt utrymme. Modellnedladdningar behöver också internetåtkomst. Slå av och på den berörda funktionen igen för att återuppta förberedelserna.</string>
@@ -9045,7 +9045,7 @@
     <string name="font_group_outline">Konturtypsnitt</string>
     <string name="font_group_techno">Tekno</string>
     <string name="font_pack">Nedladdningsbara typsnitt</string>
-    <string name="font_pack_installed">Installerat · %1$d typsnitt</string>
+    <string name="font_pack_installed">Installerat · Teckensnitt: %1$d</string>
     <string name="delete_font_pack_sub">Ta bort den nedladdade typsnittssamlingen? Du kan ladda ner den igen när som helst.</string>
     <string name="font_pack_sub">%1$d typsnitt · %2$s\nVariabla typsnitt, pixeltypsnitt, färgtypsnitt och flerspråkiga typsnitt</string>
     <string name="font_script_latin">latin</string>
@@ -9124,7 +9124,7 @@
     <string name="filename_pattern_mixed_groups">undernummer använder latinska gemener och siffror, versaler använder latinska versaler och siffror, och alnum använder både stora bokstäver och siffror. En längd på minst 2 inkluderar båda grupperna för undernum och övernum. En längd på minst 3 inkluderar alla tre grupperna för alnum. Deras ordning är slumpmässig.</string>
     <string name="filename_pattern_custom_characters">Ange de tillåtna bokstäverna och siffrorna inom hakparenteser. En uppsättning kan blanda alfabet, inklusive kyrilliska. Dubblettposter räknas en gång, och tecken kan upprepas i resultatet. En tom uppsättning eller en som innehåller mellanslag, skiljetecken eller andra tecken som inte stöds faller tillbaka till decimalsiffror.</string>
     <string name="filename_pattern_base58_characters">base58 använder 58 latinska bokstäver och siffror. För att göra resultatet lättare att läsa, utelämnar dess alfabet siffran 0, de stora bokstäverna O och I och den gemena bokstaven l.</string>
-    <string name="filename_pattern_help_date">I ett filnamn, lägg in datumformatet inom \\d{...}. Använd \\D{…} för att göra resultatet med versaler. Android formaterar datumet i enhetens tidszon. Namn på månader och veckodagar, siffror och veckonummer följer den aktuella lokalen.</string>
+    <string name="filename_pattern_help_date">I ett filnamn, lägg in datumformatet inom \\d{…}. Använd \\D{…} för att göra resultatet med versaler. Android formaterar datumet i enhetens tidszon. Namn på månader och veckodagar, siffror och veckonummer följer den aktuella lokalen.</string>
     <string name="filename_pattern_help_date_time">H räknar timmar från 0 till 23, k från 1 till 24. Under midnattstimmen ger H 0 och k ger 24. För en 12-timmarsklocka räknar K från 0 till 11 och h från 1 till 12. Lägg till a för AM eller PM. Vid middagstid visar dessa klockor 0 PM respektive 12 PM.</string>
     <string name="filename_pattern_help_date_watermark">Ange formatet direkt i vattenstämpeln. Android visar aktuellt datum och tid i enhetens tidszon. Namn på månader och veckodagar, siffror och veckonummer följer den aktuella lokalen.</string>
     <string name="filename_pattern_help_date_years">G namnger eran. I den gregorianska kalendern anger y året inom den eran. Exakt två bokstäver (yy) behåller sina två sista siffror. För de flesta siffror, upprepning av en bokstav anger en minsta bredd och lägger till inledande nollor efter behov.</string>

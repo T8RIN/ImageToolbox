@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">Giảm tiếng ồn đồng đều nhẹ nhàng cho kết cấu tinh tế và vẻ ngoài mịn màng.</string>
     <string name="model_repainter">Sửa chữa các khu vực bị hư hỏng hoặc không bằng phẳng bằng cách sơn lại các đồ tạo tác và cải thiện tính nhất quán của hình ảnh.</string>
     <string name="model_debandurh_fs_ultra_lite">Mô hình tháo gỡ nhẹ giúp loại bỏ dải màu với chi phí hiệu suất tối thiểu.</string>
-    <string name="model_jpeg_0_20" formatted="false">Tối ưu hóa hình ảnh có độ nén rất cao (chất lượng 0-20%) để cải thiện độ rõ nét.</string>
-    <string name="model_jpeg_20_40" formatted="false">Nâng cao hình ảnh với các tạo tác nén cao (chất lượng 20-40%), khôi phục chi tiết và giảm nhiễu.</string>
-    <string name="model_jpeg_40_60" formatted="false">Cải thiện hình ảnh với độ nén vừa phải (chất lượng 40-60%), cân bằng độ sắc nét và mượt mà.</string>
-    <string name="model_jpeg_60_80" formatted="false">Tinh chỉnh hình ảnh bằng cách nén nhẹ (chất lượng 60-80%) để nâng cao các chi tiết và kết cấu tinh tế.</string>
-    <string name="model_jpeg_80_100" formatted="false">Tăng cường một chút hình ảnh gần như không bị mất chất lượng (chất lượng 80-100%) trong khi vẫn giữ được vẻ tự nhiên và chi tiết.</string>
+    <string name="model_jpeg_0_20" formatted="false">Tối ưu hóa hình ảnh có độ nén rất cao (chất lượng 0–20%) để cải thiện độ rõ nét.</string>
+    <string name="model_jpeg_20_40" formatted="false">Nâng cao hình ảnh với các tạo tác nén cao (chất lượng 20–40%), khôi phục chi tiết và giảm nhiễu.</string>
+    <string name="model_jpeg_40_60" formatted="false">Cải thiện hình ảnh với độ nén vừa phải (chất lượng 40–60%), cân bằng độ sắc nét và mượt mà.</string>
+    <string name="model_jpeg_60_80" formatted="false">Tinh chỉnh hình ảnh bằng cách nén nhẹ (chất lượng 60–80%) để nâng cao các chi tiết và kết cấu tinh tế.</string>
+    <string name="model_jpeg_80_100" formatted="false">Tăng cường một chút hình ảnh gần như không bị mất chất lượng (chất lượng 80–100%) trong khi vẫn giữ được vẻ tự nhiên và chi tiết.</string>
     <string name="model_spongecolor_lite">Tô màu đơn giản và nhanh chóng, phim hoạt hình, không lý tưởng</string>
     <string name="model_deblr">Giảm nhẹ độ mờ của hình ảnh, cải thiện độ sắc nét mà không gây hiện tượng giả tạo.</string>
     <string name="processing_channel">Hoạt động chạy dài</string>
     <string name="processing_image">Đang xử lý hình ảnh</string>
     <string name="processing">Xử lý</string>
-    <string name="model_artifacts_jpg_0_20">Loại bỏ các thành phần nén JPEG nặng ở hình ảnh có chất lượng rất thấp (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Giảm hiện vật JPEG mạnh ở hình ảnh có độ nén cao (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Dọn dẹp các hiện vật JPEG vừa phải trong khi vẫn giữ được chi tiết hình ảnh (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Tinh chỉnh các tạo tác JPEG nhẹ ở hình ảnh chất lượng khá cao (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Giảm một cách tinh tế các hiện vật JPEG nhỏ trong hình ảnh gần như không mất dữ liệu (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Loại bỏ các thành phần nén JPEG nặng ở hình ảnh có chất lượng rất thấp (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Giảm hiện vật JPEG mạnh ở hình ảnh có độ nén cao (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Dọn dẹp các hiện vật JPEG vừa phải trong khi vẫn giữ được chi tiết hình ảnh (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Tinh chỉnh các tạo tác JPEG nhẹ ở hình ảnh chất lượng khá cao (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Giảm một cách tinh tế các hiện vật JPEG nhỏ trong hình ảnh gần như không mất dữ liệu (80–100%).</string>
     <string name="model_redetail_v2">Tăng cường các chi tiết và kết cấu đẹp mắt, cải thiện độ sắc nét cảm nhận được mà không tạo ra hiện tượng giả tạo nặng nề.</string>
     <string name="processing_finished">Xử lý xong</string>
     <string name="processing_failed">Xử lý không thành công</string>
@@ -3235,7 +3235,7 @@
     <string name="data_saved">Đã lưu dữ liệu</string>
     <string name="top_format">Định dạng hàng đầu</string>
     <string name="tools_used">Công cụ được sử dụng</string>
-    <string name="tool_usage_subtitle">%1$d mở ra • %2$s</string>
+    <string name="tool_usage_subtitle">Số lần mở: %1$d • %2$s</string>
     <string name="no_usage_statistics">Chưa có số liệu thống kê sử dụng</string>
     <string name="no_usage_statistics_sub">Mở một vài công cụ và chúng sẽ tự động xuất hiện ở đây</string>
     <string name="usage_statistics_info">Số liệu thống kê sử dụng của bạn chỉ được lưu trữ cục bộ trên thiết bị của bạn. ImageToolbox chỉ sử dụng chúng để hiển thị hoạt động cá nhân, các công cụ yêu thích của bạn và thông tin chi tiết về dữ liệu đã lưu</string>
@@ -3781,7 +3781,7 @@
     <string name="no_duplicates_found_sub">Hãy thử thêm nhiều hình ảnh hơn hoặc tăng độ nhạy tương tự</string>
     <string name="duplicate_analysis_errors">Không thể đọc %1$d hình ảnh</string>
     <string name="duplicate_group_summary">%1$s • %2$s có thể thu hồi được</string>
-    <string name="duplicate_groups_summary">%1$d nhóm • %2$s có thể thu hồi được</string>
+    <string name="duplicate_groups_summary">%1$d nhóm • có thể giải phóng %2$s</string>
     <string name="duplicate_selected_summary">%1$d đã chọn • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Điều này không thể hoàn tác được. Android có thể yêu cầu bạn xác nhận việc xóa trong hộp thoại hệ thống.</string>
     <string name="not_found">Không tìm thấy</string>
@@ -5386,7 +5386,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alpha Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alpha Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Sin Mandelbrot</string>
-    <string name="fractal_formula_julia_sine">của Julia</string>
+    <string name="fractal_formula_julia_sine">Julia sin</string>
     <string name="fractal_formula_spider">nhện</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -8004,13 +8004,13 @@
     <string name="help_tip_format_webp_step_3">Sử dụng các công cụ WebP để di chuyển hình ảnh; chuyển đổi khung được hiển thị bằng công cụ tĩnh không giữ được toàn bộ hoạt ảnh.</string>
     <string name="help_tip_format_avif_title">AVIF/AV1</string>
     <string name="help_tip_format_avif_subtitle">Nén hiện đại với điều khiển sắc độ và nỗ lực</string>
-    <string name="help_tip_format_avif_description">Các tùy chọn AV1 tạo hình ảnh .avif ở chế độ lossless hoặc lossy. Chúng hỗ trợ tính minh bạch và lưu giữ siêu dữ liệu được hỗ trợ. Chất lượng tổn thất dao động từ 1 đến 100; nỗ lực 0–2 kiểm soát công việc mã hóa. Cài đặt sắc độ ảnh hưởng đến chi tiết màu sắc: 4:2:0 là nhỏ gọn, 4:4:4 lưu giữ nhiều thông tin màu không gian hơn và đơn sắc sẽ loại bỏ màu. Mã hóa nội dung màn hình có sẵn cho AV1. Hỗ trợ định dạng hiện đại khác nhau giữa các ứng dụng nhận.</string>
+    <string name="help_tip_format_avif_description">Các tùy chọn AV1 tạo hình ảnh .avif ở chế độ lossless hoặc lossy. Chúng hỗ trợ tính minh bạch và lưu giữ siêu dữ liệu được hỗ trợ. Chất lượng tổn thất dao động từ 1 đến 100; nỗ lực 0–3 kiểm soát công việc mã hóa. Cài đặt sắc độ ảnh hưởng đến chi tiết màu sắc: 4:2:0 là nhỏ gọn, 4:4:4 lưu giữ nhiều thông tin màu không gian hơn và đơn sắc sẽ loại bỏ màu. Mã hóa nội dung màn hình có sẵn cho AV1. Hỗ trợ định dạng hiện đại khác nhau giữa các ứng dụng nhận.</string>
     <string name="help_tip_format_avif_step_1">So sánh 4:4:4 cho văn bản màu và các cạnh sắc nét của giao diện người dùng; kiểm tra kết quả thay vì chỉ chọn theo chất lượng.</string>
     <string name="help_tip_format_avif_step_2">Để làm việc với pixel chính xác, hãy chọn Lossless và chế độ sắc độ thích hợp; lấy mẫu màu sắc có thể loại bỏ chi tiết màu sắc.</string>
     <string name="help_tip_format_avif_step_3">Mở một mẫu trong ứng dụng đích trước khi chuyển đổi một lô lớn, đặc biệt khi sử dụng cài đặt sắc độ alpha hoặc bất thường.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Mã hóa AVIF thay thế với khả năng tương thích hạn chế</string>
-    <string name="help_tip_format_av2_description">Các tùy chọn AV2 sử dụng một codec khác bên trong vùng chứa .avif. Chỉ riêng phần mở rộng không làm cho chúng tương thích với bộ giải mã AV1. Cả hai chế độ mất dữ liệu và không mất dữ liệu đều có sẵn, với khả năng xử lý siêu dữ liệu alpha và được hỗ trợ. Chất lượng 1–100, nỗ lực 0–2 và điều khiển sắc độ được hiển thị. Công tắc mã hóa nội dung màn hình AV1 không áp dụng cho AV2. Chọn chế độ này khi bạn có thể xác minh bộ giải mã nhận.</string>
+    <string name="help_tip_format_av2_description">Các tùy chọn AV2 sử dụng một codec khác bên trong vùng chứa .avif. Chỉ riêng phần mở rộng không làm cho chúng tương thích với bộ giải mã AV1. Cả hai chế độ mất dữ liệu và không mất dữ liệu đều có sẵn, với khả năng xử lý siêu dữ liệu alpha và được hỗ trợ. Chất lượng 1–100, nỗ lực 0–3 và điều khiển sắc độ được hiển thị. Công tắc mã hóa nội dung màn hình AV1 không áp dụng cho AV2. Chọn chế độ này khi bạn có thể xác minh bộ giải mã nhận.</string>
     <string name="help_tip_format_av2_step_1">Kiểm tra một tệp AV2 đã xuất ở đích thực tế; Phát lại AVIF/AV1 thành công không thiết lập hỗ trợ AV2.</string>
     <string name="help_tip_format_av2_step_2">So sánh kích thước, thời gian mã hóa và chi tiết cạnh với AV1 ở cùng kích thước.</string>
     <string name="help_tip_format_av2_step_3">Giữ bản sao AV1, JPEG hoặc PNG cho người nhận có phần mềm không thể giải mã AV2.</string>

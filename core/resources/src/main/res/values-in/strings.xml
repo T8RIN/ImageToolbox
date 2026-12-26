@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">Nada kebisingan seragam yang lembut untuk tekstur halus dan penampilan halus.</string>
     <string name="model_repainter">Memperbaiki area yang rusak atau tidak rata dengan mengecat ulang artefak dan meningkatkan konsistensi gambar.</string>
     <string name="model_debandurh_fs_ultra_lite">Model pelepasan pita ringan yang menghilangkan pita warna dengan biaya kinerja minimal.</string>
-    <string name="model_jpeg_0_20" formatted="false">Mengoptimalkan gambar dengan artefak kompresi sangat tinggi (kualitas 0-20%) untuk meningkatkan kejernihan.</string>
-    <string name="model_jpeg_20_40" formatted="false">Meningkatkan gambar dengan artefak kompresi tinggi (kualitas 20-40%), memulihkan detail dan mengurangi noise.</string>
-    <string name="model_jpeg_40_60" formatted="false">Meningkatkan gambar dengan kompresi sedang (kualitas 40-60%), menyeimbangkan ketajaman dan kehalusan.</string>
-    <string name="model_jpeg_60_80" formatted="false">Memperbaiki gambar dengan kompresi ringan (kualitas 60-80%) untuk menyempurnakan detail dan tekstur halus.</string>
-    <string name="model_jpeg_80_100" formatted="false">Sedikit menyempurnakan gambar yang nyaris lossless (kualitas 80-100%) dengan tetap menjaga tampilan dan detail alami.</string>
+    <string name="model_jpeg_0_20" formatted="false">Mengoptimalkan gambar dengan artefak kompresi sangat tinggi (kualitas 0–20%) untuk meningkatkan kejernihan.</string>
+    <string name="model_jpeg_20_40" formatted="false">Meningkatkan gambar dengan artefak kompresi tinggi (kualitas 20–40%), memulihkan detail dan mengurangi noise.</string>
+    <string name="model_jpeg_40_60" formatted="false">Meningkatkan gambar dengan kompresi sedang (kualitas 40–60%), menyeimbangkan ketajaman dan kehalusan.</string>
+    <string name="model_jpeg_60_80" formatted="false">Memperbaiki gambar dengan kompresi ringan (kualitas 60–80%) untuk menyempurnakan detail dan tekstur halus.</string>
+    <string name="model_jpeg_80_100" formatted="false">Sedikit menyempurnakan gambar yang nyaris lossless (kualitas 80–100%) dengan tetap menjaga tampilan dan detail alami.</string>
     <string name="model_spongecolor_lite">Pewarnaan sederhana dan cepat, kartun, tidak ideal</string>
     <string name="model_deblr">Sedikit mengurangi keburaman gambar, meningkatkan ketajaman tanpa menimbulkan artefak.</string>
     <string name="processing_channel">Operasi yang berjalan lama</string>
     <string name="processing_image">Memproses gambar</string>
     <string name="processing">Pengolahan</string>
-    <string name="model_artifacts_jpg_0_20">Menghapus artefak kompresi JPEG yang berat pada gambar berkualitas sangat rendah (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Mengurangi artefak JPEG yang kuat pada gambar yang sangat terkompresi (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Membersihkan artefak JPEG moderat sambil mempertahankan detail gambar (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Memperbaiki artefak JPEG ringan dalam gambar berkualitas cukup tinggi (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Secara halus mengurangi artefak JPEG kecil pada gambar yang hampir tidak ada kerugian (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Menghapus artefak kompresi JPEG yang berat pada gambar berkualitas sangat rendah (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Mengurangi artefak JPEG yang kuat pada gambar yang sangat terkompresi (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Membersihkan artefak JPEG moderat sambil mempertahankan detail gambar (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Memperbaiki artefak JPEG ringan dalam gambar berkualitas cukup tinggi (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Secara halus mengurangi artefak JPEG kecil pada gambar yang hampir tidak ada kerugian (80–100%).</string>
     <string name="model_redetail_v2">Meningkatkan detail dan tekstur halus, meningkatkan ketajaman yang dirasakan tanpa artefak berat.</string>
     <string name="processing_finished">Pemrosesan selesai</string>
     <string name="processing_failed">Pemrosesan gagal</string>
@@ -3245,7 +3245,7 @@
     <string name="data_saved">Data disimpan</string>
     <string name="top_format">Format teratas</string>
     <string name="tools_used">Alat yang digunakan</string>
-    <string name="tool_usage_subtitle">%1$d terbuka • %2$s</string>
+    <string name="tool_usage_subtitle">Jumlah pembukaan: %1$d • %2$s</string>
     <string name="no_usage_statistics">Belum ada statistik penggunaan</string>
     <string name="no_usage_statistics_sub">Buka beberapa alat dan alat tersebut akan muncul di sini secara otomatis</string>
     <string name="usage_statistics_info">Statistik penggunaan Anda hanya disimpan secara lokal di perangkat Anda. ImageToolbox menggunakannya hanya untuk menampilkan aktivitas pribadi Anda, alat favorit, dan wawasan data yang disimpan</string>
@@ -3791,7 +3791,7 @@
     <string name="no_duplicates_found_sub">Coba tambahkan lebih banyak gambar atau tingkatkan sensitivitas kesamaan</string>
     <string name="duplicate_analysis_errors">Tidak dapat membaca %1$d gambar</string>
     <string name="duplicate_group_summary">%1$s • %2$s dapat diklaim kembali</string>
-    <string name="duplicate_groups_summary">%1$d kelompok • %2$s dapat diklaim kembali</string>
+    <string name="duplicate_groups_summary">%1$d kelompok • %2$s dapat dikosongkan</string>
     <string name="duplicate_selected_summary">%1$d dipilih • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Hal ini tidak dapat dibatalkan. Android mungkin meminta Anda untuk mengonfirmasi penghapusan dalam dialog sistem.</string>
     <string name="not_found">Tidak Ditemukan</string>
@@ -5397,7 +5397,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alfa Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">sinus Mandelbrot</string>
-    <string name="fractal_formula_julia_sine">milik Julia</string>
+    <string name="fractal_formula_julia_sine">Julia sin</string>
     <string name="fractal_formula_spider">Laba-laba</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5406,8 +5406,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Kosinus Mandelbrot</string>
     <string name="fractal_formula_julia_cosine">Julia kosinus</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot lahir</string>
-    <string name="fractal_formula_julia_sinh">Julia lahir</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Bulu</string>
     <string name="fractal_formula_cactus">Kaktus</string>
     <string name="fractal_formula_zubieta">Menjembatani</string>
@@ -8046,13 +8046,13 @@
     <string name="help_tip_format_webp_step_3">Gunakan alat WebP untuk memindahkan gambar; mengonversi bingkai yang ditampilkan dengan alat statis tidak mempertahankan animasi penuh.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Kompresi modern dengan kontrol kroma dan upaya</string>
-    <string name="help_tip_format_avif_description">Opsi AV1 membuat gambar .avif dalam mode lossless atau lossy. Mereka mendukung transparansi dan retensi metadata yang didukung. Kualitas lossy berkisar antara 1 hingga 100; upaya 0–2 mengontrol pekerjaan pengkodean. Pengaturan Chroma memengaruhi detail warna: 4:2:0 ringkas, 4:4:4 menyimpan lebih banyak informasi warna spasial, dan monokrom menghilangkan warna. Pengkodean konten layar tersedia untuk AV1. Dukungan format modern bervariasi antar aplikasi penerima.</string>
+    <string name="help_tip_format_avif_description">Opsi AV1 membuat gambar .avif dalam mode lossless atau lossy. Mereka mendukung transparansi dan retensi metadata yang didukung. Kualitas lossy berkisar antara 1 hingga 100; upaya 0–3 mengontrol pekerjaan pengkodean. Pengaturan Chroma memengaruhi detail warna: 4:2:0 ringkas, 4:4:4 menyimpan lebih banyak informasi warna spasial, dan monokrom menghilangkan warna. Pengkodean konten layar tersedia untuk AV1. Dukungan format modern bervariasi antar aplikasi penerima.</string>
     <string name="help_tip_format_avif_step_1">Bandingkan 4:4:4 untuk teks berwarna dan tepi UI yang tajam; periksa hasilnya daripada memilih berdasarkan kualitas saja.</string>
     <string name="help_tip_format_avif_step_2">Untuk pekerjaan piksel yang tepat, pilih Lossless dan mode kroma yang sesuai; subsampling kroma dapat menghilangkan detail warna.</string>
     <string name="help_tip_format_avif_step_3">Buka sampel di aplikasi tujuan sebelum mengonversi sejumlah besar, terutama saat menggunakan pengaturan alfa atau kroma yang tidak biasa.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Pengkodean AVIF alternatif dengan kompatibilitas terbatas</string>
-    <string name="help_tip_format_av2_description">Opsi AV2 menggunakan codec berbeda di dalam wadah .avif. Ekstensinya saja tidak membuatnya kompatibel dengan dekoder AV1. Tersedia mode lossy dan lossless, dengan penanganan metadata alfa dan didukung. Kualitas 1–100, upaya 0–2, dan kontrol kroma diekspos. Sakelar pengkodean konten layar AV1 tidak berlaku untuk AV2. Pilih mode ini ketika Anda dapat memverifikasi dekoder penerima.</string>
+    <string name="help_tip_format_av2_description">Opsi AV2 menggunakan codec berbeda di dalam wadah .avif. Ekstensinya saja tidak membuatnya kompatibel dengan dekoder AV1. Tersedia mode lossy dan lossless, dengan penanganan metadata alfa dan didukung. Kualitas 1–100, upaya 0–3, dan kontrol kroma diekspos. Sakelar pengkodean konten layar AV1 tidak berlaku untuk AV2. Pilih mode ini ketika Anda dapat memverifikasi dekoder penerima.</string>
     <string name="help_tip_format_av2_step_1">Uji satu file AV2 yang diekspor di tujuan sebenarnya; pemutaran AVIF/AV1 yang berhasil tidak menghasilkan dukungan AV2.</string>
     <string name="help_tip_format_av2_step_2">Bandingkan ukuran, waktu pengkodean, dan detail tepi dengan AV1 pada dimensi yang sama.</string>
     <string name="help_tip_format_av2_step_3">Simpan salinan AV1, JPEG, atau PNG untuk penerima yang perangkat lunaknya tidak dapat memecahkan kode AV2.</string>

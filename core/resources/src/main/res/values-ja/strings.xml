@@ -3235,7 +3235,7 @@
     <string name="data_saved">保存されたデータ</string>
     <string name="top_format">トップフォーマット</string>
     <string name="tools_used">使用したツール</string>
-    <string name="tool_usage_subtitle">%1$d が開きます • %2$s</string>
+    <string name="tool_usage_subtitle">開いた回数：%1$d • %2$s</string>
     <string name="no_usage_statistics">使用統計はまだありません</string>
     <string name="no_usage_statistics_sub">いくつかのツールを開くと、自動的にここに表示されます</string>
     <string name="usage_statistics_info">使用状況統計は、デバイスのローカルにのみ保存されます。 ImageToolbox は、個人的なアクティビティ、お気に入りのツール、保存されたデータの洞察を表示するためにのみこれらを使用します。</string>
@@ -3781,7 +3781,7 @@
     <string name="no_duplicates_found_sub">さらに画像を追加するか、類似性の感度を上げてみてください</string>
     <string name="duplicate_analysis_errors">%1$d 画像を読み取れませんでした</string>
     <string name="duplicate_group_summary">%1$s • %2$s 回収可能</string>
-    <string name="duplicate_groups_summary">%1$d グループ • %2$s 再利用可能</string>
+    <string name="duplicate_groups_summary">%1$d グループ • %2$s を解放可能</string>
     <string name="duplicate_selected_summary">%1$d 選択済み • %2$s</string>
     <string name="confirm_duplicate_deletion_text">これを元に戻すことはできません。 Android では、システム ダイアログで削除の確認を求める場合があります。</string>
     <string name="not_found">見つかりません</string>
@@ -5386,7 +5386,7 @@
     <string name="fractal_formula_alpha_mandelbrot">アルファ・マンデルブロ</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">アルファ・マンデルブロ・ジュリア</string>
     <string name="fractal_formula_mandelbrot_sine">マンデルブロ正弦</string>
-    <string name="fractal_formula_julia_sine">ジュリアさんの</string>
+    <string name="fractal_formula_julia_sine">ジュリア正弦</string>
     <string name="fractal_formula_spider">スパイダー</string>
     <string name="fractal_formula_man_o_war">マン・オ・ウォー</string>
     <string name="fractal_formula_lambda">ラムダ</string>
@@ -5395,8 +5395,8 @@
     <string name="fractal_formula_barnsley_iii">バーンズリー 3 世</string>
     <string name="fractal_formula_mandelbrot_cosine">マンデルブロ余弦</string>
     <string name="fractal_formula_julia_cosine">ジュリア・コサイン</string>
-    <string name="fractal_formula_mandelbrot_sinh">マンデルブロが生まれた</string>
-    <string name="fractal_formula_julia_sinh">ジュリアが生まれました</string>
+    <string name="fractal_formula_mandelbrot_sinh">マンデルブロ sinh</string>
+    <string name="fractal_formula_julia_sinh">ジュリア sinh</string>
     <string name="fractal_formula_feather">フェザー</string>
     <string name="fractal_formula_cactus">カクタス</string>
     <string name="fractal_formula_zubieta">橋</string>
@@ -7987,13 +7987,13 @@
     <string name="help_tip_format_webp_step_3">動画には WebP ツールを使用します。表示されたフレームを静的ツールで変換しても、完全なアニメーションは保持されません。</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">クロマとエフォートコントロールを備えた最新の圧縮</string>
-    <string name="help_tip_format_avif_description">AV1 オプションは、可逆モードまたは非可逆モードで .avif イメージを作成します。これらは、サポートされているメタデータの透明性と保持をサポートします。非可逆品質の範囲は 1 ～ 100 です。努力 0 ～ 2 はエンコード作業を制御します。クロマ設定は色の詳細に影響します。4:2:0 はコンパクトで、4:4:4 はより多くの空間的な色情報を保持し、モノクロは色を削除します。 AV1 では画面コンテンツのコーディングが可能です。最新フォーマットのサポートは受信アプリによって異なります。</string>
+    <string name="help_tip_format_avif_description">AV1 オプションは、可逆モードまたは非可逆モードで .avif イメージを作成します。これらは、サポートされているメタデータの透明性と保持をサポートします。非可逆品質の範囲は 1 ～ 100 です。努力 0 ～ 3 はエンコード作業を制御します。クロマ設定は色の詳細に影響します。4:2:0 はコンパクトで、4:4:4 はより多くの空間的な色情報を保持し、モノクロは色を削除します。 AV1 では画面コンテンツのコーディングが可能です。最新フォーマットのサポートは受信アプリによって異なります。</string>
     <string name="help_tip_format_avif_step_1">4:4:4 と比較すると、色付きのテキストとシャープな UI エッジが得られます。品質だけで選ぶのではなく、結果を確認してください。</string>
     <string name="help_tip_format_avif_step_2">正確なピクセルで作業するには、ロスレスと適切なクロマ モードを選択します。クロマサブサンプリングでは、色の詳細が破棄される可能性があります。</string>
     <string name="help_tip_format_avif_step_3">特にアルファまたは異常なクロマ設定を使用している場合は、大規模なバッチを変換する前に、宛先アプリでサンプルを開きます。</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">互換性が制限された代替 AVIF エンコード</string>
-    <string name="help_tip_format_av2_description">AV2 オプションは、.avif コンテナ内で別のコーデックを使用します。拡張子だけでは AV1 デコーダと互換性がありません。アルファおよびサポートされているメタデータ処理を備えた非可逆モードと可逆モードの両方が利用可能です。品質 1 ～ 100、労力 0 ～ 2、および彩度コントロールが公開されます。 AV1 画面コンテンツ コーディング スイッチは AV2 には適用されません。受信デコーダを確認できる場合は、このモードを選択してください。</string>
+    <string name="help_tip_format_av2_description">AV2 オプションは、.avif コンテナ内で別のコーデックを使用します。拡張子だけでは AV1 デコーダと互換性がありません。アルファおよびサポートされているメタデータ処理を備えた非可逆モードと可逆モードの両方が利用可能です。品質 1 ～ 100、労力 0 ～ 3、および彩度コントロールが公開されます。 AV1 画面コンテンツ コーディング スイッチは AV2 には適用されません。受信デコーダを確認できる場合は、このモードを選択してください。</string>
     <string name="help_tip_format_av2_step_1">エクスポートされた 1 つの AV2 ファイルを実際の宛先でテストします。 AVIF/AV1 の再生が成功しても、AV2 サポートは確立されません。</string>
     <string name="help_tip_format_av2_step_2">サイズ、エンコード時間、エッジの詳細を同じ寸法の AV1 と比較します。</string>
     <string name="help_tip_format_av2_step_3">ソフトウェアが AV2 をデコードできない受信者のために、AV1、JPEG、または PNG のコピーを保存してください。</string>

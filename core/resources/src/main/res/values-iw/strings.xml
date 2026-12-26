@@ -114,7 +114,7 @@
     <string name="no_updates">לא נמצאו עדכונים</string>
     <string name="issue_tracker">עוקב אחר בעיות</string>
     <string name="issue_tracker_sub">שלח לכאן דוחות באגים ובקשות לתכונות חדשות</string>
-    <string name="failed_to_save">שמירת התמונות %d נכשלה</string>
+    <string name="failed_to_save">תמונות לא נשמרו: %d</string>
     <string name="failed_to_save_files">מספר הקבצים שלא נשמרו: %d</string>
     <string name="help_translate">עזרה בתרגום</string>
     <string name="help_translate_sub">תקן טעויות תרגום או התאם את הפרויקט לשפות אחרות</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">גוון רעש עדין אחיד למרקם עדין ומראה חלק.</string>
     <string name="model_repainter">מתקן אזורים פגומים או לא אחידים על ידי צביעה מחדש של חפצים ושיפור עקביות התמונה.</string>
     <string name="model_debandurh_fs_ultra_lite">דגם קל משקל המסיר פסי צבע בעלות ביצועים מינימלית.</string>
-    <string name="model_jpeg_0_20" formatted="false">מייעל תמונות עם חפצי דחיסה גבוהים מאוד (איכות 0-20%) לשיפור הבהירות.</string>
-    <string name="model_jpeg_20_40" formatted="false">משפר תמונות עם חפצי דחיסה גבוהים (איכות 20-40%), שחזור פרטים והפחתת רעש.</string>
-    <string name="model_jpeg_40_60" formatted="false">משפר תמונות עם דחיסה מתונה (איכות 40-60%), מאזן חדות וחלקות.</string>
-    <string name="model_jpeg_60_80" formatted="false">מחדד תמונות עם דחיסה קלה (איכות 60-80%) כדי לשפר פרטים ומרקמים עדינים.</string>
-    <string name="model_jpeg_80_100" formatted="false">משפר מעט תמונות כמעט ללא אובדן (איכות 80-100%) תוך שמירה על מראה ופרטים טבעיים.</string>
+    <string name="model_jpeg_0_20" formatted="false">מייעל תמונות עם חפצי דחיסה גבוהים מאוד (איכות 0–20%) לשיפור הבהירות.</string>
+    <string name="model_jpeg_20_40" formatted="false">משפר תמונות עם חפצי דחיסה גבוהים (איכות 20–40%), שחזור פרטים והפחתת רעש.</string>
+    <string name="model_jpeg_40_60" formatted="false">משפר תמונות עם דחיסה מתונה (איכות 40–60%), מאזן חדות וחלקות.</string>
+    <string name="model_jpeg_60_80" formatted="false">מחדד תמונות עם דחיסה קלה (איכות 60–80%) כדי לשפר פרטים ומרקמים עדינים.</string>
+    <string name="model_jpeg_80_100" formatted="false">משפר מעט תמונות כמעט ללא אובדן (איכות 80–100%) תוך שמירה על מראה ופרטים טבעיים.</string>
     <string name="model_spongecolor_lite">צביעה פשוטה ומהירה, קריקטורות, לא אידיאלי</string>
     <string name="model_deblr">מפחית מעט את טשטוש התמונה, משפר את החדות מבלי להכניס חפצים.</string>
     <string name="processing_channel">פעולות ארוכות טווח</string>
     <string name="processing_image">מעבד תמונה</string>
     <string name="processing">עיבוד</string>
-    <string name="model_artifacts_jpg_0_20">מסיר חפצי דחיסה כבדים של JPEG בתמונות באיכות נמוכה מאוד (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">מפחית חפצי JPEG חזקים בתמונות דחוסות מאוד (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">מנקה חפצי JPEG מתונים תוך שמירה על פרטי התמונה (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">מחדד חפצי JPEG קלים בתמונות באיכות גבוהה למדי (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">מפחית בעדינות חפצי JPEG קלים בתמונות כמעט ללא אובדן (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">מסיר חפצי דחיסה כבדים של JPEG בתמונות באיכות נמוכה מאוד (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">מפחית חפצי JPEG חזקים בתמונות דחוסות מאוד (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">מנקה חפצי JPEG מתונים תוך שמירה על פרטי התמונה (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">מחדד חפצי JPEG קלים בתמונות באיכות גבוהה למדי (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">מפחית בעדינות חפצי JPEG קלים בתמונות כמעט ללא אובדן (80–100%).</string>
     <string name="model_redetail_v2">משפר פרטים ומרקמים עדינים, משפר את החדות הנתפסת ללא חפצים כבדים.</string>
     <string name="processing_finished">העיבוד הסתיים</string>
     <string name="processing_failed">העיבוד נכשל</string>
@@ -1998,10 +1998,9 @@
     <string name="horizontal_border_thickness">עובי גבול אופקי</string>
     <string name="vertical_border_thickness">עובי גבול אנכי</string>
     <plurals name="color_count">
-        <item quantity="one">%1$s צבעים</item>
+        <item quantity="one">%1$s צבע</item>
         <item quantity="two">%1$s צבעים</item>
         <item quantity="other">%1$s צבעים</item>
-        <item quantity="many">%1$s צבעים</item>
     </plurals>
     <string name="current_model_not_chunkable">הדגם הנוכחי אינו תומך ב-chunking, התמונה תעובד במידות מקוריות, הדבר עלול לגרום לצריכת זיכרון גבוהה ולבעיות במכשירים מתקדמים</string>
     <string name="chunking_disabled">Chunking מושבת, התמונה תעובד במידות מקוריות, זה עלול לגרום לצריכת זיכרון גבוהה ולבעיות במכשירים מתקדמים אך עשוי לתת תוצאות טובות יותר בהסקת מסקנות</string>
@@ -2348,7 +2347,7 @@
     <string name="new_shader">הצללה חדשה</string>
     <string name="shader_file">קובץ Shader</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d פרמטרים</string>
+    <string name="shader_params_count">פרמטרים: %1$d</string>
     <string name="shader_source">מקור Shader</string>
     <string name="shader_main_body_info">כתוב רק את גוף ה- void main(). השתמש ב-textureCoordinate עבור קואורדינטות UV ו-inputImageTexture בתור דגימת המקור.</string>
     <string name="shader_helper_code">פונקציות</string>
@@ -3248,7 +3247,7 @@
     <string name="data_saved">הנתונים נשמרו</string>
     <string name="top_format">פורמט עליון</string>
     <string name="tools_used">כלים בשימוש</string>
-    <string name="tool_usage_subtitle">%1$d נפתח • %2$s</string>
+    <string name="tool_usage_subtitle">מספר פתיחות: %1$d • %2$s</string>
     <string name="no_usage_statistics">אין עדיין סטטיסטיקות שימוש</string>
     <string name="no_usage_statistics_sub">פתחו כמה כלים והם יופיעו כאן אוטומטית</string>
     <string name="usage_statistics_info">סטטיסטיקת השימוש שלך מאוחסנת רק באופן מקומי במכשיר שלך. ImageToolbox משתמש בהם רק כדי להציג את הפעילות האישית שלך, הכלים המועדפים ותובנות הנתונים השמורים</string>
@@ -3792,9 +3791,9 @@
     <string name="select_all_except_best">בחר הכל מלבד מומלץ</string>
     <string name="no_duplicates_found">לא נמצאו כפילויות</string>
     <string name="no_duplicates_found_sub">נסה להוסיף עוד תמונות או להגביר את רגישות הדמיון</string>
-    <string name="duplicate_analysis_errors">לא ניתן היה לקרוא %1$d תמונות</string>
+    <string name="duplicate_analysis_errors">תמונות בלתי קריאות: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s ניתן לתביעה חוזרת</string>
-    <string name="duplicate_groups_summary">%1$d קבוצות • %2$s ניתנות לתביעה חוזרת</string>
+    <string name="duplicate_groups_summary">קבוצות: %1$d • ניתן לפנות %2$s</string>
     <string name="duplicate_selected_summary">%1$d נבחרו • %2$s</string>
     <string name="confirm_duplicate_deletion_text">לא ניתן לבטל זאת. ייתכן ש-Android יבקש ממך לאשר את המחיקה בתיבת דו-שיח של מערכת.</string>
     <string name="not_found">לא נמצא</string>
@@ -4031,8 +4030,8 @@
     <string name="exif_preset_privacy">פְּרָטִיוּת</string>
     <string name="exif_preset_location_only">מיקום בלבד</string>
     <string name="exif_preset_keep_date_copyright">שמור על תאריכים וזכויות יוצרים</string>
-    <string name="exif_tags_selected">%1$s • %2$d תגים</string>
-    <string name="exif_tag_count">%1$d תגים</string>
+    <string name="exif_tags_selected">%1$s • מספר תגים: %2$d</string>
+    <string name="exif_tag_count">מספר תגים: %1$d</string>
     <string name="duplicate_scan_mode">מצב סריקה</string>
     <string name="duplicate_scan_exact_only">עותקים מדויקים בלבד</string>
     <string name="duplicate_scan_exact_and_similar">מדוייק ודומה</string>
@@ -4949,7 +4948,7 @@
     <string name="gmic_filter_blocks_3d">בלוקים תלת מימדיים</string>
     <string name="gmic_commands_info">פקודות ופרמטרים</string>
     <string name="gmic_commands_title">פקודות</string>
-    <string name="gmic_commands_count">%1$s · %2$d פקודות</string>
+    <string name="gmic_commands_count">%1$s · פקודות: %2$d</string>
     <string name="gmic_parameters">פרמטרים</string>
     <string name="gmic_default_value">ברירת מחדל: %1$s</string>
     <string name="gmic_value_range">טווח: %1$s…%2$s</string>
@@ -5167,7 +5166,7 @@
     <string name="compression_level">רמת דחיסה</string>
     <string name="archive_contents">תוכן ארכיון</string>
     <string name="archive_contents_sub">הצג ובחר קבצים לחילוץ</string>
-    <string name="archive_files_selected">נבחרו %1$d מתוך %2$d קבצים</string>
+    <string name="archive_files_selected">קבצים שנבחרו: %1$d מתוך %2$d</string>
     <string name="archive_contains_no_files">הארכיון אינו מכיל קבצים</string>
     <string name="archive_contents_load_failed">לא ניתן היה לקרוא את תוכן הארכיון</string>
     <string name="select_all">בחר הכל</string>
@@ -5239,7 +5238,7 @@
     <string name="template_filters_count">מסננים: %1$d</string>
     <string name="template_copy_name">%1$s העתק</string>
     <string name="delete_templates">מחק תבניות</string>
-    <string name="delete_templates_warning">למחוק את %1$d התבניות שנבחרו? לא ניתן לבטל זאת.</string>
+    <string name="delete_templates_warning">האם למחוק את התבניות שנבחרו (%1$d)? לא ניתן לבטל זאת.</string>
     <string name="fractal_generation">פרקטלים</string>
     <string name="fractal_generation_sub">צור ושמור תמונות פרקטליות</string>
     <string name="search_keywords_fractal_generation">פרקטל מנדלברוט יוליה בוערת ספינה טריקורן רב קרן מולטי קרן סלטיק באפלו פניקס נובה ניוטון מגנט ליאפונוב סיירפינסקי מנדלבולב מנדלבוקס מנגר קווטרניון 3D מחולל זום עמוק אינסופי</string>
@@ -5400,7 +5399,7 @@
     <string name="fractal_formula_alpha_mandelbrot">אלפא מנדלברוט</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">אלפא מנדלברוט יוליה</string>
     <string name="fractal_formula_mandelbrot_sine">מנדלברוט סינוס</string>
-    <string name="fractal_formula_julia_sine">של ג\'וליה</string>
+    <string name="fractal_formula_julia_sine">ג\'וליה sin</string>
     <string name="fractal_formula_spider">עַכָּבִישׁ</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">למדה</string>
@@ -5409,8 +5408,8 @@
     <string name="fractal_formula_barnsley_iii">בארנסלי השלישי</string>
     <string name="fractal_formula_mandelbrot_cosine">מנדלברוט קוסינוס</string>
     <string name="fractal_formula_julia_cosine">ג\'וליה קוסינוס</string>
-    <string name="fractal_formula_mandelbrot_sinh">מנדלברוט נולד</string>
-    <string name="fractal_formula_julia_sinh">יוליה נולדה</string>
+    <string name="fractal_formula_mandelbrot_sinh">מנדלברוט sinh</string>
+    <string name="fractal_formula_julia_sinh">ג\'וליה sinh</string>
     <string name="fractal_formula_feather">נוֹצָה</string>
     <string name="fractal_formula_cactus">קַקטוּס</string>
     <string name="fractal_formula_zubieta">לְגַשֵׁר</string>
@@ -5693,18 +5692,18 @@
     <string name="gallery_category_sunset">שְׁקִיעַת הַשֶׁמֶשׁ</string>
     <string name="gallery_search_auto">חיפוש תמונות סמנטי</string>
     <string name="gallery_search_auto_sub">מצא תמונות לפי מה שיש בהן ועיין בקטגוריות אוטומטיות בגלריה ובבורר המוטבע. ההגדרה הראשונה דורשת הורדה של כ-227 מגה-בייט.</string>
-    <string name="gallery_search_queued">מחכה להכין תמונות...</string>
-    <string name="gallery_search_update_queued">ממתין לעדכון חיפוש התמונות...</string>
+    <string name="gallery_search_queued">מחכה להכין תמונות…</string>
+    <string name="gallery_search_update_queued">ממתין לעדכון חיפוש התמונות…</string>
     <string name="gallery_search_permission">אפשר גישה לתמונות לחיפוש סמנטי</string>
     <string name="gallery_search_contents">חיפוש תמונות סמנטי</string>
     <string name="gallery_search_settings">הגדרות חיפוש</string>
     <string name="gallery_search_download_hint">חיפוש תוכן תמונה דורש הורדה חד פעמית של כ-227 מגה-בייט.</string>
     <string name="gallery_search_description">מצא תמונות לפי מה שיש בהן ועיין בקטגוריות אוטומטיות. חיפוש שם קובץ תמיד עובד.</string>
     <string name="gallery_search_hint">שם קובץ או תיאור</string>
-    <string name="gallery_search_downloading">מוריד קבצים לניתוח תמונות...</string>
+    <string name="gallery_search_downloading">מוריד קבצים לניתוח תמונות…</string>
     <string name="gallery_search_indexing">מכין תמונות: %1$d מתוך %2$d</string>
     <string name="gallery_search_indexed">תמונות שהוכנו: %1$d</string>
-    <string name="gallery_search_searching">מחפש תוכן תמונה...</string>
+    <string name="gallery_search_searching">מחפש תוכן תמונה…</string>
     <string name="gallery_search_clear">מחק נתוני חיפוש</string>
     <string name="gallery_search_clear_description">לכבות את חיפוש התמונות הסמנטי ולמחוק את הקבצים שהורדו ונתוני החיפוש השמורים שלו? התמונות, הקטגוריות והגדרות הסף שלך יישמרו. חיפוש שם קובץ עדיין יעבוד.</string>
     <string name="snap_to_grid">הצמד לרשת</string>
@@ -5850,7 +5849,7 @@
     <string name="help_tip_multi_frame_fusion_title">מיזוג חשיפות, מיקוד ותנועה</string>
     <string name="help_tip_multi_frame_fusion_subtitle">שלב פרץ לתוך היתוך חשיפה, ערימת פוקוס, דה-noising או שבילי אור</string>
     <string name="help_tip_multi_frame_fusion_page_title">הכן סדרה תואמת</string>
-    <string name="help_tip_multi_frame_fusion_description">Multi-frame Fusion משלב 2-12 תצלומים של אותה סצנה. מצב חשיפה מאזן פריימים חשופים אחרת, פוקוס בוחר אזורים חדים, חציון מדכא פרטים משתנים, ומצבי תנועה יוצרים אפקטים של חשיפה ארוכה או עקבות.</string>
+    <string name="help_tip_multi_frame_fusion_description">Multi-frame Fusion משלב 2–12 תצלומים של אותה סצנה. מצב חשיפה מאזן פריימים חשופים אחרת, פוקוס בוחר אזורים חדים, חציון מדכא פרטים משתנים, ומצבי תנועה יוצרים אפקטים של חשיפה ארוכה או עקבות.</string>
     <string name="help_tip_multi_frame_fusion_step_1">בחר תמונות עם מסגור דומה. שמור על המצלמה יציבה; קשה ליישר שינויים גדולים בנקודת מבט ופרלקסה.</string>
     <string name="help_tip_multi_frame_fusion_step_2">אפשר יישור עבור הזזות מצלמה קטנות. חיתוך לחפיפה מסיר גבולות שאינם משותפים לכל המסגרות המיושרות.</string>
     <string name="help_tip_multi_frame_fusion_step_3">בחר את המצב עבור סדרת המקור: סוגריים של חשיפה, הוסט מיקוד, פרץ יציב או אורות נעים זקוקים לעיבוד שונה.</string>
@@ -6651,7 +6650,7 @@
     <string name="help_tip_setting_auto_pin_clipboard_only_clip_step_1">הפעל תחילה הצמדה אוטומטית ולאחר מכן הפעל רק קליפ.</string>
     <string name="help_tip_setting_auto_pin_clipboard_only_clip_step_2">השתמש בו כאשר תוצאת הלוח מספיקה; השבת אותו לפני השמירה אם אתה צריך קובץ תמונה קבוע בתיקיית הפלט.</string>
     <string name="help_tip_setting_vibration_strength_description">חוזק Haptic מתאים את משוב הרטט של האפליקציה היכן שהוא נתמך.</string>
-    <string name="help_tip_setting_vibration_strength_step_1">הזז עוצמת רטט בטווח 0-2; אפס משבית את משוב האפליקציה.</string>
+    <string name="help_tip_setting_vibration_strength_step_1">הזז עוצמת רטט בטווח 0–2; אפס משבית את משוב האפליקציה.</string>
     <string name="help_tip_setting_vibration_strength_step_2">נסה פקד שמייצר הפטיקה והתאם את החוזק עבור המכשיר שלך. הגבלות מערכת או מכשיר עדיין עשויות למנוע רטט.</string>
     <string name="help_tip_setting_brightness_enforcement_description">אכיפת בהירות נבחרת לכל כלי במקום להיות מחוון בהירות גלובלי.</string>
     <string name="help_tip_setting_brightness_enforcement_step_1">פתח את אכיפת הבהירות ובחר את הכלים שצריכים להשתמש בבהירות אכיפה.</string>
@@ -7998,7 +7997,7 @@
     <string name="help_tip_format_jpeg_title">JPEG / JPG</string>
     <string name="help_tip_format_jpeg_subtitle">תמונות תואמות עם דחיסה אובדנית מתכווננת</string>
     <string name="help_tip_format_jpeg_description">JPEG ו-JPG הם שתי הרחבות לאותו פורמט. זה מתאים לצילומים ולמעברי צבע חלקים, אבל דחיסה מאבדת יכולה להוסיף בלוקים והילות סביב טקסט וקצוות חדים. ל-JPEG אין ערוץ אלפא: אזורים שקופים מקבלים את צבע הרקע המוגדר. Image Toolbox יכול להעתיק מטא נתונים נתמכים של EXIF כאשר שמירת מטא נתונים מופעלת; גודל הקובץ תלוי גם במידות ובמטא נתונים, לא רק באיכות.</string>
-    <string name="help_tip_format_jpeg_step_1">השתמש באיכות 0-100 כדי לאזן בין גודל וחפצים גלויים. ערך של 100 אינו משחזר פרטים שכבר אבדו ב-JPEG המקור.</string>
+    <string name="help_tip_format_jpeg_step_1">השתמש באיכות 0–100 כדי לאזן בין גודל וחפצים גלויים. ערך של 100 אינו משחזר פרטים שכבר אבדו ב-JPEG המקור.</string>
     <string name="help_tip_format_jpeg_step_2">בחר את צבע הרקע לפני ייצוא תמונות שקופות. השתמש ב-PNG או ב-WebP אם צריך להישאר שקיפות.</string>
     <string name="help_tip_format_jpeg_step_3">הימנע מהצלות חוזרות ונשנות עם אובדן. שמור על מקור והשווה את התמונה המיוצאת בגודל התצוגה המיועד לה.</string>
     <string name="help_tip_format_mozjpeg_title">MozJPEG</string>
@@ -8021,61 +8020,61 @@
     <string name="help_tip_format_png_step_3">השתמש בכלי APNG להנפשה; ייצוא PNG רגיל שומר תמונה סטטית.</string>
     <string name="help_tip_format_png_lossy_title">PNG Lossy</string>
     <string name="help_tip_format_png_lossy_subtitle">הפחת צבעים לפני כתיבת PNG</string>
-    <string name="help_tip_format_png_lossy_description">PNG Lossy יוצר PNG רגיל אך קודם כל מפחית את צבעי התמונה. מיכל ה-PNG עצמו נשאר ללא אובדן; הקוונטיזציה של הפלטה הקודמת משנה פיקסלים. לעתים קרובות זה עוזר לאיורים ולגרפיקה פשוטה, בעוד שתמונות והדרגות חלקות עלולים לפתח פסים או תנודות. האפליקציה חושפת מגבלת צבע של 2-1024 ומאמץ דחיסה 0-9. שקיפות נתמכת, אך בדוק קצוות רכים לאחר קוונטיזציה.</string>
+    <string name="help_tip_format_png_lossy_description">PNG Lossy יוצר PNG רגיל אך קודם כל מפחית את צבעי התמונה. מיכל ה-PNG עצמו נשאר ללא אובדן; הקוונטיזציה של הפלטה הקודמת משנה פיקסלים. לעתים קרובות זה עוזר לאיורים ולגרפיקה פשוטה, בעוד שתמונות והדרגות חלקות עלולים לפתח פסים או תנודות. האפליקציה חושפת מגבלת צבע של 2–1024 ומאמץ דחיסה 0–9. שקיפות נתמכת, אך בדוק קצוות רכים לאחר קוונטיזציה.</string>
     <string name="help_tip_format_png_lossy_step_1">הורד את מגבלת הצבע בהדרגה והשווה מעברי צבע, צללים וקצוות שקופים.</string>
     <string name="help_tip_format_png_lossy_step_2">מאמץ הדחיסה משנה את עבודת הקידוד, לא את מספר הצבעים. מאמץ גבוה יותר אינו משחזר פרטים כמותיים.</string>
     <string name="help_tip_format_png_lossy_step_3">בחר PNG Lossless כאשר הצבעים המדויקים חשובים, או השווה את ImageQuant לגישה אחרת להפחתת צבע.</string>
     <string name="help_tip_format_oxipng_title">OxiPNG</string>
     <string name="help_tip_format_oxipng_subtitle">מטב את דחיסת PNG ללא הפחתת פלטות</string>
-    <string name="help_tip_format_oxipng_description">OxiPNG כותב PNG באמצעות מייעל ללא הפסדים. זה שימושי עבור צילומי מסך, סמלים וגרפיקה כאשר אתה רוצה פלט קטן יותר מבלי להשליך בכוונה מידע פיקסל. מאמץ 0-6 שולט בעבודת האופטימיזציה; הגדרות גבוהות יותר יכולות להיות איטיות יותר ואינן מבטיחות קובץ קטן יותר עבור כל תמונה. אלפא נתמך וניתן לשמור על EXIF נתמך. הפלט הוא עדיין PNG סטנדרטי.</string>
+    <string name="help_tip_format_oxipng_description">OxiPNG כותב PNG באמצעות מייעל ללא הפסדים. זה שימושי עבור צילומי מסך, סמלים וגרפיקה כאשר אתה רוצה פלט קטן יותר מבלי להשליך בכוונה מידע פיקסל. מאמץ 0–6 שולט בעבודת האופטימיזציה; הגדרות גבוהות יותר יכולות להיות איטיות יותר ואינן מבטיחות קובץ קטן יותר עבור כל תמונה. אלפא נתמך וניתן לשמור על EXIF נתמך. הפלט הוא עדיין PNG סטנדרטי.</string>
     <string name="help_tip_format_oxipng_step_1">התחל במאמץ מתון והשווה את גודל הקובץ בפועל לפני בחירת ההגדרה האיטית ביותר.</string>
     <string name="help_tip_format_oxipng_step_2">השתמש ב-PNG Lossy או ImageQuant רק אם הקטנת צבעים מקובלת; OxiPNG משרת מטרה אחרת.</string>
     <string name="help_tip_format_oxipng_step_3">בדוק את אפשרויות המטא נתונים והרקע של האפליקציה מכיוון שאלו יכולות לשנות את הקובץ הסופי ללא תלות בדחיסה.</string>
     <string name="help_tip_format_imagequant_title">ImageQuant</string>
     <string name="help_tip_format_imagequant_subtitle">אופטימיזציה של פלטת PNG עם בקרות איכות ומהירות</string>
-    <string name="help_tip_format_imagequant_description">ImageQuant מפחית צבעים ושומר את התוצאה כ-PNG. שלא כמו אופטימיזציה של PNG ללא הפסדים, הפחתת לוח הצבעים יכולה לשנות פיקסלים. זה שימושי עבור איורים, נכסי ממשק משתמש וגרפיקה שקופה; תמונות והדרגות עדינות דורשות בדיקה מעמיקה יותר. הפקדים כוללים איכות 0-100, מהירות 1-10 וצבעים מקסימליים. קידוד מהיר יותר יכול להשקיע פחות זמן במציאת פלטה טובה. ניתן להעתיק מטא נתונים נתמכים בנפרד.</string>
+    <string name="help_tip_format_imagequant_description">ImageQuant מפחית צבעים ושומר את התוצאה כ-PNG. שלא כמו אופטימיזציה של PNG ללא הפסדים, הפחתת לוח הצבעים יכולה לשנות פיקסלים. זה שימושי עבור איורים, נכסי ממשק משתמש וגרפיקה שקופה; תמונות והדרגות עדינות דורשות בדיקה מעמיקה יותר. הפקדים כוללים איכות 0–100, מהירות 1–10 וצבעים מקסימליים. קידוד מהיר יותר יכול להשקיע פחות זמן במציאת פלטה טובה. ניתן להעתיק מטא נתונים נתמכים בנפרד.</string>
     <string name="help_tip_format_imagequant_step_1">איזון איכות ומקסימום צבעים יחד; פלטה מגבילה יכולה להגביל את התוצאה אפילו בהגדרה איכותית.</string>
     <string name="help_tip_format_imagequant_step_2">השווה קווי מתאר שקופים והדרגות על רקע בהיר וכהה כאחד.</string>
     <string name="help_tip_format_imagequant_step_3">בחר PNG Lossless או OxiPNG עבור פלט של פיקסלים מדויק, ושמור את המקור לפני הכימות.</string>
     <string name="help_tip_format_webp_title">WebP Lossy / Lossless</string>
     <string name="help_tip_format_webp_subtitle">תמונות סטטיות קומפקטיות, אלפא וזרימת עבודה נפרדת של אנימציה</string>
-    <string name="help_tip_format_webp_description">WebP תומך הן בתמונות אובדות והן בתמונות ללא אובדן עם שקיפות. Lossy WebP משתמש באיכות 0-100 כדי להחליף פרטים בגודל. במצב Lossless, הפקד 0-100 הוא מאמץ דחיסה: פיקסלים נשארים ללא אובדן ועבודה נוספת עשויה להקטין את הגודל. ניתן לשמור EXIF נתמך. המרת פורמט רגיל כותבת WebP סטטי; כלי WebP יוצרים, מחלצים, ממזגים וממירים אנימציות עם תזמון פריימים ובקרות לולאה.</string>
+    <string name="help_tip_format_webp_description">WebP תומך הן בתמונות אובדות והן בתמונות ללא אובדן עם שקיפות. Lossy WebP משתמש באיכות 0–100 כדי להחליף פרטים בגודל. במצב Lossless, הפקד 0–100 הוא מאמץ דחיסה: פיקסלים נשארים ללא אובדן ועבודה נוספת עשויה להקטין את הגודל. ניתן לשמור EXIF נתמך. המרת פורמט רגיל כותבת WebP סטטי; כלי WebP יוצרים, מחלצים, ממזגים וממירים אנימציות עם תזמון פריימים ובקרות לולאה.</string>
     <string name="help_tip_format_webp_step_1">השתמש ב-Lossless עבור נכסים שקופים חדים והשווה את Lossy עבור תמונות או תצוגות מקדימות קטנות יותר.</string>
     <string name="help_tip_format_webp_step_2">בדוק קצוות שקופים חלקית לאחר הייצוא והשבת את מילוי הרקע כאשר אלפא חייב להישאר.</string>
     <string name="help_tip_format_webp_step_3">השתמש בכלי WebP עבור תמונות נעות; המרת מסגרת מוצגת עם כלי סטטי אינה משמרת את האנימציה המלאה.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">דחיסה מודרנית עם בקרות כרומה ומאמץ</string>
-    <string name="help_tip_format_avif_description">האפשרויות AV1 יוצרות תמונות ‎.avif במצב חסר אובדן או אבדן. הם תומכים בשקיפות ובשמירה של מטא נתונים נתמכים. איכות הפסד נעה בין 1 ל-100; מאמץ 0–2 שולט בעבודת הקידוד. הגדרות Chroma משפיעות על פרטי הצבע: 4:2:0 הוא קומפקטי, 4:4:4 שומר על מידע צבע מרחבי יותר, ומונוכרום מסיר צבע. קידוד תוכן מסך זמין עבור AV1. התמיכה בפורמטים מודרניים משתנה בין אפליקציות המקבלות.</string>
+    <string name="help_tip_format_avif_description">האפשרויות AV1 יוצרות תמונות ‎.avif במצב חסר אובדן או אבדן. הם תומכים בשקיפות ובשמירה של מטא נתונים נתמכים. איכות הפסד נעה בין 1 ל-100; מאמץ 0–3 שולט בעבודת הקידוד. הגדרות Chroma משפיעות על פרטי הצבע: 4:2:0 הוא קומפקטי, 4:4:4 שומר על מידע צבע מרחבי יותר, ומונוכרום מסיר צבע. קידוד תוכן מסך זמין עבור AV1. התמיכה בפורמטים מודרניים משתנה בין אפליקציות המקבלות.</string>
     <string name="help_tip_format_avif_step_1">השווה 4:4:4 עבור טקסט צבעוני וקצוות ממשק משתמש חדים; בדוק את התוצאה במקום לבחור לפי איכות בלבד.</string>
     <string name="help_tip_format_avif_step_2">לעבודה עם פיקסלים מדויקים, בחר Lossless ובמצב chroma מתאים; תת-דגימת כרומה יכולה להשליך את פרטי הצבע.</string>
     <string name="help_tip_format_avif_step_3">פתח דוגמה באפליקציית היעד לפני המרת אצווה גדולה, במיוחד בעת שימוש בהגדרות אלפא או כרומה חריגות.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">קידוד AVIF חלופי עם תאימות מוגבלת</string>
-    <string name="help_tip_format_av2_description">אפשרויות AV2 משתמשות ב-codec אחר בתוך מיכל .avif. ההרחבה לבדה לא הופכת אותם לתואמים למפענחי AV1. זמינים מצבי אובדן וחסרי אובדן, עם אלפא וטיפול במטא נתונים נתמך. איכות 1-100, מאמץ 0-2 ובקרות כרומה נחשפות. מתג קידוד תוכן המסך AV1 אינו חל על AV2. בחר במצב זה כאשר תוכל לאמת את המפענח המקבל.</string>
+    <string name="help_tip_format_av2_description">אפשרויות AV2 משתמשות ב-codec אחר בתוך מיכל .avif. ההרחבה לבדה לא הופכת אותם לתואמים למפענחי AV1. זמינים מצבי אובדן וחסרי אובדן, עם אלפא וטיפול במטא נתונים נתמך. איכות 1–100, מאמץ 0–3 ובקרות כרומה נחשפות. מתג קידוד תוכן המסך AV1 אינו חל על AV2. בחר במצב זה כאשר תוכל לאמת את המפענח המקבל.</string>
     <string name="help_tip_format_av2_step_1">בדוק קובץ AV2 מיוצא אחד ביעד בפועל; השמעה מוצלחת של AVIF/AV1 אינה מבססת תמיכה ב-AV2.</string>
     <string name="help_tip_format_av2_step_2">השווה גודל, זמן קידוד ופרטי קצה עם AV1 באותם ממדים.</string>
     <string name="help_tip_format_av2_step_3">שמור עותק AV1, JPEG או PNG עבור נמענים שהתוכנה שלהם לא יכולה לפענח את AV2.</string>
     <string name="help_tip_format_heic_title">HEIC / HEIF</string>
     <string name="help_tip_format_heic_subtitle">תמונות HEVC עם בחירות חסרות אובדן והפסד</string>
-    <string name="help_tip_format_heic_description">HEIF היא משפחת מכולות; אפשרויות ה-HEIC וה-HEIF של האפליקציה משתמשות שתיהן בקידוד HEVC והן שונות בהרחבה ובסוג MIME. איכות הפסד היא 0-100. Chroma 4:2:0, 4:2:2 ו-4:4:4, קידוד תוכן מסך ואפשרות ללא הפסדים של GBR זמינים. ניתן לטפל באלפא וב-EXIF נתמך, אך התאימות תלויה במפענח ובפרופיל. פעולת Codec ללא הפסדים ושימור פיקסלים RGB אינם ניתנים להחלפה כאשר מתרחשת המרת צבע או תת-דגימת צבעים.</string>
+    <string name="help_tip_format_heic_description">HEIF היא משפחת מכולות; אפשרויות ה-HEIC וה-HEIF של האפליקציה משתמשות שתיהן בקידוד HEVC והן שונות בהרחבה ובסוג MIME. איכות הפסד היא 0–100. Chroma 4:2:0, 4:2:2 ו-4:4:4, קידוד תוכן מסך ואפשרות ללא הפסדים של GBR זמינים. ניתן לטפל באלפא וב-EXIF נתמך, אך התאימות תלויה במפענח ובפרופיל. פעולת Codec ללא הפסדים ושימור פיקסלים RGB אינם ניתנים להחלפה כאשר מתרחשת המרת צבע או תת-דגימת צבעים.</string>
     <string name="help_tip_format_heic_step_1">השתמש ב-4:4:4 לקבלת פרטים צבעוניים חדים והשווה את התמיכה של אפליקציית היעד.</string>
     <string name="help_tip_format_heic_step_2">לשימור פיקסל RGB, סקור את אפשרות GBR ללא הפסדים ואמת את התוצאה המיוצאת במקום להסתמך רק על התווית Lossless.</string>
     <string name="help_tip_format_heic_step_3">השתמש ב-HEIC או HEIF בהתאם לדרישות האפליקציה המקבלת; שינוי סיומת שם הקובץ אינו משנה את ה-codec.</string>
     <string name="help_tip_format_vvc_title">VVC / H.266</string>
     <string name="help_tip_format_vvc_subtitle">HEIF מקודד VVC עם עומק סיביות לבחירה</string>
-    <string name="help_tip_format_vvc_description">אפשרויות VVC שומרות תמונות מקודדות H.266 בקבצי .heif. האפליקציה מזהה גם זרמי VVC גולמיים נתמכים ביבוא. הפלט יכול להיות חסר אובדן; איכות הפסד היא 1-100. אפשרויות Chroma כוללות מונוכרום, 4:2:0, 4:2:2 ו-4:4:4, עם קידוד של 8, 10 או 12 סיביות. עומק סיביות גבוה יותר אינו משחזר דיוק שחסר במקור. מטא נתונים ואלפא נתמכים תלויים בנתיב הקידוד שנבחר ובתוכנת הקבלה.</string>
+    <string name="help_tip_format_vvc_description">אפשרויות VVC שומרות תמונות מקודדות H.266 בקבצי .heif. האפליקציה מזהה גם זרמי VVC גולמיים נתמכים ביבוא. הפלט יכול להיות חסר אובדן; איכות הפסד היא 1–100. אפשרויות Chroma כוללות מונוכרום, 4:2:0, 4:2:2 ו-4:4:4, עם קידוד של 8, 10 או 12 סיביות. עומק סיביות גבוה יותר אינו משחזר דיוק שחסר במקור. מטא נתונים ואלפא נתמכים תלויים בנתיב הקידוד שנבחר ובתוכנת הקבלה.</string>
     <string name="help_tip_format_vvc_step_1">אשר שהיעד תומך ב-VVC בתוך HEIF; תמיכת HEIC רגילה אינה מספקת.</string>
     <string name="help_tip_format_vvc_step_2">השתמש במונוכרום רק כאשר צבע מיותר, והשווה 4:4:4 עבור קצוות צבעוניים עדינים.</string>
     <string name="help_tip_format_vvc_step_3">שמור עותק תואם רחב ובדוק את עומק הסיביות הנבחר לפני ייצוא אצווה גדולה.</string>
     <string name="help_tip_format_jxl_title">JPEG XL / JXL</string>
     <string name="help_tip_format_jxl_subtitle">פיקסלים ללא אובדן, תמונות אובדות, אנימציה ושחזור JPEG</string>
-    <string name="help_tip_format_jxl_description">אפשרויות JXL משתמשות ב-libjxl כדי לכתוב JPEG XL באיכות 1-100 במצב הפסד, מאמץ 1-10 ומהירות פענוח 0-4. מהירות פענוח גבוהה יותר מבקשת מהמקודד להעדיף פענוח קל יותר; זה נפרד ממאמץ הקידוד. ערוצים יכולים להיות RGBA, RGB או מונוכרום. ניתן לשמור מטא נתונים נתמכים. כלי JXL תומכים גם בהנפשות ובדחיסה מחדש של JPEG הפיכה. המרה סטטית רגילה אינה שומרת אנימציה שלמה.</string>
+    <string name="help_tip_format_jxl_description">אפשרויות JXL משתמשות ב-libjxl כדי לכתוב JPEG XL באיכות 1–100 במצב הפסד, מאמץ 1–10 ומהירות פענוח 0–4. מהירות פענוח גבוהה יותר מבקשת מהמקודד להעדיף פענוח קל יותר; זה נפרד ממאמץ הקידוד. ערוצים יכולים להיות RGBA, RGB או מונוכרום. ניתן לשמור מטא נתונים נתמכים. כלי JXL תומכים גם בהנפשות ובדחיסה מחדש של JPEG הפיכה. המרה סטטית רגילה אינה שומרת אנימציה שלמה.</string>
     <string name="help_tip_format_jxl_step_1">השתמש ב-RGBA כדי לשמור על שקיפות. RGB ומונוכרום מסירים אלפא, ומונוכרום מסיר גם צבע.</string>
     <string name="help_tip_format_jxl_step_2">השתמש ב-JPEG ל-JXL בכלי JXL כדי לשמר נתוני שחזור של JPEG. רק קבצים עם נתונים אלה יכולים לשחזר את ה-JPEG בתים המקוריים.</string>
     <string name="help_tip_format_jxl_step_3">השתמש בכלי JXL לתזמון פריים, ספירת לולאות, חילוץ ומיזוג; שמור עותק תואם עבור אפליקציות ללא תמיכה ב-JPEG XL.</string>
     <string name="help_tip_format_jixel_title">ג\'יקסל</string>
     <string name="help_tip_format_jixel_subtitle">מקודד JXL חלופי עם שישה מצבי מהירות ומפות HDR</string>
-    <string name="help_tip_format_jixel_description">Jixel מייצרת קובצי jxl סטנדרטיים באמצעות מקודד אחר. Lossless משמר פיקסלים מקודדים ואלפא; Lossy משתמש באיכות 1-100. שישה מצבים זמינים: המהיר ביותר, מהיר במיוחד, מהיר, בינוני, איטי בינוני ואיטי. הבחירות הקיימות מהירה ואיטיות שומרות על משמעותן. ב-Android 14+, המקודד שומר על מפת סיביות מצורפת HDR של מפת סיביות במיכל ה-JXL.</string>
+    <string name="help_tip_format_jixel_description">Jixel מייצרת קובצי jxl סטנדרטיים באמצעות מקודד אחר. Lossless משמר פיקסלים מקודדים ואלפא; Lossy משתמש באיכות 1–100. שישה מצבים זמינים: המהיר ביותר, מהיר במיוחד, מהיר, בינוני, איטי בינוני ואיטי. הבחירות הקיימות מהירה ואיטיות שומרות על משמעותן. ב-Android 14+, המקודד שומר על מפת סיביות מצורפת HDR של מפת סיביות במיכל ה-JXL.</string>
     <string name="help_tip_format_jixel_step_1">מאמץ 1 הוא מהיר, 2 איטי, 3 מהיר במיוחד, 4 המהיר ביותר, 5 בינוני ו-6 בינוני איטי. השווה את זמן הקידוד בפועל וגודל הקובץ; ערך גדול יותר לא תמיד אומר קידוד איטי יותר.</string>
     <string name="help_tip_format_jixel_step_2">בחר Lossless כדי לשמור על פיקסלים מקודדים, או כוונן את האיכות במצב Lossy עבור תמונות קטנות יותר. בחר את מצב הדחיסה במפורש במקום להסתמך על ערך איכות של 100.</string>
     <string name="help_tip_format_jixel_step_3">באנדרואיד 14 ואילך, שינוי גודל נתמך יכול להעביר את מפת הרווח המצורפת לייצוא. בדוק את הקובץ השמור במציג תומך HDR.</string>
@@ -8087,7 +8086,7 @@
     <string name="help_tip_format_jp2_step_3">השתמש ב-JP2 כאשר יש צורך במטא נתונים ושמור את המקור כאשר יש חשיבות לשחזור ארכיוני מדויק.</string>
     <string name="help_tip_format_j2k_title">JPEG 2000 / J2K</string>
     <string name="help_tip_format_j2k_subtitle">זרם קוד JPEG 2000 Raw עבור זרימות עבודה מיוחדות</string>
-    <string name="help_tip_format_j2k_description">J2K מאחסן את זרם הקוד של JPEG 2000 ללא מיכל JP2. הוא משתמש בטווח האיכות של האפליקציה 20-100 ויכול לשאת רכיבי תמונה כולל אלפא, אך צופים רבים לשימוש כללי אינם פותחים אותו. תמיכת מטא נתונים של מיכל שונה מ-JP2; אל תניח שמידע EXIF או צבע שורד אצל כל צרכן. זה שימושי בעיקר כאשר כלי אחר מצפה במפורש לזרם JPEG 2000 גולמי.</string>
+    <string name="help_tip_format_j2k_description">J2K מאחסן את זרם הקוד של JPEG 2000 ללא מיכל JP2. הוא משתמש בטווח האיכות של האפליקציה 20–100 ויכול לשאת רכיבי תמונה כולל אלפא, אך צופים רבים לשימוש כללי אינם פותחים אותו. תמיכת מטא נתונים של מיכל שונה מ-JP2; אל תניח שמידע EXIF או צבע שורד אצל כל צרכן. זה שימושי בעיקר כאשר כלי אחר מצפה במפורש לזרם JPEG 2000 גולמי.</string>
     <string name="help_tip_format_j2k_step_1">בחר J2K רק כאשר היעד מבקש זרם קוד גולמי; אחרת השווה JP2.</string>
     <string name="help_tip_format_j2k_step_2">אמת שקיפות וצבעים בתוכנית הקבלה בפועל.</string>
     <string name="help_tip_format_j2k_step_3">שמור מטא נתונים בנפרד בעת הצורך ושמור את המקור עד לאימות התוצאה המיובאת.</string>
@@ -8166,7 +8165,7 @@
     <string name="help_tip_face_privacy_step_2">הקש על זיהוי פנים כדי לסמן פנים אוטומטית. בחר YuNet או UltraFace; ייתכן שהגלאי יצטרך להוריד את הדגם שלו בשימוש הראשון. בדוק את התוצאה מכיוון שזיהוי יכול להחמיץ פנים.</string>
     <string name="help_tip_face_privacy_step_3">צייר באופן ידני מעל כל פנים שהוחמצו או אזורים אחרים. התאם את רדיוס הטשטוש או גודל הפיקסלים, ובטל סימנים שגויים. עבור טקסט ולוחיות רישוי, השתמש במברשת אטומה כדי לכסות את כל הפרטים.</string>
     <string name="help_tip_face_privacy_step_4">בדוק כל אזור מכוסה בגודל מלא, ולאחר מכן שמור ושתף את העותק הערוך. שמור את המקור בנפרד אם הוא עדיין מכיל מידע פרטי.</string>
-    <string name="assistant_thinking">מכין תשובה...</string>
+    <string name="assistant_thinking">מכין תשובה…</string>
     <string name="assistant_generation_timeout">התשובה ארכה יותר מדי זמן. נסה דגם קטן יותר או שאלה קצרה יותר.</string>
     <string name="assistant_scope">אני עוזר עם ImageToolbox: עריכת תמונות וקבצים, בחירת כלים ושינוי הגדרות האפליקציה.</string>
     <string name="assistant_gallery_disabled">חיפוש התמונות מושבת. פתח את ההגדרה שלו, הפעל אותה ואז חזור לכאן וחזור על החיפוש.</string>
@@ -8639,7 +8638,7 @@
     <string name="gallery_show_file_extension">הצג פורמט קובץ</string>
     <string name="gallery_show_file_size_sub">הצג את גודל הקובץ בתמונות ממוזערות.</string>
     <string name="gallery_show_file_extension_sub">הצג את פורמט הקובץ בתמונות ממוזערות.</string>
-    <string name="help_tip_gallery_workflow_grid_settings">פתח את הגדרות ← גלריה כדי להגדיר את הרשת ל-Auto או בחר 1-20 עמודות. צבט בשתי אצבעות כדי לשנות את גודל הרשת עד שתסגור אותה. ניתן לכבות את תוויות גודל הקובץ והפורמט בנפרד.</string>
+    <string name="help_tip_gallery_workflow_grid_settings">פתח את הגדרות ← גלריה כדי להגדיר את הרשת ל-Auto או בחר 1–20 עמודות. צבט בשתי אצבעות כדי לשנות את גודל הרשת עד שתסגור אותה. ניתן לכבות את תוויות גודל הקובץ והפורמט בנפרד.</string>
     <string name="help_tip_gallery_workflow_fast_scroll">גלול כדי לחשוף את הידית בצד ימין. גרור אותו כדי לעבור בגלריה לפי תאריך ושעה.</string>
     <string name="save_collage_project_sub">שמור את הפריסה, התמונות המקוריות והיסטוריית העריכה בקובץ פרויקט הניתן לעריכה</string>
     <string name="help_tip_setting_gallery_columns_description">בחר כמה עמודות יופיעו בגלריה ובבורר המוטבע. עמודות נוספות מציגות תמונות ממוזערות קטנות יותר.</string>
@@ -8659,7 +8658,7 @@
     <string name="collage_style_summary">תמונות: %1$d · מרווחים: %2$d · שוליים: %3$d · פינות: %4$d</string>
     <string name="collage_style_apply_full">ליישם הכל</string>
     <string name="collage_style_apply_full_sub">שחזר את הפריסה, מיקומי הפרדה וסגנון התמונות.</string>
-    <string name="collage_style_apply_layout_unavailable">דורש %1$d תמונות; בקולאז\' שלך יש %2$d. אתה עדיין יכול ליישם את הסגנון למטה.</string>
+    <string name="collage_style_apply_layout_unavailable">תמונות נדרשות: %1$d. בקולאז\' שלך יש %2$d. עדיין ניתן להחיל את הסגנון למטה.</string>
     <string name="collage_style_apply_appearance">סגנון בלבד</string>
     <string name="collage_style_apply_appearance_sub">שמור על הפריסה הנוכחית. החל את הגדרות המראה והצילום לפי סדר חריץ.</string>
     <string name="gallery_style_selection">מבחר בסגנון גלריה</string>
@@ -8757,7 +8756,7 @@
     <string name="arcade_reset_statistics_sub">ספירות סיבובים, ציונים גבוהים ותאריכים ששיחקו לאחרונה ימוקו.</string>
     <string name="arcade_rounds_started">החלו סיבובים</string>
     <string name="arcade_rounds_finished">סיבובים הסתיימו</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d סיבובים</string>
+    <string name="arcade_rounds_subtitle">סיבובים: %1$d/%2$d</string>
     <string name="arcade_return">לַחֲזוֹר</string>
     <string name="arcade_templeescape">מקדש בריחה</string>
     <string name="arcade_templeescape_sub">החלק כדי לדפדף מקיר לקיר ולטפס ליציאה לפני שהלבה תופסת אותך. התחמק מקוצים ושומרים, אסוף שרידים והשתמש במגנים כדי לשרוד מכה</string>
@@ -8774,11 +8773,11 @@
     <string name="gallery_ocr_download_hint">מוריד 228 MB בשימוש ראשון.</string>
     <string name="gallery_ocr_permission">אפשר גישה לתמונה לאינדקס טקסט</string>
     <string name="gallery_ocr_progress">הוספת טקסט בתמונות לאינדקס: %1$d מתוך %2$d</string>
-    <string name="gallery_ocr_pending">מכין חיפוש טקסט...</string>
+    <string name="gallery_ocr_pending">מכין חיפוש טקסט…</string>
     <string name="gallery_ocr_disabled">הפעל חיפוש טקסט בתמונות כדי למצוא תמונות לפי המילים שהן מכילות.</string>
     <string name="gallery_ocr_search_hint">שם קובץ או טקסט</string>
     <string name="gallery_search_content_hint">שם קובץ, תיאור או טקסט</string>
-    <string name="gallery_faces_queued">מחכה להכין פרצופים...</string>
+    <string name="gallery_faces_queued">מחכה להכין פרצופים…</string>
     <string name="help_tip_gallery_search_query_types">אותו שדה מחפש שמות קבצים, וכאשר מופעל, תוכן מזוהה של טקסט ותמונה. הזן מילה משלט כדי למצוא טקסט קריא, או תאר את הסצנה כדי למצוא תמונות רלוונטיות מבחינה ויזואלית.</string>
     <string name="help_tip_gallery_search_index_progress">פתח את הגדרות החיפוש כדי לראות את ההתקדמות לצד כל תכונה. בזמן הוספה של תמונות לאינדקס, ההתקדמות מופיעה גם בהתראה אם ​​ניתנות התראות. הקש על מחוון ההורדות כדי לבטל הורדת דגם.</string>
     <string name="help_tip_gallery_search_resume_index">אם ההכנה נעצרת לאחר שגיאה, בדוק את הגישה לתמונות ומקום פנוי. הורדות דגמים זקוקות גם לגישה לאינטרנט. כבה והפעל מחדש את התכונה המושפעת כדי לחדש את ההכנה.</string>
@@ -9043,7 +9042,7 @@
     <string name="font_group_outline">קווי מתאר</string>
     <string name="font_group_techno">טכנו</string>
     <string name="font_pack">גופנים להורדה</string>
-    <string name="font_pack_installed">מותקנים · %1$d גופנים</string>
+    <string name="font_pack_installed">מותקנים · גופנים: %1$d</string>
     <string name="delete_font_pack_sub">למחוק את אוסף הגופנים שהורדת? אפשר להוריד אותו שוב בכל עת.</string>
     <string name="font_pack_sub">%1$d גופנים · %2$s\nגופנים משתנים, פיקסליים, צבעוניים ורב־לשוניים</string>
     <string name="font_script_latin">לטינית</string>
@@ -9118,7 +9117,7 @@
     <string name="filename_pattern_help_size_auto">\\z בוחר יחידה בהתאם לגודל קובץ המקור וכולל אותה אחרי המספר. קבצים קטנים מ-1,024 בתים משתמשים ב-B. בגדלים גדולים יותר משתמשים ב-KB, MB וביחידות גבוהות יותר. \\Z הופך את היחידה לאותיות רישיות.</string>
     <string name="filename_pattern_help_random">\\r יוצר ארבע ספרות עשרוניות. אורך בסוגריים מגדיר את מספר התווים, ושם אופציונלי אחרי נקודתיים בוחר את האלפבית. אורך 0 נותן מחרוזת ריקה. המקסימום הוא 500 תווים. כל אורך מפורש יוצר מדגם חדש, גם כאשר הדפוס חוזר על עצמו.</string>
     <string name="filename_pattern_help_random_letters">התחתון משתמש באותיות לטיניות קטנות a–z והעליון משתמש באותיות גדולות A–Z. ציורים מעורבים משני האלפביתים. באורך 2 או יותר, מעורב כולל לפחות אות קטנה אחת ואות גדולה אחת במיקומים אקראיים.</string>
-    <string name="filename_pattern_help_number_bases">בינארי משתמש רק ב-0 וב-1. hex משתמש ב-16 הספרות ההקסדצימליות 0-9 ו-a-f. HEX משתמש באותיות רישיות A–F עבור אותם ערכים. האורך סופר תווים בודדים, כולל כל אפסים מובילים.</string>
+    <string name="filename_pattern_help_number_bases">בינארי משתמש רק ב-0 וב-1. hex משתמש ב-16 הספרות ההקסדצימליות 0–9 ו-a-f. HEX משתמש באותיות רישיות A–F עבור אותם ערכים. האורך סופר תווים בודדים, כולל כל אפסים מובילים.</string>
     <string name="filename_pattern_mixed_groups">lowernum משתמש באותיות לטיניות קטנות וספרות, ב-uppernum משתמשים באותיות וספרות לטיניות גדולות, ו-alnum משתמש הן באותיות גדולות והן בספרות. אורך של לפחות 2 כולל את שתי הקבוצות עבור התחתית והעליון. אורך של לפחות 3 כולל את כל שלוש הקבוצות עבור alnum. הסדר שלהם אקראי.</string>
     <string name="filename_pattern_custom_characters">יש להוסיף את האותיות והספרות המותרות בסוגריים מרובעים. סט יכול לערבב אלפבית, כולל קירילי. ערכים כפולים נספרים פעם אחת, ותווים יכולים לחזור על עצמם בתוצאה. קבוצה ריקה או קבוצה המכילה רווחים, סימני פיסוק או תווים אחרים שאינם נתמכים נופלת חזרה לספרות עשרוניות.</string>
     <string name="filename_pattern_base58_characters">base58 משתמש ב-58 אותיות וספרות לטיניות. כדי להקל על הקריאה של התוצאה, האלפבית שלו משמיט את הספרה 0, את האותיות הגדולות O ו-I ואת האות הקטנה l.</string>
@@ -9127,10 +9126,10 @@
     <string name="filename_pattern_help_date_watermark">הזן את הפורמט ישירות בסימן המים. אנדרואיד מציג את התאריך והשעה הנוכחיים באזור הזמן של המכשיר. שמות של חודשים וימי חול, ספרות ומספור שבוע עוקבים אחר המקום הנוכחי.</string>
     <string name="filename_pattern_help_date_years">G שם את העידן. בלוח הגרגוריאני, y נותן את השנה בתוך אותו עידן. שתי אותיות בדיוק (yy) שומרות על שתי הספרות האחרונות שלה. עבור רוב המספרים, חזרה על אות מגדירה רוחב מינימלי ומוסיפה אפסים מובילים לפי הצורך.</string>
     <string name="filename_pattern_help_date_months">M ו-MM נותנים מספר חודש מ-1 עד 12. MMM נותן את השם המקוצר, MMMM השם המלא ו-MMMM הצורה הצרה ביותר שלו. השתמש ב-M בדייט וב-L למשך חודש לבד. L עוקב אחר אותם רוחבים. שתי הצורות יכולות להיות שונות בשפות עם מקרים דקדוקיים.</string>
-    <string name="filename_pattern_help_date_days">ד הוא היום בחודש (1–31). D סופר ימים מה-1 בינואר (1-365, או 366 בשנה מעוברת). F סופר את המופעים של יום חול זה בחודש. לדוגמה, השבת השנייה נותנת 2.</string>
+    <string name="filename_pattern_help_date_days">ד הוא היום בחודש (1–31). D סופר ימים מה-1 בינואר (1–365, או 366 בשנה מעוברת). F סופר את המופעים של יום חול זה בחודש. לדוגמה, השבת השנייה נותנת 2.</string>
     <string name="filename_pattern_help_date_weekdays">E, EE ו-EEE נותנים שם קצר של יום חול, EEEE השם המלא ו-EEEE הצורה הצרה ביותר שלו. באנדרואיד, c נותן את השם העצמאי של יום השבוע באותו רוחב. השתמש ב-u עבור המספר שלו מיום שני (1) עד יום ראשון (7).</string>
     <string name="filename_pattern_help_date_weeks">w סופר שבועות בשנה ו-W סופר שבועות בחודש. המקום קובע את היום הראשון בשבוע וכמה ימים מרכיבים את השבוע הראשון. ימים לפני שבוע 1 בחודש יכולים ליפול בשבוע 0. השתמש ב-Y עם w. סמוך לשנה החדשה, אותו שבוע יכול להשתייך לשנה הקודמת או הבאה, גם כאשר y נשאר זהה.</string>
-    <string name="filename_pattern_help_date_seconds">m נותן דקות ו-s נותן שניות (0-59). באנדרואיד, S נותן עשיריות השניה, SS מאיות ו-SSS כל שלוש ספרות אלפיות השנייה. S רביעית מוסיפה אפס אחריו. יותר ספרות לא מגדילות את דיוק השעון.</string>
+    <string name="filename_pattern_help_date_seconds">m נותן דקות ו-s נותן שניות (0–59). באנדרואיד, S נותן עשיריות השניה, SS מאיות ו-SSS כל שלוש ספרות אלפיות השנייה. S רביעית מוסיפה אפס אחריו. יותר ספרות לא מגדילות את דיוק השעון.</string>
     <string name="filename_pattern_help_date_zone">z נותן שם אזור קצר ו-zzzz ארוך. אם השם אינו זמין, אנדרואיד מציגה את היסט GMT. הקיזוז כולל שעון קיץ כאשר הוא בתוקף. Z, ZZ ו-ZZZ נותנים שעות ודקות ללא נקודתיים. באנדרואיד, ZZZZ מוסיף GMT ונקודתיים, בעוד ZZZZZ שומר על המעי הגס לבד.</string>
     <string name="filename_pattern_help_date_iso_zone">X מראה את הסימן ושעות שלמות, ומפחית את כל הדקות הקיזוז. XX כולל דקות ו-XXX מפריד ביניהן עם נקודתיים. ב-UTC שלושתם נותנים Z. ארבע או יותר אותיות X אינן חוקיות. שדה אזור מציג את ההיסט הקיים ומשאיר את השעה באזור המקורי שלו.</string>
     <string name="filename_pattern_default_date">חותמת זמן ברירת מחדל של שם קובץ</string>

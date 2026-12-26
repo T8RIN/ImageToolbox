@@ -118,8 +118,8 @@
     <string name="nothing_found_by_search">Intet fundet ved din forespørgsel</string>
     <string name="search_here">Søg her</string>
     <string name="dynamic_colors_sub">Hvis den er aktiveret, vil appens farver blive tilpasset tapetets farver</string>
-    <string name="failed_to_save">Det lykkedes ikke at gemme %d billede(r)</string>
-    <string name="failed_to_save_files">Kunne ikke gemme %d fil(er)</string>
+    <string name="failed_to_save">Billeder ikke gemt: %d</string>
+    <string name="failed_to_save_files">Filer ikke gemt: %d</string>
     <string name="primary">Primært</string>
     <string name="tertiary">Tertiær</string>
     <string name="secondary">Sekundær</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">Blid ensartet støjtoning for subtil tekstur og glat udseende.</string>
     <string name="model_repainter">Reparerer beskadigede eller ujævne områder ved at male artefakter igen og forbedre billedkonsistensen.</string>
     <string name="model_debandurh_fs_ultra_lite">Letvægts debanding-model, der fjerner farvestriber med minimal ydeevne.</string>
-    <string name="model_jpeg_0_20" formatted="false">Optimerer billeder med meget høje kompressionsartefakter (0-20 % kvalitet) for forbedret klarhed.</string>
-    <string name="model_jpeg_20_40" formatted="false">Forbedrer billeder med høje kompressionsartefakter (20-40 % kvalitet), genskaber detaljer og reducerer støj.</string>
-    <string name="model_jpeg_40_60" formatted="false">Forbedrer billeder med moderat komprimering (40-60% kvalitet), balancerer skarphed og glathed.</string>
-    <string name="model_jpeg_60_80" formatted="false">Forfiner billeder med let komprimering (60-80 % kvalitet) for at forbedre subtile detaljer og teksturer.</string>
-    <string name="model_jpeg_80_100" formatted="false">Forbedrer næsten tabsfrie billeder en smule (80-100 % kvalitet), samtidig med at det naturlige udseende og detaljer bevares.</string>
+    <string name="model_jpeg_0_20" formatted="false">Optimerer billeder med meget høje kompressionsartefakter (0–20 % kvalitet) for forbedret klarhed.</string>
+    <string name="model_jpeg_20_40" formatted="false">Forbedrer billeder med høje kompressionsartefakter (20–40 % kvalitet), genskaber detaljer og reducerer støj.</string>
+    <string name="model_jpeg_40_60" formatted="false">Forbedrer billeder med moderat komprimering (40–60% kvalitet), balancerer skarphed og glathed.</string>
+    <string name="model_jpeg_60_80" formatted="false">Forfiner billeder med let komprimering (60–80 % kvalitet) for at forbedre subtile detaljer og teksturer.</string>
+    <string name="model_jpeg_80_100" formatted="false">Forbedrer næsten tabsfrie billeder en smule (80–100 % kvalitet), samtidig med at det naturlige udseende og detaljer bevares.</string>
     <string name="model_spongecolor_lite">Enkel og hurtig farvelægning, tegnefilm, ikke ideelt</string>
     <string name="model_deblr">Reducerer billedsløring en smule og forbedrer skarpheden uden at introducere artefakter.</string>
     <string name="processing_channel">Langvarige operationer</string>
     <string name="processing_image">Behandler billede</string>
     <string name="processing">Forarbejdning</string>
-    <string name="model_artifacts_jpg_0_20">Fjerner tunge JPEG-komprimeringsartefakter i billeder af meget lav kvalitet (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Reducerer stærke JPEG-artefakter i stærkt komprimerede billeder (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Rydder op i moderate JPEG-artefakter, mens billeddetaljerne bevares (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Forfiner lette JPEG-artefakter i billeder af ret høj kvalitet (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Reducerer subtilt mindre JPEG-artefakter i næsten tabsfri billeder (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Fjerner tunge JPEG-komprimeringsartefakter i billeder af meget lav kvalitet (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Reducerer stærke JPEG-artefakter i stærkt komprimerede billeder (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Rydder op i moderate JPEG-artefakter, mens billeddetaljerne bevares (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Forfiner lette JPEG-artefakter i billeder af ret høj kvalitet (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Reducerer subtilt mindre JPEG-artefakter i næsten tabsfri billeder (80–100%).</string>
     <string name="model_redetail_v2">Forbedrer fine detaljer og teksturer, forbedrer den opfattede skarphed uden tunge artefakter.</string>
     <string name="processing_finished">Behandling afsluttet</string>
     <string name="processing_failed">Behandlingen mislykkedes</string>
@@ -2346,7 +2346,7 @@
     <string name="new_shader">Ny shader</string>
     <string name="shader_file">Shader fil</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d parametre</string>
+    <string name="shader_params_count">Parametre: %1$d</string>
     <string name="shader_source">Shader kilde</string>
     <string name="shader_main_body_info">Skriv kun brødteksten af void main(). Brug textureCoordinate til UV-koordinater og inputImageTexture som kildesampler.</string>
     <string name="shader_helper_code">Funktioner</string>
@@ -3236,7 +3236,7 @@
     <string name="data_saved">Data gemt</string>
     <string name="top_format">Top format</string>
     <string name="tools_used">Brugte redskaber</string>
-    <string name="tool_usage_subtitle">%1$d åbner • %2$s</string>
+    <string name="tool_usage_subtitle">Antal åbninger: %1$d • %2$s</string>
     <string name="no_usage_statistics">Ingen brugsstatistik endnu</string>
     <string name="no_usage_statistics_sub">Åbn nogle få værktøjer, og de vises her automatisk</string>
     <string name="usage_statistics_info">Din brugsstatistik gemmes kun lokalt på din enhed. ImageToolbox bruger dem kun til at vise din personlige aktivitet, yndlingsværktøjer og gemte dataindsigter</string>
@@ -3780,9 +3780,9 @@
     <string name="select_all_except_best">Vælg alle undtagen anbefalet</string>
     <string name="no_duplicates_found">Ingen dubletter fundet</string>
     <string name="no_duplicates_found_sub">Prøv at tilføje flere billeder eller øge lighedsfølsomheden</string>
-    <string name="duplicate_analysis_errors">Kunne ikke læse %1$d billede(r)</string>
+    <string name="duplicate_analysis_errors">Ulæselige billeder: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s kan kræves tilbage</string>
-    <string name="duplicate_groups_summary">%1$d grupper • %2$s kan kræves tilbage</string>
+    <string name="duplicate_groups_summary">Grupper: %1$d • %2$s kan frigøres</string>
     <string name="duplicate_selected_summary">%1$d valgt • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Dette kan ikke fortrydes. Android beder dig muligvis om at bekræfte sletningen i en systemdialog.</string>
     <string name="not_found">Ikke fundet</string>
@@ -4019,8 +4019,8 @@
     <string name="exif_preset_privacy">Privatliv</string>
     <string name="exif_preset_location_only">Kun beliggenhed</string>
     <string name="exif_preset_keep_date_copyright">Hold datoer og copyright</string>
-    <string name="exif_tags_selected">%1$s • %2$d tags</string>
-    <string name="exif_tag_count">%1$d tags</string>
+    <string name="exif_tags_selected">%1$s • Tags: %2$d</string>
+    <string name="exif_tag_count">Tags: %1$d</string>
     <string name="duplicate_scan_mode">Scanningstilstand</string>
     <string name="duplicate_scan_exact_only">Kun nøjagtige kopier</string>
     <string name="duplicate_scan_exact_and_similar">Præcis og lignende</string>
@@ -4936,7 +4936,7 @@
     <string name="gmic_filter_blocks_3d">3D blokke</string>
     <string name="gmic_commands_info">Kommandoer og parametre</string>
     <string name="gmic_commands_title">Kommandoer</string>
-    <string name="gmic_commands_count">%1$s · %2$d kommandoer</string>
+    <string name="gmic_commands_count">%1$s · Kommandoer: %2$d</string>
     <string name="gmic_parameters">Parametre</string>
     <string name="gmic_default_value">Standard: %1$s</string>
     <string name="gmic_value_range">Interval: %1$s…%2$s</string>
@@ -5154,7 +5154,7 @@
     <string name="compression_level">Kompressionsniveau</string>
     <string name="archive_contents">Arkivets indhold</string>
     <string name="archive_contents_sub">Se og vælg filer, der skal udpakkes</string>
-    <string name="archive_files_selected">%1$d af %2$d filer er valgt</string>
+    <string name="archive_files_selected">Valgte filer: %1$d af %2$d</string>
     <string name="archive_contains_no_files">Arkivet indeholder ingen filer</string>
     <string name="archive_contents_load_failed">Kunne ikke læse arkivindholdet</string>
     <string name="select_all">Vælg alle</string>
@@ -5226,7 +5226,7 @@
     <string name="template_filters_count">Filtre: %1$d</string>
     <string name="template_copy_name">%1$s Kopi</string>
     <string name="delete_templates">Slet skabeloner</string>
-    <string name="delete_templates_warning">Vil du slette %1$d valgte skabelon(er)? Dette kan ikke fortrydes.</string>
+    <string name="delete_templates_warning">Vil du slette valgte skabeloner (%1$d)? Dette kan ikke fortrydes.</string>
     <string name="fractal_generation">Fraktaler</string>
     <string name="fractal_generation_sub">Opret og gem fraktale billeder</string>
     <string name="search_keywords_fractal_generation">fraktal Mandelbrot Julia Burning Ship Tricorn Multibrot Multicorn Celtic Buffalo Phoenix Nova Newton Magnet Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternion 3D uendelig dyb zoom generator</string>
@@ -5387,7 +5387,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alpha Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Mandelbrot sine</string>
-    <string name="fractal_formula_julia_sine">Julias</string>
+    <string name="fractal_formula_julia_sine">Julia sin</string>
     <string name="fractal_formula_spider">Edderkop</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5396,8 +5396,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Mandelbrot cosinus</string>
     <string name="fractal_formula_julia_cosine">Julia cosinus</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot blev født</string>
-    <string name="fractal_formula_julia_sinh">Julia blev født</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Fjer</string>
     <string name="fractal_formula_cactus">Kaktus</string>
     <string name="fractal_formula_zubieta">Bro</string>
@@ -5680,18 +5680,18 @@
     <string name="gallery_category_sunset">Solnedgang</string>
     <string name="gallery_search_auto">Semantisk fotosøgning</string>
     <string name="gallery_search_auto_sub">Find billeder efter, hvad der er i dem, og gennemse automatiske kategorier i Galleri og Embedded Picker. Første opsætning kræver en download på omkring 227 MB.</string>
-    <string name="gallery_search_queued">Venter på at forberede billeder...</string>
-    <string name="gallery_search_update_queued">Venter på at opdatere fotosøgning...</string>
+    <string name="gallery_search_queued">Venter på at forberede billeder…</string>
+    <string name="gallery_search_update_queued">Venter på at opdatere fotosøgning…</string>
     <string name="gallery_search_permission">Tillad billedadgang til semantisk søgning</string>
     <string name="gallery_search_contents">Semantisk fotosøgning</string>
     <string name="gallery_search_settings">Søgeindstillinger</string>
     <string name="gallery_search_download_hint">Søgning i fotoindhold kræver en engangsdownload på omkring 227 MB.</string>
     <string name="gallery_search_description">Find billeder efter, hvad der er i dem, og gennemse automatiske kategorier. Filnavnesøgning virker altid.</string>
     <string name="gallery_search_hint">Filnavn eller beskrivelse</string>
-    <string name="gallery_search_downloading">Downloader filer til fotoanalyse...</string>
+    <string name="gallery_search_downloading">Downloader filer til fotoanalyse…</string>
     <string name="gallery_search_indexing">Forbereder billeder: %1$d af %2$d</string>
     <string name="gallery_search_indexed">Billeder forberedt: %1$d</string>
-    <string name="gallery_search_searching">Søger fotoindhold...</string>
+    <string name="gallery_search_searching">Søger fotoindhold…</string>
     <string name="gallery_search_clear">Slet søgedata</string>
     <string name="gallery_search_clear_description">Slå semantisk fotosøgning fra og slette de downloadede filer og gemte søgedata? Dine billeder, kategorier og tærskelindstillinger bevares. Filnavnsøgning vil stadig fungere.</string>
     <string name="snap_to_grid">Fastgør til gitter</string>
@@ -5835,7 +5835,7 @@
     <string name="help_tip_multi_frame_fusion_title">Kombiner eksponeringer, fokus og bevægelse</string>
     <string name="help_tip_multi_frame_fusion_subtitle">Kombiner en burst til eksponeringsfusion, fokusstabling, fornedring eller lysspor</string>
     <string name="help_tip_multi_frame_fusion_page_title">Forbered en kompatibel serie</string>
-    <string name="help_tip_multi_frame_fusion_description">Multi-frame Fusion kombinerer 2-12 fotografier af samme scene. Eksponeringstilstand balancerer forskelligt eksponerede billeder, Fokus vælger skarpe områder, Median undertrykker skiftende detaljer, og bevægelsestilstande skaber langeksponerings- eller sporeffekter.</string>
+    <string name="help_tip_multi_frame_fusion_description">Multi-frame Fusion kombinerer 2–12 fotografier af samme scene. Eksponeringstilstand balancerer forskelligt eksponerede billeder, Fokus vælger skarpe områder, Median undertrykker skiftende detaljer, og bevægelsestilstande skaber langeksponerings- eller sporeffekter.</string>
     <string name="help_tip_multi_frame_fusion_step_1">Vælg billeder med lignende indramning. Hold kameraet stille; store synsvinkelændringer og parallakse er svære at tilpasse.</string>
     <string name="help_tip_multi_frame_fusion_step_2">Aktiver justering for små kameraskift. Beskær for at overlappe fjerner rammer, der ikke deles af alle justerede rammer.</string>
     <string name="help_tip_multi_frame_fusion_step_3">Vælg tilstanden for kildeserien: eksponeringsparenteser, skiftet fokus, en stabil burst eller bevægelige lys har brug for anden behandling.</string>
@@ -7981,7 +7981,7 @@
     <string name="help_tip_format_png_step_3">Brug APNG-værktøjer til animation; almindelig PNG-eksport gemmer et statisk billede.</string>
     <string name="help_tip_format_png_lossy_title">PNG tabt</string>
     <string name="help_tip_format_png_lossy_subtitle">Reducer farver, før du skriver en PNG</string>
-    <string name="help_tip_format_png_lossy_description">PNG Lossy opretter en normal PNG, men reducerer først billedets farver. Selve PNG-beholderen forbliver tabsfri; den foregående paletkvantisering ændrer pixels. Dette hjælper ofte med illustrationer og enkel grafik, mens fotos og jævne gradienter kan udvikle striber eller rystelser. Appen viser en farvegrænse på 2-1024 og kompressionsindsats 0-9. Gennemsigtighed understøttes, men inspicer bløde kanter efter kvantisering.</string>
+    <string name="help_tip_format_png_lossy_description">PNG Lossy opretter en normal PNG, men reducerer først billedets farver. Selve PNG-beholderen forbliver tabsfri; den foregående paletkvantisering ændrer pixels. Dette hjælper ofte med illustrationer og enkel grafik, mens fotos og jævne gradienter kan udvikle striber eller rystelser. Appen viser en farvegrænse på 2–1024 og kompressionsindsats 0–9. Gennemsigtighed understøttes, men inspicer bløde kanter efter kvantisering.</string>
     <string name="help_tip_format_png_lossy_step_1">Sænk farvegrænsen gradvist og sammenlign gradienter, skygger og gennemsigtige kanter.</string>
     <string name="help_tip_format_png_lossy_step_2">Kompressionsindsats ændrer kodningsarbejdet, ikke antallet af farver. Højere indsats genvinder ikke kvantificerede detaljer.</string>
     <string name="help_tip_format_png_lossy_step_3">Vælg PNG Lossless, når nøjagtige farver betyder noget, eller sammenlign ImageQuant for en anden farvereduktionstilgang.</string>
@@ -7999,31 +7999,31 @@
     <string name="help_tip_format_imagequant_step_3">Vælg PNG Lossless eller OxiPNG for nøjagtigt pixel output, og behold originalen før kvantificering.</string>
     <string name="help_tip_format_webp_title">WebP Lossy / Lossless</string>
     <string name="help_tip_format_webp_subtitle">Kompakte statiske billeder, alfa og en separat animationsworkflow</string>
-    <string name="help_tip_format_webp_description">WebP understøtter både tabsfrie og tabsfrie billeder med gennemsigtighed. Lossy WebP bruger kvalitet 0-100 til at bytte detaljer for størrelse. I Lossless-tilstand er 0-100-kontrollen kompressionsindsats: Pixels forbliver tabsfri, og mere arbejde kan reducere størrelsen. Understøttet EXIF kan bibeholdes. Almindelig formatkonvertering skriver en statisk WebP; WebP-værktøjer opretter, udtrækker, fusionerer og konverterer animationer med frame timing og loop-kontroller.</string>
+    <string name="help_tip_format_webp_description">WebP understøtter både tabsfrie og tabsfrie billeder med gennemsigtighed. Lossy WebP bruger kvalitet 0–100 til at bytte detaljer for størrelse. I Lossless-tilstand er 0–100-kontrollen kompressionsindsats: Pixels forbliver tabsfri, og mere arbejde kan reducere størrelsen. Understøttet EXIF kan bibeholdes. Almindelig formatkonvertering skriver en statisk WebP; WebP-værktøjer opretter, udtrækker, fusionerer og konverterer animationer med frame timing og loop-kontroller.</string>
     <string name="help_tip_format_webp_step_1">Brug Lossless til skarpe gennemsigtige aktiver, og sammenlign Lossy for billeder eller mindre forhåndsvisninger.</string>
     <string name="help_tip_format_webp_step_2">Tjek delvist gennemsigtige kanter efter eksport og deaktiver baggrundsfyldning, når alfa skal forblive.</string>
     <string name="help_tip_format_webp_step_3">Brug WebP-værktøjer til levende billeder; konvertering af en vist ramme med et statisk værktøj bevarer ikke den fulde animation.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Moderne kompression med chroma- og anstrengelseskontroller</string>
-    <string name="help_tip_format_avif_description">AV1-indstillingerne skaber .avif-billeder i tabsfri eller tabsfri tilstand. De understøtter gennemsigtighed og opbevaring af understøttede metadata. Tabskvalitet varierer fra 1 til 100; indsats 0–2 styrer kodningsarbejde. Chroma-indstillinger påvirker farvedetaljerne: 4:2:0 er kompakt, 4:4:4 bevarer mere rumlig farveinformation, og monokrom fjerner farve. Skærmindholdskodning er tilgængelig for AV1. Moderne formatunderstøttelse varierer på tværs af modtagende apps.</string>
+    <string name="help_tip_format_avif_description">AV1-indstillingerne skaber .avif-billeder i tabsfri eller tabsfri tilstand. De understøtter gennemsigtighed og opbevaring af understøttede metadata. Tabskvalitet varierer fra 1 til 100; indsats 0–3 styrer kodningsarbejde. Chroma-indstillinger påvirker farvedetaljerne: 4:2:0 er kompakt, 4:4:4 bevarer mere rumlig farveinformation, og monokrom fjerner farve. Skærmindholdskodning er tilgængelig for AV1. Moderne formatunderstøttelse varierer på tværs af modtagende apps.</string>
     <string name="help_tip_format_avif_step_1">Sammenlign 4:4:4 for farvet tekst og skarpe UI-kanter; inspicere resultatet i stedet for at vælge efter kvalitet alene.</string>
     <string name="help_tip_format_avif_step_2">For nøjagtigt pixel arbejde skal du vælge Lossless og en passende chroma-tilstand; chroma subsampling kan kassere farvedetaljer.</string>
     <string name="help_tip_format_avif_step_3">Åbn en prøve i destinationsappen, før du konverterer en stor batch, især når du bruger alfa- eller usædvanlige chroma-indstillinger.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Alternativ AVIF-kodning med begrænset kompatibilitet</string>
-    <string name="help_tip_format_av2_description">AV2-indstillingerne bruger et andet codec inde i en .avif-beholder. Udvidelsen alene gør dem ikke kompatible med AV1-dekodere. Både tabsgivende og tabsfri tilstande er tilgængelige med alfa- og understøttet metadatahåndtering. Kvalitet 1–100, indsats 0–2 og kromakontroller er eksponeret. Omskifteren til kodning af skærmindhold på AV1 gælder ikke for AV2. Vælg denne tilstand, når du kan verificere den modtagende dekoder.</string>
+    <string name="help_tip_format_av2_description">AV2-indstillingerne bruger et andet codec inde i en .avif-beholder. Udvidelsen alene gør dem ikke kompatible med AV1-dekodere. Både tabsgivende og tabsfri tilstande er tilgængelige med alfa- og understøttet metadatahåndtering. Kvalitet 1–100, indsats 0–3 og kromakontroller er eksponeret. Omskifteren til kodning af skærmindhold på AV1 gælder ikke for AV2. Vælg denne tilstand, når du kan verificere den modtagende dekoder.</string>
     <string name="help_tip_format_av2_step_1">Test en eksporteret AV2-fil i den faktiske destination; vellykket AVIF/AV1-afspilning etablerer ikke AV2-understøttelse.</string>
     <string name="help_tip_format_av2_step_2">Sammenlign størrelse, kodningstid og kantdetaljer med AV1 i samme dimensioner.</string>
     <string name="help_tip_format_av2_step_3">Gem en AV1-, JPEG- eller PNG-kopi til modtagere, hvis software ikke kan afkode AV2.</string>
     <string name="help_tip_format_heic_title">HEIC / HEIF</string>
     <string name="help_tip_format_heic_subtitle">HEVC-billeder med tabsfrie og tabsfrie valg</string>
-    <string name="help_tip_format_heic_description">HEIF er en containerfamilie; appens HEIC- og HEIF-muligheder bruger begge HEVC-kodning og adskiller sig i udvidelse og MIME-type. Tabskvalitet er 0-100. Chroma 4:2:0, 4:2:2 og 4:4:4, skærmindholdskodning og en GBR-tabsfri mulighed er tilgængelige. Alfa og understøttet EXIF kan håndteres, men kompatibilitet afhænger af dekoder og profil. Tabsfri codec-drift og bevarelse af RGB-pixel kan ikke udskiftes, når farvekonvertering eller subsampling finder sted.</string>
+    <string name="help_tip_format_heic_description">HEIF er en containerfamilie; appens HEIC- og HEIF-muligheder bruger begge HEVC-kodning og adskiller sig i udvidelse og MIME-type. Tabskvalitet er 0–100. Chroma 4:2:0, 4:2:2 og 4:4:4, skærmindholdskodning og en GBR-tabsfri mulighed er tilgængelige. Alfa og understøttet EXIF kan håndteres, men kompatibilitet afhænger af dekoder og profil. Tabsfri codec-drift og bevarelse af RGB-pixel kan ikke udskiftes, når farvekonvertering eller subsampling finder sted.</string>
     <string name="help_tip_format_heic_step_1">Brug 4:4:4 for skarpe farvede detaljer og sammenlign destinationsappens support.</string>
     <string name="help_tip_format_heic_step_2">For RGB-pixelbevarelse skal du gennemgå indstillingen GBR-tabsfri og kontrollere det eksporterede resultat i stedet for kun at stole på Lossless-etiketten.</string>
     <string name="help_tip_format_heic_step_3">Brug HEIC eller HEIF i henhold til den modtagende app\'s krav; ændring af filtypenavnet ændrer ikke codec\'et.</string>
     <string name="help_tip_format_vvc_title">VVC / H.266</string>
     <string name="help_tip_format_vvc_subtitle">VVC-kodet HEIF med valgbar bitdybde</string>
-    <string name="help_tip_format_vvc_description">VVC-indstillinger gemmer H.266-kodede billeder i .heif-filer. Appen genkender også understøttede rå VVC-streams ved import. Outputtet kan være tabsgivende eller tabsfrit; tabskvalitet er 1-100. Chroma-muligheder omfatter monokrom, 4:2:0, 4:2:2 og 4:4:4 med 8-, 10- eller 12-bit-kodning. En højere bitdybde genopretter ikke præcision, der mangler fra kilden. Understøttede metadata og alfa afhænger af den valgte kodningssti og modtagesoftware.</string>
+    <string name="help_tip_format_vvc_description">VVC-indstillinger gemmer H.266-kodede billeder i .heif-filer. Appen genkender også understøttede rå VVC-streams ved import. Outputtet kan være tabsgivende eller tabsfrit; tabskvalitet er 1–100. Chroma-muligheder omfatter monokrom, 4:2:0, 4:2:2 og 4:4:4 med 8-, 10- eller 12-bit-kodning. En højere bitdybde genopretter ikke præcision, der mangler fra kilden. Understøttede metadata og alfa afhænger af den valgte kodningssti og modtagesoftware.</string>
     <string name="help_tip_format_vvc_step_1">Bekræft, at destinationen understøtter VVC inde i HEIF; almindelig HEIC-støtte er ikke tilstrækkelig.</string>
     <string name="help_tip_format_vvc_step_2">Brug kun monokrom, når farve er unødvendig, og sammenlign 4:4:4 for fine farvede kanter.</string>
     <string name="help_tip_format_vvc_step_3">Opbevar en bredt kompatibel kopi, og test den valgte bitdybde, før du eksporterer en stor batch.</string>
@@ -8035,19 +8035,19 @@
     <string name="help_tip_format_jxl_step_3">Brug JXL værktøjer til frame timing, loop counts, ekstraktion og fletning; behold en kompatibel kopi til apps uden JPEG XL-understøttelse.</string>
     <string name="help_tip_format_jixel_title">Jixel</string>
     <string name="help_tip_format_jixel_subtitle">Alternativ JXL-koder med seks hastighedstilstande og HDR-forstærkningskort</string>
-    <string name="help_tip_format_jixel_description">Jixel producerer standard .jxl-filer ved hjælp af en anden encoder. Lossless bevarer kodede pixels og alfa; Lossy bruger kvalitet 1-100. Seks tilstande er tilgængelige: Hurtigst, Ultrahurtig, Hurtig, Medium, Medium langsom og Langsom. Eksisterende Hurtigt og Langsomt valg bevarer deres betydning. På Android 14+ bevarer koderen et vedhæftet bitmap HDR-forstærkningskort i JXL-beholderen.</string>
+    <string name="help_tip_format_jixel_description">Jixel producerer standard .jxl-filer ved hjælp af en anden encoder. Lossless bevarer kodede pixels og alfa; Lossy bruger kvalitet 1–100. Seks tilstande er tilgængelige: Hurtigst, Ultrahurtig, Hurtig, Medium, Medium langsom og Langsom. Eksisterende Hurtigt og Langsomt valg bevarer deres betydning. På Android 14+ bevarer koderen et vedhæftet bitmap HDR-forstærkningskort i JXL-beholderen.</string>
     <string name="help_tip_format_jixel_step_1">Indsats 1 er Hurtig, 2 Langsom, 3 Ultrahurtig, 4 Hurtigste, 5 Medium og 6 Medium langsom. Sammenlign faktisk kodningstid og filstørrelse; en større værdi betyder ikke altid langsommere kodning.</string>
     <string name="help_tip_format_jixel_step_2">Vælg Lossless for at bevare kodede pixels, eller juster kvaliteten i Lossy-tilstand for mindre fotos. Vælg komprimeringstilstanden eksplicit i stedet for at stole på en kvalitetsværdi på 100.</string>
     <string name="help_tip_format_jixel_step_3">På Android 14 og nyere kan understøttede størrelsesændringer føre det vedhæftede forstærkningskort videre til eksport. Tjek den gemte fil i en HDR-kompatibel fremviser.</string>
     <string name="help_tip_format_jp2_title">JPEG 2000 / JP2</string>
     <string name="help_tip_format_jp2_subtitle">Wavelet-komprimering i en metadata-kompatibel container</string>
-    <string name="help_tip_format_jp2_description">JP2 ombryder en JPEG 2000-kodestrøm i en container. Det er et separat format fra JPEG/JPG og kræver en kompatibel fremviser. Appen eksponerer kvalitet 20-100 og understøtter alfa- og understøttet metadataopbevaring. Wavelet-komprimering har forskellige artefakter fra JPEG, så undersøg fin tekstur og kanter. Containeren er at foretrække frem for rå J2K, når omkringliggende formatoplysninger eller metadata er vigtige.</string>
+    <string name="help_tip_format_jp2_description">JP2 ombryder en JPEG 2000-kodestrøm i en container. Det er et separat format fra JPEG/JPG og kræver en kompatibel fremviser. Appen eksponerer kvalitet 20–100 og understøtter alfa- og understøttet metadataopbevaring. Wavelet-komprimering har forskellige artefakter fra JPEG, så undersøg fin tekstur og kanter. Containeren er at foretrække frem for rå J2K, når omkringliggende formatoplysninger eller metadata er vigtige.</string>
     <string name="help_tip_format_jp2_step_1">Test destinationens JPEG 2000-understøttelse, før du bruger JP2 til levering.</string>
     <string name="help_tip_format_jp2_step_2">Sammenlign kvalitetsindstillinger på tekst og fine mønstre; et tal af høj kvalitet alene er ikke bevis på en pixel-nøjagtig rundrejse.</string>
     <string name="help_tip_format_jp2_step_3">Brug JP2, når der er behov for metadata, og behold originalen, når nøjagtig arkivrekonstruktion er vigtig.</string>
     <string name="help_tip_format_j2k_title">JPEG 2000 / J2K</string>
     <string name="help_tip_format_j2k_subtitle">Rå JPEG 2000-kodestrøm til specialiserede arbejdsgange</string>
-    <string name="help_tip_format_j2k_description">J2K gemmer JPEG 2000-kodestrømmen uden JP2-beholderen. Den bruger appens kvalitetsinterval 20-100 og kan bære billedkomponenter inklusive alfa, men mange generelle seere åbner den ikke. Understøttelse af containermetadata adskiller sig fra JP2; antag ikke, at EXIF eller farveinformation overlever hos enhver forbruger. Det er primært nyttigt, når et andet værktøj eksplicit forventer en rå JPEG 2000-stream.</string>
+    <string name="help_tip_format_j2k_description">J2K gemmer JPEG 2000-kodestrømmen uden JP2-beholderen. Den bruger appens kvalitetsinterval 20–100 og kan bære billedkomponenter inklusive alfa, men mange generelle seere åbner den ikke. Understøttelse af containermetadata adskiller sig fra JP2; antag ikke, at EXIF eller farveinformation overlever hos enhver forbruger. Det er primært nyttigt, når et andet værktøj eksplicit forventer en rå JPEG 2000-stream.</string>
     <string name="help_tip_format_j2k_step_1">Vælg kun J2K, når destinationen beder om en rå kodestrøm; ellers sammenligne JP2.</string>
     <string name="help_tip_format_j2k_step_2">Valider gennemsigtighed og farver i det faktiske modtageprogram.</string>
     <string name="help_tip_format_j2k_step_3">Opbevar metadata separat, når det er nødvendigt, og behold kilden, indtil det importerede resultat er verificeret.</string>
@@ -8126,7 +8126,7 @@
     <string name="help_tip_face_privacy_step_2">Tryk på Registrer ansigter for at markere ansigter automatisk. Vælg YuNet eller UltraFace; detektoren skal muligvis downloade sin model ved første brug. Tjek resultatet, fordi detektion kan gå glip af ansigter.</string>
     <string name="help_tip_face_privacy_step_3">Tegn over eventuelle ubesvarede ansigter eller andre områder manuelt. Juster sløringsradius eller pixelstørrelse, og fortryd forkerte mærker. Til tekst og nummerplader skal du bruge en uigennemsigtig børste til at dække hele detaljen.</string>
     <string name="help_tip_face_privacy_step_4">Undersøg hvert dækket område i fuld størrelse, og gem og del derefter den redigerede kopi. Opbevar originalen adskilt, hvis den stadig indeholder private oplysninger.</string>
-    <string name="assistant_thinking">Forbereder et svar...</string>
+    <string name="assistant_thinking">Forbereder et svar…</string>
     <string name="assistant_generation_timeout">Svaret tog for lang tid. Prøv en mindre model eller et kortere spørgsmål.</string>
     <string name="assistant_scope">Jeg hjælper med ImageToolbox: redigering af billeder og filer, valg af værktøjer og ændring af app-indstillinger.</string>
     <string name="assistant_gallery_disabled">Fotosøgning er deaktiveret. Åbn dens indstilling, aktiver den, vend derefter tilbage hertil og gentag søgningen.</string>
@@ -8599,7 +8599,7 @@
     <string name="gallery_show_file_extension">Vis filformat</string>
     <string name="gallery_show_file_size_sub">Vis filstørrelsen på miniaturebilleder.</string>
     <string name="gallery_show_file_extension_sub">Vis filformatet på miniaturebilleder.</string>
-    <string name="help_tip_gallery_workflow_grid_settings">Åbn Indstillinger → Galleri for at indstille gitteret til Auto, eller vælg 1-20 kolonner. Klem sammen med to fingre for at ændre størrelsen på gitteret, indtil du lukker det. Filstørrelsen og formatetiketterne kan slås fra separat.</string>
+    <string name="help_tip_gallery_workflow_grid_settings">Åbn Indstillinger → Galleri for at indstille gitteret til Auto, eller vælg 1–20 kolonner. Klem sammen med to fingre for at ændre størrelsen på gitteret, indtil du lukker det. Filstørrelsen og formatetiketterne kan slås fra separat.</string>
     <string name="help_tip_gallery_workflow_fast_scroll">Rul for at få vist håndtaget til højre. Træk den for at flytte gennem galleriet efter dato og klokkeslæt.</string>
     <string name="save_collage_project_sub">Gem layout, originalbilleder og redigeringshistorik i en redigerbar projektfil</string>
     <string name="help_tip_setting_gallery_columns_description">Vælg, hvor mange kolonner der skal vises i Galleri og Embedded Picker. Flere kolonner viser mindre miniaturebilleder.</string>
@@ -8618,7 +8618,7 @@
     <string name="collage_style_summary">Billeder: %1$d · Afstand: %2$d · Marginer: %3$d · Hjørner: %4$d</string>
     <string name="collage_style_apply_full">Anvend alt</string>
     <string name="collage_style_apply_full_sub">Gendan layout, skillevægspositioner og fotostyling.</string>
-    <string name="collage_style_apply_layout_unavailable">Kræver %1$d billeder; din collage har %2$d. Du kan stadig anvende stilen nedenfor.</string>
+    <string name="collage_style_apply_layout_unavailable">Billeder påkrævet: %1$d. Din collage har %2$d. Du kan stadig anvende stilen nedenfor.</string>
     <string name="collage_style_apply_appearance">Kun stil</string>
     <string name="collage_style_apply_appearance_sub">Behold det nuværende layout. Anvend indstillingerne for udseende og foto efter rækkefølge.</string>
     <string name="gallery_style_selection">Udvalg i galleristil</string>
@@ -8716,7 +8716,7 @@
     <string name="arcade_reset_statistics_sub">Rundetællinger, høje scores og sidste spillede datoer vil blive slettet.</string>
     <string name="arcade_rounds_started">Runder startede</string>
     <string name="arcade_rounds_finished">runder afsluttet</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d runder</string>
+    <string name="arcade_rounds_subtitle">Runder: %1$d/%2$d</string>
     <string name="arcade_return">Retur</string>
     <string name="arcade_templeescape">Tempelflugt</string>
     <string name="arcade_templeescape_sub">Stryg for at springe fra væg til væg og klatre til udgangen, før lavaen fanger dig. Undgå pigge og vogtere, saml relikvier og brug skjolde for at overleve et hit</string>
@@ -8733,11 +8733,11 @@
     <string name="gallery_ocr_download_hint">Downloader 228 MB ved første brug.</string>
     <string name="gallery_ocr_permission">Tillad fotoadgang til indekstekst</string>
     <string name="gallery_ocr_progress">Indeksering af tekst i billeder: %1$d af %2$d</string>
-    <string name="gallery_ocr_pending">Forbereder tekstsøgning...</string>
+    <string name="gallery_ocr_pending">Forbereder tekstsøgning…</string>
     <string name="gallery_ocr_disabled">Slå tekstsøgning til i billeder for at finde billeder efter de ord, de indeholder.</string>
     <string name="gallery_ocr_search_hint">Filnavn eller tekst</string>
     <string name="gallery_search_content_hint">Filnavn, beskrivelse eller tekst</string>
-    <string name="gallery_faces_queued">Venter på at forberede ansigter...</string>
+    <string name="gallery_faces_queued">Venter på at forberede ansigter…</string>
     <string name="help_tip_gallery_search_query_types">Det samme felt søger efter filnavne og, når det er aktiveret, genkendt tekst- og fotoindhold. Indtast et ord fra et skilt for at finde læsbar tekst, eller beskriv scenen for at finde visuelt relevante billeder.</string>
     <string name="help_tip_gallery_search_index_progress">Åbn søgeindstillinger for at se fremskridt ved siden af ​​hver funktion. Mens billeder bliver indekseret, vises fremskridt også i en notifikation, hvis notifikationer er tilladt. Tryk på download-indikatoren for at annullere en modeldownload.</string>
     <string name="help_tip_gallery_search_resume_index">Hvis forberedelsen stopper efter en fejl, skal du kontrollere fotoadgang og ledig plads. Modeldownloads kræver også internetadgang. Sluk og tænd for den berørte funktion for at genoptage forberedelsen.</string>
@@ -9001,7 +9001,7 @@
     <string name="font_group_outline">Konturskrift</string>
     <string name="font_group_techno">Techno</string>
     <string name="font_pack">Skrifttyper, der kan downloades</string>
-    <string name="font_pack_installed">Installeret · %1$d skrifttyper</string>
+    <string name="font_pack_installed">Installeret · Skrifttyper: %1$d</string>
     <string name="delete_font_pack_sub">Vil du slette den downloadede skrifttypesamling? Du kan til enhver tid downloade den igen.</string>
     <string name="font_pack_sub">%1$d skrifttyper · %2$s\nVariable, pixelbaserede, farvede og flersprogede skrifttyper</string>
     <string name="font_script_latin">latin</string>
@@ -9080,12 +9080,12 @@
     <string name="filename_pattern_mixed_groups">lavere tal bruger små latinske bogstaver og cifre, overnummer bruger store latinske bogstaver og cifre, og alnum bruger både store bogstaver og cifre. En længde på mindst 2 inkluderer begge grupper for undernum og overnum. En længde på mindst 3 omfatter alle tre grupper for alnum. Deres rækkefølge er tilfældig.</string>
     <string name="filename_pattern_custom_characters">Indsæt de tilladte bogstaver og cifre i firkantede parenteser. Et sæt kan blande alfabeter, inklusive kyrilliske. Duplikerede poster tæller én gang, og tegn kan gentages i resultatet. Et tomt sæt eller et sæt med mellemrum, tegnsætning eller andre ikke-understøttede tegn falder tilbage til decimaltal.</string>
     <string name="filename_pattern_base58_characters">base58 bruger 58 latinske bogstaver og cifre. For at gøre resultatet lettere at læse, udelader alfabetet cifferet 0, de store bogstaver O og I og det lille bogstav l.</string>
-    <string name="filename_pattern_help_date">Indsæt datoformatet i \\d{...} i et filnavn. Brug \\D{…} til at skrive resultatet med store bogstaver. Android formaterer datoen i enhedens tidszone. Navne på måneder og ugedage, cifre og ugenummerering følger den aktuelle lokalitet.</string>
+    <string name="filename_pattern_help_date">Indsæt datoformatet i \\d{…} i et filnavn. Brug \\D{…} til at skrive resultatet med store bogstaver. Android formaterer datoen i enhedens tidszone. Navne på måneder og ugedage, cifre og ugenummerering følger den aktuelle lokalitet.</string>
     <string name="filename_pattern_help_date_time">H tæller timer fra 0 til 23, k fra 1 til 24. I midnatstimen giver H 0 og k giver 24. For et 12-timers ur tæller K fra 0 til 11 og h fra 1 til 12. Tilføj a for AM eller PM. Ved middagstid viser disse ure henholdsvis 0 PM og 12 PM.</string>
     <string name="filename_pattern_help_date_watermark">Indtast formatet direkte i vandmærket. Android viser den aktuelle dato og tid i enhedens tidszone. Navne på måneder og ugedage, cifre og ugenummerering følger den aktuelle lokalitet.</string>
     <string name="filename_pattern_help_date_years">G navngiver æraen. I den gregorianske kalender angiver y året inden for den æra. Præcis to bogstaver (yy) beholder de to sidste cifre. For de fleste tal sætter gentagelse af et bogstav en minimumsbredde og tilføjer indledende nuller efter behov.</string>
     <string name="filename_pattern_help_date_months">M og MM giver et månedstal fra 1 til 12. MMM giver det forkortede navn, MMMM det fulde navn og MMMMM dets smalleste form. Brug M i en date og L i en måned alene. L følger samme bredder. De to former kan være forskellige i sprog med grammatiske kasus.</string>
-    <string name="filename_pattern_help_date_days">d er dagen i måneden (1-31). D tæller dage fra 1. januar (1-365 eller 366 i et skudår). F tæller forekomster af denne ugedag i måneden. For eksempel giver den anden lørdag 2.</string>
+    <string name="filename_pattern_help_date_days">d er dagen i måneden (1–31). D tæller dage fra 1. januar (1–365 eller 366 i et skudår). F tæller forekomster af denne ugedag i måneden. For eksempel giver den anden lørdag 2.</string>
     <string name="filename_pattern_help_date_weekdays">E, EE og EEE giver et kort hverdagsnavn, EEEE det fulde navn og EEEEE dets smalleste form. På Android giver c det selvstændige ugedagsnavn med samme bredder. Brug u som nummer fra mandag (1) til søndag (7).</string>
     <string name="filename_pattern_help_date_weeks">w tæller uger i året og W tæller uger i måneden. Lokaliteten bestemmer den første dag i ugen, og hvor mange dage den første uge udgør. Dage før uge 1 i en måned kan falde i uge 0. Brug Y med w. Nær nytår kan den uge tilhøre det foregående eller næste år, selv når y forbliver det samme.</string>
     <string name="filename_pattern_help_date_seconds">m giver minutter og s giver sekunder (0–59). På Android giver S tiendedele af et sekund, SS hundrededele og SSS alle tre millisekunders cifre. Et fjerde S tilføjer et efterfølgende nul. Flere cifre øger ikke urets præcision.</string>

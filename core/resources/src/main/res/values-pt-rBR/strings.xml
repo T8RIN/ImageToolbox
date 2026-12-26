@@ -118,7 +118,7 @@
     <string name="nothing_found_by_search">Nada encontrado pela sua consulta</string>
     <string name="search_here">Pesquise aqui</string>
     <string name="dynamic_colors_sub">Se ativado, as cores do aplicativo serão adotadas nas cores do papel de parede</string>
-    <string name="failed_to_save">Falha ao salvar %d imagens</string>
+    <string name="failed_to_save">Imagens não salvas: %d</string>
     <string name="failed_to_save_files">Arquivos não salvos: %d</string>
     <string name="email">E-mail</string>
     <string name="primary">Primário</string>
@@ -1961,19 +1961,19 @@
     <string name="model_repainter">Repara áreas danificadas ou irregulares repintando artefatos e melhorando a consistência da imagem.</string>
     <string name="model_debandurh_fs_ultra_lite">Modelo leve de remoção de faixas que elimina as faixas de cor com um custo mínimo de desempenho.</string>
     <string name="model_jpeg_0_20" formatted="false">Otimiza imagens com artefatos de compressão muito elevados (qualidade de 0 a 20%) para melhorar a nitidez.</string>
-    <string name="model_jpeg_20_40" formatted="false">Melhora imagens com artefatos de alta compressão (20-40% de qualidade), restaurando detalhes e reduzindo o ruído.</string>
-    <string name="model_jpeg_40_60" formatted="false">Melhora as imagens com compressão moderada (40-60% de qualidade), equilibrando nitidez e suavidade.</string>
-    <string name="model_jpeg_60_80" formatted="false">Refina imagens com compressão leve (60-80% de qualidade) para realçar detalhes e texturas sutis.</string>
-    <string name="model_jpeg_80_100" formatted="false">Melhora ligeiramente imagens quase sem perdas (80-100% de qualidade), preservando a aparência natural e os detalhes.</string>
+    <string name="model_jpeg_20_40" formatted="false">Melhora imagens com artefatos de alta compressão (20–40% de qualidade), restaurando detalhes e reduzindo o ruído.</string>
+    <string name="model_jpeg_40_60" formatted="false">Melhora as imagens com compressão moderada (40–60% de qualidade), equilibrando nitidez e suavidade.</string>
+    <string name="model_jpeg_60_80" formatted="false">Refina imagens com compressão leve (60–80% de qualidade) para realçar detalhes e texturas sutis.</string>
+    <string name="model_jpeg_80_100" formatted="false">Melhora ligeiramente imagens quase sem perdas (80–100% de qualidade), preservando a aparência natural e os detalhes.</string>
     <string name="model_deblr">Reduz ligeiramente o desfoque da imagem, melhorando a nitidez sem introduzir artefatos.</string>
     <string name="processing_channel">Operações de longa duração</string>
     <string name="processing_image">Processando imagem</string>
     <string name="processing">Processando</string>
-    <string name="model_artifacts_jpg_0_20">Remove artefatos de compressão JPEG pesados em imagens de qualidade muito baixa (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Reduz artefatos JPEG fortes em imagens altamente comprimidas (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Limpa artefatos JPEG moderados enquanto preserva os detalhes da imagem (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Refina artefatos JPEG leves em imagens de qualidade bastante alta (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Reduz sutilmente pequenos artefatos JPEG em imagens quase sem perdas (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Remove artefatos de compressão JPEG pesados em imagens de qualidade muito baixa (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Reduz artefatos JPEG fortes em imagens altamente comprimidas (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Limpa artefatos JPEG moderados enquanto preserva os detalhes da imagem (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Refina artefatos JPEG leves em imagens de qualidade bastante alta (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Reduz sutilmente pequenos artefatos JPEG em imagens quase sem perdas (80–100%).</string>
     <string name="model_redetail_v2">Aprimora detalhes e texturas finas, melhorando a nitidez percebida sem artefatos pesados.</string>
     <string name="processing_finished">Processamento concluído</string>
     <string name="processing_failed">Falha no processamento</string>
@@ -2347,7 +2347,7 @@
     <string name="new_shader">Novo sombreador</string>
     <string name="shader_file">Arquivo de sombreador</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d parâmetros</string>
+    <string name="shader_params_count">Parâmetros: %1$d</string>
     <string name="shader_source">Fonte do sombreador</string>
     <string name="shader_main_body_info">Escreva apenas o corpo de void main(). Use textureCoordinate para coordenadas UV e inputImageTexture como amostrador de origem.</string>
     <string name="shader_helper_code">Funções</string>
@@ -3247,7 +3247,7 @@
     <string name="data_saved">Dados salvos</string>
     <string name="top_format">Formato superior</string>
     <string name="tools_used">Ferramentas usadas</string>
-    <string name="tool_usage_subtitle">%1$d abre • %2$s</string>
+    <string name="tool_usage_subtitle">Vezes que foi aberto: %1$d • %2$s</string>
     <string name="no_usage_statistics">Ainda não há estatísticas de uso</string>
     <string name="no_usage_statistics_sub">Abra algumas ferramentas e elas aparecerão aqui automaticamente</string>
     <string name="usage_statistics_info">Suas estatísticas de uso são armazenadas apenas localmente no seu dispositivo. ImageToolbox os usa apenas para mostrar sua atividade pessoal, ferramentas favoritas e informações de dados salvos</string>
@@ -3791,9 +3791,9 @@
     <string name="select_all_except_best">Selecione tudo, exceto recomendado</string>
     <string name="no_duplicates_found">Nenhuma duplicata encontrada</string>
     <string name="no_duplicates_found_sub">Tente adicionar mais imagens ou aumentar a sensibilidade de similaridade</string>
-    <string name="duplicate_analysis_errors">Não foi possível ler %1$d imagens</string>
+    <string name="duplicate_analysis_errors">Imagens ilegíveis: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s recuperável</string>
-    <string name="duplicate_groups_summary">%1$d grupos • %2$s recuperáveis</string>
+    <string name="duplicate_groups_summary">Grupos: %1$d • %2$s podem ser liberados</string>
     <string name="duplicate_selected_summary">%1$d selecionado • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Isto não pode ser desfeito. O Android pode solicitar que você confirme a exclusão em uma caixa de diálogo do sistema.</string>
     <string name="not_found">Não encontrado</string>
@@ -4030,8 +4030,8 @@
     <string name="exif_preset_privacy">Privacidade</string>
     <string name="exif_preset_location_only">Apenas localização</string>
     <string name="exif_preset_keep_date_copyright">Mantenha datas e direitos autorais</string>
-    <string name="exif_tags_selected">%1$s • Etiquetas %2$d</string>
-    <string name="exif_tag_count">%1$d tags</string>
+    <string name="exif_tags_selected">%1$s • Tags: %2$d</string>
+    <string name="exif_tag_count">Tags: %1$d</string>
     <string name="duplicate_scan_mode">Modo de digitalização</string>
     <string name="duplicate_scan_exact_only">Somente cópias exatas</string>
     <string name="duplicate_scan_exact_and_similar">Exato e semelhante</string>
@@ -4948,7 +4948,7 @@
     <string name="gmic_filter_blocks_3d">Blocos 3D</string>
     <string name="gmic_commands_info">Comandos e parâmetros</string>
     <string name="gmic_commands_title">Comandos</string>
-    <string name="gmic_commands_count">%1$s · %2$d comandos</string>
+    <string name="gmic_commands_count">%1$s · Comandos: %2$d</string>
     <string name="gmic_parameters">Parâmetros</string>
     <string name="gmic_default_value">Padrão: %1$s</string>
     <string name="gmic_value_range">Intervalo: %1$s…%2$s</string>
@@ -5166,7 +5166,7 @@
     <string name="compression_level">Nível de compressão</string>
     <string name="archive_contents">Arquivar conteúdo</string>
     <string name="archive_contents_sub">Visualize e escolha arquivos para extrair</string>
-    <string name="archive_files_selected">%1$d de %2$d arquivos selecionados</string>
+    <string name="archive_files_selected">Arquivos selecionados: %1$d de %2$d</string>
     <string name="archive_contains_no_files">O arquivo não contém arquivos</string>
     <string name="archive_contents_load_failed">Não foi possível ler o conteúdo do arquivo</string>
     <string name="select_all">Selecionar tudo</string>
@@ -5238,7 +5238,7 @@
     <string name="template_filters_count">Filtros: %1$d</string>
     <string name="template_copy_name">%1$s Copiar</string>
     <string name="delete_templates">Excluir modelos</string>
-    <string name="delete_templates_warning">Excluir %1$d modelo(s) selecionado(s)? Isto não pode ser desfeito.</string>
+    <string name="delete_templates_warning">Excluir modelos selecionados (%1$d)? Isto não pode ser desfeito.</string>
     <string name="fractal_generation">Fractais</string>
     <string name="fractal_generation_sub">Crie e salve imagens fractais</string>
     <string name="search_keywords_fractal_generation">fractal Mandelbrot Julia Burning Ship Tricorn Multibrot Multicorn Celtic Buffalo Phoenix Nova Newton Magnet Lyapunov Sierpinski Clifford De Jong Ikeda Tinkerbell Gumowski Mira Barnsley Alpha sine cosine sinh Spider Man-o-War Lambda Thorn Feather Cactus Zubieta Tetration fern dragon twig Christmas tree Vicsek Pythagoras H-Tree Koch Hilbert Mandelbulb Mandelbox Menger Quaternion 3D RGB CMYK infinite deep zoom generator</string>
@@ -5399,7 +5399,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alfa Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Seno de Mandelbrot</string>
-    <string name="fractal_formula_julia_sine">Júlia</string>
+    <string name="fractal_formula_julia_sine">Seno de Julia</string>
     <string name="fractal_formula_spider">Aranha</string>
     <string name="fractal_formula_man_o_war">Homem-o\'-Guerra</string>
     <string name="fractal_formula_lambda">lambda</string>
@@ -5408,8 +5408,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Cosseno de Mandelbrot</string>
     <string name="fractal_formula_julia_cosine">Julia cosseno</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot nasceu</string>
-    <string name="fractal_formula_julia_sinh">Júlia nasceu</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Pena</string>
     <string name="fractal_formula_cactus">Cacto</string>
     <string name="fractal_formula_zubieta">Ponte</string>
@@ -7894,7 +7894,7 @@
     <string name="help_tip_texture_selenite_blades">O comprimento e a largura da lâmina formam cristais de selenita. Um flash sedoso revela a direção do crescimento.</string>
     <string name="help_tip_texture_graphic_granite">A escala do glifo e o intercrescimento mineral moldam as marcações do granito. O grão de feldspato texturiza o solo.</string>
     <string name="help_tip_texture_pillow_basalt">Aspect alonga almofadas de lava. A largura da casca contorna as bordas e as fissuras radiais se espalham a partir do centro.</string>
-    <string name="help_tip_texture_chevron_folds">O ângulo de dobra dobra as camas. O arredondamento da dobradiça suaviza os picos chevron e a largura da cama dimensiona as faixas.</string>
+    <string name="help_tip_texture_chevron_folds">O ângulo da dobra define a inclinação das camadas. O arredondamento suaviza os vértices do zigue-zague, e a espessura das camadas determina a largura das faixas.</string>
     <string name="help_tip_texture_orbicular_diorite">O raio do orbe e a contagem do manto definem anéis de diorito. Manchas de cristal preenchem as lacunas.</string>
     <string name="help_tip_texture_desert_roses">Leques de lâmina formam rosas de gesso. A extensão do cristal molda as pétalas e a areia cobre os rostos.</string>
     <string name="help_tip_texture_ripple_crossbeds">Definir profundidade separa canteiros. O ângulo de mergulho inclina as lâminas e as espaça.</string>
@@ -8048,13 +8048,13 @@
     <string name="help_tip_format_webp_step_3">Use ferramentas WebP para imagens em movimento; converter um quadro exibido com uma ferramenta estática não preserva a animação completa.</string>
     <string name="help_tip_format_avif_title">AVIF/AV1</string>
     <string name="help_tip_format_avif_subtitle">Compressão moderna com controles de croma e esforço</string>
-    <string name="help_tip_format_avif_description">As opções AV1 criam imagens .avif no modo sem perdas ou com perdas. Eles apoiam a transparência e a retenção de metadados suportados. A qualidade com perdas varia de 1 a 100; o esforço 0–2 controla o trabalho de codificação. As configurações de croma afetam os detalhes das cores: 4:2:0 é compacto, 4:4:4 mantém mais informações espaciais de cores e monocromático remove cores. A codificação do conteúdo da tela está disponível para AV1. O suporte ao formato moderno varia de acordo com os aplicativos recebidos.</string>
+    <string name="help_tip_format_avif_description">As opções AV1 criam imagens .avif no modo sem perdas ou com perdas. Eles apoiam a transparência e a retenção de metadados suportados. A qualidade com perdas varia de 1 a 100; o esforço 0–3 controla o trabalho de codificação. As configurações de croma afetam os detalhes das cores: 4:2:0 é compacto, 4:4:4 mantém mais informações espaciais de cores e monocromático remove cores. A codificação do conteúdo da tela está disponível para AV1. O suporte ao formato moderno varia de acordo com os aplicativos recebidos.</string>
     <string name="help_tip_format_avif_step_1">Compare 4:4:4 para texto colorido e bordas nítidas da interface do usuário; inspecionar o resultado em vez de escolher apenas pela qualidade.</string>
     <string name="help_tip_format_avif_step_2">Para trabalho com pixels exatos, escolha Lossless e um modo de croma apropriado; a subamostragem de croma pode descartar detalhes de cores.</string>
     <string name="help_tip_format_avif_step_3">Abra uma amostra no aplicativo de destino antes de converter um lote grande, especialmente ao usar configurações alfa ou de croma incomuns.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Codificação AVIF alternativa com compatibilidade limitada</string>
-    <string name="help_tip_format_av2_description">As opções AV2 usam um codec diferente dentro de um contêiner .avif. A extensão por si só não os torna compatíveis com decodificadores AV1. Os modos com e sem perdas estão disponíveis, com alfa e manipulação de metadados com suporte. Qualidade 1–100, esforço 0–2 e controles de croma são expostos. A chave de codificação do conteúdo da tela AV1 não se aplica ao AV2. Escolha este modo quando puder verificar o decodificador receptor.</string>
+    <string name="help_tip_format_av2_description">As opções AV2 usam um codec diferente dentro de um contêiner .avif. A extensão por si só não os torna compatíveis com decodificadores AV1. Os modos com e sem perdas estão disponíveis, com alfa e manipulação de metadados com suporte. Qualidade 1–100, esforço 0–3 e controles de croma são expostos. A chave de codificação do conteúdo da tela AV1 não se aplica ao AV2. Escolha este modo quando puder verificar o decodificador receptor.</string>
     <string name="help_tip_format_av2_step_1">Teste um arquivo AV2 exportado no destino real; a reprodução bem-sucedida de AVIF/AV1 não estabelece suporte para AV2.</string>
     <string name="help_tip_format_av2_step_2">Compare tamanho, tempo de codificação e detalhes de borda com AV1 nas mesmas dimensões.</string>
     <string name="help_tip_format_av2_step_3">Mantenha uma cópia AV1, JPEG ou PNG para destinatários cujo software não consegue decodificar AV2.</string>
@@ -8662,7 +8662,7 @@
     <string name="collage_style_summary">Fotos: %1$d · Espaçamento: %2$d · Margens: %3$d · Cantos: %4$d</string>
     <string name="collage_style_apply_full">Aplique tudo</string>
     <string name="collage_style_apply_full_sub">Restaure o layout, as posições dos divisores e o estilo das fotos.</string>
-    <string name="collage_style_apply_layout_unavailable">Requer %1$d fotos; sua colagem tem %2$d. Você ainda pode aplicar o estilo abaixo.</string>
+    <string name="collage_style_apply_layout_unavailable">Fotos necessárias: %1$d. Sua colagem tem %2$d. Você ainda pode aplicar o estilo abaixo.</string>
     <string name="collage_style_apply_appearance">Apenas estilo</string>
     <string name="collage_style_apply_appearance_sub">Mantenha o layout atual. Aplique as configurações de aparência e foto por ordem de slot.</string>
     <string name="gallery_style_selection">Seleção de estilo de galeria</string>
@@ -8760,7 +8760,7 @@
     <string name="arcade_reset_statistics_sub">Contagens de rodadas, pontuações mais altas e datas dos últimos jogos serão apagadas.</string>
     <string name="arcade_rounds_started">Rodadas iniciadas</string>
     <string name="arcade_rounds_finished">Rodadas concluídas</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d rodadas</string>
+    <string name="arcade_rounds_subtitle">Rodadas: %1$d/%2$d</string>
     <string name="arcade_return">Retornar</string>
     <string name="arcade_templeescape">Fuga do Templo</string>
     <string name="arcade_templeescape_sub">Deslize para correr de parede em parede e suba até a saída antes que a lava o pegue. Desvie de espinhos e guardiões, colete relíquias e use escudos para sobreviver a um ataque</string>
@@ -9046,7 +9046,7 @@
     <string name="font_group_outline">Contorno</string>
     <string name="font_group_techno">Tecno</string>
     <string name="font_pack">Fontes para download</string>
-    <string name="font_pack_installed">Instaladas · %1$d fontes</string>
+    <string name="font_pack_installed">Instalado · Fontes: %1$d</string>
     <string name="delete_font_pack_sub">Excluir a coleção de fontes baixada? Você pode baixá-la novamente a qualquer momento.</string>
     <string name="font_pack_sub">%1$d fontes · %2$s\nFontes variáveis, pixeladas, coloridas e multilíngues</string>
     <string name="font_script_latin">Latim</string>

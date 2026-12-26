@@ -146,8 +146,8 @@
     <string name="nothing_found_by_search">உங்கள் வினவலில் எதுவும் கிடைக்கவில்லை</string>
     <string name="search_here">இங்கே தேடவும்</string>
     <string name="dynamic_colors_sub">இயக்கப்பட்டால், ஆப்ஸ் வண்ணங்கள் வால்பேப்பர் வண்ணங்களாக மாற்றப்படும்</string>
-    <string name="failed_to_save">%d படத்தை(களை) சேமிக்க முடியவில்லை</string>
-    <string name="failed_to_save_files">%d கோப்புகளைச் சேமிக்க முடியவில்லை</string>
+    <string name="failed_to_save">படங்கள் சேமிக்கப்படவில்லை: %d</string>
+    <string name="failed_to_save_files">கோப்புகள் சேமிக்கப்படவில்லை: %d</string>
     <string name="email">மின்னஞ்சல்</string>
     <string name="primary">முதன்மை</string>
     <string name="tertiary">மூன்றாம் நிலை</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">நுட்பமான அமைப்பு மற்றும் மென்மையான தோற்றத்திற்காக மென்மையான சீரான இரைச்சல் டோனிங்.</string>
     <string name="model_repainter">கலைப்பொருட்களை மீண்டும் வர்ணம் பூசுவதன் மூலமும், படத்தின் நிலைத்தன்மையை மேம்படுத்துவதன் மூலமும் சேதமடைந்த அல்லது சீரற்ற பகுதிகளை சரிசெய்கிறது.</string>
     <string name="model_debandurh_fs_ultra_lite">லைட்வெயிட் டிபாண்டிங் மாடல், இது குறைந்த செயல்திறன் செலவில் வண்ணப் பட்டையை நீக்குகிறது.</string>
-    <string name="model_jpeg_0_20" formatted="false">மேம்பட்ட தெளிவுக்காக மிக உயர்ந்த சுருக்க கலைப்பொருட்கள் (0-20% தரம்) கொண்ட படங்களை மேம்படுத்துகிறது.</string>
-    <string name="model_jpeg_20_40" formatted="false">உயர் சுருக்க கலைப்பொருட்கள் (20-40% தரம்) கொண்ட படங்களை மேம்படுத்துகிறது, விவரங்களை மீட்டமைக்கிறது மற்றும் சத்தத்தைக் குறைக்கிறது.</string>
-    <string name="model_jpeg_40_60" formatted="false">மிதமான சுருக்கத்துடன் படங்களை மேம்படுத்துகிறது (40-60% தரம்), கூர்மை மற்றும் மென்மையை சமநிலைப்படுத்துகிறது.</string>
-    <string name="model_jpeg_60_80" formatted="false">நுட்பமான விவரங்கள் மற்றும் அமைப்புகளை மேம்படுத்த, ஒளி சுருக்கத்துடன் (60-80% தரம்) படங்களைச் செம்மைப்படுத்துகிறது.</string>
-    <string name="model_jpeg_80_100" formatted="false">இயற்கையான தோற்றத்தையும் விவரங்களையும் பாதுகாக்கும் அதே வேளையில் இழப்பற்ற படங்களை (80-100% தரம்) சற்று மேம்படுத்துகிறது.</string>
+    <string name="model_jpeg_0_20" formatted="false">மேம்பட்ட தெளிவுக்காக மிக உயர்ந்த சுருக்க கலைப்பொருட்கள் (0–20% தரம்) கொண்ட படங்களை மேம்படுத்துகிறது.</string>
+    <string name="model_jpeg_20_40" formatted="false">உயர் சுருக்க கலைப்பொருட்கள் (20–40% தரம்) கொண்ட படங்களை மேம்படுத்துகிறது, விவரங்களை மீட்டமைக்கிறது மற்றும் சத்தத்தைக் குறைக்கிறது.</string>
+    <string name="model_jpeg_40_60" formatted="false">மிதமான சுருக்கத்துடன் படங்களை மேம்படுத்துகிறது (40–60% தரம்), கூர்மை மற்றும் மென்மையை சமநிலைப்படுத்துகிறது.</string>
+    <string name="model_jpeg_60_80" formatted="false">நுட்பமான விவரங்கள் மற்றும் அமைப்புகளை மேம்படுத்த, ஒளி சுருக்கத்துடன் (60–80% தரம்) படங்களைச் செம்மைப்படுத்துகிறது.</string>
+    <string name="model_jpeg_80_100" formatted="false">இயற்கையான தோற்றத்தையும் விவரங்களையும் பாதுகாக்கும் அதே வேளையில் இழப்பற்ற படங்களை (80–100% தரம்) சற்று மேம்படுத்துகிறது.</string>
     <string name="model_spongecolor_lite">எளிய மற்றும் வேகமான வண்ணமயமாக்கல், கார்ட்டூன்கள், சிறந்தவை அல்ல</string>
     <string name="model_deblr">கலைப்பொருட்களை அறிமுகப்படுத்தாமல், பட மங்கலை சிறிது குறைக்கிறது, கூர்மையை மேம்படுத்துகிறது.</string>
     <string name="processing_channel">நீண்ட கால செயல்பாடுகள்</string>
     <string name="processing_image">படத்தை செயலாக்குகிறது</string>
     <string name="processing">செயலாக்கம்</string>
-    <string name="model_artifacts_jpg_0_20">மிகக் குறைந்த தரமான படங்களில் (0-20%) கனமான JPEG சுருக்கக் கலைப்பொருட்களை நீக்குகிறது.</string>
-    <string name="model_artifacts_jpg_20_40">மிகவும் சுருக்கப்பட்ட படங்களில் (20-40%) வலுவான JPEG கலைப்பொருட்களைக் குறைக்கிறது.</string>
-    <string name="model_artifacts_jpg_40_60">பட விவரங்களை (40-60%) பாதுகாக்கும் போது மிதமான JPEG கலைப்பொருட்களை சுத்தம் செய்கிறது.</string>
-    <string name="model_artifacts_jpg_60_80">ஒளி JPEG கலைப்பொருட்களை மிகவும் உயர்தர படங்களில் (60-80%) செம்மைப்படுத்துகிறது.</string>
-    <string name="model_artifacts_jpg_80_100">சிறிய JPEG கலைப்பொருட்களை கிட்டத்தட்ட இழப்பற்ற படங்களில் (80-100%) நுட்பமாகக் குறைக்கிறது.</string>
+    <string name="model_artifacts_jpg_0_20">மிகக் குறைந்த தரமான படங்களில் (0–20%) கனமான JPEG சுருக்கக் கலைப்பொருட்களை நீக்குகிறது.</string>
+    <string name="model_artifacts_jpg_20_40">மிகவும் சுருக்கப்பட்ட படங்களில் (20–40%) வலுவான JPEG கலைப்பொருட்களைக் குறைக்கிறது.</string>
+    <string name="model_artifacts_jpg_40_60">பட விவரங்களை (40–60%) பாதுகாக்கும் போது மிதமான JPEG கலைப்பொருட்களை சுத்தம் செய்கிறது.</string>
+    <string name="model_artifacts_jpg_60_80">ஒளி JPEG கலைப்பொருட்களை மிகவும் உயர்தர படங்களில் (60–80%) செம்மைப்படுத்துகிறது.</string>
+    <string name="model_artifacts_jpg_80_100">சிறிய JPEG கலைப்பொருட்களை கிட்டத்தட்ட இழப்பற்ற படங்களில் (80–100%) நுட்பமாகக் குறைக்கிறது.</string>
     <string name="model_redetail_v2">சிறந்த விவரங்கள் மற்றும் அமைப்புகளை மேம்படுத்துகிறது, கனமான கலைப்பொருட்கள் இல்லாமல் உணரப்பட்ட கூர்மையை மேம்படுத்துகிறது.</string>
     <string name="processing_finished">செயலாக்கம் முடிந்தது</string>
     <string name="processing_failed">செயலாக்கம் தோல்வியடைந்தது</string>
@@ -2346,7 +2346,7 @@
     <string name="new_shader">புதிய ஷேடர்</string>
     <string name="shader_file">ஷேடர் கோப்பு</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d அளவுருக்கள்</string>
+    <string name="shader_params_count">அளவுருக்கள்: %1$d</string>
     <string name="shader_source">ஷேடர் ஆதாரம்</string>
     <string name="shader_main_body_info">void main() இன் உடலை மட்டும் எழுதவும். UV ஆயத்தொலைவுகளுக்கு textureCoordinate மற்றும் மூல மாதிரியாக inputImageTexture ஐப் பயன்படுத்தவும்.</string>
     <string name="shader_helper_code">செயல்பாடுகள்</string>
@@ -3236,7 +3236,7 @@
     <string name="data_saved">தரவு சேமிக்கப்பட்டது</string>
     <string name="top_format">மேல் வடிவம்</string>
     <string name="tools_used">பயன்படுத்தப்படும் கருவிகள்</string>
-    <string name="tool_usage_subtitle">%1$d திறக்கிறது • %2$s</string>
+    <string name="tool_usage_subtitle">திறந்த முறைகளின் எண்ணிக்கை: %1$d • %2$s</string>
     <string name="no_usage_statistics">இதுவரை பயன்பாட்டு புள்ளிவிவரங்கள் இல்லை</string>
     <string name="no_usage_statistics_sub">சில கருவிகளைத் திறக்கவும், அவை தானாகவே இங்கே தோன்றும்</string>
     <string name="usage_statistics_info">உங்கள் பயன்பாட்டு புள்ளிவிவரங்கள் உங்கள் சாதனத்தில் உள்ளூரில் மட்டுமே சேமிக்கப்படும். ImageToolbox உங்கள் தனிப்பட்ட செயல்பாடு, பிடித்த கருவிகள் மற்றும் சேமிக்கப்பட்ட தரவு நுண்ணறிவு ஆகியவற்றைக் காட்ட மட்டுமே அவற்றைப் பயன்படுத்துகிறது</string>
@@ -3780,9 +3780,9 @@
     <string name="select_all_except_best">பரிந்துரைக்கப்பட்டதைத் தவிர அனைத்தையும் தேர்ந்தெடுக்கவும்</string>
     <string name="no_duplicates_found">நகல் எதுவும் இல்லை</string>
     <string name="no_duplicates_found_sub">மேலும் படங்களைச் சேர்க்க அல்லது ஒற்றுமை உணர்திறனை அதிகரிக்க முயற்சிக்கவும்</string>
-    <string name="duplicate_analysis_errors">%1$d படத்தை(களை) படிக்க முடியவில்லை</string>
+    <string name="duplicate_analysis_errors">படிக்க முடியாத படங்கள்: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s மீட்டெடுக்கக்கூடியது</string>
-    <string name="duplicate_groups_summary">%1$d குழுக்கள் • %2$s மீட்டெடுக்கக்கூடியது</string>
+    <string name="duplicate_groups_summary">குழுக்கள்: %1$d • %2$s இடத்தை விடுவிக்கலாம்</string>
     <string name="duplicate_selected_summary">%1$d தேர்ந்தெடுக்கப்பட்டது • %2$s</string>
     <string name="confirm_duplicate_deletion_text">இதை செயல்தவிர்க்க முடியாது. கணினி உரையாடலில் நீக்குதலை உறுதிப்படுத்துமாறு Android உங்களிடம் கேட்கலாம்.</string>
     <string name="not_found">கிடைக்கவில்லை</string>
@@ -4019,8 +4019,8 @@
     <string name="exif_preset_privacy">தனியுரிமை</string>
     <string name="exif_preset_location_only">இடம் மட்டும்</string>
     <string name="exif_preset_keep_date_copyright">தேதிகள் மற்றும் பதிப்புரிமை வைத்திருங்கள்</string>
-    <string name="exif_tags_selected">%1$s • %2$d குறிச்சொற்கள்</string>
-    <string name="exif_tag_count">%1$d குறிச்சொற்கள்</string>
+    <string name="exif_tags_selected">%1$s • குறிச்சொற்கள்: %2$d</string>
+    <string name="exif_tag_count">குறிச்சொற்கள்: %1$d</string>
     <string name="duplicate_scan_mode">ஸ்கேன் பயன்முறை</string>
     <string name="duplicate_scan_exact_only">சரியான பிரதிகள் மட்டுமே</string>
     <string name="duplicate_scan_exact_and_similar">துல்லியமான மற்றும் ஒத்த</string>
@@ -4936,7 +4936,7 @@
     <string name="gmic_filter_blocks_3d">3D தொகுதிகள்</string>
     <string name="gmic_commands_info">கட்டளைகள் மற்றும் அளவுருக்கள்</string>
     <string name="gmic_commands_title">கட்டளைகள்</string>
-    <string name="gmic_commands_count">%1$s · %2$d கட்டளைகள்</string>
+    <string name="gmic_commands_count">%1$s · கட்டளைகள்: %2$d</string>
     <string name="gmic_parameters">அளவுருக்கள்</string>
     <string name="gmic_default_value">இயல்புநிலை: %1$s</string>
     <string name="gmic_value_range">வரம்பு: %1$s%2$s</string>
@@ -5154,7 +5154,7 @@
     <string name="compression_level">சுருக்க நிலை</string>
     <string name="archive_contents">உள்ளடக்கங்களை காப்பகப்படுத்தவும்</string>
     <string name="archive_contents_sub">பிரித்தெடுக்க கோப்புகளைப் பார்த்து தேர்வு செய்யவும்</string>
-    <string name="archive_files_selected">%1$d / %2$d கோப்புகள் தேர்ந்தெடுக்கப்பட்டன</string>
+    <string name="archive_files_selected">தேர்ந்தெடுக்கப்பட்ட கோப்புகள்: %1$d/%2$d</string>
     <string name="archive_contains_no_files">காப்பகத்தில் கோப்புகள் இல்லை</string>
     <string name="archive_contents_load_failed">காப்பகத்தின் உள்ளடக்கங்களைப் படிக்க முடியவில்லை</string>
     <string name="select_all">அனைத்தையும் தேர்ந்தெடுக்கவும்</string>
@@ -5226,7 +5226,7 @@
     <string name="template_filters_count">வடிப்பான்கள்: %1$d</string>
     <string name="template_copy_name">%1$s நகல்</string>
     <string name="delete_templates">டெம்ப்ளேட்களை நீக்கு</string>
-    <string name="delete_templates_warning">%1$d தேர்ந்தெடுக்கப்பட்ட டெம்ப்ளேட்டை(களை) நீக்கவா? இதை செயல்தவிர்க்க முடியாது.</string>
+    <string name="delete_templates_warning">தேர்ந்தெடுக்கப்பட்ட டெம்ப்ளேட்களை (%1$d) நீக்கவா? இதை செயல்தவிர்க்க முடியாது.</string>
     <string name="fractal_generation">பின்னங்கள்</string>
     <string name="fractal_generation_sub">ஃப்ராக்டல் படங்களை உருவாக்கி சேமிக்கவும்</string>
     <string name="search_keywords_fractal_generation">ஃப்ராக்டல் மாண்டல்பிரோட் ஜூலியா எரியும் கப்பல் ட்ரைகார்ன் மல்டிபிரோட் மல்டிகார்ன் செல்டிக் எருமை பீனிக்ஸ் நோவா நியூட்டன் மேக்னட் லியாபுனோவ் சியர்பின்ஸ்கி மாண்டல்பல்ப் மாண்டல்பாக்ஸ் மெங்கர் குவாட்டர்னியன் 3டி இன்ஃபினைட் டீப் ஜூம் ஜெனரேட்டர்</string>
@@ -5387,7 +5387,7 @@
     <string name="fractal_formula_alpha_mandelbrot">ஆல்பா மாண்டல்ப்ரோட்</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">ஆல்பா மாண்டல்ப்ரோட் ஜூலியா</string>
     <string name="fractal_formula_mandelbrot_sine">மாண்டல்ப்ரோட் சைன்</string>
-    <string name="fractal_formula_julia_sine">ஜூலியாவின்</string>
+    <string name="fractal_formula_julia_sine">ஜூலியா sin</string>
     <string name="fractal_formula_spider">சிலந்தி</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">லாம்ப்டா</string>
@@ -5396,8 +5396,8 @@
     <string name="fractal_formula_barnsley_iii">பார்ன்ஸ்லி III</string>
     <string name="fractal_formula_mandelbrot_cosine">மண்டெல்பிரோட் கொசைன்</string>
     <string name="fractal_formula_julia_cosine">ஜூலியா கொசைன்</string>
-    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot பிறந்தார்</string>
-    <string name="fractal_formula_julia_sinh">ஜூலியா பிறந்தார்</string>
+    <string name="fractal_formula_mandelbrot_sinh">மாண்டல்ப்ரோட் sinh</string>
+    <string name="fractal_formula_julia_sinh">ஜூலியா sinh</string>
     <string name="fractal_formula_feather">இறகு</string>
     <string name="fractal_formula_cactus">கற்றாழை</string>
     <string name="fractal_formula_zubieta">பாலம்</string>
@@ -5835,7 +5835,7 @@
     <string name="help_tip_multi_frame_fusion_title">வெளிப்பாடுகள், கவனம் மற்றும் இயக்கம் ஆகியவற்றை ஒன்றிணைக்கவும்</string>
     <string name="help_tip_multi_frame_fusion_subtitle">ஒரு வெடிப்பை எக்ஸ்போஷர் ஃப்யூஷன், ஃபோகஸ் ஸ்டேக்கிங், டெனாய்சிங் அல்லது லைட் டிரெயில்களில் இணைக்கவும்</string>
     <string name="help_tip_multi_frame_fusion_page_title">இணக்கமான தொடரைத் தயாரிக்கவும்</string>
-    <string name="help_tip_multi_frame_fusion_description">மல்டி-ஃபிரேம் ஃப்யூஷன் ஒரே காட்சியின் 2-12 புகைப்படங்களை ஒருங்கிணைக்கிறது. எக்ஸ்போஷர் பயன்முறை வித்தியாசமாக வெளிப்படும் பிரேம்களை சமநிலைப்படுத்துகிறது, ஃபோகஸ் கூர்மையான பகுதிகளைத் தேர்ந்தெடுக்கிறது, மீடியன் விவரங்களை மாற்றுவதை அடக்குகிறது, மற்றும் இயக்க முறைகள் நீண்ட-வெளிப்பாடு அல்லது பாதை விளைவுகளை உருவாக்குகின்றன.</string>
+    <string name="help_tip_multi_frame_fusion_description">மல்டி-ஃபிரேம் ஃப்யூஷன் ஒரே காட்சியின் 2–12 புகைப்படங்களை ஒருங்கிணைக்கிறது. எக்ஸ்போஷர் பயன்முறை வித்தியாசமாக வெளிப்படும் பிரேம்களை சமநிலைப்படுத்துகிறது, ஃபோகஸ் கூர்மையான பகுதிகளைத் தேர்ந்தெடுக்கிறது, மீடியன் விவரங்களை மாற்றுவதை அடக்குகிறது, மற்றும் இயக்க முறைகள் நீண்ட-வெளிப்பாடு அல்லது பாதை விளைவுகளை உருவாக்குகின்றன.</string>
     <string name="help_tip_multi_frame_fusion_step_1">ஒரே மாதிரியான ஃப்ரேமிங் கொண்ட படங்களைத் தேர்ந்தெடுக்கவும். கேமராவை சீராக வைத்திருங்கள்; பெரிய பார்வை மாற்றங்கள் மற்றும் இடமாறு சீரமைப்பது கடினம்.</string>
     <string name="help_tip_multi_frame_fusion_step_2">சிறிய கேமரா மாற்றங்களுக்கான சீரமைப்பை இயக்கவும். ஒன்றுடன் ஒன்று செதுக்குவது, சீரமைக்கப்பட்ட அனைத்து ஃப்ரேம்களாலும் பகிரப்படாத பார்டர்களை அகற்றும்.</string>
     <string name="help_tip_multi_frame_fusion_step_3">மூலத் தொடருக்கான பயன்முறையைத் தேர்வுசெய்யவும்: வெளிப்பாடு அடைப்புக்குறிகள், மாற்றப்பட்ட கவனம், நிலையான வெடிப்பு அல்லது நகரும் விளக்குகளுக்கு வெவ்வேறு செயலாக்கம் தேவை.</string>
@@ -6413,7 +6413,7 @@
     <string name="help_tip_setting_shape_type_step_1">வடிவங்களின் வகையைத் திறந்து, தாளில் இருந்து ஒரு வடிவக் குடும்பத்தைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="help_tip_setting_shape_type_step_2">குடும்பத்தைத் தேர்ந்தெடுத்த பிறகு அதன் வலிமையை மாற்றுவதற்கு கார்னர்ஸ் அளவைப் பயன்படுத்தவும்; நீங்கள் குடும்பங்களை மாற்றும்போது இருக்கும் பலம் தக்கவைக்கப்படுகிறது.</string>
     <string name="help_tip_setting_corners_size_description">மூலை வலிமையானது படத்தின் மூலைகளை விட தேர்ந்தெடுக்கப்பட்ட இடைமுக வடிவத்தை சரிசெய்கிறது.</string>
-    <string name="help_tip_setting_corners_size_step_1">முதலில் வடிவங்களின் வகையைத் தேர்வுசெய்து, அதன் 0-2 வரம்பில் மூலைகளின் அளவை நகர்த்தவும்.</string>
+    <string name="help_tip_setting_corners_size_step_1">முதலில் வடிவங்களின் வகையைத் தேர்வுசெய்து, அதன் 0–2 வரம்பில் மூலைகளின் அளவை நகர்த்தவும்.</string>
     <string name="help_tip_setting_corners_size_step_2">வசதியான வெளிப்புறத்தைக் கண்டறிய அட்டைகள் மற்றும் பொத்தான்களை ஆய்வு செய்யவும்; ஏற்றுமதி செய்யப்பட்ட படத்தை வட்டமிட, படத்தைத் திருத்தும் கருவியைப் பயன்படுத்தவும்.</string>
     <string name="help_tip_setting_shape_by_interaction_throttle_description">ஊடாடுதல்-உந்துதல் வடிவ மாற்றங்கள் எவ்வளவு விரைவாக மீண்டும் மீண்டும் முடியும் என்பதை த்ரோட்டில் மாற்றுகிறது.</string>
     <string name="help_tip_setting_shape_by_interaction_throttle_step_1">கார்னர்ஸ் அனிமேஷன் த்ரோட்டிலை 0 முதல் 500 எம்எஸ் வரை சரிசெய்யவும்.</string>
@@ -6623,7 +6623,7 @@
     <string name="help_tip_setting_auto_pin_clipboard_only_clip_step_1">முதலில் ஆட்டோ பின்னை இயக்கவும், பின்னர் கிளிப்பை மட்டும் இயக்கவும்.</string>
     <string name="help_tip_setting_auto_pin_clipboard_only_clip_step_2">கிளிப்போர்டு முடிவு போதுமானதாக இருக்கும்போது அதைப் பயன்படுத்தவும்; வெளியீட்டு கோப்புறையில் உங்களுக்கு நிலையான படக் கோப்பு தேவைப்பட்டால், சேமிப்பதற்கு முன் அதை முடக்கவும்.</string>
     <string name="help_tip_setting_vibration_strength_description">ஹாப்டிக் வலிமையானது, ஆப்ஸின் அதிர்வுக் கருத்தை ஆதரிக்கும் இடத்தில் சரிசெய்கிறது.</string>
-    <string name="help_tip_setting_vibration_strength_step_1">அதிர்வு வலிமையை 0-2 வரம்பில் நகர்த்தவும்; பூஜ்யம் பயன்பாட்டின் கருத்தை முடக்குகிறது.</string>
+    <string name="help_tip_setting_vibration_strength_step_1">அதிர்வு வலிமையை 0–2 வரம்பில் நகர்த்தவும்; பூஜ்யம் பயன்பாட்டின் கருத்தை முடக்குகிறது.</string>
     <string name="help_tip_setting_vibration_strength_step_2">ஹாப்டிக்ஸை உருவாக்கும் கட்டுப்பாட்டை முயற்சிக்கவும் மற்றும் உங்கள் சாதனத்திற்கான வலிமையை சரிசெய்யவும். சிஸ்டம் அல்லது சாதனக் கட்டுப்பாடுகள் இன்னும் அதிர்வைத் தடுக்கலாம்.</string>
     <string name="help_tip_setting_brightness_enforcement_description">உலகளாவிய பிரைட்னஸ் ஸ்லைடராக இருப்பதற்குப் பதிலாக ஒரு கருவிக்கு ஒளிர்வு அமலாக்கம் தேர்ந்தெடுக்கப்படுகிறது.</string>
     <string name="help_tip_setting_brightness_enforcement_step_1">பிரகாச அமலாக்கத்தைத் திறந்து, செயல்படுத்தப்பட்ட பிரகாசத்தைப் பயன்படுத்த வேண்டிய கருவிகளைத் தேர்ந்தெடுக்கவும்.</string>
@@ -8005,13 +8005,13 @@
     <string name="help_tip_format_webp_step_3">படங்களை நகர்த்துவதற்கு WebP கருவிகளைப் பயன்படுத்தவும்; காட்டப்படும் சட்டகத்தை நிலையான கருவி மூலம் மாற்றுவது முழு அனிமேஷனைப் பாதுகாக்காது.</string>
     <string name="help_tip_format_avif_title">ஏவிஐஎஃப் / ஏவி1</string>
     <string name="help_tip_format_avif_subtitle">குரோமா மற்றும் முயற்சி கட்டுப்பாடுகளுடன் கூடிய நவீன சுருக்கம்</string>
-    <string name="help_tip_format_avif_description">AV1 விருப்பங்கள் .avif படங்களை இழப்பற்ற அல்லது நஷ்டமான முறையில் உருவாக்குகின்றன. அவை வெளிப்படைத்தன்மை மற்றும் ஆதரிக்கப்படும் மெட்டாடேட்டாவை தக்கவைப்பதை ஆதரிக்கின்றன. இழப்பு தரம் 1 முதல் 100 வரை இருக்கும்; முயற்சி 0-2 குறியாக்க வேலையை கட்டுப்படுத்துகிறது. குரோமா அமைப்புகள் வண்ண விவரங்களைப் பாதிக்கின்றன: 4:2:0 கச்சிதமானது, 4:4:4 அதிக இடஞ்சார்ந்த வண்ணத் தகவலை வைத்திருக்கிறது, மேலும் ஒரே வண்ணமுடையது நிறத்தை நீக்குகிறது. AV1 க்கு திரை உள்ளடக்கக் குறியீட்டு முறை உள்ளது. பெறும் பயன்பாடுகளில் நவீன வடிவமைப்பு ஆதரவு மாறுபடும்.</string>
+    <string name="help_tip_format_avif_description">AV1 விருப்பங்கள் .avif படங்களை இழப்பற்ற அல்லது நஷ்டமான முறையில் உருவாக்குகின்றன. அவை வெளிப்படைத்தன்மை மற்றும் ஆதரிக்கப்படும் மெட்டாடேட்டாவை தக்கவைப்பதை ஆதரிக்கின்றன. இழப்பு தரம் 1 முதல் 100 வரை இருக்கும்; முயற்சி 0–3 குறியாக்க வேலையை கட்டுப்படுத்துகிறது. குரோமா அமைப்புகள் வண்ண விவரங்களைப் பாதிக்கின்றன: 4:2:0 கச்சிதமானது, 4:4:4 அதிக இடஞ்சார்ந்த வண்ணத் தகவலை வைத்திருக்கிறது, மேலும் ஒரே வண்ணமுடையது நிறத்தை நீக்குகிறது. AV1 க்கு திரை உள்ளடக்கக் குறியீட்டு முறை உள்ளது. பெறும் பயன்பாடுகளில் நவீன வடிவமைப்பு ஆதரவு மாறுபடும்.</string>
     <string name="help_tip_format_avif_step_1">வண்ண உரை மற்றும் கூர்மையான UI விளிம்புகளுக்கு 4:4:4 ஐ ஒப்பிடுக; தரத்தை மட்டும் தேர்வு செய்வதற்கு பதிலாக முடிவை ஆய்வு செய்யவும்.</string>
     <string name="help_tip_format_avif_step_2">துல்லியமான பிக்சல் வேலைக்கு, லாஸ்லெஸ் மற்றும் பொருத்தமான குரோமா பயன்முறையைத் தேர்ந்தெடுக்கவும்; chroma subsampling வண்ண விவரங்களை நிராகரிக்கலாம்.</string>
     <string name="help_tip_format_avif_step_3">ஒரு பெரிய தொகுப்பை மாற்றும் முன் இலக்கு பயன்பாட்டில் மாதிரியைத் திறக்கவும், குறிப்பாக ஆல்பா அல்லது அசாதாரண குரோமா அமைப்புகளைப் பயன்படுத்தும் போது.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">வரையறுக்கப்பட்ட இணக்கத்தன்மையுடன் மாற்று AVIF குறியாக்கம்</string>
-    <string name="help_tip_format_av2_description">AV2 விருப்பங்கள் .avif கொள்கலனுக்குள் வேறு கோடெக்கைப் பயன்படுத்துகின்றன. நீட்டிப்பு மட்டுமே அவற்றை AV1 குறிவிலக்கிகளுடன் இணக்கமாக மாற்றாது. ஆல்பா மற்றும் ஆதரிக்கப்படும் மெட்டாடேட்டா கையாளுதலுடன், இழப்பு மற்றும் இழப்பற்ற முறைகள் இரண்டும் கிடைக்கின்றன. தரம் 1–100, முயற்சி 0–2 மற்றும் குரோமா கட்டுப்பாடுகள் வெளிப்படும். AV1 திரை உள்ளடக்க குறியீட்டு சுவிட்ச் AV2க்கு பொருந்தாது. பெறும் டிகோடரை நீங்கள் சரிபார்க்கும்போது இந்த பயன்முறையைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="help_tip_format_av2_description">AV2 விருப்பங்கள் .avif கொள்கலனுக்குள் வேறு கோடெக்கைப் பயன்படுத்துகின்றன. நீட்டிப்பு மட்டுமே அவற்றை AV1 குறிவிலக்கிகளுடன் இணக்கமாக மாற்றாது. ஆல்பா மற்றும் ஆதரிக்கப்படும் மெட்டாடேட்டா கையாளுதலுடன், இழப்பு மற்றும் இழப்பற்ற முறைகள் இரண்டும் கிடைக்கின்றன. தரம் 1–100, முயற்சி 0–3 மற்றும் குரோமா கட்டுப்பாடுகள் வெளிப்படும். AV1 திரை உள்ளடக்க குறியீட்டு சுவிட்ச் AV2க்கு பொருந்தாது. பெறும் டிகோடரை நீங்கள் சரிபார்க்கும்போது இந்த பயன்முறையைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="help_tip_format_av2_step_1">ஒரு ஏற்றுமதி செய்யப்பட்ட AV2 கோப்பை உண்மையான இலக்கில் சோதிக்கவும்; வெற்றிகரமான AVIF/AV1 பிளேபேக் AV2 ஆதரவை நிறுவவில்லை.</string>
     <string name="help_tip_format_av2_step_2">அதே பரிமாணங்களில் AV1 உடன் அளவு, குறியாக்க நேரம் மற்றும் விளிம்பு விவரங்களை ஒப்பிடுக.</string>
     <string name="help_tip_format_av2_step_3">AV2 ஐ டிகோட் செய்ய முடியாத மென்பொருள் பெறுநர்களுக்கு AV1, JPEG அல்லது PNG நகலை வைத்திருங்கள்.</string>
@@ -8041,7 +8041,7 @@
     <string name="help_tip_format_jixel_step_3">ஆண்ட்ராய்டு 14 மற்றும் அதற்குப் பிந்தைய பதிப்புகளில், ஆதரிக்கப்படும் மறுஅளவிடல், இணைக்கப்பட்ட ஆதாய வரைபடத்தை ஏற்றுமதி செய்ய எடுத்துச் செல்லலாம். HDR திறன் கொண்ட வியூவரில் சேமித்த கோப்பைச் சரிபார்க்கவும்.</string>
     <string name="help_tip_format_jp2_title">JPEG 2000 / JP2</string>
     <string name="help_tip_format_jp2_subtitle">மெட்டாடேட்டா-திறன் கொண்ட கொள்கலனில் வேவ்லெட் சுருக்கம்</string>
-    <string name="help_tip_format_jp2_description">JP2 ஒரு JPEG 2000 கோட்ஸ்ட்ரீமை ஒரு கொள்கலனில் மூடுகிறது. இது JPEG/JPG இலிருந்து ஒரு தனி வடிவம் மற்றும் இணக்கமான பார்வையாளர் தேவை. பயன்பாடு 20-100 தரத்தை வெளிப்படுத்துகிறது மற்றும் ஆல்பா மற்றும் ஆதரிக்கப்படும் மெட்டாடேட்டா தக்கவைப்பை ஆதரிக்கிறது. வேவ்லெட் சுருக்கமானது JPEG இலிருந்து வேறுபட்ட கலைப்பொருட்களைக் கொண்டுள்ளது, எனவே நுண்ணிய அமைப்பு மற்றும் விளிம்புகளை ஆய்வு செய்யவும். வடிவமைப்புத் தகவல் அல்லது மெட்டாடேட்டா முக்கியமானதாக இருக்கும் போது, raw J2Kஐ விட கொள்கலன் விரும்பத்தக்கது.</string>
+    <string name="help_tip_format_jp2_description">JP2 ஒரு JPEG 2000 கோட்ஸ்ட்ரீமை ஒரு கொள்கலனில் மூடுகிறது. இது JPEG/JPG இலிருந்து ஒரு தனி வடிவம் மற்றும் இணக்கமான பார்வையாளர் தேவை. பயன்பாடு 20–100 தரத்தை வெளிப்படுத்துகிறது மற்றும் ஆல்பா மற்றும் ஆதரிக்கப்படும் மெட்டாடேட்டா தக்கவைப்பை ஆதரிக்கிறது. வேவ்லெட் சுருக்கமானது JPEG இலிருந்து வேறுபட்ட கலைப்பொருட்களைக் கொண்டுள்ளது, எனவே நுண்ணிய அமைப்பு மற்றும் விளிம்புகளை ஆய்வு செய்யவும். வடிவமைப்புத் தகவல் அல்லது மெட்டாடேட்டா முக்கியமானதாக இருக்கும் போது, raw J2Kஐ விட கொள்கலன் விரும்பத்தக்கது.</string>
     <string name="help_tip_format_jp2_step_1">டெலிவரிக்கு JP2 ஐப் பயன்படுத்துவதற்கு முன், இலக்கின் JPEG 2000 ஆதரவைச் சோதிக்கவும்.</string>
     <string name="help_tip_format_jp2_step_2">உரை மற்றும் சிறந்த வடிவங்களில் தர அமைப்புகளை ஒப்பிடுக; ஒரு உயர்தர எண் மட்டும் பிக்சல்-சரியான சுற்றுப் பயணத்திற்கான ஆதாரம் அல்ல.</string>
     <string name="help_tip_format_jp2_step_3">மெட்டாடேட்டா தேவைப்படும்போது JP2 ஐப் பயன்படுத்தவும் மற்றும் சரியான காப்பக மறுகட்டமைப்பு முக்கியமானதாக இருக்கும்போது அசலைத் தக்கவைக்கவும்.</string>
@@ -8599,7 +8599,7 @@
     <string name="gallery_show_file_extension">கோப்பு வடிவத்தைக் காட்டு</string>
     <string name="gallery_show_file_size_sub">படத்தின் சிறுபடங்களில் கோப்பு அளவைக் காட்டு.</string>
     <string name="gallery_show_file_extension_sub">படத்தின் சிறுபடங்களில் கோப்பு வடிவத்தைக் காட்டு.</string>
-    <string name="help_tip_gallery_workflow_grid_settings">கட்டத்தை தானாக அமைக்க அமைப்புகள் → கேலரியைத் திறக்கவும் அல்லது 1-20 நெடுவரிசைகளைத் தேர்வு செய்யவும். கட்டத்தை மூடும் வரை அதன் அளவை மாற்ற இரண்டு விரல்களால் பிஞ்ச் செய்யவும். கோப்பு அளவு மற்றும் வடிவமைப்பு லேபிள்களை தனித்தனியாக முடக்கலாம்.</string>
+    <string name="help_tip_gallery_workflow_grid_settings">கட்டத்தை தானாக அமைக்க அமைப்புகள் → கேலரியைத் திறக்கவும் அல்லது 1–20 நெடுவரிசைகளைத் தேர்வு செய்யவும். கட்டத்தை மூடும் வரை அதன் அளவை மாற்ற இரண்டு விரல்களால் பிஞ்ச் செய்யவும். கோப்பு அளவு மற்றும் வடிவமைப்பு லேபிள்களை தனித்தனியாக முடக்கலாம்.</string>
     <string name="help_tip_gallery_workflow_fast_scroll">வலதுபுறத்தில் கைப்பிடியை வெளிப்படுத்த உருட்டவும். தேதி மற்றும் நேரத்தின்படி கேலரியில் செல்ல அதை இழுக்கவும்.</string>
     <string name="save_collage_project_sub">திருத்தக்கூடிய திட்டக் கோப்பில் தளவமைப்பு, அசல் படங்கள் மற்றும் திருத்த வரலாற்றை வைத்திருங்கள்</string>
     <string name="help_tip_setting_gallery_columns_description">கேலரி மற்றும் உட்பொதிக்கப்பட்ட பிக்கரில் எத்தனை நெடுவரிசைகள் தோன்றும் என்பதைத் தேர்வுசெய்யவும். மேலும் நெடுவரிசைகள் சிறிய சிறுபடங்களைக் காட்டுகின்றன.</string>
@@ -8618,7 +8618,7 @@
     <string name="collage_style_summary">புகைப்படங்கள்: %1$d · இடைவெளி: %2$d · விளிம்புகள்: %3$d · மூலைகள்: %4$d</string>
     <string name="collage_style_apply_full">அனைத்தையும் விண்ணப்பிக்கவும்</string>
     <string name="collage_style_apply_full_sub">தளவமைப்பு, பிரிப்பான் நிலைகள் மற்றும் புகைப்பட ஸ்டைலிங் ஆகியவற்றை மீட்டமைக்கவும்.</string>
-    <string name="collage_style_apply_layout_unavailable">%1$d புகைப்படங்கள் தேவை; உங்கள் படத்தொகுப்பில் %2$d உள்ளது. நீங்கள் இன்னும் கீழே உள்ள பாணியைப் பயன்படுத்தலாம்.</string>
+    <string name="collage_style_apply_layout_unavailable">புகைப்படங்கள் தேவை: %1$d. உங்கள் படத்தொகுப்பில் %2$d உள்ளது. நீங்கள் இன்னும் கீழே உள்ள பாணியைப் பயன்படுத்தலாம்.</string>
     <string name="collage_style_apply_appearance">உடை மட்டுமே</string>
     <string name="collage_style_apply_appearance_sub">தற்போதைய அமைப்பை வைத்திருங்கள். ஸ்லாட் வரிசையில் தோற்றம் மற்றும் புகைப்பட அமைப்புகளைப் பயன்படுத்தவும்.</string>
     <string name="gallery_style_selection">கேலரி பாணி தேர்வு</string>
@@ -8716,7 +8716,7 @@
     <string name="arcade_reset_statistics_sub">சுற்று எண்ணிக்கைகள், அதிக மதிப்பெண்கள் மற்றும் கடைசியாக விளையாடிய தேதிகள் அழிக்கப்படும்.</string>
     <string name="arcade_rounds_started">சுற்றுகள் தொடங்கியது</string>
     <string name="arcade_rounds_finished">சுற்றுகள் முடிந்தது</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d சுற்றுகள்</string>
+    <string name="arcade_rounds_subtitle">சுற்றுகள்: %1$d/%2$d</string>
     <string name="arcade_return">திரும்பு</string>
     <string name="arcade_templeescape">கோவில் எஸ்கேப்</string>
     <string name="arcade_templeescape_sub">எரிமலைக்குழம்பு உங்களைப் பிடிக்கும் முன் சுவரில் இருந்து சுவருக்கு கோடு போட ஸ்வைப் செய்து, வெளியேறும் இடத்திற்கு ஏறவும். கூர்முனை மற்றும் பாதுகாவலர்களைத் தடுக்கவும், நினைவுச்சின்னங்களைச் சேகரித்து, வெற்றியைத் தக்கவைக்க கேடயங்களைப் பயன்படுத்தவும்</string>
@@ -9001,7 +9001,7 @@
     <string name="font_group_outline">வெளிக்கோட்டு எழுத்துருக்கள்</string>
     <string name="font_group_techno">டெக்னோ</string>
     <string name="font_pack">பதிவிறக்கம் செய்யக்கூடிய எழுத்துருக்கள்</string>
-    <string name="font_pack_installed">நிறுவப்பட்டது · %1$d எழுத்துருக்கள்</string>
+    <string name="font_pack_installed">நிறுவப்பட்டது · எழுத்துருக்கள்: %1$d</string>
     <string name="delete_font_pack_sub">பதிவிறக்கம் செய்யப்பட்ட எழுத்துரு சேகரிப்பை நீக்கவா? எந்த நேரத்திலும் நீங்கள் அதை மீண்டும் பதிவிறக்கம் செய்யலாம்.</string>
     <string name="font_pack_sub">%1$d எழுத்துருக்கள் · %2$s\nமாறுபடும், பிக்சல், வண்ண மற்றும் பன்மொழி எழுத்துருக்கள்</string>
     <string name="font_script_latin">லத்தீன்</string>

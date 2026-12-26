@@ -118,7 +118,7 @@
     <string name="help_translate_sub">Correggi gli errori di traduzione o localizza il progetto in un\'altra lingua</string>
     <string name="nothing_found_by_search">Nessun risultato per questa ricerca</string>
     <string name="dynamic_colors_sub">Se abilitato, i colori dell\'app verranno adottati per i colori dello sfondo</string>
-    <string name="failed_to_save">Impossibile salvare le immagini %d</string>
+    <string name="failed_to_save">Immagini non salvate: %d</string>
     <string name="failed_to_save_files">Impossibile salvare %d file</string>
     <string name="surface">Superficie</string>
     <string name="secondary">Secondario</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">Tonificazione delicata e uniforme del rumore per una consistenza sottile e un aspetto liscio.</string>
     <string name="model_repainter">Ripara le aree danneggiate o irregolari ridipingendo gli artefatti e migliorando la coerenza dell\'immagine.</string>
     <string name="model_debandurh_fs_ultra_lite">Modello di debandatura leggero che rimuove le bande di colore con costi prestazionali minimi.</string>
-    <string name="model_jpeg_0_20" formatted="false">Ottimizza le immagini con artefatti di compressione molto elevati (qualità 0-20%) per una maggiore chiarezza.</string>
-    <string name="model_jpeg_20_40" formatted="false">Migliora le immagini con artefatti ad alta compressione (qualità 20-40%), ripristinando i dettagli e riducendo il rumore.</string>
-    <string name="model_jpeg_40_60" formatted="false">Migliora le immagini con una compressione moderata (qualità 40-60%), bilanciando nitidezza e morbidezza.</string>
-    <string name="model_jpeg_60_80" formatted="false">Perfeziona le immagini con una leggera compressione (qualità 60-80%) per migliorare i dettagli e le texture sottili.</string>
-    <string name="model_jpeg_80_100" formatted="false">Migliora leggermente le immagini quasi senza perdita di dati (qualità 80-100%) preservando l\'aspetto e i dettagli naturali.</string>
+    <string name="model_jpeg_0_20" formatted="false">Ottimizza le immagini con artefatti di compressione molto elevati (qualità 0–20%) per una maggiore chiarezza.</string>
+    <string name="model_jpeg_20_40" formatted="false">Migliora le immagini con artefatti ad alta compressione (qualità 20–40%), ripristinando i dettagli e riducendo il rumore.</string>
+    <string name="model_jpeg_40_60" formatted="false">Migliora le immagini con una compressione moderata (qualità 40–60%), bilanciando nitidezza e morbidezza.</string>
+    <string name="model_jpeg_60_80" formatted="false">Perfeziona le immagini con una leggera compressione (qualità 60–80%) per migliorare i dettagli e le texture sottili.</string>
+    <string name="model_jpeg_80_100" formatted="false">Migliora leggermente le immagini quasi senza perdita di dati (qualità 80–100%) preservando l\'aspetto e i dettagli naturali.</string>
     <string name="model_spongecolor_lite">Colorazione semplice e veloce, cartoni animati, non ideale</string>
     <string name="model_deblr">Riduce leggermente la sfocatura dell\'immagine, migliorando la nitidezza senza introdurre artefatti.</string>
     <string name="processing_channel">Operazioni di lunga durata</string>
     <string name="processing_image">Elaborazione dell\'immagine</string>
     <string name="processing">Elaborazione</string>
-    <string name="model_artifacts_jpg_0_20">Rimuove i pesanti artefatti di compressione JPEG in immagini di qualità molto bassa (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Riduce i forti artefatti JPEG nelle immagini altamente compresse (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Ripulisce gli artefatti JPEG moderati preservando i dettagli dell\'immagine (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Perfeziona gli artefatti JPEG leggeri in immagini di qualità piuttosto elevata (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Riduce leggermente gli artefatti JPEG minori in immagini quasi senza perdita di dati (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Rimuove i pesanti artefatti di compressione JPEG in immagini di qualità molto bassa (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Riduce i forti artefatti JPEG nelle immagini altamente compresse (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Ripulisce gli artefatti JPEG moderati preservando i dettagli dell\'immagine (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Perfeziona gli artefatti JPEG leggeri in immagini di qualità piuttosto elevata (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Riduce leggermente gli artefatti JPEG minori in immagini quasi senza perdita di dati (80–100%).</string>
     <string name="model_redetail_v2">Esalta i dettagli e le texture più fini, migliorando la nitidezza percepita senza artefatti pesanti.</string>
     <string name="processing_finished">Elaborazione terminata</string>
     <string name="processing_failed">Elaborazione non riuscita</string>
@@ -1999,6 +1999,7 @@
     <string name="vertical_border_thickness">Spessore del bordo verticale</string>
     <plurals name="color_count">
         <item quantity="one">%1$s colore</item>
+        <item quantity="many">%1$s colori</item>
         <item quantity="other">%1$s colori</item>
     </plurals>
     <string name="current_model_not_chunkable">Il modello attuale non supporta il suddivisione in blocchi, l\'immagine verrà elaborata nelle dimensioni originali, ciò potrebbe causare un elevato consumo di memoria e problemi con i dispositivi di fascia bassa</string>
@@ -2346,7 +2347,7 @@
     <string name="new_shader">Nuovo shader</string>
     <string name="shader_file">File di ombreggiatura</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d param</string>
+    <string name="shader_params_count">Parametri: %1$d</string>
     <string name="shader_source">Sorgente dello shader</string>
     <string name="shader_main_body_info">Scrivi solo il corpo di void main(). Utilizza textureCoordinate per le coordinate UV e inputImageTexture come campionatore di origine.</string>
     <string name="shader_helper_code">Funzioni</string>
@@ -3244,7 +3245,7 @@
     <string name="data_saved">Dati salvati</string>
     <string name="top_format">Il miglior formato</string>
     <string name="tools_used">Strumenti utilizzati</string>
-    <string name="tool_usage_subtitle">%1$d apre • %2$s</string>
+    <string name="tool_usage_subtitle">Aperture: %1$d • %2$s</string>
     <string name="no_usage_statistics">Ancora nessuna statistica sull\'utilizzo</string>
     <string name="no_usage_statistics_sub">Apri alcuni strumenti e appariranno qui automaticamente</string>
     <string name="usage_statistics_info">Le tue statistiche di utilizzo vengono archiviate solo localmente sul tuo dispositivo. ImageToolbox li utilizza solo per mostrare la tua attività personale, gli strumenti preferiti e gli approfondimenti sui dati salvati</string>
@@ -3788,9 +3789,9 @@
     <string name="select_all_except_best">Seleziona tutto tranne quelli consigliati</string>
     <string name="no_duplicates_found">Nessun duplicato trovato</string>
     <string name="no_duplicates_found_sub">Prova ad aggiungere più immagini o ad aumentare la sensibilità alla somiglianza</string>
-    <string name="duplicate_analysis_errors">Impossibile leggere le %1$d immagini</string>
+    <string name="duplicate_analysis_errors">Immagini illeggibili: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s recuperabile</string>
-    <string name="duplicate_groups_summary">%1$d gruppi • %2$s recuperabile</string>
+    <string name="duplicate_groups_summary">Gruppi: %1$d • %2$s di spazio liberabile</string>
     <string name="duplicate_selected_summary">%1$d selezionato • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Questa operazione non può essere annullata. Android potrebbe chiederti di confermare l\'eliminazione in una finestra di dialogo di sistema.</string>
     <string name="not_found">Non trovato</string>
@@ -4944,7 +4945,7 @@
     <string name="gmic_filter_blocks_3d">Blocchi 3D</string>
     <string name="gmic_commands_info">Comandi e parametri</string>
     <string name="gmic_commands_title">Comandi</string>
-    <string name="gmic_commands_count">%1$s · %2$d comandi</string>
+    <string name="gmic_commands_count">%1$s · Comandi: %2$d</string>
     <string name="gmic_parameters">Parametri</string>
     <string name="gmic_default_value">Predefinito: %1$s</string>
     <string name="gmic_value_range">Intervallo: %1$s…%2$s</string>
@@ -5161,7 +5162,7 @@
     <string name="compression_level">Livello di compressione</string>
     <string name="archive_contents">Contenuti dell\'archivio</string>
     <string name="archive_contents_sub">Visualizza e scegli i file da estrarre</string>
-    <string name="archive_files_selected">%1$d di %2$d file selezionati</string>
+    <string name="archive_files_selected">File selezionati: %1$d di %2$d</string>
     <string name="archive_contains_no_files">L\'archivio non contiene file</string>
     <string name="archive_contents_load_failed">Impossibile leggere il contenuto dell\'archivio</string>
     <string name="select_all">Seleziona tutto</string>
@@ -5233,7 +5234,7 @@
     <string name="template_filters_count">Filtri: %1$d</string>
     <string name="template_copy_name">%1$s Copia</string>
     <string name="delete_templates">Elimina modelli</string>
-    <string name="delete_templates_warning">Eliminare i %1$d modelli selezionati? Questa operazione non può essere annullata.</string>
+    <string name="delete_templates_warning">Eliminare i modelli selezionati (%1$d)? Questa operazione non può essere annullata.</string>
     <string name="fractal_generation">Frattali</string>
     <string name="fractal_generation_sub">Crea e salva immagini frattali</string>
     <string name="search_keywords_fractal_generation">frattale Mandelbrot Julia Nave in fiamme Tricorno Multibrot Multicorno Bufalo Celtico Phoenix Nova Newton Magnete Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternione Generatore 3D di zoom profondo infinito</string>
@@ -5395,7 +5396,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alfa Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Seno di Mandelbrot</string>
-    <string name="fractal_formula_julia_sine">Quello di Giulia</string>
+    <string name="fractal_formula_julia_sine">Seno di Julia</string>
     <string name="fractal_formula_spider">Ragno</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5404,8 +5405,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Coseno di Mandelbrot</string>
     <string name="fractal_formula_julia_cosine">Giulia coseno</string>
-    <string name="fractal_formula_mandelbrot_sinh">Nasce Mandelbrot</string>
-    <string name="fractal_formula_julia_sinh">È nata Giulia</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Piuma</string>
     <string name="fractal_formula_cactus">Cactus</string>
     <string name="fractal_formula_zubieta">Ponte</string>
@@ -5688,8 +5689,8 @@
     <string name="gallery_category_sunset">Tramonto</string>
     <string name="gallery_search_auto">Ricerca semantica di foto</string>
     <string name="gallery_search_auto_sub">Trova le foto in base al contenuto e sfoglia le categorie automatiche nella Galleria e nel selettore incorporato. La prima installazione richiede un download di circa 227 MB.</string>
-    <string name="gallery_search_queued">In attesa di preparare le foto...</string>
-    <string name="gallery_search_update_queued">In attesa di aggiornare la ricerca delle foto...</string>
+    <string name="gallery_search_queued">In attesa di preparare le foto…</string>
+    <string name="gallery_search_update_queued">In attesa di aggiornare la ricerca delle foto…</string>
     <string name="gallery_search_permission">Consenti l\'accesso alle foto per la ricerca semantica</string>
     <string name="gallery_search_contents">Ricerca semantica di foto</string>
     <string name="gallery_search_settings">Impostazioni di ricerca</string>
@@ -5845,7 +5846,7 @@
     <string name="help_tip_multi_frame_fusion_title">Unisci esposizioni, messa a fuoco e movimento</string>
     <string name="help_tip_multi_frame_fusion_subtitle">Combina un\'esplosione con fusione dell\'esposizione, focus stacking, denoising o scie luminose</string>
     <string name="help_tip_multi_frame_fusion_page_title">Preparare una serie compatibile</string>
-    <string name="help_tip_multi_frame_fusion_description">Multi-frame Fusion combina 2-12 fotografie della stessa scena. La modalità di esposizione bilancia i fotogrammi esposti in modo diverso, la messa a fuoco sceglie le regioni nitide, la mediana sopprime i dettagli mutevoli e le modalità di movimento creano effetti di lunga esposizione o scia.</string>
+    <string name="help_tip_multi_frame_fusion_description">Multi-frame Fusion combina 2–12 fotografie della stessa scena. La modalità di esposizione bilancia i fotogrammi esposti in modo diverso, la messa a fuoco sceglie le regioni nitide, la mediana sopprime i dettagli mutevoli e le modalità di movimento creano effetti di lunga esposizione o scia.</string>
     <string name="help_tip_multi_frame_fusion_step_1">Scegli immagini con inquadratura simile. Mantieni la fotocamera ferma; grandi cambiamenti di punto di vista e parallasse sono difficili da allineare.</string>
     <string name="help_tip_multi_frame_fusion_step_2">Abilita l\'allineamento per piccoli spostamenti della telecamera. Ritaglia per sovrapporre rimuove i bordi che non sono condivisi da tutti i fotogrammi allineati.</string>
     <string name="help_tip_multi_frame_fusion_step_3">Scegli la modalità per la serie di sorgenti: parentesi di esposizione, messa a fuoco spostata, raffica stabile o luci in movimento richiedono un\'elaborazione diversa.</string>
@@ -8044,13 +8045,13 @@
     <string name="help_tip_format_webp_step_3">Utilizzare gli strumenti WebP per spostare le immagini; la conversione di un fotogramma visualizzato con uno strumento statico non preserva l\'intera animazione.</string>
     <string name="help_tip_format_avif_title">AVIF/AV1</string>
     <string name="help_tip_format_avif_subtitle">Compressione moderna con controlli di crominanza e sforzo</string>
-    <string name="help_tip_format_avif_description">Le opzioni AV1 creano immagini .avif in modalità lossless o lossy. Supportano la trasparenza e la conservazione dei metadati supportati. La qualità con perdita varia da 1 a 100; sforzo 0–2 controlla il lavoro di codifica. Le impostazioni della crominanza influiscono sui dettagli del colore: 4:2:0 è compatto, 4:4:4 mantiene più informazioni spaziali sul colore e la monocromia rimuove il colore. La codifica del contenuto dello schermo è disponibile per AV1. Il supporto dei formati moderni varia a seconda delle app riceventi.</string>
+    <string name="help_tip_format_avif_description">Le opzioni AV1 creano immagini .avif in modalità lossless o lossy. Supportano la trasparenza e la conservazione dei metadati supportati. La qualità con perdita varia da 1 a 100; sforzo 0–3 controlla il lavoro di codifica. Le impostazioni della crominanza influiscono sui dettagli del colore: 4:2:0 è compatto, 4:4:4 mantiene più informazioni spaziali sul colore e la monocromia rimuove il colore. La codifica del contenuto dello schermo è disponibile per AV1. Il supporto dei formati moderni varia a seconda delle app riceventi.</string>
     <string name="help_tip_format_avif_step_1">Confronta 4:4:4 per testo colorato e bordi netti dell\'interfaccia utente; ispezionare il risultato invece di scegliere solo in base alla qualità.</string>
     <string name="help_tip_format_avif_step_2">Per un lavoro con pixel esatti, scegli Lossless e una modalità cromatica appropriata; il sottocampionamento della crominanza può scartare i dettagli del colore.</string>
     <string name="help_tip_format_avif_step_3">Apri un campione nell\'app di destinazione prima di convertire un batch di grandi dimensioni, soprattutto quando utilizzi impostazioni alfa o cromatiche insolite.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Codifica AVIF alternativa con compatibilità limitata</string>
-    <string name="help_tip_format_av2_description">Le opzioni AV2 utilizzano un codec diverso all\'interno di un contenitore .avif. La sola estensione non li rende compatibili con i decoder AV1. Sono disponibili sia la modalità lossy che lossless, con gestione dei metadati alpha e supportata. Sono esposti i controlli di qualità 1–100, sforzo 0–2 e crominanza. L\'interruttore di codifica del contenuto dello schermo AV1 non si applica ad AV2. Scegliere questa modalità quando è possibile verificare il decoder ricevente.</string>
+    <string name="help_tip_format_av2_description">Le opzioni AV2 utilizzano un codec diverso all\'interno di un contenitore .avif. La sola estensione non li rende compatibili con i decoder AV1. Sono disponibili sia la modalità lossy che lossless, con gestione dei metadati alpha e supportata. Sono esposti i controlli di qualità 1–100, sforzo 0–3 e crominanza. L\'interruttore di codifica del contenuto dello schermo AV1 non si applica ad AV2. Scegliere questa modalità quando è possibile verificare il decoder ricevente.</string>
     <string name="help_tip_format_av2_step_1">Prova un file AV2 esportato nella destinazione effettiva; la riproduzione AVIF/AV1 riuscita non stabilisce il supporto AV2.</string>
     <string name="help_tip_format_av2_step_2">Confronta dimensioni, tempo di codifica e dettaglio dei bordi con AV1 alle stesse dimensioni.</string>
     <string name="help_tip_format_av2_step_3">Conserva una copia AV1, JPEG o PNG per i destinatari il cui software non è in grado di decodificare AV2.</string>
@@ -8165,7 +8166,7 @@
     <string name="help_tip_face_privacy_step_2">Tocca Rileva volti per contrassegnare automaticamente i volti. Scegli YuNet o UltraFace; potrebbe essere necessario scaricare il modello del rilevatore al primo utilizzo. Controlla il risultato perché il rilevamento può non rilevare i volti.</string>
     <string name="help_tip_face_privacy_step_3">Disegna manualmente su eventuali volti mancanti o altre aree. Regola il raggio di sfocatura o la dimensione dei pixel e annulla i segni errati. Per testo e targhe, utilizzare un pennello opaco per coprire l\'intero dettaglio.</string>
     <string name="help_tip_face_privacy_step_4">Ispeziona ogni area coperta a grandezza naturale, quindi salva e condividi la copia modificata. Conserva l\'originale separato se contiene ancora informazioni private.</string>
-    <string name="assistant_thinking">Preparare una risposta...</string>
+    <string name="assistant_thinking">Preparare una risposta…</string>
     <string name="assistant_generation_timeout">La risposta ha richiesto troppo tempo. Prova un modello più piccolo o una domanda più breve.</string>
     <string name="assistant_scope">Aiuto con ImageToolbox: modifica immagini e file, scelta strumenti e modifica delle impostazioni dell\'app.</string>
     <string name="assistant_gallery_disabled">La ricerca delle foto è disabilitata. Apri la sua impostazione, abilitala, quindi torna qui e ripeti la ricerca.</string>
@@ -8756,7 +8757,7 @@
     <string name="arcade_reset_statistics_sub">I conteggi dei round, i punteggi più alti e le ultime date giocate verranno cancellati.</string>
     <string name="arcade_rounds_started">Sono iniziati i turni</string>
     <string name="arcade_rounds_finished">Turni finiti</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d giri</string>
+    <string name="arcade_rounds_subtitle">Turni: %1$d/%2$d</string>
     <string name="arcade_return">Ritorno</string>
     <string name="arcade_templeescape">Fuga dal tempio</string>
     <string name="arcade_templeescape_sub">Scorri per correre da un muro all\'altro e sali fino all\'uscita prima che la lava ti raggiunga. Schiva spuntoni e guardiani, raccogli reliquie e usa gli scudi per sopravvivere a un colpo</string>
@@ -9042,7 +9043,7 @@
     <string name="font_group_outline">Contorno</string>
     <string name="font_group_techno">Tecno</string>
     <string name="font_pack">Caratteri scaricabili</string>
-    <string name="font_pack_installed">Installati · %1$d caratteri</string>
+    <string name="font_pack_installed">Installato · Caratteri: %1$d</string>
     <string name="delete_font_pack_sub">Eliminare la raccolta di caratteri scaricata? Puoi scaricarla di nuovo in qualsiasi momento.</string>
     <string name="font_pack_sub">%1$d caratteri · %2$s\nCaratteri variabili, a pixel, a colori e multilingue</string>
     <string name="font_script_latin">latino</string>

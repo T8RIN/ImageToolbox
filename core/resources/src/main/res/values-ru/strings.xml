@@ -141,7 +141,7 @@
     <string name="nothing_found_by_search">Ничего не найдено по вашему запросу</string>
     <string name="search_here">Ищите здесь</string>
     <string name="dynamic_colors_sub">При включении тема приложения будет подстраиваться под ваши обои</string>
-    <string name="failed_to_save">Не удалось сохранить %d изображение(я)</string>
+    <string name="failed_to_save">Не сохранено изображений: %d</string>
     <string name="failed_to_save_files">Не сохранено файлов: %d</string>
     <string name="primary">Первичный</string>
     <string name="tertiary">Третичный</string>
@@ -930,8 +930,8 @@
     <string name="exif_preset_privacy">Приватность</string>
     <string name="exif_preset_location_only">Только геолокация</string>
     <string name="exif_preset_keep_date_copyright">Оставить даты и авторские права</string>
-    <string name="exif_tags_selected">%1$s • %2$d тегов</string>
-    <string name="exif_tag_count">%1$d тега</string>
+    <string name="exif_tags_selected">%1$s • Тегов: %2$d</string>
+    <string name="exif_tag_count">Тегов: %1$d</string>
     <string name="apng_tools">APNG инструменты</string>
     <string name="select_apng_image_to_start">Выберите APNG, чтобы начать</string>
     <string name="apng_type_to_apng_sub">Конвертация изображений в файл APNG</string>
@@ -1959,9 +1959,9 @@
     <string name="font_group_outline">Контурные</string>
     <string name="font_group_techno">Техно</string>
     <string name="font_pack">Дополнительные шрифты</string>
-    <string name="font_pack_installed">Установлено · %1$d шрифтов</string>
+    <string name="font_pack_installed">Установлено · Шрифтов: %1$d</string>
     <string name="delete_font_pack_sub">Удалить скачанный набор шрифтов? Его можно будет скачать снова.</string>
-    <string name="font_pack_sub">%1$d шрифтов · %2$s\nВариативные, пиксельные, цветные и многоязычные шрифты</string>
+    <string name="font_pack_sub">Шрифтов: %1$d · %2$s\nВариативные, пиксельные, цветные и многоязычные шрифты</string>
     <string name="font_script_latin">Латиница</string>
     <string name="font_script_cyrillic">Кириллица</string>
     <string name="font_script_han">Иероглифы</string>
@@ -2443,20 +2443,20 @@
     <string name="model_noise_toner_uniform_soft">Мягкое равномерное шумоподавление для создания тонкой текстуры и гладкой поверхности</string>
     <string name="model_repainter">Восстанавливает поврежденные или неровные участки путем перекрашивания артефактов и улучшения согласованности изображения</string>
     <string name="model_debandurh_fs_ultra_lite">Облегченная модель устранения полос, которая удаляет цветовые полосы с минимальными потерями производительности</string>
-    <string name="model_jpeg_0_20" formatted="false">Оптимизирует изображения с очень сильными артефактами сжатия (качество 0-20%) для повышения четкости</string>
-    <string name="model_jpeg_20_40" formatted="false">Улучшает изображения с сильными артефактами сжатия (качество 20-40%), восстанавливая детали и уменьшая шум</string>
-    <string name="model_jpeg_40_60" formatted="false">Улучшает изображения за счет умеренного сжатия (качество 40-60%), обеспечивая баланс между резкостью и плавностью</string>
-    <string name="model_jpeg_60_80" formatted="false">Улучшение качества изображений с легким сжатием (60-80%) для выделения тонких деталей и текстур</string>
-    <string name="model_jpeg_80_100" formatted="false">Слегка улучшает изображения практически без потерь качества (80-100%), сохраняя при этом естественный вид и детали</string>
+    <string name="model_jpeg_0_20" formatted="false">Оптимизирует изображения с очень сильными артефактами сжатия (качество 0–20%) для повышения четкости</string>
+    <string name="model_jpeg_20_40" formatted="false">Улучшает изображения с сильными артефактами сжатия (качество 20–40%), восстанавливая детали и уменьшая шум</string>
+    <string name="model_jpeg_40_60" formatted="false">Улучшает изображения за счет умеренного сжатия (качество 40–60%), обеспечивая баланс между резкостью и плавностью</string>
+    <string name="model_jpeg_60_80" formatted="false">Улучшение качества изображений с легким сжатием (60–80%) для выделения тонких деталей и текстур</string>
+    <string name="model_jpeg_80_100" formatted="false">Слегка улучшает изображения практически без потерь качества (80–100%), сохраняя при этом естественный вид и детали</string>
     <string name="model_deblr">Немного уменьшает размытие изображения, повышая резкость без появления артефактов</string>
     <string name="processing_channel">Долгосрочные операции</string>
     <string name="processing_image">Обработка изображения</string>
     <string name="processing">Обработка</string>
-    <string name="model_artifacts_jpg_0_20">Удаляет сильные артефакты сжатия JPEG на изображениях очень низкого качества (0-20%)</string>
-    <string name="model_artifacts_jpg_20_40">Уменьшает сильные артефакты JPEG в сильно сжатых изображениях (на 20-40%)</string>
-    <string name="model_artifacts_jpg_40_60">Устраняет умеренные артефакты JPEG, сохраняя при этом детали изображения (40-60%)</string>
-    <string name="model_artifacts_jpg_60_80">Улучшает качество изображений JPEG на достаточно высоком уровне (60-80%)</string>
-    <string name="model_artifacts_jpg_80_100">Незаметно уменьшает незначительные артефакты JPEG в изображениях практически без потерь качества (80-100%)</string>
+    <string name="model_artifacts_jpg_0_20">Удаляет сильные артефакты сжатия JPEG на изображениях очень низкого качества (0–20%)</string>
+    <string name="model_artifacts_jpg_20_40">Уменьшает сильные артефакты JPEG в сильно сжатых изображениях (на 20–40%)</string>
+    <string name="model_artifacts_jpg_40_60">Устраняет умеренные артефакты JPEG, сохраняя при этом детали изображения (40–60%)</string>
+    <string name="model_artifacts_jpg_60_80">Улучшает качество изображений JPEG на достаточно высоком уровне (60–80%)</string>
+    <string name="model_artifacts_jpg_80_100">Незаметно уменьшает незначительные артефакты JPEG в изображениях практически без потерь качества (80–100%)</string>
     <string name="model_redetail_v2">Улучшает детализацию и текстуры, повышая воспринимаемую резкость без существенных артефактов</string>
     <string name="processing_finished">Обработка завершена</string>
     <string name="processing_failed">Обработка не удалась</string>
@@ -3856,7 +3856,7 @@
     <string name="last_tool_opened">Последний инструмент</string>
     <string name="successful_saves">Успешные сохранения</string>
     <string name="tools_used">Используемые инструменты</string>
-    <string name="tool_usage_subtitle">%1$d открыто • %2$s</string>
+    <string name="tool_usage_subtitle">Открытий: %1$d • %2$s</string>
     <string name="no_usage_statistics">Статистики использования пока нет</string>
     <string name="no_usage_statistics_sub">Откройте несколько инструментов, и они появятся здесь автоматически.</string>
     <string name="usage_statistics_info">Статистика использования хранится только локально на вашем устройстве. ImageToolbox использует их только для отображения вашей личной активности, любимых инструментов и сохраненных данных.</string>
@@ -4401,10 +4401,10 @@
     <string name="no_duplicates_found">Дубликатов не обнаружено</string>
     <string name="no_duplicates_found_sub">Попробуйте добавить больше изображений или повысить чувствительность к сходству.</string>
     <string name="no_exact_duplicates_found_sub">Добавьте больше изображений или включите поиск визуально похожих.</string>
-    <string name="duplicate_analysis_errors">Не удалось прочитать %1$d изображений.</string>
+    <string name="duplicate_analysis_errors">Нечитаемых изображений: %1$d</string>
     <string name="unable_to_decode_image">Не удалось декодировать %1$s</string>
     <string name="duplicate_group_summary">%1$s • %2$s подлежит возврату</string>
-    <string name="duplicate_groups_summary">%1$d групп • %2$s можно вернуть</string>
+    <string name="duplicate_groups_summary">Групп: %1$d • можно освободить %2$s</string>
     <string name="duplicate_selected_summary">%1$d выбрано • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Это невозможно отменить. Android может попросить вас подтвердить удаление в системном диалоговом окне.</string>
     <string name="not_found">Не найдено</string>
@@ -5515,7 +5515,7 @@
     <string name="gmic_filter_blocks_3d">3D-блоки</string>
     <string name="gmic_commands_info">Команды и параметры</string>
     <string name="gmic_commands_title">Команды</string>
-    <string name="gmic_commands_count">%1$s · %2$d команд</string>
+    <string name="gmic_commands_count">%1$s · Команд: %2$d</string>
     <string name="gmic_parameters">Параметры</string>
     <string name="gmic_default_value">По умолчанию: %1$s</string>
     <string name="gmic_value_range">Диапазон: %1$s…%2$s</string>
@@ -5910,7 +5910,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Альфа Мандельброт</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Альфа Мандельброт Джулия</string>
     <string name="fractal_formula_mandelbrot_sine">Синус Мандельброта</string>
-    <string name="fractal_formula_julia_sine">Юлии</string>
+    <string name="fractal_formula_julia_sine">Синус Жюлиа</string>
     <string name="fractal_formula_spider">Паук</string>
     <string name="fractal_formula_man_o_war">Военный человек</string>
     <string name="fractal_formula_lambda">Лямбда</string>
@@ -5918,9 +5918,9 @@
     <string name="fractal_formula_barnsley_ii">Барнсли II</string>
     <string name="fractal_formula_barnsley_iii">Барнсли III</string>
     <string name="fractal_formula_mandelbrot_cosine">косинус Мандельброта</string>
-    <string name="fractal_formula_julia_cosine">Джулия косинус</string>
-    <string name="fractal_formula_mandelbrot_sinh">Мандельброт родился</string>
-    <string name="fractal_formula_julia_sinh">Джулия родилась</string>
+    <string name="fractal_formula_julia_cosine">Косинус Жюлиа</string>
+    <string name="fractal_formula_mandelbrot_sinh">Мандельброт sinh</string>
+    <string name="fractal_formula_julia_sinh">Жюлиа sinh</string>
     <string name="fractal_formula_feather">Перо</string>
     <string name="fractal_formula_cactus">Кактус</string>
     <string name="fractal_formula_zubieta">Мост</string>
@@ -9212,7 +9212,7 @@
     <string name="arcade_reset_statistics_sub">Количество раундов, рекорды и даты последних игр будут удалены.</string>
     <string name="arcade_rounds_started">Начато раундов</string>
     <string name="arcade_rounds_finished">Завершено раундов</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d раундов</string>
+    <string name="arcade_rounds_subtitle">Раундов: %1$d/%2$d</string>
     <string name="arcade_return">Вернуться</string>
     <string name="arcade_exit_title">Выйти из игры?</string>
     <string name="arcade_exit_sub">Текущая игра завершится. Рекорд сохранится.</string>

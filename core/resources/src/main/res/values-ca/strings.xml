@@ -79,8 +79,8 @@
     <string name="pick_accent_color">El tema de l\'aplicació es basarà en el color seleccionat</string>
     <string name="nothing_found_by_search">No s\'ha trobat res amb aquesta la consulta</string>
     <string name="dynamic_colors_sub">Si s\'habilita, els colors de l\'aplicació s\'adaptaran als colors del fons de pantalla</string>
-    <string name="failed_to_save">No s\'ha pogut desar %d imatges</string>
-    <string name="failed_to_save_files">No s\'han pogut desar %d fitxers</string>
+    <string name="failed_to_save">Imatges no desades: %d</string>
+    <string name="failed_to_save_files">Fitxers no desats: %d</string>
     <string name="search_here">Cerca aquí</string>
     <string name="email">Correu electrònic</string>
     <string name="secondary">Secundari</string>
@@ -1954,21 +1954,21 @@
     <string name="model_noise_toner_uniform_soft">Tonificació de soroll uniforme suau per a una textura subtil i un aspecte suau.</string>
     <string name="model_repainter">Repara les zones danyades o irregulars tornant a pintar els artefactes i millorar la consistència de la imatge.</string>
     <string name="model_debandurh_fs_ultra_lite">Model de desbandada lleuger que elimina les bandes de color amb un cost de rendiment mínim.</string>
-    <string name="model_jpeg_0_20" formatted="false">Optimitza les imatges amb artefactes de compressió molt alts (0-20% de qualitat) per millorar la claredat.</string>
-    <string name="model_jpeg_20_40" formatted="false">Millora les imatges amb artefactes de compressió alta (20-40% de qualitat), restaurant els detalls i reduint el soroll.</string>
-    <string name="model_jpeg_40_60" formatted="false">Millora les imatges amb una compressió moderada (40-60% de qualitat), equilibrant la nitidesa i la suavitat.</string>
-    <string name="model_jpeg_60_80" formatted="false">Perfecciona les imatges amb una compressió lleugera (60-80% de qualitat) per millorar els detalls i les textures subtils.</string>
-    <string name="model_jpeg_80_100" formatted="false">Millora lleugerament les imatges gairebé sense pèrdues (qualitat del 80-100%) alhora que conserva l\'aspecte i els detalls naturals.</string>
+    <string name="model_jpeg_0_20" formatted="false">Optimitza les imatges amb artefactes de compressió molt alts (0–20% de qualitat) per millorar la claredat.</string>
+    <string name="model_jpeg_20_40" formatted="false">Millora les imatges amb artefactes de compressió alta (20–40% de qualitat), restaurant els detalls i reduint el soroll.</string>
+    <string name="model_jpeg_40_60" formatted="false">Millora les imatges amb una compressió moderada (40–60% de qualitat), equilibrant la nitidesa i la suavitat.</string>
+    <string name="model_jpeg_60_80" formatted="false">Perfecciona les imatges amb una compressió lleugera (60–80% de qualitat) per millorar els detalls i les textures subtils.</string>
+    <string name="model_jpeg_80_100" formatted="false">Millora lleugerament les imatges gairebé sense pèrdues (qualitat del 80–100%) alhora que conserva l\'aspecte i els detalls naturals.</string>
     <string name="model_spongecolor_lite">Colorització senzilla i ràpida, dibuixos animats, no ideals</string>
     <string name="model_deblr">Redueix lleugerament el desenfocament de la imatge, millorant la nitidesa sense introduir artefactes.</string>
     <string name="processing_channel">Operacions de llarga durada</string>
     <string name="processing_image">Tractament de la imatge</string>
     <string name="processing">Tramitació</string>
-    <string name="model_artifacts_jpg_0_20">Elimina els grans artefactes de compressió JPEG en imatges de molt baixa qualitat (0-20%).</string>
-    <string name="model_artifacts_jpg_20_40">Redueix els forts artefactes JPEG en imatges altament comprimides (20-40%).</string>
-    <string name="model_artifacts_jpg_40_60">Neteja els artefactes JPEG moderats alhora que conserva els detalls de la imatge (40-60%).</string>
-    <string name="model_artifacts_jpg_60_80">Refina els artefactes JPEG lleugers en imatges d\'alta qualitat (60-80%).</string>
-    <string name="model_artifacts_jpg_80_100">Redueix subtilment els artefactes JPEG menors en imatges gairebé sense pèrdues (80-100%).</string>
+    <string name="model_artifacts_jpg_0_20">Elimina els grans artefactes de compressió JPEG en imatges de molt baixa qualitat (0–20%).</string>
+    <string name="model_artifacts_jpg_20_40">Redueix els forts artefactes JPEG en imatges altament comprimides (20–40%).</string>
+    <string name="model_artifacts_jpg_40_60">Neteja els artefactes JPEG moderats alhora que conserva els detalls de la imatge (40–60%).</string>
+    <string name="model_artifacts_jpg_60_80">Refina els artefactes JPEG lleugers en imatges d\'alta qualitat (60–80%).</string>
+    <string name="model_artifacts_jpg_80_100">Redueix subtilment els artefactes JPEG menors en imatges gairebé sense pèrdues (80–100%).</string>
     <string name="model_redetail_v2">Millora els detalls i les textures fins, millorant la nitidesa percebuda sense artefactes pesats.</string>
     <string name="processing_finished">Processament acabat</string>
     <string name="processing_failed">Ha fallat el processament</string>
@@ -1999,6 +1999,7 @@
     <string name="vertical_border_thickness">Gruix de la vora vertical</string>
     <plurals name="color_count">
         <item quantity="one">%1$s color</item>
+        <item quantity="many">%1$s colors</item>
         <item quantity="other">%1$s colors</item>
     </plurals>
     <string name="current_model_not_chunkable">El model actual no admet la fragmentació, la imatge es processarà a les dimensions originals, això pot provocar un gran consum de memòria i problemes amb els dispositius de gamma baixa</string>
@@ -2346,7 +2347,7 @@
     <string name="new_shader">Nou shader</string>
     <string name="shader_file">Fitxer shader</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d paràmetres</string>
+    <string name="shader_params_count">Paràmetres: %1$d</string>
     <string name="shader_source">Font d\'ombra</string>
     <string name="shader_main_body_info">Escriu només el cos de void main(). Utilitzeu textureCoordinate per a les coordenades UV i inputImageTexture com a mostrador d\'origen.</string>
     <string name="shader_helper_code">Funcions</string>
@@ -3236,7 +3237,7 @@
     <string name="data_saved">Dades desades</string>
     <string name="top_format">Format superior</string>
     <string name="tools_used">Eines utilitzades</string>
-    <string name="tool_usage_subtitle">%1$d obre • %2$s</string>
+    <string name="tool_usage_subtitle">Obertures: %1$d • %2$s</string>
     <string name="no_usage_statistics">Encara no hi ha estadístiques d\'ús</string>
     <string name="no_usage_statistics_sub">Obriu algunes eines i apareixeran aquí automàticament</string>
     <string name="usage_statistics_info">Les vostres estadístiques d\'ús només s\'emmagatzemen localment al vostre dispositiu. ImageToolbox només els fa servir per mostrar la vostra activitat personal, les eines preferides i les dades desades</string>
@@ -3780,9 +3781,9 @@
     <string name="select_all_except_best">Seleccioneu-ho tot excepte els recomanats</string>
     <string name="no_duplicates_found">No s\'han trobat duplicats</string>
     <string name="no_duplicates_found_sub">Intenteu afegir més imatges o augmentar la sensibilitat de semblança</string>
-    <string name="duplicate_analysis_errors">No s\'han pogut llegir %1$d imatges</string>
+    <string name="duplicate_analysis_errors">Imatges il·legibles: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s recuperable</string>
-    <string name="duplicate_groups_summary">%1$d grups • %2$s recuperables</string>
+    <string name="duplicate_groups_summary">Grups: %1$d • es poden alliberar %2$s</string>
     <string name="duplicate_selected_summary">%1$d seleccionat • %2$s</string>
     <string name="confirm_duplicate_deletion_text">Això no es pot desfer. Android pot demanar-vos que confirmeu la supressió en un diàleg del sistema.</string>
     <string name="not_found">No trobat</string>
@@ -4019,8 +4020,8 @@
     <string name="exif_preset_privacy">Privadesa</string>
     <string name="exif_preset_location_only">Només ubicació</string>
     <string name="exif_preset_keep_date_copyright">Conserva les dates i els drets d\'autor</string>
-    <string name="exif_tags_selected">%1$s • %2$d etiquetes</string>
-    <string name="exif_tag_count">%1$d etiquetes</string>
+    <string name="exif_tags_selected">%1$s • Etiquetes: %2$d</string>
+    <string name="exif_tag_count">Etiquetes: %1$d</string>
     <string name="duplicate_scan_mode">Mode d\'escaneig</string>
     <string name="duplicate_scan_exact_only">Només còpies exactes</string>
     <string name="duplicate_scan_exact_and_similar">Exactes i semblants</string>
@@ -4936,7 +4937,7 @@
     <string name="gmic_filter_blocks_3d">Blocs 3D</string>
     <string name="gmic_commands_info">Ordres i paràmetres</string>
     <string name="gmic_commands_title">Ordres</string>
-    <string name="gmic_commands_count">%1$s · %2$d ordres</string>
+    <string name="gmic_commands_count">%1$s · Ordres: %2$d</string>
     <string name="gmic_parameters">Paràmetres</string>
     <string name="gmic_default_value">Per defecte: %1$s</string>
     <string name="gmic_value_range">Interval: %1$s…%2$s</string>
@@ -5154,7 +5155,7 @@
     <string name="compression_level">Nivell de compressió</string>
     <string name="archive_contents">Continguts de l\'arxiu</string>
     <string name="archive_contents_sub">Visualitza i tria els fitxers que vols extreure</string>
-    <string name="archive_files_selected">%1$d dels %2$d fitxers seleccionats</string>
+    <string name="archive_files_selected">Fitxers seleccionats: %1$d de %2$d</string>
     <string name="archive_contains_no_files">L\'arxiu no conté cap fitxer</string>
     <string name="archive_contents_load_failed">No s\'ha pogut llegir el contingut de l\'arxiu</string>
     <string name="select_all">Seleccioneu-ho tot</string>
@@ -5226,7 +5227,7 @@
     <string name="template_filters_count">Filtres: %1$d</string>
     <string name="template_copy_name">%1$s Còpia</string>
     <string name="delete_templates">Suprimir plantilles</string>
-    <string name="delete_templates_warning">Vols suprimir %1$d plantilles seleccionades? Això no es pot desfer.</string>
+    <string name="delete_templates_warning">Vols suprimir les plantilles seleccionades (%1$d)? Això no es pot desfer.</string>
     <string name="fractal_generation">Fractals</string>
     <string name="fractal_generation_sub">Crea i desa imatges fractals</string>
     <string name="search_keywords_fractal_generation">fractal Mandelbrot Julia Nau ardent Tricorn Multibrot Multicorn Búfal celta Fènix Nova Newton Imant Lyapunov Sierpinski Mandelbulb Mandelbox Menger Quaternion Generador de zoom profund infinit 3D</string>
@@ -5387,7 +5388,7 @@
     <string name="fractal_formula_alpha_mandelbrot">Alfa Mandelbrot</string>
     <string name="fractal_formula_alpha_mandelbrot_julia">Alfa Mandelbrot Julia</string>
     <string name="fractal_formula_mandelbrot_sine">Sin de Mandelbrot</string>
-    <string name="fractal_formula_julia_sine">La de la Júlia</string>
+    <string name="fractal_formula_julia_sine">Sinus de Julia</string>
     <string name="fractal_formula_spider">Aranya</string>
     <string name="fractal_formula_man_o_war">Man-o\'-War</string>
     <string name="fractal_formula_lambda">Lambda</string>
@@ -5396,8 +5397,8 @@
     <string name="fractal_formula_barnsley_iii">Barnsley III</string>
     <string name="fractal_formula_mandelbrot_cosine">Cosinus de Mandelbrot</string>
     <string name="fractal_formula_julia_cosine">Júlia cosinus</string>
-    <string name="fractal_formula_mandelbrot_sinh">Va néixer Mandelbrot</string>
-    <string name="fractal_formula_julia_sinh">Va néixer la Júlia</string>
+    <string name="fractal_formula_mandelbrot_sinh">Mandelbrot sinh</string>
+    <string name="fractal_formula_julia_sinh">Julia sinh</string>
     <string name="fractal_formula_feather">Ploma</string>
     <string name="fractal_formula_cactus">Cactus</string>
     <string name="fractal_formula_zubieta">Pont</string>
@@ -5680,18 +5681,18 @@
     <string name="gallery_category_sunset">Posta de sol</string>
     <string name="gallery_search_auto">Cerca semàntica de fotos</string>
     <string name="gallery_search_auto_sub">Cerqueu fotos segons el que hi ha dins i navegueu per categories automàtiques a la Galeria i al Selector incrustat. La primera configuració requereix una descàrrega d\'uns 227 MB.</string>
-    <string name="gallery_search_queued">Esperant per preparar fotos...</string>
-    <string name="gallery_search_update_queued">S\'està esperant per actualitzar la cerca de fotos...</string>
+    <string name="gallery_search_queued">Esperant per preparar fotos…</string>
+    <string name="gallery_search_update_queued">S\'està esperant per actualitzar la cerca de fotos…</string>
     <string name="gallery_search_permission">Permet l\'accés a les fotos per a la cerca semàntica</string>
     <string name="gallery_search_contents">Cerca semàntica de fotos</string>
     <string name="gallery_search_settings">Configuració de cerca</string>
     <string name="gallery_search_download_hint">La cerca de contingut fotogràfic requereix una baixada única d\'uns 227 MB.</string>
     <string name="gallery_search_description">Cerqueu fotos segons el que hi ha dins i navegueu per categories automàtiques. La cerca de noms de fitxer sempre funciona.</string>
     <string name="gallery_search_hint">Nom del fitxer o descripció</string>
-    <string name="gallery_search_downloading">S\'estan baixant fitxers per a l\'anàlisi de fotos...</string>
+    <string name="gallery_search_downloading">S\'estan baixant fitxers per a l\'anàlisi de fotos…</string>
     <string name="gallery_search_indexing">S\'estan preparant fotos: %1$d de %2$d</string>
     <string name="gallery_search_indexed">Fotos preparades: %1$d</string>
-    <string name="gallery_search_searching">S\'està cercant contingut de la foto...</string>
+    <string name="gallery_search_searching">S\'està cercant contingut de la foto…</string>
     <string name="gallery_search_clear">Suprimeix les dades de cerca</string>
     <string name="gallery_search_clear_description">Vols desactivar la cerca semàntica de fotos i eliminar els fitxers baixats i les dades de cerca desades? Les teves fotos, categories i la configuració del llindar es conservaran. La cerca de noms de fitxers continuarà funcionant.</string>
     <string name="snap_to_grid">Ajusta a la graella</string>
@@ -6413,7 +6414,7 @@
     <string name="help_tip_setting_shape_type_step_1">Obriu Formes Escriviu i trieu una família de formes del full.</string>
     <string name="help_tip_setting_shape_type_step_2">Utilitzeu Corners Size per ajustar la seva força després de seleccionar la família; la força existent es manté quan canvies de família.</string>
     <string name="help_tip_setting_corners_size_description">La força de les cantonades ajusta la forma de la interfície seleccionada en lloc de les cantonades de la imatge.</string>
-    <string name="help_tip_setting_corners_size_step_1">Trieu primer el tipus de formes i, a continuació, moveu la mida de les cantonades al seu rang 0-2.</string>
+    <string name="help_tip_setting_corners_size_step_1">Trieu primer el tipus de formes i, a continuació, moveu la mida de les cantonades al seu rang 0–2.</string>
     <string name="help_tip_setting_corners_size_step_2">Inspeccioneu les targetes i els botons per trobar un esquema còmode; utilitzar una eina d\'edició d\'imatges per arrodonir una imatge exportada.</string>
     <string name="help_tip_setting_shape_by_interaction_throttle_description">L\'accelerador canvia la rapidesa amb què es poden repetir els canvis de forma impulsats per la interacció.</string>
     <string name="help_tip_setting_shape_by_interaction_throttle_step_1">Ajusteu l\'accelerador d\'animació de cantonades de 0 a 500 ms.</string>
@@ -6623,7 +6624,7 @@
     <string name="help_tip_setting_auto_pin_clipboard_only_clip_step_1">Habiliteu primer el pin automàtic i, a continuació, habiliteu Només clip.</string>
     <string name="help_tip_setting_auto_pin_clipboard_only_clip_step_2">Utilitzeu-lo quan el resultat del porta-retalls sigui suficient; desactiveu-lo abans de desar si necessiteu un fitxer d\'imatge persistent a la carpeta de sortida.</string>
     <string name="help_tip_setting_vibration_strength_description">La força hàptica ajusta el feedback de vibració de l\'aplicació on és compatible.</string>
-    <string name="help_tip_setting_vibration_strength_step_1">Mou la força de vibració en el rang 0-2; zero desactiva els comentaris de l\'aplicació.</string>
+    <string name="help_tip_setting_vibration_strength_step_1">Mou la força de vibració en el rang 0–2; zero desactiva els comentaris de l\'aplicació.</string>
     <string name="help_tip_setting_vibration_strength_step_2">Proveu un control que produeixi hàptics i ajusteu la força del vostre dispositiu. Les restriccions del sistema o del dispositiu encara poden evitar la vibració.</string>
     <string name="help_tip_setting_brightness_enforcement_description">L\'aplicació de la brillantor es selecciona per eina en lloc de ser un control lliscant de brillantor global.</string>
     <string name="help_tip_setting_brightness_enforcement_step_1">Obriu Brightness Enforcement i seleccioneu les eines que haurien d\'utilitzar la brillantor forçada.</string>
@@ -7958,7 +7959,7 @@
     <string name="help_tip_format_jpeg_title">JPEG/JPG</string>
     <string name="help_tip_format_jpeg_subtitle">Fotos compatibles amb compressió amb pèrdues ajustable</string>
     <string name="help_tip_format_jpeg_description">JPEG i JPG són dues extensions per al mateix format. S\'adapta a fotografies i transicions de color suaus, però la compressió amb pèrdues pot afegir blocs i halos al voltant del text i vores nítides. JPEG no té canal alfa: les àrees transparents reben el color de fons configurat. Image Toolbox pot copiar metadades EXIF admeses quan la retenció de metadades està activada; La mida del fitxer també depèn de les dimensions i les metadades, no només de la qualitat.</string>
-    <string name="help_tip_format_jpeg_step_1">Utilitzeu la qualitat 0-100 per equilibrar la mida i els artefactes visibles. Un valor de 100 no restaura els detalls que ja s\'han perdut al JPEG font.</string>
+    <string name="help_tip_format_jpeg_step_1">Utilitzeu la qualitat 0–100 per equilibrar la mida i els artefactes visibles. Un valor de 100 no restaura els detalls que ja s\'han perdut al JPEG font.</string>
     <string name="help_tip_format_jpeg_step_2">Trieu el color de fons abans d\'exportar imatges transparents. Utilitzeu PNG o WebP si la transparència ha de romandre.</string>
     <string name="help_tip_format_jpeg_step_3">Eviteu aturades repetides amb pèrdues. Conserveu un original i compareu la foto exportada amb la mida de visualització prevista.</string>
     <string name="help_tip_format_mozjpeg_title">MozJPEG</string>
@@ -7993,25 +7994,25 @@
     <string name="help_tip_format_oxipng_step_3">Comproveu les metadades i les opcions de fons de l\'aplicació perquè poden alterar el fitxer final independentment de la compressió.</string>
     <string name="help_tip_format_imagequant_title">ImageQuant</string>
     <string name="help_tip_format_imagequant_subtitle">Optimització de la paleta PNG amb controls de qualitat i velocitat</string>
-    <string name="help_tip_format_imagequant_description">ImageQuant redueix els colors i desa el resultat com a PNG. A diferència de l\'optimització PNG sense pèrdues, la reducció de la paleta pot canviar els píxels. És útil per a il·lustracions, recursos d\'IU i gràfics transparents; les fotos i els degradats subtils necessiten una inspecció més detallada. Els controls inclouen qualitat 0-100, velocitat 1-10 i colors màxims. Una codificació més ràpida pot passar menys temps a trobar una bona paleta. Les metadades admeses es poden copiar per separat.</string>
+    <string name="help_tip_format_imagequant_description">ImageQuant redueix els colors i desa el resultat com a PNG. A diferència de l\'optimització PNG sense pèrdues, la reducció de la paleta pot canviar els píxels. És útil per a il·lustracions, recursos d\'IU i gràfics transparents; les fotos i els degradats subtils necessiten una inspecció més detallada. Els controls inclouen qualitat 0–100, velocitat 1–10 i colors màxims. Una codificació més ràpida pot passar menys temps a trobar una bona paleta. Les metadades admeses es poden copiar per separat.</string>
     <string name="help_tip_format_imagequant_step_1">Equilibri la qualitat i el màxim de colors junts; una paleta restrictiva pot limitar el resultat fins i tot amb una configuració d\'alta qualitat.</string>
     <string name="help_tip_format_imagequant_step_2">Compareu contorns i degradats transparents tant en fons clars com foscos.</string>
     <string name="help_tip_format_imagequant_step_3">Trieu PNG sense pèrdua o OxiPNG per obtenir una sortida de píxels exactes i manteniu l\'original abans de quantificar.</string>
     <string name="help_tip_format_webp_title">WebP amb pèrdues / sense pèrdues</string>
     <string name="help_tip_format_webp_subtitle">Imatges estàtiques compactes, alfa i un flux de treball d\'animació independent</string>
-    <string name="help_tip_format_webp_description">WebP admet imatges amb pèrdua i sense pèrdues amb transparència. Lossy WebP utilitza la qualitat 0-100 per canviar el detall per la mida. En el mode sense pèrdua, el control 0–100 és l\'esforç de compressió: els píxels es mantenen sense pèrdues i més treball pot reduir la mida. Els EXIF compatibles es poden conservar. La conversió de format normal escriu un WebP estàtic; Les eines WebP creen, extreuen, fusionen i converteixen animacions amb controls de temps i bucle de fotogrames.</string>
+    <string name="help_tip_format_webp_description">WebP admet imatges amb pèrdua i sense pèrdues amb transparència. Lossy WebP utilitza la qualitat 0–100 per canviar el detall per la mida. En el mode sense pèrdua, el control 0–100 és l\'esforç de compressió: els píxels es mantenen sense pèrdues i més treball pot reduir la mida. Els EXIF compatibles es poden conservar. La conversió de format normal escriu un WebP estàtic; Les eines WebP creen, extreuen, fusionen i converteixen animacions amb controls de temps i bucle de fotogrames.</string>
     <string name="help_tip_format_webp_step_1">Utilitzeu Lossless per a actius transparents nítids i compareu Lossy per a fotos o visualitzacions prèvies més petites.</string>
     <string name="help_tip_format_webp_step_2">Comproveu les vores parcialment transparents després de l\'exportació i desactiveu l\'emplenament de fons quan l\'alfa ha de romandre.</string>
     <string name="help_tip_format_webp_step_3">Utilitzeu eines WebP per a imatges en moviment; convertir un fotograma mostrat amb una eina estàtica no conserva l\'animació completa.</string>
     <string name="help_tip_format_avif_title">AVIF / AV1</string>
     <string name="help_tip_format_avif_subtitle">Compressió moderna amb controls de croma i esforç</string>
-    <string name="help_tip_format_avif_description">Les opcions AV1 creen imatges .avif en mode sense pèrdues o amb pèrdues. Admeten la transparència i la retenció de metadades compatibles. La qualitat amb pèrdues oscil·la entre 1 i 100; L\'esforç 0–2 controla el treball de codificació. Els paràmetres de croma afecten els detalls del color: 4:2:0 és compacte, 4:4:4 manté més informació de color espacial i el monocrom elimina el color. La codificació del contingut de la pantalla està disponible per a AV1. El suport de format modern varia segons les aplicacions receptores.</string>
+    <string name="help_tip_format_avif_description">Les opcions AV1 creen imatges .avif en mode sense pèrdues o amb pèrdues. Admeten la transparència i la retenció de metadades compatibles. La qualitat amb pèrdues oscil·la entre 1 i 100; L\'esforç 0–3 controla el treball de codificació. Els paràmetres de croma afecten els detalls del color: 4:2:0 és compacte, 4:4:4 manté més informació de color espacial i el monocrom elimina el color. La codificació del contingut de la pantalla està disponible per a AV1. El suport de format modern varia segons les aplicacions receptores.</string>
     <string name="help_tip_format_avif_step_1">Compareu 4:4:4 per a text en color i vores nítides de la interfície d\'usuari; inspeccioneu el resultat en comptes de triar només per qualitat.</string>
     <string name="help_tip_format_avif_step_2">Per treballar amb píxels exactes, trieu sense pèrdues i un mode de cromatització adequat; El submostreig de croma pot descartar el detall del color.</string>
     <string name="help_tip_format_avif_step_3">Obriu una mostra a l\'aplicació de destinació abans de convertir un lot gran, especialment quan utilitzeu configuracions alfa o croma inusuals.</string>
     <string name="help_tip_format_av2_title">AV2</string>
     <string name="help_tip_format_av2_subtitle">Codificació AVIF alternativa amb compatibilitat limitada</string>
-    <string name="help_tip_format_av2_description">Les opcions AV2 utilitzen un còdec diferent dins d\'un contenidor .avif. L\'extensió per si sola no els fa compatibles amb els descodificadors AV1. Hi ha disponibles tant els modes amb pèrdues com els sense pèrdues, amb gestió de metadades alfa i compatible. S\'exposen els controls de qualitat 1–100, esforç 0–2 i croma. L\'interruptor de codificació de contingut de la pantalla AV1 no s\'aplica a AV2. Trieu aquest mode quan pugueu verificar el descodificador receptor.</string>
+    <string name="help_tip_format_av2_description">Les opcions AV2 utilitzen un còdec diferent dins d\'un contenidor .avif. L\'extensió per si sola no els fa compatibles amb els descodificadors AV1. Hi ha disponibles tant els modes amb pèrdues com els sense pèrdues, amb gestió de metadades alfa i compatible. S\'exposen els controls de qualitat 1–100, esforç 0–3 i croma. L\'interruptor de codificació de contingut de la pantalla AV1 no s\'aplica a AV2. Trieu aquest mode quan pugueu verificar el descodificador receptor.</string>
     <string name="help_tip_format_av2_step_1">Proveu un fitxer AV2 exportat a la destinació real; la reproducció correcta d\'AVIF/AV1 no estableix compatibilitat amb AV2.</string>
     <string name="help_tip_format_av2_step_2">Compareu la mida, el temps de codificació i el detall de les vores amb AV1 a les mateixes dimensions.</string>
     <string name="help_tip_format_av2_step_3">Conserveu una còpia AV1, JPEG o PNG per als destinataris el programari dels quals no pugui descodificar AV2.</string>
@@ -8035,13 +8036,13 @@
     <string name="help_tip_format_jxl_step_3">Utilitzeu les eines JXL per a la temporització de fotogrames, el recompte de bucles, l\'extracció i la fusió; mantenir una còpia compatible per a les aplicacions sense suport JPEG XL.</string>
     <string name="help_tip_format_jixel_title">Jixel</string>
     <string name="help_tip_format_jixel_subtitle">Codificador JXL alternatiu amb sis modes de velocitat i mapes de guany HDR</string>
-    <string name="help_tip_format_jixel_description">Jixel produeix fitxers .jxl estàndard amb un codificador diferent. Elssless conserva els píxels codificats i l\'alfa; Els usos amb pèrdua de qualitat 1-100. Hi ha sis modes disponibles: Més ràpid, Ultra ràpid, Ràpid, Mitjà, Mitjà lent i Lent. Les seleccions Fast i Slow existents conserven el seu significat. A Android 14+, el codificador conserva un mapa de guany HDR de mapa de bits adjunt al contenidor JXL.</string>
+    <string name="help_tip_format_jixel_description">Jixel produeix fitxers .jxl estàndard amb un codificador diferent. Elssless conserva els píxels codificats i l\'alfa; Els usos amb pèrdua de qualitat 1–100. Hi ha sis modes disponibles: Més ràpid, Ultra ràpid, Ràpid, Mitjà, Mitjà lent i Lent. Les seleccions Fast i Slow existents conserven el seu significat. A Android 14+, el codificador conserva un mapa de guany HDR de mapa de bits adjunt al contenidor JXL.</string>
     <string name="help_tip_format_jixel_step_1">L\'esforç 1 és ràpid, 2 lent, 3 ultra ràpid, 4 més ràpid, 5 mitjà i 6 mig lent. Compareu el temps de codificació real i la mida del fitxer; un valor més gran no sempre significa una codificació més lenta.</string>
     <string name="help_tip_format_jixel_step_2">Trieu Sense pèrdua per conservar els píxels codificats o ajusteu la qualitat en el mode amb pèrdua per a fotos més petites. Seleccioneu el mode de compressió de manera explícita en lloc de confiar en un valor de qualitat de 100.</string>
     <string name="help_tip_format_jixel_step_3">A Android 14 i posterior, el canvi de mida compatible pot portar el mapa de guanys adjunt per exportar-lo. Comproveu el fitxer desat en un visor compatible amb HDR.</string>
     <string name="help_tip_format_jp2_title">JPEG 2000 / JP2</string>
     <string name="help_tip_format_jp2_subtitle">Compressió Wavelet en un contenidor capaç de metadades</string>
-    <string name="help_tip_format_jp2_description">JP2 embolcalla un codi JPEG 2000 en un contenidor. És un format independent de JPEG/JPG i requereix un visor compatible. L\'aplicació exposa la qualitat 20-100 i admet la retenció de metadades alfa i compatible. La compressió Wavelet té diferents artefactes de JPEG, així que inspeccioneu la textura i les vores fines. El contenidor és preferible a J2K en brut quan la informació de format o les metadades que l\'envolten són importants.</string>
+    <string name="help_tip_format_jp2_description">JP2 embolcalla un codi JPEG 2000 en un contenidor. És un format independent de JPEG/JPG i requereix un visor compatible. L\'aplicació exposa la qualitat 20–100 i admet la retenció de metadades alfa i compatible. La compressió Wavelet té diferents artefactes de JPEG, així que inspeccioneu la textura i les vores fines. El contenidor és preferible a J2K en brut quan la informació de format o les metadades que l\'envolten són importants.</string>
     <string name="help_tip_format_jp2_step_1">Proveu el suport JPEG 2000 de la destinació abans d\'utilitzar JP2 per al lliurament.</string>
     <string name="help_tip_format_jp2_step_2">Compareu la configuració de la qualitat del text i dels patrons fins; un número d\'alta qualitat per si sol no és una prova d\'un viatge d\'anada i tornada exacte en píxels.</string>
     <string name="help_tip_format_jp2_step_3">Utilitzeu JP2 quan les metadades siguin necessàries i conserveu l\'original quan sigui important la reconstrucció de l\'arxiu exacta.</string>
@@ -8126,7 +8127,7 @@
     <string name="help_tip_face_privacy_step_2">Toqueu Detecta cares per marcar cares automàticament. Trieu YuNet o UltraFace; és possible que el detector hagi de descarregar el seu model el primer ús. Comproveu el resultat perquè la detecció pot perdre cares.</string>
     <string name="help_tip_face_privacy_step_3">Dibuixa manualment les cares perduts o altres àrees. Ajusteu el radi de desenfocament o la mida dels píxels i desfeu les marques incorrectes. Per a text i matrícules, utilitzeu un pinzell opac per cobrir tot el detall.</string>
     <string name="help_tip_face_privacy_step_4">Inspeccioneu totes les àrees cobertes a mida completa, després deseu i compartiu la còpia editada. Mantingueu l\'original separat si encara conté informació privada.</string>
-    <string name="assistant_thinking">Preparant una resposta...</string>
+    <string name="assistant_thinking">Preparant una resposta…</string>
     <string name="assistant_generation_timeout">La resposta va trigar massa. Prova amb un model més petit o amb una pregunta més curta.</string>
     <string name="assistant_scope">Ajudo amb ImageToolbox: editar imatges i fitxers, triar eines i canviar la configuració de l\'aplicació.</string>
     <string name="assistant_gallery_disabled">La cerca de fotos està desactivada. Obriu la seva configuració, activeu-la i torneu aquí i repetiu la cerca.</string>
@@ -8599,7 +8600,7 @@
     <string name="gallery_show_file_extension">Mostra el format del fitxer</string>
     <string name="gallery_show_file_size_sub">Mostra la mida del fitxer a les miniatures de les imatges.</string>
     <string name="gallery_show_file_extension_sub">Mostra el format del fitxer a les miniatures de les imatges.</string>
-    <string name="help_tip_gallery_workflow_grid_settings">Obriu Configuració → Galeria per configurar la quadrícula com a Automàtic o trieu 1-20 columnes. Pessigueu amb dos dits per canviar la mida de la graella fins que la tanqueu. Les etiquetes de mida i format del fitxer es poden desactivar per separat.</string>
+    <string name="help_tip_gallery_workflow_grid_settings">Obriu Configuració → Galeria per configurar la quadrícula com a Automàtic o trieu 1–20 columnes. Pessigueu amb dos dits per canviar la mida de la graella fins que la tanqueu. Les etiquetes de mida i format del fitxer es poden desactivar per separat.</string>
     <string name="help_tip_gallery_workflow_fast_scroll">Desplaceu-vos per mostrar el mànec de la dreta. Arrossegueu-lo per desplaçar-vos per la galeria per data i hora.</string>
     <string name="save_collage_project_sub">Conserveu el disseny, les imatges originals i l\'historial d\'edició en un fitxer de projecte editable</string>
     <string name="help_tip_setting_gallery_columns_description">Trieu quantes columnes apareixen a la Galeria i al Selector incrustat. Més columnes mostren miniatures més petites.</string>
@@ -8618,7 +8619,7 @@
     <string name="collage_style_summary">Fotos: %1$d · Espaiat: %2$d · Marges: %3$d · Cantonades: %4$d</string>
     <string name="collage_style_apply_full">Aplica-ho tot</string>
     <string name="collage_style_apply_full_sub">Restaura el disseny, les posicions dels divisors i l\'estil fotogràfic.</string>
-    <string name="collage_style_apply_layout_unavailable">Requereix %1$d fotos; el teu collage té %2$d. Encara podeu aplicar l\'estil següent.</string>
+    <string name="collage_style_apply_layout_unavailable">Fotos necessàries: %1$d. El teu collage en té %2$d. Encara pots aplicar l\'estil de sota.</string>
     <string name="collage_style_apply_appearance">Només estil</string>
     <string name="collage_style_apply_appearance_sub">Mantingueu el disseny actual. Apliqueu la configuració de l\'aspecte i de la foto per ordre de ranura.</string>
     <string name="gallery_style_selection">Selecció d\'estil galeria</string>
@@ -8716,7 +8717,7 @@
     <string name="arcade_reset_statistics_sub">S\'esborraran els recomptes de rondes, les puntuacions més altes i les dates de l\'última jugada.</string>
     <string name="arcade_rounds_started">Van començar les rondes</string>
     <string name="arcade_rounds_finished">Rondes acabades</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d rondes</string>
+    <string name="arcade_rounds_subtitle">Rondes: %1$d/%2$d</string>
     <string name="arcade_return">Tornar</string>
     <string name="arcade_templeescape">Escapada del temple</string>
     <string name="arcade_templeescape_sub">Fes lliscar el dit per anar de paret a paret i puja a la sortida abans que la lava t\'atrapi. Esquiva puntes i guardians, recull relíquies i utilitza escuts per sobreviure a un cop</string>
@@ -8733,11 +8734,11 @@
     <string name="gallery_ocr_download_hint">Baixa 228 MB el primer ús.</string>
     <string name="gallery_ocr_permission">Permet l\'accés de fotos al text de l\'índex</string>
     <string name="gallery_ocr_progress">S\'està indexant el text de les fotos: %1$d de %2$d</string>
-    <string name="gallery_ocr_pending">S\'està preparant la cerca de text...</string>
+    <string name="gallery_ocr_pending">S\'està preparant la cerca de text…</string>
     <string name="gallery_ocr_disabled">Activa la cerca de text a les fotos per trobar imatges per les paraules que contenen.</string>
     <string name="gallery_ocr_search_hint">Nom del fitxer o text</string>
     <string name="gallery_search_content_hint">Nom del fitxer, descripció o text</string>
-    <string name="gallery_faces_queued">Esperant per preparar cares...</string>
+    <string name="gallery_faces_queued">Esperant per preparar cares…</string>
     <string name="help_tip_gallery_search_query_types">El mateix camp cerca noms de fitxers i, quan està activat, continguts de text i foto reconeguts. Introduïu una paraula d\'un rètol per trobar text llegible o descriu l\'escena per trobar fotos visualment rellevants.</string>
     <string name="help_tip_gallery_search_index_progress">Obriu la configuració de cerca per veure el progrés al costat de cada funció. Mentre s\'indexen les fotos, el progrés també apareix en una notificació si es permeten les notificacions. Toqueu l\'indicador de descàrrega per cancel·lar la descàrrega d\'un model.</string>
     <string name="help_tip_gallery_search_resume_index">Si la preparació s\'atura després d\'un error, comproveu l\'accés a la foto i l\'espai lliure. Les descàrregues de models també necessiten accés a Internet. Apagueu i torneu a activar la funció afectada per reprendre la preparació.</string>
@@ -9001,7 +9002,7 @@
     <string name="font_group_outline">Contorn</string>
     <string name="font_group_techno">Tecno</string>
     <string name="font_pack">Tipus de lletra descarregables</string>
-    <string name="font_pack_installed">Instal·lats · %1$d tipus de lletra</string>
+    <string name="font_pack_installed">Instal·lat · Tipus de lletra: %1$d</string>
     <string name="delete_font_pack_sub">Vols suprimir la col·lecció de tipus de lletra que has baixat? La pots tornar a baixar en qualsevol moment.</string>
     <string name="font_pack_sub">%1$d tipus de lletra · %2$s\nTipus de lletra variables, de píxels, de colors i multilingües</string>
     <string name="font_script_latin">llatí</string>
@@ -9085,7 +9086,7 @@
     <string name="filename_pattern_help_date_watermark">Introduïu el format directament a la marca d\'aigua. Android mostra la data i l\'hora actuals a la zona horària del dispositiu. Els noms dels mesos i els dies feiners, els dígits i la numeració de les setmanes segueixen la configuració regional actual.</string>
     <string name="filename_pattern_help_date_years">G anomena l\'època. Al calendari gregorià, y dóna l\'any dins d\'aquesta era. Exactament dues lletres (yy) conserven els seus dos últims dígits. Per a la majoria de números, repetir una lletra estableix una amplada mínima i afegeix zeros inicials segons sigui necessari.</string>
     <string name="filename_pattern_help_date_months">M i MM donen un número de mes de l\'1 al 12. MMM dóna el nom abreujat, MMMM el nom complet i MMMMM la forma més estreta. Utilitzeu M en una data i L durant un mes sol. L segueix les mateixes amplades. Les dues formes poden diferir en llengües amb casos gramaticals.</string>
-    <string name="filename_pattern_help_date_days">d és el dia del mes (1–31). D compta els dies des de l\'1 de gener (1-365, o 366 en un any de traspàs). F compta les ocurrències d\'aquest dia feiner al mes. Per exemple, el segon dissabte dóna 2.</string>
+    <string name="filename_pattern_help_date_days">d és el dia del mes (1–31). D compta els dies des de l\'1 de gener (1–365, o 366 en un any de traspàs). F compta les ocurrències d\'aquest dia feiner al mes. Per exemple, el segon dissabte dóna 2.</string>
     <string name="filename_pattern_help_date_weekdays">E, EE i EEE donen un nom breu de dia laborable, EEEE el nom complet i EEEEE la forma més estreta. A Android, c dóna el nom del dia feiner autònom amb les mateixes amplades. Utilitzeu u per al seu número de dilluns (1) a diumenge (7).</string>
     <string name="filename_pattern_help_date_weeks">La w compta les setmanes de l\'any i la W compta les setmanes del mes. La configuració regional determina el primer dia de la setmana i quants dies componen la primera setmana. Els dies anteriors a la setmana 1 d\'un mes poden caure a la setmana 0. Utilitzeu Y amb w. A prop de l\'any nou, aquesta setmana pot pertànyer a l\'any anterior o al següent, fins i tot quan y segueixi igual.</string>
     <string name="filename_pattern_help_date_seconds">m dóna minuts i s dóna segons (0–59). A Android, S dóna dècimes de segon, centèsimes SS i SSS els tres dígits de mil·lisegons. Una quarta S afegeix un zero final. Més dígits no augmenten la precisió del rellotge.</string>
