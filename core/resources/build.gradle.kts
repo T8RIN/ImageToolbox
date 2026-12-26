@@ -95,9 +95,8 @@ tasks.named("preBuild") {
 
 dependencies {
     implementation(libs.xz)
-    implementation(libs.material)
-    implementation(libs.androidxCore)
-    implementation(libs.appCompat)
-    implementation(libs.splashScreen)
+    implementation(libs.google.material)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.splashscreen)
     implementation(libs.kotlinx.collections.immutable)
 }

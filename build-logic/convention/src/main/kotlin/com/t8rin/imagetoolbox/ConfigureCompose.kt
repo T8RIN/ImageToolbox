@@ -38,12 +38,12 @@ internal fun Project.configureCompose(
         }
 
         dependencies {
-            implementation(libs.androidx.material3)
-            implementation(libs.window.sizeclass)
-            implementation(libs.androidx.material)
-            implementation(libs.compose.animation)
-            implementation(libs.compose.preview)
-            debugImplementation(libs.compose.tooling)
+            implementation(libs.androidx.compose.material3)
+            implementation(libs.androidx.compose.material3WindowSizeClass)
+            implementation(libs.androidx.compose.material)
+            implementation(libs.androidx.compose.animation)
+            implementation(libs.androidx.compose.ui.toolingPreview)
+            debugImplementation(libs.androidx.compose.ui.tooling)
         }
     }
 

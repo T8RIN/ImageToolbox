@@ -26,6 +26,6 @@ android.namespace = "com.t8rin.dynamic.theme"
 dependencies {
     implementation(projects.core.resources)
 
-    implementation(libs.androidx.palette.ktx)
+    implementation(libs.androidx.palette)
     implementation(libs.materialKolor)
 }

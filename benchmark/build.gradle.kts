@@ -63,7 +63,7 @@ baselineProfile {
 
 dependencies {
     implementation(libs.androidx.test.ext.junit)
-    implementation(libs.espresso)
-    implementation(libs.uiautomator)
-    implementation(libs.benchmark.macro.junit4)
+    implementation(libs.androidx.test.espresso.core)
+    implementation(libs.androidx.test.uiautomator)
+    implementation(libs.androidx.benchmark.macro.junit4)
 }

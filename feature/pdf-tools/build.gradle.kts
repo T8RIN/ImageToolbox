@@ -27,10 +27,10 @@ android.namespace = "com.t8rin.imagetoolbox.feature.pdf_tools"
 dependencies {
     implementation(projects.lib.archive)
     implementation(projects.lib.opencvTools)
-    implementation(libs.androidx.pdfviewer.fragment)
+    implementation(libs.androidx.pdf.viewer.fragment)
     implementation(libs.androidx.fragment.compose)
     implementation(libs.trickle)
-    implementation(libs.aire)
+    implementation(libs.awxkee.aire)
     implementation(libs.pdfbox)
     testImplementation(libs.xz)
 }

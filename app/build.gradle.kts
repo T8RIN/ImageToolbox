@@ -152,7 +152,7 @@ aboutLibraries {
 }
 
 dependencies {
-    debugImplementation(libs.compose.ui.test.manifest)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
     baselineProfile(project(":benchmark"))
 
     implementation(projects.feature.root)

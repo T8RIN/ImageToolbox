@@ -26,23 +26,29 @@ buildscript {
     }
 
     dependencies {
-        classpath(libs.kotlinx.serialization.gradle)
+        classpath(libs.kotlin.serialization.gradle)
         classpath(libs.ksp.gradle)
-        classpath(libs.agp.gradle)
+        classpath(libs.android.tools.gradle)
         classpath(libs.kotlin.gradle)
         classpath(libs.hilt.gradle)
-        classpath(libs.gms.gradle)
+        classpath(libs.google.services.gradle)
         classpath(libs.firebase.crashlytics.gradle)
-        classpath(libs.baselineprofile.gradle)
+        classpath(libs.androidx.benchmark.baselineProfile.gradle)
         classpath(libs.detekt.gradle)
         classpath(libs.aboutlibraries.gradle)
-        classpath(libs.compose.compiler.gradle)
+        classpath(libs.kotlin.compose.compiler.gradle)
     }
 }
 
 allprojects {
     tasks.withType<KotlinCompile>().configureEach {
         compilerOptions.freeCompilerArgs.add("-Xreturn-value-checker=disable")
+    }
+
+    dependencies.modules {
+        module("androidx.core:core-ktx") {
+            replacedBy("androidx.core:core", "Core has included the KTX APIs since 1.19.0")
+        }
     }
 
     configurations.configureEach {
@@ -56,7 +62,7 @@ allprojects {
                 "org.bouncycastle:bcutil"
             ).forEach { dependency ->
                 substitute(module("${dependency}-jdk15to18"))
-                    .using(module("${dependency}-jdk18on:${libs.versions.bouncycastle.get()}"))
+                    .using(module("${dependency}-jdk18on:${libs.versions.bouncyCastle.get()}"))
             }
         }
     }

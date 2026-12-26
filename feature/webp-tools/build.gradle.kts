@@ -29,5 +29,5 @@ dependencies {
     implementation(projects.lib.apng)
     implementation(projects.lib.awebp)
     implementation(libs.toolbox.gifConverter)
-    implementation(libs.jxl.coder)
+    implementation(libs.awxkee.jxlCoder)
 }

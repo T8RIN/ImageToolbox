@@ -62,7 +62,7 @@ class ImageToolboxApplicationPlugin : Plugin<Project> {
             }
 
             dependencies {
-                implementation(libs.androidxCore)
+                implementation(libs.androidx.core)
                 implementation(projects.core.data)
                 implementation(projects.core.ui)
                 implementation(projects.core.domain)

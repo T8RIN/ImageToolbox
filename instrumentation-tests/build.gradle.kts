@@ -176,7 +176,7 @@ configurations.configureEach {
 }
 
 dependencies {
-    coreLibraryDesugaring(libs.desugaring)
+    coreLibraryDesugaring(libs.android.tools.desugaring)
 
     testedProjects.forEach { projectPath ->
         compileOnly(project(":${projectPath.replace('/', ':')}"))
@@ -187,9 +187,9 @@ dependencies {
 
     implementation(libs.junit)
     implementation(libs.androidx.test.ext.junit)
-    implementation(libs.androidx.runner)
-    implementation(libs.compose.ui.test.junit4)
-    implementation(libs.moshi)
+    implementation(libs.androidx.test.runner)
+    implementation(libs.androidx.compose.ui.test.junit4)
+    implementation(libs.moshi.kotlin)
     implementation(libs.bouncycastle.provider)
     compileOnly(libs.kotlinx.serialization.json)
 

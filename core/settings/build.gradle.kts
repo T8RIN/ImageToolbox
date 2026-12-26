@@ -24,8 +24,8 @@ plugins {
 android.namespace = "com.t8rin.imagetoolbox.core.settings"
 
 dependencies {
-    implementation(libs.datastore.preferences.android)
-    implementation(libs.datastore.core.android)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.datastore.core)
     implementation(libs.kotlinx.collections.immutable)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.coil)

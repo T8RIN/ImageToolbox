@@ -32,7 +32,7 @@ dependencies {
     implementation(projects.lib.awebp)
     implementation(projects.lib.exif)
     implementation(libs.toolbox.gifConverter)
-    implementation(libs.jxl.coder)
+    implementation(libs.awxkee.jxlCoder)
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.transformer)
     implementation(libs.androidx.media3.effect)

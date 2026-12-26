@@ -27,7 +27,6 @@ android.namespace = "com.t8rin.imagetoolbox.feature.filters"
 dependencies {
     testImplementation(projects.lib.qrose)
     testImplementation(libs.kotlin.compiler.embeddable)
-    androidTestImplementation(libs.compose.ui.test.junit4)
     api(projects.core.filters)
     ksp(projects.core.ksp)
     implementation(projects.core.ksp)
@@ -35,7 +34,7 @@ dependencies {
     implementation(projects.feature.pickColor)
     implementation(projects.feature.compare)
     implementation(projects.feature.archiveTools)
-    implementation(libs.aire)
+    implementation(libs.awxkee.aire)
     implementation(libs.trickle)
     implementation(libs.toolbox.gpuimage)
     implementation(projects.lib.opencvTools)

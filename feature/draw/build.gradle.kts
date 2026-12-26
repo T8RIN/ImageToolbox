@@ -26,7 +26,7 @@ android.namespace = "com.t8rin.imagetoolbox.feature.draw"
 
 dependencies {
     implementation(libs.trickle)
-    implementation(libs.aire)
+    implementation(libs.awxkee.aire)
 
     implementation(projects.lib.neuralTools)
     implementation(projects.lib.opencvTools)

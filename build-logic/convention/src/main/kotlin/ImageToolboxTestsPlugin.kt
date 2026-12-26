@@ -15,6 +15,8 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
+@file:Suppress("UnstableApiUsage")
+
 import com.android.build.api.dsl.LibraryExtension
 import com.t8rin.imagetoolbox.libs
 import org.gradle.api.Plugin
@@ -36,16 +38,16 @@ class ImageToolboxTestsPlugin : Plugin<Project> {
                 add("testImplementation", libs.kotlin.test)
                 add("androidTestImplementation", libs.junit)
                 add("androidTestImplementation", libs.androidx.test.ext.junit)
-                add("androidTestImplementation", libs.androidx.runner)
-                add("androidTestImplementation", libs.compose.ui.test.junit4)
+                add("androidTestImplementation", libs.androidx.test.runner)
+                add("androidTestImplementation", libs.androidx.compose.ui.test.junit4)
 
                 when (path) {
                     ":core:data" -> {
                         add("androidTestImplementation", project(":core:ui"))
                         add("testFixturesApi", project(":core:domain"))
                         add("testFixturesImplementation", project(":core:settings"))
-                        add("testFixturesImplementation", libs.dagger.hilt.android)
-                        add("testFixturesImplementation", libs.moshi)
+                        add("testFixturesImplementation", libs.hilt.android)
+                        add("testFixturesImplementation", libs.moshi.kotlin)
                         add("testFixturesImplementation", project(":lib:exif"))
                     }
 
@@ -59,7 +61,7 @@ class ImageToolboxTestsPlugin : Plugin<Project> {
                         add("androidTestImplementation", testFixtures(project(":core:data")))
                     }
 
-                    ":feature:markup-layers" -> add("androidTestImplementation", libs.moshi)
+                    ":feature:markup-layers" -> add("androidTestImplementation", libs.moshi.kotlin)
                 }
             }
         }

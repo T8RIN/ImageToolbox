@@ -24,7 +24,7 @@ android.namespace = "com.t8rin.opencv_tools"
 
 dependencies {
     api(libs.opencv)
-    implementation(libs.coilCompose)
+    implementation(libs.coil.compose)
     implementation(projects.lib.exif)
     implementation(projects.lib.image)
     implementation(projects.lib.zoomable)

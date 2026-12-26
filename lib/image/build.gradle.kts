@@ -24,5 +24,5 @@ android.namespace = "com.t8rin.image"
 
 dependencies {
     implementation(projects.lib.gesture)
-    implementation(libs.androidx.palette.ktx)
+    implementation(libs.androidx.palette)
 }

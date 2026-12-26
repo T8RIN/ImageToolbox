@@ -31,8 +31,8 @@ class ImageToolboxHiltPlugin : Plugin<Project> {
             apply(plugin = "com.google.devtools.ksp")
 
             dependencies {
-                implementation(libs.dagger.hilt.android)
-                ksp(libs.dagger.hilt.compiler)
+                implementation(libs.hilt.android)
+                ksp(libs.hilt.compiler)
                 ksp(libs.kotlin.metadata.jvm)
             }
         }

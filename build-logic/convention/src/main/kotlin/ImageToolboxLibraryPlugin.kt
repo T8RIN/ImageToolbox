@@ -49,7 +49,7 @@ class ImageToolboxLibraryPlugin : Plugin<Project> {
             }
 
             dependencies {
-                implementation(libs.androidxCore)
+                implementation(libs.androidx.core)
             }
         }
     }

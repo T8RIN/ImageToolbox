@@ -82,7 +82,7 @@ internal fun Project.configureKotlinAndroid(
     configureKotlin<KotlinAndroidProjectExtension>()
 
     dependencies {
-        coreLibraryDesugaring(libs.desugaring)
+        coreLibraryDesugaring(libs.android.tools.desugaring)
     }
 }
 

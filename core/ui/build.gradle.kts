@@ -54,13 +54,13 @@ dependencies {
     implementation(libs.compose.highlight)
 
     // Navigation
-    api(libs.decompose)
-    api(libs.decomposeExtensions)
+    api(libs.decompose.core)
+    api(libs.decompose.compose)
 
     //AndroidX
-    api(libs.activityCompose)
-    api(libs.splashScreen)
-    api(libs.appCompat)
+    api(libs.androidx.activity.compose)
+    api(libs.androidx.splashscreen)
+    api(libs.androidx.appcompat)
     api(libs.androidx.documentfile)
     api(libs.androidx.graphics.path)
 
@@ -68,8 +68,8 @@ dependencies {
     api(libs.konfetti.compose)
 
     //Coil
-    api(libs.coilCompose)
-    api(libs.ktor)
+    api(libs.coil.compose)
+    api(libs.ktor.client.okhttp)
 
     //Modules
     api(projects.lib.dynamicTheme)
@@ -97,16 +97,15 @@ dependencies {
     api(libs.fadingEdges)
     api(libs.scrollbar)
 
-    implementation(libs.datastore.preferences.android)
-    implementation(libs.datastore.core.android)
-    api(libs.material)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.datastore.core)
+    api(libs.google.material)
 
     "marketImplementation"(platform(libs.firebase.bom))
     "marketImplementation"(libs.firebase.crashlytics)
     "marketImplementation"(libs.firebase.analytics)
-    "marketImplementation"(libs.review.ktx)
-    "marketImplementation"(libs.app.update)
-    "marketImplementation"(libs.app.update.ktx)
+    "marketImplementation"(libs.google.play.review)
+    "marketImplementation"(libs.google.play.app.update)
 
     "marketImplementation"(libs.kotlinx.coroutines.play.services)
     "marketImplementation"(libs.mlkit.document.scanner)

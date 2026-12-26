@@ -24,7 +24,7 @@ android.namespace = "com.t8rin.collages"
 
 dependencies {
     implementation(libs.xz)
-    implementation(libs.appCompat)
-    implementation(libs.coilCompose)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.coil.compose)
     testImplementation(libs.kotlinx.serialization.json)
 }

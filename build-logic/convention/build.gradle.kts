@@ -37,13 +37,13 @@ tasks.withType<KotlinCompile>().configureEach {
 }
 
 dependencies {
-    implementation(libs.aaptcompiler)
-    implementation(libs.apksig)
+    implementation(libs.android.tools.aaptcompiler)
+    implementation(libs.android.tools.apksig)
     implementation(libs.xz)
-    compileOnly(libs.agp.gradle)
+    compileOnly(libs.android.tools.gradle)
     compileOnly(libs.kotlin.gradle)
     compileOnly(libs.detekt.gradle)
-    compileOnly(libs.compose.compiler.gradle)
+    compileOnly(libs.kotlin.compose.compiler.gradle)
     compileOnly(files(libs.javaClass.superclass.protectionDomain.codeSource.location))
 }
 

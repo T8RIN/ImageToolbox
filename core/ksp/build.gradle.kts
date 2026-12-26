@@ -22,10 +22,10 @@ plugins {
 
 dependencies {
     implementation(kotlin("stdlib"))
-    implementation(libs.symbol.processing.api)
+    implementation(libs.ksp.api)
 
     testImplementation(libs.junit)
-    testImplementation(libs.symbol.processing.embeddable)
-    testImplementation(libs.symbol.processing.common)
+    testImplementation(libs.ksp.embeddable)
+    testImplementation(libs.ksp.common)
     testImplementation(libs.kotlin.compiler.embeddable)
 }

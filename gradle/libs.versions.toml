@@ -1,271 +1,299 @@
 [versions]
+versionName = "4.4.0-alpha02"
+versionCode = "292"
+
 androidMinSdk = "24"
 androidTargetSdk = "37"
 androidCompileSdk = "37"
 androidCompileSdkMinor = "2"
 androidCompileSdkExtension = "-"
-
-versionName = "4.4.0-alpha02"
-versionCode = "292"
-
 jvmTarget = "21"
 
-imageToolboxLibs = "9.0.0"
-imageToolboxLiteRT = "1.2.0"
-trickle = "2.2.1"
-evaluator = "1.0.0"
-quickie = "1.19.1"
-fadingEdges = "1.0.4"
-composeHighlight = "0.42.0"
-
-avifCoder = "3.0.2"
-aire = "0.18.1"
-jixelCoder = "3.0.0-alpha12"
-jxlCoder = "2.6.2"
-jpegliCoder = "1.0.2"
-tiffDecoder = "1.1.1"
-
-tesseract = "4.9.0"
-material3 = "1.5.0"
-composeVersion = "1.13.1"
-dataStore = "1.3.0"
-appUpdateKtx = "2.1.0"
-appUpdate = "2.1.0"
-shadowGadgets = "2.5.0"
-konfettiCompose = "2.2.0"
-shadowsPlus = "1.0.4"
-google-segmentationSelfie = "16.0.0-beta6"
-google-subjectSegmentation = "16.0.0-beta1"
+# Build tools
+agp = "9.5.3"
+androidDesugaring = "2.1.5"
+hilt = "2.61"
 detekt = "1.23.8"
 detektCompose = "0.7.0"
-decompose = "3.7.0"
+aboutLibraries = "15.3.0"
 
+# Kotlin
 kotlin = "2.5.0"
-agp = "9.5.3"
-hilt = "2.61"
-gms = "4.6.0"
-
-ktor = "3.6.3"
-androidAnimation = "3.0.5"
-vectordrawableAnimated = "1.2.0"
-coil = "3.7.0"
-dotlottieAndroid = "0.16.0"
-appCompat = "1.8.0"
-androidxCore = "1.20.0"
-workManager = "2.12.0"
-androidxLifecycle = "2.11.1"
-androidxGraphicsPath = "1.1.0"
-desugaring = "2.1.5"
-activityCompose = "1.13.1"
-kotlinxCoroutines = "1.11.0"
-kotlinxCollectionsImmutable = "0.5.2"
-scrollbar = "2.2.0"
-reorderable = "3.1.0"
-reviewKtx = "2.0.2"
-splashScreen = "1.2.0"
-
-espresso = "3.7.0"
 ksp = "2.3.16"
-
-androidx-test-ext-junit = "1.3.0"
-documentfile = "1.1.0"
-uiautomator = "2.4.1"
-androidxMacroBenchmark = "1.5.0"
-
-material = "1.14.0"
-jsoup = "1.24.1"
-backdrop = "2.0.2"
-capsule = "2.1.4"
-squircle-shape = "5.5.0"
-
-mlkitDocumentScanner = "16.0.0"
-moshi = "1.15.2"
-bouncycastle = "1.87"
-pdfviewer = "1.0.0-beta01"
-fragmentCompose = "1.9.2"
-aboutlibraries = "15.3.0"
-flinger = "2.1.0"
-zxingCore = "3.6.0"
-pdfbox = "2.0.27.0"
-libarchiveAndroid = "1.1.7"
-commonsCompress = "1.28.0"
-junrar = "8.1.2"
-xz = "1.13"
-
-commonmark = "0.33.0"
-snowballStemmer = "1.3.0.581.1"
-opencv = "5.1.0"
-
-materialKolor = "5.0.1"
-palette = "1.1.0"
+kotlinxCollectionsImmutable = "0.5.2"
+kotlinxCoroutines = "1.11.0"
 kotlinxSerializationJson = "1.13.0"
+
+# AndroidX and testing
+androidxActivityCompose = "1.13.1"
+androidxAppCompat = "1.8.0"
+androidxCore = "1.20.0"
+androidxDataStore = "1.3.0"
+androidxDocumentFile = "1.1.0"
+androidxFragmentCompose = "1.9.2"
+androidxGraphicsPath = "1.1.0"
+androidxLifecycle = "2.11.1"
+androidxPalette = "1.1.0"
+androidxPdf = "1.0.0-beta01"
+androidxSplashScreen = "1.2.0"
+androidxVectorDrawableAnimated = "1.2.0"
+androidxWork = "2.12.0"
+
+androidxCompose = "1.13.1"
+androidxComposeMaterial3 = "1.5.0"
+androidxMedia3 = "1.11.2"
+
+androidxBenchmark = "1.5.0"
+androidxTestEspresso = "3.7.0"
+androidxTestExtJunit = "1.3.0"
+androidxTestRunner = "1.7.0"
+androidxTestUiAutomator = "2.4.1"
+
+junit = "4.13.2"
+
+# Google
+googleMaterial = "1.14.0"
+googlePlayAppUpdate = "2.1.0"
+googlePlayReview = "2.0.2"
+googleServices = "4.6.0"
 
 firebaseBom = "35.3.0"
 firebaseCrashlyticsGradle = "3.0.8"
-junit = "4.13.2"
-coilResvg = "1.3.0"
-runner = "1.7.0"
 
-media3 = "1.11.2"
+mlkitDocumentScanner = "16.0.0"
+mlkitSegmentationSelfie = "16.0.0-beta6"
+mlkitSubjectSegmentation = "16.0.0-beta1"
+
+# T8RIN
+imageToolboxLibs = "9.0.0"
+imageToolboxLiteRt = "1.2.0"
+evaluator = "1.0.0"
+fadingEdges = "1.0.4"
+quickie = "1.19.1"
+tiffDecoder = "1.1.1"
+trickle = "2.2.1"
+
+# UI
+backdrop = "2.0.2"
+capsule = "2.1.4"
+composeHighlight = "0.42.0"
+decompose = "3.7.0"
+dotLottieAndroid = "0.16.0"
+flinger = "2.1.0"
+konfettiCompose = "2.2.0"
+materialKolor = "5.0.1"
+reorderable = "3.1.0"
+scrollbar = "2.2.0"
+shadowGadgets = "2.5.0"
+shadowsPlus = "1.0.4"
+squircleShape = "5.5.0"
+
+# Images
+awxkeeAire = "0.18.1"
+awxkeeAvifCoder = "3.0.2"
+awxkeeJixelCoder = "3.0.0-alpha12"
+awxkeeJpegliCoder = "1.0.2"
+awxkeeJxlCoder = "2.6.2"
+
+coil = "3.7.0"
+coilResvg = "1.3.0"
+
+awebp = "3.0.5"
+opencv = "5.1.0"
+tesseract = "4.9.0"
+zxingCore = "3.6.0"
+
+# Networking and serialization
+ktor = "3.6.3"
+moshi = "1.15.2"
+
+# Documents and archives
+bouncyCastle = "1.87"
+commonMark = "0.33.0"
+commonsCompress = "1.28.0"
+jsoup = "1.24.1"
+junrar = "8.1.2"
+libarchiveAndroid = "1.1.7"
+pdfBox = "2.0.27.0"
+snowballStemmer = "1.3.0.581.1"
+xz = "1.13"
 
 [libraries]
-androidx-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
-androidx-media3-transformer = { module = "androidx.media3:media3-transformer", version.ref = "media3" }
-androidx-media3-effect = { module = "androidx.media3:media3-effect", version.ref = "media3" }
-androidx-media3-muxer = { module = "androidx.media3:media3-muxer", version.ref = "media3" }
-androidx-media3-extractor = { module = "androidx.media3:media3-extractor", version.ref = "media3" }
-androidx-media3-inspector-frame = { module = "androidx.media3:media3-inspector-frame", version.ref = "media3" }
-androidx-media3-inspector = { module = "androidx.media3:media3-inspector", version.ref = "media3" }
 
-androidx-lifecycle-process = { module = "androidx.lifecycle:lifecycle-process", version.ref = "androidxLifecycle" }
-androidx-work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "workManager" }
-coil-resvg = { module = "com.hashsequence:coil-resvg", version.ref = "coilResvg" }
-firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
-firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
-firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
-junit = { module = "junit:junit", version.ref = "junit" }
+# Build tools
+android-tools-gradle = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+android-tools-aaptcompiler = { module = "com.android.tools.build:aaptcompiler", version.ref = "agp" }
+android-tools-apksig = { module = "com.android.tools.build:apksig", version.ref = "agp" }
+android-tools-desugaring = { module = "com.android.tools:desugar_jdk_libs", version.ref = "androidDesugaring" }
+
+hilt-gradle = { module = "com.google.dagger:hilt-android-gradle-plugin", version.ref = "hilt" }
+hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
+hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
+
+detekt-gradle = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+detekt-compose = { module = "io.nlopez.compose.rules:detekt", version.ref = "detektCompose" }
+detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
+
+aboutlibraries-gradle = { module = "com.mikepenz.aboutlibraries.plugin:aboutlibraries-plugin", version.ref = "aboutLibraries" }
+aboutlibraries-compose-m3 = { module = "com.mikepenz:aboutlibraries-compose-m3", version.ref = "aboutLibraries" }
+
+# Kotlin
+kotlin-gradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-compose-compiler-gradle = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
+kotlin-serialization-gradle = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
+kotlin-compiler-embeddable = { module = "org.jetbrains.kotlin:kotlin-compiler-embeddable", version.ref = "kotlin" }
+kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+
+ksp-gradle = { module = "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin", version.ref = "ksp" }
+ksp-api = { module = "com.google.devtools.ksp:symbol-processing-api", version.ref = "ksp" }
+ksp-common = { module = "com.google.devtools.ksp:symbol-processing-common-deps", version.ref = "ksp" }
+ksp-embeddable = { module = "com.google.devtools.ksp:symbol-processing-aa-embeddable", version.ref = "ksp" }
+
+kotlinx-collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinxCollectionsImmutable" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
 kotlinx-coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "kotlinxCoroutines" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
-materialKolor = { module = "com.materialkolor:material-kolor", version.ref = "materialKolor" }
-androidx-palette-ktx = { module = "androidx.palette:palette", version.ref = "palette" }
-opencv = { module = "org.opencv:opencv", version.ref = "opencv" }
-commonmark = { module = "org.commonmark:commonmark", version.ref = "commonmark" }
-snowball-stemmer = { module = "com.github.rholder:snowball-stemmer", version.ref = "snowballStemmer" }
-pdfbox = { module = "com.tom-roush:pdfbox-android", version.ref = "pdfbox" }
-libarchive-android = { module = "me.zhanghai.android.libarchive:library", version.ref = "libarchiveAndroid" }
-commons-compress = { module = "org.apache.commons:commons-compress", version.ref = "commonsCompress" }
-junrar = { module = "com.github.junrar:junrar", version.ref = "junrar" }
-xz = { module = "org.tukaani:xz", version.ref = "xz" }
-zxing-core = { module = "com.google.zxing:core", version.ref = "zxingCore" }
-flinger = { module = "com.github.iamjosephmj:flinger", version.ref = "flinger" }
-squircle-shape = { group = "com.stoyanvuchev", name = "squircle-shape-android", version.ref = "squircle-shape" }
-capsule = { module = "io.github.kyant0:capsule", version.ref = "capsule" }
-backdrop = { module = "io.github.kyant0:backdrop", version.ref = "backdrop" }
-androidx-fragment-compose = { module = "androidx.fragment:fragment-compose", version.ref = "fragmentCompose" }
-androidx-pdfviewer-fragment = { module = "androidx.pdf:pdf-viewer-fragment", version.ref = "pdfviewer" }
-evaluator = { module = "com.github.T8RIN:KotlinEvaluator", version.ref = "evaluator" }
-aboutlibraries-m3 = { module = "com.mikepenz:aboutlibraries-compose-m3", version.ref = "aboutlibraries" }
-moshi = { module = "com.squareup.moshi:moshi-kotlin", version.ref = "moshi" }
-moshi-adapters = { module = "com.squareup.moshi:moshi-adapters", version.ref = "moshi" }
-symbol-processing-api = { module = "com.google.devtools.ksp:symbol-processing-api", version.ref = "ksp" }
-symbol-processing-embeddable = { module = "com.google.devtools.ksp:symbol-processing-aa-embeddable", version.ref = "ksp" }
-symbol-processing-common = { module = "com.google.devtools.ksp:symbol-processing-common-deps", version.ref = "ksp" }
-toolbox-liteRt = { module = "com.github.T8RIN:ImageToolboxLiteRT", version.ref = "imageToolboxLiteRT" }
-trickle = { module = "com.github.T8RIN:Trickle", version.ref = "trickle" }
-jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
-mlkit-document-scanner = { module = "com.google.android.gms:play-services-mlkit-document-scanner", version.ref = "mlkitDocumentScanner" }
-quickie-bundled = { module = "com.github.T8RIN.QuickieExtended:quickie-bundled", version.ref = "quickie" }
-quickie-foss = { module = "com.github.T8RIN.QuickieExtended:quickie-foss", version.ref = "quickie" }
 
-toolbox-gpuimage = { module = "com.github.T8RIN.ImageToolboxLibs:gpuimage", version.ref = "imageToolboxLibs" }
+# AndroidX and testing
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidxActivityCompose" }
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidxAppCompat" }
+androidx-core = { module = "androidx.core:core", version.ref = "androidxCore" }
+androidx-datastore-core = { module = "androidx.datastore:datastore-core-android", version.ref = "androidxDataStore" }
+androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences-android", version.ref = "androidxDataStore" }
+androidx-documentfile = { module = "androidx.documentfile:documentfile", version.ref = "androidxDocumentFile" }
+androidx-fragment-compose = { module = "androidx.fragment:fragment-compose", version.ref = "androidxFragmentCompose" }
+androidx-graphics-path = { module = "androidx.graphics:graphics-path", version.ref = "androidxGraphicsPath" }
+androidx-lifecycle-process = { module = "androidx.lifecycle:lifecycle-process", version.ref = "androidxLifecycle" }
+androidx-palette = { module = "androidx.palette:palette", version.ref = "androidxPalette" }
+androidx-pdf-viewer-fragment = { module = "androidx.pdf:pdf-viewer-fragment", version.ref = "androidxPdf" }
+androidx-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "androidxSplashScreen" }
+androidx-vectordrawable-animated = { module = "androidx.vectordrawable:vectordrawable-animated", version.ref = "androidxVectorDrawableAnimated" }
+androidx-work-runtime = { module = "androidx.work:work-runtime", version.ref = "androidxWork" }
+
+androidx-compose-animation = { module = "androidx.compose.animation:animation", version.ref = "androidxCompose" }
+androidx-compose-material = { module = "androidx.compose.material:material", version.ref = "androidxCompose" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "androidxComposeMaterial3" }
+androidx-compose-material3WindowSizeClass = { module = "androidx.compose.material3:material3-window-size-class", version.ref = "androidxComposeMaterial3" }
+androidx-compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics", version.ref = "androidxCompose" }
+androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4", version.ref = "androidxCompose" }
+androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest", version.ref = "androidxCompose" }
+androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "androidxCompose" }
+androidx-compose-ui-toolingPreview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "androidxCompose" }
+
+androidx-media3-effect = { module = "androidx.media3:media3-effect", version.ref = "androidxMedia3" }
+androidx-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "androidxMedia3" }
+androidx-media3-extractor = { module = "androidx.media3:media3-extractor", version.ref = "androidxMedia3" }
+androidx-media3-inspector = { module = "androidx.media3:media3-inspector", version.ref = "androidxMedia3" }
+androidx-media3-inspector-frame = { module = "androidx.media3:media3-inspector-frame", version.ref = "androidxMedia3" }
+androidx-media3-muxer = { module = "androidx.media3:media3-muxer", version.ref = "androidxMedia3" }
+androidx-media3-transformer = { module = "androidx.media3:media3-transformer", version.ref = "androidxMedia3" }
+
+androidx-benchmark-baselineProfile-gradle = { module = "androidx.benchmark:benchmark-baseline-profile-gradle-plugin", version.ref = "androidxBenchmark" }
+androidx-benchmark-macro-junit4 = { module = "androidx.benchmark:benchmark-macro-junit4", version.ref = "androidxBenchmark" }
+androidx-test-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "androidxTestEspresso" }
+androidx-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "androidxTestExtJunit" }
+androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
+androidx-test-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "androidxTestUiAutomator" }
+
+junit = { module = "junit:junit", version.ref = "junit" }
+
+# Google
+google-material = { module = "com.google.android.material:material", version.ref = "googleMaterial" }
+google-play-app-update = { module = "com.google.android.play:app-update", version.ref = "googlePlayAppUpdate" }
+google-play-review = { module = "com.google.android.play:review", version.ref = "googlePlayReview" }
+google-services-gradle = { module = "com.google.gms:google-services", version.ref = "googleServices" }
+
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
+firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+firebase-crashlytics-gradle = { module = "com.google.firebase:firebase-crashlytics-gradle", version.ref = "firebaseCrashlyticsGradle" }
+
+mlkit-document-scanner = { module = "com.google.android.gms:play-services-mlkit-document-scanner", version.ref = "mlkitDocumentScanner" }
+mlkit-segmentation-selfie = { module = "com.google.mlkit:segmentation-selfie", version.ref = "mlkitSegmentationSelfie" }
+mlkit-subject-segmentation = { module = "com.google.android.gms:play-services-mlkit-subject-segmentation", version.ref = "mlkitSubjectSegmentation" }
+
+# T8RIN
+toolbox-advancedCrop = { module = "com.github.T8RIN.ImageToolboxLibs:advanced-crop", version.ref = "imageToolboxLibs" }
 toolbox-androidwm = { module = "com.github.T8RIN.ImageToolboxLibs:androidwm", version.ref = "imageToolboxLibs" }
-toolbox-gifConverter = { module = "com.github.T8RIN.ImageToolboxLibs:gif-converter", version.ref = "imageToolboxLibs" }
-toolbox-jp2decoder = { module = "com.github.T8RIN.ImageToolboxLibs:jp2decoder", version.ref = "imageToolboxLibs" }
-toolbox-qoiCoder = { module = "com.github.T8RIN.ImageToolboxLibs:qoi-coder", version.ref = "imageToolboxLibs" }
+toolbox-archiveBrotli = { module = "com.github.T8RIN.ImageToolboxLibs:archive-brotli", version.ref = "imageToolboxLibs" }
 toolbox-djvuCoder = { module = "com.github.T8RIN.ImageToolboxLibs:djvu-coder", version.ref = "imageToolboxLibs" }
 toolbox-fastNoise = { module = "com.github.T8RIN.ImageToolboxLibs:fast-noise", version.ref = "imageToolboxLibs" }
-toolbox-histogram = { module = "com.github.T8RIN.ImageToolboxLibs:histogram", version.ref = "imageToolboxLibs" }
-toolbox-advancedCrop = { module = "com.github.T8RIN.ImageToolboxLibs:advanced-crop", version.ref = "imageToolboxLibs" }
-toolbox-jhlabs = { module = "com.github.T8RIN.ImageToolboxLibs:jhlabs", version.ref = "imageToolboxLibs" }
-toolbox-rawCoder = { module = "com.github.T8RIN.ImageToolboxLibs:raw-coder", version.ref = "imageToolboxLibs" }
-toolbox-gmic = { module = "com.github.T8RIN.ImageToolboxLibs:gmic", version.ref = "imageToolboxLibs" }
-toolbox-archiveBrotli = { module = "com.github.T8RIN.ImageToolboxLibs:archive-brotli", version.ref = "imageToolboxLibs" }
 toolbox-fractalEngine = { module = "com.github.T8RIN.ImageToolboxLibs:fractal-engine", version.ref = "imageToolboxLibs" }
+toolbox-gifConverter = { module = "com.github.T8RIN.ImageToolboxLibs:gif-converter", version.ref = "imageToolboxLibs" }
+toolbox-gmic = { module = "com.github.T8RIN.ImageToolboxLibs:gmic", version.ref = "imageToolboxLibs" }
+toolbox-gpuimage = { module = "com.github.T8RIN.ImageToolboxLibs:gpuimage", version.ref = "imageToolboxLibs" }
+toolbox-histogram = { module = "com.github.T8RIN.ImageToolboxLibs:histogram", version.ref = "imageToolboxLibs" }
+toolbox-jhlabs = { module = "com.github.T8RIN.ImageToolboxLibs:jhlabs", version.ref = "imageToolboxLibs" }
+toolbox-jp2decoder = { module = "com.github.T8RIN.ImageToolboxLibs:jp2decoder", version.ref = "imageToolboxLibs" }
+toolbox-qoiCoder = { module = "com.github.T8RIN.ImageToolboxLibs:qoi-coder", version.ref = "imageToolboxLibs" }
+toolbox-rawCoder = { module = "com.github.T8RIN.ImageToolboxLibs:raw-coder", version.ref = "imageToolboxLibs" }
 
-tiffDecoder = { module = "com.github.T8RIN:TiffDecoder", version.ref = "tiffDecoder" }
-aire = { module = "com.github.awxkee:aire", version.ref = "aire" }
-jpegli-coder = { module = "com.github.awxkee:jpegli-coder", version.ref = "jpegliCoder" }
-androidx-compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics", version.ref = "composeVersion" }
-app-update-ktx = { module = "com.google.android.play:app-update-ktx", version.ref = "appUpdateKtx" }
-app-update = { module = "com.google.android.play:app-update", version.ref = "appUpdate" }
-avif-coder = { module = "io.github.awxkee:avif-coder", version.ref = "avifCoder" }
-shadowGadgets = { module = "com.github.zed-alpha.shadow-gadgets:compose", version.ref = "shadowGadgets" }
-datastore-preferences-android = { module = "androidx.datastore:datastore-preferences-android", version.ref = "dataStore" }
-datastore-core-android = { module = "androidx.datastore:datastore-core-android", version.ref = "dataStore" }
+toolbox-liteRt = { module = "com.github.T8RIN:ImageToolboxLiteRT", version.ref = "imageToolboxLiteRt" }
+evaluator = { module = "com.github.T8RIN:KotlinEvaluator", version.ref = "evaluator" }
 fadingEdges = { module = "com.github.t8rin:ComposeFadingEdges", version.ref = "fadingEdges" }
+quickie-bundled = { module = "com.github.T8RIN.QuickieExtended:quickie-bundled", version.ref = "quickie" }
+quickie-foss = { module = "com.github.T8RIN.QuickieExtended:quickie-foss", version.ref = "quickie" }
+tiffDecoder = { module = "com.github.T8RIN:TiffDecoder", version.ref = "tiffDecoder" }
+trickle = { module = "com.github.T8RIN:Trickle", version.ref = "trickle" }
+
+# UI
+backdrop = { module = "io.github.kyant0:backdrop", version.ref = "backdrop" }
+capsule = { module = "io.github.kyant0:capsule", version.ref = "capsule" }
 compose-highlight = { module = "dev.hossain:compose-highlight", version.ref = "composeHighlight" }
+decompose-core = { module = "com.arkivanov.decompose:decompose", version.ref = "decompose" }
+decompose-compose = { module = "com.arkivanov.decompose:extensions-compose", version.ref = "decompose" }
+dotlottie-android = { module = "com.github.LottieFiles:dotlottie-android", version.ref = "dotLottieAndroid" }
+flinger = { module = "com.github.iamjosephmj:flinger", version.ref = "flinger" }
 konfetti-compose = { module = "nl.dionsegijn:konfetti-compose", version.ref = "konfettiCompose" }
-decompose = { module = "com.arkivanov.decompose:decompose", version.ref = "decompose" }
-decomposeExtensions = { module = "com.arkivanov.decompose:extensions-compose", version.ref = "decompose" }
-shadowsPlus = { module = "com.github.GIGAMOLE:ComposeShadowsPlus", version.ref = "shadowsPlus" }
-
-ktor = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
-ktor-logging = { module = "io.ktor:ktor-client-logging", version.ref = "ktor" }
-coilNetwork = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }
-coilCompose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
-coilGif = { module = "io.coil-kt.coil3:coil-gif", version.ref = "coil" }
-coilSvg = { module = "io.coil-kt.coil3:coil-svg", version.ref = "coil" }
-androidx-vectordrawable-animated = { module = "androidx.vectordrawable:vectordrawable-animated", version.ref = "vectordrawableAnimated" }
-animation-awebp = { module = "com.github.penfeizhou.android.animation:awebp", version.ref = "androidAnimation" }
-animation-awebp-encoder = { module = "com.github.penfeizhou.android.animation:awebpencoder", version.ref = "androidAnimation" }
-coil = { module = "io.coil-kt.coil3:coil", version.ref = "coil" }
-dotlottie-android = { module = "com.github.LottieFiles:dotlottie-android", version.ref = "dotlottieAndroid" }
-
-jxl-coder = { module = "io.github.awxkee:jxl-coder-libjxl", version.ref = "jxlCoder" }
-jixel-coder = { module = "io.github.awxkee:jxl-coder", version.ref = "jixelCoder" }
-kotlinx-collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinxCollectionsImmutable" }
-appCompat = { module = "androidx.appcompat:appcompat", version.ref = "appCompat" }
-androidxCore = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
-androidx-graphics-path = { module = "androidx.graphics:graphics-path", version.ref = "androidxGraphicsPath" }
-scrollbar = { module = "com.github.nanihadesuka:LazyColumnScrollbar", version.ref = "scrollbar" }
-mlkit-segmentation-selfie = { module = "com.google.mlkit:segmentation-selfie", version.ref = "google-segmentationSelfie" }
-mlkit-subject-segmentation = { module = "com.google.android.gms:play-services-mlkit-subject-segmentation", version.ref = "google-subjectSegmentation" }
+materialKolor = { module = "com.materialkolor:material-kolor", version.ref = "materialKolor" }
 reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reorderable" }
-review-ktx = { module = "com.google.android.play:review-ktx", version.ref = "reviewKtx" }
-splashScreen = { module = "androidx.core:core-splashscreen", version.ref = "splashScreen" }
-activityCompose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
-espresso = { module = "androidx.test.espresso:espresso-core", version.ref = "espresso" }
+scrollbar = { module = "com.github.nanihadesuka:LazyColumnScrollbar", version.ref = "scrollbar" }
+shadowGadgets = { module = "com.github.zed-alpha.shadow-gadgets:compose", version.ref = "shadowGadgets" }
+shadowsPlus = { module = "com.github.GIGAMOLE:ComposeShadowsPlus", version.ref = "shadowsPlus" }
+squircle-shape = { module = "com.stoyanvuchev:squircle-shape-android", version.ref = "squircleShape" }
 
-androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test-ext-junit" }
-androidx-documentfile = { group = "androidx.documentfile", name = "documentfile", version.ref = "documentfile" }
-uiautomator = { group = "androidx.test.uiautomator", name = "uiautomator", version.ref = "uiautomator" }
-benchmark-macro-junit4 = { group = "androidx.benchmark", name = "benchmark-macro-junit4", version.ref = "androidxMacroBenchmark" }
-androidx-runner = { module = "androidx.test:runner", version.ref = "runner" }
+# Images
+awxkee-aire = { module = "com.github.awxkee:aire", version.ref = "awxkeeAire" }
+awxkee-avifCoder = { module = "io.github.awxkee:avif-coder", version.ref = "awxkeeAvifCoder" }
+awxkee-jixelCoder = { module = "io.github.awxkee:jxl-coder", version.ref = "awxkeeJixelCoder" }
+awxkee-jpegliCoder = { module = "com.github.awxkee:jpegli-coder", version.ref = "awxkeeJpegliCoder" }
+awxkee-jxlCoder = { module = "io.github.awxkee:jxl-coder-libjxl", version.ref = "awxkeeJxlCoder" }
+
+coil = { module = "io.coil-kt.coil3:coil", version.ref = "coil" }
+coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
+coil-gif = { module = "io.coil-kt.coil3:coil-gif", version.ref = "coil" }
+coil-network-ktor3 = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }
+coil-resvg = { module = "com.hashsequence:coil-resvg", version.ref = "coilResvg" }
+coil-svg = { module = "io.coil-kt.coil3:coil-svg", version.ref = "coil" }
+
+animation-awebp = { module = "com.github.penfeizhou.android.animation:awebp", version.ref = "awebp" }
+animation-awebp-encoder = { module = "com.github.penfeizhou.android.animation:awebpencoder", version.ref = "awebp" }
+opencv = { module = "org.opencv:opencv", version.ref = "opencv" }
 tesseract = { module = "cz.adaptech.tesseract4android:tesseract4android", version.ref = "tesseract" }
+zxing-core = { module = "com.google.zxing:core", version.ref = "zxingCore" }
 
-bouncycastle-pkix = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bouncycastle" }
-bouncycastle-provider = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+# Networking and serialization
+ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
+ktor-client-logging = { module = "io.ktor:ktor-client-logging", version.ref = "ktor" }
+moshi-kotlin = { module = "com.squareup.moshi:moshi-kotlin", version.ref = "moshi" }
+moshi-adapters = { module = "com.squareup.moshi:moshi-adapters", version.ref = "moshi" }
 
-firebase-crashlytics-gradle = { module = "com.google.firebase:firebase-crashlytics-gradle", version.ref = "firebaseCrashlyticsGradle" }
-baselineprofile-gradle = { group = "androidx.benchmark", name = "benchmark-baseline-profile-gradle-plugin", version.ref = "androidxMacroBenchmark" }
-kotlin-gradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
-hilt-gradle = { module = "com.google.dagger:hilt-android-gradle-plugin", version.ref = "hilt" }
-gms-gradle = { module = "com.google.gms:google-services", version.ref = "gms" }
-kotlinx-serialization-gradle = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
-ksp-gradle = { module = "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin", version.ref = "ksp" }
-agp-gradle = { module = "com.android.tools.build:gradle", version.ref = "agp" }
-aaptcompiler = { module = "com.android.tools.build:aaptcompiler", version.ref = "agp" }
-apksig = { module = "com.android.tools.build:apksig", version.ref = "agp" }
-detekt-gradle = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "detekt" }
-aboutlibraries-gradle = { module = "com.mikepenz.aboutlibraries.plugin:aboutlibraries-plugin", version.ref = "aboutlibraries" }
-compose-compiler-gradle = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
-
-# Used in convention plugins
-kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
-kotlin-compiler-embeddable = { module = "org.jetbrains.kotlin:kotlin-compiler-embeddable", version.ref = "kotlin" }
-
-dagger-hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
-dagger-hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
-detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
-detekt-compose = { module = "io.nlopez.compose.rules:detekt", version.ref = "detektCompose" }
-
-window-sizeclass = { module = "androidx.compose.material3:material3-window-size-class", version.ref = "material3" }
-androidx-material = { module = "androidx.compose.material:material", version.ref = "composeVersion" }
-androidx-material3 = { module = "androidx.compose.material3:material3", version.ref = "material3" }
-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4", version.ref = "composeVersion" }
-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest", version.ref = "composeVersion" }
-compose-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "composeVersion" }
-compose-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "composeVersion" }
-compose-animation = { module = "androidx.compose.animation:animation", version.ref = "composeVersion" }
-
-desugaring = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugaring" }
-kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
+# Documents and archives
+bouncycastle-pkix = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bouncyCastle" }
+bouncycastle-provider = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncyCastle" }
+commonmark = { module = "org.commonmark:commonmark", version.ref = "commonMark" }
+commons-compress = { module = "org.apache.commons:commons-compress", version.ref = "commonsCompress" }
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
+junrar = { module = "com.github.junrar:junrar", version.ref = "junrar" }
+libarchive-android = { module = "me.zhanghai.android.libarchive:library", version.ref = "libarchiveAndroid" }
+pdfbox = { module = "com.tom-roush:pdfbox-android", version.ref = "pdfBox" }
+snowball-stemmer = { module = "com.github.rholder:snowball-stemmer", version.ref = "snowballStemmer" }
+xz = { module = "org.tukaani:xz", version.ref = "xz" }
 
 [plugins]
-image-toolbox-library = { id = "image.toolbox.library", version = "unspecified" }
-image-toolbox-hilt = { id = "image.toolbox.hilt", version = "unspecified" }
-image-toolbox-feature = { id = "image.toolbox.feature", version = "unspecified" }
-image-toolbox-compose = { id = "image.toolbox.compose", version = "unspecified" }
 image-toolbox-application = { id = "image.toolbox.application", version = "unspecified" }
+image-toolbox-compose = { id = "image.toolbox.compose", version = "unspecified" }
+image-toolbox-feature = { id = "image.toolbox.feature", version = "unspecified" }
+image-toolbox-hilt = { id = "image.toolbox.hilt", version = "unspecified" }
+image-toolbox-library = { id = "image.toolbox.library", version = "unspecified" }

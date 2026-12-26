@@ -24,28 +24,28 @@ android.namespace = "com.t8rin.imagetoolbox.core.data"
 
 dependencies {
     api(libs.coil)
-    implementation(libs.coilNetwork)
-    api(libs.ktor)
-    api(libs.ktor.logging)
-    implementation(libs.coilGif)
-    implementation(libs.coilSvg)
+    implementation(libs.coil.network.ktor3)
+    api(libs.ktor.client.okhttp)
+    api(libs.ktor.client.logging)
+    implementation(libs.coil.gif)
+    implementation(libs.coil.svg)
     implementation(libs.coil.resvg)
     implementation(libs.trickle)
 
     implementation(libs.androidx.compose.ui.graphics)
 
-    api(libs.datastore.preferences.android)
-    api(libs.datastore.core.android)
+    api(libs.androidx.datastore.preferences)
+    api(libs.androidx.datastore.core)
 
-    implementation(libs.avif.coder)
-    implementation(libs.jxl.coder)
-    implementation(libs.jixel.coder)
+    implementation(libs.awxkee.avifCoder)
+    implementation(libs.awxkee.jxlCoder)
+    implementation(libs.awxkee.jixelCoder)
 
     implementation(libs.opencv)
-    implementation(libs.aire)
-    implementation(libs.jpegli.coder)
+    implementation(libs.awxkee.aire)
+    implementation(libs.awxkee.jpegliCoder)
 
-    implementation(libs.moshi)
+    implementation(libs.moshi.kotlin)
     implementation(libs.moshi.adapters)
 
     api(libs.androidx.documentfile)
@@ -61,7 +61,6 @@ dependencies {
     implementation(projects.lib.apng)
     implementation(libs.toolbox.djvuCoder)
     implementation(libs.pdfbox)
-    implementation(libs.trickle)
 
     implementation(projects.core.domain)
     implementation(projects.core.resources)
