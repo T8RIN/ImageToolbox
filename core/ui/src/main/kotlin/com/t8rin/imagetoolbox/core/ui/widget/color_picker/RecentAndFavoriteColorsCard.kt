@@ -56,6 +56,7 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Bookmark
 import com.t8rin.imagetoolbox.core.resources.icons.ContentPasteGo
 import com.t8rin.imagetoolbox.core.resources.icons.DeleteSweep
+import com.t8rin.imagetoolbox.core.resources.icons.FormatPaintVariant
 import com.t8rin.imagetoolbox.core.resources.icons.History
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSimpleSettingsInteractor
@@ -107,11 +108,12 @@ fun RecentAndFavoriteColorsCard(
     val settingsState = LocalSettingsState.current
     val recentColors = settingsState.recentColors
     val favoriteColors = settingsState.favoriteColors
+    val libraryColors = rememberFavoriteLibraryColors()
     val interactor = LocalSimpleSettingsInteractor.current
     val scope = rememberCoroutineScope()
 
     BoxAnimatedVisibility(
-        visible = recentColors.isNotEmpty() || favoriteColors.isNotEmpty()
+        visible = recentColors.isNotEmpty() || favoriteColors.isNotEmpty() || libraryColors.isNotEmpty()
     ) {
         val itemWidth = with(LocalDensity.current) { 48.dp.toPx() }
 
@@ -155,76 +157,10 @@ fun RecentAndFavoriteColorsCard(
                             }
                         }
                     )
-                    Spacer(Modifier.height(12.dp))
-                    val recentState = rememberLazyListState()
-                    val possibleCount by remember(recentState, itemWidth) {
-                        derivedStateOf {
-                            (recentState.layoutInfo.viewportSize.width / itemWidth).roundToInt()
-                        }
-                    }
-                    LazyRow(
-                        state = recentState,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .fadingEdges(recentState),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        flingBehavior = enhancedFlingBehavior()
-                    ) {
-                        items(
-                            items = recentColors,
-                            key = { it.toArgb() }
-                        ) { color ->
-                            Box(
-                                modifier = Modifier
-                                    .size(40.dp)
-                                    .aspectRatio(1f)
-                                    .container(
-                                        shape = ShapeDefaults.circle,
-                                        color = color,
-                                        resultPadding = 0.dp
-                                    )
-                                    .transparencyChecker()
-                                    .background(color, ShapeDefaults.circle)
-                                    .hapticsClickable {
-                                        onRecentColorClick(color)
-                                    }
-                                    .animateItem(),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.ContentPasteGo,
-                                    contentDescription = null,
-                                    tint = color.inverse(
-                                        fraction = {
-                                            if (it) 0.8f
-                                            else 0.5f
-                                        },
-                                        darkMode = color.luminance() < 0.3f
-                                    ),
-                                    modifier = Modifier
-                                        .size(24.dp)
-                                        .background(
-                                            color = color.copy(alpha = 1f),
-                                            shape = ShapeDefaults.circle
-                                        )
-                                        .padding(3.dp)
-                                )
-                            }
-                        }
-                        if (recentColors.size < possibleCount) {
-                            items(possibleCount - recentColors.size) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(40.dp)
-                                        .clip(ShapeDefaults.circle)
-                                        .alpha(0.4f)
-                                        .transparencyChecker()
-                                        .animateItem()
-                                )
-                            }
-                        }
-                    }
+                    SavedColorsRow(
+                        colors = recentColors,
+                        onColorClick = onRecentColorClick
+                    )
                 }
             }
             BoxAnimatedVisibility(favoriteColors.isNotEmpty()) {
@@ -337,6 +273,97 @@ fun RecentAndFavoriteColorsCard(
                         }
                     }
                 }
+            }
+            BoxAnimatedVisibility(libraryColors.isNotEmpty()) {
+                Column {
+                    TitleItem(
+                        text = stringResource(R.string.color_library),
+                        icon = Icons.Outlined.FormatPaintVariant,
+                        modifier = Modifier
+                    )
+                    SavedColorsRow(
+                        colors = libraryColors,
+                        onColorClick = onFavoriteColorClick
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SavedColorsRow(
+    colors: List<Color>,
+    onColorClick: (Color) -> Unit
+) {
+    val itemWidth = with(LocalDensity.current) { 48.dp.toPx() }
+    Spacer(Modifier.height(12.dp))
+    val state = rememberLazyListState()
+    val possibleCount by remember(state, itemWidth) {
+        derivedStateOf {
+            (state.layoutInfo.viewportSize.width / itemWidth).roundToInt()
+        }
+    }
+    LazyRow(
+        state = state,
+        modifier = Modifier
+            .fillMaxWidth()
+            .fadingEdges(state),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        flingBehavior = enhancedFlingBehavior()
+    ) {
+        items(
+            items = colors,
+            key = { it.toArgb() }
+        ) { color ->
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .aspectRatio(1f)
+                    .container(
+                        shape = ShapeDefaults.circle,
+                        color = color,
+                        resultPadding = 0.dp
+                    )
+                    .transparencyChecker()
+                    .background(color, ShapeDefaults.circle)
+                    .hapticsClickable {
+                        onColorClick(color)
+                    }
+                    .animateItem(),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.ContentPasteGo,
+                    contentDescription = null,
+                    tint = color.inverse(
+                        fraction = {
+                            if (it) 0.8f
+                            else 0.5f
+                        },
+                        darkMode = color.luminance() < 0.3f
+                    ),
+                    modifier = Modifier
+                        .size(24.dp)
+                        .background(
+                            color = color.copy(alpha = 1f),
+                            shape = ShapeDefaults.circle
+                        )
+                        .padding(3.dp)
+                )
+            }
+        }
+        if (colors.size < possibleCount) {
+            items(possibleCount - colors.size) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(ShapeDefaults.circle)
+                        .alpha(0.4f)
+                        .transparencyChecker()
+                        .animateItem()
+                )
             }
         }
     }

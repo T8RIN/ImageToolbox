@@ -24,14 +24,10 @@ import androidx.compose.runtime.snapshotFlow
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.colors.parser.ColorNameParser
 import com.t8rin.colors.parser.ColorWithName
-import com.t8rin.imagetoolbox.color_library.presentation.components.FavoriteColors
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
-import com.t8rin.imagetoolbox.core.domain.saving.FileController
-import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.toggle
-import com.t8rin.imagetoolbox.core.domain.utils.update
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toHex
-import com.t8rin.imagetoolbox.core.ui.utils.state.savable
+import com.t8rin.imagetoolbox.core.ui.widget.color_picker.ColorLibraryFavorites
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -40,7 +36,7 @@ import kotlinx.coroutines.flow.collectLatest
 class ColorLibraryComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted val onGoBack: () -> Unit,
-    fileController: FileController,
+    private val favorites: ColorLibraryFavorites,
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext) {
 
@@ -52,11 +48,7 @@ class ColorLibraryComponent @AssistedInject internal constructor(
     private val _searchKeyword: MutableState<String> = mutableStateOf("")
     val searchKeyword by _searchKeyword
 
-    private val _favoriteColors = fileController.savable(
-        scope = componentScope,
-        initial = FavoriteColors(),
-    )
-    val favoriteColors get() = _favoriteColors.get().colors
+    val favoriteColors get() = favorites.names
 
     init {
         componentScope.launch {
@@ -117,7 +109,7 @@ class ColorLibraryComponent @AssistedInject internal constructor(
     }
 
     fun toggleFavoriteColor(color: ColorWithName) {
-        _favoriteColors.update { it.copy(colors = it.colors.toggle(color.name)) }
+        favorites.toggle(color.name)
     }
 
     @AssistedFactory

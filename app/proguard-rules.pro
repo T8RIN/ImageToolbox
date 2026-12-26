@@ -150,7 +150,7 @@
 -keep class com.t8rin.imagetoolbox.core.domain.model.CipherType { *; }
 -keep class com.t8rin.imagetoolbox.core.domain.model.GradientFill { *; }
 -keep class com.t8rin.imagetoolbox.core.ui.widget.modifier.HelperGridParams { *; }
--keep class com.t8rin.imagetoolbox.color_library.presentation.components.FavoriteColors { *; }
+-keep class com.t8rin.imagetoolbox.core.ui.widget.color_picker.FavoriteColors { *; }
 -keep class com.t8rin.imagetoolbox.feature.image_stitch.domain.SavableCombiningParams { *; }
 -keep class com.t8rin.imagetoolbox.feature.ai_tools.domain.model.SavableNeuralParams { *; }
 -keep class com.t8rin.imagetoolbox.feature.ai_tools.domain.model.GenerationInfo { *; }
