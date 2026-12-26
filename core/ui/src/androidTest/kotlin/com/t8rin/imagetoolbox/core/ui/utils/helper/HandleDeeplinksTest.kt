@@ -80,12 +80,64 @@ class HandleDeeplinksTest {
     }
 
     @Test
+    fun openingEditingAndSharingVideosOfferCompatibleToolsInOrder() {
+        val videos = arrayListOf(
+            "content://external.provider/second.mp4".toUri(),
+            "content://external.provider/first.webm".toUri()
+        )
+        val single = listOf(videos.first())
+        listOf(Intent.ACTION_VIEW, Intent.ACTION_EDIT).forEach { action ->
+            val intent = Intent(action).setDataAndType(videos.first(), "video/mp4")
+            assertRoute(intent, uris = single, extraData = ExtraDataType.Video)
+        }
+        val share = Intent(Intent.ACTION_SEND).setType("video/mp4")
+            .putExtra(Intent.EXTRA_STREAM, videos.first())
+        assertRoute(share, uris = single, extraData = ExtraDataType.Video)
+
+        val multiple = Intent(Intent.ACTION_SEND_MULTIPLE).setType("video/*")
+            .putParcelableArrayListExtra(Intent.EXTRA_STREAM, videos)
+        assertRoute(multiple, uris = videos, extraData = ExtraDataType.Video)
+
+        assertEquals(31, Screen.VideoTools.options.size)
+        assertEquals(28, Screen.VideoTools.options(single).size)
+        assertEquals(
+            listOf(Screen.VideoTools.Merge(videos)),
+            Screen.VideoTools.options(videos).filterIsInstance<Screen.VideoTools.Merge>()
+        )
+        assertEquals(19, Screen.VideoTools.options(videos).size)
+    }
+
+    @Test
+    fun editingAndSharingVideosKeepOriginalClipUris() {
+        val first = "content://external.provider/1/video.mp4".toUri()
+        val second = "content://external.provider/2/video.mp4".toUri()
+        val edit = Intent(Intent.ACTION_EDIT).apply {
+            setDataAndType(second, "video/mp4")
+            clipData = ClipData.newRawUri("Videos", first).apply {
+                addItem(ClipData.Item(second))
+            }
+        }
+        assertRoute(edit, uris = listOf(first, second), extraData = ExtraDataType.Video)
+
+        val share = Intent(Intent.ACTION_SEND).apply {
+            type = "video/mp4"
+            clipData = ClipData.newRawUri("Video", first)
+        }
+        assertRoute(share, uris = listOf(first), extraData = ExtraDataType.Video)
+    }
+
+    @Test
     fun sharingGifOffersGifTools() {
         val gif = "content://external.provider/animation.gif".toUri()
         val intent = Intent(Intent.ACTION_SEND).setType("image/gif")
             .putExtra(Intent.EXTRA_STREAM, gif)
 
         assertRoute(intent, uris = listOf(gif), extraData = ExtraDataType.Gif)
+
+        val gifs = arrayListOf(gif, "content://external.provider/second.gif".toUri())
+        val multiple = Intent(Intent.ACTION_SEND_MULTIPLE).setType("image/gif")
+            .putParcelableArrayListExtra(Intent.EXTRA_STREAM, gifs)
+        assertRoute(multiple, uris = gifs, extraData = ExtraDataType.Gif)
     }
 
     @Test

@@ -22,8 +22,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -45,7 +43,8 @@ import com.t8rin.imagetoolbox.feature.watermarking.presentation.components.selec
 fun WatermarkParamsSelectionGroup(
     value: WatermarkParams,
     onValueChange: (WatermarkParams) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isOverlay: Boolean = false
 ) {
     ExpandableItem(
         modifier = modifier,
@@ -66,30 +65,35 @@ fun WatermarkParamsSelectionGroup(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                val params by rememberUpdatedState(value)
+                val lastShape = if (isOverlay) ShapeDefaults.bottom else ShapeDefaults.center
 
                 CommonParamsContent(
-                    params = params,
-                    onValueChange = onValueChange
+                    params = value,
+                    onValueChange = onValueChange,
+                    isOverlay = isOverlay
                 )
 
                 TextParamsContent(
-                    params = params,
-                    onValueChange = onValueChange
+                    params = value,
+                    onValueChange = onValueChange,
+                    lastShape = lastShape
                 )
 
                 ImageParamsContent(
-                    params = params,
-                    onValueChange = onValueChange
+                    params = value,
+                    onValueChange = onValueChange,
+                    shape = lastShape
                 )
 
-                DigitalParamsContent(
-                    params = params,
-                    onValueChange = onValueChange
-                )
+                if (!isOverlay) {
+                    DigitalParamsContent(
+                        params = value,
+                        onValueChange = onValueChange
+                    )
+                }
 
                 StampParamsContent(
-                    params = params,
+                    params = value,
                     onValueChange = onValueChange
                 )
             }

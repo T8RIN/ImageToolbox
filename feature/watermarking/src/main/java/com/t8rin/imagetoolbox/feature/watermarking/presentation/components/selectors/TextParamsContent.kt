@@ -24,10 +24,12 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -47,13 +49,15 @@ import com.t8rin.imagetoolbox.feature.watermarking.domain.digitalParams
 @Composable
 internal fun TextParamsContent(
     params: WatermarkParams,
-    onValueChange: (WatermarkParams) -> Unit
+    onValueChange: (WatermarkParams) -> Unit,
+    lastShape: Shape
 ) {
     val digitalParams = params.watermarkingType.digitalParams()
     val isInvisible = digitalParams?.isInvisible == true
 
     AnimatedVisibility(
         visible = params.watermarkingType is WatermarkingType.Text && !isInvisible,
+        modifier = Modifier.fillMaxWidth(),
         enter = fadeIn() + expandVertically(),
         exit = fadeOut() + shrinkVertically()
     ) {
@@ -126,7 +130,7 @@ internal fun TextParamsContent(
                 },
                 title = stringResource(R.string.background_color),
                 modifier = Modifier.container(
-                    shape = ShapeDefaults.center,
+                    shape = lastShape,
                     color = MaterialTheme.colorScheme.surface
                 )
             )

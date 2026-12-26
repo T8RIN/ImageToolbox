@@ -55,14 +55,13 @@ fun WatermarkDataSelector(
 ) {
     Column {
         AnimatedContent(
-            targetState = value.watermarkingType::class.qualifiedName,
+            targetState = value.watermarkingType,
+            contentKey = { it::class.qualifiedName },
+            modifier = Modifier.fillMaxWidth(),
             transitionSpec = { fadeIn() + slideInVertically() togetherWith fadeOut() + slideOutVertically() }
-        ) { qualifiedName ->
-            when (qualifiedName) {
-                WatermarkingType.Image::class.qualifiedName -> {
-                    val type = value.watermarkingType as? WatermarkingType.Image
-                        ?: return@AnimatedContent
-
+        ) { type ->
+            when (type) {
+                is WatermarkingType.Image -> {
                     ImageSelector(
                         value = type.imageData,
                         subtitle = stringResource(id = R.string.watermarking_image_sub),
@@ -77,10 +76,7 @@ fun WatermarkDataSelector(
                     )
                 }
 
-                WatermarkingType.Text::class.qualifiedName -> {
-                    val type = value.watermarkingType as? WatermarkingType.Text
-                        ?: return@AnimatedContent
-
+                is WatermarkingType.Text -> {
                     RoundedTextField(
                         modifier = modifier
                             .container(
@@ -105,10 +101,7 @@ fun WatermarkDataSelector(
                     )
                 }
 
-                WatermarkingType.Stamp.Text::class.qualifiedName -> {
-                    val type = value.watermarkingType as? WatermarkingType.Stamp.Text
-                        ?: return@AnimatedContent
-
+                is WatermarkingType.Stamp.Text -> {
                     RoundedTextField(
                         modifier = modifier
                             .container(
@@ -133,9 +126,7 @@ fun WatermarkDataSelector(
                     )
                 }
 
-                WatermarkingType.Stamp.Time::class.qualifiedName -> {
-                    val type = value.watermarkingType as? WatermarkingType.Stamp.Time
-                        ?: return@AnimatedContent
+                is WatermarkingType.Stamp.Time -> {
                     var showFormatHelp by rememberSaveable { mutableStateOf(false) }
 
                     RoundedTextField(

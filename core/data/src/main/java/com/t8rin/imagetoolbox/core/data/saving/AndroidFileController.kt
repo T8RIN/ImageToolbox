@@ -42,6 +42,7 @@ import com.t8rin.imagetoolbox.core.data.utils.clearCache
 import com.t8rin.imagetoolbox.core.data.utils.computeFromReadable
 import com.t8rin.imagetoolbox.core.data.utils.isExternalStorageWritable
 import com.t8rin.imagetoolbox.core.data.utils.openFileDescriptor
+import com.t8rin.imagetoolbox.core.data.utils.outputStream
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.history.AppHistoryRepository
@@ -82,13 +83,13 @@ import com.t8rin.imagetoolbox.core.utils.tryExtractOriginal
 import com.t8rin.imagetoolbox.core.utils.uiPath
 import com.t8rin.logger.makeLog
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 import java.io.FileDescriptor
 import javax.inject.Inject
 import kotlin.reflect.KClass
@@ -513,12 +514,18 @@ internal class AndroidFileController @Inject constructor(
         val sourceSize = resolvedSourceUri.fileSize() ?: 0L
         val savingPath = oneTimeSaveLocationUri?.getPath(context) ?: defaultSavingPath
 
-        fun copySourceTo(writeable: Writeable) {
-            UriReadable(
-                uri = resolvedSourceUri,
-                context = context
-            ).use {
-                it.copyTo(writeable)
+        fun copySourceTo(writeable: Writeable, cancellable: Boolean) {
+            UriReadable(resolvedSourceUri, context).use { source ->
+                if (!cancellable) return source.copyTo(writeable)
+
+                val output = writeable.outputStream()
+                val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                while (true) {
+                    ensureActive()
+                    val count = source.stream.read(buffer)
+                    if (count < 0) break
+                    output.write(buffer, 0, count)
+                }
             }
         }
 
@@ -527,7 +534,7 @@ internal class AndroidFileController @Inject constructor(
             if (clipboardMode is CopyToClipboardMode.Enabled) {
                 val cached = shareProvider.cacheData(
                     filename = filenameCreator.constructRandomFilename(saveTarget.extension),
-                    writeData = ::copySourceTo
+                    writeData = { copySourceTo(it, cancellable = false) }
                 )?.toUri()
                 cached?.let { uri ->
                     if (saveTarget is ImageSaveTarget) {
@@ -560,7 +567,7 @@ internal class AndroidFileController @Inject constructor(
                 }
             }
 
-            if (settingsState.filenameBehavior is FilenameBehavior.Overwrite) {
+            if (originalUri != Uri.EMPTY && settingsState.filenameBehavior is FilenameBehavior.Overwrite) {
                 require(
                     resolvedSourceUri != originalUri &&
                             listOf(resolvedSourceUri, originalUri).distinctUris().size == 2
@@ -580,7 +587,6 @@ internal class AndroidFileController @Inject constructor(
                 // Opening the destination in truncate mode destroys its previous contents.
                 UriReadable(resolvedSourceUri, context).use { source ->
                     val parcel = runCatching {
-                        if (originalUri == Uri.EMPTY) return@runCatching null
                         context.openFileDescriptor(originalUri, FileMode.WriteTruncate)
                     }.getOrNull()
 
@@ -689,17 +695,24 @@ internal class AndroidFileController @Inject constructor(
                             settingsState.filenameBehavior !is FilenameBehavior.Overwrite
                 ) ?: throw IllegalArgumentException(getString(R.string.error_while_saving))
 
-                savingFolder.use {
-                    copySourceTo(it)
+                val isNewFile = savingFolder.fileUri != treeUri?.toUri()
+                runCatching {
+                    savingFolder.use { copySourceTo(it, cancellable = isNewFile) }
+                    ensureActive()
+                }.onFailure {
+                    if (isNewFile) context.deleteFailedOutput(savingFolder.fileUri)
+                    throw it
                 }
 
-                copyMetadata(
-                    initialExif = initialExif,
-                    fileUri = savingFolder.fileUri,
-                    keepOriginalMetadata = shouldKeepMetadata,
-                    originalUri = saveTarget.originalUri.toUri(),
-                    imageSaveTarget = saveTarget as? ImageSaveTarget
-                )
+                if (saveTarget is ImageSaveTarget) {
+                    copyMetadata(
+                        initialExif = initialExif,
+                        fileUri = savingFolder.fileUri,
+                        keepOriginalMetadata = shouldKeepMetadata,
+                        originalUri = originalUri,
+                        imageSaveTarget = saveTarget
+                    )
+                }
 
                 if (settingsState.deleteOriginalsAfterSave && settingsState.filenameBehavior !is FilenameBehavior.Overwrite) {
                     originalFileDeletionHelper.deleteAfterSuccessfulSave(
@@ -977,7 +990,7 @@ internal class AndroidFileController @Inject constructor(
                 initialExif.replaceAttributes(it.fileDescriptor)
             }
         }.onFailure {
-            if (deleteOnFailure) deleteFailedOutput(fileUri)
+            if (deleteOnFailure) context.deleteFailedOutput(UriReplacements.resolve(fileUri))
             throw it
         }
     } else runSuspendCatching {
@@ -1019,20 +1032,6 @@ internal class AndroidFileController @Inject constructor(
                 imageSaveTarget = imageSaveTarget
             )
         }
-    }
-
-    private fun deleteFailedOutput(uri: Uri) {
-        runCatching {
-            val resolved = UriReplacements.resolve(uri)
-            when {
-                resolved.scheme == "file" -> resolved.path?.let { File(it).delete() }
-                DocumentFile.isDocumentUri(context, resolved) -> {
-                    DocumentFile.fromSingleUri(context, resolved)?.delete()
-                }
-
-                else -> context.contentResolver.delete(resolved, null, null)
-            }
-        }.onFailure { it.makeLog("deleteFailedOutput") }
     }
 
     private fun addImageToolboxMetadata(

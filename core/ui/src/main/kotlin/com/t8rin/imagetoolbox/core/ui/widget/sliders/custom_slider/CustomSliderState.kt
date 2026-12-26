@@ -43,7 +43,7 @@ import kotlin.math.min
  * @param steps if greater than 0, specifies the amounts of discrete values, evenly distributed
  * between across the whole value range. If 0, range slider will behave as a continuous slider and
  * allow to choose any value from the range specified. Must not be negative.
- * @param onValueChangeFinished lambda to be invoked when value change has ended. This callback
+ * @property onValueChangeFinished lambda to be invoked when value change has ended. This callback
  * shouldn't be used to update the range slider values (use [onValueChange] for that),
  * but rather to know when the user has completed selecting a new value by ending a drag or a click.
  * @param valueRange range of values that Slider values can take. [value] will be
@@ -58,6 +58,7 @@ class CustomSliderState(
 ) : DraggableState {
 
     private var valueState by mutableFloatStateOf(value)
+    private var dragValue: Float? = null
 
     /**
      * [Float] that indicates the current value that the thumb
@@ -81,9 +82,11 @@ class CustomSliderState(
         block: suspend DragScope.() -> Unit
     ) = scrollMutex.mutateWith(dragScope, dragPriority) {
         isDragging = true
+        if (steps > 0) dragValue = value
         try {
             block()
         } finally {
+            dragValue = null
             isDragging = false
         }
     }
@@ -95,13 +98,9 @@ class CustomSliderState(
         pressOffset = 0f
         val offsetInTrack = snapValueToTick(rawOffset, tickFractions, minPx, maxPx)
         val scaledUserValue = scaleToUserValue(minPx, maxPx, offsetInTrack)
-        if (scaledUserValue != this.value) {
-            if (onValueChange != null) {
-                onValueChange?.let { it(scaledUserValue) }
-            } else {
-                this.value = scaledUserValue
-            }
-        }
+        if (scaledUserValue == (dragValue ?: value)) return
+        if (dragValue != null) dragValue = scaledUserValue
+        onValueChange?.invoke(scaledUserValue) ?: run { value = scaledUserValue }
     }
 
     var onValueChangeFinished: (() -> Unit)? = null

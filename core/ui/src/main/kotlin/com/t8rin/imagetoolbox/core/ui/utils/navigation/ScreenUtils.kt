@@ -23,17 +23,22 @@ import androidx.core.net.toUri
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Album
+import com.t8rin.imagetoolbox.core.resources.icons.AnimatedImages
 import com.t8rin.imagetoolbox.core.resources.icons.ApngBox
 import com.t8rin.imagetoolbox.core.resources.icons.ArtTrack
 import com.t8rin.imagetoolbox.core.resources.icons.Ascii
+import com.t8rin.imagetoolbox.core.resources.icons.AudioFile
 import com.t8rin.imagetoolbox.core.resources.icons.AutoFixHigh
 import com.t8rin.imagetoolbox.core.resources.icons.Base64
+import com.t8rin.imagetoolbox.core.resources.icons.BlurCircular
 import com.t8rin.imagetoolbox.core.resources.icons.Bolt
 import com.t8rin.imagetoolbox.core.resources.icons.Brick
 import com.t8rin.imagetoolbox.core.resources.icons.BubbleDelete
 import com.t8rin.imagetoolbox.core.resources.icons.Build
+import com.t8rin.imagetoolbox.core.resources.icons.ClosedCaptionAdd
 import com.t8rin.imagetoolbox.core.resources.icons.Collage
 import com.t8rin.imagetoolbox.core.resources.icons.Compare
+import com.t8rin.imagetoolbox.core.resources.icons.Compress
 import com.t8rin.imagetoolbox.core.resources.icons.Counter
 import com.t8rin.imagetoolbox.core.resources.icons.CropSmall
 import com.t8rin.imagetoolbox.core.resources.icons.Curve
@@ -56,6 +61,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.FolderZip
 import com.t8rin.imagetoolbox.core.resources.icons.FormatPaintVariant
 import com.t8rin.imagetoolbox.core.resources.icons.GifBox
 import com.t8rin.imagetoolbox.core.resources.icons.Gradient
+import com.t8rin.imagetoolbox.core.resources.icons.GraphicEq
 import com.t8rin.imagetoolbox.core.resources.icons.GridOn
 import com.t8rin.imagetoolbox.core.resources.icons.HashTag
 import com.t8rin.imagetoolbox.core.resources.icons.HouseholdSupplies
@@ -76,22 +82,30 @@ import com.t8rin.imagetoolbox.core.resources.icons.Labs
 import com.t8rin.imagetoolbox.core.resources.icons.Landscape
 import com.t8rin.imagetoolbox.core.resources.icons.Manga
 import com.t8rin.imagetoolbox.core.resources.icons.MiniEditLarge
+import com.t8rin.imagetoolbox.core.resources.icons.MotionPhotosOn
+import com.t8rin.imagetoolbox.core.resources.icons.Movie
 import com.t8rin.imagetoolbox.core.resources.icons.MultipleImageEdit
+import com.t8rin.imagetoolbox.core.resources.icons.MusicAdd
 import com.t8rin.imagetoolbox.core.resources.icons.Neurology
 import com.t8rin.imagetoolbox.core.resources.icons.NoiseAlt
 import com.t8rin.imagetoolbox.core.resources.icons.Palette
 import com.t8rin.imagetoolbox.core.resources.icons.PaletteSwatch
 import com.t8rin.imagetoolbox.core.resources.icons.Panorama
+import com.t8rin.imagetoolbox.core.resources.icons.PauseCircle
 import com.t8rin.imagetoolbox.core.resources.icons.Pdf
 import com.t8rin.imagetoolbox.core.resources.icons.Preview
 import com.t8rin.imagetoolbox.core.resources.icons.Print
 import com.t8rin.imagetoolbox.core.resources.icons.QrCode
 import com.t8rin.imagetoolbox.core.resources.icons.RebaseEdit
+import com.t8rin.imagetoolbox.core.resources.icons.Repeat
+import com.t8rin.imagetoolbox.core.resources.icons.ReplaceAudio
 import com.t8rin.imagetoolbox.core.resources.icons.Rotate90Cw
 import com.t8rin.imagetoolbox.core.resources.icons.Scanner
+import com.t8rin.imagetoolbox.core.resources.icons.Scissors
 import com.t8rin.imagetoolbox.core.resources.icons.ScissorsSmall
 import com.t8rin.imagetoolbox.core.resources.icons.ServiceToolbox
 import com.t8rin.imagetoolbox.core.resources.icons.ShieldLock
+import com.t8rin.imagetoolbox.core.resources.icons.Speed
 import com.t8rin.imagetoolbox.core.resources.icons.SplitAlt
 import com.t8rin.imagetoolbox.core.resources.icons.Stacks
 import com.t8rin.imagetoolbox.core.resources.icons.StadiaController
@@ -104,7 +118,10 @@ import com.t8rin.imagetoolbox.core.resources.icons.TextSearch
 import com.t8rin.imagetoolbox.core.resources.icons.TiffBox
 import com.t8rin.imagetoolbox.core.resources.icons.Unarchive
 import com.t8rin.imagetoolbox.core.resources.icons.VectorPolyline
+import com.t8rin.imagetoolbox.core.resources.icons.VideoLibrary
+import com.t8rin.imagetoolbox.core.resources.icons.VideoSettings
 import com.t8rin.imagetoolbox.core.resources.icons.ViewQuilt
+import com.t8rin.imagetoolbox.core.resources.icons.VolumeOff
 import com.t8rin.imagetoolbox.core.resources.icons.WallArt
 import com.t8rin.imagetoolbox.core.resources.icons.WallpaperAlt
 import com.t8rin.imagetoolbox.core.resources.icons.WandShine
@@ -177,6 +194,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.SvgTools
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.TextureGeneration
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.TiffTools
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.UsageStatistics
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.VideoTools
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.WallpapersExport
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.Watermarking
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.WebpTools
@@ -228,6 +246,38 @@ internal fun Screen.simpleName(): String = when (this) {
     is LimitResize -> "Limit_Resize"
     is LoadNetImage -> "Load_Net_Image"
     is Main -> "Main"
+    is VideoTools -> "Video_Tools"
+    is VideoTools.Trim -> "VideoTools_Trim"
+    is VideoTools.Crop -> "VideoTools_Crop"
+    is VideoTools.Speed -> "VideoTools_Speed"
+    is VideoTools.Merge -> "VideoTools_Merge"
+    is VideoTools.Split -> "VideoTools_Split"
+    is VideoTools.Compress -> "VideoTools_Compress"
+    is VideoTools.Resize -> "VideoTools_Resize"
+    is VideoTools.Rotate -> "VideoTools_Rotate"
+    is VideoTools.Reverse -> "VideoTools_Reverse"
+    is VideoTools.Mute -> "VideoTools_Mute"
+    is VideoTools.ExtractAudio -> "VideoTools_ExtractAudio"
+    is VideoTools.ReplaceAudio -> "VideoTools_ReplaceAudio"
+    is VideoTools.Watermark -> "VideoTools_Watermark"
+    is VideoTools.Metadata -> "VideoTools_Metadata"
+    is VideoTools.Images -> "VideoTools_Images"
+    is VideoTools.ContactSheet -> "VideoTools_ContactSheet"
+    is VideoTools.Subtitles -> "VideoTools_Subtitles"
+    is VideoTools.Convert -> "VideoTools_Convert"
+    is VideoTools.ToAnimation -> "VideoTools_ToAnimation"
+    is VideoTools.FromAnimation -> "VideoTools_FromAnimation"
+    is VideoTools.Adjust -> "VideoTools_Adjust"
+    is VideoTools.Filters -> "VideoTools_Filters"
+    is VideoTools.Blur -> "VideoTools_Blur"
+    is VideoTools.Fade -> "VideoTools_Fade"
+    is VideoTools.Volume -> "VideoTools_Volume"
+    is VideoTools.AudioToVideo -> "VideoTools_AudioToVideo"
+    is VideoTools.Overlay -> "VideoTools_Overlay"
+    is VideoTools.Collage -> "VideoTools_Collage"
+    is VideoTools.MotionPhoto -> "VideoTools_MotionPhoto"
+    is VideoTools.Freeze -> "VideoTools_Freeze"
+    is VideoTools.ExtractSubtitles -> "VideoTools_ExtractSubtitles"
     is PdfTools -> "PDF_Tools"
     is PickColorFromImage -> "Pick_Color_From_Image"
     is RecognizeText -> "Recognize_Text"
@@ -349,6 +399,38 @@ internal fun Screen.icon(): ImageVector? = when (this) {
     is JxlTools -> Icons.Filled.Jxl
     is LimitResize -> Icons.Outlined.ImageResize
     is LoadNetImage -> Icons.Outlined.ImageDownload
+    is VideoTools -> Icons.Outlined.VideoLibrary
+    is VideoTools.Trim -> Icons.Rounded.Scissors
+    is VideoTools.Crop -> Icons.Rounded.CropSmall
+    is VideoTools.Speed -> Icons.Outlined.Speed
+    is VideoTools.Merge -> Icons.Rounded.ImageCombine
+    is VideoTools.Split -> Icons.Outlined.SplitAlt
+    is VideoTools.Compress -> Icons.Rounded.Compress
+    is VideoTools.Resize -> Icons.Outlined.ImageResize
+    is VideoTools.Rotate -> Icons.Outlined.Rotate90Cw
+    is VideoTools.Reverse -> Icons.Rounded.Repeat
+    is VideoTools.Mute -> Icons.Outlined.VolumeOff
+    is VideoTools.ExtractAudio -> Icons.Outlined.AudioFile
+    is VideoTools.ReplaceAudio -> Icons.Rounded.ReplaceAudio
+    is VideoTools.Watermark -> Icons.Outlined.Watermark
+    is VideoTools.Metadata -> Icons.Outlined.TagText
+    is VideoTools.Images -> Icons.Outlined.ArtTrack
+    is VideoTools.ContactSheet -> Icons.Outlined.GridOn
+    is VideoTools.Subtitles -> Icons.Outlined.ClosedCaptionAdd
+    is VideoTools.Convert -> Icons.Outlined.VideoSettings
+    is VideoTools.ToAnimation -> Icons.Outlined.AnimatedImages
+    is VideoTools.FromAnimation -> Icons.Outlined.Movie
+    is VideoTools.Adjust -> Icons.Outlined.PaletteSwatch
+    is VideoTools.Filters -> Icons.Rounded.FilterBAndW
+    is VideoTools.Blur -> Icons.Outlined.BlurCircular
+    is VideoTools.Fade -> Icons.Outlined.Gradient
+    is VideoTools.Volume -> Icons.Outlined.GraphicEq
+    is VideoTools.AudioToVideo -> Icons.Rounded.MusicAdd
+    is VideoTools.Overlay -> Icons.Outlined.ImageOverlay
+    is VideoTools.Collage -> Icons.Outlined.Collage
+    is VideoTools.MotionPhoto -> Icons.Outlined.MotionPhotosOn
+    is VideoTools.Freeze -> Icons.Outlined.PauseCircle
+    is VideoTools.ExtractSubtitles -> Icons.Outlined.TextSearch
     is PdfTools -> Icons.Outlined.Pdf
     is PickColorFromImage -> Icons.Outlined.Eyedropper
     is RecognizeText -> Icons.Outlined.TextSearch
@@ -459,6 +541,38 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is JxlTools -> Icons.Filled.Jxl
     is LimitResize -> Icons.TwoTone.ImageResize
     is LoadNetImage -> Icons.TwoTone.ImageDownload
+    is VideoTools -> Icons.TwoTone.VideoLibrary
+    is VideoTools.Trim -> Icons.TwoTone.Scissors
+    is VideoTools.Crop -> Icons.TwoTone.CropSmall
+    is VideoTools.Speed -> Icons.TwoTone.Speed
+    is VideoTools.Merge -> Icons.TwoTone.ImageCombine
+    is VideoTools.Split -> Icons.TwoTone.SplitAlt
+    is VideoTools.Compress -> Icons.TwoTone.Compress
+    is VideoTools.Resize -> Icons.TwoTone.ImageResize
+    is VideoTools.Rotate -> Icons.TwoTone.Rotate90Cw
+    is VideoTools.Reverse -> Icons.Rounded.Repeat
+    is VideoTools.Mute -> Icons.TwoTone.VolumeOff
+    is VideoTools.ExtractAudio -> Icons.TwoTone.AudioFile
+    is VideoTools.ReplaceAudio -> Icons.Rounded.ReplaceAudio
+    is VideoTools.Watermark -> Icons.TwoTone.Watermark
+    is VideoTools.Metadata -> Icons.TwoTone.TagText
+    is VideoTools.Images -> Icons.TwoTone.ArtTrack
+    is VideoTools.ContactSheet -> Icons.TwoTone.GridOn
+    is VideoTools.Subtitles -> Icons.TwoTone.ClosedCaptionAdd
+    is VideoTools.Convert -> Icons.TwoTone.VideoSettings
+    is VideoTools.ToAnimation -> Icons.TwoTone.AnimatedImages
+    is VideoTools.FromAnimation -> Icons.TwoTone.Movie
+    is VideoTools.Adjust -> Icons.TwoTone.PaletteSwatch
+    is VideoTools.Filters -> Icons.TwoTone.FilterBAndW
+    is VideoTools.Blur -> Icons.TwoTone.BlurCircular
+    is VideoTools.Fade -> Icons.TwoTone.Gradient
+    is VideoTools.Volume -> Icons.Outlined.GraphicEq
+    is VideoTools.AudioToVideo -> Icons.Rounded.MusicAdd
+    is VideoTools.Overlay -> Icons.TwoTone.ImageOverlay
+    is VideoTools.Collage -> Icons.TwoTone.Collage
+    is VideoTools.MotionPhoto -> Icons.TwoTone.MotionPhotosOn
+    is VideoTools.Freeze -> Icons.TwoTone.PauseCircle
+    is VideoTools.ExtractSubtitles -> Icons.TwoTone.TextSearch
     is PdfTools -> Icons.TwoTone.Pdf
     is PickColorFromImage -> Icons.TwoTone.Eyedropper
     is RecognizeText -> Icons.TwoTone.TextSearch
@@ -620,6 +734,7 @@ private object ScreenConstantsImpl : ScreenConstants {
             ScreenGroup(
                 entries = listOf(
                     PdfTools,
+                    VideoTools,
                     DocumentScanner,
                     ScanQrCode(),
                     ColorTools,
@@ -650,11 +765,12 @@ private object ScreenConstantsImpl : ScreenConstants {
             .asSequence()
             .flatMap { it.entries }
             .plus(PdfTools.options)
+            .plus(VideoTools.options)
             .plus(SvgTools.options)
             .distinctBy { it.id }
             .sortedBy { it.id }
             .toList()
     }
 
-    override val FEATURES_COUNT = 116 + PdfTools.options.size
+    override val FEATURES_COUNT = 116 + PdfTools.options.size + VideoTools.options.size
 }

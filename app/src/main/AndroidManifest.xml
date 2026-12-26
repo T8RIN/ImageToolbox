@@ -111,6 +111,7 @@
                     android:scheme="content"
                     tools:ignore="AppLinkUrlError" />
                 <data android:scheme="file" />
+                <data android:mimeType="video/*" />
                 <data android:mimeType="image/*" />
                 <data android:pathSuffix=".jxl" />
                 <data android:pathSuffix=".qoi" />
@@ -158,6 +159,7 @@
                 <data
                     android:mimeType="image/*"
                     tools:ignore="AppLinkUrlError" />
+                <data android:mimeType="video/*" />
                 <data android:mimeType="application/vnd.shana.informed.formtemplate" />
                 <data android:mimeType="application/x-imagetoolbox-project" />
                 <data android:mimeType="application/x-imagetoolbox-collage" />

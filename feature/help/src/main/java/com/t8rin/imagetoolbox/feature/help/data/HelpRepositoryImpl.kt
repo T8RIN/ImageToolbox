@@ -238,6 +238,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Unarchive
 import com.t8rin.imagetoolbox.core.resources.icons.UploadFile
 import com.t8rin.imagetoolbox.core.resources.icons.VectorPolyline
 import com.t8rin.imagetoolbox.core.resources.icons.Verified
+import com.t8rin.imagetoolbox.core.resources.icons.VideoLibrary
 import com.t8rin.imagetoolbox.core.resources.icons.ViewColumn
 import com.t8rin.imagetoolbox.core.resources.icons.ViewComfy
 import com.t8rin.imagetoolbox.core.resources.icons.ViewQuilt
@@ -468,6 +469,13 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
         icon = Icons.Outlined.Pdf
     )
 
+    private val videoTools = HelpCategory(
+        key = "video-tools",
+        title = R.string.video_tools,
+        subtitle = R.string.video_tools_sub,
+        icon = Icons.Outlined.VideoLibrary
+    )
+
     private val textAndData = HelpCategory(
         key = "text-data",
         title = R.string.help_category_text_data,
@@ -525,6 +533,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
         filesAndMetadata,
         imageFormats,
         pdfAndDocuments,
+        videoTools,
         textAndData,
         colorTools,
         aiTools,
@@ -6272,6 +6281,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
     ).plus(
         imageFormatTips(imageFormats)
     ).plus(
+        videoTips()
+    ).plus(
         UiFilter.groups.flatMap { group ->
             group.filters(canAddTemplates = true).map { filter ->
                 val key = appContext.resources.getResourceEntryName(filter.title)
@@ -6342,6 +6353,265 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
 
     override fun getCategory(categoryKey: String): HelpCategory? = categories.firstOrNull {
         it.key == categoryKey
+    }
+
+    private fun videoTips() = buildList {
+        fun video(
+            id: String,
+            screen: Screen,
+            @StringRes description: Int,
+            @StringRes vararg steps: Int
+        ) {
+            add(
+                tip(
+                    id = "video-$id",
+                    title = screen.title,
+                    subtitle = screen.subtitle,
+                    icon = screen.icon ?: Icons.Outlined.VideoLibrary,
+                    category = videoTools,
+                    deepLink = screen,
+                    description = description,
+                    steps = steps.toList()
+                )
+            )
+        }
+
+        video(
+            "hub",
+            Screen.VideoTools,
+            R.string.help_tip_video_hub_description,
+            R.string.help_tip_video_hub_step_1,
+            R.string.help_tip_video_hub_step_2
+        )
+        video(
+            "trim",
+            Screen.VideoTools.Trim(),
+            R.string.help_tip_video_trim_description,
+            R.string.help_tip_video_trim_step_1,
+            R.string.help_tip_video_trim_step_2
+        )
+        video(
+            "crop",
+            Screen.VideoTools.Crop(),
+            R.string.help_tip_video_crop_description,
+            R.string.help_tip_video_crop_step_1,
+            R.string.help_tip_video_crop_step_2
+        )
+        video(
+            "speed",
+            Screen.VideoTools.Speed(),
+            R.string.help_tip_video_speed_description,
+            R.string.help_tip_video_speed_step_1,
+            R.string.help_tip_video_speed_step_2,
+            R.string.help_tip_video_speed_ramp_step_1,
+            R.string.help_tip_video_speed_ramp_step_2
+        )
+        video(
+            "merge",
+            Screen.VideoTools.Merge(),
+            R.string.help_tip_video_merge_description,
+            R.string.help_tip_video_merge_step_1,
+            R.string.help_tip_video_merge_step_2,
+            R.string.help_tip_video_images_to_video_step_1,
+            R.string.help_tip_video_images_to_video_step_2
+        )
+        video(
+            "split",
+            Screen.VideoTools.Split(),
+            R.string.help_tip_video_split_description,
+            R.string.help_tip_video_split_step_1,
+            R.string.help_tip_video_split_step_2
+        )
+        video(
+            "compress",
+            Screen.VideoTools.Compress(),
+            R.string.help_tip_video_compress_description,
+            R.string.help_tip_video_compress_step_1,
+            R.string.help_tip_video_compress_step_2
+        )
+        video(
+            "resize",
+            Screen.VideoTools.Resize(),
+            R.string.help_tip_video_resize_description,
+            R.string.help_tip_video_resize_step_1,
+            R.string.help_tip_video_resize_step_2,
+            R.string.help_tip_video_padding_step_1,
+            R.string.help_tip_video_padding_step_2
+        )
+        video(
+            "rotate",
+            Screen.VideoTools.Rotate(),
+            R.string.help_tip_video_rotate_description,
+            R.string.help_tip_video_rotate_step_1,
+            R.string.help_tip_video_rotate_step_2
+        )
+        video(
+            "reverse",
+            Screen.VideoTools.Reverse(),
+            R.string.help_tip_video_reverse_description,
+            R.string.help_tip_video_reverse_step_1,
+            R.string.help_tip_video_reverse_step_2
+        )
+        video(
+            "mute",
+            Screen.VideoTools.Mute(),
+            R.string.help_tip_video_mute_description,
+            R.string.help_tip_video_mute_step_1,
+            R.string.help_tip_video_mute_step_2
+        )
+        video(
+            "extract-audio",
+            Screen.VideoTools.ExtractAudio(),
+            R.string.help_tip_video_extract_audio_description,
+            R.string.help_tip_video_extract_audio_step_1,
+            R.string.help_tip_video_extract_audio_step_2
+        )
+        video(
+            "replace-audio",
+            Screen.VideoTools.ReplaceAudio(),
+            R.string.help_tip_video_replace_audio_description,
+            R.string.help_tip_video_replace_audio_step_1,
+            R.string.help_tip_video_replace_audio_step_2
+        )
+        video(
+            "watermark",
+            Screen.VideoTools.Watermark(),
+            R.string.help_tip_video_watermark_description,
+            R.string.help_tip_video_watermark_step_1,
+            R.string.help_tip_video_watermark_step_2
+        )
+        video(
+            "metadata",
+            Screen.VideoTools.Metadata(),
+            R.string.help_tip_video_metadata_description,
+            R.string.help_tip_video_metadata_step_1,
+            R.string.help_tip_video_metadata_step_2
+        )
+        video(
+            "images",
+            Screen.VideoTools.Images(),
+            R.string.help_tip_video_images_description,
+            R.string.help_tip_video_images_step_1,
+            R.string.help_tip_video_images_step_2
+        )
+        video(
+            "contact-sheet",
+            Screen.VideoTools.ContactSheet(),
+            R.string.help_tip_video_contact_sheet_description,
+            R.string.help_tip_video_contact_sheet_step_1,
+            R.string.help_tip_video_contact_sheet_step_2
+        )
+        video(
+            "subtitles",
+            Screen.VideoTools.Subtitles(),
+            R.string.help_tip_video_subtitles_description,
+            R.string.help_tip_video_subtitles_step_1,
+            R.string.help_tip_video_subtitles_step_2
+        )
+        video(
+            "convert",
+            Screen.VideoTools.Convert(),
+            R.string.help_tip_video_convert_description,
+            R.string.help_tip_video_convert_step_1,
+            R.string.help_tip_video_convert_step_2,
+            R.string.help_tip_video_hdr_to_sdr_step_1,
+            R.string.help_tip_video_hdr_to_sdr_step_2
+        )
+        video(
+            "to-animation",
+            Screen.VideoTools.ToAnimation(),
+            R.string.help_tip_video_to_animation_description,
+            R.string.help_tip_video_to_animation_step_1,
+            R.string.help_tip_video_to_animation_step_2
+        )
+        video(
+            "from-animation",
+            Screen.VideoTools.FromAnimation(),
+            R.string.help_tip_video_from_animation_description,
+            R.string.help_tip_video_from_animation_step_1,
+            R.string.help_tip_video_from_animation_step_2
+        )
+        video(
+            "adjust",
+            Screen.VideoTools.Adjust(),
+            R.string.video_adjust_sub,
+            R.string.help_tip_video_adjust_step_1,
+            R.string.help_tip_video_adjust_step_2
+        )
+        video(
+            "filters",
+            Screen.VideoTools.Filters(),
+            R.string.video_filters_sub,
+            R.string.help_tip_video_filters_step_1,
+            R.string.help_tip_video_filters_step_2,
+            R.string.help_tip_video_lut_step_1,
+            R.string.help_tip_video_lut_step_2
+        )
+        video(
+            "blur",
+            Screen.VideoTools.Blur(),
+            R.string.video_blur_sub,
+            R.string.help_tip_video_blur_step_1,
+            R.string.help_tip_video_blur_step_2
+        )
+        video(
+            "fade",
+            Screen.VideoTools.Fade(),
+            R.string.video_fade_sub,
+            R.string.help_tip_video_fade_step_1,
+            R.string.help_tip_video_fade_step_2
+        )
+        video(
+            "volume",
+            Screen.VideoTools.Volume(),
+            R.string.video_volume_sub,
+            R.string.help_tip_video_volume_step_1,
+            R.string.help_tip_video_volume_step_2,
+            R.string.help_tip_video_fade_audio_step_1,
+            R.string.help_tip_video_fade_audio_step_2
+        )
+        video(
+            "audio-to-video",
+            Screen.VideoTools.AudioToVideo(),
+            R.string.video_audio_to_video_sub,
+            R.string.help_tip_video_audio_to_video_step_1,
+            R.string.help_tip_video_audio_to_video_step_2
+        )
+        video(
+            "overlay",
+            Screen.VideoTools.Overlay(),
+            R.string.video_overlay_sub,
+            R.string.help_tip_video_overlay_step_1,
+            R.string.help_tip_video_overlay_step_2
+        )
+        video(
+            "collage",
+            Screen.VideoTools.Collage(),
+            R.string.video_collage_sub,
+            R.string.help_tip_video_collage_step_1,
+            R.string.help_tip_video_collage_step_2
+        )
+        video(
+            "motion-photo",
+            Screen.VideoTools.MotionPhoto(),
+            R.string.video_motion_photo_sub,
+            R.string.help_tip_video_motion_photo_step_1,
+            R.string.help_tip_video_motion_photo_step_2
+        )
+        video(
+            "freeze",
+            Screen.VideoTools.Freeze(),
+            R.string.video_freeze_sub,
+            R.string.help_tip_video_freeze_step_1,
+            R.string.help_tip_video_freeze_step_2
+        )
+        video(
+            "extract-subtitles",
+            Screen.VideoTools.ExtractSubtitles(),
+            R.string.video_extract_subtitles_sub,
+            R.string.help_tip_video_extract_subtitles_step_1,
+            R.string.help_tip_video_extract_subtitles_step_2
+        )
     }
 
     private fun toolModelTips() = buildList {

@@ -273,6 +273,8 @@ private val FakeSettings = object : SimpleSettingsInteractor {
     override suspend fun deleteFontPack() = Unit
     override suspend fun setFontOrder(order: List<String>) = Unit
     override suspend fun toggleFavoriteFont(key: String) = Unit
+    override fun previewImageHeaderPosition(position: Int) = Unit
+
     override suspend fun setImageHeaderState(state: ImageHeaderState) = Unit
     override suspend fun toggleRawUseEmbeddedPreview() = Unit
     override suspend fun toggleMagnifierEnabled() = Unit

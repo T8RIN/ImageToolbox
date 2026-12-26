@@ -48,6 +48,8 @@ interface SimpleSettingsInteractor {
 
     suspend fun toggleFavoriteFont(key: String)
 
+    fun previewImageHeaderPosition(position: Int)
+
     suspend fun setImageHeaderState(state: ImageHeaderState)
 
     suspend fun toggleRawUseEmbeddedPreview()

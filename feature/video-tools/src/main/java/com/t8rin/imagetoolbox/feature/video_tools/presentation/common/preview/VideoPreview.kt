@@ -1,0 +1,312 @@
+/*
+ * ImageToolbox is an image editor for android
+ * Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * You should have received a copy of the Apache License
+ * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+ */
+
+@file:OptIn(UnstableApi::class, ExperimentalApi::class)
+
+package com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview
+
+import android.media.MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible
+import android.media.MediaFormat
+import androidx.annotation.OptIn
+import androidx.compose.foundation.AndroidEmbeddedExternalSurface
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.media3.common.C
+import androidx.media3.common.ColorInfo
+import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
+import androidx.media3.common.Player
+import androidx.media3.common.util.ExperimentalApi
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.common.util.Util
+import androidx.media3.effect.MultipleInputVideoGraph
+import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.ScrubbingModeParameters
+import androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
+import androidx.media3.transformer.CompositionPlayer
+import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
+import com.t8rin.imagetoolbox.core.ui.utils.animation.animate
+import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalScreenSize
+import com.t8rin.imagetoolbox.core.ui.widget.dialogs.LoadingDialog
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.shimmer
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.transparencyChecker
+import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters.Filter
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlin.math.roundToInt
+
+private fun videoRenderers(): DefaultRenderersFactory {
+    if (!Util.isRunningOnEmulator()) return DefaultRenderersFactory(appContext)
+    return object : DefaultRenderersFactory(appContext) {
+        override fun getCodecAdapterFactory(): MediaCodecAdapter.Factory {
+            val factory = super.getCodecAdapterFactory()
+            return MediaCodecAdapter.Factory { config ->
+                if (config.format.sampleMimeType == MimeTypes.VIDEO_AV1 &&
+                    ColorInfo.isTransferHdr(config.format.colorInfo)
+                ) {
+                    config.mediaFormat.setInteger(
+                        MediaFormat.KEY_COLOR_FORMAT,
+                        COLOR_FormatYUV420Flexible
+                    )
+                }
+                factory.createAdapter(config)
+            }
+        }
+    }.setMediaCodecSelector(MediaCodecSelector.PREFER_SOFTWARE)
+        .forceDisableMediaCodecAsynchronousQueueing()
+}
+
+internal fun VideoParams.createCompositionPlayer(): CompositionPlayer =
+    CompositionPlayer.Builder(appContext)
+        .apply {
+            if (multiVideo) setVideoGraphFactory(MultipleInputVideoGraph.Factory())
+        }
+        .experimentalSetEnableReplayableCache(!multiVideo)
+        .build()
+
+@Composable
+internal fun rememberVideoPlayback(component: BaseVideoToolComponent<*>): VideoPlayback? {
+    val info = component.info ?: return null
+    val uri = component.selectedUri ?: return null
+    val params = component.params
+    if (!info.canPreview || params is VideoParams.FromAnimation) return null
+
+    val position = rememberSaveable(uri) { mutableLongStateOf(0L) }
+    val clips = if (params is VideoParams.Sequence) {
+        if (params.clips.size != component.uris.size) return null
+        component.uris
+    } else null
+
+    val multiVideo = params.multiVideo
+    val playback = remember(uri, clips, params.useComposition, multiVideo) {
+        val player = if (params.useComposition) {
+            params.createCompositionPlayer()
+        } else {
+            ExoPlayer.Builder(appContext, videoRenderers())
+                .setScrubbingModeParameters(
+                    ScrubbingModeParameters.Builder()
+                        .setDisabledTrackTypes(setOf(C.TRACK_TYPE_METADATA))
+                        .build()
+                )
+                .build()
+        }
+        VideoPlayback(
+            player = player,
+            component = component,
+            position = position,
+            info = info,
+            multiVideo = multiVideo
+        )
+    }
+    val player = playback.player
+    DisposableEffect(playback) {
+        player.addListener(playback)
+        onDispose(playback::release)
+    }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
+        playback.player.pause()
+        playback.cancelRender()
+    }
+
+    LaunchedEffect(playback, component.isSaving) {
+        if (component.isSaving) playback.player.pause()
+    }
+
+    if (player is CompositionPlayer) {
+        val frame by rememberUpdatedState(
+            VideoPreviewFrame(
+                params = params,
+                pausedPositionMs = when (params) {
+                    is VideoParams.Blur, is VideoParams.Watermark ->
+                        if (playback.playing) null else playback.positionMs
+
+                    else -> null
+                },
+                filterWeights = if (params is VideoParams.Filters && !params.useLut) {
+                    Filter.entries.associateWith {
+                        (if (it == params.filter) 1f else 0f).animate()
+                    }
+                } else emptyMap()
+            )
+        )
+        if (params is VideoParams.Visual || params is VideoParams.Resize ||
+            params is VideoParams.Watermark || params is VideoParams.Merge
+        ) {
+            LaunchedEffect(playback, frame) {
+                playback.redraw()
+            }
+        }
+        LaunchedEffect(playback, params.compositionKey, component.isImageLoading) {
+            if (component.isImageLoading) return@LaunchedEffect
+            if (player.playbackState != Player.STATE_IDLE) delay(150)
+            runSuspendCatching {
+                val composition = component.videoManager.preview(
+                    uris = (clips ?: listOf(uri)).map { component.editingUri(it).toString() },
+                    info = info,
+                    frame = { frame }
+                )
+                playback.setComposition(composition)
+            }.onFailure(playback::onError)
+        }
+    } else {
+        LaunchedEffect(player, params as? VideoParams.Reverse) {
+            playback.clearReverse()
+            player.pause()
+            if (params is VideoParams.Reverse) position.longValue = 0L
+            player.setMediaItem(MediaItem.fromUri(component.editingUri(uri)), playback.positionMs)
+            player.prepare()
+        }
+        val muted =
+            component.isMuted || params == VideoParams.Mute || params is VideoParams.ToAnimation
+        LaunchedEffect(player, muted) {
+            player.volume = if (muted) 0f else 1f
+        }
+        if (params is VideoParams.Speed) {
+            LaunchedEffect(player, params) {
+                playback.updateTime(playback.positionMs)
+            }
+        }
+        if (params is VideoParams.ExtractAudio) {
+            LaunchedEffect(player, params.track) {
+                playback.selectAudioTrack()
+            }
+        }
+    }
+
+    if (params is VideoParams.Reverse && playback.rendering) {
+        var progress by remember { mutableFloatStateOf(0f) }
+        LaunchedEffect(playback, params) {
+            runSuspendCatching {
+                playback.renderReverse(
+                    uri = component.editingUri(uri),
+                    params = params,
+                    onProgress = { progress = it }
+                )
+            }.onFailure(AppToastHost::showFailureToast)
+        }
+        LoadingDialog(
+            visible = true,
+            progress = { progress },
+            onCancelLoading = playback::cancelRender,
+            isForSaving = false
+        )
+    }
+
+    LaunchedEffect(playback, playback.playing) {
+        while (isActive && playback.playing) {
+            if (playback.player.isPlaying) playback.updateTime()
+            delay(33)
+        }
+    }
+    return playback
+}
+
+@Composable
+internal fun Modifier.videoPreviewContainer(): Modifier = this
+    .container()
+    .padding(4.dp)
+    .clip(MaterialTheme.shapes.medium)
+
+@Composable
+internal fun VideoPreview(
+    playback: VideoPlayback,
+    modifier: Modifier = Modifier
+        .videoPreviewContainer()
+        .transparencyChecker(),
+    aspectRatio: Float = playback.outputRatio,
+    overlay: @Composable () -> Unit = {}
+) {
+    Box(
+        modifier = modifier.aspectRatio(aspectRatio.animate()),
+        contentAlignment = Alignment.Center
+    ) {
+        key(playback) {
+            VideoSurface(playback = playback)
+            Spacer(
+                Modifier
+                    .matchParentSize()
+                    .shimmer(playback.loading)
+            )
+        }
+        overlay()
+    }
+}
+
+@Composable
+private fun VideoSurface(playback: VideoPlayback) {
+    val screen = LocalScreenSize.current
+    val composition = playback.player is CompositionPlayer
+    val ratio = if (composition) 1f else playback.ratio
+    val width = minOf(screen.widthPx.toFloat(), screen.heightPx * ratio)
+    val surfaceSize = IntSize(
+        width.roundToInt().coerceAtLeast(1),
+        (width / ratio).roundToInt().coerceAtLeast(1)
+    )
+
+    AndroidEmbeddedExternalSurface(
+        modifier = if (composition) {
+            Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    val frameHeight = maxOf(size.height, size.width / playback.ratio)
+                    val side = maxOf(frameHeight, frameHeight * playback.ratio)
+                    scaleX = side / size.width
+                    scaleY = side / size.height
+                }
+        } else Modifier.aspectRatio(ratio.animate()),
+        isOpaque = false,
+        surfaceSize = surfaceSize
+    ) {
+        onSurface { surface, width, height ->
+            playback.setSurface(surface, width, height)
+            surface.onChanged { w, h -> playback.resizeSurface(this, w, h) }
+            surface.onDestroyed { playback.clearSurface(this) }
+        }
+    }
+}

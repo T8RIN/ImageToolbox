@@ -310,6 +310,7 @@ class AssistantComponent @AssistedInject internal constructor(
                     val type = when {
                         mime == "application/pdf" -> ExtraDataType.Pdf
                         mime == "image/gif" -> ExtraDataType.Gif
+                        mime?.startsWith("video/") == true -> ExtraDataType.Video
                         mime?.startsWith("audio/") == true -> ExtraDataType.Audio
                         mime?.startsWith("image/") == true -> null
                         else -> ExtraDataType.File

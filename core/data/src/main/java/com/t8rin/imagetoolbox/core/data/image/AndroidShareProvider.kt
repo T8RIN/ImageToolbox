@@ -285,10 +285,21 @@ internal class AndroidShareProvider @Inject constructor(
             writeData(it)
         }
 
+        getUriForFile(file.absolutePath).also { uri ->
+            if (filename.startsWith(PDF)) {
+                appHistoryRepository.registerSuccessfulSave(
+                    savedBytes = uri.toUri().fileSize() ?: 0,
+                    savedFormat = "PDF"
+                )
+            }
+        }
+    }
+
+    override suspend fun getUriForFile(path: String): String = withContext(ioDispatcher) {
         FileProvider.getUriForFile(
             context,
             getString(R.string.file_provider),
-            file
+            File(path)
         ).also { uri ->
             runCatching {
                 context.grantUriPermission(
@@ -297,14 +308,7 @@ internal class AndroidShareProvider @Inject constructor(
                     Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_READ_URI_PERMISSION
                 )
             }
-        }.toString().also { uri ->
-            if (filename.startsWith(PDF)) {
-                appHistoryRepository.registerSuccessfulSave(
-                    savedBytes = uri.toUri().fileSize() ?: 0,
-                    savedFormat = "PDF"
-                )
-            }
-        }
+        }.toString()
     }
 
     override suspend fun shareData(

@@ -457,7 +457,9 @@ class RootComponent @AssistedInject internal constructor(
             registerScreenOpen(screen)
             navController.navigate(
                 transformer = { stack ->
-                    stack.dropLastWhile { it !is Screen.PdfTools && it !is Screen.Main } + screen
+                    stack.dropLastWhile {
+                        it !is Screen.PdfTools && it !is Screen.VideoTools && it !is Screen.Main
+                    } + screen
                 }
             )
             hideSelectDialog()

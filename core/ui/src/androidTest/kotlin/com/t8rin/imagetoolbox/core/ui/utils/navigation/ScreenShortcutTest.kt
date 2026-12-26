@@ -33,6 +33,7 @@ class ScreenShortcutTest {
     fun everyToolInTheCatalogOpensFromItsShortcut() {
         val screens = Screen.typedEntries.flatMap { it.entries }
             .plus(Screen.PdfTools.options)
+            .plus(Screen.VideoTools.options)
             .plus(Screen.SvgTools.options)
         screens.forEach { screen ->
             assertEquals(screen, Intent().putScreenExtra(screen).getScreenExtra())

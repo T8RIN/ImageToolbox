@@ -47,6 +47,7 @@ sealed class MimeType(
         val Apng = Single("image/apng")
         val StaticPng = Single("image/png")
         val Png = Apng + StaticPng
+        val Video = Single("video/*")
         val Audio = Single("audio/*")
         val Jpg = Single("image/jpg")
         val Jpeg = Single("image/jpeg")

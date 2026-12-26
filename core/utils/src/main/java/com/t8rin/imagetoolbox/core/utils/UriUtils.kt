@@ -140,9 +140,14 @@ fun Uri.dateAdded(): Long? = tryExtractOriginal().run {
     getLongColumn(MediaStore.MediaColumns.DATE_ADDED)?.times(1000)
 }
 
+private inline fun <T> Uri.readFileProperty(read: Uri.() -> T?): T? {
+    val original = tryExtractOriginal()
+    return original.run(read) ?: takeIf { it != original }?.run(read)
+}
+
 fun Uri.filename(
     context: Context = appContext
-): String? = tryExtractOriginal().run {
+): String? = readFileProperty {
     if (this.toString().startsWith("file:///")) {
         this.toString().takeLastWhile { it != '/' }
     } else {
@@ -197,23 +202,10 @@ fun Uri.mimeType(
     }
 }
 
-fun Uri.fileSize(): Long? = tryExtractOriginal().run {
+fun Uri.fileSize(): Long? = readFileProperty {
     runCatching {
-        if (scheme != ContentResolver.SCHEME_CONTENT) return@runCatching toFile().length()
-
-        appContext.contentResolver.query(
-            this,
-            arrayOf(OpenableColumns.SIZE),
-            null,
-            null,
-            null
-        )?.use { cursor ->
-            if (!cursor.moveToFirst()) return@use null
-
-            cursor.getColumnIndex(OpenableColumns.SIZE)
-                .takeIf { it >= 0 && !cursor.isNull(it) }
-                ?.let(cursor::getLong)
-        }
+        if (scheme == ContentResolver.SCHEME_CONTENT) getLongColumn(OpenableColumns.SIZE)
+        else toFile().length()
     }.getOrNull()
 }
 

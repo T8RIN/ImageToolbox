@@ -254,17 +254,28 @@ fun LazyListScope.imageStickyHeader(
                             .padding(vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        var dragPosition by remember { mutableStateOf<Int?>(null) }
                         EnhancedSlider(
                             modifier = Modifier
                                 .weight(1f)
                                 .padding(horizontal = 10.dp),
-                            value = imageState.position.toFloat(),
+                            value = (dragPosition ?: imageState.position).toFloat(),
+                            isAnimated = false,
                             onValueChange = {
                                 controlsVisible = true
-                                scope.launch {
-                                    settingsInteractor.setImageHeaderState(
-                                        imageState.copy(position = it.toInt())
-                                    )
+                                val position = it.toInt()
+                                dragPosition = position
+                                settingsInteractor.previewImageHeaderPosition(position)
+                            },
+                            onValueChangeFinished = {
+                                val position = dragPosition
+                                dragPosition = null
+                                if (position != null && settingsState.rememberImageHeaderState) {
+                                    scope.launch {
+                                        settingsInteractor.setImageHeaderState(
+                                            imageState.copy(position = position)
+                                        )
+                                    }
                                 }
                             },
                             colors = SliderDefaults.colors(

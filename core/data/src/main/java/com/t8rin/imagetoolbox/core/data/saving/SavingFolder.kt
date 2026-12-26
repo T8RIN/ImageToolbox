@@ -170,17 +170,25 @@ internal data class SavingFolder private constructor(
             }
 
             val file = documentFile.createFile(saveTarget.mimeType.entry, filename) ?: return null
-            if (file.name != filename) {
-                file.delete()
-                throw filenameCollision(filename)
+            return openNewOutput(file.uri, documentFile.uri.path()) {
+                if (file.name != filename) throw filenameCollision(filename)
             }
-
-            return SavingFolder(
-                outputStream = contentResolver.openOutputStream(file.uri) ?: return null,
-                fileUri = file.uri,
-                savingPath = documentFile.uri.path()
-            )
         }
+
+        private inline fun Context.openNewOutput(
+            uri: Uri,
+            savingPath: String?,
+            validate: () -> Unit
+        ): SavingFolder = runCatching {
+            validate()
+            SavingFolder(
+                outputStream = requireNotNull(contentResolver.openOutputStream(uri)) {
+                    getString(R.string.error_while_saving)
+                },
+                fileUri = uri,
+                savingPath = savingPath
+            )
+        }.onFailure { deleteFailedOutput(uri) }.getOrThrow()
 
         private fun SaveTarget.originalDocumentFolder(context: Context): DocumentFile? {
             val uri = UriReplacements.resolve(originalUri.toUri())
@@ -223,13 +231,11 @@ internal data class SavingFolder private constructor(
             val filename = saveTarget.filename ?: return null
             val mimeType = saveTarget.mimeType.entry
 
+            val path = relativePath ?: "${Environment.DIRECTORY_DOCUMENTS}/ImageToolbox"
             val contentValues = ContentValues().apply {
                 put(MediaStore.MediaColumns.DISPLAY_NAME, filename)
                 put(MediaStore.MediaColumns.MIME_TYPE, mimeType)
-                put(
-                    MediaStore.MediaColumns.RELATIVE_PATH,
-                    relativePath ?: "${Environment.DIRECTORY_DOCUMENTS}/ImageToolbox"
-                )
+                put(MediaStore.MediaColumns.RELATIVE_PATH, path)
             }
 
             val primaryDirectory = relativePath
@@ -280,34 +286,24 @@ internal data class SavingFolder private constructor(
                     }.getOrNull()
                 } ?: return null
 
-            val actualFilename = contentResolver.query(
-                uri,
-                arrayOf(MediaStore.MediaColumns.DISPLAY_NAME),
-                null,
-                null,
-                null
-            )?.use { cursor ->
-                if (cursor.moveToFirst()) {
-                    cursor.getString(
-                        cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME)
-                    )
-                } else null
-            }
-            if (actualFilename != null && actualFilename != filename) {
-                runCatching {
-                    contentResolver.delete(uri, null, null)
-                }.onFailure {
-                    it.makeLog("createViaMediaStore collision cleanup")
+            return openNewOutput(uri, path) {
+                val actualFilename = contentResolver.query(
+                    uri,
+                    arrayOf(MediaStore.MediaColumns.DISPLAY_NAME),
+                    null,
+                    null,
+                    null
+                )?.use { cursor ->
+                    if (cursor.moveToFirst()) {
+                        cursor.getString(
+                            cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME)
+                        )
+                    } else null
                 }
-                throw filenameCollision(filename)
+                if (actualFilename != null && actualFilename != filename) {
+                    throw filenameCollision(filename)
+                }
             }
-
-            return SavingFolder(
-                outputStream = contentResolver.openOutputStream(uri)
-                    ?: return null,
-                fileUri = uri,
-                savingPath = relativePath ?: "${Environment.DIRECTORY_DOCUMENTS}/ImageToolbox"
-            )
         }
 
         private fun createDefaultFolderFile(
@@ -425,4 +421,14 @@ internal data class SavingFolder private constructor(
             getString(R.string.filename_already_exists, filename)
         )
     }
+}
+
+internal fun Context.deleteFailedOutput(uri: Uri) {
+    runCatching {
+        when {
+            uri.scheme == "file" -> uri.path?.let { File(it).delete() }
+            DocumentFile.isDocumentUri(this, uri) -> DocumentFile.fromSingleUri(this, uri)?.delete()
+            else -> contentResolver.delete(uri, null, null)
+        }
+    }.onFailure { it.makeLog("deleteFailedOutput") }
 }

@@ -66,4 +66,17 @@ class AnimatedWebpEncoder(
             .build()
     }
 
+    suspend fun encodeTo(
+        file: File,
+        width: Int,
+        height: Int,
+        writeFrames: suspend ((Bitmap, Int) -> Unit) -> Unit
+    ) {
+        WebpEncoder()
+            .loopCount(loopCount.coerceAtLeast(0))
+            .backgroundColor(backgroundColor)
+            .quality(quality)
+            .writeTo(file, width, height, writeFrames)
+    }
+
 }

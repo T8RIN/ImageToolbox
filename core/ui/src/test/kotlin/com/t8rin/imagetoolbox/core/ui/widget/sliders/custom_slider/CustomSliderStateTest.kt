@@ -18,16 +18,39 @@
 package com.t8rin.imagetoolbox.core.ui.widget.sliders.custom_slider
 
 import androidx.compose.foundation.MutatePriority
+import androidx.compose.ui.geometry.Offset
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CustomSliderStateTest {
+
+    @Test
+    fun steppedDragCanReturnToTheStartingValueBeforeRecomposition() = runBlocking {
+        val state = CustomSliderState(value = 1f, steps = 3, valueRange = 0f..4f)
+        val changes = mutableListOf<Float>()
+        state.onValueChange = { changes.add(it) }
+        state.updateDimensions(newThumbWidth = 20f, newTotalWidth = 120)
+        state.onPress(Offset(35f, 0f))
+
+        state.drag(MutatePriority.UserInput) {
+            dragBy(25f)
+            dragBy(1f)
+            dragBy(-26f)
+        }
+        assertEquals(listOf(2f, 1f), changes)
+
+        state.value = 3f
+        state.onPress(Offset(35f, 0f))
+        state.dispatchRawDelta(0f)
+        assertEquals(listOf(2f, 1f, 1f), changes)
+    }
 
     @Test
     fun cancelledDragAllowsNextTapToFinish() = runBlocking {

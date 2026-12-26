@@ -45,6 +45,7 @@ import com.github.penfeizhou.animation.webp.io.WebPWriter
 import com.t8rin.logger.Logger.Level
 import com.t8rin.logger.makeLog
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.io.IOException
 import java.nio.ByteBuffer
 import java.util.concurrent.CancellationException
@@ -140,13 +141,62 @@ internal class WebpEncoder {
         checkInterrupted()
         // 100M
         writer.reset(1000 * 1000 * 100)
-        val vp8xPayloadSize = 10
-        var size = 4
         val colorProfile = this.sharedColorProfile
+        writeHeader(colorProfile)
+
+        //ANMF
+        for (frameInfo in frameInfoList) {
+            checkInterrupted()
+            encodeFrame(frameInfo, colorProfile != null)
+        }
+
+        checkInterrupted()
+        val bytes = writer.toByteArray()
+        val size = writer.position() - 8
+        bytes[4] = (size and 0xff).toByte()
+        bytes[5] = ((size shr 8) and 0xff).toByte()
+        bytes[6] = ((size shr 16) and 0xff).toByte()
+        bytes[7] = ((size shr 24) and 0xff).toByte()
+        return bytes.copyOf(writer.position())
+    }
+
+    suspend fun writeTo(
+        file: File,
+        width: Int,
+        height: Int,
+        writeFrames: suspend ((Bitmap, Int) -> Unit) -> Unit
+    ) {
+        this.width = width
+        this.height = height
+        file.outputStream().use { output ->
+            writer.reset(44)
+            writeHeader(null)
+            output.write(writer.toByteArray(), 0, writer.position())
+            writeFrames { bitmap, duration ->
+                require(bitmap.width == width && bitmap.height == height)
+                val size = encodeFrame(
+                    frameInfo = FrameInfo(bitmap, duration),
+                    preserveColorSpace = false,
+                    resetWriter = true
+                )
+                check(size > 0)
+                output.write(writer.toByteArray(), 0, writer.position())
+            }
+            val size = output.channel.position() - 8
+            require(size <= UInt.MAX_VALUE.toLong())
+            output.channel.position(4)
+            writer.reset(4)
+            writer.putUInt32(size.toInt())
+            output.write(writer.toByteArray(), 0, writer.position())
+        }
+    }
+
+    private fun writeHeader(colorProfile: ByteArray?) {
+        val vp8xPayloadSize = 10
 
         //header
         writer.putFourCC("RIFF")
-        writer.putUInt32(size)
+        writer.putUInt32(4)
         writer.putFourCC("WEBP")
 
         //VP8X
@@ -168,21 +218,6 @@ internal class WebpEncoder {
         writer.putUInt32(6)
         writer.putUInt32(this.bgColor)
         writer.putUInt16(this.loopCount)
-
-        //ANMF
-        for (frameInfo in frameInfoList) {
-            checkInterrupted()
-            encodeFrame(frameInfo, colorProfile != null)
-        }
-
-        checkInterrupted()
-        val bytes = writer.toByteArray()
-        size = writer.position() - 8
-        bytes[4] = (size and 0xff).toByte()
-        bytes[5] = ((size shr 8) and 0xff).toByte()
-        bytes[6] = ((size shr 16) and 0xff).toByte()
-        bytes[7] = ((size shr 24) and 0xff).toByte()
-        return bytes.copyOf(writer.position())
     }
 
     private val webpFormat: CompressFormat
@@ -223,7 +258,11 @@ internal class WebpEncoder {
             return null
         }
 
-    private fun encodeFrame(frameInfo: FrameInfo, preserveColorSpace: Boolean): Int {
+    private fun encodeFrame(
+        frameInfo: FrameInfo,
+        preserveColorSpace: Boolean,
+        resetWriter: Boolean = false
+    ): Int {
         outputStream.reset()
         val source = frameInfo.bitmap
         var frame = source
@@ -269,6 +308,7 @@ internal class WebpEncoder {
                 payLoadSize += chunk.payloadSize + 8
                 payLoadSize += payLoadSize and 1
             }
+            if (resetWriter) writer.reset(payLoadSize + 8)
             writer.putUInt32(BaseChunk.fourCCToInt("ANMF"))
             writer.putUInt32(payLoadSize)
             writer.putUInt24(frameInfo.frameX / 2)

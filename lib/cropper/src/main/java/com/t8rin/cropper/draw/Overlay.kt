@@ -17,9 +17,14 @@
 
 package com.t8rin.cropper.draw
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.BlendMode
@@ -40,6 +45,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.t8rin.cropper.TouchRegion
+import com.t8rin.cropper.handlesTouched
 import com.t8rin.cropper.model.CropImageMask
 import com.t8rin.cropper.model.CropOutline
 import com.t8rin.cropper.model.CropPath
@@ -67,7 +73,6 @@ internal fun DrawingOverlay(
     drawHandles: Boolean,
     middleHandleSize: Float,
     selectedHandle: TouchRegion,
-    selectedHandleScale: Float,
 ) {
     val density = LocalDensity.current
     val layoutDirection: LayoutDirection = LocalLayoutDirection.current
@@ -88,6 +93,22 @@ internal fun DrawingOverlay(
 
     val selectedPathHandle = remember {
         Path()
+    }
+
+    var animatedHandle by remember {
+        mutableStateOf(TouchRegion.None)
+    }
+    val selectedHandleScale = remember {
+        Animatable(1f)
+    }
+    LaunchedEffect(selectedHandle) {
+        if (handlesTouched(selectedHandle)) {
+            animatedHandle = selectedHandle
+            selectedHandleScale.animateTo(1.4f)
+        } else {
+            selectedHandleScale.animateTo(1f)
+            animatedHandle = TouchRegion.None
+        }
     }
 
     when (cropOutline) {
@@ -111,8 +132,8 @@ internal fun DrawingOverlay(
                 middleHandleSize = middleHandleSizePx,
                 handleStrokeWidth = handleStrokeWidthPx,
                 middleHandleStrokeWidth = middleHandleStrokeWidthPx,
-                selectedHandle = selectedHandle,
-                selectedHandleScale = selectedHandleScale,
+                selectedHandle = animatedHandle,
+                selectedHandleScale = selectedHandleScale.value,
                 pathHandles = pathHandles,
                 middlePathHandles = middlePathHandles,
                 selectedPathHandle = selectedPathHandle,
@@ -143,8 +164,8 @@ internal fun DrawingOverlay(
                 middleHandleSize = middleHandleSizePx,
                 handleStrokeWidth = handleStrokeWidthPx,
                 middleHandleStrokeWidth = middleHandleStrokeWidthPx,
-                selectedHandle = selectedHandle,
-                selectedHandleScale = selectedHandleScale,
+                selectedHandle = animatedHandle,
+                selectedHandleScale = selectedHandleScale.value,
                 pathHandles = pathHandles,
                 middlePathHandles = middlePathHandles,
                 selectedPathHandle = selectedPathHandle,
@@ -169,8 +190,8 @@ internal fun DrawingOverlay(
                 middleHandleSize = middleHandleSizePx,
                 handleStrokeWidth = handleStrokeWidthPx,
                 middleHandleStrokeWidth = middleHandleStrokeWidthPx,
-                selectedHandle = selectedHandle,
-                selectedHandleScale = selectedHandleScale,
+                selectedHandle = animatedHandle,
+                selectedHandleScale = selectedHandleScale.value,
                 pathHandles = pathHandles,
                 middlePathHandles = middlePathHandles,
                 selectedPathHandle = selectedPathHandle,

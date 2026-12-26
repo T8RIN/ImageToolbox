@@ -15,8 +15,6 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-@file:Suppress("INVISIBLE_REFERENCE")
-
 package com.t8rin.imagetoolbox.instrumentation
 
 import android.content.ContextWrapper
@@ -24,6 +22,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Rect
+import android.util.DisplayMetrics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -42,9 +41,8 @@ import coil3.ImageLoader
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.lifecycle.destroy
-import com.t8rin.imagetoolbox.core.data.di.JsonModule
-import com.t8rin.imagetoolbox.core.data.json.MoshiParser
 import com.t8rin.imagetoolbox.core.data.saving.io.FileWriteable
+import com.t8rin.imagetoolbox.core.data.testJsonParser
 import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.saving.io.use
@@ -68,6 +66,7 @@ import com.t8rin.imagetoolbox.feature.markup_layers.domain.ProjectBackground
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.components.model.UiMarkupLayer
 import com.t8rin.imagetoolbox.feature.markup_layers.presentation.screenLogic.MarkupLayersComponent
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.junit.After
@@ -86,6 +85,8 @@ class MarkupProjectRegressionTest {
     val temporary = TemporaryFolder()
 
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
+    private val textBoxFontScale =
+        DisplayMetrics.DENSITY_XXHIGH.toFloat() / context.resources.displayMetrics.densityDpi
     private val imageLoader = ImageLoader.Builder(context).build()
     private val isolatedContext = object : ContextWrapper(context) {
         override fun getFilesDir(): File = temporary.root
@@ -95,7 +96,7 @@ class MarkupProjectRegressionTest {
         dispatchersHolder = TestDispatchers,
         mapper = MarkupMapper(testProxy<SettingsManager> { name, _ -> error(name) }),
         renderer = LayersRenderer(isolatedContext, imageLoader, TestDispatchers),
-        jsonParser = MoshiParser(JsonModule.moshi())
+        jsonParser = testJsonParser()
     )
 
     @After
@@ -113,11 +114,19 @@ class MarkupProjectRegressionTest {
                     onNavigate = {},
                     dispatchersHolder = TestDispatchers,
                     fileController = testProxy { _, _ -> null },
+                    projectHistoryRepository = testProxy { name, _ ->
+                        check(name == "observe")
+                        emptyFlow<Nothing>()
+                    },
                     imageCompressor = testProxy { name, _ -> error(name) },
                     imageGetter = testProxy { name, _ -> error(name) },
                     imageScaler = testProxy { name, _ -> error(name) },
                     shareProvider = testProxy { name, _ -> error(name) },
                     markupLayersApplier = applier,
+                    imageTransformer = testProxy { name, _ -> error(name) },
+                    imageDrawApplier = testProxy { name, _ -> error(name) },
+                    settingsManager = testProxy { name, _ -> error(name) },
+                    autoBackgroundRemover = testProxy { name, _ -> check(name == "cleanup") },
                     filterProvider = testProxy { name, _ -> error(name) },
                     addFiltersSheetComponentFactory = { error("Unexpected filter sheet") },
                     filterTemplateCreationSheetComponentFactory = { error("Unexpected template sheet") }
@@ -350,8 +359,10 @@ class MarkupProjectRegressionTest {
     @Test
     fun exportsWrappedTextAtTheSavedWidthBeforeItHasBeenMeasuredInTheEditor() = runBlocking {
         val background = Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888)
-        val narrow = applier.applyToImage(background, listOf(textLayer(0.35f)), fontScale = 1f)
-        val wide = applier.applyToImage(background, listOf(textLayer(0.85f)), fontScale = 1f)
+        val narrow =
+            applier.applyToImage(background, listOf(textLayer(0.35f)), fontScale = textBoxFontScale)
+        val wide =
+            applier.applyToImage(background, listOf(textLayer(0.85f)), fontScale = textBoxFontScale)
         try {
             assertEquals(
                 140,
@@ -517,8 +528,18 @@ class MarkupProjectRegressionTest {
     @Test
     fun exportsFixedTextBoxHeightWithTheSameCenteredText() = runBlocking {
         val background = Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888)
-        val short = applier.applyToImage(background, listOf(textLayer(0.7f, 0.4f)), fontScale = 1f)
-        val tall = applier.applyToImage(background, listOf(textLayer(0.7f, 0.7f)), fontScale = 1f)
+        val short =
+            applier.applyToImage(
+                background,
+                listOf(textLayer(0.7f, 0.4f)),
+                fontScale = textBoxFontScale
+            )
+        val tall =
+            applier.applyToImage(
+                background,
+                listOf(textLayer(0.7f, 0.7f)),
+                fontScale = textBoxFontScale
+            )
         try {
             assertEquals(160, (0 until 400).count { short.getPixel(61, it) != Color.TRANSPARENT })
             assertEquals(280, (0 until 400).count { tall.getPixel(61, it) != Color.TRANSPARENT })

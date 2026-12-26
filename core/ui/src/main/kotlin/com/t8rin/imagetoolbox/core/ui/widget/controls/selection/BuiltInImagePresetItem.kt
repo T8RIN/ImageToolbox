@@ -24,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.image.model.BuiltInImageExportProfile
@@ -37,16 +38,18 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 
 @Composable
-internal fun BuiltInImagePresetItem(
+fun BuiltInImagePresetItem(
     index: Int,
     profilesCount: Int,
     item: BuiltInImageExportProfile,
     selected: Boolean,
+    subtitle: String = item.profile.subtitle(),
+    unselectedColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
     onApplyProfile: (ImageExportProfile) -> Unit
 ) {
     PreferenceItemOverload(
         title = stringResource(item.titleRes),
-        subtitle = item.profile.subtitle(),
+        subtitle = subtitle,
         onClick = {
             onApplyProfile(item.profile)
         },
@@ -71,7 +74,7 @@ internal fun BuiltInImagePresetItem(
         containerColor = selectableContainerColor(
             selected = selected,
             selectedColor = MaterialTheme.colorScheme.primaryContainer,
-            unselectedColor = MaterialTheme.colorScheme.surfaceContainerLow
+            unselectedColor = unselectedColor
         ),
         contentColor = takeColorFromScheme {
             if (selected) {

@@ -63,8 +63,8 @@ private class ImagePickerImpl(
     private val context: Context,
     private val mode: ImagePickerMode,
     private val currentAccent: Color,
-    private val photoPickerSingle: ManagedActivityResultLauncher<PickVisualMediaRequest, Uri?>,
-    private val photoPickerMultiple: ManagedActivityResultLauncher<PickVisualMediaRequest, List<Uri>>,
+    private val photoPickerSingle: ManagedActivityResultLauncher<PickVisualMediaRequest, *>,
+    private val photoPickerMultiple: ManagedActivityResultLauncher<PickVisualMediaRequest, *>,
     private val getContent: ManagedActivityResultLauncher<Intent, ActivityResult>,
     private val takePhoto: ManagedActivityResultLauncher<Uri, Boolean>,
     private val folderPicker: FolderImagePicker,
@@ -329,28 +329,8 @@ fun rememberImagePicker(
         onSuccess = onSuccess
     )
 
-    val photoPickerSingle = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia(),
-        onResult = { uri ->
-            scope.launch {
-                delay(300)
-                uri?.takeIf {
-                    it != Uri.EMPTY
-                }?.let {
-                    onSuccess(listOf(it))
-                } ?: onFailure()
-            }
-        }
-    )
-    val photoPickerMultiple = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickMultipleVisualMedia(),
-        onResult = { uris ->
-            scope.launch {
-                delay(300)
-                uris.takeIf { it.isNotEmpty() }?.let(onSuccess) ?: onFailure()
-            }
-        }
-    )
+    val photoPickerSingle = rememberPhotoPicker(Picker.Single, onFailure, onSuccess)
+    val photoPickerMultiple = rememberPhotoPicker(Picker.Multiple, onFailure, onSuccess)
 
     val getContent = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
@@ -451,6 +431,61 @@ fun rememberImagePicker(
             )
         }
     }.value
+}
+
+@Composable
+fun rememberVideoPicker(
+    picker: Picker = Picker.Multiple,
+    includeImages: Boolean = false,
+    onSuccess: (List<Uri>) -> Unit
+): ResultLauncher {
+    val launcher = rememberPhotoPicker(picker = picker, onSuccess = onSuccess)
+
+    return remember(launcher, picker, includeImages) {
+        object : ResultLauncher {
+            override fun launch() {
+                runCatching {
+                    val mediaType = if (includeImages) {
+                        ActivityResultContracts.PickVisualMedia.ImageAndVideo
+                    } else ActivityResultContracts.PickVisualMedia.VideoOnly
+                    launcher.launch(
+                        PickVisualMediaRequest.Builder()
+                            .setMediaType(mediaType)
+                            .setOrderedSelection(picker == Picker.Multiple)
+                            .build()
+                    )
+                }.onFailure(AppToastHost::handleFileSystemFailure)
+            }
+        }
+    }
+}
+
+@Composable
+private fun rememberPhotoPicker(
+    picker: Picker,
+    onFailure: () -> Unit = {},
+    onSuccess: (List<Uri>) -> Unit
+): ManagedActivityResultLauncher<PickVisualMediaRequest, *> {
+    val scope = rememberCoroutineScope()
+
+    fun onResult(uris: List<Uri>) {
+        scope.launch {
+            delay(300)
+            uris.takeIf { it.isNotEmpty() }?.let(onSuccess) ?: onFailure()
+        }
+    }
+
+    return when (picker) {
+        Picker.Single -> rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.PickVisualMedia(),
+            onResult = { uri -> onResult(listOfNotNull(uri?.takeIf { it != Uri.EMPTY })) }
+        )
+
+        Picker.Multiple -> rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.PickMultipleVisualMedia(),
+            onResult = ::onResult
+        )
+    }
 }
 
 private class CameraException : Throwable("No Camera permission")

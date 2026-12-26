@@ -61,6 +61,7 @@ val testedProjects = listOf(
     "feature/screenshot-framing",
     "feature/svg-tools",
     "feature/texture-generation",
+    "feature/video-tools",
     "feature/webp-tools",
     "feature/tiff-tools",
     "feature/weight-resize",

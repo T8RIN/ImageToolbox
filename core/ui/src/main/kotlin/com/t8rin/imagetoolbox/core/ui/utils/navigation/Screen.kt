@@ -353,6 +353,331 @@ sealed class Screen(
     )
 
     @Serializable
+    data object VideoTools : Screen(
+        id = 93,
+        title = R.string.video_tools,
+        subtitle = R.string.video_tools_sub
+    ) {
+        val options: List<Screen> by lazy { options(null) }
+
+        fun options(uris: List<AndroidUri>?): List<Screen> = buildList {
+            val single = uris.isNullOrEmpty() || uris.size == 1
+            val uri = uris?.singleOrNull()
+
+            if (single) add(Trim(uri))
+            if (single) add(Crop(uri))
+            add(Speed(uris))
+            add(Merge(uris))
+            if (single) add(Split(uri))
+            add(Compress(uris))
+            add(Resize(uris))
+            add(Rotate(uris))
+            add(Reverse(uris))
+            add(Mute(uris))
+            add(ExtractAudio(uris))
+            if (single) add(ReplaceAudio(uri))
+            add(Watermark(uris))
+            add(Metadata(uris))
+            if (single) add(Images(uri))
+            add(ContactSheet(uris))
+            if (single) add(Subtitles(uri))
+            add(Convert(uris))
+            add(ToAnimation(uris))
+            if (uris.isNullOrEmpty()) add(FromAnimation())
+            add(Adjust(uris))
+            add(Filters(uris))
+            add(Blur(uris))
+            add(Fade(uris))
+            add(Volume(uris))
+            if (uris.isNullOrEmpty()) add(AudioToVideo())
+            if (single) add(Overlay(uri))
+            add(Collage(uris))
+            if (uris.isNullOrEmpty()) add(MotionPhoto())
+            if (single) add(Freeze(uri))
+            if (single) add(ExtractSubtitles(uri))
+        }
+
+        @Serializable
+        data class Trim(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 94,
+            title = R.string.trim_video,
+            subtitle = R.string.trim_video_sub
+        )
+
+        @Serializable
+        data class Crop(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 95,
+            title = R.string.crop_video,
+            subtitle = R.string.crop_video_sub
+        )
+
+        @Serializable
+        data class Speed(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 96,
+            title = R.string.change_video_speed,
+            subtitle = R.string.change_video_speed_sub
+        )
+
+        @Serializable
+        data class Merge(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 97,
+            title = R.string.merge_video,
+            subtitle = R.string.merge_video_sub
+        )
+
+        @Serializable
+        data class Split(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 98,
+            title = R.string.split_video,
+            subtitle = R.string.split_video_sub
+        )
+
+        @Serializable
+        data class Compress(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 99,
+            title = R.string.compress_video,
+            subtitle = R.string.compress_video_sub
+        )
+
+        @Serializable
+        data class Resize(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 100,
+            title = R.string.resize_video,
+            subtitle = R.string.resize_video_sub
+        )
+
+        @Serializable
+        data class Rotate(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 101,
+            title = R.string.rotate_flip_video,
+            subtitle = R.string.rotate_flip_video_sub
+        )
+
+        @Serializable
+        data class Reverse(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 102,
+            title = R.string.reverse_loop_video,
+            subtitle = R.string.reverse_loop_video_sub
+        )
+
+        @Serializable
+        data class Mute(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 103,
+            title = R.string.mute_video,
+            subtitle = R.string.mute_video_sub
+        )
+
+        @Serializable
+        data class ExtractAudio(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 104,
+            title = R.string.extract_audio,
+            subtitle = R.string.extract_audio_sub
+        )
+
+        @Serializable
+        data class ReplaceAudio(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 105,
+            title = R.string.replace_audio,
+            subtitle = R.string.replace_audio_sub
+        )
+
+        @Serializable
+        data class Watermark(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 106,
+            title = R.string.watermark_video,
+            subtitle = R.string.watermark_video_sub
+        )
+
+        @Serializable
+        data class Metadata(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 107,
+            title = R.string.metadata,
+            subtitle = R.string.video_metadata_sub
+        )
+
+        @Serializable
+        data class Images(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 108,
+            title = R.string.video_to_images,
+            subtitle = R.string.video_to_images_sub
+        )
+
+        @Serializable
+        data class ContactSheet(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 109,
+            title = R.string.video_contact_sheet,
+            subtitle = R.string.video_contact_sheet_sub
+        )
+
+        @Serializable
+        data class Subtitles(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 110,
+            title = R.string.add_subtitles,
+            subtitle = R.string.add_subtitles_sub
+        )
+
+        @Serializable
+        data class Convert(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 111,
+            title = R.string.convert_video,
+            subtitle = R.string.convert_video_sub
+        )
+
+        @Serializable
+        data class ToAnimation(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 112,
+            title = R.string.video_to_animation,
+            subtitle = R.string.video_to_animation_sub
+        )
+
+        @Serializable
+        data class FromAnimation(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 113,
+            title = R.string.animation_to_video,
+            subtitle = R.string.animation_to_video_sub
+        )
+
+        @Serializable
+        data class Adjust(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 114,
+            title = R.string.video_adjust,
+            subtitle = R.string.video_adjust_sub
+        )
+
+        @Serializable
+        data class Filters(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 115,
+            title = R.string.video_filters,
+            subtitle = R.string.video_filters_sub
+        )
+
+        @Serializable
+        data class Blur(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 116,
+            title = R.string.video_blur,
+            subtitle = R.string.video_blur_sub
+        )
+
+        @Serializable
+        data class Fade(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 117,
+            title = R.string.video_fade,
+            subtitle = R.string.video_fade_sub
+        )
+
+        @Serializable
+        data class Volume(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 118,
+            title = R.string.video_adjust_audio,
+            subtitle = R.string.video_volume_sub
+        )
+
+        @Serializable
+        data class AudioToVideo(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 119,
+            title = R.string.video_audio_to_video,
+            subtitle = R.string.video_audio_to_video_sub
+        )
+
+        @Serializable
+        data class Overlay(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 120,
+            title = R.string.video_overlay,
+            subtitle = R.string.video_overlay_sub
+        )
+
+        @Serializable
+        data class Collage(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 121,
+            title = R.string.video_collage,
+            subtitle = R.string.video_collage_sub
+        )
+
+        @Serializable
+        data class MotionPhoto(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 122,
+            title = R.string.video_motion_photo,
+            subtitle = R.string.video_motion_photo_sub
+        )
+
+        @Serializable
+        data class Freeze(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 123,
+            title = R.string.video_freeze,
+            subtitle = R.string.video_freeze_sub
+        )
+
+        @Serializable
+        data class ExtractSubtitles(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 124,
+            title = R.string.video_extract_subtitles,
+            subtitle = R.string.video_extract_subtitles_sub
+        )
+    }
+
+    @Serializable
     data object PdfTools : Screen(
         id = 16,
         title = R.string.pdf_tools,

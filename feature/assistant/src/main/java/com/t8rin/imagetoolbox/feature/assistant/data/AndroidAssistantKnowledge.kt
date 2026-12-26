@@ -83,10 +83,12 @@ internal class AndroidAssistantKnowledge @Inject constructor(
         }
     }
 
-    private val catalog = Screen.typedEntries.flatMap { it.entries }
-        .plus(Screen.PdfTools.options)
-        .plus(Screen.SvgTools.options)
-        .distinctBy { it.simpleName }
+    private val catalog = buildList {
+        Screen.typedEntries.forEach { addAll(it.entries) }
+        addAll(Screen.PdfTools.options)
+        addAll(Screen.VideoTools.options)
+        addAll(Screen.SvgTools.options)
+    }.distinctBy { it.simpleName }
     private val settings by lazy {
         SettingsGroup.entries.flatMap { it.settingsList }.distinct().associateBy { it.key() }
     }
@@ -169,6 +171,7 @@ internal class AndroidAssistantKnowledge @Inject constructor(
             val type = when {
                 mime == "application/pdf" -> ExtraDataType.Pdf
                 mime == "image/gif" -> ExtraDataType.Gif
+                mime.startsWith("video/") -> ExtraDataType.Video
                 mime.startsWith("audio/") -> ExtraDataType.Audio
                 mime.startsWith("image/") -> null
                 else -> ExtraDataType.File

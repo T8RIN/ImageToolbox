@@ -60,7 +60,8 @@ fun ValueText(
     onLongClick: (() -> Unit)? = null,
     backgroundColor: Color = MaterialTheme.colorScheme.secondaryContainer.copy(
         0.25f
-    )
+    ),
+    animateValue: Boolean = true
 ) {
     val text by remember(customText, value, valueSuffix) {
         derivedStateOf {
@@ -79,6 +80,7 @@ fun ValueText(
     ) {
         AnimatedContent(
             targetState = text,
+            contentKey = { if (animateValue) it else Unit },
             transitionSpec = { fadeIn(tween(100)) togetherWith fadeOut(tween(100)) },
             modifier = modifier
                 .container(

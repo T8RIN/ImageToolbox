@@ -50,15 +50,17 @@ import kotlin.math.roundToInt
 @Composable
 internal fun CommonParamsContent(
     params: WatermarkParams,
-    onValueChange: (WatermarkParams) -> Unit
+    onValueChange: (WatermarkParams) -> Unit,
+    isOverlay: Boolean
 ) {
     val digitalParams = params.watermarkingType.digitalParams()
     val isInvisible = digitalParams?.isInvisible == true
-    val isNotStampAndInvisible = !params.watermarkingType.isStamp() && !isInvisible
-
+    val isStamp = params.watermarkingType.isStamp()
+    val showTransformControls = !isStamp && !isInvisible
 
     AnimatedVisibility(
-        visible = !params.isRepeated && isNotStampAndInvisible,
+        visible = !params.isRepeated && showTransformControls,
+        modifier = Modifier.fillMaxWidth(),
         enter = fadeIn() + expandVertically(),
         exit = fadeOut() + shrinkVertically()
     ) {
@@ -95,7 +97,8 @@ internal fun CommonParamsContent(
     }
 
     AnimatedVisibility(
-        visible = isNotStampAndInvisible,
+        visible = showTransformControls,
+        modifier = Modifier.fillMaxWidth(),
         enter = fadeIn() + expandVertically(),
         exit = fadeOut() + shrinkVertically()
     ) {
@@ -119,16 +122,18 @@ internal fun CommonParamsContent(
 
     AnimatedVisibility(
         visible = !isInvisible,
+        modifier = Modifier.fillMaxWidth(),
         enter = fadeIn() + expandVertically(),
         exit = fadeOut() + shrinkVertically()
     ) {
         AlphaSelector(
             value = params.alpha,
+            title = stringResource(R.string.opacity),
             onValueChange = {
                 onValueChange(params.copy(alpha = it))
             },
             modifier = Modifier.fillMaxWidth(),
-            shape = if (params.watermarkingType.isStamp()) {
+            shape = if (isStamp) {
                 ShapeDefaults.top
             } else {
                 ShapeDefaults.center
@@ -138,7 +143,8 @@ internal fun CommonParamsContent(
     }
 
     AnimatedVisibility(
-        visible = isNotStampAndInvisible,
+        visible = showTransformControls,
+        modifier = Modifier.fillMaxWidth(),
         enter = fadeIn() + expandVertically(),
         exit = fadeOut() + shrinkVertically()
     ) {
@@ -154,16 +160,18 @@ internal fun CommonParamsContent(
                 shape = ShapeDefaults.center,
                 containerColor = MaterialTheme.colorScheme.surface
             )
-            Spacer(Modifier.height(4.dp))
-            BlendingModeSelector(
-                value = params.overlayMode,
-                onValueChange = {
-                    onValueChange(
-                        params.copy(overlayMode = it)
-                    )
-                },
-                shape = ShapeDefaults.center
-            )
+            if (!isOverlay) {
+                Spacer(Modifier.height(4.dp))
+                BlendingModeSelector(
+                    value = params.overlayMode,
+                    onValueChange = {
+                        onValueChange(
+                            params.copy(overlayMode = it)
+                        )
+                    },
+                    shape = ShapeDefaults.center
+                )
+            }
         }
     }
 }

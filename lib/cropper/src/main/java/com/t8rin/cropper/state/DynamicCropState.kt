@@ -92,15 +92,7 @@ class DynamicCropState internal constructor(
         size = Size(containerSize.width.toFloat(), containerSize.height.toFloat())
     )
 
-    // This rectangle is needed to set bounds set at first touch position while
-    // moving to constraint current bounds to temp one from first down
-    // When pointer is up
-    private var rectTemp = Rect.Zero
-
-    // Touch position for edge of the rectangle, used for not jumping to edge of rectangle
-    // when user moves a handle. We set positionActual as position of selected handle
-    // and using this distance as offset to not have a jump from touch position
-    private var distanceToEdgeFromTouch = Offset.Zero
+    private var overlayDrag: CropOverlayDrag? = null
 
     private var doubleTapped = false
 
@@ -121,30 +113,15 @@ class DynamicCropState internal constructor(
     }
 
     override suspend fun onDown(change: PointerInputChange) {
-
-        rectTemp = overlayRect.copy()
-
-        val position = change.position
-        val touchPositionScreenX = position.x
-        val touchPositionScreenY = position.y
-
-        val touchPositionOnScreen = Offset(touchPositionScreenX, touchPositionScreenY)
-
-        // Get whether user touched outside, handles of rectangle or inner region or overlay
-        // rectangle. Depending on where is touched we can move or scale overlay
-        touchRegion = getTouchRegion(
-            position = touchPositionOnScreen,
-            rect = overlayRect,
-            threshold = handleSize * 1.5f
-        ).let {
-            if (it == TouchRegion.Inside && !isOverlayDraggable) TouchRegion.None else it
-        }
+        val drag = CropOverlayDrag(
+            rectTemp = overlayRect,
+            position = change.position,
+            threshold = handleSize * 1.5f,
+            isOverlayDraggable = isOverlayDraggable
+        )
+        overlayDrag = drag
+        touchRegion = drag.touchRegion
         pressedHandle = if (handlesTouched(touchRegion)) touchRegion else TouchRegion.None
-
-        // This is the difference between touch position and edge
-        // This is required for not moving edge of draw rect to touch position on move
-        distanceToEdgeFromTouch =
-            getDistanceToEdgeFromTouch(touchRegion, rectTemp, touchPositionOnScreen)
     }
 
     override suspend fun onMove(changes: List<PointerInputChange>) {
@@ -170,16 +147,15 @@ class DynamicCropState internal constructor(
 
             // update overlay rectangle based on where its touched and touch position to corners
             // This function moves and/or scales overlay rectangle
-            val newRect = updateOverlayRect(
-                distanceToEdgeFromTouch = distanceToEdgeFromTouch,
-                touchRegion = touchRegion,
+            val newRect = overlayDrag?.updateOverlayRect(
+                bounds = rectBounds,
                 minDimension = minDimension ?: defaultMinDimension,
-                rectTemp = rectTemp,
                 overlayRect = overlayRect,
-                change = change,
+                position = change.position,
+                drag = change.positionChangeIgnoreConsumed(),
                 aspectRatio = getAspectRatio(),
                 fixedAspectRatio = fixedAspectRatio,
-            )
+            ) ?: return
 
             snapOverlayRectTo(newRect)
         }
@@ -194,6 +170,7 @@ class DynamicCropState internal constructor(
     }
 
     override suspend fun onUp(change: PointerInputChange) = coroutineScope {
+        overlayDrag = null
         pressedHandle = TouchRegion.None
 
         if (touchRegion != TouchRegion.None) {
@@ -202,7 +179,7 @@ class DynamicCropState internal constructor(
             if (!isInContainerBounds) {
 
                 // Calculate new overlay since it's out of Container bounds
-                rectTemp = calculateOverlayRectInBounds(rectBounds, overlayRect)
+                val rectTemp = calculateOverlayRectInBounds(rectBounds, overlayRect)
 
                 // Animate overlay to new bounds inside container
                 animateOverlayRectTo(rectTemp)
@@ -391,26 +368,36 @@ class DynamicCropState internal constructor(
 
         return rect
     }
+}
 
-    private fun updateOverlayRect(
-        distanceToEdgeFromTouch: Offset,
-        touchRegion: TouchRegion,
+internal class CropOverlayDrag(
+    private val rectTemp: Rect,
+    position: Offset,
+    threshold: Float,
+    isOverlayDraggable: Boolean
+) {
+    val touchRegion = getTouchRegion(position, rectTemp, threshold).let {
+        if (it == TouchRegion.Inside && !isOverlayDraggable) TouchRegion.None else it
+    }
+
+    private val distanceToEdgeFromTouch =
+        getDistanceToEdgeFromTouch(touchRegion, rectTemp, position)
+
+    fun updateOverlayRect(
+        bounds: Rect,
         minDimension: IntSize,
-        rectTemp: Rect,
         overlayRect: Rect,
-        change: PointerInputChange,
+        position: Offset,
+        drag: Offset,
         aspectRatio: Float,
         fixedAspectRatio: Boolean,
     ): Rect {
 
-        val position = change.position
         val screenX = position.x + distanceToEdgeFromTouch.x
         val screenY = position.y + distanceToEdgeFromTouch.y
 
         val minW = minDimension.width.toFloat()
         val minH = minDimension.height.toFloat()
-
-        val bounds = rectBounds
 
         fun clampNonFixed(left: Float, top: Float, right: Float, bottom: Float): Rect {
             val l = left.coerceIn(bounds.left, bounds.right - minW)
@@ -728,7 +715,6 @@ class DynamicCropState internal constructor(
             }
 
             TouchRegion.Inside -> {
-                val drag = change.positionChangeIgnoreConsumed()
                 val newLeft = (overlayRect.left + drag.x).coerceIn(
                     bounds.left,
                     bounds.right - overlayRect.width
@@ -747,7 +733,7 @@ class DynamicCropState internal constructor(
     }
 
     /**
-     * get [TouchRegion] based on touch position on screen relative to [overlayRect].
+     * get [TouchRegion] based on touch position on screen relative to [rect].
      */
     private fun getTouchRegion(
         position: Offset,

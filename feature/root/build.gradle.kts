@@ -40,6 +40,7 @@ dependencies {
     implementation(projects.feature.palettePdf)
     implementation(projects.feature.resizeConvert)
     implementation(projects.feature.pdfTools)
+    implementation(projects.feature.videoTools)
     implementation(projects.feature.singleEdit)
     implementation(projects.feature.eraseBackground)
     implementation(projects.feature.draw)

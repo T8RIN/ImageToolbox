@@ -17,45 +17,67 @@
 
 package com.t8rin.imagetoolbox.core.resources.icons
 
-import com.t8rin.imagetoolbox.core.resources.Icons
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
+import com.t8rin.imagetoolbox.core.resources.Icons
 
 val Icons.Rounded.MusicAdd: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
     ImageVector.Builder(
         name = "Rounded.MusicAdd",
         defaultWidth = 24.dp,
         defaultHeight = 24.dp,
-        viewportWidth = 24f,
-        viewportHeight = 24f
+        viewportWidth = 960f,
+        viewportHeight = 960f
     ).apply {
         path(fill = SolidColor(Color.Black)) {
-            moveTo(17f, 9f)
-            verticalLineTo(12f)
-            horizontalLineTo(14f)
-            verticalLineTo(14f)
-            horizontalLineTo(17f)
-            verticalLineTo(17f)
-            horizontalLineTo(19f)
-            verticalLineTo(14f)
-            horizontalLineTo(22f)
-            verticalLineTo(12f)
-            horizontalLineTo(19f)
-            verticalLineTo(9f)
-            horizontalLineTo(17f)
-            moveTo(9f, 3f)
-            verticalLineTo(13.55f)
-            curveTo(8.41f, 13.21f, 7.73f, 13f, 7f, 13f)
-            curveTo(4.79f, 13f, 3f, 14.79f, 3f, 17f)
-            reflectiveCurveTo(4.79f, 21f, 7f, 21f)
-            reflectiveCurveTo(11f, 19.21f, 11f, 17f)
-            verticalLineTo(7f)
-            horizontalLineTo(15f)
-            verticalLineTo(3f)
-            horizontalLineTo(9f)
+            moveTo(480f, 520f)
+            quadTo(503f, 520f, 522.5f, 525.5f)
+            quadTo(542f, 531f, 560f, 542f)
+            verticalLineTo(160f)
+            quadTo(560f, 143f, 571.5f, 131.5f)
+            quadTo(583f, 120f, 600f, 120f)
+            horizontalLineTo(760f)
+            quadTo(777f, 120f, 788.5f, 131.5f)
+            quadTo(800f, 143f, 800f, 160f)
+            verticalLineTo(240f)
+            quadTo(800f, 257f, 788.5f, 268.5f)
+            quadTo(777f, 280f, 760f, 280f)
+            horizontalLineTo(640f)
+            verticalLineTo(680f)
+            quadTo(640f, 746f, 593f, 793f)
+            quadTo(546f, 840f, 480f, 840f)
+            quadTo(414f, 840f, 367f, 793f)
+            quadTo(320f, 746f, 320f, 680f)
+            quadTo(320f, 614f, 367f, 567f)
+            quadTo(414f, 520f, 480f, 520f)
+            close()
+            moveTo(280f, 320f)
+            horizontalLineTo(200f)
+            quadTo(183f, 320f, 171.5f, 308.5f)
+            quadTo(160f, 297f, 160f, 280f)
+            quadTo(160f, 263f, 171.5f, 251.5f)
+            quadTo(183f, 240f, 200f, 240f)
+            horizontalLineTo(280f)
+            verticalLineTo(160f)
+            quadTo(280f, 143f, 291.5f, 131.5f)
+            quadTo(303f, 120f, 320f, 120f)
+            quadTo(337f, 120f, 348.5f, 131.5f)
+            quadTo(360f, 143f, 360f, 160f)
+            verticalLineTo(240f)
+            horizontalLineTo(440f)
+            quadTo(457f, 240f, 468.5f, 251.5f)
+            quadTo(480f, 263f, 480f, 280f)
+            quadTo(480f, 297f, 468.5f, 308.5f)
+            quadTo(457f, 320f, 440f, 320f)
+            horizontalLineTo(360f)
+            verticalLineTo(400f)
+            quadTo(360f, 417f, 348.5f, 428.5f)
+            quadTo(337f, 440f, 320f, 440f)
+            quadTo(303f, 440f, 291.5f, 428.5f)
+            quadTo(280f, 417f, 280f, 400f)
             close()
         }
     }.build()

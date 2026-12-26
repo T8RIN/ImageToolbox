@@ -40,6 +40,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridItemScope
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
@@ -82,6 +83,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.AutoCornersShape
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.advancedShadow
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.dragHandler
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.shimmer
 
 @Composable
 fun ImagesPreviewWithSelection(
@@ -113,10 +115,10 @@ fun ImagesPreviewWithSelection(
     isContentAlignToCenter: Boolean = true,
     contentScale: ContentScale = ContentScale.Crop,
     enableSelection: Boolean = true,
-    modifier: Modifier? = null
+    modifier: Modifier? = null,
+    state: LazyGridState = rememberLazyGridState(),
+    imageModel: @Composable (Int) -> Any? = { imageUris[it] }
 ) {
-    val state = rememberLazyGridState()
-
     val selectedItems = remember(imageUris.size, imageFrames) {
         when (imageFrames) {
             ImageFrames.All -> (1..imageUris.size).toSet()
@@ -126,7 +128,7 @@ fun ImagesPreviewWithSelection(
                 .toSet()
         }
     }
-    val privateSelectedItems = remember {
+    val privateSelectedItems = remember(imageUris.size) {
         mutableStateOf(selectedItems)
     }
 
@@ -220,7 +222,7 @@ fun ImagesPreviewWithSelection(
                 itemsIndexed(
                     items = imageUris,
                     key = { index, uri -> "$uri-${index + 1}" }
-                ) { index, uri ->
+                ) { index, _ ->
                     val selected by remember(index, privateSelectedItems.value) {
                         derivedStateOf {
                             index + 1 in privateSelectedItems.value
@@ -232,7 +234,7 @@ fun ImagesPreviewWithSelection(
                             .fillMaxSize()
                             .aspectRatio(1f),
                         index = index,
-                        uri = uri,
+                        uri = imageModel(index),
                         onError = onError,
                         isAboveImageScrimEnabled = isAboveImageScrimEnabled,
                         isSelectionMode = isSelectionMode,
@@ -280,7 +282,7 @@ fun ImagesPreviewWithSelection(
                 itemsIndexed(
                     items = imageUris,
                     key = { index, uri -> "$uri-${index + 1}" }
-                ) { index, uri ->
+                ) { index, _ ->
                     val selected by remember(index, privateSelectedItems.value) {
                         derivedStateOf {
                             index + 1 in privateSelectedItems.value
@@ -292,7 +294,7 @@ fun ImagesPreviewWithSelection(
                             .fillMaxSize()
                             .aspectRatio(1f),
                         index = index,
-                        uri = uri,
+                        uri = imageModel(index),
                         onError = onError,
                         aboveImageContent = aboveImageContent,
                         isSelectionMode = isSelectionMode,
@@ -326,7 +328,7 @@ fun ImagesPreviewWithSelection(
 @Composable
 private fun ImageItem(
     modifier: Modifier,
-    uri: Any,
+    uri: Any?,
     index: Int,
     onError: (String) -> Unit,
     selected: Boolean,
@@ -337,7 +339,7 @@ private fun ImageItem(
     contentScale: ContentScale
 ) {
     val extracted = remember(uri) {
-        uri.extractUri()
+        uri?.extractUri()
     }
     val transition = updateTransition(selected)
     val padding by transition.animateDp { s ->
@@ -355,12 +357,15 @@ private fun ImageItem(
             .clip(ShapeDefaults.extraSmall)
             .background(bgColor)
     ) {
-        Picture(
-            modifier = Modifier
-                .matchParentSize()
-                .padding(padding)
-                .clip(shape)
-                .background(MaterialTheme.colorScheme.surface),
+        val imageModifier = Modifier
+            .matchParentSize()
+            .padding(padding)
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surface)
+        if (uri == null) {
+            Box(imageModifier.shimmer(true))
+        } else Picture(
+            modifier = imageModifier,
             onError = extracted?.let {
                 { onError(extracted.toString()) }
             },

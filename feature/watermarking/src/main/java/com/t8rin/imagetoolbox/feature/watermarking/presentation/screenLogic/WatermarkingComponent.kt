@@ -58,7 +58,7 @@ import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.watermarking.domain.HiddenWatermark
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkApplier
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkParams
-import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkingType
+import com.t8rin.imagetoolbox.feature.watermarking.domain.resolveFilenamePlaceholder
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.model.WatermarkStyle
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.model.WatermarkStyles
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.model.toStyle
@@ -232,37 +232,15 @@ class WatermarkingComponent @AssistedInject internal constructor(
             watermarkApplier.applyWatermark(
                 image = image,
                 originalSize = originalSize,
-                params = watermarkParams.resolveFilenamePlaceholder(data)
+                params = watermarkParams.resolveFilenamePlaceholder {
+                    when (data) {
+                        is Uri -> data
+                        is String -> data.toUri()
+                        else -> selectedUri
+                    }.filename()
+                }
             )
         }
-    }
-
-    private fun WatermarkParams.resolveFilenamePlaceholder(data: Any): WatermarkParams {
-        val type = watermarkingType
-        val text = when (type) {
-            is WatermarkingType.Text -> type.text
-            is WatermarkingType.Stamp.Text -> type.text
-            else -> return this
-        }
-        if (FILENAME_PLACEHOLDER !in text) return this
-
-        val sourceUri = when (data) {
-            is Uri -> data
-            is String -> data.toUri()
-            else -> selectedUri
-        }
-        val filename = sourceUri.filename()
-            ?.substringBeforeLast('.')
-            ?.takeIf(String::isNotEmpty)
-            ?: return this
-
-        val resolved = text.replace(FILENAME_PLACEHOLDER, filename)
-        return copy(
-            watermarkingType = when (type) {
-                is WatermarkingType.Text -> type.copy(text = resolved)
-                is WatermarkingType.Stamp.Text -> type.copy(text = resolved)
-            }
-        )
     }
 
     fun shareBitmaps() {
@@ -577,9 +555,5 @@ class WatermarkingComponent @AssistedInject internal constructor(
             onGoBack: () -> Unit,
             onNavigate: (Screen) -> Unit,
         ): WatermarkingComponent
-    }
-
-    private companion object {
-        const val FILENAME_PLACEHOLDER = "{filename}"
     }
 }

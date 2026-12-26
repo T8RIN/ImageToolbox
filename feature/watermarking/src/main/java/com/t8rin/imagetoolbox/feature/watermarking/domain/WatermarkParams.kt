@@ -1,6 +1,6 @@
 /*
  * ImageToolbox is an image editor for android
- * Copyright (c) 2024 T8RIN (Malik Mukhametzyanov)
+ * Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -189,6 +189,30 @@ data class DigitalParams(
 }
 
 fun WatermarkingType.isStamp() = this is WatermarkingType.Stamp
+
+fun WatermarkParams.resolveFilenamePlaceholder(getFilename: () -> String?): WatermarkParams {
+    val type = watermarkingType
+    val text = when (type) {
+        is WatermarkingType.Text -> type.text
+        is WatermarkingType.Stamp.Text -> type.text
+        else -> return this
+    }
+    val placeholder = "{filename}"
+    if (placeholder !in text) return this
+
+    val filename = getFilename()
+        ?.substringBeforeLast('.')
+        ?.takeIf(String::isNotEmpty)
+        ?: return this
+
+    val resolved = text.replace(placeholder, filename)
+    return copy(
+        watermarkingType = when (type) {
+            is WatermarkingType.Text -> type.copy(text = resolved)
+            is WatermarkingType.Stamp.Text -> type.copy(text = resolved)
+        }
+    )
+}
 
 fun WatermarkingType.digitalParams(): DigitalParams? = when (this) {
     is WatermarkingType.Image -> digitalParams

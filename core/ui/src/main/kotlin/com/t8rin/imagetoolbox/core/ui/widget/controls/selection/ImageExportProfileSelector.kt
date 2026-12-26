@@ -261,21 +261,7 @@ fun ImageExportProfileSelector(
                             ) {
                                 builtInProfiles.groupBy { it.platform }
                                     .forEach { [platform, items] ->
-                                        TitleItem(
-                                            icon = platform.icon,
-                                            text = platform.name,
-                                            modifier = Modifier.padding(
-                                                horizontal = 4.dp,
-                                                vertical = 8.dp
-                                            ),
-                                            iconPadding = if (
-                                                platform == BuiltInImageExportProfile.Platform.Telegram ||
-                                                platform == BuiltInImageExportProfile.Platform.Web ||
-                                                platform == BuiltInImageExportProfile.Platform.GitHub
-                                            ) {
-                                                Dp.Unspecified
-                                            } else 2.dp
-                                        )
+                                        BuiltInImagePresetTitle(platform)
                                         Column(
                                             verticalArrangement = Arrangement.spacedBy(4.dp)
                                         ) {
@@ -404,7 +390,26 @@ fun ImageExportProfileSelector(
     )
 }
 
-private val BuiltInImageExportProfile.Platform.icon: ImageVector
+@Composable
+fun BuiltInImagePresetTitle(platform: BuiltInImageExportProfile.Platform) {
+    TitleItem(
+        icon = platform.icon,
+        text = platform.name,
+        modifier = Modifier.padding(
+            horizontal = 4.dp,
+            vertical = 8.dp
+        ),
+        iconPadding = if (
+            platform == BuiltInImageExportProfile.Platform.Telegram ||
+            platform == BuiltInImageExportProfile.Platform.Web ||
+            platform == BuiltInImageExportProfile.Platform.GitHub
+        ) {
+            Dp.Unspecified
+        } else 2.dp
+    )
+}
+
+val BuiltInImageExportProfile.Platform.icon: ImageVector
     get() = when (this) {
         BuiltInImageExportProfile.Platform.Web -> Icons.Rounded.Public
         BuiltInImageExportProfile.Platform.Instagram -> Icons.Rounded.Instagram

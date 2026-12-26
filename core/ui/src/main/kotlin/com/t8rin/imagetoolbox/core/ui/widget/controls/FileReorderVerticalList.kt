@@ -115,6 +115,7 @@ fun FileReorderVerticalList(
     },
     title: String = stringResource(R.string.files_order),
     coerceHeight: Boolean = true,
+    fileActions: (@Composable (Uri) -> Unit)? = null,
     previewUri: (Uri) -> Uri? = { it }
 ) {
     val data = remember { mutableStateOf(files.orEmpty().withReorderKeys()) }
@@ -317,6 +318,7 @@ fun FileReorderVerticalList(
                                 )
                             }
                             Spacer(Modifier.width(16.dp))
+                            fileActions?.invoke(uri)
                             ReorderItemMoveMenu(
                                 canMoveToStart = index > 0,
                                 canMoveToEnd = index < data.value.lastIndex,

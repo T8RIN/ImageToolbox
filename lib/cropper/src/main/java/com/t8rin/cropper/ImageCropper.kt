@@ -18,7 +18,6 @@
 package com.t8rin.cropper
 
 import android.net.Uri
-import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -306,21 +305,6 @@ fun ImageCropper(
         } else {
             TouchRegion.None
         }
-        var animatedHandle by remember(cropState) {
-            mutableStateOf(TouchRegion.None)
-        }
-        val selectedHandleScale = remember(cropState) {
-            Animatable(1f)
-        }
-        LaunchedEffect(selectedHandle) {
-            if (handlesTouched(selectedHandle)) {
-                animatedHandle = selectedHandle
-                selectedHandleScale.animateTo(1.4f)
-            } else {
-                selectedHandleScale.animateTo(1f)
-                animatedHandle = TouchRegion.None
-            }
-        }
 
         // Crops image when user invokes crop operation
         Crop(
@@ -357,8 +341,7 @@ fun ImageCropper(
             imageWidthPx = imageWidthPx,
             imageHeightPx = imageHeightPx,
             middleHandleSize = resolvedCropProperties.middleHandleSize,
-            selectedHandle = animatedHandle,
-            selectedHandleScale = selectedHandleScale.value,
+            selectedHandle = selectedHandle,
             overlayRect = cropState.overlayRect,
             cropType = cropType,
             cropOutline = cropOutline,
@@ -380,7 +363,6 @@ private fun ImageCropper(
     imageHeightPx: Int,
     middleHandleSize: Float,
     selectedHandle: TouchRegion,
-    selectedHandleScale: Float,
     cropType: CropType,
     cropOutline: CropOutline,
     cropStyle: CropStyle,
@@ -408,7 +390,6 @@ private fun ImageCropper(
                 cropOutline = cropOutline,
                 middleHandleSize = middleHandleSize,
                 selectedHandle = selectedHandle,
-                selectedHandleScale = selectedHandleScale,
                 cropStyle = cropStyle,
                 rectOverlay = overlayRect,
                 transparentColor = transparentColor
@@ -430,7 +411,6 @@ private fun ImageCropperImpl(
     cropOutline: CropOutline,
     middleHandleSize: Float,
     selectedHandle: TouchRegion,
-    selectedHandleScale: Float,
     cropStyle: CropStyle,
     transparentColor: Color,
     rectOverlay: Rect
@@ -467,7 +447,6 @@ private fun ImageCropperImpl(
             drawHandles = drawHandles,
             middleHandleSize = middleHandleSize,
             selectedHandle = selectedHandle,
-            selectedHandleScale = selectedHandleScale,
             transparentColor = transparentColor,
         )
 

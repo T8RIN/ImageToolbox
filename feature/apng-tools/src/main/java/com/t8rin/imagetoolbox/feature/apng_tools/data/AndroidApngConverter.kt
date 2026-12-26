@@ -28,6 +28,7 @@ import com.awxkee.jxlcoderlibjxl.JxlEffort
 import com.t8rin.awebp.encoder.AnimatedWebpEncoder
 import com.t8rin.gif_converter.GifEncoder
 import com.t8rin.imagetoolbox.core.data.image.utils.AnimationFrame
+import com.t8rin.imagetoolbox.core.data.image.utils.apngAnimationInfo
 import com.t8rin.imagetoolbox.core.data.image.utils.placeOnAnimationCanvas
 import com.t8rin.imagetoolbox.core.data.image.utils.transformForMerge
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
@@ -61,8 +62,6 @@ import java.io.ByteArrayOutputStream
 import javax.inject.Inject
 
 private const val DEFAULT_FRAME_DELAY_MILLIS = 100
-private const val MAX_GIF_LOOP_COUNT = 65_535
-private const val MIN_FRAME_DELAY_MILLIS = 10
 
 
 internal class AndroidApngConverter @Inject constructor(
@@ -82,7 +81,7 @@ internal class AndroidApngConverter @Inject constructor(
         runSuspendCatching {
             require(items.size >= params.minClipCount)
             val clipInfo = items.map { item ->
-                val info = requireNotNull(item.uri.bytes).animationInfo()
+                val info = requireNotNull(item.uri.bytes).apngAnimationInfo()
                 require(info.frameDelaysMillis.isNotEmpty())
                 val inputFrames = info.frameDelaysMillis.size
                 val clipFrames = if (item.boomerang) inputFrames * 2 - 1 else inputFrames
@@ -307,7 +306,7 @@ internal class AndroidApngConverter @Inject constructor(
         apngUris.forEach { uri ->
             uri.bytes?.let { apngData ->
                 runSuspendCatching {
-                    val animationInfo = apngData.animationInfo()
+                    val animationInfo = apngData.apngAnimationInfo()
                     val output = ByteArrayOutputStream()
                     var encoder: GifEncoder? = null
                     var frameIndex = 0
@@ -353,7 +352,7 @@ internal class AndroidApngConverter @Inject constructor(
         apngUris.forEach { uri ->
             uri.bytes?.let { apngData ->
                 runSuspendCatching {
-                    val animationInfo = apngData.animationInfo()
+                    val animationInfo = apngData.apngAnimationInfo()
                     val encoder = AnimatedWebpEncoder(
                         quality = quality.qualityValue,
                         loopCount = animationInfo.loopCount,
@@ -389,76 +388,11 @@ internal class AndroidApngConverter @Inject constructor(
                 it.readBytes()
             }
 
-    private data class ApngAnimationInfo(
-        val width: Int,
-        val height: Int,
-        val loopCount: Int,
-        val frameDelaysMillis: List<Int>
-    )
-
     private data class ApngMergeClipInfo(
         val width: Int,
         val height: Int,
         val frameCount: Int,
         val frameDelaysMillis: List<Int>
     )
-
-    private fun ByteArray.animationInfo(): ApngAnimationInfo {
-        var loopCount = 0
-        var width = 0
-        var height = 0
-        val frameDelays = mutableListOf<Int>()
-        var offset = 8
-
-        while (offset + 12 <= size) {
-            val chunkSize = readUInt32BigEndian(offset)
-            val typeOffset = offset + 4
-            val dataOffset = offset + 8
-            if (dataOffset.toLong() + chunkSize + 4 > size) break
-
-            when {
-                matchesAscii(typeOffset, "IHDR") && chunkSize >= 8 -> {
-                    width = readUInt32BigEndian(dataOffset).toInt()
-                    height = readUInt32BigEndian(dataOffset + 4).toInt()
-                }
-
-                matchesAscii(typeOffset, "acTL") && chunkSize >= 8 -> {
-                    loopCount = readUInt32BigEndian(dataOffset + 4)
-                        .coerceAtMost(MAX_GIF_LOOP_COUNT.toLong())
-                        .toInt()
-                }
-
-                matchesAscii(typeOffset, "fcTL") && chunkSize >= 26 -> {
-                    val numerator = readUInt16BigEndian(dataOffset + 20)
-                    val denominator = readUInt16BigEndian(dataOffset + 22).takeIf { it != 0 } ?: 100
-                    frameDelays += ((numerator * 1000L + denominator / 2) / denominator)
-                        .toInt()
-                        .coerceAtLeast(MIN_FRAME_DELAY_MILLIS)
-                }
-            }
-
-            offset = (dataOffset.toLong() + chunkSize + 4).toInt()
-        }
-
-        return ApngAnimationInfo(
-            width = width,
-            height = height,
-            loopCount = loopCount,
-            frameDelaysMillis = frameDelays
-        )
-    }
-
-    private fun ByteArray.readUInt16BigEndian(offset: Int): Int =
-        ((this[offset].toInt() and 0xFF) shl 8) or
-                (this[offset + 1].toInt() and 0xFF)
-
-    private fun ByteArray.readUInt32BigEndian(offset: Int): Long =
-        ((this[offset].toLong() and 0xFF) shl 24) or
-                ((this[offset + 1].toLong() and 0xFF) shl 16) or
-                ((this[offset + 2].toLong() and 0xFF) shl 8) or
-                (this[offset + 3].toLong() and 0xFF)
-
-    private fun ByteArray.matchesAscii(offset: Int, value: String): Boolean =
-        value.indices.all { index -> this[offset + index] == value[index].code.toByte() }
 
 }

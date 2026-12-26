@@ -640,6 +640,7 @@ class AssistantKnowledgeInstrumentedTest {
     fun everyCatalogToolIsDiscoverableInBothLanguagesIncludingCollidingIds() = runBlocking {
         val catalog = Screen.typedEntries.flatMap { it.entries }
             .plus(Screen.PdfTools.options)
+            .plus(Screen.VideoTools.options)
             .plus(Screen.SvgTools.options)
             .distinctBy { it.simpleName }
         val failures = mutableListOf<String>()
@@ -991,6 +992,7 @@ class AssistantKnowledgeInstrumentedTest {
     fun everyToolModeAndSettingHasSubstantiveLinkedHelp() {
         val catalog = Screen.typedEntries.flatMap { it.entries }
             .plus(Screen.PdfTools.options)
+            .plus(Screen.VideoTools.options)
             .plus(Screen.SvgTools.options)
             .plus(listOf(Screen.Assistant(), Screen.UsageStatistics, Screen.LibrariesInfo))
             .distinctBy { it.simpleName }

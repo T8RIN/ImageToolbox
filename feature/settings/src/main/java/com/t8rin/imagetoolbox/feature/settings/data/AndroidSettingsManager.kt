@@ -296,6 +296,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.runningReduce
 import kotlinx.coroutines.flow.stateIn
@@ -411,23 +412,22 @@ internal class AndroidSettingsManager @Inject constructor(
 
     private val temporaryImageHeaderState = MutableStateFlow<ImageHeaderState?>(null)
 
-    private fun rawFlow(): Flow<SettingsState> = combine(
-        dataStore.data,
-        temporaryImageHeaderState
-    ) { preferences, imageState ->
-        val settings = preferences.toSettingsState(
+    private fun rawFlow(): Flow<SettingsState> = dataStore.data.map {
+        it.toSettingsState(
             default = default,
             jsonParser = jsonParser
         )
-        if (settings.rememberImageHeaderState) settings
-        else settings.copy(
-            imageHeaderState = settings.imageHeaderState.copy(
-                position = imageState?.position ?: if (settings.generatePreviews) {
-                    default.imageHeaderState.position
-                } else 0,
-                isBlocked = imageState?.isBlocked ?: default.imageHeaderState.isBlocked
+    }.combine(temporaryImageHeaderState) { settings, imageState ->
+        when {
+            imageState != null -> settings.copy(imageHeaderState = imageState)
+            settings.rememberImageHeaderState -> settings
+            else -> settings.copy(
+                imageHeaderState = settings.imageHeaderState.copy(
+                    position = if (settings.generatePreviews) default.imageHeaderState.position else 0,
+                    isBlocked = default.imageHeaderState.isBlocked
+                )
             )
-        )
+        }
     }
 
     override val settingsState: StateFlow<SettingsState> = runBlocking {
@@ -1028,24 +1028,33 @@ internal class AndroidSettingsManager @Inject constructor(
         it[CONFETTI_HARMONIZATION_LEVEL] = level
     }
 
-    override suspend fun setImageHeaderState(state: ImageHeaderState) = edit {
-        if (it[REMEMBER_IMAGE_HEADER_STATE] ?: default.rememberImageHeaderState) {
-            it[IMAGE_HEADER_POSITION] = state.position.coerceIn(0, 4)
-            it[IMAGE_HEADER_BLOCKED] = state.isBlocked
-        } else {
-            temporaryImageHeaderState.value = state
+    override fun previewImageHeaderPosition(position: Int) {
+        val state = temporaryImageHeaderState.value ?: currentSettings.imageHeaderState
+        temporaryImageHeaderState.value = state.copy(position = position)
+    }
+
+    override suspend fun setImageHeaderState(state: ImageHeaderState) {
+        temporaryImageHeaderState.value = state
+        edit {
+            if (it[REMEMBER_IMAGE_HEADER_STATE] ?: default.rememberImageHeaderState) {
+                it[IMAGE_HEADER_POSITION] = state.position.coerceIn(0, 4)
+                it[IMAGE_HEADER_BLOCKED] = state.isBlocked
+            }
+            it[IMAGE_HEADER_ZOOM_RESET_ENABLED] = state.isZoomResetEnabled
         }
-        it[IMAGE_HEADER_ZOOM_RESET_ENABLED] = state.isZoomResetEnabled
     }
 
     override fun resetImageHeaderState() {
         temporaryImageHeaderState.value = null
     }
 
-    override suspend fun toggleRememberImageHeaderState() = toggle(
-        key = REMEMBER_IMAGE_HEADER_STATE,
-        defaultValue = default.rememberImageHeaderState
-    )
+    override suspend fun toggleRememberImageHeaderState() {
+        toggle(
+            key = REMEMBER_IMAGE_HEADER_STATE,
+            defaultValue = default.rememberImageHeaderState
+        )
+        resetImageHeaderState()
+    }
 
     override suspend fun toggleGeneratePreviews() = toggle(
         key = GENERATE_PREVIEWS,

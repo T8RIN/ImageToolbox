@@ -50,6 +50,7 @@ import coil3.request.transformations
 import coil3.transform.Transformation
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
 import com.t8rin.imagetoolbox.core.domain.remote.RemoteResources
+import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
@@ -83,17 +84,6 @@ internal fun FilterSelectionItem(
     onCubeLutDownloadRequest: (forceUpdate: Boolean, downloadOnlyNewData: Boolean) -> Unit = { _, _ -> }
 ) {
     val previewModel = LocalFilterPreviewModelProvider.current.preview
-    var showDownloadDialog by rememberSaveable {
-        mutableStateOf(false)
-    }
-
-    var downloadOnlyNewData by rememberSaveable {
-        mutableStateOf(false)
-    }
-
-    var forceUpdate by rememberSaveable {
-        mutableStateOf(false)
-    }
 
     PreferenceItemOverload(
         title = stringResource(filter.title),
@@ -163,18 +153,51 @@ internal fun FilterSelectionItem(
         onClick = { onClick(null) },
         drawStartIconContainer = false,
         bottomContent = {
-            FilterSelectionCubeLutBottomContent(
-                cubeLutRemoteResources = cubeLutRemoteResources,
-                shape = shape,
-                onShowDownloadDialog = { forceUpdateP, downloadOnlyNewDataP ->
-                    showDownloadDialog = true
-                    forceUpdate = forceUpdateP
-                    downloadOnlyNewData = downloadOnlyNewDataP
-                },
-                onRequestFilterMapping = onRequestFilterMapping,
-                onClick = onClick
-            )
+            if (cubeLutRemoteResources != null) {
+                CubeLutSelector(
+                    cubeLutRemoteResources = cubeLutRemoteResources,
+                    cubeLutDownloadProgress = cubeLutDownloadProgress,
+                    onCubeLutDownloadRequest = onCubeLutDownloadRequest,
+                    shape = shape,
+                    onRequestFilterMapping = onRequestFilterMapping,
+                    onClick = onClick
+                )
+            }
         }
+    )
+}
+
+@Composable
+fun CubeLutSelector(
+    cubeLutRemoteResources: RemoteResources,
+    cubeLutDownloadProgress: DownloadProgress?,
+    onCubeLutDownloadRequest: (forceUpdate: Boolean, downloadOnlyNewData: Boolean) -> Unit,
+    shape: Shape,
+    onRequestFilterMapping: (UiFilter<*>) -> Transformation,
+    onClick: (UiFilter<Filter.CubeLut.Value>) -> Unit
+) {
+    var showDownloadDialog by rememberSaveable {
+        mutableStateOf(false)
+    }
+
+    var downloadOnlyNewData by rememberSaveable {
+        mutableStateOf(false)
+    }
+
+    var forceUpdate by rememberSaveable {
+        mutableStateOf(false)
+    }
+
+    FilterSelectionCubeLutBottomContent(
+        cubeLutRemoteResources = cubeLutRemoteResources,
+        shape = shape,
+        onShowDownloadDialog = { forceUpdateP, downloadOnlyNewDataP ->
+            showDownloadDialog = true
+            forceUpdate = forceUpdateP
+            downloadOnlyNewData = downloadOnlyNewDataP
+        },
+        onRequestFilterMapping = onRequestFilterMapping,
+        onClick = onClick
     )
 
     CubeLutDownloadDialog(

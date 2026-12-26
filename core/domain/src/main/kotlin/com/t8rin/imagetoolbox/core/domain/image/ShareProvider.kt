@@ -43,6 +43,8 @@ interface ShareProvider {
         writeData: suspend (Writeable) -> Unit,
     ): String
 
+    suspend fun getUriForFile(path: String): String
+
     suspend fun shareData(
         writeData: suspend (Writeable) -> Unit,
         filename: String,

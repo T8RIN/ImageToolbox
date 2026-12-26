@@ -354,7 +354,14 @@ fun OneTimeSaveLocationSelectionDialog(
                         }
                     )
 
-                    val imageString = stringResource(R.string.image)
+                    val name = stringResource(
+                        when (filenameSelectionData.mimeType.entry.substringBefore('/')) {
+                            "image" -> R.string.image
+                            "video" -> R.string.video
+                            "audio" -> R.string.audio
+                            else -> R.string.file
+                        }
+                    )
                     PreferenceItem(
                         title = stringResource(id = R.string.custom_filename),
                         subtitle = stringResource(id = R.string.custom_filename_sub),
@@ -363,7 +370,7 @@ fun OneTimeSaveLocationSelectionDialog(
                         titleFontStyle = PreferenceItemDefaults.TitleFontStyleSmall,
                         enabled = canChooseSaveLocation,
                         onClick = {
-                            createLauncher.make("$imageString.${filenameSelectionData.extension}")
+                            createLauncher.make("$name.${filenameSelectionData.extension}")
                         },
                         modifier = Modifier
                             .fillMaxWidth()

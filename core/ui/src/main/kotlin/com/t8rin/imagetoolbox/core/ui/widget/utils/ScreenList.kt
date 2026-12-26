@@ -172,6 +172,8 @@ fun List<Uri>.screensFor(
             Screen.ScanQrCode(uriToAnalyze = uris.firstOrNull()),
             Screen.GradientMaker(uris),
             Screen.PdfTools.ImagesToPdf(uris),
+            Screen.VideoTools.Merge(uris),
+            Screen.VideoTools.AudioToVideo(uris.firstOrNull()),
             Screen.TiffTools(
                 Screen.TiffTools.Type.ImageToTiff(uris)
             ),
@@ -196,9 +198,10 @@ fun List<Uri>.screensFor(
             Screen.DeleteExif(uris),
             Screen.LimitResize(uris)
         ).let { list ->
-            val mergedList = list + filesAvailableScreens
-
             val uri = uris.firstOrNull()
+            val mergedList = if (uris.size == 1 && uri.type("jpg", "jpeg", "heic", "heif")) {
+                list + Screen.VideoTools.MotionPhoto(uri) + filesAvailableScreens
+            } else list + filesAvailableScreens
 
             if (uri.type("png")) {
                 mergedList + listOf(
@@ -252,6 +255,7 @@ fun List<Uri>.screensFor(
         ).apply {
             add(Screen.ImageStitching(uris))
             add(Screen.PdfTools.ImagesToPdf(uris))
+            add(Screen.VideoTools.Merge(uris))
             add(Screen.PdfTools.PdfContactSheet(uris))
             add(Screen.Curves(uris))
             if (uris.size == 2) add(Screen.Compare(uris))
@@ -412,6 +416,7 @@ fun List<Uri>.screensFor(
         is ExtraDataType.Backup -> filesAvailableScreens
         is ExtraDataType.Template -> filesAvailableScreens
         is ExtraDataType.Text -> textAvailableScreens
+        ExtraDataType.Video -> Screen.VideoTools.options(uris) + filesAvailableScreens
         ExtraDataType.Audio -> audioAvailableScreens
         ExtraDataType.File -> filesAvailableScreens + listOfNotNull(
             Screen.PalettePdfTool(uris.firstOrNull()).takeIf {
@@ -421,9 +426,11 @@ fun List<Uri>.screensFor(
             }
         )
 
-        ExtraDataType.Gif -> gifAvailableScreens
+        ExtraDataType.Gif -> gifAvailableScreens + Screen.VideoTools.FromAnimation(uris)
         ExtraDataType.Pdf -> pdfAvailableScreens
-        null -> imageScreens
+        null -> if (uris.isNotEmpty() && uris.all { it.type("gif", "apng", "webp", "jxl") }) {
+            imageScreens + Screen.VideoTools.FromAnimation(uris)
+        } else imageScreens
     }
 }
 

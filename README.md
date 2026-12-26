@@ -2049,6 +2049,38 @@ or click one of the badges below.
   - Safe extraction with path validation, entry and unpacked-size limits, optional subfolders,
     preserved directory structure and hidden-file filtering
   - Comic archive support for CBR, CBZ, CB7 and CBT, including direct conversion to PDF
+- Video Tools
+  - Trim
+  - Crop
+  - Change Speed
+  - Create Video
+  - Split
+  - Compress
+  - Resize
+  - Rotate & Flip
+  - Reverse & Loop
+  - Mute
+  - Extract Audio
+  - Replace Audio
+  - Watermark
+  - Metadata
+  - Video to Images
+  - Contact Sheet
+  - Add Subtitles
+  - Convert Video
+  - Video to Animation
+  - Animation to Video
+  - Adjust Video
+  - Video Filters
+  - Blur Video
+  - Video Fade
+  - Adjust Audio
+  - Audio to Video
+  - Video Overlay
+  - Video Collage
+  - Motion Photo Extractor
+  - Freeze Frame
+  - Extract Subtitles
 - Additional Features
     - Base64 Decode/Encode
     - Rotating

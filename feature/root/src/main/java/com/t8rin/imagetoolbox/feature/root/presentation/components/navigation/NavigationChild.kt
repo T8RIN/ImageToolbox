@@ -215,6 +215,71 @@ import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.ArcadeStatis
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.UsageStatisticsContent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.ArcadeStatisticsComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.UsageStatisticsComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.adjust.AdjustVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.adjust.screenLogic.AdjustVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.audio_to_video.AudioToVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.audio_to_video.screenLogic.AudioToVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.blur.BlurVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.blur.screenLogic.BlurVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.collage.CollageVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.collage.screenLogic.CollageVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.compress.CompressVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.compress.screenLogic.CompressVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.contact_sheet.ContactSheetVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.contact_sheet.screenLogic.ContactSheetVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.convert.ConvertVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.convert.screenLogic.ConvertVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.crop.CropVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.crop.screenLogic.CropVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_audio.ExtractAudioVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_audio.screenLogic.ExtractAudioVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_subtitles.ExtractSubtitlesVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_subtitles.screenLogic.ExtractSubtitlesVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.fade.FadeVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.fade.screenLogic.FadeVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.FiltersVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.freeze.FreezeVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.freeze.screenLogic.FreezeVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.from_animation.FromAnimationVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.from_animation.screenLogic.FromAnimationVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.images.ImagesVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.images.screenLogic.ImagesVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.merge.MergeVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.merge.screenLogic.MergeVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.metadata.MetadataVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.metadata.screenLogic.MetadataVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo.MotionPhotoVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo.screenLogic.MotionPhotoVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.mute.MuteVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.mute.screenLogic.MuteVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.overlay.OverlayVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.overlay.screenLogic.OverlayVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.replace_audio.ReplaceAudioVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.replace_audio.screenLogic.ReplaceAudioVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.resize.ResizeVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.resize.screenLogic.ResizeVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.reverse.ReverseVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.reverse.screenLogic.ReverseVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.root.RootVideoToolsContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.root.screenLogic.RootVideoToolsComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.rotate.RotateVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.rotate.screenLogic.RotateVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.speed.SpeedVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.speed.screenLogic.SpeedVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.split.SplitVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.split.screenLogic.SplitVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.subtitles.SubtitlesVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.subtitles.screenLogic.SubtitlesVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.to_animation.ToAnimationVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.to_animation.screenLogic.ToAnimationVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.trim.TrimVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.trim.screenLogic.TrimVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.volume.VolumeVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.volume.screenLogic.VolumeVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.watermark.WatermarkVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.watermark.screenLogic.WatermarkVideoToolComponent
 import com.t8rin.imagetoolbox.feature.wallpapers_export.presentation.WallpapersExportContent
 import com.t8rin.imagetoolbox.feature.wallpapers_export.presentation.screenLogic.WallpapersExportComponent
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.WatermarkingContent
@@ -236,14 +301,12 @@ import com.t8rin.imagetoolbox.presentation.app_logs.screenLogic.AppLogsComponent
 import com.t8rin.imagetoolbox.texture_generation.presentation.TextureGenerationContent
 import com.t8rin.imagetoolbox.texture_generation.presentation.screenLogic.TextureGenerationComponent
 
-
 internal sealed interface NavigationChild {
 
     @Composable
     fun Content()
 
     fun assistantScreen(source: Screen?): Screen.Assistant = source.assistantScreen()
-
 
     class ApngTools(private val component: ApngToolsComponent) : NavigationChild {
         override fun assistantScreen(source: Screen?) =
@@ -700,6 +763,237 @@ internal sealed interface NavigationChild {
 
         @Composable
         override fun Content() = TextureGenerationContent(component)
+    }
+
+    class RootVideoTools(private val component: RootVideoToolsComponent) : NavigationChild {
+        @Composable
+        override fun Content() = RootVideoToolsContent(component)
+    }
+
+    sealed class VideoTool<T : BaseVideoToolComponent<*>>(
+        protected val component: T
+    ) : NavigationChild {
+        override fun assistantScreen(source: Screen?) = source.assistantScreen(
+            component.uris,
+            "haveChanges" to component.haveChanges
+        )
+    }
+
+    class TrimVideoTool(
+        component: TrimVideoToolComponent
+    ) : VideoTool<TrimVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = TrimVideoToolContent(component)
+    }
+
+    class CropVideoTool(
+        component: CropVideoToolComponent
+    ) : VideoTool<CropVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = CropVideoToolContent(component)
+    }
+
+    class SpeedVideoTool(
+        component: SpeedVideoToolComponent
+    ) : VideoTool<SpeedVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = SpeedVideoToolContent(component)
+    }
+
+    class MergeVideoTool(
+        component: MergeVideoToolComponent
+    ) : VideoTool<MergeVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = MergeVideoToolContent(component)
+    }
+
+    class SplitVideoTool(
+        component: SplitVideoToolComponent
+    ) : VideoTool<SplitVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = SplitVideoToolContent(component)
+    }
+
+    class CompressVideoTool(
+        component: CompressVideoToolComponent
+    ) : VideoTool<CompressVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = CompressVideoToolContent(component)
+    }
+
+    class ResizeVideoTool(
+        component: ResizeVideoToolComponent
+    ) : VideoTool<ResizeVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = ResizeVideoToolContent(component)
+    }
+
+    class RotateVideoTool(
+        component: RotateVideoToolComponent
+    ) : VideoTool<RotateVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = RotateVideoToolContent(component)
+    }
+
+    class ReverseVideoTool(
+        component: ReverseVideoToolComponent
+    ) : VideoTool<ReverseVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = ReverseVideoToolContent(component)
+    }
+
+    class MuteVideoTool(
+        component: MuteVideoToolComponent
+    ) : VideoTool<MuteVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = MuteVideoToolContent(component)
+    }
+
+    class ExtractAudioVideoTool(
+        component: ExtractAudioVideoToolComponent
+    ) : VideoTool<ExtractAudioVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = ExtractAudioVideoToolContent(component)
+    }
+
+    class ReplaceAudioVideoTool(
+        component: ReplaceAudioVideoToolComponent
+    ) : VideoTool<ReplaceAudioVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = ReplaceAudioVideoToolContent(component)
+    }
+
+    class WatermarkVideoTool(
+        component: WatermarkVideoToolComponent
+    ) : VideoTool<WatermarkVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = WatermarkVideoToolContent(component)
+    }
+
+    class MetadataVideoTool(
+        component: MetadataVideoToolComponent
+    ) : VideoTool<MetadataVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = MetadataVideoToolContent(component)
+    }
+
+    class ImagesVideoTool(
+        component: ImagesVideoToolComponent
+    ) : VideoTool<ImagesVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = ImagesVideoToolContent(component)
+    }
+
+    class ContactSheetVideoTool(
+        component: ContactSheetVideoToolComponent
+    ) : VideoTool<ContactSheetVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = ContactSheetVideoToolContent(component)
+    }
+
+    class SubtitlesVideoTool(
+        component: SubtitlesVideoToolComponent
+    ) : VideoTool<SubtitlesVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = SubtitlesVideoToolContent(component)
+    }
+
+    class ConvertVideoTool(
+        component: ConvertVideoToolComponent
+    ) : VideoTool<ConvertVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = ConvertVideoToolContent(component)
+    }
+
+    class ToAnimationVideoTool(
+        component: ToAnimationVideoToolComponent
+    ) : VideoTool<ToAnimationVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = ToAnimationVideoToolContent(component)
+    }
+
+    class FromAnimationVideoTool(
+        component: FromAnimationVideoToolComponent
+    ) : VideoTool<FromAnimationVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = FromAnimationVideoToolContent(component)
+    }
+
+    class AdjustVideoTool(
+        component: AdjustVideoToolComponent
+    ) : VideoTool<AdjustVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = AdjustVideoToolContent(component)
+    }
+
+    class FiltersVideoTool(
+        component: FiltersVideoToolComponent
+    ) : VideoTool<FiltersVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = FiltersVideoToolContent(component)
+    }
+
+    class BlurVideoTool(
+        component: BlurVideoToolComponent
+    ) : VideoTool<BlurVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = BlurVideoToolContent(component)
+    }
+
+    class FadeVideoTool(
+        component: FadeVideoToolComponent
+    ) : VideoTool<FadeVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = FadeVideoToolContent(component)
+    }
+
+    class VolumeVideoTool(
+        component: VolumeVideoToolComponent
+    ) : VideoTool<VolumeVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = VolumeVideoToolContent(component)
+    }
+
+    class AudioToVideoTool(
+        component: AudioToVideoToolComponent
+    ) : VideoTool<AudioToVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = AudioToVideoToolContent(component)
+    }
+
+    class OverlayVideoTool(
+        component: OverlayVideoToolComponent
+    ) : VideoTool<OverlayVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = OverlayVideoToolContent(component)
+    }
+
+    class CollageVideoTool(
+        component: CollageVideoToolComponent
+    ) : VideoTool<CollageVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = CollageVideoToolContent(component)
+    }
+
+    class MotionPhotoVideoTool(
+        component: MotionPhotoVideoToolComponent
+    ) : VideoTool<MotionPhotoVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = MotionPhotoVideoToolContent(component)
+    }
+
+    class FreezeVideoTool(
+        component: FreezeVideoToolComponent
+    ) : VideoTool<FreezeVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = FreezeVideoToolContent(component)
+    }
+
+    class ExtractSubtitlesVideoTool(
+        component: ExtractSubtitlesVideoToolComponent
+    ) : VideoTool<ExtractSubtitlesVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = ExtractSubtitlesVideoToolContent(component)
     }
 
     class RootPdfTools(private val component: RootPdfToolsComponent) : NavigationChild {
@@ -1349,7 +1643,6 @@ internal sealed interface NavigationChild {
         override fun Content() = RemoveAnnotationsPdfToolContent(component)
     }
 }
-
 
 private fun Screen?.assistantScreen(
     uris: List<Uri>? = null,

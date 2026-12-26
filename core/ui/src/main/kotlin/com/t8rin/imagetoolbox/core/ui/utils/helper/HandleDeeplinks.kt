@@ -92,7 +92,7 @@ fun Intent?.handleDeeplinks(
         fun Uri.isExtraImage(): Boolean = toString().extraImageExtension() != null ||
                 filename()?.extraImageExtension() != null
 
-        val isImage = type?.startsWith("image/") == true || data?.isExtraImage() == true ||
+        fun isImage() = type?.startsWith("image/") == true || data?.isExtraImage() == true ||
                 clipData?.clipList(canMoveToCache = false)?.any { it.isExtraImage() } == true
 
         when {
@@ -104,7 +104,23 @@ fun Intent?.handleDeeplinks(
 
             data.isTheme() -> onNavigate(Screen.ThemeEditor(data.toString()))
 
-            isImage -> {
+            type?.startsWith("video/") == true -> {
+                val streams = when (action) {
+                    Intent.ACTION_SEND_MULTIPLE -> intent.parcelableArrayList<Uri>(Intent.EXTRA_STREAM)
+                    Intent.ACTION_SEND -> listOfNotNull(intent.parcelable<Uri>(Intent.EXTRA_STREAM))
+                    else -> null
+                }
+                val uris = streams.orEmpty()
+                    .ifEmpty { clipData?.clipList(canMoveToCache = false).orEmpty() }
+                    .ifEmpty { listOfNotNull(data) }
+
+                if (uris.isNotEmpty()) {
+                    onHasExtraDataType(ExtraDataType.Video)
+                    onGetUris(uris)
+                }
+            }
+
+            isImage() -> {
                 when (action) {
                     Intent.ACTION_VIEW,
                     LEGACY_CAMERA_ACTION_REVIEW,
@@ -144,10 +160,8 @@ fun Intent?.handleDeeplinks(
                         intent.parcelableArrayList<Uri>(Intent.EXTRA_STREAM)?.let {
                             if (type?.contains("gif") == true) {
                                 onHasExtraDataType(ExtraDataType.Gif)
-                                it.firstOrNull()?.let { uri ->
-                                    onGetUris(listOf(uri))
-                                }
-                            } else onGetUris(it)
+                            }
+                            onGetUris(it)
                         }
                     }
 

@@ -86,6 +86,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Pdf
 import com.t8rin.imagetoolbox.core.resources.icons.SearchOff
 import com.t8rin.imagetoolbox.core.resources.icons.SettingsBackupRestore
 import com.t8rin.imagetoolbox.core.resources.icons.TextFields
+import com.t8rin.imagetoolbox.core.resources.icons.VideoLibrary
 import com.t8rin.imagetoolbox.core.resources.icons.Visibility
 import com.t8rin.imagetoolbox.core.resources.icons.VisibilityOff
 import com.t8rin.imagetoolbox.core.ui.theme.ImageToolboxThemeForPreview
@@ -432,6 +433,11 @@ private data class ProcessImagesSheetTitle(
                     icon = Icons.Rounded.Image
                 )
             }
+
+            ExtraDataType.Video -> ProcessImagesSheetTitle(
+                title = getString(R.string.video),
+                icon = Icons.Rounded.VideoLibrary
+            )
 
             ExtraDataType.Audio -> ProcessImagesSheetTitle(
                 title = getString(R.string.audio),

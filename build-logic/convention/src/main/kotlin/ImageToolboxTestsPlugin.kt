@@ -45,6 +45,7 @@ class ImageToolboxTestsPlugin : Plugin<Project> {
                         add("testFixturesApi", project(":core:domain"))
                         add("testFixturesImplementation", project(":core:settings"))
                         add("testFixturesImplementation", libs.dagger.hilt.android)
+                        add("testFixturesImplementation", libs.moshi)
                         add("testFixturesImplementation", project(":lib:exif"))
                     }
 

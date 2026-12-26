@@ -101,27 +101,35 @@ import com.t8rin.imagetoolbox.feature.photomosaic.presentation.screenLogic.Photo
 import com.t8rin.imagetoolbox.feature.pick_color.presentation.screenLogic.PickColorFromImageComponent
 import com.t8rin.imagetoolbox.feature.recognize.text.presentation.screenLogic.RecognizeTextComponent
 import com.t8rin.imagetoolbox.feature.resize_convert.presentation.screenLogic.ResizeAndConvertComponent
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.AdjustVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.AiTools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ApngTools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.AppLogs
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ArchiveTools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.AsciiArt
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.AudioCoverExtractor
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.AudioToVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Base64Tools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.BatchRename
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.BlurVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ChecksumTools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Cipher
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.CodePreview
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.CollageMaker
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.CollageVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ColorLibrary
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ColorTools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ComicToPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Compare
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ComparePdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.CompressPdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.CompressVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.CompressionLab
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ContactSheetVideoTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ConvertVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Crop
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.CropPdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.CropVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Curves
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.DeleteExif
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.DocumentScanner
@@ -130,12 +138,18 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.EasterEgg
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.EditExif
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.EraseBackground
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ExtractAudioVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ExtractImagesPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ExtractPagesPdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ExtractSubtitlesVideoTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.FadeVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Filter
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.FiltersVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.FlattenPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.FormatConversion
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.FractalGeneration
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.FreezeVideoTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.FromAnimationVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Gallery
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.GifTools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.GradientMaker
@@ -147,6 +161,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ImageStacking
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ImageStitching
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ImagesToPdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ImagesVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.JxlTools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.LibrariesInfo
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.LibraryDetails
@@ -155,11 +170,16 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Main
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MarkupLayers
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MergePdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MergeVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MeshGradients
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MetadataPdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MetadataVideoTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MotionPhotoVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MultiFrameFusion
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MuteVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.NoiseGeneration
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.OCRPdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.OverlayVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.PageNumbersPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.PalettePdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.PaletteTools
@@ -175,11 +195,16 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RemoveAnnotationsPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RemovePagesPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RepairPdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ReplaceAudioVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ResizeAndConvert
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ResizePdfPagesTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ResizeVideoTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ReverseVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RootPdfTools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RootSvgTools
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RootVideoTools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RotatePdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RotateVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SanitizePdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ScanQrCode
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ScreenshotFraming
@@ -188,16 +213,23 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ShaderStudio
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SignaturePdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SingleEdit
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SpeedVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SplitPdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SplitVideoTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SubtitlesVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SvgEditor
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SvgMaker
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SvgOptimizer
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.TextureGeneration
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.TiffTools
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ToAnimationVideoTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.TrimVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.UnlockPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.UsageStatistics
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.VolumeVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.WallpapersExport
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.WatermarkPdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.WatermarkVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Watermarking
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.WebpTools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.WeightResize
@@ -216,6 +248,38 @@ import com.t8rin.imagetoolbox.feature.svg_tools.presentation.root.screenLogic.Ro
 import com.t8rin.imagetoolbox.feature.tiff_tools.presentation.screenLogic.TiffToolsComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.ArcadeStatisticsComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.UsageStatisticsComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.adjust.screenLogic.AdjustVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.audio_to_video.screenLogic.AudioToVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.blur.screenLogic.BlurVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.collage.screenLogic.CollageVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.compress.screenLogic.CompressVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.contact_sheet.screenLogic.ContactSheetVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.convert.screenLogic.ConvertVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.crop.screenLogic.CropVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_audio.screenLogic.ExtractAudioVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_subtitles.screenLogic.ExtractSubtitlesVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.fade.screenLogic.FadeVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.freeze.screenLogic.FreezeVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.from_animation.screenLogic.FromAnimationVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.images.screenLogic.ImagesVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.merge.screenLogic.MergeVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.metadata.screenLogic.MetadataVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo.screenLogic.MotionPhotoVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.mute.screenLogic.MuteVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.overlay.screenLogic.OverlayVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.replace_audio.screenLogic.ReplaceAudioVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.resize.screenLogic.ResizeVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.reverse.screenLogic.ReverseVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.root.screenLogic.RootVideoToolsComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.rotate.screenLogic.RotateVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.speed.screenLogic.SpeedVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.split.screenLogic.SplitVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.subtitles.screenLogic.SubtitlesVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.to_animation.screenLogic.ToAnimationVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.trim.screenLogic.TrimVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.volume.screenLogic.VolumeVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.watermark.screenLogic.WatermarkVideoToolComponent
 import com.t8rin.imagetoolbox.feature.wallpapers_export.presentation.screenLogic.WallpapersExportComponent
 import com.t8rin.imagetoolbox.feature.watermarking.presentation.screenLogic.WatermarkingComponent
 import com.t8rin.imagetoolbox.feature.webp_tools.presentation.screenLogic.WebpToolsComponent
@@ -262,6 +326,38 @@ internal class ChildProvider @Inject constructor(
     private val fractalGenerationComponentFactory: FractalGenerationComponent.Factory,
     private val noiseGenerationComponentFactory: NoiseGenerationComponent.Factory,
     private val textureGenerationComponentFactory: TextureGenerationComponent.Factory,
+    private val rootVideoToolsComponentFactory: RootVideoToolsComponent.Factory,
+    private val trimVideoToolComponentFactory: TrimVideoToolComponent.Factory,
+    private val cropVideoToolComponentFactory: CropVideoToolComponent.Factory,
+    private val speedVideoToolComponentFactory: SpeedVideoToolComponent.Factory,
+    private val mergeVideoToolComponentFactory: MergeVideoToolComponent.Factory,
+    private val splitVideoToolComponentFactory: SplitVideoToolComponent.Factory,
+    private val compressVideoToolComponentFactory: CompressVideoToolComponent.Factory,
+    private val resizeVideoToolComponentFactory: ResizeVideoToolComponent.Factory,
+    private val rotateVideoToolComponentFactory: RotateVideoToolComponent.Factory,
+    private val reverseVideoToolComponentFactory: ReverseVideoToolComponent.Factory,
+    private val muteVideoToolComponentFactory: MuteVideoToolComponent.Factory,
+    private val extractAudioVideoToolComponentFactory: ExtractAudioVideoToolComponent.Factory,
+    private val replaceAudioVideoToolComponentFactory: ReplaceAudioVideoToolComponent.Factory,
+    private val watermarkVideoToolComponentFactory: WatermarkVideoToolComponent.Factory,
+    private val metadataVideoToolComponentFactory: MetadataVideoToolComponent.Factory,
+    private val imagesVideoToolComponentFactory: ImagesVideoToolComponent.Factory,
+    private val contactSheetVideoToolComponentFactory: ContactSheetVideoToolComponent.Factory,
+    private val subtitlesVideoToolComponentFactory: SubtitlesVideoToolComponent.Factory,
+    private val convertVideoToolComponentFactory: ConvertVideoToolComponent.Factory,
+    private val toAnimationVideoToolComponentFactory: ToAnimationVideoToolComponent.Factory,
+    private val fromAnimationVideoToolComponentFactory: FromAnimationVideoToolComponent.Factory,
+    private val adjustVideoToolComponentFactory: AdjustVideoToolComponent.Factory,
+    private val filtersVideoToolComponentFactory: FiltersVideoToolComponent.Factory,
+    private val blurVideoToolComponentFactory: BlurVideoToolComponent.Factory,
+    private val fadeVideoToolComponentFactory: FadeVideoToolComponent.Factory,
+    private val volumeVideoToolComponentFactory: VolumeVideoToolComponent.Factory,
+    private val audioToVideoToolComponentFactory: AudioToVideoToolComponent.Factory,
+    private val overlayVideoToolComponentFactory: OverlayVideoToolComponent.Factory,
+    private val collageVideoToolComponentFactory: CollageVideoToolComponent.Factory,
+    private val motionPhotoVideoToolComponentFactory: MotionPhotoVideoToolComponent.Factory,
+    private val freezeVideoToolComponentFactory: FreezeVideoToolComponent.Factory,
+    private val extractSubtitlesVideoToolComponentFactory: ExtractSubtitlesVideoToolComponent.Factory,
     private val rootPdfToolsComponentFactory: RootPdfToolsComponent.Factory,
     private val pickColorFromImageComponentFactory: PickColorFromImageComponent.Factory,
     private val recognizeTextComponentFactory: RecognizeTextComponent.Factory,
@@ -681,6 +777,293 @@ internal class ChildProvider @Inject constructor(
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,
                 onNavigate = ::navigateTo,
+            )
+        )
+
+        is Screen.VideoTools -> RootVideoTools(
+            rootVideoToolsComponentFactory(
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::navigateTo
+            )
+        )
+
+        is Screen.VideoTools.Trim -> TrimVideoTool(
+            trimVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Crop -> CropVideoTool(
+            cropVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Speed -> SpeedVideoTool(
+            speedVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Merge -> MergeVideoTool(
+            mergeVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Split -> SplitVideoTool(
+            splitVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Compress -> CompressVideoTool(
+            compressVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Resize -> ResizeVideoTool(
+            resizeVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Rotate -> RotateVideoTool(
+            rotateVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Reverse -> ReverseVideoTool(
+            reverseVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Mute -> MuteVideoTool(
+            muteVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.ExtractAudio -> ExtractAudioVideoTool(
+            extractAudioVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.ReplaceAudio -> ReplaceAudioVideoTool(
+            replaceAudioVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Watermark -> WatermarkVideoTool(
+            watermarkVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Metadata -> MetadataVideoTool(
+            metadataVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Images -> ImagesVideoTool(
+            imagesVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.ContactSheet -> ContactSheetVideoTool(
+            contactSheetVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Subtitles -> SubtitlesVideoTool(
+            subtitlesVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Convert -> ConvertVideoTool(
+            convertVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.ToAnimation -> ToAnimationVideoTool(
+            toAnimationVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.FromAnimation -> FromAnimationVideoTool(
+            fromAnimationVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Adjust -> AdjustVideoTool(
+            adjustVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Filters -> FiltersVideoTool(
+            filtersVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Blur -> BlurVideoTool(
+            blurVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Fade -> FadeVideoTool(
+            fadeVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Volume -> VolumeVideoTool(
+            volumeVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.AudioToVideo -> AudioToVideoTool(
+            audioToVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Overlay -> OverlayVideoTool(
+            overlayVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Collage -> CollageVideoTool(
+            collageVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.MotionPhoto -> MotionPhotoVideoTool(
+            motionPhotoVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Freeze -> FreezeVideoTool(
+            freezeVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.ExtractSubtitles -> ExtractSubtitlesVideoTool(
+            extractSubtitlesVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
             )
         )
 
