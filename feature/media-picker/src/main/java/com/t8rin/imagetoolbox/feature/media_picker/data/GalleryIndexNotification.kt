@@ -33,6 +33,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.ui.utils.helper.AppActivityClass
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.coroutineScope
@@ -65,16 +66,14 @@ internal class GalleryIndexNotification(
                 enableVibration(false)
             }
         )
-        val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)
-            ?.apply { flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP }
-            ?.let {
-                PendingIntent.getActivity(
-                    context,
-                    id,
-                    it,
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                )
-            }
+        val intent = PendingIntent.getActivity(
+            context,
+            id,
+            Intent(context, AppActivityClass).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
         NotificationCompat.Builder(context, index.channelId)
             .setContentTitle(name)
             .setSmallIcon(R.drawable.ic_notification_icon)

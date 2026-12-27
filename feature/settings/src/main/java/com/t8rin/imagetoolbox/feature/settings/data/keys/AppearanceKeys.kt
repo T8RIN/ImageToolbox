@@ -35,6 +35,7 @@ internal object AppearanceKeys {
         USE_EMOJI_AS_PRIMARY_COLOR,
         USE_RANDOM_EMOJIS,
         USE_ANIMATED_EMOJIS,
+        USE_THEMED_APP_ICON,
         APP_BACKGROUND_ENABLED,
         APP_BACKGROUND_USE_COLORS,
         DRAW_CONTAINER_SHADOWS,
@@ -51,7 +52,7 @@ internal object AppearanceKeys {
     private val floats = listOf(BORDER_WIDTH, FONT_SCALE, APP_BACKGROUND_TRANSPARENCY)
     private val strings = listOf(
         APP_COLOR_TUPLE, APP_BACKGROUND_MODE, APP_BACKGROUND_GRADIENT,
-        APP_BACKGROUND_PHOTO, APP_BACKGROUND_PHOTO_DATA, SELECTED_FONT, SHAPES_TYPE
+        APP_BACKGROUND_PHOTO, APP_BACKGROUND_PHOTO_DATA, SELECTED_FONT, SHAPES_TYPE, APP_ICON
     )
 
     fun write(
@@ -76,6 +77,8 @@ internal object AppearanceKeys {
         preferences[FONT_SCALE] = fontScale ?: 0f
         preferences[BORDER_WIDTH] = borderWidth
         preferences.setOrRemove(ICON_SHAPE, iconShape)
+        preferences[APP_ICON] = appIcon.name
+        preferences[USE_THEMED_APP_ICON] = useThemedAppIcon
         preferences[SWITCH_TYPE] = switchType.ordinal
         preferences[SLIDER_TYPE] = sliderType.ordinal
         preferences[DRAW_CONTAINER_SHADOWS] = drawContainerShadows

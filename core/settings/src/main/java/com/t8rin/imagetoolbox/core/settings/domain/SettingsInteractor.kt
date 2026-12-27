@@ -27,6 +27,7 @@ import com.t8rin.imagetoolbox.core.domain.model.HashingType
 import com.t8rin.imagetoolbox.core.domain.model.SystemBarsVisibility
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
+import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
 import com.t8rin.imagetoolbox.core.settings.domain.model.BackupProgress
 import com.t8rin.imagetoolbox.core.settings.domain.model.CacheAutoClearInterval
 import com.t8rin.imagetoolbox.core.settings.domain.model.ColorHarmonizer
@@ -238,6 +239,10 @@ interface SettingsInteractor : SimpleSettingsInteractor {
     suspend fun toggleUseAnimatedEmojis()
 
     suspend fun setIconShape(iconShape: Int)
+
+    suspend fun setAppIcon(appIcon: AppIcon)
+
+    suspend fun toggleUseThemedAppIcon()
 
     suspend fun toggleUseEmojiAsPrimaryColor()
 

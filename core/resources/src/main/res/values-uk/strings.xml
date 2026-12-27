@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="image_too_large_preview">Зображення завелике для попереднього перегляду, але спроба збереження все одно буде здійснена</string>
     <string name="pick_image">Виберіть зображення для початку</string>
     <string name="resize_type">Тип масштабування</string>
@@ -10823,4 +10821,43 @@
     <string name="video_filter_help_motion_smear">Розтягніть рухомі краї в напрямку руху, зберігши чіткість нерухомих ділянок.</string>
     <string name="video_filter_rolling_shutter">Рядковий затвор</string>
     <string name="video_filter_help_rolling_shutter">Поступово змішуйте послідовні кадри в напрямку сканування, щоб імітувати рядковий затвор.</string>
+    <string name="app_icon">Значок програми</string>
+    <string name="app_icon_signature">Фірмова</string>
+    <string name="app_icon_obsidian">Обсидіан</string>
+    <string name="app_icon_porcelain">Порцеляна</string>
+    <string name="app_icon_prism">Призма</string>
+    <string name="app_icon_blueprint">Креслення</string>
+    <string name="app_icon_glass">Скло</string>
+    <string name="app_icon_black_marble">Чорний мармур</string>
+    <string name="app_icon_lapis">Лазурит</string>
+    <string name="app_icon_pearl">Перлина</string>
+    <string name="app_icon_titanium">Титан</string>
+    <string name="app_icon_champagne">Шампань</string>
+    <string name="app_icon_carbon">Карбон</string>
+    <string name="app_icon_wine_velvet">Винний оксамит</string>
+    <string name="app_icon_royal_velvet">Королівський оксамит</string>
+    <string name="app_icon_parchment">Пергамент</string>
+    <string name="app_icon_saddle">Шкіра</string>
+    <string name="app_icon_plum_enamel">Сливова емаль</string>
+    <string name="app_icon_terracotta">Теракота</string>
+    <string name="app_icon_frosted_steel">Матова сталь</string>
+    <string name="app_icon_sage_marble">Зелений мармур</string>
+    <string name="app_icon_cobalt">Кобальт</string>
+    <string name="app_icon_chartreuse">Шартрез</string>
+    <string name="app_icon_coral_silk">Кораловий шовк</string>
+    <string name="app_icon_tidal">Приплив</string>
+    <string name="app_icon_violet_haze">Фіолетовий серпанок</string>
+    <string name="app_icon_rose_quartz">Рожевий кварц</string>
+    <string name="app_icon_lagoon">Лагуна</string>
+    <string name="app_icon_crimson">Багрянець</string>
+    <string name="app_icon_amber">Бурштин</string>
+    <string name="app_icon_frost_violet">Морозна фіалка</string>
+    <string name="app_icon_starlight">Зоряне світло</string>
+    <string name="app_icon_marigold">Чорнобривці</string>
+    <string name="app_icon_fuchsia">Фуксія</string>
+    <string name="app_icon_gilded">Позолота</string>
+    <string name="app_icon_slate">Сланець</string>
+    <string name="app_icon_chromatic">Хроматична</string>
+    <string name="app_icon_soft_relief">М\'який рельєф</string>
+    <string name="themed_app_icon">Тематичний значок</string>
 </resources>

@@ -55,6 +55,7 @@ import com.t8rin.imagetoolbox.core.domain.utils.toHuggingFaceHostOrNull
 import com.t8rin.imagetoolbox.core.settings.domain.FontLibrary
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
+import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
 import com.t8rin.imagetoolbox.core.settings.domain.model.BackupProgress
 import com.t8rin.imagetoolbox.core.settings.domain.model.CacheAutoClearInterval
 import com.t8rin.imagetoolbox.core.settings.domain.model.ColorHarmonizer
@@ -108,6 +109,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.AMOLED_MODE
 import com.t8rin.imagetoolbox.feature.settings.data.keys.AMOLED_MODE_EXTENDED
 import com.t8rin.imagetoolbox.feature.settings.data.keys.APPLY_SPOT_HEAL_MANUALLY
 import com.t8rin.imagetoolbox.feature.settings.data.keys.APP_COLOR_TUPLE
+import com.t8rin.imagetoolbox.feature.settings.data.keys.APP_ICON
 import com.t8rin.imagetoolbox.feature.settings.data.keys.APP_OPEN_COUNT
 import com.t8rin.imagetoolbox.feature.settings.data.keys.ARCADE_GAME_ORDER
 import com.t8rin.imagetoolbox.feature.settings.data.keys.ASCII_CUSTOM_GRADIENTS
@@ -278,6 +280,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_GALLERY_STYLE_SELEC
 import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_GPU
 import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_OPAQUE_IMAGE_VIEWER_BACKGROUND
 import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_RANDOM_EMOJIS
+import com.t8rin.imagetoolbox.feature.settings.data.keys.USE_THEMED_APP_ICON
 import com.t8rin.imagetoolbox.feature.settings.data.keys.VIBRATION_STRENGTH
 import com.t8rin.imagetoolbox.feature.settings.data.keys.WEBLATE_INFO_DIALOG_OPEN_COUNT
 import com.t8rin.imagetoolbox.feature.settings.data.keys.arcadeGameOrder
@@ -1001,6 +1004,15 @@ internal class AndroidSettingsManager @Inject constructor(
     override suspend fun setIconShape(iconShape: Int) = edit {
         it[ICON_SHAPE] = iconShape
     }
+
+    override suspend fun setAppIcon(appIcon: AppIcon) = edit {
+        it[APP_ICON] = appIcon.name
+    }
+
+    override suspend fun toggleUseThemedAppIcon() = toggle(
+        key = USE_THEMED_APP_ICON,
+        defaultValue = default.useThemedAppIcon
+    )
 
     override suspend fun toggleUseEmojiAsPrimaryColor() = toggle(
         key = USE_EMOJI_AS_PRIMARY_COLOR,

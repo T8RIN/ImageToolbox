@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">Algo salió mal: %1$s</string>
     <string name="size">Tamaño %1$s</string>
     <string name="loading">Cargando…</string>
@@ -10822,4 +10820,43 @@
     <string name="video_filter_help_motion_smear">Estira los bordes en la dirección del movimiento y mantén nítidas las zonas inmóviles.</string>
     <string name="video_filter_rolling_shutter">Obturador progresivo</string>
     <string name="video_filter_help_rolling_shutter">Combina fotogramas consecutivos de forma gradual en la dirección del barrido para simular un obturador progresivo.</string>
+    <string name="app_icon">Icono de la aplicación</string>
+    <string name="app_icon_signature">Original</string>
+    <string name="app_icon_obsidian">Obsidiana</string>
+    <string name="app_icon_porcelain">Porcelana</string>
+    <string name="app_icon_prism">Prisma</string>
+    <string name="app_icon_blueprint">Plano</string>
+    <string name="app_icon_glass">Vidrio</string>
+    <string name="app_icon_black_marble">Mármol negro</string>
+    <string name="app_icon_lapis">Lapislázuli</string>
+    <string name="app_icon_pearl">Perla</string>
+    <string name="app_icon_titanium">Titanio</string>
+    <string name="app_icon_champagne">Champán</string>
+    <string name="app_icon_carbon">Carbono</string>
+    <string name="app_icon_wine_velvet">Terciopelo burdeos</string>
+    <string name="app_icon_royal_velvet">Terciopelo real</string>
+    <string name="app_icon_parchment">Pergamino</string>
+    <string name="app_icon_saddle">Cuero de silla de montar</string>
+    <string name="app_icon_plum_enamel">Esmalte ciruela</string>
+    <string name="app_icon_terracotta">Terracota</string>
+    <string name="app_icon_frosted_steel">Acero esmerilado</string>
+    <string name="app_icon_sage_marble">Mármol verde salvia</string>
+    <string name="app_icon_cobalt">Cobalto</string>
+    <string name="app_icon_chartreuse">Verde amarillento</string>
+    <string name="app_icon_coral_silk">Seda coral</string>
+    <string name="app_icon_tidal">Marea</string>
+    <string name="app_icon_violet_haze">Bruma violeta</string>
+    <string name="app_icon_rose_quartz">Cuarzo rosa</string>
+    <string name="app_icon_lagoon">Laguna</string>
+    <string name="app_icon_crimson">Carmesí</string>
+    <string name="app_icon_amber">Ámbar</string>
+    <string name="app_icon_frost_violet">Violeta helado</string>
+    <string name="app_icon_starlight">Luz estelar</string>
+    <string name="app_icon_marigold">Caléndula</string>
+    <string name="app_icon_fuchsia">Fucsia</string>
+    <string name="app_icon_gilded">Dorado</string>
+    <string name="app_icon_slate">Pizarra</string>
+    <string name="app_icon_chromatic">Cromático</string>
+    <string name="app_icon_soft_relief">Relieve suave</string>
+    <string name="themed_app_icon">Icono con tema</string>
 </resources>

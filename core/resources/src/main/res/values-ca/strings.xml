@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">Alguna cosa ha anat malament: %1$s</string>
     <string name="size">Mida %1$s</string>
     <string name="pick_image">Trieu la imatge per començar</string>
@@ -10822,4 +10820,43 @@
     <string name="video_filter_help_motion_smear">Estireu les vores mòbils al llarg de la seva direcció de marxa i deixeu les zones quietes nítides.</string>
     <string name="video_filter_rolling_shutter">Obturador progressiu</string>
     <string name="video_filter_help_rolling_shutter">Combineu fotogrames consecutius gradualment en la direcció de l’escaneig per simular un obturador progressiu.</string>
+    <string name="app_icon">Icona de l\'aplicació</string>
+    <string name="app_icon_signature">Original</string>
+    <string name="app_icon_obsidian">Obsidiana</string>
+    <string name="app_icon_porcelain">Porcellana</string>
+    <string name="app_icon_prism">Prisma</string>
+    <string name="app_icon_blueprint">Plànol</string>
+    <string name="app_icon_glass">Vidre</string>
+    <string name="app_icon_black_marble">Marbre negre</string>
+    <string name="app_icon_lapis">Lapislàtzuli</string>
+    <string name="app_icon_pearl">Perla</string>
+    <string name="app_icon_titanium">Titani</string>
+    <string name="app_icon_champagne">Xampany</string>
+    <string name="app_icon_carbon">Carboni</string>
+    <string name="app_icon_wine_velvet">Vellut bordeus</string>
+    <string name="app_icon_royal_velvet">Vellut reial</string>
+    <string name="app_icon_parchment">Pergamí</string>
+    <string name="app_icon_saddle">Cuir de sella</string>
+    <string name="app_icon_plum_enamel">Esmalt color pruna</string>
+    <string name="app_icon_terracotta">Terracota</string>
+    <string name="app_icon_frosted_steel">Acer esmerilat</string>
+    <string name="app_icon_sage_marble">Marbre verd sàlvia</string>
+    <string name="app_icon_cobalt">Cobalt</string>
+    <string name="app_icon_chartreuse">Verd groguenc</string>
+    <string name="app_icon_coral_silk">Seda de color corall</string>
+    <string name="app_icon_tidal">Marea</string>
+    <string name="app_icon_violet_haze">Boira violeta</string>
+    <string name="app_icon_rose_quartz">Quars rosa</string>
+    <string name="app_icon_lagoon">Llacuna</string>
+    <string name="app_icon_crimson">Carmesí</string>
+    <string name="app_icon_amber">Ambre</string>
+    <string name="app_icon_frost_violet">Violeta gelada</string>
+    <string name="app_icon_starlight">Llum estel·lar</string>
+    <string name="app_icon_marigold">Calèndula</string>
+    <string name="app_icon_fuchsia">Fúcsia</string>
+    <string name="app_icon_gilded">Daurat</string>
+    <string name="app_icon_slate">Pissarra</string>
+    <string name="app_icon_chromatic">Cromàtic</string>
+    <string name="app_icon_soft_relief">Relleu suau</string>
+    <string name="themed_app_icon">Icona temàtica</string>
 </resources>

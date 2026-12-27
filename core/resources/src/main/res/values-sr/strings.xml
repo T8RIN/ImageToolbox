@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="restart_app">Restart app</string>
     <string name="about_app">About app</string>
     <string name="no_updates">No poboljšati pronađen</string>
@@ -10822,4 +10820,43 @@
     <string name="video_filter_help_motion_smear">Растегните покретне ивице дуж њиховог правца кретања и оставите мирне области оштрим.</string>
     <string name="video_filter_rolling_shutter">Котрљајући затварач</string>
     <string name="video_filter_help_rolling_shutter">Постепено стапајте узастопне кадрове дуж правца скенирања да бисте опонашали котрљајући затварач.</string>
+    <string name="app_icon">Икона апликације</string>
+    <string name="app_icon_signature">Препознатљива</string>
+    <string name="app_icon_obsidian">Опсидијан</string>
+    <string name="app_icon_porcelain">Порцелан</string>
+    <string name="app_icon_prism">Призма</string>
+    <string name="app_icon_blueprint">Нацрт</string>
+    <string name="app_icon_glass">Стакло</string>
+    <string name="app_icon_black_marble">Црни мермер</string>
+    <string name="app_icon_lapis">Лапис лазули</string>
+    <string name="app_icon_pearl">Бисер</string>
+    <string name="app_icon_titanium">Титанијум</string>
+    <string name="app_icon_champagne">Шампањац</string>
+    <string name="app_icon_carbon">Карбон</string>
+    <string name="app_icon_wine_velvet">Сомот боје вина</string>
+    <string name="app_icon_royal_velvet">Краљевски сомот</string>
+    <string name="app_icon_parchment">Пергамент</string>
+    <string name="app_icon_saddle">Кожа</string>
+    <string name="app_icon_plum_enamel">Емајл боје шљиве</string>
+    <string name="app_icon_terracotta">Теракота</string>
+    <string name="app_icon_frosted_steel">Мат челик</string>
+    <string name="app_icon_sage_marble">Зелени мермер</string>
+    <string name="app_icon_cobalt">Кобалт</string>
+    <string name="app_icon_chartreuse">Жутозелена</string>
+    <string name="app_icon_coral_silk">Свила боје корала</string>
+    <string name="app_icon_tidal">Плима</string>
+    <string name="app_icon_violet_haze">Љубичаста измаглица</string>
+    <string name="app_icon_rose_quartz">Ружичасти кварц</string>
+    <string name="app_icon_lagoon">Лагуна</string>
+    <string name="app_icon_crimson">Гримизна</string>
+    <string name="app_icon_amber">Ћилибар</string>
+    <string name="app_icon_frost_violet">Леденољубичаста</string>
+    <string name="app_icon_starlight">Сјај звезда</string>
+    <string name="app_icon_marigold">Невен</string>
+    <string name="app_icon_fuchsia">Фуксија</string>
+    <string name="app_icon_gilded">Позлаћена</string>
+    <string name="app_icon_slate">Шкриљац</string>
+    <string name="app_icon_chromatic">Хроматска</string>
+    <string name="app_icon_soft_relief">Благи рељеф</string>
+    <string name="themed_app_icon">Тематска икона</string>
 </resources>

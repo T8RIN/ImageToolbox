@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="size">Rozmiar %1$s</string>
     <string name="width">Szerokość %1$s</string>
     <string name="loading">Ładowanie…</string>
@@ -10823,4 +10821,43 @@
     <string name="video_filter_help_motion_smear">Rozciągnij krawędzie obiektów w kierunku ruchu, zachowując ostrość nieruchomych obszarów.</string>
     <string name="video_filter_rolling_shutter">Migawka krocząca</string>
     <string name="video_filter_help_rolling_shutter">Stopniowo łącz kolejne klatki w kierunku skanowania, aby zasymulować migawkę kroczącą.</string>
+    <string name="app_icon">Ikona aplikacji</string>
+    <string name="app_icon_signature">Firmowa</string>
+    <string name="app_icon_obsidian">Obsydian</string>
+    <string name="app_icon_porcelain">Porcelana</string>
+    <string name="app_icon_prism">Pryzmat</string>
+    <string name="app_icon_blueprint">Rysunek techniczny</string>
+    <string name="app_icon_glass">Szkło</string>
+    <string name="app_icon_black_marble">Czarny marmur</string>
+    <string name="app_icon_lapis">Lapis lazuli</string>
+    <string name="app_icon_pearl">Perła</string>
+    <string name="app_icon_titanium">Tytan</string>
+    <string name="app_icon_champagne">Szampan</string>
+    <string name="app_icon_carbon">Włókno węglowe</string>
+    <string name="app_icon_wine_velvet">Aksamit w kolorze wina</string>
+    <string name="app_icon_royal_velvet">Królewski aksamit</string>
+    <string name="app_icon_parchment">Pergamin</string>
+    <string name="app_icon_saddle">Skóra</string>
+    <string name="app_icon_plum_enamel">Śliwkowa emalia</string>
+    <string name="app_icon_terracotta">Terakota</string>
+    <string name="app_icon_frosted_steel">Matowa stal</string>
+    <string name="app_icon_sage_marble">Zielony marmur</string>
+    <string name="app_icon_cobalt">Kobalt</string>
+    <string name="app_icon_chartreuse">Żółtozielony</string>
+    <string name="app_icon_coral_silk">Koralowy jedwab</string>
+    <string name="app_icon_tidal">Przypływ</string>
+    <string name="app_icon_violet_haze">Fioletowa mgła</string>
+    <string name="app_icon_rose_quartz">Kwarc różowy</string>
+    <string name="app_icon_lagoon">Laguna</string>
+    <string name="app_icon_crimson">Karmazyn</string>
+    <string name="app_icon_amber">Bursztyn</string>
+    <string name="app_icon_frost_violet">Mroźny fiolet</string>
+    <string name="app_icon_starlight">Blask gwiazd</string>
+    <string name="app_icon_marigold">Nagietek</string>
+    <string name="app_icon_fuchsia">Fuksja</string>
+    <string name="app_icon_gilded">Pozłacana</string>
+    <string name="app_icon_slate">Łupek</string>
+    <string name="app_icon_chromatic">Chromatyczna</string>
+    <string name="app_icon_soft_relief">Delikatny relief</string>
+    <string name="themed_app_icon">Ikona z motywem</string>
 </resources>

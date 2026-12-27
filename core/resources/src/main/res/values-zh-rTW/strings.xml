@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="size">大小 %1$s</string>
     <string name="loading">載入中…</string>
     <string name="no_exif">沒有發現 EXIF 資料</string>
@@ -10820,4 +10818,43 @@
     <string name="video_filter_help_motion_smear">沿著行進方向拉伸移動邊緣，並使靜止區域保持銳利。</string>
     <string name="video_filter_rolling_shutter">捲簾快門</string>
     <string name="video_filter_help_rolling_shutter">沿著掃描方向逐漸混合連續影格以模擬捲簾快門。</string>
+    <string name="app_icon">應用程式圖示</string>
+    <string name="app_icon_signature">經典原版</string>
+    <string name="app_icon_obsidian">黑曜石</string>
+    <string name="app_icon_porcelain">瓷白</string>
+    <string name="app_icon_prism">棱鏡</string>
+    <string name="app_icon_blueprint">藍圖</string>
+    <string name="app_icon_glass">玻璃</string>
+    <string name="app_icon_black_marble">黑色大理石</string>
+    <string name="app_icon_lapis">青金石</string>
+    <string name="app_icon_pearl">珍珠</string>
+    <string name="app_icon_titanium">鈦</string>
+    <string name="app_icon_champagne">香檳金</string>
+    <string name="app_icon_carbon">碳纖維</string>
+    <string name="app_icon_wine_velvet">酒紅天鵝絨</string>
+    <string name="app_icon_royal_velvet">皇家天鵝絨</string>
+    <string name="app_icon_parchment">羊皮紙</string>
+    <string name="app_icon_saddle">鞍棕皮革</string>
+    <string name="app_icon_plum_enamel">梅紫琺瑯</string>
+    <string name="app_icon_terracotta">紅陶</string>
+    <string name="app_icon_frosted_steel">磨砂鋼</string>
+    <string name="app_icon_sage_marble">灰綠大理石</string>
+    <string name="app_icon_cobalt">鈷藍</string>
+    <string name="app_icon_chartreuse">黃綠色</string>
+    <string name="app_icon_coral_silk">珊瑚絲</string>
+    <string name="app_icon_tidal">潮汐</string>
+    <string name="app_icon_violet_haze">紫霧</string>
+    <string name="app_icon_rose_quartz">粉水晶</string>
+    <string name="app_icon_lagoon">潟湖</string>
+    <string name="app_icon_crimson">赤紅</string>
+    <string name="app_icon_amber">琥珀色</string>
+    <string name="app_icon_frost_violet">霜紫羅蘭</string>
+    <string name="app_icon_starlight">星光</string>
+    <string name="app_icon_marigold">萬壽菊</string>
+    <string name="app_icon_fuchsia">紫紅色</string>
+    <string name="app_icon_gilded">鍍金</string>
+    <string name="app_icon_slate">板岩</string>
+    <string name="app_icon_chromatic">幻彩</string>
+    <string name="app_icon_soft_relief">淺浮雕</string>
+    <string name="themed_app_icon">主題圖示</string>
 </resources>

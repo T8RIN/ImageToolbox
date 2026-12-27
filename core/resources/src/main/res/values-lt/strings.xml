@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="single_edit">Vienas redagavimas</string>
     <string name="create_shortcut_title">Pasirinkite įrankį, kurį prisegti</string>
     <string name="smth_went_wrong">Kažkas nutiko ne taip: %1$s.</string>
@@ -10091,8 +10089,8 @@
     <string name="help_tip_gradients_favorites">Gradiento paletės rengyklėje bakstelėkite žymę, kad išsaugotumėte gradientą Parankiniuose. Vilkite mėgstamiausius, kad pertvarkytumėte juos. Taikyti gradientai taip pat rodomi Neseniai naudoti.</string>
     <string name="help_tip_ai_models_ram">Patikrinkite rekomenduojamą RAM modelio kortelėje. Jei jūsų įrenginyje yra mažiau atminties, pirmiausia išbandykite lengvesnį modelį arba mažesnį vaizdą.</string>
     <string name="help_tip_noise_generation_shuffle">Bakstelėkite Maišyti šalia sėklos, kad išbandytumėte kitą šabloną su tais pačiais parametrais. Norėdami pakartoti rezultatą, palikite tą pačią sėklą ir išsaugoję išjunkite atsitiktinių imčių režimą.</string>
-    <string name="google_play_services" />
-    <string name="play_services_unavailable" />
+    <string name="google_play_services">Google Play paslaugos</string>
+    <string name="play_services_unavailable">Nepavyko įkelti „Google Play“ modulio. Kai kurios funkcijos gali būti nepasiekiamos. Vis tiek galite nuskaityti dokumentus naudodami integruotą skaitytuvą.</string>
     <string name="help_tip_gallery_ocr_progress">Jei nuotraukos trūksta, patikrinkite albumą, aktyvią kategoriją ir indeksavimo eigą Paieškos nustatymuose. Naudokite IMG* vardams, prasidedantiems IMG, arba *.png pavadinimams, kurie baigiasi .png. Pašalinkite žvaigždutę, kad galėtumėte ieškoti teksto nuotraukose.</string>
     <string name="help_tip_gallery_people_threshold">Jei grupėje yra skirtingų žmonių, atidarykite jos nustatymus ir padidinkite veidų panašumą. Jei vienas asmuo pasirodo keliose grupėse, nuleiskite jį. Išsaugokite, kad atnaujintumėte grupę.</string>
     <string name="help_tip_stitching_lightglue">Jei norite persidengiančių nuotraukų ar ekrano kopijų, pasirinkite Automatinis, Panorama arba Ekrano kopija ir įgalinkite išmaniąją atitiktį. ALIKED ir LightGlue naudoja gretimiems vaizdams būdingą informaciją. Išlaikykite matomą persidengimą tarp kadrų.</string>
@@ -10823,4 +10821,43 @@
     <string name="video_filter_help_motion_smear">Ištempkite judančius kraštus judėjimo kryptimi, o nejudančias vietas palikite ryškias.</string>
     <string name="video_filter_rolling_shutter">Slenkantis užraktas</string>
     <string name="video_filter_help_rolling_shutter">Palaipsniui maišykite gretimus kadrus skenavimo kryptimi, kad imituotumėte slenkantį užraktą.</string>
+    <string name="app_icon">Programėlės piktograma</string>
+    <string name="app_icon_signature">Firminė</string>
+    <string name="app_icon_obsidian">Obsidianas</string>
+    <string name="app_icon_porcelain">Porcelianas</string>
+    <string name="app_icon_prism">Prizmė</string>
+    <string name="app_icon_blueprint">Brėžinys</string>
+    <string name="app_icon_glass">Stiklas</string>
+    <string name="app_icon_black_marble">Juodas marmuras</string>
+    <string name="app_icon_lapis">Lazuritas</string>
+    <string name="app_icon_pearl">Perlas</string>
+    <string name="app_icon_titanium">Titanas</string>
+    <string name="app_icon_champagne">Šampanas</string>
+    <string name="app_icon_carbon">Anglies pluoštas</string>
+    <string name="app_icon_wine_velvet">Vyno spalvos aksomas</string>
+    <string name="app_icon_royal_velvet">Karališkasis aksomas</string>
+    <string name="app_icon_parchment">Pergamentas</string>
+    <string name="app_icon_saddle">Oda</string>
+    <string name="app_icon_plum_enamel">Slyvų spalvos emalis</string>
+    <string name="app_icon_terracotta">Terakota</string>
+    <string name="app_icon_frosted_steel">Matinis plienas</string>
+    <string name="app_icon_sage_marble">Žalias marmuras</string>
+    <string name="app_icon_cobalt">Kobaltas</string>
+    <string name="app_icon_chartreuse">Gelsvai žalia</string>
+    <string name="app_icon_coral_silk">Koralų spalvos šilkas</string>
+    <string name="app_icon_tidal">Potvynis</string>
+    <string name="app_icon_violet_haze">Violetinė migla</string>
+    <string name="app_icon_rose_quartz">Rožinis kvarcas</string>
+    <string name="app_icon_lagoon">Lagūna</string>
+    <string name="app_icon_crimson">Raudonis</string>
+    <string name="app_icon_amber">Gintaras</string>
+    <string name="app_icon_frost_violet">Šalta violetinė</string>
+    <string name="app_icon_starlight">Žvaigždžių šviesa</string>
+    <string name="app_icon_marigold">Medetkos</string>
+    <string name="app_icon_fuchsia">Fuksija</string>
+    <string name="app_icon_gilded">Paauksuota</string>
+    <string name="app_icon_slate">Skalūnas</string>
+    <string name="app_icon_chromatic">Spalvota</string>
+    <string name="app_icon_soft_relief">Švelnus reljefas</string>
+    <string name="themed_app_icon">Teminė piktograma</string>
 </resources>

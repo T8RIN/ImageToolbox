@@ -25,6 +25,7 @@ import com.t8rin.imagetoolbox.app.presentation.components.functions.initOpenCV
 import com.t8rin.imagetoolbox.app.presentation.components.functions.initPdfBox
 import com.t8rin.imagetoolbox.app.presentation.components.functions.initQrScanner
 import com.t8rin.imagetoolbox.app.presentation.components.functions.injectBaseComponent
+import com.t8rin.imagetoolbox.app.presentation.components.functions.observeAppIcon
 import com.t8rin.imagetoolbox.app.presentation.components.functions.registerSecurityProviders
 import com.t8rin.imagetoolbox.app.presentation.components.functions.setupFlags
 import com.t8rin.imagetoolbox.app.presentation.components.utils.isMain
@@ -34,7 +35,7 @@ import com.t8rin.imagetoolbox.core.domain.remote.AnalyticsManager
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadManager
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
 import com.t8rin.imagetoolbox.core.resources.emoji.Emoji.initEmoji
-import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
+import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.ComposeApplication
 import com.t8rin.imagetoolbox.core.ui.widget.color_picker.ColorLibrary
 import com.t8rin.imagetoolbox.core.utils.initAppContext
@@ -56,7 +57,7 @@ class ImageToolboxApplication : ComposeApplication() {
     lateinit var colorLibrary: ColorLibrary
 
     @Inject
-    lateinit var settingsProvider: SettingsProvider
+    lateinit var settingsProvider: SettingsManager
 
     @Inject
     lateinit var downloadManager: DownloadManager
@@ -91,6 +92,7 @@ class ImageToolboxApplication : ComposeApplication() {
             initPdfBox()
             injectBaseComponent()
             initCollages()
+            observeAppIcon()
             galleryIndexScheduler.start()
 
             isSetupCompleted = true

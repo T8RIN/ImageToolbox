@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="smth_went_wrong">Quelque chose s\'est mal passé: %1$s</string>
     <string name="size">Dimension %1$s</string>
     <string name="loading">Chargement…</string>
@@ -10822,4 +10820,43 @@
     <string name="video_filter_help_motion_smear">Étirez les bords mobiles dans le sens de leur déplacement et laissez les zones immobiles nettes.</string>
     <string name="video_filter_rolling_shutter">Obturateur déroulant</string>
     <string name="video_filter_help_rolling_shutter">Mélangez progressivement les images consécutives dans le sens du balayage pour simuler un obturateur déroulant.</string>
+    <string name="app_icon">Icône de l\'application</string>
+    <string name="app_icon_signature">Signature</string>
+    <string name="app_icon_obsidian">Obsidienne</string>
+    <string name="app_icon_porcelain">Porcelaine</string>
+    <string name="app_icon_prism">Prisme</string>
+    <string name="app_icon_blueprint">Plan bleu</string>
+    <string name="app_icon_glass">Verre</string>
+    <string name="app_icon_black_marble">Marbre noir</string>
+    <string name="app_icon_lapis">Lapis-lazuli</string>
+    <string name="app_icon_pearl">Perle</string>
+    <string name="app_icon_titanium">Titane</string>
+    <string name="app_icon_champagne">Champagne</string>
+    <string name="app_icon_carbon">Carbone</string>
+    <string name="app_icon_wine_velvet">Velours lie-de-vin</string>
+    <string name="app_icon_royal_velvet">Velours royal</string>
+    <string name="app_icon_parchment">Parchemin</string>
+    <string name="app_icon_saddle">Cuir de selle</string>
+    <string name="app_icon_plum_enamel">Émail prune</string>
+    <string name="app_icon_terracotta">Terre cuite</string>
+    <string name="app_icon_frosted_steel">Acier givré</string>
+    <string name="app_icon_sage_marble">Marbre vert sauge</string>
+    <string name="app_icon_cobalt">Cobalt</string>
+    <string name="app_icon_chartreuse">Chartreuse</string>
+    <string name="app_icon_coral_silk">Soie corail</string>
+    <string name="app_icon_tidal">Marée</string>
+    <string name="app_icon_violet_haze">Brume violette</string>
+    <string name="app_icon_rose_quartz">Quartz rose</string>
+    <string name="app_icon_lagoon">Lagune</string>
+    <string name="app_icon_crimson">Cramoisi</string>
+    <string name="app_icon_amber">Ambre</string>
+    <string name="app_icon_frost_violet">Violet givré</string>
+    <string name="app_icon_starlight">Lumière des étoiles</string>
+    <string name="app_icon_marigold">Souci</string>
+    <string name="app_icon_fuchsia">Fuchsia</string>
+    <string name="app_icon_gilded">Doré</string>
+    <string name="app_icon_slate">Ardoise</string>
+    <string name="app_icon_chromatic">Chromatique</string>
+    <string name="app_icon_soft_relief">Relief doux</string>
+    <string name="themed_app_icon">Icône avec thème</string>
 </resources>

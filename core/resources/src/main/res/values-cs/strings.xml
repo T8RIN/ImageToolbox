@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="prefix">Předpona</string>
     <string name="smth_went_wrong">Něco se pokazilo: %1$s</string>
     <string name="size">Velikost %1$s</string>
@@ -10823,4 +10821,43 @@
     <string name="video_filter_help_motion_smear">Pohyblivé hrany roztáhněte podél jejich směru pohybu a ponechte nehybné oblasti ostré.</string>
     <string name="video_filter_rolling_shutter">Postupná závěrka</string>
     <string name="video_filter_help_rolling_shutter">Postupným prolnutím po sobě jdoucích snímků ve směru snímání napodobíte postupnou závěrku.</string>
+    <string name="app_icon">Ikona aplikace</string>
+    <string name="app_icon_signature">Originál</string>
+    <string name="app_icon_obsidian">Obsidián</string>
+    <string name="app_icon_porcelain">Porcelán</string>
+    <string name="app_icon_prism">Hranol</string>
+    <string name="app_icon_blueprint">Technický výkres</string>
+    <string name="app_icon_glass">Sklo</string>
+    <string name="app_icon_black_marble">Černý mramor</string>
+    <string name="app_icon_lapis">Lapis lazuli</string>
+    <string name="app_icon_pearl">Perla</string>
+    <string name="app_icon_titanium">Titan</string>
+    <string name="app_icon_champagne">Šampaňské</string>
+    <string name="app_icon_carbon">Uhlík</string>
+    <string name="app_icon_wine_velvet">Vínový samet</string>
+    <string name="app_icon_royal_velvet">Královský samet</string>
+    <string name="app_icon_parchment">Pergamen</string>
+    <string name="app_icon_saddle">Sedlová kůže</string>
+    <string name="app_icon_plum_enamel">Švestkový smalt</string>
+    <string name="app_icon_terracotta">Terakota</string>
+    <string name="app_icon_frosted_steel">Matná ocel</string>
+    <string name="app_icon_sage_marble">Šalvějově zelený mramor</string>
+    <string name="app_icon_cobalt">Kobalt</string>
+    <string name="app_icon_chartreuse">Žlutozelená</string>
+    <string name="app_icon_coral_silk">Korálové hedvábí</string>
+    <string name="app_icon_tidal">Příliv</string>
+    <string name="app_icon_violet_haze">Fialový opar</string>
+    <string name="app_icon_rose_quartz">Růženín</string>
+    <string name="app_icon_lagoon">Laguna</string>
+    <string name="app_icon_crimson">Karmínový</string>
+    <string name="app_icon_amber">Jantar</string>
+    <string name="app_icon_frost_violet">Ledově fialová</string>
+    <string name="app_icon_starlight">Světlo hvězd</string>
+    <string name="app_icon_marigold">Měsíček</string>
+    <string name="app_icon_fuchsia">Fuchsie</string>
+    <string name="app_icon_gilded">Pozlacený</string>
+    <string name="app_icon_slate">Břidlice</string>
+    <string name="app_icon_chromatic">Chromatický</string>
+    <string name="app_icon_soft_relief">Jemný reliéf</string>
+    <string name="themed_app_icon">Tematická ikona</string>
 </resources>

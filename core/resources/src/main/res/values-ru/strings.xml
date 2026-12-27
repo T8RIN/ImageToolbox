@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="smth_went_wrong">Что-то пошло не так: %1$s</string>
     <string name="size">Размер %1$s</string>
     <string name="loading">Загрузка…</string>
@@ -10823,4 +10821,43 @@
     <string name="video_filter_help_motion_smear">Смазывает края объектов по направлению движения, сохраняя резкость неподвижных участков.</string>
     <string name="video_filter_rolling_shutter">Построчное считывание</string>
     <string name="video_filter_help_rolling_shutter">Плавно смешивает два соседних кадра вдоль направления считывания матрицы.</string>
+    <string name="app_icon">Иконка приложения</string>
+    <string name="app_icon_signature">Фирменная</string>
+    <string name="app_icon_obsidian">Обсидиан</string>
+    <string name="app_icon_porcelain">Фарфор</string>
+    <string name="app_icon_prism">Призма</string>
+    <string name="app_icon_blueprint">Чертёж</string>
+    <string name="app_icon_glass">Стекло</string>
+    <string name="app_icon_black_marble">Чёрный мрамор</string>
+    <string name="app_icon_lapis">Лазурит</string>
+    <string name="app_icon_pearl">Жемчуг</string>
+    <string name="app_icon_titanium">Титан</string>
+    <string name="app_icon_champagne">Шампанское</string>
+    <string name="app_icon_carbon">Карбон</string>
+    <string name="app_icon_wine_velvet">Винный бархат</string>
+    <string name="app_icon_royal_velvet">Королевский бархат</string>
+    <string name="app_icon_parchment">Пергамент</string>
+    <string name="app_icon_saddle">Кожа</string>
+    <string name="app_icon_plum_enamel">Сливовая эмаль</string>
+    <string name="app_icon_terracotta">Терракота</string>
+    <string name="app_icon_frosted_steel">Матовая сталь</string>
+    <string name="app_icon_sage_marble">Зелёный мрамор</string>
+    <string name="app_icon_cobalt">Кобальт</string>
+    <string name="app_icon_chartreuse">Шартрез</string>
+    <string name="app_icon_coral_silk">Коралловый шёлк</string>
+    <string name="app_icon_tidal">Прилив</string>
+    <string name="app_icon_violet_haze">Фиолетовая дымка</string>
+    <string name="app_icon_rose_quartz">Розовый кварц</string>
+    <string name="app_icon_lagoon">Лагуна</string>
+    <string name="app_icon_crimson">Багрянец</string>
+    <string name="app_icon_amber">Янтарь</string>
+    <string name="app_icon_frost_violet">Морозный фиолетовый</string>
+    <string name="app_icon_starlight">Звёздный свет</string>
+    <string name="app_icon_marigold">Бархатцы</string>
+    <string name="app_icon_fuchsia">Фуксия</string>
+    <string name="app_icon_gilded">Позолота</string>
+    <string name="app_icon_slate">Сланец</string>
+    <string name="app_icon_chromatic">Хроматическая</string>
+    <string name="app_icon_soft_relief">Мягкий рельеф</string>
+    <string name="themed_app_icon">Тематическая иконка</string>
 </resources>

@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="size">Größe %1$s</string>
     <string name="height">Höhe %1$s</string>
     <string name="quality">Qualität</string>
@@ -10821,4 +10819,43 @@
     <string name="video_filter_help_motion_smear">Dehnen Sie bewegliche Kanten entlang ihrer Bewegungsrichtung und lassen Sie unbewegte Bereiche scharf.</string>
     <string name="video_filter_rolling_shutter">Rolling Shutter</string>
     <string name="video_filter_help_rolling_shutter">Mischen Sie aufeinanderfolgende Bilder schrittweise entlang der Scanrichtung, um einen Rolling Shutter zu simulieren.</string>
+    <string name="app_icon">App-Symbol</string>
+    <string name="app_icon_signature">Original</string>
+    <string name="app_icon_obsidian">Obsidian</string>
+    <string name="app_icon_porcelain">Porzellan</string>
+    <string name="app_icon_prism">Prisma</string>
+    <string name="app_icon_blueprint">Blaupause</string>
+    <string name="app_icon_glass">Glas</string>
+    <string name="app_icon_black_marble">Schwarzer Marmor</string>
+    <string name="app_icon_lapis">Lapislazuli</string>
+    <string name="app_icon_pearl">Perle</string>
+    <string name="app_icon_titanium">Titan</string>
+    <string name="app_icon_champagne">Champagner</string>
+    <string name="app_icon_carbon">Carbon</string>
+    <string name="app_icon_wine_velvet">Weinroter Samt</string>
+    <string name="app_icon_royal_velvet">Königlicher Samt</string>
+    <string name="app_icon_parchment">Pergament</string>
+    <string name="app_icon_saddle">Sattelleder</string>
+    <string name="app_icon_plum_enamel">Pflaumenfarbene Emaille</string>
+    <string name="app_icon_terracotta">Terrakotta</string>
+    <string name="app_icon_frosted_steel">Mattierter Stahl</string>
+    <string name="app_icon_sage_marble">Salbeigrüner Marmor</string>
+    <string name="app_icon_cobalt">Kobalt</string>
+    <string name="app_icon_chartreuse">Gelbgrün</string>
+    <string name="app_icon_coral_silk">Korallenrote Seide</string>
+    <string name="app_icon_tidal">Gezeiten</string>
+    <string name="app_icon_violet_haze">Violetter Dunst</string>
+    <string name="app_icon_rose_quartz">Rosenquarz</string>
+    <string name="app_icon_lagoon">Lagune</string>
+    <string name="app_icon_crimson">Karmesinrot</string>
+    <string name="app_icon_amber">Bernstein</string>
+    <string name="app_icon_frost_violet">Frostviolett</string>
+    <string name="app_icon_starlight">Sternenlicht</string>
+    <string name="app_icon_marigold">Ringelblume</string>
+    <string name="app_icon_fuchsia">Fuchsie</string>
+    <string name="app_icon_gilded">Vergoldet</string>
+    <string name="app_icon_slate">Schiefer</string>
+    <string name="app_icon_chromatic">Chromatisch</string>
+    <string name="app_icon_soft_relief">Sanftes Relief</string>
+    <string name="themed_app_icon">Symbol im Systemdesign</string>
 </resources>

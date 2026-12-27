@@ -524,6 +524,12 @@ sealed class Setting(
     )
 
     @Serializable
+    data object AppIcon : Setting(
+        title = R.string.app_icon,
+        subtitle = null
+    )
+
+    @Serializable
     data object DragHandleWidth : Setting(
         title = R.string.drag_handle_width,
         subtitle = null

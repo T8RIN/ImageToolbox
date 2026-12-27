@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="loading">লোড হচ্ছে…</string>
     <string name="image_too_large_preview">ছবিটি প্রিভিউ করার জন্য খুব বড়, তবে সেভ করার চেষ্টা করা হবে।</string>
     <string name="pick_image">শুরু করার জন্য ছবি বেছে নিন</string>
@@ -10821,4 +10819,43 @@
     <string name="video_filter_help_motion_smear">চলমান প্রান্তগুলোকে গতির দিকে টেনে লম্বা করুন আর স্থির অংশগুলো স্পষ্ট রাখুন।</string>
     <string name="video_filter_rolling_shutter">রোলিং শাটার</string>
     <string name="video_filter_help_rolling_shutter">রোলিং শাটারের প্রভাব পেতে স্ক্যানের দিকে পরপর ফ্রেমগুলো ধীরে ধীরে মেশান।</string>
+    <string name="app_icon">অ্যাপ আইকন</string>
+    <string name="app_icon_signature">মূল নকশা</string>
+    <string name="app_icon_obsidian">অবসিডিয়ান</string>
+    <string name="app_icon_porcelain">চীনামাটি</string>
+    <string name="app_icon_prism">প্রিজম</string>
+    <string name="app_icon_blueprint">ব্লুপ্রিন্ট</string>
+    <string name="app_icon_glass">কাচ</string>
+    <string name="app_icon_black_marble">কালো মার্বেল</string>
+    <string name="app_icon_lapis">ল্যাপিস লাজুলি</string>
+    <string name="app_icon_pearl">মুক্তা</string>
+    <string name="app_icon_titanium">টাইটানিয়াম</string>
+    <string name="app_icon_champagne">শ্যাম্পেন</string>
+    <string name="app_icon_carbon">কার্বন</string>
+    <string name="app_icon_wine_velvet">ওয়াইন রঙের মখমল</string>
+    <string name="app_icon_royal_velvet">রাজকীয় মখমল</string>
+    <string name="app_icon_parchment">পার্চমেন্ট</string>
+    <string name="app_icon_saddle">জিনের চামড়া</string>
+    <string name="app_icon_plum_enamel">প্লাম রঙের এনামেল</string>
+    <string name="app_icon_terracotta">পোড়ামাটি</string>
+    <string name="app_icon_frosted_steel">ম্যাট ইস্পাত</string>
+    <string name="app_icon_sage_marble">হালকা সবুজ মার্বেল</string>
+    <string name="app_icon_cobalt">কোবাল্ট</string>
+    <string name="app_icon_chartreuse">হলদে সবুজ</string>
+    <string name="app_icon_coral_silk">প্রবাল রঙের রেশম</string>
+    <string name="app_icon_tidal">জোয়ার</string>
+    <string name="app_icon_violet_haze">বেগুনি কুয়াশা</string>
+    <string name="app_icon_rose_quartz">রোজ কোয়ার্টজ</string>
+    <string name="app_icon_lagoon">লেগুন</string>
+    <string name="app_icon_crimson">ক্রিমসন</string>
+    <string name="app_icon_amber">অ্যাম্বার</string>
+    <string name="app_icon_frost_violet">বরফশীতল বেগুনি</string>
+    <string name="app_icon_starlight">তারার আলো</string>
+    <string name="app_icon_marigold">গাঁদা</string>
+    <string name="app_icon_fuchsia">ফুশিয়া</string>
+    <string name="app_icon_gilded">সোনালি</string>
+    <string name="app_icon_slate">স্লেট পাথর</string>
+    <string name="app_icon_chromatic">বর্ণময়</string>
+    <string name="app_icon_soft_relief">হালকা উঁচু নকশা</string>
+    <string name="themed_app_icon">থিমযুক্ত আইকন</string>
 </resources>

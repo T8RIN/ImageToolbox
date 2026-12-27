@@ -186,6 +186,10 @@ androidComponents {
             .firstOrNull { it.isFile && it.canExecute() }
     }
 
+    onVariants { variant ->
+        variant.sources.manifests.addStaticManifestFile("src/main/AppIconsManifest.xml")
+    }
+
     onVariants(selector().withBuildType("release")) { variant ->
         variant.packaging.jniLibs.keepDebugSymbols.set(emptySet())
         val buildToolsVersion = android.buildToolsVersion

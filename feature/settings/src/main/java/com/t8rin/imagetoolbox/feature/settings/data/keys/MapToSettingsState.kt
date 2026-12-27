@@ -29,6 +29,7 @@ import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
 import com.t8rin.imagetoolbox.core.domain.model.ColorModel
 import com.t8rin.imagetoolbox.core.domain.model.DomainAspectRatio
 import com.t8rin.imagetoolbox.core.domain.model.SystemBarsVisibility
+import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
 import com.t8rin.imagetoolbox.core.settings.domain.model.CacheAutoClearInterval
 import com.t8rin.imagetoolbox.core.settings.domain.model.ColorHarmonizer
 import com.t8rin.imagetoolbox.core.settings.domain.model.CopyToClipboardMode
@@ -179,6 +180,8 @@ internal fun Preferences.toSettingsState(
     useRandomEmojis = this[USE_RANDOM_EMOJIS] ?: default.useRandomEmojis,
     useAnimatedEmojis = this[USE_ANIMATED_EMOJIS] ?: default.useAnimatedEmojis,
     iconShape = (this[ICON_SHAPE] ?: default.iconShape)?.takeIf { it >= 0 },
+    appIcon = AppIcon.fromName(this[APP_ICON]) ?: default.appIcon,
+    useThemedAppIcon = this[USE_THEMED_APP_ICON] ?: default.useThemedAppIcon,
     useEmojiAsPrimaryColor = this[USE_EMOJI_AS_PRIMARY_COLOR]
         ?: default.useEmojiAsPrimaryColor,
     dragHandleWidth = this[DRAG_HANDLE_WIDTH] ?: default.dragHandleWidth,

@@ -208,6 +208,13 @@ internal fun ThemeEditorControls(
                     onValueChange = { component.update { copy(iconShape = it) } },
                     shape = ShapeDefaults.center
                 )
+                AppIconSettingItem(
+                    onValueChange = { component.update { copy(appIcon = it) } },
+                    onToggleUseThemedAppIcon = {
+                        component.update { copy(useThemedAppIcon = !useThemedAppIcon) }
+                    },
+                    shape = ShapeDefaults.center
+                )
                 SwitchTypeSettingItem(
                     onValueChange = { component.update { copy(switchType = it) } },
                     shape = ShapeDefaults.center

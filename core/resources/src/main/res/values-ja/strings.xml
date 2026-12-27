@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">問題が発生しました: %1$s</string>
     <string name="check_source_code_sub">最新のアップデートを入手し、問題を議論するなど</string>
     <string name="color_red">赤</string>
@@ -10820,4 +10818,43 @@
     <string name="video_filter_help_motion_smear">移動するエッジを進行方向に沿って伸ばし、静止領域をシャープなままにします。</string>
     <string name="video_filter_rolling_shutter">ローリングシャッター</string>
     <string name="video_filter_help_rolling_shutter">連続したフレームをスキャン方向に沿って徐々にブレンドして、ローリング シャッターをシミュレートします。</string>
+    <string name="app_icon">アプリアイコン</string>
+    <string name="app_icon_signature">オリジナル</string>
+    <string name="app_icon_obsidian">黒曜石</string>
+    <string name="app_icon_porcelain">磁器</string>
+    <string name="app_icon_prism">プリズム</string>
+    <string name="app_icon_blueprint">青写真</string>
+    <string name="app_icon_glass">ガラス</string>
+    <string name="app_icon_black_marble">黒い大理石</string>
+    <string name="app_icon_lapis">ラピスラズリ</string>
+    <string name="app_icon_pearl">パール</string>
+    <string name="app_icon_titanium">チタン</string>
+    <string name="app_icon_champagne">シャンパン</string>
+    <string name="app_icon_carbon">カーボン</string>
+    <string name="app_icon_wine_velvet">ワインベルベット</string>
+    <string name="app_icon_royal_velvet">ロイヤルベルベット</string>
+    <string name="app_icon_parchment">羊皮紙</string>
+    <string name="app_icon_saddle">サドルレザー</string>
+    <string name="app_icon_plum_enamel">プラムエナメル</string>
+    <string name="app_icon_terracotta">テラコッタ</string>
+    <string name="app_icon_frosted_steel">フロストスチール</string>
+    <string name="app_icon_sage_marble">セージグリーンの大理石</string>
+    <string name="app_icon_cobalt">コバルト</string>
+    <string name="app_icon_chartreuse">シャルトルーズ</string>
+    <string name="app_icon_coral_silk">コーラルシルク</string>
+    <string name="app_icon_tidal">潮汐</string>
+    <string name="app_icon_violet_haze">バイオレットヘイズ</string>
+    <string name="app_icon_rose_quartz">ローズクォーツ</string>
+    <string name="app_icon_lagoon">ラグーン</string>
+    <string name="app_icon_crimson">クリムゾン</string>
+    <string name="app_icon_amber">アンバー</string>
+    <string name="app_icon_frost_violet">フロストバイオレット</string>
+    <string name="app_icon_starlight">スターライト</string>
+    <string name="app_icon_marigold">マリーゴールド</string>
+    <string name="app_icon_fuchsia">フクシア</string>
+    <string name="app_icon_gilded">金メッキ</string>
+    <string name="app_icon_slate">スレート</string>
+    <string name="app_icon_chromatic">クロマチック</string>
+    <string name="app_icon_soft_relief">繊細な浮き彫り</string>
+    <string name="themed_app_icon">テーマに合わせたアイコン</string>
 </resources>

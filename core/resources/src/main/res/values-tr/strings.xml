@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">Bir şeyler ters gitti: %1$s</string>
     <string name="size">Boyut: %1$s</string>
     <string name="loading">Yükleniyor…</string>
@@ -10821,4 +10819,43 @@
     <string name="video_filter_help_motion_smear">Hareketli kenarları hareket yönleri boyunca uzatın ve sabit alanları keskin bırakın.</string>
     <string name="video_filter_rolling_shutter">Kayan deklanşör</string>
     <string name="video_filter_help_rolling_shutter">Kayan deklanşör etkisi için ardışık kareleri tarama yönünde kademeli olarak karıştırın.</string>
+    <string name="app_icon">Uygulama simgesi</string>
+    <string name="app_icon_signature">Özgün</string>
+    <string name="app_icon_obsidian">Obsidyen</string>
+    <string name="app_icon_porcelain">Porselen</string>
+    <string name="app_icon_prism">Prizma</string>
+    <string name="app_icon_blueprint">Teknik çizim</string>
+    <string name="app_icon_glass">Cam</string>
+    <string name="app_icon_black_marble">Siyah mermer</string>
+    <string name="app_icon_lapis">Lapis lazuli</string>
+    <string name="app_icon_pearl">İnci</string>
+    <string name="app_icon_titanium">Titanyum</string>
+    <string name="app_icon_champagne">Şampanya</string>
+    <string name="app_icon_carbon">Karbon</string>
+    <string name="app_icon_wine_velvet">Bordo kadife</string>
+    <string name="app_icon_royal_velvet">Kraliyet kadifesi</string>
+    <string name="app_icon_parchment">Parşömen</string>
+    <string name="app_icon_saddle">Eyer derisi</string>
+    <string name="app_icon_plum_enamel">Erik rengi mine</string>
+    <string name="app_icon_terracotta">Pişmiş toprak</string>
+    <string name="app_icon_frosted_steel">Buzlu çelik</string>
+    <string name="app_icon_sage_marble">Adaçayı yeşili mermer</string>
+    <string name="app_icon_cobalt">Kobalt</string>
+    <string name="app_icon_chartreuse">Sarı yeşil</string>
+    <string name="app_icon_coral_silk">Mercan ipeği</string>
+    <string name="app_icon_tidal">Gelgit</string>
+    <string name="app_icon_violet_haze">Mor pus</string>
+    <string name="app_icon_rose_quartz">Pembe kuvars</string>
+    <string name="app_icon_lagoon">Lagün</string>
+    <string name="app_icon_crimson">Kızıl</string>
+    <string name="app_icon_amber">Kehribar</string>
+    <string name="app_icon_frost_violet">Buzlu mor</string>
+    <string name="app_icon_starlight">Yıldız ışığı</string>
+    <string name="app_icon_marigold">Kadife çiçeği</string>
+    <string name="app_icon_fuchsia">Fuşya</string>
+    <string name="app_icon_gilded">Yaldızlı</string>
+    <string name="app_icon_slate">Arduvaz</string>
+    <string name="app_icon_chromatic">Kromatik</string>
+    <string name="app_icon_soft_relief">Yumuşak kabartma</string>
+    <string name="themed_app_icon">Temalı simge</string>
 </resources>

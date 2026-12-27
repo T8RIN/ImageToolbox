@@ -13,9 +13,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="size">Formaat %1$s</string>
     <string name="loading">Laden…</string>
     <string name="pick_image">Kies afbeelding om te starten</string>
@@ -10821,4 +10819,43 @@
     <string name="video_filter_help_motion_smear">Rek bewegende randen uit in de bewegingsrichting en houd stilstaande gebieden scherp.</string>
     <string name="video_filter_rolling_shutter">Rolling shutter</string>
     <string name="video_filter_help_rolling_shutter">Meng opeenvolgende frames geleidelijk in de scanrichting om het effect van een rolling shutter na te bootsen.</string>
+    <string name="app_icon">App-pictogram</string>
+    <string name="app_icon_signature">Origineel</string>
+    <string name="app_icon_obsidian">Obsidiaan</string>
+    <string name="app_icon_porcelain">Porselein</string>
+    <string name="app_icon_prism">Prisma</string>
+    <string name="app_icon_blueprint">Blauwdruk</string>
+    <string name="app_icon_glass">Glas</string>
+    <string name="app_icon_black_marble">Zwart marmer</string>
+    <string name="app_icon_lapis">Lapis lazuli</string>
+    <string name="app_icon_pearl">Parel</string>
+    <string name="app_icon_titanium">Titanium</string>
+    <string name="app_icon_champagne">Champagne</string>
+    <string name="app_icon_carbon">Koolstof</string>
+    <string name="app_icon_wine_velvet">Wijnrood fluweel</string>
+    <string name="app_icon_royal_velvet">Koninklijk fluweel</string>
+    <string name="app_icon_parchment">Perkament</string>
+    <string name="app_icon_saddle">Leer</string>
+    <string name="app_icon_plum_enamel">Pruimkleurig emaille</string>
+    <string name="app_icon_terracotta">Terracotta</string>
+    <string name="app_icon_frosted_steel">Mat staal</string>
+    <string name="app_icon_sage_marble">Groen marmer</string>
+    <string name="app_icon_cobalt">Kobalt</string>
+    <string name="app_icon_chartreuse">Chartreuse</string>
+    <string name="app_icon_coral_silk">Koraalkleurige zijde</string>
+    <string name="app_icon_tidal">Getij</string>
+    <string name="app_icon_violet_haze">Violette waas</string>
+    <string name="app_icon_rose_quartz">Rozenkwarts</string>
+    <string name="app_icon_lagoon">Lagune</string>
+    <string name="app_icon_crimson">Karmozijnrood</string>
+    <string name="app_icon_amber">Barnsteen</string>
+    <string name="app_icon_frost_violet">IJsviolet</string>
+    <string name="app_icon_starlight">Sterrenlicht</string>
+    <string name="app_icon_marigold">Goudsbloem</string>
+    <string name="app_icon_fuchsia">Fuchsia</string>
+    <string name="app_icon_gilded">Verguld</string>
+    <string name="app_icon_slate">Leisteen</string>
+    <string name="app_icon_chromatic">Chromatisch</string>
+    <string name="app_icon_soft_relief">Zacht reliëf</string>
+    <string name="themed_app_icon">Pictogram met thema</string>
 </resources>

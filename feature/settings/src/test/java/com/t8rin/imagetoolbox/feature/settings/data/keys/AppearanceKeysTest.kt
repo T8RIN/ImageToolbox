@@ -20,16 +20,54 @@ package com.t8rin.imagetoolbox.feature.settings.data.keys
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import com.t8rin.imagetoolbox.core.domain.json.JsonParser
 import com.t8rin.imagetoolbox.core.domain.model.SystemBarsVisibility
+import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
 import com.t8rin.imagetoolbox.core.settings.domain.model.NightMode
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.feature.settings.domain.model.AppAppearance
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.lang.reflect.Type
 
 class AppearanceKeysTest {
+    private val jsonParser = object : JsonParser {
+        override fun <T> toJson(obj: T, type: Type): String? = null
+
+        override fun <T> fromJson(json: String, type: Type): T? = null
+    }
+
+    @Test
+    fun savedThemeRestoresTheAppIconByName() {
+        val preferences = mutablePreferencesOf()
+        val defaults = SettingsState.Default
+        val legacy = preferences.toSettingsState(defaults, jsonParser)
+        assertEquals(AppIcon.Default, legacy.appIcon)
+        assertFalse(legacy.useThemedAppIcon)
+
+        preferences[APP_ICON] = "unknown"
+        assertEquals(
+            AppIcon.Default,
+            preferences.toSettingsState(defaults, jsonParser).appIcon
+        )
+
+        AppIcon.entries.forEach { icon ->
+            val appearance = AppAppearance.from(
+                defaults.copy(
+                    appIcon = icon,
+                    useThemedAppIcon = true
+                )
+            )
+            AppearanceKeys.write(preferences, appearance, jsonParser)
+
+            assertEquals(icon.name, preferences[APP_ICON])
+            val restored = preferences.toSettingsState(defaults, jsonParser)
+            assertEquals(icon, restored.appIcon)
+            assertTrue(restored.useThemedAppIcon)
+        }
+    }
+
     @Test
     fun applyingThemePreservesOtherPreferences() {
         val existing = mutablePreferencesOf(
@@ -51,11 +89,6 @@ class AppearanceKeysTest {
             useRandomEmojis = true,
             useAnimatedEmojis = false
         )
-        val jsonParser = object : JsonParser {
-            override fun <T> toJson(obj: T, type: Type): String? = null
-
-            override fun <T> fromJson(json: String, type: Type): T? = null
-        }
 
         AppearanceKeys.write(existing, appearance, jsonParser)
 

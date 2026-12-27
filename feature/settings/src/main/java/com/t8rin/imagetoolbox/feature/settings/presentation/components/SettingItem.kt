@@ -576,6 +576,13 @@ internal fun SettingItem(
                 )
             }
 
+            Setting.AppIcon -> {
+                AppIconSettingItem(
+                    onValueChange = component::setAppIcon,
+                    onToggleUseThemedAppIcon = component::toggleUseThemedAppIcon
+                )
+            }
+
             Setting.DragHandleWidth -> {
                 DragHandleWidthSettingItem(onValueChange = component::setDragHandleWidth)
             }

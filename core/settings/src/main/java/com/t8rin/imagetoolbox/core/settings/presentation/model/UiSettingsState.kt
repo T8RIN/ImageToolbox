@@ -59,6 +59,7 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.emoji.Emoji
 import com.t8rin.imagetoolbox.core.resources.emoji.Emoji.initEmoji
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
+import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
 import com.t8rin.imagetoolbox.core.settings.domain.model.CacheAutoClearInterval
 import com.t8rin.imagetoolbox.core.settings.domain.model.ColorHarmonizer
 import com.t8rin.imagetoolbox.core.settings.domain.model.CopyToClipboardMode
@@ -169,6 +170,8 @@ data class UiSettingsState(
     val useRandomEmojis: Boolean,
     val useAnimatedEmojis: Boolean,
     val iconShape: IconShape?,
+    val appIcon: AppIcon,
+    val useThemedAppIcon: Boolean,
     val useEmojiAsPrimaryColor: Boolean,
     val dragHandleWidth: Dp,
     val confettiType: Int,
@@ -492,6 +495,8 @@ fun SettingsState.toUiState(
                 useRandomEmojis = useRandomEmojis,
                 useAnimatedEmojis = useAnimatedEmojis,
                 iconShape = iconShape,
+                appIcon = appIcon,
+                useThemedAppIcon = useThemedAppIcon,
                 useEmojiAsPrimaryColor = useEmojiAsPrimaryColor,
                 dragHandleWidth = dragHandleWidth,
                 confettiType = confettiType,

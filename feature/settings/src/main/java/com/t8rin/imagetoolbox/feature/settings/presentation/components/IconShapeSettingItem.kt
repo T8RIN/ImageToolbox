@@ -67,7 +67,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 fun IconShapeSettingItem(
     value: Int?,
     onValueChange: (Int) -> Unit,
-    shape: Shape = ShapeDefaults.bottom,
+    shape: Shape = ShapeDefaults.center,
     modifier: Modifier = Modifier.padding(horizontal = 8.dp)
 ) {
     var showPickerSheet by rememberSaveable { mutableStateOf(false) }

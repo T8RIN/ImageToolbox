@@ -50,6 +50,7 @@ import com.t8rin.imagetoolbox.core.domain.utils.smartJob
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
+import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
 import com.t8rin.imagetoolbox.core.settings.domain.model.BackupProgress
 import com.t8rin.imagetoolbox.core.settings.domain.model.CacheAutoClearInterval
 import com.t8rin.imagetoolbox.core.settings.domain.model.ColorHarmonizer
@@ -559,6 +560,10 @@ class SettingsComponent @AssistedInject internal constructor(
     fun toggleUseAnimatedEmojis() = settingsScope { toggleUseAnimatedEmojis() }
 
     fun setIconShape(iconShape: Int) = settingsScope { setIconShape(iconShape) }
+
+    fun setAppIcon(appIcon: AppIcon) = settingsScope { setAppIcon(appIcon) }
+
+    fun toggleUseThemedAppIcon() = settingsScope { toggleUseThemedAppIcon() }
 
     fun setDragHandleWidth(width: Int) = settingsScope { setDragHandleWidth(width) }
 

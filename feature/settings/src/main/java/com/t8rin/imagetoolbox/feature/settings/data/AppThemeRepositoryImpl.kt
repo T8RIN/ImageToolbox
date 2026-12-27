@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.settings.data
 
 import android.content.ClipData
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import androidx.core.net.toUri
@@ -38,6 +39,7 @@ import com.t8rin.imagetoolbox.core.resources.emoji.Emoji
 import com.t8rin.imagetoolbox.core.resources.emoji.Emoji.initEmoji
 import com.t8rin.imagetoolbox.core.settings.domain.model.DomainFontFamily
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
+import com.t8rin.imagetoolbox.core.ui.utils.helper.AppActivityClass
 import com.t8rin.imagetoolbox.feature.settings.data.keys.AppearanceKeys
 import com.t8rin.imagetoolbox.feature.settings.data.keys.toSettingsState
 import com.t8rin.imagetoolbox.feature.settings.domain.AppBackgroundPreferences
@@ -171,9 +173,10 @@ internal class AppThemeRepositoryImpl @Inject constructor(
         }
         val chooser = Intent.createChooser(send, context.getString(R.string.share)).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            context.packageManager.getLaunchIntentForPackage(context.packageName)?.component?.let {
-                putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(it))
-            }
+            putExtra(
+                Intent.EXTRA_EXCLUDE_COMPONENTS,
+                arrayOf(ComponentName(context, AppActivityClass))
+            )
         }
         context.startActivity(chooser)
     }

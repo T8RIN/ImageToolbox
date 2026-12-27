@@ -193,33 +193,45 @@ internal fun AppThemePreview(
             }
         }
 
-        if (emoji != null) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(4.dp)
-                    .size(18.dp)
-                    .background(card, controlShape),
-                contentAlignment = Alignment.Center
-            ) {
-                if (useRandomEmojis) {
-                    Icon(
-                        imageVector = Icons.Rounded.Casino,
-                        contentDescription = null,
-                        modifier = Modifier.size(12.dp),
-                        tint = textColor
-                    )
-                } else {
-                    EmojiItem(
-                        emoji = emoji.toString(),
-                        animatedEmoji = emoji.takeIf { appearance.useAnimatedEmojis }
-                            ?.let(Emoji::animatedIconFor)
-                            ?.toString(),
-                        fontSize = 0.sp,
-                        shape = controlShape,
-                        animateEmojiChange = false,
-                        shimmerEnabled = false
-                    )
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            AppIconPreview(
+                icon = appearance.appIcon,
+                size = 18.dp,
+                shape = controlShape,
+                themed = appearance.useThemedAppIcon
+            )
+
+            if (emoji != null) {
+                Box(
+                    modifier = Modifier
+                        .size(18.dp)
+                        .background(card, controlShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (useRandomEmojis) {
+                        Icon(
+                            imageVector = Icons.Rounded.Casino,
+                            contentDescription = null,
+                            modifier = Modifier.size(12.dp),
+                            tint = textColor
+                        )
+                    } else {
+                        EmojiItem(
+                            emoji = emoji.toString(),
+                            animatedEmoji = emoji.takeIf { appearance.useAnimatedEmojis }
+                                ?.let(Emoji::animatedIconFor)
+                                ?.toString(),
+                            fontSize = 0.sp,
+                            shape = controlShape,
+                            animateEmojiChange = false,
+                            shimmerEnabled = false
+                        )
+                    }
                 }
             }
         }

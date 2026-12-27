@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.settings.domain.model
 
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
+import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
 import com.t8rin.imagetoolbox.core.settings.domain.model.DomainFontFamily
 import com.t8rin.imagetoolbox.core.settings.domain.model.NightMode
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
@@ -44,6 +45,8 @@ internal data class AppAppearance(
     val fontScale: Float?,
     val borderWidth: Float,
     val iconShape: Int?,
+    val appIcon: AppIcon,
+    val useThemedAppIcon: Boolean,
     val switchType: SwitchType,
     val sliderType: SliderType,
     val drawContainerShadows: Boolean,
@@ -77,6 +80,8 @@ internal data class AppAppearance(
         fontScale = fontScale,
         borderWidth = borderWidth,
         iconShape = iconShape,
+        appIcon = appIcon,
+        useThemedAppIcon = useThemedAppIcon,
         switchType = switchType,
         sliderType = sliderType,
         drawContainerShadows = drawContainerShadows,
@@ -109,6 +114,8 @@ internal data class AppAppearance(
                 fontScale = fontScale,
                 borderWidth = borderWidth,
                 iconShape = iconShape,
+                appIcon = appIcon,
+                useThemedAppIcon = useThemedAppIcon,
                 switchType = switchType,
                 sliderType = sliderType,
                 drawContainerShadows = drawContainerShadows,
