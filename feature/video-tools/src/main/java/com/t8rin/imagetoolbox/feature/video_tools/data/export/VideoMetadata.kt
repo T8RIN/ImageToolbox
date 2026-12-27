@@ -42,40 +42,75 @@ internal fun VideoParams.Metadata.writeMetadata(output: File) {
     if (tags.isEmpty()) return
 
     RandomAccessFile(output, "rw").use { file ->
-        val moov = checkNotNull(file.findBox(Mp4Box.TYPE_moov, file.length()))
-        val udta = file.findBox(Mp4Box.TYPE_udta, moov.end)
+        val moov = checkNotNull(
+            file.findBox(
+                type = Mp4Box.TYPE_moov,
+                end = file.length()
+            )
+        )
+        val udta = file.findBox(
+            type = Mp4Box.TYPE_udta,
+            end = moov.end
+        )
         val bytes = ByteArrayOutputStream()
         DataOutputStream(bytes).use { data ->
-            if (udta == null) data.box("udta") { writeTags(tags) }
+            if (udta == null) data.box(
+                type = "udta",
+                block = { writeTags(tags) }
+            )
             else data.writeTags(tags)
         }
-        file.insert(udta?.end ?: moov.end, bytes.toByteArray())
-        file.extend(moov, bytes.size())
-        if (udta != null) file.extend(udta, bytes.size())
+        file.insert(
+            offset = udta?.end ?: moov.end,
+            data = bytes.toByteArray()
+        )
+        file.extend(
+            box = moov,
+            count = bytes.size()
+        )
+        if (udta != null) file.extend(
+            box = udta,
+            count = bytes.size()
+        )
     }
 }
 
 private fun DataOutputStream.writeTags(tags: Map<String, String>) {
-    box("meta") {
-        writeInt(0)
-        box("hdlr") {
-            writeLong(0)
-            writeBytes("mdirappl")
-            writeLong(0)
-            writeByte(0)
-        }
-        box("ilst") {
-            tags.forEach { [key, value] ->
-                box(key) {
-                    box("data") {
-                        writeInt(1)
-                        writeInt(0)
-                        write(value.encodeToByteArray())
+    box(
+        type = "meta",
+        block = {
+            writeInt(0)
+            box(
+                type = "hdlr",
+                block = {
+                    writeLong(0)
+                    writeBytes("mdirappl")
+                    writeLong(0)
+                    writeByte(0)
+                }
+            )
+            box(
+                type = "ilst",
+                block = {
+                    tags.forEach { [key, value] ->
+                        box(
+                            type = key,
+                            block = {
+                                box(
+                                    type = "data",
+                                    block = {
+                                        writeInt(1)
+                                        writeInt(0)
+                                        write(value.encodeToByteArray())
+                                    }
+                                )
+                            }
+                        )
                     }
                 }
-            }
+            )
         }
-    }
+    )
 }
 
 internal fun DataOutputStream.box(type: String, block: DataOutputStream.() -> Unit) {
@@ -97,7 +132,10 @@ internal fun RandomAccessFile.findBox(type: Int, end: Long): Box? {
         val name = readInt()
         val length = if (size == 1L) readLong() else size
         check(length in Mp4Box.HEADER_SIZE..end - start)
-        if (name == type) return Box(start, length)
+        if (name == type) return Box(
+            start = start,
+            size = length
+        )
         seek(start + length)
     }
     return null

@@ -149,7 +149,10 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
             width = size,
             onFrame = { _, frame -> bitmap = frame }
         )
-        val file = videoManager.cacheFrame(bitmap ?: return null, format)
+        val file = videoManager.cacheFrame(
+            image = bitmap ?: return null,
+            format = format
+        )
         previews.put(uri, file)?.let(videoManager::releasePreview)
         return file.toUri().toString()
     }
@@ -172,7 +175,11 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
     private var loadingJob: Job? by smartJob()
     private var extraJob: Job? by smartJob()
 
-    internal val output get() = params.output(imageInfo.imageFormat, info)
+    internal val output
+        get() = params.output(
+            imageFormat = imageInfo.imageFormat,
+            info = info
+        )
     val extraDataType: ExtraDataType? get() = output.type
     open val saveMultiple: Boolean get() = uris.size > 1
     protected open val requests: List<List<Uri>> get() = uris.map(::listOf)
@@ -217,7 +224,10 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
         if (initialParams is VideoParams.MotionPhoto) {
             val [file, motionPhoto] = videoManager.motionVideo(uri.toString())
             prepared[uri] = file
-            return videoManager.inspect(file.toUri().toString(), animation = false)
+            return videoManager.inspect(
+                uri = file.toUri().toString(),
+                animation = false
+            )
                 .copy(motionPhoto = motionPhoto)
         }
         if (initialParams.input == VideoParams.Input.VideoOrImage) {
@@ -239,7 +249,11 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
         if (!source.isHdr || !source.canPreview) return source
 
         val file = runSuspendCatching {
-            videoManager.prepareForEditing(uri.toString(), source, initialParams)
+            videoManager.prepareForEditing(
+                uri = uri.toString(),
+                info = source,
+                params = initialParams
+            )
         }.getOrElse {
             if (!initialParams.allowWithoutPreview) throw it
             return source.copy(canPreview = false)
@@ -280,7 +294,10 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
             var skippedSilent = false
             pending.forEach { uri ->
                 runSuspendCatching {
-                    val source = loadSource(uri, animation)
+                    val source = loadSource(
+                        uri = uri,
+                        animation = animation
+                    )
                     if (source == null) skippedSilent = true
                     else sources[uri] = source
                 }.onFailure {
@@ -306,7 +323,12 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
                 uris.forEach { uri ->
                     if (preview(uri) != null || sources[uri]?.canPreview != true) return@forEach
                     runSuspendCatching {
-                        cacheFrame(uri, 0, 240, ImageFormat.Jpg)
+                        cacheFrame(
+                            uri = uri,
+                            positionMs = 0,
+                            size = 240,
+                            format = ImageFormat.Jpg
+                        )
                     }
                 }
             }
@@ -351,7 +373,13 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
     }
 
     suspend fun createFilename(uri: Uri? = selectedUri): String =
-        createFilename(uri, paramsFor(uri).output(imageInfo.imageFormat, sources[uri]))
+        createFilename(
+            uri = uri,
+            format = paramsFor(uri).output(
+                imageFormat = imageInfo.imageFormat,
+                info = sources[uri]
+            )
+        )
 
     private suspend fun createFilename(
         uri: Uri?,
@@ -409,7 +437,10 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
                             val uri = inputs.first()
                             val options = paramsFor(uri)
                             val source = sources.getValue(uri)
-                            val format = options.output(imageInfo.imageFormat, source)
+                            val format = options.output(
+                                imageFormat = imageInfo.imageFormat,
+                                info = source
+                            )
                             videoManager.export(
                                 inputs = inputs.map {
                                     if (options.exportOriginal) it.toString() else editingUri(it).toString()
@@ -417,7 +448,10 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
                                 info = source,
                                 params = options,
                                 imageInfo = imageInfo,
-                                filename = createFilename(uri, format),
+                                filename = createFilename(
+                                    uri = uri,
+                                    format = format
+                                ),
                                 onProgress = { value ->
                                     updateProgress((index + value) / inputsToProcess.size)
                                 },
@@ -431,9 +465,9 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
                                         val result = fileController.move(
                                             sourceUri = shareProvider.getUriForFile(file.absolutePath),
                                             saveTarget = saveTarget(
-                                                file.name,
-                                                results.size + 1,
-                                                target
+                                                filename = file.name,
+                                                index = results.size + 1,
+                                                format = target
                                             ),
                                             keepOriginalMetadata = false,
                                             oneTimeSaveLocationUri = oneTimeSaveLocationUri
@@ -448,7 +482,12 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
                             results.add(SaveResult.Error.Exception(it))
                             if (onReady != null) {
                                 files.subList(firstOutput, files.size).clear()
-                                AppToastHost.showFailureToast(videoFailure(inputs.first(), it))
+                                AppToastHost.showFailureToast(
+                                    videoFailure(
+                                        uri = inputs.first(),
+                                        cause = it
+                                    )
+                                )
                             }
                             updateProgress((index + 1f) / inputsToProcess.size)
                         }
@@ -509,7 +548,10 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
     private fun KeepAliveService.updateProgress(value: Float) {
         val current = value.coerceIn(0f, 1f)
         if ((progress * 100).toInt() != (current * 100).toInt()) {
-            updateOrStart(title = getString(screen.title), progress = current)
+            updateOrStart(
+                title = getString(screen.title),
+                progress = current
+            )
         }
         _progress.floatValue = current
     }

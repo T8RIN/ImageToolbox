@@ -62,7 +62,10 @@ private const val CONCENTRIC_BREAKS = """
     color = sampleField(rotatePoint(p, offset.x * distortion * strength) + offset * strength / frequency);
 """
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.ColumnStreak::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.ColumnStreak::class
+)
 internal val ColumnStreakFilter = VideoShader(
     functions = FIELD_TRANSFORM,
     body = """
@@ -74,7 +77,10 @@ internal val ColumnStreakFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.ConcentricCircleBreaks::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.ConcentricCircleBreaks::class
+)
 internal val ConcentricCircleBreaksFilter = VideoShader(
     functions = FIELD_TRANSFORM,
     body = """
@@ -84,7 +90,10 @@ internal val ConcentricCircleBreaksFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.ConcentricSquareBreaks::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.ConcentricSquareBreaks::class
+)
 internal val ConcentricSquareBreaksFilter = VideoShader(
     functions = FIELD_TRANSFORM,
     body = """
@@ -94,7 +103,10 @@ internal val ConcentricSquareBreaksFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.InlineBreaks::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.InlineBreaks::class
+)
 internal val InlineBreaksFilter = VideoShader(
     functions = FIELD_TRANSFORM,
     body = """
@@ -107,7 +119,10 @@ internal val InlineBreaksFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.RadialStreak::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.RadialStreak::class
+)
 internal val RadialStreakFilter = VideoShader(
     functions = FIELD_TRANSFORM,
     body = """
@@ -118,7 +133,10 @@ internal val RadialStreakFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.RandomColorDispersion::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.RandomColorDispersion::class
+)
 internal val RandomColorDispersionFilter = VideoShader(
     functions = FIELD_TRANSFORM,
     body = """
@@ -129,7 +147,10 @@ internal val RandomColorDispersionFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.SpiralBreaks::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.SpiralBreaks::class
+)
 internal val SpiralBreaksFilter = VideoShader(
     functions = FIELD_TRANSFORM,
     body = """
@@ -140,7 +161,10 @@ internal val SpiralBreaksFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.StreakCircles::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.StreakCircles::class
+)
 internal val StreakCirclesFilter = VideoShader(
     functions = FIELD_TRANSFORM,
     body = """
@@ -159,7 +183,10 @@ internal val StreakCirclesFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.StreakExpand::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.StreakExpand::class
+)
 internal val StreakExpandFilter = VideoShader(
     functions = FIELD_TRANSFORM,
     body = """
@@ -170,7 +197,10 @@ internal val StreakExpandFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.TiledStreak::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.TiledStreak::class
+)
 internal val TiledStreakFilter = VideoShader(
     functions = FIELD_TRANSFORM,
     body = """
@@ -184,7 +214,10 @@ internal val TiledStreakFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.BlockGlitch::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.BlockGlitch::class
+)
 internal val BlockGlitchFilter = VideoShader(
     body = """
         float side = max(4.0, floor(blockSize / pixel.x));
@@ -200,7 +233,10 @@ internal val BlockGlitchFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.PixelMelt::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.PixelMelt::class
+)
 internal val PixelMeltFilter = VideoShader(
     body = """
         vec2 point = floor(screenUV / pixel);

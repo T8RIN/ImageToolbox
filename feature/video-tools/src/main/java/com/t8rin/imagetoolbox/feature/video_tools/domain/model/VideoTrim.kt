@@ -25,14 +25,26 @@ internal fun VideoParams.Trim.selection(durationMs: Long): List<VideoRange> = bu
         val previous = lastOrNull()
         if (previous != null && start <= previous.endMs) {
             this[lastIndex] = previous.copy(endMs = maxOf(previous.endMs, end))
-        } else add(VideoRange(start, end))
+        } else {
+            add(
+                VideoRange(
+                    startMs = start,
+                    endMs = end
+                )
+            )
+        }
     }
 }
 
 internal fun List<VideoRange>.gaps(durationMs: Long): List<VideoRange> = buildList {
     var start = 0L
     this@gaps.forEach {
-        if (start < it.startMs) add(VideoRange(start, it.startMs))
+        if (start < it.startMs) add(
+            VideoRange(
+                startMs = start,
+                endMs = it.startMs
+            )
+        )
         start = it.endMs
     }
     if (start < durationMs) add(VideoRange(start))

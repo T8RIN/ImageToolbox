@@ -22,6 +22,7 @@ import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
 import com.t8rin.imagetoolbox.core.ksp.annotations.FilterGroups
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterDefinition
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoGpuEffect
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoShader
 
 internal const val GAUSSIAN_PAIR = """
@@ -56,48 +57,65 @@ private const val STRUCTURE_TENSOR = """
     vec2 direction = components / max(contrast, 0.0000001);
 """
 
-@VideoFilterDefinition(group = FilterGroups.EFFECTS, filter = Filter.Chrome::class)
+private const val BRIGHTNESS = """
+    float brightness(vec2 p) {
+        return floor(dot(sampleScreen(p), vec3(85.0)) + 0.001);
+    }
+"""
+
+@VideoFilterDefinition(
+    group = FilterGroups.EFFECTS,
+    filter = Filter.Chrome::class
+)
 internal val ChromeFilter = VideoShader(
+    functions = BRIGHTNESS,
     body = """
         vec2 dx = vec2(pixel.x, 0.0);
         vec2 dy = vec2(0.0, pixel.y);
-        vec3 weights = vec3(0.2126, 0.7152, 0.0722);
-        float gx = dot(sampleScreen(screenUV + dx) - sampleScreen(screenUV - dx), weights);
-        float gy = dot(sampleScreen(screenUV + dy) - sampleScreen(screenUV - dy), weights);
-        vec3 normal = normalize(vec3(-gx * 4.0, -gy * 4.0, 1.0));
-        vec3 reflection = reflect(vec3(0.0, 0.0, -1.0), normal);
-        float environment = 0.5 + 0.5 * reflection.y;
-        float base = 0.72 * luma + 0.28 * environment;
-        float metal = base + amount * 0.5 * sin(base * 6.2831853);
-        float highlight = pow(max(0.0, dot(reflection, vec3(-0.36, -0.48, 0.8))), 16.0);
-        color = vec3(1.0 - exp(-exposure * max(0.0, metal + highlight)));
+        float gx = brightness(screenUV - dx) - brightness(screenUV + dx);
+        float gy = brightness(screenUV - dy) - brightness(screenUV + dy);
+        float bump = clamp(0.5 + (gx + gy) * amount / 255.0, 0.0, 1.0);
+        color = vec3(1.0 - exp(-(bump + sin(bump)) * exposure));
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.EFFECTS, filter = Filter.Contour::class)
+@VideoFilterDefinition(
+    group = FilterGroups.EFFECTS,
+    filter = Filter.Contour::class
+)
 internal val ContourFilter = VideoShader(
+    functions = BRIGHTNESS,
     body = """
-        vec2 dx = vec2(pixel.x, 0.0);
-        vec2 dy = vec2(0.0, pixel.y);
-        vec3 weights = vec3(0.2126, 0.7152, 0.0722);
-        float a = dot(sampleAt(uv + dx), weights);
-        float b = dot(sampleAt(uv - dx), weights);
-        float c = dot(sampleAt(uv + dy), weights);
-        float d = dot(sampleAt(uv - dy), weights);
-        float width = max(max(abs(luma - a), abs(luma - b)), max(abs(luma - c), abs(luma - d))) * levels;
-        float distanceToLine = abs(fract(luma * levels + offset / 255.0 + 0.5) - 0.5);
-        float line = 1.0 - smoothstep(0.0, max(width, 0.00001), distanceToLine);
-        color = mix(color, filterColor.rgb, filterColor.a * scale * line * min(1.0, width * 150.0));
+        if (levels > 1.0 && all(greaterThan(screenUV, pixel)) && all(lessThan(screenUV, 1.0 - pixel))) {
+            vec4 tones = vec4(
+                brightness(screenUV - pixel),
+                brightness(screenUV - vec2(0.0, pixel.y)),
+                brightness(screenUV - vec2(pixel.x, 0.0)),
+                brightness(screenUV)
+            );
+            float shift = floor(offset * 256.0 / levels);
+            vec4 bins = floor((tones + shift) * levels / 256.0);
+            vec4 values = clamp(floor(255.0 * bins / (levels - 1.0) - shift), 0.0, 255.0);
+            if (any(notEqual(values.xyz, values.www))) {
+                vec4 differences = abs(tones.xxyz - tones.yzww);
+                float strength = floor(scale * dot(differences, vec4(1.0)));
+                color = mix(color, filterColor.rgb, filterColor.a * min(1.0, strength / 255.0));
+            }
+        }
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.EFFECTS, filter = Filter.LocalBinaryPattern::class)
+@VideoFilterDefinition(
+    group = FilterGroups.EFFECTS,
+    filter = Filter.LocalBinaryPattern::class
+)
 internal val LocalBinaryPatternFilter = VideoShader(
     body = """
+        float sampleRadius = max(0.5, radius / (1024.0 * min(pixel.x, pixel.y)));
         float code = 0.0;
         for (int i = 0; i < 8; i++) {
             float angle = float(i) * 0.78539816;
-            vec2 offset = radius * pixel * vec2(cos(angle), sin(angle));
+            vec2 offset = sampleRadius * pixel * vec2(cos(angle), sin(angle));
             float value = dot(sampleScreen(screenUV + offset), vec3(0.2126, 0.7152, 0.0722));
             code += step(luma + tolerance, value) * exp2(float(i));
         }
@@ -108,63 +126,119 @@ internal val LocalBinaryPatternFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.EFFECTS)
 internal val LocalOrientationFilter = VideoShader(
     info = FilterInfo(
-        R.string.gmic_filter_local_orientation,
-        R.string.video_filter_help_local_orientation
+        title = R.string.gmic_filter_local_orientation,
+        help = R.string.video_filter_help_local_orientation
     ),
     amountTitle = R.string.gmic_param_smoothness,
     detailTitle = R.string.gmic_param_minimum_threshold,
+    functions = """
+        float orientation(float x, float y) {
+            if (abs(y) < 0.00001) return x < -0.00001 ? 1.0 : 0.5;
+            return 0.5 + atan(y, x) / 6.28318530718;
+        }
+    """,
     body = """
-        vec2 stride = pixel * (1.0 + amount);
-        $STRUCTURE_TENSOR
-        vec3 hue = vec3(direction.x, dot(direction, vec2(-0.5, 0.866025)), dot(direction, vec2(-0.5, -0.866025)));
-        float level = detail * 0.01;
-        float mask = smoothstep(level, level + 0.14, sqrt(contrast));
-        color = (0.5 + 0.5 * hue) * mask;
+        vec3 gx = vec3(0.0);
+        vec3 gy = vec3(0.0);
+        if (amount == 0.0) {
+            vec2 dx = vec2(pixel.x, 0.0);
+            vec2 dy = vec2(0.0, pixel.y);
+            gx = sampleScreen(screenUV + dx) - sampleScreen(screenUV - dx);
+            gy = sampleScreen(screenUV + dy) - sampleScreen(screenUV - dy);
+        } else {
+            vec2 stride = pixel * amount * 0.01 / min(pixel.x, pixel.y);
+            for (int y = -3; y <= 3; y++) {
+                for (int x = -3; x <= 3; x++) {
+                    vec2 pos = vec2(float(x), float(y)) * 0.75;
+                    vec3 tap = sampleScreen(screenUV + pos * stride);
+                    vec2 weight = pos * exp(-0.5 * dot(pos, pos));
+                    gx += weight.x * tap;
+                    gy += weight.y * tap;
+                }
+            }
+        }
+        vec3 angle = vec3(orientation(gx.r, gy.r), orientation(gx.g, gy.g), orientation(gx.b, gy.b));
+        color = clamp((angle - detail * 0.01) / max(0.0001, 1.0 - detail * 0.01), 0.0, 1.0);
     """
 )
 
 @VideoFilterDefinition(group = FilterGroups.EFFECTS)
-internal val IsophotesFilter = VideoShader(
-    info = FilterInfo(R.string.gmic_filter_isophotes, R.string.video_filter_help_isophotes),
+internal val IsophotesFilter = VideoGpuEffect(
+    info = FilterInfo(
+        title = R.string.gmic_filter_isophotes,
+        help = R.string.video_filter_help_isophotes
+    ),
     amountTitle = R.string.levels,
     detailTitle = R.string.gmic_param_smoothness,
-    body = """
-        vec2 stride = pixel * detail * 0.5;
-        float value = 0.0;
-        for (int y = -2; y <= 2; y++) {
-            for (int x = -2; x <= 2; x++) {
-                vec2 pos = vec2(float(x), float(y));
-                vec3 rgb = sampleAt(uv + pos * stride);
-                value += 0.16210282 * exp(-0.5 * dot(pos, pos)) * dot(rgb, vec3(0.2126, 0.7152, 0.0722));
+    multiPass = true,
+    fragment = {
+        """
+        precision highp float;
+        varying highp vec2 textureCoordinate;
+        uniform sampler2D inputImageTexture;
+        uniform vec2 pixel;
+        uniform float levels;
+        uniform float smoothness;
+
+        float luminance(vec3 value) {
+            vec3 rgb = mix(value / 12.92, pow((value + 0.055) / 1.055, vec3(2.4)), step(0.04045, value));
+            float y = dot(rgb, vec3(0.2224884, 0.71690369, 0.06060791));
+            return y < 0.0031308 ? 12.92 * y : 1.055 * pow(y, 1.0 / 2.4) - 0.055;
+        }
+
+        void main() {
+            vec2 uv = textureCoordinate;
+            vec3 source = texture2D(inputImageTexture, uv).rgb;
+            $ISOPHOTE_FILL
+        }
+        """
+    },
+    configure = {
+        set(
+            name = "smoothness",
+            value = it.detail.toFloat()
+        )
+        set(
+            name = "levels",
+            value = it.amount.toFloat()
+        )
+    }
+)
+
+private const val ISOPHOTE_FILL = """
+    float bands = levels - 1.0;
+    float value = luminance(source) * bands;
+    float band = floor(value);
+    float low = value;
+    float high = value;
+    vec3 total = source;
+    float sum = 1.0;
+    for (int i = 0; i < 8; i++) {
+        float angle = float(i) * 0.7853981634;
+        vec2 dir = vec2(cos(angle), sin(angle)) * pixel;
+        for (int j = 0; j < 4; j++) {
+            float radius = j == 0 ? 1.0 : (1.0 + smoothness) * float(j);
+            vec3 tap = texture2D(inputImageTexture, uv + dir * radius).rgb;
+            float sampleValue = luminance(tap) * bands;
+            if (j == 0) {
+                low = min(low, sampleValue);
+                high = max(high, sampleValue);
             }
+            if (floor(sampleValue) != band) break;
+            total += tap * radius;
+            sum += radius;
         }
-        float band = (floor(min(0.99999, value) * amount) + 0.5) / amount;
-        color = 0.5 + 0.5 * cos(6.2831853 * (vec3(0.60, 0.25, 0.0) + band * 0.8));
-    """
-)
+    }
+    float width = min(0.48, (high - low) * 0.20);
+    float distanceToLine = abs(value - floor(value + 0.5));
+    float ink = width < 0.0001 ? 0.0 : 1.0 - smoothstep(width * 0.5, width * 1.5, distanceToLine);
+    gl_FragColor = vec4((total / sum) * (1.0 - ink), 1.0);
+"""
 
-@VideoFilterDefinition(group = FilterGroups.EFFECTS, filter = Filter.MorphologicalGradient::class)
-internal val MorphologicalGradientFilter = VideoShader(
-    functions = DISK_SAMPLING,
-    body = """
-        vec3 low = color;
-        vec3 high = color;
-        float radius = floor(justSize / (useCircleKernel > 0.5 ? 3.0 : 2.0));
-        for (int i = 0; i < 48; i++) {
-            vec2 d = diskPoint(float(i), 48.0);
-            if (i >= 32) d = normalize(d);
-            if (useCircleKernel < 0.5) d *= length(d) / max(abs(d.x), abs(d.y));
-            vec2 pos = floor(d * radius + 0.5);
-            vec2 coord = screenUV + pos * pixel;
-            vec3 rgb = sampleScreen(1.0 - abs(mod(coord, 2.0) - 1.0));
-            low = min(low, rgb);
-            high = max(high, rgb);
-        }
-        color = high - low;
-    """
+@VideoFilterDefinition(
+    group = FilterGroups.EFFECTS,
+    filter = Filter.DoG::class
 )
-
-@VideoFilterDefinition(group = FilterGroups.EFFECTS, filter = Filter.DoG::class)
 internal val DoGFilter = VideoShader(
     functions = DISK_SAMPLING,
     body = """
@@ -175,7 +249,10 @@ internal val DoGFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.EFFECTS, filter = Filter.LocalEntropyMap::class)
+@VideoFilterDefinition(
+    group = FilterGroups.EFFECTS,
+    filter = Filter.LocalEntropyMap::class
+)
 internal val LocalEntropyMapFilter = VideoShader(
     functions = DISK_SAMPLING,
     body = """
@@ -203,7 +280,10 @@ internal val LocalEntropyMapFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.EFFECTS, filter = Filter.PhotoelasticStress::class)
+@VideoFilterDefinition(
+    group = FilterGroups.EFFECTS,
+    filter = Filter.PhotoelasticStress::class
+)
 internal val PhotoelasticStressFilter = VideoShader(
     body = """
         vec2 stride = pixel * smoothing * 0.5;

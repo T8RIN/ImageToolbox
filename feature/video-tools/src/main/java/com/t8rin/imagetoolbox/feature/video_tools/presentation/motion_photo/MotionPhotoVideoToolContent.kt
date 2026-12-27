@@ -47,7 +47,6 @@ fun MotionPhotoVideoToolContent(
                 onIndexChange = {
                     component.updateParams(params.copy(part = VideoParams.MotionPhoto.Part.entries[it]))
                 },
-                isScrollable = false,
                 modifier = Modifier
                     .fillMaxWidth()
                     .container(ShapeDefaults.extraLarge)

@@ -43,7 +43,12 @@ fun VolumeVideoToolContent(
                 volume = params.volume,
                 pitch = params.pitch,
                 onChange = { volume, pitch ->
-                    component.updateParams(params.copy(volume = volume, pitch = pitch))
+                    component.updateParams(
+                        params.copy(
+                            volume = volume,
+                            pitch = pitch
+                        )
+                    )
                 }
             )
             AudioChannelsSelector(

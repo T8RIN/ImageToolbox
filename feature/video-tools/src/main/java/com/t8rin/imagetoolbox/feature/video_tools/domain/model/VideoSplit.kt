@@ -92,10 +92,20 @@ internal fun VideoParams.Split.ranges(info: VideoInfo): List<VideoRange> {
         for (cut in cuts) {
             val frame = info.splitFrame(cut) ?: continue
             if (frame == previousFrame) continue
-            add(VideoRange(start, cut))
+            add(
+                VideoRange(
+                    startMs = start,
+                    endMs = cut
+                )
+            )
             start = cut
             previousFrame = frame
         }
-        add(VideoRange(start, durationMs))
+        add(
+            VideoRange(
+                startMs = start,
+                endMs = durationMs
+            )
+        )
     }
 }

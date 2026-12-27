@@ -54,7 +54,10 @@ internal fun Visualizer.visualization(
     info: VideoInfo,
     preview: (() -> VideoPreviewFrame)?
 ): Composition {
-    val [targetWidth, targetHeight] = info.canvasSize(width, height)
+    val [targetWidth, targetHeight] = info.canvasSize(
+        width = width,
+        height = height
+    )
     val scale = if (preview == null) 1f else minOf(1f, 960f / maxOf(targetWidth, targetHeight))
     val w = (targetWidth * scale).roundToInt().coerceAtLeast(2)
     val h = (targetHeight * scale).roundToInt().coerceAtLeast(2)

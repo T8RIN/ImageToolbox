@@ -135,6 +135,7 @@ internal class FrameReader(
     }
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG)
     private var source: Bitmap? = null
+    private var pixels = IntArray(0)
     private val needsRotation = rotation != 0
 
     fun read(image: Image): Bitmap {
@@ -144,7 +145,12 @@ internal class FrameReader(
         val width = crop.width() / sample
         val height = crop.height() / sample
         if (!needsRotation && toneMap == null && width == bitmap.width && height == bitmap.height) {
-            readPixels(image, crop, bitmap, sample)
+            readPixels(
+                image = image,
+                crop = crop,
+                output = bitmap,
+                sample = sample
+            )
         } else {
             val frame = source?.takeIf { it.width == width && it.height == height }
                 ?: createBitmap(width, height).also {
@@ -153,9 +159,19 @@ internal class FrameReader(
                 }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && toneMap != null) {
                 frame.setColorSpace(ColorSpace.get(ColorSpace.Named.SRGB))
-                readPixels(image, crop, frame, sample)
+                readPixels(
+                    image = image,
+                    crop = crop,
+                    output = frame,
+                    sample = sample
+                )
                 frame.setColorSpace(ColorSpace.get(ColorSpace.Named.BT2020))
-            } else readPixels(image, crop, frame, sample)
+            } else readPixels(
+                image = image,
+                crop = crop,
+                output = frame,
+                sample = sample
+            )
             canvas.drawBitmap(frame, null, target, paint)
         }
         return bitmap
@@ -175,7 +191,7 @@ internal class FrameReader(
         val yStride = luma.pixelStride
         val uStride = u.pixelStride
         val vStride = v.pixelStride
-        val pixels = IntArray(output.width)
+        if (pixels.size != output.width) pixels = IntArray(output.width)
         val left = crop.left + (crop.width() % sample + sample) / 2
         val top = crop.top + (crop.height() % sample + sample) / 2
         for (line in 0 until output.height) {

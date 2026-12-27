@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.BrokenGlass.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.DISTORTION)
 internal class BrokenGlassFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.BrokenGlass {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.brokenGlass
+), Filter.BrokenGlass {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(R.string.broken_glass, R.string.filter_help_broken_glass)
@@ -43,28 +47,5 @@ internal class BrokenGlassFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-
-            vec2 grid = p * frequency;
-            vec2 cell = floor(grid);
-            float nearest = 100.0;
-            vec2 local = vec2(0.0);
-            vec2 chosen = cell;
-            for (int y = -1; y <= 1; y++) {
-                for (int x = -1; x <= 1; x++) {
-                    vec2 candidate = cell + vec2(float(x), float(y));
-                    vec2 delta = grid - candidate - 0.5 - (hash2(candidate + seed) - 0.5) * 0.8;
-                    float distance = dot(delta, delta);
-                    if (distance < nearest) {
-                        nearest = distance;
-                        local = delta;
-                        chosen = candidate;
-                    }
-                }
-            }
-            vec2 random = hash2(chosen + seed + 19.3) - 0.5;
-            q += (rotatePoint(local, random.x * intensity * 3.0) - local + random * intensity) / frequency;
-        """.trimIndent()
     }
 }

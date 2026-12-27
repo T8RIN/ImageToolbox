@@ -29,7 +29,7 @@ import androidx.media3.effect.TimestampWrapper
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterBatchProgram
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.gpuEffect
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.matrix
-import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.twoPass
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.multiPass
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
@@ -55,7 +55,14 @@ internal fun VideoParams.Filters.filterEffects(
     fun flushBatch() {
         if (batch.size >= 4) {
             val passes = batch.toList()
-            add(GlEffect { _, hdr -> VideoFilterBatchProgram(hdr, passes) })
+            add(
+                GlEffect { _, hdr ->
+                    VideoFilterBatchProgram(
+                        hdr = hdr,
+                        passes = passes
+                    )
+                }
+            )
         } else {
             batch.forEach { addEffect(it.layer.gpuEffect(at = it.at)) }
         }
@@ -81,7 +88,10 @@ internal fun VideoParams.Filters.filterEffects(
             }
         }
         if (layer.type.batchable) {
-            batch += VideoFilterBatchProgram.Pass(layer = layer, at = active)
+            batch += VideoFilterBatchProgram.Pass(
+                layer = layer,
+                at = active
+            )
             return@forEach
         }
         flushBatch()
@@ -97,7 +107,7 @@ private val Type.batchable: Boolean
         Type.CubeLut, Type.ChromaKey, Type.ToneCurves, Type.FilmGrain,
         Type.Waves, Type.Vhs, Type.Scanlines, Type.Glitch -> false
 
-        else -> !isMatrix && !needsHistory && !twoPass
+        else -> !isMatrix && !needsHistory && !multiPass
     }
 
 private fun VideoFilter.effect(): GlEffect? = when {
@@ -125,6 +135,6 @@ private fun VideoFilter.previewEffect(at: (Long) -> VideoFilter?): GlEffect? = w
         }
     }
 
-    type == Type.CubeLut -> lut?.table?.previewEffect { at(it)?.amount ?: 0 }
+    type == Type.CubeLut -> lut?.table?.previewEffect(strength = { at(it)?.amount ?: 0 })
     else -> gpuEffect(at = at)
 }

@@ -115,18 +115,24 @@ internal class AndroidVideoManager @Inject constructor(
 
     override suspend fun prepareAnimation(uri: String) = uri.toUri().prepareAnimation()
 
-    override suspend fun motionVideo(uri: String) = cacheVideoPreview(ioDispatcher) { folder ->
-        val file = File(folder, "motion.mp4")
-        file to uri.toUri().extractMotionVideo(file)
-    }
+    override suspend fun motionVideo(uri: String) = cacheVideoPreview(
+        dispatcher = ioDispatcher,
+        write = { folder ->
+            val file = File(folder, "motion.mp4")
+            file to uri.toUri().extractMotionVideo(file)
+        }
+    )
 
     override suspend fun cacheFrame(image: Bitmap, format: ImageFormat): File =
-        cacheVideoPreview(ioDispatcher) { folder ->
-            val file = File(folder, "frame.${format.extension}")
-            val info = ImageInfo(imageFormat = format)
-            file.writeBytes(imageCompressor.compressAndTransform(image, info))
-            file
-        }
+        cacheVideoPreview(
+            dispatcher = ioDispatcher,
+            write = { folder ->
+                val file = File(folder, "frame.${format.extension}")
+                val info = ImageInfo(imageFormat = format)
+                file.writeBytes(imageCompressor.compressAndTransform(image, info))
+                file
+            }
+        )
 
     override suspend fun cameraPath(
         uri: String,
@@ -145,18 +151,29 @@ internal class AndroidVideoManager @Inject constructor(
             VideoParams.Hdr.Auto -> if (!FramesConverter.useBitmapForHdr) return null
             VideoParams.Hdr.ConvertToSdr -> Unit
         }
-        return cacheVideoPreview(ioDispatcher) { folder ->
-            val input = uri.toUri()
-            val name = input.filename()?.substringAfterLast('/')?.substringBeforeLast('.')
-            val file = File(folder, "${name ?: "video"}.mp4")
-            if (FramesConverter.useBitmapForHdr) {
-                FramesConverter.toSdr(input, info, file)
-            } else {
-                val convert = VideoParams.Convert(VideoExportParams(toneMapHdr = true))
-                exporter.export(listOf(input), convert, file) {}
+        return cacheVideoPreview(
+            dispatcher = ioDispatcher,
+            write = { folder ->
+                val input = uri.toUri()
+                val name = input.filename()?.substringAfterLast('/')?.substringBeforeLast('.')
+                val file = File(folder, "${name ?: "video"}.mp4")
+                if (FramesConverter.useBitmapForHdr) {
+                    FramesConverter.toSdr(
+                        input = input,
+                        info = info,
+                        output = file
+                    )
+                } else {
+                    exporter.export(
+                        inputs = listOf(input),
+                        params = VideoParams.Convert(VideoExportParams(toneMapHdr = true)),
+                        output = file,
+                        source = info
+                    )
+                }
+                file
             }
-            file
-        }
+        )
     }
 
     override fun releaseFiles(files: List<File>) {
@@ -183,7 +200,10 @@ internal class AndroidVideoManager @Inject constructor(
         }.getOrElse {
             error(getString(R.string.file_is_corrupted_or_unsupported))
         }
-        VideoParams.Filters.Lut(path = uri, table = table)
+        VideoParams.Filters.Lut(
+            path = uri,
+            table = table
+        )
     }
 
     override suspend fun audioDuration(uri: String): Long = runInterruptible(ioDispatcher) {
@@ -197,7 +217,12 @@ internal class AndroidVideoManager @Inject constructor(
         visualize: Boolean,
         onProgress: (Float) -> Unit
     ) = withContext(ioDispatcher) {
-        uri.toUri().analyzeAudio(durationMs, track, visualize, onProgress)
+        uri.toUri().analyzeAudio(
+            durationMs = durationMs,
+            track = track,
+            visualize = visualize,
+            onProgress = onProgress
+        )
     }
 
     override suspend fun frameTimes(uri: String): List<Long> = withContext(ioDispatcher) {
@@ -213,10 +238,20 @@ internal class AndroidVideoManager @Inject constructor(
         onFrame: (Int, Bitmap) -> Unit
     ) = withContext(ioDispatcher) {
         if (info?.isImage == true) {
-            val frame = uri.toUri().imageVideoFrame(info, width)
+            val frame = uri.toUri().imageVideoFrame(
+                info = info,
+                size = width
+            )
             positions.indices.forEach { onFrame(it, frame) }
         } else {
-            FramesConverter.previews(uri.toUri(), positions, width, timestamps, info, onFrame)
+            FramesConverter.previews(
+                input = uri.toUri(),
+                positions = positions,
+                size = width,
+                timestamps = timestamps,
+                source = info,
+                onFrame = onFrame
+            )
         }
     }
 
@@ -225,7 +260,12 @@ internal class AndroidVideoManager @Inject constructor(
         info: VideoInfo,
         frame: () -> VideoPreviewFrame
     ): Composition = withContext(ioDispatcher) {
-        exporter.buildComposition(uris.map(String::toUri), frame().params, info, frame)
+        exporter.buildComposition(
+            inputs = uris.map(String::toUri),
+            params = frame().params,
+            info = info,
+            preview = frame
+        )
     }
 
     override suspend fun contactSheetFrames(
@@ -240,13 +280,14 @@ internal class AndroidVideoManager @Inject constructor(
         ).coerceAtLeast(1)
         buildList {
             FramesConverter.contactSheetFrames(
-                uri.toUri(),
-                info,
-                params,
-                height
-            ) { _, time, frame ->
-                add(time to frame)
-            }
+                input = uri.toUri(),
+                info = info,
+                params = params,
+                height = height,
+                onFrame = { _, time, frame ->
+                    add(time to frame)
+                }
+            )
         }
     }
 
@@ -256,7 +297,11 @@ internal class AndroidVideoManager @Inject constructor(
         frames: List<Pair<Long, Bitmap>>,
         size: Int
     ): Bitmap = withContext(ioDispatcher) {
-        val sheet = ContactSheet(info, params, size)
+        val sheet = ContactSheet(
+            info = info,
+            params = params,
+            maxSize = size
+        )
         frames.forEachIndexed { index, [time, frame] ->
             currentCoroutineContext().ensureActive()
             sheet.draw(index, time, frame)
@@ -299,7 +344,12 @@ internal class AndroidVideoManager @Inject constructor(
                     val cover = params.cover?.toUri()?.let { uri ->
                         val limit = maxMediaBufferSize()
                         val size = uri.imageSize().motionCoverSize(limit)
-                        val image = requireNotNull(imageGetter.getImage(data = uri, size = size))
+                        val image = requireNotNull(
+                            imageGetter.getImage(
+                                data = uri,
+                                size = size
+                            )
+                        )
                         require(image.allocationByteCount <= limit) { getString(R.string.oom_description) }
                         image
                     }
@@ -321,33 +371,60 @@ internal class AndroidVideoManager @Inject constructor(
                             folder,
                             "${output.nameWithoutExtension}.${motion.photoOutput().extension}"
                         )
-                        input.copyPart(motion.photoStart, motion.photoSize, photo)
+                        input.copyPart(
+                            start = motion.photoStart,
+                            size = motion.photoSize,
+                            output = photo
+                        )
                         publish(photo)
                     }
                     if (params.part != VideoParams.MotionPhoto.Part.Photo) {
-                        input.copyPart(motion.videoStart, motion.videoSize, output)
+                        input.copyPart(
+                            start = motion.videoStart,
+                            size = motion.videoSize,
+                            output = output
+                        )
                         publish(output)
                     }
                 }
 
                 is VideoParams.ExtractSubtitles -> {
-                    input.extractSubtitles(params, output, info.durationMs, onProgress)
+                    input.extractSubtitles(
+                        params = params,
+                        output = output,
+                        durationMs = info.durationMs,
+                        onProgress = onProgress
+                    )
                     publish(output)
                 }
 
                 is VideoParams.FromAnimation -> {
-                    exporter.fromAnimation(input, info, params, output, onProgress)
+                    exporter.fromAnimation(
+                        input = input,
+                        info = info,
+                        params = params,
+                        output = output,
+                        onProgress = onProgress
+                    )
                     publish(output)
                 }
 
                 is VideoParams.Split -> {
-                    val ranges = params.ranges(inspect(inputs.first(), animation = false))
+                    val source = if (info.isHdr) inspect(
+                        uri = inputs.first(),
+                        animation = false
+                    ) else info
+                    val ranges = params.ranges(source)
                     ranges.forEachIndexed { index, range ->
                         ensureActive()
                         val file = numberedFile(index)
-                        exporter.export(uris, VideoParams.Trim(range), file) {
-                            onProgress((index + it) / ranges.size)
-                        }
+                        exporter.export(
+                            inputs = uris,
+                            params = VideoParams.Trim(range),
+                            output = file,
+                            source = source,
+                            onProgress = { onProgress((index + it) / ranges.size) }
+                        )
                         publish(file)
                     }
                 }
@@ -355,18 +432,25 @@ internal class AndroidVideoManager @Inject constructor(
                 is VideoParams.Images, is VideoParams.ContactSheet,
                 is VideoParams.ToAnimation -> {
                     var index = 0
-                    FramesConverter.convert(input, info, params, output, onProgress) { image, _ ->
-                        val file =
-                            if (params is VideoParams.Images) numberedFile(index++) else output
-                        file.writeBytes(
-                            imageCompressor.compress(
-                                image,
-                                imageInfo.imageFormat,
-                                imageInfo.quality
+                    FramesConverter.convert(
+                        input = input,
+                        info = info,
+                        params = params,
+                        output = output,
+                        onProgress = onProgress,
+                        onImage = { image, _ ->
+                            val file =
+                                if (params is VideoParams.Images) numberedFile(index++) else output
+                            file.writeBytes(
+                                imageCompressor.compress(
+                                    image,
+                                    imageInfo.imageFormat,
+                                    imageInfo.quality
+                                )
                             )
-                        )
-                        publish(file)
-                    }
+                            publish(file)
+                        }
+                    )
                     if (params is VideoParams.ToAnimation) {
                         publish(output)
                     }
@@ -374,9 +458,20 @@ internal class AndroidVideoManager @Inject constructor(
 
                 else -> {
                     if (params is VideoParams.Reverse) {
-                        ReverseVideo.export(input, params, output, onProgress)
+                        ReverseVideo.export(
+                            input = input,
+                            params = params,
+                            output = output,
+                            onProgress = onProgress
+                        )
                     } else {
-                        exporter.export(uris, params, output, onProgress)
+                        exporter.export(
+                            inputs = uris,
+                            params = params,
+                            output = output,
+                            source = info.takeUnless { it.isHdr && !params.exportOriginal },
+                            onProgress = onProgress
+                        )
                     }
                     publish(output)
                 }

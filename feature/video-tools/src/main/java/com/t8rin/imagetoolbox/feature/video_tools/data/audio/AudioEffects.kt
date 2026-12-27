@@ -56,7 +56,15 @@ internal fun VideoParams.audioEffects(
 
         is VideoParams.ExtractAudio -> if (params.channels > 0) add(channelMixer(params.channels))
         is VideoParams.Fade ->
-            addAll(soundEffects(1f, 0, params.audioFade, durationMs, previewParams = previewParams))
+            addAll(
+                soundEffects(
+                    volume = 1f,
+                    pitch = 0,
+                    fade = params.audioFade,
+                    durationMs = durationMs,
+                    previewParams = previewParams
+                )
+            )
 
         else -> Unit
     }
@@ -75,7 +83,13 @@ private fun channelMixer(channels: Int) = ChannelMixingAudioProcessor().apply {
 internal fun VideoParams.ReplaceAudio.soundtrackEffects(
     durationMs: Long,
     elapsedMs: Long
-) = soundEffects(volume, pitch, fade, durationMs, elapsedMs)
+) = soundEffects(
+    volume = volume,
+    pitch = pitch,
+    fade = fade,
+    durationMs = durationMs,
+    elapsedMs = elapsedMs
+)
 
 internal fun soundEffects(
     volume: Float,
@@ -87,7 +101,17 @@ internal fun soundEffects(
 ): List<AudioProcessor> = buildList {
     if (pitch != 0) add(SonicAudioProcessor().apply { setPitch(2f.pow(pitch / 12f)) })
     if (previewParams != null || volume != 1f || fade.isEnabled) {
-        add(VideoGainProcessor(FadeGain(volume, fade, durationMs, elapsedMs), previewParams))
+        add(
+            VideoGainProcessor(
+                gain = FadeGain(
+                    volume = volume,
+                    fade = fade,
+                    durationMs = durationMs,
+                    elapsedMs = elapsedMs
+                ),
+                previewParams = previewParams
+            )
+        )
     }
 }
 
@@ -158,7 +182,10 @@ internal data class FadeGain(
 
     fun updated(params: VideoParams): FadeGain = when (params) {
         is VideoParams.Volume if (params.volume != volume || params.fade != fade) ->
-            copy(volume = params.volume, fade = params.fade)
+            copy(
+                volume = params.volume,
+                fade = params.fade
+            )
 
         is VideoParams.Fade if params.audioFade != fade -> copy(fade = params.audioFade)
         else -> this

@@ -57,18 +57,30 @@ internal suspend fun VideoParams.Merge.merge(
         for (index in indices) {
             currentCoroutineContext().ensureActive()
             val start = playlist.starts[index]
-            if (start > end) sequence.addVideoGap(start - end, width, height)
+            if (start > end) sequence.addVideoGap(
+                durationMs = start - end,
+                width = width,
+                height = height
+            )
             val clip = clips[index]
             val duration = timeline.clipDuration(index)
             val motion = if (clip.info.isImage && (preview != null || zoom != 0)) {
-                SlideZoom(start, duration) {
-                    (preview?.invoke()?.params as? VideoParams.Merge)?.zoom ?: zoom
-                }
+                SlideZoom(
+                    startMs = start,
+                    durationMs = duration,
+                    getZoom = {
+                        (preview?.invoke()?.params as? VideoParams.Merge)?.zoom ?: zoom
+                    }
+                )
             } else null
             sequence.addItem(
                 clip.item(
                     uri = inputs[index],
-                    size = presentation(width, height, crop),
+                    size = presentation(
+                        width = width,
+                        height = height,
+                        crop = crop
+                    ),
                     fps = fps,
                     lengthMs = duration,
                     fade = timeline.fade(index),
@@ -77,30 +89,40 @@ internal suspend fun VideoParams.Merge.merge(
             )
             end = start + duration
         }
-        if (end < durationMs) sequence.addVideoGap(durationMs - end, width, height)
+        if (end < durationMs) sequence.addVideoGap(
+            durationMs = durationMs - end,
+            width = width,
+            height = height
+        )
         sequence.build()
     }
-    val composition = sequences.withSoundtrack(soundtrack, durationMs)
+    val composition = sequences.withSoundtrack(
+        soundtrack = soundtrack,
+        durationMs = durationMs
+    )
     if (!multiVideo) return composition
 
     val visible = StaticOverlaySettings.Builder().build()
     val hidden = StaticOverlaySettings.Builder().setAlphaScale(0f).build()
-    val canvas = CanvasSettings(Size(width, height)) { lane, timeUs ->
-        val [index, time] = playlist.positionAt(timeUs / 1000)
-        val entering = lane == index % 2
-        val transition = timeline.cuts.getOrNull(index - 1)
-        if (transition == null || time >= transition.durationMs) {
-            if (entering) visible else hidden
-        } else {
-            val t = time.toFloat() / transition.durationMs
-            val progress = if (transition.smooth) t * t * (3 - 2 * t) else t
-            transition.type.placement(
-                front = lane == 0,
-                entering = entering,
-                progress = progress
-            )
+    val canvas = CanvasSettings(
+        size = Size(width, height),
+        settings = { lane, timeUs ->
+            val [index, time] = playlist.positionAt(timeUs / 1000)
+            val entering = lane == index % 2
+            val transition = timeline.cuts.getOrNull(index - 1)
+            if (transition == null || time >= transition.durationMs) {
+                if (entering) visible else hidden
+            } else {
+                val t = time.toFloat() / transition.durationMs
+                val progress = if (transition.smooth) t * t * (3 - 2 * t) else t
+                transition.type.placement(
+                    front = lane == 0,
+                    entering = entering,
+                    progress = progress
+                )
+            }
         }
-    }
+    )
     return composition.setVideoCompositorSettings(canvas)
 }
 

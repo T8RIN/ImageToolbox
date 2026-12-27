@@ -82,9 +82,12 @@ internal suspend fun WatermarkApplier<Bitmap>.videoWatermark(
 ): OverlayEffect {
     val bitmap = checkNotNull(
         applyWatermark(
-            image = createOverlayBitmap(info.width, info.height),
+            image = createOverlayBitmap(
+                width = info.width,
+                height = info.height
+            ),
             originalSize = true,
-            params = watermark.params.resolveFilenamePlaceholder { input.filename() }
+            params = watermark.params.resolveFilenamePlaceholder(getFilename = { input.filename() })
         )
     )
     val overlay = object : BitmapOverlay() {
@@ -103,8 +106,8 @@ internal suspend fun WatermarkApplier<Bitmap>.videoWatermark(
             val timeUs = frame?.pausedPositionMs?.times(1000) ?: presentationTimeUs
             settings.alpha = if (timeUs / 1000 in interval) {
                 current.fade.alpha(
-                    timeUs - interval.startMs * 1000,
-                    interval.endMs - interval.startMs - info.frameDurationMs
+                    timeUs = timeUs - interval.startMs * 1000,
+                    durationMs = interval.endMs - interval.startMs - info.frameDurationMs
                 )
             } else 0f
             return settings
@@ -121,7 +124,10 @@ internal fun VideoInfo.videoBackground(
 ): OverlayEffect {
     val left = (targetWidth - width * scale) / 2f
     val top = (targetHeight - height * scale) / 2f
-    val bitmap = createOverlayBitmap(targetWidth, targetHeight).applyCanvas {
+    val bitmap = createOverlayBitmap(
+        width = targetWidth,
+        height = targetHeight
+    ).applyCanvas {
         drawColor(color)
         drawRect(
             left, top, targetWidth - left, targetHeight - top,
@@ -149,7 +155,15 @@ internal suspend fun Uri.videoSubtitles(params: VideoParams.Subtitles): OverlayE
     } else {
         cues.sortBy { it.startTimeUs }
     }
-    return OverlayEffect(listOf(SubtitleOverlay(cues, params, merge)))
+    return OverlayEffect(
+        listOf(
+            SubtitleOverlay(
+                cues = cues,
+                params = params,
+                merge = merge
+            )
+        )
+    )
 }
 
 private class SubtitleOverlay(
@@ -201,7 +215,10 @@ private class SubtitleOverlay(
 
         paint.textSize = canvas.height * params.size
         val width = (canvas.width * 0.9f).roundToInt()
-        val layout = text.layout(paint, width)
+        val layout = text.layout(
+            paint = paint,
+            width = width
+        )
 
         val padding = paint.textSize / 5
         val top = (canvas.height * params.y - layout.height / 2f)
@@ -227,7 +244,10 @@ private class SubtitleOverlay(
                 val border = SpannableStringBuilder(text)
                 border.getSpans<ForegroundColorSpan>().forEach(border::removeSpan)
                 border.getSpans<BackgroundColorSpan>().forEach(border::removeSpan)
-                border.layout(stroke, width).draw(this)
+                border.layout(
+                    paint = stroke,
+                    width = width
+                ).draw(this)
             }
             layout.draw(this)
         }

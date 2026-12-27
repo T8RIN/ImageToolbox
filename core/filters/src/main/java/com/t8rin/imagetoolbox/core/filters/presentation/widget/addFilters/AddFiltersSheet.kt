@@ -38,7 +38,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -72,6 +71,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.transform.Transformation
+import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterPreviewSheet
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterSelectionItem
@@ -123,10 +124,6 @@ fun AddFiltersSheet(
     val favoriteFilters by component.favoritesFlow.collectAsStateWithLifecycle()
     val recentFilters by component.recentFiltersFlow.collectAsStateWithLifecycle()
 
-    val favoriteFilterKeys = remember(favoriteFilters) {
-        favoriteFilters.mapTo(HashSet()) { it.serializationKey }
-    }
-
     val pickFilter: (UiFilter<*>) -> Unit = { filter ->
         component.addRecentFilter(filter)
         onFilterPicked(filter)
@@ -140,100 +137,32 @@ fun AddFiltersSheet(
         onFiltersPickedWithParams(filters)
     }
 
-    val allFilters = remember(canAddTemplates) {
-        UiFilter.groups.flatMap { group ->
-            group.filters(canAddTemplates).sortedBy { getString(it.title) }
-        }
+    val groups = remember(canAddTemplates) {
+        UiFilter.groups.associateWith { it.filters(canAddTemplates) }
     }
     FilterPickerSheet(
         component = component,
         visible = visible,
         onVisibleChange = onVisibleChange,
-        groups = UiFilter.groups,
+        groups = groups,
         canAddTemplates = canAddTemplates,
         recentFilters = recentFilters,
         favoriteFilters = favoriteFilters,
-        allFilters = allFilters,
-        searchItem = { filter, shape ->
-            val focusManager = LocalFocusManager.current
-            val openPreview = {
-                focusManager.clearFocus()
-                component.setPreviewData(filter)
-            }
-            FilterSelectionItem(
-                filter = filter,
-                isFavoritePage = false,
-                canOpenPreview = previewBitmap != null,
-                showPreviewImage = true,
-                isInFavorite = filter.serializationKey in favoriteFilterKeys,
-                onLongClick = openPreview,
-                onOpenPreview = openPreview,
-                onClick = {
-                    onVisibleChange(false)
-                    pickFilter(filter)
-                },
-                onRequestFilterMapping = component::filterToTransformation,
-                shape = shape,
-                onToggleFavorite = { component.toggleFavorite(filter) },
-                modifier = Modifier.animateItem()
-            )
-        }
-    ) { group, showPreviewImages ->
-        when (group) {
-            is UiFilter.Group.Template -> {
-                TemplatesContent(
-                    component = component,
-                    filterTemplateCreationSheetComponent = filterTemplateCreationSheetComponent,
-                    onVisibleChange = onVisibleChange,
-                    onFiltersPickedWithParams = pickFiltersWithParams,
-                    showPreviewImages = showPreviewImages
-                )
-            }
-
-            is UiFilter.Group.Favorite -> {
-                FavoritesContent(
-                    component = component,
-                    favoriteFilters = favoriteFilters,
-                    favoriteFilterKeys = favoriteFilterKeys,
-                    onVisibleChange = onVisibleChange,
-                    onFilterPickedWithParams = pickFilterWithParams,
-                    onFilterPicked = pickFilter,
-                    previewBitmap = previewBitmap,
-                    showPreviewImages = showPreviewImages
-                )
-            }
-
-            is UiFilter.Group.Recent -> {
-                OtherContent(
-                    component = component,
-                    currentGroup = group,
-                    filters = recentFilters,
-                    favoriteFilterKeys = favoriteFilterKeys,
-                    onVisibleChange = onVisibleChange,
-                    onFilterPickedWithParams = pickFilterWithParams,
-                    onFilterPicked = pickFilter,
-                    previewBitmap = previewBitmap,
-                    showPreviewImages = showPreviewImages
-                )
-            }
-
-            else -> {
-                val filters = remember(group, canAddTemplates) {
-                    group.filters(canAddTemplates)
-                }
-                OtherContent(
-                    component = component,
-                    currentGroup = group,
-                    filters = filters,
-                    favoriteFilterKeys = favoriteFilterKeys,
-                    onVisibleChange = onVisibleChange,
-                    onFilterPickedWithParams = pickFilterWithParams,
-                    onFilterPicked = pickFilter,
-                    previewBitmap = previewBitmap,
-                    showPreviewImages = showPreviewImages
-                )
-            }
-        }
+        canOpenPreview = previewBitmap != null,
+        onOpenPreview = component::setPreviewData,
+        onToggleFavorite = component::toggleFavorite,
+        onReorderFavorites = component::reorderFavoriteFilters,
+        onRequestFilterMapping = component::filterToTransformation,
+        onFilterPicked = pickFilter,
+        onCubeLutPicked = pickFilterWithParams
+    ) { showPreviewImages ->
+        TemplatesContent(
+            component = component,
+            filterTemplateCreationSheetComponent = filterTemplateCreationSheetComponent,
+            onVisibleChange = onVisibleChange,
+            onFiltersPickedWithParams = pickFiltersWithParams,
+            showPreviewImages = showPreviewImages
+        )
     }
 
     FilterPreviewSheet(
@@ -249,14 +178,25 @@ fun <T : UiFilter<*>> FilterPickerSheet(
     component: AddFiltersSheetComponent,
     visible: Boolean,
     onVisibleChange: (Boolean) -> Unit,
-    groups: List<UiFilter.Group>,
+    groups: Map<UiFilter.Group, List<T>>,
     canAddTemplates: Boolean,
     recentFilters: List<T>,
     favoriteFilters: List<T>,
-    allFilters: List<T>,
-    searchItem: @Composable LazyItemScope.(T, Shape) -> Unit,
-    pageContent: @Composable (group: UiFilter.Group, showPreviewImages: Boolean) -> Unit
+    canOpenPreview: Boolean,
+    onOpenPreview: (T) -> Unit,
+    onToggleFavorite: (T) -> Unit,
+    onReorderFavorites: (List<T>) -> Unit,
+    onRequestFilterMapping: (UiFilter<*>) -> Transformation,
+    onFilterPicked: (T) -> Unit,
+    onCubeLutPicked: (UiFilter<Filter.CubeLut.Value>) -> Unit,
+    isVideo: Boolean = false,
+    isCubeLut: (T) -> Boolean = { it is Filter.CubeLut },
+    templates: @Composable (showPreviewImages: Boolean) -> Unit
 ) {
+    val favoriteFilterKeys = remember(favoriteFilters) {
+        favoriteFilters.mapTo(HashSet()) { it.serializationKey }
+    }
+    val allFilters = remember(groups) { groups.values.flatten() }
     val tabs: List<UiFilter.Group> = remember(
         groups,
         canAddTemplates,
@@ -269,7 +209,7 @@ fun <T : UiFilter<*>> FilterPickerSheet(
             }
             add(UiFilter.Group.Recent(recentFilters))
             add(UiFilter.Group.Favorite(favoriteFilters))
-            addAll(groups)
+            addAll(groups.keys)
         }
     }
     val haptics = LocalHapticFeedback.current
@@ -309,6 +249,38 @@ fun <T : UiFilter<*>> FilterPickerSheet(
                 }.sortedBy { getString(it.title) }
             }
         }
+    }
+
+    @Composable
+    fun FilterEntry(
+        filter: T,
+        shape: Shape,
+        modifier: Modifier,
+        isFavoritePage: Boolean = false,
+        showImages: Boolean = true
+    ) {
+        val focusManager = LocalFocusManager.current
+        FilterSelectionItem(
+            component = component,
+            filter = filter,
+            isFavoritePage = isFavoritePage,
+            canOpenPreview = canOpenPreview,
+            showPreviewImage = showImages,
+            isInFavorite = filter.serializationKey in favoriteFilterKeys,
+            isCubeLut = (isVideo || !isSearching) && isCubeLut(filter),
+            onOpenPreview = {
+                if (isSearching) focusManager.clearFocus()
+                onOpenPreview(filter)
+            },
+            onClick = { lut ->
+                onVisibleChange(false)
+                if (lut == null) onFilterPicked(filter) else onCubeLutPicked(lut)
+            },
+            onToggleFavorite = { onToggleFavorite(filter) },
+            onRequestFilterMapping = onRequestFilterMapping,
+            shape = shape,
+            modifier = modifier
+        )
     }
 
     EnhancedModalBottomSheet(
@@ -401,7 +373,9 @@ fun <T : UiFilter<*>> FilterPickerSheet(
                     ) { isNotEmpty ->
                         if (isNotEmpty) {
                             LazyColumn(
-                                state = rememberRetainedLazyListState("sheet"),
+                                state = rememberRetainedLazyListState(
+                                    key = if (isVideo) "videoFilters" else "sheet"
+                                ),
                                 verticalArrangement = Arrangement.spacedBy(4.dp),
                                 modifier = Modifier.animateContentSizeNoClip(),
                                 contentPadding = PaddingValues(16.dp),
@@ -411,9 +385,10 @@ fun <T : UiFilter<*>> FilterPickerSheet(
                                     items = filtersForSearch,
                                     key = { _, f -> f.hashCode() }
                                 ) { index, filter ->
-                                    searchItem(
-                                        filter,
-                                        ShapeDefaults.byIndex(
+                                    FilterEntry(
+                                        filter = filter,
+                                        modifier = Modifier.animateItem(),
+                                        shape = ShapeDefaults.byIndex(
                                             index = index,
                                             size = filtersForSearch.size
                                         )
@@ -459,7 +434,37 @@ fun <T : UiFilter<*>> FilterPickerSheet(
                     ) { page ->
                         val showPreviewImages = page == pagerState.settledPage
 
-                        pageContent(tabs[page], showPreviewImages)
+                        when (val group = tabs[page]) {
+                            is UiFilter.Group.Template -> templates(showPreviewImages)
+
+                            is UiFilter.Group.Favorite -> FavoritesContent(
+                                filters = favoriteFilters,
+                                onReorder = onReorderFavorites
+                            ) { filter, shape, modifier ->
+                                FilterEntry(
+                                    filter = filter,
+                                    shape = shape,
+                                    modifier = modifier,
+                                    isFavoritePage = true,
+                                    showImages = showPreviewImages
+                                )
+                            }
+
+                            else -> OtherContent(
+                                component = component,
+                                currentGroup = group,
+                                isVideo = isVideo,
+                                filters = if (group is UiFilter.Group.Recent) recentFilters
+                                else groups.getValue(group)
+                            ) { filter, shape, modifier ->
+                                FilterEntry(
+                                    filter = filter,
+                                    shape = shape,
+                                    modifier = modifier,
+                                    showImages = showPreviewImages
+                                )
+                            }
+                        }
                     }
                 }
             }

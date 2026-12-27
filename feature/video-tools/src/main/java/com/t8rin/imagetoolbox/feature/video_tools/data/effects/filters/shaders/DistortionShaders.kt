@@ -24,34 +24,49 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterDefinition
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoShader
 
-@VideoFilterDefinition(group = FilterGroups.GEOMETRY, filter = Filter.Kaleidoscope::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GEOMETRY,
+    filter = Filter.Kaleidoscope::class
+)
 internal val KaleidoscopeFilter = VideoShader(
-    body = """
-        vec2 center = vec2(centreX, centreY);
-        vec2 pos = (screenUV - center) / pixel;
-        float sector = 6.283185 / sides;
-        float theta = mod(atan(pos.y, pos.x) - radians(angle), 2.0 * sector);
-        float fold = abs(theta - sector) + radians(angle2 + angle);
-        float dist = length(pos);
-        if (radius > 0.0) {
-            float edge = radius * 0.01 / max(pixel.x, pixel.y);
-            dist = edge - abs(mod(dist, 2.0 * edge) - edge);
+    functions = """
+        float triangle(float t) {
+            return 1.0 - abs(fract(t) * 2.0 - 1.0);
         }
-        vec2 coord = vec2(cos(fold), sin(fold)) * dist * pixel + center;
-        color = sampleScreen(1.0 - abs(mod(coord, 2.0) - 1.0));
+    """,
+    body = """
+        vec2 center = vec2(centreX, centreY) + pixel * 0.5;
+        vec2 pos = (screenUV - center) / pixel;
+        float dist = length(pos);
+        float theta = dist > 0.0 ? atan(pos.y, pos.x) : 0.0;
+        float fold = triangle((theta - radians(angle + angle2)) * sides / 6.2831853);
+        if (radius > 0.0) {
+            float edge = radius / cos(fold);
+            dist = edge * triangle(dist / edge);
+        }
+        fold += radians(angle);
+        color = sampleScreen(vec2(cos(fold), sin(fold)) * dist * pixel + center);
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.CrtCurvature::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.CrtCurvature::class
+)
 internal val CrtCurvatureFilter = VideoShader(
     body = """
-        vec2 p = 2.0 * uv - 1.0;
-        p *= 1.0 + p.yx * p.yx * curvature;
-        float edge = max(abs(p.x), abs(p.y));
-        vec2 coord = p * 0.5 + 0.5;
-        vec2 delta = p * dot(p, p) * chroma * 0.5;
-        color = vec3(sampleAt(coord + delta).r, sampleAt(coord).g, sampleAt(coord - delta).b);
-        color *= (1.0 - smoothstep(0.995, 1.0, edge)) * (1.0 - smoothstep(0.5, 1.0, edge) * vignette);
+        vec2 size = floor(1.0 / pixel + 0.5);
+        vec2 center = size * 0.5;
+        vec2 point = floor(screenUV * size) - center;
+        float curve = curvature * 0.45;
+        float scale = 1.0 - curve * 0.2;
+        vec2 p = (point / center) * scale;
+        vec2 source = center + point * scale / (1.0 - curve * dot(p, p));
+        vec2 coord = (clamp(floor(source), vec2(0.0), size - 1.0) + 0.5) * pixel;
+        vec2 delta = vec2(floor(chroma * size.x) * pixel.x, 0.0);
+        color = vec3(sampleScreen(coord - delta).r, sampleScreen(coord).g, sampleScreen(coord + delta).b);
+        float light = 1.0 - vignette * dot(point, point) / dot(center, center);
+        color = floor(color * (255.0 * light) + 0.0001) / 255.0;
     """
 )
 
@@ -70,7 +85,11 @@ internal val PixelationFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.DISTORTION, filter = Filter.Anaglyph::class, scale = 1)
+@VideoFilterDefinition(
+    group = FilterGroups.DISTORTION,
+    filter = Filter.Anaglyph::class,
+    scale = 1
+)
 internal val AnaglyphFilter = VideoShader(
     body = """
         vec2 delta = vec2(amount * pixel.x, 0.0);
@@ -82,8 +101,8 @@ internal val AnaglyphFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.DISTORTION)
 internal val ChromaticAberrationFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_chromatic_aberration,
-        R.string.video_filter_help_chromatic_aberration
+        title = R.string.video_filter_chromatic_aberration,
+        help = R.string.video_filter_help_chromatic_aberration
     ),
     body = """
         vec2 delta = (uv - 0.5) * pixel * amount;
@@ -94,7 +113,10 @@ internal val ChromaticAberrationFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.DISTORTION)
 internal val WavesFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_waves, R.string.video_filter_help_waves),
+    info = FilterInfo(
+        title = R.string.video_filter_waves,
+        help = R.string.video_filter_help_waves
+    ),
     amountTitle = R.string.amplitude,
     detailTitle = R.string.frequency,
     animated = true,

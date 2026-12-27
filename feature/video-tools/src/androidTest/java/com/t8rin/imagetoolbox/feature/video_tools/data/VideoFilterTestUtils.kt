@@ -78,7 +78,10 @@ internal fun uploadPattern(input: Int, frame: IntArray): ByteBuffer {
 }
 
 internal fun BaseGlShaderProgram.drawPattern(input: Int, frame: IntArray, timeUs: Long): IntArray {
-    val pixels = uploadPattern(input, frame)
+    val pixels = uploadPattern(
+        input = input,
+        frame = frame
+    )
     drawFrame(input, timeUs)
     GLES20.glReadPixels(0, 0, 32, 32, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, pixels)
     GlUtil.checkGlError()
@@ -86,12 +89,39 @@ internal fun BaseGlShaderProgram.drawPattern(input: Int, frame: IntArray, timeUs
 }
 
 internal fun VideoFilter.applyTo(input: Int, pattern: IntArray): IntArray {
-    val info = VideoInfo(width = 32, height = 32, durationMs = 1000)
+    val info = VideoInfo(
+        width = 32,
+        height = 32,
+        durationMs = 1000
+    )
     val params = Filters(listOf(this))
     val export = params.visualEffects(info).single() as GlEffect
-    val preview = params.previewEffects(info) { VideoPreviewFrame(params) }.single() as GlEffect
-    val output = export.withProgram { drawPattern(input, pattern, 0) }
-    assertArrayEquals(type.name, output, preview.withProgram { drawPattern(input, pattern, 0) })
+    val preview = params.previewEffects(
+        info = info,
+        frame = { VideoPreviewFrame(params) }
+    ).single() as GlEffect
+    val output = export.withProgram(
+        block = {
+            drawPattern(
+                input = input,
+                frame = pattern,
+                timeUs = 0
+            )
+        }
+    )
+    assertArrayEquals(
+        type.name,
+        output,
+        preview.withProgram(
+            block = {
+                drawPattern(
+                    input = input,
+                    frame = pattern,
+                    timeUs = 0
+                )
+            }
+        )
+    )
     return output
 }
 

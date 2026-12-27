@@ -18,9 +18,6 @@
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components
 
 import android.graphics.Bitmap
-import android.graphics.Color
-import android.graphics.Paint
-import android.graphics.RectF
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -42,19 +39,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
-import androidx.core.graphics.applyCanvas
-import androidx.core.graphics.createBitmap
 import coil3.imageLoader
-import coil3.request.ImageRequest
-import coil3.request.allowHardware
-import coil3.request.error
-import coil3.request.transformations
 import coil3.size.Scale
-import coil3.size.Size
 import coil3.toBitmap
-import coil3.transform.Transformation
 import com.t8rin.imagetoolbox.core.domain.model.ImageModel
-import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.filters.presentation.widget.rememberFilterPreviewRequest
 import com.t8rin.imagetoolbox.core.ui.widget.image.SimplePicture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.CornerSides
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
@@ -72,26 +61,16 @@ internal fun VideoTemplatePreview(
 ) {
     val layers = if (isTemplateEditor) component.templateLayers else component.params.layers
     var bitmap by remember(image) { mutableStateOf<Bitmap?>(null) }
-    var loading by remember(image, layers) { mutableStateOf(true) }
-    LaunchedEffect(image, layers) {
-        val filters = buildList {
-            layers.forEach { layer ->
-                if (!layer.enabled) return@forEach
-                add(component.filterToTransformation(layer = layer, previous = null))
-                val key = layer.chromaKey
-                if (key?.background != null) {
-                    add(ChromaBackgroundTransformation(uri = key.background.uri, crop = key.crop))
-                }
-            }
+    val request = rememberFilterPreviewRequest(
+        key = layers,
+        size = 1000,
+        scale = Scale.FIT,
+        transformations = {
+            layers.filter { it.enabled }.map(component::filterToTransformation)
         }
-        val request = ImageRequest.Builder(appContext)
-            .data(image.data)
-            .error(R.drawable.filter_preview_source)
-            .size(1000)
-            .scale(Scale.FIT)
-            .allowHardware(false)
-            .transformations(filters)
-            .build()
+    )
+    var loading by remember(request) { mutableStateOf(true) }
+    LaunchedEffect(request) {
         bitmap = appContext.imageLoader.execute(request).image?.toBitmap()
         loading = false
     }
@@ -109,7 +88,10 @@ internal fun VideoTemplatePreview(
                         .shimmer(loading)
                 )
             } else {
-                SimplePicture(bitmap = bitmap, loading = loading)
+                SimplePicture(
+                    bitmap = bitmap,
+                    loading = loading
+                )
             }
         }
         return
@@ -132,37 +114,5 @@ internal fun VideoTemplatePreview(
             bitmap = bitmap,
             loading = loading
         )
-    }
-}
-
-private class ChromaBackgroundTransformation(
-    private val uri: String,
-    private val crop: Boolean
-) : Transformation() {
-    override val cacheKey = "chroma_background_${uri}_$crop"
-
-    override suspend fun transform(input: Bitmap, size: Size): Bitmap {
-        val request = ImageRequest.Builder(appContext)
-            .data(uri)
-            .size(input.width, input.height)
-            .scale(Scale.FIT)
-            .allowHardware(false)
-            .build()
-        val background = appContext.imageLoader.execute(request).image?.toBitmap() ?: return input
-        return createBitmap(input.width, input.height).applyCanvas {
-            val scaleX = width.toFloat() / background.width
-            val scaleY = height.toFloat() / background.height
-            val scale = if (crop) maxOf(scaleX, scaleY) else minOf(scaleX, scaleY)
-            val left = (width - background.width * scale) / 2
-            val top = (height - background.height * scale) / 2
-            drawColor(Color.BLACK)
-            drawBitmap(
-                background,
-                null,
-                RectF(left, top, width - left, height - top),
-                Paint(Paint.FILTER_BITMAP_FLAG)
-            )
-            drawBitmap(input, 0f, 0f, null)
-        }
     }
 }

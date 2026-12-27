@@ -43,7 +43,10 @@ internal data class VideoFrameStyle(
         aspectRatio = when {
             width == DomainAspectRatio.Free.widthProportion -> DomainAspectRatio.Free
             custom -> DomainAspectRatio.Custom(width, height, saved)
-            else -> DomainAspectRatio.Numeric(width, height)
+            else -> DomainAspectRatio.Numeric(
+                widthProportion = width,
+                heightProportion = height
+            )
         },
         padding = padding,
         cornerRadius = cornerRadius,

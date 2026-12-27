@@ -24,7 +24,10 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterDefinition
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoShader
 
-@VideoFilterDefinition(group = FilterGroups.DISTORTION, filter = Filter.LenticularPrint::class)
+@VideoFilterDefinition(
+    group = FilterGroups.DISTORTION,
+    filter = Filter.LenticularPrint::class
+)
 internal val LenticularPrintFilter = VideoShader(
     body = """
         vec2 axis = vec2(cos(radians(rotation)), sin(radians(rotation)));
@@ -46,7 +49,10 @@ internal val LenticularPrintFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.DISTORTION)
 internal val FishEyeFilter = VideoShader(
-    info = FilterInfo(R.string.gmic_filter_fish_eye, R.string.filter_help_gmic_filter_fish_eye),
+    info = FilterInfo(
+        title = R.string.gmic_filter_fish_eye,
+        help = R.string.filter_help_gmic_filter_fish_eye
+    ),
     amountTitle = R.string.radius,
     detailTitle = R.string.amplitude,
     body = """
@@ -62,7 +68,10 @@ internal val FishEyeFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.DISTORTION, filter = Filter.WaterDrop::class)
+@VideoFilterDefinition(
+    group = FilterGroups.DISTORTION,
+    filter = Filter.WaterDrop::class
+)
 internal val WaterDropFilter = VideoShader(
     animated = true,
     body = """
@@ -81,8 +90,8 @@ internal val WaterDropFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.DISTORTION)
 internal val WarpByIntensityFilter = VideoShader(
     info = FilterInfo(
-        R.string.gmic_filter_warp_by_intensity,
-        R.string.video_filter_help_warp_by_intensity
+        title = R.string.gmic_filter_warp_by_intensity,
+        help = R.string.video_filter_help_warp_by_intensity
     ),
     amountTitle = R.string.horizontal,
     detailTitle = R.string.vertical,
@@ -93,7 +102,10 @@ internal val WarpByIntensityFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.DISTORTION, filter = Filter.GlassRectTiles::class)
+@VideoFilterDefinition(
+    group = FilterGroups.DISTORTION,
+    filter = Filter.GlassRectTiles::class
+)
 internal val GlassRectTilesFilter = VideoShader(
     functions = FIELD_TRANSFORM,
     body = """
@@ -104,7 +116,10 @@ internal val GlassRectTilesFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.DISTORTION, filter = Filter.SpiralArms::class)
+@VideoFilterDefinition(
+    group = FilterGroups.DISTORTION,
+    filter = Filter.SpiralArms::class
+)
 internal val SpiralArmsFilter = VideoShader(
     functions = FIELD_TRANSFORM,
     body = """
@@ -118,8 +133,8 @@ internal val SpiralArmsFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.DISTORTION)
 internal val WaterReflectionFilter = VideoShader(
     info = FilterInfo(
-        R.string.gmic_filter_water_reflection,
-        R.string.video_filter_help_water_reflection
+        title = R.string.gmic_filter_water_reflection,
+        help = R.string.video_filter_help_water_reflection
     ),
     amountTitle = R.string.gmic_param_height,
     detailTitle = R.string.amplitude,
@@ -143,7 +158,10 @@ internal val WaterReflectionFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.DISTORTION, filter = Filter.FractalGlass::class)
+@VideoFilterDefinition(
+    group = FilterGroups.DISTORTION,
+    filter = Filter.FractalGlass::class
+)
 internal val FractalGlassFilter = VideoShader(
     body = """
         vec2 aspect = max(pixel.x, pixel.y) / pixel;

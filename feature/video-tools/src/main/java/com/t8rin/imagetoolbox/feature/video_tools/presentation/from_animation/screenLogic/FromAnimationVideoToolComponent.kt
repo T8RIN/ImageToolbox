@@ -66,11 +66,16 @@ class FromAnimationVideoToolComponent @AssistedInject internal constructor(
         if (params.soundtrack == null) _filename.value = null
     }
 
-    fun selectAudio(uri: Uri) = loadExtra {
-        val [name, selection] = videoManager.loadAudio(uri, params.soundtrack)
-        _filename.value = name
-        updateParams(params.copy(soundtrack = selection))
-    }
+    fun selectAudio(uri: Uri) = loadExtra(
+        block = {
+            val [name, selection] = videoManager.loadAudio(
+                uri = uri,
+                previous = params.soundtrack
+            )
+            _filename.value = name
+            updateParams(params.copy(soundtrack = selection))
+        }
+    )
 
     override fun paramsFor(uri: Uri?): VideoParams.FromAnimation {
         val value = super.paramsFor(uri)

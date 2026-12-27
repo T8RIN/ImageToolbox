@@ -80,7 +80,6 @@ fun OverlayVideoToolContent(
                     ),
                     selectedIndex = if (params.animation) 1 else 0,
                     onIndexChange = { component.updateAnimation(it == 1) },
-                    isScrollable = false,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 4.dp)

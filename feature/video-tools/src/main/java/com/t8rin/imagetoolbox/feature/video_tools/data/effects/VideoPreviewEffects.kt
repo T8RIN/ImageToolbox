@@ -51,17 +51,32 @@ internal fun VideoParams.Visual.previewEffects(
     is VideoParams.Adjust -> {
         val current = { frame().params as VideoParams.Adjust }
         listOf(
-            dynamicMatrix(current) { Brightness(it.brightness / 100f) },
-            dynamicMatrix(current) { Contrast(it.contrast / 100f) },
+            dynamicMatrix(
+                params = current,
+                transform = { Brightness(it.brightness / 100f) }
+            ),
+            dynamicMatrix(
+                params = current,
+                transform = { Contrast(it.contrast / 100f) }
+            ),
             hslEffect(current),
-            dynamicMatrix(current) { it.rgbAdjustment() }
+            dynamicMatrix(
+                params = current,
+                transform = { it.rgbAdjustment() }
+            )
         )
     }
 
-    is VideoParams.Filters -> filterEffects(info, frame)
+    is VideoParams.Filters -> filterEffects(
+        info = info,
+        preview = frame
+    )
 
     is VideoParams.Fade -> listOf(
-        fadeEffect(info.fadeDurationMs) { frame().params as VideoParams.Fade }
+        fadeEffect(
+            durationMs = info.fadeDurationMs,
+            params = { frame().params as VideoParams.Fade }
+        )
     )
 }
 

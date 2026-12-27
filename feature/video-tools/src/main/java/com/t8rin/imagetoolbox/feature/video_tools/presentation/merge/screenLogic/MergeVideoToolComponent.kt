@@ -78,14 +78,24 @@ class MergeVideoToolComponent @AssistedInject internal constructor(
         after: String,
         transform: VideoTransition.() -> VideoTransition
     ) {
-        updateParams(params.withTransition(after = after, transform = transform))
+        updateParams(
+            params.withTransition(
+                after = after,
+                transform = transform
+            )
+        )
     }
 
-    fun selectAudio(uri: Uri) = loadExtra {
-        val [name, selection] = videoManager.loadAudio(uri, params.soundtrack)
-        _filename.value = name
-        updateParams(params.copy(soundtrack = selection))
-    }
+    fun selectAudio(uri: Uri) = loadExtra(
+        block = {
+            val [name, selection] = videoManager.loadAudio(
+                uri = uri,
+                previous = params.soundtrack
+            )
+            _filename.value = name
+            updateParams(params.copy(soundtrack = selection))
+        }
+    )
 
     fun removeAudio() {
         _filename.value = null

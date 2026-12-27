@@ -47,16 +47,17 @@ internal suspend fun Uri.extractSubtitles(
         forEachSubtitle(
             track = params.track,
             durationMs = durationMs,
-            onProgress = onProgress
-        ) { start, end, text ->
-            index++
-            if (!params.webVtt) writer.appendLine(index.toString())
-            writer.append(start.captionTime(params.webVtt))
-                .append(" --> ")
-                .appendLine(end.captionTime(params.webVtt))
-                .appendLine(text)
-                .appendLine()
-        }
+            onProgress = onProgress,
+            onCue = { start, end, text ->
+                index++
+                if (!params.webVtt) writer.appendLine(index.toString())
+                writer.append(start.captionTime(params.webVtt))
+                    .append(" --> ")
+                    .appendLine(end.captionTime(params.webVtt))
+                    .appendLine(text)
+                    .appendLine()
+            }
+        )
     }
 }
 

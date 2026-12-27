@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.HexKaleidoscope.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.GEOMETRY)
 internal class HexKaleidoscopeFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.HexKaleidoscope {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.hexKaleidoscope
+), Filter.HexKaleidoscope {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info =
@@ -45,19 +49,5 @@ internal class HexKaleidoscopeFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-            vec2 grid = p * frequency;
-            vec2 stepSize = vec2(1.7320508, 3.0);
-            vec2 a = mod(grid, stepSize) - stepSize * 0.5;
-            vec2 b = mod(grid - stepSize * 0.5, stepSize) - stepSize * 0.5;
-            vec2 local = dot(a, a) < dot(b, b) ? a : b;
-            float sector = TAU / count;
-            float angle = mod(angleOf(local) + sector * 0.5, sector);
-            if (mode < 0.5) angle = abs(angle - sector * 0.5);
-            else if (mode < 1.5) angle -= sector * 0.5;
-            else angle = sector * 0.5 - abs(angle - sector * 0.5);
-            q = vec2(cos(angle), sin(angle)) * length(local) * 0.5 + vec2(offset, 0.0);
-        """.trimIndent()
     }
 }

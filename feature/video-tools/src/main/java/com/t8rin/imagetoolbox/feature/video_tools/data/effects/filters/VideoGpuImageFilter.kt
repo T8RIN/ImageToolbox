@@ -20,11 +20,15 @@ package com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.opengl.GLES20
+import androidx.core.graphics.createBitmap
 import com.t8rin.imagetoolbox.core.domain.model.ColorModel
+import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
 import com.t8rin.imagetoolbox.core.domain.model.OffsetModel
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters.Lut
+import com.t8rin.opencv_tools.color_map.ColorMap
+import com.t8rin.opencv_tools.color_map.model.ColorMapType
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageFilter
 import jp.co.cyberagent.android.gpuimage.util.OpenGlUtils
 import java.nio.FloatBuffer
@@ -32,6 +36,7 @@ import java.nio.FloatBuffer
 internal class VideoGpuImageFilter(
     private val type: Type,
     private val firstPass: VideoGpuImageFilter? = null,
+    private val source: VideoGpuImageFilter? = null,
     private val previousFrame: Bitmap? = null,
     internal val isThumbnail: Boolean = false
 ) : GPUImageFilter(
@@ -79,7 +84,7 @@ internal class VideoGpuImageFilter(
             }
         }
         inputTexture = textureId
-        super.onDraw(textureId, cubeBuffer, textureBuffer)
+        super.onDraw(source?.inputTexture ?: textureId, cubeBuffer, textureBuffer)
     }
 
     override fun onInit() {
@@ -133,7 +138,10 @@ internal class VideoGpuImageFilter(
     override fun onDrawArraysPre() {
         val current = layer
         if (current == null) {
-            set("opacity", 0f)
+            set(
+                name = "opacity",
+                value = 0f
+            )
             last = null
             return
         }
@@ -141,39 +149,124 @@ internal class VideoGpuImageFilter(
             bindParameters(current)
             last = current
         }
-        set("seconds", timeUs / 1_000_000f)
+        set(
+            name = "seconds",
+            value = timeUs / 1_000_000f
+        )
         if (type.needsHistory) {
             GLES20.glUniform1i(uniform("hasPrevious"), if (previousTexture == 0) 0 else 1)
-            if (previousTexture != 0) bindTexture("previous", previousTexture)
+            if (previousTexture != 0) bindTexture(
+                name = "previous",
+                texture = previousTexture
+            )
         } else if (lookupTexture != OpenGlUtils.NO_TEXTURE) {
-            bindTexture("inputImageTexture2", lookupTexture)
+            bindTexture(
+                name = "inputImageTexture2",
+                texture = lookupTexture
+            )
         } else if (firstPass != null && uniform("original") >= 0) {
-            bindTexture("original", firstPass.inputTexture)
+            bindTexture(
+                name = "original",
+                texture = (firstPass.source ?: firstPass).inputTexture
+            )
+            if (firstPass.source != null) {
+                bindTexture(
+                    name = "eroded",
+                    texture = firstPass.inputTexture,
+                    unit = 2
+                )
+            }
         }
     }
 
-    private fun bindTexture(name: String, texture: Int) {
+    internal fun bindColorMap(map: ColorMapType) {
+        if (lookupTexture != OpenGlUtils.NO_TEXTURE) return
+
+        val ramp = createBitmap(
+            width = 256,
+            height = 1
+        )
+        ramp.setPixels(IntArray(256) { Color.rgb(it, it, it) }, 0, 256, 0, 0, 256, 1)
+        val table = ColorMap.apply(
+            bitmap = ramp,
+            map = map
+        )
+        ramp.recycle()
+
+        uploadTable(table)
+    }
+
+    internal fun bindGradientMap(palette: GradientPalette) {
+        val table = createBitmap(
+            width = 256,
+            height = 1
+        )
+        val samples = palette.sampleColors(256)
+        val colors = IntArray(256) { samples[it].colorInt or Color.BLACK }
+        table.setPixels(colors, 0, 256, 0, 0, 256, 1)
+        uploadTable(table)
+    }
+
+    private fun uploadTable(table: Bitmap) {
         GLES20.glActiveTexture(GLES20.GL_TEXTURE1)
+        lookupTexture = OpenGlUtils.loadTexture(table, lookupTexture)
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
+    }
+
+    private fun bindTexture(name: String, texture: Int, unit: Int = 1) {
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE0 + unit)
         GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, texture)
-        GLES20.glUniform1i(uniform(name), 1)
+        GLES20.glUniform1i(uniform(name), unit)
         GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
     }
 
     private fun bindParameters(current: VideoFilter) {
         val dx = 1f / outputWidth
         val dy = 1f / outputHeight
-        set("opacity", 1f)
+        set(
+            name = "opacity",
+            value = 1f
+        )
         if (lookupResource != null) {
-            set("intensity", current.amount / 100f)
+            set(
+                name = "intensity",
+                value = current.amount / 100f
+            )
             return
         }
-        set("aspectRatio", outputHeight.toFloat() / outputWidth)
-        set("imageWidthFactor", dx)
-        set("imageHeightFactor", dy)
-        set("texelWidth", dx)
-        set("texelHeight", dy)
+        set(
+            name = "aspectRatio",
+            value = outputHeight.toFloat() / outputWidth
+        )
+        set(
+            name = "imageWidthFactor",
+            value = dx
+        )
+        set(
+            name = "imageHeightFactor",
+            value = dy
+        )
+        set(
+            name = "texelWidth",
+            value = dx
+        )
+        set(
+            name = "texelHeight",
+            value = dy
+        )
         GLES20.glUniform2f(uniform("pixel"), dx, dy)
         GLES20.glUniform1i(uniform("flipY"), if (isThumbnail) 0 else 1)
-        type.registration.bind(this, current)
+        val registration = type.registration
+        val pattern = (registration.effect as? VideoShader)?.pattern
+        if (pattern != null && lookupTexture == OpenGlUtils.NO_TEXTURE) {
+            val table = pattern()
+            GLES20.glUniform2f(
+                uniform("tileSize"),
+                table.width.toFloat(),
+                table.height.toFloat()
+            )
+            uploadTable(table)
+        }
+        registration.bind(this, current)
     }
 }

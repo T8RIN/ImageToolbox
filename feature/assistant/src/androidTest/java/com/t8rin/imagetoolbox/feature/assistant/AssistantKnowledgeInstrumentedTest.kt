@@ -27,6 +27,8 @@ import com.t8rin.imagetoolbox.core.settings.presentation.model.Setting
 import com.t8rin.imagetoolbox.core.settings.presentation.model.SettingsGroup
 import com.t8rin.imagetoolbox.core.settings.presentation.model.key
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.matchesSearchQuery
+import com.t8rin.imagetoolbox.core.ui.utils.navigation.searchText
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.assistant.di.AssistantEntryPoint
 import com.t8rin.imagetoolbox.feature.assistant.domain.AssistantAnswer
@@ -655,6 +657,88 @@ class AssistantKnowledgeInstrumentedTest {
             }
         }
         assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    @Test
+    fun videoGuidesOpenTheirOwnToolFromLocalizedTitles() = runBlocking {
+        val screens = Screen.VideoTools.options + Screen.VideoTools
+        val tips = services.helpRepository.tips.filter { it.id.startsWith("video-") }
+        assertEquals(screens.size, tips.size)
+        for (screen in screens) {
+            val tip = tips.single { it.deepLink == screen }
+            assertEquals(tip, services.helpRepository.getTip(tip.id))
+            assertEquals(screen.title, tip.title)
+            for (language in listOf("en", "ru")) {
+                val title = services.resources.getStringLocalized(tip.title, language)
+                val answer = knowledge.retrieve(
+                    request = AssistantRequest(
+                        query = title,
+                        language = language
+                    )
+                )
+                val tool = answer.tools.firstOrNull { it.helpTipId == tip.id }
+                assertEquals(title, screen, tool?.let(knowledge::resolveTool))
+                assertTrue(title, answer.references.any { it.tipId == tip.id })
+            }
+        }
+    }
+
+    @Test
+    fun videoSearchMatchesLocalizedControls() {
+        val filters = Screen.VideoTools.Filters()
+        val controls = listOf(
+            Screen.VideoTools.Trim() to R.string.video_fast_trim,
+            Screen.VideoTools.Merge() to R.string.video_transition_duration,
+            Screen.VideoTools.Overlay() to R.string.video_sticker,
+            Screen.VideoTools.Visualizer() to R.string.video_radial_spectrum,
+            filters to R.string.video_chroma_key,
+            filters to R.string.video_filter_deinterlace,
+            filters to R.string.video_filter_temporal_denoise,
+            filters to R.string.cube_lut
+        )
+        for ([screen, control] in controls) {
+            val english = services.resources.getStringLocalized(control, "en")
+            assertTrue(english, screen.matchesSearchQuery(english))
+            for (language in listOf("ru", "es", "ja")) {
+                val query = services.resources.getStringLocalized(control, language)
+                val text = screen.searchText(
+                    resolveString = { services.resources.getStringLocalized(it, language) }
+                )
+                assertTrue(query, text.contains(query))
+            }
+        }
+        assertTrue(filters.matchesSearchQuery("denoise VIDEO"))
+        assertFalse(Screen.Filter().matchesSearchQuery("temporal denoise video"))
+    }
+
+    @Test
+    fun namedFiltersKeepVideoAndPhotoDestinationsSeparate() = runBlocking {
+        val video = Screen.VideoTools.Filters()
+        val photo = Screen.Filter(type = Screen.Filter.Type.Basic(filterKey = "contrast"))
+        val queries = listOf(
+            Triple("en", "How do I add a contrast filter to my video?", video),
+            Triple("ru", "Как добавить фильтр «Контраст» на видео?", video),
+            Triple("es", "¿Cómo uso los filtros de vídeo?", video),
+            Triple("en", "How do I add a contrast filter to my photo?", photo),
+            Triple("ru", "Как добавить фильтр «Контраст» на фото?", photo)
+        )
+        for ([language, query, destination] in queries) {
+            val answer = knowledge.retrieve(
+                request = AssistantRequest(
+                    query = query,
+                    language = language
+                )
+            )
+            assertEquals(query, listOf(destination), answer.tools.map(knowledge::resolveTool))
+            assertTrue(query, answer.references.isNotEmpty())
+            for (reference in answer.references) {
+                assertEquals(
+                    query,
+                    destination,
+                    services.helpRepository.getTip(reference.tipId)?.deepLink
+                )
+            }
+        }
     }
 
     @Test

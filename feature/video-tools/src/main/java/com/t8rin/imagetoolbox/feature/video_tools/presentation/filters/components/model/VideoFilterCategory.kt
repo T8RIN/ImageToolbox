@@ -40,6 +40,3 @@ internal val Type.ui: VideoFilterUi
 
 internal val Type.isAnimatedFilter: Boolean
     get() = registration.effect.animated || ui.group == Temporal
-
-internal val Type.usesVideoFrame: Boolean
-    get() = needsHistory || isAnimatedFilter

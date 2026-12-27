@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.Rubidium.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.DISTORTION)
 internal class RubidiumFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.Rubidium {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.rubidium
+), Filter.Rubidium {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(R.string.rubidium, R.string.filter_help_rubidium)
@@ -43,13 +47,5 @@ internal class RubidiumFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-            vec2 gradient = luminanceGradient(p, 0.008);
-            vec2 tangent = vec2(-gradient.y, gradient.x);
-            q += mix(gradient, tangent, balance) / (1.0 + length(gradient)) * displacement;
-            vec3 color = sampleField(p).rgb;
-            q += vec2(color.r - color.g, color.b - color.g) * intensity * 0.2;
-        """.trimIndent()
     }
 }

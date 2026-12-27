@@ -17,7 +17,6 @@
 
 package com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters
 
-import android.graphics.Bitmap
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -35,7 +34,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -47,13 +45,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
-import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterSelectionItem
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.BookmarkOff
-import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.longPress
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.press
@@ -62,70 +57,9 @@ import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
 @Composable
-internal fun FavoritesContent(
-    component: AddFiltersSheetComponent,
-    favoriteFilters: List<UiFilter<*>>,
-    favoriteFilterKeys: Set<String>,
-    onVisibleChange: (Boolean) -> Unit,
-    onFilterPickedWithParams: (UiFilter<*>) -> Unit,
-    onFilterPicked: (UiFilter<*>) -> Unit,
-    previewBitmap: Bitmap?,
-    showPreviewImages: Boolean
-) {
-    val onRequestFilterMapping = component::filterToTransformation
-
-    FavoriteFiltersList(
-        filters = favoriteFilters,
-        itemKey = { it.hashCode() },
-        onReorder = component::reorderFavoriteFilters
-    ) { filter, shape, modifier ->
-        FilterSelectionItem(
-            filter = filter,
-            isFavoritePage = true,
-            canOpenPreview = previewBitmap != null,
-            showPreviewImage = showPreviewImages,
-            isInFavorite = filter.serializationKey in favoriteFilterKeys,
-            onLongClick = null,
-            onOpenPreview = {
-                component.setPreviewData(filter)
-            },
-            onClick = { custom ->
-                onVisibleChange(false)
-                if (custom != null) {
-                    onFilterPickedWithParams(custom)
-                } else {
-                    onFilterPicked(filter)
-                }
-            },
-            onRequestFilterMapping = onRequestFilterMapping,
-            shape = shape,
-            onToggleFavorite = {
-                component.toggleFavorite(filter)
-            },
-            modifier = modifier,
-            cubeLutRemoteResources = if (filter is Filter.CubeLut) {
-                component.cubeLutRemoteResources
-            } else null,
-            cubeLutDownloadProgress = if (filter is Filter.CubeLut) {
-                component.cubeLutDownloadProgress
-            } else null,
-            onCubeLutDownloadRequest = { forceUpdate, downloadOnlyNewData ->
-                component.updateCubeLuts(
-                    startDownloadIfNeeded = true,
-                    forceUpdate = forceUpdate,
-                    onFailure = AppToastHost::showFailureToast,
-                    downloadOnlyNewData = downloadOnlyNewData
-                )
-            }
-        )
-    }
-}
-
-@Composable
-fun <T : UiFilter<*>> FavoriteFiltersList(
+internal fun <T : UiFilter<*>> FavoritesContent(
     filters: List<T>,
     onReorder: (List<T>) -> Unit,
-    itemKey: (T) -> Any = { it.serializationKey },
     filterItem: @Composable (T, Shape, Modifier) -> Unit
 ) {
     AnimatedContent(
@@ -163,9 +97,7 @@ fun <T : UiFilter<*>> FavoriteFiltersList(
                 Spacer(Modifier.weight(1f))
             }
         } else {
-            val data = remember {
-                mutableStateOf(filters)
-            }
+            val data = remember(filters) { mutableStateOf(filters) }
             val haptics = LocalHapticFeedback.current
             val listState = rememberLazyListState()
             val state = rememberReorderableLazyListState(
@@ -177,11 +109,6 @@ fun <T : UiFilter<*>> FavoriteFiltersList(
                     }
                 }
             )
-            LaunchedEffect(filters) {
-                if (data.value.size != filters.size) {
-                    data.value = filters
-                }
-            }
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxHeight(),
@@ -194,11 +121,11 @@ fun <T : UiFilter<*>> FavoriteFiltersList(
             ) {
                 itemsIndexed(
                     items = data.value,
-                    key = { _, filter -> itemKey(filter) }
+                    key = { _, filter -> filter.serializationKey }
                 ) { index, filter ->
                     ReorderableItem(
                         state = state,
-                        key = itemKey(filter)
+                        key = filter.serializationKey
                     ) { isDragging ->
                         filterItem(
                             filter,

@@ -44,7 +44,10 @@ internal object ReverseVideo {
         output: File,
         onProgress: (Float) -> Unit
     ) {
-        MediaDecoder(input, video = true).use { decoder ->
+        MediaDecoder(
+            input = input,
+            video = true
+        ).use { decoder ->
             val format = decoder.format
             val width = format.getInteger(MediaFormat.KEY_WIDTH) and -2
             val height = format.getInteger(MediaFormat.KEY_HEIGHT) and -2
@@ -66,37 +69,53 @@ internal object ReverseVideo {
                 durationUs = durationUs,
                 offsetsUs = offsets,
                 reverse = { params.reverseAudio && params.isReversed(it) },
-                onProgress = { onProgress(it * audioProgress) }
-            ) { audio ->
-                VideoEncoder(
-                    output = output,
-                    width = width,
-                    height = height,
-                    frameRate = fps,
-                    bitrate = MediaFormatUtil.getInteger(format, MediaFormat.KEY_BIT_RATE, 0),
-                    rotation = MediaFormatUtil.getInteger(format, MediaFormat.KEY_ROTATION, 0),
-                    audio = audio,
-                    sourceFormat = format
-                ).use { encoder ->
-                    val frames = FrameBuffer(width, height, fps)
-                    offsets.forEachIndexed { pass, offsetUs ->
-                        suspend fun write(ptsUs: Long, frame: ByteArray) {
-                            val timeUs = offsetUs + ptsUs
-                            encoder.queue(timeUs) { frames.write(it, frame) }
-                            onProgress(audioProgress + (1f - audioProgress) * timeUs / totalUs)
-                        }
+                onProgress = { onProgress(it * audioProgress) },
+                block = { audio ->
+                    VideoEncoder(
+                        output = output,
+                        width = width,
+                        height = height,
+                        frameRate = fps,
+                        bitrate = MediaFormatUtil.getInteger(format, MediaFormat.KEY_BIT_RATE, 0),
+                        rotation = MediaFormatUtil.getInteger(format, MediaFormat.KEY_ROTATION, 0),
+                        audio = audio,
+                        sourceFormat = format
+                    ).use { encoder ->
+                        val frames = FrameBuffer(
+                            width = width,
+                            height = height,
+                            fps = fps
+                        )
+                        offsets.forEachIndexed { pass, offsetUs ->
+                            suspend fun write(ptsUs: Long, frame: ByteArray) {
+                                val timeUs = offsetUs + ptsUs
+                                encoder.queue(
+                                    ptsUs = timeUs,
+                                    draw = { frames.write(it, frame) }
+                                )
+                                onProgress(audioProgress + (1f - audioProgress) * timeUs / totalUs)
+                            }
 
-                        if (params.isReversed(pass)) {
-                            frames.reverse(decoder, durationUs, ::write)
-                        } else {
-                            decoder.frames(0, durationUs) { image, ptsUs ->
-                                write(ptsUs, frames.read(image, 0))
+                            if (params.isReversed(pass)) {
+                                frames.reverse(
+                                    decoder = decoder,
+                                    durationUs = durationUs,
+                                    writeFrame = ::write
+                                )
+                            } else {
+                                decoder.frames(
+                                    startUs = 0,
+                                    endUs = durationUs,
+                                    onFrame = { image, ptsUs ->
+                                        write(ptsUs, frames.read(image, 0))
+                                    }
+                                )
                             }
                         }
+                        encoder.finish(totalUs)
                     }
-                    encoder.finish(totalUs)
                 }
-            }
+            )
             onProgress(1f)
         }
     }
@@ -129,11 +148,15 @@ internal object ReverseVideo {
                 currentCoroutineContext().ensureActive()
                 val startUs = (endUs - windowUs).coerceAtLeast(0)
                 var count = 0
-                decoder.frames(startUs, endUs) { image, ptsUs ->
-                    val slot = count++ % capacity
-                    timestamps[slot] = ptsUs
-                    read(image, slot)
-                }
+                decoder.frames(
+                    startUs = startUs,
+                    endUs = endUs,
+                    onFrame = { image, ptsUs ->
+                        val slot = count++ % capacity
+                        timestamps[slot] = ptsUs
+                        read(image, slot)
+                    }
+                )
 
                 for (index in count - 1 downTo (count - capacity).coerceAtLeast(0)) {
                     val slot = index % capacity

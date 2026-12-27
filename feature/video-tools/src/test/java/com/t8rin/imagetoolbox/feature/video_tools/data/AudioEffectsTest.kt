@@ -39,10 +39,28 @@ class AudioEffectsTest {
 
     @Test
     fun fadeFollowsTheEntireSoundtrackAcrossRepeatBoundaries() {
-        val fade = VideoFade(800, 400)
-        val first = FadeGain(0.8f, fade, 2_000, 0)
-        val second = FadeGain(0.8f, fade, 2_000, 400)
-        val last = FadeGain(0.8f, fade, 2_000, 1_700)
+        val fade = VideoFade(
+            inMs = 800,
+            outMs = 400
+        )
+        val first = FadeGain(
+            volume = 0.8f,
+            fade = fade,
+            durationMs = 2_000,
+            elapsedMs = 0
+        )
+        val second = FadeGain(
+            volume = 0.8f,
+            fade = fade,
+            durationMs = 2_000,
+            elapsedMs = 400
+        )
+        val last = FadeGain(
+            volume = 0.8f,
+            fade = fade,
+            durationMs = 2_000,
+            elapsedMs = 1_700
+        )
         assertEquals(0f, first.getGainFactorAtSamplePosition(0, 48_000), 0f)
         assertEquals(0.4f, second.getGainFactorAtSamplePosition(0, 48_000), 0.001f)
         assertEquals(0.8f, second.getGainFactorAtSamplePosition(24_000, 48_000), 0.001f)
@@ -52,7 +70,15 @@ class AudioEffectsTest {
 
     @Test
     fun fadesScaleToFitShortVideosAndDoNotOverlap() {
-        val gain = FadeGain(1f, VideoFade(500, 500), 200, 0)
+        val gain = FadeGain(
+            volume = 1f,
+            fade = VideoFade(
+                inMs = 500,
+                outMs = 500
+            ),
+            durationMs = 200,
+            elapsedMs = 0
+        )
         assertEquals(0.5f, gain.getGainFactorAtSamplePosition(2_400, 48_000), 0.001f)
         assertEquals(1f, gain.getGainFactorAtSamplePosition(4_800, 48_000), 0f)
         assertTrue(gain.isUnityUntil(4_800, 48_000) > 4_800)
@@ -61,14 +87,32 @@ class AudioEffectsTest {
 
     @Test
     fun optionalAudioFadeTracksTheVideoThroughTheLastFrame() {
-        val info = VideoInfo(width = 320, height = 240, durationMs = 2_000, fps = 10f)
-        val params = VideoParams.Fade(fade = VideoFade(300, 600))
-        val gain = FadeGain(1f, params.audioFade, info.fadeDurationMs, 0)
+        val info = VideoInfo(
+            width = 320,
+            height = 240,
+            durationMs = 2_000,
+            fps = 10f
+        )
+        val params = VideoParams.Fade(
+            fade = VideoFade(
+                inMs = 300,
+                outMs = 600
+            )
+        )
+        val gain = FadeGain(
+            volume = 1f,
+            fade = params.audioFade,
+            durationMs = info.fadeDurationMs,
+            elapsedMs = 0
+        )
         assertEquals(1f, gain.getGainFactorAtSamplePosition(0, 48_000), 0f)
         val synced = gain.updated(params.copy(syncAudio = true))
         for (ms in 0L..1_900L step 100) {
             assertEquals(
-                params.fade.alpha(ms * 1000, info.fadeDurationMs),
+                params.fade.alpha(
+                    timeUs = ms * 1000,
+                    durationMs = info.fadeDurationMs
+                ),
                 synced.getGainFactorAtSamplePosition(ms * 48, 48_000),
                 0.001f
             )
@@ -79,7 +123,12 @@ class AudioEffectsTest {
 
     @Test
     fun boostedFadeDoesNotStayAtUnityWhenCrossingIt() {
-        val gain = FadeGain(2f, VideoFade(inMs = 1_000), 2_000, 0)
+        val gain = FadeGain(
+            volume = 2f,
+            fade = VideoFade(inMs = 1_000),
+            durationMs = 2_000,
+            elapsedMs = 0
+        )
         assertEquals(1f, gain.getGainFactorAtSamplePosition(24_000, 48_000), 0f)
         assertTrue(gain.isUnityUntil(24_000, 48_000) < 0)
         assertEquals(2f, gain.getGainFactorAtSamplePosition(48_000, 48_000), 0f)
@@ -101,11 +150,41 @@ class AudioEffectsTest {
 
         val params = VideoParams.ExtractAudio(format = AudioFormat.Original)
         val opus = video.copy(audioCodecs = listOf("audio/opus"))
-        assertEquals("m4a", params.output(ImageFormat.Jpg, video).extension)
-        assertEquals("ogg", params.output(ImageFormat.Jpg, opus).extension)
-        assertEquals("mp3", params.copy(track = 1).output(ImageFormat.Jpg, video).extension)
-        assertEquals("m4a", params.copy(track = 1).output(ImageFormat.Jpg, opus).extension)
-        assertEquals("m4a", params.output(ImageFormat.Jpg, null).extension)
+        assertEquals(
+            "m4a",
+            params.output(
+                imageFormat = ImageFormat.Jpg,
+                info = video
+            ).extension
+        )
+        assertEquals(
+            "ogg",
+            params.output(
+                imageFormat = ImageFormat.Jpg,
+                info = opus
+            ).extension
+        )
+        assertEquals(
+            "mp3",
+            params.copy(track = 1).output(
+                imageFormat = ImageFormat.Jpg,
+                info = video
+            ).extension
+        )
+        assertEquals(
+            "m4a",
+            params.copy(track = 1).output(
+                imageFormat = ImageFormat.Jpg,
+                info = opus
+            ).extension
+        )
+        assertEquals(
+            "m4a",
+            params.output(
+                imageFormat = ImageFormat.Jpg,
+                info = null
+            ).extension
+        )
     }
 
     @Test
@@ -114,6 +193,11 @@ class AudioEffectsTest {
         assertFalse(settings.opus)
         assertTrue(settings.copy(useOpus = true).opus)
         assertTrue(settings.copy(codec = VideoCodec.Vp9).opus)
-        assertFalse(settings.copy(codec = VideoCodec.ThreeGpAvc, useOpus = true).opus)
+        assertFalse(
+            settings.copy(
+                codec = VideoCodec.ThreeGpAvc,
+                useOpus = true
+            ).opus
+        )
     }
 }

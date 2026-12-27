@@ -51,9 +51,11 @@ internal class ThreeGpMuxerFactory(
             else -> ImmutableList.of()
         }
 
-    override fun create(path: String): Muxer = mux {
-        ThreeGpMuxer(MediaMuxer(path, MediaMuxer.OutputFormat.MUXER_OUTPUT_3GPP))
-    }
+    override fun create(path: String): Muxer = mux(
+        block = {
+            ThreeGpMuxer(MediaMuxer(path, MediaMuxer.OutputFormat.MUXER_OUTPUT_3GPP))
+        }
+    )
 }
 
 private class ThreeGpMuxer(
@@ -64,16 +66,18 @@ private class ThreeGpMuxer(
     private val offsetsUs = SparseLongArray()
     private var started = false
 
-    override fun addTrack(format: Format): Int = mux {
-        if (MimeTypes.isVideo(format.sampleMimeType)) {
-            muxer.setOrientationHint(format.rotationDegrees)
+    override fun addTrack(format: Format): Int = mux(
+        block = {
+            if (MimeTypes.isVideo(format.sampleMimeType)) {
+                muxer.setOrientationHint(format.rotationDegrees)
+            }
+            muxer.addTrack(MediaFormatUtil.createMediaFormatFromFormat(format))
         }
-        muxer.addTrack(MediaFormatUtil.createMediaFormatFromFormat(format))
-    }
+    )
 
     override fun addMetadataEntry(metadataEntry: Metadata.Entry) {
         if (metadataEntry is Mp4OrientationData) {
-            mux { muxer.setOrientationHint(metadataEntry.orientation) }
+            mux(block = { muxer.setOrientationHint(metadataEntry.orientation) })
         }
     }
 
@@ -81,22 +85,24 @@ private class ThreeGpMuxer(
         trackId: Int,
         data: ByteBuffer,
         bufferInfo: BufferInfo
-    ) = mux {
-        if (!started) {
-            muxer.start()
-            started = true
+    ) = mux(
+        block = {
+            if (!started) {
+                muxer.start()
+                started = true
+            }
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R && offsetsUs.indexOfKey(trackId) < 0) {
+                offsetsUs.put(trackId, -bufferInfo.presentationTimeUs.coerceAtMost(0))
+            }
+            info.set(
+                data.position(),
+                bufferInfo.size,
+                bufferInfo.presentationTimeUs + offsetsUs[trackId],
+                TransformerUtil.getMediaCodecFlags(bufferInfo.flags)
+            )
+            muxer.writeSampleData(trackId, data, info)
         }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R && offsetsUs.indexOfKey(trackId) < 0) {
-            offsetsUs.put(trackId, -bufferInfo.presentationTimeUs.coerceAtMost(0))
-        }
-        info.set(
-            data.position(),
-            bufferInfo.size,
-            bufferInfo.presentationTimeUs + offsetsUs[trackId],
-            TransformerUtil.getMediaCodecFlags(bufferInfo.flags)
-        )
-        muxer.writeSampleData(trackId, data, info)
-    }
+    )
 
     override fun close() {
         try {

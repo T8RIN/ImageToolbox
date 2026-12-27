@@ -51,14 +51,26 @@ import java.util.concurrent.CountDownLatch
 
 class VideoEffectsInstrumentedTest {
 
-    private val info = VideoInfo(width = 320, height = 240, durationMs = 2_000, fps = 10f)
+    private val info = VideoInfo(
+        width = 320,
+        height = 240,
+        durationMs = 2_000,
+        fps = 10f
+    )
 
     private fun filters(vararg layers: VideoFilter) = VideoParams.Filters(layers.toList())
 
     @Test
     fun neutralAdjustmentsAndZeroStrengthSkipRendering() {
         assertTrue(VideoParams.Adjust().visualEffects(info).isEmpty())
-        assertTrue(filters(VideoFilter(Type.Negative, amount = 0)).visualEffects(info).isEmpty())
+        assertTrue(
+            filters(
+                VideoFilter(
+                    type = Type.Negative,
+                    amount = 0
+                )
+            ).visualEffects(info).isEmpty()
+        )
         assertTrue(filters(VideoFilter(Type.CubeLut)).visualEffects(info).isEmpty())
         assertTrue(VideoParams.Fade(VideoFade()).visualEffects(info).isEmpty())
     }
@@ -67,9 +79,12 @@ class VideoEffectsInstrumentedTest {
     fun switchingFiltersAtPartialStrengthMatchesExportWithoutRebuildingThePreview() {
         var params = filters(VideoFilter(Type.Sepia))
         val key = params.compositionKey
-        val preview = params.previewEffects(info) {
-            VideoPreviewFrame(params)
-        }.single() as RgbMatrix
+        val preview = params.previewEffects(
+            info = info,
+            frame = {
+                VideoPreviewFrame(params)
+            }
+        ).single() as RgbMatrix
 
         Type.entries.filter { it.isMatrix }.forEach { filter ->
             params = filters(filter.newFilter().copy(amount = 65))
@@ -84,7 +99,12 @@ class VideoEffectsInstrumentedTest {
         val negative = VideoFilter(Type.Negative)
         val warm = VideoFilter(Type.Warm)
         val hidden = Type.Grayscale.newFilter().copy(enabled = false)
-        var params = filters(negative, hidden, warm).copy(range = VideoRange(100, 600))
+        var params = filters(negative, hidden, warm).copy(
+            range = VideoRange(
+                startMs = 100,
+                endMs = 600
+            )
+        )
         val export = params.visualEffects(info).map { it as TimestampWrapper }
         assertEquals(2, export.size)
         export.forEach {
@@ -92,35 +112,86 @@ class VideoEffectsInstrumentedTest {
             assertEquals(599_999L, it.endTimeUs)
         }
         var paused: Long? = null
-        val preview = params.previewEffects(info) { VideoPreviewFrame(params, paused) }.map { it as RgbMatrix }
+        val preview = params.previewEffects(
+            info = info,
+            frame = {
+                VideoPreviewFrame(
+                    params = params,
+                    pausedPositionMs = paused
+                )
+            }
+        ).map { it as RgbMatrix }
         fun check(timeUs: Long, active: Boolean) {
             assertEquals(if (active) -1f else 1f, preview[0].getMatrix(timeUs, false)[0], 0f)
             assertEquals(1f, preview[1].getMatrix(timeUs, false)[0], 0f)
             assertEquals(if (active) ColorMatrices.WARM[0] else 1f, preview[2].getMatrix(timeUs, false)[0], 0f)
         }
-        check(99_999, false)
-        check(100_000, true)
-        check(599_999, true)
-        check(600_000, false)
+        check(
+            timeUs = 99_999,
+            active = false
+        )
+        check(
+            timeUs = 100_000,
+            active = true
+        )
+        check(
+            timeUs = 599_999,
+            active = true
+        )
+        check(
+            timeUs = 600_000,
+            active = false
+        )
         paused = 600
-        check(500_000, false)
+        check(
+            timeUs = 500_000,
+            active = false
+        )
         params = params.copy(range = null)
-        check(500_000, true)
-        params = params.copy(range = VideoRange(601, 900))
-        check(500_000, false)
-        params = params.copy(range = VideoRange(600, 900))
-        check(500_000, true)
+        check(
+            timeUs = 500_000,
+            active = true
+        )
+        params = params.copy(
+            range = VideoRange(
+                startMs = 601,
+                endMs = 900
+            )
+        )
+        check(
+            timeUs = 500_000,
+            active = false
+        )
+        params = params.copy(
+            range = VideoRange(
+                startMs = 600,
+                endMs = 900
+            )
+        )
+        check(
+            timeUs = 500_000,
+            active = true
+        )
     }
 
     @Test
     fun batchesDoNotCrossHistoryAnimationOrDedicatedEffects() {
         val simple = List(4) { VideoFilter(Type.Brightness) }
         assertEquals(3, VideoParams.Filters(simple.take(3)).visualEffects(info).size)
-        val lut = VideoParams.Filters.Lut("test", VideoParams.Filters.Lut.Table(2, IntArray(8)))
+        val lut = VideoParams.Filters.Lut(
+            path = "test",
+            table = VideoParams.Filters.Lut.Table(
+                size = 2,
+                colors = IntArray(8)
+            )
+        )
         val boundaries = listOf(
             VideoFilter(Type.Negative),
             VideoFilter(Type.ToneCurves),
-            VideoFilter(Type.CubeLut, lut = lut),
+            VideoFilter(
+                type = Type.CubeLut,
+                lut = lut
+            ),
             VideoFilter(Type.ChromaKey),
             Type.FilmGrain.newFilter(),
             VideoFilter(Type.Waves),
@@ -138,7 +209,14 @@ class VideoEffectsInstrumentedTest {
         for (boundary in boundaries) {
             val params = VideoParams.Filters(simple + boundary + simple)
             assertEquals(boundary.type.name, 3, params.visualEffects(info).size)
-            assertEquals(boundary.type.name, 3, params.previewEffects(info) { VideoPreviewFrame(params) }.size)
+            assertEquals(
+                boundary.type.name,
+                3,
+                params.previewEffects(
+                    info = info,
+                    frame = { VideoPreviewFrame(params) }
+                ).size
+            )
         }
     }
 
@@ -146,10 +224,17 @@ class VideoEffectsInstrumentedTest {
     fun previewPicksUpRgbChangesOnTheSameFrame() {
         var params = VideoParams.Adjust()
         val key = params.compositionKey
-        val effect = params.previewEffects(info) { VideoPreviewFrame(params) }.last() as RgbMatrix
+        val effect = params.previewEffects(
+            info = info,
+            frame = { VideoPreviewFrame(params) }
+        ).last() as RgbMatrix
         assertEquals(1f, effect.getMatrix(500_000, false)[0], 0f)
 
-        params = params.copy(red = 25, green = -50, blue = 100)
+        params = params.copy(
+            red = 25,
+            green = -50,
+            blue = 100
+        )
         assertEquals(key, params.compositionKey)
         val matrix = effect.getMatrix(500_000, false)
         assertEquals(1.25f, matrix[0], 0f)
@@ -159,7 +244,12 @@ class VideoEffectsInstrumentedTest {
 
     @Test
     fun blurEndsBeforeTheFirstUnselectedFrame() {
-        val params = filters(Type.GaussianBlur.newFilter()).copy(range = VideoRange(200, 800))
+        val params = filters(Type.GaussianBlur.newFilter()).copy(
+            range = VideoRange(
+                startMs = 200,
+                endMs = 800
+            )
+        )
         val blur = params.visualEffects(info).single() as TimestampWrapper
         assertEquals(200_000L, blur.startTimeUs)
         assertEquals(799_999L, blur.endTimeUs)
@@ -167,12 +257,46 @@ class VideoEffectsInstrumentedTest {
 
     @Test
     fun fadeFitsShortClipsAndKeepsTheMiddleVisible() {
-        val fade = VideoFade(500, 500)
-        assertEquals(0f, fade.alpha(0, 200), 0f)
-        assertEquals(1f, fade.alpha(100_000, 200), 0f)
-        assertEquals(0f, fade.alpha(200_000, 200), 0f)
-        assertEquals(1f, fade.alpha(0, 0), 0f)
-        val effect = VideoParams.Fade(fade, Color.BLUE).visualEffects(info).single() as RgbMatrix
+        val fade = VideoFade(
+            inMs = 500,
+            outMs = 500
+        )
+        assertEquals(
+            0f,
+            fade.alpha(
+                timeUs = 0,
+                durationMs = 200
+            ),
+            0f
+        )
+        assertEquals(
+            1f,
+            fade.alpha(
+                timeUs = 100_000,
+                durationMs = 200
+            ),
+            0f
+        )
+        assertEquals(
+            0f,
+            fade.alpha(
+                timeUs = 200_000,
+                durationMs = 200
+            ),
+            0f
+        )
+        assertEquals(
+            1f,
+            fade.alpha(
+                timeUs = 0,
+                durationMs = 0
+            ),
+            0f
+        )
+        val effect = VideoParams.Fade(
+            fade = fade,
+            color = Color.BLUE
+        ).visualEffects(info).single() as RgbMatrix
         assertEquals(1f, effect.getMatrix(0, false)[14], 0f)
         assertEquals(1f, effect.getMatrix(1_000_000, false)[0], 0f)
         assertEquals(0f, effect.getMatrix(1_900_000, false)[0], 0f)
@@ -180,12 +304,21 @@ class VideoEffectsInstrumentedTest {
 
     @Test
     fun previewFadeUpdatesTimingAndColorOnTheSameFrame() {
-        var params = VideoParams.Fade(VideoFade(), Color.RED)
+        var params = VideoParams.Fade(
+            fade = VideoFade(),
+            color = Color.RED
+        )
         val key = params.compositionKey
-        val effect = params.previewEffects(info) { VideoPreviewFrame(params) }.single() as RgbMatrix
+        val effect = params.previewEffects(
+            info = info,
+            frame = { VideoPreviewFrame(params) }
+        ).single() as RgbMatrix
         assertEquals(1f, effect.getMatrix(1_650_000, false)[0], 0f)
 
-        params = params.copy(fade = VideoFade(outMs = 500), color = Color.BLUE)
+        params = params.copy(
+            fade = VideoFade(outMs = 500),
+            color = Color.BLUE
+        )
         assertEquals(key, params.compositionKey)
         val matrix = effect.getMatrix(1_650_000, false)
         assertEquals(0.5f, matrix[0], 0f)

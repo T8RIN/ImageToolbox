@@ -27,6 +27,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.frames.FramesConverter
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.maxMediaBufferSize
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.io.DataOutputStream
@@ -43,7 +44,10 @@ internal fun IntegerSize?.motionCoverSize(maxBytes: Long): IntegerSize {
         maxOf(width, height) * scale
     }.toInt().coerceIn(1, 4096)
 
-    return IntegerSize(side, side)
+    return IntegerSize(
+        width = side,
+        height = side
+    )
 }
 
 internal suspend fun VideoExporter.createMotionPhoto(
@@ -53,27 +57,43 @@ internal suspend fun VideoExporter.createMotionPhoto(
     positionMs: Long,
     output: File,
     onProgress: (Float) -> Unit
-) {
+) = coroutineScope {
     val position = positionMs.coerceIn(0, info.durationMs - 1)
     val video = File.createTempFile("motion", ".mp4", output.parentFile)
     val still = File.createTempFile("cover", ".jpg", output.parentFile)
     try {
-        val image = cover ?: input.motionFrame(info, position)
+        val image = cover ?: input.motionFrame(
+            info = info,
+            positionMs = position
+        )
         still.outputStream().buffered().use {
             check(image.compress(Bitmap.CompressFormat.JPEG, 97, it))
         }
         currentCoroutineContext().ensureActive()
-        val copy = info.codec in listOf(MimeTypes.VIDEO_H264, MimeTypes.VIDEO_H265, MimeTypes.VIDEO_AV1) &&
-                info.sizeBytes > 0 && input.hasMp4Header()
+        val copy =
+            info.codec in listOf(MimeTypes.VIDEO_H264, MimeTypes.VIDEO_H265, MimeTypes.VIDEO_AV1) &&
+                    info.sizeBytes > 0 && input.hasMp4Header()
         if (!copy) {
-            export(listOf(input), VideoParams.Convert(), video) { onProgress(it * 0.9f) }
+            export(
+                inputs = listOf(input),
+                params = VideoParams.Convert(),
+                output = video,
+                source = info,
+                onProgress = { onProgress(it * 0.9f) }
+            )
         }
         val source = if (copy) input else video.toUri()
         val length = if (copy) info.sizeBytes else video.length()
         output.outputStream().buffered().use { stream ->
-            stream.writeMotionPhoto(still, position * 1000, length, source) { fraction ->
-                onProgress(if (copy) fraction else 0.9f + 0.1f * fraction)
-            }
+            stream.writeMotionPhoto(
+                still = still,
+                timestampUs = position * 1000,
+                length = length,
+                video = source,
+                onProgress = { fraction ->
+                    onProgress(if (copy) fraction else 0.9f + 0.1f * fraction)
+                }
+            )
         }
     } finally {
         video.delete()
@@ -82,7 +102,10 @@ internal suspend fun VideoExporter.createMotionPhoto(
 }
 
 private suspend fun Uri.motionFrame(info: VideoInfo, positionMs: Long): Bitmap {
-    val size = IntegerSize(info.width, info.height).motionCoverSize(maxMediaBufferSize())
+    val size = IntegerSize(
+        width = info.width,
+        height = info.height
+    ).motionCoverSize(maxMediaBufferSize())
     var frame: Bitmap? = null
     FramesConverter.previews(
         input = this,

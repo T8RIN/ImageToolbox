@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.ProgressiveScaling.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.GEOMETRY)
 internal class ProgressiveScalingFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.ProgressiveScaling {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.progressiveScaling
+), Filter.ProgressiveScaling {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info =
@@ -44,12 +48,5 @@ internal class ProgressiveScalingFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-
-            float r = max(length(p), 0.00001);
-            float level = floor(log(r / radius) / log(ratio));
-            q = mix(p, p * pow(ratio, -level), intensity);
-        """.trimIndent()
     }
 }

@@ -24,7 +24,10 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterDefinition
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoShader
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.FilmHalation::class)
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.FilmHalation::class
+)
 internal val FilmHalationFilter = VideoShader(
     body = """
         vec2 stepSize = pixel * (radius / (1024.0 * min(pixel.x, pixel.y)));
@@ -47,7 +50,10 @@ internal val FilmHalationFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.AnamorphicStreaks::class)
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.AnamorphicStreaks::class
+)
 internal val AnamorphicStreaksFilter = VideoShader(
     body = """
         vec2 direction = vec2(cos(radians(angle)), sin(radians(angle)));
@@ -75,7 +81,10 @@ internal val AnamorphicStreaksFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val FilmBurnFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_film_burn, R.string.video_filter_help_film_burn),
+    info = FilterInfo(
+        title = R.string.video_filter_film_burn,
+        help = R.string.video_filter_help_film_burn
+    ),
     amountTitle = R.string.intensity,
     detailTitle = R.string.gmic_param_width,
     animated = true,
@@ -94,7 +103,10 @@ internal val FilmBurnFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val GateWeaveFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_gate_weave, R.string.video_filter_help_gate_weave),
+    info = FilterInfo(
+        title = R.string.video_filter_gate_weave,
+        help = R.string.video_filter_help_gate_weave
+    ),
     amountTitle = R.string.amplitude,
     detailTitle = R.string.frequency,
     animated = true,
@@ -112,8 +124,8 @@ internal val GateWeaveFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val FilmScratchesFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_film_scratches,
-        R.string.video_filter_help_film_scratches
+        title = R.string.video_filter_film_scratches,
+        help = R.string.video_filter_help_film_scratches
     ),
     amountTitle = R.string.opacity,
     detailTitle = R.string.density,
@@ -138,8 +150,8 @@ internal val FilmScratchesFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val SilverScreenFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_silver_screen,
-        R.string.video_filter_help_silver_screen
+        title = R.string.video_filter_silver_screen,
+        help = R.string.video_filter_help_silver_screen
     ),
     detailTitle = R.string.balance,
     body = """
@@ -154,8 +166,8 @@ internal val SilverScreenFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val DayForNightFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_day_for_night,
-        R.string.video_filter_help_day_for_night
+        title = R.string.video_filter_day_for_night,
+        help = R.string.video_filter_help_day_for_night
     ),
     detailTitle = R.string.highlights,
     body = """
@@ -169,7 +181,10 @@ internal val DayForNightFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val FadedPrintFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_faded_print, R.string.video_filter_help_faded_print),
+    info = FilterInfo(
+        title = R.string.video_filter_faded_print,
+        help = R.string.video_filter_help_faded_print
+    ),
     detailTitle = R.string.warmth,
     body = """
         vec3 faded = mix(vec3(luma), color, 0.68);
@@ -183,8 +198,8 @@ internal val FadedPrintFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val CrossProcessFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_cross_process,
-        R.string.video_filter_help_cross_process
+        title = R.string.video_filter_cross_process,
+        help = R.string.video_filter_help_cross_process
     ),
     detailTitle = R.string.tint,
     body = """
@@ -199,7 +214,10 @@ internal val CrossProcessFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val TwoStripFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_two_strip, R.string.video_filter_help_two_strip),
+    info = FilterInfo(
+        title = R.string.video_filter_two_strip,
+        help = R.string.video_filter_help_two_strip
+    ),
     detailTitle = R.string.balance,
     body = """
         float red = dot(color, vec3(0.9, 0.1, 0.0));
@@ -213,8 +231,8 @@ internal val TwoStripFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val SplitDiopterFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_split_diopter,
-        R.string.video_filter_help_split_diopter
+        title = R.string.video_filter_split_diopter,
+        help = R.string.video_filter_help_split_diopter
     ),
     amountTitle = R.string.blur_radius,
     detailTitle = R.string.position,
@@ -237,7 +255,10 @@ internal val SplitDiopterFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val CinemaScopeFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_cinema_scope, R.string.video_filter_help_cinema_scope),
+    info = FilterInfo(
+        title = R.string.video_filter_cinema_scope,
+        help = R.string.video_filter_help_cinema_scope
+    ),
     amountTitle = R.string.gmic_param_height,
     detailTitle = R.string.opacity,
     body = """
@@ -250,8 +271,8 @@ internal val CinemaScopeFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val InfraredFilmFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_infrared_film,
-        R.string.video_filter_help_infrared_film
+        title = R.string.video_filter_infrared_film,
+        help = R.string.video_filter_help_infrared_film
     ),
     detailTitle = R.string.brightness,
     body = """
@@ -265,7 +286,10 @@ internal val InfraredFilmFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val LensGhostsFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_lens_ghosts, R.string.video_filter_help_lens_ghosts),
+    info = FilterInfo(
+        title = R.string.video_filter_lens_ghosts,
+        help = R.string.video_filter_help_lens_ghosts
+    ),
     amountTitle = R.string.intensity,
     detailTitle = R.string.threshold,
     body = """
@@ -287,7 +311,10 @@ internal val LensGhostsFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val IrisMaskFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_iris_mask, R.string.video_filter_help_iris_mask),
+    info = FilterInfo(
+        title = R.string.video_filter_iris_mask,
+        help = R.string.video_filter_help_iris_mask
+    ),
     amountTitle = R.string.radius,
     detailTitle = R.string.softness,
     body = """
@@ -301,8 +328,8 @@ internal val IrisMaskFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val FilmPerforationFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_film_perforation,
-        R.string.video_filter_help_film_perforation
+        title = R.string.video_filter_film_perforation,
+        help = R.string.video_filter_help_film_perforation
     ),
     amountTitle = R.string.gmic_param_width,
     detailTitle = R.string.procedural_count,

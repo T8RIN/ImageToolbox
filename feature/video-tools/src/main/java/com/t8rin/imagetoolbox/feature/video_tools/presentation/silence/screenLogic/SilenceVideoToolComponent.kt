@@ -58,7 +58,10 @@ class SilenceVideoToolComponent @AssistedInject internal constructor(
         track.takeIf { it in 0 until audioTrackCount } ?: 0
 
     override fun VideoParams.Silence.withAnalysis(value: AudioAnalysis?) =
-        copy(track = analysisKey(), analysis = value)
+        copy(
+            track = analysisKey(),
+            analysis = value
+        )
 
     override fun VideoParams.Silence.canExport() = canCut
 

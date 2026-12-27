@@ -17,7 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.common
 
-import android.graphics.Bitmap
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -106,7 +105,6 @@ internal fun BaseVideoToolContent(
     previewParams: VideoParams = component.params,
     titleBadgeCount: Int? = null,
     noDataControls: (@Composable (onPickFile: () -> Unit) -> Unit)? = null,
-    timelinePreview: (@Composable (Bitmap?, Bitmap?) -> Unit)? = null,
     middleFab: (@Composable ColumnScope.() -> Unit)? = null,
     extraActions: @Composable RowScope.(VideoPlayback?) -> Unit = {},
     topAppBarActions: @Composable RowScope.(VideoPlayback?) -> Unit = {},
@@ -133,7 +131,10 @@ internal fun BaseVideoToolContent(
             onSuccess = component::setUris
         )
 
-        isImage -> rememberImagePicker(picker = mode, onSuccess = component::setUris)
+        isImage -> rememberImagePicker(
+            picker = mode,
+            onSuccess = component::setUris
+        )
         else -> rememberVideoPicker(
             picker = mode,
             includeImages = includeImages,
@@ -142,7 +143,10 @@ internal fun BaseVideoToolContent(
     }
     val isPortrait by isPortraitOrientationAsState()
     var showPreviewSheet by rememberSaveable { mutableStateOf(false) }
-    val preview = rememberVideoPlayback(component = component, params = previewParams)
+    val preview = rememberVideoPlayback(
+        component = component,
+        params = previewParams
+    )
     val playback = preview?.getOrNull()
     val unsupported = component.info?.canPreview == false || preview?.isFailure == true
     val sticky = showImagePreviewAsStickyHeader && !unsupported
@@ -165,7 +169,10 @@ internal fun BaseVideoToolContent(
             title = {
                 val title = stringResource(component.screen.title)
                 if (!canShowScreenData && titleBadgeCount != null) {
-                    FileToolsTitle(title = title, count = titleBadgeCount)
+                    FileToolsTitle(
+                        title = title,
+                        count = titleBadgeCount
+                    )
                 } else {
                     TopAppBarTitle(
                         title = title,
@@ -265,8 +272,7 @@ internal fun BaseVideoToolContent(
                         ) {
                             VideoTimeline(
                                 component = component,
-                                playback = playback,
-                                timelinePreview = timelinePreview
+                                playback = playback
                             )
                         }
 

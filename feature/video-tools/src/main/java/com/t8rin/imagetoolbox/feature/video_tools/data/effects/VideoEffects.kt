@@ -71,7 +71,12 @@ internal fun VideoParams.Visual.visualEffects(info: VideoInfo): List<Effect> = b
         is VideoParams.Filters -> addAll(params.filterEffects(info))
 
         is VideoParams.Fade -> if (params.fade.isEnabled && info.fadeDurationMs > 0) {
-            add(fadeEffect(info.fadeDurationMs) { params })
+            add(
+                fadeEffect(
+                    durationMs = info.fadeDurationMs,
+                    params = { params }
+                )
+            )
         }
     }
 }
@@ -121,7 +126,13 @@ internal fun VideoParams.Resize.resizeEffects(
             )
         )
         if (preview != null) {
-            add(info.previewBackground(targetWidth, targetHeight, preview))
+            add(
+                info.previewBackground(
+                    targetWidth = targetWidth,
+                    targetHeight = targetHeight,
+                    frame = preview
+                )
+            )
         } else {
             add(GaussianBlurWithFrameOverlaid(radius.toFloat(), scaleX, scaleY))
         }
@@ -132,10 +143,10 @@ internal fun VideoParams.Resize.resizeEffects(
         add(MatrixTransformation { matrix })
         if (color != Color.BLACK) add(
             info.videoBackground(
-                targetWidth,
-                targetHeight,
-                color,
-                fit * scale
+                targetWidth = targetWidth,
+                targetHeight = targetHeight,
+                color = color,
+                scale = fit * scale
             )
         )
     }
@@ -154,7 +165,10 @@ internal fun fadeEffect(durationMs: Long, params: () -> VideoParams.Fade): RgbMa
     val matrix = GlUtil.create4x4IdentityMatrix()
     return RgbMatrix { timeUs, _ ->
         val [fade, color] = params()
-        val alpha = fade.alpha(timeUs, durationMs)
+        val alpha = fade.alpha(
+            timeUs = timeUs,
+            durationMs = durationMs
+        )
         matrix[0] = alpha
         matrix[5] = alpha
         matrix[10] = alpha

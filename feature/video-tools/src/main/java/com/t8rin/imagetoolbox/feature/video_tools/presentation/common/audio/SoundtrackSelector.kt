@@ -115,7 +115,12 @@ internal fun SoundtrackSelector(
                 volume = value.volume,
                 pitch = value.pitch,
                 onChange = { volume, pitch ->
-                    onValueChange(value.copy(volume = volume, pitch = pitch))
+                    onValueChange(
+                        value.copy(
+                            volume = volume,
+                            pitch = pitch
+                        )
+                    )
                 }
             )
             if (withOriginal) {
@@ -124,7 +129,12 @@ internal fun SoundtrackSelector(
                     pitch = value.originalPitch,
                     original = true,
                     onChange = { volume, pitch ->
-                        onValueChange(value.copy(originalVolume = volume, originalPitch = pitch))
+                        onValueChange(
+                            value.copy(
+                                originalVolume = volume,
+                                originalPitch = pitch
+                            )
+                        )
                     }
                 )
             }

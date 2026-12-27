@@ -30,12 +30,39 @@ class CameraPathTest {
     fun smoothingAndInterpolationStopAtSceneChanges() = runBlocking {
         val path = CameraPath(
             listOf(
-                Sample(0, 0f, 0f, 0f, 0),
-                Sample(100_000, 0.2f, 0f, 0f, 0),
-                Sample(200_000, 0f, 0f, 0f, 0),
-                Sample(250_000, 0f, 0f, 0f, 1)
+                Sample(
+                    timeUs = 0,
+                    x = 0f,
+                    y = 0f,
+                    angle = 0f,
+                    scene = 0
+                ),
+                Sample(
+                    timeUs = 100_000,
+                    x = 0.2f,
+                    y = 0f,
+                    angle = 0f,
+                    scene = 0
+                ),
+                Sample(
+                    timeUs = 200_000,
+                    x = 0f,
+                    y = 0f,
+                    angle = 0f,
+                    scene = 0
+                ),
+                Sample(
+                    timeUs = 250_000,
+                    x = 0f,
+                    y = 0f,
+                    angle = 0f,
+                    scene = 1
+                )
             )
-        ).smooth(windowMs = 500, aspect = 1f)
+        ).smooth(
+            windowMs = 500,
+            aspect = 1f
+        )
 
         val start = path.at(0).x
         val middle = path.at(100_000).x
@@ -53,9 +80,18 @@ class CameraPathTest {
         val path = CameraPath(
             timestamps.map { timeUs ->
                 val distance = timeUs / 4_000_000f
-                Sample(timeUs, distance, -distance, distance / 3, 0)
+                Sample(
+                    timeUs = timeUs,
+                    x = distance,
+                    y = -distance,
+                    angle = distance / 3,
+                    scene = 0
+                )
             }
-        ).smooth(windowMs = 500, aspect = 0.5625f)
+        ).smooth(
+            windowMs = 500,
+            aspect = 0.5625f
+        )
 
         for (sample in path.samples) {
             assertEquals(0f, sample.x, 0.00001f)
@@ -69,9 +105,18 @@ class CameraPathTest {
     fun smoothingRemovesShakeWithoutSuppressingThePan() = runBlocking {
         val samples = List(60) { index ->
             val shake = if (index % 2 == 0) 0.01f else -0.01f
-            Sample(index * 33_333L, index * 0.002f + shake, 0f, 0f, 0)
+            Sample(
+                timeUs = index * 33_333L,
+                x = index * 0.002f + shake,
+                y = 0f,
+                angle = 0f,
+                scene = 0
+            )
         }
-        val path = CameraPath(samples).smooth(windowMs = 500, aspect = 1.5f)
+        val path = CameraPath(samples).smooth(
+            windowMs = 500,
+            aspect = 1.5f
+        )
         for (index in 8..51) {
             val sample = samples[index]
             assertEquals(index * 0.002f, sample.x + path.at(sample.timeUs).x, 0.0005f)
@@ -82,9 +127,18 @@ class CameraPathTest {
     fun correctionsFollowTheCurrentFrameAxesAfterARoll() = runBlocking {
         val samples = List(31) { index ->
             val shake = if (index % 2 == 0) 0.01f else -0.01f
-            Sample(index * 33_333L, shake, 0f, (PI / 2).toFloat(), 0)
+            Sample(
+                timeUs = index * 33_333L,
+                x = shake,
+                y = 0f,
+                angle = (PI / 2).toFloat(),
+                scene = 0
+            )
         }
-        val path = CameraPath(samples).smooth(windowMs = 500, aspect = 1.5f)
+        val path = CameraPath(samples).smooth(
+            windowMs = 500,
+            aspect = 1.5f
+        )
         val correction = path.samples[15]
         assertEquals(0f, correction.x, 0.00001f)
         assertEquals(-samples[15].x * 1.5f, correction.y, 0.0005f)
@@ -93,9 +147,23 @@ class CameraPathTest {
 
     @Test
     fun cropAccountsForRotationAndBothAxes() {
-        val still = Sample(0, 0f, 0f, 0f, 0)
+        val still = Sample(
+            timeUs = 0,
+            x = 0f,
+            y = 0f,
+            angle = 0f,
+            scene = 0
+        )
         assertEquals(1f, CameraPath(listOf(still)).cropScale(2f), 0f)
-        val motion = CameraPath(listOf(still.copy(x = -0.05f, y = 0.05f, angle = -0.1f)))
+        val motion = CameraPath(
+            listOf(
+                still.copy(
+                    x = -0.05f,
+                    y = 0.05f,
+                    angle = -0.1f
+                )
+            )
+        )
         assertTrue(motion.cropScale(2f) > 1.3f)
         assertEquals(motion.cropScale(0.5f), motion.cropScale(2f), 0.0001f)
     }

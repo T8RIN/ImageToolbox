@@ -44,22 +44,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import coil3.request.ImageRequest
-import coil3.request.error
-import coil3.request.transformations
 import coil3.transform.Transformation
-import com.t8rin.imagetoolbox.core.domain.model.ImageModel
-import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
-import com.t8rin.imagetoolbox.core.domain.remote.RemoteResources
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
+import com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters.AddFiltersSheetComponent
 import com.t8rin.imagetoolbox.core.resources.Icons
-import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Bookmark
 import com.t8rin.imagetoolbox.core.resources.icons.BookmarkRemove
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
-import com.t8rin.imagetoolbox.core.ui.utils.helper.LocalFilterPreviewModelProvider
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.HelpIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
@@ -67,39 +60,31 @@ import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.isNetworkAvailable
 
 @Composable
-fun FilterSelectionItem(
+internal fun FilterSelectionItem(
+    component: AddFiltersSheetComponent,
     filter: UiFilter<*>,
     isFavoritePage: Boolean,
     canOpenPreview: Boolean,
     showPreviewImage: Boolean,
     isInFavorite: Boolean,
-    onLongClick: (() -> Unit)?,
+    isCubeLut: Boolean,
     onOpenPreview: () -> Unit,
-    onClick: (UiFilter<*>?) -> Unit,
+    onClick: (UiFilter<Filter.CubeLut.Value>?) -> Unit,
     onToggleFavorite: () -> Unit,
-    onRequestFilterMapping: ((UiFilter<*>) -> Transformation),
+    onRequestFilterMapping: (UiFilter<*>) -> Transformation,
     shape: Shape,
-    modifier: Modifier,
-    cubeLutRemoteResources: RemoteResources? = null,
-    cubeLutDownloadProgress: DownloadProgress? = null,
-    onCubeLutDownloadRequest: (forceUpdate: Boolean, downloadOnlyNewData: Boolean) -> Unit = { _, _ -> },
-    previewModel: ImageModel = LocalFilterPreviewModelProvider.current.preview
+    modifier: Modifier
 ) {
     PreferenceItemOverload(
         title = stringResource(filter.title),
         startIcon = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 FilterPreviewPicture(
-                    model = if (showPreviewImage) remember(filter, previewModel) {
-                        val key = filter.serializationKey + previewModel.data.hashCode()
-                        ImageRequest.Builder(appContext)
-                            .data(previewModel.data)
-                            .error(R.drawable.filter_preview_source)
-                            .transformations(onRequestFilterMapping(filter))
-                            .diskCacheKey(key)
-                            .memoryCacheKey(key)
-                            .size(160, 160)
-                            .build()
+                    model = if (showPreviewImage) {
+                        rememberFilterPreviewRequest(
+                            key = filter,
+                            transformations = { listOf(onRequestFilterMapping(filter)) }
+                        )
                     } else null,
                     canShowImage = showPreviewImage,
                     canOpenPreview = canOpenPreview,
@@ -150,15 +135,13 @@ fun FilterSelectionItem(
         },
         modifier = modifier.fillMaxWidth(),
         shape = shape,
-        onLongClick = onLongClick,
+        onLongClick = onOpenPreview.takeUnless { isFavoritePage },
         onClick = { onClick(null) },
         drawStartIconContainer = false,
         bottomContent = {
-            if (cubeLutRemoteResources != null) {
+            if (isCubeLut) {
                 CubeLutSelector(
-                    cubeLutRemoteResources = cubeLutRemoteResources,
-                    cubeLutDownloadProgress = cubeLutDownloadProgress,
-                    onCubeLutDownloadRequest = onCubeLutDownloadRequest,
+                    component = component,
                     shape = shape,
                     onRequestFilterMapping = onRequestFilterMapping,
                     onClick = onClick
@@ -169,10 +152,8 @@ fun FilterSelectionItem(
 }
 
 @Composable
-fun CubeLutSelector(
-    cubeLutRemoteResources: RemoteResources,
-    cubeLutDownloadProgress: DownloadProgress?,
-    onCubeLutDownloadRequest: (forceUpdate: Boolean, downloadOnlyNewData: Boolean) -> Unit,
+private fun CubeLutSelector(
+    component: AddFiltersSheetComponent,
     shape: Shape,
     onRequestFilterMapping: (UiFilter<*>) -> Transformation,
     onClick: (UiFilter<Filter.CubeLut.Value>) -> Unit
@@ -190,7 +171,7 @@ fun CubeLutSelector(
     }
 
     FilterSelectionCubeLutBottomContent(
-        cubeLutRemoteResources = cubeLutRemoteResources,
+        cubeLutRemoteResources = component.cubeLutRemoteResources,
         shape = shape,
         onShowDownloadDialog = { forceUpdateP, downloadOnlyNewDataP ->
             showDownloadDialog = true
@@ -206,8 +187,11 @@ fun CubeLutSelector(
         onDismiss = { showDownloadDialog = false },
         onDownload = {
             if (appContext.isNetworkAvailable()) {
-                onCubeLutDownloadRequest(
-                    forceUpdate, downloadOnlyNewData
+                component.updateCubeLuts(
+                    startDownloadIfNeeded = true,
+                    forceUpdate = forceUpdate,
+                    onFailure = AppToastHost::showFailureToast,
+                    downloadOnlyNewData = downloadOnlyNewData
                 )
                 showDownloadDialog = false
             } else {
@@ -215,6 +199,6 @@ fun CubeLutSelector(
             }
         },
         downloadOnlyNewData = downloadOnlyNewData,
-        cubeLutDownloadProgress = cubeLutDownloadProgress
+        cubeLutDownloadProgress = component.cubeLutDownloadProgress
     )
 }

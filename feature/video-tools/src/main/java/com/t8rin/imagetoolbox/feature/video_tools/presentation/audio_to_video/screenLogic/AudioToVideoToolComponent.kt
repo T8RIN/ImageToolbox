@@ -67,11 +67,13 @@ class AudioToVideoToolComponent @AssistedInject internal constructor(
         if (params.soundtrack.audio == null) _filename.value = null
     }
 
-    fun selectAudio(uri: Uri) = loadExtra {
-        val [name, selection] = videoManager.loadAudio(uri)
-        _filename.value = name
-        updateParams(params.copy(soundtrack = selection))
-    }
+    fun selectAudio(uri: Uri) = loadExtra(
+        block = {
+            val [name, selection] = videoManager.loadAudio(uri)
+            _filename.value = name
+            updateParams(params.copy(soundtrack = selection))
+        }
+    )
 
     @AssistedFactory
     fun interface Factory {

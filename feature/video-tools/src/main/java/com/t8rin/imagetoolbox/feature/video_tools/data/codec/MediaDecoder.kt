@@ -54,7 +54,11 @@ internal suspend fun decodePcm(
     onFormat: (sampleRate: Int, channelCount: Int) -> Unit,
     onBuffer: (buffer: ByteBuffer, ptsUs: Long) -> Unit
 ) {
-    MediaDecoder(input, video = false, track = track).use { decoder ->
+    MediaDecoder(
+        input = input,
+        video = false,
+        track = track
+    ).use { decoder ->
         decoder.decode(
             endUs = endUs,
             onFormat = { format ->
@@ -65,11 +69,12 @@ internal suspend fun decodePcm(
                     format.getInteger(MediaFormat.KEY_SAMPLE_RATE),
                     format.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
                 )
+            },
+            onOutput = { codec, index, info ->
+                val buffer = checkNotNull(codec.getOutputBuffer(index))
+                onBuffer(buffer.slice().order(ByteOrder.nativeOrder()), info.presentationTimeUs)
             }
-        ) { codec, index, info ->
-            val buffer = checkNotNull(codec.getOutputBuffer(index))
-            onBuffer(buffer.slice().order(ByteOrder.nativeOrder()), info.presentationTimeUs)
-        }
+        )
     }
 }
 
@@ -111,7 +116,10 @@ internal fun Format.canPreview(): Boolean {
     if (sampleMimeType != MimeTypes.VIDEO_H265) return true
     val codec = CodecSpecificDataUtil.getMediaCodecProfileAndLevel(this) ?: return true
     return codec.isSupportableByMediaCodec &&
-            (codec.profile !in main10Profiles || main10Decoder(codec.profile, codec.level) != null)
+            (codec.profile !in main10Profiles || main10Decoder(
+                profile = codec.profile,
+                level = codec.level
+            ) != null)
 }
 
 private fun videoDecoder(mime: String, format: MediaFormat): MediaCodec {
@@ -128,7 +136,10 @@ private fun videoDecoder(mime: String, format: MediaFormat): MediaCodec {
     val profile = MediaFormatUtil.getInteger(format, MediaFormat.KEY_PROFILE, 0)
     if (mime == MimeTypes.VIDEO_H265 && profile in main10Profiles) {
         val level = MediaFormatUtil.getInteger(format, MediaFormat.KEY_LEVEL, 0)
-        val name = main10Decoder(profile, level)
+        val name = main10Decoder(
+            profile = profile,
+            level = level
+        )
             ?: throw UnsupportedOperationException(getString(R.string.video_unsupported))
         return MediaCodec.createByCodecName(name)
     }
@@ -168,7 +179,10 @@ internal class MediaDecoder(
                 format.setInteger(MediaFormat.KEY_PCM_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
             }
             val mime = requireNotNull(format.getString(MediaFormat.KEY_MIME))
-            codec = if (video) videoDecoder(mime, format) else MediaCodec.createDecoderByType(mime)
+            codec = if (video) videoDecoder(
+                mime = mime,
+                format = format
+            ) else MediaCodec.createDecoderByType(mime)
         } catch (throwable: Throwable) {
             extractor.release()
             throw throwable
@@ -181,11 +195,16 @@ internal class MediaDecoder(
         includePreroll: Boolean = false,
         onFrame: suspend (image: Image, ptsUs: Long) -> Unit
     ) {
-        decode(startUs, endUs, includePreroll) { decoder, index, info ->
-            val image = checkNotNull(decoder.getOutputImage(index))
-            check(image.format == ImageFormat.YUV_420_888)
-            onFrame(image, info.presentationTimeUs)
-        }
+        decode(
+            startUs = startUs,
+            endUs = endUs,
+            includePreroll = includePreroll,
+            onOutput = { decoder, index, info ->
+                val image = checkNotNull(decoder.getOutputImage(index))
+                check(image.format == ImageFormat.YUV_420_888)
+                onFrame(image, info.presentationTimeUs)
+            }
+        )
     }
 
     suspend fun decode(

@@ -312,8 +312,18 @@ private fun VideoSurface(playback: VideoPlayback) {
         surfaceSize = surfaceSize
     ) {
         onSurface { surface, width, height ->
-            playback.setSurface(surface, width, height)
-            surface.onChanged { w, h -> playback.resizeSurface(this, w, h) }
+            playback.setSurface(
+                output = surface,
+                width = width,
+                height = height
+            )
+            surface.onChanged { w, h ->
+                playback.resizeSurface(
+                    output = this,
+                    width = w,
+                    height = h
+                )
+            }
             surface.onDestroyed { playback.clearSurface(this) }
         }
     }

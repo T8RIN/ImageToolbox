@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
 import com.t8rin.imagetoolbox.core.domain.model.ColorModel
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.BokehLights.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -30,7 +31,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.LIGHT)
 internal class BokehLightsFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.BokehLights {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.bokehLights
+), Filter.BokehLights {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(R.string.bokeh_lights, R.string.filter_help_bokeh_lights)
@@ -54,27 +58,5 @@ internal class BokehLightsFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-
-            vec3 light = vec3(0.0);
-            for (int i = 0; i < 64; i++) {
-                if (float(i) >= count) break;
-                vec2 random = hash2(vec2(float(i), seed));
-                vec2 center = (random - 0.5) * imageAspect * 1.5;
-                vec2 delta = p - center;
-                float r = radius * mix(1.0, 0.25 + random.x, variability);
-                float sector = TAU / blades;
-                float angle = mod(angleOf(delta) + sector * 0.5, sector) - sector * 0.5;
-                float edge = r * cos(sector * 0.5) / max(cos(angle), 0.001);
-                float disc = 1.0 - smoothstep(edge * 0.8, edge, length(delta));
-                vec3 hsv = rgbToHsv(lightColor.rgb);
-                hsv.x = fract(hsv.x + (random.y - 0.5) * colorVariation);
-                light += hsvToRgb(hsv) * disc * lightColor.a;
-            }
-            vec4 source = sampleInput(textureCoordinate);
-            gl_FragColor = vec4(min(vec3(source.a), source.rgb + light * intensity * source.a), source.a);
-            return;
-        """.trimIndent()
     }
 }

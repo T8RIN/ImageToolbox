@@ -46,7 +46,10 @@ private const val INK_EDGES = """
     float edge = sqrt(dot(gx * gx + gy * gy, vec3(0.2126, 0.7152, 0.0722)));
 """
 
-@VideoFilterDefinition(group = FilterGroups.ARTISTIC, filter = Filter.Oil::class)
+@VideoFilterDefinition(
+    group = FilterGroups.ARTISTIC,
+    filter = Filter.Oil::class
+)
 internal val OilFilter = VideoShader(
     functions = DISK_SAMPLING,
     body = """
@@ -75,7 +78,10 @@ internal val OilFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.ARTISTIC)
 internal val CharcoalFilter = VideoShader(
-    info = FilterInfo(R.string.gmic_filter_charcoal, R.string.video_filter_help_charcoal),
+    info = FilterInfo(
+        title = R.string.gmic_filter_charcoal,
+        help = R.string.video_filter_help_charcoal
+    ),
     amountTitle = R.string.gmic_param_granularity,
     detailTitle = R.string.gmic_param_lowlight_crossover,
     body = """
@@ -92,7 +98,10 @@ internal val CharcoalFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.ARTISTIC)
 internal val GraphicNovelFilter = VideoShader(
-    info = FilterInfo(R.string.gmic_filter_graphic_novel, R.string.video_filter_help_graphic_novel),
+    info = FilterInfo(
+        title = R.string.gmic_filter_graphic_novel,
+        help = R.string.video_filter_help_graphic_novel
+    ),
     amountTitle = R.string.gmic_param_edge_thickness,
     detailTitle = R.string.gmic_param_posterization,
     body = """
@@ -111,7 +120,10 @@ internal val GraphicNovelFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.ARTISTIC, filter = Filter.Xdog::class)
+@VideoFilterDefinition(
+    group = FilterGroups.ARTISTIC,
+    filter = Filter.Xdog::class
+)
 internal val XdogFilter = VideoShader(
     functions = DISK_SAMPLING,
     body = """
@@ -126,7 +138,10 @@ internal val XdogFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.ARTISTIC)
 internal val EngraveFilter = VideoShader(
-    info = FilterInfo(R.string.gmic_filter_engrave, R.string.video_filter_help_engrave),
+    info = FilterInfo(
+        title = R.string.gmic_filter_engrave,
+        help = R.string.video_filter_help_engrave
+    ),
     amountTitle = R.string.density,
     detailTitle = R.string.texture_edges,
     body = """
@@ -146,24 +161,30 @@ internal val EngraveFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.ARTISTIC)
 internal val HopePosterFilter = VideoShader(
     info = FilterInfo(
-        R.string.gmic_filter_hope_poster,
-        R.string.filter_help_gmic_filter_hope_poster
+        title = R.string.gmic_filter_hope_poster,
+        help = R.string.filter_help_gmic_filter_hope_poster
     ),
     amountTitle = R.string.gamma,
     detailTitle = R.string.gmic_param_smoothness,
     body = """
         vec2 blurStep = pixel * detail / (1024.0 * min(pixel.x, pixel.y));
         $SOFTEN
-        float tone = pow(max(0.0, dot(softened, vec3(0.2126, 0.7152, 0.0722))), exp2(-amount * 0.5));
-        vec3 paint = mix(vec3(0.015, 0.13, 0.245), vec3(0.855, 0.12, 0.135), smoothstep(0.238, 0.25, tone));
-        paint = mix(paint, vec3(0.43, 0.7, 0.73), smoothstep(0.46, 0.472, tone));
-        color = mix(paint, vec3(1.0, 0.922, 0.745), smoothstep(0.68, 0.692, tone));
+        float tone = pow(dot(softened, vec3(0.2126, 0.7152, 0.0722)), pow(10.0, -amount));
+        float level = floor(tone * 7.0);
+        if (level == 5.0) level = 6.0 - 2.0 * mod(floor(screenUV.y / pixel.y), 2.0);
+        if (level < 2.0) color = vec3(0.0, 32.0, 47.0) / 255.0;
+        else if (level < 4.0) color = vec3(209.0, 1.0, 23.0) / 255.0;
+        else if (level < 6.0) color = vec3(90.0, 141.0, 145.0) / 255.0;
+        else color = vec3(253.0, 221.0, 138.0) / 255.0;
     """
 )
 
 @VideoFilterDefinition(group = FilterGroups.ARTISTIC)
 internal val InkWashFilter = VideoShader(
-    info = FilterInfo(R.string.gmic_filter_ink_wash, R.string.video_filter_help_ink_wash),
+    info = FilterInfo(
+        title = R.string.gmic_filter_ink_wash,
+        help = R.string.video_filter_help_ink_wash
+    ),
     amountTitle = R.string.gmic_param_local_normalization_size,
     detailTitle = R.string.gmic_param_edge_protection,
     body = """
@@ -190,7 +211,10 @@ internal val InkWashFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.ARTISTIC, filter = Filter.Risograph::class)
+@VideoFilterDefinition(
+    group = FilterGroups.ARTISTIC,
+    filter = Filter.Risograph::class
+)
 internal val RisographFilter = VideoShader(
     body = """
         float grainSeed = seed;
@@ -222,7 +246,10 @@ internal val RisographFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.ARTISTIC, filter = Filter.CmykPress::class)
+@VideoFilterDefinition(
+    group = FilterGroups.ARTISTIC,
+    filter = Filter.CmykPress::class
+)
 internal val CmykPressFilter = VideoShader(
     body = """
         float grainSeed = seed;
@@ -256,7 +283,10 @@ internal val CmykPressFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.ARTISTIC)
 internal val PosterEdgesFilter = VideoShader(
-    info = FilterInfo(R.string.gmic_filter_poster_edges, R.string.video_filter_help_poster_edges),
+    info = FilterInfo(
+        title = R.string.gmic_filter_poster_edges,
+        help = R.string.video_filter_help_poster_edges
+    ),
     amountTitle = R.string.threshold,
     detailTitle = R.string.levels,
     body = """
@@ -273,7 +303,10 @@ internal val PosterEdgesFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.ARTISTIC)
 internal val CutoutFilter = VideoShader(
-    info = FilterInfo(R.string.gmic_filter_cutout, R.string.video_filter_help_cutout),
+    info = FilterInfo(
+        title = R.string.gmic_filter_cutout,
+        help = R.string.video_filter_help_cutout
+    ),
     amountTitle = R.string.levels,
     detailTitle = R.string.gmic_param_edge_simplicity,
     body = """
@@ -300,8 +333,8 @@ internal val CutoutFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.ARTISTIC)
 internal val PencilPortraitFilter = VideoShader(
     info = FilterInfo(
-        R.string.gmic_filter_pencil_portrait,
-        R.string.video_filter_help_pencil_portrait
+        title = R.string.gmic_filter_pencil_portrait,
+        help = R.string.video_filter_help_pencil_portrait
     ),
     amountTitle = R.string.gmic_param_stroke_length,
     detailTitle = R.string.angle,
@@ -326,7 +359,10 @@ internal val PencilPortraitFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.ARTISTIC, filter = Filter.RubberStamp::class)
+@VideoFilterDefinition(
+    group = FilterGroups.ARTISTIC,
+    filter = Filter.RubberStamp::class
+)
 internal val RubberStampFilter = VideoShader(
     body = """
         vec2 blurStep = pixel * radius / (64.0 * min(pixel.x, pixel.y));

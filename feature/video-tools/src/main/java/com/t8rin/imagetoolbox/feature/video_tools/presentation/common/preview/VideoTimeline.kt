@@ -17,7 +17,6 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview
 
-import android.graphics.Bitmap
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -39,7 +38,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -58,7 +56,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -99,16 +96,12 @@ import kotlin.math.roundToLong
 @Composable
 internal fun VideoTimeline(
     component: BaseVideoToolComponent<*>,
-    playback: VideoPlayback?,
-    timelinePreview: (@Composable (Bitmap?, Bitmap?) -> Unit)? = null
+    playback: VideoPlayback?
 ) {
     val info = component.info ?: return
     val params = component.params
     val editRange = params.range != null
-    if (playback == null) {
-        timelinePreview?.invoke(null, null)
-        if (!editRange) return
-    }
+    if (playback == null && !editRange) return
     val duration = playback?.durationMs ?: info.durationMs
     val range = params.range ?: (params as? VideoParams.Images)?.range?.resolve(info)
     val minimum = info.frameDurationMs.toLong().coerceAtMost(duration)
@@ -119,7 +112,12 @@ internal fun VideoTimeline(
         val current = component.params.range ?: return
         val from = if (isStart) time.coerceIn(0, current.endMs - minimum) else current.startMs
         val to = if (isStart) current.endMs else time.coerceIn(from + minimum, duration)
-        component.updateRange(VideoRange(from, if (to == duration) 0L else to))
+        component.updateRange(
+            VideoRange(
+                startMs = from,
+                endMs = if (to == duration) 0L else to
+            )
+        )
         playback?.player?.pause()
         playback?.seek(if (isStart) from else to - minimum)
     }
@@ -140,7 +138,6 @@ internal fun VideoTimeline(
                 playback = playback,
                 start = start,
                 end = end,
-                timelinePreview = timelinePreview,
                 onBoundaryChange = if (editRange) ::changeBoundary else null
             )
         }
@@ -153,14 +150,24 @@ internal fun VideoTimeline(
                     title = stringResource(R.string.start),
                     time = start,
                     range = 0L..end - minimum,
-                    onChange = { changeBoundary(true, it) }
+                    onChange = {
+                        changeBoundary(
+                            isStart = true,
+                            time = it
+                        )
+                    }
                 )
                 VideoTimeValue(
                     modifier = Modifier.weight(1f),
                     title = stringResource(R.string.end),
                     time = end,
                     range = start + minimum..duration,
-                    onChange = { changeBoundary(false, it) }
+                    onChange = {
+                        changeBoundary(
+                            isStart = false,
+                            time = it
+                        )
+                    }
                 )
             }
         }
@@ -250,7 +257,6 @@ private fun VideoFramesStrip(
     playback: VideoPlayback,
     start: Long,
     end: Long,
-    timelinePreview: (@Composable (Bitmap?, Bitmap?) -> Unit)?,
     onBoundaryChange: ((Boolean, Long) -> Unit)?
 ) {
     val info = component.info ?: return
@@ -268,17 +274,6 @@ private fun VideoFramesStrip(
     val analysis = (params as? VideoParams.AudioTimeline)?.analysis
     val frames = remember(inputs) { mutableStateMapOf<Int, ImageBitmap?>() }
     val count = 10
-    if (timelinePreview != null) {
-        val index by remember(playback, duration) {
-            derivedStateOf {
-                if (playback.playing || duration <= 0) 0
-                else (playback.positionMs * count / duration).toInt().coerceIn(0, count - 1)
-            }
-        }
-        val current = if (frames[index] == null) 0 else index
-        val adjacent = if (current == 0) 1 else current - 1
-        timelinePreview(frames[current]?.asAndroidBitmap(), frames[adjacent]?.asAndroidBitmap())
-    }
     LaunchedEffect(inputs, duration, starts, freeze?.positionMs, component.isImageLoading) {
         if (component.isImageLoading || params is VideoParams.AudioTimeline) return@LaunchedEffect
         if (frames.isNotEmpty() && sequence != null) delay(150)
@@ -390,63 +385,130 @@ private fun VideoFramesStrip(
                     }
                     drawRect(
                         color = grip.copy(alpha = alpha),
-                        topLeft = Offset(x(from), 0f),
+                        topLeft = Offset(
+                            x = x(from),
+                            y = 0f
+                        ),
                         size = Size(x(to) - x(from), size.height)
                     )
                 }
 
                 fun mark(time: Long, color: Color, width: Float) {
-                    drawLine(color, Offset(x(time), 0f), Offset(x(time), size.height), width)
+                    drawLine(
+                        color,
+                        Offset(
+                            x = x(time),
+                            y = 0f
+                        ),
+                        Offset(
+                            x = x(time),
+                            y = size.height
+                        ),
+                        width
+                    )
                 }
                 if (shadedRanges != null) {
                     shadedRanges.forEach {
                         shade(
-                            it.startMs,
-                            it.endMs.takeIf { time -> time > 0 } ?: duration)
+                            from = it.startMs,
+                            to = it.endMs.takeIf { time -> time > 0 } ?: duration
+                        )
                     }
                 } else {
-                    shade(0, start)
-                    shade(end, duration)
+                    shade(
+                        from = 0,
+                        to = start
+                    )
+                    shade(
+                        from = end,
+                        to = duration
+                    )
                 }
-                points.forEach { mark(it, color, 2.dp.toPx()) }
+                points.forEach {
+                    mark(
+                        time = it,
+                        color = color,
+                        width = 2.dp.toPx()
+                    )
+                }
                 val position = playback.positionMs
                 val cursor = x(position)
                 val outline = 2.dp.toPx()
                 if (inset == 0f || minOf(abs(cursor - x(start)), abs(cursor - x(end))) > outline) {
-                    mark(position, grip, outline * 2)
-                    mark(position, color, outline)
+                    mark(
+                        time = position,
+                        color = grip,
+                        width = outline * 2
+                    )
+                    mark(
+                        time = position,
+                        color = color,
+                        width = outline
+                    )
                 }
                 if (inset > 0f) {
                     val left = x(start)
                     val right = x(end)
                     val border = outline * scale
                     val edge = Size(right - left, border)
-                    drawRect(color, Offset(left, 0f), edge)
-                    drawRect(color, Offset(left, size.height - border), edge)
+                    drawRect(
+                        color,
+                        Offset(
+                            x = left,
+                            y = 0f
+                        ),
+                        edge
+                    )
+                    drawRect(
+                        color,
+                        Offset(
+                            x = left,
+                            y = size.height - border
+                        ),
+                        edge
+                    )
 
                     fun handle(x: Float, isStart: Boolean) {
                         drawRoundRect(
                             color = color,
-                            topLeft = Offset(x, 0f),
+                            topLeft = Offset(
+                                x = x,
+                                y = 0f
+                            ),
                             size = Size(inset, size.height),
                             cornerRadius = CornerRadius(4.dp.toPx())
                         )
                         drawRect(
                             color = color,
-                            topLeft = Offset(if (isStart) x + inset / 2 else x, 0f),
+                            topLeft = Offset(
+                                x = if (isStart) x + inset / 2 else x,
+                                y = 0f
+                            ),
                             size = Size(inset / 2, size.height)
                         )
                         val centerX = x + inset / 2
                         drawLine(
                             color = grip,
-                            start = Offset(centerX, center.y - 9.dp.toPx()),
-                            end = Offset(centerX, center.y + 9.dp.toPx()),
+                            start = Offset(
+                                x = centerX,
+                                y = center.y - 9.dp.toPx()
+                            ),
+                            end = Offset(
+                                x = centerX,
+                                y = center.y + 9.dp.toPx()
+                            ),
                             strokeWidth = 3.dp.toPx() * scale,
                             cap = StrokeCap.Round
                         )
                     }
-                    handle(left - inset, true)
-                    handle(right, false)
+                    handle(
+                        x = left - inset,
+                        isStart = true
+                    )
+                    handle(
+                        x = right,
+                        isStart = false
+                    )
                 }
             }
     ) {
@@ -459,7 +521,10 @@ private fun VideoFramesStrip(
                         val bars = (size.width / 3.dp.toPx()).toInt().coerceAtLeast(1)
                         val spacing = size.width / bars
                         val heights = FloatArray(bars) { i ->
-                            val value = analysis.peak(i.toFloat() / bars, (i + 1f) / bars)
+                            val value = analysis.peak(
+                                start = i.toFloat() / bars,
+                                end = (i + 1f) / bars
+                            )
                             size.height * 0.42f * value.coerceAtLeast(0.025f)
                         }
                         onDrawBehind {
@@ -468,8 +533,14 @@ private fun VideoFramesStrip(
                                 val x = spacing * (index + 0.5f)
                                 drawLine(
                                     color = color,
-                                    start = Offset(x, center.y - height),
-                                    end = Offset(x, center.y + height),
+                                    start = Offset(
+                                        x = x,
+                                        y = center.y - height
+                                    ),
+                                    end = Offset(
+                                        x = x,
+                                        y = center.y + height
+                                    ),
                                     strokeWidth = spacing * 0.65f,
                                     cap = StrokeCap.Round
                                 )

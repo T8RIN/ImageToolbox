@@ -62,44 +62,53 @@ internal class AndroidVideoFilterProvider @Inject constructor(
     private fun decode(value: String?): VideoFilterLibrary =
         value?.let(jsonParser::decodeVideoFilterLibrary) ?: VideoFilterLibrary()
 
-    override fun thumbnail(filter: VideoFilter, previous: Bitmap?) = VideoFilterThumbnail(
-        value = filter,
-        previous = previous.takeIf { filter.type.needsHistory }
+    override fun thumbnail(filter: VideoFilter) = VideoFilterThumbnail(filter)
+
+    override suspend fun addRecent(types: List<VideoFilter.Type>) = update(
+        transform = {
+            copy(recent = (types.asReversed() + recent).distinct().take(20))
+        }
     )
 
-    override suspend fun addRecent(types: List<VideoFilter.Type>) = update {
-        copy(recent = (types.asReversed() + recent).distinct().take(20))
-    }
+    override suspend fun toggleFavorite(type: VideoFilter.Type) = update(
+        transform = {
+            copy(favorites = favorites.toggle(type))
+        }
+    )
 
-    override suspend fun toggleFavorite(type: VideoFilter.Type) = update {
-        copy(favorites = favorites.toggle(type))
-    }
-
-    override suspend fun reorderFavorites(order: List<VideoFilter.Type>) = update {
-        copy(favorites = order.intersect(favorites).toList() + (favorites - order.toSet()))
-    }
+    override suspend fun reorderFavorites(order: List<VideoFilter.Type>) = update(
+        transform = {
+            copy(favorites = order.intersect(favorites).toList() + (favorites - order.toSet()))
+        }
+    )
 
     override suspend fun saveTemplate(
         name: String,
         layers: List<VideoFilter>,
         originalName: String?
-    ) = update {
-        require(name == originalName || name !in templates) {
-            getString(R.string.video_filter_duplicate_template)
+    ) = update(
+        transform = {
+            require(name == originalName || name !in templates) {
+                getString(R.string.video_filter_duplicate_template)
+            }
+            val renamed = if (originalName == null || name == originalName) templates
+            else templates.mapKeys { if (it.key == originalName) name else it.key }
+            copy(templates = renamed + (name to layers.map { it.forTemplate() }))
         }
-        val renamed = if (originalName == null || name == originalName) templates
-        else templates.mapKeys { if (it.key == originalName) name else it.key }
-        copy(templates = renamed + (name to layers.map { it.forTemplate() }))
-    }
+    )
 
-    override suspend fun deleteTemplates(names: List<String>) = update {
-        copy(templates = templates - names.toSet())
-    }
+    override suspend fun deleteTemplates(names: List<String>) = update(
+        transform = {
+            copy(templates = templates - names.toSet())
+        }
+    )
 
-    override suspend fun duplicateTemplate(name: String) = update {
-        val layers = templates[name] ?: return@update this
-        copy(templates = templates + (templates.availableName(name) to layers))
-    }
+    override suspend fun duplicateTemplate(name: String) = update(
+        transform = {
+            val layers = templates[name] ?: return@update this
+            copy(templates = templates + (templates.availableName(name) to layers))
+        }
+    )
 
     private fun Map<String, *>.availableName(name: String): String {
         var result = name
@@ -128,7 +137,10 @@ internal class AndroidVideoFilterProvider @Inject constructor(
         if (value.length > MAX_QR_LENGTH || !value.startsWith(QR_PREFIX)) return@withContext 0
         runSuspendCatching {
             val archive = Base64.decode(value.removePrefix(QR_PREFIX))
-            importArchive(archive.inputStream(), fromQr = true)
+            importArchive(
+                input = archive.inputStream(),
+                fromQr = true
+            )
         }.getOrDefault(0)
     }
 
@@ -148,20 +160,25 @@ internal class AndroidVideoFilterProvider @Inject constructor(
     ): Int {
         val files = mutableListOf<File>()
         try {
-            val imported = jsonParser.readVideoFilterTemplates(input) {
-                require(!fromQr)
-                File.createTempFile("lut_", ".$it", lutDirectory).also(files::add)
-            }
+            val imported = jsonParser.readVideoFilterTemplates(
+                input = input,
+                createLut = {
+                    require(!fromQr)
+                    File.createTempFile("lut_", ".$it", lutDirectory).also(files::add)
+                }
+            )
             if (fromQr) require(imported.size == 1)
             currentCoroutineContext().ensureActive()
             return withContext(NonCancellable) {
-                update {
-                    val merged = templates.toMutableMap()
-                    for ([name, layers] in imported) {
-                        if (merged[name] != layers) merged[merged.availableName(name)] = layers
+                update(
+                    transform = {
+                        val merged = templates.toMutableMap()
+                        for ([name, layers] in imported) {
+                            if (merged[name] != layers) merged[merged.availableName(name)] = layers
+                        }
+                        copy(templates = merged)
                     }
-                    copy(templates = merged)
-                }
+                )
                 files.clear()
                 imported.size
             }
@@ -192,7 +209,10 @@ internal class AndroidVideoFilterProvider @Inject constructor(
             if (updated == current) return@edit
             val json = jsonParser.encodeVideoFilterLibrary(updated)
             preferences[key] = requireNotNull(json) { getString(R.string.processing_failed) }
-            if (current.templates !== updated.templates) prepareLuts(current, importing = false)
+            if (current.templates !== updated.templates) prepareLuts(
+                library = current,
+                importing = false
+            )
         }
     }
 

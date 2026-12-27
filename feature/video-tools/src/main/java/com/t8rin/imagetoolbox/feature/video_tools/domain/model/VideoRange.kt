@@ -41,7 +41,10 @@ internal fun VideoRange.resolve(info: VideoInfo): VideoRange {
     val minimum = info.frameDurationMs.toLong().coerceAtMost(info.durationMs)
     val start = startMs.coerceIn(0, info.durationMs - minimum)
     val end = endMs.takeIf { it > 0 }?.coerceIn(start + minimum, info.durationMs) ?: info.durationMs
-    return if (start == startMs && end == endMs) this else VideoRange(start, end)
+    return if (start == startMs && end == endMs) this else VideoRange(
+        startMs = start,
+        endMs = end
+    )
 }
 
 internal fun Long.videoTime(withMillis: Boolean = true): String = buildString {

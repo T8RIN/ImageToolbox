@@ -28,27 +28,19 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
-import coil3.request.ImageRequest
-import coil3.request.error
-import coil3.request.transformations
 import coil3.transform.Transformation
-import com.t8rin.imagetoolbox.core.domain.model.ImageModel
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.toUiFilter
 import com.t8rin.imagetoolbox.core.resources.Icons
-import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Info
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
-import com.t8rin.imagetoolbox.core.ui.utils.helper.LocalFilterPreviewModelProvider
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
-import com.t8rin.imagetoolbox.core.utils.appContext
 
 @Composable
 fun TemplateFilterSelectionItem(
@@ -59,30 +51,21 @@ fun TemplateFilterSelectionItem(
     onInfoClick: () -> Unit,
     showPreviewImage: Boolean,
     shape: Shape,
-    modifier: Modifier,
-    previewModel: ImageModel = LocalFilterPreviewModelProvider.current.preview
+    modifier: Modifier
 ) {
     PreferenceItemOverload(
         title = templateFilter.name,
         startIcon = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 FilterPreviewPicture(
-                    model = remember(templateFilter, previewModel) {
-                        ImageRequest.Builder(appContext)
-                            .data(previewModel.data)
-                            .error(R.drawable.filter_preview_source)
-                            .transformations(
-                                templateFilter.filters.map {
-                                    onRequestFilterMapping(
-                                        it.toUiFilter()
-                                    )
-                                }
-                            )
-                            .diskCacheKey(templateFilter.toString() + previewModel.data.hashCode())
-                            .memoryCacheKey(templateFilter.toString() + previewModel.data.hashCode())
-                            .size(160, 160)
-                            .build()
-                    },
+                    model = if (showPreviewImage) {
+                        rememberFilterPreviewRequest(
+                            key = templateFilter.filters,
+                            transformations = {
+                                templateFilter.filters.map { onRequestFilterMapping(it.toUiFilter()) }
+                            }
+                        )
+                    } else null,
                     canShowImage = showPreviewImage,
                     canOpenPreview = true,
                     onOpenPreview = onLongClick

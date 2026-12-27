@@ -43,11 +43,42 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import coil3.request.ImageRequest
+import coil3.request.allowHardware
+import coil3.request.error
+import coil3.request.transformations
+import coil3.size.Scale
+import coil3.transform.Transformation
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.ui.utils.helper.LocalFilterPreviewModelProvider
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.shimmer
+import com.t8rin.imagetoolbox.core.utils.appContext
+
+@Composable
+fun rememberFilterPreviewRequest(
+    key: Any,
+    size: Int = 160,
+    scale: Scale = Scale.FILL,
+    transformations: () -> List<Transformation>
+): ImageRequest {
+    val model = LocalFilterPreviewModelProvider.current.preview
+    return remember(model, key, size, scale) {
+        val filters = transformations()
+        val chain = filters.joinToString { it.cacheKey }
+        ImageRequest.Builder(appContext)
+            .data(model.data)
+            .error(R.drawable.filter_preview_source)
+            .transformations(filters)
+            .memoryCacheKey("filter_preview_${model.data}_${size}_${scale}_$chain")
+            .size(size)
+            .scale(scale)
+            .allowHardware(false)
+            .build()
+    }
+}
 
 @Composable
 internal fun FilterPreviewPicture(

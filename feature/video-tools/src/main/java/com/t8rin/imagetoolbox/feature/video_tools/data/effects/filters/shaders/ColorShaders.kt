@@ -24,21 +24,37 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterDefinition
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoShader
 
-@VideoFilterDefinition(group = FilterGroups.COLOR, filter = Filter.Saturation::class)
+@VideoFilterDefinition(
+    group = FilterGroups.COLOR,
+    filter = Filter.Saturation::class
+)
 internal val SaturationFilter = VideoShader(
+    functions = SRGB_TRANSFER + ACES_HILL,
     body = """
-        vec3 adjusted = mix(vec3(luma), color, strength);
-        if (enableTonemapping > 0.5 && strength > 1.0) {
-            float peak = max(max(adjusted.r, adjusted.g), adjusted.b);
-            float floorValue = min(min(adjusted.r, adjusted.g), adjusted.b);
-            float compression = max(max(peak - 1.0, -floorValue), 0.0);
-            adjusted = mix(adjusted, vec3(luma), compression / (compression + 0.5));
-        }
-        color = adjusted;
+        mat3 rgbToLms = mat3(
+            0.41222147, 0.21190350, 0.08830246,
+            0.53633254, 0.68069955, 0.28171884,
+            0.05144599, 0.10739696, 0.62997870
+        );
+        mat3 lmsToRgb = mat3(
+             4.07674166, -1.26843800, -0.00419609,
+            -3.30771159,  2.60975740, -0.70341861,
+             0.23096993, -0.34131940,  1.70761470
+        );
+        vec3 lms = pow(rgbToLms * toLinear(color), vec3(1.0 / 3.0));
+        float lightness = dot(lms, vec3(0.21045426, 0.79361779, -0.00407205));
+        lms = mix(vec3(lightness), lms, strength);
+        vec3 adjusted = lmsToRgb * (lms * lms * lms);
+        if (enableTonemapping > 0.5) adjusted = acesHill(adjusted);
+        color = toSrgb(clamp(adjusted, 0.0, 1.0));
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.COLOR, filter = Filter.Vibrance::class, scale = 100)
+@VideoFilterDefinition(
+    group = FilterGroups.COLOR,
+    filter = Filter.Vibrance::class,
+    scale = 100
+)
 internal val VibranceFilter = VideoShader(
     body = """
         float peak = max(color.r, max(color.g, color.b));
@@ -63,7 +79,10 @@ internal val HighlightsShadowsFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.EFFECTS, filter = Filter.FilmGrain::class)
+@VideoFilterDefinition(
+    group = FilterGroups.EFFECTS,
+    filter = Filter.FilmGrain::class
+)
 internal val FilmGrainFilter = VideoShader(
     animated = true,
     body = """
@@ -87,7 +106,10 @@ internal val FilmGrainFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.CINEMA)
 internal val TealOrangeFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_teal_orange, R.string.video_filter_help_teal_orange),
+    info = FilterInfo(
+        title = R.string.video_filter_teal_orange,
+        help = R.string.video_filter_help_teal_orange
+    ),
     body = """
         vec3 grade = mix(vec3(-0.08, 0.045, 0.085), vec3(0.09, 0.02, -0.08), luma);
         color += grade * (1.0 - abs(2.0 * luma - 1.0)) * amount * 0.01;
@@ -120,6 +142,7 @@ uniform float uTolerance;
 uniform float uSoftness;
 uniform float uSpill;
 uniform float uUseAlpha;
+uniform bool uPremultiply;
 
 const vec3 luma = vec3(0.2126, 0.7152, 0.0722);
 
@@ -129,7 +152,7 @@ float keyDistance(vec3 source, float saturation) {
     vec2 chroma = (delta.rb - brightness) * vec2(0.539, 0.635);
     float keyLength = max(length(uKey), 0.001);
     float colored = smoothstep(0.02, 0.20, saturation / keyLength);
-    float distanceUV = length(chroma) * max(1.0, 0.5 / max(saturation, 0.1));
+    float distanceUV = length(chroma) * max(1.0, 0.5 / max(saturation, 0.001));
     float sourceLength = length(source);
     float hueDistance = length(source / max(sourceLength, 0.001) - uKey / keyLength);
     float shade = smoothstep(0.05, 0.25, sourceLength) * smoothstep(0.0, 0.25, uTolerance);
@@ -152,17 +175,19 @@ void main() {
     float saturation = length(keyTint.rb * vec2(0.539, 0.635));
     float difference = keyDistance(source, saturation);
     float matte = coverage(difference);
-    if (uSoftness > 0.0 && difference > uTolerance - 0.08 && difference < uTolerance + uSoftness + 0.08) {
+    if (uSoftness > 0.0 && matte > 0.0 && matte < 1.0) {
         vec2 dx = vec2(pixel.x, 0.0);
         vec2 dy = vec2(0.0, pixel.y);
         float neighbors = sampleMask(dx, saturation) + sampleMask(-dx, saturation)
                         + sampleMask(dy, saturation) + sampleMask(-dy, saturation);
-        matte = mix(matte, neighbors * 0.25, min(uSoftness * 2.0, 0.4));
+        float edge = 4.0 * matte * (1.0 - matte);
+        matte = mix(matte, neighbors * 0.25, edge * min(uSoftness * 2.0, 0.4));
     }
     float spill = max(0.0, dot(source - dot(luma, source), keyTint)) / max(dot(keyTint, keyTint), 0.001);
     float fringe = 1.0 - smoothstep(uTolerance, uTolerance + max(uSoftness * 2.0, 0.10), difference);
     vec3 clean = clamp(source - keyTint * spill * uSpill * fringe, 0.0, 1.0);
     vec3 color = mix(uBackground, clean, mix(matte, 1.0, uUseAlpha));
-    gl_FragColor = vec4(color, mix(1.0, matte, uUseAlpha));
+    float alpha = mix(1.0, matte, uUseAlpha);
+    gl_FragColor = vec4(uPremultiply ? color * alpha : color, alpha);
 }
 """

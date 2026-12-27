@@ -117,8 +117,14 @@ internal fun VideoCanvasSize(
         onSelect = { onSizeChange(it.width, it.height) }
     )
     ResizeImageField(
-        imageInfo = ImageInfo(width = width, height = height),
-        originalSize = IntegerSize(originalWidth, originalHeight),
+        imageInfo = ImageInfo(
+            width = width,
+            height = height
+        ),
+        originalSize = IntegerSize(
+            width = originalWidth,
+            height = originalHeight
+        ),
         onWidthChange = { onSizeChange(it, height) },
         onHeightChange = { onSizeChange(width, it) }
     )

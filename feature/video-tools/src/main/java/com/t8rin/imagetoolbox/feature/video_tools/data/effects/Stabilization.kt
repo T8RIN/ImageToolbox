@@ -36,9 +36,14 @@ internal suspend fun CameraPath.stabilization(
     preview: (() -> VideoPreviewFrame)?
 ): MatrixTransformation {
     val aspect = info.width.toFloat() / info.height
-    val corrections = smooth(params.smoothingMs, aspect)
+    val corrections = smooth(
+        windowMs = params.smoothingMs,
+        aspect = aspect
+    )
     val crop = corrections.cropScale(aspect)
     val matrix = Matrix()
+    val values = FloatArray(9)
+    values[Matrix.MPERSP_2] = 1f
     return MatrixTransformation { timeUs ->
         val settings = preview?.invoke()?.params as? VideoParams.Stabilizer ?: params
         val sample = corrections.at(timeUs)
@@ -55,14 +60,13 @@ internal suspend fun CameraPath.stabilization(
         val s = sin(sample.angle * strength) * scale
         val x = 2 * sample.x * strength
         val y = -2 * sample.y * strength
-        matrix.apply {
-            setValues(
-                floatArrayOf(
-                    c, s / aspect, c * x + s * y / aspect,
-                    -s * aspect, c, c * y - s * x * aspect,
-                    0f, 0f, 1f
-                )
-            )
-        }
+        values[Matrix.MSCALE_X] = c
+        values[Matrix.MSKEW_X] = s / aspect
+        values[Matrix.MTRANS_X] = c * x + s * y / aspect
+        values[Matrix.MSKEW_Y] = -s * aspect
+        values[Matrix.MSCALE_Y] = c
+        values[Matrix.MTRANS_Y] = c * y - s * x * aspect
+        matrix.setValues(values)
+        matrix
     }
 }

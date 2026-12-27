@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.GlassHexTiles.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.DISTORTION)
 internal class GlassHexTilesFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.GlassHexTiles {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.glassHexTiles
+), Filter.GlassHexTiles {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info =
@@ -44,14 +48,5 @@ internal class GlassHexTilesFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-            vec2 grid = p * frequency;
-            vec2 stepSize = vec2(1.7320508, 3.0);
-            vec2 a = mod(grid, stepSize) - stepSize * 0.5;
-            vec2 b = mod(grid - stepSize * 0.5, stepSize) - stepSize * 0.5;
-            vec2 local = dot(a, a) < dot(b, b) ? a : b;
-            q += local * (intensity + distortion * dot(local, local)) / frequency;
-        """.trimIndent()
     }
 }

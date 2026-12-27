@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.RadialInterpolate.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.DISTORTION)
 internal class RadialInterpolateFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.RadialInterpolate {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.radialInterpolate
+), Filter.RadialInterpolate {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info =
@@ -45,14 +49,5 @@ internal class RadialInterpolateFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-
-            float r = length(p);
-            float inside = 1.0 - step(width * 0.5, abs(r - radius));
-            float level = floor((r - radius) / width * count) / count;
-            float mapped = radius + level * width;
-            q = p * mix(1.0, mapped / max(r, 0.00001), inside * intensity);
-        """.trimIndent()
     }
 }

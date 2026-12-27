@@ -194,7 +194,10 @@ private fun SizeControls(
                     width = if (showSize) width else params.width,
                     height = if (showSize) height else params.height
                 ),
-                originalSize = IntegerSize(info.width, info.height),
+                originalSize = IntegerSize(
+                    width = info.width,
+                    height = info.height
+                ),
                 onWidthChange = {
                     onChange(
                         params.copy(
@@ -246,7 +249,15 @@ private fun SizeControls(
                 icon = Icons.Rounded.Percent,
                 range = 1..maxOf(percent, 400),
                 suffix = "%",
-                onChange = { onChange(params.copy(width = 0, height = 0, percent = it)) }
+                onChange = {
+                    onChange(
+                        params.copy(
+                            width = 0,
+                            height = 0,
+                            percent = it
+                        )
+                    )
+                }
             )
         }
     }

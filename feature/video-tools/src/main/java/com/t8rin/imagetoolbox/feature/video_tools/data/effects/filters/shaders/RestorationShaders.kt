@@ -22,7 +22,10 @@ import com.t8rin.imagetoolbox.core.ksp.annotations.FilterGroups
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterDefinition
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoShader
 
-@VideoFilterDefinition(group = FilterGroups.ENHANCEMENT, filter = Filter.Dehaze::class)
+@VideoFilterDefinition(
+    group = FilterGroups.ENHANCEMENT,
+    filter = Filter.Dehaze::class
+)
 internal val DehazeFilter = VideoShader(
     functions = DISK_SAMPLING,
     body = """
@@ -96,7 +99,10 @@ internal val SpecularHighlightSuppressionFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.ENHANCEMENT, filter = Filter.Kuwahara::class)
+@VideoFilterDefinition(
+    group = FilterGroups.ENHANCEMENT,
+    filter = Filter.Kuwahara::class
+)
 internal val KuwaharaFilter = VideoShader(
     body = """
         float best = 4.0;
@@ -122,7 +128,10 @@ internal val KuwaharaFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.ENHANCEMENT, filter = Filter.GuidedSmoothing::class)
+@VideoFilterDefinition(
+    group = FilterGroups.ENHANCEMENT,
+    filter = Filter.GuidedSmoothing::class
+)
 internal val GuidedSmoothingFilter = VideoShader(
     functions = DISK_SAMPLING,
     body = """
@@ -175,7 +184,10 @@ internal val AdaptiveBinarizationFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.ENHANCEMENT, filter = Filter.ShockSharpening::class)
+@VideoFilterDefinition(
+    group = FilterGroups.ENHANCEMENT,
+    filter = Filter.ShockSharpening::class
+)
 internal val ShockSharpeningFilter = VideoShader(
     body = """
         vec2 dx = vec2(pixel.x * smoothing, 0.0);
@@ -200,7 +212,10 @@ private const val NOISE_CHANNELS = """
     vec3 noise = vec3(luminanceNoise, ntscChromaNoise, ntscChromaNoise);
 """
 
-@VideoFilterDefinition(group = FilterGroups.ENHANCEMENT, filter = Filter.WaveletDenoise::class)
+@VideoFilterDefinition(
+    group = FilterGroups.ENHANCEMENT,
+    filter = Filter.WaveletDenoise::class
+)
 internal val WaveletDenoiseFilter = VideoShader(
     body = """
         $NOISE_CHANNELS
@@ -224,7 +239,10 @@ internal val WaveletDenoiseFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.ENHANCEMENT, filter = Filter.NonLocalMeans::class)
+@VideoFilterDefinition(
+    group = FilterGroups.ENHANCEMENT,
+    filter = Filter.NonLocalMeans::class
+)
 internal val NonLocalMeansFilter = VideoShader(
     functions = DISK_SAMPLING,
     body = """

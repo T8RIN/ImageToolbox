@@ -24,26 +24,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import coil3.transform.Transformation
-import com.t8rin.imagetoolbox.core.domain.model.ImageModel
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
-import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterTemplateAddingGroup
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.TemplateFilterSelectionItem
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters.FilterTemplatesList
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.UiVideoFilter
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.usesVideoFrame
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 
 @Composable
 internal fun VideoFilterTemplates(
     component: FiltersVideoToolComponent,
     templates: Map<String, List<VideoFilter>>,
-    preview: ImageModel,
-    videoFrame: ImageModel,
     showImages: Boolean,
-    transform: (UiFilter<*>) -> Transformation,
     onDismiss: () -> Unit
 ) {
     FilterTemplatesList(
@@ -59,7 +52,7 @@ internal fun VideoFilterTemplates(
             )
         }
     ) { template, shape ->
-        val layers = remember(template) { template.filters.map { (it as UiVideoFilter).value } }
+        val layers = templates.getValue(template.name)
         var showInfo by rememberSaveable { mutableStateOf(false) }
         TemplateFilterSelectionItem(
             templateFilter = template,
@@ -69,8 +62,7 @@ internal fun VideoFilterTemplates(
             },
             onLongClick = { component.previewTemplate(layers) },
             onInfoClick = { showInfo = true },
-            onRequestFilterMapping = transform,
-            previewModel = if (layers.any { it.type.usesVideoFrame }) videoFrame else preview,
+            onRequestFilterMapping = component::filterToTransformation,
             showPreviewImage = showImages,
             shape = shape,
             modifier = Modifier.animateItem()
@@ -82,7 +74,10 @@ internal fun VideoFilterTemplates(
             layers = layers,
             onEdit = {
                 onDismiss()
-                component.editTemplate(name = template.name, layers = layers)
+                component.editTemplate(
+                    name = template.name,
+                    layers = layers
+                )
             },
             onDelete = { component.deleteTemplate(template.name) },
             onDismiss = { showInfo = false }
@@ -91,5 +86,8 @@ internal fun VideoFilterTemplates(
 }
 
 internal fun Map<String, List<VideoFilter>>.toTemplateFilters() = map { [name, layers] ->
-    TemplateFilter(name, layers.map(::UiVideoFilter))
+    TemplateFilter(
+        name = name,
+        filters = layers.map(::UiVideoFilter)
+    )
 }

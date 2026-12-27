@@ -32,7 +32,12 @@ import org.junit.Test
 
 class VideoFilterTest {
 
-    private val video = VideoInfo(width = 320, height = 240, durationMs = 8000, fps = 25f)
+    private val video = VideoInfo(
+        width = 320,
+        height = 240,
+        durationMs = 8000,
+        fps = 25f
+    )
 
     @Test
     fun chainRangeResolvesForTheSelectedVideoWithoutChangingTheLayers() {
@@ -41,20 +46,44 @@ class VideoFilterTest {
             range = VideoRange(3000)
         )
         val params: VideoParams = filters
-        assertEquals(VideoRange(3000, 8000), params.range?.resolve(video))
-        assertEquals(VideoRange(1960, 2000), params.range?.resolve(video.copy(durationMs = 2000)))
+        assertEquals(
+            VideoRange(
+                startMs = 3000,
+                endMs = 8000
+            ),
+            params.range?.resolve(video)
+        )
+        assertEquals(
+            VideoRange(
+                startMs = 1960,
+                endMs = 2000
+            ),
+            params.range?.resolve(video.copy(durationMs = 2000))
+        )
         assertNull(filters.copy(range = null).range)
         assertEquals(VideoRange(3000), filters.range)
     }
 
     @Test
     fun reorderingDuplicateLayersPreservesTheChainRange() {
-        val original = VideoFilter(type = Type.GaussianBlur, id = 1)
-        val duplicate = original.copy(id = 2, amount = 25)
-        val lut = VideoFilter(type = Type.CubeLut, id = 3)
+        val original = VideoFilter(
+            type = Type.GaussianBlur,
+            id = 1
+        )
+        val duplicate = original.copy(
+            id = 2,
+            amount = 25
+        )
+        val lut = VideoFilter(
+            type = Type.CubeLut,
+            id = 3
+        )
         val chain = VideoParams.Filters(
             layers = listOf(original, duplicate, lut),
-            range = VideoRange(400, 800)
+            range = VideoRange(
+                startMs = 400,
+                endMs = 800
+            )
         )
         val first = chain.reordered(listOf(2L, 3L, 1L))
         assertEquals(listOf(duplicate, lut, original), first.layers)
@@ -66,10 +95,25 @@ class VideoFilterTest {
 
     @Test
     fun templatesPersistOrderValuesAndPathsButNotPixelsOrSourceFiles() {
-        val lut = VideoParams.Filters.Lut("file:///example.cube", VideoParams.Filters.Lut.Table(2, IntArray(8)))
+        val lut = VideoParams.Filters.Lut(
+            path = "file:///example.cube",
+            table = VideoParams.Filters.Lut.Table(
+                size = 2,
+                colors = IntArray(8)
+            )
+        )
         val layers = listOf(
-            VideoFilter(Type.Glow, amount = 80, detail = 8, enabled = false),
-            VideoFilter(Type.CubeLut, amount = 75, lut = lut),
+            VideoFilter(
+                type = Type.Glow,
+                amount = 80,
+                detail = 8,
+                enabled = false
+            ),
+            VideoFilter(
+                type = Type.CubeLut,
+                amount = 75,
+                lut = lut
+            ),
             VideoFilter(
                 type = Type.MotionBlur,
                 parameters = FilterValues.motionBlur(
@@ -98,10 +142,16 @@ class VideoFilterTest {
                 type = Type.ChromaKey,
                 chromaKey = VideoFilter.ChromaKey(
                     tolerance = 25,
-                    background = VideoClip(video, "content://media/backdrop")
+                    background = VideoClip(
+                        info = video,
+                        uri = "content://media/backdrop"
+                    )
                 )
             ),
-            VideoFilter(Type.Glow, amount = 50)
+            VideoFilter(
+                type = Type.Glow,
+                amount = 50
+            )
         )
         val data = VideoFilterLibrary(
             favorites = listOf(Type.Glow, Type.TemporalDenoise),
@@ -127,9 +177,15 @@ class VideoFilterTest {
 
     @Test
     fun chromaRebuildsOnlyWhenItsMediaSourceOrPlacementChanges() {
-        val background = VideoClip(video, "video")
+        val background = VideoClip(
+            info = video,
+            uri = "video"
+        )
         val params = VideoFilter.ChromaKey(background = background)
-        val key = VideoFilter(Type.ChromaKey, chromaKey = params)
+        val key = VideoFilter(
+            type = Type.ChromaKey,
+            chromaKey = params
+        )
         val color = VideoFilter(Type.ChromaKey)
         val filters = VideoParams.Filters(listOf(key, color))
         assertTrue(filters.multiVideo)
@@ -139,7 +195,16 @@ class VideoFilterTest {
         assertEquals(0, filters.backgroundIndex)
         assertEquals(filters.compositionKey, filters.copy(showOriginal = true).compositionKey)
         val edited = key.copy(chromaKey = params.copy(softness = 25))
-        assertEquals(filters.compositionKey, filters.copy(layers = listOf(edited, color), range = VideoRange(100, 500)).compositionKey)
+        assertEquals(
+            filters.compositionKey,
+            filters.copy(
+                layers = listOf(edited, color),
+                range = VideoRange(
+                    startMs = 100,
+                    endMs = 500
+                )
+            ).compositionKey
+        )
         val cropped = key.copy(chromaKey = params.copy(crop = false))
         assertFalse(filters.compositionKey == filters.copy(layers = listOf(cropped, color)).compositionKey)
         val moved = filters.copy(layers = listOf(color, key))
@@ -160,7 +225,13 @@ class VideoFilterTest {
                 amount = type.limits.first,
                 detail = type.detailLimits.last
             )
-            val adjusted = params.copy(layers = listOf(edited), range = VideoRange(300, 1000))
+            val adjusted = params.copy(
+                layers = listOf(edited),
+                range = VideoRange(
+                    startMs = 300,
+                    endMs = 1000
+                )
+            )
             assertEquals(params.compositionKey, adjusted.compositionKey)
             assertFalse(adjusted.ready)
             assertEquals(type != Type.CubeLut, params.ready)

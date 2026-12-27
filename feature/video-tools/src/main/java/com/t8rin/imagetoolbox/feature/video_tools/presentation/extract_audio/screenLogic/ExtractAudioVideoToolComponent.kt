@@ -72,7 +72,10 @@ class ExtractAudioVideoToolComponent @AssistedInject internal constructor(
         val format = if (value.format == AudioFormat.Original && !canCopy(track)) {
             AudioFormat.M4a
         } else value.format
-        return value.copy(track = track, format = format)
+        return value.copy(
+            track = track,
+            format = format
+        )
     }
 
     @AssistedFactory

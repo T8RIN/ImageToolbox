@@ -34,7 +34,13 @@ internal suspend fun VideoExporter.fromAnimation(
     onProgress: (Float) -> Unit
 ) = withContext(Dispatchers.IO) {
     val soundtrack = params.soundtrack
-        ?: return@withContext animationToVideo(input, info, params, output, onProgress)
+        ?: return@withContext animationToVideo(
+            input = input,
+            info = info,
+            params = params,
+            output = output,
+            onProgress = onProgress
+        )
 
     val video = File.createTempFile("animation", ".mp4", output.parentFile)
     try {

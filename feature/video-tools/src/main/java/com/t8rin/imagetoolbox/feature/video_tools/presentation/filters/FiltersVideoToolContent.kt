@@ -53,6 +53,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Tune
 import com.t8rin.imagetoolbox.core.ui.theme.mixedContainer
 import com.t8rin.imagetoolbox.core.ui.utils.animation.toolboxPredictiveBackAnimation
 import com.t8rin.imagetoolbox.core.ui.utils.helper.LocalFilterPreviewModelProvider
+import com.t8rin.imagetoolbox.core.ui.utils.helper.ProvideFilterPreview
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
 import com.t8rin.imagetoolbox.core.ui.utils.helper.rememberFilterPreviewProvider
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.ShowOriginalButton
@@ -138,13 +139,10 @@ private fun VideoFiltersContent(
         )
     }
 
-    val picker: @Composable (Bitmap?, Bitmap?) -> Unit = { frame, adjacent ->
+    val picker = @Composable {
         VideoFiltersSheet(
             component = component,
             library = library,
-            frame = frame,
-            adjacent = adjacent,
-            currentFrame = if (showPicker && !component.creatingTemplate) lastFrame else null,
             visible = showPicker,
             onVisibleChange = { showPicker = it }
         )
@@ -177,8 +175,9 @@ private fun VideoFiltersContent(
             )
         ) {
             previewSheet(null)
-            picker(null, null)
         }
+        if (showPicker) ProvideFilterPreview(previewUri)
+        picker()
     } else BaseVideoToolContent(
         component = component,
         previewParams = previewParams,
@@ -190,7 +189,6 @@ private fun VideoFiltersContent(
                 onManageTemplates = component::showTemplateManager
             )
         },
-        timelinePreview = picker,
         middleFab = {
             EnhancedFloatingActionButton(
                 containerColor = MaterialTheme.colorScheme.mixedContainer,
@@ -224,7 +222,10 @@ private fun VideoFiltersContent(
                         onDispose { showOriginal = false }
                     }
                     ShowOriginalButton(onStateChange = { showOriginal = it })
-                    VideoFilterCompareButton(component = component, playback = playback)
+                    VideoFilterCompareButton(
+                        component = component,
+                        playback = playback
+                    )
                 }
                 AnimatedVisibility(visible = reorder != null) {
                     EnhancedIconButton(onClick = { reorder?.invoke() }) {
@@ -251,8 +252,10 @@ private fun VideoFiltersContent(
                 )
             } else {
                 Picture(
-                    model = lastFrame ?: component.selectedUri,
-                    modifier = Modifier.videoPreviewContainer().aspectRatio(playback.outputRatio),
+                    model = lastFrame,
+                    modifier = Modifier
+                        .videoPreviewContainer()
+                        .aspectRatio(playback.outputRatio),
                     crossfadeEnabled = false
                 )
             }
@@ -287,6 +290,10 @@ private fun VideoFiltersContent(
                 onAddFilter = addFilter,
                 onReorder = reorder
             )
+            if (showPicker && !component.creatingTemplate) {
+                ProvideFilterPreview(lastFrame?.let(::ImageModel))
+            }
+            picker()
             previewSheet(playback)
         }
     )

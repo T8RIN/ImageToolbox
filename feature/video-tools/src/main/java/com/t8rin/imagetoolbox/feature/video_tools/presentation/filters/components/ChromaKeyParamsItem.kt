@@ -56,7 +56,12 @@ internal fun ChromaKeyParamsItem(
     layerId: Long,
     params: VideoFilter.ChromaKey
 ) {
-    val onChange = { value: VideoFilter.ChromaKey -> component.updateChromaKey(layerId, value) }
+    val onChange = { value: VideoFilter.ChromaKey ->
+        component.updateChromaKey(
+            layerId = layerId,
+            value = value
+        )
+    }
     val onKeyChange = { color: Color -> onChange(params.copy(key = color.toArgb())) }
     Column(modifier = Modifier.padding(8.dp)) {
         ColorRowSelector(
@@ -109,7 +114,12 @@ internal fun ChromaKeyParamsItem(
             params = params,
             allowMedia = component.params.layers.none { it.id != layerId && it.chromaKey?.background != null },
             onChange = onChange,
-            onSelect = { component.selectBackground(layerId, it) }
+            onSelect = {
+                component.selectBackground(
+                    layerId = layerId,
+                    uri = it
+                )
+            }
         )
     }
 }
@@ -128,7 +138,11 @@ private fun FrameEyedropper(
     LaunchedEffect(uri, position) {
         val time = position ?: return@LaunchedEffect
         runSuspendCatching {
-            original = component.originalFrame(uri = uri, position = time, width = 1280)
+            original = component.originalFrame(
+                uri = uri,
+                position = time,
+                width = 1280
+            )
         }.onFailure {
             position = null
             AppToastHost.showFailureToast(it)

@@ -28,7 +28,6 @@ import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterTemplateMan
 import com.t8rin.imagetoolbox.core.ui.utils.helper.rememberPrevious
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.canExportTemplate
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.layer
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 
 @Composable
@@ -58,12 +57,7 @@ internal fun VideoFilterTemplateManager(
         },
         onShare = { component.shareTemplates(selected(it)) },
         onDelete = { selection -> component.deleteTemplates(selection.map { it.name }) },
-        onRequestFilterMapping = {
-            component.filterToTransformation(
-                layer = it.layer,
-                previous = null
-            )
-        },
+        onRequestFilterMapping = component::filterToTransformation,
         canExport = { templates.getValue(it.name).canExportTemplate },
         exportFilename = component::templateFilename
     )
@@ -77,7 +71,12 @@ internal fun VideoFilterTemplateManager(
         visible = info != null,
         template = template,
         layers = layers,
-        onEdit = { component.editTemplate(name = template.name, layers = layers) },
+        onEdit = {
+            component.editTemplate(
+                name = template.name,
+                layers = layers
+            )
+        },
         onDelete = { component.deleteTemplate(template.name) },
         onDismiss = { infoName = null }
     )

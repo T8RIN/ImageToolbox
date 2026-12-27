@@ -44,7 +44,10 @@ internal fun Visualizer.audioVisualization(
         private var previous: Visualizer? = null
 
         override fun configure(inputWidth: Int, inputHeight: Int): Size {
-            program.setFloatsUniform("uSize", floatArrayOf(inputWidth.toFloat(), inputHeight.toFloat()))
+            program.setFloatsUniform(
+                "uSize",
+                floatArrayOf(inputWidth.toFloat(), inputHeight.toFloat())
+            )
             program.setFloatUniform("uSamples", WAVE_POINTS.toFloat())
             return Size(inputWidth, inputHeight)
         }
@@ -52,16 +55,25 @@ internal fun Visualizer.audioVisualization(
         override fun drawFrame(inputTexId: Int, presentationTimeUs: Long) {
             val frame = preview?.invoke()
             val params = frame?.params as? Visualizer ?: this@audioVisualization
-            val time = frame?.pausedPositionMs ?: presentationTimeUs / 1000
+            val time = frame?.pausedPositionMs ?: (presentationTimeUs / 1000)
             val waveform = params.mode == Visualizer.Mode.Waveform
             val count = if (waveform) WAVE_POINTS else params.bands
             if (params !== previous) {
                 previous = params
                 program.setFloatUniform("uCount", count.toFloat())
                 program.setFloatUniform("uWave", if (waveform) 1f else 0f)
-                program.setFloatUniform("uCircle", if (params.mode == Visualizer.Mode.Circle) 1f else 0f)
-                program.setFloatUniform("uAurora", if (params.style == Visualizer.Style.Aurora) 1f else 0f)
-                program.setFloatUniform("uClassic", if (params.style == Visualizer.Style.Classic) 1f else 0f)
+                program.setFloatUniform(
+                    "uCircle",
+                    if (params.mode == Visualizer.Mode.Circle) 1f else 0f
+                )
+                program.setFloatUniform(
+                    "uAurora",
+                    if (params.style == Visualizer.Style.Aurora) 1f else 0f
+                )
+                program.setFloatUniform(
+                    "uClassic",
+                    if (params.style == Visualizer.Style.Classic) 1f else 0f
+                )
                 program.setFloatUniform("uThickness", params.thickness / 100f)
                 program.setFloatUniform("uGlow", params.glow / 100f)
                 program.setFloatsUniform("uColor", params.color.rgb())
@@ -73,11 +85,21 @@ internal fun Visualizer.audioVisualization(
             signal.clear()
             for (i in 0 until count) {
                 val level = if (waveform) {
-                    source.sample(time, i, waveform = true, smoothing = 0)
+                    source.sample(
+                        positionMs = time,
+                        index = i,
+                        waveform = true,
+                        smoothing = 0
+                    )
                 } else {
                     var magnitude = 0f
                     for (bin in i * BANDS / count until (i + 1) * BANDS / count) {
-                        val value = source.sample(time, bin, waveform = false, smoothing = params.smoothing)
+                        val value = source.sample(
+                            positionMs = time,
+                            index = bin,
+                            waveform = false,
+                            smoothing = params.smoothing
+                        )
                         magnitude = maxOf(value, magnitude)
                     }
                     magnitude

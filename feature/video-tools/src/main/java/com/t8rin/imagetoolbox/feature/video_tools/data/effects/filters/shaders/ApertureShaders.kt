@@ -29,7 +29,10 @@ internal const val DISK_SAMPLING = """
     }
 """
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.Bokeh::class)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.Bokeh::class
+)
 internal val BokehFilter = VideoShader(
     functions = DISK_SAMPLING,
     body = """
@@ -43,7 +46,10 @@ internal val BokehFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.LensBlur::class)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.LensBlur::class
+)
 internal val LensBlurFilter = VideoShader(
     functions = DISK_SAMPLING,
     body = """
@@ -62,7 +68,10 @@ internal val LensBlurFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.CircleBlur::class)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.CircleBlur::class
+)
 internal val CircleBlurFilter = VideoShader(
     functions = DISK_SAMPLING,
     body = """
@@ -75,7 +84,10 @@ internal val CircleBlurFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.RingBlur::class)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.RingBlur::class
+)
 internal val RingBlurFilter = VideoShader(
     body = """
         vec3 sum = vec3(0.0);
@@ -87,7 +99,10 @@ internal val RingBlurFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.CrossBlur::class)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.CrossBlur::class
+)
 internal val CrossBlurFilter = VideoShader(
     body = """
         vec3 sum = color;
@@ -100,7 +115,10 @@ internal val CrossBlurFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.StarBlur::class)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.StarBlur::class
+)
 internal val StarBlurFilter = VideoShader(
     body = """
         vec3 sum = color;
@@ -115,7 +133,10 @@ internal val StarBlurFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.PoissonBlur::class)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.PoissonBlur::class
+)
 internal val PoissonBlurFilter = VideoShader(
     functions = DISK_SAMPLING,
     body = """
@@ -131,7 +152,10 @@ internal val PoissonBlurFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.LinearTiltShift::class)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.LinearTiltShift::class
+)
 internal val LinearTiltShiftFilter = VideoShader(
     functions = DISK_SAMPLING,
     body = """
@@ -151,7 +175,10 @@ internal val LinearTiltShiftFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.EnhancedZoomBlur::class)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.EnhancedZoomBlur::class
+)
 internal val EnhancedZoomBlurFilter = VideoShader(
     functions = DISK_SAMPLING,
     body = """
@@ -171,7 +198,10 @@ internal val EnhancedZoomBlurFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.AdaptiveBlur::class)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.AdaptiveBlur::class
+)
 internal val AdaptiveBlurFilter = VideoShader(
     functions = DISK_SAMPLING,
     body = """
@@ -189,7 +219,10 @@ internal val AdaptiveBlurFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.MedianBlur::class)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.MedianBlur::class
+)
 internal val MedianBlurFilter = VideoShader(
     body = """
         vec3 samples[9];
@@ -217,7 +250,10 @@ internal const val BLUR_NOISE = """
     }
 """
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.Diffuse::class)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.Diffuse::class
+)
 internal val DiffuseFilter = VideoShader(
     functions = BLUR_NOISE,
     body = """
@@ -226,7 +262,10 @@ internal val DiffuseFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.ShuffleBlur::class)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.ShuffleBlur::class
+)
 internal val ShuffleBlurFilter = VideoShader(
     functions = BLUR_NOISE,
     body = """

@@ -128,10 +128,11 @@ internal class VideoExporter(
         inputs: List<Uri>,
         params: VideoParams,
         output: File,
-        onProgress: (Float) -> Unit
+        source: VideoInfo? = null,
+        onProgress: (Float) -> Unit = {}
     ) {
         val input = inputs.first()
-        val info = when (params) {
+        val info = source ?: when (params) {
             is VideoParams.Sequence -> params.clips.firstOrNull()?.info ?: inspect(input)
             is VideoParams.AudioToVideo -> input.imageVideoInfo()
             is VideoParams.Visualizer -> visualizerInfo(requireNotNull(params.analysis).durationMs)
@@ -144,15 +145,21 @@ internal class VideoExporter(
                 }
                 when (params.format) {
                     AudioFormat.Original -> return copyAudio(
-                        input,
-                        params,
-                        info,
-                        output,
-                        onProgress
+                        input = input,
+                        params = params,
+                        info = info,
+                        output = output,
+                        onProgress = onProgress
                     )
 
                     AudioFormat.Flac, AudioFormat.Wav ->
-                        return extractPcm(input, params, info.durationMs, output, onProgress)
+                        return extractPcm(
+                            input = input,
+                            params = params,
+                            durationMs = info.durationMs,
+                            output = output,
+                            onProgress = onProgress
+                        )
 
                     else -> Unit
                 }
@@ -168,7 +175,11 @@ internal class VideoExporter(
             else -> Unit
         }
 
-        val composition = buildComposition(inputs, params, info)
+        val composition = buildComposition(
+            inputs = inputs,
+            params = params,
+            info = info
+        )
         val thread = HandlerThread("VideoExporter").apply { start() }
         try {
             withContext(Handler(thread.looper).asCoroutineDispatcher()) {
@@ -236,19 +247,38 @@ internal class VideoExporter(
         val hasAudio = info.audioTracks.isNotEmpty()
         if (params is VideoParams.Merge && params.clips.isEmpty()) {
             val clips = inputs.mapIndexed { index, uri ->
-                VideoClip(if (index == 0) info else inspect(uri), uri.toString())
+                VideoClip(
+                    info = if (index == 0) info else inspect(uri),
+                    uri = uri.toString()
+                )
             }
-            return params.copy(clips = clips).mediaComposition(inputs, info, preview)
+            return params.copy(clips = clips).mediaComposition(
+                inputs = inputs,
+                info = info,
+                preview = preview
+            )
         }
         if (params is VideoParams.Composition) {
-            return params.mediaComposition(inputs, info, preview)
+            return params.mediaComposition(
+                inputs = inputs,
+                info = info,
+                preview = preview
+            )
         }
         if (params is VideoParams.Filters && params.multiVideo) {
-            return params.chromaKey(input, info, preview)
+            return params.chromaKey(
+                uri = input,
+                info = info,
+                preview = preview
+            )
         }
 
         if (params is VideoParams.Visualizer) {
-            return params.visualization(input, info, preview)
+            return params.visualization(
+                input = input,
+                info = info,
+                preview = preview
+            )
         }
         if (params is VideoParams.Cut) {
             val ranges = params.ranges(info.durationMs)
@@ -271,11 +301,22 @@ internal class VideoExporter(
         if (params is VideoParams.ReplaceAudio && params.audio != null) {
             val mix = hasAudio && params.originalVolume > 0f
             val video = input.item(info.durationMs)
-                .apply { if (mix) setVolume(params.originalVolume, params.originalPitch) }
+                .apply {
+                    if (mix) {
+                        setVolume(
+                            volume = params.originalVolume,
+                            pitch = params.originalPitch
+                        )
+                    }
+                }
                 .build()
             return Composition.Builder(
                 listOf(video).sequence(mix),
-                replacementAudio(params.audio.toUri(), params, info.durationMs)
+                replacementAudio(
+                    input = params.audio.toUri(),
+                    params = params,
+                    durationMs = info.durationMs
+                )
             ).setTransmuxVideo(info.codec in Mp4Muxer.SUPPORTED_VIDEO_SAMPLE_MIME_TYPES)
                 .build()
         }
@@ -304,11 +345,23 @@ internal class VideoExporter(
         val audioEffects = if (hasAudio) {
             val durationMs =
                 if (params is VideoParams.Fade) info.fadeDurationMs else info.durationMs
-            params.audioEffects(durationMs, sampleRate, preview)
+            params.audioEffects(
+                durationMs = durationMs,
+                sampleRate = sampleRate,
+                previewParams = preview
+            )
         } else emptyList()
         val videoEffects = if (params is VideoParams.Visual && preview != null) {
-            params.previewEffects(info, preview)
-        } else videoEffects(input, params, info, preview)
+            params.previewEffects(
+                info = info,
+                frame = preview
+            )
+        } else videoEffects(
+            input = input,
+            params = params,
+            info = info,
+            preview = preview
+        )
         item.setEffects(Effects(audioEffects, videoEffects))
 
         if (params is VideoParams.ExtractAudio) {
@@ -344,7 +397,11 @@ internal class VideoExporter(
             is VideoParams.Visual -> addAll(params.visualEffects(info))
 
             is VideoParams.Stabilizer -> add(
-                requireNotNull(params.path).stabilization(params, info, preview)
+                requireNotNull(params.path).stabilization(
+                    params = params,
+                    info = info,
+                    preview = preview
+                )
             )
 
             is VideoParams.Crop -> add(
@@ -356,9 +413,19 @@ internal class VideoExporter(
                 )
             )
 
-            is VideoParams.Resize -> addAll(params.resizeEffects(info, preview))
+            is VideoParams.Resize -> addAll(
+                params.resizeEffects(
+                    info = info,
+                    preview = preview
+                )
+            )
 
-            is VideoParams.Framing -> add(params.framingEffect(info, preview))
+            is VideoParams.Framing -> add(
+                params.framingEffect(
+                    info = info,
+                    preview = preview
+                )
+            )
 
             is VideoParams.Rotate -> {
                 val rotation = ScaleAndRotateTransformation.Builder()
@@ -379,10 +446,10 @@ internal class VideoExporter(
 
             is VideoParams.Watermark -> add(
                 watermarkApplier.videoWatermark(
-                    input,
-                    info,
-                    params,
-                    preview
+                    input = input,
+                    info = info,
+                    watermark = params,
+                    preview = preview
                 )
             )
 
@@ -391,7 +458,10 @@ internal class VideoExporter(
             }
 
             else -> params.exportSettings?.let {
-                val size = it.frameSize(AndroidVideoCapabilities, info)
+                val size = it.frameSize(
+                    capabilities = AndroidVideoCapabilities,
+                    info = info
+                )
                 if (size != null) {
                     val [w, h] = size
                     add(
@@ -616,9 +686,16 @@ internal suspend fun replacementAudio(
     while (elapsedMs < lengthMs) {
         currentCoroutineContext().ensureActive()
         val endMs = minOf(startMs + lengthMs - elapsedMs, audioDurationMs)
-        val audio = params.soundtrackEffects(lengthMs, elapsedMs)
+        val audio = params.soundtrackEffects(
+            durationMs = lengthMs,
+            elapsedMs = elapsedMs
+        )
         builder.addItem(
-            input.item(audioDurationMs, startMs * 1000, endMs)
+            input.item(
+                durationMs = audioDurationMs,
+                startUs = startMs * 1000,
+                endMs = endMs
+            )
                 .setEffects(Effects(audio, emptyList()))
                 .build()
         )
@@ -631,4 +708,12 @@ internal suspend fun replacementAudio(
 internal fun EditedMediaItem.Builder.setVolume(
     volume: Float,
     pitch: Int = 0
-): EditedMediaItem.Builder = setEffects(Effects(soundEffects(volume, pitch), emptyList()))
+): EditedMediaItem.Builder = setEffects(
+    Effects(
+        soundEffects(
+            volume = volume,
+            pitch = pitch
+        ),
+        emptyList()
+    )
+)

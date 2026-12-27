@@ -74,8 +74,10 @@ internal fun VideoFilterTemplateEditor(
     val originalName = component.editingTemplateName
     val layers = component.templateLayers
     var name by rememberSaveable(creating, originalName) {
-        mutableStateOf(originalName ?: layers.firstOrNull()?.let { getString(it.type.info.title) }
-            .orEmpty())
+        mutableStateOf(
+            originalName ?: layers.firstOrNull()?.let { getString(it.type.info.title) }
+                .orEmpty()
+        )
     }
     val duplicate = name.trim() != originalName && name.trim() in templateNames
     var showExit by remember(creating) { mutableStateOf(false) }
@@ -128,7 +130,10 @@ internal fun VideoFilterTemplateEditor(
             }
         }
     ) {
-        BackHandler(enabled = creating && layers.isNotEmpty(), onBack = navigateBack)
+        BackHandler(
+            enabled = creating && layers.isNotEmpty(),
+            onBack = navigateBack
+        )
         VideoFilterPreviewContent(
             component = component,
             playback = playback.takeIf { creating },

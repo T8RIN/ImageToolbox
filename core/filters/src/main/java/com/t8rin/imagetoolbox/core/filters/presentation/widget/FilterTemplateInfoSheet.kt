@@ -56,9 +56,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import coil3.request.ImageRequest
-import coil3.request.error
-import coil3.request.transformations
 import coil3.transform.Transformation
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
@@ -77,7 +74,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.Save
 import com.t8rin.imagetoolbox.core.ui.utils.capturable.capturable
 import com.t8rin.imagetoolbox.core.ui.utils.capturable.rememberCaptureController
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFileCreator
-import com.t8rin.imagetoolbox.core.ui.utils.helper.LocalFilterPreviewModelProvider
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedAlertDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
@@ -92,7 +88,6 @@ import com.t8rin.imagetoolbox.core.ui.widget.other.QrCodeParams
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
-import com.t8rin.imagetoolbox.core.utils.appContext
 import kotlinx.coroutines.launch
 
 @Composable
@@ -437,29 +432,23 @@ internal fun TemplateFilterPreviewItem(
     onRequestFilterMapping: (UiFilter<*>) -> Transformation,
     templateFilter: TemplateFilter
 ) {
-    val previewModel = LocalFilterPreviewModelProvider.current.preview
-
     var loading by remember {
         mutableStateOf(false)
     }
 
     Picture(
-        model = remember(templateFilter, previewModel) {
-            ImageRequest.Builder(appContext)
-                .data(previewModel.data)
-                .error(R.drawable.filter_preview_source)
-                .transformations(templateFilter.filters.map { onRequestFilterMapping(it.toUiFilter()) })
-                .diskCacheKey(templateFilter.toString() + previewModel.data.hashCode())
-                .memoryCacheKey(templateFilter.toString() + previewModel.data.hashCode())
-                .size(300, 300)
-                .build()
-        },
+        model = rememberFilterPreviewRequest(
+            key = templateFilter.filters,
+            size = 300,
+            transformations = {
+                templateFilter.filters.map { onRequestFilterMapping(it.toUiFilter()) }
+            }
+        ),
         onLoading = {
             loading = true
         },
-        onSuccess = {
-            loading = false
-        },
+        onSuccess = { loading = false },
+        onError = { loading = false },
         contentScale = ContentScale.Crop,
         contentDescription = null,
         modifier = modifier

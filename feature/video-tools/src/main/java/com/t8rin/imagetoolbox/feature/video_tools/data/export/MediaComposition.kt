@@ -56,17 +56,47 @@ internal suspend fun VideoParams.Composition.mediaComposition(
     preview: (() -> VideoPreviewFrame)? = null
 ): Composition {
     val builder = when (this) {
-        is VideoParams.Overlay -> overlay(inputs.first(), info)
-        is VideoParams.Collage -> collage(inputs, info)
-        is VideoParams.Merge -> merge(inputs, info, preview)
-        is VideoParams.Freeze -> freeze(inputs.first(), info)
+        is VideoParams.Overlay -> overlay(
+            uri = inputs.first(),
+            main = info
+        )
+
+        is VideoParams.Collage -> collage(
+            inputs = inputs,
+            info = info
+        )
+
+        is VideoParams.Merge -> merge(
+            inputs = inputs,
+            info = info,
+            preview = preview
+        )
+
+        is VideoParams.Freeze -> freeze(
+            uri = inputs.first(),
+            info = info
+        )
         is VideoParams.AudioToVideo -> {
             val [width, height] = outputSize(info)
             val uri = inputs.first()
-            val cover = VideoClip(info, uri.toString(), durationMs)
-                .item(uri, presentation(width, height), fps)
+            val cover = VideoClip(
+                info = info,
+                uri = uri.toString(),
+                durationMs = durationMs
+            )
+                .item(
+                    uri = uri,
+                    size = presentation(
+                        width = width,
+                        height = height
+                    ),
+                    fps = fps
+                )
             val video = listOf(cover).sequence(false)
-            listOf(video).withSoundtrack(soundtrack, durationMs)
+            listOf(video).withSoundtrack(
+                soundtrack = soundtrack,
+                durationMs = durationMs
+            )
         }
     }
     if (info.isHdr || hasHdrInput) {
@@ -80,7 +110,13 @@ internal suspend fun List<EditedMediaItemSequence>.withSoundtrack(
     durationMs: Long
 ): Composition.Builder {
     val audio = soundtrack.audio?.toUri() ?: return Composition.Builder(this)
-    return Composition.Builder(this + replacementAudio(audio, soundtrack, durationMs))
+    return Composition.Builder(
+        this + replacementAudio(
+            input = audio,
+            params = soundtrack,
+            durationMs = durationMs
+        )
+    )
 }
 
 private fun Uri.imageItem(durationMs: Long, fps: Int, mimeType: String): EditedMediaItem.Builder {
@@ -112,7 +148,17 @@ internal fun EditedMediaItemSequence.Builder.addVideoGap(
         .editedMediaItems.single()
     addItem(
         gap.buildUpon()
-            .setEffects(Effects(emptyList(), listOf(presentation(width, height))))
+            .setEffects(
+                Effects(
+                    emptyList(),
+                    listOf(
+                        presentation(
+                            width = width,
+                            height = height
+                        )
+                    )
+                )
+            )
             .build()
     )
 }
@@ -126,9 +172,16 @@ internal fun VideoClip.item(
     effect: Effect? = null
 ): EditedMediaItem {
     val builder = if (info.isImage) {
-        uri.imageItem(lengthMs, fps.takeIf { it > 0 } ?: 30, info.codec)
+        uri.imageItem(
+            durationMs = lengthMs,
+            fps = fps.takeIf { it > 0 } ?: 30,
+            mimeType = info.codec
+        )
     } else {
-        uri.item(info.durationMs, endMs = lengthMs.takeIf { it < info.durationMs })
+        uri.item(
+            durationMs = info.durationMs,
+            endMs = lengthMs.takeIf { it < info.durationMs }
+        )
     }
     val video = buildList {
         if (info.isFlipped) {
@@ -144,7 +197,12 @@ internal fun VideoClip.item(
             add(FrameDropEffect.createDefaultFrameDropEffect(fps.toFloat()))
         }
     }
-    val audio = soundEffects(volume, pitch = 0, fade = fade, durationMs = lengthMs)
+    val audio = soundEffects(
+        volume = volume,
+        pitch = 0,
+        fade = fade,
+        durationMs = lengthMs
+    )
     return builder.setEffects(Effects(audio, video)).build()
 }
 
@@ -155,14 +213,26 @@ internal fun VideoParams.Filters.chromaKey(
 ): Composition {
     val key = requireNotNull(layers[backgroundIndex].chromaKey)
     val source = requireNotNull(key.background)
-    val before = filterEffects(info, preview, 0..backgroundIndex)
-    val after = filterEffects(info, preview, backgroundIndex + 1..layers.lastIndex)
+    val before = filterEffects(
+        info = info,
+        preview = preview,
+        indices = 0..backgroundIndex
+    )
+    val after = filterEffects(
+        info = info,
+        preview = preview,
+        indices = backgroundIndex + 1..layers.lastIndex
+    )
     val item = uri.item(info.durationMs).setEffects(Effects(emptyList(), before)).build()
     val foreground = listOf(item).sequence(info.audioTracks.isNotEmpty())
     val loop = !source.info.isImage && source.durationMs < info.durationMs
     val backdrop = source.item(
         uri = source.uri.toUri(),
-        size = presentation(info.width, info.height, key.crop),
+        size = presentation(
+            width = info.width,
+            height = info.height,
+            crop = key.crop
+        ),
         fps = info.fps.roundToInt(),
         lengthMs = if (loop) source.durationMs else info.durationMs
     )
@@ -184,11 +254,27 @@ private fun VideoParams.Freeze.freeze(uri: Uri, info: VideoInfo): Composition.Bu
         if (still == null) {
             add(uri.item(info.durationMs).build())
         } else {
-            if (positionMs > 0) add(uri.item(info.durationMs, endMs = positionMs).build())
+            if (positionMs > 0) add(
+                uri.item(
+                    durationMs = info.durationMs,
+                    endMs = positionMs
+                ).build()
+            )
             val fps = info.fps.takeIf { it >= 1f }?.roundToInt() ?: 30
-            add(still.imageItem(durationMs, fps, MimeTypes.IMAGE_PNG).build())
+            add(
+                still.imageItem(
+                    durationMs = durationMs,
+                    fps = fps,
+                    mimeType = MimeTypes.IMAGE_PNG
+                ).build()
+            )
             if (positionMs < info.durationMs) {
-                add(uri.item(info.durationMs, startUs = positionMs * 1000).build())
+                add(
+                    uri.item(
+                        durationMs = info.durationMs,
+                        startUs = positionMs * 1000
+                    ).build()
+                )
             }
         }
     }
@@ -207,8 +293,19 @@ private fun VideoParams.Collage.collage(
     val duration = durationMs
     val sequences = inputs.mapIndexed { index, uri ->
         val clip = clips[index]
-        val size = presentation(cellWidth, cellHeight, crop)
-        listOf(clip.item(uri, size, fps, duration)).sequence(!mute && clip.hasAudio)
+        val size = presentation(
+            width = cellWidth,
+            height = cellHeight,
+            crop = crop
+        )
+        listOf(
+            clip.item(
+                uri = uri,
+                size = size,
+                fps = fps,
+                lengthMs = duration
+            )
+        ).sequence(!mute && clip.hasAudio)
     }
     if (!multiVideo) return Composition.Builder(sequences)
 
@@ -224,7 +321,12 @@ private fun VideoParams.Collage.collage(
             .build()
     }
     return Composition.Builder(sequences)
-        .setVideoCompositorSettings(CanvasSettings(Size(width, height)) { id, _ -> tiles[id] })
+        .setVideoCompositorSettings(
+            CanvasSettings(
+                size = Size(width, height),
+                settings = { id, _ -> tiles[id] }
+            )
+        )
 }
 
 private suspend fun VideoParams.Overlay.overlay(uri: Uri, main: VideoInfo): Composition.Builder {
@@ -239,11 +341,23 @@ private suspend fun VideoParams.Overlay.overlay(uri: Uri, main: VideoInfo): Comp
     val length = durationMs.takeIf { it in 1..maximum } ?: maximum
     val end = start + length
     if (animation) {
-        val sticker = AnimatedSticker.create(input, source, start, end) { width, height ->
-            placement(main, width, height)
-        }
+        val sticker = AnimatedSticker.create(
+            input = input,
+            info = source,
+            startMs = start,
+            endMs = end,
+            placement = { width, height ->
+                placement(main, width, height)
+            }
+        )
         val effects =
-            Effects(soundEffects(originalVolume, 0), listOf(OverlayEffect(listOf(sticker))))
+            Effects(
+                soundEffects(
+                    volume = originalVolume,
+                    pitch = 0
+                ),
+                listOf(OverlayEffect(listOf(sticker)))
+            )
         val item = uri.item(main.durationMs).setEffects(effects).build()
         return Composition.Builder(listOf(item).sequence(audio))
     }
@@ -252,25 +366,36 @@ private suspend fun VideoParams.Overlay.overlay(uri: Uri, main: VideoInfo): Comp
         if (volume > 0f && source.audioTracks.isNotEmpty()) add(C.TRACK_TYPE_AUDIO)
     }
     val overlay = EditedMediaItemSequence.Builder(tracks).apply {
-        if (start > 0) addVideoGap(start, source.width, source.height)
+        if (start > 0) addVideoGap(
+            durationMs = start,
+            width = source.width,
+            height = source.height
+        )
         addItem(
             input.item(source.durationMs, endMs = length.takeIf { it < source.durationMs })
                 .setVolume(volume)
                 .build()
         )
-        if (end < main.durationMs) addVideoGap(main.durationMs - end, source.width, source.height)
+        if (end < main.durationMs) addVideoGap(
+            durationMs = main.durationMs - end,
+            width = source.width,
+            height = source.height
+        )
     }.build()
 
     val visible = placement(main, source.width, source.height)
     val hidden = StaticOverlaySettings.Builder().setAlphaScale(0f).build()
     val normal = StaticOverlaySettings.Builder().build()
-    val settings = CanvasSettings(Size(main.width, main.height)) { id, timeUs ->
-        when {
-            id != 0 -> normal
-            timeUs / 1000 in start until end -> visible
-            else -> hidden
+    val settings = CanvasSettings(
+        size = Size(main.width, main.height),
+        settings = { id, timeUs ->
+            when {
+                id != 0 -> normal
+                timeUs / 1000 in start until end -> visible
+                else -> hidden
+            }
         }
-    }
+    )
     return Composition.Builder(overlay, background).setVideoCompositorSettings(settings)
 }
 

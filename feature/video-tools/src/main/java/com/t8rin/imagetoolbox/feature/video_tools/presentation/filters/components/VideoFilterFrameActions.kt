@@ -113,5 +113,8 @@ internal fun VideoFilterCompareButton(
 
 private suspend fun VideoPlayback.pausedFrame(size: Int): Bitmap? {
     if (player.playWhenReady) toggle()
-    return surface?.filterFrame(ratio, size)
+    return surface?.filterFrame(
+        ratio = ratio,
+        size = size
+    )
 }

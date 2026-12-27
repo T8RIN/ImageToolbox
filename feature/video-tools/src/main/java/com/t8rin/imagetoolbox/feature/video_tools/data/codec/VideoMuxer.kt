@@ -55,7 +55,10 @@ internal val VideoParams.ExtractAudio.audioMimeType: String
 
 internal fun VideoParams.muxerFactory(durationMs: Long): Muxer.Factory {
     val codec = exportSettings?.codec
-    if (codec?.isWebm == true) return VideoMuxerFactory(MimeTypes.AUDIO_OPUS, codec.mimeType)
+    if (codec?.isWebm == true) return VideoMuxerFactory(
+        audioMimeType = MimeTypes.AUDIO_OPUS,
+        videoMimeType = codec.mimeType
+    )
     if (codec?.container == VideoContainer.ThreeGp && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         return ThreeGpMuxerFactory(codec.mimeType)
     }

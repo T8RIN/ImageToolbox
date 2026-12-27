@@ -25,48 +25,108 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.bindBlur
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.shaders.blurShader
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageZoomBlurFilter
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.GaussianBlur::class)
-internal val GaussianBlurFilter = blurEffect(twoPass = true)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.GaussianBlur::class
+)
+internal val GaussianBlurFilter = blurEffect(multiPass = true)
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.BoxBlur::class, scale = 1)
-internal val BoxBlurFilter = blurEffect(twoPass = true)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.LinearGaussianBlur::class
+)
+internal val LinearGaussianBlurFilter = blurEffect(multiPass = true)
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.MotionBlur::class)
-internal val MotionBlurFilter = blurEffect(twoPass = false)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.LinearBoxBlur::class
+)
+internal val LinearBoxBlurFilter = blurEffect(multiPass = true)
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.ZoomBlur::class)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.LinearStackBlur::class
+)
+internal val LinearStackBlurFilter = blurEffect(multiPass = true)
+
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.NativeStackBlur::class
+)
+internal val NativeStackBlurFilter = blurEffect(multiPass = true)
+
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.BoxBlur::class,
+    scale = 1
+)
+internal val BoxBlurFilter = blurEffect(multiPass = true)
+
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.MotionBlur::class
+)
+internal val MotionBlurFilter = blurEffect(multiPass = false)
+
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.ZoomBlur::class
+)
 internal val ZoomBlurFilter = VideoGpuEffect(
     fragment = { GPUImageZoomBlurFilter.ZOOM_BLUR_FRAGMENT_SHADER },
-    configure = { bindBlur(it, vertical = false) }
+    configure = {
+        bindBlur(
+            layer = it,
+            vertical = false
+        )
+    }
 )
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.BilaterialBlur::class)
-internal val BilateralBlurFilter = blurEffect(twoPass = true)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.BilaterialBlur::class
+)
+internal val BilateralBlurFilter = blurEffect(multiPass = true)
 
-@VideoFilterDefinition(group = FilterGroups.BLUR, filter = Filter.RadialTiltShift::class)
-internal val TiltShiftFilter = blurEffect(twoPass = true)
+@VideoFilterDefinition(
+    group = FilterGroups.BLUR,
+    filter = Filter.RadialTiltShift::class
+)
+internal val TiltShiftFilter = blurEffect(multiPass = true)
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.Glow::class, scale = 100)
-internal val GlowFilter = blurEffect(twoPass = true)
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.Glow::class,
+    scale = 100
+)
+internal val GlowFilter = blurEffect(multiPass = true)
 
 @VideoFilterDefinition(
     group = FilterGroups.ENHANCEMENT,
     filter = Filter.Unsharp::class,
     scale = 100
 )
-internal val UnsharpFilter = blurEffect(twoPass = true)
+internal val UnsharpFilter = blurEffect(multiPass = true)
 
 @VideoFilterDefinition(
     group = FilterGroups.ENHANCEMENT,
     filter = Filter.HighPass::class,
     scale = 100
 )
-internal val HighPassFilter = blurEffect(twoPass = true)
+internal val HighPassFilter = blurEffect(multiPass = true)
 
-private fun blurEffect(twoPass: Boolean) = VideoGpuEffect(
-    twoPass = twoPass,
+private fun blurEffect(multiPass: Boolean) = VideoGpuEffect(
+    multiPass = multiPass,
     fragment = { firstPass ->
-        blurShader(vertical = firstPass != null, flipY = firstPass?.isThumbnail == true)
+        blurShader(
+            vertical = firstPass != null,
+            flipY = firstPass?.isThumbnail == true
+        )
     },
-    configure = { bindBlur(it, vertical = vertical) }
+    configure = {
+        bindBlur(
+            layer = it,
+            vertical = vertical
+        )
+    }
 )

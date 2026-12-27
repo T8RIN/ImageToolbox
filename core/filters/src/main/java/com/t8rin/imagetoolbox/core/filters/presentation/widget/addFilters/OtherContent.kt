@@ -17,7 +17,6 @@
 
 package com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters
 
-import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -48,15 +47,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
-import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterSelectionItem
 import com.t8rin.imagetoolbox.core.resources.HistoryToggleOff
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
@@ -64,7 +62,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.ImageSearch
 import com.t8rin.imagetoolbox.core.resources.icons.Save
 import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.ui.theme.takeColorFromScheme
-import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.LocalFilterPreviewModelProvider
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.ShareButton
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ImageSelector
@@ -80,19 +77,13 @@ import com.t8rin.imagetoolbox.core.ui.widget.text.AutoSizeText
 import com.t8rin.imagetoolbox.core.ui.widget.utils.rememberRetainedLazyListState
 
 @Composable
-internal fun OtherContent(
+internal fun <T : UiFilter<*>> OtherContent(
     component: AddFiltersSheetComponent,
     currentGroup: UiFilter.Group,
-    filters: List<UiFilter<*>>,
-    favoriteFilterKeys: Set<String>,
-    onVisibleChange: (Boolean) -> Unit,
-    onFilterPickedWithParams: (UiFilter<*>) -> Unit,
-    onFilterPicked: (UiFilter<*>) -> Unit,
-    previewBitmap: Bitmap?,
-    showPreviewImages: Boolean
+    isVideo: Boolean,
+    filters: List<T>,
+    filterItem: @Composable (T, Shape, Modifier) -> Unit
 ) {
-    val onRequestFilterMapping = component::filterToTransformation
-
     if (currentGroup is UiFilter.Group.Recent && filters.isEmpty()) {
         NoRecentFiltersSection(
             icon = Icons.Outlined.HistoryToggleOff
@@ -101,60 +92,34 @@ internal fun OtherContent(
     }
 
     LazyColumn(
-        state = rememberRetainedLazyListState("sheet$currentGroup"),
+        state = rememberRetainedLazyListState(
+            key = if (isVideo) "videoFilters$currentGroup" else "sheet$currentGroup"
+        ),
         verticalArrangement = Arrangement.spacedBy(4.dp),
         contentPadding = PaddingValues(16.dp),
         flingBehavior = enhancedFlingBehavior()
     ) {
         if (currentGroup is UiFilter.Group.Simple) simpleAdditionalSection(component)
-        if (currentGroup is UiFilter.Group.LUT) lutAdditionalSection(component)
+        if (!isVideo && currentGroup is UiFilter.Group.LUT) lutAdditionalSection(component)
 
         itemsIndexed(
             items = filters,
-            key = { _, f -> f.hashCode() }
+            key = { _, filter -> if (isVideo) filter.serializationKey else filter.hashCode() }
         ) { index, filter ->
-            FilterSelectionItem(
-                filter = filter,
-                canOpenPreview = previewBitmap != null,
-                showPreviewImage = showPreviewImages,
-                isInFavorite = filter.serializationKey in favoriteFilterKeys,
-                onLongClick = {
-                    component.setPreviewData(filter)
-                },
-                onOpenPreview = {
-                    component.setPreviewData(filter)
-                },
-                onClick = { custom ->
-                    onVisibleChange(false)
-                    custom?.also(onFilterPickedWithParams) ?: onFilterPicked(filter)
-                },
-                onRequestFilterMapping = onRequestFilterMapping,
-                shape = ShapeDefaults.byIndex(
+            filterItem(
+                filter,
+                ShapeDefaults.byIndex(
                     index = index,
                     size = filters.size
                 ),
-                onToggleFavorite = {
-                    component.toggleFavorite(filter)
-                },
-                isFavoritePage = false,
-                modifier = Modifier.animateItem(),
-                cubeLutRemoteResources = component.cubeLutRemoteResources.takeIf { filter is Filter.CubeLut },
-                cubeLutDownloadProgress = component.cubeLutDownloadProgress.takeIf { filter is Filter.CubeLut },
-                onCubeLutDownloadRequest = { forceUpdate, downloadOnlyNewData ->
-                    component.updateCubeLuts(
-                        startDownloadIfNeeded = true,
-                        forceUpdate = forceUpdate,
-                        onFailure = AppToastHost::showFailureToast,
-                        downloadOnlyNewData = downloadOnlyNewData
-                    )
-                }
+                Modifier.animateItem()
             )
         }
     }
 }
 
 @Composable
-fun NoRecentFiltersSection(
+private fun NoRecentFiltersSection(
     icon: ImageVector
 ) {
     Column(
@@ -252,7 +217,7 @@ private fun LazyListScope.lutAdditionalSection(
     }
 }
 
-fun LazyListScope.simpleAdditionalSection(
+private fun LazyListScope.simpleAdditionalSection(
     component: AddFiltersSheetComponent
 ) {
     item {

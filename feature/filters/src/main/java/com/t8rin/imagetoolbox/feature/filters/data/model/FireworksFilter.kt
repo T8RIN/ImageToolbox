@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.Fireworks.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.LIGHT)
 internal class FireworksFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.Fireworks {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.fireworks
+), Filter.Fireworks {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(R.string.fireworks, R.string.filter_help_fireworks)
@@ -46,25 +50,5 @@ internal class FireworksFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-
-            vec3 light = vec3(0.0);
-            for (int i = 0; i < 12; i++) {
-                if (float(i) >= explosions) break;
-                vec2 random = hash2(vec2(float(i), seed));
-                vec2 delta = p - (random - 0.5) * imageAspect;
-                float radius = length(delta);
-                float angle = angleOf(delta) + random.x * TAU;
-                float spoke = pow(max(0.0, cos(angle * particles)), 24.0);
-                float distance = abs(radius - time * (0.1 + random.y * 0.4));
-                float trail = exp(-distance * (mode < 0.5 ? 80.0 : 30.0));
-                if (mode > 1.5) trail *= 0.5 + 0.5 * sin(radius * 150.0);
-                light += hsvToRgb(vec3(random.x, 0.8, 1.0)) * spoke * trail;
-            }
-            vec4 source = sampleInput(textureCoordinate);
-            gl_FragColor = vec4(min(vec3(source.a), source.rgb + light * intensity * source.a), source.a);
-            return;
-        """.trimIndent()
     }
 }

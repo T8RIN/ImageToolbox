@@ -84,7 +84,12 @@ class SubtitlesVideoToolComponent @AssistedInject internal constructor(
                 when (name?.substringAfterLast('.')?.lowercase()) {
                     "srt", "vtt", "webvtt", "ssa", "ass" -> {
                         _filename.value = name
-                        updateParams(params.copy(file = uri.toString(), offsetMs = 0))
+                        updateParams(
+                            params.copy(
+                                file = uri.toString(),
+                                offsetMs = 0
+                            )
+                        )
                     }
 
                     else -> AppToastHost.showFailureToast(

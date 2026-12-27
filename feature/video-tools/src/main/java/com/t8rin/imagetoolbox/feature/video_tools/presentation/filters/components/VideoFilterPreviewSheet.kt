@@ -113,7 +113,10 @@ internal fun VideoFilterPreviewSheet(
             val end = range?.endMs?.takeIf { it > 0 } ?: playback.durationMs
             if (temporal) {
                 val start = position.takeIf { it in first..end - 1000 } ?: first
-                playback.preview(range = start..minOf(start + 3000, end), waitForComposition = true)
+                playback.preview(
+                    range = start..minOf(start + 3000, end),
+                    waitForComposition = true
+                )
             } else if (position !in first until end) {
                 playback.seek(first)
             }
@@ -222,7 +225,9 @@ internal fun VideoFilterPreviewContent(
             }
         }
         ScrollAnchoredLazyColumn(
-            modifier = Modifier.weight(1f).clipToBounds(),
+            modifier = Modifier
+                .weight(1f)
+                .clipToBounds(),
             horizontalAlignment = Alignment.CenterHorizontally,
             flingBehavior = enhancedFlingBehavior()
         ) {
@@ -246,7 +251,10 @@ internal fun VideoFilterPreviewContent(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     if (playback != null) {
-                        PlaybackControls(component = component, playback = playback)
+                        PlaybackControls(
+                            component = component,
+                            playback = playback
+                        )
                     }
                     controls()
                 }

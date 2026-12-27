@@ -17,9 +17,6 @@
 
 package com.t8rin.imagetoolbox.core.filters.presentation.widget
 
-import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
-import com.t8rin.imagetoolbox.core.filters.domain.model.FilterValues
-import com.t8rin.imagetoolbox.core.filters.presentation.model.createUiFilter
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -67,13 +64,13 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil3.request.ImageRequest
-import coil3.request.error
-import coil3.request.transformations
 import coil3.transform.Transformation
 import com.t8rin.imagetoolbox.core.domain.model.FileModel
 import com.t8rin.imagetoolbox.core.domain.remote.RemoteResources
+import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
+import com.t8rin.imagetoolbox.core.filters.domain.model.FilterValues
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
+import com.t8rin.imagetoolbox.core.filters.presentation.model.createUiFilter
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.ArrowBack
@@ -85,7 +82,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.TableChart
 import com.t8rin.imagetoolbox.core.resources.icons.Update
 import com.t8rin.imagetoolbox.core.resources.icons.Visibility
 import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
-import com.t8rin.imagetoolbox.core.ui.utils.helper.LocalFilterPreviewModelProvider
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
@@ -98,7 +94,6 @@ import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.core.ui.widget.text.AutoSizeText
 import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
-import com.t8rin.imagetoolbox.core.utils.appContext
 
 @Composable
 internal fun FilterSelectionCubeLutBottomContent(
@@ -112,8 +107,6 @@ internal fun FilterSelectionCubeLutBottomContent(
     onClick: (UiFilter<Filter.CubeLut.Value>) -> Unit
 ) {
     cubeLutRemoteResources?.let { resources ->
-        val previewModel = LocalFilterPreviewModelProvider.current.preview
-
         var showSelection by rememberSaveable {
             mutableStateOf(false)
         }
@@ -305,6 +298,15 @@ internal fun FilterSelectionCubeLutBottomContent(
                             items = data,
                             key = { _, d -> d.name + d.uri }
                         ) { index, [uri, name] ->
+                            val filter = remember(uri) {
+                                createUiFilter(
+                                    type = Filter.CubeLut::class,
+                                    value = FilterValues.cubeLut(
+                                        intensity = 1f,
+                                        file = FileModel(uri)
+                                    )
+                                )
+                            }
                             PreferenceItemOverload(
                                 title = remember(name) {
                                     name.removeSuffix(".cube")
@@ -317,26 +319,16 @@ internal fun FilterSelectionCubeLutBottomContent(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Picture(
-                                            model = remember(uri, previewModel) {
-                                                ImageRequest.Builder(appContext)
-                                                    .data(previewModel.data)
-                                                    .error(R.drawable.filter_preview_source)
-                                                    .transformations(
+                                            model = rememberFilterPreviewRequest(
+                                                key = uri,
+                                                transformations = {
+                                                    listOf(
                                                         onRequestFilterMapping(
-                                                            createUiFilter(
-                                                                Filter.CubeLut::class,
-                                                                FilterValues.cubeLut(
-                                                                    intensity = 1f,
-                                                                    file = FileModel(uri)
-                                                                )
-                                                            )
+                                                            filter
                                                         )
                                                     )
-                                                    .diskCacheKey(uri + previewModel.data.hashCode())
-                                                    .memoryCacheKey(uri + previewModel.data.hashCode())
-                                                    .size(160, 160)
-                                                    .build()
-                                            },
+                                                }
+                                            ),
                                             shape = MaterialTheme.shapes.medium,
                                             contentScale = ContentScale.Crop,
                                             modifier = Modifier
@@ -354,15 +346,7 @@ internal fun FilterSelectionCubeLutBottomContent(
                                 },
                                 onClick = {
                                     showSelection = false
-                                    onClick(
-                                        createUiFilter(
-                                            Filter.CubeLut::class,
-                                            FilterValues.cubeLut(
-                                                intensity = 1f,
-                                                file = FileModel(uri)
-                                            )
-                                        )
-                                    )
+                                    onClick(filter)
                                 },
                                 shape = ShapeDefaults.byIndex(
                                     index = index,

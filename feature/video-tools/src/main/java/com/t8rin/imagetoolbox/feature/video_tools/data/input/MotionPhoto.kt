@@ -59,7 +59,11 @@ internal suspend fun Uri.extractMotionVideo(output: File): MotionPhotoInfo {
             error(getString(R.string.video_no_motion))
         }
     }
-    copyPart(motion.videoStart, motion.videoSize, output)
+    copyPart(
+        start = motion.videoStart,
+        size = motion.videoSize,
+        output = output
+    )
     return motion
 }
 

@@ -65,15 +65,30 @@ class FramesConverterInstrumentedTest {
 
     @Test
     fun timelineStartsWithTheFirstFrameWhenAudioStartsEarlier() = runBlocking {
-        val input = context.createTestVideo(durationMs = 500, firstFrameMs = 40)
+        val input = context.createTestVideo(
+            durationMs = 500,
+            firstFrameMs = 40
+        )
         try {
             val uri = input.toUri()
             assertEquals(40L, FramesConverter.frameTimes(uri).first())
-            assertEquals(listOf(40L), FramesConverter.frameTimes(uri, 0, 0))
+            assertEquals(
+                listOf(40L),
+                FramesConverter.frameTimes(
+                    uri = uri,
+                    startMs = 0,
+                    endMs = 0
+                )
+            )
             val frames = mutableListOf<Int>()
-            FramesConverter.previews(uri, listOf(0, 40, 100), 160) { _, frame ->
-                frames += Color.red(frame.getPixel(80, 60))
-            }
+            FramesConverter.previews(
+                input = uri,
+                positions = listOf(0, 40, 100),
+                size = 160,
+                onFrame = { _, frame ->
+                    frames += Color.red(frame.getPixel(80, 60))
+                }
+            )
             assertEquals(3, frames.size)
             assertEquals(frames[0], frames[1])
             assertTrue(frames[1] < frames[2])
@@ -117,11 +132,18 @@ class FramesConverterInstrumentedTest {
 
     @Test
     fun editingCopyKeepsAudioAndDisplayOrientation() = runBlocking {
-        val input = context.createTestVideo(durationMs = 800, rotation = 90)
+        val input = context.createTestVideo(
+            durationMs = 800,
+            rotation = 90
+        )
         val output = File.createTempFile("editing", ".mp4", context.cacheDir)
         try {
             val uri = input.toUri()
-            FramesConverter.toSdr(uri, uri.videoInfo(), output)
+            FramesConverter.toSdr(
+                input = uri,
+                info = uri.videoInfo(),
+                output = output
+            )
             val info = output.toUri().videoInfo()
             assertEquals(240, info.width)
             assertEquals(320, info.height)
@@ -147,31 +169,103 @@ class FramesConverterInstrumentedTest {
         try {
             val times = mutableListOf<Long>()
             val levels = mutableListOf<Int>()
-            val params = VideoParams.Images(mode = VideoFrameMode.All, range = VideoRange(100, 600))
-            extract(input, params) { bitmap, time ->
-                assertEquals(240, bitmap.width)
-                assertEquals(320, bitmap.height)
-                times += time
-                levels += Color.red(bitmap.getPixel(120, 160))
-            }
+            val params = VideoParams.Images(
+                mode = VideoFrameMode.All,
+                range = VideoRange(
+                    startMs = 100,
+                    endMs = 600
+                )
+            )
+            extract(
+                input = input,
+                params = params,
+                onFrame = { bitmap, time ->
+                    assertEquals(240, bitmap.width)
+                    assertEquals(320, bitmap.height)
+                    times += time
+                    levels += Color.red(bitmap.getPixel(120, 160))
+                }
+            )
             assertEquals(listOf(125L, 200L, 325L, 400L, 525L), times)
             assertTrue(levels.zipWithNext().all { [a, b] -> a < b })
 
             val positions = listOf(125L, 170L, 190L, 200L, 325L)
             val previews = mutableListOf<Int>()
-            FramesConverter.previews(input.toUri(), positions, 160) { _, frame ->
-                previews += Color.red(frame.getPixel(60, 80))
-            }
+            FramesConverter.previews(
+                input = input.toUri(),
+                positions = positions,
+                size = 160,
+                onFrame = { _, frame ->
+                    previews += Color.red(frame.getPixel(60, 80))
+                }
+            )
             assertEquals(listOf(levels[0], levels[0], levels[0], levels[1], levels[2]), previews)
 
             val held = mutableListOf<Long>()
-            extract(input, params.copy(range = VideoRange(201, 325))) { bitmap, time ->
-                assertEquals(240, bitmap.width)
-                assertEquals(320, bitmap.height)
-                assertTrue(abs(Color.red(bitmap.getPixel(120, 160)) - levels[1]) < 8)
-                held += time
-            }
+            extract(
+                input = input,
+                params = params.copy(
+                    range = VideoRange(
+                        startMs = 201,
+                        endMs = 325
+                    )
+                ),
+                onFrame = { bitmap, time ->
+                    assertEquals(240, bitmap.width)
+                    assertEquals(320, bitmap.height)
+                    assertTrue(abs(Color.red(bitmap.getPixel(120, 160)) - levels[1]) < 8)
+                    held += time
+                }
+            )
             assertEquals(listOf(200L), held)
+        } finally {
+            input.delete()
+        }
+    }
+
+    @Test
+    fun singlePreviewUsesTheVisibleFrameEvenJustBeforeACut() = runBlocking {
+        val input = context.createTestVideo(
+            withAudio = false,
+            durationMs = 500,
+            luma = { frame, _, _ -> if (frame < 2) 24 else 224 }
+        )
+        try {
+            val levels = mutableListOf<Int>()
+            for (time in listOf(199L, 200L)) {
+                FramesConverter.previews(
+                    input = input.toUri(),
+                    positions = listOf(time),
+                    size = 160,
+                    onFrame = { _, frame -> levels += Color.red(frame.getPixel(80, 60)) }
+                )
+            }
+            assertEquals(2, levels.size)
+            assertTrue(levels.first() < 20 && levels.last() > 220)
+        } finally {
+            input.delete()
+        }
+    }
+
+    @Test
+    fun sparseSelectionKeepsExactFramesAtFractionalMillisecondBoundaries() = runBlocking {
+        val input = context.createTestVideo(
+            withAudio = false,
+            fps = 24,
+            luma = { frame, _, _ -> if (frame == 1 || frame == 31) 224 else 24 }
+        )
+        try {
+            val positions = listOf(41L, 1291L)
+            val times = mutableListOf<Long>()
+            extract(
+                input = input,
+                params = VideoParams.Images(positions = positions),
+                onFrame = { bitmap, time ->
+                    assertTrue(Color.red(bitmap.getPixel(160, 120)) > 220)
+                    times += time
+                }
+            )
+            assertEquals(positions, times)
         } finally {
             input.delete()
         }
@@ -192,26 +286,40 @@ class FramesConverterInstrumentedTest {
             val positions = listOf(times[1], times[4], times[7])
             assertEquals(listOf(41L, 166L, 291L), positions)
             val previews = mutableListOf<Int>()
-            FramesConverter.previews(uri, positions, 160, timestamps = times) { index, frame ->
-                assertEquals(index, previews.size)
-                assertEquals(120, frame.width)
-                assertEquals(160, frame.height)
-                previews += Color.red(frame.getPixel(60, 80))
-            }
+            FramesConverter.previews(
+                input = uri,
+                positions = positions,
+                size = 160,
+                timestamps = times,
+                onFrame = { index, frame ->
+                    assertEquals(index, previews.size)
+                    assertEquals(120, frame.width)
+                    assertEquals(160, frame.height)
+                    previews += Color.red(frame.getPixel(60, 80))
+                }
+            )
             val actual = mutableListOf<Long>()
-            extract(input, VideoParams.Images(positions = positions)) { frame, time ->
-                val level = Color.red(frame.getPixel(120, 160))
-                assertTrue(abs(previews[actual.size] - level) < 8)
-                actual += time
-            }
+            extract(
+                input = input,
+                params = VideoParams.Images(positions = positions),
+                onFrame = { frame, time ->
+                    val level = Color.red(frame.getPixel(120, 160))
+                    assertTrue(abs(previews[actual.size] - level) < 8)
+                    actual += time
+                }
+            )
             assertEquals(positions, actual)
 
             var attempts = 0
             val failure = runCatching {
-                extract(input, VideoParams.Images(positions = positions)) { _, _ ->
-                    attempts++
-                    throw IOException("Cannot save frame")
-                }
+                extract(
+                    input = input,
+                    params = VideoParams.Images(positions = positions),
+                    onFrame = { _, _ ->
+                        attempts++
+                        throw IOException("Cannot save frame")
+                    }
+                )
             }.exceptionOrNull()
             assertTrue(failure is IOException)
             assertEquals(1, attempts)
@@ -222,20 +330,31 @@ class FramesConverterInstrumentedTest {
 
     @Test
     fun positionsIntervalsAndContactSheetUseRequestedFrames() = runBlocking {
-        val input = context.createTestVideo(withAudio = false, durationMs = 800)
+        val input = context.createTestVideo(
+            withAudio = false,
+            durationMs = 800
+        )
         try {
             val positions = listOf(0L, 300L, 700L)
             val times = mutableListOf<Long>()
-            extract(input, VideoParams.Images(positions = positions)) { _, time -> times += time }
+            extract(
+                input = input,
+                params = VideoParams.Images(positions = positions),
+                onFrame = { _, time -> times += time }
+            )
             assertEquals(positions, times)
 
             val levels = mutableListOf<Int>()
             extract(
-                input,
-                VideoParams.Images(mode = VideoFrameMode.Interval, intervalMs = 200)
-            ) { bitmap, _ ->
-                levels += Color.red(bitmap.getPixel(160, 120))
-            }
+                input = input,
+                params = VideoParams.Images(
+                    mode = VideoFrameMode.Interval,
+                    intervalMs = 200
+                ),
+                onFrame = { bitmap, _ ->
+                    levels += Color.red(bitmap.getPixel(160, 120))
+                }
+            )
             assertEquals(4, levels.size)
             assertTrue(levels.zipWithNext().all { [a, b] -> a < b })
             var sheets = 0
@@ -246,15 +365,19 @@ class FramesConverterInstrumentedTest {
                 spacing = 0,
                 margin = 0
             )
-            extract(input, params) { sheet, _ ->
-                sheets++
-                assertEquals(320, sheet.width)
-                assertEquals(240, sheet.height)
-                levels.forEachIndexed { index, expected ->
-                    val pixel = sheet.getPixel(index % 2 * 160 + 80, index / 2 * 120 + 60)
-                    assertTrue(abs(Color.red(pixel) - expected) < 8)
+            extract(
+                input = input,
+                params = params,
+                onFrame = { sheet, _ ->
+                    sheets++
+                    assertEquals(320, sheet.width)
+                    assertEquals(240, sheet.height)
+                    levels.forEachIndexed { index, expected ->
+                        val pixel = sheet.getPixel(index % 2 * 160 + 80, index / 2 * 120 + 60)
+                        assertTrue(abs(Color.red(pixel) - expected) < 8)
+                    }
                 }
-            }
+            )
             assertEquals(1, sheets)
         } finally {
             input.delete()
@@ -263,21 +386,41 @@ class FramesConverterInstrumentedTest {
 
     @Test
     fun oversizedContactSheetStillAllowsScaledPreview() {
-        val info = VideoInfo(width = 160, height = 640, durationMs = 800)
-        val params = VideoParams.ContactSheet(columns = 1, rows = 10, width = 4096)
-        val preview = ContactSheet(info, params, maxSize = 320).bitmap
+        val info = VideoInfo(
+            width = 160,
+            height = 640,
+            durationMs = 800
+        )
+        val params = VideoParams.ContactSheet(
+            columns = 1,
+            rows = 10,
+            width = 4096
+        )
+        val preview = ContactSheet(
+            info = info,
+            params = params,
+            maxSize = 320
+        ).bitmap
         assertEquals(320, preview.height)
         assertEquals(8, preview.width)
         preview.recycle()
 
         for (extension in listOf("jpg", "JPEG")) {
             val error = assertThrows(IllegalArgumentException::class.java) {
-                ContactSheet(info, params, extension = extension)
+                ContactSheet(
+                    info = info,
+                    params = params,
+                    extension = extension
+                )
             }
             assertEquals(context.getString(R.string.data_is_too_large), error.message)
         }
         val error = assertThrows(IllegalArgumentException::class.java) {
-            ContactSheet(info, params, extension = "png")
+            ContactSheet(
+                info = info,
+                params = params,
+                extension = "png"
+            )
         }
         assertEquals(context.getString(R.string.oom_description), error.message)
     }
@@ -344,7 +487,10 @@ class FramesConverterInstrumentedTest {
                 val output = File.createTempFile("animation", ".mp4", context.cacheDir)
                 try {
                     val params = VideoParams.ToAnimation(
-                        range = VideoRange(0, 730),
+                        range = VideoRange(
+                            startMs = 0,
+                            endMs = 730
+                        ),
                         format = format,
                         width = 160,
                         fps = 5
@@ -354,8 +500,9 @@ class FramesConverterInstrumentedTest {
                         info = source,
                         params = params,
                         output = animation,
-                        onProgress = {}
-                    ) { _, _ -> error("Image") }
+                        onProgress = {},
+                        onImage = { _, _ -> error("Image") }
+                    )
                     val info = animation.toUri().animationInfo()
                     assertEquals(format.name, 160, info.width)
                     assertEquals(format.name, 120, info.height)
@@ -382,10 +529,14 @@ class FramesConverterInstrumentedTest {
                     )
                     val levels = mutableListOf<Int>()
                     val times = mutableListOf<Long>()
-                    extract(output, VideoParams.Images(mode = VideoFrameMode.All)) { bitmap, time ->
-                        levels += Color.red(bitmap.getPixel(80, 60))
-                        times += time
-                    }
+                    extract(
+                        input = output,
+                        params = VideoParams.Images(mode = VideoFrameMode.All),
+                        onFrame = { bitmap, time ->
+                            levels += Color.red(bitmap.getPixel(80, 60))
+                            times += time
+                        }
+                    )
                     val expected = listOf(0L, 200L, 400L, 600L, 730L, 930L, 1130L, 1330L)
                     assertEquals(format.name, expected.size, times.size)
                     times.forEachIndexed { i, pts ->
@@ -407,28 +558,40 @@ class FramesConverterInstrumentedTest {
     @Test
     fun animationStartsWithFrameVisibleAtCut() = runBlocking {
         val input =
-            context.createTestVideo(withAudio = false, durationMs = 800, variableFrameRate = true)
+            context.createTestVideo(
+                withAudio = false,
+                durationMs = 800,
+                variableFrameRate = true
+            )
         val output = File.createTempFile("clip", ".png", context.cacheDir)
         try {
             val params = VideoParams.ToAnimation(
-                range = VideoRange(100, 340),
+                range = VideoRange(
+                    startMs = 100,
+                    endMs = 340
+                ),
                 format = AnimationFormat.Apng,
                 width = 160,
                 fps = 10
             )
             val uri = input.toUri()
             FramesConverter.convert(
-                uri,
-                uri.videoInfo(),
-                params,
-                output,
-                {}) { _, _ -> error("Image") }
+                input = uri,
+                info = uri.videoInfo(),
+                params = params,
+                output = output,
+                onProgress = {},
+                onImage = { _, _ -> error("Image") }
+            )
             assertEquals(240L, output.toUri().animationInfo().durationMs)
             val levels = mutableListOf<Int>()
             output.inputStream().use { stream ->
-                ApngDecoder(stream).decodeAsync(coroutineContext) { bitmap ->
-                    levels += Color.red(bitmap.getPixel(80, 60))
-                }
+                ApngDecoder(stream).decodeAsync(
+                    coroutineContext = coroutineContext,
+                    onGetFrame = { bitmap ->
+                        levels += Color.red(bitmap.getPixel(80, 60))
+                    }
+                )
             }
             assertEquals(3, levels.size)
             assertTrue(levels.first() < 20)
@@ -446,7 +609,12 @@ class FramesConverterInstrumentedTest {
         val output = File.createTempFile("odd-animation", ".mp4", context.cacheDir)
         try {
             input.outputStream().use { stream ->
-                val encoder = ApngEncoder(stream, 159, 119, 2)
+                val encoder = ApngEncoder(
+                    outputStream = stream,
+                    width = 159,
+                    height = 119,
+                    numberOfFrames = 2
+                )
                 encoder.setOptimiseApng(false)
                 val frame = createBitmap(159, 119)
                 encoder.writeFrame(frame, 200f)
@@ -457,19 +625,26 @@ class FramesConverterInstrumentedTest {
             FramesConverter.convert(
                 input = input.toUri(),
                 info = input.toUri().animationInfo(),
-                params = VideoParams.FromAnimation(fps = 10, background = Color.GREEN),
+                params = VideoParams.FromAnimation(
+                    fps = 10,
+                    background = Color.GREEN
+                ),
                 output = output,
                 onProgress = {},
                 onImage = { _, _ -> error("Image") }
             )
             val colors = mutableListOf<Int>()
             val times = mutableListOf<Long>()
-            extract(output, VideoParams.Images(mode = VideoFrameMode.All)) { bitmap, time ->
-                assertEquals(160, bitmap.width)
-                assertEquals(120, bitmap.height)
-                colors += bitmap.getPixel(80, 60)
-                times += time
-            }
+            extract(
+                input = output,
+                params = VideoParams.Images(mode = VideoFrameMode.All),
+                onFrame = { bitmap, time ->
+                    assertEquals(160, bitmap.width)
+                    assertEquals(120, bitmap.height)
+                    colors += bitmap.getPixel(80, 60)
+                    times += time
+                }
+            )
             assertEquals(listOf(0L, 100L), times)
             assertTrue(Color.green(colors.first()) > 220 && Color.red(colors.first()) < 40)
             assertTrue(Color.red(colors.last()) > 220 && Color.green(colors.last()) < 40)
@@ -487,7 +662,14 @@ class FramesConverterInstrumentedTest {
         val output = File.createTempFile("images", ".tmp", context.cacheDir)
         try {
             val uri = input.toUri()
-            FramesConverter.convert(uri, uri.videoInfo(), params, output, {}, onFrame)
+            FramesConverter.convert(
+                input = uri,
+                info = uri.videoInfo(),
+                params = params,
+                output = output,
+                onProgress = {},
+                onImage = onFrame
+            )
         } finally {
             output.delete()
         }

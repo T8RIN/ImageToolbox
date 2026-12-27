@@ -33,7 +33,11 @@ class VideoColorMatrixTest {
             val layer = VideoFilter(
                 type = type,
                 parameters = if (type == Type.Grayscale) {
-                    GrayscaleParams(colorRed = 0.2f, colorGreen = 0.7f, colorBlue = 0.1f)
+                    GrayscaleParams(
+                        colorRed = 0.2f,
+                        colorGreen = 0.7f,
+                        colorBlue = 0.1f
+                    )
                 } else null
             )
             val full = layer.matrix()
@@ -61,7 +65,11 @@ class VideoColorMatrixTest {
     fun grayscaleUsesAllThreeWeights() {
         val red = VideoFilter(
             type = Type.Grayscale,
-            parameters = GrayscaleParams(colorRed = 1f, colorGreen = 0f, colorBlue = 0f)
+            parameters = GrayscaleParams(
+                colorRed = 1f,
+                colorGreen = 0f,
+                colorBlue = 0f
+            )
         )
         assertArrayEquals(
             floatArrayOf(
@@ -84,7 +92,10 @@ class VideoColorMatrixTest {
                 0.189f, 0.168f, 0.131f, 0f,
                 0f, 0f, 0f, 1f
             ),
-            VideoFilter(Type.Sepia, amount = 100).matrix(),
+            VideoFilter(
+                type = Type.Sepia,
+                amount = 100
+            ).matrix(),
             0.00001f
         )
     }

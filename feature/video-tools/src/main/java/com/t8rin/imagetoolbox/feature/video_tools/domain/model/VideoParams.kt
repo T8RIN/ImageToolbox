@@ -125,7 +125,10 @@ sealed class VideoParams(
     }
 
     data class Fade(
-        val fade: VideoFade = VideoFade(500, 500),
+        val fade: VideoFade = VideoFade(
+            inMs = 500,
+            outMs = 500
+        ),
         val color: Int = 0xFF000000.toInt(),
         val syncAudio: Boolean = false
     ) : Visual() {
@@ -297,7 +300,11 @@ sealed class VideoParams(
     ) : Sequence() {
         override val input get() = Input.VideoOrImage
         override val compositionKey get() = if (zoom == 0) this else copy(zoom = 0)
-        internal val timeline = TransitionTimeline(clips, transition, overrides)
+        internal val timeline = TransitionTimeline(
+            clips = clips,
+            default = transition,
+            overrides = overrides
+        )
         override val multiVideo get() = timeline.cuts.any { it.durationMs > 0 }
         override val playlist get() = timeline.playlist
         override val durationMs get() = timeline.durationMs
@@ -308,7 +315,10 @@ sealed class VideoParams(
                 val keys = sources.mapTo(mutableSetOf()) { it.uri }
                 overrides.filterKeys(keys::contains)
             }
-            return copy(clips = sources, overrides = retained).limitSoundtrack()
+            return copy(
+                clips = sources,
+                overrides = retained
+            ).limitSoundtrack()
         }
 
         internal fun withTransition(
@@ -367,7 +377,10 @@ sealed class VideoParams(
         val blurred: Boolean = false,
         val radius: Int = 15,
         val lanczos: Boolean = false,
-        val aspectRatio: DomainAspectRatio = DomainAspectRatio.Numeric(1f, 1f),
+        val aspectRatio: DomainAspectRatio = DomainAspectRatio.Numeric(
+            widthProportion = 1f,
+            heightProportion = 1f
+        ),
         val padding: Int = 5
     ) : VideoParams(useComposition = true) {
         internal val paddingPercent get() = if (mode == VideoScale.Padding) padding else 0
@@ -414,7 +427,13 @@ sealed class VideoParams(
     ) : Cut(), AudioTimeline {
         override fun requiresAudio(batch: Boolean) = true
         override val previewReady get() = analysis != null
-        internal val cuts by lazy { analysis?.silence(thresholdDb, minimumMs, paddingMs).orEmpty() }
+        internal val cuts by lazy {
+            analysis?.silence(
+                thresholdDb = thresholdDb,
+                minimumMs = minimumMs,
+                paddingMs = paddingMs
+            ).orEmpty()
+        }
         internal val removedMs by lazy { cuts.sumOf { it.endMs - it.startMs } }
         internal val canCut get() = removedMs in 1L until (analysis?.durationMs ?: 0L)
     }

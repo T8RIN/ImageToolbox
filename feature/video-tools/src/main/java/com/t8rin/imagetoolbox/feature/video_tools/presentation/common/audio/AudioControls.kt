@@ -102,7 +102,10 @@ internal fun VideoFadeControls(
     val total = value.inMs.toLong() + value.outMs
     val fade = if (total > range.last) {
         val start = (value.inMs.toLong() * range.last / total).toInt()
-        VideoFade(start, range.last - start)
+        VideoFade(
+            inMs = start,
+            outMs = range.last - start
+        )
     } else value
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         VideoIntSlider(
@@ -112,7 +115,14 @@ internal fun VideoFadeControls(
             range = range,
             suffix = " ms",
             shape = ShapeDefaults.top,
-            onChange = { onChange(VideoFade(it, minOf(fade.outMs, range.last - it))) }
+            onChange = {
+                onChange(
+                    VideoFade(
+                        inMs = it,
+                        outMs = minOf(fade.outMs, range.last - it)
+                    )
+                )
+            }
         )
         VideoIntSlider(
             title = stringResource(R.string.video_fade_out),
@@ -121,7 +131,14 @@ internal fun VideoFadeControls(
             range = range,
             suffix = " ms",
             shape = ShapeDefaults.bottom,
-            onChange = { onChange(VideoFade(minOf(fade.inMs, range.last - it), it)) }
+            onChange = {
+                onChange(
+                    VideoFade(
+                        inMs = minOf(fade.inMs, range.last - it),
+                        outMs = it
+                    )
+                )
+            }
         )
     }
 }
@@ -141,7 +158,10 @@ internal fun VolumeAndPitchControls(
             original = original,
             onChange = { onChange(it, pitch) }
         )
-        AnimatedVideoControls(visible = showPitch, spacing = 4.dp) {
+        AnimatedVideoControls(
+            visible = showPitch,
+            spacing = 4.dp
+        ) {
             VideoIntSlider(
                 title = stringResource(
                     if (original) R.string.video_original_semitones else R.string.video_semitones

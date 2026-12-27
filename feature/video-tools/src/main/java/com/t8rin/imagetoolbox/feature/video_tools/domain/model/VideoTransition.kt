@@ -54,8 +54,14 @@ internal class TransitionTimeline(
 
         return minOf(
             VideoTransition.MAX_DURATION_MS,
-            available(clips[index], index - 1),
-            available(clips[index + 1], index + 1)
+            available(
+                clip = clips[index],
+                adjacent = index - 1
+            ),
+            available(
+                clip = clips[index + 1],
+                adjacent = index + 1
+            )
         ).toInt()
     }
 
@@ -96,5 +102,8 @@ internal class TransitionTimeline(
         return from..maxOf(from, to)
     }
 
-    fun fade(index: Int) = VideoFade(inMs = overlap(index - 1), outMs = overlap(index))
+    fun fade(index: Int) = VideoFade(
+        inMs = overlap(index - 1),
+        outMs = overlap(index)
+    )
 }

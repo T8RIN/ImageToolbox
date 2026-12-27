@@ -25,15 +25,62 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageFilter
 
-internal val Type.twoPass: Boolean
-    get() = (registration.effect as? VideoGpuEffect)?.twoPass == true
+internal val Type.multiPass: Boolean
+    get() = (registration.effect as? VideoGpuEffect)?.multiPass == true
 
-internal fun Type.passes(isThumbnail: Boolean): List<VideoGpuImageFilter> {
-    val first = VideoGpuImageFilter(type = this, isThumbnail = isThumbnail)
-    return listOf(first, VideoGpuImageFilter(type = this, firstPass = first))
+internal fun Type.passes(isThumbnail: Boolean): List<VideoGpuImageFilter> = buildList {
+    fun addPair(type: Type, source: VideoGpuImageFilter? = null) {
+        val first = VideoGpuImageFilter(
+            type = type,
+            source = source,
+            isThumbnail = isThumbnail
+        )
+        add(first)
+        add(
+            VideoGpuImageFilter(
+                type = type,
+                firstPass = first
+            )
+        )
+    }
+
+    when (this@passes) {
+        Type.Opening, Type.TopHat -> {
+            addPair(Type.Erode)
+            addPair(Type.Dilation)
+        }
+
+        Type.Closing, Type.BlackHat -> {
+            addPair(Type.Dilation)
+            addPair(Type.Erode)
+        }
+
+        Type.MorphologicalGradient -> {
+            addPair(Type.Erode)
+            addPair(
+                type = Type.MorphologicalGradient,
+                source = first()
+            )
+        }
+
+        Type.Isophotes -> {
+            addPair(Type.GaussianBlur)
+            add(VideoGpuImageFilter(type = Type.Isophotes))
+        }
+
+        else -> addPair(this@passes)
+    }
+    if (this@passes == Type.TopHat || this@passes == Type.BlackHat) {
+        add(
+            VideoGpuImageFilter(
+                type = this@passes,
+                firstPass = first()
+            )
+        )
+    }
 }
 
-internal class VideoTwoPassProgram(
+internal class VideoMultiPassProgram(
     type: Type,
     hdr: Boolean,
     private val at: (Long) -> VideoFilter?

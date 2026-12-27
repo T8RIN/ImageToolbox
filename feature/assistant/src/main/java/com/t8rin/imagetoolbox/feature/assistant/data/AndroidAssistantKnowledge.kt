@@ -207,6 +207,14 @@ internal class AndroidAssistantKnowledge @Inject constructor(
             } else emptyMap()
             val exactTools = when {
                 exactCatalog.isNotEmpty() -> exactCatalog
+                matchesTitle(normalized, R.string.video_filters, queryLanguage) ||
+                        namedFilters.isNotEmpty() && matchesTitle(
+                    normalized,
+                    R.string.video,
+                    queryLanguage
+                ) ->
+                    listOf(Screen.VideoTools.Filters())
+
                 namedFilters.isNotEmpty() -> namedFilters.keys.map {
                     Screen.Filter(
                         Screen.Filter.Type.Basic(

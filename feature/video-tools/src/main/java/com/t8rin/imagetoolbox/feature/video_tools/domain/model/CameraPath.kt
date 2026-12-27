@@ -74,7 +74,11 @@ class CameraPath internal constructor(
                 angleTime += rotation * t
             }
             val determinant = weight * timeSquared - time * time
-            if (determinant == 0.0) return@map point.copy(x = 0f, y = 0f, angle = 0f)
+            if (determinant == 0.0) return@map point.copy(
+                x = 0f,
+                y = 0f,
+                angle = 0f
+            )
             val dx = (x * timeSquared - xTime * time) / determinant
             val dy = (y * timeSquared - yTime * time) / determinant
             val c = cos(point.angle)

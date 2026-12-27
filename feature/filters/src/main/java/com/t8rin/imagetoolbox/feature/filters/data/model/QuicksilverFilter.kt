@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.Quicksilver.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.DISTORTION)
 internal class QuicksilverFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.Quicksilver {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.quicksilver
+), Filter.Quicksilver {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(R.string.quicksilver, R.string.filter_help_quicksilver)
@@ -43,11 +47,5 @@ internal class QuicksilverFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-            vec2 gradient = luminanceGradient(p, 0.005);
-            float wave = sin(luminance(sampleField(p).rgb) * frequency * TAU);
-            q += gradient * displacement * 0.1 + vec2(wave, cos(wave * 3.0)) * intensity * 0.04;
-        """.trimIndent()
     }
 }

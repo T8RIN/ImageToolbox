@@ -6413,6 +6413,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             R.string.help_tip_video_merge_step_1,
             R.string.help_tip_video_transitions_step_2,
             R.string.help_tip_video_merge_step_2,
+            R.string.help_tip_video_merge_step_3,
             R.string.help_tip_video_images_to_video_step_1,
             R.string.help_tip_video_images_to_video_step_2
         )
@@ -6537,7 +6538,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             Screen.VideoTools.Adjust(),
             R.string.video_adjust_sub,
             R.string.help_tip_video_adjust_step_1,
-            R.string.help_tip_video_adjust_step_2
+            R.string.help_tip_video_adjust_step_2,
+            R.string.help_tip_video_adjust_step_3
         )
         video(
             "filters",
@@ -6545,6 +6547,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             R.string.video_filters_sub,
             R.string.help_tip_video_filters_step_1,
             R.string.help_tip_video_filters_step_2,
+            R.string.help_tip_video_filters_step_3,
+            R.string.help_tip_video_filters_step_4,
             R.string.help_tip_video_lut_step_1,
             R.string.help_tip_video_lut_step_2
         )
@@ -6567,7 +6571,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             Screen.VideoTools.Visualizer(),
             R.string.video_visualizer_sub,
             R.string.help_tip_video_visualizer_step_1,
-            R.string.help_tip_video_visualizer_step_2
+            R.string.help_tip_video_visualizer_step_2,
+            R.string.help_tip_video_visualizer_step_3
         )
         video(
             "motion-photo-creator",
@@ -6581,7 +6586,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             Screen.VideoTools.Stabilizer(),
             R.string.video_stabilizer_sub,
             R.string.help_tip_video_stabilizer_step_1,
-            R.string.help_tip_video_stabilizer_step_2
+            R.string.help_tip_video_stabilizer_step_2,
+            R.string.help_tip_video_stabilizer_step_3
         )
         video(
             "fade",
@@ -6611,7 +6617,8 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             Screen.VideoTools.Overlay(),
             R.string.video_overlay_sub,
             R.string.help_tip_video_overlay_step_1,
-            R.string.help_tip_video_overlay_step_2
+            R.string.help_tip_video_overlay_step_2,
+            R.string.help_tip_video_overlay_step_3
         )
         video(
             "collage",

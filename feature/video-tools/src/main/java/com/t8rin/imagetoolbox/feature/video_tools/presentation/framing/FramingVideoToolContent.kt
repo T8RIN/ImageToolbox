@@ -110,7 +110,10 @@ private fun FrameBackground(component: FramingVideoToolComponent) {
                 shape = ShapeDefaults.top,
                 onClick = { component.updateParams(params.copy(gradient = it)) }
             )
-            AnimatedVisibility(modifier = Modifier.fillMaxWidth(), visible = params.gradient) {
+            AnimatedVisibility(
+                modifier = Modifier.fillMaxWidth(),
+                visible = params.gradient
+            ) {
                 GradientBackgroundSelector(
                     preset = preset,
                     colors = colors,
@@ -125,7 +128,10 @@ private fun FrameBackground(component: FramingVideoToolComponent) {
                     lastShape = ShapeDefaults.bottom
                 )
             }
-            AnimatedVisibility(modifier = Modifier.fillMaxWidth(), visible = !params.gradient) {
+            AnimatedVisibility(
+                modifier = Modifier.fillMaxWidth(),
+                visible = !params.gradient
+            ) {
                 ColorRowSelector(
                     value = colors.first(),
                     onValueChange = ::updateStartColor,
@@ -189,7 +195,10 @@ private fun FrameLayout(component: FramingVideoToolComponent) {
                 shape = if (params.showShadow) ShapeDefaults.center else ShapeDefaults.bottom,
                 onClick = { component.updateParams(params.copy(showShadow = it)) }
             )
-            AnimatedVisibility(modifier = Modifier.fillMaxWidth(), visible = params.showShadow) {
+            AnimatedVisibility(
+                modifier = Modifier.fillMaxWidth(),
+                visible = params.showShadow
+            ) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     VideoIntSlider(
                         value = params.shadowBlur,

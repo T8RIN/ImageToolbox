@@ -47,9 +47,19 @@ internal fun rememberContactSheet(
         delay(150)
         runSuspendCatching {
             val frames =
-                component.videoManager.contactSheetFrames(uri.toString(), info, params, size)
+                component.videoManager.contactSheetFrames(
+                    uri = uri.toString(),
+                    info = info,
+                    params = params,
+                    size = size
+                )
             snapshotFlow { component.params }.conflate().collect {
-                preview = component.videoManager.contactSheet(info, it, frames, size)
+                preview = component.videoManager.contactSheet(
+                    info = info,
+                    params = it,
+                    frames = frames,
+                    size = size
+                )
             }
         }.onFailure {
             preview = null

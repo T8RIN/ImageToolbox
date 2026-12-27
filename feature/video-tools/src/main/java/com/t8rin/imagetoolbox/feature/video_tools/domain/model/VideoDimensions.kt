@@ -28,10 +28,16 @@ enum class VideoScale {
 }
 
 internal fun VideoParams.Sequence.outputSize(info: VideoInfo): Pair<Int, Int> =
-    (clips.firstOrNull()?.info ?: info).canvasSize(width, height)
+    (clips.firstOrNull()?.info ?: info).canvasSize(
+        width = width,
+        height = height
+    )
 
 internal fun VideoParams.AudioToVideo.outputSize(info: VideoInfo): Pair<Int, Int> =
-    info.canvasSize(width, height)
+    info.canvasSize(
+        width = width,
+        height = height
+    )
 
 internal fun VideoInfo.canvasSize(width: Int = 0, height: Int = 0): Pair<Int, Int> {
     val scale = if (isImage) minOf(1f, 1920f / maxOf(this.width, this.height)) else 1f
@@ -41,7 +47,13 @@ internal fun VideoInfo.canvasSize(width: Int = 0, height: Int = 0): Pair<Int, In
         isImage -> (source * scale / 2).roundToInt().coerceAtLeast(1) * 2
         else -> source
     }
-    return dimension(width, this.width) to dimension(height, this.height)
+    return dimension(
+        value = width,
+        source = this.width
+    ) to dimension(
+        value = height,
+        source = this.height
+    )
 }
 
 internal fun VideoParams.Framing.outputSize(info: VideoInfo): Pair<Int, Int> {

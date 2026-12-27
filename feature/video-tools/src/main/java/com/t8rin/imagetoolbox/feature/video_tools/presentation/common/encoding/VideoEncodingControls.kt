@@ -65,7 +65,12 @@ internal fun VideoEncodingControls(
             val selected = containers[index]
             if (selected != container) {
                 val codec = capabilities.codecs.first { it.container == selected }
-                onChange(settings.withCodec(codec, capabilities.supportsAudio(codec)))
+                onChange(
+                    settings.withCodec(
+                        codec = codec,
+                        audioSupported = capabilities.supportsAudio(codec)
+                    )
+                )
             }
         },
         isScrollable = false,
@@ -81,7 +86,12 @@ internal fun VideoEncodingControls(
         shape = ShapeDefaults.extraLarge,
         onValueChange = {
             if (it != settings.codec) {
-                onChange(settings.withCodec(it, capabilities.supportsAudio(it)))
+                onChange(
+                    settings.withCodec(
+                        codec = it,
+                        audioSupported = capabilities.supportsAudio(it)
+                    )
+                )
             }
         },
         title = stringResource(R.string.video_codec),

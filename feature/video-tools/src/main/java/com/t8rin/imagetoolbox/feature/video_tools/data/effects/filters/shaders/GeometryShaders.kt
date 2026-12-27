@@ -24,7 +24,10 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterDefinition
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoShader
 
-@VideoFilterDefinition(group = FilterGroups.GEOMETRY, filter = Filter.Mirror::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GEOMETRY,
+    filter = Filter.Mirror::class
+)
 internal val MirrorFilter = VideoShader(
     body = """
         if (center > 0.0 && center < 1.0) {
@@ -38,7 +41,10 @@ internal val MirrorFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GEOMETRY, filter = Filter.CircularMirror::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GEOMETRY,
+    filter = Filter.CircularMirror::class
+)
 internal val CircularMirrorFilter = VideoShader(
     functions = FIELD_TRANSFORM,
     body = """
@@ -50,7 +56,10 @@ internal val CircularMirrorFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GEOMETRY, filter = Filter.Offset::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GEOMETRY,
+    filter = Filter.Offset::class
+)
 internal val OffsetFilter = VideoShader(
     body = """
         vec2 shift = floor(vec2(offsetX, offsetY) / pixel + 0.5) * pixel;
@@ -58,25 +67,38 @@ internal val OffsetFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GEOMETRY, filter = Filter.Shear::class)
+private const val CLIP_FRAME = """
+    vec3 sampleFrame(vec2 p) {
+        vec2 coverage = clamp(min(p, 1.0 - p) / pixel + 0.5, 0.0, 1.0);
+        return sampleScreen(p) * coverage.x * coverage.y;
+    }
+"""
+
+@VideoFilterDefinition(
+    group = FilterGroups.GEOMETRY,
+    filter = Filter.Shear::class
+)
 internal val ShearFilter = VideoShader(
+    functions = CLIP_FRAME,
     body = """
         vec2 extent = 1.0 / pixel;
-        vec2 slope = tan(radians(vec2(xAngle, yAngle)));
-        vec2 bounds = extent;
+        vec2 angles = radians(vec2(xAngle, yAngle));
+        vec2 p = screenUV * extent - 0.5;
+        vec2 origin = extent.yx * sin(angles) * 0.5;
         if (resize > 0.5) {
-            bounds.x += abs(slope.x) * bounds.y;
-            bounds.y += abs(slope.y) * bounds.x;
+            vec2 shift = tan(angles);
+            float width = extent.x + extent.y * abs(shift.x);
+            origin = shift * vec2(extent.y, width);
+            origin = clamp(origin, -extent * 0.5, extent * 0.5);
         }
-        vec2 p = (screenUV - 0.5) * bounds;
-        p.y -= slope.y * p.x;
-        p.x -= slope.x * p.y;
-        vec2 coord = p * pixel + 0.5;
-        color = sampleScreen(1.0 - abs(mod(coord, 2.0) - 1.0));
+        color = sampleFrame(screenUV + (p.yx * sin(angles) - origin) * pixel);
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GEOMETRY, filter = Filter.DistortPerspective::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GEOMETRY,
+    filter = Filter.DistortPerspective::class
+)
 internal val DistortPerspectiveFilter = VideoShader(
     body = """
         vec2 p = screenUV;
@@ -103,22 +125,25 @@ internal val DistortPerspectiveFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.GEOMETRY)
 internal val SquareToCircleFilter = VideoShader(
     info = FilterInfo(
-        R.string.gmic_filter_square_to_circle,
-        R.string.video_filter_help_square_to_circle
+        title = R.string.gmic_filter_square_to_circle,
+        help = R.string.video_filter_help_square_to_circle
     ),
     detailTitle = R.string.gmic_param_zoom,
+    functions = CLIP_FRAME,
     body = """
-        vec2 p = (screenUV - 0.5) * (100.0 / detail);
-        vec2 distanceToCenter = abs(p / pixel);
-        float radius = max(0.00001, length(distanceToCenter));
-        float axis = max(0.00001, max(distanceToCenter.x, distanceToCenter.y));
-        float factor = amount < 0.0 ? axis / radius : radius / axis;
-        vec2 coord = 0.5 + p * mix(1.0, factor, abs(amount) * 0.01);
-        color = sampleScreen(1.0 - abs(mod(coord, 2.0) - 1.0));
+        vec2 center = 0.5 + pixel * 0.5;
+        vec2 p = (screenUV - center) * (100.0 / detail);
+        float axis = max(abs(p.x), abs(p.y));
+        float ratio = axis > 0.0 ? length(p) / axis : 1.0;
+        float factor = amount < 0.0 ? 1.0 / ratio : ratio;
+        color = sampleFrame(center + p * mix(1.0, factor, abs(amount) * 0.01));
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GEOMETRY, filter = Filter.PolarCoordinates::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GEOMETRY,
+    filter = Filter.PolarCoordinates::class
+)
 internal val PolarCoordinatesFilter = VideoShader(
     body = """
         vec2 p = (screenUV - 0.5) / pixel;
@@ -137,7 +162,10 @@ internal val PolarCoordinatesFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GEOMETRY, filter = Filter.Desqueeze::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GEOMETRY,
+    filter = Filter.Desqueeze::class
+)
 internal val DesqueezeFilter = VideoShader(
     body = """
         vec2 stretch = vertical > 0.5 ? vec2(1.0, factor) : vec2(factor, 1.0);
@@ -148,7 +176,10 @@ internal val DesqueezeFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.GEOMETRY)
 internal val DrosteFilter = VideoShader(
-    info = FilterInfo(R.string.gmic_filter_droste, R.string.video_filter_help_droste),
+    info = FilterInfo(
+        title = R.string.gmic_filter_droste,
+        help = R.string.video_filter_help_droste
+    ),
     amountTitle = R.string.iterations,
     detailTitle = R.string.scale,
     body = """
@@ -162,7 +193,10 @@ internal val DrosteFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.GEOMETRY)
 internal val TunnelFilter = VideoShader(
-    info = FilterInfo(R.string.gmic_filter_tunnel, R.string.video_filter_help_tunnel),
+    info = FilterInfo(
+        title = R.string.gmic_filter_tunnel,
+        help = R.string.video_filter_help_tunnel
+    ),
     amountTitle = R.string.texture_depth,
     detailTitle = R.string.angle,
     body = """
@@ -181,7 +215,10 @@ internal val TunnelFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GEOMETRY, filter = Filter.InversionFractal::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GEOMETRY,
+    filter = Filter.InversionFractal::class
+)
 internal val InversionFractalFilter = VideoShader(
     functions = FIELD_TRANSFORM,
     body = """
@@ -201,8 +238,8 @@ internal val InversionFractalFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.GEOMETRY)
 internal val EquirectangularProjectionFilter = VideoShader(
     info = FilterInfo(
-        R.string.gmic_filter_equirectangular_projection,
-        R.string.video_filter_help_equirectangular_projection
+        title = R.string.panorama,
+        help = R.string.video_filter_help_equirectangular_projection
     ),
     amountTitle = R.string.gmic_param_fov,
     detailTitle = R.string.angle,
@@ -215,10 +252,45 @@ internal val EquirectangularProjectionFilter = VideoShader(
 )
 
 @VideoFilterDefinition(group = FilterGroups.GEOMETRY)
+internal val NadirZenithFilter = VideoShader(
+    info = FilterInfo(
+        title = R.string.gmic_filter_equirectangular_projection,
+        help = R.string.filter_help_gmic_filter_equirectangular_projection
+    ),
+    amountTitle = R.string.gmic_param_mode,
+    functions = CLIP_FRAME,
+    body = """
+        const float PI = 3.14159265359;
+        vec2 p = (screenUV - 0.5 * pixel) / max(1.0 - pixel, pixel) - 0.5;
+        p.x *= 2.0;
+        if (amount == 0.0) {
+            float pole = p.x < 0.0 ? 1.0 : -1.0;
+            p.x += 0.5 * pole;
+            float r = length(p);
+            float longitude = r > 0.0 ? atan(p.x, -p.y * pole) : 0.0;
+            float latitude = r > 0.0 ? pole * atan(1.0, 2.0 * r) : 0.0;
+            vec2 coord = 0.5 + vec2(longitude * 0.5, latitude) / PI;
+            color = sampleScreen((floor(coord / pixel) + 0.5) * pixel);
+        } else {
+            color = vec3(0.0);
+            if (abs(p.y) > 0.125) {
+                float pole = sign(p.y);
+                float r = 0.5 / tan(abs(p.y) * PI);
+                vec2 polar = vec2(sin(p.x * PI), -pole * cos(p.x * PI)) * r;
+                if (abs(polar.x) <= 0.5) {
+                    vec2 coord = 0.5 + vec2(0.5 * polar.x - 0.25 * pole, polar.y);
+                    color = sampleFrame((floor(coord / pixel) + 0.5) * pixel);
+                }
+            }
+        }
+    """
+)
+
+@VideoFilterDefinition(group = FilterGroups.GEOMETRY)
 internal val StereographicProjectionFilter = VideoShader(
     info = FilterInfo(
-        R.string.gmic_filter_stereographic_projection,
-        R.string.video_filter_help_stereographic_projection
+        title = R.string.gmic_filter_stereographic_projection,
+        help = R.string.video_filter_help_stereographic_projection
     ),
     amountTitle = R.string.radius,
     detailTitle = R.string.angle,
@@ -231,7 +303,10 @@ internal val StereographicProjectionFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GEOMETRY, filter = Filter.Arc::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GEOMETRY,
+    filter = Filter.Arc::class
+)
 internal val ArcFilter = VideoShader(
     body = """
         vec2 p = (screenUV - vec2(centreX, centreY)) / pixel;

@@ -72,26 +72,50 @@ internal object FramesConverter {
 
     suspend fun toSdr(input: Uri, info: VideoInfo, output: File) {
         val durationUs = info.durationMs * 1000
-        withAudio(input.takeIf { info.audioTracks.isNotEmpty() }, durationUs) { audio ->
-            MediaDecoder(input, video = true).use { decoder ->
-                FrameReader(decoder.format, info.rotation, info.width, info.height).use { reader ->
-                    VideoEncoder(
-                        output = output,
-                        width = info.width + info.width % 2,
-                        height = info.height + info.height % 2,
-                        frameRate = info.fps.roundToInt().takeIf { it > 0 } ?: 30,
-                        bitrate = 0,
-                        audio = audio
-                    ).use { encoder ->
-                        decoder.frames(0, durationUs) { image, timeUs ->
-                            val frame = reader.read(image)
-                            encoder.queue(timeUs) { frame.writeYuv(it, Color.BLACK) }
+        withAudio(
+            input = input.takeIf { info.audioTracks.isNotEmpty() },
+            durationUs = durationUs,
+            block = { audio ->
+                MediaDecoder(
+                    input = input,
+                    video = true
+                ).use { decoder ->
+                    FrameReader(
+                        format = decoder.format,
+                        rotation = info.rotation,
+                        width = info.width,
+                        height = info.height
+                    ).use { reader ->
+                        VideoEncoder(
+                            output = output,
+                            width = info.width + info.width % 2,
+                            height = info.height + info.height % 2,
+                            frameRate = info.fps.roundToInt().takeIf { it > 0 } ?: 30,
+                            bitrate = 0,
+                            audio = audio
+                        ).use { encoder ->
+                            decoder.frames(
+                                startUs = 0,
+                                endUs = durationUs,
+                                onFrame = { image, timeUs ->
+                                    val frame = reader.read(image)
+                                    encoder.queue(
+                                        ptsUs = timeUs,
+                                        draw = {
+                                            frame.writeYuv(
+                                                image = it,
+                                                background = Color.BLACK
+                                            )
+                                        }
+                                    )
+                                }
+                            )
+                            encoder.finish(durationUs)
                         }
-                        encoder.finish(durationUs)
                     }
                 }
             }
-        }
+        )
     }
 
     suspend fun convert(
@@ -103,23 +127,35 @@ internal object FramesConverter {
         onImage: suspend (Bitmap, Long) -> Unit
     ) {
         when (params) {
-            is VideoParams.Images -> images(input, info, params, onProgress, onImage)
+            is VideoParams.Images -> images(
+                input = input,
+                info = info,
+                params = params,
+                onProgress = onProgress,
+                onImage = onImage
+            )
             is VideoParams.ContactSheet -> contactSheet(
-                input,
-                info,
-                params,
-                output,
-                onProgress,
-                onImage
+                input = input,
+                info = info,
+                params = params,
+                output = output,
+                onProgress = onProgress,
+                onImage = onImage
             )
 
-            is VideoParams.ToAnimation -> animation(input, info, params, output, onProgress)
+            is VideoParams.ToAnimation -> animation(
+                input = input,
+                info = info,
+                params = params,
+                output = output,
+                onProgress = onProgress
+            )
             is VideoParams.FromAnimation -> animationToVideo(
-                input,
-                info,
-                params,
-                output,
-                onProgress
+                input = input,
+                info = info,
+                params = params,
+                output = output,
+                onProgress = onProgress
             )
 
             else -> error("Unsupported frames operation")
@@ -139,62 +175,99 @@ internal object FramesConverter {
             input = input,
             info = info,
             count = count,
-            position = position
-        ) { index, time, bitmap ->
-            onImage(bitmap, time)
-            onProgress((index + 1f) / count)
-        }
+            position = position,
+            onFrame = { index, time, bitmap ->
+                onImage(bitmap, time)
+                onProgress((index + 1f) / count)
+            }
+        )
+
+        suspend fun selectedFrames(positions: List<Long>) = scaledFrames(
+            input = input,
+            info = info,
+            positions = positions,
+            height = info.height,
+            timestamps = positions,
+            keepFrames = false,
+            onFrame = { index, time, frame ->
+                onImage(frame, time)
+                onProgress((index + 1f) / positions.size)
+            }
+        )
 
         when (params.mode) {
-            VideoFrameMode.Selected -> scaledFrames(
-                input = input,
-                info = info,
-                positions = params.positions.map { it.coerceIn(0, info.durationMs - 1) },
-                height = info.height
-            ) { index, time, frame ->
-                onImage(frame, time)
-                onProgress((index + 1f) / params.positions.size)
-            }
+            VideoFrameMode.Selected -> selectedFrames(
+                params.positions.map { it.coerceIn(0, info.durationMs - 1) }
+            )
 
             VideoFrameMode.Keyframes -> {
-                val times = frameTimes(input, start, end - 1, keyframesOnly = true)
+                val times = frameTimes(
+                    uri = input,
+                    startMs = start,
+                    endMs = end - 1,
+                    keyframesOnly = true
+                )
                 require(times.isNotEmpty()) { getString(R.string.video_no_keyframes) }
-                extractImages(times.size, times::get)
+                selectedFrames(times)
             }
 
             VideoFrameMode.Interval -> {
                 val count = (1 + (end - start - 1) / params.intervalMs).toInt()
-                extractImages(count) { start + it * params.intervalMs }
+                extractImages(
+                    count = count,
+                    position = { start + it * params.intervalMs }
+                )
             }
 
             VideoFrameMode.All -> {
                 if (info.isHdr && !useBitmapForHdr) {
-                    val times = frameTimes(input, start, end - 1)
+                    val times = frameTimes(
+                        uri = input,
+                        startMs = start,
+                        endMs = end - 1
+                    )
                     val positions = times.dropWhile { it < start }.ifEmpty {
                         listOf(times.lastOrNull() ?: start)
                     }
-                    return extractImages(positions.size, positions::get)
+                    return extractImages(
+                        count = positions.size,
+                        position = positions::get
+                    )
                 }
                 var found = false
-                MediaDecoder(input, video = true).use { decoder ->
+                MediaDecoder(
+                    input = input,
+                    video = true
+                ).use { decoder ->
                     FrameReader(
-                        decoder.format,
-                        info.rotation,
-                        info.width,
-                        info.height
+                        format = decoder.format,
+                        rotation = info.rotation,
+                        width = info.width,
+                        height = info.height
                     ).use { reader ->
-                        decoder.frames(start * 1000, end * 1000) { image, timeUs ->
-                            onImage(reader.read(image), timeUs / 1000)
-                            found = true
-                            onProgress((timeUs / 1000 - start).toFloat() / (end - start))
-                        }
+                        decoder.frames(
+                            startUs = start * 1000,
+                            endUs = end * 1000,
+                            onFrame = { image, timeUs ->
+                                onImage(reader.read(image), timeUs / 1000)
+                                found = true
+                                onProgress((timeUs / 1000 - start).toFloat() / (end - start))
+                            }
+                        )
                     }
                 }
                 if (found) {
                     onProgress(1f)
                 } else {
-                    val visible = frameTimes(input, start, start).lastOrNull() ?: start
-                    extractImages(1) { visible }
+                    val visible = frameTimes(
+                        uri = input,
+                        startMs = start,
+                        endMs = start
+                    ).lastOrNull() ?: start
+                    extractImages(
+                        count = 1,
+                        position = { visible }
+                    )
                 }
             }
         }
@@ -244,7 +317,9 @@ internal object FramesConverter {
     ) {
         val info = source ?: runInterruptible { input.videoInfo() }
         var index = 0
-        if (!info.isHdr && !positions.isSequential() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+        if (!info.isHdr && timestamps == null && !positions.isSequential() &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1
+        ) {
             flow {
                 val retriever = MediaMetadataRetriever()
                 try {
@@ -274,14 +349,19 @@ internal object FramesConverter {
             info = info,
             positions = positions.subList(index, positions.size),
             height = height,
-            timestamps = timestamps
-        ) { offset, _, frame ->
-            onFrame(index + offset, frame)
-        }
+            timestamps = timestamps,
+            onFrame = { offset, _, frame ->
+                onFrame(index + offset, frame)
+            }
+        )
     }
 
-    private fun List<Long>.isSequential(): Boolean = size > 1 && (1 until size).all {
-        this[it] - this[it - 1] in 0L..1000L
+    private fun List<Long>.isSequential(): Boolean = isNotEmpty() && sequenceEnd(0) == lastIndex
+
+    private fun List<Long>.sequenceEnd(start: Int): Int {
+        var last = start
+        while (last < lastIndex && this[last + 1] - this[last] in 0L..1000L) last++
+        return last
     }
 
     private suspend fun scaledFrames(
@@ -290,31 +370,52 @@ internal object FramesConverter {
         positions: List<Long>,
         height: Int,
         timestamps: List<Long>? = null,
+        keepFrames: Boolean = true,
         onFrame: suspend (Int, Long, Bitmap) -> Unit
     ) {
         var index = 0
-        if (positions.isSequential() && (!info.isHdr || useBitmapForHdr)) {
+        if ((timestamps != null || positions.isSequential()) && (!info.isHdr || useBitmapForHdr)) {
             val width = (height * info.width.toFloat() / info.height).roundToInt().coerceAtLeast(1)
             flow {
-                val times = timestamps ?: frameTimes(input, positions.first(), positions.last())
+                val times = timestamps ?: frameTimes(
+                    uri = input,
+                    startMs = positions.first(),
+                    endMs = positions.last()
+                )
                 if (times.isEmpty()) return@flow
-                val targets = positions.map { position ->
+                val targets = if (times === positions) positions else positions.map { position ->
                     val match = times.binarySearch(position)
                     times[if (match < 0) (-match - 2).coerceAtLeast(0) else match]
                 }
-                MediaDecoder(input, video = true).use { decoder ->
-                    FrameReader(decoder.format, info.rotation, width, height).use { reader ->
-                        decoder.frames(
-                            startUs = targets.first() * 1000,
-                            endUs = (targets.last() + 1) * 1000
-                        ) { image, timeUs ->
-                            val time = timeUs / 1000
-                            if (targets.getOrNull(index) != time) return@frames
-                            val frame = reader.read(image).copy(Bitmap.Config.ARGB_8888, false)
-                            while (targets.getOrNull(index) == time) {
-                                emit(time to frame)
-                                index++
-                            }
+                MediaDecoder(
+                    input = input,
+                    video = true
+                ).use { decoder ->
+                    FrameReader(
+                        format = decoder.format,
+                        rotation = info.rotation,
+                        width = width,
+                        height = height
+                    ).use { reader ->
+                        while (index < targets.size) {
+                            val last = targets.sequenceEnd(index)
+                            decoder.frames(
+                                startUs = targets[index] * 1000,
+                                endUs = (targets[last] + 1) * 1000,
+                                onFrame = { image, timeUs ->
+                                    val time = timeUs / 1000
+                                    if (targets.getOrNull(index) != time) return@frames
+                                    val bitmap = reader.read(image)
+                                    val frame = if (keepFrames) {
+                                        bitmap.copy(Bitmap.Config.ARGB_8888, false)
+                                    } else bitmap
+                                    while (targets.getOrNull(index) == time) {
+                                        emit(time to frame)
+                                        index++
+                                    }
+                                }
+                            )
+                            if (index <= last) return@flow
                         }
                     }
                 }
@@ -329,10 +430,11 @@ internal object FramesConverter {
             info = info,
             count = positions.size - index,
             height = height,
-            position = { positions[index + it] }
-        ) { offset, time, frame ->
-            onFrame(index + offset, time, frame)
-        }
+            position = { positions[index + it] },
+            onFrame = { offset, time, frame ->
+                onFrame(index + offset, time, frame)
+            }
+        )
     }
 
     private fun <T> Flow<T>.catchDecoderFailure() = catch {
@@ -349,19 +451,36 @@ internal object FramesConverter {
     ) {
         if (info.isHdr && useBitmapForHdr) {
             val width = (height * info.width.toFloat() / info.height).roundToInt().coerceAtLeast(1)
-            MediaDecoder(input, video = true).use { decoder ->
-                FrameReader(decoder.format, info.rotation, width, height).use { reader ->
+            MediaDecoder(
+                input = input,
+                video = true
+            ).use { decoder ->
+                FrameReader(
+                    format = decoder.format,
+                    rotation = info.rotation,
+                    width = width,
+                    height = height
+                ).use { reader ->
                     repeat(count) { index ->
                         val target = position(index)
-                        val time = frameTimes(input, target, target).lastOrNull() ?: target
+                        val time = frameTimes(
+                            uri = input,
+                            startMs = target,
+                            endMs = target
+                        ).lastOrNull() ?: target
                         var frame: Bitmap? = null
-                        decoder.frames(time * 1000, (time + 1) * 1000) { image, _ ->
-                            frame = reader.read(image).copy(Bitmap.Config.ARGB_8888, false)
-                        }
+                        decoder.frames(
+                            startUs = time * 1000,
+                            endUs = (time + 1) * 1000,
+                            onFrame = { image, _ ->
+                                frame = reader.read(image).copy(Bitmap.Config.ARGB_8888, false)
+                            }
+                        )
                         onFrame(
                             index,
                             time,
-                            checkNotNull(frame) { getString(R.string.video_unsupported) })
+                            checkNotNull(frame) { getString(R.string.video_unsupported) }
+                        )
                     }
                 }
             }
@@ -391,9 +510,20 @@ internal object FramesConverter {
         onProgress: (Float) -> Unit,
         onImage: suspend (Bitmap, Long) -> Unit
     ) {
-        val sheet = ContactSheet(info, params, extension = output.extension)
+        val sheet = ContactSheet(
+            info = info,
+            params = params,
+            extension = output.extension
+        )
         try {
-            contactSheetFrames(input, info, params, sheet.cellHeight, onProgress, sheet::draw)
+            contactSheetFrames(
+                input = input,
+                info = info,
+                params = params,
+                height = sheet.cellHeight,
+                onProgress = onProgress,
+                onFrame = sheet::draw
+            )
             onImage(sheet.bitmap, params.range.resolve(info).startMs)
         } finally {
             sheet.bitmap.recycle()
@@ -414,11 +544,12 @@ internal object FramesConverter {
             input = input,
             info = info,
             positions = List(count) { start + (end - start) * it / count },
-            height = minOf(height, info.height)
-        ) { index, time, frame ->
-            onFrame(index, time, frame)
-            onProgress((index + 1f) / count)
-        }
+            height = minOf(height, info.height),
+            onFrame = { index, time, frame ->
+                onFrame(index, time, frame)
+                onProgress((index + 1f) / count)
+            }
+        )
     }
 
     private suspend fun animation(
@@ -460,20 +591,42 @@ internal object FramesConverter {
                     info = info,
                     count = count.toInt(),
                     height = height,
-                    position = { start + it * 1000L / fps }
-                ) { _, _, frame ->
-                    writeFrame(frame)
-                }
+                    position = { start + it * 1000L / fps },
+                    onFrame = { _, _, frame ->
+                        writeFrame(frame)
+                    }
+                )
             }
 
-            MediaDecoder(input, video = true).use { decoder ->
-                FrameReader(decoder.format, info.rotation, width, height).use { reader ->
+            MediaDecoder(
+                input = input,
+                video = true
+            ).use { decoder ->
+                FrameReader(
+                    format = decoder.format,
+                    rotation = info.rotation,
+                    width = width,
+                    height = height
+                ).use { reader ->
                     var previous: Bitmap? = null
-                    decoder.frames(start * 1000, end * 1000, includePreroll = true) { image, time ->
-                        previous?.let { writeUntil(it, time) }
-                        if (index < count) previous = reader.read(image)
-                    }
-                    writeUntil(checkNotNull(previous), end * 1000)
+                    decoder.frames(
+                        startUs = start * 1000,
+                        endUs = end * 1000,
+                        includePreroll = true,
+                        onFrame = { image, time ->
+                            previous?.let {
+                                writeUntil(
+                                    frame = it,
+                                    untilUs = time
+                                )
+                            }
+                            if (index < count) previous = reader.read(image)
+                        }
+                    )
+                    writeUntil(
+                        frame = checkNotNull(previous),
+                        untilUs = end * 1000
+                    )
                 }
             }
         }
@@ -485,26 +638,40 @@ internal object FramesConverter {
                     .setQuality(params.quality)
                     .setSize(width, height)
                 check(encoder.start(stream))
-                frames { frame, duration -> check(encoder.setDelay(duration).addFrame(frame)) }
+                frames(
+                    write = { frame, duration ->
+                        check(encoder.setDelay(duration).addFrame(frame))
+                    }
+                )
                 check(encoder.finish())
             }
 
             AnimationFormat.Apng -> output.outputStream().buffered().use { stream ->
-                val encoder = ApngEncoder(stream, width, height, count.toInt()).apply {
+                val encoder = ApngEncoder(
+                    outputStream = stream,
+                    width = width,
+                    height = height,
+                    numberOfFrames = count.toInt()
+                ).apply {
                     setOptimiseApng(false)
                     setRepetitionCount(params.repeats)
                     setCompressionLevel((params.quality * 9f / 100).roundToInt())
                 }
-                frames { frame, duration -> encoder.writeFrame(frame, duration.toFloat()) }
+                frames(write = { frame, duration -> encoder.writeFrame(frame, duration.toFloat()) })
                 encoder.writeEnd()
             }
 
             AnimationFormat.Webp -> AnimatedWebpEncoder(
                 quality = params.quality,
                 loopCount = params.repeats
-            ).encodeTo(output, width, height) { write ->
-                frames { frame, duration -> write(frame, duration) }
-            }
+            ).encodeTo(
+                file = output,
+                width = width,
+                height = height,
+                writeFrames = { write ->
+                    frames(write = { frame, duration -> write(frame, duration) })
+                }
+            )
 
             AnimationFormat.Jxl -> JxlAnimatedEncoder(
                 width = width,
@@ -516,7 +683,7 @@ internal object FramesConverter {
                     JxlCompressionOption.LOSSLESS
                 } else JxlCompressionOption.LOSSY
             ).use { encoder ->
-                frames { frame, duration -> encoder.addFrame(frame, duration) }
+                frames(write = { frame, duration -> encoder.addFrame(frame, duration) })
                 output.writeBytes(encoder.encode())
             }
         }

@@ -73,18 +73,36 @@ class OverlayVideoToolComponent @AssistedInject internal constructor(
     fun updateAnimation(value: Boolean) {
         if (value == params.animation) return
         _filename.value = null
-        updateParams(params.copy(animation = value, video = null, info = null))
+        updateParams(
+            params.copy(
+                animation = value,
+                video = null,
+                info = null
+            )
+        )
     }
 
-    fun selectVideo(uri: Uri) = loadExtra {
-        val video = uri.toString()
-        val animation = params.animation
-        val source = videoManager.inspect(video, animation)
-        if (params.animation != animation) return@loadExtra
-        require(source.canPreview && !source.isImage) { getString(R.string.video_unsupported) }
-        _filename.value = withContext(ioDispatcher) { uri.filename() }
-        updateParams(params.copy(video = video, info = source, startMs = 0, durationMs = 0))
-    }
+    fun selectVideo(uri: Uri) = loadExtra(
+        block = {
+            val video = uri.toString()
+            val animation = params.animation
+            val source = videoManager.inspect(
+                uri = video,
+                animation = animation
+            )
+            if (params.animation != animation) return@loadExtra
+            require(source.canPreview && !source.isImage) { getString(R.string.video_unsupported) }
+            _filename.value = withContext(ioDispatcher) { uri.filename() }
+            updateParams(
+                params.copy(
+                    video = video,
+                    info = source,
+                    startMs = 0,
+                    durationMs = 0
+                )
+            )
+        }
+    )
 
     @AssistedFactory
     fun interface Factory {

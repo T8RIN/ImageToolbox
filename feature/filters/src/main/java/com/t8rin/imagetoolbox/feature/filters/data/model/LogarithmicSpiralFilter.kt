@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.LogarithmicSpiral.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.DISTORTION)
 internal class LogarithmicSpiralFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.LogarithmicSpiral {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.logarithmicSpiral
+), Filter.LogarithmicSpiral {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info =
@@ -43,13 +47,5 @@ internal class LogarithmicSpiralFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-            float r = max(length(p), 0.00001);
-            float angle = angleOf(p) / TAU;
-            vec2 uv = vec2(angle * count + log(r) * intensity, angle + log(r));
-            gl_FragColor = sampleInput(fract(uv));
-            return;
-        """.trimIndent()
     }
 }

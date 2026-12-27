@@ -103,7 +103,12 @@ fun MergeVideoToolContent(
                 width = params.width,
                 height = params.height,
                 onSizeChange = { width, height ->
-                    component.updateParams(params.copy(width = width, height = height))
+                    component.updateParams(
+                        params.copy(
+                            width = width,
+                            height = height
+                        )
+                    )
                 }
             )
             Column {

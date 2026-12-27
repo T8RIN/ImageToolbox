@@ -57,7 +57,10 @@ private const val SQUARE_GRID = """
     color = blockColor(point, size);
 """
 
-@VideoFilterDefinition(group = FilterGroups.PIXELATION, filter = Filter.CirclePixelation::class)
+@VideoFilterDefinition(
+    group = FilterGroups.PIXELATION,
+    filter = Filter.CirclePixelation::class
+)
 internal val CirclePixelationFilter = VideoShader(
     functions = PIXELATION_FUNCTIONS,
     body = """
@@ -68,7 +71,10 @@ internal val CirclePixelationFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.PIXELATION, filter = Filter.DiamondPixelation::class)
+@VideoFilterDefinition(
+    group = FilterGroups.PIXELATION,
+    filter = Filter.DiamondPixelation::class
+)
 internal val DiamondPixelationFilter = VideoShader(
     functions = PIXELATION_FUNCTIONS,
     body = """
@@ -77,7 +83,10 @@ internal val DiamondPixelationFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.PIXELATION, filter = Filter.CrossPixelation::class)
+@VideoFilterDefinition(
+    group = FilterGroups.PIXELATION,
+    filter = Filter.CrossPixelation::class
+)
 internal val CrossPixelationFilter = VideoShader(
     functions = PIXELATION_FUNCTIONS,
     body = """
@@ -86,7 +95,10 @@ internal val CrossPixelationFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.PIXELATION, filter = Filter.StaggeredPixelation::class)
+@VideoFilterDefinition(
+    group = FilterGroups.PIXELATION,
+    filter = Filter.StaggeredPixelation::class
+)
 internal val StaggeredPixelationFilter = VideoShader(
     functions = PIXELATION_FUNCTIONS,
     body = """
@@ -115,7 +127,10 @@ private const val ORBITAL = """
     overlayCell(color, point, CIRCLE, size, size * 0.6, size / 1.5, 1.0);
 """
 
-@VideoFilterDefinition(group = FilterGroups.PIXELATION, filter = Filter.OrbitalPixelation::class)
+@VideoFilterDefinition(
+    group = FilterGroups.PIXELATION,
+    filter = Filter.OrbitalPixelation::class
+)
 internal val OrbitalPixelationFilter = VideoShader(
     functions = PIXELATION_FUNCTIONS,
     body = ORBITAL
@@ -135,7 +150,10 @@ internal val RadialWeavePixelationFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.PIXELATION, filter = Filter.VortexPixelation::class)
+@VideoFilterDefinition(
+    group = FilterGroups.PIXELATION,
+    filter = Filter.VortexPixelation::class
+)
 internal val VortexPixelationFilter = VideoShader(
     functions = PIXELATION_FUNCTIONS,
     body = """
@@ -146,7 +164,10 @@ internal val VortexPixelationFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.PIXELATION, filter = Filter.MicroMacroPixelation::class)
+@VideoFilterDefinition(
+    group = FilterGroups.PIXELATION,
+    filter = Filter.MicroMacroPixelation::class
+)
 internal val MicroMacroPixelationFilter = VideoShader(
     functions = PIXELATION_FUNCTIONS,
     body = """
@@ -156,7 +177,10 @@ internal val MicroMacroPixelationFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.PIXELATION, filter = Filter.NucleusPixelation::class)
+@VideoFilterDefinition(
+    group = FilterGroups.PIXELATION,
+    filter = Filter.NucleusPixelation::class
+)
 internal val NucleusPixelationFilter = VideoShader(
     functions = PIXELATION_FUNCTIONS,
     body = """
@@ -169,7 +193,10 @@ internal val NucleusPixelationFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.PIXELATION, filter = Filter.PulseGridPixelation::class)
+@VideoFilterDefinition(
+    group = FilterGroups.PIXELATION,
+    filter = Filter.PulseGridPixelation::class
+)
 internal val PulseGridPixelationFilter = VideoShader(
     functions = PIXELATION_FUNCTIONS,
     body = """
@@ -181,7 +208,10 @@ internal val PulseGridPixelationFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.PIXELATION, filter = Filter.EnhancedPixelation::class)
+@VideoFilterDefinition(
+    group = FilterGroups.PIXELATION,
+    filter = Filter.EnhancedPixelation::class
+)
 internal val EnhancedPixelationFilter = VideoShader(
     functions = PIXELATION_FUNCTIONS,
     body = """

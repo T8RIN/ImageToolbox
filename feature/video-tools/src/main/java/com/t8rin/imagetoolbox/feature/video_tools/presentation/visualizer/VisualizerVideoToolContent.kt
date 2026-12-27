@@ -105,7 +105,10 @@ fun VisualizerVideoToolContent(
                         )
                     }
                 )
-                AnimatedVideoControls(visible = !classic, spacing = 0.dp) {
+                AnimatedVideoControls(
+                    visible = !classic,
+                    spacing = 0.dp
+                ) {
                     VideoIntSlider(
                         value = params.glow,
                         title = stringResource(R.string.glow),
@@ -138,7 +141,10 @@ fun VisualizerVideoToolContent(
                         onChange = { component.updateParams(params.copy(thickness = it)) }
                     )
                 }
-                AnimatedVideoControls(visible = !waveform, spacing = 4.dp) {
+                AnimatedVideoControls(
+                    visible = !waveform,
+                    spacing = 4.dp
+                ) {
                     VideoIntSlider(
                         value = params.bands,
                         title = stringResource(R.string.video_spectrum_bands),
@@ -166,7 +172,10 @@ fun VisualizerVideoToolContent(
                     allowAlpha = false,
                     modifier = Modifier.container(shape = ShapeDefaults.top)
                 )
-                AnimatedVideoControls(visible = !classic, spacing = 0.dp) {
+                AnimatedVideoControls(
+                    visible = !classic,
+                    spacing = 0.dp
+                ) {
                     ColorRowSelector(
                         value = Color(params.secondColor),
                         onValueChange = { component.updateParams(params.copy(secondColor = it.toArgb())) },
@@ -190,7 +199,12 @@ fun VisualizerVideoToolContent(
                 width = params.width,
                 height = params.height,
                 onSizeChange = { width, height ->
-                    component.updateParams(params.copy(width = width, height = height))
+                    component.updateParams(
+                        params.copy(
+                            width = width,
+                            height = height
+                        )
+                    )
                 }
             )
             VideoFpsSelector(

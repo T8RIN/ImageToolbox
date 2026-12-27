@@ -25,15 +25,24 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilt
 
 @VideoFilterDefinition(group = FilterGroups.COLOR)
 internal val ToneCurvesFilter = VideoEffect(
-    info = FilterInfo(R.string.tone_curves, R.string.filter_help_tone_curves)
+    info = FilterInfo(
+        title = R.string.tone_curves,
+        help = R.string.filter_help_tone_curves
+    )
 )
 
 @VideoFilterDefinition(group = FilterGroups.LUT)
 internal val CubeLutFilter = VideoEffect(
-    info = FilterInfo(R.string.cube_lut, R.string.video_filter_help_cube_lut)
+    info = FilterInfo(
+        title = R.string.cube_lut,
+        help = R.string.video_filter_help_cube_lut
+    )
 )
 
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val MotionHeatmapFilter = VideoEffect(
-    info = FilterInfo(R.string.video_heatmap, R.string.video_heatmap_sub)
+    info = FilterInfo(
+        title = R.string.video_heatmap,
+        help = R.string.video_heatmap_sub
+    )
 )

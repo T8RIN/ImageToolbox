@@ -26,37 +26,67 @@ import kotlin.math.log10
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-internal class SpectrumAnalyzer {
+internal class SpectrumAnalyzer(channelCount: Int) {
 
-    private val samples = FloatArray(SIZE)
+    private val samples = Array(channelCount) { FloatArray(SIZE) }
     private val real = FloatArray(SIZE)
     private val imaginary = FloatArray(SIZE)
     private var cursor = 0
 
-    fun append(sample: Float) {
-        samples[cursor] = sample
-        cursor = (cursor + 1) and (SIZE - 1)
+    fun append(channel: Int, sample: Float) {
+        samples[channel][cursor] = sample
+        if (channel == samples.lastIndex) cursor = (cursor + 1) and (SIZE - 1)
     }
 
-    fun reset() = samples.fill(0f)
+    fun reset() = samples.forEach { it.fill(0f) }
 
     fun write(spectrum: ByteArray, waveform: ByteArray, frame: Int) {
-        var peak = 0f
         val step = SIZE / WAVE_POINTS
-        for (index in samples.indices) {
-            val sample = samples[(cursor + index) and (SIZE - 1)]
-            real[reversed[index]] = sample * window[index]
-            if (abs(sample) > abs(peak)) peak = sample
-            if ((index + 1) % step == 0) {
-                waveform[frame * WAVE_POINTS + index / step] = (peak * 127).roundToInt().toByte()
-                peak = 0f
+        for (channel in samples.indices step 2) {
+            val left = samples[channel]
+            val right = samples.getOrNull(channel + 1)
+            var peak = 0f
+            for (index in left.indices) {
+                val position = (cursor + index) and (SIZE - 1)
+                val a = left[position]
+                val b = right?.get(position) ?: 0f
+                real[reversed[index]] = a * window[index]
+                imaginary[reversed[index]] = b * window[index]
+                if (abs(a) > abs(peak)) peak = a
+                if (abs(b) > abs(peak)) peak = b
+                if ((index + 1) % step == 0) {
+                    val offset = frame * WAVE_POINTS + index / step
+                    val value = (peak * 127).roundToInt()
+                    if (abs(value) > abs(waveform[offset].toInt())) waveform[offset] =
+                        value.toByte()
+                    peak = 0f
+                }
+            }
+
+            transform()
+            for (band in 0 until BANDS) {
+                var power = 0f
+                for (bin in bins[band] until bins[band + 1]) {
+                    val a = real[bin] + real[SIZE - bin]
+                    val b = imaginary[bin] - imaginary[SIZE - bin]
+                    val c = imaginary[bin] + imaginary[SIZE - bin]
+                    val d = real[bin] - real[SIZE - bin]
+                    power = maxOf(power, a * a + b * b, c * c + d * d)
+                }
+                val normalized = power * 4f / (SIZE * SIZE)
+                val level = if (normalized > 0f) 1 + log10(normalized) / 6f else 0f
+                val value = (level.coerceIn(0f, 1f) * 127).roundToInt().toByte()
+                val offset = frame * BANDS + band
+                spectrum[offset] = maxOf(spectrum[offset], value)
             }
         }
-        imaginary.fill(0f)
+    }
+
+    private fun transform() {
         var half = 1
         while (half < SIZE) {
             val stride = SIZE / (2 * half)
-            for (start in samples.indices step (2 * half)) {
+            for (start in real.indices step (2 * half)) {
                 for (j in 0 until half) {
                     val left = start + j
                     val right = left + half
@@ -71,16 +101,6 @@ internal class SpectrumAnalyzer {
                 }
             }
             half *= 2
-        }
-
-        for (band in 0 until BANDS) {
-            var power = 0f
-            for (bin in bins[band] until bins[band + 1]) {
-                power = maxOf(power, real[bin] * real[bin] + imaginary[bin] * imaginary[bin])
-            }
-            val normalized = power * 16f / (SIZE * SIZE)
-            val level = if (normalized > 0f) 1 + log10(normalized) / 6f else 0f
-            spectrum[frame * BANDS + band] = (level.coerceIn(0f, 1f) * 127).roundToInt().toByte()
         }
     }
 

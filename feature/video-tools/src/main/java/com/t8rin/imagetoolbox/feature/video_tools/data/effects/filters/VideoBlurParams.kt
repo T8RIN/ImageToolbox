@@ -21,6 +21,7 @@ import android.opengl.GLES20
 import com.t8rin.imagetoolbox.core.domain.utils.roundToNearestOdd
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.enums.BlurEdgeMode
+import com.t8rin.imagetoolbox.core.filters.domain.model.enums.TransferFunc
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
 import kotlin.math.PI
@@ -41,12 +42,22 @@ internal fun VideoGpuImageFilter.bindBlur(
         GLES20.glUniform1i(uniform("edgeMode"), mode.ordinal)
     }
 
-    fun kernel(radius: Float, sigma: Float) {
-        set("radius", radius)
-        set("decay", exp(-0.5f / (sigma * sigma)))
+    fun transfer(function: TransferFunc) {
+        GLES20.glUniform1i(uniform("transferFunction"), function.ordinal)
     }
 
-    if (layer.type.twoPass) {
+    fun kernel(radius: Float, sigma: Float) {
+        set(
+            name = "radius",
+            value = radius
+        )
+        set(
+            name = "decay",
+            value = exp(-0.5f / (sigma * sigma))
+        )
+    }
+
+    if (layer.type.multiPass) {
         GLES20.glUniform2f(
             uniform("stepSize"),
             if (vertical) 0f else 1f / outputWidth,
@@ -56,28 +67,87 @@ internal fun VideoGpuImageFilter.bindBlur(
 
     when (layer.type) {
         Type.GaussianBlur -> with(layer.parameters as Filter.GaussianBlur.Value) {
-            kernel(radius.toInt().toFloat(), sigma)
+            kernel(
+                radius = radius.toInt().toFloat(),
+                sigma = sigma
+            )
             edge(edgeMode)
         }
 
+        Type.Isophotes -> kernel(
+            radius = 3f * layer.detail,
+            sigma = layer.detail.coerceAtLeast(1).toFloat()
+        )
+
+        Type.LinearGaussianBlur -> with(layer.parameters as Filter.LinearGaussianBlur.Value) {
+            kernel(
+                radius = (kernelSize / 2).toFloat(),
+                sigma = sigma
+            )
+            edge(edgeMode)
+            transfer(transferFunction)
+        }
+
+        Type.LinearBoxBlur -> with(layer.parameters as Filter.LinearBoxBlur.Value) {
+            set(
+                name = "radius",
+                value = radius.toFloat()
+            )
+            transfer(transferFunction)
+        }
+
+        Type.LinearStackBlur -> with(layer.parameters as Filter.LinearStackBlur.Value) {
+            set(
+                name = "radius",
+                value = radius.toFloat()
+            )
+            transfer(transferFunction)
+        }
+
+        Type.NativeStackBlur -> set(
+            name = "radius",
+            value = (layer.parameters as Filter.NativeStackBlur.Value).radius
+        )
+
         Type.BoxBlur -> {
-            set("radius", layer.amount.toFloat())
-            set("decay", 1f)
+            set(
+                name = "radius",
+                value = layer.amount.toFloat()
+            )
+            set(
+                name = "decay",
+                value = 1f
+            )
         }
 
         Type.HighPass -> {
             val radius = layer.amount / 100f
-            kernel(radius.toInt().toFloat(), radius / 3f)
+            kernel(
+                radius = radius.toInt().toFloat(),
+                sigma = radius / 3f
+            )
         }
 
         Type.Glow, Type.Unsharp -> {
-            kernel(radius = 2f, sigma = if (layer.type == Type.Glow) 2f / 3f else 4f)
-            if (vertical) set("strength", layer.amount / 100f)
+            kernel(
+                radius = 2f,
+                sigma = if (layer.type == Type.Glow) 2f / 3f else 4f
+            )
+            if (vertical) set(
+                name = "strength",
+                value = layer.amount / 100f
+            )
         }
 
         Type.BilateralBlur -> with(layer.parameters as Filter.BilaterialBlur.Value) {
-            kernel(radius.toFloat(), spatialSigma)
-            set("rangeScale", -0.5f * 255f * 255f / (rangeSigma * rangeSigma))
+            kernel(
+                radius = radius.toFloat(),
+                sigma = spatialSigma
+            )
+            set(
+                name = "rangeScale",
+                value = -0.5f * 255f * 255f / (rangeSigma * rangeSigma)
+            )
             edge(edgeMode)
         }
 
@@ -89,19 +159,31 @@ internal fun VideoGpuImageFilter.bindBlur(
                 cos(radians).toFloat() / outputWidth,
                 if (isThumbnail) y else -y
             )
-            set("radius", (roundToNearestOdd(kernelSize.toFloat()) - 1f) / 2f)
+            set(
+                name = "radius",
+                value = (roundToNearestOdd(kernelSize.toFloat()) - 1f) / 2f
+            )
             edge(edgeMode)
         }
 
         Type.TiltShift -> with(layer.parameters as Filter.RadialTiltShift.Value) {
-            kernel(blurRadius.roundToInt().toFloat(), sigma)
+            kernel(
+                radius = blurRadius.roundToInt().toFloat(),
+                sigma = sigma
+            )
             center(anchorX, anchorY)
-            set("holeRadius", holeRadius)
+            set(
+                name = "holeRadius",
+                value = holeRadius
+            )
         }
 
         Type.ZoomBlur -> with(layer.parameters as Filter.ZoomBlur.Value) {
             center(blurCenterX, blurCenterY)
-            set("blurSize", blurSize)
+            set(
+                name = "blurSize",
+                value = blurSize
+            )
         }
 
         else -> error(layer.type)

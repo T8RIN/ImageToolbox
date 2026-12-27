@@ -49,11 +49,13 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.AudioFormat
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import android.util.Pair as AndroidPair
 
 internal fun Uri.audioDuration(): Long {
@@ -122,8 +124,18 @@ internal suspend fun extractPcm(
     onProgress: (Float) -> Unit
 ) {
     if (params.format == AudioFormat.Flac) {
-        FlacEncoder(output, currentCoroutineContext()).use { encoder ->
-            decodeAudio(input, params, durationMs, encoder::start, encoder::write, onProgress)
+        FlacEncoder(
+            file = output,
+            context = currentCoroutineContext()
+        ).use { encoder ->
+            decodeAudio(
+                input = input,
+                params = params,
+                durationMs = durationMs,
+                onFormat = encoder::start,
+                write = encoder::write,
+                onProgress = onProgress
+            )
             encoder.finish()
         }
     } else {
@@ -163,7 +175,10 @@ private suspend fun decodeAudio(
     write: (ByteBuffer) -> Unit,
     onProgress: (Float) -> Unit
 ) {
-    val effects = params.audioEffects(durationMs, params.sampleRate)
+    val effects = params.audioEffects(
+        durationMs = durationMs,
+        sampleRate = params.sampleRate
+    )
     val pipeline = AudioProcessingPipeline(ImmutableList.copyOf(effects))
     fun drain() {
         val buffer = pipeline.output
@@ -171,9 +186,11 @@ private suspend fun decodeAudio(
     }
 
     try {
-        decodePcm(
+        decodePcmToFile(
             input = input,
             track = params.track,
+            durationUs = durationMs * 1000,
+            onProgress = onProgress,
             onFormat = { sampleRate, channels ->
                 val format = pipeline.configure(
                     AudioProcessor.AudioFormat(sampleRate, channels, C.ENCODING_PCM_16BIT)
@@ -181,14 +198,13 @@ private suspend fun decodeAudio(
                 pipeline.flush(AudioProcessor.StreamMetadata.DEFAULT)
                 onFormat(format.sampleRate, format.channelCount)
             },
-            onBuffer = { buffer, ptsUs ->
+            write = { buffer ->
                 if (pipeline.isOperational) {
                     while (buffer.hasRemaining()) {
                         pipeline.queueInput(buffer)
                         drain()
                     }
                 } else write(buffer)
-                onProgress((ptsUs / (durationMs * 1000f)).coerceIn(0f, 1f))
             }
         )
 
@@ -201,6 +217,55 @@ private suspend fun decodeAudio(
     }
 }
 
+private suspend fun decodePcmToFile(
+    input: Uri,
+    track: Int,
+    durationUs: Long,
+    onProgress: (Float) -> Unit,
+    onFormat: (Int, Int) -> Unit,
+    write: (ByteBuffer) -> Unit
+) {
+    val context = currentCoroutineContext()
+    var sampleRate = 0
+    var frameBytes = 0
+    var position = 0L
+    val silence by lazy(LazyThreadSafetyMode.NONE) {
+        ByteBuffer.allocateDirect(4096 * frameBytes).order(ByteOrder.nativeOrder())
+    }
+    decodePcm(
+        input = input,
+        track = track,
+        endUs = durationUs,
+        onFormat = { rate, channels ->
+            if (sampleRate == 0) {
+                sampleRate = rate
+                frameBytes = channels * Short.SIZE_BYTES
+                onFormat(rate, channels)
+            } else {
+                require(rate == sampleRate && channels * Short.SIZE_BYTES == frameBytes) {
+                    getString(R.string.video_unsupported)
+                }
+            }
+        },
+        onBuffer = { buffer, timeUs ->
+            val start = (timeUs * sampleRate + 500_000) / 1_000_000
+            if (start - position > sampleRate / 1000) {
+                while (position < start) {
+                    context.ensureActive()
+                    val frames = minOf(start - position, silence.capacity().toLong() / frameBytes)
+                    silence.clear()
+                    silence.limit(frames.toInt() * frameBytes)
+                    write(silence)
+                    position += frames
+                }
+            }
+            position += buffer.remaining() / frameBytes
+            write(buffer)
+            onProgress(timeUs.toFloat() / durationUs)
+        }
+    )
+}
+
 internal suspend fun withAudio(
     input: Uri?,
     durationUs: Long,
@@ -210,58 +275,65 @@ internal suspend fun withAudio(
     block: suspend (VideoEncoder.Audio?) -> Unit
 ) = withContext(Dispatchers.IO) {
     if (input == null) return@withContext block(null)
-    withPcmFile { pcm ->
-        var rate = 0
-        var channels = 0
-        decodePcm(
-            input = input,
-            track = 0,
-            endUs = durationUs,
-            onFormat = { sampleRate, channelCount ->
-                rate = sampleRate
-                channels = channelCount
-            },
-            onBuffer = { buffer, ptsUs ->
-                if (pcm.filePointer == 0L && ptsUs > 0) {
-                    pcm.seek(ptsUs * rate / 1_000_000 * channels * Short.SIZE_BYTES)
+    withPcmFile(
+        block = { pcm ->
+            var rate = 0
+            var channels = 0
+            decodePcmToFile(
+                input = input,
+                track = 0,
+                durationUs = durationUs,
+                onProgress = onProgress,
+                onFormat = { sampleRate, channelCount ->
+                    rate = sampleRate
+                    channels = channelCount
+                },
+                write = { buffer ->
+                    while (buffer.hasRemaining()) pcm.channel.write(buffer)
                 }
-                while (buffer.hasRemaining()) pcm.channel.write(buffer)
-                onProgress((ptsUs.toFloat() / durationUs).coerceIn(0f, 1f))
-            }
-        )
-        check(rate > 0 && channels > 0)
-        val frameBytes = channels * Short.SIZE_BYTES
-        val length = ((durationUs * rate + 500_000) / 1_000_000).coerceAtLeast(1)
-        val offsets = offsetsUs.map { (it * rate + 500_000) / 1_000_000 }
-        pcm.setLength(length * frameBytes)
-        block(
-            VideoEncoder.Audio(rate, channels) { start, count, buffer ->
-                var position = start
-                val end = start + count
-                while (position < end) {
-                    val pass = offsets.indexOfLast { it <= position }
-                    val offset = position - offsets[pass]
-                    val limit = minOf(end, offsets.getOrNull(pass + 1) ?: end)
-                    if (offset >= length) {
-                        val silence = (limit - position).toInt() * channels
-                        buffer.limit(buffer.position() + silence * Short.SIZE_BYTES)
-                        repeat(silence) { buffer.putShort(0) }
-                        position = limit
-                        continue
+            )
+            check(rate > 0 && channels > 0)
+            val frameBytes = channels * Short.SIZE_BYTES
+            val length = ((durationUs * rate + 500_000) / 1_000_000).coerceAtLeast(1)
+            val offsets = offsetsUs.map { (it * rate + 500_000) / 1_000_000 }
+            pcm.setLength(length * frameBytes)
+            block(
+                VideoEncoder.Audio(
+                    sampleRate = rate,
+                    channels = channels,
+                    read = { start, count, buffer ->
+                        var position = start
+                        val end = start + count
+                        while (position < end) {
+                            val pass = offsets.indexOfLast { it <= position }
+                            val offset = position - offsets[pass]
+                            val limit = minOf(end, offsets.getOrNull(pass + 1) ?: end)
+                            if (offset >= length) {
+                                val silence = (limit - position).toInt() * channels
+                                buffer.limit(buffer.position() + silence * Short.SIZE_BYTES)
+                                repeat(silence) { buffer.putShort(0) }
+                                position = limit
+                                continue
+                            }
+                            val frames = minOf(limit - position, length - offset).toInt()
+                            val reversed = reverse(pass)
+                            val source = if (reversed) length - offset - frames else offset
+                            pcm.seek(source * frameBytes)
+                            val from = buffer.position()
+                            buffer.limit(from + frames * frameBytes)
+                            while (buffer.hasRemaining()) check(pcm.channel.read(buffer) > 0)
+                            if (reversed) buffer.reversePcm(
+                                from = from,
+                                frames = frames,
+                                frameBytes = frameBytes
+                            )
+                            position += frames
+                        }
                     }
-                    val frames = minOf(limit - position, length - offset).toInt()
-                    val reversed = reverse(pass)
-                    val source = if (reversed) length - offset - frames else offset
-                    pcm.seek(source * frameBytes)
-                    val from = buffer.position()
-                    buffer.limit(from + frames * frameBytes)
-                    while (buffer.hasRemaining()) check(pcm.channel.read(buffer) > 0)
-                    if (reversed) buffer.reversePcm(from, frames, frameBytes)
-                    position += frames
-                }
-            }
-        )
-    }
+                )
+            )
+        }
+    )
 }
 
 private inline fun withPcmFile(block: (RandomAccessFile) -> Unit) {

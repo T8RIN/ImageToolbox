@@ -29,6 +29,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.BaseGlShaderProgram
 import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
+import com.t8rin.imagetoolbox.core.filters.domain.model.params.GlitchParams
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterThumbnail
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.gpuEffect
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
@@ -45,120 +46,154 @@ class VideoFilterHistoryInstrumentedTest {
 
     @Test
     fun historyUsesPastFramesAndClearsOnSeek() {
-        render { input ->
-            val bright = GlUtil.createTexture(createBitmap(32, 32).apply { eraseColor(Color.rgb(200, 100, 180)) })
-            for (type in Type.entries.filter { it.needsHistory }) {
-                var layer = VideoFilter(type)
-                val effect = layer.gpuEffect { layer }
-                val program = effect.toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
-                try {
-                    program.configure(32, 32)
-                    program.drawFrame(input, 0)
-                    program.drawFrame(bright, 40_000)
-                    val displayed = red()
-                    program.drawFrame(bright, 40_000)
-                    assertEquals(type.name, displayed, red())
-                    when (type) {
-                        Type.Echo -> {
-                            assertEquals(88.0, red().toDouble(), 1.0)
-                            layer = layer.copy(amount = 25)
-                            program.drawFrame(bright, 40_000)
-                            assertEquals(160.0, red().toDouble(), 1.0)
+        render(
+            block = { input ->
+                val bright = GlUtil.createTexture(createBitmap(32, 32).apply {
+                    eraseColor(
+                        Color.rgb(
+                            200,
+                            100,
+                            180
+                        )
+                    )
+                })
+                for (type in Type.entries.filter { it.needsHistory }) {
+                    var layer = VideoFilter(type)
+                    val effect = layer.gpuEffect(at = { layer })
+                    val program =
+                        effect.toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
+                    try {
+                        program.configure(32, 32)
+                        program.drawFrame(input, 0)
+                        program.drawFrame(bright, 40_000)
+                        val displayed = red()
+                        program.drawFrame(bright, 40_000)
+                        assertEquals(type.name, displayed, red())
+                        when (type) {
+                            Type.Echo -> {
+                                assertEquals(88.0, red().toDouble(), 1.0)
+                                layer = layer.copy(amount = 25)
+                                program.drawFrame(bright, 40_000)
+                                assertEquals(160.0, red().toDouble(), 1.0)
+                            }
+
+                            Type.MotionDifference -> {
+                                assertEquals(255, red())
+                                layer = layer.copy(amount = 25)
+                                program.drawFrame(bright, 40_000)
+                                assertEquals(40.0, red().toDouble(), 1.0)
+                            }
+
+                            Type.Strobe -> {
+                                assertEquals(40, red())
+                                layer = layer.copy(amount = 30)
+                                program.drawFrame(bright, 40_000)
+                                assertEquals(200, red())
+                                program.drawFrame(input, 40_000)
+                                assertEquals(40, red())
+                                layer = layer.copy(amount = 8)
+                                program.drawFrame(bright, 124_999)
+                                assertEquals(40, red())
+                                program.drawFrame(bright, 125_000)
+                                assertEquals(200, red())
+                            }
+
+                            Type.MotionHeatmap -> {
+                                assertNotEquals(200, displayed)
+                                val ocean = VideoFilter.Heatmap(
+                                    opacity = 100,
+                                    palette = GradientPalette.Ocean
+                                )
+                                layer = layer.copy(heatmap = ocean)
+                                program.drawFrame(bright, 40_000)
+                                assertNotEquals(displayed, red())
+                                layer = layer.copy(heatmap = ocean.copy(opacity = 0))
+                                program.drawFrame(bright, 40_000)
+                                assertEquals(200, red())
+                                layer = layer.copy(heatmap = ocean)
+                            }
+
+                            Type.ChannelDelay -> {
+                                assertEquals(105.0, displayed.toDouble(), 1.0)
+                                layer = layer.copy(detail = 100)
+                                program.drawFrame(bright, 40_000)
+                                assertEquals(200, red())
+                            }
+
+                            Type.SlitScan -> {
+                                assertEquals(200, displayed)
+                                program.drawFrame(input, 1_000_000)
+                                assertEquals(200, red())
+                            }
+
+                            Type.ZoomFeedback -> assertEquals(78.0, displayed.toDouble(), 1.0)
+                            Type.SpinFeedback -> assertEquals(85.0, displayed.toDouble(), 1.0)
+                            Type.ShadowTrails -> assertEquals(53.0, displayed.toDouble(), 1.0)
+                            Type.RollingShutter -> assertEquals(120.0, displayed.toDouble(), 3.0)
+                            Type.MotionContour, Type.MotionSmear,
+                            Type.Deinterlace, Type.TemporalDenoise -> assertEquals(200, displayed)
+
+                            Type.MotionTrails -> {
+                                program.drawFrame(input, 80_000)
+                                assertEquals(156.0, red().toDouble(), 1.0)
+                            }
+
+                            else -> error(type.name)
                         }
-
-                        Type.MotionDifference -> {
-                            assertEquals(255, red())
-                            layer = layer.copy(amount = 25)
-                            program.drawFrame(bright, 40_000)
-                            assertEquals(40.0, red().toDouble(), 1.0)
-                        }
-
-                        Type.Strobe -> {
-                            assertEquals(40, red())
-                            layer = layer.copy(amount = 30)
-                            program.drawFrame(bright, 40_000)
-                            assertEquals(200, red())
-                            program.drawFrame(input, 40_000)
-                            assertEquals(40, red())
-                            layer = layer.copy(amount = 8)
-                            program.drawFrame(bright, 124_999)
-                            assertEquals(40, red())
-                            program.drawFrame(bright, 125_000)
-                            assertEquals(200, red())
-                        }
-
-                        Type.MotionHeatmap -> {
-                            assertNotEquals(200, displayed)
-                            val ocean = VideoFilter.Heatmap(opacity = 100, palette = GradientPalette.Ocean)
-                            layer = layer.copy(heatmap = ocean)
-                            program.drawFrame(bright, 40_000)
-                            assertNotEquals(displayed, red())
-                            layer = layer.copy(heatmap = ocean.copy(opacity = 0))
-                            program.drawFrame(bright, 40_000)
-                            assertEquals(200, red())
-                            layer = layer.copy(heatmap = ocean)
-                        }
-
-                        Type.ChannelDelay -> {
-                            assertEquals(105.0, displayed.toDouble(), 1.0)
-                            layer = layer.copy(detail = 100)
-                            program.drawFrame(bright, 40_000)
-                            assertEquals(200, red())
-                        }
-
-                        Type.SlitScan -> {
-                            assertEquals(200, displayed)
-                            program.drawFrame(input, 1_000_000)
-                            assertEquals(200, red())
-                        }
-
-                        Type.ZoomFeedback -> assertEquals(78.0, displayed.toDouble(), 1.0)
-                        Type.SpinFeedback -> assertEquals(85.0, displayed.toDouble(), 1.0)
-                        Type.ShadowTrails -> assertEquals(53.0, displayed.toDouble(), 1.0)
-                        Type.RollingShutter -> assertEquals(120.0, displayed.toDouble(), 3.0)
-                        Type.MotionContour, Type.MotionSmear,
-                        Type.Deinterlace, Type.TemporalDenoise -> assertEquals(200, displayed)
-
-                        Type.MotionTrails -> {
-                            program.drawFrame(input, 80_000)
-                            assertEquals(156.0, red().toDouble(), 1.0)
-                        }
-
-                        else -> error(type.name)
+                        program.flush()
+                        program.drawFrame(input, 0)
+                        assertEquals(type.name, if (type == Type.MotionDifference) 0 else 40, red())
+                    } finally {
+                        program.release()
                     }
-                    program.flush()
-                    program.drawFrame(input, 0)
-                    assertEquals(type.name, if (type == Type.MotionDifference) 0 else 40, red())
-                } finally {
-                    program.release()
                 }
+                GlUtil.deleteTexture(bright)
             }
-            GlUtil.deleteTexture(bright)
-        }
+        )
     }
 
     @Test
     fun contourAndSmearOnlyAffectMovingEdges() {
         val bright = IntArray(32 * 32) { 250 }
         val edge = IntArray(bright.size) { if (it % 32 < 16) 40 else 160 }
-        render { input ->
-            for (type in listOf(Type.MotionContour, Type.MotionSmear)) {
-                val layer = VideoFilter(type)
-                for (effect in listOf(layer.gpuEffect(), layer.gpuEffect { layer })) {
-                    effect.withProgram {
-                        drawPattern(input, bright, 0)
-                        val moving = drawPattern(input, edge, 40_000)
-                        assertEquals(type.name, edge[24], moving[24])
-                        if (type == Type.MotionContour) {
-                            assertTrue(moving[16] > edge[16])
-                        } else {
-                            assertTrue(moving[16] < edge[16])
-                        }
-                        assertArrayEquals(type.name, edge, drawPattern(input, edge, 80_000))
+        render(
+            block = { input ->
+                for (type in listOf(Type.MotionContour, Type.MotionSmear)) {
+                    val layer = VideoFilter(type)
+                    for (effect in listOf(layer.gpuEffect(), layer.gpuEffect(at = { layer }))) {
+                        effect.withProgram(
+                            block = {
+                                drawPattern(
+                                    input = input,
+                                    frame = bright,
+                                    timeUs = 0
+                                )
+                                val moving = drawPattern(
+                                    input = input,
+                                    frame = edge,
+                                    timeUs = 40_000
+                                )
+                                assertEquals(type.name, edge[24], moving[24])
+                                if (type == Type.MotionContour) {
+                                    assertTrue(moving[16] > edge[16])
+                                } else {
+                                    assertTrue(moving[16] < edge[16])
+                                }
+                                assertArrayEquals(
+                                    type.name,
+                                    edge,
+                                    drawPattern(
+                                        input = input,
+                                        frame = edge,
+                                        timeUs = 80_000
+                                    )
+                                )
+                            }
+                        )
                     }
                 }
             }
-        }
+        )
     }
 
     @Test
@@ -166,42 +201,113 @@ class VideoFilterHistoryInstrumentedTest {
         val first = IntArray(32 * 32) { 40 }
         val displayed = IntArray(first.size) { if (it % 32 < 16) 200 else 40 }
         val queued = IntArray(first.size) { 200 }
-        render { input ->
-            for (type in listOf(Type.MotionHeatmap, Type.Echo)) {
-                var layer = VideoFilter(type)
-                var showOriginal = false
-                val program = layer.gpuEffect { layer.takeUnless { showOriginal } }
-                    .toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
-                try {
-                    program.configure(32, 32)
-                    program.drawPattern(input, first, 0)
-                    val current = program.drawPattern(input, displayed, 40_000)
-                    val next = program.drawPattern(input, queued, 80_000)
-                    assertNotEquals(type.name, displayed[8], current[8])
-                    assertNotEquals(type.name, queued[8], next[8])
+        render(
+            block = { input ->
+                for (type in listOf(Type.MotionHeatmap, Type.Echo)) {
+                    var layer = VideoFilter(type)
+                    var showOriginal = false
+                    val program = layer.gpuEffect(at = { layer.takeUnless { showOriginal } })
+                        .toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
+                    try {
+                        program.configure(32, 32)
+                        program.drawPattern(
+                            input = input,
+                            frame = first,
+                            timeUs = 0
+                        )
+                        val current = program.drawPattern(
+                            input = input,
+                            frame = displayed,
+                            timeUs = 40_000
+                        )
+                        val next = program.drawPattern(
+                            input = input,
+                            frame = queued,
+                            timeUs = 80_000
+                        )
+                        assertNotEquals(type.name, displayed[8], current[8])
+                        assertNotEquals(type.name, queued[8], next[8])
 
-                    showOriginal = true
-                    assertArrayEquals(displayed, program.drawPattern(input, displayed, 40_000))
-                    assertArrayEquals(queued, program.drawPattern(input, queued, 80_000))
-                    showOriginal = false
-                    assertArrayEquals(type.name, current, program.drawPattern(input, displayed, 40_000))
-                    assertArrayEquals(type.name, next, program.drawPattern(input, queued, 80_000))
+                        showOriginal = true
+                        assertArrayEquals(
+                            displayed,
+                            program.drawPattern(
+                                input = input,
+                                frame = displayed,
+                                timeUs = 40_000
+                            )
+                        )
+                        assertArrayEquals(
+                            queued,
+                            program.drawPattern(
+                                input = input,
+                                frame = queued,
+                                timeUs = 80_000
+                            )
+                        )
+                        showOriginal = false
+                        assertArrayEquals(
+                            type.name,
+                            current,
+                            program.drawPattern(
+                                input = input,
+                                frame = displayed,
+                                timeUs = 40_000
+                            )
+                        )
+                        assertArrayEquals(
+                            type.name,
+                            next,
+                            program.drawPattern(
+                                input = input,
+                                frame = queued,
+                                timeUs = 80_000
+                            )
+                        )
 
-                    if (type == Type.MotionHeatmap) {
-                        layer = layer.copy(heatmap = VideoFilter.Heatmap(palette = GradientPalette.Ocean))
-                        val recolored = program.drawPattern(input, displayed, 40_000)
-                        val recoloredNext = program.drawPattern(input, queued, 80_000)
-                        assertNotEquals(current[8], recolored[8])
-                        program.flush()
-                        program.drawPattern(input, first, 0)
-                        assertArrayEquals(recolored, program.drawPattern(input, displayed, 40_000))
-                        assertArrayEquals(recoloredNext, program.drawPattern(input, queued, 80_000))
+                        if (type == Type.MotionHeatmap) {
+                            layer =
+                                layer.copy(heatmap = VideoFilter.Heatmap(palette = GradientPalette.Ocean))
+                            val recolored = program.drawPattern(
+                                input = input,
+                                frame = displayed,
+                                timeUs = 40_000
+                            )
+                            val recoloredNext = program.drawPattern(
+                                input = input,
+                                frame = queued,
+                                timeUs = 80_000
+                            )
+                            assertNotEquals(current[8], recolored[8])
+                            program.flush()
+                            program.drawPattern(
+                                input = input,
+                                frame = first,
+                                timeUs = 0
+                            )
+                            assertArrayEquals(
+                                recolored,
+                                program.drawPattern(
+                                    input = input,
+                                    frame = displayed,
+                                    timeUs = 40_000
+                                )
+                            )
+                            assertArrayEquals(
+                                recoloredNext,
+                                program.drawPattern(
+                                    input = input,
+                                    frame = queued,
+                                    timeUs = 80_000
+                                )
+                            )
+                        }
+                    } finally {
+                        program.release()
                     }
-                } finally {
-                    program.release()
                 }
             }
-        }
+        )
     }
 
     @Test
@@ -216,37 +322,168 @@ class VideoFilterHistoryInstrumentedTest {
             }
         }
         val filter = VideoFilter(Type.MotionDifference)
-        val size = IntegerSize(32, 32)
-        val motion = VideoFilterThumbnail(filter, previous).transform(current, size)
+        val thumbnail = VideoFilterThumbnail(filter)
+        val motion = thumbnail.render(
+            input = current,
+            previous = previous
+        )
         assertEquals(40.0, Color.red(motion[8, 8]).toDouble(), 1.0)
         assertEquals(0, Color.red(motion[24, 24]))
-        val still = VideoFilterThumbnail(filter, null).transform(current, size)
+        val still = thumbnail.render(
+            input = current,
+            previous = null
+        )
         assertEquals(Color.rgb(140, 30, 40), still[24, 24])
         assertEquals(Color.rgb(40, 30, 40), previous[8, 8])
+    }
+
+    @Test
+    fun deinterlaceThumbnailKeepsTheSelectedFieldFromTheTop() = runBlocking(Dispatchers.IO) {
+        fun bar(x: Int, field: Int) = if (x - 12 * field in 2..17) Color.WHITE else Color.BLACK
+        val source = createBitmap(32, 32)
+        for (y in 0 until 32) {
+            for (x in 0 until 32) source[x, y] = bar(
+                x = x,
+                field = y % 2
+            )
+        }
+        for (field in 0..1) {
+            val layer = VideoFilter(
+                type = Type.Deinterlace,
+                detail = field
+            )
+            val thumbnail = VideoFilterThumbnail(layer).transform(
+                input = source,
+                size = IntegerSize(
+                    width = 32,
+                    height = 32
+                )
+            )
+            for (y in 0 until 32) {
+                for (x in 0 until 32) assertEquals(
+                    bar(
+                        x = x,
+                        field = field
+                    ),
+                    thumbnail[x, y]
+                )
+            }
+        }
+    }
+
+    @Test
+    fun glitchThumbnailAndFirstFrameShiftTheSameRows() {
+        val filter = VideoFilter(
+            type = Type.Glitch,
+            parameters = GlitchParams(
+                amount = 100f,
+                repeatCount = 20f,
+                seed = 15f
+            )
+        )
+        val ramp = IntArray(32 * 32) { it % 32 * 7 }
+        val image = createBitmap(32, 32)
+        for (y in 0 until image.height) {
+            for (x in 0 until image.width) {
+                val value = ramp[x]
+                image[x, y] = Color.rgb(value, value, value)
+            }
+        }
+        val thumbnail = VideoFilterThumbnail(filter).render(
+            input = image,
+            previous = null
+        )
+        render(
+            block = { input ->
+                val first = filter.applyTo(
+                    input = input,
+                    pattern = ramp
+                )
+                for (y in 0 until image.height) {
+                    val red = Color.red(thumbnail[8, y])
+                    assertEquals(red.toDouble(), first[(31 - y) * 32 + 8].toDouble(), 1.0)
+                }
+                assertTrue(first.indices.any { first[it] != ramp[it] })
+            }
+        )
+    }
+
+    @Test
+    fun temporalPreviewsUseTheSelectedImageAndPreserveItsPixels() = runBlocking(Dispatchers.IO) {
+        val image = createBitmap(96, 96).apply {
+            eraseColor(Color.BLACK)
+            for (y in 0 until height) {
+                for (x in 48 until width) this[x, y] = Color.WHITE
+            }
+        }
+        val size = IntegerSize(
+            width = image.width,
+            height = image.height
+        )
+        val difference = VideoFilterThumbnail(VideoFilter(Type.MotionDifference)).transform(
+            input = image,
+            size = size
+        )
+        assertEquals(Color.BLACK, difference[24, 48])
+        assertEquals(Color.WHITE, difference[48, 48])
+        assertEquals(Color.BLACK, difference[72, 48])
+
+        val thumbnail = VideoFilterThumbnail(VideoFilter(Type.MotionHeatmap))
+        val still = thumbnail.render(
+            input = image,
+            previous = image
+        )
+        assertTrue(still.sameAs(image))
+        val heat = thumbnail.transform(
+            input = image,
+            size = size
+        )
+        assertEquals(Color.BLACK, heat[24, 48])
+        assertNotEquals(Color.WHITE, heat[48, 48])
+        assertEquals(Color.WHITE, heat[72, 48])
+        assertEquals(Color.BLACK, image[47, 48])
+        assertEquals(Color.WHITE, image[48, 48])
     }
 
     @Test
     fun heatmapDistinguishesModerateAndStrongMotionInPreviewAndExport() {
         val layer = VideoFilter(
             type = Type.MotionHeatmap,
-            heatmap = VideoFilter.Heatmap(opacity = 100, palette = GradientPalette.Ocean)
+            heatmap = VideoFilter.Heatmap(
+                opacity = 100,
+                palette = GradientPalette.Ocean
+            )
         )
         val first = IntArray(32 * 32) { 40 }
         val second = IntArray(first.size) { if (it % 32 < 16) 80 else 220 }
-        render { input ->
-            for (effect in listOf(layer.gpuEffect(), layer.gpuEffect { layer })) {
-                val program = effect.toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
-                try {
-                    program.configure(32, 32)
-                    assertArrayEquals(first, program.drawPattern(input, first, 0))
-                    val heat = program.drawPattern(input, second, 40_000)
-                    assertTrue(heat[8] + 30 < heat[24])
-                    assertNotEquals(second[8], heat[8])
-                } finally {
-                    program.release()
+        render(
+            block = { input ->
+                for (effect in listOf(layer.gpuEffect(), layer.gpuEffect(at = { layer }))) {
+                    val program =
+                        effect.toGlShaderProgram(videoTestContext, false) as BaseGlShaderProgram
+                    try {
+                        program.configure(32, 32)
+                        assertArrayEquals(
+                            first,
+                            program.drawPattern(
+                                input = input,
+                                frame = first,
+                                timeUs = 0
+                            )
+                        )
+                        val heat = program.drawPattern(
+                            input = input,
+                            frame = second,
+                            timeUs = 40_000
+                        )
+                        assertTrue(heat[8] + 30 < heat[24])
+                        assertNotEquals(second[8], heat[8])
+                    } finally {
+                        program.release()
+                    }
                 }
             }
-        }
+        )
     }
 
     @Test
@@ -258,11 +495,16 @@ class VideoFilterHistoryInstrumentedTest {
                 previous[x, y] = if (y < 16) Color.WHITE else current[x, y]
             }
         }
-        val size = IntegerSize(32, 32)
         val filter = VideoFilter(Type.MotionHeatmap)
         val ocean = filter.copy(heatmap = VideoFilter.Heatmap(palette = GradientPalette.Ocean))
-        val heat = VideoFilterThumbnail(filter, previous).transform(current, size)
-        val blue = VideoFilterThumbnail(ocean, previous).transform(current, size)
+        val heat = VideoFilterThumbnail(filter).render(
+            input = current,
+            previous = previous
+        )
+        val blue = VideoFilterThumbnail(ocean).render(
+            input = current,
+            previous = previous
+        )
         assertNotEquals(current[8, 8], heat[8, 8])
         assertNotEquals(heat[8, 8], blue[8, 8])
         assertEquals(current[8, 24], heat[8, 24])

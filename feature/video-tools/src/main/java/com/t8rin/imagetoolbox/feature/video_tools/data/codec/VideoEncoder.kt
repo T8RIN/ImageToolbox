@@ -24,11 +24,13 @@ import android.media.MediaCodec
 import android.media.MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible
 import android.media.MediaCodecInfo.CodecProfileLevel.AACObjectLC
 import android.media.MediaFormat
+import android.os.Build
 import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.util.MediaFormatUtil
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.container.Mp4OrientationData
+import androidx.media3.extractor.AacUtil
 import androidx.media3.muxer.BufferInfo
 import androidx.media3.muxer.Mp4Muxer
 import androidx.media3.muxer.MuxerUtil
@@ -67,7 +69,8 @@ internal class VideoEncoder(
 
     private val frameSize = width * height * 3 / 2
     private val videoTrack = Track(
-        MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height).apply {
+        format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height)
+            .apply {
             setInteger(MediaFormat.KEY_COLOR_FORMAT, COLOR_FormatYUV420Flexible)
             setInteger(MediaFormat.KEY_FRAME_RATE, frameRate)
             setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
@@ -91,7 +94,7 @@ internal class VideoEncoder(
 
     private val audioTrack = audio?.let {
         Track(
-            MediaFormat.createAudioFormat(
+            format = MediaFormat.createAudioFormat(
                 MediaFormat.MIMETYPE_AUDIO_AAC,
                 it.sampleRate,
                 it.channels
@@ -107,10 +110,13 @@ internal class VideoEncoder(
         ptsUs: Long,
         draw: (Image) -> Unit
     ) {
-        videoTrack.queue(ptsUs) { codec, index ->
-            draw(checkNotNull(codec.getInputImage(index)))
-            frameSize
-        }
+        videoTrack.queue(
+            ptsUs = ptsUs,
+            fill = { codec, index ->
+                draw(checkNotNull(codec.getInputImage(index)))
+                frameSize
+            }
+        )
         writeAudioUntil(ptsUs)
     }
 
@@ -120,15 +126,20 @@ internal class VideoEncoder(
         val frameBytes = source.channels * Short.SIZE_BYTES
         val target = (timeUs * source.sampleRate + 500_000) / 1_000_000
         while (audioFrames < target) {
-            track.queue(audioFrames * 1_000_000 / source.sampleRate) { codec, index ->
-                val buffer = checkNotNull(codec.getInputBuffer(index))
-                val count =
-                    minOf(target - audioFrames, buffer.remaining().toLong() / frameBytes).toInt()
-                check(count > 0)
-                source.read(audioFrames, count, buffer)
-                audioFrames += count
-                count * frameBytes
-            }
+            track.queue(
+                ptsUs = audioFrames * 1_000_000 / source.sampleRate,
+                fill = { codec, index ->
+                    val buffer = checkNotNull(codec.getInputBuffer(index))
+                    val count = minOf(
+                        target - audioFrames,
+                        buffer.remaining().toLong() / frameBytes
+                    ).toInt()
+                    check(count > 0)
+                    source.read(audioFrames, count, buffer)
+                    audioFrames += count
+                    count * frameBytes
+                }
+            )
         }
     }
 
@@ -149,8 +160,8 @@ internal class VideoEncoder(
     private inner class Track(
         format: MediaFormat
     ) : AutoCloseable {
+        private val video = MediaFormatUtil.isVideoFormat(format)
         private val codec = lazy(LazyThreadSafetyMode.NONE) {
-            val video = MediaFormatUtil.isVideoFormat(format)
             val encoder = if (video) {
                 format.createVideoEncoder()
             } else MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
@@ -172,6 +183,7 @@ internal class VideoEncoder(
 
         private val info = MediaCodec.BufferInfo()
         private var track = -1
+        private var delayUs = if (video) 0L else C.TIME_UNSET
 
         suspend fun queue(
             ptsUs: Long,
@@ -186,7 +198,10 @@ internal class VideoEncoder(
                     val flags = if (fill == null) MediaCodec.BUFFER_FLAG_END_OF_STREAM else 0
                     encoder.queueInputBuffer(index, 0, size, ptsUs, flags)
                 }
-                drain(encoder, if (index >= 0 && fill == null) ptsUs else null)
+                drain(
+                    encoder = encoder,
+                    endUs = if (index >= 0 && fill == null) ptsUs else null
+                )
                 if (index >= 0) return
             }
         }
@@ -207,16 +222,11 @@ internal class VideoEncoder(
 
                     index >= 0 -> {
                         try {
-                            val config = info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0
-                            if (!config && info.size > 0 && info.presentationTimeUs >= 0 &&
-                                (endUs == null || info.presentationTimeUs < endUs)
-                            ) {
-                                muxer.writeSampleData(
-                                    track,
-                                    checkNotNull(encoder.getOutputBuffer(index)),
-                                    MuxerUtil.getMuxerBufferInfoFromMediaCodecBufferInfo(info)
-                                )
-                            }
+                            writeSample(
+                                encoder = encoder,
+                                index = index,
+                                endUs = endUs
+                            )
                         } finally {
                             encoder.releaseOutputBuffer(index, false)
                         }
@@ -226,6 +236,25 @@ internal class VideoEncoder(
                     endUs == null -> return
                 }
             }
+        }
+
+        private fun writeSample(
+            encoder: MediaCodec,
+            index: Int,
+            endUs: Long?
+        ) {
+            if (info.size <= 0 || info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) return
+            if (video && info.presentationTimeUs < 0) return
+            if (delayUs == C.TIME_UNSET) {
+                delayUs = if (info.presentationTimeUs < 0) 0L else encoder.aacDelayUs()
+            }
+            info.presentationTimeUs -= delayUs
+            if (endUs != null && info.presentationTimeUs >= endUs) return
+            muxer.writeSampleData(
+                track,
+                checkNotNull(encoder.getOutputBuffer(index)),
+                MuxerUtil.getMuxerBufferInfoFromMediaCodecBufferInfo(info)
+            )
         }
 
         suspend fun finish(durationUs: Long) {
@@ -241,6 +270,19 @@ internal class VideoEncoder(
             if (codec.isInitialized()) codec.value.release()
         }
     }
+}
+
+private fun MediaCodec.aacDelayUs(): Long {
+    val format = outputFormat
+    val samples = when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+                format.containsKey(MediaFormat.KEY_ENCODER_DELAY) ->
+            format.getInteger(MediaFormat.KEY_ENCODER_DELAY)
+
+        name == "c2.android.aac.encoder" -> 2 * AacUtil.AAC_LC_AUDIO_SAMPLE_COUNT
+        else -> 0
+    }
+    return samples * C.MICROS_PER_SECOND / format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
 }
 
 private fun MediaFormat.createVideoEncoder(): MediaCodec {

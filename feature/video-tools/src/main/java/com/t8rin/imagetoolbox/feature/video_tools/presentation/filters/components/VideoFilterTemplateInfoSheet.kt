@@ -23,7 +23,6 @@ import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterTemplateInfoSheetContent
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.canExportTemplate
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.layer
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
 
 @Composable
@@ -57,12 +56,7 @@ internal fun VideoFilterTemplateInfoSheet(
         onRemoveTemplateFilter = { onDelete() },
         onShareFile = { component.shareTemplates(mapOf(template.name to layers)) },
         onRequestTemplateFilename = component::templateFilename,
-        onRequestFilterMapping = {
-            component.filterToTransformation(
-                layer = it.layer,
-                previous = null
-            )
-        },
+        onRequestFilterMapping = component::filterToTransformation,
         onEdit = {
             onDismiss()
             onEdit()

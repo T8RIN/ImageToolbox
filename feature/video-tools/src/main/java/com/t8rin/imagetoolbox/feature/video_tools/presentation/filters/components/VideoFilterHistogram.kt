@@ -87,7 +87,10 @@ internal fun CaptureHistogramFrame(
                 else Triple(playback.positionMs, filters, generation)
             }.filterNotNull().conflate().collect {
                 delay(250)
-                playback.surface?.filterFrame(playback.ratio, 192)?.let(onFrame)
+                playback.surface?.filterFrame(
+                    ratio = playback.ratio,
+                    size = 192
+                )?.let(onFrame)
             }
         }
     }
@@ -104,7 +107,10 @@ internal fun VideoFilterHistogram(bitmap: Bitmap?) {
                     HistogramChart(
                         model = bitmap,
                         modifier = Modifier
-                            .size(width = 100.dp, height = 65.dp)
+                            .size(
+                                width = 100.dp,
+                                height = 65.dp
+                            )
                             .background(MaterialTheme.colorScheme.background)
                     )
                 } else {

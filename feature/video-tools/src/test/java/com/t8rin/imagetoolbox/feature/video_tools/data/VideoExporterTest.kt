@@ -50,19 +50,70 @@ class VideoExporterTest {
     @Test
     fun motionCoverBoundsPreservePanoramasWithoutUpscalingSmallPhotos() {
         val budget = 8L * 1000 * 1000
-        val bounds = IntegerSize(2000, 2000)
-        assertEquals(bounds, IntegerSize(4000, 1000).motionCoverSize(budget))
-        assertEquals(bounds, IntegerSize(1000, 4000).motionCoverSize(budget))
-        assertEquals(IntegerSize(640, 640), IntegerSize(640, 480).motionCoverSize(budget))
-        assertEquals(IntegerSize(1000, 1000), null.motionCoverSize(budget))
-        assertEquals(IntegerSize(4096, 4096), IntegerSize(12000, 120).motionCoverSize(budget))
+        val bounds = IntegerSize(
+            width = 2000,
+            height = 2000
+        )
+        assertEquals(
+            bounds,
+            IntegerSize(
+                width = 4000,
+                height = 1000
+            ).motionCoverSize(budget)
+        )
+        assertEquals(
+            bounds,
+            IntegerSize(
+                width = 1000,
+                height = 4000
+            ).motionCoverSize(budget)
+        )
+        assertEquals(
+            IntegerSize(
+                width = 640,
+                height = 640
+            ),
+            IntegerSize(
+                width = 640,
+                height = 480
+            ).motionCoverSize(budget)
+        )
+        assertEquals(
+            IntegerSize(
+                width = 1000,
+                height = 1000
+            ),
+            null.motionCoverSize(budget)
+        )
+        assertEquals(
+            IntegerSize(
+                width = 4096,
+                height = 4096
+            ),
+            IntegerSize(
+                width = 12000,
+                height = 120
+            ).motionCoverSize(budget)
+        )
     }
 
     @Test
     fun trimKeepsBothSidesOfRemovedSectionAndSkipsEmptySegments() {
-        val trim = VideoParams.Trim(range = VideoRange(2_000, 4_000), remove = true)
+        val trim = VideoParams.Trim(
+            range = VideoRange(
+                startMs = 2_000,
+                endMs = 4_000
+            ),
+            remove = true
+        )
         assertEquals(
-            listOf(VideoRange(0, 2_000), VideoRange(4_000)),
+            listOf(
+                VideoRange(
+                    startMs = 0,
+                    endMs = 2_000
+                ),
+                VideoRange(4_000)
+            ),
             trim.ranges(info.durationMs)
         )
         assertEquals(
@@ -70,7 +121,12 @@ class VideoExporterTest {
             trim.copy(range = VideoRange(endMs = 4_000)).ranges(info.durationMs)
         )
         assertEquals(
-            listOf(VideoRange(0, 2_000)),
+            listOf(
+                VideoRange(
+                    startMs = 0,
+                    endMs = 2_000
+                )
+            ),
             trim.copy(range = VideoRange(startMs = 2_000)).ranges(info.durationMs)
         )
     }
@@ -83,12 +139,45 @@ class VideoExporterTest {
     @Test
     fun overlappingTrimIntervalsAreMergedBeforeKeepingOrRemoving() {
         val trim = VideoParams.Trim(
-            range = VideoRange(3000, 5000),
-            intervals = listOf(VideoRange(6000, 8000), VideoRange(1000, 4000))
+            range = VideoRange(
+                startMs = 3000,
+                endMs = 5000
+            ),
+            intervals = listOf(
+                VideoRange(
+                    startMs = 6000,
+                    endMs = 8000
+                ),
+                VideoRange(
+                    startMs = 1000,
+                    endMs = 4000
+                )
+            )
         )
-        assertEquals(listOf(VideoRange(1000, 5000), VideoRange(6000, 8000)), trim.ranges(8000))
         assertEquals(
-            listOf(VideoRange(0, 1000), VideoRange(5000, 6000)),
+            listOf(
+                VideoRange(
+                    startMs = 1000,
+                    endMs = 5000
+                ),
+                VideoRange(
+                    startMs = 6000,
+                    endMs = 8000
+                )
+            ),
+            trim.ranges(8000)
+        )
+        assertEquals(
+            listOf(
+                VideoRange(
+                    startMs = 0,
+                    endMs = 1000
+                ),
+                VideoRange(
+                    startMs = 5000,
+                    endMs = 6000
+                )
+            ),
             trim.copy(remove = true).ranges(8000)
         )
     }
@@ -98,7 +187,10 @@ class VideoExporterTest {
         val speed = VideoParams.Speed(
             speed = 1.5f,
             variable = true,
-            range = VideoRange(100L, 500L)
+            range = VideoRange(
+                startMs = 100L,
+                endMs = 500L
+            )
         ).copy(variable = false)
 
         assertEquals(1.5f, speed.speedAt(0))
@@ -110,7 +202,10 @@ class VideoExporterTest {
     fun speedChangesStayWithinTheSelectedInterval() {
         val ramp = VideoParams.Speed(
             variable = true,
-            range = VideoRange(135, 1530),
+            range = VideoRange(
+                startMs = 135,
+                endMs = 1530
+            ),
             startSpeed = 0.5f,
             endSpeed = 3f
         )
@@ -127,7 +222,10 @@ class VideoExporterTest {
     fun speedRampShorterThanOneStepUsesTheAverageSpeed() {
         val ramp = VideoParams.Speed(
             variable = true,
-            range = VideoRange(0, 35),
+            range = VideoRange(
+                startMs = 0,
+                endMs = 35
+            ),
             startSpeed = 2f,
             endSpeed = 1f
         )
@@ -142,7 +240,10 @@ class VideoExporterTest {
         val portrait = square.copy(
             width = 720,
             height = 1280,
-            aspectRatio = DomainAspectRatio.Numeric(9f, 16f)
+            aspectRatio = DomainAspectRatio.Numeric(
+                widthProportion = 9f,
+                heightProportion = 16f
+            )
         )
         assertEquals(720 to 1280, portrait.outputSize(info))
         assertEquals(
@@ -151,7 +252,10 @@ class VideoExporterTest {
         )
         assertEquals(
             portrait.compositionKey,
-            portrait.copy(padding = 90, radius = 1).compositionKey
+            portrait.copy(
+                padding = 90,
+                radius = 1
+            ).compositionKey
         )
         assertEquals(0, portrait.copy(mode = VideoScale.Fit).paddingPercent)
     }
@@ -161,11 +265,22 @@ class VideoExporterTest {
         assertEquals(960 to 540, VideoParams.Resize(percent = 50).outputSize(info))
         assertEquals(960 to 540, VideoParams.Resize(width = 960).outputSize(info))
         assertEquals(960 to 540, VideoParams.Resize(height = 540).outputSize(info))
-        assertEquals(960 to 960, VideoParams.Resize(960, 960).outputSize(info))
+        assertEquals(
+            960 to 960,
+            VideoParams.Resize(
+                width = 960,
+                height = 960
+            ).outputSize(info)
+        )
         assertEquals(336 to 190, VideoParams.Resize(width = 336).outputSize(info))
         assertEquals(
             336 to 190,
-            VideoParams.Resize(percent = 35).outputSize(info.copy(width = 960, height = 540))
+            VideoParams.Resize(percent = 35).outputSize(
+                info.copy(
+                    width = 960,
+                    height = 540
+                )
+            )
         )
     }
 
@@ -173,21 +288,35 @@ class VideoExporterTest {
     fun rotationPreservesTheWholeFrameUnlessAutoCropIsNeeded() {
         assertNull(VideoParams.Rotate(degrees = 63.8f).cropSize(info))
         for (angle in -180..180 step 90) {
-            assertNull(VideoParams.Rotate(angle.toFloat(), autoCrop = true).cropSize(info))
+            assertNull(
+                VideoParams.Rotate(
+                    degrees = angle.toFloat(),
+                    autoCrop = true
+                ).cropSize(info)
+            )
         }
-        val diagonal = VideoParams.Rotate(45f, autoCrop = true)
+        val diagonal = VideoParams.Rotate(
+            degrees = 45f,
+            autoCrop = true
+        )
         assertEquals(762 to 762, diagonal.cropSize(info))
         assertEquals(762 to 762, diagonal.cropSize(info.copy(width = 1080)))
     }
 
     @Test
     fun autoCropKeepsAllFourCornersInsideTheRotatedFrame() {
-        val portrait = info.copy(width = 480, height = 852)
+        val portrait = info.copy(
+            width = 480,
+            height = 852
+        )
         val square = info.copy(width = 1080)
         for (source in listOf(info, portrait, square)) {
             for (step in -1800..1800) {
                 if (step % 900 == 0) continue
-                val rotation = VideoParams.Rotate(step / 10f, autoCrop = true)
+                val rotation = VideoParams.Rotate(
+                    degrees = step / 10f,
+                    autoCrop = true
+                )
                 val [width, height] = requireNotNull(rotation.cropSize(source))
                 val radians = rotation.degrees * PI / 180
                 val x = abs(cos(radians))
@@ -230,11 +359,17 @@ class VideoExporterTest {
         val compress = VideoParams.Compress(targetSizeMb = 1)
         listOf(false, true).forEach { removeAudio ->
             val original = VideoExportParams(removeAudio = removeAudio)
-            val webm = original.withCodec(VideoCodec.Vp9, audioSupported = false)
+            val webm = original.withCodec(
+                codec = VideoCodec.Vp9,
+                audioSupported = false
+            )
             assertTrue(webm.mute)
             assertEquals(1028, compress.copy(settings = webm).targetBitrate(info))
 
-            val mp4 = webm.withCodec(VideoCodec.Avc, audioSupported = true)
+            val mp4 = webm.withCodec(
+                codec = VideoCodec.Avc,
+                audioSupported = true
+            )
             assertEquals(removeAudio, mp4.mute)
             assertEquals(
                 compress.copy(settings = original).targetBitrate(info),

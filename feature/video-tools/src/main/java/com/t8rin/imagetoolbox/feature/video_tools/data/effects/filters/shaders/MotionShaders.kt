@@ -26,8 +26,8 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoShad
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val ChannelDelayFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_channel_delay,
-        R.string.video_filter_help_channel_delay
+        title = R.string.video_filter_channel_delay,
+        help = R.string.video_filter_help_channel_delay
     ),
     amountTitle = R.string.trail_persistence,
     detailTitle = R.string.balance,
@@ -43,7 +43,10 @@ internal val ChannelDelayFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val SlitScanFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_slit_scan, R.string.video_filter_help_slit_scan),
+    info = FilterInfo(
+        title = R.string.video_filter_slit_scan,
+        help = R.string.video_filter_help_slit_scan
+    ),
     amountTitle = R.string.speed,
     detailTitle = R.string.just_size,
     body = """
@@ -60,8 +63,8 @@ internal val SlitScanFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val ZoomFeedbackFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_zoom_feedback,
-        R.string.video_filter_help_zoom_feedback
+        title = R.string.video_filter_zoom_feedback,
+        help = R.string.video_filter_help_zoom_feedback
     ),
     amountTitle = R.string.trail_persistence,
     detailTitle = R.string.zoom,
@@ -76,8 +79,8 @@ internal val ZoomFeedbackFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val SpinFeedbackFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_spin_feedback,
-        R.string.video_filter_help_spin_feedback
+        title = R.string.video_filter_spin_feedback,
+        help = R.string.video_filter_help_spin_feedback
     ),
     amountTitle = R.string.trail_persistence,
     detailTitle = R.string.angle,
@@ -95,8 +98,8 @@ internal val SpinFeedbackFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val ShadowTrailsFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_shadow_trails,
-        R.string.video_filter_help_shadow_trails
+        title = R.string.video_filter_shadow_trails,
+        help = R.string.video_filter_help_shadow_trails
     ),
     amountTitle = R.string.trail_persistence,
     detailTitle = R.string.threshold,
@@ -114,8 +117,8 @@ internal val ShadowTrailsFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val MotionContourFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_motion_contour,
-        R.string.video_filter_help_motion_contour
+        title = R.string.video_filter_motion_contour,
+        help = R.string.video_filter_help_motion_contour
     ),
     amountTitle = R.string.intensity,
     detailTitle = R.string.sensitivity,
@@ -138,7 +141,10 @@ internal val MotionContourFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val MotionSmearFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_motion_smear, R.string.video_filter_help_motion_smear),
+    info = FilterInfo(
+        title = R.string.video_filter_motion_smear,
+        help = R.string.video_filter_help_motion_smear
+    ),
     detailTitle = R.string.distance,
     body = """
         if (hasPrevious) {
@@ -164,8 +170,8 @@ internal val MotionSmearFilter = VideoShader(
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val RollingShutterFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_rolling_shutter,
-        R.string.video_filter_help_rolling_shutter
+        title = R.string.video_filter_rolling_shutter,
+        help = R.string.video_filter_help_rolling_shutter
     ),
     detailTitle = R.string.angle,
     body = """

@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.shaders
 
 import com.t8rin.imagetoolbox.core.filters.domain.model.enums.BlurEdgeMode
+import com.t8rin.imagetoolbox.core.filters.domain.model.enums.TransferFunc
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
 
 internal fun Type.blurShader(
@@ -67,6 +68,8 @@ vec3 sampleAt(vec2 uv) {
     return readColor(reflect101(uv));
 }
 
+${if (linearBlur) TRANSFER_FUNCTIONS else ""}
+
 void main() {
     vec2 uv = textureCoordinate;
     vec4 src = texture2D(inputImageTexture, uv);
@@ -74,12 +77,14 @@ void main() {
     float total = 1.0;
     ${
     when (this) {
+        Type.LinearBoxBlur, Type.LinearGaussianBlur, Type.LinearStackBlur -> linearKernel()
+        Type.NativeStackBlur -> STACK
         Type.BilateralBlur -> BILATERAL
         Type.MotionBlur -> MOTION
         else -> SEPARABLE
     }
 }
-    vec3 color = sum / total;
+    vec3 color = ${if (linearBlur) "encodeColor(sum / total)" else "sum / total"};
     ${if (this == Type.TiltShift) TILT_SHIFT else ""}
     ${if (vertical) combineBlur(flipY) else ""}
     gl_FragColor = vec4(color, src.a);
@@ -96,6 +101,65 @@ private fun Type.combineBlur(flipY: Boolean): String {
         else -> ""
     }
 }
+
+private val Type.linearBlur: Boolean
+    get() = this == Type.LinearBoxBlur || this == Type.LinearGaussianBlur || this == Type.LinearStackBlur
+
+private val TRANSFER_FUNCTIONS = """
+    uniform int transferFunction;
+
+    vec3 decodeColor(vec3 rgb) {
+        if (transferFunction == ${TransferFunc.SRGB.ordinal}) {
+            return mix(rgb / 12.92, pow((rgb + 0.055) / 1.055, vec3(2.4)), step(0.04045, rgb));
+        }
+        if (transferFunction == ${TransferFunc.REC709.ordinal}) {
+            return mix(rgb / 4.5, pow((rgb + 0.099) / 1.099, vec3(1.0 / 0.45)), step(0.081, rgb));
+        }
+        return pow(rgb, vec3(transferFunction == ${TransferFunc.GAMMA2P2.ordinal} ? 2.2 : 2.8));
+    }
+
+    vec3 encodeColor(vec3 rgb) {
+        if (transferFunction == ${TransferFunc.SRGB.ordinal}) {
+            return mix(rgb * 12.92, 1.055 * pow(rgb, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, rgb));
+        }
+        if (transferFunction == ${TransferFunc.REC709.ordinal}) {
+            return mix(rgb * 4.5, 1.099 * pow(rgb, vec3(0.45)) - 0.099, step(0.018, rgb));
+        }
+        return pow(rgb, vec3(transferFunction == ${TransferFunc.GAMMA2P2.ordinal} ? 1.0 / 2.2 : 1.0 / 2.8));
+    }
+"""
+
+private fun Type.linearKernel(): String {
+    val weight = when (this) {
+        Type.LinearGaussianBlur -> "weight *= ratio; ratio *= decay * decay;"
+        Type.LinearStackBlur -> "weight = 1.0 - float(i) / (radius + 1.0);"
+        else -> ""
+    }
+    return """
+        sum = decodeColor(src.rgb);
+        float weight = 1.0;
+        float ratio = decay;
+        for (int i = 1; i <= 300; ++i) {
+            if (float(i) > radius) break;
+            $weight
+            vec2 offset = stepSize * float(i);
+            sum += weight * (decodeColor(sampleAt(uv + offset)) + decodeColor(sampleAt(uv - offset)));
+            total += 2.0 * weight;
+        }
+    """
+}
+
+private const val STACK = """
+    for (int i = 1; i <= 250; i += 2) {
+        if (float(i) > radius) break;
+        float a = radius + 1.0 - float(i);
+        float b = a - 1.0;
+        float weight = (a + b) / (radius + 1.0);
+        vec2 offset = stepSize * (float(i) + b / (a + b));
+        sum += (sampleAt(uv + offset) + sampleAt(uv - offset)) * weight;
+        total += 2.0 * weight;
+    }
+"""
 
 private const val SEPARABLE = """
     float weight = 1.0;

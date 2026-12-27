@@ -49,38 +49,41 @@ internal suspend fun Reader.readCubeLut(): Lut.Table {
         var data = FloatArray(0)
         var index = 0
 
-        forEachCubeLine(context) { line ->
-            val tokens = StringTokenizer(line.removePrefix("\uFEFF").substringBefore('#'))
-            if (!tokens.hasMoreTokens()) return@forEachCubeLine
-            when (val key = tokens.nextToken()) {
-                "TITLE" -> return@forEachCubeLine
-                "DOMAIN_MIN", "DOMAIN_MAX" -> {
-                    val domain = if (key == "DOMAIN_MIN") min else max
-                    for (i in domain.indices) domain[i] = tokens.nextToken().toFloat()
-                }
+        forEachCubeLine(
+            context = context,
+            action = { line ->
+                val tokens = StringTokenizer(line.removePrefix("\uFEFF").substringBefore('#'))
+                if (!tokens.hasMoreTokens()) return@forEachCubeLine
+                when (val key = tokens.nextToken()) {
+                    "TITLE" -> return@forEachCubeLine
+                    "DOMAIN_MIN", "DOMAIN_MAX" -> {
+                        val domain = if (key == "DOMAIN_MIN") min else max
+                        for (i in domain.indices) domain[i] = tokens.nextToken().toFloat()
+                    }
 
-                "LUT_3D_INPUT_RANGE" -> {
-                    min.fill(tokens.nextToken().sample())
-                    max.fill(tokens.nextToken().sample())
-                }
+                    "LUT_3D_INPUT_RANGE" -> {
+                        min.fill(tokens.nextToken().sample())
+                        max.fill(tokens.nextToken().sample())
+                    }
 
-                "LUT_3D_SIZE" -> {
-                    require(size == 0)
-                    size = tokens.nextToken().toInt()
-                    require(size in 2..256)
-                    val count = size * size * size * 3
-                    require(count * Float.SIZE_BYTES <= maxMediaBufferSize())
-                    data = FloatArray(count)
-                }
+                    "LUT_3D_SIZE" -> {
+                        require(size == 0)
+                        size = tokens.nextToken().toInt()
+                        require(size in 2..256)
+                        val count = size * size * size * 3
+                        require(count * Float.SIZE_BYTES <= maxMediaBufferSize())
+                        data = FloatArray(count)
+                    }
 
-                else -> {
-                    require(index < data.size && tokens.countTokens() == 2)
-                    data[index++] = key.sample()
-                    data[index++] = tokens.nextToken().sample()
-                    data[index++] = tokens.nextToken().sample()
+                    else -> {
+                        require(index < data.size && tokens.countTokens() == 2)
+                        data[index++] = key.sample()
+                        data[index++] = tokens.nextToken().sample()
+                        data[index++] = tokens.nextToken().sample()
+                    }
                 }
             }
-        }
+        )
         require(size > 0 && index == data.size)
         require(min.indices.all { min[it].isFinite() && max[it].isFinite() && min[it] < max[it] })
 
@@ -100,11 +103,19 @@ internal suspend fun Reader.readCubeLut(): Lut.Table {
             context.ensureActive()
             for (g in positions[1]) {
                 for (b in positions[2]) {
-                    colors[index++] = data.sampleColor(size, r, g, b)
+                    colors[index++] = data.sampleColor(
+                        size = size,
+                        r = r,
+                        g = g,
+                        b = b
+                    )
                 }
             }
         }
-        Lut.Table(length, colors)
+        Lut.Table(
+            size = length,
+            colors = colors
+        )
     }
 }
 
@@ -144,11 +155,24 @@ private fun FloatArray.sampleColor(size: Int, r: Float, g: Float, b: Float): Int
 
     fun interpolate(a: Float, b: Float, t: Float) = a + (b - a) * t
 
-    fun horizontal(i: Int) = interpolate(this[i], this[i + 3], r - x)
-    fun vertical(i: Int) = interpolate(horizontal(i), horizontal(i + row), g - y)
+    fun horizontal(i: Int) = interpolate(
+        a = this[i],
+        b = this[i + 3],
+        t = r - x
+    )
+
+    fun vertical(i: Int) = interpolate(
+        a = horizontal(i),
+        b = horizontal(i + row),
+        t = g - y
+    )
 
     fun channel(i: Int): Int {
-        val value = interpolate(vertical(i), vertical(i + plane), b - z)
+        val value = interpolate(
+            a = vertical(i),
+            b = vertical(i + plane),
+            t = b - z
+        )
         return (value.coerceIn(0f, 1f) * 255).roundToInt()
     }
 

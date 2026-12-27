@@ -19,11 +19,7 @@ package com.t8rin.imagetoolbox.feature.filters.data.model
 
 import android.graphics.Bitmap
 import com.awxkee.aire.Aire
-import com.awxkee.aire.EdgeMode
-import com.awxkee.aire.MorphKernels
 import com.awxkee.aire.MorphOp
-import com.awxkee.aire.MorphOpMode
-import com.awxkee.aire.Scalar
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.BlackHat.Value
@@ -32,7 +28,7 @@ import com.t8rin.imagetoolbox.core.ksp.annotations.FilterDefinition
 import com.t8rin.imagetoolbox.core.ksp.annotations.FilterGroups
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.filters.data.transformation.FilterTransformation
-import com.t8rin.trickle.TrickleUtils.checkHasAlpha
+import com.t8rin.imagetoolbox.feature.filters.data.utils.convolution.morphology
 
 @FilterDefinition(group = FilterGroups.EFFECTS)
 internal class BlackHatFilter(
@@ -43,19 +39,10 @@ internal class BlackHatFilter(
         input: Bitmap,
         size: IntegerSize
     ): Bitmap = Aire.morphology(
-        bitmap = input,
-        kernel = if (value.useCircleKernel) {
-            MorphKernels.circle(value.justSize.toInt())
-        } else {
-            MorphKernels.box(value.justSize.toInt())
-        },
-        morphOp = MorphOp.BLACKHAT,
-        morphOpMode = if (input.checkHasAlpha()) MorphOpMode.RGBA
-        else MorphOpMode.RGB,
-        borderMode = EdgeMode.REFLECT_101,
-        kernelHeight = value.justSize.toInt(),
-        kernelWidth = value.justSize.toInt(),
-        borderScalar = Scalar.ZEROS
+        input = input,
+        size = value.justSize.toInt(),
+        useCircleKernel = value.useCircleKernel,
+        morphOp = MorphOp.BLACKHAT
     )
 
     companion object : Filter.Schema.Structured<Value> {

@@ -101,7 +101,10 @@ fun SplitVideoToolContent(
                             markers = params.points,
                             label = { it.videoTime() },
                             selected = { positionMs == it },
-                            enabled = params.canAddPoint(info, positionMs),
+                            enabled = params.canAddPoint(
+                                info = info,
+                                positionMs = positionMs
+                            ),
                             onAdd = {
                                 val points = (params.points + positionMs).sorted()
                                 component.updateParams(params.copy(points = points))

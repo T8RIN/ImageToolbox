@@ -91,7 +91,10 @@ internal class VideoPlayback(
     val outputRatio: Float
         get() {
             val settings = component.params.exportSettings ?: return ratio
-            val size = settings.frameSize(component.videoManager.capabilities, info) ?: return ratio
+            val size = settings.frameSize(
+                capabilities = component.videoManager.capabilities,
+                info = info
+            ) ?: return ratio
             return size.first.toFloat() / size.second
         }
 
@@ -125,7 +128,10 @@ internal class VideoPlayback(
 
     fun setComposition(composition: Composition) {
         scrubSeekMs = null
-        compositionRatio = composition.previewRatio(component.params, info)
+        compositionRatio = composition.previewRatio(
+            params = component.params,
+            info = info
+        )
         val nextMultiVideo = component.params.multiVideo
         val player = if (multiVideoComposition != null || multiVideo != nextMultiVideo) {
             replaceCompositionPlayer()
@@ -135,7 +141,14 @@ internal class VideoPlayback(
         val range = pendingPreview
         pendingPreview = null
         if (range != null) position.longValue = range.first
-        player.setComposition(composition, component.params.previewStartMs(info, positionMs, durationMs))
+        player.setComposition(
+            composition,
+            component.params.previewStartMs(
+                info = info,
+                positionMs = positionMs,
+                durationMs = durationMs
+            )
+        )
         player.prepare()
         if (range != null && !component.isSaving) playUntil(range.last)
     }
@@ -171,7 +184,11 @@ internal class VideoPlayback(
         if (surface === output && player is CompositionPlayer &&
             (width != surfaceSize.width || height != surfaceSize.height)
         ) {
-            setSurface(output, width, height)
+            setSurface(
+                output = output,
+                width = width,
+                height = height
+            )
         }
     }
 
@@ -342,7 +359,11 @@ internal class VideoPlayback(
                     player.prepare()
                 }
                 if (player.playbackState == Player.STATE_ENDED ||
-                    positionMs > component.params.previewStartMs(info, positionMs, durationMs)
+                    positionMs > component.params.previewStartMs(
+                        info = info,
+                        positionMs = positionMs,
+                        durationMs = durationMs
+                    )
                 ) {
                     seek(0)
                 }
@@ -366,7 +387,10 @@ internal class VideoPlayback(
                 player.playbackParameters = PlaybackParameters(speed, pitch)
             }
         } else if (params is VideoParams.Merge && multiVideo && playing) {
-            params.timeline.videoStartBetween(positionMs, timeMs)?.let { start ->
+            params.timeline.videoStartBetween(
+                previousMs = positionMs,
+                timeMs = timeMs
+            )?.let { start ->
                 position.longValue = start
                 multiVideoComposition?.let(::setComposition)
                 return
@@ -412,7 +436,10 @@ internal class VideoPlayback(
                 onOutput = { output = it }
             )
             val file = output ?: return
-            val rendered = component.videoManager.inspect(file.toUri().toString(), false)
+            val rendered = component.videoManager.inspect(
+                uri = file.toUri().toString(),
+                animation = false
+            )
             _loading.value = true
             player.setMediaItem(MediaItem.fromUri(file.toUri()))
             player.prepare()

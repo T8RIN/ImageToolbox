@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters
 
+import android.graphics.Bitmap
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
@@ -42,19 +43,31 @@ internal open class VideoEffect(
 internal class VideoShader(
     val body: String,
     val functions: String = "",
+    val pattern: (() -> Bitmap)? = null,
     info: FilterInfo? = null,
     amountTitle: Int? = null,
     detailTitle: Int? = null,
     animated: Boolean = false
-) : VideoEffect(info, amountTitle, detailTitle, animated)
+) : VideoEffect(
+    info = info,
+    amountTitle = amountTitle,
+    detailTitle = detailTitle,
+    animated = animated
+)
 
 internal class VideoGpuEffect(
     val fragment: Type.(VideoGpuImageFilter?) -> String,
     val configure: VideoGpuImageFilter.(VideoFilter) -> Unit,
     val vertex: String? = null,
-    val twoPass: Boolean = false,
-    info: FilterInfo? = null
-) : VideoEffect(info)
+    val multiPass: Boolean = false,
+    info: FilterInfo? = null,
+    amountTitle: Int? = null,
+    detailTitle: Int? = null
+) : VideoEffect(
+    info = info,
+    amountTitle = amountTitle,
+    detailTitle = detailTitle
+)
 
 internal class VideoFilterRegistration(
     val effect: VideoEffect,
@@ -62,8 +75,14 @@ internal class VideoFilterRegistration(
     val uniforms: String = "",
     val bind: VideoGpuImageFilter.(VideoFilter) -> Unit = (effect as? VideoGpuEffect)?.configure
         ?: {
-            set("amount", it.amount.toFloat())
-            set("detail", it.detail.toFloat())
+            set(
+                name = "amount",
+                value = it.amount.toFloat()
+            )
+            set(
+                name = "detail",
+                value = it.detail.toFloat()
+            )
         }
 )
 

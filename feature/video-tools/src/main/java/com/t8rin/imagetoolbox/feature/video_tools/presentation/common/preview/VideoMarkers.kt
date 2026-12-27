@@ -79,7 +79,10 @@ internal fun <T : Any> VideoMarkers(
                 state = state,
                 modifier = Modifier
                     .heightIn(max = LocalWindowInfo.current.containerDpSize.height * 0.4f)
-                    .fadingEdges(scrollableState = state, isVertical = true),
+                    .fadingEdges(
+                        scrollableState = state,
+                        isVertical = true
+                    ),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 flingBehavior = enhancedFlingBehavior()
             ) {

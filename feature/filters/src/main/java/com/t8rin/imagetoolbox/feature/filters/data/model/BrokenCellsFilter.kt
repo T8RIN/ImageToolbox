@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.BrokenCells.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.DISTORTION)
 internal class BrokenCellsFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.BrokenCells {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.brokenCells
+), Filter.BrokenCells {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(R.string.broken_cells, R.string.filter_help_broken_cells)
@@ -45,21 +49,5 @@ internal class BrokenCellsFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-
-            vec2 grid = p * frequency, cell = floor(grid), chosen = cell, local = vec2(0.0);
-            float nearest = 100.0;
-            for (int y = -1; y <= 1; y++) {
-                for (int x = -1; x <= 1; x++) {
-                    vec2 candidate = cell + vec2(float(x), float(y));
-                    vec2 delta = grid - candidate - 0.5 - (hash2(candidate + seed) - 0.5) * variability;
-                    float d = dot(delta, delta);
-                    if (d < nearest) { nearest = d; chosen = candidate; local = delta; }
-                }
-            }
-            vec2 random = hash2(chosen + seed) - 0.5;
-            q += (random + local * distortion) * intensity / frequency;
-        """.trimIndent()
     }
 }

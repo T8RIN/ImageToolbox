@@ -36,9 +36,14 @@ class AudioAnalysis internal constructor(
                 if (index < levels.size && levels[index] <= thresholdDb) {
                     if (start < 0) start = time
                 } else if (start >= 0) {
-                    val from = if (start == 0L) start else start + paddingMs
+                    val from = if (start == 0L) 0L else start + paddingMs
                     val end = if (time == durationMs) time else time - paddingMs
-                    if (time - start >= minimumMs && end > from) add(VideoRange(from, end))
+                    if (time - start >= minimumMs && end > from) add(
+                        VideoRange(
+                            startMs = from,
+                            endMs = end
+                        )
+                    )
                     start = -1L
                 }
             }

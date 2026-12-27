@@ -80,7 +80,10 @@ fun ReverseVideoToolContent(
                         )
                     }
                 )
-                AnimatedVideoControls(visible = hasAudio, spacing = 4.dp) {
+                AnimatedVideoControls(
+                    visible = hasAudio,
+                    spacing = 4.dp
+                ) {
                     VideoSwitch(
                         title = stringResource(R.string.video_reverse_audio),
                         subtitle = stringResource(R.string.video_reverse_audio_sub),

@@ -27,10 +27,11 @@ precision highp float;
 varying highp vec2 textureCoordinate;
 uniform sampler2D inputImageTexture;
 uniform sampler2D original;
+uniform sampler2D eroded;
 uniform vec2 pixel;
 uniform float kernelSize;
 uniform bool circle;
-#define combine ${if (this == Type.Dilation) "max" else "min"}
+#define combine ${if (this == Type.Erode) "min" else "max"}
 
 $REFLECT_101
 
@@ -40,10 +41,7 @@ vec3 sampleAt(vec2 uv) {
 
 ${if (vertical) circleRows(flipY) else ""}
 
-void main() {
-    vec2 uv = textureCoordinate;
-    vec4 src = texture2D(inputImageTexture, uv);
-    vec3 color = src.rgb;
+vec3 morphology(vec2 uv, vec3 color) {
     float bar = floor((kernelSize + 3.0) / 9.0);
     ${if (vertical) CIRCLE else ""}
     vec2 stepSize = ${if (vertical) "vec2(0.0, -pixel.y)" else "vec2(pixel.x, 0.0)"};
@@ -54,14 +52,25 @@ void main() {
         color = combine(color, sampleAt(uv - delta));
         if (2.0 * float(i) < width) color = combine(color, sampleAt(uv + delta));
     }
+    return color;
+}
+
+void main() {
+    vec2 uv = textureCoordinate;
+    vec4 src = texture2D(inputImageTexture, uv);
+    vec3 color = morphology(uv, src.rgb);
+    ${if (vertical && this == Type.MorphologicalGradient) "color -= texture2D(eroded, sourceUV(uv)).rgb;" else ""}
     gl_FragColor = vec4(color, src.a);
 }
 """
 
 private fun circleRows(flipY: Boolean) = """
+vec2 sourceUV(vec2 uv) {
+    return ${if (flipY) "vec2(uv.x, 1.0 - uv.y)" else "uv"};
+}
+
 vec3 readOriginal(vec2 uv) {
-    ${if (flipY) "uv.y = 1.0 - uv.y;" else ""}
-    return texture2D(original, reflect101(uv)).rgb;
+    return texture2D(original, reflect101(sourceUV(uv))).rgb;
 }
 
 vec3 row(vec2 uv, float extent, float bar) {
@@ -95,7 +104,6 @@ private const val CIRCLE = """
             color = combine(color, row(uv - offset, extent, bar));
             color = combine(color, row(uv + offset, extent, bar));
         }
-        gl_FragColor = vec4(color, src.a);
-        return;
+        return color;
     }
 """

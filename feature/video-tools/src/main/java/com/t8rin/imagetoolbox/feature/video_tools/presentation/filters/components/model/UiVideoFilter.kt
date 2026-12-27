@@ -50,7 +50,10 @@ internal fun VideoFilter.cubeLutFilter() = createUiFilter(
 )
 
 private val videoFilterSchemas = Type.entries.associateWith { type ->
-    VideoFilterSchema(type, type.ui.editor(VideoFilter(type)))
+    VideoFilterSchema(
+        type = type,
+        editor = type.ui.editor(VideoFilter(type))
+    )
 }
 
 internal fun Type.newFilter(): VideoFilter {

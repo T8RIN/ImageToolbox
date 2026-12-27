@@ -34,9 +34,22 @@ internal fun VideoFilter.gpuEffect(
 ) = GlEffect { _, hdr ->
     val active = at ?: { _: Long -> this }
     when {
-        type.twoPass -> VideoTwoPassProgram(type = type, hdr = hdr, at = active)
-        type == Type.ToneCurves -> VideoCurvesProgram(hdr = hdr, at = active)
-        type == Type.MotionHeatmap -> MotionHeatmap(hdr = hdr, preview = at != null, at = active)
+        type.multiPass -> VideoMultiPassProgram(
+            type = type,
+            hdr = hdr,
+            at = active
+        )
+
+        type == Type.ToneCurves -> VideoCurvesProgram(
+            hdr = hdr,
+            at = active
+        )
+
+        type == Type.MotionHeatmap -> MotionHeatmap(
+            hdr = hdr,
+            preview = at != null,
+            at = active
+        )
         else -> VideoFilterProgram(
             type = type,
             hdr = hdr,
@@ -90,7 +103,10 @@ private class VideoFilterProgram(
             }
             val texture = textures[index]
             if (type != Type.Strobe || filter.previousTexture != texture) {
-                storeFrame(inputTexId, texture)
+                storeFrame(
+                    input = inputTexId,
+                    texture = texture
+                )
             }
         }
         GlUtil.checkGlError()

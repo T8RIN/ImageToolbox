@@ -24,7 +24,10 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterDefinition
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoShader
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.Bloom::class)
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.Bloom::class
+)
 internal val BloomFilter = VideoShader(
     body = """
         vec3 blurred = vec3(0.0);
@@ -40,6 +43,29 @@ internal val BloomFilter = VideoShader(
         }
         blurred /= 32.0;
         color = pow((color + blurred * intensity) * exp2(exposure), vec3(1.0 / max(gamma, 0.01)));
+    """
+)
+
+@VideoFilterDefinition(group = FilterGroups.SIMPLE)
+internal val SimpleSketchFilter = VideoShader(
+    info = FilterInfo(
+        title = R.string.simple_sketch,
+        help = R.string.filter_help_simple_sketch
+    ),
+    functions = """
+        float sketchGray(vec3 rgb) {
+            vec3 channels = floor(rgb * 255.0 + 0.5);
+            return floor(dot(channels.bgr, vec3(30.0, 59.0, 11.0)) / 100.0);
+        }
+    """,
+    body = """
+        float gray = sketchGray(color);
+        float result = gray / 255.0;
+        if (all(greaterThan(min(screenUV, 1.0 - screenUV), pixel))) {
+            float diagonal = sketchGray(sampleScreen(screenUV + pixel));
+            result = 1.0 - step(7.0, abs(gray - diagonal));
+        }
+        color = mix(color, vec3(result), amount * 0.01);
     """
 )
 
@@ -89,47 +115,152 @@ void main() {
 }
 """
 
+private const val AIRE_LUMA = REFLECT_101 + """
+    float brightness(vec2 p) {
+        vec3 rgb = floor(255.0 * sampleAt(reflect101(p)) + 0.5);
+        return floor(dot(rgb, vec3(218.0, 733.0, 74.0)) / 1024.0) / 255.0;
+    }
+"""
+
+@VideoFilterDefinition(group = FilterGroups.SIMPLE)
+internal val SobelSimpleFilter = VideoShader(
+    info = FilterInfo(
+        title = R.string.sobel_simple,
+        help = R.string.filter_help_sobel_simple
+    ),
+    functions = AIRE_LUMA + """
+        float derivative(vec2 p) {
+            vec2 dx = vec2(pixel.x, 0.0);
+            return max(0.0, brightness(p + dx) - brightness(p - dx));
+        }
+    """,
+    body = """
+        vec2 dy = vec2(0.0, pixel.y);
+        float edge = derivative(uv - dy) + 2.0 * derivative(uv) + derivative(uv + dy);
+        color = mix(color, vec3(min(1.0, edge)), amount * 0.01);
+    """
+)
+
+@VideoFilterDefinition(group = FilterGroups.SIMPLE)
+internal val LaplacianSimpleFilter = VideoShader(
+    info = FilterInfo(
+        title = R.string.laplacian_simple,
+        help = R.string.filter_help_laplacian_simple
+    ),
+    functions = AIRE_LUMA,
+    body = """
+        vec2 dx = vec2(pixel.x, 0.0);
+        vec2 dy = vec2(0.0, pixel.y);
+        float edge = 8.0 * brightness(uv)
+            - brightness(uv + dx) - brightness(uv - dx)
+            - brightness(uv + dy) - brightness(uv - dy)
+            - brightness(uv + dx + dy) - brightness(uv - dx - dy)
+            - brightness(uv + dx - dy) - brightness(uv - dx + dy);
+        color = mix(color, vec3(clamp(edge, 0.0, 1.0)), amount * 0.01);
+    """
+)
+
+@VideoFilterDefinition(group = FilterGroups.SIMPLE)
+internal val LuminanceGradientMapFilter = VideoShader(
+    info = FilterInfo(
+        title = R.string.luminance_gradient,
+        help = R.string.filter_help_luminance_gradient
+    ),
+    functions = REFLECT_101 + """
+        float gray(vec2 p) {
+            return floor(dot(sampleScreen(reflect101(p)), vec3(0.299, 0.587, 0.114)) * 255.0 + 0.5);
+        }
+    """,
+    body = """
+        vec2 dx = vec2(pixel.x, 0.0);
+        vec2 dy = vec2(0.0, pixel.y);
+        float a = gray(screenUV + dx + dy) - gray(screenUV - dx - dy);
+        float b = gray(screenUV + dx - dy) - gray(screenUV - dx + dy);
+        vec2 gradient = vec2(
+            a + b + 2.0 * (gray(screenUV + dx) - gray(screenUV - dx)),
+            a - b + 2.0 * (gray(screenUV + dy) - gray(screenUV - dy))
+        );
+        float magnitude = length(gradient);
+        vec2 axis = magnitude > 0.0 ? gradient.yx / magnitude : vec2(1.0, 0.0);
+        vec3 mapped = vec3(0.5 - 0.5 * axis, min(magnitude / 1020.0, 1.0));
+        color = mix(color, mapped, amount * 0.01);
+    """
+)
+
 @VideoFilterDefinition(group = FilterGroups.ENHANCEMENT)
 internal val DenoiseFilter = VideoShader(
-    info = FilterInfo(R.string.type_denoise, R.string.video_filter_help_type_denoise),
+    info = FilterInfo(
+        title = R.string.type_denoise,
+        help = R.string.video_filter_help_type_denoise
+    ),
+    functions = """
+        vec2 direction(int i) {
+            if (i == 0) return vec2(pixel.x, 0.0);
+            if (i == 1) return vec2(0.0, pixel.y);
+            return vec2(pixel.x, i == 2 ? pixel.y : -pixel.y);
+        }
+
+        float squared(vec3 v) {
+            return dot(v, v);
+        }
+
+        vec2 rangeWeights(vec2 distances, float scale) {
+            vec2 d = min(vec2(1.0), distances * scale);
+            return 1.0 - d * d;
+        }
+    """,
     body = """
         float cutoff = max(amount * 0.006, 0.0001);
         float scale = 1.0 / (cutoff * cutoff);
         vec3 guide = color;
         float support = 1.0;
-        vec2 variation = vec2(0.0);
-        vec3 ridge = vec3(0.0);
+        vec3 left[4], right[4], mean[4];
+        vec4 variation;
+        float closest = 0.0;
+        vec3 along = color;
         for (int i = 0; i < 4; i++) {
-            vec2 axis = i < 2 ? vec2(pixel.x, 0.0) : vec2(0.0, pixel.y);
-            vec3 neighbor = sampleAt(uv + ((i == 0 || i == 2) ? -axis : axis));
-            vec3 diff = neighbor - color;
-            float distance2 = dot(diff, diff);
-            variation += i < 2 ? vec2(distance2, 0.0) : vec2(0.0, distance2);
-            ridge += i < 2 ? diff : -diff;
-            float d = min(1.0, distance2 * scale);
-            float weight = 1.0 - d * d;
-            guide += neighbor * weight;
-            support += weight;
+            vec2 offset = direction(i);
+            left[i] = sampleAt(uv - offset);
+            right[i] = sampleAt(uv + offset);
+            mean[i] = (left[i] + right[i]) * 0.5;
+            vec2 distances = vec2(squared(left[i] - color), squared(right[i] - color));
+            variation[i] = distances.x + distances.y;
+            if (i == 0 || variation[i] < closest) {
+                closest = variation[i];
+                along = mean[i];
+            }
+            vec2 weights = rangeWeights(distances, scale);
+            guide += left[i] * weights.x + right[i] * weights.y;
+            support += weights.x + weights.y;
         }
-        guide /= support;
-        float line = 0.25 * dot(ridge, ridge) - 24.0 * min(variation.x, variation.y);
-        scale *= 1.0 + 8.0 * smoothstep(0.02, 0.16, line * scale);
+        float axial = squared(mean[0] - mean[1]) - 24.0 * min(variation.x, variation.y);
+        float diagonal = squared(mean[2] - mean[3]) - 24.0 * min(variation.z, variation.w);
+        vec3 axes = (mean[0] + mean[1]) * 0.5;
+        vec3 corners = (mean[2] + mean[3]) * 0.5;
+        vec3 across = (2.0 * (axes + corners) - along) / 3.0;
+        float error = dot(variation, vec4(1.0));
+        float stripe = squared(along - across) + 6.0 * squared(across - color) - error;
+        float pattern = squared(axes - corners) + max(
+            4.0 * max(squared(axes - color), squared(corners - color)) - error,
+            -24.0 * min(variation.x + variation.y, variation.z + variation.w)
+        );
+        float contrast = max(max(axial, diagonal), max(stripe, pattern)) * scale;
+        float line = smoothstep(0.02, 0.16, contrast) * (1.0 - smoothstep(0.9, 1.6, contrast));
+        guide = mix(guide / support, color, line);
+        scale *= 1.0 + 8.0 * line;
         vec3 sum = color;
         float total = 1.0;
         for (int r = 1; r <= 5; r++) {
             if (float(r) > detail) break;
             float spatial = exp(-0.32 * float(r * r) / detail);
-            for (int y = -1; y <= 1; y++) {
-                for (int x = -1; x <= 1; x++) {
-                    if (x == 0 && y == 0) continue;
-                    vec2 offset = vec2(float(x), float(y)) * float(r);
-                    vec3 other = sampleAt(uv + offset * pixel);
-                    vec3 diff = other - guide;
-                    float d = min(1.0, dot(diff, diff) * scale);
-                    float weight = (x == 0 || y == 0 ? spatial : spatial * spatial) * (1.0 - d * d);
-                    sum += other * weight;
-                    total += weight;
-                }
+            for (int i = 0; i < 4; i++) {
+                vec2 offset = direction(i) * float(r);
+                vec3 a = r == 1 ? left[i] : sampleAt(uv - offset);
+                vec3 b = r == 1 ? right[i] : sampleAt(uv + offset);
+                vec2 distances = vec2(squared(a - guide), squared(b - guide));
+                vec2 weights = rangeWeights(distances, scale) * (i < 2 ? spatial : spatial * spatial);
+                sum += a * weights.x + b * weights.y;
+                total += weights.x + weights.y;
             }
         }
         color = sum / total;
@@ -138,10 +269,13 @@ internal val DenoiseFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.ENHANCEMENT)
 internal val DeinterlaceFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_deinterlace, R.string.video_filter_help_deinterlace),
+    info = FilterInfo(
+        title = R.string.video_filter_deinterlace,
+        help = R.string.video_filter_help_deinterlace
+    ),
     detailTitle = R.string.video_filter_field,
     body = """
-        float row = floor((1.0 - uv.y) / pixel.y);
+        float row = floor(screenUV.y / pixel.y);
         if (mod(row, 2.0) != detail) {
             vec2 stepY = vec2(0.0, pixel.y);
             vec2 upper = uv + stepY;

@@ -96,32 +96,58 @@ class MediaCompositionInstrumentedTest {
 
     @Test
     fun slideshowPreservesIndividualDurationsAndLoopsAudio() = runBlocking(Dispatchers.IO) {
-        val first = image(createBitmap(320, 240).applyCanvas {
-            drawColor(Color.GREEN)
-            drawRect(0f, 0f, 52f, 240f, Paint().apply { color = Color.RED })
-        })
-        val second = image(createBitmap(320, 240).applyCanvas {
-            drawColor(Color.BLUE)
-            drawRect(0f, 0f, 52f, 240f, Paint().apply { color = Color.RED })
-        }, "bin")
+        val first = image(
+            createBitmap(320, 240).applyCanvas {
+                drawColor(Color.GREEN)
+                drawRect(0f, 0f, 52f, 240f, Paint().apply { color = Color.RED })
+            }
+        )
+        val second = image(
+            bitmap = createBitmap(320, 240).applyCanvas {
+                drawColor(Color.BLUE)
+                drawRect(0f, 0f, 52f, 240f, Paint().apply { color = Color.RED })
+            },
+            extension = "bin"
+        )
         val audio = video(800)
         val params = VideoParams.Merge(
             clips = listOf(first.still(700), second.still(1100)),
-            soundtrack = VideoParams.ReplaceAudio(audio = audio.toString(), audioDurationMs = 800),
+            soundtrack = VideoParams.ReplaceAudio(
+                audio = audio.toString(),
+                audioDurationMs = 800
+            ),
             zoom = 100
         )
-        val preview = params.mediaComposition(listOf(first, second), first.imageVideoInfo())
+        val preview = params.mediaComposition(
+            inputs = listOf(first, second),
+            info = first.imageVideoInfo()
+        )
         assertEquals(2, preview.sequences.size)
         assertEquals(
             listOf(700_000L, 1_100_000L),
             preview.sequences.first().editedMediaItems.map { it.durationUs }
         )
-        val output = export(params, first, second)
+        val output = export(
+            params = params,
+            inputs = listOf(first, second)
+        )
         output.checkDuration(1800)
-        output.checkFrame(50) { assertTrue(Color.red(it.getPixel(26, 120)) > 190) }
-        output.checkFrame(550) { assertTrue(Color.green(it.getPixel(26, 120)) > 190) }
-        output.checkFrame(780) { assertTrue(Color.red(it.getPixel(26, 120)) > 190) }
-        output.checkFrame(1600) { assertTrue(Color.blue(it.getPixel(26, 120)) > 190) }
+        output.checkFrame(
+            timeMs = 50,
+            check = { assertTrue(Color.red(it.getPixel(26, 120)) > 190) }
+        )
+        output.checkFrame(
+            timeMs = 550,
+            check = { assertTrue(Color.green(it.getPixel(26, 120)) > 190) }
+        )
+        output.checkFrame(
+            timeMs = 780,
+            check = { assertTrue(Color.red(it.getPixel(26, 120)) > 190) }
+        )
+        output.checkFrame(
+            timeMs = 1600,
+            check = { assertTrue(Color.blue(it.getPixel(26, 120)) > 190) }
+        )
         assertTrue(output.peak(1250..1550) > 5000)
     }
 
@@ -141,14 +167,23 @@ class MediaCompositionInstrumentedTest {
             color = Color.WHITE,
             analysis = analysis
         )
-        val [left, right] = params.previewAt(1200, source)
+        val [left, right] = params.previewAt(
+            timeMs = 1200,
+            inputs = listOf(source)
+        )
         assertTrue(left > 180 && right > 180)
-        val output = export(params, source)
+        val output = export(
+            params = params,
+            inputs = listOf(source)
+        )
         output.checkDuration(2000)
-        output.checkFrame(1200) { frame ->
-            assertTrue(Color.red(frame.getPixel(3, 3)) > 180)
-            assertTrue((16..304).any { x -> Color.green(frame.getPixel(x, 120)) > 120 })
-        }
+        output.checkFrame(
+            timeMs = 1200,
+            check = { frame ->
+                assertTrue(Color.red(frame.getPixel(3, 3)) > 180)
+                assertTrue((16..304).any { x -> Color.green(frame.getPixel(x, 120)) > 120 })
+            }
+        )
         assertTrue(output.peak(1500..1750) > 5000)
     }
 
@@ -162,9 +197,15 @@ class MediaCompositionInstrumentedTest {
                 audioDurationMs = audio.audioDuration()
             )
         )
-        val output = export(params, cover)
+        val output = export(
+            params = params,
+            inputs = listOf(cover)
+        )
         output.checkDuration(2000)
-        output.checkFrame(1750) { assertTrue(Color.blue(it.getPixel(160, 120)) > 190) }
+        output.checkFrame(
+            timeMs = 1750,
+            check = { assertTrue(Color.blue(it.getPixel(160, 120)) > 190) }
+        )
         assertTrue(output.peak(1500..1750) > 5000)
     }
 
@@ -189,9 +230,20 @@ class MediaCompositionInstrumentedTest {
             assertTrue(Color.blue(bitmap.getPixel(80, 120)) > 190)
             assertTrue(Color.red(bitmap.getPixel(240, 120)) > 190)
         }
-        checkMirror(input.imageVideoFrame(clip.info, 320))
-        val output = export(VideoParams.Merge(clips = listOf(clip)), input)
-        output.checkFrame(300, ::checkMirror)
+        checkMirror(
+            input.imageVideoFrame(
+                info = clip.info,
+                size = 320
+            )
+        )
+        val output = export(
+            params = VideoParams.Merge(clips = listOf(clip)),
+            inputs = listOf(input)
+        )
+        output.checkFrame(
+            timeMs = 300,
+            check = ::checkMirror
+        )
     }
 
     @Test
@@ -202,12 +254,18 @@ class MediaCompositionInstrumentedTest {
         val params = VideoParams.Merge(
             clips = listOf(first.clip(), slide.still(700), second.clip().copy(volume = 0.25f))
         )
-        val result = export(params, first, slide, second)
+        val result = export(
+            params = params,
+            inputs = listOf(first, slide, second)
+        )
         result.checkDuration(2700)
-        result.checkFrame(1350) {
-            assertTrue(Color.red(it.getPixel(160, 120)) > 190)
-            assertTrue(Color.green(it.getPixel(160, 120)) < 50)
-        }
+        result.checkFrame(
+            timeMs = 1350,
+            check = {
+                assertTrue(Color.red(it.getPixel(160, 120)) > 190)
+                assertTrue(Color.green(it.getPixel(160, 120)) < 50)
+            }
+        )
         val original = result.peak(200..700)
         val last = result.peak(1900..2400)
         assertTrue(original > 5000)
@@ -232,7 +290,11 @@ class MediaCompositionInstrumentedTest {
         )
         var frame = VideoPreviewFrame(params)
         val preview =
-            params.mediaComposition(listOf(clip, slide), params.clips.first().info) { frame }
+            params.mediaComposition(
+                inputs = listOf(clip, slide),
+                info = params.clips.first().info,
+                preview = { frame }
+            )
         val items = preview.sequences.first().editedMediaItems
         val zoom = items[1].effects.videoEffects.last() as MatrixTransformation
         val middleUs = (params.clips.first().durationMs + 400) * 1000
@@ -241,9 +303,15 @@ class MediaCompositionInstrumentedTest {
         assertEquals(1.5f, zoom.getMatrix(middleUs).mapRadius(1f), 0.01f)
         assertEquals(1, items[0].effects.videoEffects.size)
 
-        val output = export(params, clip, slide)
+        val output = export(
+            params = params,
+            inputs = listOf(clip, slide)
+        )
         output.checkDuration(1800)
-        output.checkFrame(1400) { assertTrue(Color.green(it.getPixel(10, 120)) > 190) }
+        output.checkFrame(
+            timeMs = 1400,
+            check = { assertTrue(Color.green(it.getPixel(10, 120)) > 190) }
+        )
         val original = output.peak(200..700)
         val added = output.peak(1200..1600)
         assertTrue(original > 5000)
@@ -254,12 +322,22 @@ class MediaCompositionInstrumentedTest {
     fun freezeInsertsTheSelectedFrameAndResumesSound() = runBlocking(Dispatchers.IO) {
         val input = video()
         lateinit var still: Uri
-        input.checkFrame(600) { still = image(it) }
+        input.checkFrame(
+            timeMs = 600,
+            check = { still = image(it) }
+        )
         val params =
-            VideoParams.Freeze(positionMs = 600, durationMs = 800, image = still.toString())
+            VideoParams.Freeze(
+                positionMs = 600,
+                durationMs = 800,
+                image = still.toString()
+            )
         assertEquals(600L, params.sourcePosition(900))
         assertEquals(1400L, params.sourcePosition(2200))
-        val result = export(params, input)
+        val result = export(
+            params = params,
+            inputs = listOf(input)
+        )
         result.checkDuration(2800)
         val expected = input.red(600)
         assertTrue(abs(result.red(800) - expected) < 16)
@@ -275,7 +353,12 @@ class MediaCompositionInstrumentedTest {
         val background = video(1000)
         val red = image(createBitmap(320, 240).applyCanvas { drawColor(Color.RED) })
         fun filters(key: VideoFilter.ChromaKey) = VideoParams.Filters(
-            layers = listOf(VideoFilter(VideoFilter.Type.ChromaKey, chromaKey = key))
+            layers = listOf(
+                VideoFilter(
+                    type = VideoFilter.Type.ChromaKey,
+                    chromaKey = key
+                )
+            )
         )
         val params = VideoFilter.ChromaKey(
             key = Color.BLACK,
@@ -285,17 +368,34 @@ class MediaCompositionInstrumentedTest {
         )
         for (source in listOf(null, red.still(2000))) {
             val options = filters(params.copy(background = source))
-            val [left, right] = options.previewAt(100, input)
+            val [left, right] = options.previewAt(
+                timeMs = 100,
+                inputs = listOf(input)
+            )
             assertTrue("left=$left right=$right", left > 190 && right > 190)
-            val result = export(options, input)
+            val result = export(
+                params = options,
+                inputs = listOf(input)
+            )
             result.checkDuration(2000)
             assertTrue(result.red(100) > 190)
             assertTrue(result.red(1400) in 120..205)
         }
-        val loop = filters(params.copy(tolerance = 100, background = background.clip()))
-        val [start, end] = loop.previewAt(1300, input)
+        val loop = filters(
+            params.copy(
+                tolerance = 100,
+                background = background.clip()
+            )
+        )
+        val [start, end] = loop.previewAt(
+            timeMs = 1300,
+            inputs = listOf(input)
+        )
         assertTrue("start=$start end=$end", start in 35..120 && end in 35..120)
-        val result = export(loop, input)
+        val result = export(
+            params = loop,
+            inputs = listOf(input)
+        )
         result.checkDuration(2000)
         assertTrue(result.red(1300) in 35..120)
         assertTrue(result.peak(1200..1500) > 5000)
@@ -315,22 +415,47 @@ class MediaCompositionInstrumentedTest {
         )
         val params = VideoParams.Filters(
             layers = listOf(negative, key, negative),
-            range = VideoRange(200, 500)
+            range = VideoRange(
+                startMs = 200,
+                endMs = 500
+            )
         )
-        val [left, right] = params.previewAt(300, source)
+        val [left, right] = params.previewAt(
+            timeMs = 300,
+            inputs = listOf(source)
+        )
         assertTrue("left=$left right=$right", left > 190 && right > 190)
-        assertTrue(params.previewAt(100, source).first < 80)
-        assertTrue(params.previewAt(500, source).first < 120)
-        val original = params.copy(showOriginal = true).previewAt(300, source)
+        assertTrue(
+            params.previewAt(
+                timeMs = 100,
+                inputs = listOf(source)
+            ).first < 80
+        )
+        assertTrue(
+            params.previewAt(
+                timeMs = 500,
+                inputs = listOf(source)
+            ).first < 120
+        )
+        val original = params.copy(showOriginal = true).previewAt(
+            timeMs = 300,
+            inputs = listOf(source)
+        )
         assertTrue("original=$original", original.first < 100 && original.second < 100)
-        val output = export(params, source)
+        val output = export(
+            params = params,
+            inputs = listOf(source)
+        )
         output.checkDuration(2000)
         assertTrue(output.red(100) < 80)
         assertTrue(output.red(200) > 190)
-        output.checkFrame(300) {
-            val pixel = it.getPixel(160, 120)
-            assertTrue(Color.red(pixel) > 190 && Color.green(pixel) > 190 && Color.blue(pixel) < 60)
-        }
+        output.checkFrame(
+            timeMs = 300,
+            check = {
+                val pixel = it.getPixel(160, 120)
+                assertTrue(Color.red(pixel) > 190 && Color.green(pixel) > 190 && Color.blue(pixel) < 60)
+            }
+        )
         assertTrue(output.red(500) < 120)
         assertTrue(output.red(600) < 120)
     }
@@ -344,35 +469,63 @@ class MediaCompositionInstrumentedTest {
             padding = 40,
             showShadow = false
         )
-        val result = export(params, input)
+        val result = export(
+            params = params,
+            inputs = listOf(input)
+        )
         result.checkDuration(2000)
-        result.checkFrame(600) {
-            val edge = it.getPixel(16, 16)
-            assertTrue(Color.red(edge) > 190 && Color.blue(edge) < 40)
-            assertTrue(Color.red(it.getPixel(160, 120)) in 35..110)
-        }
+        result.checkFrame(
+            timeMs = 600,
+            check = {
+                val edge = it.getPixel(16, 16)
+                assertTrue(Color.red(edge) > 190 && Color.blue(edge) < 40)
+                assertTrue(Color.red(it.getPixel(160, 120)) in 35..110)
+            }
+        )
         val [left, right] = params.copy(
             gradient = true,
             showShadow = true,
             shadowBlur = 12
-        ).previewAt(600, input)
+        ).previewAt(
+            timeMs = 600,
+            inputs = listOf(input)
+        )
         assertTrue("left=$left right=$right", left > right + 25)
     }
 
     @Test
     fun framingPreservesCustomAspectRatiosAndRejectsSubpixelEdges() = runBlocking(Dispatchers.IO) {
         val input = video(500)
-        val square = VideoParams.Framing(aspectRatio = DomainAspectRatio.Custom(1f, 1f))
-        val info = export(square, input).videoInfo()
+        val square = VideoParams.Framing(
+            aspectRatio = DomainAspectRatio.Custom(
+                widthProportion = 1f,
+                heightProportion = 1f
+            )
+        )
+        val info = export(
+            params = square,
+            inputs = listOf(input)
+        ).videoInfo()
         assertEquals(320, info.width)
         assertEquals(320, info.height)
 
         val ratios = listOf(
-            DomainAspectRatio.Custom(1f, 10_000f),
-            DomainAspectRatio.Custom(10_000f, 1f)
+            DomainAspectRatio.Custom(
+                widthProportion = 1f,
+                heightProportion = 10_000f
+            ),
+            DomainAspectRatio.Custom(
+                widthProportion = 10_000f,
+                heightProportion = 1f
+            )
         )
         for (ratio in ratios) {
-            val result = runCatching { export(square.copy(aspectRatio = ratio), input) }
+            val result = runCatching {
+                export(
+                    params = square.copy(aspectRatio = ratio),
+                    inputs = listOf(input)
+                )
+            }
             assertTrue(result.exceptionOrNull() is IllegalArgumentException)
         }
     }
@@ -385,10 +538,16 @@ class MediaCompositionInstrumentedTest {
         val start = params.clips.first().durationMs
         assertTrue(abs(params.clips.last().durationMs - 1200L) <= 50)
         listOf(0L, 150L, 399L, 400L, 550L).forEach { offset ->
-            val red = params.previewAt(start + offset, video, gif).first
+            val red = params.previewAt(
+                timeMs = start + offset,
+                inputs = listOf(video, gif)
+            ).first
             assertTrue("time=$offset red=$red", if (offset < 400) red > 200 else red < 50)
         }
-        val result = export(params, video, gif)
+        val result = export(
+            params = params,
+            inputs = listOf(video, gif)
+        )
         result.checkDuration(start + 1200)
         assertTrue(result.red(start + 150) > 200)
         assertTrue(result.red(start + 550) < 50)
@@ -399,8 +558,16 @@ class MediaCompositionInstrumentedTest {
         val still = gif(Color.RED to 100)
         val video = video()
         val params = VideoParams.Merge(clips = listOf(still.still(900), video.clip()))
-        assertTrue(params.previewAt(300, still, video).first > 200)
-        val result = export(params, still, video)
+        assertTrue(
+            params.previewAt(
+                timeMs = 300,
+                inputs = listOf(still, video)
+            ).first > 200
+        )
+        val result = export(
+            params = params,
+            inputs = listOf(still, video)
+        )
         result.checkDuration(900 + params.clips.last().durationMs)
         assertTrue(result.red(300) > 200)
     }
@@ -430,20 +597,35 @@ class MediaCompositionInstrumentedTest {
         val music = video(800)
         val params = VideoParams.Merge(
             clips = listOf(input.clip(), slide.still(1200)),
-            transition = VideoTransition(VideoTransition.Type.PushLeft, 400),
-            soundtrack = VideoParams.ReplaceAudio(audio = music.toString(), audioDurationMs = 800),
+            transition = VideoTransition(
+                type = VideoTransition.Type.PushLeft,
+                durationMs = 400
+            ),
+            soundtrack = VideoParams.ReplaceAudio(
+                audio = music.toString(),
+                audioDurationMs = 800
+            ),
             zoom = 50,
             mute = true
         )
         val join = requireNotNull(params.playlist).starts[1]
-        val [left, right] = params.previewAt(join + 200, input, slide)
+        val [left, right] = params.previewAt(
+            timeMs = join + 200,
+            inputs = listOf(input, slide)
+        )
         assertTrue("left=$left right=$right", left > 140 && right < 40)
-        val result = export(params, input, slide)
+        val result = export(
+            params = params,
+            inputs = listOf(input, slide)
+        )
         result.checkDuration(2000)
-        result.checkFrame(join + 200) {
-            assertTrue(Color.red(it.getPixel(80, 120)) > 140)
-            assertTrue(Color.blue(it.getPixel(240, 120)) > 190)
-        }
+        result.checkFrame(
+            timeMs = join + 200,
+            check = {
+                assertTrue(Color.red(it.getPixel(80, 120)) > 140)
+                assertTrue(Color.blue(it.getPixel(240, 120)) > 190)
+            }
+        )
         assertTrue(result.peak(1400..1750) > 5000)
     }
 
@@ -453,18 +635,30 @@ class MediaCompositionInstrumentedTest {
         val slide = image(createBitmap(320, 240).apply { eraseColor(Color.BLUE) })
         val params = VideoParams.Merge(
             clips = listOf(input.clip(), slide.still(750)),
-            transition = VideoTransition(VideoTransition.Type.PushLeft, 3000)
+            transition = VideoTransition(
+                type = VideoTransition.Type.PushLeft,
+                durationMs = 3000
+            )
         )
         val join = requireNotNull(params.playlist).starts[1]
         assertEquals(3000, params.timeline.overlap(0))
-        val [left, right] = params.previewAt(join + 1500, input, slide)
+        val [left, right] = params.previewAt(
+            timeMs = join + 1500,
+            inputs = listOf(input, slide)
+        )
         assertTrue("left=$left right=$right", left > 140 && right < 40)
-        val result = export(params, input, slide)
+        val result = export(
+            params = params,
+            inputs = listOf(input, slide)
+        )
         result.checkDuration(params.durationMs)
-        result.checkFrame(join + 1500) {
-            assertTrue(Color.red(it.getPixel(80, 120)) > 140)
-            assertTrue(Color.blue(it.getPixel(240, 120)) > 190)
-        }
+        result.checkFrame(
+            timeMs = join + 1500,
+            check = {
+                assertTrue(Color.red(it.getPixel(80, 120)) > 140)
+                assertTrue(Color.blue(it.getPixel(240, 120)) > 190)
+            }
+        )
     }
 
     @Test
@@ -483,57 +677,97 @@ class MediaCompositionInstrumentedTest {
     fun videoAfterTwoSlidesPlaysAcrossTheCut() = runBlocking(Dispatchers.IO) {
         val next = video()
         val previous = image(createBitmap(320, 240).apply { eraseColor(Color.CYAN) })
-        checkSlideTransition(next.clip(), previous.still(2000))
+        checkSlideTransition(
+            next = next.clip(),
+            previous = previous.still(2000)
+        )
     }
 
     @Test
     fun videoAfterASlideAndVideoPlaysAcrossTheCut() = runBlocking(Dispatchers.IO) {
         val next = video()
-        checkSlideTransition(next.clip(), video().clip())
+        checkSlideTransition(
+            next = next.clip(),
+            previous = video().clip()
+        )
     }
 
     private suspend fun checkSlideTransition(next: VideoClip, previous: VideoClip? = null) {
         val first = image(createBitmap(320, 240).apply { eraseColor(Color.RED) })
         val params = VideoParams.Merge(
             clips = listOfNotNull(previous, first.still(2000), next),
-            transition = VideoTransition(VideoTransition.Type.PushLeft, 800)
+            transition = VideoTransition(
+                type = VideoTransition.Type.PushLeft,
+                durationMs = 800
+            )
         )
-        val inputs = params.clips.map { it.uri.toUri() }.toTypedArray()
+        val inputs = params.clips.map { it.uri.toUri() }
         val range = params.timeline.previewRange(params.timeline.cuts.lastIndex)
         val middle = requireNotNull(params.playlist).starts.last() + 400
-        val [left, right] = params.previewAt(middle, *inputs)
+        val [left, right] = params.previewAt(
+            timeMs = middle,
+            inputs = inputs
+        )
         assertTrue("left=$left right=$right", left > 190 && right < 100)
         var started = false
         var moving = false
-        params.previewAt(range.first, *inputs) { a, b ->
-            if (a > 190 && b > 190) started = true
-            if (started && a > 190 && b < 100) moving = true
-            moving && a < 140 && b < 140
-        }
-        val result = export(params, *inputs)
-        result.checkFrame(middle) {
-            assertTrue(Color.red(it.getPixel(80, 120)) > 190)
-            assertTrue(Color.red(it.getPixel(240, 120)) < 100)
-        }
+        params.previewAt(
+            timeMs = range.first,
+            inputs = inputs,
+            untilFrame = { a, b ->
+                if (a > 190 && b > 190) started = true
+                if (started && a > 190 && b < 100) moving = true
+                moving && a < 140 && b < 140
+            }
+        )
+        val result = export(
+            params = params,
+            inputs = inputs
+        )
+        result.checkFrame(
+            timeMs = middle,
+            check = {
+                assertTrue(Color.red(it.getPixel(80, 120)) > 190)
+                assertTrue(Color.red(it.getPixel(240, 120)) < 100)
+            }
+        )
     }
 
     @Test
     fun transitionsRespectMissingAudioBeforeAndAfterAnAudibleClip() = runBlocking(Dispatchers.IO) {
-        val first = video(1200, withAudio = false)
-        val last = video(1200, withAudio = false)
+        val first = video(
+            durationMs = 1200,
+            withAudio = false
+        )
+        val last = video(
+            durationMs = 1200,
+            withAudio = false
+        )
         val silent = VideoParams.Merge(
             clips = listOf(first.clip(), last.clip()),
-            transition = VideoTransition(VideoTransition.Type.PushLeft, 400)
+            transition = VideoTransition(
+                type = VideoTransition.Type.PushLeft,
+                durationMs = 400
+            )
         )
-        val [left, right] = silent.previewAt(1000, first, last)
+        val [left, right] = silent.previewAt(
+            timeMs = 1000,
+            inputs = listOf(first, last)
+        )
         assertTrue("left=$left right=$right", left > 140 && right < 90)
-        val output = export(silent, first, last).videoInfo()
+        val output = export(
+            params = silent,
+            inputs = listOf(first, last)
+        ).videoInfo()
         assertTrue(output.audioTracks.isEmpty())
         assertTrue("duration=${output.durationMs}", abs(output.durationMs - silent.durationMs) < 150)
 
         val middle = video(1200)
         val mixed = silent.withClips(listOf(first.clip(), middle.clip(), last.clip()))
-        val result = export(mixed, first, middle, last)
+        val result = export(
+            params = mixed,
+            inputs = listOf(first, middle, last)
+        )
         result.checkDuration(mixed.durationMs)
         assertTrue(result.peak(200..500) < 200)
         assertTrue(result.peak(1250..1550) > 5000)
@@ -553,7 +787,10 @@ class MediaCompositionInstrumentedTest {
         }
         val clips = inputs.map { it.clip() }
         val transitions = types.mapIndexed { index, type ->
-            clips[index].uri to VideoTransition(type = type, durationMs = 400)
+            clips[index].uri to VideoTransition(
+                type = type,
+                durationMs = 400
+            )
         }
         val params = VideoParams.Merge(
             clips = clips,
@@ -562,9 +799,15 @@ class MediaCompositionInstrumentedTest {
         )
         val playlist = requireNotNull(params.timeline.playlist)
         val starts = playlist.starts
-        val [a, b] = params.previewAt(starts[1] + 200, *inputs.toTypedArray())
+        val [a, b] = params.previewAt(
+            timeMs = starts[1] + 200,
+            inputs = inputs
+        )
         assertTrue("a=$a b=$b", a in 55..190 && b in 55..190)
-        val result = export(params, *inputs.toTypedArray())
+        val result = export(
+            params = params,
+            inputs = inputs
+        )
         result.checkDuration(params.durationMs)
         for ([index, clip] in clips.withIndex()) {
             val sample = starts[index] + clip.durationMs / 2
@@ -572,16 +815,24 @@ class MediaCompositionInstrumentedTest {
             assertTrue("clip=$index red=$red", red in 65..175)
         }
         val levels = IntArray(clips.size)
-        MediaDecoder(result, video = true).use { decoder ->
-            decoder.frames(0, params.durationMs * 1000) { image, timeUs ->
-                val [index, position] = playlist.positionAt(timeUs / 1000)
-                if (index > 0 && position < params.timeline.overlap(index - 1)) return@frames
-                val plane = image.planes.first()
-                val offset = image.height / 2 * plane.rowStride + image.width / 2 * plane.pixelStride
-                val level = plane.buffer.get(offset).toInt() and 255
-                assertTrue("clip=$index time=$timeUs level=$level", level >= levels[index] - 4)
-                levels[index] = level
-            }
+        MediaDecoder(
+            input = result,
+            video = true
+        ).use { decoder ->
+            decoder.frames(
+                startUs = 0,
+                endUs = params.durationMs * 1000,
+                onFrame = { image, timeUs ->
+                    val [index, position] = playlist.positionAt(timeUs / 1000)
+                    if (index > 0 && position < params.timeline.overlap(index - 1)) return@frames
+                    val plane = image.planes.first()
+                    val offset =
+                        image.height / 2 * plane.rowStride + image.width / 2 * plane.pixelStride
+                    val level = plane.buffer.get(offset).toInt() and 255
+                    assertTrue("clip=$index time=$timeUs level=$level", level >= levels[index] - 4)
+                    levels[index] = level
+                }
+            )
         }
         assertTrue(result.red(starts.last() + 200) < 60)
         assertTrue(result.peak(300..500) > 5000)
@@ -592,13 +843,19 @@ class MediaCompositionInstrumentedTest {
         val first = video()
         val second = video(1000)
         val params = VideoParams.Collage(clips = listOf(first.clip(), second.clip()))
-        val result = export(params, first, second)
+        val result = export(
+            params = params,
+            inputs = listOf(first, second)
+        )
         result.checkDuration(1000)
-        result.checkFrame(700) {
-            val left = Color.red(it.getPixel(80, 120))
-            val right = Color.red(it.getPixel(240, 120))
-            assertTrue("left=$left right=$right", left in 55..125 && right > left + 40)
-        }
+        result.checkFrame(
+            timeMs = 700,
+            check = {
+                val left = Color.red(it.getPixel(80, 120))
+                val right = Color.red(it.getPixel(240, 120))
+                assertTrue("left=$left right=$right", left in 55..125 && right > left + 40)
+            }
+        )
         assertTrue(result.peak(250..700) > 5000)
     }
 
@@ -607,10 +864,16 @@ class MediaCompositionInstrumentedTest {
         val first = video()
         val second = video(1000)
         val params = VideoParams.Collage(clips = listOf(first.clip(), second.clip()))
-        val [left, right] = params.previewAt(700, first, second)
+        val [left, right] = params.previewAt(
+            timeMs = 700,
+            inputs = listOf(first, second)
+        )
         assertTrue("left=$left right=$right", left in 55..125 && right > left + 40)
         val single = params.copy(clips = params.clips.take(1))
-        val [start, end] = single.previewAt(700, first)
+        val [start, end] = single.previewAt(
+            timeMs = 700,
+            inputs = listOf(first)
+        )
         assertTrue("start=$start end=$end", start in 55..125 && abs(start - end) < 10)
     }
 
@@ -618,16 +881,32 @@ class MediaCompositionInstrumentedTest {
     fun delayedPortraitOverlayKeepsTheLandscapeCanvas() = runBlocking(Dispatchers.IO) {
         val base = video()
         val info = base.videoInfo()
-        val overlay = context.createTestVideo(width = 240, height = 320).also(files::add).toUri()
+        val overlay = context.createTestVideo(
+            width = 240,
+            height = 320
+        ).also(files::add).toUri()
         val params = VideoParams.Overlay(
             video = overlay.toString(),
             info = overlay.videoInfo(),
             startMs = 500,
             durationMs = 1000
         )
-        val composition = params.mediaComposition(listOf(base), info)
-        assertEquals(320f / 240, composition.previewRatio(params, info), 0.0001f)
-        export(params, base).checkDuration(2000)
+        val composition = params.mediaComposition(
+            inputs = listOf(base),
+            info = info
+        )
+        assertEquals(
+            320f / 240,
+            composition.previewRatio(
+                params = params,
+                info = info
+            ),
+            0.0001f
+        )
+        export(
+            params = params,
+            inputs = listOf(base)
+        ).checkDuration(2000)
     }
 
     @Test
@@ -643,39 +922,50 @@ class MediaCompositionInstrumentedTest {
             startMs = 900,
             durationMs = 700
         )
-        val [base, overlay] = params.previewAt(1000, first)
+        val [base, overlay] = params.previewAt(
+            timeMs = 1000,
+            inputs = listOf(first)
+        )
         assertTrue("base=$base overlay=$overlay", base > overlay + 50)
     }
 
     private suspend fun VideoParams.previewAt(
         timeMs: Long,
-        vararg inputs: Uri,
+        inputs: List<Uri>,
         untilFrame: ((Int, Int) -> Boolean)? = null
     ): Pair<Int, Int> {
         val preview = exporter.buildComposition(
-            inputs = inputs.toList(),
+            inputs = inputs,
             params = this,
             info = (this as? VideoParams.Sequence)?.clips?.first()?.info ?: inputs.first().videoInfo(),
-            preview = { VideoPreviewFrame(this, timeMs) }
+            preview = {
+                VideoPreviewFrame(
+                    params = this,
+                    pausedPositionMs = timeMs
+                )
+            }
         )
         return withContext(Dispatchers.Main) {
             val frame = CompletableDeferred<Pair<Int, Int>>()
             val samples = mutableSetOf<Pair<Int, Int>>()
             ImageReader.newInstance(320, 240, PixelFormat.RGBA_8888, 2).use { reader ->
-                reader.setOnImageAvailableListener({ source ->
-                    source.acquireLatestImage()?.use { image ->
-                        val plane = image.planes.first()
-                        fun red(x: Int): Int = plane.buffer.get(
-                            120 * plane.rowStride + x * plane.pixelStride
-                        ).toInt() and 255
+                reader.setOnImageAvailableListener(
+                    { source ->
+                        source.acquireLatestImage()?.use { image ->
+                            val plane = image.planes.first()
+                            fun red(x: Int): Int = plane.buffer.get(
+                                120 * plane.rowStride + x * plane.pixelStride
+                            ).toInt() and 255
 
-                        val colors = red(80) to red(240)
-                        samples.add(colors)
-                        if (untilFrame == null || untilFrame(colors.first, colors.second)) {
-                            frame.complete(colors)
+                            val colors = red(80) to red(240)
+                            samples.add(colors)
+                            if (untilFrame == null || untilFrame(colors.first, colors.second)) {
+                                frame.complete(colors)
+                            }
                         }
-                    }
-                }, null)
+                    },
+                    null
+                )
                 val player = createCompositionPlayer()
                 try {
                     player.addListener(object : Player.Listener {
@@ -709,19 +999,28 @@ class MediaCompositionInstrumentedTest {
             startMs = 900,
             durationMs = 700
         )
-        val result = export(params, first)
+        val result = export(
+            params = params,
+            inputs = listOf(first)
+        )
         result.checkDuration(2000)
-        result.checkFrame(1000) {
-            val base = Color.red(it.getPixel(80, 60))
-            val overlay = Color.red(it.getPixel(240, 180))
-            assertTrue("base=$base overlay=$overlay", base > overlay + 50)
-        }
-        for (time in listOf(400L, 1800L)) {
-            result.checkFrame(time) {
+        result.checkFrame(
+            timeMs = 1000,
+            check = {
                 val base = Color.red(it.getPixel(80, 60))
                 val overlay = Color.red(it.getPixel(240, 180))
-                assertTrue("time=$time base=$base overlay=$overlay", abs(base - overlay) < 10)
+                assertTrue("base=$base overlay=$overlay", base > overlay + 50)
             }
+        )
+        for (time in listOf(400L, 1800L)) {
+            result.checkFrame(
+                timeMs = time,
+                check = {
+                    val base = Color.red(it.getPixel(80, 60))
+                    val overlay = Color.red(it.getPixel(240, 180))
+                    assertTrue("time=$time base=$base overlay=$overlay", abs(base - overlay) < 10)
+                }
+            )
         }
         assertTrue(result.peak(1150..1350) > 5000)
     }
@@ -731,7 +1030,12 @@ class MediaCompositionInstrumentedTest {
         val video = video()
         val sticker = file("png")
         sticker.outputStream().use { stream ->
-            val encoder = ApngEncoder(stream, 160, 120, 2)
+            val encoder = ApngEncoder(
+                outputStream = stream,
+                width = 160,
+                height = 120,
+                numberOfFrames = 2
+            )
             encoder.setOptimiseApng(false)
             val frame = createBitmap(160, 120)
             encoder.writeFrame(frame, 300f)
@@ -749,19 +1053,28 @@ class MediaCompositionInstrumentedTest {
             startMs = 400,
             durationMs = 1000
         )
-        val result = export(params, video)
+        val result = export(
+            params = params,
+            inputs = listOf(video)
+        )
         result.checkDuration(2000)
         for (time in listOf(500L, 800L, 1100L, 1300L, 1500L)) {
-            result.checkFrame(time) {
-                val center = it.getPixel(160, 120)
-                val corner = it.getPixel(40, 30)
-                if (time == 800L || time == 1300L) {
-                    assertTrue("time=$time", Color.red(center) > 190 && Color.green(center) < 50)
-                    assertTrue(abs(Color.red(corner) - Color.green(corner)) < 10)
-                } else {
-                    assertTrue("time=$time", abs(Color.red(center) - Color.red(corner)) < 10)
+            result.checkFrame(
+                timeMs = time,
+                check = {
+                    val center = it.getPixel(160, 120)
+                    val corner = it.getPixel(40, 30)
+                    if (time == 800L || time == 1300L) {
+                        assertTrue(
+                            "time=$time",
+                            Color.red(center) > 190 && Color.green(center) < 50
+                        )
+                        assertTrue(abs(Color.red(corner) - Color.green(corner)) < 10)
+                    } else {
+                        assertTrue("time=$time", abs(Color.red(center) - Color.red(corner)) < 10)
+                    }
                 }
-            }
+            )
         }
         assertTrue(result.peak(1000..1250) > 5000)
     }
@@ -770,7 +1083,10 @@ class MediaCompositionInstrumentedTest {
         File.createTempFile("composition", ".$extension", context.cacheDir).also(files::add)
 
     private suspend fun video(durationMs: Int = 2000, withAudio: Boolean = true): Uri =
-        context.createTestVideo(durationMs = durationMs, withAudio = withAudio).also(files::add).toUri()
+        context.createTestVideo(
+            durationMs = durationMs,
+            withAudio = withAudio
+        ).also(files::add).toUri()
 
     private fun image(bitmap: Bitmap, extension: String = "png"): Uri {
         val input = file(extension)
@@ -778,13 +1094,27 @@ class MediaCompositionInstrumentedTest {
         return input.toUri()
     }
 
-    private fun Uri.still(durationMs: Long) = VideoClip(imageVideoInfo(), toString(), durationMs)
+    private fun Uri.still(durationMs: Long) = VideoClip(
+        info = imageVideoInfo(),
+        uri = toString(),
+        durationMs = durationMs
+    )
 
-    private fun Uri.clip() = VideoClip(videoInfo(), toString())
+    private fun Uri.clip() = VideoClip(
+        info = videoInfo(),
+        uri = toString()
+    )
 
-    private suspend fun export(params: VideoParams, vararg inputs: Uri): Uri {
+    private suspend fun export(
+        params: VideoParams,
+        inputs: List<Uri>
+    ): Uri {
         val output = file("mp4")
-        exporter.export(inputs.toList(), params, output) {}
+        exporter.export(
+            inputs = inputs,
+            params = params,
+            output = output
+        )
         return output.toUri()
     }
 
@@ -798,7 +1128,10 @@ class MediaCompositionInstrumentedTest {
 
     private fun Uri.red(timeMs: Long): Int {
         var value = 0
-        checkFrame(timeMs) { value = Color.red(it.getPixel(160, 120)) }
+        checkFrame(
+            timeMs = timeMs,
+            check = { value = Color.red(it.getPixel(160, 120)) }
+        )
         return value
     }
 

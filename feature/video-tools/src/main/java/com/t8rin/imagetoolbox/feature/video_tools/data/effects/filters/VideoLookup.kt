@@ -63,7 +63,10 @@ internal suspend fun String.readLookupBitmap(): Bitmap {
 internal fun Bitmap.lookupTable(): Lut.Table {
     val colors = IntArray(width * height)
     getPixels(colors, 0, width, 0, 0, width, height)
-    return Lut.Table(width, colors)
+    return Lut.Table(
+        size = width,
+        colors = colors
+    )
 }
 
 internal fun Lut.Table.lookupBitmap(): Bitmap = createBitmap(size, size).apply {

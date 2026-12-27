@@ -105,7 +105,11 @@ internal object AndroidVideoCapabilities : VideoCapabilities {
             val level = encoders.maxOfOrNull {
                 EncoderUtil.findHighestSupportedEncodingLevel(it, mime, profile)
             }
-            if (level == null || level < 0) null else VideoProfile(name, profile, level)
+            if (level == null || level < 0) null else VideoProfile(
+                name = name,
+                id = profile,
+                level = level
+            )
         }
     }
 

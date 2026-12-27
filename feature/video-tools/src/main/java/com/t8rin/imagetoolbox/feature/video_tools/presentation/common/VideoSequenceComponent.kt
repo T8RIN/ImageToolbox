@@ -65,7 +65,10 @@ abstract class VideoSequenceComponent<P : VideoParams.Sequence> internal constru
             uris.mapNotNull { input ->
                 val source = sources[input] ?: return@mapNotNull null
                 val key = input.toString()
-                clips[key]?.takeIf { it.info === source } ?: VideoClip(source, key)
+                clips[key]?.takeIf { it.info === source } ?: VideoClip(
+                    info = source,
+                    uri = key
+                )
             }
         )
     }

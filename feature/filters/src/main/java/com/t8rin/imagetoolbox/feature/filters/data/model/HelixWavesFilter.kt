@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.HelixWaves.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.DISTORTION)
 internal class HelixWavesFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.HelixWaves {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.helixWaves
+), Filter.HelixWaves {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(R.string.helix_waves, R.string.filter_help_helix_waves)
@@ -44,16 +48,5 @@ internal class HelixWavesFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-            float r = length(p);
-            float a = angleOf(p);
-            float phase = a * max(1.0, floor(frequency * 0.25)) + r * frequency * TAU;
-            float wave = sin(phase);
-            if (mode < 0.5) q *= 1.0 + wave * intensity * 0.2;
-            else if (mode < 1.5) q = rotatePoint(p, wave * intensity * 0.3);
-            else q += vec2(cos(phase), sin(phase)) * intensity * 0.06;
-            shade = 1.0 + lighting * cos(phase) * 0.3;
-        """.trimIndent()
     }
 }

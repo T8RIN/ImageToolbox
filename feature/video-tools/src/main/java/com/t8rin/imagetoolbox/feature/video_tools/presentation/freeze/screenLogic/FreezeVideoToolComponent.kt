@@ -57,18 +57,25 @@ class FreezeVideoToolComponent @AssistedInject internal constructor(
 
     override val canProcess: Boolean get() = params.image != null
 
-    fun freeze(positionMs: Long) = loadExtra {
-        val uri = selectedUri ?: return@loadExtra
-        val source = info ?: return@loadExtra
-        val position = params.sourcePosition(positionMs).coerceIn(0, source.durationMs - 1)
-        val image = cacheFrame(
-            uri = uri,
-            positionMs = position,
-            size = maxOf(source.width, source.height),
-            format = ImageFormat.Png.Lossless
-        )
-        updateParams(params.copy(positionMs = position, image = requireNotNull(image)))
-    }
+    fun freeze(positionMs: Long) = loadExtra(
+        block = {
+            val uri = selectedUri ?: return@loadExtra
+            val source = info ?: return@loadExtra
+            val position = params.sourcePosition(positionMs).coerceIn(0, source.durationMs - 1)
+            val image = cacheFrame(
+                uri = uri,
+                positionMs = position,
+                size = maxOf(source.width, source.height),
+                format = ImageFormat.Png.Lossless
+            )
+            updateParams(
+                params.copy(
+                    positionMs = position,
+                    image = requireNotNull(image)
+                )
+            )
+        }
+    )
 
     @AssistedFactory
     fun interface Factory {

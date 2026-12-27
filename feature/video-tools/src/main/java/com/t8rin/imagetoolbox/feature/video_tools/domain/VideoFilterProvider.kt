@@ -27,7 +27,7 @@ internal interface VideoFilterProvider<Image> {
 
     val library: Flow<VideoFilterLibrary>
 
-    fun thumbnail(filter: VideoFilter, previous: Image?): Transformation<Image>
+    fun thumbnail(filter: VideoFilter): Transformation<Image>
 
     suspend fun addRecent(types: List<VideoFilter.Type>)
 

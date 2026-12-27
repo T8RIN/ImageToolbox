@@ -24,29 +24,79 @@ import org.junit.Test
 
 class VideoRangeTest {
 
-    private val video = VideoInfo(width = 320, height = 240, durationMs = 8000, fps = 24f)
+    private val video = VideoInfo(
+        width = 320,
+        height = 240,
+        durationMs = 8000,
+        fps = 24f
+    )
 
     @Test
     fun switchingToAShorterVideoKeepsTheOriginalSelection() {
-        val selection = VideoRange(5000, 7200)
+        val selection = VideoRange(
+            startMs = 5000,
+            endMs = 7200
+        )
         val shorter = video.copy(durationMs = 2000)
-        assertEquals(VideoRange(1958, 2000), selection.resolve(shorter))
-        assertEquals(VideoRange(1966, 2000), selection.resolve(shorter.copy(fps = 30f)))
+        assertEquals(
+            VideoRange(
+                startMs = 1958,
+                endMs = 2000
+            ),
+            selection.resolve(shorter)
+        )
+        assertEquals(
+            VideoRange(
+                startMs = 1966,
+                endMs = 2000
+            ),
+            selection.resolve(shorter.copy(fps = 30f))
+        )
         assertEquals(selection, selection.resolve(video))
     }
 
     @Test
     fun endFollowsEachVideoAndHonorsItsFrameDuration() {
         val selection = VideoRange(startMs = 1000)
-        assertEquals(VideoRange(1000, 8000), selection.resolve(video))
-        assertEquals(VideoRange(1000, 2000), selection.resolve(video.copy(durationMs = 2000)))
-        assertEquals(VideoRange(0, 100), VideoRange(0, 42).resolve(video.copy(fps = 10f)))
-        assertEquals(VideoRange(0, 30), selection.resolve(video.copy(durationMs = 30)))
+        assertEquals(
+            VideoRange(
+                startMs = 1000,
+                endMs = 8000
+            ),
+            selection.resolve(video)
+        )
+        assertEquals(
+            VideoRange(
+                startMs = 1000,
+                endMs = 2000
+            ),
+            selection.resolve(video.copy(durationMs = 2000))
+        )
+        assertEquals(
+            VideoRange(
+                startMs = 0,
+                endMs = 100
+            ),
+            VideoRange(
+                startMs = 0,
+                endMs = 42
+            ).resolve(video.copy(fps = 10f))
+        )
+        assertEquals(
+            VideoRange(
+                startMs = 0,
+                endMs = 30
+            ),
+            selection.resolve(video.copy(durationMs = 30))
+        )
     }
 
     @Test
     fun watermarkStartsAtTheFirstSelectedFrameAndExcludesTheEnd() {
-        val range = VideoRange(1000, 2000)
+        val range = VideoRange(
+            startMs = 1000,
+            endMs = 2000
+        )
         assertFalse(999L in range)
         assertTrue(1000L in range)
         assertTrue(1999L in range)
@@ -56,10 +106,21 @@ class VideoRangeTest {
 
     @Test
     fun changingTheSelectedVideoPreservesSharedSettings() {
-        val params = VideoParams.ContactSheet(range = VideoRange(1200, 5200), columns = 6)
+        val params = VideoParams.ContactSheet(
+            range = VideoRange(
+                startMs = 1200,
+                endMs = 5200
+            ),
+            columns = 6
+        )
         val shorter = video.copy(durationMs = 2000)
         assertEquals(
-            params.copy(range = VideoRange(1200, 2000)),
+            params.copy(
+                range = VideoRange(
+                    startMs = 1200,
+                    endMs = 2000
+                )
+            ),
             params.copy(range = params.range.resolve(shorter))
         )
     }

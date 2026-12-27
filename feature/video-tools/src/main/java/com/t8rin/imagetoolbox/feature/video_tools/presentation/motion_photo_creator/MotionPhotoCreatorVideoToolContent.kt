@@ -17,18 +17,15 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo_creator
 
-import android.media.MediaMetadataRetriever
+import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
-import coil3.request.ImageRequest
-import coil3.request.crossfade
-import coil3.video.videoFrameMillis
-import coil3.video.videoFrameOption
+import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.OptionalImageSelector
-import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.videoTime
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo_creator.screenLogic.MotionPhotoCreatorVideoToolComponent
@@ -41,14 +38,22 @@ fun MotionPhotoCreatorVideoToolContent(
         component = component,
         controls = { _, _ ->
             val params = component.params
-            val uri = component.selectedUri?.let(component::editingUri)
-            val frame = remember(uri, params.positionMs) {
-                ImageRequest.Builder(appContext)
-                    .data(uri)
-                    .videoFrameMillis(params.positionMs)
-                    .videoFrameOption(MediaMetadataRetriever.OPTION_CLOSEST)
-                    .crossfade(false)
-                    .build()
+            val uri = component.selectedUri?.takeIf { params.cover == null }
+            val frame by produceState<Bitmap?>(
+                initialValue = null,
+                key1 = uri,
+                key2 = params.positionMs
+            ) {
+                value = null
+                if (uri == null) return@produceState
+                runSuspendCatching {
+                    component.frames(
+                        uri = uri,
+                        positions = listOf(params.positionMs),
+                        width = 240,
+                        onFrame = { _, image -> value = image }
+                    )
+                }
             }
 
             OptionalImageSelector(

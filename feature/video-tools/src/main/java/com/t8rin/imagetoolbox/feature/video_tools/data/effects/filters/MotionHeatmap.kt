@@ -30,6 +30,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.effects.bind
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.previewProgram
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageTwoInputFilter
+import jp.co.cyberagent.android.gpuimage.util.OpenGlUtils
 import java.nio.ByteBuffer
 import kotlin.math.exp
 
@@ -41,7 +42,10 @@ internal class MotionHeatmap(
 ) : BaseGlShaderProgram(hdr, 1) {
     private val accumulate = previewProgram(ACCUMULATE_SHADER)
     private val composite = previewProgram(HEATMAP_SHADER)
-    private val history = VideoFrameHistory(preview, exportSize = 2)
+    private val history = VideoFrameHistory(
+        preview = preview,
+        exportSize = 2
+    )
     private val textures = IntArray(history.size)
     private val buffers = IntArray(history.size)
     private val target = IntArray(1)
@@ -54,7 +58,10 @@ internal class MotionHeatmap(
     private var mapHeight = 0
 
     override fun configure(inputWidth: Int, inputHeight: Int): Size {
-        releaseFrameBuffers(buffers, textures)
+        releaseFrameBuffers(
+            buffers = buffers,
+            textures = textures
+        )
         width = inputWidth
         height = inputHeight
         val scale = minOf(0.25f, 640f / maxOf(width, height))
@@ -94,7 +101,12 @@ internal class MotionHeatmap(
                 GlUtil.focusFramebufferUsingCurrentContext(target[0], width, height)
             }
             if (params.palette != palette) {
-                params.palette.upload(paletteTexture, colors)
+                params.palette.writeColors(colors)
+                GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, paletteTexture)
+                GLES20.glTexSubImage2D(
+                    GLES20.GL_TEXTURE_2D, 0, 0, 0, PALETTE_SIZE, 1,
+                    GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, colors
+                )
                 palette = params.palette
             }
             composite.setFloatUniform("gain", params.gain)
@@ -116,7 +128,10 @@ internal class MotionHeatmap(
     }
 
     override fun release() {
-        releaseFrameBuffers(buffers, textures)
+        releaseFrameBuffers(
+            buffers = buffers,
+            textures = textures
+        )
         GlUtil.deleteTexture(paletteTexture)
         accumulate.delete()
         composite.delete()
@@ -128,7 +143,7 @@ private const val PALETTE_SIZE = 256
 
 private val VideoFilter.Heatmap.gain get() = 1f + sensitivity * 0.14f
 
-private fun GradientPalette.upload(paletteTexture: Int, colors: ByteBuffer) {
+private fun GradientPalette.writeColors(colors: ByteBuffer) {
     colors.clear()
     sampleColors(PALETTE_SIZE).forEach {
         val color = it.colorInt
@@ -138,19 +153,13 @@ private fun GradientPalette.upload(paletteTexture: Int, colors: ByteBuffer) {
         colors.put((color ushr 24).toByte())
     }
     colors.flip()
-    GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, paletteTexture)
-    GLES20.glTexSubImage2D(
-        GLES20.GL_TEXTURE_2D, 0, 0, 0, PALETTE_SIZE, 1,
-        GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, colors
-    )
 }
 
-@OptIn(UnstableApi::class)
 internal class MotionHeatmapThumbnail(
     private val params: VideoFilter.Heatmap,
     previous: Bitmap
 ) : GPUImageTwoInputFilter(THUMBNAIL_SHADER) {
-    private var paletteTexture = 0
+    private var paletteTexture = OpenGlUtils.NO_TEXTURE
 
     init {
         bitmap = previous
@@ -158,8 +167,11 @@ internal class MotionHeatmapThumbnail(
 
     override fun onInit() {
         super.onInit()
-        paletteTexture = GlUtil.createTexture(PALETTE_SIZE, 1, false)
-        params.palette.upload(paletteTexture, ByteBuffer.allocateDirect(PALETTE_SIZE * 4))
+        val colors = ByteBuffer.allocateDirect(PALETTE_SIZE * 4)
+        params.palette.writeColors(colors)
+        paletteTexture = OpenGlUtils.loadTexture(
+            colors.asIntBuffer(), PALETTE_SIZE, 1, OpenGlUtils.NO_TEXTURE
+        )
     }
 
     override fun onDrawArraysPre() {
@@ -178,7 +190,8 @@ internal class MotionHeatmapThumbnail(
     }
 
     override fun onDestroy() {
-        GlUtil.deleteTexture(paletteTexture)
+        GLES20.glDeleteTextures(1, intArrayOf(paletteTexture), 0)
+        paletteTexture = OpenGlUtils.NO_TEXTURE
         super.onDestroy()
     }
 }

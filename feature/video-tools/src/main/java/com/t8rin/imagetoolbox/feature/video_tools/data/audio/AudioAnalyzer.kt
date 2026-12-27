@@ -28,6 +28,7 @@ import java.nio.ByteBuffer
 import kotlin.math.abs
 import kotlin.math.log10
 import kotlin.math.roundToInt
+import kotlin.math.roundToLong
 
 internal suspend fun Uri.analyzeAudio(
     durationMs: Long,
@@ -35,7 +36,10 @@ internal suspend fun Uri.analyzeAudio(
     visualize: Boolean,
     onProgress: (Float) -> Unit
 ): AudioAnalysis {
-    val analyzer = AudioAnalyzer(durationMs, visualize)
+    val analyzer = AudioAnalyzer(
+        durationMs = durationMs,
+        visualize = visualize
+    )
     var progress = -1
     decodePcm(
         input = this,
@@ -43,7 +47,10 @@ internal suspend fun Uri.analyzeAudio(
         endUs = durationMs * 1000,
         onFormat = analyzer::configure,
         onBuffer = { buffer, timeUs ->
-            analyzer.append(buffer, timeUs)
+            analyzer.append(
+                buffer = buffer,
+                timeUs = timeUs
+            )
             val percent = (timeUs / (durationMs * 10L)).toInt().coerceIn(0, 100)
             if (progress != percent) {
                 progress = percent
@@ -66,7 +73,7 @@ internal class AudioAnalyzer(
     private val frames = if (visualize) ((durationMs - 1) / frameMs + 1).toInt() else 0
     private val spectrum = ByteArray(frames * BANDS)
     private val waveform = ByteArray(frames * WAVE_POINTS)
-    private val fft = if (visualize) SpectrumAnalyzer() else null
+    private var fft: SpectrumAnalyzer? = null
     private var rate = 0
     private var channels = 0
     private var index = -1
@@ -78,14 +85,16 @@ internal class AudioAnalyzer(
 
     fun configure(sampleRate: Int, channelCount: Int) {
         require(sampleRate > 0 && channelCount > 0)
+        if (frames > 0 && channels != channelCount) fft = SpectrumAnalyzer(channelCount)
         rate = sampleRate
         channels = channelCount
     }
 
     fun append(buffer: ByteBuffer, timeUs: Long) {
+        val analyzer = fft
         val samples = buffer.asShortBuffer()
         val end = durationMs * rate
-        var time = timeUs * rate / 1000
+        var time = (timeUs * rate / 1_000_000.0).roundToLong() * 1000
         while (time < end && samples.remaining() >= channels) {
             if (time < 0) {
                 samples.position(samples.position() + channels)
@@ -97,22 +106,25 @@ internal class AudioAnalyzer(
                 saveLevel()
                 index = window
             }
-            var loudest = 0
-            repeat(channels) {
-                val sample = samples.get().toInt()
-                if (abs(sample) > abs(loudest)) loudest = sample
-            }
-            sum += loudest * loudest
-            count++
-            if (fft != null) {
+            if (analyzer != null) {
                 val current = (time / (rate * frameMs)).toInt()
                 if (frame != current) {
                     saveFrame()
-                    if (frame + 1 < current) fft.reset()
+                    if (frame + 1 < current) analyzer.reset()
                     frame = current
                 }
-                fft.append(loudest / 32768f)
             }
+            var loudest = 0
+            repeat(channels) { channel ->
+                val sample = samples.get().toInt()
+                if (abs(sample) > abs(loudest)) loudest = sample
+                analyzer?.append(
+                    channel = channel,
+                    sample = sample / 32768f
+                )
+            }
+            sum += loudest * loudest
+            count++
             time += 1000
         }
     }
@@ -126,12 +138,25 @@ internal class AudioAnalyzer(
     }
 
     private fun saveFrame() {
-        if (frame >= 0) fft?.write(spectrum, waveform, frame)
+        if (frame >= 0) {
+            fft?.write(
+                spectrum = spectrum,
+                waveform = waveform,
+                frame = frame
+            )
+        }
     }
 
     fun finish(): AudioAnalysis {
         saveLevel()
         saveFrame()
-        return AudioAnalysis(durationMs, stepMs, levels, frameMs, spectrum, waveform)
+        return AudioAnalysis(
+            durationMs = durationMs,
+            stepMs = stepMs,
+            levels = levels,
+            frameMs = frameMs,
+            spectrum = spectrum,
+            waveform = waveform
+        )
     }
 }

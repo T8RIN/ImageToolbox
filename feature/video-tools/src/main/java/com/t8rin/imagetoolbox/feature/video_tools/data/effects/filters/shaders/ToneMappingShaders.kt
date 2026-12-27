@@ -22,9 +22,8 @@ import com.t8rin.imagetoolbox.core.ksp.annotations.FilterGroups
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilterDefinition
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoShader
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.AcesHillToneMapping::class)
-internal val AcesHillToneMappingFilter = VideoShader(
-    body = """
+internal const val ACES_HILL = """
+    vec3 acesHill(vec3 linearRgb) {
         mat3 inputMatrix = mat3(
             0.59719, 0.07600, 0.02840,
             0.35458, 0.90834, 0.13383,
@@ -35,22 +34,41 @@ internal val AcesHillToneMappingFilter = VideoShader(
             -0.53108,  1.10813, -0.07276,
             -0.07367, -0.00605,  1.07602
         );
-        vec3 x = inputMatrix * (pow(color, vec3(2.2)) * exp2(exposure));
+        vec3 x = inputMatrix * linearRgb;
         vec3 fitted = (x * (x + 0.0245786) - 0.000090537) / (x * (0.983729 * x + 0.4329510) + 0.238081);
-        color = pow(clamp(outputMatrix * fitted, 0.0, 1.0), vec3(1.0 / 2.2));
-    """
-)
+        return outputMatrix * fitted;
+    }
+"""
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.HableFilmicToneMapping::class)
-internal val HableFilmicToneMappingFilter = VideoShader(
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.AcesHillToneMapping::class
+)
+internal val AcesHillToneMappingFilter = VideoShader(
+    functions = ACES_HILL,
     body = """
-        vec4 x = vec4(pow(color, vec3(2.2)) * exp2(exposure), 11.2);
-        vec4 curve = (x * (0.15 * x + 0.05) + 0.004) / (x * (0.15 * x + 0.5) + 0.06) - 1.0 / 15.0;
-        color = pow(max(curve.rgb / curve.a, vec3(0.0)), vec3(1.0 / 2.2));
+        vec3 mapped = acesHill(pow(color, vec3(2.2)) * exp2(exposure));
+        color = pow(clamp(mapped, 0.0, 1.0), vec3(1.0 / 2.2));
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.HejlBurgessToneMapping::class)
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.HableFilmicToneMapping::class
+)
+internal val HableFilmicToneMappingFilter = VideoShader(
+    functions = SRGB_TRANSFER,
+    body = """
+        vec3 x = toLinear(color) * exp2(exposure - 1.0);
+        vec3 curve = (x * (0.15 * x + 0.05) + 0.004) / (x * (0.15 * x + 0.5) + 0.06) - 1.0 / 15.0;
+        color = toSrgb(max(curve, vec3(0.0)));
+    """
+)
+
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.HejlBurgessToneMapping::class
+)
 internal val HejlBurgessToneMappingFilter = VideoShader(
     body = """
         vec3 x = max(vec3(0.0), pow(color, vec3(2.2)) * exposure - 0.004);
@@ -58,7 +76,10 @@ internal val HejlBurgessToneMappingFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.LogarithmicToneMapping::class)
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.LogarithmicToneMapping::class
+)
 internal val LogarithmicToneMappingFilter = VideoShader(
     body = """
         if (exposure > 0.0 && luma > 0.0) {
@@ -67,7 +88,10 @@ internal val LogarithmicToneMappingFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.Uchimura::class)
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.Uchimura::class
+)
 internal val UchimuraFilter = VideoShader(
     body = """
         vec3 x = pow(color, vec3(2.2)) * exposure;
@@ -78,7 +102,10 @@ internal val UchimuraFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.AgxToneMapping::class)
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.AgxToneMapping::class
+)
 internal val AgxToneMappingFilter = VideoShader(
     body = """
         mat3 inset = mat3(

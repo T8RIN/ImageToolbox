@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.RadialShimmer.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.DISTORTION)
 internal class RadialShimmerFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.RadialShimmer {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.radialShimmer
+), Filter.RadialShimmer {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info = FilterInfo(R.string.radial_shimmer, R.string.filter_help_radial_shimmer)
@@ -43,10 +47,5 @@ internal class RadialShimmerFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-            float r = length(p);
-            q = rotatePoint(p, intensity * 0.3 * sin(pow(r, spacing) * count * TAU));
-        """.trimIndent()
     }
 }

@@ -27,8 +27,8 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoShad
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val TemporalDenoiseFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_temporal_denoise,
-        R.string.video_filter_help_temporal_denoise
+        title = R.string.video_filter_temporal_denoise,
+        help = R.string.video_filter_help_temporal_denoise
     ),
     detailTitle = R.string.sensitivity,
     body = """
@@ -40,7 +40,10 @@ internal val TemporalDenoiseFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.VHS::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.VHS::class
+)
 internal val VhsFilter = VideoShader(
     animated = true,
     body = """
@@ -57,21 +60,27 @@ internal val VhsFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val EchoFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_echo, R.string.video_filter_help_echo),
+    info = FilterInfo(
+        title = R.string.video_filter_echo,
+        help = R.string.video_filter_help_echo
+    ),
     body = "if (hasPrevious) color = mix(color, texture2D(previous, uv).rgb, amount * 0.01);"
 )
 
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val MotionTrailsFilter = VideoShader(
-    info = FilterInfo(R.string.motion_trails, R.string.video_filter_help_motion_trails),
+    info = FilterInfo(
+        title = R.string.motion_trails,
+        help = R.string.video_filter_help_motion_trails
+    ),
     body = "if (hasPrevious) color = max(color, texture2D(previous, uv).rgb * amount * 0.01);"
 )
 
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val MotionDifferenceFilter = VideoShader(
     info = FilterInfo(
-        R.string.video_filter_motion_difference,
-        R.string.video_filter_help_motion_difference
+        title = R.string.video_filter_motion_difference,
+        help = R.string.video_filter_help_motion_difference
     ),
     body = """
         color = hasPrevious ? abs(color - texture2D(previous, uv).rgb) * amount * 0.01 : vec3(0.0);
@@ -80,14 +89,20 @@ internal val MotionDifferenceFilter = VideoShader(
 
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val StrobeFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_strobe, R.string.video_filter_help_strobe),
+    info = FilterInfo(
+        title = R.string.video_filter_strobe,
+        help = R.string.video_filter_help_strobe
+    ),
     amountTitle = R.string.video_filter_fps,
     body = "if (hasPrevious) color = texture2D(previous, uv).rgb;"
 )
 
 @VideoFilterDefinition(group = FilterGroups.TEMPORAL)
 internal val ScanlinesFilter = VideoShader(
-    info = FilterInfo(R.string.video_filter_scanlines, R.string.video_filter_help_scanlines),
+    info = FilterInfo(
+        title = R.string.video_filter_scanlines,
+        help = R.string.video_filter_help_scanlines
+    ),
     detailTitle = R.string.spacing,
     body = """
         float phase = 6.283185 * (gl_FragCoord.y / detail - seconds);
@@ -95,12 +110,15 @@ internal val ScanlinesFilter = VideoShader(
     """
 )
 
-@VideoFilterDefinition(group = FilterGroups.GLITCH, filter = Filter.Glitch::class)
+@VideoFilterDefinition(
+    group = FilterGroups.GLITCH,
+    filter = Filter.Glitch::class
+)
 internal val GlitchFilter = VideoShader(
     animated = true,
     body = """
         float t = floor(seconds * 10.0) + seed;
-        float row = floor(uv.y * (4.0 + repeatCount * 2.0));
+        float row = floor(screenUV.y * (4.0 + repeatCount * 2.0));
         float noise = fract(sin(dot(vec2(row, t), vec2(12.9898,78.233))) * 43758.5453);
         vec2 shift = vec2((noise - 0.5) * step(exp(-0.04 * repeatCount), noise) * amount * 0.002, 0.0);
         color = sampleAt(uv + shift);

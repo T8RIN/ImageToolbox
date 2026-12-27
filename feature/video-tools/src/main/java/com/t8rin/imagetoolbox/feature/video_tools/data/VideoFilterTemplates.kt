@@ -58,7 +58,10 @@ internal suspend fun JsonParser.writeVideoFilterTemplates(
             require(layer.chromaKey?.backgroundUri == null) {
                 getString(R.string.unsupported_type, getString(R.string.video_chroma_key))
             }
-            layer.mapLutPath(assets) { _, entry -> entry }
+            layer.mapLutPath(
+                assets = assets,
+                resolve = { _, entry -> entry }
+            )
         }
     }
     val json = requireNotNull(encodeVideoFilterLibrary(VideoFilterLibrary(templates = portable))) {
@@ -68,20 +71,32 @@ internal suspend fun JsonParser.writeVideoFilterTemplates(
 
     val context = currentCoroutineContext()
     var remaining = maxMediaBufferSize()
-    output.createZip { zip ->
-        zip.putEntry(MANIFEST, json.inputStream())
-        for ([asset, name] in assets) {
-            val [type, path] = asset
-            val input = if (type == Type.LUT512x512) {
-                path.readLookupBitmap().compress(Bitmap.CompressFormat.PNG, 100).inputStream()
-            } else openLut(path)
-            input.use {
-                zip.putEntry(name) { stream ->
-                    remaining -= input.copyLimitedTo(stream, remaining, context)
+    output.createZip(
+        block = { zip ->
+            zip.putEntry(
+                name = MANIFEST,
+                input = json.inputStream()
+            )
+            for ([asset, name] in assets) {
+                val [type, path] = asset
+                val input = if (type == Type.LUT512x512) {
+                    path.readLookupBitmap().compress(Bitmap.CompressFormat.PNG, 100).inputStream()
+                } else openLut(path)
+                input.use {
+                    zip.putEntry(
+                        name = name,
+                        write = { stream ->
+                            remaining -= input.copyLimitedTo(
+                                output = stream,
+                                limit = remaining,
+                                context = context
+                            )
+                        }
+                    )
                 }
             }
         }
-    }
+    )
 }
 
 internal suspend fun JsonParser.readVideoFilterTemplates(
@@ -91,8 +106,17 @@ internal suspend fun JsonParser.readVideoFilterTemplates(
     require(zip.nextEntry?.name == MANIFEST)
     val context = currentCoroutineContext()
     val json = ByteArrayOutputStream()
-    zip.copyLimitedTo(json, MAX_MANIFEST_SIZE, context)
-    val stored = requireNotNull(decodeVideoFilterLibrary(json.toString("UTF-8"), strict = true))
+    zip.copyLimitedTo(
+        output = json,
+        limit = MAX_MANIFEST_SIZE,
+        context = context
+    )
+    val stored = requireNotNull(
+        decodeVideoFilterLibrary(
+            json = json.toString("UTF-8"),
+            strict = true
+        )
+    )
     val assets = mutableMapOf<Pair<Type, String>, String>()
     var remaining = maxMediaBufferSize()
     stored.templates.mapValues { [name, layers] ->
@@ -103,17 +127,30 @@ internal suspend fun JsonParser.readVideoFilterTemplates(
             require((layer.type == Type.ChromaKey) == (layer.chromaKey != null))
             require((layer.type == Type.MotionHeatmap) == (layer.heatmap != null))
             if (layer.type != Type.LUT512x512) require((layer.type == Type.CubeLut) == (layer.lut != null))
-            val value = layer.parameters
-            if (value is Filter.ColorBalance.Value) require(value.adjustments.size == 9)
-
-            layer.mapLutPath(assets) { path, entry ->
-                require(path == entry && zip.nextEntry?.name == entry)
-                val file = createLut(entry.substringAfterLast('.'))
-                remaining -= file.outputStream().use { zip.copyLimitedTo(it, remaining, context) }
-                if (layer.type == Type.LUT512x512) file.validateLookupImage()
-                else file.bufferedReader().use { it.readCubeLut() }
-                file.toUri().toString()
+            when (val value = layer.parameters) {
+                is Filter.ColorBalance.Value -> require(value.adjustments.size == 9)
+                is Filter.ColorMatrix3x3.Value -> require(value.matrix.size == 9)
+                is Filter.Convolution3x3.Value -> require(value.kernel.size == 9)
+                else -> Unit
             }
+
+            layer.mapLutPath(
+                assets = assets,
+                resolve = { path, entry ->
+                    require(path == entry && zip.nextEntry?.name == entry)
+                    val file = createLut(entry.substringAfterLast('.'))
+                    remaining -= file.outputStream().use {
+                        zip.copyLimitedTo(
+                            output = it,
+                            limit = remaining,
+                            context = context
+                        )
+                    }
+                    if (layer.type == Type.LUT512x512) file.validateLookupImage()
+                    else file.bufferedReader().use { it.readCubeLut() }
+                    file.toUri().toString()
+                }
+            )
         }
     }
 }

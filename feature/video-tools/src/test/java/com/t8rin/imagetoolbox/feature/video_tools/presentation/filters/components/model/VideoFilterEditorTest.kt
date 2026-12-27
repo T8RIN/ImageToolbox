@@ -34,12 +34,21 @@ class VideoFilterEditorTest {
     fun changingLutStrengthReusesTheTableUntilTheImageChanges() {
         val lut = VideoParams.Filters.Lut(
             path = "content://lut/red",
-            table = VideoParams.Filters.Lut.Table(2, IntArray(4))
+            table = VideoParams.Filters.Lut.Table(
+                size = 2,
+                colors = IntArray(4)
+            )
         )
-        val layer = VideoFilter(Type.LUT512x512, lut = lut)
+        val layer = VideoFilter(
+            type = Type.LUT512x512,
+            lut = lut
+        )
         fun change(path: String) = layer.type.ui.update(
             layer,
-            FilterValues.lut512x512(image = ImageModel(path), intensity = 0.36f)
+            FilterValues.lut512x512(
+                image = ImageModel(path),
+                intensity = 0.36f
+            )
         )
 
         val adjusted = change(lut.path)
@@ -70,28 +79,124 @@ class VideoFilterEditorTest {
             assertEquals(type.name, type.limits.last - 1, amount(maximum - step))
         }
 
-        check(Type.Brightness, -1f, 0.5f, 1f, FilterValues::brightness)
-        check(Type.Contrast, 0f, 2f, 2f, FilterValues::contrast)
-        check(Type.Vibrance, -5f, 3f, 5f, FilterValues::vibrance)
-        check(Type.Exposure, -4f, 1f, 4f, FilterValues::exposure)
-        check(Type.Gamma, 0f, 1f, 2f, FilterValues::gamma)
-        check(Type.Hue, 0f, 90f, 255f, FilterValues::hue)
-        check(Type.HighlightsShadows, 0f, 0.25f, 2f, FilterValues::highlightsAndShadows)
-        check(Type.BleachBypass, 0f, 1f, 1f, FilterValues::bleachBypass)
-        check(Type.Cinematic, -4f, 1f, 4f, FilterValues::acesFilmicToneMapping)
-        check(Type.Glow, 0f, 0.5f, 1f, FilterValues::glow)
+        check(
+            type = Type.Brightness,
+            minimum = -1f,
+            default = 0.5f,
+            maximum = 1f,
+            parameter = FilterValues::brightness
+        )
+        check(
+            type = Type.Contrast,
+            minimum = 0f,
+            default = 2f,
+            maximum = 2f,
+            parameter = FilterValues::contrast
+        )
+        check(
+            type = Type.Vibrance,
+            minimum = -5f,
+            default = 3f,
+            maximum = 5f,
+            parameter = FilterValues::vibrance
+        )
+        check(
+            type = Type.Exposure,
+            minimum = -4f,
+            default = 1f,
+            maximum = 4f,
+            parameter = FilterValues::exposure
+        )
+        check(
+            type = Type.Gamma,
+            minimum = 0f,
+            default = 1f,
+            maximum = 2f,
+            parameter = FilterValues::gamma
+        )
+        check(
+            type = Type.Hue,
+            minimum = 0f,
+            default = 90f,
+            maximum = 255f,
+            parameter = FilterValues::hue
+        )
+        check(
+            type = Type.HighlightsShadows,
+            minimum = 0f,
+            default = 0.25f,
+            maximum = 2f,
+            parameter = FilterValues::highlightsAndShadows
+        )
+        check(
+            type = Type.BleachBypass,
+            minimum = 0f,
+            default = 1f,
+            maximum = 1f,
+            parameter = FilterValues::bleachBypass
+        )
+        check(
+            type = Type.Cinematic,
+            minimum = -4f,
+            default = 1f,
+            maximum = 4f,
+            parameter = FilterValues::acesFilmicToneMapping
+        )
+        check(
+            type = Type.Glow,
+            minimum = 0f,
+            default = 0.5f,
+            maximum = 1f,
+            parameter = FilterValues::glow
+        )
         check(Type.Posterize, 1f, 5f, 40f, FilterValues::posterize, step = 1f)
-        check(Type.Solarize, 0f, 0.5f, 1f, FilterValues::solarize)
+        check(
+            type = Type.Solarize,
+            minimum = 0f,
+            default = 0.5f,
+            maximum = 1f,
+            parameter = FilterValues::solarize
+        )
         check(Type.Threshold, 0f, 128f, 255f, FilterValues::threshold, step = 1f)
         check(Type.Halftone, 0.001f, 0.005f, 0.02f, FilterValues::halftone, step = 0.0001f)
-        check(Type.Pixelation, 5f, 25f, 200f, FilterValues::pixelation)
+        check(
+            type = Type.Pixelation,
+            minimum = 5f,
+            default = 25f,
+            maximum = 200f,
+            parameter = FilterValues::pixelation
+        )
         check(Type.Sketch, 3f, 5f, 9f, FilterValues::sketch, step = 1f)
         check(Type.Sobel, 1f, 1f, 25f, FilterValues::sobelEdgeDetection, step = 1f)
-        check(Type.Emboss, 0f, 1f, 4f, FilterValues::emboss)
+        check(
+            type = Type.Emboss,
+            minimum = 0f,
+            default = 1f,
+            maximum = 4f,
+            parameter = FilterValues::emboss
+        )
         check(Type.Anaglyph, 0f, 20f, 100f, FilterValues::anaglyph, step = 1f)
-        check(Type.Sharpen, -1f, 1f, 1f, FilterValues::sharpen)
-        check(Type.HighPass, 1f, 10f, 100f, FilterValues::highPass)
-        check(Type.Unsharp, 0f, 0.5f, 1f, FilterValues::unsharp)
+        check(
+            type = Type.Sharpen,
+            minimum = -1f,
+            default = 1f,
+            maximum = 1f,
+            parameter = FilterValues::sharpen
+        )
+        check(
+            type = Type.HighPass,
+            minimum = 1f,
+            default = 10f,
+            maximum = 100f,
+            parameter = FilterValues::highPass
+        )
+        check(
+            type = Type.Unsharp,
+            minimum = 0f,
+            default = 0.5f,
+            maximum = 1f,
+            parameter = FilterValues::unsharp
+        )
         check(Type.BoxBlur, 0f, 10f, 100f, FilterValues::boxBlur, step = 1f)
     }
 }

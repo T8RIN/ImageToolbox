@@ -89,14 +89,31 @@ internal class AnimatedSticker private constructor(
         ): AnimatedSticker {
             val frames = cached.get()?.takeIf { it.info === info } ?: run {
                 lateinit var result: Frames
-                readAnimation(input, onInfo = { _, count -> result = Frames(info, count) }) {
-                    result.add(it.bitmap, it.durationMillis)
-                }
+                readAnimation(
+                    input = input,
+                    onInfo = { _, count ->
+                        result = Frames(
+                            info = info,
+                            count = count
+                        )
+                    },
+                    onFrame = {
+                        result.add(
+                            bitmap = it.bitmap,
+                            duration = it.durationMillis
+                        )
+                    }
+                )
                 cached = WeakReference(result)
                 result
             }
             val image = frames.images.first()
-            return AnimatedSticker(frames, placement(image.width, image.height), startMs, endMs)
+            return AnimatedSticker(
+                frames = frames,
+                placement = placement(image.width, image.height),
+                startMs = startMs,
+                endMs = endMs
+            )
         }
     }
 }

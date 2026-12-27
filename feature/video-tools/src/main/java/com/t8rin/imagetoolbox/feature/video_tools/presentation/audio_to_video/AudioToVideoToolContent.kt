@@ -38,7 +38,10 @@ fun AudioToVideoToolContent(
             val params = component.params
             val soundtrack = params.soundtrack
             Column {
-                AudioPicker(filename = component.filename, onSelect = component::selectAudio)
+                AudioPicker(
+                    filename = component.filename,
+                    onSelect = component::selectAudio
+                )
                 AnimatedVideoControls(visible = soundtrack.audio != null) {
                     VolumeAndPitchControls(
                         volume = soundtrack.volume,
@@ -68,7 +71,12 @@ fun AudioToVideoToolContent(
                 width = params.width,
                 height = params.height,
                 onSizeChange = { width, height ->
-                    component.updateParams(params.copy(width = width, height = height))
+                    component.updateParams(
+                        params.copy(
+                            width = width,
+                            height = height
+                        )
+                    )
                 }
             )
             VideoFpsSelector(

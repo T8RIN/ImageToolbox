@@ -35,6 +35,7 @@ import jp.co.cyberagent.android.gpuimage.filter.GPUImageGammaFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageHazeFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageHueFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageLevelsFilter
+import jp.co.cyberagent.android.gpuimage.filter.GPUImageLuminanceFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageMonochromeFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImagePosterizeFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageSolarizeFilter
@@ -42,10 +43,34 @@ import jp.co.cyberagent.android.gpuimage.filter.GPUImageVignetteFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageWhiteBalanceFilter
 import kotlin.math.PI
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.Brightness::class, scale = 100)
+@VideoFilterDefinition(group = FilterGroups.SIMPLE)
+internal val BlackAndWhiteFilter = VideoGpuEffect(
+    info = FilterInfo(
+        title = R.string.black_and_white,
+        help = R.string.filter_help_black_and_white
+    ),
+    fragment = { GPUImageLuminanceFilter.LUMINANCE_FRAGMENT_SHADER },
+    configure = {
+        set(
+            name = "opacity",
+            value = it.amount / 100f
+        )
+    }
+)
+
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.Brightness::class,
+    scale = 100
+)
 internal val BrightnessFilter = VideoGpuEffect(
     fragment = { GPUImageBrightnessFilter.BRIGHTNESS_FRAGMENT_SHADER },
-    configure = { set("brightness", it.amount / 100f) }
+    configure = {
+        set(
+            name = "brightness",
+            value = it.amount / 100f
+        )
+    }
 )
 
 @VideoFilterDefinition(
@@ -56,42 +81,83 @@ internal val BrightnessFilter = VideoGpuEffect(
 )
 internal val ContrastFilter = VideoGpuEffect(
     fragment = { GPUImageContrastFilter.CONTRAST_FRAGMENT_SHADER },
-    configure = { set("contrast", (it.amount + 100f) / 100f) }
+    configure = {
+        set(
+            name = "contrast",
+            value = (it.amount + 100f) / 100f
+        )
+    }
 )
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.Exposure::class, scale = 100)
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.Exposure::class,
+    scale = 100
+)
 internal val ExposureFilter = VideoGpuEffect(
     fragment = { GPUImageExposureFilter.EXPOSURE_FRAGMENT_SHADER },
-    configure = { set("exposure", it.amount / 100f) }
+    configure = {
+        set(
+            name = "exposure",
+            value = it.amount / 100f
+        )
+    }
 )
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.Gamma::class, scale = 100)
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.Gamma::class,
+    scale = 100
+)
 internal val GammaFilter = VideoGpuEffect(
     fragment = { GPUImageGammaFilter.GAMMA_FRAGMENT_SHADER },
-    configure = { set("gamma", (it.amount / 100f).coerceAtLeast(0.001f)) }
+    configure = {
+        set(
+            name = "gamma",
+            value = (it.amount / 100f).coerceAtLeast(0.001f)
+        )
+    }
 )
 
-@VideoFilterDefinition(group = FilterGroups.COLOR, filter = Filter.Hue::class, scale = 100)
+@VideoFilterDefinition(
+    group = FilterGroups.COLOR,
+    filter = Filter.Hue::class,
+    scale = 100
+)
 internal val HueFilter = VideoGpuEffect(
     fragment = { GPUImageHueFilter.HUE_FRAGMENT_SHADER },
-    configure = { set("hueAdjust", it.amount / 100f * PI.toFloat() / 180f) }
+    configure = {
+        set(
+            name = "hueAdjust",
+            value = it.amount / 100f * PI.toFloat() / 180f
+        )
+    }
 )
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.WhiteBalance::class)
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.WhiteBalance::class
+)
 internal val WhiteBalanceFilter = VideoGpuEffect(
     fragment = { GPUImageWhiteBalanceFilter.WHITE_BALANCE_FRAGMENT_SHADER },
     configure = {
         with(it.parameters as Filter.WhiteBalance.Value) {
             set(
-                "temperature",
-                (temperature - 5000f) * if (temperature < 5000) 0.0004f else 0.00006f
+                name = "temperature",
+                value = (temperature - 5000f) * if (temperature < 5000) 0.0004f else 0.00006f
             )
-            set("tint", tint / 100f)
+            set(
+                name = "tint",
+                value = tint / 100f
+            )
         }
     }
 )
 
-@VideoFilterDefinition(group = FilterGroups.COLOR, filter = Filter.ColorBalance::class)
+@VideoFilterDefinition(
+    group = FilterGroups.COLOR,
+    filter = Filter.ColorBalance::class
+)
 internal val ColorBalanceFilter = VideoGpuEffect(
     fragment = { GPUImageColorBalanceFilter.GPU_IMAGE_COLOR_BALANCE_FRAGMENT_SHADER },
     configure = {
@@ -104,7 +170,10 @@ internal val ColorBalanceFilter = VideoGpuEffect(
     }
 )
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.Levels::class)
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.Levels::class
+)
 internal val LevelsFilter = VideoGpuEffect(
     fragment = { GPUImageLevelsFilter.LEVELS_FRAGMET_SHADER },
     configure = {
@@ -119,54 +188,99 @@ internal val LevelsFilter = VideoGpuEffect(
     }
 )
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.Haze::class)
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.Haze::class
+)
 internal val HazeFilter = VideoGpuEffect(
     fragment = { GPUImageHazeFilter.HAZE_FRAGMENT_SHADER },
     configure = {
         with(it.parameters as Filter.Haze.Value) {
-            set("distance", distance)
-            set("slope", slope)
+            set(
+                name = "distance",
+                value = distance
+            )
+            set(
+                name = "slope",
+                value = slope
+            )
         }
     }
 )
 
-@VideoFilterDefinition(group = FilterGroups.COLOR, filter = Filter.Monochrome::class)
+@VideoFilterDefinition(
+    group = FilterGroups.COLOR,
+    filter = Filter.Monochrome::class
+)
 internal val MonochromeFilter = VideoGpuEffect(
     fragment = { GPUImageMonochromeFilter.MONOCHROME_FRAGMENT_SHADER },
     configure = {
         with(it.parameters as Filter.Monochrome.Value) {
-            set("intensity", intensity)
+            set(
+                name = "intensity",
+                value = intensity
+            )
             GLES20.glUniform3fv(uniform("filterColor"), 1, color.colorInt.rgb(), 0)
         }
     }
 )
 
-@VideoFilterDefinition(group = FilterGroups.LIGHT, filter = Filter.Vignette::class)
+@VideoFilterDefinition(
+    group = FilterGroups.LIGHT,
+    filter = Filter.Vignette::class
+)
 internal val VignetteFilter = VideoGpuEffect(
     fragment = { GPUImageVignetteFilter.VIGNETTING_FRAGMENT_SHADER },
     configure = {
         with(it.parameters as Filter.Vignette.Value) {
             GLES20.glUniform2f(uniform("vignetteCenter"), 0.5f, 0.5f)
             GLES20.glUniform3fv(uniform("vignetteColor"), 1, color.colorInt.rgb(), 0)
-            set("vignetteStart", start)
-            set("vignetteEnd", if (start == end) start + 0.00001f else end)
+            set(
+                name = "vignetteStart",
+                value = start
+            )
+            set(
+                name = "vignetteEnd",
+                value = if (start == end) start + 0.00001f else end
+            )
         }
     }
 )
 
-@VideoFilterDefinition(group = FilterGroups.COLOR, filter = Filter.Posterize::class, scale = 1)
+@VideoFilterDefinition(
+    group = FilterGroups.COLOR,
+    filter = Filter.Posterize::class,
+    scale = 1
+)
 internal val PosterizeFilter = VideoGpuEffect(
     fragment = { GPUImagePosterizeFilter.POSTERIZE_FRAGMENT_SHADER },
-    configure = { set("colorLevels", it.amount.toFloat()) }
+    configure = {
+        set(
+            name = "colorLevels",
+            value = it.amount.toFloat()
+        )
+    }
 )
 
-@VideoFilterDefinition(group = FilterGroups.COLOR, filter = Filter.Solarize::class, scale = 100)
+@VideoFilterDefinition(
+    group = FilterGroups.COLOR,
+    filter = Filter.Solarize::class,
+    scale = 100
+)
 internal val SolarizeFilter = VideoGpuEffect(
     fragment = { GPUImageSolarizeFilter.SOLATIZE_FRAGMENT_SHADER },
-    configure = { set("threshold", it.amount / 100f) }
+    configure = {
+        set(
+            name = "threshold",
+            value = it.amount / 100f
+        )
+    }
 )
 
-@VideoFilterDefinition(group = FilterGroups.COLOR, filter = Filter.FalseColor::class)
+@VideoFilterDefinition(
+    group = FilterGroups.COLOR,
+    filter = Filter.FalseColor::class
+)
 internal val FalseColorFilter = VideoGpuEffect(
     fragment = { GPUImageFalseColorFilter.FALSECOLOR_FRAGMENT_SHADER },
     configure = {
@@ -179,15 +293,31 @@ internal val FalseColorFilter = VideoGpuEffect(
 
 @VideoFilterDefinition(group = FilterGroups.COLOR)
 internal val ChromaKeyFilter = VideoGpuEffect(
-    info = FilterInfo(R.string.video_chroma_key, R.string.video_chroma_key_sub),
+    info = FilterInfo(
+        title = R.string.video_chroma_key,
+        help = R.string.video_chroma_key_sub
+    ),
     fragment = { CHROMA_KEY_SHADER },
     configure = {
         val key = requireNotNull(it.chromaKey)
         GLES20.glUniform3fv(uniform("uKey"), 1, key.key.rgb(), 0)
         GLES20.glUniform3fv(uniform("uBackground"), 1, key.color.rgb(), 0)
-        set("uTolerance", key.tolerance / 100f)
-        set("uSoftness", key.softness / 100f)
-        set("uSpill", key.spill / 100f)
-        set("uUseAlpha", if (key.background == null) 0f else 1f)
+        set(
+            name = "uTolerance",
+            value = key.tolerance / 100f
+        )
+        set(
+            name = "uSoftness",
+            value = key.softness / 100f
+        )
+        set(
+            name = "uSpill",
+            value = key.spill / 100f
+        )
+        set(
+            name = "uUseAlpha",
+            value = if (key.background == null && key.backgroundUri == null) 0f else 1f
+        )
+        GLES20.glUniform1i(uniform("uPremultiply"), if (isThumbnail) 1 else 0)
     }
 )

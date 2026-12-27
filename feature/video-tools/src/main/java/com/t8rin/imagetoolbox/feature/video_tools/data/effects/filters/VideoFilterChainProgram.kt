@@ -68,7 +68,10 @@ internal abstract class VideoFilterChainProgram(
     private val buffers = IntArray(2)
 
     override fun configure(inputWidth: Int, inputHeight: Int): Size {
-        releaseFrameBuffers(buffers, textures)
+        releaseFrameBuffers(
+            buffers = buffers,
+            textures = textures
+        )
         original.ifNeedInit()
         original.onOutputSizeChanged(inputWidth, inputHeight)
         configureFilters()
@@ -80,7 +83,11 @@ internal abstract class VideoFilterChainProgram(
             it.ifNeedInit()
             it.onOutputSizeChanged(original.outputWidth, original.outputHeight)
         }
-        releaseFrameBuffers(buffers, textures, from = filters.lastIndex.coerceAtLeast(0))
+        releaseFrameBuffers(
+            buffers = buffers,
+            textures = textures,
+            from = filters.lastIndex.coerceAtLeast(0)
+        )
     }
 
     override fun drawFrame(inputTexId: Int, presentationTimeUs: Long) {
@@ -88,7 +95,10 @@ internal abstract class VideoFilterChainProgram(
         when (active.size) {
             0 -> original.onDraw(inputTexId, positions, coordinates)
             1 -> active.single().onDraw(inputTexId, positions, coordinates)
-            else -> drawPasses(inputTexId, active)
+            else -> drawPasses(
+                inputTexId = inputTexId,
+                active = active
+            )
         }
         GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
         GlUtil.checkGlError()
@@ -118,7 +128,10 @@ internal abstract class VideoFilterChainProgram(
     override fun release() {
         filters.forEach { it.destroy() }
         original.destroy()
-        releaseFrameBuffers(buffers, textures)
+        releaseFrameBuffers(
+            buffers = buffers,
+            textures = textures
+        )
         super.release()
     }
 }

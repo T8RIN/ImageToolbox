@@ -120,6 +120,27 @@ fun Screen.searchText(resolveString: (Int) -> String): String {
         is GifTools -> type?.let { listOf(it.title, it.subtitle) }
         is JxlTools -> type?.let { listOf(it.title, it.subtitle) }
         is RecognizeText -> type?.let { listOf(it.title, it.subtitle) }
+        is Screen.VideoTools.Trim -> listOf(R.string.video_fast_trim)
+        is Screen.VideoTools.Merge -> listOf(
+            R.string.transition,
+            R.string.video_transition_duration
+        )
+
+        is Screen.VideoTools.Overlay -> listOf(R.string.video_sticker)
+        is Screen.VideoTools.Visualizer -> listOf(
+            R.string.waveform,
+            R.string.video_radial_spectrum,
+            R.string.video_spectrum_bands
+        )
+
+        is Screen.VideoTools.Filters -> listOf(
+            R.string.video_chroma_key,
+            R.string.video_heatmap,
+            R.string.video_filter_deinterlace,
+            R.string.video_filter_temporal_denoise,
+            R.string.type_denoise,
+            R.string.cube_lut
+        )
         is WebpTools -> type?.let { listOf(it.title, it.subtitle) }
         is TiffTools -> type?.let { listOf(it.title, it.subtitle) }
         else -> null

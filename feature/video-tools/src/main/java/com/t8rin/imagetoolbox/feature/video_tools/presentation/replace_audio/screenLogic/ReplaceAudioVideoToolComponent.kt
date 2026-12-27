@@ -67,11 +67,16 @@ class ReplaceAudioVideoToolComponent @AssistedInject internal constructor(
         if (params.audio == null) _filename.value = null
     }
 
-    fun selectAudio(uri: Uri) = loadExtra {
-        val [name, selection] = videoManager.loadAudio(uri, params)
-        _filename.value = name
-        updateParams(selection)
-    }
+    fun selectAudio(uri: Uri) = loadExtra(
+        block = {
+            val [name, selection] = videoManager.loadAudio(
+                uri = uri,
+                previous = params
+            )
+            _filename.value = name
+            updateParams(selection)
+        }
+    )
 
     @AssistedFactory
     fun interface Factory {

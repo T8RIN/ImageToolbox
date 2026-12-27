@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.GridSineDistortion2.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.DISTORTION)
 internal class GridSineDistortion2Filter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.GridSineDistortion2 {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.gridSineDistortion2
+), Filter.GridSineDistortion2 {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info =
@@ -43,10 +47,5 @@ internal class GridSineDistortion2Filter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-            vec2 wave = sin(p * frequency * TAU);
-            q += vec2(wave.x * cos(p.y * frequency * TAU), wave.y * cos(p.x * frequency * TAU)) * intensity * 0.1;
-        """.trimIndent()
     }
 }

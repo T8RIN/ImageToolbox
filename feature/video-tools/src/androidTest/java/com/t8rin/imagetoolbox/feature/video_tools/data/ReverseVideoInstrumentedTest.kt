@@ -61,19 +61,31 @@ internal suspend fun Context.createTestVideo(
     val file = File.createTempFile("video-input", ".mp4", cacheDir)
     val rate = 48_000
     val audio = if (withAudio) {
-        VideoEncoder.Audio(rate, 2) { start, frames, buffer ->
-            buffer.order(ByteOrder.nativeOrder())
-            repeat(frames) {
-                val time = (start + it).toDouble() / rate
-                val frequency = if (time * 2000 < durationMs) 300 else 900
-                buffer.putShort((12_000 * sin(2 * PI * frequency * time)).toInt().toShort())
-                buffer.putShort((12_000 * sin(2 * PI * 600 * time)).toInt().toShort())
+        VideoEncoder.Audio(
+            sampleRate = rate,
+            channels = 2,
+            read = { start, frames, buffer ->
+                buffer.order(ByteOrder.nativeOrder())
+                repeat(frames) {
+                    val time = (start + it).toDouble() / rate
+                    val frequency = if (time * 2000 < durationMs) 300 else 900
+                    buffer.putShort((12_000 * sin(2 * PI * frequency * time)).toInt().toShort())
+                    buffer.putShort((12_000 * sin(2 * PI * 600 * time)).toInt().toShort())
+                }
             }
-        }
+        )
     } else null
 
     try {
-        VideoEncoder(file, width, height, fps, 700_000, rotation, audio).use { encoder ->
+        VideoEncoder(
+            output = file,
+            width = width,
+            height = height,
+            frameRate = fps,
+            bitrate = 700_000,
+            rotation = rotation,
+            audio = audio
+        ).use { encoder ->
             val durationUs = durationMs * 1000L
             val frames = (durationUs * fps / 1_000_000).toInt()
             repeat(frames) { frame ->
@@ -82,22 +94,25 @@ internal suspend fun Context.createTestVideo(
                     variableFrameRate && frame % 2 == 1 -> 250_000L / fps
                     else -> 0L
                 }
-                encoder.queue(frame * 1_000_000L / fps + delayUs) { image ->
-                    image.planes.forEachIndexed { index, plane ->
-                        val divisor = if (index == 0) 1 else 2
-                        val value = if (index == 0) 24 + 200 * frame / frames else 128
-                        val buffer = plane.buffer
-                        for (y in 0 until height / divisor) {
-                            for (x in 0 until width / divisor) {
-                                buffer.put(
-                                    y * plane.rowStride + x * plane.pixelStride,
-                                    if (index == 0 && luma != null) luma(frame, x, y).toByte()
-                                    else value.toByte()
-                                )
+                encoder.queue(
+                    ptsUs = frame * 1_000_000L / fps + delayUs,
+                    draw = { image ->
+                        image.planes.forEachIndexed { index, plane ->
+                            val divisor = if (index == 0) 1 else 2
+                            val value = if (index == 0) 24 + 200 * frame / frames else 128
+                            val buffer = plane.buffer
+                            for (y in 0 until height / divisor) {
+                                for (x in 0 until width / divisor) {
+                                    buffer.put(
+                                        y * plane.rowStride + x * plane.pixelStride,
+                                        if (index == 0 && luma != null) luma(frame, x, y).toByte()
+                                        else value.toByte()
+                                    )
+                                }
                             }
                         }
                     }
-                }
+                )
             }
             encoder.finish(durationUs)
         }
@@ -140,16 +155,26 @@ class ReverseVideoInstrumentedTest {
         val before = pcmFiles()
         try {
             val job = launch {
-                ReverseVideo.export(input.toUri(), VideoParams.Reverse(), output) {
-                    if (it >= 0.5f) cancel()
-                }
+                ReverseVideo.export(
+                    input = input.toUri(),
+                    params = VideoParams.Reverse(),
+                    output = output,
+                    onProgress = {
+                        if (it >= 0.5f) cancel()
+                    }
+                )
                 fail("Cancelled export completed")
             }
             job.join()
             assertTrue(job.isCancelled)
             assertEquals(before, pcmFiles())
 
-            ReverseVideo.export(input.toUri(), VideoParams.Reverse(), output) {}
+            ReverseVideo.export(
+                input = input.toUri(),
+                params = VideoParams.Reverse(),
+                output = output,
+                onProgress = {}
+            )
             assertEquals(20, frames(output).first.size)
         } finally {
             input.delete()
@@ -162,7 +187,12 @@ class ReverseVideoInstrumentedTest {
         val input = context.createTestVideo(variableFrameRate = true)
         val output = File.createTempFile("reverse-video", ".mp4", context.cacheDir)
         try {
-            ReverseVideo.export(input.toUri(), VideoParams.Reverse(), output) {}
+            ReverseVideo.export(
+                input = input.toUri(),
+                params = VideoParams.Reverse(),
+                output = output,
+                onProgress = {}
+            )
             val [times, levels] = frames(output)
             assertEquals(20, levels.size)
             assertTrue(levels.first() > 190 && levels.last() < 45)
@@ -171,7 +201,10 @@ class ReverseVideoInstrumentedTest {
                 val expectedUs = i * 100_000L - if (i % 2 == 1) 25_000L else 0L
                 assertTrue("frame $i at $ptsUs", abs(ptsUs - expectedUs) < 2_000)
             }
-            assertAudioOrder(output, reversed = true)
+            assertAudioOrder(
+                file = output,
+                reversed = true
+            )
         } finally {
             input.delete()
             output.delete()
@@ -185,7 +218,11 @@ class ReverseVideoInstrumentedTest {
         try {
             ReverseVideo.export(
                 input = input.toUri(),
-                params = VideoParams.Reverse(boomerang = true, repeats = 2, reverseAudio = false),
+                params = VideoParams.Reverse(
+                    boomerang = true,
+                    repeats = 2,
+                    reverseAudio = false
+                ),
                 output = output,
                 onProgress = {}
             )
@@ -197,7 +234,11 @@ class ReverseVideoInstrumentedTest {
                 assertTrue(levels[start + 19] > 190)
                 assertTrue(levels[start + 39] < 45)
             }
-            assertAudioOrder(output, reversed = false, startUs = 2_000_000)
+            assertAudioOrder(
+                file = output,
+                reversed = false,
+                startUs = 2_000_000
+            )
         } finally {
             input.delete()
             output.delete()
@@ -256,12 +297,18 @@ class ReverseVideoInstrumentedTest {
 
     @Test
     fun repeatsForwardWithoutChangingRotation() = runBlocking {
-        val input = context.createTestVideo(withAudio = false, rotation = 90)
+        val input = context.createTestVideo(
+            withAudio = false,
+            rotation = 90
+        )
         val output = File.createTempFile("video-loop", ".mp4", context.cacheDir)
         try {
             ReverseVideo.export(
                 input = input.toUri(),
-                params = VideoParams.Reverse(reverse = false, repeats = 2),
+                params = VideoParams.Reverse(
+                    reverse = false,
+                    repeats = 2
+                ),
                 output = output,
                 onProgress = {}
             )
@@ -293,7 +340,12 @@ class ReverseVideoInstrumentedTest {
         )
         val output = File.createTempFile("reverse-blocks", ".mp4", context.cacheDir)
         try {
-            ReverseVideo.export(input.toUri(), VideoParams.Reverse(), output) {}
+            ReverseVideo.export(
+                input = input.toUri(),
+                params = VideoParams.Reverse(),
+                output = output,
+                onProgress = {}
+            )
             val [times, levels] = frames(output)
             assertEquals(100, times.size)
             times.forEachIndexed { index, time ->
@@ -309,17 +361,25 @@ class ReverseVideoInstrumentedTest {
     private suspend fun frames(file: File): Pair<List<Long>, List<Int>> {
         val times = mutableListOf<Long>()
         val levels = mutableListOf<Int>()
-        MediaDecoder(file.toUri(), video = true).use { decoder ->
-            decoder.frames(0, Long.MAX_VALUE) { image, ptsUs ->
-                times += ptsUs
-                levels += image.planes[0].buffer.get(0).toInt() and 0xff
-            }
+        MediaDecoder(
+            input = file.toUri(),
+            video = true
+        ).use { decoder ->
+            decoder.frames(
+                startUs = 0,
+                endUs = Long.MAX_VALUE,
+                onFrame = { image, ptsUs ->
+                    times += ptsUs
+                    levels += image.planes[0].buffer.get(0).toInt() and 0xff
+                }
+            )
         }
         return times to levels
     }
 
     private suspend fun assertAudioOrder(file: File, reversed: Boolean, startUs: Long = 0) {
         val crossings = IntArray(2)
+        var afterCut = 0
         var previous = 0
         decodePcm(
             input = file.toUri(),
@@ -331,18 +391,24 @@ class ReverseVideoInstrumentedTest {
             onBuffer = { buffer, ptsUs ->
                 val time = ptsUs - startUs
                 val half = (time / 1_000_000).toInt()
-                if (half in 0..1 && time % 1_000_000 in 200_000..800_000) {
-                    while (buffer.hasRemaining()) {
-                        val sample = buffer.short.toInt()
-                        buffer.short
-                        if (sample > 0 && previous <= 0) crossings[half]++
-                        previous = sample
+                var frame = 0
+                while (buffer.hasRemaining()) {
+                    val sample = buffer.short.toInt()
+                    buffer.short
+                    if (sample > 0 && previous <= 0) {
+                        if (half in 0..1 && time % 1_000_000 in 200_000..800_000) crossings[half]++
+                        val sampleUs = time + frame * 1_000_000L / 48_000
+                        if (sampleUs in 1_010_000L until 1_040_000L) afterCut++
                     }
+                    previous = sample
+                    frame++
                 }
             }
         )
         val faster = if (reversed) 0 else 1
         assertTrue(crossings[faster] > 450)
         assertTrue(crossings[1 - faster] in 140..220)
+        val expected = if (reversed) 9 else 27
+        assertTrue("crossings after cut = $afterCut", abs(afterCut - expected) <= 3)
     }
 }

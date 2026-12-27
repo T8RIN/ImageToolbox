@@ -51,7 +51,10 @@ internal fun TransitionControls(
 
     fun update(transform: VideoTransition.() -> VideoTransition) {
         val previous = component.params
-        component.updateTransition(after = after, transform = transform)
+        component.updateTransition(
+            after = after,
+            transform = transform
+        )
         val updated = component.params
         playback?.preview(
             range = updated.timeline.previewRange(index),

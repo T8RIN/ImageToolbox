@@ -24,13 +24,15 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoFilt
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoGpuEffect
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.VideoGpuImageFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageBulgeDistortionFilter
-import jp.co.cyberagent.android.gpuimage.filter.GPUImageCrosshatchFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageGlassSphereFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageHalftoneFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageSphereRefractionFilter
 import jp.co.cyberagent.android.gpuimage.filter.GPUImageSwirlFilter
 
-@VideoFilterDefinition(group = FilterGroups.DISTORTION, filter = Filter.SwirlDistortion::class)
+@VideoFilterDefinition(
+    group = FilterGroups.DISTORTION,
+    filter = Filter.SwirlDistortion::class
+)
 internal val SwirlFilter = VideoGpuEffect(
     fragment = { GPUImageSwirlFilter.SWIRL_FRAGMENT_SHADER },
     configure = {
@@ -40,20 +42,35 @@ internal val SwirlFilter = VideoGpuEffect(
                 centerX,
                 if (isThumbnail) centerY else 1f - centerY
             )
-            set("radius", radius)
-            set("angle", if (isThumbnail) angle else -angle)
+            set(
+                name = "radius",
+                value = radius
+            )
+            set(
+                name = "angle",
+                value = if (isThumbnail) angle else -angle
+            )
         }
     }
 )
 
-@VideoFilterDefinition(group = FilterGroups.DISTORTION, filter = Filter.BulgeDistortion::class)
+@VideoFilterDefinition(
+    group = FilterGroups.DISTORTION,
+    filter = Filter.BulgeDistortion::class
+)
 internal val BulgeFilter = VideoGpuEffect(
     fragment = { GPUImageBulgeDistortionFilter.BULGE_FRAGMENT_SHADER },
     configure = {
         with(it.parameters as Filter.BulgeDistortion.Value) {
             GLES20.glUniform2f(uniform("center"), 0.5f, 0.5f)
-            set("radius", radius)
-            set("scale", scale)
+            set(
+                name = "radius",
+                value = radius
+            )
+            set(
+                name = "scale",
+                value = scale
+            )
         }
     }
 )
@@ -66,28 +83,26 @@ internal val GlassSphereFilter = VideoGpuEffect(
     fragment = { GPUImageGlassSphereFilter.SPHERE_FRAGMENT_SHADER },
     configure = {
         with(it.parameters as Filter.GlassSphereRefraction.Value) {
-            bindSphere(radius, refractiveIndex)
+            bindSphere(
+                radius = radius,
+                refractiveIndex = refractiveIndex
+            )
         }
     }
 )
 
-@VideoFilterDefinition(group = FilterGroups.DISTORTION, filter = Filter.SphereRefraction::class)
+@VideoFilterDefinition(
+    group = FilterGroups.DISTORTION,
+    filter = Filter.SphereRefraction::class
+)
 internal val RefractionFilter = VideoGpuEffect(
     fragment = { GPUImageSphereRefractionFilter.SPHERE_FRAGMENT_SHADER },
     configure = {
         with(it.parameters as Filter.SphereRefraction.Value) {
-            bindSphere(radius, refractiveIndex)
-        }
-    }
-)
-
-@VideoFilterDefinition(group = FilterGroups.DITHERING, filter = Filter.Crosshatch::class)
-internal val CrosshatchFilter = VideoGpuEffect(
-    fragment = { GPUImageCrosshatchFilter.CROSSHATCH_FRAGMENT_SHADER },
-    configure = {
-        with(it.parameters as Filter.Crosshatch.Value) {
-            set("crossHatchSpacing", spacing)
-            set("lineWidth", lineWidth)
+            bindSphere(
+                radius = radius,
+                refractiveIndex = refractiveIndex
+            )
         }
     }
 )
@@ -99,11 +114,22 @@ internal val CrosshatchFilter = VideoGpuEffect(
 )
 internal val HalftoneFilter = VideoGpuEffect(
     fragment = { GPUImageHalftoneFilter.HALFTONE_FRAGMENT_SHADER },
-    configure = { set("fractionalWidthOfPixel", it.amount / 10000f) }
+    configure = {
+        set(
+            name = "fractionalWidthOfPixel",
+            value = it.amount / 10000f
+        )
+    }
 )
 
 private fun VideoGpuImageFilter.bindSphere(radius: Float, refractiveIndex: Float) {
     GLES20.glUniform2f(uniform("center"), 0.5f, 0.5f)
-    set("radius", radius.coerceAtLeast(0.00001f))
-    set("refractiveIndex", refractiveIndex)
+    set(
+        name = "radius",
+        value = radius.coerceAtLeast(0.00001f)
+    )
+    set(
+        name = "refractiveIndex",
+        value = refractiveIndex
+    )
 }

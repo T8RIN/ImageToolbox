@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.SquareSpiralDroste.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.DISTORTION)
 internal class SquareSpiralDrosteFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.SquareSpiralDroste {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.squareSpiralDroste
+), Filter.SquareSpiralDroste {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info =
@@ -44,16 +48,5 @@ internal class SquareSpiralDrosteFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-            vec2 point = p * vec2(1.0, shapeAspect);
-            float r = max(max(abs(point.x), abs(point.y)), 0.00001);
-            float angle = angleOf(point);
-            float period = log(intensity);
-            float logRadius = log(r / 0.5) - distortion * angle;
-            float layer = floor(logRadius / period);
-            float radius = exp(mod(logRadius, period)) * 0.5 / intensity;
-            q = rotatePoint(point / r * radius, distortion * layer * TAU) / vec2(1.0, shapeAspect);
-        """.trimIndent()
     }
 }

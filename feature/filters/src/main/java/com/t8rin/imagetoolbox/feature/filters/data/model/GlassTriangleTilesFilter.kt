@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import com.t8rin.imagetoolbox.core.filters.data.ShaderEffects
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter.GlassTriangleTiles.Value
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterInfo
@@ -29,7 +30,10 @@ import com.t8rin.imagetoolbox.feature.filters.data.utils.gpu.uniforms
 @FilterDefinition(group = FilterGroups.DISTORTION)
 internal class GlassTriangleTilesFilter(
     override val value: Value
-) : ShaderEffectFilter<Value>(parameters.uniforms(value), SHADER), Filter.GlassTriangleTiles {
+) : ShaderEffectFilter<Value>(
+    uniforms = parameters.uniforms(value),
+    shader = ShaderEffects.glassTriangleTiles
+), Filter.GlassTriangleTiles {
 
     companion object : Filter.Schema.Structured<Value> {
         override val info =
@@ -44,15 +48,5 @@ internal class GlassTriangleTilesFilter(
             Value::scale.float(R.string.scale, 1f, 0.05f..8f, roundTo = 3)
             Value::rotation.float(R.string.rotation, 0f, -180f..180f, roundTo = 3)
         }
-
-        private val SHADER = """
-            vec2 grid = vec2(p.x - p.y / 1.7320508, p.y * 1.1547005) * frequency;
-            vec2 cell = floor(grid);
-            vec2 f = fract(grid);
-            vec2 center = cell + (f.x + f.y < 1.0 ? vec2(0.3333333) : vec2(0.6666667));
-            vec2 local = grid - center;
-            local = vec2(local.x + local.y * 0.5, local.y * 0.8660254);
-            q += local * (intensity + distortion * dot(local, local) * 3.0) / frequency;
-        """.trimIndent()
     }
 }
