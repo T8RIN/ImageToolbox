@@ -35,12 +35,37 @@ import kotlinx.coroutines.ensureActive
 import java.io.File
 import java.nio.ByteBuffer
 
-@OptIn(UnstableApi::class)
 internal suspend fun Uri.extractSubtitles(
     params: VideoParams.ExtractSubtitles,
     output: File,
     durationMs: Long,
     onProgress: (Float) -> Unit
+) {
+    output.bufferedWriter().use { writer ->
+        if (params.webVtt) writer.append("WEBVTT\n\n")
+        var index = 0
+        forEachSubtitle(
+            track = params.track,
+            durationMs = durationMs,
+            onProgress = onProgress
+        ) { start, end, text ->
+            index++
+            if (!params.webVtt) writer.appendLine(index.toString())
+            writer.append(start.captionTime(params.webVtt))
+                .append(" --> ")
+                .appendLine(end.captionTime(params.webVtt))
+                .appendLine(text)
+                .appendLine()
+        }
+    }
+}
+
+@OptIn(UnstableApi::class)
+private suspend fun Uri.forEachSubtitle(
+    track: Int,
+    durationMs: Long,
+    onProgress: (Float) -> Unit,
+    onCue: (Long, Long, String) -> Unit
 ) {
     val extractor = MediaExtractorCompat(appContext)
     try {
@@ -49,52 +74,44 @@ internal suspend fun Uri.extractSubtitles(
             extractor.getTrackFormat(it)
                 .getString(MediaFormat.KEY_MIME) == MimeTypes.APPLICATION_MEDIA3_CUES
         }
-        require(params.track in tracks.indices) { getString(R.string.video_no_subtitles) }
-        extractor.selectTrack(tracks[params.track])
+        require(track in tracks.indices) { getString(R.string.video_no_subtitles) }
+        extractor.selectTrack(tracks[track])
         val decoder = CueDecoder()
         var buffer = ByteBuffer.allocate(4096)
-        output.bufferedWriter().use { writer ->
-            if (params.webVtt) writer.append("WEBVTT\n\n")
-            var index = 0
-            var previous = -1L
-            while (extractor.sampleTrackIndex >= 0) {
-                currentCoroutineContext().ensureActive()
-                val size = extractor.sampleSize
-                if (size > buffer.capacity()) {
-                    require(size <= maxMediaBufferSize()) { getString(R.string.file_is_too_large) }
-                    buffer = ByteBuffer.allocate(size.toInt())
-                }
-                buffer.clear()
-                val bytes = extractor.readSampleData(buffer, 0)
-                if (bytes < 0) break
-                val start = extractor.sampleTime.coerceAtLeast(0L)
-                val sample = decoder.decode(start, buffer.array(), 0, bytes)
-                extractor.advance()
-                val text = sample.cues.mapNotNull { it.text }.joinToString("\n").trim()
-                if (text.isBlank()) continue
-
-                val end = when {
-                    sample.durationUs != C.TIME_UNSET -> start + sample.durationUs
-                    extractor.sampleTime > start -> extractor.sampleTime
-                    else -> durationMs * 1000
-                }
-                if (end <= start) continue
-                index++
-                if (!params.webVtt) writer.appendLine(index.toString())
-                writer.append(start.captionTime(params.webVtt))
-                    .append(" --> ")
-                    .appendLine(end.captionTime(params.webVtt))
-                    .appendLine(text)
-                    .appendLine()
-
-                val progress = start / (durationMs * 10)
-                if (previous != progress) {
-                    onProgress(progress / 100f)
-                    previous = progress
-                }
+        var hasText = false
+        var previous = -1L
+        while (extractor.sampleTrackIndex >= 0) {
+            currentCoroutineContext().ensureActive()
+            val size = extractor.sampleSize
+            if (size > buffer.capacity()) {
+                require(size <= maxMediaBufferSize()) { getString(R.string.file_is_too_large) }
+                buffer = ByteBuffer.allocate(size.toInt())
             }
-            require(index > 0) { getString(R.string.video_no_subtitles) }
+            buffer.clear()
+            val bytes = extractor.readSampleData(buffer, 0)
+            if (bytes < 0) break
+            val start = extractor.sampleTime.coerceAtLeast(0L)
+            val sample = decoder.decode(start, buffer.array(), 0, bytes)
+            extractor.advance()
+            val text = sample.cues.mapNotNull { it.text }.joinToString("\n").trim()
+            if (text.isBlank()) continue
+
+            val end = when {
+                sample.durationUs != C.TIME_UNSET -> start + sample.durationUs
+                extractor.sampleTime > start -> extractor.sampleTime
+                else -> durationMs * 1000
+            }
+            if (end <= start) continue
+            hasText = true
+            onCue(start, end, text)
+
+            val progress = start / (durationMs * 10)
+            if (previous != progress) {
+                onProgress(progress / 100f)
+                previous = progress
+            }
         }
+        require(hasText) { getString(R.string.video_no_subtitles) }
     } finally {
         extractor.release()
     }

@@ -15,7 +15,7 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.feature.video_tools.presentation.blur.screenLogic
+package com.t8rin.imagetoolbox.feature.video_tools.presentation.visualizer.screenLogic
 
 import android.graphics.Bitmap
 import com.arkivanov.decompose.ComponentContext
@@ -30,8 +30,8 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 
-class BlurVideoToolComponent @AssistedInject internal constructor(
-    @Assisted screen: Screen.VideoTools.Blur,
+class VisualizerVideoToolComponent @AssistedInject internal constructor(
+    @Assisted screen: Screen.VideoTools.Visualizer,
     @Assisted componentContext: ComponentContext,
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
@@ -39,11 +39,11 @@ class BlurVideoToolComponent @AssistedInject internal constructor(
     shareProvider: ImageShareProvider<Bitmap>,
     fileController: FileController,
     dispatchersHolder: DispatchersHolder
-) : BaseVideoToolComponent<VideoParams.Blur>(
+) : BaseVideoToolComponent<VideoParams.Visualizer>(
     screen = screen,
-    initialUris = screen.uris,
-    initialParams = VideoParams.Blur(),
-    withRange = { copy(range = it) },
+    initialUris = listOfNotNull(screen.uri),
+    initialParams = VideoParams.Visualizer(),
+    multiple = false,
     componentContext = componentContext,
     onGoBack = onGoBack,
     onNavigate = onNavigate,
@@ -53,13 +53,16 @@ class BlurVideoToolComponent @AssistedInject internal constructor(
     dispatchersHolder = dispatchersHolder
 ) {
 
+    override val canProcess: Boolean
+        get() = params.analysis != null
+
     @AssistedFactory
     fun interface Factory {
         operator fun invoke(
-            screen: Screen.VideoTools.Blur,
+            screen: Screen.VideoTools.Visualizer,
             componentContext: ComponentContext,
             onGoBack: () -> Unit,
             onNavigate: (Screen) -> Unit
-        ): BlurVideoToolComponent
+        ): VisualizerVideoToolComponent
     }
 }

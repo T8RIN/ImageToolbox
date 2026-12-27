@@ -28,6 +28,7 @@ dependencies {
     api(libs.ktor.client.okhttp)
     api(libs.ktor.client.logging)
     implementation(libs.coil.gif)
+    implementation(libs.coil.video)
     implementation(libs.coil.svg)
     implementation(libs.coil.resvg)
     implementation(libs.trickle)

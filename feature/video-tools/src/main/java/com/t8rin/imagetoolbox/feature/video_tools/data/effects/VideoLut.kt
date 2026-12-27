@@ -24,9 +24,10 @@ import android.graphics.Color
 import androidx.annotation.OptIn
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.createBitmap
+import androidx.media3.common.util.GlProgram
 import androidx.media3.common.util.GlUtil
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.effect.ColorLut
+import androidx.media3.effect.GlEffect
 import androidx.media3.effect.SingleColorLut
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.maxMediaBufferSize
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters.Lut
@@ -157,27 +158,25 @@ private fun FloatArray.sampleColor(size: Int, r: Float, g: Float, b: Float): Int
 internal fun Lut.Table.effect(strength: Int): SingleColorLut =
     SingleColorLut.createFromBitmap(bitmap(strength))
 
-internal fun Lut.Table.previewEffect(strength: () -> Int) = object : ColorLut {
-    private var texture = 0
-    private var lastStrength = -1
+internal fun Lut.Table.previewEffect(strength: (Long) -> Int) = GlEffect { _, hdr ->
+    object : CompositingProgram(hdr, LUT_SHADER) {
+        private var texture = 0
 
-    override fun getLength(presentationTimeUs: Long): Int = size
-
-    override fun getLutTextureId(presentationTimeUs: Long): Int {
-        val value = strength()
-        if (texture == 0 || lastStrength != value) {
-            val bitmap = bitmap(value)
-            if (texture == 0) texture = GlUtil.createTexture(bitmap)
-            else GlUtil.setTexture(texture, bitmap)
-            bitmap.recycle()
-            lastStrength = value
+        override fun GlProgram.update(timeUs: Long) {
+            if (texture == 0) {
+                val bitmap = bitmap(100)
+                texture = GlUtil.createTexture(bitmap)
+                bitmap.recycle()
+                setSamplerTexIdUniform("uLut", texture, 1)
+                setFloatUniform("uSize", size.toFloat())
+            }
+            setFloatUniform("uStrength", strength(timeUs) / 100f)
         }
-        return texture
-    }
 
-    override fun release() {
-        if (texture != 0) GlUtil.deleteTexture(texture)
-        texture = 0
+        override fun release() {
+            super.release()
+            if (texture != 0) GlUtil.deleteTexture(texture)
+        }
     }
 }
 
@@ -193,3 +192,24 @@ private fun Lut.Table.bitmap(strength: Int): Bitmap {
         setPixels(pixels, 0, width, 0, 0, width, height)
     }
 }
+
+private const val LUT_SHADER = """
+precision highp float;
+uniform sampler2D uTexSampler;
+uniform sampler2D uLut;
+uniform float uSize;
+uniform float uStrength;
+varying vec2 vTexSamplingCoord;
+
+void main() {
+    vec4 source = texture2D(uTexSampler, vTexSamplingCoord);
+    vec3 position = clamp(source.rgb, 0.0, 1.0) * (uSize - 1.0);
+    float slice = min(floor(position.r), uSize - 2.0);
+    vec2 uv = (position.bg + 0.5) / uSize;
+    uv.y = (uv.y + slice) / uSize;
+    vec3 first = texture2D(uLut, uv).rgb;
+    vec3 next = texture2D(uLut, uv + vec2(0.0, 1.0 / uSize)).rgb;
+    vec3 color = mix(first, next, position.r - slice);
+    gl_FragColor = vec4(mix(source.rgb, color, uStrength), source.a);
+}
+"""

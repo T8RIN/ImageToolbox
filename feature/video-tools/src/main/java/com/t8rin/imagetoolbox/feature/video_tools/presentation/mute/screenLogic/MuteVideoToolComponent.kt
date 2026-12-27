@@ -54,6 +54,8 @@ class MuteVideoToolComponent @AssistedInject internal constructor(
 
     override val canProcess: Boolean get() = audioTrackCount > 0
 
+    override val isMuted: Boolean get() = true
+
     @AssistedFactory
     fun interface Factory {
         operator fun invoke(

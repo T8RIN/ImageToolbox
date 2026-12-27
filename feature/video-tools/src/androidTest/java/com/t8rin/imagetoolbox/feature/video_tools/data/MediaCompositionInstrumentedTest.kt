@@ -35,26 +35,35 @@ import androidx.media3.common.util.Size
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.MatrixTransformation
 import com.t8rin.exif.ExifInterface
+import com.t8rin.gif_converter.GifEncoder
+import com.t8rin.imagetoolbox.core.domain.model.DomainAspectRatio
+import com.t8rin.imagetoolbox.feature.video_tools.data.audio.analyzeAudio
 import com.t8rin.imagetoolbox.feature.video_tools.data.audio.audioDuration
+import com.t8rin.imagetoolbox.feature.video_tools.data.codec.MediaDecoder
 import com.t8rin.imagetoolbox.feature.video_tools.data.codec.decodePcm
 import com.t8rin.imagetoolbox.feature.video_tools.data.export.VideoExporter
 import com.t8rin.imagetoolbox.feature.video_tools.data.export.mediaComposition
 import com.t8rin.imagetoolbox.feature.video_tools.data.frames.animationInfo
+import com.t8rin.imagetoolbox.feature.video_tools.data.frames.prepareAnimation
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.imageVideoFrame
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.imageVideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.videoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoClip
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoRange
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoTransition
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.sourcePosition
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.createCompositionPlayer
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.previewRatio
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkApplier
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkParams
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -91,7 +100,10 @@ class MediaCompositionInstrumentedTest {
             drawColor(Color.GREEN)
             drawRect(0f, 0f, 52f, 240f, Paint().apply { color = Color.RED })
         })
-        val second = image(createBitmap(320, 240).apply { eraseColor(Color.BLUE) }, "bin")
+        val second = image(createBitmap(320, 240).applyCanvas {
+            drawColor(Color.BLUE)
+            drawRect(0f, 0f, 52f, 240f, Paint().apply { color = Color.RED })
+        }, "bin")
         val audio = video(800)
         val params = VideoParams.Merge(
             clips = listOf(first.still(700), second.still(1100)),
@@ -108,8 +120,36 @@ class MediaCompositionInstrumentedTest {
         output.checkDuration(1800)
         output.checkFrame(50) { assertTrue(Color.red(it.getPixel(26, 120)) > 190) }
         output.checkFrame(550) { assertTrue(Color.green(it.getPixel(26, 120)) > 190) }
-        output.checkFrame(950) { assertTrue(Color.blue(it.getPixel(160, 120)) > 190) }
+        output.checkFrame(780) { assertTrue(Color.red(it.getPixel(26, 120)) > 190) }
+        output.checkFrame(1600) { assertTrue(Color.blue(it.getPixel(26, 120)) > 190) }
         assertTrue(output.peak(1250..1550) > 5000)
+    }
+
+    @Test
+    fun visualizerRendersAnalyzedAudioInPreviewAndExport() = runBlocking(Dispatchers.IO) {
+        val source = video()
+        val analysis = source.analyzeAudio(
+            durationMs = source.audioDuration(),
+            track = 0,
+            visualize = true,
+            onProgress = {}
+        )
+        val params = VideoParams.Visualizer(
+            width = 320,
+            height = 240,
+            background = Color.RED,
+            color = Color.WHITE,
+            analysis = analysis
+        )
+        val [left, right] = params.previewAt(1200, source)
+        assertTrue(left > 180 && right > 180)
+        val output = export(params, source)
+        output.checkDuration(2000)
+        output.checkFrame(1200) { frame ->
+            assertTrue(Color.red(frame.getPixel(3, 3)) > 180)
+            assertTrue((16..304).any { x -> Color.green(frame.getPixel(x, 120)) > 120 })
+        }
+        assertTrue(output.peak(1500..1750) > 5000)
     }
 
     @Test
@@ -193,12 +233,13 @@ class MediaCompositionInstrumentedTest {
         var frame = VideoPreviewFrame(params)
         val preview =
             params.mediaComposition(listOf(clip, slide), params.clips.first().info) { frame }
-        val zoom = preview.effects.videoEffects.single() as MatrixTransformation
+        val items = preview.sequences.first().editedMediaItems
+        val zoom = items[1].effects.videoEffects.last() as MatrixTransformation
         val middleUs = (params.clips.first().durationMs + 400) * 1000
         assertTrue(zoom.getMatrix(middleUs).isIdentity)
         frame = VideoPreviewFrame(params.copy(zoom = 100))
         assertEquals(1.5f, zoom.getMatrix(middleUs).mapRadius(1f), 0.01f)
-        assertTrue(zoom.getMatrix(500_000).isIdentity)
+        assertEquals(1, items[0].effects.videoEffects.size)
 
         val output = export(params, clip, slide)
         output.checkDuration(1800)
@@ -229,6 +270,324 @@ class MediaCompositionInstrumentedTest {
     }
 
     @Test
+    fun chromaKeyPreservesForegroundAndLoopsShortVideoBackground() = runBlocking(Dispatchers.IO) {
+        val input = video()
+        val background = video(1000)
+        val red = image(createBitmap(320, 240).applyCanvas { drawColor(Color.RED) })
+        fun filters(key: VideoFilter.ChromaKey) = VideoParams.Filters(
+            layers = listOf(VideoFilter(VideoFilter.Type.ChromaKey, chromaKey = key))
+        )
+        val params = VideoFilter.ChromaKey(
+            key = Color.BLACK,
+            color = Color.RED,
+            tolerance = 30,
+            softness = 5
+        )
+        for (source in listOf(null, red.still(2000))) {
+            val options = filters(params.copy(background = source))
+            val [left, right] = options.previewAt(100, input)
+            assertTrue("left=$left right=$right", left > 190 && right > 190)
+            val result = export(options, input)
+            result.checkDuration(2000)
+            assertTrue(result.red(100) > 190)
+            assertTrue(result.red(1400) in 120..205)
+        }
+        val loop = filters(params.copy(tolerance = 100, background = background.clip()))
+        val [start, end] = loop.previewAt(1300, input)
+        assertTrue("start=$start end=$end", start in 35..120 && end in 35..120)
+        val result = export(loop, input)
+        result.checkDuration(2000)
+        assertTrue(result.red(1300) in 35..120)
+        assertTrue(result.peak(1200..1500) > 5000)
+    }
+
+    @Test
+    fun timedChromaKeyCompositesBetweenFiltersAndBypassesForOriginal() = runBlocking(Dispatchers.IO) {
+        val source = video()
+        val backdrop = image(createBitmap(320, 240).apply { eraseColor(Color.BLUE) })
+        val negative = VideoFilter(VideoFilter.Type.Negative)
+        val key = VideoFilter(
+            type = VideoFilter.Type.ChromaKey,
+            chromaKey = VideoFilter.ChromaKey(
+                key = Color.WHITE,
+                background = backdrop.still(2000)
+            )
+        )
+        val params = VideoParams.Filters(
+            layers = listOf(negative, key, negative),
+            range = VideoRange(200, 500)
+        )
+        val [left, right] = params.previewAt(300, source)
+        assertTrue("left=$left right=$right", left > 190 && right > 190)
+        assertTrue(params.previewAt(100, source).first < 80)
+        assertTrue(params.previewAt(500, source).first < 120)
+        val original = params.copy(showOriginal = true).previewAt(300, source)
+        assertTrue("original=$original", original.first < 100 && original.second < 100)
+        val output = export(params, source)
+        output.checkDuration(2000)
+        assertTrue(output.red(100) < 80)
+        assertTrue(output.red(200) > 190)
+        output.checkFrame(300) {
+            val pixel = it.getPixel(160, 120)
+            assertTrue(Color.red(pixel) > 190 && Color.green(pixel) > 190 && Color.blue(pixel) < 60)
+        }
+        assertTrue(output.red(500) < 120)
+        assertTrue(output.red(600) < 120)
+    }
+
+    @Test
+    fun framingKeepsFullCanvasAndDecoratesOnlyTheBorder() = runBlocking(Dispatchers.IO) {
+        val input = video()
+        val params = VideoParams.Framing(
+            colors = listOf(Color.RED, Color.BLUE),
+            gradient = false,
+            padding = 40,
+            showShadow = false
+        )
+        val result = export(params, input)
+        result.checkDuration(2000)
+        result.checkFrame(600) {
+            val edge = it.getPixel(16, 16)
+            assertTrue(Color.red(edge) > 190 && Color.blue(edge) < 40)
+            assertTrue(Color.red(it.getPixel(160, 120)) in 35..110)
+        }
+        val [left, right] = params.copy(
+            gradient = true,
+            showShadow = true,
+            shadowBlur = 12
+        ).previewAt(600, input)
+        assertTrue("left=$left right=$right", left > right + 25)
+    }
+
+    @Test
+    fun framingPreservesCustomAspectRatiosAndRejectsSubpixelEdges() = runBlocking(Dispatchers.IO) {
+        val input = video(500)
+        val square = VideoParams.Framing(aspectRatio = DomainAspectRatio.Custom(1f, 1f))
+        val info = export(square, input).videoInfo()
+        assertEquals(320, info.width)
+        assertEquals(320, info.height)
+
+        val ratios = listOf(
+            DomainAspectRatio.Custom(1f, 10_000f),
+            DomainAspectRatio.Custom(10_000f, 1f)
+        )
+        for (ratio in ratios) {
+            val result = runCatching { export(square.copy(aspectRatio = ratio), input) }
+            assertTrue(result.exceptionOrNull() is IllegalArgumentException)
+        }
+    }
+
+    @Test
+    fun createVideoPreservesGifTimingInPreviewAndExport() = runBlocking(Dispatchers.IO) {
+        val video = video()
+        val gif = gif(Color.RED to 400, Color.BLUE to 800)
+        val params = VideoParams.Merge(clips = listOf(video.clip(), gif.clip()))
+        val start = params.clips.first().durationMs
+        assertTrue(abs(params.clips.last().durationMs - 1200L) <= 50)
+        listOf(0L, 150L, 399L, 400L, 550L).forEach { offset ->
+            val red = params.previewAt(start + offset, video, gif).first
+            assertTrue("time=$offset red=$red", if (offset < 400) red > 200 else red < 50)
+        }
+        val result = export(params, video, gif)
+        result.checkDuration(start + 1200)
+        assertTrue(result.red(start + 150) > 200)
+        assertTrue(result.red(start + 550) < 50)
+    }
+
+    @Test
+    fun singleFrameGifRemainsAnEditableSlide() = runBlocking(Dispatchers.IO) {
+        val still = gif(Color.RED to 100)
+        val video = video()
+        val params = VideoParams.Merge(clips = listOf(still.still(900), video.clip()))
+        assertTrue(params.previewAt(300, still, video).first > 200)
+        val result = export(params, still, video)
+        result.checkDuration(900 + params.clips.last().durationMs)
+        assertTrue(result.red(300) > 200)
+    }
+
+    private suspend fun gif(vararg frames: Pair<Int, Int>): Uri {
+        val source = file("gif")
+        source.outputStream().buffered().use { stream ->
+            val encoder = GifEncoder().setSize(320, 240)
+            check(encoder.start(stream))
+            frames.forEach { [color, delay] ->
+                val bitmap = createBitmap(320, 240).applyCanvas { drawColor(color) }
+                check(encoder.setDelay(delay).addFrame(bitmap))
+            }
+            check(encoder.finish())
+        }
+        val uri = source.toUri()
+        val prepared = requireNotNull(uri.prepareAnimation())
+        files.add(prepared.first)
+        files.add(requireNotNull(prepared.first.parentFile))
+        return prepared.first.toUri()
+    }
+
+    @Test
+    fun mergeTransitionsMixVideoAndPhotoWithoutLosingTheSoundtrack() = runBlocking(Dispatchers.IO) {
+        val input = video(1200)
+        val slide = image(createBitmap(320, 240).apply { eraseColor(Color.BLUE) })
+        val music = video(800)
+        val params = VideoParams.Merge(
+            clips = listOf(input.clip(), slide.still(1200)),
+            transition = VideoTransition(VideoTransition.Type.PushLeft, 400),
+            soundtrack = VideoParams.ReplaceAudio(audio = music.toString(), audioDurationMs = 800),
+            zoom = 50,
+            mute = true
+        )
+        val join = requireNotNull(params.playlist).starts[1]
+        val [left, right] = params.previewAt(join + 200, input, slide)
+        assertTrue("left=$left right=$right", left > 140 && right < 40)
+        val result = export(params, input, slide)
+        result.checkDuration(2000)
+        result.checkFrame(join + 200) {
+            assertTrue(Color.red(it.getPixel(80, 120)) > 140)
+            assertTrue(Color.blue(it.getPixel(240, 120)) > 190)
+        }
+        assertTrue(result.peak(1400..1750) > 5000)
+    }
+
+    @Test
+    fun threeSecondTransitionCoversAShortSlideInPreviewAndExport() = runBlocking(Dispatchers.IO) {
+        val input = video(4000)
+        val slide = image(createBitmap(320, 240).apply { eraseColor(Color.BLUE) })
+        val params = VideoParams.Merge(
+            clips = listOf(input.clip(), slide.still(750)),
+            transition = VideoTransition(VideoTransition.Type.PushLeft, 3000)
+        )
+        val join = requireNotNull(params.playlist).starts[1]
+        assertEquals(3000, params.timeline.overlap(0))
+        val [left, right] = params.previewAt(join + 1500, input, slide)
+        assertTrue("left=$left right=$right", left > 140 && right < 40)
+        val result = export(params, input, slide)
+        result.checkDuration(params.durationMs)
+        result.checkFrame(join + 1500) {
+            assertTrue(Color.red(it.getPixel(80, 120)) > 140)
+            assertTrue(Color.blue(it.getPixel(240, 120)) > 190)
+        }
+    }
+
+    @Test
+    fun slideToSlideTransitionPlaysAcrossTheCut() = runBlocking(Dispatchers.IO) {
+        val next = image(createBitmap(320, 240).apply { eraseColor(Color.BLUE) })
+        checkSlideTransition(next.still(2000))
+    }
+
+    @Test
+    fun slideToVideoTransitionPlaysAcrossTheCut() = runBlocking(Dispatchers.IO) {
+        val next = video()
+        checkSlideTransition(next.clip())
+    }
+
+    @Test
+    fun videoAfterTwoSlidesPlaysAcrossTheCut() = runBlocking(Dispatchers.IO) {
+        val next = video()
+        val previous = image(createBitmap(320, 240).apply { eraseColor(Color.CYAN) })
+        checkSlideTransition(next.clip(), previous.still(2000))
+    }
+
+    @Test
+    fun videoAfterASlideAndVideoPlaysAcrossTheCut() = runBlocking(Dispatchers.IO) {
+        val next = video()
+        checkSlideTransition(next.clip(), video().clip())
+    }
+
+    private suspend fun checkSlideTransition(next: VideoClip, previous: VideoClip? = null) {
+        val first = image(createBitmap(320, 240).apply { eraseColor(Color.RED) })
+        val params = VideoParams.Merge(
+            clips = listOfNotNull(previous, first.still(2000), next),
+            transition = VideoTransition(VideoTransition.Type.PushLeft, 800)
+        )
+        val inputs = params.clips.map { it.uri.toUri() }.toTypedArray()
+        val range = params.timeline.previewRange(params.timeline.cuts.lastIndex)
+        val middle = requireNotNull(params.playlist).starts.last() + 400
+        val [left, right] = params.previewAt(middle, *inputs)
+        assertTrue("left=$left right=$right", left > 190 && right < 100)
+        var started = false
+        var moving = false
+        params.previewAt(range.first, *inputs) { a, b ->
+            if (a > 190 && b > 190) started = true
+            if (started && a > 190 && b < 100) moving = true
+            moving && a < 140 && b < 140
+        }
+        val result = export(params, *inputs)
+        result.checkFrame(middle) {
+            assertTrue(Color.red(it.getPixel(80, 120)) > 190)
+            assertTrue(Color.red(it.getPixel(240, 120)) < 100)
+        }
+    }
+
+    @Test
+    fun transitionsRespectMissingAudioBeforeAndAfterAnAudibleClip() = runBlocking(Dispatchers.IO) {
+        val first = video(1200, withAudio = false)
+        val last = video(1200, withAudio = false)
+        val silent = VideoParams.Merge(
+            clips = listOf(first.clip(), last.clip()),
+            transition = VideoTransition(VideoTransition.Type.PushLeft, 400)
+        )
+        val [left, right] = silent.previewAt(1000, first, last)
+        assertTrue("left=$left right=$right", left > 140 && right < 90)
+        val output = export(silent, first, last).videoInfo()
+        assertTrue(output.audioTracks.isEmpty())
+        assertTrue("duration=${output.durationMs}", abs(output.durationMs - silent.durationMs) < 150)
+
+        val middle = video(1200)
+        val mixed = silent.withClips(listOf(first.clip(), middle.clip(), last.clip()))
+        val result = export(mixed, first, middle, last)
+        result.checkDuration(mixed.durationMs)
+        assertTrue(result.peak(200..500) < 200)
+        assertTrue(result.peak(1250..1550) > 5000)
+        assertTrue(result.peak(2200..2500) < 200)
+    }
+
+    @Test
+    fun transitionsReuseTwoTracksAcrossDifferentShapesAndLengths() = runBlocking(Dispatchers.IO) {
+        val types = VideoTransition.Type.entries - VideoTransition.Type.None
+        val inputs = List(types.size + 1) { index ->
+            val portrait = index % 2 == 1
+            context.createTestVideo(
+                width = if (portrait) 240 else 320,
+                height = if (portrait) 320 else 240,
+                durationMs = if (portrait) 1200 else 1600
+            ).also(files::add).toUri()
+        }
+        val clips = inputs.map { it.clip() }
+        val transitions = types.mapIndexed { index, type ->
+            clips[index].uri to VideoTransition(type = type, durationMs = 400)
+        }
+        val params = VideoParams.Merge(
+            clips = clips,
+            overrides = transitions.toMap(),
+            crop = true
+        )
+        val playlist = requireNotNull(params.timeline.playlist)
+        val starts = playlist.starts
+        val [a, b] = params.previewAt(starts[1] + 200, *inputs.toTypedArray())
+        assertTrue("a=$a b=$b", a in 55..190 && b in 55..190)
+        val result = export(params, *inputs.toTypedArray())
+        result.checkDuration(params.durationMs)
+        for ([index, clip] in clips.withIndex()) {
+            val sample = starts[index] + clip.durationMs / 2
+            val red = result.red(sample)
+            assertTrue("clip=$index red=$red", red in 65..175)
+        }
+        val levels = IntArray(clips.size)
+        MediaDecoder(result, video = true).use { decoder ->
+            decoder.frames(0, params.durationMs * 1000) { image, timeUs ->
+                val [index, position] = playlist.positionAt(timeUs / 1000)
+                if (index > 0 && position < params.timeline.overlap(index - 1)) return@frames
+                val plane = image.planes.first()
+                val offset = image.height / 2 * plane.rowStride + image.width / 2 * plane.pixelStride
+                val level = plane.buffer.get(offset).toInt() and 255
+                assertTrue("clip=$index time=$timeUs level=$level", level >= levels[index] - 4)
+                levels[index] = level
+            }
+        }
+        assertTrue(result.red(starts.last() + 200) < 60)
+        assertTrue(result.peak(300..500) > 5000)
+    }
+
+    @Test
     fun collagePlaysBothInputsUntilTheShorterOneEnds() = runBlocking(Dispatchers.IO) {
         val first = video()
         val second = video(1000)
@@ -256,6 +615,22 @@ class MediaCompositionInstrumentedTest {
     }
 
     @Test
+    fun delayedPortraitOverlayKeepsTheLandscapeCanvas() = runBlocking(Dispatchers.IO) {
+        val base = video()
+        val info = base.videoInfo()
+        val overlay = context.createTestVideo(width = 240, height = 320).also(files::add).toUri()
+        val params = VideoParams.Overlay(
+            video = overlay.toString(),
+            info = overlay.videoInfo(),
+            startMs = 500,
+            durationMs = 1000
+        )
+        val composition = params.mediaComposition(listOf(base), info)
+        assertEquals(320f / 240, composition.previewRatio(params, info), 0.0001f)
+        export(params, base).checkDuration(2000)
+    }
+
+    @Test
     fun overlayPreviewUsesTheTimeOfEachTrack() = runBlocking(Dispatchers.IO) {
         val first = video()
         val second = video(1000)
@@ -272,10 +647,20 @@ class MediaCompositionInstrumentedTest {
         assertTrue("base=$base overlay=$overlay", base > overlay + 50)
     }
 
-    private suspend fun VideoParams.previewAt(timeMs: Long, vararg inputs: Uri): Pair<Int, Int> {
-        val preview = mediaComposition(inputs.toList(), inputs.first().videoInfo())
+    private suspend fun VideoParams.previewAt(
+        timeMs: Long,
+        vararg inputs: Uri,
+        untilFrame: ((Int, Int) -> Boolean)? = null
+    ): Pair<Int, Int> {
+        val preview = exporter.buildComposition(
+            inputs = inputs.toList(),
+            params = this,
+            info = (this as? VideoParams.Sequence)?.clips?.first()?.info ?: inputs.first().videoInfo(),
+            preview = { VideoPreviewFrame(this, timeMs) }
+        )
         return withContext(Dispatchers.Main) {
             val frame = CompletableDeferred<Pair<Int, Int>>()
+            val samples = mutableSetOf<Pair<Int, Int>>()
             ImageReader.newInstance(320, 240, PixelFormat.RGBA_8888, 2).use { reader ->
                 reader.setOnImageAvailableListener({ source ->
                     source.acquireLatestImage()?.use { image ->
@@ -284,7 +669,11 @@ class MediaCompositionInstrumentedTest {
                             120 * plane.rowStride + x * plane.pixelStride
                         ).toInt() and 255
 
-                        frame.complete(red(80) to red(240))
+                        val colors = red(80) to red(240)
+                        samples.add(colors)
+                        if (untilFrame == null || untilFrame(colors.first, colors.second)) {
+                            frame.complete(colors)
+                        }
                     }
                 }, null)
                 val player = createCompositionPlayer()
@@ -297,7 +686,9 @@ class MediaCompositionInstrumentedTest {
                     player.setVideoSurface(reader.surface, Size(320, 240))
                     player.setComposition(preview, timeMs)
                     player.prepare()
-                    withTimeout(10_000) { frame.await() }
+                    if (untilFrame != null) player.play()
+                    withTimeoutOrNull(10_000) { frame.await() }
+                        ?: error("Preview from $timeMs at ${player.currentPosition} ms, frames=$samples")
                 } finally {
                     player.release()
                 }
@@ -378,8 +769,8 @@ class MediaCompositionInstrumentedTest {
     private fun file(extension: String) =
         File.createTempFile("composition", ".$extension", context.cacheDir).also(files::add)
 
-    private suspend fun video(durationMs: Int = 2000): Uri =
-        context.createTestVideo(durationMs = durationMs).also(files::add).toUri()
+    private suspend fun video(durationMs: Int = 2000, withAudio: Boolean = true): Uri =
+        context.createTestVideo(durationMs = durationMs, withAudio = withAudio).also(files::add).toUri()
 
     private fun image(bitmap: Bitmap, extension: String = "png"): Uri {
         val input = file(extension)

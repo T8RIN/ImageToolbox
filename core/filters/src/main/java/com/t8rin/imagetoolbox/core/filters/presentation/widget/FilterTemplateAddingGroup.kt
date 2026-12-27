@@ -17,7 +17,6 @@
 
 package com.t8rin.imagetoolbox.core.filters.presentation.widget
 
-import android.annotation.SuppressLint
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -46,12 +45,34 @@ import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 
-@SuppressLint("StringFormatInvalid")
 @Composable
 internal fun FilterTemplateAddingGroup(
     component: FilterTemplateCreationSheetComponent,
     onAddTemplateFilterFromString: (string: String) -> Unit,
     onAddTemplateFilterFromUri: (uri: String) -> Unit
+) {
+    var showFilterTemplateCreationSheet by rememberSaveable {
+        mutableStateOf(false)
+    }
+
+    FilterTemplateAddingGroup(
+        onAddTemplateFilterFromString = onAddTemplateFilterFromString,
+        onAddTemplateFilterFromUri = onAddTemplateFilterFromUri,
+        onCreate = { showFilterTemplateCreationSheet = true }
+    )
+
+    FilterTemplateCreationSheet(
+        visible = showFilterTemplateCreationSheet,
+        onDismiss = { showFilterTemplateCreationSheet = false },
+        component = component
+    )
+}
+
+@Composable
+fun FilterTemplateAddingGroup(
+    onAddTemplateFilterFromString: (String) -> Unit,
+    onAddTemplateFilterFromUri: (String) -> Unit,
+    onCreate: () -> Unit
 ) {
     val scanner = rememberBarcodeScanner {
         onAddTemplateFilterFromString(it.raw)
@@ -59,10 +80,6 @@ internal fun FilterTemplateAddingGroup(
 
     val importFromFileLauncher = rememberFilePicker { uri: Uri ->
         onAddTemplateFilterFromUri(uri.toString())
-    }
-
-    var showFilterTemplateCreationSheet by rememberSaveable {
-        mutableStateOf(false)
     }
 
     Row(
@@ -92,16 +109,10 @@ internal fun FilterTemplateAddingGroup(
         }
         Spacer(modifier = Modifier.width(8.dp))
         EnhancedButton(
-            onClick = { showFilterTemplateCreationSheet = true },
+            onClick = onCreate,
             containerColor = MaterialTheme.colorScheme.primary
         ) {
             Text(stringResource(R.string.create_new))
         }
     }
-
-    FilterTemplateCreationSheet(
-        visible = showFilterTemplateCreationSheet,
-        onDismiss = { showFilterTemplateCreationSheet = false },
-        component = component
-    )
 }

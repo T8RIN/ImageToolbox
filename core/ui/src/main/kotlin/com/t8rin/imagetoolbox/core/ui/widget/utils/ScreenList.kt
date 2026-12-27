@@ -69,8 +69,9 @@ fun List<Uri>.screensFor(
         }
     }
     val audioAvailableScreens by lazy {
-        listOf(
-            Screen.AudioCoverExtractor(uris)
+        listOfNotNull(
+            Screen.AudioCoverExtractor(uris),
+            uris.singleOrNull()?.let { Screen.VideoTools.Visualizer(it) }
         ) + filesAvailableScreens
     }
     val gifAvailableScreens by lazy {

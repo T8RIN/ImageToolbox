@@ -30,11 +30,11 @@ import com.t8rin.imagetoolbox.core.resources.icons.Ascii
 import com.t8rin.imagetoolbox.core.resources.icons.AudioFile
 import com.t8rin.imagetoolbox.core.resources.icons.AutoFixHigh
 import com.t8rin.imagetoolbox.core.resources.icons.Base64
-import com.t8rin.imagetoolbox.core.resources.icons.BlurCircular
 import com.t8rin.imagetoolbox.core.resources.icons.Bolt
 import com.t8rin.imagetoolbox.core.resources.icons.Brick
 import com.t8rin.imagetoolbox.core.resources.icons.BubbleDelete
 import com.t8rin.imagetoolbox.core.resources.icons.Build
+import com.t8rin.imagetoolbox.core.resources.icons.CenterFocusStrong
 import com.t8rin.imagetoolbox.core.resources.icons.ClosedCaptionAdd
 import com.t8rin.imagetoolbox.core.resources.icons.Collage
 import com.t8rin.imagetoolbox.core.resources.icons.Compare
@@ -56,6 +56,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.FamilyStar
 import com.t8rin.imagetoolbox.core.resources.icons.FileImage
 import com.t8rin.imagetoolbox.core.resources.icons.FileRename
 import com.t8rin.imagetoolbox.core.resources.icons.FilterBAndW
+import com.t8rin.imagetoolbox.core.resources.icons.FilterFrames
 import com.t8rin.imagetoolbox.core.resources.icons.FindInPage
 import com.t8rin.imagetoolbox.core.resources.icons.FolderZip
 import com.t8rin.imagetoolbox.core.resources.icons.FormatPaintVariant
@@ -82,6 +83,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Labs
 import com.t8rin.imagetoolbox.core.resources.icons.Landscape
 import com.t8rin.imagetoolbox.core.resources.icons.Manga
 import com.t8rin.imagetoolbox.core.resources.icons.MiniEditLarge
+import com.t8rin.imagetoolbox.core.resources.icons.MotionPhotosAuto
 import com.t8rin.imagetoolbox.core.resources.icons.MotionPhotosOn
 import com.t8rin.imagetoolbox.core.resources.icons.Movie
 import com.t8rin.imagetoolbox.core.resources.icons.MultipleImageEdit
@@ -127,6 +129,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.WallpaperAlt
 import com.t8rin.imagetoolbox.core.resources.icons.WandShine
 import com.t8rin.imagetoolbox.core.resources.icons.Watermark
 import com.t8rin.imagetoolbox.core.resources.icons.WatermarkAlt
+import com.t8rin.imagetoolbox.core.resources.icons.Waves
 import com.t8rin.imagetoolbox.core.resources.icons.WebpBox
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.AiTools
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen.ApngTools
@@ -269,7 +272,11 @@ internal fun Screen.simpleName(): String = when (this) {
     is VideoTools.FromAnimation -> "VideoTools_FromAnimation"
     is VideoTools.Adjust -> "VideoTools_Adjust"
     is VideoTools.Filters -> "VideoTools_Filters"
-    is VideoTools.Blur -> "VideoTools_Blur"
+    is VideoTools.Framing -> "VideoTools_Framing"
+    is VideoTools.Silence -> "VideoTools_Silence"
+    is VideoTools.Visualizer -> "VideoTools_Visualizer"
+    is VideoTools.MotionPhotoCreator -> "VideoTools_MotionPhotoCreator"
+    is VideoTools.Stabilizer -> "VideoTools_Stabilizer"
     is VideoTools.Fade -> "VideoTools_Fade"
     is VideoTools.Volume -> "VideoTools_Volume"
     is VideoTools.AudioToVideo -> "VideoTools_AudioToVideo"
@@ -422,7 +429,11 @@ internal fun Screen.icon(): ImageVector? = when (this) {
     is VideoTools.FromAnimation -> Icons.Outlined.Movie
     is VideoTools.Adjust -> Icons.Outlined.PaletteSwatch
     is VideoTools.Filters -> Icons.Outlined.AutoFixHigh
-    is VideoTools.Blur -> Icons.Outlined.BlurCircular
+    is VideoTools.Framing -> Icons.Outlined.FilterFrames
+    is VideoTools.Silence -> Icons.Outlined.NoiseAlt
+    is VideoTools.Visualizer -> Icons.Rounded.Waves
+    is VideoTools.MotionPhotoCreator -> Icons.Rounded.MotionPhotosAuto
+    is VideoTools.Stabilizer -> Icons.Rounded.CenterFocusStrong
     is VideoTools.Fade -> Icons.Outlined.Gradient
     is VideoTools.Volume -> Icons.Outlined.GraphicEq
     is VideoTools.AudioToVideo -> Icons.Rounded.MusicAdd
@@ -564,7 +575,11 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is VideoTools.FromAnimation -> Icons.TwoTone.Movie
     is VideoTools.Adjust -> Icons.TwoTone.PaletteSwatch
     is VideoTools.Filters -> Icons.TwoTone.AutoFixHigh
-    is VideoTools.Blur -> Icons.TwoTone.BlurCircular
+    is VideoTools.Framing -> Icons.TwoTone.FilterFrames
+    is VideoTools.Silence -> Icons.TwoTone.NoiseAlt
+    is VideoTools.Visualizer -> Icons.Rounded.Waves
+    is VideoTools.MotionPhotoCreator -> Icons.TwoTone.MotionPhotosAuto
+    is VideoTools.Stabilizer -> Icons.TwoTone.CenterFocusStrong
     is VideoTools.Fade -> Icons.TwoTone.Gradient
     is VideoTools.Volume -> Icons.Outlined.GraphicEq
     is VideoTools.AudioToVideo -> Icons.Rounded.MusicAdd
@@ -593,7 +608,7 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is ColorTools -> Icons.TwoTone.Palette
     is WebpTools -> Icons.TwoTone.WebpBox
     is TiffTools -> Icons.TwoTone.TiffBox
-    is NoiseGeneration -> Icons.Outlined.NoiseAlt
+    is NoiseGeneration -> Icons.TwoTone.NoiseAlt
     is TextureGeneration -> Icons.TwoTone.Brick
     is CollageMaker -> Icons.TwoTone.Collage
     is MarkupLayers -> Icons.TwoTone.Stacks

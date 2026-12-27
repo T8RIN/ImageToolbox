@@ -18,7 +18,14 @@
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.merge
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
@@ -33,16 +40,31 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.V
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.VideoIntSlider
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.VideoMuteSwitch
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.encoding.VideoFpsSelector
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.VideoPreview
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.videoPreviewContainer
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.merge.screenLogic.MergeVideoToolComponent
 
 @Composable
 fun MergeVideoToolContent(
     component: MergeVideoToolComponent
 ) {
+    var editedUri by rememberSaveable { mutableStateOf<String?>(null) }
+    var showSettings by rememberSaveable { mutableStateOf(false) }
+    val params = component.params
+    val index = params.clips.indexOfFirst { it.uri == editedUri }
+
     BaseVideoToolContent(
         component = component,
-        controls = { info, _ ->
-            val params = component.params
+        videoPreview = { _, playback ->
+            if (showSettings && index in params.timeline.cuts.indices) {
+                Spacer(Modifier
+                    .videoPreviewContainer()
+                    .aspectRatio(playback.outputRatio))
+            } else {
+                VideoPreview(playback = playback)
+            }
+        },
+        controls = { info, playback ->
             val imagesOnly = params.clips.all { it.info.isImage }
             val picker = rememberVideoPicker(
                 includeImages = true,
@@ -50,10 +72,31 @@ fun MergeVideoToolContent(
                     component.setUris(component.uris + uris)
                 }
             )
-            VideoClipList(
+            Column {
+                VideoClipList(
+                    component = component,
+                    onAdd = picker::launch,
+                    timeline = params.timeline,
+                    onEdit = {
+                        editedUri = it
+                        showSettings = true
+                    },
+                    title = stringResource(if (imagesOnly) R.string.images_order else R.string.files_order)
+                )
+                AnimatedVideoControls(visible = params.clips.size == 2) {
+                    TransitionControls(
+                        component = component,
+                        playback = playback,
+                        index = 0
+                    )
+                }
+            }
+            ClipSettingsSheet(
                 component = component,
-                onAdd = picker::launch,
-                title = stringResource(if (imagesOnly) R.string.images_order else R.string.files_order)
+                playback = playback,
+                index = index,
+                visible = showSettings,
+                onDismiss = { showSettings = it }
             )
             VideoCanvasSize(
                 info = component.firstInfo ?: info,

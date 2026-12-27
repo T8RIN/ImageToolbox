@@ -48,11 +48,10 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPlaylist
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.contains
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.exportSettings
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.frameSize
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.outputSize
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.previewStartMs
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.range
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.ranges
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
@@ -66,7 +65,7 @@ internal class VideoPlayback(
     private val component: BaseVideoToolComponent<*>,
     private val position: MutableLongState,
     private val info: VideoInfo,
-    private val multiVideo: Boolean
+    private var multiVideo: Boolean
 ) : Player.Listener {
     private val _player = mutableStateOf(player)
     val player by _player
@@ -74,10 +73,7 @@ internal class VideoPlayback(
     val positionMs: Long
         get() = position.longValue.coerceAtMost(durationMs - 1)
     val playlist by derivedStateOf {
-        val settings = component.params
-        if (settings is VideoParams.Merge && settings.clips.isNotEmpty()) {
-            VideoPlaylist(settings.clips.map { it.durationMs })
-        } else null
+        (component.params as? VideoParams.Sequence)?.playlist
     }
 
     private val _loading = mutableStateOf(true)
@@ -108,35 +104,40 @@ internal class VideoPlayback(
         }
 
     private val trimRanges by derivedStateOf {
-        val trim = component.params as? VideoParams.Trim
-        if (trim != null && component.canSave) trim.ranges(durationMs) else emptyList()
+        val params = component.params as? VideoParams.Cut ?: return@derivedStateOf emptyList()
+        val enabled = when (params) {
+            is VideoParams.Trim -> component.canSave
+            is VideoParams.Silence -> params.skipInPreview && params.canCut
+        }
+        if (enabled) params.ranges(durationMs) else emptyList()
     }
 
     private var compositionRatio = ratio
     private var multiVideoComposition: Composition? = null
     private var scrubbing = false
+    private var scrubSeekMs: Long? = null
+    private var pendingPreview: LongRange? = null
+    private var previewEndMs: Long? = null
     private var renderJob: Job? = null
-    private var surface: Surface? = null
+    var surface: Surface? = null
+        private set
     private var surfaceSize = Size.ZERO
 
     fun setComposition(composition: Composition) {
-        val effects = composition.sequences.first().editedMediaItems.first().effects.videoEffects
-        val size = effects.fold(Size(info.width, info.height)) { size, effect ->
-            if (effect is GlMatrixTransformation) effect.configure(size.width, size.height)
-            else size
-        }
-        val [width, height] = when (val params = component.params) {
-            is VideoParams.Sequence -> params.outputSize(info)
-            is VideoParams.AudioToVideo -> params.outputSize(info)
-            else -> size.width to size.height
-        }
-        compositionRatio = width.toFloat() / height
-        val player = if (multiVideoComposition != null) {
+        scrubSeekMs = null
+        compositionRatio = composition.previewRatio(component.params, info)
+        val nextMultiVideo = component.params.multiVideo
+        val player = if (multiVideoComposition != null || multiVideo != nextMultiVideo) {
             replaceCompositionPlayer()
         } else player as CompositionPlayer
-        if (multiVideo) multiVideoComposition = composition
-        player.setComposition(composition, positionMs)
+        multiVideo = nextMultiVideo
+        multiVideoComposition = composition.takeIf { multiVideo }
+        val range = pendingPreview
+        pendingPreview = null
+        if (range != null) position.longValue = range.first
+        player.setComposition(composition, component.params.previewStartMs(info, positionMs, durationMs))
         player.prepare()
+        if (range != null && !component.isSaving) playUntil(range.last)
     }
 
     private fun replaceCompositionPlayer(): CompositionPlayer {
@@ -156,8 +157,10 @@ internal class VideoPlayback(
         if (player is CompositionPlayer) {
             surfaceSize = Size(width, height)
             player.setVideoSurface(output, surfaceSize)
-            if (!loading && !player.playWhenReady && player.playbackState == Player.STATE_READY) {
-                if (multiVideo) seek(positionMs) else player.experimentalRedrawLastFrame()
+            if (previewEndMs != null && !component.isSaving) {
+                player.play()
+            } else if (!loading && !player.playWhenReady && player.playbackState == Player.STATE_READY) {
+                if (multiVideo) refreshMultiVideo() else player.experimentalRedrawLastFrame()
             }
         } else {
             player.setVideoSurface(output)
@@ -193,6 +196,9 @@ internal class VideoPlayback(
 
     override fun onRenderedFirstFrame() {
         _loading.value = false
+        val rendered = scrubSeekMs ?: return
+        scrubSeekMs = null
+        if (rendered != positionMs) seek(positionMs)
     }
 
     override fun onVideoSizeChanged(videoSize: VideoSize) {
@@ -203,22 +209,28 @@ internal class VideoPlayback(
 
     override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
         _playing.value = playWhenReady
+        if (!playWhenReady) previewEndMs = null
     }
 
     override fun onPlaybackStateChanged(playbackState: Int) {
         val player = player
         if (playbackState == Player.STATE_ENDED) {
+            val preview = previewEndMs != null
             player.pause()
-            seek(0)
+            if (preview) position.longValue = durationMs - 1 else seek(0)
         } else if (playbackState == Player.STATE_READY && player is CompositionPlayer) {
             _ratio.floatValue = compositionRatio
             redraw()
         }
     }
 
+    fun refreshMultiVideo() {
+        if (!playing && pendingPreview == null) seek(positionMs)
+    }
+
     fun redraw() {
         val player = player
-        if (player is CompositionPlayer && !multiVideo && surface != null &&
+        if (player is CompositionPlayer && !multiVideo && !scrubbing && surface != null &&
             !player.playWhenReady && player.playbackState == Player.STATE_READY
         ) {
             player.experimentalRedrawLastFrame()
@@ -228,7 +240,8 @@ internal class VideoPlayback(
     override fun onPlayerError(error: PlaybackException) = onError(error)
 
     fun onError(error: Throwable) {
-        player.pause()
+        scrubSeekMs = null
+        pause()
         _loading.value = false
         when ((error as? PlaybackException)?.errorCode) {
             PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES,
@@ -241,43 +254,85 @@ internal class VideoPlayback(
     }
 
     override fun onTracksChanged(tracks: Tracks) {
-        selectAudioTrack()
+        selectTracks()
     }
 
-    fun selectAudioTrack() {
-        val params = component.params as? VideoParams.ExtractAudio ?: return
-        val group = player.currentTracks.groups.filter { it.type == C.TRACK_TYPE_AUDIO }
-            .getOrNull(params.track) ?: return
-        if (!group.isSelected) {
-            player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
-                .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, 0))
-                .build()
+    fun selectTracks() {
+        val track = when (val params = component.params) {
+            is VideoParams.ExtractAudio -> params.track
+            is VideoParams.Silence -> params.track
+            else -> return
         }
+        val group = player.currentTracks.groups.filter { it.type == C.TRACK_TYPE_AUDIO }
+            .getOrNull(track) ?: return
+        val selection = player.trackSelectionParameters.buildUpon()
+            .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, 0))
+            .build()
+        if (selection != player.trackSelectionParameters) player.trackSelectionParameters = selection
     }
 
     fun setScrubbing(enabled: Boolean) {
         if (enabled) player.pause()
         when (val player = player) {
             is ExoPlayer -> player.isScrubbingModeEnabled = enabled
-            is CompositionPlayer -> if (multiVideo) {
+            is CompositionPlayer -> {
                 scrubbing = enabled
-                if (!enabled) seek(positionMs)
-            } else player.isScrubbingModeEnabled = enabled
+                if (enabled) return
+                val requested = scrubSeekMs
+                scrubSeekMs = null
+                if (multiVideo || requested != null && requested != positionMs) seek(positionMs)
+                else redraw()
+            }
         }
     }
 
+    fun preview(range: LongRange, waitForComposition: Boolean = false) {
+        if (waitForComposition || pendingPreview != null) {
+            pause()
+            pendingPreview = range
+        } else {
+            seek(range.first)
+            playUntil(range.last)
+        }
+    }
+
+    fun cancelPreview() {
+        pendingPreview = null
+        if (previewEndMs != null) pause()
+    }
+
+    fun pause() {
+        pendingPreview = null
+        previewEndMs = null
+        player.pause()
+    }
+
+    private fun playUntil(endMs: Long) {
+        previewEndMs = endMs
+        if (surface != null) player.play()
+    }
+
     fun seek(timeMs: Long) {
+        pendingPreview = null
+        previewEndMs = null
         position.longValue = timeMs.coerceIn(0, durationMs - 1)
-        if (scrubbing) return
-        if (multiVideo) multiVideoComposition?.let(::setComposition)
-        else player.seekTo(positionMs)
+        if (multiVideo != component.params.multiVideo || scrubSeekMs != null) return
+        if (multiVideo) {
+            if (!scrubbing) multiVideoComposition?.let(::setComposition)
+        } else {
+            if (scrubbing) scrubSeekMs = positionMs
+            player.seekTo(positionMs)
+        }
     }
 
     fun toggle() {
+        pendingPreview = null
+        previewEndMs = null
         when {
             player.playWhenReady -> {
                 player.pause()
                 position.longValue = currentPosition
+                component.selectFrame(positionMs)
             }
 
             component.params is VideoParams.Reverse && reversed == null -> _rendering.value = true
@@ -285,6 +340,11 @@ internal class VideoPlayback(
                 if (player.playerError != null) {
                     _loading.value = true
                     player.prepare()
+                }
+                if (player.playbackState == Player.STATE_ENDED ||
+                    positionMs > component.params.previewStartMs(info, positionMs, durationMs)
+                ) {
+                    seek(0)
                 }
                 updateTime(positionMs)
                 player.play()
@@ -296,6 +356,7 @@ internal class VideoPlayback(
         get() = player.currentPosition
 
     fun updateTime(timeMs: Long = currentPosition) {
+        if (timeMs >= (previewEndMs ?: Long.MAX_VALUE)) player.pause()
         val params = component.params
         val range = params.range
         if (params is VideoParams.Speed) {
@@ -304,17 +365,30 @@ internal class VideoPlayback(
             if (player.playbackParameters.speed != speed || player.playbackParameters.pitch != pitch) {
                 player.playbackParameters = PlaybackParameters(speed, pitch)
             }
-        } else if (range != null && params !is VideoParams.Watermark && params !is VideoParams.Blur) {
-            val end = range.endMs
-            if (params is VideoParams.Trim) {
-                val intervals = trimRanges
-                if (intervals.none { timeMs in it }) {
-                    val next = intervals.firstOrNull { it.startMs > timeMs }
-                    if (next == null) player.pause()
-                    seek(next?.startMs ?: intervals.firstOrNull()?.startMs ?: 0L)
-                    return
+        } else if (params is VideoParams.Merge && multiVideo && playing) {
+            params.timeline.videoStartBetween(positionMs, timeMs)?.let { start ->
+                position.longValue = start
+                multiVideoComposition?.let(::setComposition)
+                return
+            }
+        } else if (params is VideoParams.Cut) {
+            val intervals = trimRanges
+            val index = intervals.binarySearch {
+                when {
+                    it.startMs > timeMs -> 1
+                    it.endMs in 1..timeMs -> -1
+                    else -> 0
                 }
-            } else if (timeMs < range.startMs || timeMs >= end - 1) {
+            }
+            if (index < 0 && intervals.isNotEmpty()) {
+                val next = intervals.getOrNull(-index - 1)
+                if (next == null) player.pause()
+                seek(next?.startMs ?: intervals.first().startMs)
+                return
+            }
+        } else if (range != null && !params.usesPlaybackPosition) {
+            val end = range.endMs
+            if (timeMs < range.startMs || timeMs >= end - 1) {
                 if (timeMs >= end - 1 && playing) player.pause()
                 seek(range.startMs)
                 return
@@ -364,4 +438,22 @@ internal class VideoPlayback(
         _reversed.value = null
         _renderedDurationMs.longValue = 0L
     }
+}
+
+internal fun Composition.previewRatio(params: VideoParams, info: VideoInfo): Float {
+    val [width, height] = when (params) {
+        is VideoParams.Sequence -> params.outputSize(info)
+        is VideoParams.Framing -> params.outputSize(info)
+        is VideoParams.AudioToVideo -> params.outputSize(info)
+        is VideoParams.Overlay -> info.width to info.height
+        else -> {
+            val effects = sequences.first().editedMediaItems.first().effects.videoEffects
+            val size = effects.fold(Size(info.width, info.height)) { size, effect ->
+                if (effect is GlMatrixTransformation) effect.configure(size.width, size.height)
+                else size
+            }
+            size.width to size.height
+        }
+    }
+    return width.toFloat() / height
 }

@@ -38,8 +38,19 @@ internal suspend fun VideoExporter.fromAnimation(
 
     val video = File.createTempFile("animation", ".mp4", output.parentFile)
     try {
-        animationToVideo(input, info, params, video) { onProgress(it * 0.8f) }
-        export(listOf(video.toUri()), soundtrack, output) { onProgress(0.8f + it * 0.2f) }
+        animationToVideo(
+            input = input,
+            info = info,
+            params = params,
+            output = video,
+            onProgress = { onProgress(it * 0.8f) }
+        )
+        export(
+            inputs = listOf(element = video.toUri()),
+            params = soundtrack,
+            output = output,
+            onProgress = { onProgress(0.8f + it * 0.2f) }
+        )
     } finally {
         video.delete()
     }

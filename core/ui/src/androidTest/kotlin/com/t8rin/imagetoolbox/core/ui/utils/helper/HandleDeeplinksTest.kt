@@ -25,6 +25,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.t8rin.imagetoolbox.core.domain.model.ExtraDataType
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -98,13 +99,19 @@ class HandleDeeplinksTest {
             .putParcelableArrayListExtra(Intent.EXTRA_STREAM, videos)
         assertRoute(multiple, uris = videos, extraData = ExtraDataType.Video)
 
-        assertEquals(31, Screen.VideoTools.options.size)
-        assertEquals(28, Screen.VideoTools.options(single).size)
-        assertEquals(
-            listOf(Screen.VideoTools.Merge(videos)),
-            Screen.VideoTools.options(videos).filterIsInstance<Screen.VideoTools.Merge>()
-        )
-        assertEquals(19, Screen.VideoTools.options(videos).size)
+        assertEquals(35, Screen.VideoTools.options.size)
+        assertEquals(32, Screen.VideoTools.options(single).size)
+
+        val pair = Screen.VideoTools.options(videos)
+        assertEquals(21, pair.size)
+        assertTrue(Screen.VideoTools.Merge(videos) in pair)
+        assertTrue(Screen.VideoTools.Filters(videos) in pair)
+
+        val batch = videos + "content://external.provider/third.mp4".toUri()
+        val tools = Screen.VideoTools.options(batch)
+        assertTrue(Screen.VideoTools.Filters(batch) in tools)
+        assertTrue(Screen.VideoTools.Silence(batch) in tools)
+        assertTrue(Screen.VideoTools.Stabilizer(batch) in tools)
     }
 
     @Test

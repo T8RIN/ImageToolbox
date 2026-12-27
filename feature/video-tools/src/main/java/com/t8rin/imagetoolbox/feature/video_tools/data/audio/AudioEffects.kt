@@ -113,6 +113,7 @@ private class VideoGainProcessor(
     }
 
     override fun queueInput(inputBuffer: ByteBuffer) {
+        if (!inputBuffer.hasRemaining()) return
         previewParams?.let { gain = gain.updated(it().params) }
         val format = inputAudioFormat
         val output = replaceOutputBuffer(inputBuffer.remaining())

@@ -54,6 +54,8 @@ internal fun VideoParams.output(
             AnimationFormat.Jxl -> VideoOutput("jxl", MimeType.Jxl, null)
         }
 
+        is VideoParams.MotionPhotoCreator -> VideoOutput("jpg", MimeType.Jpeg, null)
+
         is VideoParams.MotionPhoto -> if (part == VideoParams.MotionPhoto.Part.Photo) {
             info?.motionPhoto.photoOutput()
         } else VideoOutput("mp4", MimeType.Single("video/mp4"), ExtraDataType.Video)

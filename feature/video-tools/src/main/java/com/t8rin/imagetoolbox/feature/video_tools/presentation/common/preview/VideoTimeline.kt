@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview
 
+import android.graphics.Bitmap
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -38,6 +39,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +50,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -55,6 +58,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -88,17 +92,23 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.sourcePosition
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.videoTime
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.AnimatedVideoControls
+import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.roundToLong
 
 @Composable
 internal fun VideoTimeline(
     component: BaseVideoToolComponent<*>,
-    playback: VideoPlayback?
+    playback: VideoPlayback?,
+    timelinePreview: (@Composable (Bitmap?, Bitmap?) -> Unit)? = null
 ) {
     val info = component.info ?: return
     val params = component.params
-    if (playback == null && params.range == null) return
+    val editRange = params.range != null
+    if (playback == null) {
+        timelinePreview?.invoke(null, null)
+        if (!editRange) return
+    }
     val duration = playback?.durationMs ?: info.durationMs
     val range = params.range ?: (params as? VideoParams.Images)?.range?.resolve(info)
     val minimum = info.frameDurationMs.toLong().coerceAtMost(duration)
@@ -130,10 +140,11 @@ internal fun VideoTimeline(
                 playback = playback,
                 start = start,
                 end = end,
-                onBoundaryChange = ::changeBoundary
+                timelinePreview = timelinePreview,
+                onBoundaryChange = if (editRange) ::changeBoundary else null
             )
         }
-        AnimatedVideoControls(visible = params.range != null) {
+        AnimatedVideoControls(visible = editRange) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -157,7 +168,7 @@ internal fun VideoTimeline(
 }
 
 @Composable
-private fun PlaybackControls(
+internal fun PlaybackControls(
     component: BaseVideoToolComponent<*>,
     playback: VideoPlayback
 ) {
@@ -239,7 +250,8 @@ private fun VideoFramesStrip(
     playback: VideoPlayback,
     start: Long,
     end: Long,
-    onBoundaryChange: (Boolean, Long) -> Unit
+    timelinePreview: (@Composable (Bitmap?, Bitmap?) -> Unit)?,
+    onBoundaryChange: ((Boolean, Long) -> Unit)?
 ) {
     val info = component.info ?: return
     val params = component.params
@@ -252,10 +264,24 @@ private fun VideoFramesStrip(
     }
     val duration = playback.durationMs
     val freeze = params as? VideoParams.Freeze
+    val sequence = params as? VideoParams.Sequence
+    val analysis = (params as? VideoParams.AudioTimeline)?.analysis
     val frames = remember(inputs) { mutableStateMapOf<Int, ImageBitmap?>() }
     val count = 10
+    if (timelinePreview != null) {
+        val index by remember(playback, duration) {
+            derivedStateOf {
+                if (playback.playing || duration <= 0) 0
+                else (playback.positionMs * count / duration).toInt().coerceIn(0, count - 1)
+            }
+        }
+        val current = if (frames[index] == null) 0 else index
+        val adjacent = if (current == 0) 1 else current - 1
+        timelinePreview(frames[current]?.asAndroidBitmap(), frames[adjacent]?.asAndroidBitmap())
+    }
     LaunchedEffect(inputs, duration, starts, freeze?.positionMs, component.isImageLoading) {
-        if (component.isImageLoading) return@LaunchedEffect
+        if (component.isImageLoading || params is VideoParams.AudioTimeline) return@LaunchedEffect
+        if (frames.isNotEmpty() && sequence != null) delay(150)
         val samples = List(count) { index ->
             val time = duration * index / count
             playlist?.positionAt(time) ?: (0 to (freeze?.sourcePosition(time) ?: time))
@@ -279,20 +305,20 @@ private fun VideoFramesStrip(
     val points = remember(params, duration, inputs) {
         when (params) {
             is VideoParams.Split -> params.ranges(info).drop(1).map { it.startMs }
+            is VideoParams.MotionPhotoCreator -> listOf(params.positionMs)
             is VideoParams.Images -> if (params.mode == VideoFrameMode.Selected) params.positions else emptyList()
-            is VideoParams.Merge -> starts.orEmpty().drop(1)
-            else -> emptyList()
+            else -> starts.orEmpty().drop(1)
         }
     }
     val shadedRanges = remember(params, duration) {
         if (params is VideoParams.Trim) {
             val selected = params.selection(duration)
             if (params.remove) selected else selected.gaps(duration)
-        } else null
+        } else (params as? VideoParams.Silence)?.cuts
     }
     val color = MaterialTheme.colorScheme.primaryFixed
     val grip = MaterialTheme.colorScheme.onPrimaryFixed
-    val handles = params.range != null
+    val handles = onBoundaryChange != null
     val handleSize = 22.dp
     val handleWidth by animateDpAsState(if (handles) handleSize else 0.dp)
     val currentStart by rememberUpdatedState(start)
@@ -313,6 +339,7 @@ private fun VideoFramesStrip(
                 detectTapGestures {
                     val inset = handleWidth.toPx()
                     seek((it.x - inset) / (size.width - 2 * inset))
+                    component.selectFrame(playback.positionMs)
                 }
             }
             .pointerInput(playback, duration, handles) {
@@ -333,7 +360,7 @@ private fun VideoFramesStrip(
                     fun move(x: Float) {
                         if (draggingHandle) {
                             val delta = ((x - down.position.x) * duration / width).roundToLong()
-                            changeBoundary(isStart, (if (isStart) from else to) + delta)
+                            changeBoundary?.invoke(isStart, (if (isStart) from else to) + delta)
                         } else seek((x - inset) / width)
                     }
                     playback.setScrubbing(true)
@@ -346,6 +373,7 @@ private fun VideoFramesStrip(
                     } finally {
                         playback.setScrubbing(false)
                     }
+                    if (!draggingHandle) component.selectFrame(playback.positionMs)
                 }
             }
             .drawWithContent {
@@ -355,8 +383,13 @@ private fun VideoFramesStrip(
                 val width = size.width - 2 * inset
                 fun x(time: Long) = inset + width * time / duration
                 fun shade(from: Long, to: Long) {
+                    val alpha = when {
+                        analysis != null -> 0.75f
+                        params.range != null && !handles -> 0.6f
+                        else -> 0.6f * scale
+                    }
                     drawRect(
-                        color = grip.copy(alpha = 0.6f * scale),
+                        color = grip.copy(alpha = alpha),
                         topLeft = Offset(x(from), 0f),
                         size = Size(x(to) - x(from), size.height)
                     )
@@ -417,6 +450,35 @@ private fun VideoFramesStrip(
                 }
             }
     ) {
+        if (analysis != null) {
+            val background = MaterialTheme.colorScheme.primaryContainer
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .drawWithCache {
+                        val bars = (size.width / 3.dp.toPx()).toInt().coerceAtLeast(1)
+                        val spacing = size.width / bars
+                        val heights = FloatArray(bars) { i ->
+                            val value = analysis.peak(i.toFloat() / bars, (i + 1f) / bars)
+                            size.height * 0.42f * value.coerceAtLeast(0.025f)
+                        }
+                        onDrawBehind {
+                            drawRect(background)
+                            heights.forEachIndexed { index, height ->
+                                val x = spacing * (index + 0.5f)
+                                drawLine(
+                                    color = color,
+                                    start = Offset(x, center.y - height),
+                                    end = Offset(x, center.y + height),
+                                    strokeWidth = spacing * 0.65f,
+                                    cap = StrokeCap.Round
+                                )
+                            }
+                        }
+                    }
+            )
+            return@Box
+        }
         Row(
             modifier = Modifier
                 .fillMaxWidth()

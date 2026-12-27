@@ -78,7 +78,7 @@ private fun DataOutputStream.writeTags(tags: Map<String, String>) {
     }
 }
 
-private fun DataOutputStream.box(type: String, block: DataOutputStream.() -> Unit) {
+internal fun DataOutputStream.box(type: String, block: DataOutputStream.() -> Unit) {
     val payload = ByteArrayOutputStream()
     DataOutputStream(payload).use(block)
     writeInt(Mp4Box.HEADER_SIZE + payload.size())
@@ -86,11 +86,11 @@ private fun DataOutputStream.box(type: String, block: DataOutputStream.() -> Uni
     payload.writeTo(this)
 }
 
-private class Box(val start: Long, val size: Long) {
+internal class Box(val start: Long, val size: Long) {
     val end = start + size
 }
 
-private fun RandomAccessFile.findBox(type: Int, end: Long): Box? {
+internal fun RandomAccessFile.findBox(type: Int, end: Long): Box? {
     while (filePointer < end) {
         val start = filePointer
         val size = readInt().toLong() and 0xffffffffL
@@ -108,7 +108,7 @@ private fun RandomAccessFile.extend(box: Box, count: Int) {
     writeInt((box.size + count).toInt())
 }
 
-private fun RandomAccessFile.insert(offset: Long, data: ByteArray) {
+internal fun RandomAccessFile.insert(offset: Long, data: ByteArray) {
     var end = length()
     val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
     while (end > offset) {

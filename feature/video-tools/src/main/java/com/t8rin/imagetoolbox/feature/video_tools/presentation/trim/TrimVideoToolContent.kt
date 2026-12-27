@@ -26,6 +26,7 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Scissors
 import com.t8rin.imagetoolbox.core.resources.icons.Speed
+import com.t8rin.imagetoolbox.core.resources.icons.Timelapse
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoRange
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.videoTime
@@ -52,6 +53,7 @@ fun TrimVideoToolContent(
 
             VideoMarkers(
                 title = stringResource(R.string.video_add_range),
+                icon = Icons.Outlined.Timelapse,
                 markers = params.intervals,
                 enabled = range !in params.intervals && (range.startMs > 0 || range.endMs < info.durationMs),
                 label = { "${it.startMs.videoTime()} – ${it.endMs.videoTime()}" },

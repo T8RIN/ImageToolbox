@@ -270,12 +270,14 @@ fun ProcessImagesPreferenceSheet(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         flingBehavior = enhancedFlingBehavior()
                     ) {
-                        if (extraDataType == null || extraDataType == ExtraDataType.Gif || extraDataType == ExtraDataType.Pdf) {
-                            item(
+                        when (extraDataType) {
+                            null, ExtraDataType.Gif, ExtraDataType.Pdf, ExtraDataType.Video -> item(
                                 span = StaggeredGridItemSpan.FullLine
                             ) {
                                 UrisCarousel(uris)
                             }
+
+                            else -> Unit
                         }
                         if (recentScreens.isNotEmpty() && searchKeyword.isBlank()) {
                             item(

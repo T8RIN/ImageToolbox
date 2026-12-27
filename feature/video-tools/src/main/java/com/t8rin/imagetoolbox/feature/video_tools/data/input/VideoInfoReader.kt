@@ -92,6 +92,16 @@ internal fun Uri.videoInfo(): VideoInfo =
             }
         }
         val fields = metadata.build()
+        val audioLabels = labels(audioTracks)
+        val subtitleLabels = labels(text)
+        val audioDetails = audioTracks.map { group ->
+            val format = group.getFormat(0)
+            listOfNotNull(
+                format.sampleRate.takeIf { it > 0 }?.let { "$it Hz" },
+                format.channelCount.takeIf { it > 0 }?.let { "$it ch" },
+                format.bitrate.takeIf { it > 0 }?.let { "${it / 1000} kbps" }
+            ).joinToString(" · ")
+        }
         VideoInfo(
             width = if (rotated) height else width,
             height = if (rotated) width else height,
@@ -101,18 +111,11 @@ internal fun Uri.videoInfo(): VideoInfo =
             rotation = rotation,
             isHdr = ColorInfo.isTransferHdr(video?.colorInfo),
             canPreview = video?.canPreview() == true,
-            audioTracks = labels(audioTracks),
-            audioDetails = audioTracks.map { group ->
-                val format = group.getFormat(0)
-                listOfNotNull(
-                    format.sampleRate.takeIf { it > 0 }?.let { "$it Hz" },
-                    format.channelCount.takeIf { it > 0 }?.let { "$it ch" },
-                    format.bitrate.takeIf { it > 0 }?.let { "${it / 1000} kbps" }
-                ).joinToString(" · ")
-            },
+            audioTracks = audioLabels,
+            audioDetails = audioDetails,
             videoProfile = video?.codecs.orEmpty(),
             colorSpace = video?.colorInfo?.toLogString().orEmpty(),
-            textTracks = labels(text),
+            textTracks = subtitleLabels,
             audioCodecs = audioTracks.map { it.getFormat(0).sampleMimeType.orEmpty() },
             subtitleTracks = tracks.count { it.type == C.TRACK_TYPE_TEXT },
             codec = video?.sampleMimeType.orEmpty(),

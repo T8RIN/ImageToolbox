@@ -39,7 +39,7 @@ import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.copy
 
 @Composable
-internal fun ToneCurvesParamsItem(
+fun ToneCurvesParamsItem(
     value: Filter.ToneCurves.Value,
     onFilterChange: (value: Filter.ToneCurves.Value) -> Unit,
     previewOnly: Boolean

@@ -39,17 +39,31 @@ internal fun Uri.imageVideoInfoOrNull(): VideoInfo? {
     val exif = appContext.contentResolver.openInputStream(this)?.use { ExifInterface(it) }
     val rotation = exif?.rotationDegrees ?: 0
     val rotated = rotation % 180 != 0
-    return VideoInfo(
+    return imageVideoInfo(
         width = if (rotated) bounds.outHeight else bounds.outWidth,
         height = if (rotated) bounds.outWidth else bounds.outHeight,
-        durationMs = 3000,
-        fps = 30f,
-        rotation = rotation,
         codec = bounds.outMimeType.orEmpty(),
-        isImage = true,
+        rotation = rotation,
         isFlipped = exif?.isFlipped == true
     )
 }
+
+internal fun imageVideoInfo(
+    width: Int,
+    height: Int,
+    codec: String,
+    rotation: Int = 0,
+    isFlipped: Boolean = false
+) = VideoInfo(
+    width = width,
+    height = height,
+    durationMs = 3000,
+    fps = 30f,
+    rotation = rotation,
+    codec = codec,
+    isImage = true,
+    isFlipped = isFlipped
+)
 
 internal fun Uri.imageVideoFrame(info: VideoInfo, size: Int): Bitmap {
     val longest = maxOf(info.width, info.height)

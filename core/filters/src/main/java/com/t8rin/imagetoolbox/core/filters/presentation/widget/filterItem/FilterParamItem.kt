@@ -33,6 +33,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ColorRowSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.DataSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.SeedSelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSlider
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedSliderItem
 import com.t8rin.imagetoolbox.core.ui.widget.palette_selection.GradientPaletteSelector
 import kotlin.math.roundToInt
@@ -81,6 +82,14 @@ fun FilterParamItem(
             enabled = !previewOnly,
             icon = null,
             behaveAsContainer = false
+        )
+
+        title.isBlank() -> EnhancedSlider(
+            value = current,
+            valueRange = info.valueRange,
+            onValueChange = { onValueChange(it.roundTo(info.roundTo)) },
+            enabled = !previewOnly,
+            isAnimated = false
         )
 
         else -> EnhancedSliderItem(

@@ -111,7 +111,6 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.AudioToVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Base64Tools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.BatchRename
-import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.BlurVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ChecksumTools
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Cipher
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.CodePreview
@@ -148,6 +147,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.FlattenPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.FormatConversion
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.FractalGeneration
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.FramingVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.FreezeVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.FromAnimationVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Gallery
@@ -174,6 +174,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MeshGradients
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MetadataPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MetadataVideoTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MotionPhotoCreatorVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MotionPhotoVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MultiFrameFusion
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.MuteVideoTool
@@ -212,10 +213,12 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SettingsCategory
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ShaderStudio
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SignaturePdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SilenceVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SingleEdit
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SpeedVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SplitPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SplitVideoTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.StabilizerVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SubtitlesVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SvgEditor
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.SvgMaker
@@ -226,6 +229,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.TrimVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.UnlockPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.UsageStatistics
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.VisualizerVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.VolumeVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.WallpapersExport
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.WatermarkPdfTool
@@ -250,7 +254,6 @@ import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.UsageStatisticsComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.adjust.screenLogic.AdjustVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.audio_to_video.screenLogic.AudioToVideoToolComponent
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.blur.screenLogic.BlurVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.collage.screenLogic.CollageVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.compress.screenLogic.CompressVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.contact_sheet.screenLogic.ContactSheetVideoToolComponent
@@ -260,12 +263,14 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_audio.scr
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_subtitles.screenLogic.ExtractSubtitlesVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.fade.screenLogic.FadeVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.framing.screenLogic.FramingVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.freeze.screenLogic.FreezeVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.from_animation.screenLogic.FromAnimationVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.images.screenLogic.ImagesVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.merge.screenLogic.MergeVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.metadata.screenLogic.MetadataVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo.screenLogic.MotionPhotoVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo_creator.screenLogic.MotionPhotoCreatorVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.mute.screenLogic.MuteVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.overlay.screenLogic.OverlayVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.replace_audio.screenLogic.ReplaceAudioVideoToolComponent
@@ -273,11 +278,14 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.resize.screenLogi
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.reverse.screenLogic.ReverseVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.root.screenLogic.RootVideoToolsComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.rotate.screenLogic.RotateVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.silence.screenLogic.SilenceVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.speed.screenLogic.SpeedVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.split.screenLogic.SplitVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.stabilizer.screenLogic.StabilizerVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.subtitles.screenLogic.SubtitlesVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.to_animation.screenLogic.ToAnimationVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.trim.screenLogic.TrimVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.visualizer.screenLogic.VisualizerVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.volume.screenLogic.VolumeVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.watermark.screenLogic.WatermarkVideoToolComponent
 import com.t8rin.imagetoolbox.feature.wallpapers_export.presentation.screenLogic.WallpapersExportComponent
@@ -349,7 +357,11 @@ internal class ChildProvider @Inject constructor(
     private val fromAnimationVideoToolComponentFactory: FromAnimationVideoToolComponent.Factory,
     private val adjustVideoToolComponentFactory: AdjustVideoToolComponent.Factory,
     private val filtersVideoToolComponentFactory: FiltersVideoToolComponent.Factory,
-    private val blurVideoToolComponentFactory: BlurVideoToolComponent.Factory,
+    private val framingVideoToolComponentFactory: FramingVideoToolComponent.Factory,
+    private val silenceVideoToolComponentFactory: SilenceVideoToolComponent.Factory,
+    private val visualizerVideoToolComponentFactory: VisualizerVideoToolComponent.Factory,
+    private val motionPhotoCreatorVideoToolComponentFactory: MotionPhotoCreatorVideoToolComponent.Factory,
+    private val stabilizerVideoToolComponentFactory: StabilizerVideoToolComponent.Factory,
     private val fadeVideoToolComponentFactory: FadeVideoToolComponent.Factory,
     private val volumeVideoToolComponentFactory: VolumeVideoToolComponent.Factory,
     private val audioToVideoToolComponentFactory: AudioToVideoToolComponent.Factory,
@@ -986,8 +998,44 @@ internal class ChildProvider @Inject constructor(
             )
         )
 
-        is Screen.VideoTools.Blur -> BlurVideoTool(
-            blurVideoToolComponentFactory(
+        is Screen.VideoTools.Framing -> FramingVideoTool(
+            framingVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Silence -> SilenceVideoTool(
+            silenceVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Visualizer -> VisualizerVideoTool(
+            visualizerVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.MotionPhotoCreator -> MotionPhotoCreatorVideoTool(
+            motionPhotoCreatorVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.Stabilizer -> StabilizerVideoTool(
+            stabilizerVideoToolComponentFactory(
                 screen = config,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,

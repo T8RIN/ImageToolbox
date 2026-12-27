@@ -219,8 +219,6 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.adjust.AdjustVide
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.adjust.screenLogic.AdjustVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.audio_to_video.AudioToVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.audio_to_video.screenLogic.AudioToVideoToolComponent
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.blur.BlurVideoToolContent
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.blur.screenLogic.BlurVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.collage.CollageVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.collage.screenLogic.CollageVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
@@ -240,6 +238,8 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.fade.FadeVideoToo
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.fade.screenLogic.FadeVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.FiltersVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.screenLogic.FiltersVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.framing.FramingVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.framing.screenLogic.FramingVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.freeze.FreezeVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.freeze.screenLogic.FreezeVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.from_animation.FromAnimationVideoToolContent
@@ -252,6 +252,8 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.metadata.Metadata
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.metadata.screenLogic.MetadataVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo.MotionPhotoVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo.screenLogic.MotionPhotoVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo_creator.MotionPhotoCreatorVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo_creator.screenLogic.MotionPhotoCreatorVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.mute.MuteVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.mute.screenLogic.MuteVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.overlay.OverlayVideoToolContent
@@ -266,16 +268,22 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.root.RootVideoToo
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.root.screenLogic.RootVideoToolsComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.rotate.RotateVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.rotate.screenLogic.RotateVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.silence.SilenceVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.silence.screenLogic.SilenceVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.speed.SpeedVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.speed.screenLogic.SpeedVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.split.SplitVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.split.screenLogic.SplitVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.stabilizer.StabilizerVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.stabilizer.screenLogic.StabilizerVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.subtitles.SubtitlesVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.subtitles.screenLogic.SubtitlesVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.to_animation.ToAnimationVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.to_animation.screenLogic.ToAnimationVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.trim.TrimVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.trim.screenLogic.TrimVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.visualizer.VisualizerVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.visualizer.screenLogic.VisualizerVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.volume.VolumeVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.volume.screenLogic.VolumeVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.watermark.WatermarkVideoToolContent
@@ -933,11 +941,39 @@ internal sealed interface NavigationChild {
         override fun Content() = FiltersVideoToolContent(component)
     }
 
-    class BlurVideoTool(
-        component: BlurVideoToolComponent
-    ) : VideoTool<BlurVideoToolComponent>(component) {
+    class FramingVideoTool(
+        component: FramingVideoToolComponent
+    ) : VideoTool<FramingVideoToolComponent>(component) {
         @Composable
-        override fun Content() = BlurVideoToolContent(component)
+        override fun Content() = FramingVideoToolContent(component)
+    }
+
+    class SilenceVideoTool(
+        component: SilenceVideoToolComponent
+    ) : VideoTool<SilenceVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = SilenceVideoToolContent(component)
+    }
+
+    class VisualizerVideoTool(
+        component: VisualizerVideoToolComponent
+    ) : VideoTool<VisualizerVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = VisualizerVideoToolContent(component)
+    }
+
+    class MotionPhotoCreatorVideoTool(
+        component: MotionPhotoCreatorVideoToolComponent
+    ) : VideoTool<MotionPhotoCreatorVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = MotionPhotoCreatorVideoToolContent(component)
+    }
+
+    class StabilizerVideoTool(
+        component: StabilizerVideoToolComponent
+    ) : VideoTool<StabilizerVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = StabilizerVideoToolContent(component)
     }
 
     class FadeVideoTool(

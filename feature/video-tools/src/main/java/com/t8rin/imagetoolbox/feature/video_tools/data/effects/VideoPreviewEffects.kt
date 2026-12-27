@@ -19,10 +19,10 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.data.effects
 
-import android.content.Context
 import android.graphics.Color
 import android.opengl.GLES20
 import androidx.annotation.OptIn
+import androidx.annotation.RawRes
 import androidx.media3.common.Effect
 import androidx.media3.common.GlTextureInfo
 import androidx.media3.common.util.GlProgram
@@ -36,13 +36,11 @@ import androidx.media3.effect.ConvolutionFunction1D
 import androidx.media3.effect.GaussianFunction
 import androidx.media3.effect.GlEffect
 import androidx.media3.effect.RgbMatrix
-import androidx.media3.effect.SeparableConvolution
 import androidx.media3.effect.SeparableConvolutionShaderProgram
+import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters.Filter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.contains
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.fadeDurationMs
 import androidx.media3.effect.R as MediaResources
 
@@ -60,24 +58,7 @@ internal fun VideoParams.Visual.previewEffects(
         )
     }
 
-    is VideoParams.Filters -> if (useLut) {
-        listOfNotNull(lut?.table?.previewEffect { (frame().params as VideoParams.Filters).strength })
-    } else listOf(filterEffect(frame))
-
-    is VideoParams.Blur -> listOf(
-        object : SeparableConvolution() {
-            private val identity = GaussianFunction(0.25f, 2f)
-
-            override fun getConvolution(presentationTimeUs: Long): GaussianFunction {
-                val current = frame()
-                val blur = current.params as VideoParams.Blur
-                val time = current.pausedPositionMs ?: (presentationTimeUs / 1000)
-                return if (time in blur.range) {
-                    GaussianFunction(blur.radius.toFloat(), 2f)
-                } else identity
-            }
-        }
-    )
+    is VideoParams.Filters -> filterEffects(info, frame)
 
     is VideoParams.Fade -> listOf(
         fadeEffect(info.fadeDurationMs) { frame().params as VideoParams.Fade }
@@ -100,45 +81,27 @@ private fun dynamicMatrix(
     }
 }
 
-private fun filterEffect(frame: () -> VideoPreviewFrame): RgbMatrix {
-    val filters = Filter.entries.associateWith { it.matrix(100) }
-    val identity = GlUtil.create4x4IdentityMatrix()
-    val matrix = FloatArray(16)
-    return RgbMatrix { _, _ ->
-        val current = frame()
-        val value = current.params as VideoParams.Filters
-        identity.copyInto(matrix)
-        current.filterWeights.forEach { [filter, weight] ->
-            if (weight != 0f) {
-                val target = filters.getValue(filter)
-                val fraction = weight * value.strength / 100f
-                for (i in matrix.indices) matrix[i] += (target[i] - identity[i]) * fraction
-            }
-        }
-        matrix
-    }
-}
+private fun readShader(@RawRes id: Int) =
+    appContext.resources.openRawResource(id).bufferedReader().use { it.readText() }
 
-private fun Context.previewProgram(shader: Int) = GlProgram(
-    this,
-    MediaResources.raw.vertex_shader_transformation_es2,
-    shader
-).apply {
+private val vertexShader by lazy { readShader(MediaResources.raw.vertex_shader_transformation_es2) }
+
+internal fun previewProgram(shader: String) = GlProgram(vertexShader, shader).apply {
     setBufferAttribute("aFramePosition", GlUtil.getNormalizedCoordinateBounds(), 4)
     val identity = GlUtil.create4x4IdentityMatrix()
     setFloatsUniform("uTransformationMatrix", identity)
     setFloatsUniform("uTexTransformationMatrix", identity)
 }
 
-private fun GlProgram.bind(texture: Int) {
+internal fun GlProgram.bind(texture: Int) {
     use()
     setSamplerTexIdUniform("uTexSampler", texture, 0)
     bindAttributesAndUniforms()
 }
 
-private fun hslEffect(params: () -> VideoParams.Adjust) = GlEffect { context, useHdr ->
+private fun hslEffect(params: () -> VideoParams.Adjust) = GlEffect { _, useHdr ->
     object : BaseGlShaderProgram(useHdr, 1) {
-        private val program = context.previewProgram(MediaResources.raw.fragment_shader_hsl_es2)
+        private val program = previewProgram(readShader(MediaResources.raw.fragment_shader_hsl_es2))
             .apply { setFloatUniform("uLightnessAdjustment", 0f) }
 
         override fun configure(inputWidth: Int, inputHeight: Int) = Size(inputWidth, inputHeight)
@@ -175,7 +138,7 @@ internal fun VideoInfo.previewBackground(
         }
     }
     object : SeparableConvolutionShaderProgram(context, useHdr, blur) {
-        private val program = context.previewProgram(MediaResources.raw.fragment_shader_copy_es2)
+        private val program = previewProgram(readShader(MediaResources.raw.fragment_shader_copy_es2))
         private val matrix = GlUtil.create4x4IdentityMatrix()
 
         override fun onBlurRendered(inputTexture: GlTextureInfo) {

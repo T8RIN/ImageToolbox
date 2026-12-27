@@ -26,12 +26,21 @@ android.namespace = "com.t8rin.imagetoolbox.feature.video_tools"
 
 dependencies {
     implementation(projects.feature.watermarking)
+    implementation(projects.feature.pickColor)
+    implementation(projects.feature.compare)
+    implementation(projects.lib.opencvTools)
+    implementation(libs.coil.video)
+    implementation(libs.toolbox.gpuimage)
     implementation(projects.core.filters)
+    ksp(projects.core.ksp)
+    implementation(projects.core.ksp)
     implementation(projects.lib.cropper)
+    implementation(projects.lib.curves)
     implementation(projects.lib.apng)
     implementation(projects.lib.awebp)
     implementation(projects.lib.exif)
     implementation(libs.toolbox.gifConverter)
+    implementation(libs.awxkee.aire)
     implementation(libs.awxkee.jxlCoder)
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.transformer)
@@ -40,4 +49,6 @@ dependencies {
     implementation(libs.androidx.media3.extractor)
     implementation(libs.androidx.media3.inspector.frame)
     implementation(libs.androidx.media3.inspector)
+
+    testImplementation(testFixtures(projects.core.data))
 }

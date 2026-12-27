@@ -99,30 +99,10 @@ fun FileToolsContent(
 
     AdaptiveLayoutScreen(
         title = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.marquee()
-            ) {
-                Text(
-                    text = title,
-                    textAlign = TextAlign.Center
-                )
-                EnhancedBadge(
-                    content = {
-                        Text(
-                            text = options.size.toString()
-                        )
-                    },
-                    containerColor = MaterialTheme.colorScheme.tertiary,
-                    contentColor = MaterialTheme.colorScheme.onTertiary,
-                    modifier = Modifier
-                        .padding(horizontal = 2.dp)
-                        .padding(bottom = 12.dp)
-                        .scaleOnTap {
-                            AppToastHost.showConfetti()
-                        }
-                )
-            }
+            FileToolsTitle(
+                title = title,
+                count = options.size
+            )
         },
         topAppBarPersistentActions = {
             TopAppBarEmoji()
@@ -237,4 +217,35 @@ fun FileToolsContent(
             )
         }
     )
+}
+
+@Composable
+fun FileToolsTitle(
+    title: String,
+    count: Int
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.marquee()
+    ) {
+        Text(
+            text = title,
+            textAlign = TextAlign.Center
+        )
+        EnhancedBadge(
+            content = {
+                Text(
+                    text = count.toString()
+                )
+            },
+            containerColor = MaterialTheme.colorScheme.tertiary,
+            contentColor = MaterialTheme.colorScheme.onTertiary,
+            modifier = Modifier
+                .padding(horizontal = 2.dp)
+                .padding(bottom = 12.dp)
+                .scaleOnTap {
+                    AppToastHost.showConfetti()
+                }
+        )
+    }
 }

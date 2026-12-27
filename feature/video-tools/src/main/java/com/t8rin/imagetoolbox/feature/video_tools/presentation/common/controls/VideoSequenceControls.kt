@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls
 
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,7 +25,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.resources.Icons
@@ -36,7 +39,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.controls.FileReorderVerticalList
 import com.t8rin.imagetoolbox.core.ui.widget.controls.ResizeImageField
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.value.ValueDialog
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoClip
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.TransitionTimeline
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.canvasSize
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.videoTime
@@ -48,64 +51,55 @@ import kotlin.math.roundToInt
 internal fun VideoClipList(
     component: VideoSequenceComponent<*>,
     onAdd: () -> Unit,
-    title: String = stringResource(R.string.files_order)
+    title: String = stringResource(R.string.files_order),
+    timeline: TransitionTimeline? = null,
+    onEdit: ((String) -> Unit)? = null
 ) {
-    val clips = component.params.clips
-    val byUri = remember(clips) { clips.associateBy { it.uri } }
+    val clips = timeline?.clips ?: component.params.clips
+    val byUri = remember(clips) { clips.indices.associateBy { clips[it].uri } }
 
     FileReorderVerticalList(
         files = component.uris,
         title = title,
         previewUri = component::preview,
-        additionalInfo = { byUri[it.toString()]?.durationMs?.videoTime().orEmpty() },
+        additionalInfo = { uri ->
+            byUri[uri.toString()]?.let { index ->
+                val duration = timeline?.clipDuration(index) ?: clips[index].durationMs
+                duration.videoTime(withMillis = duration % 1000 != 0L)
+            }.orEmpty()
+        },
         onReorder = component::setUris,
         onNeedToAddFile = onAdd,
         onNeedToRemoveFileAt = component::removeAt,
         fileActions = { uri ->
-            val clip = byUri[uri.toString()]
-            if (clip != null && (clip.info.isImage || clip.info.audioTracks.isNotEmpty())) {
-                EditClipButton(
-                    clip = clip,
-                    onChange = component::updateClip
-                )
+            val index = byUri[uri.toString()] ?: return@FileReorderVerticalList
+            val clip = clips[index]
+            val hasTransition = timeline != null && index < timeline.cuts.size
+            if (clip.info.isImage || clip.info.audioTracks.isNotEmpty() || hasTransition) {
+                var expanded by rememberSaveable { mutableStateOf(false) }
+                EnhancedIconButton(
+                    modifier = Modifier.size(32.dp),
+                    forceMinimumInteractiveComponentSize = false,
+                    onClick = {
+                        if (onEdit != null) onEdit(clip.uri)
+                        else expanded = true
+                    }
+                ) {
+                    Icon(Icons.Rounded.MiniEdit, null)
+                }
+                if (onEdit == null) {
+                    ValueDialog(
+                        title = "${stringResource(R.string.video_volume)} (%)",
+                        valueRange = 0f..300f,
+                        valueState = (clip.volume * 100).roundToInt().toString(),
+                        expanded = expanded,
+                        onDismiss = { expanded = false },
+                        onValueUpdate = { component.updateClip(clip.copy(volume = it / 100f)) },
+                        valueTransformation = Float::roundToInt
+                    )
+                }
             }
         }
-    )
-}
-
-@Composable
-private fun EditClipButton(
-    clip: VideoClip,
-    onChange: (VideoClip) -> Unit
-) {
-    var expanded by rememberSaveable { mutableStateOf(false) }
-    EnhancedIconButton(onClick = { expanded = true }) {
-        Icon(Icons.Rounded.MiniEdit, null)
-    }
-
-    val isImage = clip.info.isImage
-    ValueDialog(
-        title = if (isImage) {
-            "${stringResource(R.string.video_slide_duration)} (ms)"
-        } else {
-            "${stringResource(R.string.video_volume)} (%)"
-        },
-        valueRange = if (isImage) 100f..60_000f else 0f..300f,
-        valueState = if (isImage) {
-            clip.durationMs.toString()
-        } else {
-            (clip.volume * 100).roundToInt().toString()
-        },
-        expanded = expanded,
-        onDismiss = { expanded = false },
-        onValueUpdate = {
-            if (isImage) {
-                onChange(clip.copy(durationMs = it.toLong()))
-            } else {
-                onChange(clip.copy(volume = it / 100f))
-            }
-        },
-        valueTransformation = Float::roundToInt
     )
 }
 

@@ -28,10 +28,31 @@ import java.nio.ByteOrder
 import kotlin.math.roundToInt
 
 internal fun buildCurvesFilter(value: CurvesToolValue): GPUImageFilter {
+    val filters = buildFilters(value)
+    return when (filters.size) {
+        0 -> GPUImageFilter()
+        1 -> filters.first()
+        else -> GPUImageFilterGroup(filters)
+    }
+}
+
+fun ImageCurvesEditorState.buildFilters(previous: List<GPUImageFilter>): List<GPUImageFilter> =
+    buildFilters(curvesToolValue, previous)
+
+private inline fun <reified T : GPUImageFilter> List<GPUImageFilter>?.findFilter(
+    predicate: (T) -> Boolean = { true }
+): T? = this?.firstOrNull { it is T && predicate(it) } as? T
+
+private fun buildFilters(
+    value: CurvesToolValue,
+    previous: List<GPUImageFilter>? = null
+): List<GPUImageFilter> {
     val filters = mutableListOf<GPUImageFilter>()
 
     if (value.curvesFor(ImageCurvesEditorType.RGB).any { !it.isDefault }) {
-        filters += GPUImageToneCurveFilter().apply {
+        val rgb = if (previous == null) GPUImageToneCurveFilter()
+        else previous.findFilter<RgbCurvesFilter>() ?: RgbCurvesFilter()
+        filters += rgb.apply {
             setAllControlPoints(
                 value.curvesFor(ImageCurvesEditorType.RGB).map { curve ->
                     curve.points.map { point ->
@@ -46,44 +67,54 @@ internal fun buildCurvesFilter(value: CurvesToolValue): GPUImageFilter {
         .filterNot { it == ImageCurvesEditorType.RGB || it.centeredCurve }
         .filter { type -> value.curvesFor(type).any { !it.isDefault } }
         .forEach { type ->
-            filters += GPUImageColorCurvesFilter(
-                type = type,
-                curves = value.curvesFor(type)
-            )
+            val curves = value.curvesFor(type)
+            val filter = previous.findFilter<GPUImageColorCurvesFilter> { it.type == type }
+            filters += filter?.apply { update(curves) } ?: GPUImageColorCurvesFilter(type, curves)
         }
 
     val relationFilters = ImageCurvesEditorType.entries
         .filter { it.centeredCurve }
         .filter { type -> value.curvesFor(type).any { !it.isDefault } }
         .map { type ->
-            GPUImageRelationCurveFilter(
-                type = type,
-                curve = value.curvesFor(type).first()
-            )
+            val curve = value.curvesFor(type).first()
+            val filter = previous.findFilter<GPUImageRelationCurveFilter> { it.type == type }
+            filter?.apply { update(curve) } ?: GPUImageRelationCurveFilter(type, curve)
         }
     if (relationFilters.isNotEmpty()) {
-        filters += GPUImageFilterGroup(
-            buildList {
-                add(GPUImageRgbToHsvFilter())
-                addAll(relationFilters)
-                add(GPUImageHsvToRgbFilter())
-            }
-        )
+        val hsv = buildList {
+            add(previous.findFilter<GPUImageRgbToHsvFilter>() ?: GPUImageRgbToHsvFilter())
+            addAll(relationFilters)
+            add(previous.findFilter<GPUImageHsvToRgbFilter>() ?: GPUImageHsvToRgbFilter())
+        }
+        if (previous == null) filters += GPUImageFilterGroup(hsv)
+        else filters.addAll(hsv)
     }
 
     if (!value.colorWheels.isDefault) {
-        filters += GPUImageColorWheelsFilter(value.colorWheels)
+        filters += previous.findFilter<GPUImageColorWheelsFilter>()?.also {
+            it.value = value.colorWheels
+        } ?: GPUImageColorWheelsFilter(value.colorWheels)
     }
 
-    return when (filters.size) {
-        0 -> GPUImageFilter()
-        1 -> filters.first()
-        else -> GPUImageFilterGroup(filters)
+    return filters
+}
+
+private class RgbCurvesFilter : GPUImageToneCurveFilter() {
+    private val texture = IntArray(1)
+
+    override fun onInit() {
+        super.onInit()
+        GLES20.glGetIntegerv(GLES20.GL_TEXTURE_BINDING_2D, texture, 0)
+    }
+
+    override fun onDestroy() {
+        GLES20.glDeleteTextures(1, texture, 0)
+        super.onDestroy()
     }
 }
 
 private class GPUImageColorWheelsFilter(
-    private val value: ColorWheelsValue
+    var value: ColorWheelsValue
 ) : GPUImageFilter(
     NO_FILTER_VERTEX_SHADER,
     COLOR_WHEELS_FRAGMENT_SHADER
@@ -221,7 +252,7 @@ private class GPUImageColorWheelsFilter(
 }
 
 private class GPUImageColorCurvesFilter(
-    private val type: ImageCurvesEditorType,
+    val type: ImageCurvesEditorType,
     curves: List<CurvesValue>
 ) : GPUImageFilter(
     NO_FILTER_VERTEX_SHADER,
@@ -232,7 +263,7 @@ private class GPUImageColorCurvesFilter(
     }
 ) {
     private val texture = intArrayOf(NoTexture)
-    private val textureData = createTextureData(curves)
+    private var textureData = createTextureData(curves)
     private var curveTextureLocation = 0
 
     override fun onInit() {
@@ -264,8 +295,17 @@ private class GPUImageColorCurvesFilter(
         )
     }
 
+    fun update(curves: List<CurvesValue>) {
+        textureData = createTextureData(curves)
+        uploadTexture()
+    }
+
     override fun onInitialized() {
         super.onInitialized()
+        uploadTexture()
+    }
+
+    private fun uploadTexture() {
         runOnDraw {
             GLES20.glActiveTexture(CurveTextureUnit)
             GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, texture[0])
@@ -309,7 +349,7 @@ private class GPUImageColorCurvesFilter(
                         val value = luts.getOrNull(
                             if (luts.size == 1) 0 else channel
                         )?.get(index)
-                            ?: index / (LutSize - 1f)
+                            ?: (index / (LutSize - 1f))
                         put((value.coerceIn(0f, 1f) * 255f).roundToInt().toByte())
                     }
                 }
@@ -454,14 +494,14 @@ private class GPUImageRgbToHsvFilter : GPUImageFilter(
 )
 
 private class GPUImageRelationCurveFilter(
-    type: ImageCurvesEditorType,
+    val type: ImageCurvesEditorType,
     curve: CurvesValue
 ) : GPUImageFilter(
     NO_FILTER_VERTEX_SHADER,
     relationFragmentShader(type)
 ) {
     private val texture = intArrayOf(NoTexture)
-    private val textureData = createTextureData(curve)
+    private var textureData = createTextureData(curve)
     private var curveTextureLocation = 0
 
     override fun onInit() {
@@ -493,8 +533,17 @@ private class GPUImageRelationCurveFilter(
         )
     }
 
+    fun update(curve: CurvesValue) {
+        textureData = createTextureData(curve)
+        uploadTexture()
+    }
+
     override fun onInitialized() {
         super.onInitialized()
+        uploadTexture()
+    }
+
+    private fun uploadTexture() {
         runOnDraw {
             GLES20.glActiveTexture(CurveTextureUnit)
             GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, texture[0])

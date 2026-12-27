@@ -36,10 +36,9 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.runInterruptible
 import java.io.EOFException
 import java.io.File
-import java.util.UUID
 
 @OptIn(UnstableApi::class)
-internal suspend fun Uri.extractMotionVideo(): Pair<File, MotionPhotoInfo> {
+internal suspend fun Uri.extractMotionVideo(output: File): MotionPhotoInfo {
     val motion = runInterruptible {
         MetadataRetriever.Builder(appContext, MediaItem.fromUri(this)).build().use { retriever ->
             val groups = retriever.retrieveTrackGroups().get()
@@ -60,16 +59,8 @@ internal suspend fun Uri.extractMotionVideo(): Pair<File, MotionPhotoInfo> {
             error(getString(R.string.video_no_motion))
         }
     }
-    val folder = File(appContext.cacheDir, "cache/${UUID.randomUUID()}")
-    check(folder.mkdirs())
-    val output = File(folder, "motion.mp4")
-    try {
-        copyPart(motion.videoStart, motion.videoSize, output)
-        return output to motion
-    } catch (throwable: Throwable) {
-        folder.deleteRecursively()
-        throw throwable
-    }
+    copyPart(motion.videoStart, motion.videoSize, output)
+    return motion
 }
 
 @OptIn(UnstableApi::class)

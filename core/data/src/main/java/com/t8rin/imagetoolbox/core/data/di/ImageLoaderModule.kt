@@ -36,6 +36,7 @@ import coil3.request.allowHardware
 import coil3.request.maxBitmapSize
 import coil3.size.Size
 import coil3.util.Logger
+import coil3.video.VideoFrameDecoder
 import com.gemalto.jp2.coil.Jpeg2000Decoder
 import com.t8rin.awebp.coil.AnimatedWebPDecoder
 import com.t8rin.djvu_coder.coil.DjvuDecoder
@@ -123,6 +124,7 @@ internal object ImageLoaderModule {
                     concurrentRequestStrategy = DeDupeConcurrentRequestStrategy()
                 )
             )
+            add(VideoFrameDecoder.Factory())
             add(OpenCvDecoder.Factory())
             add(
                 RawDecoder.Factory {

@@ -210,11 +210,6 @@ internal class FilterDefinitionGenerator(
             }
     }
 
-    private tailrec fun KSType.expandedType(): KSType {
-        val alias = declaration as? KSTypeAlias ?: return this
-        return alias.type.resolve().expandedType()
-    }
-
     fun generateValueFactories(resolver: Resolver): Boolean {
         val root =
             resolver.getSymbolsWithAnnotation("$PACKAGE.core.ksp.annotations.GenerateFilterValues")
@@ -241,7 +236,7 @@ internal class FilterDefinitionGenerator(
             values.forEachIndexed { index, [name, fields] ->
                 if (index > 0) appendLine()
                 val type = "Filter.$name.Value"
-                val factory = factoryPrefix.replace(name) { it.value.lowercase() }
+                val factory = name.factoryName()
                 if (fields.isEmpty()) {
                     appendLine("    fun $factory(): $type = ${name}Value")
                     appendLine()
@@ -257,7 +252,7 @@ internal class FilterDefinitionGenerator(
             appendLine("}")
             values.filter { it.second.isNotEmpty() }.forEach { [name, fields] ->
                 val type = "Filter.$name.Value"
-                val factory = factoryPrefix.replace(name) { it.value.lowercase() }
+                val factory = name.factoryName()
                 appendLine()
                 appendLine("fun $type.copy(")
                 appendLine(fields.joinToString(",\n") { "    ${it.name}: ${it.type} = this.${it.name}" })
@@ -598,8 +593,7 @@ internal class FilterDefinitionGenerator(
         val codecType get() = "$MODEL_PACKAGE.${name}Codec"
         val defaultValue
             get() = if (empty) {
-                val factory =
-                    factoryPrefix.replace(domain.removePrefix("Filter.")) { it.value.lowercase() }
+                val factory = domain.removePrefix("Filter.").factoryName()
                 "$DOMAIN_PACKAGE.FilterValues.$factory()"
             } else "$codecType.Default"
 
@@ -649,7 +643,6 @@ internal class FilterDefinitionGenerator(
         private const val SERIALIZATION_PACKAGE =
             "$PACKAGE.feature.filters.data.utils.serialization"
         private const val SHADER_PACKAGE = "$PACKAGE.feature.filters.data.utils.gpu"
-        private val factoryPrefix = Regex("^[A-Z]+(?=[A-Z][a-z]|[0-9]|$)|^[A-Z]")
         private val groups = setOf(
             FilterGroups.SIMPLE,
             FilterGroups.COLOR,
@@ -667,6 +660,15 @@ internal class FilterDefinitionGenerator(
             FilterGroups.DITHERING
         )
     }
+}
+
+private val factoryPrefix = Regex("^[A-Z]+(?=[A-Z][a-z]|[0-9]|$)|^[A-Z]")
+
+internal fun String.factoryName(): String = factoryPrefix.replace(this) { it.value.lowercase() }
+
+internal tailrec fun KSType.expandedType(): KSType {
+    val alias = declaration as? KSTypeAlias ?: return this
+    return alias.type.resolve().expandedType()
 }
 
 internal fun KSType.renderType(): String {

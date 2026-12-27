@@ -17,9 +17,14 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.common.audio
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -37,6 +42,30 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFade
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.AnimatedVideoControls
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.VideoIntSlider
 import kotlin.math.roundToInt
+
+@Composable
+internal fun ColumnScope.AudioTrackSelector(
+    tracks: List<String>,
+    value: Int,
+    onChange: (Int) -> Unit
+) {
+    AnimatedVisibility(
+        visible = tracks.size > 1,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        DataSelector(
+            value = value,
+            modifier = Modifier.padding(bottom = 8.dp),
+            entries = tracks.indices.toList(),
+            spanCount = if (tracks.size < 8) 1 else 2,
+            shape = ShapeDefaults.extraLarge,
+            onValueChange = onChange,
+            title = stringResource(R.string.video_audio_track),
+            titleIcon = Icons.Outlined.GraphicEq,
+            itemContentText = { "${it + 1} · ${tracks[it]}" }
+        )
+    }
+}
 
 @Composable
 internal fun AudioChannelsSelector(

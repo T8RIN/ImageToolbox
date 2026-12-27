@@ -19,11 +19,11 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.data.export
 
-import android.graphics.Matrix
 import android.net.Uri
 import androidx.annotation.OptIn
 import androidx.core.net.toUri
 import androidx.media3.common.C
+import androidx.media3.common.Effect
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.OverlaySettings
@@ -31,7 +31,6 @@ import androidx.media3.common.VideoCompositorSettings
 import androidx.media3.common.util.Size
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.FrameDropEffect
-import androidx.media3.effect.MatrixTransformation
 import androidx.media3.effect.OverlayEffect
 import androidx.media3.effect.Presentation
 import androidx.media3.effect.ScaleAndRotateTransformation
@@ -41,19 +40,17 @@ import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.EditedMediaItemSequence
 import androidx.media3.transformer.Effects
 import com.t8rin.imagetoolbox.feature.video_tools.data.audio.soundEffects
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filterEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.frames.AnimatedSticker
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoClip
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFade
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPlaylist
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.outputSize
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
-import kotlin.math.abs
 import kotlin.math.roundToInt
 
-internal suspend fun VideoParams.mediaComposition(
+internal suspend fun VideoParams.Composition.mediaComposition(
     inputs: List<Uri>,
     info: VideoInfo,
     preview: (() -> VideoPreviewFrame)? = null
@@ -61,48 +58,29 @@ internal suspend fun VideoParams.mediaComposition(
     val builder = when (this) {
         is VideoParams.Overlay -> overlay(inputs.first(), info)
         is VideoParams.Collage -> collage(inputs, info)
+        is VideoParams.Merge -> merge(inputs, info, preview)
         is VideoParams.Freeze -> freeze(inputs.first(), info)
         is VideoParams.AudioToVideo -> {
             val [width, height] = outputSize(info)
             val uri = inputs.first()
             val cover = VideoClip(info, uri.toString(), durationMs)
                 .item(uri, presentation(width, height), fps)
-            listOf(cover).sequence(false).withSoundtrack(soundtrack, durationMs)
+            val video = listOf(cover).sequence(false)
+            listOf(video).withSoundtrack(soundtrack, durationMs)
         }
-
-        is VideoParams.Merge -> {
-            val [width, height] = outputSize(info)
-            val items = inputs.mapIndexed { index, uri ->
-                currentCoroutineContext().ensureActive()
-                clips[index].item(uri, presentation(width, height, crop), fps)
-            }
-            val audio = !mute && clips.any { it.hasAudio }
-            val composition = items.sequence(audio).withSoundtrack(soundtrack, durationMs)
-            if ((preview != null || zoom != 0) && clips.any { it.info.isImage }) {
-                val motion = SlideZoom(clips) {
-                    (preview?.invoke()?.params as? VideoParams.Merge)?.zoom ?: zoom
-                }
-                composition.setEffects(Effects(emptyList(), listOf(motion)))
-            }
-            composition
-        }
-
-        else -> error("Unsupported composition: $this")
     }
-    if (info.isHdr || this is VideoParams.Sequence && clips.any { it.info.isHdr } ||
-        this is VideoParams.Overlay && this.info?.isHdr == true
-    ) {
+    if (info.isHdr || hasHdrInput) {
         builder.setHdrMode(Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL)
     }
     return builder.build()
 }
 
-private suspend fun EditedMediaItemSequence.withSoundtrack(
+internal suspend fun List<EditedMediaItemSequence>.withSoundtrack(
     soundtrack: VideoParams.ReplaceAudio,
     durationMs: Long
 ): Composition.Builder {
     val audio = soundtrack.audio?.toUri() ?: return Composition.Builder(this)
-    return Composition.Builder(this, replacementAudio(audio, soundtrack, durationMs))
+    return Composition.Builder(this + replacementAudio(audio, soundtrack, durationMs))
 }
 
 private fun Uri.imageItem(durationMs: Long, fps: Int, mimeType: String): EditedMediaItem.Builder {
@@ -116,18 +94,36 @@ private fun Uri.imageItem(durationMs: Long, fps: Int, mimeType: String): EditedM
         .setFrameRate(fps)
 }
 
-private fun presentation(width: Int, height: Int, crop: Boolean = false) =
+internal fun presentation(width: Int, height: Int, crop: Boolean = false) =
     Presentation.createForWidthAndHeight(
         width,
         height,
         if (crop) Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP else Presentation.LAYOUT_SCALE_TO_FIT
     )
 
-private fun VideoClip.item(
+internal fun EditedMediaItemSequence.Builder.addVideoGap(
+    durationMs: Long,
+    width: Int,
+    height: Int
+) {
+    val gap = EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_VIDEO))
+        .addGap(durationMs * 1000)
+        .build()
+        .editedMediaItems.single()
+    addItem(
+        gap.buildUpon()
+            .setEffects(Effects(emptyList(), listOf(presentation(width, height))))
+            .build()
+    )
+}
+
+internal fun VideoClip.item(
     uri: Uri,
     size: Presentation,
     fps: Int,
-    lengthMs: Long = durationMs
+    lengthMs: Long = durationMs,
+    fade: VideoFade = VideoFade(),
+    effect: Effect? = null
 ): EditedMediaItem {
     val builder = if (info.isImage) {
         uri.imageItem(lengthMs, fps.takeIf { it > 0 } ?: 30, info.codec)
@@ -143,11 +139,43 @@ private fun VideoClip.item(
             add(flip)
         }
         add(size)
+        if (effect != null) add(effect)
         if (!info.isImage && fps > 0 && (info.fps == 0f || info.fps > fps)) {
             add(FrameDropEffect.createDefaultFrameDropEffect(fps.toFloat()))
         }
     }
-    return builder.setEffects(Effects(soundEffects(volume, pitch = 0), video)).build()
+    val audio = soundEffects(volume, pitch = 0, fade = fade, durationMs = lengthMs)
+    return builder.setEffects(Effects(audio, video)).build()
+}
+
+internal fun VideoParams.Filters.chromaKey(
+    uri: Uri,
+    info: VideoInfo,
+    preview: (() -> VideoPreviewFrame)?
+): Composition {
+    val key = requireNotNull(layers[backgroundIndex].chromaKey)
+    val source = requireNotNull(key.background)
+    val before = filterEffects(info, preview, 0..backgroundIndex)
+    val after = filterEffects(info, preview, backgroundIndex + 1..layers.lastIndex)
+    val item = uri.item(info.durationMs).setEffects(Effects(emptyList(), before)).build()
+    val foreground = listOf(item).sequence(info.audioTracks.isNotEmpty())
+    val loop = !source.info.isImage && source.durationMs < info.durationMs
+    val backdrop = source.item(
+        uri = source.uri.toUri(),
+        size = presentation(info.width, info.height, key.crop),
+        fps = info.fps.roundToInt(),
+        lengthMs = if (loop) source.durationMs else info.durationMs
+    )
+    val behind = EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_VIDEO))
+        .addItem(backdrop)
+        .setIsLooping(loop)
+        .build()
+    val builder = Composition.Builder(foreground, behind)
+        .setEffects(Effects(emptyList(), after))
+    if (info.isHdr || source.info.isHdr) {
+        builder.setHdrMode(Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL)
+    }
+    return builder.build()
 }
 
 private fun VideoParams.Freeze.freeze(uri: Uri, info: VideoInfo): Composition.Builder {
@@ -224,13 +252,13 @@ private suspend fun VideoParams.Overlay.overlay(uri: Uri, main: VideoInfo): Comp
         if (volume > 0f && source.audioTracks.isNotEmpty()) add(C.TRACK_TYPE_AUDIO)
     }
     val overlay = EditedMediaItemSequence.Builder(tracks).apply {
-        if (start > 0) addGap(start * 1000)
+        if (start > 0) addVideoGap(start, source.width, source.height)
         addItem(
             input.item(source.durationMs, endMs = length.takeIf { it < source.durationMs })
                 .setVolume(volume)
                 .build()
         )
-        if (end < main.durationMs) addGap((main.durationMs - end) * 1000)
+        if (end < main.durationMs) addVideoGap(main.durationMs - end, source.width, source.height)
     }.build()
 
     val visible = placement(main, source.width, source.height)
@@ -262,27 +290,7 @@ private fun VideoParams.Overlay.placement(
         .build()
 }
 
-private class SlideZoom(
-    private val clips: List<VideoClip>,
-    private val getZoom: () -> Int
-) : MatrixTransformation {
-
-    private val matrix = Matrix()
-    private val playlist = VideoPlaylist(clips.map { it.durationMs })
-
-    override fun getMatrix(presentationTimeUs: Long): Matrix {
-        val [index, position] = playlist.positionAt(presentationTimeUs / 1000)
-        val clip = clips[index]
-        if (!clip.info.isImage) return matrix.apply { reset() }
-        val zoom = getZoom()
-        val fraction = position.toFloat() / clip.durationMs
-        val progress = if (zoom > 0) fraction else 1f - fraction
-        val scale = 1f + abs(zoom) / 100f * progress * progress * (3 - 2 * progress)
-        return matrix.apply { setScale(scale, scale) }
-    }
-}
-
-private class CanvasSettings(
+internal class CanvasSettings(
     private val size: Size,
     private val settings: (Int, Long) -> OverlaySettings
 ) : VideoCompositorSettings {

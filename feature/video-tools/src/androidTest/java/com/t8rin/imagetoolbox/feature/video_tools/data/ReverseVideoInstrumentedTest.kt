@@ -55,7 +55,8 @@ internal suspend fun Context.createTestVideo(
     fps: Int = 10,
     rotation: Int = 0,
     variableFrameRate: Boolean = false,
-    firstFrameMs: Int = 0
+    firstFrameMs: Int = 0,
+    luma: ((frame: Int, x: Int, y: Int) -> Int)? = null
 ): File = withContext(Dispatchers.IO) {
     val file = File.createTempFile("video-input", ".mp4", cacheDir)
     val rate = 48_000
@@ -90,7 +91,8 @@ internal suspend fun Context.createTestVideo(
                             for (x in 0 until width / divisor) {
                                 buffer.put(
                                     y * plane.rowStride + x * plane.pixelStride,
-                                    value.toByte()
+                                    if (index == 0 && luma != null) luma(frame, x, y).toByte()
+                                    else value.toByte()
                                 )
                             }
                         }

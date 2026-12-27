@@ -386,7 +386,6 @@ sealed class Screen(
             if (uris.isNullOrEmpty()) add(FromAnimation())
             add(Adjust(uris))
             add(Filters(uris))
-            add(Blur(uris))
             add(Fade(uris))
             add(Volume(uris))
             if (uris.isNullOrEmpty()) add(AudioToVideo())
@@ -395,6 +394,11 @@ sealed class Screen(
             if (uris.isNullOrEmpty()) add(MotionPhoto())
             if (single) add(Freeze(uri))
             if (single) add(ExtractSubtitles(uri))
+            add(Framing(uris))
+            add(Silence(uris))
+            if (single) add(Visualizer(uri))
+            if (single) add(MotionPhotoCreator(uri))
+            add(Stabilizer(uris))
         }
 
         @Serializable
@@ -596,12 +600,48 @@ sealed class Screen(
         )
 
         @Serializable
-        data class Blur(
+        data class Framing(
             val uris: List<Uri>? = null
         ) : Screen(
-            id = 116,
-            title = R.string.video_blur,
-            subtitle = R.string.video_blur_sub
+            id = 125,
+            title = R.string.video_framing,
+            subtitle = R.string.video_framing_sub
+        )
+
+        @Serializable
+        data class Silence(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 129,
+            title = R.string.video_silence,
+            subtitle = R.string.video_silence_sub
+        )
+
+        @Serializable
+        data class Visualizer(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 130,
+            title = R.string.video_visualizer,
+            subtitle = R.string.video_visualizer_sub
+        )
+
+        @Serializable
+        data class MotionPhotoCreator(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 131,
+            title = R.string.video_motion_photo_creator,
+            subtitle = R.string.video_motion_photo_creator_sub
+        )
+
+        @Serializable
+        data class Stabilizer(
+            val uris: List<Uri>? = null
+        ) : Screen(
+            id = 132,
+            title = R.string.video_stabilizer,
+            subtitle = R.string.video_stabilizer_sub
         )
 
         @Serializable

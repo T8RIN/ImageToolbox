@@ -32,5 +32,7 @@ object FilterGroups {
     const val GLITCH = "Glitch"
     const val GEOMETRY = "Geometry"
     const val DITHERING = "Dithering"
+    const val CINEMA = "Cinema"
+    const val TEMPORAL = "Temporal"
     const val HIDDEN = ""
 }

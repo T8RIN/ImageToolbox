@@ -48,6 +48,7 @@ import coil3.request.ImageRequest
 import coil3.request.error
 import coil3.request.transformations
 import coil3.transform.Transformation
+import com.t8rin.imagetoolbox.core.domain.model.ImageModel
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
 import com.t8rin.imagetoolbox.core.domain.remote.RemoteResources
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
@@ -66,7 +67,7 @@ import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.isNetworkAvailable
 
 @Composable
-internal fun FilterSelectionItem(
+fun FilterSelectionItem(
     filter: UiFilter<*>,
     isFavoritePage: Boolean,
     canOpenPreview: Boolean,
@@ -81,22 +82,22 @@ internal fun FilterSelectionItem(
     modifier: Modifier,
     cubeLutRemoteResources: RemoteResources? = null,
     cubeLutDownloadProgress: DownloadProgress? = null,
-    onCubeLutDownloadRequest: (forceUpdate: Boolean, downloadOnlyNewData: Boolean) -> Unit = { _, _ -> }
+    onCubeLutDownloadRequest: (forceUpdate: Boolean, downloadOnlyNewData: Boolean) -> Unit = { _, _ -> },
+    previewModel: ImageModel = LocalFilterPreviewModelProvider.current.preview
 ) {
-    val previewModel = LocalFilterPreviewModelProvider.current.preview
-
     PreferenceItemOverload(
         title = stringResource(filter.title),
         startIcon = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 FilterPreviewPicture(
                     model = if (showPreviewImage) remember(filter, previewModel) {
+                        val key = filter.serializationKey + previewModel.data.hashCode()
                         ImageRequest.Builder(appContext)
                             .data(previewModel.data)
                             .error(R.drawable.filter_preview_source)
                             .transformations(onRequestFilterMapping(filter))
-                            .diskCacheKey(filter::class.simpleName + previewModel.data.hashCode())
-                            .memoryCacheKey(filter::class.simpleName + previewModel.data.hashCode())
+                            .diskCacheKey(key)
+                            .memoryCacheKey(key)
                             .size(160, 160)
                             .build()
                     } else null,

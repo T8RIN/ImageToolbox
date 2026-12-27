@@ -44,6 +44,14 @@ internal fun VideoInfo.canvasSize(width: Int = 0, height: Int = 0): Pair<Int, In
     return dimension(width, this.width) to dimension(height, this.height)
 }
 
+internal fun VideoParams.Framing.outputSize(info: VideoInfo): Pair<Int, Int> {
+    val ratio = aspectRatio.value.takeIf { it > 0f && it.isFinite() }
+        ?: (info.width.toFloat() / info.height)
+    val side = maxOf(info.width, info.height)
+    fun dimension(scale: Float) = (side * scale / 2).roundToInt().coerceAtLeast(1) * 2
+    return dimension(minOf(ratio, 1f)) to dimension(minOf(1f / ratio, 1f))
+}
+
 internal fun VideoParams.Resize.outputSize(info: VideoInfo): Pair<Int, Int> {
     val scale = when {
         width > 0 -> width.toFloat() / info.width

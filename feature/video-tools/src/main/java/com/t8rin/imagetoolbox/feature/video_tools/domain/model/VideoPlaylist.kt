@@ -24,20 +24,20 @@ internal class VideoPlaylist(durations: List<Long>) {
 
     init {
         require(durations.isNotEmpty())
-        var total = 0L
-        starts = buildList(durations.size) {
-            for (duration in durations) {
-                require(duration > 0)
-                add(total)
-                total += duration
-            }
+        val offsets = ArrayList<Long>(durations.size)
+        durationMs = durations.fold(0L) { total, duration ->
+            require(duration >= 0)
+            offsets.add(total)
+            total + duration
         }
-        durationMs = total
+        require(durationMs > 0)
+        starts = offsets
     }
 
     fun positionAt(timeMs: Long): Pair<Int, Long> {
         val time = timeMs.coerceIn(0, durationMs - 1)
-        val index = starts.binarySearch(time).let { if (it < 0) -it - 2 else it }
+        var index = starts.binarySearch(time).let { if (it < 0) -it - 2 else it }
+        while (starts.getOrNull(index + 1) == time) index++
         return index to time - starts[index]
     }
 }

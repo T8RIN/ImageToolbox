@@ -67,6 +67,7 @@ import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.ProgressHolder
 import androidx.media3.transformer.Transformer
 import androidx.media3.transformer.VideoEncoderSettings
+import com.t8rin.imagetoolbox.core.domain.model.DomainAspectRatio
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.getString
@@ -80,8 +81,10 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.audio.soundEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.audio.soundtrackEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.codec.audioMimeType
 import com.t8rin.imagetoolbox.feature.video_tools.data.codec.muxerFactory
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.framingEffect
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.previewEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.resizeEffects
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.stabilization
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.videoSubtitles
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.videoWatermark
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.visualEffects
@@ -100,7 +103,9 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.cropSize
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.exportSettings
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.fadeDurationMs
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.frameSize
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.outputSize
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.ranges
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.visualizerInfo
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkApplier
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.android.asCoroutineDispatcher
@@ -129,6 +134,7 @@ internal class VideoExporter(
         val info = when (params) {
             is VideoParams.Sequence -> params.clips.firstOrNull()?.info ?: inspect(input)
             is VideoParams.AudioToVideo -> input.imageVideoInfo()
+            is VideoParams.Visualizer -> visualizerInfo(requireNotNull(params.analysis).durationMs)
             else -> inspect(input)
         }
         when (params) {
@@ -156,7 +162,8 @@ internal class VideoExporter(
                 require(info.audioTracks.isNotEmpty()) { getString(R.string.video_no_audio) }
 
             is VideoParams.ReplaceAudio -> requireNotNull(params.audio)
-            is VideoParams.Filters -> if (params.useLut) requireNotNull(params.lut)
+            is VideoParams.Framing -> require(params.canEncode(info)) { getString(R.string.video_unsupported) }
+            is VideoParams.Filters -> require(params.ready)
             is VideoParams.Subtitles -> requireNotNull(params.file)
             else -> Unit
         }
@@ -233,13 +240,17 @@ internal class VideoExporter(
             }
             return params.copy(clips = clips).mediaComposition(inputs, info, preview)
         }
-        if (params is VideoParams.Sequence || params is VideoParams.AudioToVideo ||
-            params is VideoParams.Overlay || params is VideoParams.Freeze
-        ) {
+        if (params is VideoParams.Composition) {
             return params.mediaComposition(inputs, info, preview)
         }
+        if (params is VideoParams.Filters && params.multiVideo) {
+            return params.chromaKey(input, info, preview)
+        }
 
-        if (params is VideoParams.Trim) {
+        if (params is VideoParams.Visualizer) {
+            return params.visualization(input, info, preview)
+        }
+        if (params is VideoParams.Cut) {
             val ranges = params.ranges(info.durationMs)
             val transmux = params.fast && ranges.size > 1 &&
                     info.codec in Mp4Muxer.SUPPORTED_VIDEO_SAMPLE_MIME_TYPES &&
@@ -332,6 +343,10 @@ internal class VideoExporter(
         when (params) {
             is VideoParams.Visual -> addAll(params.visualEffects(info))
 
+            is VideoParams.Stabilizer -> add(
+                requireNotNull(params.path).stabilization(params, info, preview)
+            )
+
             is VideoParams.Crop -> add(
                 Crop(
                     params.left * 2 - 1,
@@ -342,6 +357,8 @@ internal class VideoExporter(
             )
 
             is VideoParams.Resize -> addAll(params.resizeEffects(info, preview))
+
+            is VideoParams.Framing -> add(params.framingEffect(info, preview))
 
             is VideoParams.Rotate -> {
                 val rotation = ScaleAndRotateTransformation.Builder()
@@ -469,6 +486,16 @@ internal class VideoExporter(
 
         when (params) {
             is VideoParams.Trim -> experimentalSetTrimOptimizationEnabled(params.fast)
+            is VideoParams.Silence -> {
+                setAssetLoaderFactory(audioAssetLoader(params.track))
+                setAudioMimeType(MimeTypes.AUDIO_AAC)
+            }
+
+            is VideoParams.Visualizer -> {
+                setVideoMimeType(MimeTypes.VIDEO_H264)
+                setAudioMimeType(MimeTypes.AUDIO_AAC)
+            }
+
             is VideoParams.ExtractAudio -> {
                 setAssetLoaderFactory(audioAssetLoader(params.track))
                 setAudioMimeType(params.audioMimeType)
@@ -502,6 +529,7 @@ internal class VideoExporter(
             override fun audioNeedsEncoding() = factory.audioNeedsEncoding()
 
             override fun videoNeedsEncoding(): Boolean {
+                if (params is VideoParams.Silence) return true
                 if (params is VideoParams.Trim && !params.fast) {
                     if (params.intervals.isNotEmpty()) return true
                     val end = if (params.remove) params.range.startMs else params.range.endMs
@@ -529,6 +557,18 @@ internal class VideoExporter(
                 return factory.createForVideoEncoding(format, logSessionId)
             }
         })
+    }
+}
+
+private fun VideoParams.Framing.canEncode(info: VideoInfo): Boolean {
+    if (aspectRatio !is DomainAspectRatio.Custom) return true
+    val [width, height] = outputSize(info)
+    val longSide = maxOf(width, height)
+    val shortSide = minOf(width, height)
+    return aspectRatio.value in 2f / longSide..longSide / 2f && setOf(info.codec, MimeTypes.VIDEO_H264, MimeTypes.VIDEO_H265).any { mime ->
+        EncoderSelector.DEFAULT.selectEncoderInfos(mime).any {
+            EncoderUtil.getSupportedResolution(it, mime, longSide, shortSide) != null
+        }
     }
 }
 

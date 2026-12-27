@@ -18,6 +18,8 @@
 package com.t8rin.imagetoolbox.feature.video_tools.data
 
 import com.t8rin.imagetoolbox.core.domain.model.DomainAspectRatio
+import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
+import com.t8rin.imagetoolbox.feature.video_tools.data.export.motionCoverSize
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoCodec
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoExportParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
@@ -44,6 +46,17 @@ class VideoExporterTest {
         durationMs = 8_000,
         audioTracks = listOf("aac")
     )
+
+    @Test
+    fun motionCoverBoundsPreservePanoramasWithoutUpscalingSmallPhotos() {
+        val budget = 8L * 1000 * 1000
+        val bounds = IntegerSize(2000, 2000)
+        assertEquals(bounds, IntegerSize(4000, 1000).motionCoverSize(budget))
+        assertEquals(bounds, IntegerSize(1000, 4000).motionCoverSize(budget))
+        assertEquals(IntegerSize(640, 640), IntegerSize(640, 480).motionCoverSize(budget))
+        assertEquals(IntegerSize(1000, 1000), null.motionCoverSize(budget))
+        assertEquals(IntegerSize(4096, 4096), IntegerSize(12000, 120).motionCoverSize(budget))
+    }
 
     @Test
     fun trimKeepsBothSidesOfRemovedSectionAndSkipsEmptySegments() {

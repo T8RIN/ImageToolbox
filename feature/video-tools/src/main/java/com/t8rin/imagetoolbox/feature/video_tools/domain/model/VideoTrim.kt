@@ -38,7 +38,16 @@ internal fun List<VideoRange>.gaps(durationMs: Long): List<VideoRange> = buildLi
     if (start < durationMs) add(VideoRange(start))
 }
 
-internal fun VideoParams.Trim.ranges(durationMs: Long): List<VideoRange> {
+internal fun VideoParams.Cut.ranges(durationMs: Long): List<VideoRange> = when (this) {
+    is VideoParams.Silence -> {
+        require(analysis != null && removedMs < durationMs)
+        cuts.gaps(durationMs)
+    }
+
+    is VideoParams.Trim -> trimmedRanges(durationMs)
+}
+
+private fun VideoParams.Trim.trimmedRanges(durationMs: Long): List<VideoRange> {
     val selected = selection(durationMs)
     if (!remove) return selected
     return selected.gaps(durationMs).also { require(it.isNotEmpty()) }

@@ -6411,6 +6411,7 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             Screen.VideoTools.Merge(),
             R.string.help_tip_video_merge_description,
             R.string.help_tip_video_merge_step_1,
+            R.string.help_tip_video_transitions_step_2,
             R.string.help_tip_video_merge_step_2,
             R.string.help_tip_video_images_to_video_step_1,
             R.string.help_tip_video_images_to_video_step_2
@@ -6548,11 +6549,39 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             R.string.help_tip_video_lut_step_2
         )
         video(
-            "blur",
-            Screen.VideoTools.Blur(),
-            R.string.video_blur_sub,
-            R.string.help_tip_video_blur_step_1,
-            R.string.help_tip_video_blur_step_2
+            "framing",
+            Screen.VideoTools.Framing(),
+            R.string.video_framing_sub,
+            R.string.help_tip_video_framing_step_1,
+            R.string.help_tip_video_framing_step_2
+        )
+        video(
+            "silence",
+            Screen.VideoTools.Silence(),
+            R.string.video_silence_sub,
+            R.string.help_tip_video_silence_step_1,
+            R.string.help_tip_video_silence_step_2
+        )
+        video(
+            "visualizer",
+            Screen.VideoTools.Visualizer(),
+            R.string.video_visualizer_sub,
+            R.string.help_tip_video_visualizer_step_1,
+            R.string.help_tip_video_visualizer_step_2
+        )
+        video(
+            "motion-photo-creator",
+            Screen.VideoTools.MotionPhotoCreator(),
+            R.string.video_motion_photo_creator_sub,
+            R.string.help_tip_video_motion_photo_creator_step_1,
+            R.string.help_tip_video_motion_photo_creator_step_2
+        )
+        video(
+            "stabilizer",
+            Screen.VideoTools.Stabilizer(),
+            R.string.video_stabilizer_sub,
+            R.string.help_tip_video_stabilizer_step_1,
+            R.string.help_tip_video_stabilizer_step_2
         )
         video(
             "fade",

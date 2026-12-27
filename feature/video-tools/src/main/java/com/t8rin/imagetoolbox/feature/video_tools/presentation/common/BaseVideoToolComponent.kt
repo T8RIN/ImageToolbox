@@ -56,6 +56,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.output
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.photoOutput
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.range
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.resolve
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.visualizerInfo
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
@@ -72,12 +73,13 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
     private val initialParams: P,
     val multiple: Boolean = true,
     private val withRange: (P.(VideoRange) -> P)? = null,
+    private val withFrame: (P.(Long) -> P)? = null,
     componentContext: ComponentContext,
     val onGoBack: () -> Unit,
     val onNavigate: (Screen) -> Unit,
     internal val videoManager: VideoToolManager,
-    private val shareProvider: ImageShareProvider<Bitmap>,
-    private val fileController: FileController,
+    protected val shareProvider: ImageShareProvider<Bitmap>,
+    protected val fileController: FileController,
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext) {
 
@@ -89,19 +91,19 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
     val selectedUri by _selectedUri
     protected val sources = mutableStateMapOf<Uri, VideoInfo>()
     private val prepared = mutableMapOf<Uri, File>()
-    private val previews = mutableStateMapOf<Uri, Uri>()
-    private val ranges = mutableStateMapOf<Uri, VideoRange>()
+    private val previews = mutableStateMapOf<Uri, File>()
+    protected val ranges = mutableStateMapOf<Uri, VideoRange>()
 
     val info: VideoInfo? get() = selectedUri?.let(sources::get)
     open val isMuted: Boolean get() = false
 
     val losesTracks: Boolean
-        get() = extraDataType == ExtraDataType.Video && params !is VideoParams.Mute &&
-                params !is VideoParams.MotionPhoto &&
+        get() = extraDataType == ExtraDataType.Video && !params.keepsTracks &&
                 sources.values.any { it.audioTracks.size > 1 || it.subtitleTracks > 0 }
 
-    val audioTrackCount: Int
-        get() = sources.values.map { it.audioTracks.size }.filter { it > 0 }.minOrNull() ?: 0
+    val audioTrackCount by derivedStateOf {
+        sources.values.asSequence().map { it.audioTracks.size }.filter { it > 0 }.minOrNull() ?: 0
+    }
 
     internal fun editingUri(uri: Uri): Uri = prepared[uri]?.toUri() ?: uri
 
@@ -110,9 +112,9 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
     }
 
     fun preview(uri: Uri): Uri? =
-        if (params is VideoParams.FromAnimation || sources[uri]?.isImage == true) {
-            uri
-        } else previews[uri]
+        if (params.input == VideoParams.Input.Animation || sources[uri]?.isImage == true) {
+            editingUri(uri)
+        } else previews[uri]?.toUri()
 
     fun duration(uri: Uri): Long = sources[uri]?.durationMs ?: 0
 
@@ -126,7 +128,7 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
         val input = editingUri(uri)
         videoManager.frames(
             uri = input.toString(),
-            info = sources[input],
+            info = sources[uri]?.takeIf { input == uri || it.isImage },
             positions = positions,
             width = width,
             timestamps = timestamps,
@@ -147,7 +149,13 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
             width = size,
             onFrame = { _, frame -> bitmap = frame }
         )
-        return bitmap?.let { shareProvider.cacheImage(it, ImageInfo(imageFormat = format)) }
+        val file = videoManager.cacheFrame(bitmap ?: return null, format)
+        previews.put(uri, file)?.let(videoManager::releasePreview)
+        return file.toUri().toString()
+    }
+
+    private fun releaseFrame(uri: Uri) {
+        previews.remove(uri)?.let(videoManager::releasePreview)
     }
 
     private val _params = mutableStateOf(initialParams)
@@ -176,14 +184,25 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
     protected open val canProcess: Boolean get() = true
 
     init {
-        doOnDestroy { prepared.keys.toList().forEach(::releaseInput) }
+        doOnDestroy {
+            val files = prepared.values + previews.values
+            if (files.isNotEmpty()) {
+                val saving = savingJob
+                if (saving == null) videoManager.releaseFiles(files)
+                else saving.invokeOnCompletion { videoManager.releaseFiles(files) }
+            }
+        }
         if (initiallyPicked) loadUris(initialUris.orEmpty())
     }
 
     open fun setUris(files: List<Uri>) = loadUris(files)
 
-    protected fun loadExtra(block: suspend () -> Unit) {
-        if (info == null || isSaving || isImageLoading && extraJob?.isActive != true) return
+    protected fun loadExtra(
+        requireSource: Boolean = true,
+        block: suspend () -> Unit
+    ) {
+        if (requireSource && info == null) return
+        if (isSaving || isImageLoading && extraJob?.isActive != true) return
         _isImageLoading.value = true
         extraJob = componentScope.launch {
             runSuspendCatching { block() }.onFailure(AppToastHost::showFailureToast)
@@ -191,19 +210,31 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
         }
     }
 
-    private suspend fun loadSource(uri: Uri, animation: Boolean): VideoInfo {
+    private suspend fun loadSource(uri: Uri, animation: Boolean): VideoInfo? {
+        if (initialParams.input == VideoParams.Input.Audio) {
+            return visualizerInfo(videoManager.audioDuration(uri.toString()))
+        }
         if (initialParams is VideoParams.MotionPhoto) {
             val [file, motionPhoto] = videoManager.motionVideo(uri.toString())
             prepared[uri] = file
             return videoManager.inspect(file.toUri().toString(), animation = false)
                 .copy(motionPhoto = motionPhoto)
         }
+        if (initialParams.input == VideoParams.Input.VideoOrImage) {
+            videoManager.prepareAnimation(uri.toString())?.let { [file, info] ->
+                prepared[uri] = file
+                return info
+            }
+        }
         val source = videoManager.inspect(
             uri = uri.toString(),
             animation = animation,
-            includeImages = initialParams is VideoParams.AudioToVideo || initialParams is VideoParams.Merge
+            includeImages = initialParams.input.acceptsImages
         )
         currentCoroutineContext().ensureActive()
+        if (initialParams.requiresAudio(batch = uris.size > 1) && source.audioTracks.isEmpty()) {
+            return null
+        }
         require(source.canPreview || initialParams.allowWithoutPreview)
         if (!source.isHdr || !source.canPreview) return source
 
@@ -234,7 +265,7 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
         val previous = selectedUri
         (prepared.keys - unique).forEach(::releaseInput)
         sources.keys.retainAll(unique)
-        previews.keys.retainAll(unique)
+        (previews.keys - unique).forEach(::releaseFrame)
         ranges.keys.retainAll(unique)
         _uris.value = items
         _selectedUri.value = previous?.takeIf { it in items } ?: items.firstOrNull()
@@ -245,41 +276,37 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
         }
         registerChanges()
         loadingJob = componentScope.launch {
-            val animation = initialParams is VideoParams.FromAnimation
+            val animation = initialParams.input == VideoParams.Input.Animation
+            var skippedSilent = false
             pending.forEach { uri ->
                 runSuspendCatching {
-                    sources[uri] = loadSource(uri, animation)
+                    val source = loadSource(uri, animation)
+                    if (source == null) skippedSilent = true
+                    else sources[uri] = source
                 }.onFailure {
                     releaseInput(uri)
                     AppToastHost.showFailureToast(
                         when {
                             animation -> R.string.video_invalid_animation
                             initialParams is VideoParams.MotionPhoto -> R.string.video_no_motion
+                            initialParams.input == VideoParams.Input.Audio -> R.string.video_no_audio
                             else -> R.string.video_unsupported
                         }
                     )
                 }
             }
-            if (items.size > 1 &&
-                (initialParams is VideoParams.Volume || initialParams is VideoParams.ExtractAudio)
-            ) {
-                val silent = sources.filterValues { it.audioTracks.isEmpty() }.keys
-                if (silent.isNotEmpty()) {
-                    sources.keys.removeAll(silent)
-                    AppToastHost.showFailureToast(R.string.video_no_audio)
-                }
-            }
             _uris.value = uris.filter(sources::containsKey)
             if (selectedUri !in uris) _selectedUri.value = uris.firstOrNull()
-            if (uris.isEmpty()) registerChangesCleared()
+            if (uris.isEmpty()) {
+                registerChangesCleared()
+                if (skippedSilent) AppToastHost.showFailureToast(R.string.video_no_audio)
+            }
             _isImageLoading.value = false
             if (!animation && (uris.size > 1 || initialParams is VideoParams.Sequence)) {
                 uris.forEach { uri ->
                     if (preview(uri) != null || sources[uri]?.canPreview != true) return@forEach
                     runSuspendCatching {
-                        cacheFrame(uri, 0, 240, ImageFormat.Jpg)?.let {
-                            previews[uri] = it.toUri()
-                        }
+                        cacheFrame(uri, 0, 240, ImageFormat.Jpg)
                     }
                 }
             }
@@ -299,7 +326,11 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
         return withRange?.invoke(value, range.resolve(source)) ?: value
     }
 
-    fun updateRange(value: VideoRange) {
+    internal fun selectFrame(positionMs: Long) {
+        updateParams(withFrame?.invoke(params, positionMs) ?: return)
+    }
+
+    open fun updateRange(value: VideoRange) {
         if (multiple) {
             ranges[selectedUri ?: return] = value
         } else {
@@ -327,6 +358,9 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
         format: VideoOutput
     ): String = withContext(ioDispatcher) {
         val base = uri?.filename()?.substringBeforeLast('.')?.substringAfterLast('/').orEmpty()
+        if (params is VideoParams.MotionPhotoCreator) {
+            return@withContext "${base}_${System.currentTimeMillis()}.MP.${format.extension}"
+        }
         val action = screen.simpleName.substringAfter('_')
         "${base}_${action}_${System.currentTimeMillis()}.${format.extension}"
     }
@@ -376,11 +410,10 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
                             val options = paramsFor(uri)
                             val source = sources.getValue(uri)
                             val format = options.output(imageInfo.imageFormat, source)
-                            val original = options is VideoParams.MotionPhoto ||
-                                    options is VideoParams.ReplaceAudio ||
-                                    options is VideoParams.Trim && options.fast
                             videoManager.export(
-                                inputs = inputs.map { if (original) it.toString() else editingUri(it).toString() },
+                                inputs = inputs.map {
+                                    if (options.exportOriginal) it.toString() else editingUri(it).toString()
+                                },
                                 info = source,
                                 params = options,
                                 imageInfo = imageInfo,
@@ -392,9 +425,9 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
                                     if (onReady != null) {
                                         files.add(file)
                                     } else {
-                                        val target = if (options is VideoParams.MotionPhoto &&
-                                            file.extension != "mp4"
-                                        ) source.motionPhoto.photoOutput() else format
+                                        val target = if (options is VideoParams.MotionPhoto && file.extension != "mp4") {
+                                            source.motionPhoto.photoOutput()
+                                        } else format
                                         val result = fileController.move(
                                             sourceUri = shareProvider.getUriForFile(file.absolutePath),
                                             saveTarget = saveTarget(

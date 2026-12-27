@@ -28,7 +28,7 @@ internal operator fun VideoRange.contains(timeMs: Long): Boolean =
 internal val VideoParams.range: VideoRange?
     get() = when (this) {
         is VideoParams.Trim -> range
-        is VideoParams.Blur -> range
+        is VideoParams.Filters -> range
         is VideoParams.Speed -> range.takeIf { variable }
         is VideoParams.Images -> range.takeUnless { mode == VideoFrameMode.Selected }
         is VideoParams.ContactSheet -> range

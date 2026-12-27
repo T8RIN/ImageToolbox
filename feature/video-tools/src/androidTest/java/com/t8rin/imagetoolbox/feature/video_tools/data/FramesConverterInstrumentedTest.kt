@@ -32,6 +32,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.effects.videoSubtitles
 import com.t8rin.imagetoolbox.feature.video_tools.data.frames.ContactSheet
 import com.t8rin.imagetoolbox.feature.video_tools.data.frames.FramesConverter
 import com.t8rin.imagetoolbox.feature.video_tools.data.frames.animationInfo
+import com.t8rin.imagetoolbox.feature.video_tools.data.frames.prepareAnimation
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.readMediaBytes
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.videoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.AnimationFormat
@@ -359,6 +360,18 @@ class FramesConverterInstrumentedTest {
                     assertEquals(format.name, 160, info.width)
                     assertEquals(format.name, 120, info.height)
                     assertEquals(format.name, 730L, info.durationMs)
+                    val [clip, clipInfo] = requireNotNull(animation.toUri().prepareAnimation())
+                    try {
+                        assertEquals(format.name, 730L, clipInfo.durationMs)
+                        val times = FramesConverter.frameTimes(clip.toUri())
+                        assertTrue(format.name, times.containsAll(listOf(0L, 200L, 400L, 600L)))
+                        assertTrue(
+                            format.name,
+                            times.zipWithNext().all { [a, b] -> b - a in 1..34 })
+                    } finally {
+                        clip.delete()
+                        clip.parentFile?.delete()
+                    }
                     FramesConverter.convert(
                         input = animation.toUri(),
                         info = info,

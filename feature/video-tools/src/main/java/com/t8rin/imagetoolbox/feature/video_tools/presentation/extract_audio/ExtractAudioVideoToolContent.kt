@@ -17,18 +17,12 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_audio
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.FileExport
-import com.t8rin.imagetoolbox.core.resources.icons.GraphicEq
 import com.t8rin.imagetoolbox.core.resources.icons.Tune
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.DataSelector
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
@@ -36,6 +30,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.other.InfoContainer
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.AudioFormat
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.audio.AudioChannelsSelector
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.audio.AudioTrackSelector
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.AnimatedVideoControls
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.encoding.AudioBitrateSelector
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_audio.screenLogic.ExtractAudioVideoToolComponent
@@ -54,22 +49,11 @@ fun ExtractAudioVideoToolContent(
                 return@BaseVideoToolContent
             }
             Column {
-                AnimatedVisibility(
-                    visible = tracks.size > 1,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    DataSelector(
-                        value = params.track,
-                        modifier = Modifier.padding(bottom = 8.dp),
-                        entries = tracks.indices.toList(),
-                        spanCount = if (tracks.size < 8) 1 else 2,
-                        shape = ShapeDefaults.extraLarge,
-                        onValueChange = { component.updateParams(params.copy(track = it)) },
-                        title = stringResource(R.string.video_audio_track),
-                        titleIcon = Icons.Outlined.GraphicEq,
-                        itemContentText = { "${it + 1} · ${tracks[it]}" }
-                    )
-                }
+                AudioTrackSelector(
+                    tracks = tracks,
+                    value = params.track,
+                    onChange = { component.updateParams(params.copy(track = it)) }
+                )
                 DataSelector(
                     value = params.format,
                     entries = component.formats,

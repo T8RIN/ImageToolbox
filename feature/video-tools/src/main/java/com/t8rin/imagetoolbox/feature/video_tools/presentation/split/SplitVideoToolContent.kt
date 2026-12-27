@@ -25,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Counter
+import com.t8rin.imagetoolbox.core.resources.icons.Scissors
 import com.t8rin.imagetoolbox.core.resources.icons.Storage
 import com.t8rin.imagetoolbox.core.resources.icons.Timelapse
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
@@ -96,6 +97,7 @@ fun SplitVideoToolContent(
                         val positionMs = playback?.positionMs ?: 0L
                         VideoMarkers(
                             title = stringResource(R.string.video_add_point),
+                            icon = Icons.Rounded.Scissors,
                             markers = params.points,
                             label = { it.videoTime() },
                             selected = { positionMs == it },

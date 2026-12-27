@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.AlignVerticalCenter
+import com.t8rin.imagetoolbox.core.resources.icons.BackgroundColor
 import com.t8rin.imagetoolbox.core.resources.icons.BorderColor
 import com.t8rin.imagetoolbox.core.resources.icons.BorderStyle
 import com.t8rin.imagetoolbox.core.resources.icons.ClosedCaptionAdd
@@ -161,6 +162,7 @@ fun SubtitlesVideoToolContent(
                     }
                     ColorRowSelector(
                         value = Color(params.background),
+                        icon = Icons.Outlined.BackgroundColor,
                         onValueChange = { component.updateParams(params.copy(background = it.toArgb())) },
                         modifier = Modifier.container(shape = ShapeDefaults.extraLarge)
                     )

@@ -53,6 +53,8 @@ class ToAnimationVideoToolComponent @AssistedInject internal constructor(
     dispatchersHolder = dispatchersHolder
 ) {
 
+    override val isMuted: Boolean get() = true
+
     @AssistedFactory
     fun interface Factory {
         operator fun invoke(

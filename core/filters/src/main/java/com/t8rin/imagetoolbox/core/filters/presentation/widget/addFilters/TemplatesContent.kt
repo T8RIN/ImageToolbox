@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
@@ -38,11 +39,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.toUiFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterTemplateAddingGroup
@@ -68,6 +71,75 @@ internal fun TemplatesContent(
     val templateFilters by component.templatesFlow.collectAsStateWithLifecycle()
     val onRequestFilterMapping = component::filterToTransformation
 
+    FilterTemplatesList(
+        templateFilters = templateFilters,
+        addingGroup = {
+            FilterTemplateAddingGroup(
+                onAddTemplateFilterFromString = component::addTemplateFilterFromString,
+                onAddTemplateFilterFromUri = component::addTemplateFilterFromUri,
+                component = filterTemplateCreationSheetComponent
+            )
+        }
+    ) { templateFilter, shape ->
+        var showFilterTemplateInfoSheet by rememberSaveable {
+            mutableStateOf(false)
+        }
+        TemplateFilterSelectionItem(
+            templateFilter = templateFilter,
+            onClick = {
+                onVisibleChange(false)
+                onFiltersPickedWithParams(
+                    templateFilter.filters.map { it.toUiFilter() }
+                )
+            },
+            onLongClick = {
+                component.setPreviewData(templateFilter.filters)
+            },
+            onInfoClick = {
+                showFilterTemplateInfoSheet = true
+            },
+            onRequestFilterMapping = onRequestFilterMapping,
+            showPreviewImage = showPreviewImages,
+            shape = shape,
+            modifier = Modifier.animateItem()
+        )
+        FilterTemplateInfoSheet(
+            visible = showFilterTemplateInfoSheet,
+            onDismiss = {
+                showFilterTemplateInfoSheet = it
+            },
+            templateFilter = templateFilter,
+            onRequestFilterMapping = onRequestFilterMapping,
+            onShareImage = component::shareImage,
+            onSaveImage = component::saveImage,
+            onSaveFile = { fileUri, content ->
+                component.saveContentTo(
+                    content = content,
+                    fileUri = fileUri
+                )
+            },
+            onConvertTemplateFilterToString = component::convertTemplateFilterToString,
+            onRemoveTemplateFilter = component::removeTemplateFilter,
+            onRequestTemplateFilename = {
+                component.createTemplateFilename(templateFilter)
+            },
+            onShareFile = { content ->
+                component.shareContent(
+                    content = content,
+                    filename = component.createTemplateFilename(templateFilter)
+                )
+            },
+            component = filterTemplateCreationSheetComponent
+        )
+    }
+}
+
+@Composable
+fun FilterTemplatesList(
+    templateFilters: List<TemplateFilter>,
+    addingGroup: @Composable () -> Unit,
+    itemContent: @Composable LazyItemScope.(TemplateFilter, Shape) -> Unit
+) {
     AnimatedContent(
         targetState = templateFilters.isEmpty(),
         modifier = Modifier.fillMaxSize()
@@ -93,11 +165,7 @@ internal fun TemplatesContent(
                     contentDescription = null,
                     modifier = Modifier.size(128.dp)
                 )
-                FilterTemplateAddingGroup(
-                    onAddTemplateFilterFromString = component::addTemplateFilterFromString,
-                    onAddTemplateFilterFromUri = component::addTemplateFilterFromUri,
-                    component = filterTemplateCreationSheetComponent
-                )
+                addingGroup()
                 Spacer(Modifier.weight(1f))
             }
         } else {
@@ -112,67 +180,12 @@ internal fun TemplatesContent(
                     items = templateFilters,
                     key = { index, f -> "$index-${f.hashCode()}" }
                 ) { index, templateFilter ->
-                    var showFilterTemplateInfoSheet by rememberSaveable {
-                        mutableStateOf(false)
-                    }
-                    TemplateFilterSelectionItem(
-                        templateFilter = templateFilter,
-                        onClick = {
-                            onVisibleChange(false)
-                            onFiltersPickedWithParams(
-                                templateFilter.filters.map { it.toUiFilter() }
-                            )
-                        },
-                        onLongClick = {
-                            component.setPreviewData(templateFilter.filters)
-                        },
-                        onInfoClick = {
-                            showFilterTemplateInfoSheet = true
-                        },
-                        onRequestFilterMapping = onRequestFilterMapping,
-                        showPreviewImage = showPreviewImages,
-                        shape = ShapeDefaults.byIndex(
-                            index = index,
-                            size = templateFilters.size
-                        ),
-                        modifier = Modifier.animateItem()
-                    )
-                    FilterTemplateInfoSheet(
-                        visible = showFilterTemplateInfoSheet,
-                        onDismiss = {
-                            showFilterTemplateInfoSheet = it
-                        },
-                        templateFilter = templateFilter,
-                        onRequestFilterMapping = onRequestFilterMapping,
-                        onShareImage = component::shareImage,
-                        onSaveImage = component::saveImage,
-                        onSaveFile = { fileUri, content ->
-                            component.saveContentTo(
-                                content = content,
-                                fileUri = fileUri
-                            )
-                        },
-                        onConvertTemplateFilterToString = component::convertTemplateFilterToString,
-                        onRemoveTemplateFilter = component::removeTemplateFilter,
-                        onRequestTemplateFilename = {
-                            component.createTemplateFilename(templateFilter)
-                        },
-                        onShareFile = { content ->
-                            component.shareContent(
-                                content = content,
-                                filename = component.createTemplateFilename(templateFilter)
-                            )
-                        },
-                        component = filterTemplateCreationSheetComponent
+                    itemContent(
+                        templateFilter,
+                        ShapeDefaults.byIndex(index = index, size = templateFilters.size)
                     )
                 }
-                item {
-                    FilterTemplateAddingGroup(
-                        onAddTemplateFilterFromString = component::addTemplateFilterFromString,
-                        onAddTemplateFilterFromUri = component::addTemplateFilterFromUri,
-                        component = filterTemplateCreationSheetComponent
-                    )
-                }
+                item { addingGroup() }
             }
         }
     }

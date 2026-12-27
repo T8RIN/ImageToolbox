@@ -17,7 +17,6 @@
 
 package com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters
 
-import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,6 +54,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterSelectionItem
 import com.t8rin.imagetoolbox.core.resources.HistoryToggleOff
@@ -154,7 +154,7 @@ internal fun OtherContent(
 }
 
 @Composable
-private fun NoRecentFiltersSection(
+fun NoRecentFiltersSection(
     icon: ImageVector
 ) {
     Column(
@@ -252,7 +252,7 @@ private fun LazyListScope.lutAdditionalSection(
     }
 }
 
-private fun LazyListScope.simpleAdditionalSection(
+fun LazyListScope.simpleAdditionalSection(
     component: AddFiltersSheetComponent
 ) {
     item {

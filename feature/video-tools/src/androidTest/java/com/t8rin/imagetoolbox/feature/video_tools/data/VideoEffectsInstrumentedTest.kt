@@ -22,20 +22,21 @@ package com.t8rin.imagetoolbox.feature.video_tools.data
 import android.graphics.Color
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.effect.GaussianBlur
 import androidx.media3.effect.RgbMatrix
-import androidx.media3.effect.SeparableConvolution
 import androidx.media3.effect.TimestampWrapper
+import com.awxkee.aire.ColorMatrices
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.alpha
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.previewEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.readCubeLut
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.visualEffects
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFade
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters.Filter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoRange
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
@@ -52,27 +53,92 @@ class VideoEffectsInstrumentedTest {
 
     private val info = VideoInfo(width = 320, height = 240, durationMs = 2_000, fps = 10f)
 
+    private fun filters(vararg layers: VideoFilter) = VideoParams.Filters(layers.toList())
+
     @Test
     fun neutralAdjustmentsAndZeroStrengthSkipRendering() {
         assertTrue(VideoParams.Adjust().visualEffects(info).isEmpty())
-        assertTrue(VideoParams.Filters(strength = 0).visualEffects(info).isEmpty())
-        assertTrue(VideoParams.Filters(useLut = true).visualEffects(info).isEmpty())
+        assertTrue(filters(VideoFilter(Type.Negative, amount = 0)).visualEffects(info).isEmpty())
+        assertTrue(filters(VideoFilter(Type.CubeLut)).visualEffects(info).isEmpty())
         assertTrue(VideoParams.Fade(VideoFade()).visualEffects(info).isEmpty())
     }
 
     @Test
     fun switchingFiltersAtPartialStrengthMatchesExportWithoutRebuildingThePreview() {
-        var params = VideoParams.Filters()
+        var params = filters(VideoFilter(Type.Sepia))
         val key = params.compositionKey
         val preview = params.previewEffects(info) {
-            VideoPreviewFrame(params, filterWeights = mapOf(params.filter to 1f))
+            VideoPreviewFrame(params)
         }.single() as RgbMatrix
 
-        Filter.entries.forEach { filter ->
-            params = params.copy(filter = filter, strength = 65)
+        Type.entries.filter { it.isMatrix }.forEach { filter ->
+            params = filters(filter.newFilter().copy(amount = 65))
             assertEquals(key, params.compositionKey)
             val export = params.visualEffects(info).single() as RgbMatrix
             assertArrayEquals(export.getMatrix(0, false), preview.getMatrix(0, false), 0.0001f)
+        }
+    }
+
+    @Test
+    fun theEntireChainSharesTheRangeAndDisabledLayersPassThrough() {
+        val negative = VideoFilter(Type.Negative)
+        val warm = VideoFilter(Type.Warm)
+        val hidden = Type.Grayscale.newFilter().copy(enabled = false)
+        var params = filters(negative, hidden, warm).copy(range = VideoRange(100, 600))
+        val export = params.visualEffects(info).map { it as TimestampWrapper }
+        assertEquals(2, export.size)
+        export.forEach {
+            assertEquals(100_000L, it.startTimeUs)
+            assertEquals(599_999L, it.endTimeUs)
+        }
+        var paused: Long? = null
+        val preview = params.previewEffects(info) { VideoPreviewFrame(params, paused) }.map { it as RgbMatrix }
+        fun check(timeUs: Long, active: Boolean) {
+            assertEquals(if (active) -1f else 1f, preview[0].getMatrix(timeUs, false)[0], 0f)
+            assertEquals(1f, preview[1].getMatrix(timeUs, false)[0], 0f)
+            assertEquals(if (active) ColorMatrices.WARM[0] else 1f, preview[2].getMatrix(timeUs, false)[0], 0f)
+        }
+        check(99_999, false)
+        check(100_000, true)
+        check(599_999, true)
+        check(600_000, false)
+        paused = 600
+        check(500_000, false)
+        params = params.copy(range = null)
+        check(500_000, true)
+        params = params.copy(range = VideoRange(601, 900))
+        check(500_000, false)
+        params = params.copy(range = VideoRange(600, 900))
+        check(500_000, true)
+    }
+
+    @Test
+    fun batchesDoNotCrossHistoryAnimationOrDedicatedEffects() {
+        val simple = List(4) { VideoFilter(Type.Brightness) }
+        assertEquals(3, VideoParams.Filters(simple.take(3)).visualEffects(info).size)
+        val lut = VideoParams.Filters.Lut("test", VideoParams.Filters.Lut.Table(2, IntArray(8)))
+        val boundaries = listOf(
+            VideoFilter(Type.Negative),
+            VideoFilter(Type.ToneCurves),
+            VideoFilter(Type.CubeLut, lut = lut),
+            VideoFilter(Type.ChromaKey),
+            Type.FilmGrain.newFilter(),
+            VideoFilter(Type.Waves),
+            VideoFilter(Type.Glow),
+            VideoFilter(Type.HighPass),
+            VideoFilter(Type.Unsharp),
+            VideoFilter(Type.Sketch),
+            Type.GaussianBlur.newFilter(),
+            Type.BilateralBlur.newFilter(),
+            Type.TiltShift.newFilter(),
+            Type.Dilation.newFilter(),
+            Type.Erode.newFilter(),
+            VideoFilter(Type.BoxBlur)
+        ) + Type.entries.filter { it.needsHistory }.map { VideoFilter(it) }
+        for (boundary in boundaries) {
+            val params = VideoParams.Filters(simple + boundary + simple)
+            assertEquals(boundary.type.name, 3, params.visualEffects(info).size)
+            assertEquals(boundary.type.name, 3, params.previewEffects(info) { VideoPreviewFrame(params) }.size)
         }
     }
 
@@ -93,37 +159,10 @@ class VideoEffectsInstrumentedTest {
 
     @Test
     fun blurEndsBeforeTheFirstUnselectedFrame() {
-        assertTrue(VideoParams.Blur().visualEffects(info).single() is GaussianBlur)
-        val params = VideoParams.Blur(range = VideoRange(200, 800))
+        val params = filters(Type.GaussianBlur.newFilter()).copy(range = VideoRange(200, 800))
         val blur = params.visualEffects(info).single() as TimestampWrapper
         assertEquals(200_000L, blur.startTimeUs)
         assertEquals(799_999L, blur.endTimeUs)
-    }
-
-    @Test
-    fun previewBlurSurvivesSeekingBackAndChangingTheRange() {
-        var params = VideoParams.Blur(radius = 4, range = VideoRange(200, 800))
-        val key = params.compositionKey
-        var pausedPositionMs: Long? = null
-        val effect = params.previewEffects(info) {
-            VideoPreviewFrame(params, pausedPositionMs)
-        }.single() as SeparableConvolution
-        val outside = effect.getConvolution(199_999)
-        val inside = GaussianBlur(4f).getConvolution(0)
-        assertEquals(1f, outside.width(), 0f)
-        assertEquals(inside, effect.getConvolution(799_999))
-        assertEquals(outside, effect.getConvolution(800_000))
-        assertEquals(inside, effect.getConvolution(200_000))
-
-        pausedPositionMs = 799
-        assertEquals(inside, effect.getConvolution(815_000))
-        pausedPositionMs = 801
-        assertEquals(outside, effect.getConvolution(780_000))
-        pausedPositionMs = null
-        params = params.copy(radius = 12, range = VideoRange(400, 900))
-        assertEquals(key, params.compositionKey)
-        assertEquals(outside, effect.getConvolution(200_000))
-        assertEquals(GaussianBlur(12f).getConvolution(0), effect.getConvolution(800_000))
     }
 
     @Test

@@ -36,10 +36,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -73,10 +75,11 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.shimmer
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.transparencyChecker
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters.Filter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolComponent
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.isActive
 import kotlin.math.roundToInt
 
@@ -110,11 +113,13 @@ internal fun VideoParams.createCompositionPlayer(): CompositionPlayer =
         .build()
 
 @Composable
-internal fun rememberVideoPlayback(component: BaseVideoToolComponent<*>): VideoPlayback? {
+internal fun rememberVideoPlayback(
+    component: BaseVideoToolComponent<*>,
+    params: VideoParams
+): Result<VideoPlayback>? {
     val info = component.info ?: return null
     val uri = component.selectedUri ?: return null
-    val params = component.params
-    if (!info.canPreview || params is VideoParams.FromAnimation) return null
+    if (!info.canPreview || !params.previewReady) return null
 
     val position = rememberSaveable(uri) { mutableLongStateOf(0L) }
     val clips = if (params is VideoParams.Sequence) {
@@ -123,78 +128,88 @@ internal fun rememberVideoPlayback(component: BaseVideoToolComponent<*>): VideoP
     } else null
 
     val multiVideo = params.multiVideo
-    val playback = remember(uri, clips, params.useComposition, multiVideo) {
-        val player = if (params.useComposition) {
-            params.createCompositionPlayer()
-        } else {
-            ExoPlayer.Builder(appContext, videoRenderers())
+    fun attach(player: Player) = VideoPlayback(
+        player = player,
+        component = component,
+        position = position,
+        info = info,
+        multiVideo = multiVideo
+    ).also(player::addListener)
+
+    val state = remember(uri, clips, params.useComposition) {
+        mutableStateOf<Result<VideoPlayback>?>(null)
+    }
+    DisposableEffect(state) {
+        if (!params.useComposition) {
+            val player = ExoPlayer.Builder(appContext, videoRenderers())
                 .setScrubbingModeParameters(
                     ScrubbingModeParameters.Builder()
                         .setDisabledTrackTypes(setOf(C.TRACK_TYPE_METADATA))
                         .build()
                 )
                 .build()
+            state.value = Result.success(attach(player))
         }
-        VideoPlayback(
-            player = player,
-            component = component,
-            position = position,
-            info = info,
-            multiVideo = multiVideo
-        )
-    }
-    val player = playback.player
-    DisposableEffect(playback) {
-        player.addListener(playback)
-        onDispose(playback::release)
+        onDispose { state.value?.getOrNull()?.release() }
     }
 
-    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
-        playback.player.pause()
-        playback.cancelRender()
-    }
-
-    LaunchedEffect(playback, component.isSaving) {
-        if (component.isSaving) playback.player.pause()
-    }
-
-    if (player is CompositionPlayer) {
+    if (params.useComposition) {
+        val active = state.value?.getOrNull()
         val frame by rememberUpdatedState(
             VideoPreviewFrame(
                 params = params,
-                pausedPositionMs = when (params) {
-                    is VideoParams.Blur, is VideoParams.Watermark ->
-                        if (playback.playing) null else playback.positionMs
-
-                    else -> null
-                },
-                filterWeights = if (params is VideoParams.Filters && !params.useLut) {
-                    Filter.entries.associateWith {
-                        (if (it == params.filter) 1f else 0f).animate()
-                    }
-                } else emptyMap()
+                pausedPositionMs = if (params.usesPlaybackPosition && active?.playing != true) {
+                    active?.positionMs ?: position.longValue
+                } else null
             )
         )
-        if (params is VideoParams.Visual || params is VideoParams.Resize ||
-            params is VideoParams.Watermark || params is VideoParams.Merge
-        ) {
-            LaunchedEffect(playback, frame) {
-                playback.redraw()
+        LaunchedEffect(active, multiVideo, params.compositionKey) {
+            if (active == null) return@LaunchedEffect
+            if (multiVideo) {
+                snapshotFlow { frame.params }.drop(1).collectLatest {
+                    delay(100)
+                    active.refreshMultiVideo()
+                }
+            } else {
+                snapshotFlow { frame }.drop(1).collectLatest { active.redraw() }
             }
         }
-        LaunchedEffect(playback, params.compositionKey, component.isImageLoading) {
+        LaunchedEffect(state, multiVideo, params.compositionKey, component.isImageLoading) {
             if (component.isImageLoading) return@LaunchedEffect
-            if (player.playbackState != Player.STATE_IDLE) delay(150)
+            if (active == null) state.value = null
+            else if (active.player.playbackState != Player.STATE_IDLE) delay(150)
             runSuspendCatching {
                 val composition = component.videoManager.preview(
                     uris = (clips ?: listOf(uri)).map { component.editingUri(it).toString() },
                     info = info,
                     frame = { frame }
                 )
+                val playback = active ?: attach(params.createCompositionPlayer()).also {
+                    state.value = Result.success(it)
+                }
                 playback.setComposition(composition)
-            }.onFailure(playback::onError)
+            }.onFailure { error ->
+                val playback = state.value?.getOrNull()
+                if (playback == null) {
+                    state.value = Result.failure(error)
+                    AppToastHost.showFailureToast(error)
+                } else playback.onError(error)
+            }
         }
-    } else {
+    }
+
+    val playback = state.value?.getOrNull() ?: return state.value
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
+        playback.pause()
+        playback.cancelRender()
+    }
+
+    LaunchedEffect(playback, component.isSaving) {
+        if (component.isSaving) playback.pause()
+    }
+
+    val player = playback.player
+    if (player is ExoPlayer) {
         LaunchedEffect(player, params as? VideoParams.Reverse) {
             playback.clearReverse()
             player.pause()
@@ -202,20 +217,13 @@ internal fun rememberVideoPlayback(component: BaseVideoToolComponent<*>): VideoP
             player.setMediaItem(MediaItem.fromUri(component.editingUri(uri)), playback.positionMs)
             player.prepare()
         }
-        val muted =
-            component.isMuted || params == VideoParams.Mute || params is VideoParams.ToAnimation
+        val muted = component.isMuted
         LaunchedEffect(player, muted) {
             player.volume = if (muted) 0f else 1f
         }
-        if (params is VideoParams.Speed) {
-            LaunchedEffect(player, params) {
-                playback.updateTime(playback.positionMs)
-            }
-        }
-        if (params is VideoParams.ExtractAudio) {
-            LaunchedEffect(player, params.track) {
-                playback.selectAudioTrack()
-            }
+        LaunchedEffect(player, params) {
+            if (params is VideoParams.Speed) playback.updateTime(playback.positionMs)
+            playback.selectTracks()
         }
     }
 
@@ -244,7 +252,7 @@ internal fun rememberVideoPlayback(component: BaseVideoToolComponent<*>): VideoP
             delay(33)
         }
     }
-    return playback
+    return state.value
 }
 
 @Composable

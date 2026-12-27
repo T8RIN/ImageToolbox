@@ -27,6 +27,7 @@ import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoTransition
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoSequenceComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.VideoToolManager
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.audio.loadAudio
@@ -47,15 +48,7 @@ class MergeVideoToolComponent @AssistedInject internal constructor(
     screen = screen,
     initialUris = screen.uris,
     initialParams = VideoParams.Merge(),
-    withClips = { clips ->
-        val duration = clips.sumOf { it.durationMs }
-        copy(
-            clips = clips,
-            soundtrack = soundtrack.copy(
-                offsetMs = soundtrack.offsetMs.coerceAtMost((duration - 1).coerceAtLeast(0))
-            )
-        )
-    },
+    withClips = VideoParams.Merge::withClips,
     componentContext = componentContext,
     onGoBack = onGoBack,
     onNavigate = onNavigate,
@@ -73,8 +66,19 @@ class MergeVideoToolComponent @AssistedInject internal constructor(
         get() = params.soundtrack.audio == null && (params.mute || params.clips.none { it.hasAudio })
 
     override fun setUris(files: List<Uri>) {
+        val previous = params
         super.setUris(files)
+        if (uris.isNotEmpty() && previous.overrides.size != params.overrides.size) {
+            updateParams(params)
+        }
         if (params.soundtrack.audio == null) _filename.value = null
+    }
+
+    fun updateTransition(
+        after: String,
+        transform: VideoTransition.() -> VideoTransition
+    ) {
+        updateParams(params.withTransition(after = after, transform = transform))
     }
 
     fun selectAudio(uri: Uri) = loadExtra {

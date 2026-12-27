@@ -17,7 +17,6 @@
 
 package com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters
 
-import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import android.graphics.Bitmap
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
@@ -42,11 +41,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.FilterSelectionItem
 import com.t8rin.imagetoolbox.core.resources.Icons
@@ -73,8 +74,62 @@ internal fun FavoritesContent(
 ) {
     val onRequestFilterMapping = component::filterToTransformation
 
+    FavoriteFiltersList(
+        filters = favoriteFilters,
+        itemKey = { it.hashCode() },
+        onReorder = component::reorderFavoriteFilters
+    ) { filter, shape, modifier ->
+        FilterSelectionItem(
+            filter = filter,
+            isFavoritePage = true,
+            canOpenPreview = previewBitmap != null,
+            showPreviewImage = showPreviewImages,
+            isInFavorite = filter.serializationKey in favoriteFilterKeys,
+            onLongClick = null,
+            onOpenPreview = {
+                component.setPreviewData(filter)
+            },
+            onClick = { custom ->
+                onVisibleChange(false)
+                if (custom != null) {
+                    onFilterPickedWithParams(custom)
+                } else {
+                    onFilterPicked(filter)
+                }
+            },
+            onRequestFilterMapping = onRequestFilterMapping,
+            shape = shape,
+            onToggleFavorite = {
+                component.toggleFavorite(filter)
+            },
+            modifier = modifier,
+            cubeLutRemoteResources = if (filter is Filter.CubeLut) {
+                component.cubeLutRemoteResources
+            } else null,
+            cubeLutDownloadProgress = if (filter is Filter.CubeLut) {
+                component.cubeLutDownloadProgress
+            } else null,
+            onCubeLutDownloadRequest = { forceUpdate, downloadOnlyNewData ->
+                component.updateCubeLuts(
+                    startDownloadIfNeeded = true,
+                    forceUpdate = forceUpdate,
+                    onFailure = AppToastHost::showFailureToast,
+                    downloadOnlyNewData = downloadOnlyNewData
+                )
+            }
+        )
+    }
+}
+
+@Composable
+fun <T : UiFilter<*>> FavoriteFiltersList(
+    filters: List<T>,
+    onReorder: (List<T>) -> Unit,
+    itemKey: (T) -> Any = { it.serializationKey },
+    filterItem: @Composable (T, Shape, Modifier) -> Unit
+) {
     AnimatedContent(
-        targetState = favoriteFilters.isEmpty(),
+        targetState = filters.isEmpty(),
         modifier = Modifier.fillMaxSize()
     ) { noFav ->
         if (noFav) {
@@ -109,7 +164,7 @@ internal fun FavoritesContent(
             }
         } else {
             val data = remember {
-                mutableStateOf(favoriteFilters)
+                mutableStateOf(filters)
             }
             val haptics = LocalHapticFeedback.current
             val listState = rememberLazyListState()
@@ -122,9 +177,9 @@ internal fun FavoritesContent(
                     }
                 }
             )
-            LaunchedEffect(favoriteFilters) {
-                if (data.value.size != favoriteFilters.size) {
-                    data.value = favoriteFilters
+            LaunchedEffect(filters) {
+                if (data.value.size != filters.size) {
+                    data.value = filters
                 }
             }
             LazyColumn(
@@ -139,67 +194,21 @@ internal fun FavoritesContent(
             ) {
                 itemsIndexed(
                     items = data.value,
-                    key = { _, f -> f.hashCode() }
+                    key = { _, filter -> itemKey(filter) }
                 ) { index, filter ->
                     ReorderableItem(
                         state = state,
-                        key = filter.hashCode()
+                        key = itemKey(filter)
                     ) { isDragging ->
-                        FilterSelectionItem(
-                            filter = filter,
-                            isFavoritePage = true,
-                            canOpenPreview = previewBitmap != null,
-                            showPreviewImage = showPreviewImages,
-                            isInFavorite = filter.serializationKey in favoriteFilterKeys,
-                            onLongClick = null,
-                            onOpenPreview = {
-                                component.setPreviewData(filter)
-                            },
-                            onClick = { custom ->
-                                onVisibleChange(false)
-                                if (custom != null) {
-                                    onFilterPickedWithParams(custom)
-                                } else {
-                                    onFilterPicked(filter)
-                                }
-                            },
-                            onRequestFilterMapping = onRequestFilterMapping,
-                            shape = ShapeDefaults.byIndex(
-                                index = index,
-                                size = favoriteFilters.size
-                            ),
-                            onToggleFavorite = {
-                                component.toggleFavorite(filter)
-                            },
-                            modifier = Modifier
+                        filterItem(
+                            filter,
+                            ShapeDefaults.byIndex(index = index, size = data.value.size),
+                            Modifier
                                 .longPressDraggableHandle(
-                                    onDragStarted = {
-                                        haptics.longPress()
-                                    },
-                                    onDragStopped = {
-                                        component.reorderFavoriteFilters(data.value)
-                                    }
+                                    onDragStarted = { haptics.longPress() },
+                                    onDragStopped = { onReorder(data.value) }
                                 )
-                                .scale(
-                                    animateFloatAsState(
-                                        if (isDragging) 1.05f
-                                        else 1f
-                                    ).value
-                                ),
-                            cubeLutRemoteResources = if (filter is Filter.CubeLut) {
-                                component.cubeLutRemoteResources
-                            } else null,
-                            cubeLutDownloadProgress = if (filter is Filter.CubeLut) {
-                                component.cubeLutDownloadProgress
-                            } else null,
-                            onCubeLutDownloadRequest = { forceUpdate, downloadOnlyNewData ->
-                                component.updateCubeLuts(
-                                    startDownloadIfNeeded = true,
-                                    forceUpdate = forceUpdate,
-                                    onFailure = AppToastHost::showFailureToast,
-                                    downloadOnlyNewData = downloadOnlyNewData
-                                )
-                            }
+                                .scale(animateFloatAsState(if (isDragging) 1.05f else 1f).value)
                         )
                     }
                 }

@@ -21,7 +21,9 @@ import android.graphics.Bitmap
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.transformer.Composition
+import com.t8rin.imagetoolbox.feature.video_tools.data.AndroidVideoFilterProvider
 import com.t8rin.imagetoolbox.feature.video_tools.data.AndroidVideoManager
+import com.t8rin.imagetoolbox.feature.video_tools.domain.VideoFilterProvider
 import com.t8rin.imagetoolbox.feature.video_tools.domain.VideoManager
 import dagger.Binds
 import dagger.Module
@@ -34,6 +36,11 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 internal interface VideoToolsModule {
+
+    @Binds
+    fun provideVideoFilterProvider(
+        provider: AndroidVideoFilterProvider
+    ): VideoFilterProvider<Bitmap>
 
     @Singleton
     @Binds

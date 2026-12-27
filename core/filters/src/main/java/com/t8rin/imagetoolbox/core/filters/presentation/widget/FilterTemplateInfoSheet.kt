@@ -51,7 +51,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -61,6 +60,7 @@ import coil3.request.ImageRequest
 import coil3.request.error
 import coil3.request.transformations
 import coil3.transform.Transformation
+import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.toUiFilter
@@ -111,6 +111,53 @@ internal fun FilterTemplateInfoSheet(
     onRequestFilterMapping: (UiFilter<*>) -> Transformation,
     onTemplateUpdated: (TemplateFilter) -> Unit = {}
 ) {
+    var showEditTemplateSheet by rememberSaveable(visible) {
+        mutableStateOf(false)
+    }
+
+    FilterTemplateInfoSheetContent(
+        visible = visible,
+        onDismiss = onDismiss,
+        templateFilter = templateFilter,
+        onShareImage = onShareImage,
+        onSaveImage = onSaveImage,
+        onSaveFile = onSaveFile,
+        onConvertTemplateFilterToString = onConvertTemplateFilterToString,
+        onRemoveTemplateFilter = onRemoveTemplateFilter,
+        onShareFile = onShareFile,
+        onRequestTemplateFilename = onRequestTemplateFilename,
+        onRequestFilterMapping = onRequestFilterMapping,
+        onEdit = { showEditTemplateSheet = true },
+        editSheet = {
+            FilterTemplateCreationSheet(
+                visible = showEditTemplateSheet,
+                onDismiss = { showEditTemplateSheet = false },
+                initialTemplateFilter = templateFilter,
+                onSave = onTemplateUpdated,
+                component = component
+            )
+        }
+    )
+}
+
+@Composable
+fun FilterTemplateInfoSheetContent(
+    visible: Boolean,
+    onDismiss: (Boolean) -> Unit,
+    templateFilter: TemplateFilter,
+    onShareImage: (Bitmap) -> Unit,
+    onSaveImage: (Bitmap) -> Unit,
+    onSaveFile: (fileUri: Uri, content: String) -> Unit,
+    onConvertTemplateFilterToString: suspend (TemplateFilter) -> String?,
+    onRemoveTemplateFilter: (TemplateFilter) -> Unit,
+    onShareFile: (content: String) -> Unit,
+    onRequestTemplateFilename: () -> String,
+    onRequestFilterMapping: (UiFilter<*>) -> Transformation,
+    onEdit: () -> Unit,
+    canShare: Boolean = true,
+    fileMimeType: MimeType.Single = MimeType.All,
+    editSheet: (@Composable () -> Unit)? = null
+) {
     EnhancedModalBottomSheet(
         visible = visible,
         onDismiss = onDismiss,
@@ -131,11 +178,11 @@ internal fun FilterTemplateInfoSheet(
             )
         }
     ) {
-        var filterContent by rememberSaveable(templateFilter) {
-            mutableStateOf("")
+        var filterContent by rememberSaveable(templateFilter, canShare) {
+            mutableStateOf(if (canShare) "" else null)
         }
-        LaunchedEffect(templateFilter) {
-            filterContent = onConvertTemplateFilterToString(templateFilter)
+        LaunchedEffect(templateFilter, canShare) {
+            if (canShare) filterContent = onConvertTemplateFilterToString(templateFilter)
         }
 
         var showShareDialog by rememberSaveable {
@@ -146,10 +193,7 @@ internal fun FilterTemplateInfoSheet(
             mutableStateOf(false)
         }
 
-        var showEditTemplateSheet by rememberSaveable {
-            mutableStateOf(false)
-        }
-
+        val qrContent = filterContent
         val scope = rememberCoroutineScope()
         val captureController = rememberCaptureController()
 
@@ -162,7 +206,7 @@ internal fun FilterTemplateInfoSheet(
         ) {
             item {
                 Column(Modifier.capturable(captureController)) {
-                    Spacer(modifier = Modifier.height(32.dp))
+                    if (qrContent != null) Spacer(modifier = Modifier.height(32.dp))
                     BoxWithConstraints(
                         modifier = Modifier
                             .background(
@@ -175,13 +219,23 @@ internal fun FilterTemplateInfoSheet(
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            QrCode(
-                                content = filterContent,
-                                qrParams = QrCodeParams(),
-                                modifier = Modifier
-                                    .padding(top = 36.dp, bottom = 16.dp)
-                                    .size(targetSize)
-                            )
+                            if (qrContent != null) {
+                                QrCode(
+                                    content = qrContent,
+                                    qrParams = QrCodeParams(),
+                                    modifier = Modifier
+                                        .padding(top = 36.dp, bottom = 16.dp)
+                                        .size(targetSize)
+                                )
+                            } else {
+                                TemplateFilterPreviewItem(
+                                    modifier = Modifier
+                                        .padding(bottom = 16.dp)
+                                        .size(targetSize),
+                                    templateFilter = templateFilter,
+                                    onRequestFilterMapping = onRequestFilterMapping
+                                )
+                            }
 
                             Text(
                                 text = templateFilter.name,
@@ -191,14 +245,16 @@ internal fun FilterTemplateInfoSheet(
                             )
                         }
 
-                        TemplateFilterPreviewItem(
-                            modifier = Modifier
-                                .align(Alignment.TopCenter)
-                                .offset(y = (-48).dp)
-                                .size(64.dp),
-                            templateFilter = templateFilter,
-                            onRequestFilterMapping = onRequestFilterMapping
-                        )
+                        if (qrContent != null) {
+                            TemplateFilterPreviewItem(
+                                modifier = Modifier
+                                    .align(Alignment.TopCenter)
+                                    .offset(y = (-48).dp)
+                                    .size(64.dp),
+                                templateFilter = templateFilter,
+                                onRequestFilterMapping = onRequestFilterMapping
+                            )
+                        }
                     }
                 }
 
@@ -215,14 +271,16 @@ internal fun FilterTemplateInfoSheet(
                             contentDescription = stringResource(R.string.delete)
                         )
                     }
-                    EnhancedButton(
-                        onClick = { showShareDialog = true },
-                        modifier = Modifier.fillMaxWidth(0.75f)
-                    ) {
-                        Text(stringResource(R.string.share))
+                    if (canShare) {
+                        EnhancedButton(
+                            onClick = { showShareDialog = true },
+                            modifier = Modifier.fillMaxWidth(0.75f)
+                        ) {
+                            Text(stringResource(R.string.share))
+                        }
                     }
                     EnhancedIconButton(
-                        onClick = { showEditTemplateSheet = true },
+                        onClick = onEdit,
                         containerColor = MaterialTheme.colorScheme.secondary
                     ) {
                         Icon(
@@ -287,14 +345,15 @@ internal fun FilterTemplateInfoSheet(
         )
 
         val saveLauncher = rememberFileCreator(
+            mimeType = fileMimeType,
             onSuccess = { uri ->
                 showShareDialog = false
-                onSaveFile(uri, filterContent)
+                onSaveFile(uri, filterContent.orEmpty())
             }
         )
 
         EnhancedAlertDialog(
-            visible = showShareDialog,
+            visible = canShare && showShareDialog,
             onDismissRequest = { showShareDialog = false },
             confirmButton = {
                 EnhancedButton(
@@ -318,49 +377,43 @@ internal fun FilterTemplateInfoSheet(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    PreferenceItem(
-                        title = stringResource(R.string.as_qr_code),
-                        shape = ShapeDefaults.top,
-                        startIcon = Icons.Outlined.QrCode,
-                        onClick = {
-                            showShareDialog = false
-                            scope.launch {
-                                captureController.captureAsync()
-                                    .await()
-                                    .asAndroidBitmap()
-                                    .let(onShareImage)
-                            }
-                        },
-                        titleFontStyle = PreferenceItemDefaults.TitleFontStyleCentered
-                    )
-                    Spacer(Modifier.height(4.dp))
+                    if (qrContent != null) {
+                        PreferenceItem(
+                            title = stringResource(R.string.as_qr_code),
+                            shape = ShapeDefaults.top,
+                            startIcon = Icons.Outlined.QrCode,
+                            onClick = {
+                                showShareDialog = false
+                                scope.launch { onShareImage(captureController.bitmap()) }
+                            },
+                            titleFontStyle = PreferenceItemDefaults.TitleFontStyleCentered
+                        )
+                        Spacer(Modifier.height(4.dp))
+                    }
                     PreferenceItem(
                         title = stringResource(R.string.as_file),
-                        shape = ShapeDefaults.center,
+                        shape = if (qrContent == null) ShapeDefaults.top else ShapeDefaults.center,
                         startIcon = Icons.Rounded.FilePresent,
                         onClick = {
                             showShareDialog = false
-                            onShareFile(filterContent)
+                            onShareFile(filterContent.orEmpty())
                         },
                         titleFontStyle = PreferenceItemDefaults.TitleFontStyleCentered
                     )
                     Spacer(Modifier.height(4.dp))
-                    PreferenceItem(
-                        title = stringResource(R.string.save_as_qr_code_image),
-                        shape = ShapeDefaults.center,
-                        startIcon = Icons.Rounded.QrCode2,
-                        onClick = {
-                            showShareDialog = false
-                            scope.launch {
-                                captureController.captureAsync()
-                                    .await()
-                                    .asAndroidBitmap()
-                                    .let(onSaveImage)
-                            }
-                        },
-                        titleFontStyle = PreferenceItemDefaults.TitleFontStyleCentered
-                    )
-                    Spacer(Modifier.height(4.dp))
+                    if (qrContent != null) {
+                        PreferenceItem(
+                            title = stringResource(R.string.save_as_qr_code_image),
+                            shape = ShapeDefaults.center,
+                            startIcon = Icons.Rounded.QrCode2,
+                            onClick = {
+                                showShareDialog = false
+                                scope.launch { onSaveImage(captureController.bitmap()) }
+                            },
+                            titleFontStyle = PreferenceItemDefaults.TitleFontStyleCentered
+                        )
+                        Spacer(Modifier.height(4.dp))
+                    }
                     PreferenceItem(
                         title = stringResource(R.string.save_as_file),
                         shape = ShapeDefaults.bottom,
@@ -374,13 +427,7 @@ internal fun FilterTemplateInfoSheet(
             }
         )
 
-        FilterTemplateCreationSheet(
-            visible = showEditTemplateSheet,
-            onDismiss = { showEditTemplateSheet = false },
-            initialTemplateFilter = templateFilter,
-            onSave = onTemplateUpdated,
-            component = component
-        )
+        editSheet?.invoke()
     }
 }
 

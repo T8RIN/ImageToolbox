@@ -18,6 +18,7 @@
 package com.t8rin.imagetoolbox.feature.video_tools.data
 
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.media.MediaCodec
 import android.media.MediaExtractor
@@ -32,26 +33,33 @@ import androidx.core.net.toUri
 import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.util.UnstableApi
+import com.t8rin.exif.ExifInterface
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.model.MarkupLayerOutline
+import com.t8rin.imagetoolbox.feature.video_tools.data.audio.analyzeAudio
 import com.t8rin.imagetoolbox.feature.video_tools.data.audio.audioDuration
 import com.t8rin.imagetoolbox.feature.video_tools.data.audio.audioEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.codec.MediaDecoder
 import com.t8rin.imagetoolbox.feature.video_tools.data.codec.decodePcm
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.readCubeLut
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.stabilization
 import com.t8rin.imagetoolbox.feature.video_tools.data.export.VideoExporter
+import com.t8rin.imagetoolbox.feature.video_tools.data.export.createMotionPhoto
 import com.t8rin.imagetoolbox.feature.video_tools.data.export.fromAnimation
 import com.t8rin.imagetoolbox.feature.video_tools.data.frames.animationInfo
+import com.t8rin.imagetoolbox.feature.video_tools.data.input.cameraPath
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.copyPart
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.extractMotionVideo
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.videoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.AudioFormat
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.CameraPath
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.Mp4Mode
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoBitrateMode
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoCodec
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoExportParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFade
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
@@ -60,15 +68,20 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoScale
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoSplitMode
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.output
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.ranges
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.components.model.newFilter
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkApplier
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkParams
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkingType
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import oupson.apng.encoder.ApngEncoder
@@ -114,6 +127,263 @@ class VideoExporterInstrumentedTest {
     }
 
     @Test
+    fun cancellingAfterWritingAPreviewRemovesTheTemporaryDirectory() = runBlocking(Dispatchers.IO) {
+        lateinit var directory: File
+        val job = launch(Dispatchers.Default) {
+            cacheVideoPreview(Dispatchers.IO) { folder ->
+                directory = folder
+                File(folder, "frame.png").writeBytes(byteArrayOf(1, 2))
+                cancel()
+            }
+            fail("Cancelled preview returned a file")
+        }
+        job.join()
+        assertTrue(job.isCancelled)
+        assertTrue(!directory.exists())
+    }
+
+    @Test
+    fun createdMotionPhotoRoundTripsThroughExtractor() = runBlocking(Dispatchers.IO) {
+        val source = input()
+        val video = source.toFile()
+        val motion = createFile("jpg")
+        exporter.createMotionPhoto(
+            input = source,
+            info = source.videoInfo().copy(sizeBytes = video.length()),
+            cover = createBitmap(160, 120).apply { eraseColor(Color.MAGENTA) },
+            positionMs = 750,
+            output = motion,
+            onProgress = {}
+        )
+        val clip = createFile("mp4")
+        val parts = motion.toUri().extractMotionVideo(clip)
+        assertEquals(video.length(), parts.videoSize)
+        assertEquals(parts.photoSize, parts.videoStart)
+        assertTrue(clip.readBytes().contentEquals(video.readBytes()))
+        val bitmap = BitmapFactory.decodeFile(motion.path)
+        assertEquals(160, bitmap.width)
+        assertTrue(Color.blue(bitmap.getPixel(50, 50)) > 230)
+        assertTrue(Color.red(bitmap.getPixel(50, 50)) > 230)
+    }
+
+    @Test
+    fun motionPhotoUsesTheFrameAtItsPresentationTimestamp() = runBlocking(Dispatchers.IO) {
+        val video = context.createTestVideo(withAudio = false) { frame, _, _ ->
+            if (frame == 12) 224 else 24
+        }.also(files::add)
+        val motion = createFile("jpg")
+        exporter.createMotionPhoto(
+            input = video.toUri(),
+            info = video.toUri().videoInfo().copy(sizeBytes = video.length()),
+            cover = null,
+            positionMs = 1200,
+            output = motion,
+            onProgress = {}
+        )
+        val bitmap = BitmapFactory.decodeFile(motion.path)
+        assertEquals(320, bitmap.width)
+        assertEquals(240, bitmap.height)
+        assertTrue(Color.red(bitmap.getPixel(160, 120)) > 200)
+        val xmp = requireNotNull(ExifInterface(motion).getAttribute(ExifInterface.TAG_XMP))
+        assertTrue(xmp.contains("MotionPhotoPresentationTimestampUs=\"1200000\""))
+        val clip = createFile("mp4")
+        motion.toUri().extractMotionVideo(clip)
+        assertTrue(clip.readBytes().contentEquals(video.readBytes()))
+    }
+
+    @Test
+    fun stabilizationRequiresCameraMotionBeforePreviewAndExport() {
+        val params = VideoParams.Stabilizer()
+        assertFalse(params.previewReady)
+        assertThrows(IllegalArgumentException::class.java) {
+            runBlocking(Dispatchers.IO) {
+                val source = input()
+                exporter.buildComposition(listOf(source), params, source.videoInfo())
+            }
+        }
+    }
+
+    @Test
+    fun stabilizationReducesHorizontalCameraShake() = runBlocking(Dispatchers.IO) {
+        val source = context.createTestVideo(withAudio = false) { frame, x, y ->
+            val column = x - if (frame % 2 == 0) 0 else 6
+            if ((column / 32 + y / 24) % 2 == 0) 30 else 210
+        }.also(files::add).toUri()
+        val path = source.cameraPath {}
+        assertEquals(0, path.samples.last().scene)
+        val offset = path.samples[5].x - path.samples[4].x
+        assertEquals(6f, offset * 320, 1f)
+        val output = export(
+            input = source,
+            params = VideoParams.Stabilizer(path = path, strength = 100, autoCrop = false)
+        )
+        val stabilized = output.cameraPath {}
+        val remaining = stabilized.samples.zipWithNext { a, b -> abs(a.x - b.x) * 320 }
+        assertEquals(0, stabilized.samples.last().scene)
+        assertTrue("Jitter $remaining", remaining.average() < 2.0)
+    }
+
+    @Test
+    fun stabilizationKeepsSteadyPansIndependentAcrossACut() = runBlocking(Dispatchers.IO) {
+        val source = context.createTestVideo(withAudio = false) { frame, x, y ->
+            val offset = if (frame < 9) frame * 2 else (19 - frame) * 2
+            when {
+                frame in 9..10 -> 128
+                ((x + 32 - offset) / 32 + y / 24) % 2 == 0 -> 30
+                else -> 210
+            }
+        }.also(files::add).toUri()
+        val path = source.cameraPath {}
+        val samples = path.samples
+        assertTrue(samples[8].scene != samples[11].scene)
+        assertEquals(16f, (samples[8].x - samples.first().x) * 320, 1f)
+        assertEquals(-16f, (samples.last().x - samples[11].x) * 320, 1f)
+        val corrections = path.smooth(windowMs = 1_000, aspect = 320f / 240)
+        for (sample in corrections.samples) {
+            assertEquals(0f, sample.x * 320, 0.5f)
+            assertEquals(0f, sample.y * 240, 0.5f)
+        }
+    }
+
+    @OptIn(UnstableApi::class)
+    @Test
+    fun stabilizationPreviewMatchesExportAndKeepsAllCornersCovered() = runBlocking(Dispatchers.IO) {
+        val source = context.createTestVideo { _, _, _ -> 195 }.also(files::add).toUri()
+        val path = CameraPath(
+            List(20) { index ->
+                val shake = if (index % 2 == 0) -1f else 1f
+                CameraPath.Sample(
+                    timeUs = index * 100_000L,
+                    x = shake * if (index == 8) 0.3f else 0.06f,
+                    y = -shake * 0.04f,
+                    angle = shake * 0.08f,
+                    scene = if (index < 11) 0 else 1
+                )
+            }
+        )
+        val info = source.videoInfo()
+        val params = VideoParams.Stabilizer(path = path, strength = 100)
+        var live = params.copy(strength = 0)
+        val preview = path.stabilization(params, info, preview = { VideoPreviewFrame(live) })
+        assertTrue(preview.getMatrix(800_000).isIdentity)
+        live = params
+        val exportEffect = path.stabilization(params, info, preview = null)
+        for (timeUs in listOf(800_000L, 1_100_000L, 350_000L)) {
+            val matrix = preview.getMatrix(timeUs)
+            assertTrue(!matrix.isIdentity)
+            assertEquals(exportEffect.getMatrix(timeUs), matrix)
+        }
+
+        val result = export(source, params)
+        assertEquals(1, result.videoInfo().audioTracks.size)
+        var count = 0
+        MediaDecoder(result, video = true).use { decoder ->
+            decoder.frames(0, 2_000_000) { image, timeUs ->
+                val plane = image.planes.first()
+                for (x in listOf(0, image.width - 1)) {
+                    for (y in listOf(0, image.height - 1)) {
+                        val offset = y * plane.rowStride + x * plane.pixelStride
+                        val luma = plane.buffer.get(offset).toInt() and 0xff
+                        assertTrue("Empty corner ($x, $y) at $timeUs", luma > 150)
+                    }
+                }
+                count++
+            }
+        }
+        assertEquals(20, count)
+    }
+
+    @Test
+    fun cancelledStabilizationCanRetryOnRotatedVariableRateVideo() = runBlocking(Dispatchers.IO) {
+        val source = context.createTestVideo(
+            withAudio = false,
+            rotation = 90,
+            variableFrameRate = true
+        ) { frame, x, y ->
+            val column = x - if (frame % 2 == 0) 0 else 6
+            if ((column / 32 + y / 24) % 2 == 0) 30 else 210
+        }.also(files::add).toUri()
+        val job = launch {
+            source.cameraPath { if (it >= 0.3f) cancel() }
+            fail("Cancelled camera analysis completed")
+        }
+        job.join()
+        assertTrue(job.isCancelled)
+        val path = source.cameraPath {}
+        assertEquals(20, path.samples.size)
+        val before = path.samples[4]
+        val after = path.samples[5]
+        assertEquals(125_000L, after.timeUs - before.timeUs)
+        assertEquals(0f, (after.x - before.x) * 240, 1f)
+        assertEquals(6f, (after.y - before.y) * 320, 1f)
+    }
+
+    private fun heatmapFilter(
+        sensitivity: Int = 55,
+        trailMs: Int = 400,
+        opacity: Int = 85
+    ) = VideoParams.Filters(
+        listOf(
+            VideoFilter(
+                type = VideoFilter.Type.MotionHeatmap,
+                heatmap = VideoFilter.Heatmap(sensitivity = sensitivity, trailMs = trailMs, opacity = opacity)
+            )
+        )
+    )
+
+    @Test
+    fun heatmapHistoryStartsAtTheSelectedIntervalAndStopsAtItsEnd() = runBlocking(Dispatchers.IO) {
+        val source = context.createTestVideo(withAudio = false) { frame, _, _ ->
+            if (frame % 2 == 0) 16 else 150
+        }.also(files::add).toUri()
+        val params = heatmapFilter(opacity = 100).copy(range = VideoRange(400, 1_000))
+        val output = export(source, params)
+        assertTrue(output.maxLuma(400) < 60)
+        assertTrue(output.maxLuma(600) > 180)
+        assertTrue(output.maxLuma(1000) < 60)
+    }
+
+    @Test
+    fun heatmapDetectsMotionOnOneFramePerSecondVideo() = runBlocking(Dispatchers.IO) {
+        val source = context.createTestVideo(
+            withAudio = false,
+            durationMs = 3000,
+            fps = 1
+        ) { frame, _, _ -> if (frame == 0) 200 else 16 }.also(files::add).toUri()
+        val output = export(source, heatmapFilter(trailMs = 0, opacity = 100))
+        assertTrue(output.maxLuma(1000) > source.maxLuma(1000) + 15)
+        assertTrue(abs(output.maxLuma(2000) - source.maxLuma(2000)) < 10)
+    }
+
+    @Test
+    fun heatmapTrailDisappearsAfterHighFrameRateMotionStops() = runBlocking(Dispatchers.IO) {
+        val source = context.createTestVideo(
+            withAudio = false,
+            fps = 60
+        ) { frame, _, _ -> if (frame == 0) 40 else 16 }.also(files::add).toUri()
+        val output = export(source, heatmapFilter(sensitivity = 100, trailMs = 300, opacity = 100))
+        assertTrue(output.maxLuma(100) > source.maxLuma(100) + 15)
+        assertTrue(abs(output.maxLuma(1800) - source.maxLuma(1800)) < 10)
+    }
+
+    @Test
+    fun motionEffectsKeepSizeTimingAndAudio() = runBlocking(Dispatchers.IO) {
+        val source = input()
+        val path = source.cameraPath {}
+        assertEquals(20, path.samples.size)
+        val stabilized = export(source, VideoParams.Stabilizer(path = path))
+        val heatmap = export(source, heatmapFilter(sensitivity = 100))
+        for (clip in listOf(stabilized, heatmap)) {
+            val info = clip.videoInfo()
+            info.checkSize(320, 240)
+            info.checkDuration(2_000)
+            assertEquals(1, info.audioTracks.size)
+        }
+        assertTrue(abs(stabilized.maxLuma(500) - source.maxLuma(500)) < 12)
+        assertTrue(abs(heatmap.maxLuma(500) - source.maxLuma(500)) > 5)
+    }
+
+    @Test
     fun motionPhotoKeepsBothOriginalPayloads() = runBlocking(Dispatchers.IO) {
         val video = input(withAudio = false).toFile().readBytes()
         val jpeg = ByteArrayOutputStream().use {
@@ -132,16 +402,12 @@ class VideoExporterInstrumentedTest {
         val header = byteArrayOf(-1, -31, (length shr 8).toByte(), length.toByte())
         val photo = jpeg.copyOfRange(0, 2) + header + xmp + jpeg.copyOfRange(2, jpeg.size)
         val motion = createFile("jpg").apply { writeBytes(photo + video) }.toUri()
-        val [clip, parts] = motion.extractMotionVideo()
-        try {
-            val still = createFile("jpg")
-            motion.copyPart(parts.photoStart, parts.photoSize, still)
-            assertTrue(still.readBytes().contentEquals(photo))
-            assertTrue(clip.readBytes().contentEquals(video))
-        } finally {
-            clip.delete()
-            clip.parentFile?.delete()
-        }
+        val clip = createFile("mp4")
+        val parts = motion.extractMotionVideo(clip)
+        val still = createFile("jpg")
+        motion.copyPart(parts.photoStart, parts.photoSize, still)
+        assertTrue(still.readBytes().contentEquals(photo))
+        assertTrue(clip.readBytes().contentEquals(video))
     }
 
     @Test
@@ -374,6 +640,8 @@ class VideoExporterInstrumentedTest {
             assertEquals(right, output.short.toInt())
         }
 
+        processor.queueInput(AudioProcessor.EMPTY_BUFFER)
+        assertEquals(0, processor.output.remaining())
         checkVolume(1f, 20_000, -20_000)
         checkVolume(3f, 32_767, -32_768)
         checkVolume(0f, 0, 0)
@@ -472,6 +740,40 @@ class VideoExporterInstrumentedTest {
         assertTrue(result.maxLuma(0) < 60)
         assertTrue(result.maxLuma(490) > 200)
         assertTrue(result.maxLuma(790) < 60)
+    }
+
+    @Test
+    fun cancelledAnalysisCanRestartOnAnotherTrack() = runBlocking(Dispatchers.IO) {
+        val source = input().withShortAudioTrack(keepOriginal = true)
+        val duration = source.videoInfo().durationMs
+        val job = launch {
+            source.analyzeAudio(duration, track = 0, visualize = true) {
+                if (it >= 0.25f) cancel()
+            }
+            fail("Cancelled analysis completed")
+        }
+        job.join()
+        assertTrue(job.isCancelled)
+        val analysis = source.analyzeAudio(duration, track = 1, visualize = true) {}
+        val tail = analysis.silence(-40, minimumMs = 500, paddingMs = 0).single()
+        assertTrue(tail.startMs in 850..1150)
+        assertEquals(duration, tail.endMs)
+    }
+
+    @Test
+    fun silenceUsesTheSelectedTrackAndRemovesTheQuietTail() = runBlocking(Dispatchers.IO) {
+        val input = input().withShortAudioTrack(keepOriginal = true)
+        val analysis = input.analyzeAudio(
+            durationMs = input.videoInfo().durationMs,
+            track = 1,
+            visualize = false,
+            onProgress = {}
+        )
+        val params = VideoParams.Silence(track = 1, paddingMs = 0, analysis = analysis)
+        assertTrue(params.removedMs in 850..1150)
+        val result = export(input, params)
+        result.videoInfo().checkDuration(1000)
+        assertTrue(result.leftChannelCrossings() in 240..340)
     }
 
     @Test
@@ -690,23 +992,62 @@ class VideoExporterInstrumentedTest {
         val adjust = VideoParams.Adjust(brightness = 80, saturation = -20, blue = 10)
         assertTrue(export(source, adjust).maxLuma(0) > 150)
 
-        val negative = VideoParams.Filters(VideoParams.Filters.Filter.Negative)
+        val negative = VideoParams.Filters(listOf(VideoFilter(VideoFilter.Type.Negative)))
         val filtered = export(source, negative)
         assertTrue(filtered.maxLuma(0) > 200)
         assertTrue(filtered.maxLuma(1_800) < 120)
 
         val file = createFile("cube")
         file.writeText("LUT_3D_SIZE 2\n" + "1 1 1\n".repeat(8))
-        val lut = negative.copy(
-            useLut = true,
+        val layer = VideoFilter(
+            type = VideoFilter.Type.CubeLut,
             lut = VideoParams.Filters.Lut(
                 path = file.toUri().toString(),
                 table = file.bufferedReader().use { it.readCubeLut() }
             )
         )
+        val lut = VideoParams.Filters(listOf(layer))
         assertTrue(export(source, lut).maxLuma(1_800) > 210)
-        assertTrue(export(source, lut.copy(useLut = false)).maxLuma(1_800) < 120)
-        assertTrue(export(source, lut.copy(strength = 0)).maxLuma(0) < 60)
+        val disabled = negative.copy(layers = negative.layers + layer.copy(enabled = false))
+        assertTrue(export(source, disabled).maxLuma(1_800) < 120)
+        val noEffect = VideoParams.Filters(listOf(layer.copy(amount = 0)))
+        assertTrue(export(source, noEffect).maxLuma(0) < 60)
+        val chain = VideoParams.Filters(
+            layers = listOf(
+                VideoFilter(VideoFilter.Type.Denoise),
+                layer,
+                VideoFilter(VideoFilter.Type.Brightness, amount = 10)
+            ),
+            range = VideoRange(400, 1_000)
+        )
+        val output = export(source, chain)
+        assertTrue(abs(output.maxLuma(0) - source.maxLuma(0)) < 10)
+        assertTrue(output.maxLuma(400) > 210)
+        assertTrue(output.maxLuma(500) > 210)
+        assertTrue(output.maxLuma(900) > 210)
+        assertTrue(abs(output.maxLuma(1_000) - source.maxLuma(1_000)) < 10)
+        assertEquals(1, output.videoInfo().audioTracks.size)
+    }
+
+    @Test
+    fun timedCurvesRespectLayerOrderAndTheSourceTrack() = runBlocking(Dispatchers.IO) {
+        val source = input()
+        val curves = VideoFilter(
+            type = VideoFilter.Type.ToneCurves,
+            controlPoints = listOf(listOf(0f, 1f, 1f, 1f))
+        )
+        val params = VideoParams.Filters(
+            layers = listOf(curves, VideoFilter(VideoFilter.Type.Negative)),
+            range = VideoRange(400, 1_000)
+        )
+        val output = export(source, params)
+        assertTrue(abs(output.maxLuma(0) - source.maxLuma(0)) < 10)
+        assertTrue(output.maxLuma(400) < 40)
+        assertTrue(output.maxLuma(500) < 40)
+        assertTrue(output.maxLuma(900) < 40)
+        assertTrue(abs(output.maxLuma(1_000) - source.maxLuma(1_000)) < 10)
+        assertTrue(output.maxLuma(1_200) > 75)
+        assertEquals(1, output.videoInfo().audioTracks.size)
     }
 
     @Test
@@ -724,7 +1065,10 @@ class VideoExporterInstrumentedTest {
         val crop = export(source, resize.copy(mode = VideoScale.Crop))
         crop.videoInfo().checkSize(192, 192)
 
-        val blur = VideoParams.Blur(range = VideoRange(300, 1_200))
+        val blur = VideoParams.Filters(
+            layers = listOf(VideoFilter.Type.GaussianBlur.newFilter()),
+            range = VideoRange(300, 1_200)
+        )
         val info = export(source, blur).videoInfo()
         info.checkSize(320, 240)
         info.checkDuration(2_000)

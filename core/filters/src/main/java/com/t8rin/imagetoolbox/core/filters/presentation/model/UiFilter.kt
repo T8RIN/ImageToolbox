@@ -113,6 +113,11 @@ abstract class UiFilter<T : Any> protected constructor(
         fun filters(canAddTemplates: Boolean) =
             if (canAddTemplates) filters else filtersForTemplateCreation
 
+        abstract class Custom(
+            icon: ImageVector,
+            title: Int
+        ) : Group(icon = icon, title = title)
+
         data object Template : Group(
             icon = Icons.Rounded.Extension,
             title = R.string.template,

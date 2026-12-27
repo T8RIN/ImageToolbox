@@ -15,7 +15,7 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
-package com.t8rin.imagetoolbox.feature.ai_tools.presentation.components
+package com.t8rin.imagetoolbox.core.ui.widget.controls.selection
 
 import android.net.Uri
 import androidx.compose.foundation.LocalIndication
@@ -35,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.icons.Delete
-import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ImageSelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
@@ -43,17 +42,18 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.shapeByInteraction
 import com.t8rin.imagetoolbox.core.ui.widget.other.BoxAnimatedVisibility
 
 @Composable
-internal fun OptionalImageSelector(
+fun OptionalImageSelector(
     value: Uri?,
     onValueChange: (Uri?) -> Unit,
     title: String,
-    subtitle: String
+    subtitle: String,
+    defaultImage: Any? = null
 ) {
     Row(
         modifier = Modifier.height(intrinsicSize = IntrinsicSize.Max)
     ) {
         ImageSelector(
-            value = value,
+            value = value ?: defaultImage,
             onValueChange = onValueChange,
             title = title,
             subtitle = subtitle,

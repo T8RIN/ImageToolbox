@@ -2072,15 +2072,19 @@ or click one of the badges below.
   - Animation to Video
   - Adjust Video
   - Video Filters
-  - Blur Video
-  - Video Fade
   - Adjust Audio
   - Audio to Video
   - Video Overlay
   - Video Collage
   - Motion Photo Extractor
+  - Video Fade
   - Freeze Frame
   - Extract Subtitles
+  - Video Framing
+  - Silence Remover
+  - Audio Visualizer
+  - Motion Photo Creator
+  - Video Stabilizer
 - Additional Features
     - Base64 Decode/Encode
     - Rotating

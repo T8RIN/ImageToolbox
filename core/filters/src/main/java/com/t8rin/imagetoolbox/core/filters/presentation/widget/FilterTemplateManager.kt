@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.core.filters.presentation.widget
 
+import android.net.Uri
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandHorizontally
@@ -61,9 +62,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.transform.Transformation
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
+import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.widget.addFilters.AddFiltersSheetComponent
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
@@ -106,11 +109,76 @@ fun FilterTemplateManager(
     component.AttachLifecycle()
 
     val templates by component.templatesFlow.collectAsStateWithLifecycle()
-    val isLoading = component.isTemplatesLoading
-    val isPortrait by isPortraitOrientationAsState()
-    var selectedTemplates by remember { mutableStateOf(setOf<TemplateFilter>()) }
     var infoTemplate by remember { mutableStateOf<TemplateFilter?>(null) }
     var showCreationSheet by remember { mutableStateOf(false) }
+
+    FilterTemplateManagerContent(
+        templates = templates,
+        isLoading = component.isTemplatesLoading,
+        onGoBack = onGoBack,
+        onCreate = { showCreationSheet = true },
+        onInfo = { infoTemplate = it },
+        onDuplicate = component::duplicateTemplateFilter,
+        onImport = component::importTemplateFilters,
+        onExport = component::exportTemplateFilters,
+        onShare = component::shareTemplateFilters,
+        onDelete = component::removeTemplateFilters,
+        onRequestFilterMapping = component::filterToTransformation
+    )
+
+    FilterTemplateInfoSheet(
+        component = creationComponent,
+        visible = infoTemplate != null,
+        onDismiss = { visible ->
+            if (!visible) infoTemplate = null
+        },
+        templateFilter = infoTemplate ?: TemplateFilter.Default,
+        onRequestFilterMapping = component::filterToTransformation,
+        onShareImage = component::shareImage,
+        onSaveImage = component::saveImage,
+        onSaveFile = { fileUri, content ->
+            component.saveContentTo(
+                content = content,
+                fileUri = fileUri
+            )
+        },
+        onConvertTemplateFilterToString = component::convertTemplateFilterToString,
+        onRemoveTemplateFilter = component::removeTemplateFilter,
+        onTemplateUpdated = { infoTemplate = it },
+        onRequestTemplateFilename = { component.createTemplateFilename(infoTemplate) },
+        onShareFile = { content ->
+            component.shareContent(
+                content = content,
+                filename = component.createTemplateFilename(infoTemplate)
+            )
+        }
+    )
+
+    FilterTemplateCreationSheet(
+        component = creationComponent,
+        visible = showCreationSheet,
+        onDismiss = { showCreationSheet = false }
+    )
+}
+
+@Composable
+fun FilterTemplateManagerContent(
+    templates: List<TemplateFilter>,
+    isLoading: Boolean,
+    onGoBack: () -> Unit,
+    onCreate: () -> Unit,
+    onInfo: (TemplateFilter) -> Unit,
+    onDuplicate: (TemplateFilter) -> Unit,
+    onImport: (List<Uri>) -> Unit,
+    onExport: (List<TemplateFilter>, Uri, () -> Unit) -> Unit,
+    onShare: (List<TemplateFilter>) -> Unit,
+    onDelete: (List<TemplateFilter>) -> Unit,
+    onRequestFilterMapping: (UiFilter<*>) -> Transformation,
+    canExport: (TemplateFilter) -> Boolean = { true },
+    exportFilename: () -> String = { "filter_templates_${timestamp()}.zip" }
+) {
+    val isPortrait by isPortraitOrientationAsState()
+    var selectedTemplates by remember { mutableStateOf(setOf<TemplateFilter>()) }
     var showDeleteDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(templates) {
@@ -122,16 +190,12 @@ fun FilterTemplateManager(
     }
     val importPicker = rememberFilePicker(
         mimeType = MimeType.All,
-        onSuccess = component::importTemplateFilters
+        onSuccess = onImport
     )
     val exportPicker = rememberFileCreator(
         mimeType = MimeType.Zip,
-        onSuccess = {
-            component.exportTemplateFilters(
-                templateFilters = selected,
-                uri = it,
-                onSuccess = { selectedTemplates = emptySet() }
-            )
+        onSuccess = { uri ->
+            onExport(selected, uri) { selectedTemplates = emptySet() }
         }
     )
 
@@ -219,12 +283,12 @@ fun FilterTemplateManager(
                 enter = fadeIn(),
                 exit = fadeOut()
             ) {
+                val canExportSelection = selected.all(canExport)
                 Row {
                     EnhancedIconButton(
                         enabled = selected.size == 1,
                         onClick = {
-                            selected.singleOrNull()
-                                ?.let(component::duplicateTemplateFilter)
+                            selected.singleOrNull()?.let(onDuplicate)
                             selectedTemplates = emptySet()
                         }
                     ) {
@@ -234,9 +298,8 @@ fun FilterTemplateManager(
                         )
                     }
                     EnhancedIconButton(
-                        onClick = {
-                            exportPicker.make("filter_templates_${timestamp()}.zip")
-                        }
+                        enabled = canExportSelection,
+                        onClick = { exportPicker.make(exportFilename()) }
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.DownloadFile,
@@ -244,7 +307,8 @@ fun FilterTemplateManager(
                         )
                     }
                     EnhancedIconButton(
-                        onClick = { component.shareTemplateFilters(selected) }
+                        enabled = canExportSelection,
+                        onClick = { onShare(selected) }
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.Share,
@@ -278,7 +342,7 @@ fun FilterTemplateManager(
                 BottomButtonsBlock(
                     isNoData = noTemplates,
                     onSecondaryButtonClick = if (noTemplates) {
-                        { showCreationSheet = true }
+                        onCreate
                     } else {
                         importPicker::pickFile
                     },
@@ -292,7 +356,7 @@ fun FilterTemplateManager(
                     } else {
                         stringResource(R.string.import_templates)
                     },
-                    onPrimaryButtonClick = { showCreationSheet = true },
+                    onPrimaryButtonClick = onCreate,
                     primaryButtonIcon = Icons.Rounded.Add,
                     primaryButtonText = stringResource(R.string.create_template),
                     isPrimaryButtonVisible = !noTemplates && selected.isEmpty(),
@@ -388,13 +452,13 @@ fun FilterTemplateManager(
                                     TemplateFilterPreviewItem(
                                         modifier = Modifier.size(64.dp),
                                         templateFilter = template,
-                                        onRequestFilterMapping = component::filterToTransformation
+                                        onRequestFilterMapping = onRequestFilterMapping
                                     )
                                 },
                                 drawStartIconContainer = false,
                                 endIcon = {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        EnhancedIconButton(onClick = { infoTemplate = template }) {
+                                        EnhancedIconButton(onClick = { onInfo(template) }) {
                                             Icon(
                                                 imageVector = Icons.Outlined.Info,
                                                 contentDescription = stringResource(
@@ -422,40 +486,6 @@ fun FilterTemplateManager(
         }
     )
 
-    FilterTemplateInfoSheet(
-        component = creationComponent,
-        visible = infoTemplate != null,
-        onDismiss = { visible ->
-            if (!visible) infoTemplate = null
-        },
-        templateFilter = infoTemplate ?: TemplateFilter.Default,
-        onRequestFilterMapping = component::filterToTransformation,
-        onShareImage = component::shareImage,
-        onSaveImage = component::saveImage,
-        onSaveFile = { fileUri, content ->
-            component.saveContentTo(
-                content = content,
-                fileUri = fileUri
-            )
-        },
-        onConvertTemplateFilterToString = component::convertTemplateFilterToString,
-        onRemoveTemplateFilter = component::removeTemplateFilter,
-        onTemplateUpdated = { infoTemplate = it },
-        onRequestTemplateFilename = { component.createTemplateFilename(infoTemplate) },
-        onShareFile = { content ->
-            component.shareContent(
-                content = content,
-                filename = component.createTemplateFilename(infoTemplate)
-            )
-        }
-    )
-
-    FilterTemplateCreationSheet(
-        component = creationComponent,
-        visible = showCreationSheet,
-        onDismiss = { showCreationSheet = false }
-    )
-
     EnhancedAlertDialog(
         visible = showDeleteDialog,
         onDismissRequest = { showDeleteDialog = false },
@@ -479,7 +509,7 @@ fun FilterTemplateManager(
             EnhancedButton(
                 containerColor = MaterialTheme.colorScheme.errorContainer,
                 onClick = {
-                    component.removeTemplateFilters(selected)
+                    onDelete(selected)
                     selectedTemplates = emptySet()
                     showDeleteDialog = false
                 }

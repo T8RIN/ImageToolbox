@@ -21,18 +21,24 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.media.Image
 import android.net.Uri
+import androidx.core.net.toUri
 import com.awxkee.jxlcoderlibjxl.JxlAnimatedImage
 import com.t8rin.awebp.decoder.AnimatedWebpDecoder
 import com.t8rin.gif_converter.GifDecoder
 import com.t8rin.imagetoolbox.core.data.image.utils.AnimationFrame
 import com.t8rin.imagetoolbox.core.data.image.utils.apngAnimationInfo
+import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.getString
+import com.t8rin.imagetoolbox.feature.video_tools.data.cacheVideoPreview
 import com.t8rin.imagetoolbox.feature.video_tools.data.codec.VideoEncoder
+import com.t8rin.imagetoolbox.feature.video_tools.data.input.imageVideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.readMediaBytes
+import com.t8rin.imagetoolbox.feature.video_tools.data.input.videoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoTransition
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -49,17 +55,51 @@ internal suspend fun Uri.animationInfo(): VideoInfo {
     return info
 }
 
+internal suspend fun Uri.prepareAnimation(): Pair<File, VideoInfo>? {
+    var source: VideoInfo? = null
+    readAnimation(
+        input = this,
+        asClip = true,
+        onInfo = { info, _ -> source = info }
+    )
+    val info = source ?: return null
+    return cacheVideoPreview(Dispatchers.IO) { folder ->
+        if (info.isImage) {
+            val file = File(folder, "slide.png")
+            readAnimation(input = this, asClip = true, onInfo = { _, _ -> }) { frame ->
+                file.outputStream().buffered().use {
+                    check(frame.bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+                }
+            }
+            file to info
+        } else {
+            val file = File(folder, "animation.mp4")
+            animationToVideo(
+                input = this,
+                info = info,
+                params = VideoParams.FromAnimation(),
+                output = file,
+                onProgress = {},
+                asClip = true
+            )
+            file to file.toUri().videoInfo()
+        }
+    }
+}
+
 internal suspend fun animationToVideo(
     input: Uri,
     info: VideoInfo,
     params: VideoParams.FromAnimation,
     output: File,
-    onProgress: (Float) -> Unit
+    onProgress: (Float) -> Unit,
+    asClip: Boolean = false
 ) {
     val background = params.background or Color.BLACK
     val width = info.width + info.width % 2
     val height = info.height + info.height % 2
-    val fps = params.fps.takeIf { it > 0 } ?: info.fps.roundToInt().coerceIn(1, 60)
+    val fps = params.fps.takeIf { it > 0 }
+        ?: info.fps.roundToInt().coerceIn(if (asClip) 30 else 1, 60)
     VideoEncoder(
         output = output,
         width = width,
@@ -80,6 +120,7 @@ internal suspend fun animationToVideo(
             onProgress(frameIndex.toFloat() / frameCount / passes)
         }
 
+        val buffer = if (asClip) ReverseVideo.FrameBuffer(width, height, fps) else null
         val cache = if (params.boomerang) AnimationCache(width, height, fps) else null
         cache.use {
             repeat(passes) { pass ->
@@ -101,9 +142,21 @@ internal suspend fun animationToVideo(
                             frameCount = count
                         }
                     ) { [bitmap, durationMillis] ->
+                        val hold = buffer?.takeIf { durationMillis > 1000 / fps }
+                        lateinit var frame: ByteArray
                         encoder.queue(timeUs) { image ->
                             bitmap.writeYuv(image, background)
                             cache?.append(image, durationMillis)
+                            if (hold != null) frame = hold.read(image, 0)
+                        }
+                        if (hold != null) {
+                            encoder.holdFrame(
+                                startUs = timeUs,
+                                endUs = timeUs + (durationMillis - 1) * 1000L,
+                                durationUs = info.durationMs * 1000,
+                                fps = fps,
+                                draw = { hold.write(it, frame) }
+                            )
                         }
                         advance(durationMillis)
                     }
@@ -112,6 +165,25 @@ internal suspend fun animationToVideo(
             }
         }
         encoder.finish(timeUs)
+    }
+}
+
+private suspend fun VideoEncoder.holdFrame(
+    startUs: Long,
+    endUs: Long,
+    durationUs: Long,
+    fps: Int,
+    draw: (Image) -> Unit
+) {
+    val transitionUs = VideoTransition.MAX_DURATION_MS * 1000
+    val lastTransitionStart = durationUs - transitionUs
+    var timeUs = startUs
+    while (timeUs < endUs) {
+        timeUs += 1_000_000 / fps
+        if (timeUs > transitionUs && timeUs < lastTransitionStart) {
+            timeUs = lastTransitionStart
+        }
+        queue(minOf(timeUs, endUs), draw)
     }
 }
 
@@ -152,6 +224,7 @@ private class AnimationCache(
 
 internal suspend fun readAnimation(
     input: Uri,
+    asClip: Boolean = false,
     onInfo: (VideoInfo, Int) -> Unit,
     onFrame: (suspend (AnimationFrame) -> Unit)? = null
 ) = withContext(Dispatchers.IO) {
@@ -159,7 +232,12 @@ internal suspend fun readAnimation(
         throw IllegalArgumentException(getString(R.string.video_invalid_animation))
 
     fun info(width: Int, height: Int, delays: List<Int>) {
-        if (width <= 0 || height <= 0 || delays.size < 2) invalid()
+        if (width <= 0 || height <= 0 || delays.isEmpty()) invalid()
+        if (delays.size == 1) {
+            if (!asClip) invalid()
+            onInfo(imageVideoInfo(width, height, MimeType.StaticPng.entry), 1)
+            return
+        }
         val duration = delays.sumOf { it.coerceAtLeast(1).toLong() }
         onInfo(
             VideoInfo(
@@ -180,7 +258,7 @@ internal suspend fun readAnimation(
     val source = requireNotNull(appContext.contentResolver.openInputStream(input))
     DataInputStream(source.buffered()).use { stream ->
         val header = ByteArray(12)
-        stream.mark(header.size)
+        stream.mark(21)
         stream.readFully(header)
         stream.reset()
         val signature = header.toString(Charsets.ISO_8859_1)
@@ -202,6 +280,7 @@ internal suspend fun readAnimation(
             signature.startsWith("\u0089PNG") -> {
                 val animation = stream.apngAnimationInfo(minFrameDelayMillis = 1)
                 val delays = animation.frameDelaysMillis
+                if (asClip && delays.size < 2) return@withContext
                 info(animation.width, animation.height, delays)
                 if (onFrame != null) {
                     var index = 0
@@ -214,6 +293,14 @@ internal suspend fun readAnimation(
             }
 
             signature.startsWith("RIFF") && signature.endsWith("WEBP") -> {
+                if (asClip) {
+                    val webp = ByteArray(21)
+                    stream.readFully(webp)
+                    stream.reset()
+                    if (webp.decodeToString(12, 16) != "VP8X" || webp[20].toInt() and 2 == 0) {
+                        return@withContext
+                    }
+                }
                 val file = File.createTempFile("animation", ".webp", appContext.cacheDir)
                 try {
                     file.outputStream().use { output ->
@@ -258,7 +345,7 @@ internal suspend fun readAnimation(
                 }
             }
 
-            else -> invalid()
+            else -> if (!asClip) invalid()
         }
     }
 }

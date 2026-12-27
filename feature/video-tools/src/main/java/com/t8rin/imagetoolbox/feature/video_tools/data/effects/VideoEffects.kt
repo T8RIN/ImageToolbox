@@ -28,25 +28,20 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.Brightness
 import androidx.media3.effect.Contrast
 import androidx.media3.effect.Crop
-import androidx.media3.effect.GaussianBlur
 import androidx.media3.effect.GaussianBlurWithFrameOverlaid
 import androidx.media3.effect.HslAdjustment
 import androidx.media3.effect.LanczosResample
 import androidx.media3.effect.MatrixTransformation
 import androidx.media3.effect.Presentation
 import androidx.media3.effect.RgbAdjustment
-import androidx.media3.effect.RgbFilter
 import androidx.media3.effect.RgbMatrix
-import androidx.media3.effect.TimestampWrapper
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFade
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams.Filters.Filter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoScale
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.fadeDurationMs
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.outputSize
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.resolve
 import kotlin.math.roundToInt
 
 internal fun VideoParams.Adjust.rgbAdjustment(): RgbAdjustment = RgbAdjustment.Builder()
@@ -73,21 +68,7 @@ internal fun VideoParams.Visual.visualEffects(info: VideoInfo): List<Effect> = b
             }
         }
 
-        is VideoParams.Filters -> if (params.strength > 0) {
-            if (params.useLut) {
-                params.lut?.let { add(it.table.effect(params.strength)) }
-            } else {
-                val matrix = params.filter.matrix(params.strength)
-                add(RgbMatrix { _, _ -> matrix })
-            }
-        }
-
-        is VideoParams.Blur -> {
-            val [start, end] = params.range.resolve(info)
-            val blur = GaussianBlur(params.radius.toFloat())
-            if (start == 0L && end == info.durationMs) add(blur)
-            else add(TimestampWrapper(blur, start * 1000, end * 1000 - 1))
-        }
+        is VideoParams.Filters -> addAll(params.filterEffects(info))
 
         is VideoParams.Fade -> if (params.fade.isEnabled && info.fadeDurationMs > 0) {
             add(fadeEffect(info.fadeDurationMs) { params })
@@ -158,42 +139,6 @@ internal fun VideoParams.Resize.resizeEffects(
             )
         )
     }
-}
-
-internal fun Filter.matrix(strength: Int): FloatArray {
-    val filter = when (this) {
-        Filter.Grayscale -> RgbFilter.createGrayscaleFilter().getMatrix(0, false)
-        Filter.Negative -> RgbFilter.createInvertedFilter().getMatrix(0, false)
-        Filter.Sepia -> floatArrayOf(
-            0.393f, 0.349f, 0.272f, 0f,
-            0.769f, 0.686f, 0.534f, 0f,
-            0.189f, 0.168f, 0.131f, 0f,
-            0f, 0f, 0f, 1f
-        )
-
-        Filter.Vintage -> floatArrayOf(
-            0.96f, 0.08f, 0.06f, 0f,
-            0.15f, 0.83f, 0.13f, 0f,
-            -0.03f, 0.01f, 0.53f, 0f,
-            0.015f, 0.01f, 0.025f, 1f
-        )
-
-        Filter.Pastel -> floatArrayOf(
-            0.76f, 0.10f, 0.08f, 0f,
-            0.18f, 0.76f, 0.19f, 0f,
-            0.07f, 0.08f, 0.73f, 0f,
-            0.055f, 0.045f, 0.065f, 1f
-        )
-
-        Filter.Warm, Filter.Cool -> GlUtil.create4x4IdentityMatrix().apply {
-            val shift = if (this@matrix == Filter.Warm) 0.2f else -0.2f
-            this[0] += shift
-            this[10] -= shift
-        }
-    }
-    val matrix = GlUtil.create4x4IdentityMatrix()
-    for (i in matrix.indices) matrix[i] += (filter[i] - matrix[i]) * strength / 100f
-    return matrix
 }
 
 internal fun VideoFade.alpha(timeUs: Long, durationMs: Long): Float {

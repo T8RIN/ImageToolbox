@@ -29,17 +29,45 @@ sealed class VideoParams(
     internal val allowWithoutPreview: Boolean = false
 ) {
 
+    internal enum class Input(val acceptsImages: Boolean = false) {
+        Video, VideoOrImage(true), Image(true), Animation, Audio
+    }
+
+    internal enum class Hdr {
+        Original, Auto, ConvertToSdr
+    }
+
+    internal open val input: Input get() = Input.Video
+    internal open val hdr: Hdr get() = Hdr.Auto
+    internal open val keepsTracks: Boolean get() = false
+    internal open val exportOriginal: Boolean get() = false
+    internal open fun requiresAudio(batch: Boolean): Boolean = false
     internal open val compositionKey: Any? get() = this
+    internal open val usesPlaybackPosition: Boolean get() = false
     internal open val multiVideo: Boolean get() = false
+    internal open val previewReady: Boolean get() = true
+
+    sealed class Cut(
+        allowWithoutPreview: Boolean = false
+    ) : VideoParams(allowWithoutPreview = allowWithoutPreview) {
+        open val fast: Boolean get() = false
+    }
+
+    sealed interface AudioTimeline {
+        val analysis: AudioAnalysis?
+    }
 
     data class Trim(
         val range: VideoRange = VideoRange(),
         val remove: Boolean = false,
-        val fast: Boolean = false,
+        override val fast: Boolean = false,
         val intervals: List<VideoRange> = emptyList()
-    ) : VideoParams(allowWithoutPreview = true)
+    ) : Cut(allowWithoutPreview = true) {
+        override val exportOriginal get() = fast
+    }
 
     sealed class Visual : VideoParams(useComposition = true) {
+        override val hdr get() = Hdr.ConvertToSdr
         override val compositionKey: Any? get() = Unit
     }
 
@@ -54,30 +82,47 @@ sealed class VideoParams(
     ) : Visual()
 
     data class Filters(
-        val filter: Filter = Filter.Grayscale,
-        val strength: Int = 100,
-        val useLut: Boolean = false,
-        val lut: Lut? = null
+        val layers: List<VideoFilter> = emptyList(),
+        val range: VideoRange? = null,
+        val showOriginal: Boolean = false
     ) : Visual() {
-
-        override val compositionKey: Any? get() = if (useLut) lut else Unit
-
-        enum class Filter {
-            Grayscale, Sepia, Negative, Warm, Cool, Vintage, Pastel
+        internal val backgroundIndex =
+            layers.indexOfFirst { it.enabled && it.chromaKey?.background != null }
+        override val multiVideo get() = backgroundIndex >= 0
+        override val usesPlaybackPosition get() = true
+        override val compositionKey = layers.mapIndexed { index, layer ->
+            when {
+                layer.type.isMatrix -> VideoFilter.Type.Grayscale
+                layer.type == VideoFilter.Type.CubeLut -> layer.lut
+                index == backgroundIndex -> requireNotNull(layer.chromaKey).run { background to crop }
+                else -> layer.type
+            }
         }
 
-        data class Lut(val path: String, val table: Table) {
+        internal val ready: Boolean
+            get() = layers.any { it.enabled } && layers.indices.none { index ->
+                val layer = layers[index]
+                layer.enabled && when (layer.type) {
+                    VideoFilter.Type.CubeLut -> layer.lut?.table == null
+                    VideoFilter.Type.LUT512x512 -> layer.lut != null && layer.lut.table == null
+                    VideoFilter.Type.ChromaKey -> layer.chromaKey == null ||
+                            layer.chromaKey.backgroundUri != null && layer.chromaKey.background == null ||
+                            layer.chromaKey.background != null && index != backgroundIndex
+
+                    else -> false
+                }
+            }
+
+        data class Lut(
+            val path: String,
+            @Transient val table: Table? = null
+        ) {
             class Table internal constructor(
                 internal val size: Int,
                 internal val colors: IntArray
             )
         }
     }
-
-    data class Blur(
-        val radius: Int = 10,
-        val range: VideoRange = VideoRange()
-    ) : Visual()
 
     data class Fade(
         val fade: VideoFade = VideoFade(500, 500),
@@ -95,7 +140,29 @@ sealed class VideoParams(
         val aspectRatio: DomainAspectRatio = DomainAspectRatio.Free
     ) : VideoParams()
 
+    data class MotionPhotoCreator(
+        val cover: String? = null,
+        val positionMs: Long = 0
+    ) : VideoParams() {
+        override val hdr get() = Hdr.Original
+    }
+
+    data class Stabilizer(
+        val path: CameraPath? = null,
+        val smoothingMs: Int = 500,
+        val strength: Int = 85,
+        val autoCrop: Boolean = true
+    ) : VideoParams(useComposition = true) {
+        override val previewReady get() = path != null
+        override val compositionKey get() = path to smoothingMs
+    }
+
     data class MotionPhoto(val part: Part = Part.Both) : VideoParams() {
+        override val exportOriginal get() = true
+        override val input get() = Input.Image
+        override val hdr get() = Hdr.Original
+        override val keepsTracks get() = true
+
         enum class Part {
             Both, Photo, Video
         }
@@ -104,7 +171,9 @@ sealed class VideoParams(
     data class ExtractSubtitles(
         val track: Int = 0,
         val webVtt: Boolean = false
-    ) : VideoParams(allowWithoutPreview = true)
+    ) : VideoParams(allowWithoutPreview = true) {
+        override val hdr get() = Hdr.Original
+    }
 
     data class Speed(
         val speed: Float = 1f,
@@ -135,19 +204,27 @@ sealed class VideoParams(
         }
     }
 
+    sealed class Composition : VideoParams(useComposition = true) {
+        internal open val hasHdrInput: Boolean get() = false
+    }
+
     data class Freeze(
         val positionMs: Long = 0,
         val durationMs: Long = 2000,
         val image: String? = null
-    ) : VideoParams(useComposition = true) {
+    ) : Composition() {
         override val compositionKey get() = takeIf { image != null }
     }
 
-    sealed class Sequence : VideoParams(useComposition = true) {
+    sealed class Sequence : Composition() {
+        override val hasHdrInput get() = clips.any { it.info.isHdr }
+
         abstract val clips: List<VideoClip>
         abstract val width: Int
         abstract val height: Int
         abstract val fps: Int
+
+        internal open val playlist: VideoPlaylist? get() = null
 
         open val durationMs: Long get() = clips.sumOf { it.durationMs }
     }
@@ -157,7 +234,8 @@ sealed class VideoParams(
         val width: Int = 0,
         val height: Int = 0,
         val fps: Int = 30
-    ) : VideoParams(useComposition = true) {
+    ) : Composition() {
+        override val input get() = Input.Image
         val durationMs: Long get() = soundtrack.audioDurationMs.takeIf { it > 0 } ?: 3000L
     }
 
@@ -173,7 +251,8 @@ sealed class VideoParams(
         val durationMs: Long = 0,
         val volume: Float = 0f,
         val originalVolume: Float = 1f
-    ) : VideoParams(useComposition = true) {
+    ) : Composition() {
+        override val hasHdrInput get() = info?.isHdr == true
         override val multiVideo: Boolean get() = video != null && !animation
     }
 
@@ -190,6 +269,20 @@ sealed class VideoParams(
         override val durationMs: Long get() = clips.minOfOrNull { it.durationMs } ?: 0L
     }
 
+    data class Framing(
+        val colors: List<Int> = listOf(0xFF6D5DFB.toInt(), 0xFF24C6DC.toInt()),
+        val gradient: Boolean = true,
+        val aspectRatio: DomainAspectRatio = DomainAspectRatio.Free,
+        val padding: Int = 12,
+        val cornerRadius: Int = 4,
+        val showShadow: Boolean = true,
+        val shadowBlur: Int = 4,
+        val shadowOpacity: Int = 30
+    ) : VideoParams(useComposition = true) {
+        override val hdr get() = Hdr.ConvertToSdr
+        override val compositionKey get() = aspectRatio
+    }
+
     data class Merge(
         override val width: Int = 0,
         override val height: Int = 0,
@@ -198,9 +291,41 @@ sealed class VideoParams(
         val mute: Boolean = false,
         val soundtrack: ReplaceAudio = ReplaceAudio(),
         val crop: Boolean = false,
-        val zoom: Int = 0
+        val zoom: Int = 0,
+        val transition: VideoTransition = VideoTransition(),
+        val overrides: Map<String, VideoTransition> = emptyMap()
     ) : Sequence() {
-        override val compositionKey get() = copy(zoom = 0)
+        override val input get() = Input.VideoOrImage
+        override val compositionKey get() = if (zoom == 0) this else copy(zoom = 0)
+        internal val timeline = TransitionTimeline(clips, transition, overrides)
+        override val multiVideo get() = timeline.cuts.any { it.durationMs > 0 }
+        override val playlist get() = timeline.playlist
+        override val durationMs get() = timeline.durationMs
+
+        internal fun withClips(sources: List<VideoClip>): Merge {
+            if (clips == sources) return this
+            val retained = if (overrides.isEmpty()) overrides else {
+                val keys = sources.mapTo(mutableSetOf()) { it.uri }
+                overrides.filterKeys(keys::contains)
+            }
+            return copy(clips = sources, overrides = retained).limitSoundtrack()
+        }
+
+        internal fun withTransition(
+            after: String,
+            transform: VideoTransition.() -> VideoTransition
+        ): Merge {
+            val value = (overrides[after] ?: transition).transform()
+            return copy(
+                overrides = if (value == transition) overrides - after else overrides + (after to value)
+            ).limitSoundtrack()
+        }
+
+        private fun limitSoundtrack(): Merge {
+            val offset = soundtrack.offsetMs.coerceAtMost((durationMs - 1).coerceAtLeast(0))
+            if (offset == soundtrack.offsetMs) return this
+            return copy(soundtrack = soundtrack.copy(offsetMs = offset))
+        }
     }
 
     data class Split(
@@ -270,9 +395,59 @@ sealed class VideoParams(
         val repeats: Int = 1,
         val loopPauseMs: Int = 0,
         val holdEndMs: Int = 0
-    ) : VideoParams()
+    ) : VideoParams() {
+        override val hdr get() = Hdr.ConvertToSdr
+    }
 
-    data object Mute : VideoParams(allowWithoutPreview = true)
+    data object Mute : VideoParams(allowWithoutPreview = true) {
+        override val keepsTracks get() = true
+        override val hdr get() = Hdr.Original
+    }
+
+    data class Silence(
+        val track: Int = 0,
+        val thresholdDb: Int = -40,
+        val minimumMs: Int = 500,
+        val paddingMs: Int = 100,
+        val skipInPreview: Boolean = true,
+        override val analysis: AudioAnalysis? = null
+    ) : Cut(), AudioTimeline {
+        override fun requiresAudio(batch: Boolean) = true
+        override val previewReady get() = analysis != null
+        internal val cuts by lazy { analysis?.silence(thresholdDb, minimumMs, paddingMs).orEmpty() }
+        internal val removedMs by lazy { cuts.sumOf { it.endMs - it.startMs } }
+        internal val canCut get() = removedMs in 1L until (analysis?.durationMs ?: 0L)
+    }
+
+    data class Visualizer(
+        val mode: Mode = Mode.Spectrum,
+        val style: Style = Style.Aurora,
+        val color: Int = 0xFF35E9FF.toInt(),
+        val secondColor: Int = 0xFFFF438A.toInt(),
+        val background: Int = 0xFF090920.toInt(),
+        val glow: Int = 75,
+        val amplitude: Int = 100,
+        val bands: Int = 48,
+        val thickness: Int = 70,
+        val smoothing: Int = 40,
+        val width: Int = 0,
+        val height: Int = 0,
+        val fps: Int = 30,
+        override val analysis: AudioAnalysis? = null
+    ) : VideoParams(useComposition = true), AudioTimeline {
+        override val input get() = Input.Audio
+        override val previewReady get() = analysis != null
+        override val usesPlaybackPosition get() = true
+        override val compositionKey get() = Triple(width, height, fps)
+
+        enum class Mode {
+            Spectrum, Waveform, Circle
+        }
+
+        enum class Style {
+            Aurora, Neon, Classic
+        }
+    }
 
     data class Volume(
         val volume: Float = 1f,
@@ -280,6 +455,8 @@ sealed class VideoParams(
         val channels: Int = 0,
         val fade: VideoFade = VideoFade()
     ) : VideoParams(useComposition = true, allowWithoutPreview = true) {
+        override fun requiresAudio(batch: Boolean) = batch
+        override val hdr get() = Hdr.Original
         override val compositionKey get() = pitch to channels
     }
 
@@ -289,7 +466,10 @@ sealed class VideoParams(
         val bitrate: Int = 192,
         val sampleRate: Int = 0,
         val channels: Int = 0
-    ) : VideoParams(allowWithoutPreview = true)
+    ) : VideoParams(allowWithoutPreview = true) {
+        override fun requiresAudio(batch: Boolean) = batch
+        override val hdr get() = Hdr.Original
+    }
 
     data class ReplaceAudio(
         val audio: String? = null,
@@ -301,13 +481,16 @@ sealed class VideoParams(
         val pitch: Int = 0,
         val originalPitch: Int = 0,
         val fade: VideoFade = VideoFade()
-    ) : VideoParams(useComposition = true, allowWithoutPreview = true)
+    ) : VideoParams(useComposition = true, allowWithoutPreview = true) {
+        override val exportOriginal get() = true
+    }
 
     data class Watermark(
         val params: WatermarkParams = WatermarkParams.Default,
         val range: VideoRange = VideoRange(),
         val fade: VideoFade = VideoFade()
     ) : VideoParams(useComposition = true) {
+        override val usesPlaybackPosition get() = true
         override val compositionKey get() = params
     }
 
@@ -319,7 +502,9 @@ sealed class VideoParams(
         val year: String = "",
         val comment: String = "",
         val clear: Boolean = false
-    ) : VideoParams(allowWithoutPreview = true)
+    ) : VideoParams(allowWithoutPreview = true) {
+        override val hdr get() = Hdr.Original
+    }
 
     data class Subtitles(
         val file: String? = null,
@@ -341,7 +526,9 @@ sealed class VideoParams(
         val range: VideoRange = VideoRange(),
         val intervalMs: Long = 1000,
         val positions: List<Long> = emptyList()
-    ) : VideoParams()
+    ) : VideoParams() {
+        override val hdr get() = Hdr.Original
+    }
 
     data class ContactSheet(
         val range: VideoRange = VideoRange(),
@@ -352,7 +539,9 @@ sealed class VideoParams(
         val margin: Int = 8,
         val background: Int = 0xFF000000.toInt(),
         val timestamps: Boolean = true
-    ) : VideoParams()
+    ) : VideoParams() {
+        override val hdr get() = Hdr.Original
+    }
 
     data class ToAnimation(
         val range: VideoRange = VideoRange(),
@@ -361,7 +550,9 @@ sealed class VideoParams(
         val width: Int = 480,
         val quality: Int = 90,
         val repeats: Int = 0
-    ) : VideoParams()
+    ) : VideoParams() {
+        override val hdr get() = Hdr.Original
+    }
 
     data class FromAnimation(
         val fps: Int = 0,
@@ -370,7 +561,10 @@ sealed class VideoParams(
         val bitrate: Int = 4000,
         val soundtrack: ReplaceAudio? = null,
         val boomerang: Boolean = false
-    ) : VideoParams()
+    ) : VideoParams() {
+        override val input get() = Input.Animation
+        override val previewReady get() = false
+    }
 }
 
 internal fun VideoParams.Freeze.sourcePosition(timeMs: Long): Long = when {

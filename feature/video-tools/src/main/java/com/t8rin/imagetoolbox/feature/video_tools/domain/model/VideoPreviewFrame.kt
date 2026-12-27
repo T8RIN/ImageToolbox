@@ -19,6 +19,26 @@ package com.t8rin.imagetoolbox.feature.video_tools.domain.model
 
 internal data class VideoPreviewFrame(
     val params: VideoParams,
-    val pausedPositionMs: Long? = null,
-    val filterWeights: Map<VideoParams.Filters.Filter, Float> = emptyMap()
+    val pausedPositionMs: Long? = null
 )
+
+internal fun VideoParams.previewStartMs(
+    info: VideoInfo,
+    positionMs: Long,
+    durationMs: Long
+): Long {
+    if (!multiVideo) return positionMs
+
+    val frameMs = when (this) {
+        is VideoParams.Merge -> clips.last().info.frameDurationMs
+        is VideoParams.Sequence -> clips.maxOf { it.info.frameDurationMs }
+        is VideoParams.Overlay -> maxOf(info.frameDurationMs, this.info?.frameDurationMs ?: 0)
+        is VideoParams.Filters -> {
+            val background = layers[backgroundIndex].chromaKey?.background
+            maxOf(info.frameDurationMs, background?.info?.frameDurationMs ?: 0)
+        }
+
+        else -> info.frameDurationMs
+    }
+    return positionMs.coerceAtMost((durationMs - frameMs).coerceAtLeast(0L))
+}

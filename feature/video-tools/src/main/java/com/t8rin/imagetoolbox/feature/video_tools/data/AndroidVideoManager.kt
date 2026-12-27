@@ -25,6 +25,8 @@ import androidx.media3.transformer.Composition
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageCompressor
+import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
+import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
@@ -32,15 +34,23 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.getString
+import com.t8rin.imagetoolbox.core.utils.imageSize
 import com.t8rin.imagetoolbox.core.utils.mimeType
+import com.t8rin.imagetoolbox.feature.video_tools.data.audio.analyzeAudio
 import com.t8rin.imagetoolbox.feature.video_tools.data.audio.audioDuration
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.lookupTable
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.readLookupBitmap
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.readCubeLut
 import com.t8rin.imagetoolbox.feature.video_tools.data.export.VideoExporter
+import com.t8rin.imagetoolbox.feature.video_tools.data.export.createMotionPhoto
 import com.t8rin.imagetoolbox.feature.video_tools.data.export.fromAnimation
+import com.t8rin.imagetoolbox.feature.video_tools.data.export.motionCoverSize
 import com.t8rin.imagetoolbox.feature.video_tools.data.frames.ContactSheet
 import com.t8rin.imagetoolbox.feature.video_tools.data.frames.FramesConverter
 import com.t8rin.imagetoolbox.feature.video_tools.data.frames.ReverseVideo
 import com.t8rin.imagetoolbox.feature.video_tools.data.frames.animationInfo
+import com.t8rin.imagetoolbox.feature.video_tools.data.frames.prepareAnimation
+import com.t8rin.imagetoolbox.feature.video_tools.data.input.cameraPath
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.copyPart
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.extractMotionVideo
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.extractSubtitles
@@ -49,14 +59,17 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.input.imageVideoInfoOrNul
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.maxMediaBufferSize
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.videoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.VideoManager
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.CameraPath
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoCapabilities
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoExportParams
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.photoOutput
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.ranges
 import com.t8rin.imagetoolbox.feature.watermarking.domain.WatermarkApplier
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
@@ -65,12 +78,14 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.UUID
 import javax.inject.Inject
+import kotlin.coroutines.CoroutineContext
 
 @OptIn(UnstableApi::class)
 internal class AndroidVideoManager @Inject constructor(
     private val appScope: AppScope,
     private val fileController: FileController,
     private val imageCompressor: ImageCompressor<Bitmap>,
+    private val imageGetter: ImageGetter<Bitmap>,
     watermarkApplier: WatermarkApplier<Bitmap>,
     dispatchersHolder: DispatchersHolder
 ) : VideoManager<Bitmap, Composition, File>, DispatchersHolder by dispatchersHolder {
@@ -98,8 +113,26 @@ internal class AndroidVideoManager @Inject constructor(
         }
     }
 
-    override suspend fun motionVideo(uri: String) = withContext(ioDispatcher) {
-        uri.toUri().extractMotionVideo()
+    override suspend fun prepareAnimation(uri: String) = uri.toUri().prepareAnimation()
+
+    override suspend fun motionVideo(uri: String) = cacheVideoPreview(ioDispatcher) { folder ->
+        val file = File(folder, "motion.mp4")
+        file to uri.toUri().extractMotionVideo(file)
+    }
+
+    override suspend fun cacheFrame(image: Bitmap, format: ImageFormat): File =
+        cacheVideoPreview(ioDispatcher) { folder ->
+            val file = File(folder, "frame.${format.extension}")
+            val info = ImageInfo(imageFormat = format)
+            file.writeBytes(imageCompressor.compressAndTransform(image, info))
+            file
+        }
+
+    override suspend fun cameraPath(
+        uri: String,
+        onProgress: (Float) -> Unit
+    ): CameraPath = withContext(defaultDispatcher) {
+        uri.toUri().cameraPath(onProgress)
     }
 
     override suspend fun prepareForEditing(
@@ -107,36 +140,22 @@ internal class AndroidVideoManager @Inject constructor(
         info: VideoInfo,
         params: VideoParams
     ): File? {
-        when (params) {
-            is VideoParams.Images, is VideoParams.ContactSheet, is VideoParams.ToAnimation,
-            is VideoParams.Volume, is VideoParams.ExtractSubtitles, is VideoParams.ExtractAudio,
-            is VideoParams.Metadata, is VideoParams.MotionPhoto, VideoParams.Mute -> return null
-
-            else -> Unit
+        when (params.hdr) {
+            VideoParams.Hdr.Original -> return null
+            VideoParams.Hdr.Auto -> if (!FramesConverter.useBitmapForHdr) return null
+            VideoParams.Hdr.ConvertToSdr -> Unit
         }
-        var output: File? = null
-        try {
-            return withContext(ioDispatcher) {
-                if (!FramesConverter.useBitmapForHdr && params !is VideoParams.Reverse &&
-                    params !is VideoParams.Visual
-                ) return@withContext null
-                val input = uri.toUri()
-                val name = input.filename()?.substringAfterLast('/')?.substringBeforeLast('.')
-                val folder = File(appContext.cacheDir, "cache/${UUID.randomUUID()}")
-                check(folder.mkdirs())
-                val file = File(folder, "${name ?: "video"}.mp4")
-                output = file
-                if (FramesConverter.useBitmapForHdr) {
-                    FramesConverter.toSdr(input, info, file)
-                } else {
-                    val convert = VideoParams.Convert(VideoExportParams(toneMapHdr = true))
-                    exporter.export(listOf(input), convert, file) {}
-                }
-                file
+        return cacheVideoPreview(ioDispatcher) { folder ->
+            val input = uri.toUri()
+            val name = input.filename()?.substringAfterLast('/')?.substringBeforeLast('.')
+            val file = File(folder, "${name ?: "video"}.mp4")
+            if (FramesConverter.useBitmapForHdr) {
+                FramesConverter.toSdr(input, info, file)
+            } else {
+                val convert = VideoParams.Convert(VideoExportParams(toneMapHdr = true))
+                exporter.export(listOf(input), convert, file) {}
             }
-        } catch (throwable: Throwable) {
-            output?.let(::releasePreview)
-            throw throwable
+            file
         }
     }
 
@@ -147,13 +166,20 @@ internal class AndroidVideoManager @Inject constructor(
         }
     }
 
-    override suspend fun readLut(uri: String): VideoParams.Filters.Lut = withContext(ioDispatcher) {
+    override suspend fun readLut(
+        uri: String,
+        type: VideoFilter.Type
+    ): VideoParams.Filters.Lut = withContext(ioDispatcher) {
         require((fileController.getSize(uri) ?: 0) <= maxMediaBufferSize()) {
             getString(R.string.file_is_too_large)
         }
         val table = runSuspendCatching {
-            val stream = checkNotNull(appContext.contentResolver.openInputStream(uri.toUri()))
-            stream.reader().use { it.readCubeLut() }
+            if (type == VideoFilter.Type.LUT512x512) {
+                uri.readLookupBitmap().lookupTable()
+            } else {
+                val stream = checkNotNull(appContext.contentResolver.openInputStream(uri.toUri()))
+                stream.reader().use { it.readCubeLut() }
+            }
         }.getOrElse {
             error(getString(R.string.file_is_corrupted_or_unsupported))
         }
@@ -162,6 +188,16 @@ internal class AndroidVideoManager @Inject constructor(
 
     override suspend fun audioDuration(uri: String): Long = runInterruptible(ioDispatcher) {
         uri.toUri().audioDuration()
+    }
+
+    override suspend fun analyzeAudio(
+        uri: String,
+        durationMs: Long,
+        track: Int,
+        visualize: Boolean,
+        onProgress: (Float) -> Unit
+    ) = withContext(ioDispatcher) {
+        uri.toUri().analyzeAudio(durationMs, track, visualize, onProgress)
     }
 
     override suspend fun frameTimes(uri: String): List<Long> = withContext(ioDispatcher) {
@@ -259,6 +295,25 @@ internal class AndroidVideoManager @Inject constructor(
 
         try {
             when (params) {
+                is VideoParams.MotionPhotoCreator -> {
+                    val cover = params.cover?.toUri()?.let { uri ->
+                        val limit = maxMediaBufferSize()
+                        val size = uri.imageSize().motionCoverSize(limit)
+                        val image = requireNotNull(imageGetter.getImage(data = uri, size = size))
+                        require(image.allocationByteCount <= limit) { getString(R.string.oom_description) }
+                        image
+                    }
+                    exporter.createMotionPhoto(
+                        input = input,
+                        info = info,
+                        cover = cover,
+                        positionMs = params.positionMs,
+                        output = output,
+                        onProgress = onProgress
+                    )
+                    publish(output)
+                }
+
                 is VideoParams.MotionPhoto -> {
                     val motion = requireNotNull(info.motionPhoto)
                     if (params.part != VideoParams.MotionPhoto.Part.Video) {
@@ -331,5 +386,23 @@ internal class AndroidVideoManager @Inject constructor(
             if (!completed) folder.deleteRecursively()
             else if (folder.list()?.isEmpty() == true) folder.delete()
         }
+    }
+}
+
+internal suspend fun <T> cacheVideoPreview(
+    dispatcher: CoroutineContext,
+    write: suspend (File) -> T
+): T {
+    var folder: File? = null
+    try {
+        return withContext(dispatcher) {
+            val directory = File(appContext.cacheDir, "cache/${UUID.randomUUID()}")
+            check(directory.mkdirs())
+            folder = directory
+            write(directory)
+        }
+    } catch (throwable: Throwable) {
+        withContext(dispatcher + NonCancellable) { folder?.deleteRecursively() }
+        throw throwable
     }
 }

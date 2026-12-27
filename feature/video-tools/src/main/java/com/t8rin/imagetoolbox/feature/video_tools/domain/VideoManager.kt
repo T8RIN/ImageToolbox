@@ -17,9 +17,13 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.domain
 
+import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.AudioAnalysis
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.CameraPath
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.MotionPhotoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoCapabilities
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
@@ -34,17 +38,34 @@ internal interface VideoManager<Image, Preview, Output> {
         includeImages: Boolean = false
     ): VideoInfo
 
+    suspend fun prepareAnimation(uri: String): Pair<Output, VideoInfo>?
+
     suspend fun motionVideo(uri: String): Pair<Output, MotionPhotoInfo>
 
+    suspend fun cameraPath(uri: String, onProgress: (Float) -> Unit): CameraPath
+
     suspend fun prepareForEditing(uri: String, info: VideoInfo, params: VideoParams): Output?
+
+    suspend fun cacheFrame(image: Image, format: ImageFormat): Output
 
     fun releasePreview(file: Output) = releaseFiles(listOf(file))
 
     fun releaseFiles(files: List<Output>)
 
-    suspend fun readLut(uri: String): VideoParams.Filters.Lut
+    suspend fun readLut(
+        uri: String,
+        type: VideoFilter.Type = VideoFilter.Type.CubeLut
+    ): VideoParams.Filters.Lut
 
     suspend fun audioDuration(uri: String): Long
+
+    suspend fun analyzeAudio(
+        uri: String,
+        durationMs: Long,
+        track: Int,
+        visualize: Boolean,
+        onProgress: (Float) -> Unit
+    ): AudioAnalysis
 
     suspend fun frameTimes(uri: String): List<Long>
 

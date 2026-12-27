@@ -33,12 +33,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.icons.AddCircle
 import com.t8rin.imagetoolbox.core.resources.icons.Delete
-import com.t8rin.imagetoolbox.core.resources.icons.Scissors
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
@@ -51,6 +51,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.text.AutoSizeText
 @Composable
 internal fun <T : Any> VideoMarkers(
     title: String,
+    icon: ImageVector,
     markers: List<T>,
     enabled: Boolean,
     label: (T) -> String,
@@ -67,7 +68,7 @@ internal fun <T : Any> VideoMarkers(
             onClick = onAdd,
             enabled = enabled,
             title = title,
-            startIcon = Icons.Rounded.Scissors,
+            startIcon = icon,
             endIcon = Icons.Outlined.AddCircle,
             modifier = Modifier.fillMaxWidth(),
             shape = ShapeDefaults.byIndex(0, markers.size + 1)

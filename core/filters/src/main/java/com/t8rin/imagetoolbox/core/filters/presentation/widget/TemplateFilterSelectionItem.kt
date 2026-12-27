@@ -37,6 +37,7 @@ import coil3.request.ImageRequest
 import coil3.request.error
 import coil3.request.transformations
 import coil3.transform.Transformation
+import com.t8rin.imagetoolbox.core.domain.model.ImageModel
 import com.t8rin.imagetoolbox.core.filters.domain.model.TemplateFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.toUiFilter
@@ -50,7 +51,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.core.utils.appContext
 
 @Composable
-internal fun TemplateFilterSelectionItem(
+fun TemplateFilterSelectionItem(
     templateFilter: TemplateFilter,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
@@ -58,10 +59,9 @@ internal fun TemplateFilterSelectionItem(
     onInfoClick: () -> Unit,
     showPreviewImage: Boolean,
     shape: Shape,
-    modifier: Modifier
+    modifier: Modifier,
+    previewModel: ImageModel = LocalFilterPreviewModelProvider.current.preview
 ) {
-    val previewModel = LocalFilterPreviewModelProvider.current.preview
-
     PreferenceItemOverload(
         title = templateFilter.name,
         startIcon = {

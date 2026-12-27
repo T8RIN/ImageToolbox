@@ -30,7 +30,7 @@
 -keepnames class com.t8rin.imagetoolbox.core.filters.domain.model.params.**
 -keepnames class com.t8rin.imagetoolbox.core.filters.domain.model.enums.**
 -keepnames class com.t8rin.imagetoolbox.core.filters.domain.model.FilterValueWrapper
--keepnames class com.t8rin.imagetoolbox.core.domain.model.ColorModel
+-keep class com.t8rin.imagetoolbox.core.domain.model.ColorModel { *; }
 -keepnames class com.t8rin.imagetoolbox.core.domain.model.GradientPalette
 -keepnames class com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 -keepnames class kotlin.Pair
@@ -112,6 +112,47 @@
 -keep class com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCropPresets { *; }
 -keep class com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCropPreset { *; }
 -keep class com.t8rin.imagetoolbox.core.domain.model.RectModel { *; }
+
+# Moshi reflects saved video filter chains and frame styles.
+-keep class com.t8rin.imagetoolbox.feature.video_tools.data.StoredVideoFilterLibrary { *; }
+-keep class com.t8rin.imagetoolbox.feature.video_tools.data.StoredVideoFilter { *; }
+-keep class com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter { *; }
+-keep class com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter$ChromaKey { *; }
+-keep class com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter$Heatmap { *; }
+-keep class com.t8rin.imagetoolbox.feature.video_tools.presentation.framing.model.VideoFrameStyle* { *; }
+-keep enum com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter$Type { *; }
+-keep class com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams$Filters$Lut { *; }
+
+# Only the parameter types used by video templates are read by Moshi.
+-keep enum com.t8rin.imagetoolbox.core.filters.domain.model.enums.BlurEdgeMode { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.BilaterialBlurParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.BloomParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.BulgeDistortionParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.ColorBalanceParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.CrosshatchParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.CrtCurvatureParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.DilationParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.ErodeParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.FalseColorParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.FilmGrainParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.GaussianBlurParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.GlassSphereRefractionParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.GlitchParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.GrayscaleParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.HazeParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.KaleidoscopeParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.LevelsParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.MonochromeParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.MotionBlurParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.RadialTiltShiftParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.SaturationParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.SphereRefractionParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.SwirlDistortionParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.ToonParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.VHSParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.VignetteParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.WhiteBalanceParams { *; }
+-keep class com.t8rin.imagetoolbox.core.filters.domain.model.params.ZoomBlurParams { *; }
 
 # Moshi reflects the saved appearance of Screenshot Framing and Code Preview.
 -keep class com.t8rin.imagetoolbox.feature.screenshot_framing.presentation.model.ScreenshotFramingStyle { *; }
