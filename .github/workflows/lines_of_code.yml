@@ -1,0 +1,32 @@
+name: Lines of code
+
+on:
+  schedule:
+    - cron: '33 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  count:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Count Kotlin lines
+        id: count
+        shell: bash
+        run: |
+          lines=$(git grep -c '^' HEAD -- '*.kt' '*.kts' | awk -F: '{n += $NF} END {print n}')
+          echo "lines=$lines" >> "$GITHUB_OUTPUT"
+          echo "$lines" > lines.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lines-${{ steps.count.outputs.lines }}
+          path: lines.txt
+          retention-days: 2
