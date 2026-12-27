@@ -10531,6 +10531,7 @@
     <string name="help_tip_video_merge_description">La prima clip imposta le dimensioni di output predefinite. Le clip con altre proporzioni potrebbero avere dei bordi.</string>
     <string name="help_tip_video_merge_step_1">Aggiungi foto o clip video e trascinale per impostare l’ordine di riproduzione.</string>
     <string name="help_tip_video_merge_step_2">Se necessario, imposta le dimensioni e la frequenza dei fotogrammi. Riproduci il video in corrispondenza di ogni giunzione, poi salvalo.</string>
+    <string name="help_tip_video_merge_step_3">Imposta la durata della transizione e controlla dove apparirà la clip successiva. Le transizioni brevi funzionano bene per i tagli veloci.</string>
     <string name="help_tip_video_split_description">La divisione crea clip separate. La dimensione desiderata è indicativa perché alcune scene richiedono più dati di altre.</string>
     <string name="help_tip_video_split_step_1">Scegli un numero di parti, un intervallo di tempo o una dimensione target. Per tagli personalizzati, scegli Punti di divisione.</string>
     <string name="help_tip_video_split_step_2">Per ogni taglio, vai al punto desiderato e aggiungi un marcatore. Controlla la sequenza temporale e salva le clip.</string>
@@ -10638,8 +10639,11 @@
     <string name="video_no_keyframes">Non sono presenti fotogrammi chiave nell\'intervallo selezionato</string>
     <string name="help_tip_video_adjust_step_1">Inizia con luminosità e contrasto.</string>
     <string name="help_tip_video_adjust_step_2">Regola i canali di colore controllando una parte neutra dell\'inquadratura.</string>
+    <string name="help_tip_video_adjust_step_3">Usa la saturazione per regolare l’intensità dei colori. La tinta modifica tutti i colori insieme, comprese le tonalità della pelle.</string>
     <string name="help_tip_video_filters_step_1">Aggiungi filtri e trascinali nell\'ordine desiderato.</string>
     <string name="help_tip_video_filters_step_2">Scegli un intervallo di tempo per l\'intera catena di filtri o salva la catena come modello.</string>
+    <string name="help_tip_video_filters_step_3">Le miniature utilizzano un\'immagine di esempio. Controlla l\'effetto sul tuo video nel lettore, soprattutto nelle scene in movimento.</string>
+    <string name="help_tip_video_filters_step_4">Per il Chroma Key, seleziona il colore dello sfondo e aumenta la tolleranza finché lo sfondo non scompare. Riduci gli aloni di colore lungo i bordi del soggetto.</string>
     <string name="help_tip_video_lut_step_1">Seleziona «LUT 3D», quindi scegli una tabella di conversione dalla libreria o apri un file .cube.</string>
     <string name="help_tip_video_lut_step_2">Regola l\'intensità e controlla le luci e le tonalità della pelle.</string>
     <string name="help_tip_video_padding_step_1">Seleziona Imbottitura, quindi imposta proporzioni personalizzate e regola i margini.</string>
@@ -10656,6 +10660,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Scegli una traccia audio e regola le dimensioni di output.</string>
     <string name="help_tip_video_overlay_step_1">Apri il video principale e scegli un\'altra clip da posizionare sopra.</string>
     <string name="help_tip_video_overlay_step_2">Regola le dimensioni, la posizione e il tempo della sovrapposizione.</string>
+    <string name="help_tip_video_overlay_step_3">Scegli un adesivo animato da sovrapporre al video. Controlla la sua posizione all’inizio e alla fine dell’intervallo selezionato.</string>
     <string name="help_tip_video_collage_step_1">Scegli i video e disponili nell\'ordine che preferisci.</string>
     <string name="help_tip_video_collage_step_2">Scegli il numero di colonne e controlla la fine della clip più breve.</string>
     <string name="help_tip_video_motion_photo_step_1">Apri una Motion Photo originale che contenga ancora il video.</string>
@@ -10684,6 +10689,7 @@
     <string name="video_visualizer_sub">Trasforma l\'audio in un video con uno spettro animato o una forma d\'onda</string>
     <string name="help_tip_video_visualizer_step_1">Seleziona un file audio o un video con audio.</string>
     <string name="help_tip_video_visualizer_step_2">Scegli una visualizzazione e regola i colori durante la riproduzione.</string>
+    <string name="help_tip_video_visualizer_step_3">Regola l’ampiezza della forma d’onda per mantenere visibili i picchi più alti. Per visualizzare più dettagli nello spettro, aggiungi bande. Per rallentare il movimento, aumenta la levigatura.</string>
     <string name="video_motion_photo_creator">Crea una Motion Photo</string>
     <string name="video_motion_photo_creator_sub">Combina una foto e un video in una Motion Photo</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Scegli un fotogramma video sulla timeline per la copertina.</string>
@@ -10692,6 +10698,7 @@
     <string name="video_stabilizer_sub">Riduci le vibrazioni della fotocamera e ritaglia automaticamente i bordi</string>
     <string name="help_tip_video_stabilizer_step_1">Attendi che lo strumento analizzi il movimento della fotocamera nel video.</string>
     <string name="help_tip_video_stabilizer_step_2">Scegli il livello di stabilizzazione e controlla i bordi con il ritaglio automatico attivo.</string>
+    <string name="help_tip_video_stabilizer_step_3">Se il ritaglio automatico taglia parte del soggetto, riduci la levigatura e controlla i punti in cui la fotocamera si muove di più.</string>
     <string name="video_heatmap">Mappa termica del movimento</string>
     <string name="video_heatmap_sub">Evidenzia le aree in movimento con una mappa termica a colori</string>
     <string name="video_camera_smoothing">Intervallo di stabilizzazione</string>
@@ -10764,7 +10771,11 @@
     <string name="video_filter_help_poster_edges">Scurisce i bordi nei colori posterizzati. Alza la soglia per mantenere solo i contorni più forti.</string>
     <string name="video_filter_help_cutout">Semplifica i colori in forme ritagliate di carta. Regola il numero di livelli e la quantità di dettagli da rimuovere lungo i bordi.</string>
     <string name="video_filter_help_pencil_portrait">Traccia i contorni a matita e sfuma le ombre con tratti di lunghezza e angolazione regolabili.</string>
-    <string name="video_filter_help_local_orientation">Mappa la direzione dei bordi sulla tonalità. La levigatura riduce i dettagli fini e la soglia nasconde i bordi deboli.</string>
+    <string name="video_filter_help_local_orientation">La luminosità di ogni canale di colore dipende dall’angolo del gradiente. La levigatura attenua i dettagli fini. La soglia determina l’angolo minimo visualizzato.</string>
+    <string name="video_filter_help_directional_sobel">Rappresenta l’intensità dei bordi in rosso, la direzione orizzontale in verde e quella verticale in blu. Riduci l’opacità per fondere il risultato con l’originale.</string>
+    <string name="video_filter_directional_sobel">Sobel direzionale</string>
+    <string name="video_filter_help_sobel_threshold">Disegna contorni scuri su sfondo bianco. Alza la soglia per includere anche i bordi meno marcati.</string>
+    <string name="video_filter_sobel_threshold">Soglia di Sobel</string>
     <string name="video_filter_help_isophotes">Raggruppa aree di luminosità simile in bande colorate. Imposta il numero di bande e smussa i loro confini.</string>
     <string name="video_filter_help_posterized_dithering">Limita il numero di sfumature in ciascun canale e utilizza il dithering ordinato per ripristinare i toni intermedi.</string>
     <string name="video_filter_film_burn">Bruciatura della pellicola</string>

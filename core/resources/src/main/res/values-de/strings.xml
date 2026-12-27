@@ -10530,6 +10530,7 @@
     <string name="help_tip_video_merge_description">Der erste Clip bestimmt die voreingestellte Bildgröße. Clips mit anderen Proportionen können Ränder haben.</string>
     <string name="help_tip_video_merge_step_1">Fügen Sie Fotos oder Videoclips hinzu und ziehen Sie sie in die Wiedergabereihenfolge.</string>
     <string name="help_tip_video_merge_step_2">Legen Sie bei Bedarf die Ausgabeabmessungen und die Bildrate fest. Prüfen Sie jeden Übergang bei der Wiedergabe und speichern Sie das kombinierte Video.</string>
+    <string name="help_tip_video_merge_step_3">Legen Sie die Übergangsdauer fest und prüfen Sie, wo der nächste Clip erscheint. Kurze Übergänge eignen sich gut für schnelle Schnitte.</string>
     <string name="help_tip_video_split_description">Beim Teilen werden separate Clips erstellt. Eine Zielgröße gibt eine ungefähre Aufteilung an, da einige Szenen mehr Daten benötigen als andere.</string>
     <string name="help_tip_video_split_step_1">Wählen Sie die Anzahl der Teile, ein Zeitintervall oder eine Zielgröße. Wählen Sie für benutzerdefinierte Schnitte die Option „Schnittpunkte“.</string>
     <string name="help_tip_video_split_step_2">Gehen Sie für jeden Schnitt zur gewünschten Stelle und setzen Sie einen Schnittpunkt. Prüfen Sie die Zeitleiste und speichern Sie die Clips.</string>
@@ -10637,8 +10638,11 @@
     <string name="video_no_keyframes">Im ausgewählten Intervall sind keine Keyframes vorhanden</string>
     <string name="help_tip_video_adjust_step_1">Beginnen Sie mit Helligkeit und Kontrast.</string>
     <string name="help_tip_video_adjust_step_2">Passen Sie die Farbkanäle an und achten Sie dabei auf einen farbneutralen Bildbereich.</string>
+    <string name="help_tip_video_adjust_step_3">Mit der Farbsättigung steuern Sie die Intensität der Farben. Wenn Sie den Farbton ändern, verschieben sich alle Farben gleichzeitig, auch die Hauttöne.</string>
     <string name="help_tip_video_filters_step_1">Fügen Sie Filter hinzu und ziehen Sie sie in die gewünschte Reihenfolge.</string>
     <string name="help_tip_video_filters_step_2">Wählen Sie einen Zeitbereich für die gesamte Filterkette oder speichern Sie die Kette als Vorlage.</string>
+    <string name="help_tip_video_filters_step_3">Die Miniaturansichten zeigen ein Beispielbild. Prüfen Sie im Player, wie der Effekt in Ihrem eigenen Video aussieht, besonders in Szenen mit viel Bewegung.</string>
+    <string name="help_tip_video_filters_step_4">Wählen Sie für Chroma Key die Hintergrundfarbe aus und erhöhen Sie die Toleranz, bis der Hintergrund verschwindet. Unterdrücken Sie Farbsäume an den Rändern des Motivs.</string>
     <string name="help_tip_video_lut_step_1">Wählen Sie „3D LUT“ und dann eine Nachschlagetabelle aus der Bibliothek aus oder öffnen Sie eine .cube-Datei.</string>
     <string name="help_tip_video_lut_step_2">Passen Sie die Stärke an und prüfen Sie helle Bildbereiche und Hauttöne.</string>
     <string name="help_tip_video_padding_step_1">Wählen Sie „Polsterung“ aus, legen Sie dann ein benutzerdefiniertes Seitenverhältnis fest und passen Sie die Ränder an.</string>
@@ -10655,6 +10659,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Wählen Sie eine Audiospur und passen Sie die Abmessungen des Videos an.</string>
     <string name="help_tip_video_overlay_step_1">Öffnen Sie das Hauptvideo und wählen Sie einen anderen Clip aus, den Sie darüber platzieren möchten.</string>
     <string name="help_tip_video_overlay_step_2">Passen Sie Größe, Position und Zeit des Overlays an.</string>
+    <string name="help_tip_video_overlay_step_3">Wählen Sie einen animierten Sticker für Ihr Video aus. Prüfen Sie seine Position am Anfang und am Ende des ausgewählten Zeitraums.</string>
     <string name="help_tip_video_collage_step_1">Wählen Sie die Videos aus und ordnen Sie sie in der gewünschten Reihenfolge an.</string>
     <string name="help_tip_video_collage_step_2">Wählen Sie die Spaltenanzahl und überprüfen Sie das Ende des kürzesten Clips.</string>
     <string name="help_tip_video_motion_photo_step_1">Öffnen Sie ein Motion Photo im Original, das noch das eingebettete Video enthält.</string>
@@ -10683,6 +10688,7 @@
     <string name="video_visualizer_sub">Ein Video mit animiertem Frequenzspektrum oder Wellenform aus einer Tonspur erstellen</string>
     <string name="help_tip_video_visualizer_step_1">Wählen Sie eine Audiodatei oder ein Video mit Ton aus.</string>
     <string name="help_tip_video_visualizer_step_2">Wählen Sie eine Visualisierung und passen Sie die Farben während der Wiedergabe an.</string>
+    <string name="help_tip_video_visualizer_step_3">Passen Sie die Amplitude der Wellenform an, damit auch die höchsten Spitzen sichtbar bleiben. Im Spektrum sorgen mehr Frequenzbänder für mehr Details und eine stärkere Glättung für langsamere Bewegungen.</string>
     <string name="video_motion_photo_creator">Motion Photo erstellen</string>
     <string name="video_motion_photo_creator_sub">Ein Foto und ein Video zu einem Motion Photo verbinden</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Wählen Sie auf der Zeitleiste ein Einzelbild aus dem Video als Titelbild aus.</string>
@@ -10691,6 +10697,7 @@
     <string name="video_stabilizer_sub">Verwacklungen ausgleichen und die Ränder automatisch zuschneiden</string>
     <string name="help_tip_video_stabilizer_step_1">Lassen Sie das Werkzeug die Kamerabewegung über den Clip verfolgen.</string>
     <string name="help_tip_video_stabilizer_step_2">Stellen Sie die Stärke der Glättung ein und prüfen Sie die Ränder bei aktiviertem automatischem Zuschnitt.</string>
+    <string name="help_tip_video_stabilizer_step_3">Wenn der automatische Zuschnitt Teile Ihres Motivs abschneidet, verringern Sie die Glättung und prüfen Sie die Stellen mit der stärksten Kamerabewegung.</string>
     <string name="video_heatmap">Bewegungs-Heatmap</string>
     <string name="video_heatmap_sub">Bewegte Bereiche im Video mit einer farbigen Heatmap hervorheben</string>
     <string name="video_camera_smoothing">Glättungsfenster</string>
@@ -10763,7 +10770,11 @@
     <string name="video_filter_help_poster_edges">Verdunkelt Kanten in Posterfarben. Erhöhen Sie den Schwellenwert, um nur die stärksten Umrisse beizubehalten.</string>
     <string name="video_filter_help_cutout">Vereinfacht Farben in ausgeschnittene Papierformen. Passen Sie die Anzahl der Ebenen und die Menge an Details an, die entlang der Kanten entfernt werden sollen.</string>
     <string name="video_filter_help_pencil_portrait">Skizziert die Umrisse mit Bleistift. Passen Sie Länge und Winkel der Schraffur an.</string>
-    <string name="video_filter_help_local_orientation">Ordnet die Richtung der Kanten dem Farbton zu. Durch die Glättung werden feine Details reduziert und der Schwellenwert verbirgt schwache Kanten.</string>
+    <string name="video_filter_help_local_orientation">Wandelt den Gradientenwinkel jedes Farbkanals in einen Helligkeitswert um. Die Glättung unterdrückt feine Details. Der Schwellenwert legt den kleinsten angezeigten Winkel fest.</string>
+    <string name="video_filter_help_directional_sobel">Zeigt die Kantenstärke in Rot, die horizontale Richtung in Grün und die vertikale Richtung in Blau. Verringern Sie die Deckkraft, um das Ergebnis mit dem Original zu überblenden.</string>
+    <string name="video_filter_directional_sobel">Richtungsabhängiger Sobel-Filter</string>
+    <string name="video_filter_help_sobel_threshold">Zeichnet dunkle Konturen auf weißem Hintergrund. Erhöhen Sie den Schwellenwert, um auch schwächere Kanten zu erfassen.</string>
+    <string name="video_filter_sobel_threshold">Sobel-Schwellenwert</string>
     <string name="video_filter_help_isophotes">Gruppiert Bereiche ähnlicher Helligkeit in farbige Bänder. Legen Sie die Anzahl der Bänder fest und glätten Sie deren Grenzen.</string>
     <string name="video_filter_help_posterized_dithering">Begrenzt die Anzahl der Schattierungen in jedem Kanal und verwendet geordnetes Dithering, um Zwischentöne wiederherzustellen.</string>
     <string name="video_filter_film_burn">Filmbrand</string>

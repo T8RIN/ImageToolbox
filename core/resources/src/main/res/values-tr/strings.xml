@@ -10530,6 +10530,7 @@
     <string name="help_tip_video_merge_description">Varsayılan çıktı boyutlarını ilk klip belirler. En boy oranı farklı kliplerde kenar boşlukları oluşabilir.</string>
     <string name="help_tip_video_merge_step_1">Fotoğraf veya video klip ekleyin ve oynatma sırasını ayarlamak için sürükleyin.</string>
     <string name="help_tip_video_merge_step_2">Gerekirse çıktı boyutlarını ve kare hızını ayarlayın. Her geçişi oynatıp kontrol edin ve birleştirilmiş videoyu kaydedin.</string>
+    <string name="help_tip_video_merge_step_3">Geçiş süresini ayarlayın ve sonraki klibin ne zaman görünmeye başladığını kontrol edin. Hızlı kurgularda kısa geçişler iyi sonuç verir.</string>
     <string name="help_tip_video_split_description">Bölme işlemi ayrı klipler oluşturur. Bazı sahneler daha fazla veri gerektirdiği için hedef boyuta göre bölme yaklaşık sonuç verir.</string>
     <string name="help_tip_video_split_step_1">Parça sayısını, zaman aralığını veya hedef boyutu seçin. Kesim yerlerini kendiniz belirlemek için Bölme noktaları seçeneğini kullanın.</string>
     <string name="help_tip_video_split_step_2">Videoyu bölmek istediğiniz her konuma gidip bir bölme noktası ekleyin. Zaman çizelgesindeki noktaları kontrol edin ve klipleri kaydedin.</string>
@@ -10637,8 +10638,11 @@
     <string name="video_no_keyframes">Seçilen aralıkta anahtar kare yok</string>
     <string name="help_tip_video_adjust_step_1">Parlaklık ve kontrastla başlayın.</string>
     <string name="help_tip_video_adjust_step_2">Karenin nötr renkli bir bölümünü kontrol ederek renk kanallarını ayarlayın.</string>
+    <string name="help_tip_video_adjust_step_3">Renklerin yoğunluğunu doygunlukla ayarlayın. Ton ayarı, ten tonları da dahil olmak üzere tüm renkleri aynı anda değiştirir.</string>
     <string name="help_tip_video_filters_step_1">Filtreler ekleyin ve bunları istediğiniz sıraya sürükleyin.</string>
     <string name="help_tip_video_filters_step_2">Filtre zincirinin tamamı için bir zaman aralığı seçin veya zinciri şablon olarak kaydedin.</string>
+    <string name="help_tip_video_filters_step_3">Küçük resimlerde örnek bir görüntü kullanılır. Efekti oynatıcıda kendi videonuzda, özellikle de hareketli sahnelerde kontrol edin.</string>
+    <string name="help_tip_video_filters_step_4">Renk Anahtarlama için arka plan rengini seçin ve arka plan kaybolana kadar toleransı artırın. Nesnenin kenarlarında kalan arka plan rengini azaltın.</string>
     <string name="help_tip_video_lut_step_1">3D LUT\'u seçin, ardından kitaplıktan bir arama tablosu seçin veya bir .cube dosyasını açın.</string>
     <string name="help_tip_video_lut_step_2">Yoğunluğu ayarlayın ve parlak alanlarla cilt tonlarını kontrol edin.</string>
     <string name="help_tip_video_padding_step_1">“İç boşluk” seçeneğini belirleyin, ardından istediğiniz en boy oranını ve kenar boşluklarını ayarlayın.</string>
@@ -10655,6 +10659,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Bir ses parçası seçin ve çıkış boyutlarını ayarlayın.</string>
     <string name="help_tip_video_overlay_step_1">Ana videoyu açın ve üzerine yerleştirilecek başka bir klip seçin.</string>
     <string name="help_tip_video_overlay_step_2">Bindirmenin boyutunu, konumunu ve zamanlamasını ayarlayın.</string>
+    <string name="help_tip_video_overlay_step_3">Videonun üzerine yerleştirmek için hareketli bir çıkartma seçin. Seçtiğiniz aralığın başında ve sonunda çıkartmanın konumunu kontrol edin.</string>
     <string name="help_tip_video_collage_step_1">Videoları seçin ve istediğiniz sıraya göre düzenleyin.</string>
     <string name="help_tip_video_collage_step_2">Sütun sayısını seçin ve en kısa klibin sonunu kontrol edin.</string>
     <string name="help_tip_video_motion_photo_step_1">İçinde hâlâ video bulunan orijinal bir hareketli fotoğraf açın.</string>
@@ -10683,6 +10688,7 @@
     <string name="video_visualizer_sub">Animasyonlu bir spektrum veya dalga formuyla sesi bir videoya dönüştürün</string>
     <string name="help_tip_video_visualizer_step_1">Bir ses dosyası veya sesli bir video seçin.</string>
     <string name="help_tip_video_visualizer_step_2">Bir görselleştirme seçin ve oynatma sırasında renkleri ayarlayın.</string>
+    <string name="help_tip_video_visualizer_step_3">En yüksek ses düzeylerindeki tepelerin de görünmesi için dalga biçiminin genliğini ayarlayın. Spektrumda daha fazla ayrıntı için bant sayısını, daha yavaş hareket için yumuşatmayı artırın.</string>
     <string name="video_motion_photo_creator">Motion Photo Oluşturucu</string>
     <string name="video_motion_photo_creator_sub">Bir fotoğraf ile videoyu birleştirerek Motion Photo oluşturun</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Kapak için zaman çizelgesinden bir video karesi seçin.</string>
@@ -10691,6 +10697,7 @@
     <string name="video_stabilizer_sub">Kamera sarsıntısını azaltın ve kenarları otomatik olarak kırpın</string>
     <string name="help_tip_video_stabilizer_step_1">Aracın klip boyunca kamera hareketini izlemesine izin verin.</string>
     <string name="help_tip_video_stabilizer_step_2">Otomatik kırpma etkinken ne kadar hareketin yumuşatılacağını seçin ve kenarları kontrol edin.</string>
+    <string name="help_tip_video_stabilizer_step_3">Otomatik kırpma nesnenin bir bölümünü kesiyorsa yumuşatmayı azaltın ve kameranın en fazla hareket ettiği kısımları kontrol edin.</string>
     <string name="video_heatmap">Video Hareket Isı Haritası</string>
     <string name="video_heatmap_sub">Hareketli alanları renkli bir ısı haritasıyla vurgulayın</string>
     <string name="video_camera_smoothing">Yumuşatma penceresi</string>
@@ -10763,7 +10770,11 @@
     <string name="video_filter_help_poster_edges">Posterleştirilmiş renklerde kenarları koyulaştırır. Yalnızca en güçlü anahatları korumak için eşiği yükseltin.</string>
     <string name="video_filter_help_cutout">Renkleri kesilmiş kağıt şekillerine göre basitleştirir. Düzey sayısını ve kenarlar boyunca ne kadar ayrıntının kaldırılacağını ayarlayın.</string>
     <string name="video_filter_help_pencil_portrait">Ana hatları kurşun kalemle çizer ve koyu alanları tarar. Çizgilerin uzunluğunu ve açısını ayarlayın.</string>
-    <string name="video_filter_help_local_orientation">Kenarların yönünü renk tonuna eşler. Düzgünleştirme ince ayrıntıları azaltır ve eşik, zayıf kenarları gizler.</string>
+    <string name="video_filter_help_local_orientation">Her renk kanalındaki gradyan açısını parlaklıkla gösterir. Yumuşatma ince ayrıntıları azaltır. Eşik, gösterilecek en küçük açıyı belirler.</string>
+    <string name="video_filter_help_directional_sobel">Kenar şiddetini kırmızıyla, yatay yönü yeşille, dikey yönü maviyle gösterir. Sonucu özgün görüntüyle karıştırmak için opaklığı azaltın.</string>
+    <string name="video_filter_directional_sobel">Yönlü Sobel</string>
+    <string name="video_filter_help_sobel_threshold">Beyaz zemin üzerine koyu konturlar çizer. Daha silik kenarları da göstermek için eşiği yükseltin.</string>
+    <string name="video_filter_sobel_threshold">Sobel eşiği</string>
     <string name="video_filter_help_isophotes">Benzer parlaklığa sahip alanları renkli bantlar halinde gruplandırır. Bant sayısını ayarlayın ve sınırlarını düzeltin.</string>
     <string name="video_filter_help_posterized_dithering">Her kanaldaki renk tonu sayısını sınırlar ve ara tonları geri yüklemek için sıralı renk taklidini kullanır.</string>
     <string name="video_filter_film_burn">Film yanığı</string>

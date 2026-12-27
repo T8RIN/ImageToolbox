@@ -10530,6 +10530,7 @@
     <string name="help_tip_video_merge_description">Ensimmäinen leike määrää videon oletusmitat. Leikkeissä, joissa on muita mittasuhteita, voi olla reunuksia.</string>
     <string name="help_tip_video_merge_step_1">Lisää valokuvia tai videoleikkeitä ja vedä ne toistojärjestykseen.</string>
     <string name="help_tip_video_merge_step_2">Aseta tarvittaessa videon mitat ja kuvataajuus. Tarkista toistamalla jokainen liitoskohta ja tallenna yhdistetty video.</string>
+    <string name="help_tip_video_merge_step_3">Aseta siirtymän kesto ja tarkista, missä seuraava leike näkyy. Lyhyet siirtymät toimivat hyvin nopeissa leikkauksissa.</string>
     <string name="help_tip_video_split_description">Jakaminen luo erilliset leikkeet. Tavoitekoko on likimääräinen, koska jotkut kohtaukset tarvitsevat enemmän tietoa kuin toiset.</string>
     <string name="help_tip_video_split_step_1">Valitse osien määrä, aikaväli tai tavoitekoko. Mukautettuja leikkauksia varten valitse Jakopisteet.</string>
     <string name="help_tip_video_split_step_2">Siirry kuhunkin haluamaasi leikkauskohtaan ja lisää jakopiste. Tarkista aikajana ja tallenna leikkeet.</string>
@@ -10637,8 +10638,11 @@
     <string name="video_no_keyframes">Valitulla aikavälillä ei ole avainruutuja</string>
     <string name="help_tip_video_adjust_step_1">Aloita kirkkaudesta ja kontrastista.</string>
     <string name="help_tip_video_adjust_step_2">Säädä värikanavia tarkkaillen kuvan neutraalia aluetta.</string>
+    <string name="help_tip_video_adjust_step_3">Saturaatiolla säädät värien voimakkuutta. Sävyn muuttaminen vaikuttaa kaikkiin väreihin kerralla, myös ihonsävyihin.</string>
     <string name="help_tip_video_filters_step_1">Lisää suodattimia ja vedä ne haluamaasi järjestykseen.</string>
     <string name="help_tip_video_filters_step_2">Valitse aikaväli koko suodatinketjulle tai tallenna ketju mallina.</string>
+    <string name="help_tip_video_filters_step_3">Pikkukuvissa käytetään esimerkkikuvaa. Tarkista soittimessa, miltä tehoste näyttää omassa videossasi, etenkin kohtauksissa, joissa on paljon liikettä.</string>
+    <string name="help_tip_video_filters_step_4">Valitse Chroma Key -toiminnossa taustaväri ja lisää toleranssia, kunnes tausta katoaa. Vaimenna väriheijastuksia kohteen reunoilla.</string>
     <string name="help_tip_video_lut_step_1">Valitse 3D LUT ja valitse sitten hakutaulukko kirjastosta tai avaa .cube-tiedosto.</string>
     <string name="help_tip_video_lut_step_2">Säädä voimakkuutta ja tarkista vaaleat alueet ja ihonsävyt.</string>
     <string name="help_tip_video_padding_step_1">Valitse Pehmuste, aseta sitten mukautettu kuvasuhde ja säädä marginaaleja.</string>
@@ -10655,6 +10659,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Valitse ääniraita ja säädä lähtömitat.</string>
     <string name="help_tip_video_overlay_step_1">Avaa päävideo ja valitse toinen leike, jonka haluat sijoittaa sen päälle.</string>
     <string name="help_tip_video_overlay_step_2">Säädä peittokuvan kokoa, sijaintia ja ajoitusta.</string>
+    <string name="help_tip_video_overlay_step_3">Valitse videon päälle animoitu tarra. Tarkista sen sijainti valitun aikavälin alussa ja lopussa.</string>
     <string name="help_tip_video_collage_step_1">Valitse videot ja järjestä ne haluamaasi järjestykseen.</string>
     <string name="help_tip_video_collage_step_2">Valitse sarakkeiden lukumäärä ja tarkista lyhimmän leikkeen loppu.</string>
     <string name="help_tip_video_motion_photo_step_1">Avaa alkuperäinen Motion Photo -kuva, joka sisältää vielä videon.</string>
@@ -10683,6 +10688,7 @@
     <string name="video_visualizer_sub">Muuta ääni videoksi animoidulla spektrillä tai aaltomuodolla</string>
     <string name="help_tip_video_visualizer_step_1">Valitse äänitiedosto tai video, jossa on ääni.</string>
     <string name="help_tip_video_visualizer_step_2">Valitse visualisointi ja säädä värejä toiston aikana.</string>
+    <string name="help_tip_video_visualizer_step_3">Säädä aaltomuodon amplitudia niin, että korkeimmatkin huiput näkyvät. Saat spektriin lisää yksityiskohtia lisäämällä taajuuskaistoja. Lisää tasoitusta, jos haluat hidastaa liikettä.</string>
     <string name="video_motion_photo_creator">Luo Motion Photo -kuva</string>
     <string name="video_motion_photo_creator_sub">Yhdistä valokuva ja video Motion Photo -kuvaksi</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Valitse aikajanalta videoruutu kansikuvaksi.</string>
@@ -10691,6 +10697,7 @@
     <string name="video_stabilizer_sub">Vähennä kameran tärinää ja rajaa reunat automaattisesti</string>
     <string name="help_tip_video_stabilizer_step_1">Anna työkalun seurata kameran liikettä koko videoleikkeen ajan.</string>
     <string name="help_tip_video_stabilizer_step_2">Valitse, kuinka paljon liikettä tasoitetaan, ja tarkista reunat automaattisen rajauksen ollessa käytössä.</string>
+    <string name="help_tip_video_stabilizer_step_3">Jos automaattinen rajaus katkaisee kohteen, vähennä tasoitusta ja tarkista osat, joissa kamera liikkuu eniten.</string>
     <string name="video_heatmap">Liikkeen lämpökartta</string>
     <string name="video_heatmap_sub">Korosta liikkuvia alueita värillisen lämpökartan avulla</string>
     <string name="video_camera_smoothing">Tasoitusikkuna</string>
@@ -10763,7 +10770,11 @@
     <string name="video_filter_help_poster_edges">Tummentaa ääriviivoja ja vähentää värisävyjä. Nosta kynnysarvoa säilyttääksesi vain vahvimmat ääriviivat.</string>
     <string name="video_filter_help_cutout">Yksinkertaistaa värit leikatuiksi paperimuodoiksi. Säädä tasojen määrää ja kuinka paljon yksityiskohtia poistetaan reunoista.</string>
     <string name="video_filter_help_pencil_portrait">Piirtää ääriviivat lyijykynällä ja varjostaa viivoilla, joiden pituutta ja kulmaa voi säätää.</string>
-    <string name="video_filter_help_local_orientation">Esittää reunojen suunnan värisävynä. Tasoitus vähentää yksityiskohtia ja kynnysarvo piilottaa heikot reunat.</string>
+    <string name="video_filter_help_local_orientation">Muuntaa kunkin värikanavan gradientin kulman kirkkaudeksi. Tasoitus vaimentaa pieniä yksityiskohtia. Kynnys määrittää pienimmän näytettävän kulman.</string>
+    <string name="video_filter_help_directional_sobel">Näyttää reunan voimakkuuden punaisella, vaakasuunnan vihreällä ja pystysuunnan sinisellä. Pienennä läpinäkymättömyyttä, jotta tulos sulautuu alkuperäiseen kuvaan.</string>
+    <string name="video_filter_directional_sobel">Suunnattu Sobel-suodatin</string>
+    <string name="video_filter_help_sobel_threshold">Piirtää tummat ääriviivat valkoiselle taustalle. Nosta kynnystä, jotta myös heikommat reunat näkyvät.</string>
+    <string name="video_filter_sobel_threshold">Sobelin kynnys</string>
     <string name="video_filter_help_isophotes">Ryhmittelee saman kirkkauden alueet värillisiksi kaistaleiksi. Aseta nauhojen määrä ja tasoita niiden rajoja.</string>
     <string name="video_filter_help_posterized_dithering">Rajoittaa kunkin kanavan sävyjen määrää ja luo välisävyjä järjestetyllä rasteroinnilla.</string>
     <string name="video_filter_film_burn">Filmin palaminen</string>

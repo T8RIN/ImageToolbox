@@ -10529,6 +10529,7 @@
     <string name="help_tip_video_merge_description">最初のクリップのサイズが出力サイズの初期値になります。縦横比の異なるクリップには余白が付く場合があります。</string>
     <string name="help_tip_video_merge_step_1">写真や動画を追加し、ドラッグして再生順に並べます。</string>
     <string name="help_tip_video_merge_step_2">必要に応じて出力サイズとフレームレートを設定します。各つなぎ目の前後を再生してから、結合したビデオを保存します。</string>
+    <string name="help_tip_video_merge_step_3">トランジションの長さを設定し、次のクリップがどこから表示されるかを確認します。テンポの速いカットには短いトランジションが適しています。</string>
     <string name="help_tip_video_split_description">分割すると個別のクリップが作成されます。一部のシーンは他のシーンよりも多くのデータを必要とするため、ターゲット サイズはおおよその分割を示します。</string>
     <string name="help_tip_video_split_step_1">分割数、時間間隔、目標サイズのいずれかを指定します。任意の位置で切るには「分割位置」を選択します。</string>
     <string name="help_tip_video_split_step_2">分割したい位置に移動し、分割点を追加します。必要な数だけ繰り返し、タイムラインを確認してクリップを保存します。</string>
@@ -10636,8 +10637,11 @@
     <string name="video_no_keyframes">選択した区間にキーフレームがありません</string>
     <string name="help_tip_video_adjust_step_1">まずは明るさとコントラストから始めます。</string>
     <string name="help_tip_video_adjust_step_2">フレームのニュートラルな部分を確認しながらカラーチャンネルを調整します。</string>
+    <string name="help_tip_video_adjust_step_3">彩度で色の鮮やかさを調整します。色相を変えると、肌の色を含むすべての色が一緒に変わります。</string>
     <string name="help_tip_video_filters_step_1">フィルターを追加し、希望する順序にドラッグします。</string>
     <string name="help_tip_video_filters_step_2">フィルター全体の適用区間を選択するか、組み合わせをテンプレートとして保存します。</string>
+    <string name="help_tip_video_filters_step_3">サムネイルにはサンプル画像が使われます。プレーヤーで自分の動画を再生し、特に動きのある場面で効果を確認してください。</string>
+    <string name="help_tip_video_filters_step_4">クロマキーでは、背景色を選択し、背景が消えるまで許容値を上げます。被写体の輪郭に残る背景色のにじみを抑えます。</string>
     <string name="help_tip_video_lut_step_1">3D LUT を選択し、ライブラリからルックアップ テーブルを選択するか、.cube ファイルを開きます。</string>
     <string name="help_tip_video_lut_step_2">強さを調整して、ハイライトや肌のトーンを確認します。</string>
     <string name="help_tip_video_padding_step_1">「パディング」を選択し、カスタム縦横比を設定して余白を調整します。</string>
@@ -10654,6 +10658,7 @@
     <string name="help_tip_video_audio_to_video_step_2">オーディオ トラックを選択し、出力サイズを調整します。</string>
     <string name="help_tip_video_overlay_step_1">メインの動画を開き、重ねるクリップを選択します。</string>
     <string name="help_tip_video_overlay_step_2">オーバーレイのサイズ、位置、時間を調整します。</string>
+    <string name="help_tip_video_overlay_step_3">動画に重ねるアニメーションステッカーを選びます。選択した区間の最初と最後でステッカーの位置を確認します。</string>
     <string name="help_tip_video_collage_step_1">動画を選択して、希望の順序に並べます。</string>
     <string name="help_tip_video_collage_step_2">列数を選択し、最も短いクリップの終わりを確認します。</string>
     <string name="help_tip_video_motion_photo_step_1">動画が埋め込まれたままの元のモーション フォトを開きます。</string>
@@ -10682,6 +10687,7 @@
     <string name="video_visualizer_sub">音に合わせてスペクトルや波形が動く動画を作成します</string>
     <string name="help_tip_video_visualizer_step_1">音声ファイルまたは音声付きの動画を選択します。</string>
     <string name="help_tip_video_visualizer_step_2">ビジュアライゼーションを選択し、再生中に色を調整します。</string>
+    <string name="help_tip_video_visualizer_step_3">大きなピークも収まるように波形の振幅を調整します。スペクトルの表示を細かくするにはバンド数を増やし、動きを緩やかにするにはスムージングを強めます。</string>
     <string name="video_motion_photo_creator">モーション フォトを作成</string>
     <string name="video_motion_photo_creator_sub">静止画と動画を組み合わせてモーション フォトを作成します</string>
     <string name="help_tip_video_motion_photo_creator_step_1">タイムラインでカバーに使う動画のフレームを選択します。</string>
@@ -10690,6 +10696,7 @@
     <string name="video_stabilizer_sub">手ぶれを抑え、動画の端を自動的に切り抜きます</string>
     <string name="help_tip_video_stabilizer_step_1">クリップ全体のカメラの動きを分析します。</string>
     <string name="help_tip_video_stabilizer_step_2">補正の強さを選択し、自動切り抜きを有効にして映像の端を確認します。</string>
+    <string name="help_tip_video_stabilizer_step_3">自動トリミングで被写体が見切れる場合は、スムージングを弱め、カメラの動きが最も大きい場面を確認します。</string>
     <string name="video_heatmap">動きのヒートマップ</string>
     <string name="video_heatmap_sub">動いている部分をヒートマップで色分けします</string>
     <string name="video_camera_smoothing">平滑化する時間幅</string>
@@ -10762,7 +10769,11 @@
     <string name="video_filter_help_poster_edges">ポスタライズされたカラーでエッジを暗くします。最も強い輪郭だけを維持するには、しきい値を上げます。</string>
     <string name="video_filter_help_cutout">色を単純化して切り絵のようにします。階調数と輪郭をどこまで簡略化するかを調整します。</string>
     <string name="video_filter_help_pencil_portrait">鉛筆で輪郭をスケッチし、長さと角度を調整できるストロークで影を付けます。</string>
-    <string name="video_filter_help_local_orientation">輪郭の向きを色相で表します。平滑化で細部を減らし、しきい値で弱い輪郭を隠します。</string>
+    <string name="video_filter_help_local_orientation">各カラーチャンネルの勾配の角度を明るさで表します。スムージングで細部を抑えます。しきい値で表示する最小の角度を設定します。</string>
+    <string name="video_filter_help_directional_sobel">エッジの強さを赤、水平方向を緑、垂直方向を青で表します。不透明度を下げると、処理結果が元の映像と混ざります。</string>
+    <string name="video_filter_directional_sobel">指向性ソーベル</string>
+    <string name="video_filter_help_sobel_threshold">白地に暗い輪郭を描きます。しきい値を上げると、目立たない輪郭も表示されます。</string>
+    <string name="video_filter_sobel_threshold">ソーベルのしきい値</string>
     <string name="video_filter_help_isophotes">同様の明るさの領域を色付きのバンドにグループ化します。バンドの数を設定し、その境界を滑らかにします。</string>
     <string name="video_filter_help_posterized_dithering">各チャンネルの階調数を制限し、規則的なディザリングで中間調を再現します。</string>
     <string name="video_filter_film_burn">フィルム焼け</string>

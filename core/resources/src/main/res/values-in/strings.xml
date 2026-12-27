@@ -10529,6 +10529,7 @@
     <string name="help_tip_video_merge_description">Klip pertama menetapkan dimensi keluaran default. Klip dengan proporsi lain mungkin memiliki batas.</string>
     <string name="help_tip_video_merge_step_1">Tambahkan foto atau klip video, lalu seret untuk mengatur urutan pemutaran.</string>
     <string name="help_tip_video_merge_step_2">Atur dimensi keluaran dan laju frame jika perlu. Putar bagian di setiap sambungan, lalu simpan video gabungan.</string>
+    <string name="help_tip_video_merge_step_3">Atur durasi transisi dan periksa di mana klip berikutnya muncul. Transisi singkat cocok untuk pergantian klip yang cepat.</string>
     <string name="help_tip_video_split_description">Pemisahan menghasilkan klip terpisah. Ukuran target memberikan perkiraan pembagian karena beberapa adegan memerlukan lebih banyak data dibandingkan yang lain.</string>
     <string name="help_tip_video_split_step_1">Tentukan jumlah bagian, interval waktu, atau ukuran target. Untuk menentukan sendiri lokasi potongan, pilih Titik pemisah.</string>
     <string name="help_tip_video_split_step_2">Geser ke setiap posisi yang ingin dipotong dan tambahkan titik potong. Periksa linimasa lalu simpan klip.</string>
@@ -10636,8 +10637,11 @@
     <string name="video_no_keyframes">Tidak ada keyframe dalam interval yang dipilih</string>
     <string name="help_tip_video_adjust_step_1">Mulailah dengan kecerahan dan kontras.</string>
     <string name="help_tip_video_adjust_step_2">Sesuaikan saluran warna sambil memeriksa bagian netral dari bingkai.</string>
+    <string name="help_tip_video_adjust_step_3">Gunakan saturasi untuk mengatur intensitas warna. Mengubah rona akan menggeser semua warna sekaligus, termasuk warna kulit.</string>
     <string name="help_tip_video_filters_step_1">Tambahkan filter dan seret ke dalam urutan yang Anda inginkan.</string>
     <string name="help_tip_video_filters_step_2">Pilih rentang waktu untuk keseluruhan rantai filter atau simpan rantai sebagai templat.</string>
+    <string name="help_tip_video_filters_step_3">Gambar mini menggunakan gambar contoh. Periksa efeknya pada video Anda di pemutar, terutama pada adegan yang banyak gerakannya.</string>
+    <string name="help_tip_video_filters_step_4">Untuk Chroma Key, pilih warna latar belakang dan tingkatkan toleransi hingga latar belakang menghilang. Kurangi tumpahan warna di sepanjang tepi subjek.</string>
     <string name="help_tip_video_lut_step_1">Pilih “LUT 3D”, lalu pilih tabel warna dari pustaka atau buka file .cube.</string>
     <string name="help_tip_video_lut_step_2">Sesuaikan kekuatannya dan periksa highlight dan warna kulit.</string>
     <string name="help_tip_video_padding_step_1">Pilih Lapisan, lalu atur rasio aspek khusus dan sesuaikan margin.</string>
@@ -10654,6 +10658,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Pilih trek audio dan sesuaikan dimensi keluaran.</string>
     <string name="help_tip_video_overlay_step_1">Buka video utama dan pilih klip lain untuk ditempatkan di atasnya.</string>
     <string name="help_tip_video_overlay_step_2">Sesuaikan ukuran, posisi, dan waktu overlay.</string>
+    <string name="help_tip_video_overlay_step_3">Pilih stiker animasi untuk ditempatkan di video. Periksa posisinya di kedua ujung interval yang dipilih.</string>
     <string name="help_tip_video_collage_step_1">Pilih video dan atur sesuai urutan yang Anda inginkan.</string>
     <string name="help_tip_video_collage_step_2">Pilih jumlah kolom dan periksa akhir klip terpendek.</string>
     <string name="help_tip_video_motion_photo_step_1">Buka Motion Photo asli yang masih berisi videonya.</string>
@@ -10682,6 +10687,7 @@
     <string name="video_visualizer_sub">Ubah suara menjadi video dengan spektrum atau bentuk gelombang animasi</string>
     <string name="help_tip_video_visualizer_step_1">Pilih file audio atau video dengan suara.</string>
     <string name="help_tip_video_visualizer_step_2">Pilih visualisasi dan sesuaikan warna selama pemutaran.</string>
+    <string name="help_tip_video_visualizer_step_3">Sesuaikan amplitudo gelombang agar puncak suara yang paling tinggi tetap terlihat. Untuk spektrum, tambahkan pita agar lebih terperinci atau tingkatkan penghalusan agar gerakannya lebih lambat.</string>
     <string name="video_motion_photo_creator">Buat Motion Photo</string>
     <string name="video_motion_photo_creator_sub">Gabungkan foto dan video menjadi Motion Photo</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Pilih frame video di timeline untuk dijadikan sampul.</string>
@@ -10690,6 +10696,7 @@
     <string name="video_stabilizer_sub">Kurangi guncangan kamera dan pangkas tepi video secara otomatis</string>
     <string name="help_tip_video_stabilizer_step_1">Biarkan alat melacak pergerakan kamera di seluruh klip.</string>
     <string name="help_tip_video_stabilizer_step_2">Pilih tingkat stabilisasi dan periksa tepi video saat pemangkasan otomatis aktif.</string>
+    <string name="help_tip_video_stabilizer_step_3">Jika pemangkasan otomatis memotong sebagian subjek, kurangi penghalusan dan periksa bagian dengan gerakan kamera terbanyak.</string>
     <string name="video_heatmap">Peta panas gerakan</string>
     <string name="video_heatmap_sub">Sorot area bergerak dengan peta panas berwarna</string>
     <string name="video_camera_smoothing">Rentang penghalusan gerakan</string>
@@ -10762,7 +10769,11 @@
     <string name="video_filter_help_poster_edges">Menggelapkan tepian dalam warna poster. Naikkan ambang batas untuk mempertahankan hanya garis tepi terkuat.</string>
     <string name="video_filter_help_cutout">Menyederhanakan warna menjadi bentuk kertas potong. Sesuaikan jumlah level dan berapa banyak detail yang ingin dihilangkan di sepanjang tepinya.</string>
     <string name="video_filter_help_pencil_portrait">Membuat sketsa garis tepi dengan pensil dan mengarsir bayangan. Panjang dan sudut arsiran dapat disesuaikan.</string>
-    <string name="video_filter_help_local_orientation">Memetakan arah tepi ke rona. Penghalusan mengurangi detail halus dan ambang batas menyembunyikan tepi yang lemah.</string>
+    <string name="video_filter_help_local_orientation">Memetakan sudut gradien setiap saluran warna ke kecerahan. Penghalusan menekan detail halus. Ambang batas menetapkan sudut terendah yang ditampilkan.</string>
+    <string name="video_filter_help_directional_sobel">Menampilkan kekuatan tepi dalam warna merah, arah horizontal dalam warna hijau, dan arah vertikal dalam warna biru. Kurangi opasitas untuk memadukan hasilnya dengan video asli.</string>
+    <string name="video_filter_directional_sobel">Sobel terarah</string>
+    <string name="video_filter_help_sobel_threshold">Menggambar kontur gelap pada latar putih. Naikkan nilai ambang untuk menampilkan tepi yang lebih samar.</string>
+    <string name="video_filter_sobel_threshold">Ambang Sobel</string>
     <string name="video_filter_help_isophotes">Mengelompokkan area dengan kecerahan serupa ke dalam pita berwarna. Tetapkan jumlah pita dan ratakan batasnya.</string>
     <string name="video_filter_help_posterized_dithering">Membatasi jumlah corak di setiap saluran dan menggunakan dithering terurut untuk menghasilkan corak peralihan.</string>
     <string name="video_filter_film_burn">Film terbakar</string>

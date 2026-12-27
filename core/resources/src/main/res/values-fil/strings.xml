@@ -10530,6 +10530,7 @@
     <string name="help_tip_video_merge_description">Itinatakda ng unang clip ang mga default na sukat ng output. Ang mga clip na may iba pang mga proporsyon ay maaaring may mga border.</string>
     <string name="help_tip_video_merge_step_1">Magdagdag ng mga larawan o video clip at i-drag ang mga ito ayon sa gustong pagkakasunod-sunod.</string>
     <string name="help_tip_video_merge_step_2">Itakda ang mga sukat ng output at frame rate kung kinakailangan. Suriin ang bawat dugtungan habang nagpe-play at i-save ang pinagsamang video.</string>
+    <string name="help_tip_video_merge_step_3">Itakda ang tagal ng transition at tingnan kung saan lilitaw ang susunod na clip. Bagay ang maiikling transition sa mabilis na pagpapalit ng mga eksena.</string>
     <string name="help_tip_video_split_description">Hahatiin ang video sa magkakahiwalay na clip. Tantiya lang ang target na laki dahil mas maraming data ang kailangan ng ilang eksena kaysa sa iba.</string>
     <string name="help_tip_video_split_step_1">Pumili ng bilang ng mga bahagi, agwat ng oras o target na laki. Para sa manu-manong paghahati, piliin ang Mga punto ng paghahati.</string>
     <string name="help_tip_video_split_step_2">Pumunta sa bawat bahaging gusto mong pagputulan at magdagdag ng punto. Tingnan ang timeline at i-save ang mga clip.</string>
@@ -10637,8 +10638,11 @@
     <string name="video_no_keyframes">Walang mga keyframe sa napiling agwat</string>
     <string name="help_tip_video_adjust_step_1">Magsimula sa brightness at contrast.</string>
     <string name="help_tip_video_adjust_step_2">Ayusin ang mga channel ng kulay habang sinusuri ang isang neutral na bahagi ng frame.</string>
+    <string name="help_tip_video_adjust_step_3">Gamitin ang saturation para kontrolin ang tindi ng mga kulay. Kapag binago ang hue, sabay-sabay na nagbabago ang lahat ng kulay, pati ang mga kulay ng balat.</string>
     <string name="help_tip_video_filters_step_1">Magdagdag ng mga filter at i-drag ang mga ito sa pagkakasunud-sunod na gusto mo.</string>
     <string name="help_tip_video_filters_step_2">Pumili ng hanay ng oras para sa buong chain ng filter o i-save ang chain bilang isang template.</string>
+    <string name="help_tip_video_filters_step_3">Gumagamit ang mga thumbnail ng sample na larawan. Suriin ang epekto sa iyong sariling video sa player, lalo na sa mga gumagalaw na eksena.</string>
+    <string name="help_tip_video_filters_step_4">Para sa Chroma Key, piliin ang kulay ng background at taasan ang tolerance hanggang sa mawala ang background. Bawasan ang repleksiyon ng kulay ng background sa mga gilid ng paksa.</string>
     <string name="help_tip_video_lut_step_1">Piliin ang 3D LUT, pagkatapos ay pumili ng lookup table mula sa library o magbukas ng .cube file.</string>
     <string name="help_tip_video_lut_step_2">Ayusin ang lakas at tingnan ang mga highlight at kulay ng balat.</string>
     <string name="help_tip_video_padding_step_1">Piliin ang Padding, pagkatapos ay magtakda ng custom na aspect ratio at ayusin ang mga margin.</string>
@@ -10655,6 +10659,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Pumili ng audio track at ayusin ang mga sukat ng output.</string>
     <string name="help_tip_video_overlay_step_1">Buksan ang pangunahing video at pumili ng isa pang clip na ilalagay sa ibabaw nito.</string>
     <string name="help_tip_video_overlay_step_2">Ayusin ang laki, posisyon at oras ng overlay.</string>
+    <string name="help_tip_video_overlay_step_3">Pumili ng animated na sticker na ipapatong sa video. Tingnan ang posisyon nito sa simula at dulo ng napiling bahagi.</string>
     <string name="help_tip_video_collage_step_1">Piliin ang mga video at ayusin ang mga ito sa pagkakasunud-sunod na gusto mo.</string>
     <string name="help_tip_video_collage_step_2">Piliin ang bilang ng column at suriin ang dulo ng pinakamaikling clip.</string>
     <string name="help_tip_video_motion_photo_step_1">Buksan ang orihinal na Motion Photo na mayroon pa ring video.</string>
@@ -10683,6 +10688,7 @@
     <string name="video_visualizer_sub">Gumawa ng video mula sa tunog gamit ang animated na spectrum o waveform</string>
     <string name="help_tip_video_visualizer_step_1">Pumili ng audio file o isang video na may tunog.</string>
     <string name="help_tip_video_visualizer_step_2">Pumili ng visualization at ayusin ang mga kulay habang nagpe-playback.</string>
+    <string name="help_tip_video_visualizer_step_3">Ayusin ang amplitude ng waveform para manatiling nakikita kahit ang pinakamataas na mga peak. Sa spectrum, magdagdag ng mga frequency band para sa mas detalyadong display o dagdagan ang pagpapakinis para bumagal ang paggalaw.</string>
     <string name="video_motion_photo_creator">Gumawa ng Motion Photo</string>
     <string name="video_motion_photo_creator_sub">Pagsamahin ang isang still image at isang video sa isang Motion Photo</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Pumili ng video frame sa timeline para sa pabalat.</string>
@@ -10691,6 +10697,7 @@
     <string name="video_stabilizer_sub">Bawasan ang pagyanig ng camera at awtomatikong i-crop ang mga gilid</string>
     <string name="help_tip_video_stabilizer_step_1">Hayaang subaybayan ng tool ang paggalaw ng camera sa clip.</string>
     <string name="help_tip_video_stabilizer_step_2">Piliin kung gaano kalaki ang ibabawas sa pagyanig at suriin ang mga gilid habang naka-on ang awtomatikong pag-crop.</string>
+    <string name="help_tip_video_stabilizer_step_3">Kung may bahagi ng paksa na nawawala dahil sa awtomatikong pag-crop, bawasan ang pagpapakinis at suriin ang mga bahaging pinakamalakas ang galaw ng camera.</string>
     <string name="video_heatmap">Heatmap ng paggalaw</string>
     <string name="video_heatmap_sub">I-highlight ang mga gumagalaw na lugar na may color heatmap</string>
     <string name="video_camera_smoothing">Saklaw ng pagpapakinis ng galaw</string>
@@ -10763,7 +10770,11 @@
     <string name="video_filter_help_poster_edges">Nagpapadilim sa mga gilid sa mga posterized na kulay. Itaas ang threshold upang panatilihin lamang ang pinakamalakas na mga balangkas.</string>
     <string name="video_filter_help_cutout">Pinapasimple ang mga kulay sa mga hugis na ginupit-papel. Ayusin ang bilang ng mga antas at kung gaano karaming detalye ang aalisin sa mga gilid.</string>
     <string name="video_filter_help_pencil_portrait">Iginuguhit sa lapis ang mga balangkas at nilalagyan ng anino gamit ang mga guhit na puwedeng baguhin ang haba at anggulo.</string>
-    <string name="video_filter_help_local_orientation">Ipinapakita ng kulay ang direksyon ng mga gilid. Binabawasan ng smoothing ang maliliit na detalye at itinatago ng threshold ang mahihinang gilid.</string>
+    <string name="video_filter_help_local_orientation">Ginagawang antas ng liwanag ang anggulo ng gradient ng bawat channel ng kulay. Pinapahina ng pagpapakinis ang maliliit na detalye. Itinatakda ng threshold ang pinakamaliit na anggulong ipapakita.</string>
+    <string name="video_filter_help_directional_sobel">Ipinapakita sa pula ang tindi ng mga gilid, sa berde ang pahalang na direksiyon at sa asul ang patayong direksiyon. Bawasan ang opacity para maihalo ang resulta sa orihinal na larawan.</string>
+    <string name="video_filter_directional_sobel">Sobel ayon sa direksiyon</string>
+    <string name="video_filter_help_sobel_threshold">Gumuguhit ng madidilim na balangkas sa puting background. Itaas ang threshold para makita rin ang mga gilid na hindi gaanong litaw.</string>
+    <string name="video_filter_sobel_threshold">Threshold ng Sobel</string>
     <string name="video_filter_help_isophotes">Ipangkat ang mga lugar na may katulad na liwanag sa mga may kulay na banda. Itakda ang bilang ng mga banda at pakinisin ang kanilang mga hangganan.</string>
     <string name="video_filter_help_posterized_dithering">Nililimitahan ang bilang ng mga shade sa bawat channel at gumagamit ng ordered dithering para ibalik ang mga intermediate na tono.</string>
     <string name="video_filter_film_burn">Pagsunog ng pelikula</string>

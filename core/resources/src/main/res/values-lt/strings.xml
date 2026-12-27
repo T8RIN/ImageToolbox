@@ -10532,6 +10532,7 @@
     <string name="help_tip_video_merge_description">Pirmajame klipe nustatomi numatytieji išvesties matmenys. Kitų proporcijų klipai gali turėti rėmelius.</string>
     <string name="help_tip_video_merge_step_1">Pridėkite nuotraukų arba vaizdo įrašų ir vilkdami išdėstykite juos norima atkūrimo tvarka.</string>
     <string name="help_tip_video_merge_step_2">Jei reikia, nustatykite išvesties matmenis ir kadrų dažnį. Peržiūrėkite kiekvieną sujungimo vietą ir išsaugokite sujungtą vaizdo įrašą.</string>
+    <string name="help_tip_video_merge_step_3">Nustatykite perėjimo trukmę ir patikrinkite, kur pasirodo kitas klipas. Trumpi perėjimai tinka, kai kadrai greitai keičiasi.</string>
     <string name="help_tip_video_split_description">Padalijus sukuriami atskiri klipai. Tikslinis dydis rodo apytikslį padalijimą, nes kai kurioms scenoms reikia daugiau duomenų nei kitoms.</string>
     <string name="help_tip_video_split_step_1">Pasirinkite dalių skaičių, laiko intervalą arba tikslinį dydį. Jei vietas norite nurodyti patys, pasirinkite „Padalijimo taškai“.</string>
     <string name="help_tip_video_split_step_2">Kiekvienoje vietoje, kur norite padalyti įrašą, pridėkite padalijimo tašką. Patikrinkite taškus laiko juostoje ir išsaugokite ištraukas.</string>
@@ -10639,8 +10640,11 @@
     <string name="video_no_keyframes">Pasirinktame intervale nėra pagrindinių kadrų</string>
     <string name="help_tip_video_adjust_step_1">Pradėkite nuo ryškumo ir kontrasto.</string>
     <string name="help_tip_video_adjust_step_2">Sureguliuokite spalvų kanalus tikrindami neutralią kadro dalį.</string>
+    <string name="help_tip_video_adjust_step_3">Sodrumu reguliuokite spalvų intensyvumą. Keičiant atspalvį visos spalvos keičiasi kartu, įskaitant odos atspalvius.</string>
     <string name="help_tip_video_filters_step_1">Pridėkite filtrų ir vilkite juos norima tvarka.</string>
     <string name="help_tip_video_filters_step_2">Pasirinkite visos filtrų grandinės laiko intervalą arba išsaugokite grandinę kaip šabloną.</string>
+    <string name="help_tip_video_filters_step_3">Miniatiūrose naudojamas pavyzdinis vaizdas. Leistuvėje patikrinkite, kaip efektas atrodo jūsų vaizdo įraše, ypač scenose, kuriose daug judesio.</string>
+    <string name="help_tip_video_filters_step_4">Šalindami foną pagal spalvą, pasirinkite fono spalvą ir didinkite toleranciją, kol fonas išnyks. Sumažinkite fono spalvos išsiliejimą palei objekto kraštus.</string>
     <string name="help_tip_video_lut_step_1">Pasirinkite 3D LUT, tada pasirinkite paieškos lentelę iš bibliotekos arba atidarykite .cube failą.</string>
     <string name="help_tip_video_lut_step_2">Sureguliuokite intensyvumą ir patikrinkite šviesias sritis bei odos atspalvius.</string>
     <string name="help_tip_video_padding_step_1">Pasirinkite „Paminkštinimas“, tada nustatykite norimą kraštinių santykį ir sureguliuokite paraštes.</string>
@@ -10657,6 +10661,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Pasirinkite garso takelį ir sureguliuokite išvesties matmenis.</string>
     <string name="help_tip_video_overlay_step_1">Atidarykite pagrindinį vaizdo įrašą ir pasirinkite kitą klipą, kurį uždėsite ant jo.</string>
     <string name="help_tip_video_overlay_step_2">Sureguliuokite perdangos dydį, padėtį ir laiką.</string>
+    <string name="help_tip_video_overlay_step_3">Pasirinkite animuotą lipduką, kurį norite įdėti ant vaizdo įrašo. Patikrinkite jo padėtį abiejuose pasirinkto intervalo galuose.</string>
     <string name="help_tip_video_collage_step_1">Pasirinkite vaizdo įrašus ir sutvarkykite juos norima tvarka.</string>
     <string name="help_tip_video_collage_step_2">Pasirinkite stulpelių skaičių ir patikrinkite trumpiausio klipo pabaigą.</string>
     <string name="help_tip_video_motion_photo_step_1">Atidarykite originalią „Motion Photo“ nuotrauką, kurioje dar yra vaizdo įrašas.</string>
@@ -10685,6 +10690,7 @@
     <string name="video_visualizer_sub">Paverskite garsą vaizdo įrašu naudodami animuotą spektrą arba bangos formą</string>
     <string name="help_tip_video_visualizer_step_1">Pasirinkite garso failą arba vaizdo įrašą su garsu.</string>
     <string name="help_tip_video_visualizer_step_2">Pasirinkite vizualizaciją ir atkūrimo metu sureguliuokite spalvas.</string>
+    <string name="help_tip_video_visualizer_step_3">Sureguliuokite bangos amplitudę, kad matytųsi net aukščiausios viršūnės. Jei norite išsamesnio spektro, pridėkite dažnių juostų, o jei norite lėtesnio judesio, padidinkite išlyginimą.</string>
     <string name="video_motion_photo_creator">„Motion Photo“ kūrimas</string>
     <string name="video_motion_photo_creator_sub">Sujunkite nejudantį vaizdą ir vaizdo įrašą į judančią nuotrauką</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Laiko juostoje pasirinkite vaizdo įrašo kadrą viršeliui.</string>
@@ -10693,6 +10699,7 @@
     <string name="video_stabilizer_sub">Sumažinkite kameros drebėjimą ir automatiškai apkirpkite kraštus</string>
     <string name="help_tip_video_stabilizer_step_1">Leiskite įrankiui stebėti kameros judėjimą klipe.</string>
     <string name="help_tip_video_stabilizer_step_2">Pasirinkite glodinimo stiprumą ir patikrinkite kraštus įjungę automatinį apkirpimą.</string>
+    <string name="help_tip_video_stabilizer_step_3">Jei automatiškai apkarpant nukerpama dalis objekto, sumažinkite išlyginimą ir patikrinkite vietas, kuriose kamera juda labiausiai.</string>
     <string name="video_heatmap">Judesio šilumos žemėlapis</string>
     <string name="video_heatmap_sub">Paryškinkite judančias sritis naudodami spalvotą šilumos žemėlapį</string>
     <string name="video_camera_smoothing">Glodinimo langas</string>
@@ -10765,7 +10772,11 @@
     <string name="video_filter_help_poster_edges">Patamsina kraštus sumažinus atspalvių skaičių. Pakelkite slenkstį, kad išliktų tik ryškiausi kontūrai.</string>
     <string name="video_filter_help_cutout">Supaprastina spalvas į supjaustyto popieriaus formas. Koreguokite lygių skaičių ir detalių, kurias reikia pašalinti išilgai kraštų, skaičių.</string>
     <string name="video_filter_help_pencil_portrait">Pieštuku nubrėžia kontūrus, o šešėlius nuspalvina reguliuojamo ilgio ir kampo potėpiais.</string>
-    <string name="video_filter_help_local_orientation">Kiekvienai kraštų krypčiai priskiria atspalvį. Glodinimas mažina smulkių detalių kiekį, o slenkstis paslepia neryškius kraštus.</string>
+    <string name="video_filter_help_local_orientation">Kiekvieno spalvos kanalo gradiento kampą perteikia šviesumu. Išlyginimas slopina smulkias detales. Slenkstis nustato mažiausią rodomą kampą.</string>
+    <string name="video_filter_help_directional_sobel">Kraštų ryškumą žymi raudonai, horizontalią kryptį – žaliai, o vertikalią – mėlynai. Sumažinkite neskaidrumą, kad rezultatas susilietų su originalu.</string>
+    <string name="video_filter_directional_sobel">Kryptinis Sobelio filtras</string>
+    <string name="video_filter_help_sobel_threshold">Piešia tamsius kontūrus baltame fone. Padidinkite slenkstį, kad matytųsi ir ne tokie ryškūs kraštai.</string>
+    <string name="video_filter_sobel_threshold">Sobelio slenkstis</string>
     <string name="video_filter_help_isophotes">Sugrupuoja panašaus ryškumo sritis į spalvotas juostas. Nustatykite juostų skaičių ir išlyginkite jų ribas.</string>
     <string name="video_filter_help_posterized_dithering">Apriboja kiekvieno kanalo atspalvių skaičių ir atkuria tarpinius tonus tvarkingai išdėstytais taškais.</string>
     <string name="video_filter_film_burn">Juostos apšvieta</string>

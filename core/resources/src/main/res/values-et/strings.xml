@@ -10530,6 +10530,7 @@
     <string name="help_tip_video_merge_description">Esimene klipp määrab väljundi vaikemõõtmed. Teiste proportsioonidega klippidel võivad olla äärised.</string>
     <string name="help_tip_video_merge_step_1">Lisage fotosid või videoklippe ja lohistage need taasesitusjärjekorda.</string>
     <string name="help_tip_video_merge_step_2">Vajadusel määrake väljundmõõtmed ja kaadrisagedus. Vaadake üle iga üleminek ja salvestage ühendatud video.</string>
+    <string name="help_tip_video_merge_step_3">Määrake ülemineku kestus ja kontrollige, kus järgmine klipp kuvatakse. Lühikesed üleminekud sobivad hästi kiirete lõigete jaoks.</string>
     <string name="help_tip_video_split_description">Jagamine loob eraldi klipid. Sihtsuurus annab ligikaudse jaotuse, kuna mõned stseenid vajavad rohkem andmeid kui teised.</string>
     <string name="help_tip_video_split_step_1">Valige osade arv, ajavahemik või sihtsuurus. Kohandatud lõigete jaoks valige „Jaotuspunktid“.</string>
     <string name="help_tip_video_split_step_2">Liigu igasse kohta, kus soovid videot jagada, ja lisa jaotuspunkt. Kontrolli punkte ajaskaalal ja salvesta klipid.</string>
@@ -10637,8 +10638,11 @@
     <string name="video_no_keyframes">Valitud intervallis pole võtmekaadreid</string>
     <string name="help_tip_video_adjust_step_1">Alustage heleduse ja kontrasti reguleerimisest.</string>
     <string name="help_tip_video_adjust_step_2">Reguleerige värvikanaleid, kontrollides samal ajal kaadri neutraalset osa.</string>
+    <string name="help_tip_video_adjust_step_3">Värviküllastusega saate reguleerida värvide intensiivsust. Värvitooni muutmine nihutab kõiki värve korraga, sealhulgas nahatoone.</string>
     <string name="help_tip_video_filters_step_1">Lisage filtreid ja lohistage need soovitud järjestusse.</string>
     <string name="help_tip_video_filters_step_2">Valige kogu filtriahela ajavahemik või salvestage ahel mallina.</string>
+    <string name="help_tip_video_filters_step_3">Pisipiltidel kasutatakse näidispilti. Vaadake pleieris, kuidas efekt teie videol välja näeb, eriti rohke liikumisega stseenides.</string>
+    <string name="help_tip_video_filters_step_4">Värvivõtme kasutamiseks valige taustavärv ja suurendage tolerantsi, kuni taust kaob. Vähendage värvileket objekti servadel.</string>
     <string name="help_tip_video_lut_step_1">Valige „3D LUT“ ja seejärel teegist otsingutabel või avage .cube-fail.</string>
     <string name="help_tip_video_lut_step_2">Reguleerige mõju tugevust ja kontrollige heledaid alasid ning nahatoone.</string>
     <string name="help_tip_video_padding_step_1">Valige Polsterdus, seejärel määrake kohandatud kuvasuhe ja reguleerige veerisid.</string>
@@ -10655,6 +10659,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Valige helirada ja kohandage video mõõtmeid.</string>
     <string name="help_tip_video_overlay_step_1">Avage põhivideo ja valige selle peale asetamiseks mõni muu klipp.</string>
     <string name="help_tip_video_overlay_step_2">Kohandage ülekatte suurust, asukohta ja ajastust.</string>
+    <string name="help_tip_video_overlay_step_3">Valige video peale asetamiseks animeeritud kleebis. Kontrollige selle asukohta valitud ajavahemiku alguses ja lõpus.</string>
     <string name="help_tip_video_collage_step_1">Valige videod ja korraldage need soovitud järjekorras.</string>
     <string name="help_tip_video_collage_step_2">Valige veergude arv ja kontrollige lühima klipi lõppu.</string>
     <string name="help_tip_video_motion_photo_step_1">Avage algne Motion Photo, mis sisaldab endiselt videot.</string>
@@ -10683,6 +10688,7 @@
     <string name="video_visualizer_sub">Muutke heli animeeritud spektri või lainekuju abil videoks</string>
     <string name="help_tip_video_visualizer_step_1">Valige helifail või heliga video.</string>
     <string name="help_tip_video_visualizer_step_2">Valige visualiseerimine ja reguleerige värve taasesituse ajal.</string>
+    <string name="help_tip_video_visualizer_step_3">Reguleerige lainekuju amplituudi, et ka kõrgeimad tipud jääksid nähtavale. Spektri üksikasjalikumaks kuvamiseks lisage sagedusribasid. Liikumise aeglustamiseks suurendage silumist.</string>
     <string name="video_motion_photo_creator">Motion Photo loomine</string>
     <string name="video_motion_photo_creator_sub">Ühendage foto ja video üheks Motion Photo pildiks</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Valige ajajoonel kaanefotoks videokaader.</string>
@@ -10691,6 +10697,7 @@
     <string name="video_stabilizer_sub">Vähendage kaamera värinat ja kärpige servi automaatselt</string>
     <string name="help_tip_video_stabilizer_step_1">Laske tööriistal jälgida kaamera liikumist üle klipi.</string>
     <string name="help_tip_video_stabilizer_step_2">Valige silumise tugevus ja kontrollige servi, kui automaatne kärpimine on sisse lülitatud.</string>
+    <string name="help_tip_video_stabilizer_step_3">Kui automaatne kärpimine lõikab objekti ära, vähendage silumist ja kontrollige osi, kus kaamera liigub kõige rohkem.</string>
     <string name="video_heatmap">Video liikumise soojuskaart</string>
     <string name="video_heatmap_sub">Tõstke liikuvad alad esile värvilise soojuskaardiga</string>
     <string name="video_camera_smoothing">Silumisaken</string>
@@ -10763,7 +10770,11 @@
     <string name="video_filter_help_poster_edges">Tumendab posteriseeritud värvides servi. Tõstke läve, et säilitada ainult tugevaimad piirjooned.</string>
     <string name="video_filter_help_cutout">Lihtsustab värvid paberist lõigatud kujunditeks. Reguleerige tasemete arvu ja seda, kui palju detaile servadest eemaldada.</string>
     <string name="video_filter_help_pencil_portrait">Visandab piirjooned pliiatsiga ja viirutab varjud reguleeritava pikkuse ja nurgaga tõmmetega.</string>
-    <string name="video_filter_help_local_orientation">Kaardistab servade suuna tooniga. Silumine vähendab peeneid detaile ja lävi peidab nõrgad servad.</string>
+    <string name="video_filter_help_local_orientation">Teisendab iga värvikanali gradiendi nurga heleduseks. Silumine summutab peened detailid. Lävi määrab väikseima kuvatava nurga.</string>
+    <string name="video_filter_help_directional_sobel">Näitab serva tugevust punasega, horisontaalsuunda rohelisega ja vertikaalsuunda sinisega. Vähendage läbipaistmatust, et tulemus sulanduks algse pildiga.</string>
+    <string name="video_filter_directional_sobel">Suunatundlik Sobeli filter</string>
+    <string name="video_filter_help_sobel_threshold">Joonistab valgele taustale tumedad kontuurid. Tõstke läve, et näha ka vähem märgatavaid servi.</string>
+    <string name="video_filter_sobel_threshold">Sobeli lävi</string>
     <string name="video_filter_help_isophotes">Rühmitab sarnase heledusega alad värvilisteks ribadeks. Määrake ribade arv ja siluge nende piire.</string>
     <string name="video_filter_help_posterized_dithering">Piirab toonide arvu igas kanalis ja kasutab vahetoonide esitamiseks korrapärast rasterdust.</string>
     <string name="video_filter_film_burn">Filmipõletus</string>

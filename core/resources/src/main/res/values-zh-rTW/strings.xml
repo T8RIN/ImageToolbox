@@ -10529,6 +10529,7 @@
     <string name="help_tip_video_merge_description">輸出尺寸預設與第一個片段相同。長寬比不同的片段可能會出現留邊。</string>
     <string name="help_tip_video_merge_step_1">新增相片或影片片段，拖曳調整播放順序。</string>
     <string name="help_tip_video_merge_step_2">視需要設定輸出尺寸和影格率。逐一播放片段的銜接處，再儲存合併後的影片。</string>
+    <string name="help_tip_video_merge_step_3">設定轉場時間，確認下一個片段何時開始出現。節奏明快的剪輯適合使用較短的轉場。</string>
     <string name="help_tip_video_split_description">分割會產生多個獨立片段。不同場景需要的資料量不同，因此依目標大小分割時，各片段的實際大小可能略有差異。</string>
     <string name="help_tip_video_split_step_1">選擇分段數量、時間間隔或目標大小。若要自行指定分割位置，請選擇「分割點」。</string>
     <string name="help_tip_video_split_step_2">在每個要分割的位置新增分割點。確認時間軸上的標記後，儲存各個片段。</string>
@@ -10636,8 +10637,11 @@
     <string name="video_no_keyframes">選取的時間範圍內沒有關鍵影格</string>
     <string name="help_tip_video_adjust_step_1">從亮度和對比度開始。</string>
     <string name="help_tip_video_adjust_step_2">觀察畫面中的中性色區域，同時調整各色彩通道。</string>
+    <string name="help_tip_video_adjust_step_3">飽和度可控制色彩的鮮豔程度。調整色相會同時改變所有顏色，包括膚色。</string>
     <string name="help_tip_video_filters_step_1">新增濾鏡並拖曳排序。</string>
     <string name="help_tip_video_filters_step_2">選擇整組濾鏡的套用時段，或將這組濾鏡儲存為範本。</string>
+    <string name="help_tip_video_filters_step_3">縮圖使用範例圖片。請在播放器中查看濾鏡套用到自己影片後的效果，尤其要留意有動作的場景。</string>
+    <string name="help_tip_video_filters_step_4">使用色度去背時，先選取背景色，再逐步提高容錯度，直到背景消失。減少主體邊緣殘留的背景色。</string>
     <string name="help_tip_video_lut_step_1">選擇 3D LUT，然後從庫中選擇查找表或開啟 .cube 檔案。</string>
     <string name="help_tip_video_lut_step_2">調整強度並檢查亮部及膚色。</string>
     <string name="help_tip_video_padding_step_1">選取「填充」，接著設定自訂長寬比並調整邊距。</string>
@@ -10654,6 +10658,7 @@
     <string name="help_tip_video_audio_to_video_step_2">選擇音軌並調整輸出尺寸。</string>
     <string name="help_tip_video_overlay_step_1">開啟主要影片，再選取另一部影片疊加在上面。</string>
     <string name="help_tip_video_overlay_step_2">調整疊加影片的大小、位置和播放時間。</string>
+    <string name="help_tip_video_overlay_step_3">選取動態貼圖疊加在影片上。檢查貼圖在所選時段開始和結束時的位置。</string>
     <string name="help_tip_video_collage_step_1">選擇影片並按照您想要的順序排列它們。</string>
     <string name="help_tip_video_collage_step_2">選擇欄數並檢查最短片段的結尾。</string>
     <string name="help_tip_video_motion_photo_step_1">開啟仍含有影片的原始動態相片。</string>
@@ -10682,6 +10687,7 @@
     <string name="video_visualizer_sub">將聲音轉換為動態頻譜或波形影片</string>
     <string name="help_tip_video_visualizer_step_1">選擇音訊檔案或有聲影片。</string>
     <string name="help_tip_video_visualizer_step_2">選擇視覺化效果，並在播放時調整顏色。</string>
+    <string name="help_tip_video_visualizer_step_3">調整波形振幅，確保音量較大時也能看見完整的波峰。在頻譜檢視中，增加頻帶數量可顯示更多細節，提高平滑度可讓變化更緩慢。</string>
     <string name="video_motion_photo_creator">建立動態相片</string>
     <string name="video_motion_photo_creator_sub">將靜態影像和影片合併為動態相片</string>
     <string name="help_tip_video_motion_photo_creator_step_1">在時間軸上選取影片中的一個影格作為封面。</string>
@@ -10690,6 +10696,7 @@
     <string name="video_stabilizer_sub">減少畫面晃動並自動裁切邊緣</string>
     <string name="help_tip_video_stabilizer_step_1">等待工具分析整段影片中的鏡頭移動。</string>
     <string name="help_tip_video_stabilizer_step_2">設定防手震強度，開啟自動裁切後檢查畫面邊緣。</string>
+    <string name="help_tip_video_stabilizer_step_3">如果自動裁切讓主體的一部分超出畫面，請降低平滑度，並檢查鏡頭移動幅度最大的片段。</string>
     <string name="video_heatmap">影片動態熱圖</string>
     <string name="video_heatmap_sub">用彩色熱圖標示畫面中有動作的區域</string>
     <string name="video_camera_smoothing">平滑視窗</string>
@@ -10762,7 +10769,11 @@
     <string name="video_filter_help_poster_edges">色調分離後加深邊緣。提高臨界值可只保留最明顯的輪廓。</string>
     <string name="video_filter_help_cutout">將顏色簡化為剪紙形狀。調整等級數以及沿邊緣刪除的細節量。</string>
     <string name="video_filter_help_pencil_portrait">用鉛筆勾勒出輪廓，並用可調節長度和角度的筆畫對陰影進行著色。</string>
-    <string name="video_filter_help_local_orientation">將邊緣方向映射到色調。平滑會減少精細細節，閾值會隱藏弱邊緣。</string>
+    <string name="video_filter_help_local_orientation">以亮度表示各色彩通道的梯度角度。平滑處理會淡化細節。閾值決定顯示的最小角度。</string>
+    <string name="video_filter_help_directional_sobel">紅色表示邊緣強度，綠色表示水平方向，藍色表示垂直方向。降低不透明度可將效果與原始畫面混合。</string>
+    <string name="video_filter_directional_sobel">方向性索伯運算子</string>
+    <string name="video_filter_help_sobel_threshold">在白色背景上繪製深色輪廓。提高閾值也能顯示較不明顯的邊緣。</string>
+    <string name="video_filter_sobel_threshold">索伯運算子閾值</string>
     <string name="video_filter_help_isophotes">將相似亮度的區域分組為彩色條帶。設定條帶數量並平滑其邊界。</string>
     <string name="video_filter_help_posterized_dithering">限制每個通道中的色調數量並使用有序抖動來恢復中間色調。</string>
     <string name="video_filter_film_burn">底片灼燒</string>

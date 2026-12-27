@@ -10530,6 +10530,7 @@
     <string name="help_tip_video_merge_description">اولین کلیپ ابعاد پیش‌فرض خروجی را تعیین می‌کند. ممکن است دور کلیپ‌هایی با نسبت تصویر متفاوت حاشیه دیده شود.</string>
     <string name="help_tip_video_merge_step_1">عکس‌ها یا کلیپ‌های ویدیویی را اضافه کنید و آن‌ها را به ترتیب پخش بکشید.</string>
     <string name="help_tip_video_merge_step_2">در صورت نیاز ابعاد خروجی و نرخ فریم را تنظیم کنید. محل اتصال کلیپ‌ها را پخش کنید و ویدیوی ادغام‌شده را ذخیره کنید.</string>
+    <string name="help_tip_video_merge_step_3">مدت گذار را تنظیم کنید و ببینید کلیپ بعدی کجا ظاهر می‌شود. گذارهای کوتاه برای برش‌های سریع مناسب‌اند.</string>
     <string name="help_tip_video_split_description">با تقسیم ویدیو، کلیپ‌های جداگانه ساخته می‌شوند. اندازهٔ هدف تقریبی است، چون بعضی صحنه‌ها به دادهٔ بیشتری نیاز دارند.</string>
     <string name="help_tip_video_split_step_1">تعداد قطعات، فاصلهٔ زمانی یا اندازهٔ هدف را انتخاب کنید. برای تعیین محل برش‌ها، «نقاط تقسیم» را انتخاب کنید.</string>
     <string name="help_tip_video_split_step_2">در هر زمان دلخواه روی خط زمان، یک نقطهٔ برش اضافه کنید. خط زمان را بررسی و کلیپ‌ها را ذخیره کنید.</string>
@@ -10637,8 +10638,11 @@
     <string name="video_no_keyframes">هیچ فریم کلیدی در بازه انتخابی وجود ندارد</string>
     <string name="help_tip_video_adjust_step_1">با روشنایی و کنتراست شروع کنید.</string>
     <string name="help_tip_video_adjust_step_2">هنگام بررسی بخش خنثای فریم، کانال‌های رنگ را تنظیم کنید.</string>
+    <string name="help_tip_video_adjust_step_3">با تنظیم اشباع، شدت رنگ‌ها را کنترل کنید. تغییر رنگ‌مایه همهٔ رنگ‌ها را هم‌زمان تغییر می‌دهد، از جمله رنگ پوست.</string>
     <string name="help_tip_video_filters_step_1">فیلترها را اضافه کنید و آنها را به ترتیبی که می خواهید بکشید.</string>
     <string name="help_tip_video_filters_step_2">یک محدوده زمانی برای کل زنجیره فیلتر انتخاب کنید یا زنجیره را به عنوان یک الگو ذخیره کنید.</string>
+    <string name="help_tip_video_filters_step_3">در تصاویر بندانگشتی از یک تصویر نمونه استفاده می‌شود. نتیجهٔ اعمال جلوه روی ویدیوی خود را در پخش‌کننده بررسی کنید، به‌ویژه در صحنه‌های پرتحرک.</string>
+    <string name="help_tip_video_filters_step_4">برای کروماکی، رنگ پس‌زمینه را انتخاب کنید و میزان تحمل را افزایش دهید تا پس‌زمینه ناپدید شود. نشت رنگ را در لبه‌های سوژه کاهش دهید.</string>
     <string name="help_tip_video_lut_step_1">«LUT سه بعدی» را انتخاب کنید، سپس یک جدول رنگ از کتابخانه انتخاب کنید یا یک فایل .cube باز کنید.</string>
     <string name="help_tip_video_lut_step_2">شدت را تنظیم کنید و نواحی روشن و رنگ پوست را بررسی کنید.</string>
     <string name="help_tip_video_padding_step_1">«بالشتک» را انتخاب کنید، سپس نسبت تصویر دلخواه را تعیین و حاشیه‌ها را تنظیم کنید.</string>
@@ -10655,6 +10659,7 @@
     <string name="help_tip_video_audio_to_video_step_2">یک تراک صوتی را انتخاب کنید و ابعاد خروجی را تنظیم کنید.</string>
     <string name="help_tip_video_overlay_step_1">ویدیوی اصلی را باز کنید و کلیپ دیگری را برای قرار دادن روی آن انتخاب کنید.</string>
     <string name="help_tip_video_overlay_step_2">اندازه، موقعیت و زمان نمایش ویدیوی رویی را تنظیم کنید.</string>
+    <string name="help_tip_video_overlay_step_3">یک برچسب متحرک برای قرار دادن روی ویدیو انتخاب کنید. جای آن را در ابتدا و انتهای بازهٔ انتخابی بررسی کنید.</string>
     <string name="help_tip_video_collage_step_1">ویدیوها را انتخاب و به ترتیب دلخواه مرتب کنید.</string>
     <string name="help_tip_video_collage_step_2">تعداد ستون‌ها را انتخاب و پایان کوتاه‌ترین کلیپ را بررسی کنید.</string>
     <string name="help_tip_video_motion_photo_step_1">یک عکس اصلی Motion Photo را باز کنید که هنوز ویدیو را در خود دارد.</string>
@@ -10683,6 +10688,7 @@
     <string name="video_visualizer_sub">صدا را به یک ویدیو با طیف متحرک یا شکل موج تبدیل کنید</string>
     <string name="help_tip_video_visualizer_step_1">یک فایل صوتی یا یک ویدیو با صدا انتخاب کنید.</string>
     <string name="help_tip_video_visualizer_step_2">تصویرسازی را انتخاب کنید و رنگ ها را در حین پخش تنظیم کنید.</string>
+    <string name="help_tip_video_visualizer_step_3">دامنهٔ شکل موج را طوری تنظیم کنید که بلندترین قله‌ها هم دیده شوند. در نمای طیف، برای نمایش جزئیات بیشتر تعداد باندهای فرکانسی را افزایش دهید یا برای حرکت آهسته‌تر هموارسازی را بیشتر کنید.</string>
     <string name="video_motion_photo_creator">ساخت Motion Photo</string>
     <string name="video_motion_photo_creator_sub">با ترکیب یک عکس و یک ویدیو، یک Motion Photo بسازید</string>
     <string name="help_tip_video_motion_photo_creator_step_1">در تایم‌لاین یک فریم از ویدیو را برای تصویر روی جلد انتخاب کنید.</string>
@@ -10691,6 +10697,7 @@
     <string name="video_stabilizer_sub">لرزش دوربین را کاهش دهید و لبه‌ها را خودکار برش دهید</string>
     <string name="help_tip_video_stabilizer_step_1">اجازه دهید ابزار حرکت دوربین را در سراسر کلیپ ردیابی کند.</string>
     <string name="help_tip_video_stabilizer_step_2">میزان لرزش‌گیری را انتخاب کنید و با فعال کردن برش خودکار، لبه‌ها را بررسی کنید.</string>
+    <string name="help_tip_video_stabilizer_step_3">اگر برش خودکار بخشی از سوژه را حذف می‌کند، هموارسازی را کاهش دهید و قسمت‌هایی را بررسی کنید که دوربین بیشترین حرکت را دارد.</string>
     <string name="video_heatmap">نقشهٔ حرارتی حرکت در ویدیو</string>
     <string name="video_heatmap_sub">مناطق متحرک را با یک نقشه حرارتی رنگی برجسته کنید</string>
     <string name="video_camera_smoothing">پنجرهٔ هموارسازی</string>
@@ -10763,7 +10770,11 @@
     <string name="video_filter_help_poster_edges">لبه ها را در رنگ های پوستری تیره می کند. آستانه را بالا ببرید تا فقط قوی ترین خطوط را حفظ کنید.</string>
     <string name="video_filter_help_cutout">رنگ ها را به شکل های کاغذ برش ساده می کند. تعداد سطوح و میزان جزئیات را برای حذف در امتداد لبه ها تنظیم کنید.</string>
     <string name="video_filter_help_pencil_portrait">دور شکل‌ها را با مداد می‌کشد و سایه‌ها را هاشور می‌زند. طول و زاویهٔ خطوط قابل تنظیم است.</string>
-    <string name="video_filter_help_local_orientation">جهت لبه‌ها را با رنگ نشان می‌دهد. هموارسازی جزئیات ریز را کاهش می‌دهد و آستانه لبه‌های ضعیف را پنهان می‌کند.</string>
+    <string name="video_filter_help_local_orientation">زاویهٔ گرادیان هر کانال رنگی را به میزان روشنایی تبدیل می‌کند. هموارسازی جزئیات ریز را کاهش می‌دهد. آستانه تعیین می‌کند که کوچک‌ترین زاویهٔ قابل نمایش چقدر باشد.</string>
+    <string name="video_filter_help_directional_sobel">شدت لبه را با رنگ قرمز، جهت افقی را با سبز و جهت عمودی را با آبی نشان می‌دهد. کدری را کاهش دهید تا نتیجه با تصویر اصلی ترکیب شود.</string>
+    <string name="video_filter_directional_sobel">سوبل جهت‌دار</string>
+    <string name="video_filter_help_sobel_threshold">خطوط تیره را روی زمینهٔ سفید رسم می‌کند. آستانه را بالا ببرید تا لبه‌های کم‌رنگ‌تر هم دیده شوند.</string>
+    <string name="video_filter_sobel_threshold">آستانه سوبل</string>
     <string name="video_filter_help_isophotes">مناطق با روشنایی مشابه را در نوارهای رنگی گروه بندی می کند. تعداد باندها را تنظیم کنید و مرزهای آنها را صاف کنید.</string>
     <string name="video_filter_help_posterized_dithering">تعداد سایه‌ها را در هر کانال محدود می‌کند و برای بازیابی تن‌های میانی از دایترینگ مرتب استفاده می‌کند.</string>
     <string name="video_filter_film_burn">سوختگی فیلم</string>

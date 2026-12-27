@@ -10530,6 +10530,7 @@
     <string name="help_tip_video_merge_description">पहली क्लिप डिफ़ॉल्ट आउटपुट आयाम सेट करती है। अन्य अनुपात वाले क्लिप में बॉर्डर हो सकते हैं।</string>
     <string name="help_tip_video_merge_step_1">फ़ोटो या वीडियो क्लिप जोड़ें और उन्हें खींचकर चलाने का क्रम तय करें।</string>
     <string name="help_tip_video_merge_step_2">ज़रूरत हो तो वीडियो के आयाम और फ़्रेम दर सेट करें। हर जोड़ पर वीडियो चलाकर देखें और मर्ज किया हुआ वीडियो सहेजें।</string>
+    <string name="help_tip_video_merge_step_3">ट्रांज़िशन की अवधि तय करें और देखें कि अगली क्लिप कहाँ दिखाई देती है। तेज़ कट के लिए छोटे ट्रांज़िशन अच्छे रहते हैं।</string>
     <string name="help_tip_video_split_description">विभाजन से अलग-अलग क्लिप बनते हैं। लक्ष्य आकार एक अनुमानित विभाजन देता है क्योंकि कुछ दृश्यों को दूसरों की तुलना में अधिक डेटा की आवश्यकता होती है।</string>
     <string name="help_tip_video_split_step_1">भागों की संख्या, समय अंतराल या लक्ष्य आकार चुनें। अपनी पसंद की जगहों पर काटने के लिए «विभाजन के बिंदु» चुनें।</string>
     <string name="help_tip_video_split_step_2">जहाँ भी वीडियो काटना हो, उस समय पर जाकर एक बिंदु जोड़ें। टाइमलाइन जाँचें और क्लिप सहेजें।</string>
@@ -10637,8 +10638,11 @@
     <string name="video_no_keyframes">चुने गए अंतराल में कोई कीफ़्रेम नहीं है</string>
     <string name="help_tip_video_adjust_step_1">चमक और कंट्रास्ट से शुरुआत करें।</string>
     <string name="help_tip_video_adjust_step_2">फ़्रेम के तटस्थ भाग की जाँच करते समय रंग चैनलों को समायोजित करें।</string>
+    <string name="help_tip_video_adjust_step_3">रंगों की तीव्रता को नियंत्रित करने के लिए संतृप्ति का उपयोग करें। रंगत बदलने पर त्वचा के रंग समेत सभी रंग एक साथ बदलते हैं।</string>
     <string name="help_tip_video_filters_step_1">फ़िल्टर जोड़ें और उन्हें अपने इच्छित क्रम में खींचें।</string>
     <string name="help_tip_video_filters_step_2">संपूर्ण फ़िल्टर श्रृंखला के लिए एक समय सीमा चुनें या श्रृंखला को टेम्पलेट के रूप में सहेजें।</string>
+    <string name="help_tip_video_filters_step_3">थंबनेल एक नमूना छवि का उपयोग करते हैं। प्लेयर में अपने वीडियो पर प्रभाव की जाँच करें, विशेषकर गतिशील दृश्यों में।</string>
+    <string name="help_tip_video_filters_step_4">क्रोमा की के लिए पृष्ठभूमि का रंग चुनें और पृष्ठभूमि के गायब होने तक सहिष्णुता बढ़ाएँ। मुख्य आकृति के किनारों पर रंग का फैलाव कम करें।</string>
     <string name="help_tip_video_lut_step_1">“3डी एलयूटी” चुनें, फिर लाइब्रेरी से एक लुकअप टेबल चुनें या कोई .cube फ़ाइल खोलें।</string>
     <string name="help_tip_video_lut_step_2">तीव्रता समायोजित करें और हाइलाइट व त्वचा के रंग की जाँच करें।</string>
     <string name="help_tip_video_padding_step_1">पैडिंग का चयन करें, फिर एक कस्टम पहलू अनुपात सेट करें और मार्जिन समायोजित करें।</string>
@@ -10655,6 +10659,7 @@
     <string name="help_tip_video_audio_to_video_step_2">एक ऑडियो ट्रैक चुनें और आउटपुट आयाम समायोजित करें।</string>
     <string name="help_tip_video_overlay_step_1">मुख्य वीडियो खोलें और उसके ऊपर रखने के लिए दूसरी क्लिप चुनें।</string>
     <string name="help_tip_video_overlay_step_2">ओवरले का आकार, स्थिति और समय समायोजित करें।</string>
+    <string name="help_tip_video_overlay_step_3">वीडियो पर लगाने के लिए एक एनिमेटेड स्टिकर चुनें। चुने गए समय के शुरू और अंत में उसकी स्थिति जाँचें।</string>
     <string name="help_tip_video_collage_step_1">वीडियो चुनें और उन्हें अपने इच्छित क्रम में व्यवस्थित करें।</string>
     <string name="help_tip_video_collage_step_2">कॉलम की संख्या चुनें और सबसे छोटी क्लिप का अंत जाँचें।</string>
     <string name="help_tip_video_motion_photo_step_1">ऐसी मूल Motion Photo खोलें जिसमें अब भी वीडियो मौजूद हो।</string>
@@ -10683,6 +10688,7 @@
     <string name="video_visualizer_sub">एनिमेटेड स्पेक्ट्रम या तरंग रूप के साथ ध्वनि को वीडियो में बदलें</string>
     <string name="help_tip_video_visualizer_step_1">एक ऑडियो फ़ाइल या ध्वनि वाला वीडियो चुनें।</string>
     <string name="help_tip_video_visualizer_step_2">एक विज़ुअलाइज़ेशन चुनें और प्लेबैक के दौरान रंगों को समायोजित करें।</string>
+    <string name="help_tip_video_visualizer_step_3">तरंग का आयाम इस तरह सेट करें कि तेज़ आवाज़ वाले शिखर भी दिखाई दें। स्पेक्ट्रम में ज़्यादा विवरण के लिए बैंड जोड़ें या गति धीमी करने के लिए स्मूथिंग बढ़ाएँ।</string>
     <string name="video_motion_photo_creator">Motion Photo बनाएँ</string>
     <string name="video_motion_photo_creator_sub">एक फ़ोटो और एक वीडियो को मिलाकर Motion Photo बनाएँ</string>
     <string name="help_tip_video_motion_photo_creator_step_1">कवर के लिए टाइमलाइन पर एक वीडियो फ़्रेम चुनें।</string>
@@ -10691,6 +10697,7 @@
     <string name="video_stabilizer_sub">कैमरे का कंपन कम करें और किनारों को अपने आप क्रॉप करें</string>
     <string name="help_tip_video_stabilizer_step_1">टूल को क्लिप पर कैमरे की गतिविधि को ट्रैक करने दें।</string>
     <string name="help_tip_video_stabilizer_step_2">तय करें कि कंपन कितना कम करना है और ऑटो क्रॉप चालू करके किनारे जाँचें।</string>
+    <string name="help_tip_video_stabilizer_step_3">अगर अपने आप क्रॉप करने पर मुख्य आकृति का कोई हिस्सा कट जाए, तो स्मूथिंग कम करें और वे हिस्से जाँचें जहाँ कैमरा सबसे ज़्यादा हिलता है।</string>
     <string name="video_heatmap">वीडियो मोशन हीटमैप</string>
     <string name="video_heatmap_sub">रंगीन हीटमैप के साथ गतिशील क्षेत्रों को हाइलाइट करें</string>
     <string name="video_camera_smoothing">स्मूदिंग विंडो</string>
@@ -10763,7 +10770,11 @@
     <string name="video_filter_help_poster_edges">पोस्टरयुक्त रंगों में किनारों को गहरा कर देता है। केवल सबसे मजबूत रूपरेखा रखने के लिए सीमा बढ़ाएँ।</string>
     <string name="video_filter_help_cutout">कट-पेपर आकृतियों में रंगों को सरल बनाता है। स्तरों की संख्या और किनारों से कितना विवरण निकालना है उसे समायोजित करें।</string>
     <string name="video_filter_help_pencil_portrait">पेंसिल से रूपरेखा बनाकर रेखाओं से छाया भरता है। रेखाओं की लंबाई और कोण बदलें।</string>
-    <string name="video_filter_help_local_orientation">किनारों की दिशा अलग-अलग रंगों से दिखाता है। स्मूथिंग से बारीकियाँ कम होती हैं और थ्रेशोल्ड से हल्के किनारे छिप जाते हैं।</string>
+    <string name="video_filter_help_local_orientation">हर रंग चैनल के ग्रेडिएंट का कोण उसकी चमक तय करता है। स्मूथिंग से बारीक विवरण कम दिखते हैं। सीमा से तय होता है कि न्यूनतम कितना कोण दिखाया जाए।</string>
+    <string name="video_filter_help_directional_sobel">किनारों की तीव्रता को लाल, क्षैतिज दिशा को हरे और ऊर्ध्वाधर दिशा को नीले रंग में दिखाता है। परिणाम को मूल दृश्य के साथ मिलाने के लिए अपारदर्शिता कम करें।</string>
+    <string name="video_filter_directional_sobel">दिशात्मक सोबेल</string>
+    <string name="video_filter_help_sobel_threshold">सफ़ेद पृष्ठभूमि पर गहरी रूपरेखाएँ बनाता है। हल्के किनारों को भी दिखाने के लिए सीमा बढ़ाएँ।</string>
+    <string name="video_filter_sobel_threshold">सोबेल सीमा</string>
     <string name="video_filter_help_isophotes">समान चमक वाले क्षेत्रों को रंगीन बैंडों में समूहित करें। बैंड की संख्या निर्धारित करें और उनकी सीमाओं को सुचारू करें।</string>
     <string name="video_filter_help_posterized_dithering">हर चैनल में रंगतों की संख्या सीमित करता है और बीच के रंग दिखाने के लिए क्रमबद्ध डिथरिंग का उपयोग करता है।</string>
     <string name="video_filter_film_burn">फ़िल्म जलना</string>

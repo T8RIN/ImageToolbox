@@ -10534,6 +10534,7 @@
     <string name="help_tip_video_merge_description">يحدد المقطع الأول الأبعاد الافتراضية للفيديو الناتج. قد تظهر حواف حول المقاطع ذات الأبعاد النسبية المختلفة.</string>
     <string name="help_tip_video_merge_step_1">أضف صورًا أو مقاطع فيديو واسحبها لترتيبها حسب تسلسل التشغيل.</string>
     <string name="help_tip_video_merge_step_2">اضبط أبعاد الفيديو الناتج ومعدل الإطارات عند الحاجة. عاين الانتقال بين كل مقطعين واحفظ الفيديو المدمج.</string>
+    <string name="help_tip_video_merge_step_3">حدّد مدة الانتقال وتحقّق من موضع ظهور المقطع التالي. تناسب الانتقالات القصيرة المشاهد سريعة التتابع.</string>
     <string name="help_tip_video_split_description">يؤدي التقسيم إلى إنشاء مقاطع منفصلة. يعطي الحجم المستهدف تقسيمًا تقريبيًا لأن بعض المشاهد تحتاج إلى بيانات أكثر من غيرها.</string>
     <string name="help_tip_video_split_step_1">اختر عدد الأجزاء أو الفاصل الزمني أو الحجم المستهدف. لتحديد مواضع القطع يدويًا، اختر «نقاط التقسيم».</string>
     <string name="help_tip_video_split_step_2">انتقل إلى كل موضع تريد تقسيم الفيديو عنده وأضف نقطة تقسيم. راجع المخطط الزمني ثم احفظ المقاطع.</string>
@@ -10641,8 +10642,11 @@
     <string name="video_no_keyframes">لا توجد إطارات رئيسية في الفاصل الزمني المحدد</string>
     <string name="help_tip_video_adjust_step_1">ابدأ بالسطوع والتباين.</string>
     <string name="help_tip_video_adjust_step_2">اضبط قنوات الألوان أثناء التحقق من جزء محايد من الإطار.</string>
+    <string name="help_tip_video_adjust_step_3">استخدم التشبّع للتحكّم في شدة الألوان. يغيّر ضبط المسحة جميع الألوان معًا، بما فيها درجات لون البشرة.</string>
     <string name="help_tip_video_filters_step_1">أضف المرشحات واسحبها بالترتيب الذي تريده.</string>
     <string name="help_tip_video_filters_step_2">اختر نطاقًا زمنيًا لسلسلة التصفية بأكملها أو احفظ السلسلة كقالب.</string>
+    <string name="help_tip_video_filters_step_3">تستخدم الصور المصغّرة صورة توضيحية. عاين التأثير على الفيديو الخاص بك في المشغّل، خاصةً في المشاهد التي تكثر فيها الحركة.</string>
+    <string name="help_tip_video_filters_step_4">عند استخدام مفتاح الكروما، اختر لون الخلفية وزِد مقدار التفاوت حتى تختفي الخلفية. قلّل تسرّب اللون على حواف العنصر الرئيسي.</string>
     <string name="help_tip_video_lut_step_1">حدد 3D LUT، ثم اختر جدول بحث من المكتبة أو افتح ملف .cube.</string>
     <string name="help_tip_video_lut_step_2">اضبط الشدة وتحقق من المناطق الساطعة ودرجات لون البشرة.</string>
     <string name="help_tip_video_padding_step_1">اختر «حشوة»، ثم حدد نسبة العرض إلى الارتفاع واضبط الهوامش.</string>
@@ -10659,6 +10663,7 @@
     <string name="help_tip_video_audio_to_video_step_2">اختر مسارًا صوتيًا واضبط أبعاد الإخراج.</string>
     <string name="help_tip_video_overlay_step_1">افتح الفيديو الرئيسي واختر مقطعًا آخر لوضعه فوقه.</string>
     <string name="help_tip_video_overlay_step_2">اضبط حجم التراكب وموضعه ووقته.</string>
+    <string name="help_tip_video_overlay_step_3">اختر ملصقًا متحركًا لوضعه فوق الفيديو. تحقق من موضعه عند طرفي الفاصل الزمني المحدد.</string>
     <string name="help_tip_video_collage_step_1">اختر مقاطع الفيديو ورتبها بالترتيب الذي تريده.</string>
     <string name="help_tip_video_collage_step_2">اختر عدد الأعمدة وتحقق من نهاية أقصر مقطع.</string>
     <string name="help_tip_video_motion_photo_step_1">افتح صورة Motion Photo أصلية لا تزال تحتوي على الفيديو المضمّن.</string>
@@ -10687,6 +10692,7 @@
     <string name="video_visualizer_sub">حوّل الصوت إلى فيديو يعرض طيفًا تردديًا أو شكلًا موجيًا متحركًا</string>
     <string name="help_tip_video_visualizer_step_1">حدد ملفًا صوتيًا أو مقطع فيديو به صوت.</string>
     <string name="help_tip_video_visualizer_step_2">اختر طريقة عرض الصوت واضبط الألوان أثناء التشغيل.</string>
+    <string name="help_tip_video_visualizer_step_3">اضبط سعة الموجة لتظلّ قمم الصوت المرتفع ظاهرة. في عرض الطيف، زِد عدد نطاقات التردّد لإظهار مزيد من التفاصيل أو زِد التنعيم لإبطاء الحركة.</string>
     <string name="video_motion_photo_creator">إنشاء صورة Motion Photo</string>
     <string name="video_motion_photo_creator_sub">ادمج صورة ثابتة ومقطع فيديو لإنشاء صورة Motion Photo</string>
     <string name="help_tip_video_motion_photo_creator_step_1">اختر إطار فيديو على المخطط الزمني للغلاف.</string>
@@ -10695,6 +10701,7 @@
     <string name="video_stabilizer_sub">خفّف اهتزاز الكاميرا واقتصّ الحواف تلقائيًا</string>
     <string name="help_tip_video_stabilizer_step_1">اسمح للأداة بتتبع حركة الكاميرا عبر المقطع.</string>
     <string name="help_tip_video_stabilizer_step_2">حدّد درجة التثبيت وتحقّق من الحواف بعد تفعيل الاقتصاص التلقائي.</string>
+    <string name="help_tip_video_stabilizer_step_3">إذا أزال الاقتصاص التلقائي جزءًا من العنصر الرئيسي، فقلّل التنعيم وراجع المقاطع التي تتحرك فيها الكاميرا أكثر من غيرها.</string>
     <string name="video_heatmap">خريطة حرارية لحركة الفيديو</string>
     <string name="video_heatmap_sub">قم بتمييز المناطق المتحركة باستخدام خريطة حرارية ملونة</string>
     <string name="video_camera_smoothing">نافذة التنعيم</string>
@@ -10767,7 +10774,11 @@
     <string name="video_filter_help_poster_edges">يُغمّق الحواف بعد تقليل درجات الألوان. ارفع العتبة للاحتفاظ بالحدود الأوضح فقط.</string>
     <string name="video_filter_help_cutout">يبسط الألوان في أشكال الورق المقطوع. اضبط عدد المستويات ومقدار التفاصيل التي تريد إزالتها على طول الحواف.</string>
     <string name="video_filter_help_pencil_portrait">يرسم الخطوط العريضة بالقلم الرصاص ويظلل الظلال بضربات ذات طول وزاوية قابلة للتعديل.</string>
-    <string name="video_filter_help_local_orientation">يميّز اتجاهات الحواف بالألوان. يقلل التنعيم من التفاصيل الدقيقة وتخفي العتبة الحواف الضعيفة.</string>
+    <string name="video_filter_help_local_orientation">يحوّل زاوية التدرّج في كل قناة لونية إلى مستوى سطوع. يقلّل التنعيم من التفاصيل الدقيقة، وتحدّد العتبة أصغر زاوية تظهر في الصورة.</string>
+    <string name="video_filter_help_directional_sobel">يعرض قوة الحواف بالأحمر والاتجاه الأفقي بالأخضر والاتجاه الرأسي بالأزرق. خفّض التعتيم لدمج النتيجة مع الصورة الأصلية.</string>
+    <string name="video_filter_directional_sobel">سوبيل الاتجاهي</string>
+    <string name="video_filter_help_sobel_threshold">يرسم حدودًا داكنة على خلفية بيضاء. ارفع العتبة لإظهار الحواف الأقل وضوحًا.</string>
+    <string name="video_filter_sobel_threshold">عتبة سوبيل</string>
     <string name="video_filter_help_isophotes">يقوم بتجميع المناطق ذات السطوع المماثل في أشرطة ملونة. اضبط عدد النطاقات وقم بتنعيم حدودها.</string>
     <string name="video_filter_help_posterized_dithering">يحد من عدد درجات اللون في كل قناة ويستخدم التنقيط المنتظم لمحاكاة الدرجات المتوسطة.</string>
     <string name="video_filter_film_burn">حرق الفيلم</string>

@@ -10532,6 +10532,7 @@
     <string name="help_tip_video_merge_description">První klip nastaví výchozí výstupní rozměry. Klipy s jinými proporcemi mohou mít ohraničení.</string>
     <string name="help_tip_video_merge_step_1">Přidejte fotografie nebo videoklipy a přetáhněte je do pořadí přehrávání.</string>
     <string name="help_tip_video_merge_step_2">V případě potřeby nastavte výstupní rozměry a snímkovou frekvenci. Přehrajte si každý přechod a uložte sloučené video.</string>
+    <string name="help_tip_video_merge_step_3">Nastavte dobu trvání přechodu a zkontrolujte, kde se objeví další klip. Krátké přechody fungují dobře pro rychlé střihy.</string>
     <string name="help_tip_video_split_description">Rozdělením se vytvoří samostatné klipy. Cílová velikost poskytuje přibližné rozdělení, protože některé scény potřebují více dat než jiné.</string>
     <string name="help_tip_video_split_step_1">Vyberte si počet dílů, časový interval nebo cílovou velikost. Pro vlastní řezy zvolte Dělicí body.</string>
     <string name="help_tip_video_split_step_2">Na každém místě, kde chcete video rozdělit, přidejte dělicí bod. Zkontrolujte body na časové ose a uložte klipy.</string>
@@ -10639,8 +10640,11 @@
     <string name="video_no_keyframes">Ve vybraném intervalu nejsou žádné klíčové snímky</string>
     <string name="help_tip_video_adjust_step_1">Začněte s jasem a kontrastem.</string>
     <string name="help_tip_video_adjust_step_2">Při úpravách barevných kanálů sledujte barevně neutrální část snímku.</string>
+    <string name="help_tip_video_adjust_step_3">Nasycením nastavíte intenzitu barev. Změna odstínu posune všechny barvy najednou, včetně odstínů pleti.</string>
     <string name="help_tip_video_filters_step_1">Přidejte filtry a přetáhněte je do požadovaného pořadí.</string>
     <string name="help_tip_video_filters_step_2">Vyberte časové rozmezí pro celý řetězec filtrů nebo řetězec uložte jako šablonu.</string>
+    <string name="help_tip_video_filters_step_3">Náhledy používají ukázkový obrázek. V přehrávači zkontrolujte efekt na vlastním videu, zejména ve scénách s pohybem.</string>
+    <string name="help_tip_video_filters_step_4">Při klíčování podle barvy vyberte barvu pozadí a zvyšujte toleranci, dokud pozadí nezmizí. Potlačte barevný přesah na okrajích objektu.</string>
     <string name="help_tip_video_lut_step_1">Vyberte 3D LUT a poté vyberte vyhledávací tabulku z knihovny nebo otevřete soubor .cube.</string>
     <string name="help_tip_video_lut_step_2">Upravte intenzitu a zkontrolujte světlá místa a odstíny pleti.</string>
     <string name="help_tip_video_padding_step_1">Vyberte Vycpávka, poté nastavte vlastní poměr stran a upravte okraje.</string>
@@ -10657,6 +10661,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Vyberte zvukovou stopu a upravte výstupní rozměry.</string>
     <string name="help_tip_video_overlay_step_1">Otevřete hlavní video a vyberte jiný klip, který přes něj umístíte.</string>
     <string name="help_tip_video_overlay_step_2">Upravte velikost, polohu a čas překrytí.</string>
+    <string name="help_tip_video_overlay_step_3">Vyberte animovanou nálepku, kterou chcete umístit na video. Zkontrolujte její polohu na začátku i na konci zvoleného intervalu.</string>
     <string name="help_tip_video_collage_step_1">Vyberte videa a uspořádejte je v požadovaném pořadí.</string>
     <string name="help_tip_video_collage_step_2">Vyberte počet sloupců a zkontrolujte konec nejkratšího klipu.</string>
     <string name="help_tip_video_motion_photo_step_1">Otevřete původní snímek Motion Photo, který stále obsahuje video.</string>
@@ -10685,6 +10690,7 @@
     <string name="video_visualizer_sub">Převeďte zvuk na video s animovaným spektrem nebo průběhem zvukové vlny</string>
     <string name="help_tip_video_visualizer_step_1">Vyberte zvukový soubor nebo video se zvukem.</string>
     <string name="help_tip_video_visualizer_step_2">Vyberte vizualizaci a upravte barvy během přehrávání.</string>
+    <string name="help_tip_video_visualizer_step_3">Upravte amplitudu zvukové vlny tak, aby byly vidět i nejvyšší špičky. Ve spektru přidejte pásma pro větší podrobnost nebo zvyšte vyhlazování pro pomalejší pohyb.</string>
     <string name="video_motion_photo_creator">Vytvoření Motion Photo</string>
     <string name="video_motion_photo_creator_sub">Spojte fotografii a video do jednoho snímku Motion Photo</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Na časové ose vyberte snímek videa jako titulní fotku.</string>
@@ -10693,6 +10699,7 @@
     <string name="video_stabilizer_sub">Vyhladit chvění fotoaparátu a automaticky oříznout okraje</string>
     <string name="help_tip_video_stabilizer_step_1">Nechte nástroj sledovat pohyb kamery napříč klipem.</string>
     <string name="help_tip_video_stabilizer_step_2">Vyberte, kolik pohybu chcete vyhladit, a zkontrolujte okraje s povoleným automatickým oříznutím.</string>
+    <string name="help_tip_video_stabilizer_step_3">Pokud při automatickém ořezu zmizí část objektu, snižte vyhlazování a zkontrolujte úseky, kde se kamera nejvíce pohybuje.</string>
     <string name="video_heatmap">Tepelná mapa pohybu ve videu</string>
     <string name="video_heatmap_sub">Zvýrazněte pohyblivé oblasti pomocí barevné tepelné mapy</string>
     <string name="video_camera_smoothing">Vyhlazovací okno</string>
@@ -10765,7 +10772,11 @@
     <string name="video_filter_help_poster_edges">Ztmaví okraje v posterizovaných barvách. Zvyšte práh, abyste zachovali pouze nejsilnější obrysy.</string>
     <string name="video_filter_help_cutout">Zjednodušuje barvy do tvarů řezaného papíru. Upravte počet úrovní a množství detailů, které chcete odstranit podél okrajů.</string>
     <string name="video_filter_help_pencil_portrait">Obkreslí obrysy tužkou a vystínuje plochy tahy s nastavitelnou délkou a úhlem.</string>
-    <string name="video_filter_help_local_orientation">Mapuje směr hran na odstín. Vyhlazení redukuje jemné detaily a práh skryje slabé okraje.</string>
+    <string name="video_filter_help_local_orientation">Převádí úhel gradientu v každém barevném kanálu na jas. Vyhlazování potlačuje jemné detaily. Práh určuje nejmenší zobrazený úhel.</string>
+    <string name="video_filter_help_directional_sobel">Sílu hran znázorňuje červenou barvou, vodorovný směr zelenou a svislý směr modrou. Snižte neprůhlednost, aby se výsledek prolnul s původním obrazem.</string>
+    <string name="video_filter_directional_sobel">Směrový Sobel</string>
+    <string name="video_filter_help_sobel_threshold">Kreslí tmavé obrysy na bílém pozadí. Zvýšením prahu zobrazíte i méně výrazné hrany.</string>
+    <string name="video_filter_sobel_threshold">Sobelův práh</string>
     <string name="video_filter_help_isophotes">Seskupuje oblasti s podobným jasem do barevných pásů. Nastavte počet pásem a vyhlaďte jejich hranice.</string>
     <string name="video_filter_help_posterized_dithering">Omezí počet odstínů v každém kanálu a pomocí uspořádaného rozptylu simuluje přechodné tóny.</string>
     <string name="video_filter_film_burn">Přepálení filmu</string>

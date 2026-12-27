@@ -10576,6 +10576,7 @@
     <string name="help_tip_video_merge_description">The first clip sets the default output dimensions. Clips with other proportions may have borders.</string>
     <string name="help_tip_video_merge_step_1">Add photos or video clips and drag them into playback order.</string>
     <string name="help_tip_video_merge_step_2">Set the output dimensions and frame rate if needed. Play across each join and save the combined video.</string>
+    <string name="help_tip_video_merge_step_3">Set the transition duration and check where the next clip appears. Short transitions work well for fast cuts.</string>
     <string name="help_tip_video_split_description">Splitting creates separate clips. A target size gives an approximate division because some scenes need more data than others.</string>
     <string name="help_tip_video_split_step_1">Choose a number of parts, a time interval or a target size. For custom cuts, choose Split points.</string>
     <string name="help_tip_video_split_step_2">For each custom cut, move to the desired time and add a point. Check the timeline and save the clips.</string>
@@ -10683,8 +10684,11 @@
     <string name="video_no_keyframes">There are no keyframes in the selected interval</string>
     <string name="help_tip_video_adjust_step_1">Start with brightness and contrast.</string>
     <string name="help_tip_video_adjust_step_2">Adjust the color channels while checking a neutral part of the frame.</string>
+    <string name="help_tip_video_adjust_step_3">Use saturation to control the strength of colors. Hue shifts all colors together, including skin tones.</string>
     <string name="help_tip_video_filters_step_1">Add filters and drag them into the order you want.</string>
     <string name="help_tip_video_filters_step_2">Choose a time range for the entire filter chain or save the chain as a template.</string>
+    <string name="help_tip_video_filters_step_3">Thumbnails use a sample image. Check the effect on your own video in the player, especially in moving scenes.</string>
+    <string name="help_tip_video_filters_step_4">For Chroma Key, select the background color and increase the tolerance until the background disappears. Reduce color spill along the edges of the subject.</string>
     <string name="help_tip_video_lut_step_1">Select 3D LUT, then choose a lookup table from the library or open a .cube file.</string>
     <string name="help_tip_video_lut_step_2">Adjust the strength and check highlights and skin tones.</string>
     <string name="help_tip_video_padding_step_1">Select Padding, then set a custom aspect ratio and adjust the margins.</string>
@@ -10701,6 +10705,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Choose an audio track and adjust the output dimensions.</string>
     <string name="help_tip_video_overlay_step_1">Open the main video and choose another clip to place over it.</string>
     <string name="help_tip_video_overlay_step_2">Adjust the size, position and time of the overlay.</string>
+    <string name="help_tip_video_overlay_step_3">Choose an animated sticker to place it over the video. Check its position at both ends of the selected interval.</string>
     <string name="help_tip_video_collage_step_1">Pick the videos and arrange them in the order you want.</string>
     <string name="help_tip_video_collage_step_2">Choose the column count and check the end of the shortest clip.</string>
     <string name="help_tip_video_motion_photo_step_1">Open an original Motion Photo that still contains its video.</string>
@@ -10729,6 +10734,7 @@
     <string name="video_visualizer_sub">Turn sound into a video with an animated spectrum or waveform</string>
     <string name="help_tip_video_visualizer_step_1">Select an audio file or a video with sound.</string>
     <string name="help_tip_video_visualizer_step_2">Choose a visualization and adjust the colors during playback.</string>
+    <string name="help_tip_video_visualizer_step_3">Adjust the waveform amplitude to keep loud peaks in view. For a spectrum, add bands for more detail or increase smoothing for slower movement.</string>
     <string name="video_motion_photo_creator">Motion Photo Creator</string>
     <string name="video_motion_photo_creator_sub">Combine a still image and a video into a Motion Photo</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Choose a video frame on the timeline for the cover.</string>
@@ -10737,6 +10743,7 @@
     <string name="video_stabilizer_sub">Smooth camera shake and crop the edges automatically</string>
     <string name="help_tip_video_stabilizer_step_1">Let the tool track camera movement across the clip.</string>
     <string name="help_tip_video_stabilizer_step_2">Choose how much motion to smooth and check the edges with auto crop enabled.</string>
+    <string name="help_tip_video_stabilizer_step_3">If the automatic crop cuts off your subject, reduce the smoothing and check the parts with the most camera movement.</string>
     <string name="video_heatmap">Video Motion Heatmap</string>
     <string name="video_heatmap_sub">Highlight moving areas with a color heatmap</string>
     <string name="video_camera_smoothing">Smoothing window</string>
@@ -10809,7 +10816,11 @@
     <string name="video_filter_help_poster_edges">Darkens edges in posterized colors. Raise the threshold to keep only the strongest outlines.</string>
     <string name="video_filter_help_cutout">Simplifies colors into cut-paper shapes. Adjust the number of levels and how much detail to remove along edges.</string>
     <string name="video_filter_help_pencil_portrait">Sketches the outlines in pencil and shades the shadows with strokes of adjustable length and angle.</string>
-    <string name="video_filter_help_local_orientation">Maps the direction of edges to hue. Smoothing reduces fine detail and the threshold hides weak edges.</string>
+    <string name="video_filter_help_local_orientation">Maps the gradient angle of each color channel to brightness. Smoothing suppresses fine details. The threshold sets the lowest angle shown.</string>
+    <string name="video_filter_help_directional_sobel">Maps edge strength to red, horizontal direction to green and vertical direction to blue. Lower the opacity to blend the result with the source.</string>
+    <string name="video_filter_directional_sobel">Directional Sobel</string>
+    <string name="video_filter_help_sobel_threshold">Draws dark contours on white. Raise the threshold to include subtler edges.</string>
+    <string name="video_filter_sobel_threshold">Sobel threshold</string>
     <string name="video_filter_help_isophotes">Groups areas of similar brightness into colored bands. Set the number of bands and smooth their boundaries.</string>
     <string name="video_filter_help_posterized_dithering">Limits the number of shades in each channel and uses ordered dithering to restore intermediate tones.</string>
     <string name="video_filter_film_burn">Film burn</string>

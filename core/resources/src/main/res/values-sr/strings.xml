@@ -10531,6 +10531,7 @@
     <string name="help_tip_video_merge_description">Први клип поставља подразумеване излазне димензије. Клипови са другим пропорцијама могу имати ивице.</string>
     <string name="help_tip_video_merge_step_1">Додајте фотографије или видео-снимке и превлачењем одредите редослед репродукције.</string>
     <string name="help_tip_video_merge_step_2">Подесите излазне димензије и брзину кадрова ако је потребно. Проверите сваки прелаз између клипова и сачувајте комбиновани видео.</string>
+    <string name="help_tip_video_merge_step_3">Подесите трајање прелаза и проверите где се појављује следећи клип. Кратки прелази добро раде за брзе резове.</string>
     <string name="help_tip_video_split_description">Раздвајањем се стварају засебни клипови. Циљна величина даје приближну поделу јер је неким сценама потребно више података него другима.</string>
     <string name="help_tip_video_split_step_1">Изаберите број делова, временски интервал или циљну величину. За прилагођене резове, изаберите „Тачке поделе”.</string>
     <string name="help_tip_video_split_step_2">На сваком месту где желите да поделите снимак додајте тачку поделе. Проверите тачке на временској линији и сачувајте исечке.</string>
@@ -10638,8 +10639,11 @@
     <string name="video_no_keyframes">У изабраном интервалу нема кључних кадрова</string>
     <string name="help_tip_video_adjust_step_1">Почните са осветљеношћу и контрастом.</string>
     <string name="help_tip_video_adjust_step_2">Подесите канале боја док посматрате неутралан део кадра.</string>
+    <string name="help_tip_video_adjust_step_3">Користите засићење да контролишете јачину боја. Нијанса помера све боје заједно, укључујући тонове коже.</string>
     <string name="help_tip_video_filters_step_1">Додајте филтере и превуците их у жељени редослед.</string>
     <string name="help_tip_video_filters_step_2">Одаберите временски опсег за цео ланац филтера или сачувајте ланац као шаблон.</string>
+    <string name="help_tip_video_filters_step_3">Сличице приказују пример. Проверите ефекат у плејеру на сопственом снимку, посебно у сценама са много покрета.</string>
+    <string name="help_tip_video_filters_step_4">За хрома ки изаберите боју позадине и повећавајте толеранцију док позадина не нестане. Смањите обојени ореол дуж ивица објекта.</string>
     <string name="help_tip_video_lut_step_1">Изаберите „3Д ЛУТ“, па одаберите табелу из библиотеке или отворите датотеку .cube.</string>
     <string name="help_tip_video_lut_step_2">Подесите јачину и проверите светле делове и тонове коже.</string>
     <string name="help_tip_video_padding_step_1">Изаберите Паддинг, затим подесите прилагођени однос ширине и висине и прилагодите маргине.</string>
@@ -10656,6 +10660,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Изаберите аудио запис и подесите излазне димензије.</string>
     <string name="help_tip_video_overlay_step_1">Отворите главни видео и изаберите други снимак који ћете поставити преко њега.</string>
     <string name="help_tip_video_overlay_step_2">Подесите величину, позицију и време преклапања.</string>
+    <string name="help_tip_video_overlay_step_3">Поставите анимирану налепницу преко снимка. Проверите њен положај на почетку и на крају изабраног интервала.</string>
     <string name="help_tip_video_collage_step_1">Изаберите видео записе и поређајте их редоследом који желите.</string>
     <string name="help_tip_video_collage_step_2">Изаберите број колона и проверите крај најкраћег клипа.</string>
     <string name="help_tip_video_motion_photo_step_1">Отворите изворну Motion Photo фотографију која још садржи уграђени видео.</string>
@@ -10684,6 +10689,7 @@
     <string name="video_visualizer_sub">Претворите звук у видео са анимираним спектром или таласним обликом</string>
     <string name="help_tip_video_visualizer_step_1">Изаберите аудио датотеку или видео са звуком.</string>
     <string name="help_tip_video_visualizer_step_2">Изаберите визуелизацију и прилагодите боје током репродукције.</string>
+    <string name="help_tip_video_visualizer_step_3">Подесите амплитуду таласа тако да се виде и највиши врхови. За детаљнији спектар повећајте број опсега, а за спорије кретање појачајте заглађивање.</string>
     <string name="video_motion_photo_creator">Прављење Motion Photo фотографије</string>
     <string name="video_motion_photo_creator_sub">Спојите фотографију и видео у покретну фотографију (Motion Photo)</string>
     <string name="help_tip_video_motion_photo_creator_step_1">На временској линији изаберите кадар из видеа за насловну фотографију.</string>
@@ -10692,6 +10698,7 @@
     <string name="video_stabilizer_sub">Ублажите подрхтавање камере и аутоматски опсеците ивице</string>
     <string name="help_tip_video_stabilizer_step_1">Нека алат прати кретање камере преко клипа.</string>
     <string name="help_tip_video_stabilizer_step_2">Изаберите степен изглађивања и проверите ивице уз укључено аутоматско опсецање.</string>
+    <string name="help_tip_video_stabilizer_step_3">Ако аутоматско исецање одсече ваш субјекат, смањите заглађивање и проверите делове са највећим покретима камере.</string>
     <string name="video_heatmap">Топлотна мапа кретања у видеу</string>
     <string name="video_heatmap_sub">Истакните покретне области топлотном мапом у боји</string>
     <string name="video_camera_smoothing">Прозор за изглађивање</string>
@@ -10764,7 +10771,11 @@
     <string name="video_filter_help_poster_edges">Затамњује ивице у постеризованим бојама. Подигните праг да бисте задржали само најјаче обрисе.</string>
     <string name="video_filter_help_cutout">Поједностављује боје у облике од резаног папира. Подесите број нивоа и колико детаља да уклоните дуж ивица.</string>
     <string name="video_filter_help_pencil_portrait">Оловком скицира обрисе и сенчи тамне делове потезима подесиве дужине и угла.</string>
-    <string name="video_filter_help_local_orientation">Пресликава правац ивица у нијансу. Заглађивање смањује фине детаље, а праг сакрива слабе ивице.</string>
+    <string name="video_filter_help_local_orientation">Пресликава угао градијента сваког канала боја на осветљеност. Заглађивање потискује фине детаље. Праг поставља најнижи приказани угао.</string>
+    <string name="video_filter_help_directional_sobel">Пресликава јачину ивица на црвену, хоризонтални правац на зелену и вертикални правац на плаву. Смањите непрозирност да бисте спојили резултат са извором.</string>
+    <string name="video_filter_directional_sobel">Усмерени Собелов филтер</string>
+    <string name="video_filter_help_sobel_threshold">Исцртава тамне контуре на белој позадини. Повећајте праг да бисте истакли и мање изражене ивице.</string>
+    <string name="video_filter_sobel_threshold">Собелов праг</string>
     <string name="video_filter_help_isophotes">Групише области сличне осветљености у обојене траке. Подесите број трака и изгладите њихове границе.</string>
     <string name="video_filter_help_posterized_dithering">Ограничава број нијанси у сваком каналу и обнавља међутонове правилним распоредом тачака.</string>
     <string name="video_filter_film_burn">Продор светлости</string>

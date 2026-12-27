@@ -10531,6 +10531,7 @@
     <string name="help_tip_video_merge_description">El primer clip estableix les dimensions de sortida predeterminades. Els clips amb altres proporcions poden tenir vores.</string>
     <string name="help_tip_video_merge_step_1">Afegeix fotos o videoclips i arrossega’ls per ordenar-los.</string>
     <string name="help_tip_video_merge_step_2">Configureu les dimensions de sortida i la velocitat de fotogrames si cal. Reproduïu cada transició i deseu el vídeo combinat.</string>
+    <string name="help_tip_video_merge_step_3">Defineix la durada de la transició i comprova on apareix el clip següent. Les transicions curtes funcionen bé amb talls ràpids.</string>
     <string name="help_tip_video_split_description">La divisió crea clips separats. La mida objectiu dona una divisió aproximada perquè algunes escenes necessiten més dades que d\'altres.</string>
     <string name="help_tip_video_split_step_1">Trieu un nombre de parts, un interval de temps o una mida objectiu. Per a talls personalitzats, seleccioneu Punts de divisió.</string>
     <string name="help_tip_video_split_step_2">Per a cada tall, aneu al moment desitjat i afegiu-hi un punt. Comproveu la línia de temps i deseu els clips.</string>
@@ -10638,8 +10639,11 @@
     <string name="video_no_keyframes">No hi ha fotogrames clau a l\'interval seleccionat</string>
     <string name="help_tip_video_adjust_step_1">Comença per la brillantor i el contrast.</string>
     <string name="help_tip_video_adjust_step_2">Ajusta els canals de color mentre observes una zona neutra del fotograma.</string>
+    <string name="help_tip_video_adjust_step_3">Utilitza la saturació per ajustar la intensitat dels colors. En canviar el to, es modifiquen tots els colors alhora, inclosos els tons de pell.</string>
     <string name="help_tip_video_filters_step_1">Afegiu filtres i arrossegueu-los en l\'ordre que vulgueu.</string>
     <string name="help_tip_video_filters_step_2">Tria un interval de temps per a tota la cadena de filtres o desa la cadena com a plantilla.</string>
+    <string name="help_tip_video_filters_step_3">Les miniatures utilitzen una imatge de mostra. Comprova l\'efecte al reproductor amb el teu vídeo, sobretot en escenes amb moviment.</string>
+    <string name="help_tip_video_filters_step_4">A Croma, tria el color de fons i augmenta la tolerància fins que desaparegui el fons. Redueix els reflexos de color a les vores del subjecte.</string>
     <string name="help_tip_video_lut_step_1">Seleccioneu «LUT 3D» i, a continuació, trieu una taula de consulta de la biblioteca o obriu un fitxer .cube.</string>
     <string name="help_tip_video_lut_step_2">Ajusta la intensitat i comprova les zones clares i els tons de pell.</string>
     <string name="help_tip_video_padding_step_1">Seleccioneu Encoixinat i, a continuació, configureu una relació d\'aspecte personalitzada i ajusteu els marges.</string>
@@ -10656,6 +10660,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Tria una pista d\'àudio i ajusta les dimensions de sortida.</string>
     <string name="help_tip_video_overlay_step_1">Obre el vídeo principal i tria un altre clip per col·locar-lo a sobre.</string>
     <string name="help_tip_video_overlay_step_2">Ajusta la mida, la posició i el temps de la superposició.</string>
+    <string name="help_tip_video_overlay_step_3">Tria un adhesiu animat per col·locar-lo sobre el vídeo. Comprova\'n la posició al principi i al final de l\'interval seleccionat.</string>
     <string name="help_tip_video_collage_step_1">Tria els vídeos i col·loca\'ls en l\'ordre que vulguis.</string>
     <string name="help_tip_video_collage_step_2">Tria el nombre de columnes i comprova el final del clip més curt.</string>
     <string name="help_tip_video_motion_photo_step_1">Obre una Motion Photo original que encara contingui el vídeo.</string>
@@ -10684,6 +10689,7 @@
     <string name="video_visualizer_sub">Convertiu el so en un vídeo amb un espectre animat o una forma d\'ona</string>
     <string name="help_tip_video_visualizer_step_1">Seleccioneu un fitxer d\'àudio o un vídeo amb so.</string>
     <string name="help_tip_video_visualizer_step_2">Trieu una visualització i ajusteu els colors durant la reproducció.</string>
+    <string name="help_tip_video_visualizer_step_3">Ajusta l\'amplitud de la forma d\'ona perquè els pics més alts quedin visibles. A l\'espectre, afegeix bandes per veure més detalls o augmenta el suavitzat per alentir el moviment.</string>
     <string name="video_motion_photo_creator">Crea una Motion Photo</string>
     <string name="video_motion_photo_creator_sub">Combineu una imatge fixa i un vídeo en una Motion Photo</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Trieu un fotograma de vídeo a la línia de temps per a la portada.</string>
@@ -10692,6 +10698,7 @@
     <string name="video_stabilizer_sub">Reduïu les sacsejades de la càmera i retalleu les vores automàticament</string>
     <string name="help_tip_video_stabilizer_step_1">Deixeu que l\'eina segueixi el moviment de la càmera al llarg del clip.</string>
     <string name="help_tip_video_stabilizer_step_2">Trieu la quantitat de moviment que voleu suavitzar i comproveu les vores amb el retall automàtic activat.</string>
+    <string name="help_tip_video_stabilizer_step_3">Si el retall automàtic talla part del subjecte, redueix el suavitzat i revisa els fragments amb més moviment de càmera.</string>
     <string name="video_heatmap">Mapa de calor del moviment</string>
     <string name="video_heatmap_sub">Ressalteu les zones en moviment amb un mapa de calor de colors</string>
     <string name="video_camera_smoothing">Interval de suavització</string>
@@ -10764,7 +10771,11 @@
     <string name="video_filter_help_poster_edges">Enfosqueix les vores després de posteritzar els colors. Augmenteu el llindar per conservar només els contorns més marcats.</string>
     <string name="video_filter_help_cutout">Simplifica els colors en formes de paper tallat. Ajusteu el nombre de nivells i quants detalls voleu eliminar al llarg de les vores.</string>
     <string name="video_filter_help_pencil_portrait">Esbossa els contorns amb llapis i ombreja amb traços de longitud i angle ajustables.</string>
-    <string name="video_filter_help_local_orientation">Assigna la direcció de les vores a la tonalitat. L\'allisat redueix els detalls fins i el llindar amaga les vores febles.</string>
+    <string name="video_filter_help_local_orientation">Converteix l\'angle del gradient de cada canal de color en un valor de brillantor. El suavitzat atenua els detalls fins. El llindar determina l\'angle mínim que es mostra.</string>
+    <string name="video_filter_help_directional_sobel">Mostra la intensitat de les vores en vermell, la direcció horitzontal en verd i la vertical en blau. Redueix l\'opacitat per combinar el resultat amb la imatge original.</string>
+    <string name="video_filter_directional_sobel">Sobel direccional</string>
+    <string name="video_filter_help_sobel_threshold">Dibuixa contorns foscos sobre fons blanc. Augmenta el llindar per incloure les vores menys marcades.</string>
+    <string name="video_filter_sobel_threshold">Llindar de Sobel</string>
     <string name="video_filter_help_isophotes">Agrupa àrees de brillantor similar en bandes de colors. Estableix el nombre de bandes i suavitza els seus límits.</string>
     <string name="video_filter_help_posterized_dithering">Limita el nombre de tons a cada canal i utilitza el tramatge ordenat per restaurar els tons intermedis.</string>
     <string name="video_filter_film_burn">Cremada de pel·lícula</string>

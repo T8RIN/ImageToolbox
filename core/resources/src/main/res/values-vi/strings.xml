@@ -10529,6 +10529,7 @@
     <string name="help_tip_video_merge_description">Clip đầu tiên đặt kích thước đầu ra mặc định. Các clip có tỷ lệ khác có thể có đường viền.</string>
     <string name="help_tip_video_merge_step_1">Thêm ảnh hoặc đoạn video rồi kéo để sắp xếp thứ tự phát.</string>
     <string name="help_tip_video_merge_step_2">Đặt kích thước đầu ra và tốc độ khung hình nếu cần. Phát thử từng điểm nối rồi lưu video đã ghép.</string>
+    <string name="help_tip_video_merge_step_3">Đặt thời lượng chuyển cảnh rồi kiểm tra xem đoạn video tiếp theo bắt đầu xuất hiện khi nào. Chuyển cảnh ngắn phù hợp với nhịp dựng nhanh.</string>
     <string name="help_tip_video_split_description">Khi chia video, bạn sẽ nhận được các đoạn riêng biệt. Dung lượng mỗi đoạn có thể lệch so với mục tiêu vì một số cảnh cần nhiều dữ liệu hơn.</string>
     <string name="help_tip_video_split_step_1">Chọn số phần, khoảng thời gian hoặc dung lượng mục tiêu. Để tự chọn vị trí cắt, hãy chọn Điểm chia.</string>
     <string name="help_tip_video_split_step_2">Di chuyển đến từng vị trí muốn cắt và thêm điểm cắt. Kiểm tra dòng thời gian rồi lưu các đoạn video.</string>
@@ -10636,8 +10637,11 @@
     <string name="video_no_keyframes">Không có khung hình chính trong khoảng thời gian đã chọn</string>
     <string name="help_tip_video_adjust_step_1">Bắt đầu với độ sáng và độ tương phản.</string>
     <string name="help_tip_video_adjust_step_2">Điều chỉnh các kênh màu trong khi quan sát một vùng có màu trung tính trên khung hình.</string>
+    <string name="help_tip_video_adjust_step_3">Dùng độ bão hòa để điều chỉnh cường độ màu. Thay đổi sắc độ sẽ làm dịch chuyển đồng thời tất cả các màu, kể cả tông màu da.</string>
     <string name="help_tip_video_filters_step_1">Thêm bộ lọc và kéo chúng theo thứ tự bạn muốn.</string>
     <string name="help_tip_video_filters_step_2">Chọn phạm vi thời gian cho toàn bộ chuỗi bộ lọc hoặc lưu chuỗi làm mẫu.</string>
+    <string name="help_tip_video_filters_step_3">Hình thu nhỏ dùng ảnh mẫu. Hãy xem hiệu ứng trên video của bạn trong trình phát, nhất là ở những cảnh có chuyển động.</string>
+    <string name="help_tip_video_filters_step_4">Khi tách nền theo màu, hãy chọn màu nền rồi tăng dung sai cho đến khi nền biến mất. Giảm phần màu nền còn sót lại dọc theo viền chủ thể.</string>
     <string name="help_tip_video_lut_step_1">Chọn “LUT 3D”, sau đó chọn bảng tra cứu từ thư viện hoặc mở tệp .cube.</string>
     <string name="help_tip_video_lut_step_2">Điều chỉnh cường độ rồi kiểm tra vùng sáng và tông màu da.</string>
     <string name="help_tip_video_padding_step_1">Chọn Phần đệm, sau đó đặt tỷ lệ khung hình tùy chỉnh và điều chỉnh lề.</string>
@@ -10654,6 +10658,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Chọn một bản âm thanh và điều chỉnh kích thước đầu ra.</string>
     <string name="help_tip_video_overlay_step_1">Mở video chính và chọn một clip khác để đặt lên trên video đó.</string>
     <string name="help_tip_video_overlay_step_2">Điều chỉnh kích thước, vị trí và thời gian của lớp phủ.</string>
+    <string name="help_tip_video_overlay_step_3">Chọn nhãn dán động để đặt lên video. Kiểm tra vị trí của nhãn dán ở đầu và cuối khoảng thời gian đã chọn.</string>
     <string name="help_tip_video_collage_step_1">Chọn các video và sắp xếp chúng theo thứ tự bạn muốn.</string>
     <string name="help_tip_video_collage_step_2">Chọn số cột và kiểm tra phần cuối của clip ngắn nhất.</string>
     <string name="help_tip_video_motion_photo_step_1">Mở ảnh Motion Photo gốc vẫn còn chứa video.</string>
@@ -10682,6 +10687,7 @@
     <string name="video_visualizer_sub">Tạo video hiển thị phổ tần hoặc dạng sóng chuyển động theo âm thanh</string>
     <string name="help_tip_video_visualizer_step_1">Chọn tệp âm thanh hoặc video có âm thanh.</string>
     <string name="help_tip_video_visualizer_step_2">Chọn kiểu hiển thị và điều chỉnh màu sắc trong khi phát.</string>
+    <string name="help_tip_video_visualizer_step_3">Điều chỉnh biên độ dạng sóng để thấy cả các đỉnh âm thanh lớn nhất. Khi xem phổ âm thanh, hãy thêm dải tần để thấy rõ chi tiết hơn hoặc tăng mức làm mịn để chuyển động chậm lại.</string>
     <string name="video_motion_photo_creator">Tạo Motion Photo</string>
     <string name="video_motion_photo_creator_sub">Kết hợp ảnh tĩnh và video thành Motion Photo</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Chọn một khung hình video trên dòng thời gian làm ảnh bìa.</string>
@@ -10690,6 +10696,7 @@
     <string name="video_stabilizer_sub">Giảm rung máy và tự động cắt các cạnh video</string>
     <string name="help_tip_video_stabilizer_step_1">Để công cụ theo dõi chuyển động của camera trong clip.</string>
     <string name="help_tip_video_stabilizer_step_2">Chọn mức chống rung và kiểm tra các cạnh sau khi bật tính năng tự động cắt.</string>
+    <string name="help_tip_video_stabilizer_step_3">Nếu tính năng cắt tự động làm mất một phần chủ thể, hãy giảm mức làm mịn và kiểm tra những đoạn máy quay di chuyển nhiều nhất.</string>
     <string name="video_heatmap">Bản đồ nhiệt chuyển động</string>
     <string name="video_heatmap_sub">Làm nổi bật các khu vực chuyển động bằng bản đồ nhiệt màu</string>
     <string name="video_camera_smoothing">Khoảng thời gian làm mượt</string>
@@ -10762,7 +10769,11 @@
     <string name="video_filter_help_poster_edges">Làm đậm viền sau khi giảm số sắc độ. Tăng ngưỡng để chỉ giữ lại các đường viền rõ nhất.</string>
     <string name="video_filter_help_cutout">Đơn giản hóa màu sắc thành các hình dạng giấy cắt. Điều chỉnh số cấp độ và mức độ chi tiết cần loại bỏ dọc theo các cạnh.</string>
     <string name="video_filter_help_pencil_portrait">Phác thảo các đường viền bằng bút chì và tô bóng bằng các nét có độ dài và góc có thể điều chỉnh.</string>
-    <string name="video_filter_help_local_orientation">Dùng màu để biểu thị hướng của các cạnh. Làm mịn giúp giảm chi tiết nhỏ, còn ngưỡng giúp ẩn các cạnh mờ.</string>
+    <string name="video_filter_help_local_orientation">Thể hiện góc của gradient trong từng kênh màu bằng độ sáng. Làm mịn giúp giảm các chi tiết nhỏ. Ngưỡng xác định góc nhỏ nhất được hiển thị.</string>
+    <string name="video_filter_help_directional_sobel">Dùng màu đỏ để thể hiện độ mạnh của cạnh, màu xanh lá cho hướng ngang và màu xanh lam cho hướng dọc. Giảm độ đục để hòa trộn kết quả với hình ảnh gốc.</string>
+    <string name="video_filter_directional_sobel">Sobel định hướng</string>
+    <string name="video_filter_help_sobel_threshold">Vẽ đường viền tối trên nền trắng. Tăng ngưỡng để hiển thị cả những cạnh mờ hơn.</string>
+    <string name="video_filter_sobel_threshold">Ngưỡng Sobel</string>
     <string name="video_filter_help_isophotes">Nhóm các vùng có độ sáng tương tự thành các dải màu. Đặt số lượng dải và làm mịn ranh giới của chúng.</string>
     <string name="video_filter_help_posterized_dithering">Giới hạn số lượng sắc thái trong mỗi kênh và sử dụng phối màu theo thứ tự để khôi phục các tông màu trung gian.</string>
     <string name="video_filter_film_burn">Cháy phim</string>

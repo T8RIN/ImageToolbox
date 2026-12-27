@@ -10530,6 +10530,7 @@
     <string name="help_tip_video_merge_description">Det første klip bestemmer som udgangspunkt størrelsen på den færdige video. Klip med andre proportioner kan have kanter.</string>
     <string name="help_tip_video_merge_step_1">Tilføj billeder eller videoklip, og træk dem i afspilningsrækkefølge.</string>
     <string name="help_tip_video_merge_step_2">Indstil outputdimensionerne og billedhastigheden, hvis det er nødvendigt. Afspil hver overgang, og gem den kombinerede video.</string>
+    <string name="help_tip_video_merge_step_3">Indstil overgangens varighed, og kontroller, hvor det næste klip vises. Korte overgange fungerer godt til hurtige klip.</string>
     <string name="help_tip_video_split_description">Opdeling skaber separate klip. En målstørrelse giver en omtrentlig opdeling, fordi nogle scener har brug for flere data end andre.</string>
     <string name="help_tip_video_split_step_1">Vælg et antal dele, et tidsinterval eller en målstørrelse. For brugerdefinerede snit skal du vælge Opdelingspunkter.</string>
     <string name="help_tip_video_split_step_2">Gå til det ønskede tidspunkt for hvert klip, og tilføj et delepunkt. Tjek tidslinjen, og gem klippene.</string>
@@ -10637,8 +10638,11 @@
     <string name="video_no_keyframes">Der er ingen nøglebilleder i det valgte interval</string>
     <string name="help_tip_video_adjust_step_1">Start med lysstyrke og kontrast.</string>
     <string name="help_tip_video_adjust_step_2">Juster farvekanalerne, mens du holder øje med et neutralt område af billedet.</string>
+    <string name="help_tip_video_adjust_step_3">Brug mætningen til at styre farvernes intensitet. Når du ændrer farvetonen, forskydes alle farver på én gang, også hudtoner.</string>
     <string name="help_tip_video_filters_step_1">Tilføj filtre, og træk dem i den rækkefølge, du ønsker.</string>
     <string name="help_tip_video_filters_step_2">Vælg et tidsinterval for hele filterkæden eller gem kæden som en skabelon.</string>
+    <string name="help_tip_video_filters_step_3">Miniaturerne viser et eksempelbillede. Tjek effekten på din egen video i afspilleren, især i scener med bevægelse.</string>
+    <string name="help_tip_video_filters_step_4">Vælg baggrundsfarven i Chroma Key, og øg tolerancen, indtil baggrunden forsvinder. Dæmp farveskæret langs motivets kanter.</string>
     <string name="help_tip_video_lut_step_1">Vælg 3D LUT, vælg derefter en opslagstabel fra biblioteket, eller åbn en .cube-fil.</string>
     <string name="help_tip_video_lut_step_2">Juster styrken, og kontrollér højlys og hudtoner.</string>
     <string name="help_tip_video_padding_step_1">Vælg Polstring, indstil derefter et brugerdefineret billedformat, og juster margenerne.</string>
@@ -10655,6 +10659,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Vælg et lydspor, og juster videoens mål.</string>
     <string name="help_tip_video_overlay_step_1">Åbn hovedvideoen, og vælg et andet klip, der skal placeres oven på den.</string>
     <string name="help_tip_video_overlay_step_2">Juster størrelsen, positionen og tidspunktet for overlejringen.</string>
+    <string name="help_tip_video_overlay_step_3">Vælg et animeret klistermærke til videoen. Tjek dets placering i starten og slutningen af det valgte tidsrum.</string>
     <string name="help_tip_video_collage_step_1">Vælg videoerne og arranger dem i den rækkefølge, du ønsker.</string>
     <string name="help_tip_video_collage_step_2">Vælg antallet af kolonner, og tjek slutningen af det korteste klip.</string>
     <string name="help_tip_video_motion_photo_step_1">Åbn et originalt Motion Photo, der stadig indeholder videoen.</string>
@@ -10683,6 +10688,7 @@
     <string name="video_visualizer_sub">Lav lyd om til en video med et animeret spektrum eller en bølgeform</string>
     <string name="help_tip_video_visualizer_step_1">Vælg en lydfil eller en video med lyd.</string>
     <string name="help_tip_video_visualizer_step_2">Vælg en visualisering og juster farverne under afspilning.</string>
+    <string name="help_tip_video_visualizer_step_3">Juster bølgeformens amplitude, så selv de højeste toppe er synlige. I spektret kan du tilføje flere frekvensbånd for at se flere detaljer eller øge udglatningen for at gøre bevægelserne langsommere.</string>
     <string name="video_motion_photo_creator">Opret Motion Photo</string>
     <string name="video_motion_photo_creator_sub">Kombiner et stillbillede og en video til et Motion Photo</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Vælg et videobillede på tidslinjen som forsidefoto.</string>
@@ -10691,6 +10697,7 @@
     <string name="video_stabilizer_sub">Udjævn kamerarystelser og beskær automatisk kanterne</string>
     <string name="help_tip_video_stabilizer_step_1">Lad værktøjet følge kameraets bevægelser gennem hele klippet.</string>
     <string name="help_tip_video_stabilizer_step_2">Vælg, hvor meget bevægelse der skal udjævnes, og kontroller kanterne med automatisk beskæring aktiveret.</string>
+    <string name="help_tip_video_stabilizer_step_3">Hvis den automatiske beskæring skærer en del af motivet væk, skal du mindske udglatningen og tjekke de steder, hvor kameraet bevæger sig mest.</string>
     <string name="video_heatmap">Varmekort over bevægelse</string>
     <string name="video_heatmap_sub">Fremhæv områder i bevægelse med et farvet varmekort</string>
     <string name="video_camera_smoothing">Udjævningsinterval</string>
@@ -10763,7 +10770,11 @@
     <string name="video_filter_help_poster_edges">Gør kanterne mørkere i plakatfarver. Hæv tærsklen for kun at beholde de stærkeste konturer.</string>
     <string name="video_filter_help_cutout">Forenkler farver til udskårne papirformer. Juster antallet af niveauer og hvor mange detaljer, der skal fjernes langs kanterne.</string>
     <string name="video_filter_help_pencil_portrait">Skitserer konturerne med blyant og tegner skygger med streger, der kan justeres i længde og vinkel.</string>
-    <string name="video_filter_help_local_orientation">Viser kanternes retning med farver. Udjævning reducerer fine detaljer, og tærsklen skjuler svage kanter.</string>
+    <string name="video_filter_help_local_orientation">Omsætter gradientens vinkel i hver farvekanal til lysstyrke. Udglatning dæmper fine detaljer. Tærsklen bestemmer den mindste vinkel, der vises.</string>
+    <string name="video_filter_help_directional_sobel">Viser kanternes styrke med rødt, den vandrette retning med grønt og den lodrette retning med blåt. Sænk opaciteten for at blande resultatet med originalen.</string>
+    <string name="video_filter_directional_sobel">Retningsbestemt Sobel</string>
+    <string name="video_filter_help_sobel_threshold">Tegner mørke konturer på hvid baggrund. Hæv tærsklen for også at vise svagere kanter.</string>
+    <string name="video_filter_sobel_threshold">Sobel-tærskel</string>
     <string name="video_filter_help_isophotes">Grupper områder med lignende lysstyrke i farvede bånd. Indstil antallet af bånd og udjævn deres grænser.</string>
     <string name="video_filter_help_posterized_dithering">Begrænser antallet af nuancer i hver kanal og bruger ordnet dithering til at genoprette mellemtoner.</string>
     <string name="video_filter_film_burn">Filmforbrænding</string>

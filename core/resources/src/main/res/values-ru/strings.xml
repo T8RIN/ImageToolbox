@@ -10532,6 +10532,7 @@
     <string name="help_tip_video_merge_description">По умолчанию размер кадра задаёт первый ролик. Вокруг видео с другими пропорциями могут появиться поля.</string>
     <string name="help_tip_video_merge_step_1">Добавьте фото или видео и перетащите их в нужном порядке.</string>
     <string name="help_tip_video_merge_step_2">При необходимости задайте размеры и частоту кадров. Просмотрите места склейки и сохраните видео.</string>
+    <string name="help_tip_video_merge_step_3">Настройте длительность перехода и проверьте, когда появляется следующий клип. Для быстрого монтажа подойдут короткие переходы.</string>
     <string name="help_tip_video_split_description">Каждая часть сохраняется отдельно. Деление по размеру приблизительное, поскольку разные сцены занимают разный объём.</string>
     <string name="help_tip_video_split_step_1">Укажите количество частей, интервал или желаемый размер. Для ручного деления выберите «Точки разделения».</string>
     <string name="help_tip_video_split_step_2">Для каждого разреза перейдите к нужному моменту и добавьте точку. Проверьте разметку на шкале времени и сохраните фрагменты.</string>
@@ -10639,8 +10640,11 @@
     <string name="video_no_keyframes">В выбранном интервале нет ключевых кадров</string>
     <string name="help_tip_video_adjust_step_1">Начните с яркости и контраста.</string>
     <string name="help_tip_video_adjust_step_2">Настройте цветовые каналы по нейтральному участку кадра.</string>
+    <string name="help_tip_video_adjust_step_3">Насыщенность меняет интенсивность цветов. Оттенок сдвигает все цвета сразу, включая оттенки кожи.</string>
     <string name="help_tip_video_filters_step_1">Добавьте фильтры и перетащите их в нужном порядке.</string>
     <string name="help_tip_video_filters_step_2">Выберите отрезок для всей цепочки фильтров или сохраните её как шаблон.</string>
+    <string name="help_tip_video_filters_step_3">На миниатюрах показан пример. Проверьте в плеере, как фильтр выглядит на вашем видео, особенно в движении.</string>
+    <string name="help_tip_video_filters_step_4">В хромакее выберите цвет фона и увеличивайте допуск, пока фон не исчезнет. Если по краям объекта остался цветной ореол, усилите его подавление.</string>
     <string name="help_tip_video_lut_step_1">Переключитесь на «3D LUT» и выберите таблицу из библиотеки или откройте файл .cube.</string>
     <string name="help_tip_video_lut_step_2">Настройте интенсивность и проверьте светлые участки и оттенки кожи.</string>
     <string name="help_tip_video_padding_step_1">Выберите «Отступ», задайте своё соотношение сторон и настройте размер полей.</string>
@@ -10657,6 +10661,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Выберите аудиодорожку и настройте размеры видео.</string>
     <string name="help_tip_video_overlay_step_1">Откройте основное видео и выберите ролик для наложения.</string>
     <string name="help_tip_video_overlay_step_2">Настройте размер, положение и время наложения.</string>
+    <string name="help_tip_video_overlay_step_3">Наложите анимированный стикер и проверьте его положение в начале и в конце выбранного отрезка.</string>
     <string name="help_tip_video_collage_step_1">Выберите ролики и расставьте их по порядку.</string>
     <string name="help_tip_video_collage_step_2">Задайте число столбцов и проверьте конец самого короткого ролика.</string>
     <string name="help_tip_video_motion_photo_step_1">Откройте исходное движущееся фото со встроенным видео.</string>
@@ -10685,6 +10690,7 @@
     <string name="video_visualizer_sub">Создать видео с анимированным спектром или звуковой волной</string>
     <string name="help_tip_video_visualizer_step_1">Выберите аудиофайл или видео со звуком.</string>
     <string name="help_tip_video_visualizer_step_2">Выберите вид визуализации и настройте цвета во время воспроизведения.</string>
+    <string name="help_tip_video_visualizer_step_3">Подберите амплитуду волны, чтобы пики громкости помещались в кадре. В режиме спектра увеличьте число полос для большей детализации или усильте сглаживание для более плавного движения.</string>
     <string name="video_motion_photo_creator">Создание Motion Photo</string>
     <string name="video_motion_photo_creator_sub">Объединить фотографию и видео в один снимок с движением</string>
     <string name="help_tip_video_motion_photo_creator_step_1">На шкале времени выберите кадр для обложки.</string>
@@ -10693,6 +10699,7 @@
     <string name="video_stabilizer_sub">Сгладить дрожание камеры и автоматически обрезать края</string>
     <string name="help_tip_video_stabilizer_step_1">Дождитесь окончания анализа движения камеры.</string>
     <string name="help_tip_video_stabilizer_step_2">Настройте сглаживание и проверьте края кадра с включённой автообрезкой.</string>
+    <string name="help_tip_video_stabilizer_step_3">Если при автокадрировании объект выходит за края кадра, уменьшите сглаживание и проверьте участки с самой сильной тряской.</string>
     <string name="video_heatmap">Тепловая карта движения</string>
     <string name="video_heatmap_sub">Выделить цветом движущиеся области видео</string>
     <string name="video_camera_smoothing">Интервал сглаживания</string>
@@ -10765,7 +10772,11 @@
     <string name="video_filter_help_poster_edges">Затемняет контуры на постеризованном изображении. Повысьте порог, чтобы оставить только самые заметные линии.</string>
     <string name="video_filter_help_cutout">Упрощает цвета до плоских фигур, как в бумажной аппликации. Настройте количество уровней и степень упрощения контуров.</string>
     <string name="video_filter_help_pencil_portrait">Обводит контуры карандашом и заштриховывает тени. Настройте длину и угол штрихов.</string>
-    <string name="video_filter_help_local_orientation">Передаёт направление контуров цветом. Сглаживание уменьшает детализацию, а порог скрывает слабые границы.</string>
+    <string name="video_filter_help_local_orientation">Яркость каждого цветового канала зависит от угла градиента. Сглаживание убирает мелкие детали, а порог задаёт минимальный видимый угол.</string>
+    <string name="video_filter_help_directional_sobel">Красный канал показывает силу границы, зелёный и синий — направление по горизонтали и вертикали. Уменьшите непрозрачность, чтобы под контурами был виден исходный кадр.</string>
+    <string name="video_filter_directional_sobel">Направленный фильтр Собеля</string>
+    <string name="video_filter_help_sobel_threshold">Выделяет тёмные контуры на белом фоне. Увеличьте порог, чтобы проявить слабые границы.</string>
+    <string name="video_filter_sobel_threshold">Пороговый фильтр Собеля</string>
     <string name="video_filter_help_isophotes">Объединяет участки близкой яркости в цветные полосы. Выберите количество полос и степень сглаживания границ.</string>
     <string name="video_filter_help_posterized_dithering">Ограничивает количество оттенков в каждом канале и передаёт промежуточные тона с помощью упорядоченного дизеринга.</string>
     <string name="video_filter_film_burn">Засветка плёнки</string>

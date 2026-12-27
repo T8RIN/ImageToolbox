@@ -10528,6 +10528,7 @@
     <string name="help_tip_video_merge_description">첫 번째 클립은 기본 출력 크기를 설정합니다. 다른 비율의 클립에는 테두리가 있을 수 있습니다.</string>
     <string name="help_tip_video_merge_step_1">사진이나 동영상 클립을 추가하고 드래그하여 재생 순서를 정하세요.</string>
     <string name="help_tip_video_merge_step_2">필요하면 출력 크기와 프레임 속도를 설정하세요. 각 연결 지점 전후를 재생한 뒤 병합한 비디오를 저장하세요.</string>
+    <string name="help_tip_video_merge_step_3">전환 시간을 설정하고 다음 클립이 어디에서 나타나는지 확인하세요. 컷이 빠르게 바뀌는 영상에는 짧은 전환이 잘 어울립니다.</string>
     <string name="help_tip_video_split_description">분할하면 개별 클립이 생성됩니다. 장면마다 필요한 데이터 양이 달라 목표 크기는 대략적인 값입니다.</string>
     <string name="help_tip_video_split_step_1">분할 개수, 시간 간격 또는 목표 크기를 선택하세요. 원하는 위치에서 자르려면 분할 지점을 선택하세요.</string>
     <string name="help_tip_video_split_step_2">비디오를 나눌 위치로 이동해 분할 지점을 하나씩 추가하세요. 타임라인을 확인한 다음 클립을 저장하세요.</string>
@@ -10635,8 +10636,11 @@
     <string name="video_no_keyframes">선택한 구간에 키프레임이 없습니다</string>
     <string name="help_tip_video_adjust_step_1">밝기와 대비부터 시작하세요.</string>
     <string name="help_tip_video_adjust_step_2">프레임의 중간색 부분을 확인하면서 색상 채널을 조정합니다.</string>
+    <string name="help_tip_video_adjust_step_3">채도로 색의 선명도를 조절하세요. 색조를 바꾸면 피부색을 포함한 모든 색이 함께 변합니다.</string>
     <string name="help_tip_video_filters_step_1">필터를 추가하고 원하는 순서로 드래그하세요.</string>
     <string name="help_tip_video_filters_step_2">전체 필터 체인의 시간 범위를 선택하거나 체인을 템플릿으로 저장하세요.</string>
+    <string name="help_tip_video_filters_step_3">썸네일에는 샘플 이미지가 사용됩니다. 플레이어에서 내 동영상에 적용된 효과를 확인하세요. 특히 움직임이 많은 장면을 살펴보세요.</string>
+    <string name="help_tip_video_filters_step_4">크로마키를 사용할 때는 배경색을 선택하고 배경이 사라질 때까지 허용치를 높이세요. 피사체 가장자리의 색 번짐을 줄이세요.</string>
     <string name="help_tip_video_lut_step_1">3D LUT를 선택한 다음 라이브러리에서 조회 테이블을 선택하거나 .cube 파일을 엽니다.</string>
     <string name="help_tip_video_lut_step_2">강도를 조절하고 하이라이트와 피부톤을 확인해보세요.</string>
     <string name="help_tip_video_padding_step_1">‘심’을 선택하고 원하는 화면 비율을 설정한 다음 여백을 조정하세요.</string>
@@ -10653,6 +10657,7 @@
     <string name="help_tip_video_audio_to_video_step_2">오디오 트랙을 선택하고 출력 크기를 조정합니다.</string>
     <string name="help_tip_video_overlay_step_1">기본 동영상을 열고 그 위에 배치할 다른 클립을 선택하세요.</string>
     <string name="help_tip_video_overlay_step_2">오버레이의 크기, 위치 및 시간을 조정합니다.</string>
+    <string name="help_tip_video_overlay_step_3">동영상에 겹쳐 놓을 애니메이션 스티커를 선택하세요. 선택한 구간의 시작과 끝에서 스티커 위치를 확인하세요.</string>
     <string name="help_tip_video_collage_step_1">동영상을 선택하고 원하는 순서로 정렬하세요.</string>
     <string name="help_tip_video_collage_step_2">열 개수를 선택하고 가장 짧은 클립의 끝을 확인하세요.</string>
     <string name="help_tip_video_motion_photo_step_1">동영상이 그대로 포함된 원본 모션 포토를 여세요.</string>
@@ -10681,6 +10686,7 @@
     <string name="video_visualizer_sub">소리에 따라 스펙트럼이나 파형이 움직이는 동영상 만들기</string>
     <string name="help_tip_video_visualizer_step_1">오디오 파일이나 소리가 있는 동영상을 선택하세요.</string>
     <string name="help_tip_video_visualizer_step_2">시각화를 선택하고 재생 중에 색상을 조정합니다.</string>
+    <string name="help_tip_video_visualizer_step_3">높은 피크도 보이도록 파형의 진폭을 조절하세요. 스펙트럼을 더 세밀하게 표시하려면 대역을 추가하고 움직임을 느리게 하려면 스무딩을 높이세요.</string>
     <string name="video_motion_photo_creator">모션 포토 만들기</string>
     <string name="video_motion_photo_creator_sub">사진과 동영상을 결합하여 모션 포토 만들기</string>
     <string name="help_tip_video_motion_photo_creator_step_1">타임라인에서 표지로 사용할 동영상 프레임을 선택하세요.</string>
@@ -10689,6 +10695,7 @@
     <string name="video_stabilizer_sub">카메라 흔들림을 줄이고 가장자리를 자동으로 자르기</string>
     <string name="help_tip_video_stabilizer_step_1">클립 전체에서 카메라의 움직임을 분석할 때까지 기다리세요.</string>
     <string name="help_tip_video_stabilizer_step_2">보정 강도를 선택하고 자동 자르기를 켠 상태에서 가장자리를 확인하세요.</string>
+    <string name="help_tip_video_stabilizer_step_3">자동 자르기로 인해 피사체가 잘리는 경우 스무딩을 줄이고 카메라 움직임이 가장 많은 부분을 확인하세요.</string>
     <string name="video_heatmap">움직임 히트맵</string>
     <string name="video_heatmap_sub">컬러 히트맵으로 움직이는 영역 강조 표시</string>
     <string name="video_camera_smoothing">평활화 구간</string>
@@ -10761,7 +10768,11 @@
     <string name="video_filter_help_poster_edges">포스터화된 색상으로 가장자리를 어둡게 합니다. 가장 강한 윤곽선만 유지하려면 임계값을 높이세요.</string>
     <string name="video_filter_help_cutout">색을 단순화해 종이를 오려 붙인 듯한 효과를 냅니다. 색상 단계 수와 가장자리에서 제거할 세부 묘사의 양을 조정합니다.</string>
     <string name="video_filter_help_pencil_portrait">연필로 윤곽선을 스케치하고 길이와 각도를 조절할 수 있는 획으로 그림자를 음영 처리합니다.</string>
-    <string name="video_filter_help_local_orientation">가장자리의 방향을 색조로 매핑합니다. 스무딩은 미세한 디테일을 줄이고 임계값은 약한 가장자리를 숨깁니다.</string>
+    <string name="video_filter_help_local_orientation">각 색상 채널의 기울기 각도를 밝기로 나타냅니다. 스무딩은 미세한 부분을 흐리게 합니다. 임곗값으로 표시할 최소 각도를 설정합니다.</string>
+    <string name="video_filter_help_directional_sobel">경계의 강도는 빨간색, 가로 방향은 녹색, 세로 방향은 파란색으로 표시합니다. 결과를 원본과 섞으려면 불투명도를 낮추세요.</string>
+    <string name="video_filter_directional_sobel">방향성 소벨</string>
+    <string name="video_filter_help_sobel_threshold">흰색 배경에 어두운 윤곽선을 그립니다. 희미한 경계도 표시하려면 임곗값을 높이세요.</string>
+    <string name="video_filter_sobel_threshold">소벨 임곗값</string>
     <string name="video_filter_help_isophotes">비슷한 밝기의 영역을 색상 띠로 그룹화합니다. 밴드 수를 설정하고 경계를 매끄럽게 만듭니다.</string>
     <string name="video_filter_help_posterized_dithering">각 채널의 음영 수를 제한하고 정렬된 디더링을 사용하여 중간 톤을 복원합니다.</string>
     <string name="video_filter_film_burn">필름 빛샘</string>

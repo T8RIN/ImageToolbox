@@ -10529,6 +10529,7 @@
     <string name="help_tip_video_merge_description">Az első klip beállítja az alapértelmezett kimeneti méreteket. A más arányú klipeknek szegélyük lehet.</string>
     <string name="help_tip_video_merge_step_1">Adjon hozzá fényképeket vagy videoklipeket, és húzza őket lejátszási sorrendbe.</string>
     <string name="help_tip_video_merge_step_2">Szükség esetén állítsa be a kimeneti méreteket és a képkockasebességet. Játssza le az illesztések körüli részeket, majd mentse az egyesített videót.</string>
+    <string name="help_tip_video_merge_step_3">Állítsa be az átmenet időtartamát, és ellenőrizze, hogy hol jelenik meg a következő klip. A rövid átmenetek jól használhatók a gyors vágásokhoz.</string>
     <string name="help_tip_video_split_description">A felosztás külön klipeket hoz létre. A célméret hozzávetőleges felosztást ad, mivel egyes jelenetek több adatot igényelnek, mint mások.</string>
     <string name="help_tip_video_split_step_1">Adja meg a részek számát, az időközt vagy a célméretet. Egyéni vágásokhoz válassza a Vágási pontok lehetőséget.</string>
     <string name="help_tip_video_split_step_2">Lépjen a kívánt helyre, és adjon hozzá egy vágási pontot minden vágáshoz. Ellenőrizze a pontokat az idővonalon, majd mentse a klipeket.</string>
@@ -10636,8 +10637,11 @@
     <string name="video_no_keyframes">A kiválasztott intervallumban nincsenek kulcskockák</string>
     <string name="help_tip_video_adjust_step_1">Kezdje a fényerővel és a kontraszttal.</string>
     <string name="help_tip_video_adjust_step_2">A színcsatornák beállítása közben figyelje a képkocka egy semleges részét.</string>
+    <string name="help_tip_video_adjust_step_3">Használja a telítettséget a színek erősségének szabályozásához. A színárnyalat az összes színt együtt tolja el, beleértve a bőrtónusokat is.</string>
     <string name="help_tip_video_filters_step_1">Adjon hozzá szűrőket, és húzza őket a kívánt sorrendbe.</string>
     <string name="help_tip_video_filters_step_2">Válasszon egy időtartományt a teljes szűrőlánchoz, vagy mentse el a láncot sablonként.</string>
+    <string name="help_tip_video_filters_step_3">A bélyegképek egy mintaképen mutatják be a hatást. Ellenőrizze a lejátszóban a saját videóján is, különösen a sok mozgást tartalmazó jelenetekben.</string>
+    <string name="help_tip_video_filters_step_4">Színkulcsoláshoz válassza ki a háttér színét, és növelje a tűréshatárt, amíg a háttér el nem tűnik. Csökkentse a háttérszín átszűrődését a téma szélein.</string>
     <string name="help_tip_video_lut_step_1">Válassza a 3D LUT lehetőséget, majd válasszon egy keresési táblázatot a könyvtárból, vagy nyisson meg egy .cube fájlt.</string>
     <string name="help_tip_video_lut_step_2">Állítsa be az erősséget, és ellenőrizze a világos részeket és a bőrtónusokat.</string>
     <string name="help_tip_video_padding_step_1">Válassza a „Párnázás” lehetőséget, majd állítsa be az egyéni képarányt és a margókat.</string>
@@ -10654,6 +10658,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Válasszon egy hangsávot, és állítsa be a kimeneti méreteket.</string>
     <string name="help_tip_video_overlay_step_1">Nyissa meg a fő videót, és válasszon másik klipet, amelyet el szeretne helyezni rajta.</string>
     <string name="help_tip_video_overlay_step_2">Állítsa be a fedvény méretét, helyzetét és időzítését.</string>
+    <string name="help_tip_video_overlay_step_3">Válasszon egy animált matricát, amelyet a videóra szeretne helyezni. Ellenőrizze a helyzetét a kijelölt időszak elején és végén.</string>
     <string name="help_tip_video_collage_step_1">Válassza ki a videókat, és rendezze őket a kívánt sorrendbe.</string>
     <string name="help_tip_video_collage_step_2">Válassza ki az oszlopok számát, és ellenőrizze a legrövidebb klip végét.</string>
     <string name="help_tip_video_motion_photo_step_1">Nyisson meg egy eredeti Motion Photo-fotót, amely még tartalmazza a videót.</string>
@@ -10682,6 +10687,7 @@
     <string name="video_visualizer_sub">A hangot videóvá alakíthatja animált spektrummal vagy hullámformával</string>
     <string name="help_tip_video_visualizer_step_1">Válasszon ki egy hangfájlt vagy videót hanggal.</string>
     <string name="help_tip_video_visualizer_step_2">Válasszon egy megjelenítést, és állítsa be a színeket lejátszás közben.</string>
+    <string name="help_tip_video_visualizer_step_3">Állítsa be a hullámforma amplitúdóját úgy, hogy a legmagasabb csúcsok is láthatók maradjanak. Részletesebb spektrumhoz adjon hozzá sávokat, lassabb mozgáshoz pedig növelje a simítást.</string>
     <string name="video_motion_photo_creator">Motion Photo készítése</string>
     <string name="video_motion_photo_creator_sub">Készítsen Motion Photo felvételt állóképből és videóból</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Válasszon egy videókockát az idővonalon a borítóhoz.</string>
@@ -10690,6 +10696,7 @@
     <string name="video_stabilizer_sub">Csökkentse a kamera remegését, és vágja le automatikusan a széleket</string>
     <string name="help_tip_video_stabilizer_step_1">Hagyja, hogy az eszköz kövesse a kamera mozgását a klipben.</string>
     <string name="help_tip_video_stabilizer_step_2">Válassza ki, hogy mekkora mozgást szeretne simítani, és ellenőrizze az éleket, ha az automatikus kivágás engedélyezve van.</string>
+    <string name="help_tip_video_stabilizer_step_3">Ha az automatikus kivágás levágja a témát, csökkentse a simítást, és ellenőrizze azokat a részeket, amelyeknél a legnagyobb a kameramozgás.</string>
     <string name="video_heatmap">Mozgási hőtérkép videóhoz</string>
     <string name="video_heatmap_sub">Színes hőtérképpel emelje ki a mozgó területeket</string>
     <string name="video_camera_smoothing">Simítási ablak</string>
@@ -10762,7 +10769,11 @@
     <string name="video_filter_help_poster_edges">Sötétíti a széleket poszteres színekben. Emelje meg a küszöböt, hogy csak a legerősebb körvonalak maradjanak meg.</string>
     <string name="video_filter_help_cutout">Leegyszerűsíti a színeket vágott papírformákra. Állítsa be a szintek számát és azt, hogy mennyi részletet távolítson el az élek mentén.</string>
     <string name="video_filter_help_pencil_portrait">A körvonalakat ceruzával vázolja, az árnyékokat pedig állítható hosszúságú és szögű vonásokkal árnyékolja.</string>
-    <string name="video_filter_help_local_orientation">Az élek irányát színárnyalatokkal jelzi. A simítás csökkenti az apró részleteket, a küszöbérték elrejti a gyenge éleket.</string>
+    <string name="video_filter_help_local_orientation">Az egyes színcsatornák fényerejét a gradiens szöge határozza meg. A simítás elnyomja a finom részleteket. A küszöb a legkisebb megjelenített szöget adja meg.</string>
+    <string name="video_filter_help_directional_sobel">Az élek erősségét pirossal, a vízszintes irányt zölddel, a függőleges irányt kékkel jelöli. Csökkentse az átlátszatlanságot, hogy az eredmény összeolvadjon az eredeti képpel.</string>
+    <string name="video_filter_directional_sobel">Irányérzékeny Sobel-szűrő</string>
+    <string name="video_filter_help_sobel_threshold">Fehér háttérre sötét körvonalakat rajzol. Emelje meg a küszöböt, hogy a kevésbé hangsúlyos élek is megjelenjenek.</string>
+    <string name="video_filter_sobel_threshold">Sobel-küszöb</string>
     <string name="video_filter_help_isophotes">A hasonló fényerejű területeket színes sávokba csoportosítja. Állítsa be a sávok számát, és simítsa ki a határaikat.</string>
     <string name="video_filter_help_posterized_dithering">Korlátozza az árnyalatok számát az egyes csatornákban, és rendezett ditheringgel állítja vissza a köztes árnyalatokat.</string>
     <string name="video_filter_film_burn">Filmégés</string>

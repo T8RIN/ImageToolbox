@@ -10530,6 +10530,7 @@
     <string name="help_tip_video_merge_description">De eerste clip stelt de standaarduitvoerafmetingen in. Clips met andere verhoudingen kunnen randen hebben.</string>
     <string name="help_tip_video_merge_step_1">Voeg foto’s of videoclips toe en sleep ze in de gewenste afspeelvolgorde.</string>
     <string name="help_tip_video_merge_step_2">Stel zo nodig de uitvoerafmetingen en framesnelheid in. Speel de overgangen af en sla de samengevoegde video op.</string>
+    <string name="help_tip_video_merge_step_3">Stel de duur van de overgang in en controleer waar de volgende clip verschijnt. Korte overgangen werken goed bij snelle beeldwisselingen.</string>
     <string name="help_tip_video_split_description">Splitsen maakt afzonderlijke clips. De doelgrootte is een schatting omdat sommige scènes meer gegevens nodig hebben dan andere.</string>
     <string name="help_tip_video_split_step_1">Kies het aantal delen, een tijdsinterval of een doelgrootte. Kies Splitspunten om zelf te bepalen waar u de video splitst.</string>
     <string name="help_tip_video_split_step_2">Ga voor elke knip naar het gewenste moment en voeg een knippunt toe. Controleer de tijdlijn en sla de clips op.</string>
@@ -10637,8 +10638,11 @@
     <string name="video_no_keyframes">Het geselecteerde interval bevat geen sleutelframes</string>
     <string name="help_tip_video_adjust_step_1">Begin met helderheid en contrast.</string>
     <string name="help_tip_video_adjust_step_2">Pas de kleurkanalen aan terwijl u een neutraal deel van het frame controleert.</string>
+    <string name="help_tip_video_adjust_step_3">Regel de kleurintensiteit met de verzadiging. Met de tint verschuif je alle kleuren tegelijk, ook huidtinten.</string>
     <string name="help_tip_video_filters_step_1">Voeg filters toe en sleep ze in de gewenste volgorde.</string>
     <string name="help_tip_video_filters_step_2">Kies een tijdsbereik voor de gehele filterketen of sla de keten op als sjabloon.</string>
+    <string name="help_tip_video_filters_step_3">Miniaturen gebruiken een voorbeeldafbeelding. Controleer het effect op je eigen video in de speler, vooral bij bewegende scènes.</string>
+    <string name="help_tip_video_filters_step_4">Kies bij Chromakey de achtergrondkleur en verhoog de tolerantie tot de achtergrond verdwijnt. Verminder de kleurzweem langs de randen van het onderwerp.</string>
     <string name="help_tip_video_lut_step_1">Selecteer 3D LUT en kies vervolgens een opzoektabel uit de bibliotheek of open een .cube-bestand.</string>
     <string name="help_tip_video_lut_step_2">Pas de sterkte aan en controleer lichte delen en huidtinten.</string>
     <string name="help_tip_video_padding_step_1">Selecteer Binnenruimte, stel vervolgens een aangepaste beeldverhouding in en pas de marges aan.</string>
@@ -10655,6 +10659,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Kies een audiotrack en pas de uitvoerafmetingen aan.</string>
     <string name="help_tip_video_overlay_step_1">Open de hoofdvideo en kies een ander fragment om eroverheen te plaatsen.</string>
     <string name="help_tip_video_overlay_step_2">Pas de grootte, positie en tijd van de overlay aan.</string>
+    <string name="help_tip_video_overlay_step_3">Kies een geanimeerde sticker om deze over de video te plaatsen. Controleer de positie aan beide uiteinden van het geselecteerde interval.</string>
     <string name="help_tip_video_collage_step_1">Kies de video\'s en rangschik ze in de gewenste volgorde.</string>
     <string name="help_tip_video_collage_step_2">Kies het aantal kolommen en controleer het einde van de kortste clip.</string>
     <string name="help_tip_video_motion_photo_step_1">Open een originele Motion Photo die de video nog bevat.</string>
@@ -10683,6 +10688,7 @@
     <string name="video_visualizer_sub">Zet geluid om in een video met een bewegend spectrum of een golfvorm</string>
     <string name="help_tip_video_visualizer_step_1">Selecteer een audiobestand of een video met geluid.</string>
     <string name="help_tip_video_visualizer_step_2">Kies een visualisatie en pas de kleuren aan tijdens het afspelen.</string>
+    <string name="help_tip_video_visualizer_step_3">Pas de amplitude van de golfvorm aan zodat ook de hoogste pieken zichtbaar blijven. Voeg voor meer detail in het spectrum frequentiebanden toe of verhoog de afvlakking om de beweging te vertragen.</string>
     <string name="video_motion_photo_creator">Motion Photo maken</string>
     <string name="video_motion_photo_creator_sub">Combineer een foto en een video tot een Motion Photo</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Kies een videoframe op de tijdlijn voor de omslag.</string>
@@ -10691,6 +10697,7 @@
     <string name="video_stabilizer_sub">Verminder cameratrillingen en snijd de randen automatisch bij</string>
     <string name="help_tip_video_stabilizer_step_1">Laat de camerabewegingen in de hele clip analyseren.</string>
     <string name="help_tip_video_stabilizer_step_2">Kies hoeveel beweging u wilt verzachten en controleer de randen met automatisch bijsnijden ingeschakeld.</string>
+    <string name="help_tip_video_stabilizer_step_3">Als bij automatisch bijsnijden een deel van het onderwerp wegvalt, verminder dan de afvlakking en controleer de delen met de meeste camerabeweging.</string>
     <string name="video_heatmap">Heatmap van beweging</string>
     <string name="video_heatmap_sub">Markeer beweging met een gekleurde heatmap</string>
     <string name="video_camera_smoothing">Afvlakkingsinterval</string>
@@ -10763,7 +10770,11 @@
     <string name="video_filter_help_poster_edges">Maakt randen donkerder in geposteriseerde kleuren. Verhoog de drempel om alleen de sterkste contouren te behouden.</string>
     <string name="video_filter_help_cutout">Vereenvoudigt kleuren in vormen van gesneden papier. Pas het aantal niveaus aan en hoeveel details langs de randen moeten worden verwijderd.</string>
     <string name="video_filter_help_pencil_portrait">Schetst contouren met potlood en arceert schaduwen met strepen van instelbare lengte en hoek.</string>
-    <string name="video_filter_help_local_orientation">Geeft iedere randrichting een eigen tint. Verzachting vermindert fijne details en de drempel verbergt zwakke randen.</string>
+    <string name="video_filter_help_local_orientation">De helderheid geeft de gradiënthoek van elk kleurkanaal weer. Gladmaken onderdrukt fijne details. De drempelwaarde bepaalt de kleinste hoek die wordt getoond.</string>
+    <string name="video_filter_help_directional_sobel">Geeft de randsterkte weer in rood, de horizontale richting in groen en de verticale richting in blauw. Verlaag de dekking om het resultaat met het origineel te mengen.</string>
+    <string name="video_filter_directional_sobel">Directionele Sobel</string>
+    <string name="video_filter_help_sobel_threshold">Tekent donkere contouren op een witte achtergrond. Verhoog de drempelwaarde om ook minder opvallende randen te tonen.</string>
+    <string name="video_filter_sobel_threshold">Sobel-drempelwaarde</string>
     <string name="video_filter_help_isophotes">Groepeert gebieden van vergelijkbare helderheid in gekleurde banden. Stel het aantal banden in en verzacht de overgangen.</string>
     <string name="video_filter_help_posterized_dithering">Beperkt het aantal tinten in elk kanaal en gebruikt geordende dithering om tussentonen te herstellen.</string>
     <string name="video_filter_film_burn">Lichtlek</string>

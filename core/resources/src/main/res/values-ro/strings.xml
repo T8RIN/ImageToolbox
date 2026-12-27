@@ -10531,6 +10531,7 @@
     <string name="help_tip_video_merge_description">Primul clip stabilește dimensiunile implicite de ieșire. Clipurile cu alte proporții pot avea margini.</string>
     <string name="help_tip_video_merge_step_1">Adăugați fotografii sau clipuri video și trageți-le în ordinea de redare.</string>
     <string name="help_tip_video_merge_step_2">Reglați dimensiunile și frecvența cadrelor dacă este necesar. Verificați fiecare trecere între clipuri și salvați videoclipul combinat.</string>
+    <string name="help_tip_video_merge_step_3">Setați durata tranziției și verificați unde apare următorul clip. Tranzițiile scurte funcționează bine pentru tăieturi rapide.</string>
     <string name="help_tip_video_split_description">Împărțirea creează clipuri separate. O dimensiune țintă oferă o împărțire aproximativă, deoarece unele scene au nevoie de mai multe date decât altele.</string>
     <string name="help_tip_video_split_step_1">Alegeți un număr de părți, un interval de timp sau o dimensiune țintă. Pentru tăieturi personalizate, alegeți „Puncte de împărțire”.</string>
     <string name="help_tip_video_split_step_2">Mergeți la fiecare moment în care doriți să împărțiți videoclipul și adăugați un punct de împărțire. Verificați punctele pe cronologie și salvați clipurile.</string>
@@ -10638,8 +10639,11 @@
     <string name="video_no_keyframes">Nu există cadre-cheie în intervalul selectat</string>
     <string name="help_tip_video_adjust_step_1">Începeți cu luminozitatea și contrastul.</string>
     <string name="help_tip_video_adjust_step_2">Reglați canalele de culoare în timp ce verificați o parte neutră a cadrului.</string>
+    <string name="help_tip_video_adjust_step_3">Saturația controlează intensitatea culorilor. Nuanța modifică toate culorile simultan, inclusiv tonurile pielii.</string>
     <string name="help_tip_video_filters_step_1">Adăugați filtre și trageți-le în ordinea dorită.</string>
     <string name="help_tip_video_filters_step_2">Alegeți un interval de timp pentru întregul lanț de filtre sau salvați lanțul ca șablon.</string>
+    <string name="help_tip_video_filters_step_3">Miniaturile folosesc o imagine demonstrativă. Verificați efectul în player pe propriul videoclip, în special în scenele cu mișcare.</string>
+    <string name="help_tip_video_filters_step_4">Pentru Chroma Key, selectați culoarea fundalului și măriți toleranța până când acesta dispare. Reduceți haloul colorat din jurul subiectului.</string>
     <string name="help_tip_video_lut_step_1">Selectați 3D LUT, apoi alegeți un tabel de căutare din bibliotecă sau deschideți un fișier .cube.</string>
     <string name="help_tip_video_lut_step_2">Reglați intensitatea și verificați zonele luminoase și tonurile pielii.</string>
     <string name="help_tip_video_padding_step_1">Selectați Captuseala, apoi setați un raport de aspect personalizat și ajustați marginile.</string>
@@ -10656,6 +10660,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Alegeți o pistă audio și ajustați dimensiunile de ieșire.</string>
     <string name="help_tip_video_overlay_step_1">Deschideți videoclipul principal și alegeți alt clip pentru a-l suprapune.</string>
     <string name="help_tip_video_overlay_step_2">Reglați dimensiunea, poziția și timpul suprapunerii.</string>
+    <string name="help_tip_video_overlay_step_3">Alegeți un autocolant animat pentru a-l plasa peste videoclip. Verificați poziția sa la ambele capete ale intervalului selectat.</string>
     <string name="help_tip_video_collage_step_1">Alegeți videoclipurile și aranjați-le în ordinea dorită.</string>
     <string name="help_tip_video_collage_step_2">Alegeți numărul de coloane și verificați sfârșitul celui mai scurt clip.</string>
     <string name="help_tip_video_motion_photo_step_1">Deschideți o fotografie Motion Photo originală care încă include videoclipul.</string>
@@ -10684,6 +10689,7 @@
     <string name="video_visualizer_sub">Transformați sunetul într-un videoclip cu un spectru animat sau o formă de undă</string>
     <string name="help_tip_video_visualizer_step_1">Selectați un fișier audio sau un videoclip cu sunet.</string>
     <string name="help_tip_video_visualizer_step_2">Alegeți o vizualizare și ajustați culorile în timpul redării.</string>
+    <string name="help_tip_video_visualizer_step_3">Reglați amplitudinea formei de undă pentru a păstra în vedere vârfurile puternice. Pentru un spectru, adăugați benzi pentru mai multe detalii sau măriți netezirea pentru o mișcare mai lentă.</string>
     <string name="video_motion_photo_creator">Creați o Motion Photo</string>
     <string name="video_motion_photo_creator_sub">Combinați o imagine statică și un videoclip într-o Motion Photo</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Alegeți pe axa timpului un cadru video pentru copertă.</string>
@@ -10692,6 +10698,7 @@
     <string name="video_stabilizer_sub">Reduceți tremurul camerei și decupați automat marginile</string>
     <string name="help_tip_video_stabilizer_step_1">Lăsați instrumentul să urmărească mișcarea camerei de-a lungul clipului.</string>
     <string name="help_tip_video_stabilizer_step_2">Alegeți nivelul de stabilizare și verificați marginile cu decuparea automată activată.</string>
+    <string name="help_tip_video_stabilizer_step_3">Dacă în urma decupării automate o parte a subiectului iese din cadru, reduceți netezirea și verificați porțiunile în care camera se mișcă cel mai mult.</string>
     <string name="video_heatmap">Harta termică a mișcării</string>
     <string name="video_heatmap_sub">Evidențiați zonele în mișcare cu o hartă termică color</string>
     <string name="video_camera_smoothing">Interval de netezire</string>
@@ -10764,7 +10771,11 @@
     <string name="video_filter_help_poster_edges">Întunecă marginile în culori posterizate. Ridicați pragul pentru a păstra doar contururile cele mai puternice.</string>
     <string name="video_filter_help_cutout">Simplifică zonele de culoare în forme de hârtie decupată. Reglați numărul de niveluri și câte detalii să eliminați de-a lungul marginilor.</string>
     <string name="video_filter_help_pencil_portrait">Schițează contururile în creion și hașurează umbrele cu linii de lungime și unghi reglabile.</string>
-    <string name="video_filter_help_local_orientation">Atribuie o nuanță fiecărei direcții a marginilor. Netezirea reduce detaliile fine, iar pragul ascunde marginile slab definite.</string>
+    <string name="video_filter_help_local_orientation">Mapează unghiul de gradient al fiecărui canal de culoare la luminozitate. Netezirea suprimă detaliile fine. Pragul stabilește unghiul cel mai mic afișat.</string>
+    <string name="video_filter_help_directional_sobel">Roșul indică intensitatea conturului, verdele indică direcția orizontală, iar albastrul pe cea verticală. Reduceți opacitatea pentru a combina efectul cu imaginea originală.</string>
+    <string name="video_filter_directional_sobel">Sobel direcțional</string>
+    <string name="video_filter_help_sobel_threshold">Desenează contururi întunecate pe fundal alb. Măriți pragul pentru a evidenția și marginile mai fine.</string>
+    <string name="video_filter_sobel_threshold">Pragul Sobel</string>
     <string name="video_filter_help_isophotes">Grupează zonele cu luminozitate similară în benzi colorate. Setați numărul de benzi și neteziți-le limitele.</string>
     <string name="video_filter_help_posterized_dithering">Limitează numărul de nuanțe din fiecare canal și folosește dithering ordonat pentru a restabili tonurile intermediare.</string>
     <string name="video_filter_film_burn">Peliculă supraexpusă</string>

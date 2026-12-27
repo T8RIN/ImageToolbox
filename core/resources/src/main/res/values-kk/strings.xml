@@ -10530,6 +10530,7 @@
     <string name="help_tip_video_merge_description">Бірінші клип әдепкі шығыс өлшемдерін орнатады. Басқа пропорциялары бар клиптердің жиектері болуы мүмкін.</string>
     <string name="help_tip_video_merge_step_1">Фотосуреттерді немесе бейнеклиптерді қосып, оларды ойнату ретіне сүйреңіз.</string>
     <string name="help_tip_video_merge_step_2">Қажет болса, шығыс өлшемдері мен кадр жиілігін орнатыңыз. Клиптер түйіскен жерлерді ойнатып көріп, біріктірілген бейнені сақтаңыз.</string>
+    <string name="help_tip_video_merge_step_3">Ауысу ұзақтығын орнатып, келесі клиптің қай жерде пайда болатынын тексеріңіз. Кадрлар тез алмасқанда қысқа ауысулар ыңғайлы.</string>
     <string name="help_tip_video_split_description">Бөлу арқылы жеке клиптер жасалады. Көріністерге қажет деректер мөлшері әртүрлі болғандықтан, мақсатты өлшем шамамен алынады.</string>
     <string name="help_tip_video_split_step_1">Бөліктер санын, уақыт аралығын немесе мақсатты өлшемді таңдаңыз. Қажетті жерлерде кесу үшін «Бөлу нүктелері» опциясын таңдаңыз.</string>
     <string name="help_tip_video_split_step_2">Бейнені бөлгіңіз келген әр тұсқа өтіп, бөлу нүктесін қосыңыз. Уақыт шкаласын тексеріп, үзінділерді сақтаңыз.</string>
@@ -10637,8 +10638,11 @@
     <string name="video_no_keyframes">Таңдалған аралықта негізгі кадрлар жоқ</string>
     <string name="help_tip_video_adjust_step_1">Жарықтық пен контрасттан бастаңыз.</string>
     <string name="help_tip_video_adjust_step_2">Кадрдың бейтарап бөлігіне қарап, түс арналарын реттеңіз.</string>
+    <string name="help_tip_video_adjust_step_3">Түстердің қарқындылығын қанықтық арқылы реттеңіз. Реңкті өзгерткенде тері түсін қоса алғанда барлық түс бірге өзгереді.</string>
     <string name="help_tip_video_filters_step_1">Сүзгілерді қосып, оларды қалаған ретке сүйреңіз.</string>
     <string name="help_tip_video_filters_step_2">Бүкіл сүзгі тізбегі үшін уақыт ауқымын таңдаңыз немесе тізбекті үлгі ретінде сақтаңыз.</string>
+    <string name="help_tip_video_filters_step_3">Нобайларда үлгі кескін қолданылады. Ойнатқышта әсерді өз бейнеңізден, әсіресе қозғалыс көп көріністерден тексеріңіз.</string>
+    <string name="help_tip_video_filters_step_4">Хромакей үшін фон түсін таңдап, фон жоғалғанша рұқсат етілген түс ауытқуын арттырыңыз. Нысанның жиегіне жайылған фон түсін азайтыңыз.</string>
     <string name="help_tip_video_lut_step_1">3D LUT таңдаңыз, содан кейін кітапханадан іздеу кестесін таңдаңыз немесе .cube файлын ашыңыз.</string>
     <string name="help_tip_video_lut_step_2">Әсер қарқындылығын реттеп, жарық аймақтар мен тері реңктерін тексеріңіз.</string>
     <string name="help_tip_video_padding_step_1">«Толтырғыш» режимін таңдап, кадрдың ен мен биіктік арақатынасын және жиектерін реттеңіз.</string>
@@ -10655,6 +10659,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Аудиожолды таңдап, шығыс бейненің өлшемдерін реттеңіз.</string>
     <string name="help_tip_video_overlay_step_1">Негізгі бейнені ашып, үстіне орналастыру үшін басқа клипті таңдаңыз.</string>
     <string name="help_tip_video_overlay_step_2">Қабаттың өлшемін, орнын және уақытын реттеңіз.</string>
+    <string name="help_tip_video_overlay_step_3">Бейнеге орналастыру үшін анимациялық стикерді таңдаңыз. Таңдалған аралықтың басында және соңында оның орнын тексеріңіз.</string>
     <string name="help_tip_video_collage_step_1">Бейнелерді таңдап, оларды қалаған ретпен реттеңіз.</string>
     <string name="help_tip_video_collage_step_2">Баған санын таңдап, ең қысқа клиптің соңын тексеріңіз.</string>
     <string name="help_tip_video_motion_photo_step_1">Ішінде бейнесі сақталған түпнұсқа Motion Photo суретін ашыңыз.</string>
@@ -10683,6 +10688,7 @@
     <string name="video_visualizer_sub">Дыбысты анимациялық спектрі немесе толқын пішіні бар бейнеге айналдырыңыз</string>
     <string name="help_tip_video_visualizer_step_1">Аудио файлды немесе дыбысы бар бейнені таңдаңыз.</string>
     <string name="help_tip_video_visualizer_step_2">Ойнату кезінде визуализацияны таңдаңыз және түстерді реттеңіз.</string>
+    <string name="help_tip_video_visualizer_step_3">Дыбыс деңгейінің ең биік шыңдары да көрінуі үшін толқын амплитудасын реттеңіз. Спектрді толығырақ көрсету үшін жиілік жолақтарын қосыңыз немесе қозғалысты баяулату үшін тегістеуді арттырыңыз.</string>
     <string name="video_motion_photo_creator">Motion Photo жасау</string>
     <string name="video_motion_photo_creator_sub">Қозғалмайтын сурет пен бейнені Motion Photo-ға біріктіріңіз</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Уақыт шкаласынан мұқабаға арналған бейне кадрын таңдаңыз.</string>
@@ -10691,6 +10697,7 @@
     <string name="video_stabilizer_sub">Камера дірілін азайтып, жиектерді автоматты түрде қиыңыз</string>
     <string name="help_tip_video_stabilizer_step_1">Құралға клип бойынша камераның қозғалысын бақылауға мүмкіндік беріңіз.</string>
     <string name="help_tip_video_stabilizer_step_2">Тегістеу дәрежесін таңдап, автоматты қию қосылған кезде жиектерді тексеріңіз.</string>
+    <string name="help_tip_video_stabilizer_step_3">Автоматты қию нысанды кесіп тастаса, тегістеуді азайтып, камера қозғалысы ең көп бөліктерді тексеріңіз.</string>
     <string name="video_heatmap">Бейнедегі қозғалыстың жылу картасы</string>
     <string name="video_heatmap_sub">Жылжымалы аймақтарды түсті жылу картасымен бөлектеңіз</string>
     <string name="video_camera_smoothing">Тегістеу терезесі</string>
@@ -10763,7 +10770,11 @@
     <string name="video_filter_help_poster_edges">Постерленген түстерде жиектерді күңгірттендіреді. Тек ең күшті контурларды сақтау үшін шекті көтеріңіз.</string>
     <string name="video_filter_help_cutout">Түстерді кесілген қағаз пішіндеріне жеңілдетеді. Деңгейлердің санын және жиектер бойынша қанша бөлшекті жою керектігін реттеңіз.</string>
     <string name="video_filter_help_pencil_portrait">Контурларды қарындашпен сызып, штрихтармен көлеңке түсіреді. Штрихтардың ұзындығы мен бұрышын реттеуге болады.</string>
-    <string name="video_filter_help_local_orientation">Жиектердің бағытын түс реңкімен көрсетеді. Тегістеу ұсақ бөлшектерді азайтады, ал шекті мән көмескі жиектерді жасырады.</string>
+    <string name="video_filter_help_local_orientation">Әр түс арнасының градиент бұрышын жарықтық арқылы көрсетеді. Тегістеу ұсақ бөлшектерді көмескілейді. Шек көрсетілетін ең кіші бұрышты анықтайды.</string>
+    <string name="video_filter_help_directional_sobel">Жиектің айқындығын қызыл түспен, көлденең бағытты жасыл түспен, тік бағытты көк түспен көрсетеді. Нәтижені бастапқы кескінмен араластыру үшін мөлдір еместік мәнін азайтыңыз.</string>
+    <string name="video_filter_directional_sobel">Бағытталған Собель сүзгісі</string>
+    <string name="video_filter_help_sobel_threshold">Ақ фонда күңгірт контурлар сызады. Көмескі жиектерді де көрсету үшін шекті арттырыңыз.</string>
+    <string name="video_filter_sobel_threshold">Собель шегі</string>
     <string name="video_filter_help_isophotes">Жарықтығы ұқсас аймақтарды түсті жолақтарға топтайды. Жолақтардың санын орнатыңыз және олардың шекараларын тегістеңіз.</string>
     <string name="video_filter_help_posterized_dithering">Әр арнадағы реңктердің санын шектейді және аралық тондарды қалпына келтіру үшін реттелген дитерингті пайдаланады.</string>
     <string name="video_filter_film_burn">Үлдірдің күйіп кетуі</string>

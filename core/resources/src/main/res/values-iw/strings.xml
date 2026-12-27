@@ -10531,6 +10531,7 @@
     <string name="help_tip_video_merge_description">הקליפ הראשון קובע את ממדי הפלט כברירת מחדל. בקליפים עם יחס שונה עשויים להופיע שוליים.</string>
     <string name="help_tip_video_merge_step_1">הוסף תמונות או קטעי וידאו וגרור אותם לפי סדר ההפעלה הרצוי.</string>
     <string name="help_tip_video_merge_step_2">הגדר את ממדי הפלט וקצב הפריימים לפי הצורך. נגן את הקטעים סביב כל חיבור ושמור את הסרטון המשולב.</string>
+    <string name="help_tip_video_merge_step_3">הגדר את משך המעבר ובדוק היכן מופיע הקליפ הבא. מעברים קצרים עובדים היטב עבור חיתוכים מהירים.</string>
     <string name="help_tip_video_split_description">פיצול יוצר קליפים נפרדים. גודל יעד נותן חלוקה משוערת מכיוון שסצנות מסוימות זקוקות ליותר נתונים מאחרות.</string>
     <string name="help_tip_video_split_step_1">קבע את מספר החלקים, מרווח הזמן או גודל היעד. לחיתוכים מותאמים אישית, בחר נקודות פיצול.</string>
     <string name="help_tip_video_split_step_2">עברו לכל מיקום שבו תרצו לפצל את הסרטון והוסיפו נקודת פיצול. בדקו את ציר הזמן ושמרו את הקטעים.</string>
@@ -10638,8 +10639,11 @@
     <string name="video_no_keyframes">אין פריימים מרכזיים במקטע שנבחר</string>
     <string name="help_tip_video_adjust_step_1">התחל עם בהירות וניגודיות.</string>
     <string name="help_tip_video_adjust_step_2">התאם את ערוצי הצבע תוך בדיקה של אזור ניטרלי בפריים.</string>
+    <string name="help_tip_video_adjust_step_3">השתמש ברוויה כדי לשלוט בעוצמת הצבעים. שינוי הגוון משפיע על כל הצבעים יחד, כולל גוני העור.</string>
     <string name="help_tip_video_filters_step_1">הוסף מסננים וגרור אותם לסדר הרצוי.</string>
     <string name="help_tip_video_filters_step_2">בחר טווח זמן עבור כל שרשרת הסינון או שמור את השרשרת כתבנית.</string>
+    <string name="help_tip_video_filters_step_3">התמונות הממוזערות מבוססות על תמונה לדוגמה. בדוק בנגן את האפקט בסרטון שלך, במיוחד בסצנות עם תנועה רבה.</string>
+    <string name="help_tip_video_filters_step_4">עבור Chroma Key, בחר את צבע הרקע והגדל את הסובלנות עד שהרקע ייעלם. צמצם את דליפת הצבע לאורך קצוות הנושא.</string>
     <string name="help_tip_video_lut_step_1">בחר 3D LUT ולאחר מכן בחר טבלת חיפוש מהספרייה או פתח קובץ .cube.</string>
     <string name="help_tip_video_lut_step_2">כוונן את העוצמה ובדוק את האזורים הבהירים ואת גוני העור.</string>
     <string name="help_tip_video_padding_step_1">בחר ריפוד ולאחר מכן הגדר יחס רוחב-גובה מותאם אישית והתאם את השוליים.</string>
@@ -10656,6 +10660,7 @@
     <string name="help_tip_video_audio_to_video_step_2">בחר רצועת שמע והתאם את מידות הפלט.</string>
     <string name="help_tip_video_overlay_step_1">פתח את הסרטון הראשי ובחר קליפ אחר למקם מעליו.</string>
     <string name="help_tip_video_overlay_step_2">התאם את הגודל, המיקום והתזמון של שכבת העל.</string>
+    <string name="help_tip_video_overlay_step_3">בחר מדבקה מונפשת כדי להוסיף אותה לסרטון. בדוק את מיקומה בתחילת הקטע שנבחר ובסופו.</string>
     <string name="help_tip_video_collage_step_1">בחר את הסרטונים וסדר אותם בסדר הרצוי.</string>
     <string name="help_tip_video_collage_step_2">בחר את מספר העמודות ובדוק את סוף הקליפ הקצר ביותר.</string>
     <string name="help_tip_video_motion_photo_step_1">פתח תמונת Motion Photo מקורית שעדיין מכילה את הסרטון.</string>
@@ -10684,6 +10689,7 @@
     <string name="video_visualizer_sub">הפוך צליל לסרטון עם ספקטרום מונפש או צורת גל</string>
     <string name="help_tip_video_visualizer_step_1">בחר קובץ אודיו או וידאו עם סאונד.</string>
     <string name="help_tip_video_visualizer_step_2">בחר הדמיה והתאם את הצבעים במהלך השמעה.</string>
+    <string name="help_tip_video_visualizer_step_3">התאם את משרעת צורת הגל כך שגם השיאים הגבוהים ביותר יישארו גלויים. בספקטרום, הוסף רצועות תדרים כדי להציג יותר פרטים או הגבר את ההחלקה כדי להאט את התנועה.</string>
     <string name="video_motion_photo_creator">יצירת Motion Photo</string>
     <string name="video_motion_photo_creator_sub">שלב תמונת סטילס וסרטון ל-Motion Photo</string>
     <string name="help_tip_video_motion_photo_creator_step_1">בחר פריים מהסרטון בציר הזמן שישמש כתמונת שער.</string>
@@ -10692,6 +10698,7 @@
     <string name="video_stabilizer_sub">הפחת את רעידות המצלמה וחתוך את הקצוות באופן אוטומטי</string>
     <string name="help_tip_video_stabilizer_step_1">תן לכלי לעקוב אחר תנועת המצלמה על פני הקליפ.</string>
     <string name="help_tip_video_stabilizer_step_2">בחר את מידת הייצוב ובדוק את הקצוות כשהחיתוך האוטומטי מופעל.</string>
+    <string name="help_tip_video_stabilizer_step_3">אם החיתוך האוטומטי חותך חלק מהנושא המצולם, הפחת את ההחלקה ובדוק את הקטעים שבהם המצלמה נעה הכי הרבה.</string>
     <string name="video_heatmap">מפת חום של תנועה בסרטון</string>
     <string name="video_heatmap_sub">הדגש אזורים נעים עם מפת חום צבעונית</string>
     <string name="video_camera_smoothing">חלון החלקה</string>
@@ -10764,7 +10771,11 @@
     <string name="video_filter_help_poster_edges">מכהה קצוות בצבעי פוסטר. הרם את הסף כדי לשמור רק על קווי המתאר החזקים ביותר.</string>
     <string name="video_filter_help_cutout">מפשט צבעים לצורות חתוכות של נייר. התאם את מספר הרמות וכמה פרטים להסיר לאורך הקצוות.</string>
     <string name="video_filter_help_pencil_portrait">משרטט קווי מתאר בעיפרון ומצליל במשיכות שאפשר לשנות את אורכן ואת זוויתן.</string>
-    <string name="video_filter_help_local_orientation">ממפה את כיוון הקצוות לגוון. החלקה מפחיתה פרטים עדינים והסף מסתיר קצוות חלשים.</string>
+    <string name="video_filter_help_local_orientation">ממפה את זווית השיפוע של כל ערוץ צבע לבהירות. החלקה מדכאת פרטים עדינים. הסף קובע את הזווית הנמוכה ביותר המוצגת.</string>
+    <string name="video_filter_help_directional_sobel">מציג את עוצמת הקצוות באדום, את הכיוון האופקי בירוק ואת הכיוון האנכי בכחול. הפחת את האטימות כדי למזג את התוצאה עם המקור.</string>
+    <string name="video_filter_directional_sobel">סובל כיווני</string>
+    <string name="video_filter_help_sobel_threshold">מצייר קווי מתאר כהים על רקע לבן. העלה את הסף כדי להציג גם קצוות עדינים יותר.</string>
+    <string name="video_filter_sobel_threshold">סף סובל</string>
     <string name="video_filter_help_isophotes">מקבץ אזורים בעלי בהירות דומה לרצועות צבעוניות. הגדר את מספר הרצועות והחלק את גבולותיהן.</string>
     <string name="video_filter_help_posterized_dithering">מגביל את מספר הגוונים בכל ערוץ ומשתמש בתבנית נקודות סדורה כדי לשחזר גוני ביניים.</string>
     <string name="video_filter_film_burn">צריבת סרט</string>

@@ -10530,6 +10530,7 @@
     <string name="help_tip_video_merge_description">প্রথম ক্লিপ ডিফল্ট আউটপুট মাত্রা সেট করে। অন্যান্য অনুপাত সহ ক্লিপগুলির সীমানা থাকতে পারে।</string>
     <string name="help_tip_video_merge_step_1">ছবি বা ভিডিও ক্লিপ যোগ করুন এবং যে ক্রমে চালাতে চান সে অনুযায়ী টেনে সাজান।</string>
     <string name="help_tip_video_merge_step_2">প্রয়োজনে আউটপুটের মাপ ও ফ্রেম রেট ঠিক করুন। ক্লিপগুলো যেখানে জুড়েছে সেখানে চালিয়ে দেখে ভিডিওটি সংরক্ষণ করুন।</string>
+    <string name="help_tip_video_merge_step_3">ট্রানজিশনের সময়কাল ঠিক করুন এবং পরের ক্লিপটি কোথায় দেখা যায় তা দেখে নিন। দ্রুত দৃশ্য বদলানোর জন্য ছোট ট্রানজিশন ভালো কাজ করে।</string>
     <string name="help_tip_video_split_description">বিভাজন পৃথক ক্লিপ তৈরি করে। একটি টার্গেট সাইজ একটি আনুমানিক বিভাজন দেয় কারণ কিছু দৃশ্যের জন্য অন্যদের থেকে বেশি ডেটা প্রয়োজন।</string>
     <string name="help_tip_video_split_step_1">অংশের সংখ্যা, সময়ের ব্যবধান বা কাঙ্ক্ষিত আকার বেছে নিন। নিজের পছন্দমতো কাটতে «বিভাজন বিন্দু» বেছে নিন।</string>
     <string name="help_tip_video_split_step_2">যেখানে যেখানে ভিডিও কাটতে চান, সেই সময়ে গিয়ে একটি করে বিভাজন বিন্দু যোগ করুন। টাইমলাইন দেখে ক্লিপগুলো সংরক্ষণ করুন।</string>
@@ -10637,8 +10638,11 @@
     <string name="video_no_keyframes">বেছে নেওয়া সময়সীমায় কোনো কীফ্রেম নেই</string>
     <string name="help_tip_video_adjust_step_1">উজ্জ্বলতা এবং বৈসাদৃশ্য দিয়ে শুরু করুন।</string>
     <string name="help_tip_video_adjust_step_2">ফ্রেমের একটি নিরপেক্ষ অংশ পরীক্ষা করার সময় রঙের চ্যানেলগুলি সামঞ্জস্য করুন।</string>
+    <string name="help_tip_video_adjust_step_3">রঙের তীব্রতা নিয়ন্ত্রণ করতে স্যাচুরেশন ব্যবহার করুন। হিউ বদলালে ত্বকের রংসহ সব রং একসঙ্গে বদলায়।</string>
     <string name="help_tip_video_filters_step_1">ফিল্টার যোগ করুন এবং আপনার পছন্দ মতো ক্রমে টেনে আনুন।</string>
     <string name="help_tip_video_filters_step_2">সম্পূর্ণ ফিল্টার চেইনের জন্য একটি সময় সীমা চয়ন করুন বা একটি টেমপ্লেট হিসাবে চেইন সংরক্ষণ করুন।</string>
+    <string name="help_tip_video_filters_step_3">থাম্বনেইলে একটি নমুনা ছবি দেখানো হয়। প্লেয়ারে নিজের ভিডিওতে প্রভাবটি দেখে নিন, বিশেষ করে যেসব দৃশ্যে নড়াচড়া বেশি।</string>
+    <string name="help_tip_video_filters_step_4">ক্রোমা কী ব্যবহার করতে পটভূমির রং বেছে নিন এবং পটভূমি অদৃশ্য না হওয়া পর্যন্ত সহনশীলতা বাড়ান। মূল বস্তুর প্রান্তে পটভূমির রং ছড়িয়ে পড়া কমান।</string>
     <string name="help_tip_video_lut_step_1">3D LUT নির্বাচন করুন, তারপর লাইব্রেরি থেকে একটি লুকআপ টেবিল চয়ন করুন বা একটি .cube ফাইল খুলুন৷</string>
     <string name="help_tip_video_lut_step_2">তীব্রতা ঠিক করুন এবং উজ্জ্বল অংশ ও ত্বকের রং পরীক্ষা করুন।</string>
     <string name="help_tip_video_padding_step_1">প্যাডিং নির্বাচন করুন, তারপর একটি কাস্টম আকৃতির অনুপাত সেট করুন এবং মার্জিনগুলি সামঞ্জস্য করুন৷</string>
@@ -10655,6 +10659,7 @@
     <string name="help_tip_video_audio_to_video_step_2">অডিও ট্র্যাক বেছে নিন এবং ভিডিওর মাপ ঠিক করুন।</string>
     <string name="help_tip_video_overlay_step_1">প্রধান ভিডিও খুলুন এবং এটির উপরে স্থাপন করার জন্য অন্য ক্লিপ চয়ন করুন।</string>
     <string name="help_tip_video_overlay_step_2">ওভারলের আকার, অবস্থান ও সময় ঠিক করুন।</string>
+    <string name="help_tip_video_overlay_step_3">ভিডিওর ওপর বসাতে একটি অ্যানিমেটেড স্টিকার বেছে নিন। নির্বাচিত সময়সীমার শুরুতে ও শেষে স্টিকারটির অবস্থান দেখে নিন।</string>
     <string name="help_tip_video_collage_step_1">ভিডিওগুলি বাছাই করুন এবং আপনি যে ক্রমে চান সেগুলি সাজান৷</string>
     <string name="help_tip_video_collage_step_2">কলামের সংখ্যা বেছে নিন এবং সবচেয়ে ছোট ক্লিপের শেষটা পরীক্ষা করুন।</string>
     <string name="help_tip_video_motion_photo_step_1">আসল Motion Photo খুলুন যাতে এখনও ভিডিওটি রয়েছে।</string>
@@ -10683,6 +10688,7 @@
     <string name="video_visualizer_sub">অ্যানিমেটেড স্পেকট্রাম বা তরঙ্গরূপ দিয়ে অডিও থেকে ভিডিও তৈরি করুন</string>
     <string name="help_tip_video_visualizer_step_1">একটি অডিও ফাইল বা শব্দ সহ একটি ভিডিও নির্বাচন করুন৷</string>
     <string name="help_tip_video_visualizer_step_2">একটি ভিজ্যুয়ালাইজেশন চয়ন করুন এবং প্লেব্যাকের সময় রঙগুলি সামঞ্জস্য করুন।</string>
+    <string name="help_tip_video_visualizer_step_3">শব্দের উঁচু শিখরগুলো দৃশ্যমান রাখতে তরঙ্গের বিস্তার ঠিক করুন। স্পেকট্রামে আরও বিস্তারিত দেখতে ব্যান্ডের সংখ্যা বাড়ান অথবা গতি কমাতে স্মুথিং বাড়ান।</string>
     <string name="video_motion_photo_creator">Motion Photo তৈরি করুন</string>
     <string name="video_motion_photo_creator_sub">একটি স্থির ছবি ও ভিডিও মিলিয়ে Motion Photo তৈরি করুন</string>
     <string name="help_tip_video_motion_photo_creator_step_1">কভারের জন্য টাইমলাইনে একটি ভিডিও ফ্রেম বেছে নিন।</string>
@@ -10691,6 +10697,7 @@
     <string name="video_stabilizer_sub">ক্যামেরার কাঁপুনি কমিয়ে স্বয়ংক্রিয়ভাবে প্রান্তগুলি ছাঁটুন</string>
     <string name="help_tip_video_stabilizer_step_1">পুরো ক্লিপে ক্যামেরার নড়াচড়া বিশ্লেষণ করতে দিন।</string>
     <string name="help_tip_video_stabilizer_step_2">কাঁপুনি কতটা কমাবেন তা ঠিক করুন এবং স্বয়ংক্রিয় ক্রপ চালু করে প্রান্তগুলি দেখে নিন।</string>
+    <string name="help_tip_video_stabilizer_step_3">স্বয়ংক্রিয়ভাবে ক্রপ করার সময় মূল বস্তুর কোনো অংশ কেটে গেলে স্মুথিং কমান এবং ক্যামেরা সবচেয়ে বেশি নড়েছে এমন অংশগুলো দেখে নিন।</string>
     <string name="video_heatmap">ভিডিও মোশন হিটম্যাপ</string>
     <string name="video_heatmap_sub">একটি রঙের হিটম্যাপ দিয়ে চলন্ত এলাকাগুলি হাইলাইট করুন</string>
     <string name="video_camera_smoothing">স্মুদিং উইন্ডো</string>
@@ -10763,7 +10770,11 @@
     <string name="video_filter_help_poster_edges">পোস্টারাইজড রঙে প্রান্তগুলি গাঢ় করে। শুধুমাত্র শক্তিশালী রূপরেখা রাখতে থ্রেশহোল্ড বাড়ান।</string>
     <string name="video_filter_help_cutout">রং সরল করে কাগজ কেটে বানানো আকৃতি তৈরি করে। রঙের স্তর ও প্রান্তের সূক্ষ্মতা ঠিক করুন।</string>
     <string name="video_filter_help_pencil_portrait">পেন্সিলে রেখা আঁকে এবং দাগ টেনে ছায়া দেয়। দাগের দৈর্ঘ্য ও কোণ বদলানো যায়।</string>
-    <string name="video_filter_help_local_orientation">প্রান্তের দিক রং দিয়ে দেখায়। মসৃণ করলে খুঁটিনাটি কমে আর থ্রেশহোল্ড বাড়ালে দুর্বল প্রান্ত আড়াল হয়।</string>
+    <string name="video_filter_help_local_orientation">প্রতিটি রঙের চ্যানেলে গ্রেডিয়েন্টের কোণ অনুযায়ী উজ্জ্বলতা নির্ধারণ করে। স্মুথিং সূক্ষ্ম বিবরণ কমিয়ে দেয়। কত ছোট কোণ পর্যন্ত দেখানো হবে তা থ্রেশহোল্ড নির্ধারণ করে।</string>
+    <string name="video_filter_help_directional_sobel">প্রান্তের তীব্রতা লাল রঙে, অনুভূমিক দিক সবুজ রঙে এবং উল্লম্ব দিক নীল রঙে দেখায়। মূল ছবির সঙ্গে ফলাফল মেশাতে অস্বচ্ছতা কমান।</string>
+    <string name="video_filter_directional_sobel">দিকনির্দেশক সোবেল</string>
+    <string name="video_filter_help_sobel_threshold">সাদা পটভূমিতে গাঢ় সীমারেখা আঁকে। কম স্পষ্ট প্রান্তগুলোও দেখতে থ্রেশহোল্ড বাড়ান।</string>
+    <string name="video_filter_sobel_threshold">সোবেল থ্রেশহোল্ড</string>
     <string name="video_filter_help_isophotes">অনুরূপ উজ্জ্বলতার এলাকাগুলিকে রঙিন ব্যান্ডে গোষ্ঠীভুক্ত করে। ব্যান্ডের সংখ্যা সেট করুন এবং তাদের সীমানা মসৃণ করুন।</string>
     <string name="video_filter_help_posterized_dithering">প্রতিটি চ্যানেলে শেডের সংখ্যা সীমিত করে এবং মধ্যবর্তী টোনগুলি পুনরুদ্ধার করতে অর্ডার করা ডিথারিং ব্যবহার করে।</string>
     <string name="video_filter_film_burn">ফিল্ম বার্ন</string>

@@ -10530,6 +10530,7 @@
     <string name="help_tip_video_merge_description">మొదటి క్లిప్ డిఫాల్ట్ అవుట్‌పుట్ కొలతలు సెట్ చేస్తుంది. ఇతర నిష్పత్తిలో ఉన్న క్లిప్‌లు అంచులను కలిగి ఉండవచ్చు.</string>
     <string name="help_tip_video_merge_step_1">ఫోటోలు లేదా వీడియో క్లిప్‌లను జోడించి వాటిని ప్లేబ్యాక్ క్రమంలోకి లాగండి.</string>
     <string name="help_tip_video_merge_step_2">అవసరమైతే అవుట్‌పుట్ కొలతలు మరియు ఫ్రేమ్ రేట్‌ను సెట్ చేయండి. క్లిప్‌లు కలిసే ప్రతి చోటా ప్లే చేసి కలిపిన వీడియోను సేవ్ చేయండి.</string>
+    <string name="help_tip_video_merge_step_3">ట్రాన్సిషన్ వ్యవధిని సెట్ చేసి, తదుపరి క్లిప్ ఎప్పుడు కనిపించడం మొదలవుతుందో చూడండి. దృశ్యాలు వేగంగా మారేటప్పుడు తక్కువ వ్యవధి గల ట్రాన్సిషన్‌లు బాగా సరిపోతాయి.</string>
     <string name="help_tip_video_split_description">విభజన ప్రత్యేక క్లిప్‌లను సృష్టిస్తుంది. కొన్ని సన్నివేశాలకు ఇతరుల కంటే ఎక్కువ డేటా అవసరం కాబట్టి లక్ష్య పరిమాణం సుమారుగా విభజనను ఇస్తుంది.</string>
     <string name="help_tip_video_split_step_1">భాగాల సంఖ్య, సమయ విరామం లేదా లక్ష్య పరిమాణాన్ని ఎంచుకోండి. అనుకూల కట్‌ల కోసం, విభజన పాయింట్లను ఎంచుకోండి.</string>
     <string name="help_tip_video_split_step_2">వీడియోను విభజించాలనుకున్న ప్రతి చోటుకూ వెళ్లి ఒక పాయింట్‌ను జోడించండి. టైమ్‌లైన్‌ను తనిఖీ చేసి క్లిప్‌లను సేవ్ చేయండి.</string>
@@ -10637,8 +10638,11 @@
     <string name="video_no_keyframes">ఎంచుకున్న విరామంలో కీఫ్రేమ్‌లు లేవు</string>
     <string name="help_tip_video_adjust_step_1">ప్రకాశం మరియు కాంట్రాస్ట్‌తో ప్రారంభించండి.</string>
     <string name="help_tip_video_adjust_step_2">ఫ్రేమ్ యొక్క తటస్థ భాగాన్ని తనిఖీ చేస్తున్నప్పుడు రంగు ఛానెల్‌లను సర్దుబాటు చేయండి.</string>
+    <string name="help_tip_video_adjust_step_3">రంగుల తీవ్రతను నియంత్రించడానికి సంతృప్తతను ఉపయోగించండి. రంగు ఛాయను మార్చితే చర్మపు రంగులతో సహా అన్ని రంగులూ ఒకేసారి మారతాయి.</string>
     <string name="help_tip_video_filters_step_1">ఫిల్టర్‌లను జోడించి, వాటిని మీకు కావలసిన క్రమంలోకి లాగండి.</string>
     <string name="help_tip_video_filters_step_2">మొత్తం ఫిల్టర్ గొలుసు కోసం సమయ పరిధిని ఎంచుకోండి లేదా గొలుసును టెంప్లేట్‌గా సేవ్ చేయండి.</string>
+    <string name="help_tip_video_filters_step_3">థంబ్‌నెయిల్‌లలో నమూనా చిత్రం కనిపిస్తుంది. మీ వీడియోలో ఎఫెక్ట్ ఎలా ఉందో ప్లేయర్‌లో చూడండి, ముఖ్యంగా కదలికలు ఉన్న దృశ్యాల్లో.</string>
+    <string name="help_tip_video_filters_step_4">క్రోమా కీ కోసం నేపథ్య రంగును ఎంచుకుని, నేపథ్యం మాయమయ్యే వరకు రంగు వ్యత్యాసానికి అనుమతించే పరిమితిని పెంచండి. సబ్జెక్ట్ అంచుల వెంబడి మిగిలిన నేపథ్య రంగును తగ్గించండి.</string>
     <string name="help_tip_video_lut_step_1">3D LUTని ఎంచుకుని, ఆపై లైబ్రరీ నుండి లుక్అప్ పట్టికను ఎంచుకోండి లేదా .cube ఫైల్‌ను తెరవండి.</string>
     <string name="help_tip_video_lut_step_2">తీవ్రతను సర్దుబాటు చేసి ప్రకాశవంతమైన భాగాలను, చర్మపు రంగులను తనిఖీ చేయండి.</string>
     <string name="help_tip_video_padding_step_1">“పాడింగ్” ఎంచుకుని, కావలసిన కారక నిష్పత్తిని సెట్ చేసి, మార్జిన్‌లను సర్దుబాటు చేయండి.</string>
@@ -10655,6 +10659,7 @@
     <string name="help_tip_video_audio_to_video_step_2">ఆడియో ట్రాక్‌ని ఎంచుకోండి మరియు అవుట్‌పుట్ కొలతలు సర్దుబాటు చేయండి.</string>
     <string name="help_tip_video_overlay_step_1">ప్రధాన వీడియోను తెరిచి, దానిపై ఉంచడానికి మరొక క్లిప్‌ను ఎంచుకోండి.</string>
     <string name="help_tip_video_overlay_step_2">ఓవర్‌లే పరిమాణం, స్థానం, సమయాన్ని సర్దుబాటు చేయండి.</string>
+    <string name="help_tip_video_overlay_step_3">వీడియోపై ఉంచడానికి యానిమేటెడ్ స్టిక్కర్‌ని ఎంచుకోండి. ఎంచుకున్న వ్యవధి మొదట్లో, చివరిలో దాని స్థానాన్ని తనిఖీ చేయండి.</string>
     <string name="help_tip_video_collage_step_1">వీడియోలను ఎంచుకోండి మరియు మీకు కావలసిన క్రమంలో వాటిని అమర్చండి.</string>
     <string name="help_tip_video_collage_step_2">నిలువు వరుసల సంఖ్యను ఎంచుకుని, అతి తక్కువ నిడివి గల క్లిప్ ముగింపును తనిఖీ చేయండి.</string>
     <string name="help_tip_video_motion_photo_step_1">ఇప్పటికీ దాని వీడియోను కలిగి ఉన్న ఒరిజినల్ మోషన్ ఫోటోని తెరవండి.</string>
@@ -10683,6 +10688,7 @@
     <string name="video_visualizer_sub">యానిమేటెడ్ స్పెక్ట్రమ్ లేదా వేవ్‌ఫార్మ్‌తో ధ్వనిని వీడియోగా మార్చండి</string>
     <string name="help_tip_video_visualizer_step_1">ధ్వనితో కూడిన ఆడియో ఫైల్ లేదా వీడియోను ఎంచుకోండి.</string>
     <string name="help_tip_video_visualizer_step_2">విజువలైజేషన్‌ని ఎంచుకోండి మరియు ప్లేబ్యాక్ సమయంలో రంగులను సర్దుబాటు చేయండి.</string>
+    <string name="help_tip_video_visualizer_step_3">పెద్ద శబ్దాల వద్ద ఏర్పడే శిఖరాలు కూడా కనిపించేలా వేవ్‌ఫార్మ్ వ్యాప్తిని సర్దుబాటు చేయండి. స్పెక్ట్రమ్‌లో మరిన్ని వివరాల కోసం ఫ్రీక్వెన్సీ బ్యాండ్‌లను జోడించండి. కదలిక నెమ్మదించడానికి స్మూతింగ్‌ను పెంచండి.</string>
     <string name="video_motion_photo_creator">Motion Photo సృష్టి</string>
     <string name="video_motion_photo_creator_sub">ఒక ఫోటోను, వీడియోను కలిపి Motion Photo సృష్టించండి</string>
     <string name="help_tip_video_motion_photo_creator_step_1">కవర్ కోసం టైమ్‌లైన్‌లో వీడియో ఫ్రేమ్‌ను ఎంచుకోండి.</string>
@@ -10691,6 +10697,7 @@
     <string name="video_stabilizer_sub">కెమెరా కుదుపులను తగ్గించి అంచులను ఆటోమేటిక్‌గా కత్తిరించండి</string>
     <string name="help_tip_video_stabilizer_step_1">క్లిప్ అంతటా కెమెరా కదలికను ట్రాక్ చేయడానికి సాధనాన్ని అనుమతించండి.</string>
     <string name="help_tip_video_stabilizer_step_2">కుదుపులను ఎంతవరకు తగ్గించాలో ఎంచుకుని, ఆటో క్రాప్ ఆన్ చేసి అంచులను తనిఖీ చేయండి.</string>
+    <string name="help_tip_video_stabilizer_step_3">ఆటోమేటిక్ క్రాప్ వల్ల సబ్జెక్ట్‌లో కొంత భాగం కనిపించకపోతే, స్మూతింగ్‌ను తగ్గించి కెమెరా ఎక్కువగా కదిలిన భాగాలను తనిఖీ చేయండి.</string>
     <string name="video_heatmap">వీడియో మోషన్ హీట్‌మ్యాప్</string>
     <string name="video_heatmap_sub">రంగు హీట్‌మ్యాప్‌తో కదిలే ప్రాంతాలను హైలైట్ చేయండి</string>
     <string name="video_camera_smoothing">స్మూతింగ్ విండో</string>
@@ -10763,7 +10770,11 @@
     <string name="video_filter_help_poster_edges">పోస్టర్ చేయబడిన రంగులలో అంచులను ముదురు చేస్తుంది. బలమైన అవుట్‌లైన్‌లను మాత్రమే ఉంచడానికి థ్రెషోల్డ్‌ను పెంచండి.</string>
     <string name="video_filter_help_cutout">కట్-పేపర్ ఆకారాలలో రంగులను సులభతరం చేస్తుంది. స్థాయిల సంఖ్యను సర్దుబాటు చేయండి మరియు అంచుల వెంట ఎంత వివరాలను తీసివేయాలి.</string>
     <string name="video_filter_help_pencil_portrait">పెన్సిల్‌తో అంచులు గీసి, గీతలతో నీడలు వేస్తుంది. గీతల పొడవు, కోణం మార్చవచ్చు.</string>
-    <string name="video_filter_help_local_orientation">రంగు కోసం అంచుల దిశను మ్యాప్ చేస్తుంది. స్మూత్ చేయడం వల్ల చక్కటి వివరాలను తగ్గిస్తుంది మరియు థ్రెషోల్డ్ బలహీనమైన అంచులను దాచిపెడుతుంది.</string>
+    <string name="video_filter_help_local_orientation">ప్రతి రంగు ఛానెల్‌లో గ్రేడియంట్ కోణాన్ని ప్రకాశం ద్వారా చూపిస్తుంది. స్మూతింగ్ వల్ల సూక్ష్మ వివరాలు తగ్గుతాయి. థ్రెషోల్డ్ చూపించాల్సిన కనిష్ఠ కోణాన్ని నిర్ణయిస్తుంది.</string>
+    <string name="video_filter_help_directional_sobel">అంచుల తీవ్రతను ఎరుపు రంగులో, అడ్డ దిశను ఆకుపచ్చ రంగులో, నిలువు దిశను నీలం రంగులో చూపిస్తుంది. ఫలితాన్ని అసలు చిత్రంతో కలపడానికి అస్పష్టతను తగ్గించండి.</string>
+    <string name="video_filter_directional_sobel">దిశాత్మక సోబెల్</string>
+    <string name="video_filter_help_sobel_threshold">తెల్లని నేపథ్యంపై ముదురు అంచులను గీస్తుంది. స్వల్పంగా కనిపించే అంచులను కూడా చూపడానికి థ్రెషోల్డ్‌ని పెంచండి.</string>
+    <string name="video_filter_sobel_threshold">సోబెల్ థ్రెషోల్డ్</string>
     <string name="video_filter_help_isophotes">ఒకే విధమైన ప్రకాశం ఉన్న ప్రాంతాలను రంగు బ్యాండ్‌లుగా గుంపులుగా చేస్తుంది. బ్యాండ్ల సంఖ్యను సెట్ చేయండి మరియు వాటి సరిహద్దులను సున్నితంగా చేయండి.</string>
     <string name="video_filter_help_posterized_dithering">ప్రతి ఛానెల్‌లోని షేడ్స్ సంఖ్యను పరిమితం చేస్తుంది మరియు ఇంటర్మీడియట్ టోన్‌లను పునరుద్ధరించడానికి ఆర్డర్ డైథరింగ్‌ని ఉపయోగిస్తుంది.</string>
     <string name="video_filter_film_burn">ఫిల్మ్ బర్న్</string>

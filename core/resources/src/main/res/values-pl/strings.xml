@@ -10532,6 +10532,7 @@
     <string name="help_tip_video_merge_description">Pierwszy klip ustawia domyślne wymiary wyjściowe. Klipy o innych proporcjach mogą mieć obramowania.</string>
     <string name="help_tip_video_merge_step_1">Dodaj zdjęcia lub klipy wideo i przeciągnij je, aby ustawić kolejność odtwarzania.</string>
     <string name="help_tip_video_merge_step_2">W razie potrzeby ustaw wymiary wyjściowe i liczbę klatek na sekundę. Odtwórz fragmenty wokół każdego łączenia i zapisz połączony film.</string>
+    <string name="help_tip_video_merge_step_3">Ustaw czas trwania przejścia i sprawdź, gdzie pojawi się następny klip. Krótkie przejścia sprawdzają się dobrze w przypadku szybkich cięć.</string>
     <string name="help_tip_video_split_description">Dzielenie powoduje utworzenie oddzielnych klipów. Rozmiar docelowy daje przybliżony podział, ponieważ niektóre sceny wymagają więcej danych niż inne.</string>
     <string name="help_tip_video_split_step_1">Wybierz liczbę części, przedział czasu lub docelowy rozmiar. W przypadku cięć niestandardowych wybierz opcję Punkty podziału.</string>
     <string name="help_tip_video_split_step_2">Przejdź do każdego miejsca, w którym chcesz podzielić film, i dodaj punkt podziału. Sprawdź punkty na osi czasu i zapisz klipy.</string>
@@ -10639,8 +10640,11 @@
     <string name="video_no_keyframes">W wybranym przedziale nie ma klatek kluczowych</string>
     <string name="help_tip_video_adjust_step_1">Zacznij od jasności i kontrastu.</string>
     <string name="help_tip_video_adjust_step_2">Dostosuj kanały kolorów, sprawdzając neutralną część kadru.</string>
+    <string name="help_tip_video_adjust_step_3">Nasycenie reguluje intensywność kolorów. Zmiana odcienia przesuwa wszystkie kolory jednocześnie, w tym odcienie skóry.</string>
     <string name="help_tip_video_filters_step_1">Dodaj filtry i przeciągnij je w żądanej kolejności.</string>
     <string name="help_tip_video_filters_step_2">Wybierz zakres czasu dla całego łańcucha filtrów lub zapisz łańcuch jako szablon.</string>
+    <string name="help_tip_video_filters_step_3">Miniatury korzystają z przykładowego obrazu. Sprawdź w odtwarzaczu, jak efekt wygląda na Twoim filmie, szczególnie w scenach z dużą ilością ruchu.</string>
+    <string name="help_tip_video_filters_step_4">Przy kluczowaniu kolorem wybierz kolor tła i zwiększaj tolerancję, aż tło zniknie. Ogranicz przenikanie koloru tła na krawędzie obiektu.</string>
     <string name="help_tip_video_lut_step_1">Wybierz opcję 3D LUT, a następnie wybierz tabelę przeglądową z biblioteki lub otwórz plik .cube.</string>
     <string name="help_tip_video_lut_step_2">Dostosuj intensywność i sprawdź jasne partie obrazu oraz odcienie skóry.</string>
     <string name="help_tip_video_padding_step_1">Wybierz opcję Wypełnienie, a następnie ustaw niestandardowy współczynnik proporcji i dostosuj marginesy.</string>
@@ -10657,6 +10661,7 @@
     <string name="help_tip_video_audio_to_video_step_2">Wybierz ścieżkę audio i dostosuj wymiary wyjściowe.</string>
     <string name="help_tip_video_overlay_step_1">Otwórz główny film i wybierz inny klip, który chcesz na nim umieścić.</string>
     <string name="help_tip_video_overlay_step_2">Dostosuj rozmiar, położenie i czas nakładki.</string>
+    <string name="help_tip_video_overlay_step_3">Wybierz animowaną naklejkę, aby nałożyć ją na film. Sprawdź jej położenie na początku i na końcu wybranego przedziału.</string>
     <string name="help_tip_video_collage_step_1">Wybierz filmy i ułóż je w dowolnej kolejności.</string>
     <string name="help_tip_video_collage_step_2">Wybierz liczbę kolumn i sprawdź koniec najkrótszego klipu.</string>
     <string name="help_tip_video_motion_photo_step_1">Otwórz oryginalne zdjęcie Motion Photo, które nadal zawiera film.</string>
@@ -10685,6 +10690,7 @@
     <string name="video_visualizer_sub">Zamień dźwięk w film z animowanym widmem lub przebiegiem fali dźwiękowej</string>
     <string name="help_tip_video_visualizer_step_1">Wybierz plik audio lub wideo z dźwiękiem.</string>
     <string name="help_tip_video_visualizer_step_2">Wybierz wizualizację i dostosuj kolory podczas odtwarzania.</string>
+    <string name="help_tip_video_visualizer_step_3">Dostosuj amplitudę fali tak, aby widoczne były nawet najwyższe szczyty. Dodaj pasma, aby wyświetlić więcej szczegółów widma, lub zwiększ wygładzanie, aby spowolnić ruch.</string>
     <string name="video_motion_photo_creator">Kreator Motion Photo</string>
     <string name="video_motion_photo_creator_sub">Połącz zdjęcie i film w ruchome zdjęcie Motion Photo</string>
     <string name="help_tip_video_motion_photo_creator_step_1">Wybierz na osi czasu klatkę filmu na okładkę.</string>
@@ -10693,6 +10699,7 @@
     <string name="video_stabilizer_sub">Zredukuj drgania kamery i automatycznie przytnij krawędzie</string>
     <string name="help_tip_video_stabilizer_step_1">Pozwól narzędziu śledzić ruch kamery w klipie.</string>
     <string name="help_tip_video_stabilizer_step_2">Wybierz stopień wygładzenia ruchu i sprawdź krawędzie przy włączonej funkcji automatycznego przycinania.</string>
+    <string name="help_tip_video_stabilizer_step_3">Jeśli automatyczne kadrowanie ucina część obiektu, zmniejsz wygładzanie i sprawdź fragmenty, w których kamera porusza się najbardziej.</string>
     <string name="video_heatmap">Mapa cieplna ruchu w filmie</string>
     <string name="video_heatmap_sub">Zaznacz ruchome obszary kolorową mapą cieplną</string>
     <string name="video_camera_smoothing">Okno wygładzania</string>
@@ -10765,7 +10772,11 @@
     <string name="video_filter_help_poster_edges">Przyciemnia krawędzie w kolorach posteryzowanych. Podnieś próg, aby zachować tylko najmocniejsze kontury.</string>
     <string name="video_filter_help_cutout">Upraszcza kolory do kształtów wyciętych z papieru. Dostosuj liczbę poziomów i ilość szczegółów do usunięcia wzdłuż krawędzi.</string>
     <string name="video_filter_help_pencil_portrait">Szkicuje kontury ołówkiem i kreskuje ciemne obszary. Dostosuj długość i kąt kresek.</string>
-    <string name="video_filter_help_local_orientation">Przypisuje odcień do kierunku krawędzi. Wygładzanie usuwa drobne szczegóły, a próg pozwala ukryć słabo widoczne krawędzie.</string>
+    <string name="video_filter_help_local_orientation">Przedstawia kąt gradientu każdego kanału koloru za pomocą jasności. Wygładzanie tłumi drobne szczegóły. Próg określa najmniejszy wyświetlany kąt.</string>
+    <string name="video_filter_help_directional_sobel">Siłę krawędzi przedstawia na czerwono, kierunek poziomy na zielono, a pionowy na niebiesko. Zmniejsz krycie, aby połączyć wynik z oryginałem.</string>
+    <string name="video_filter_directional_sobel">Kierunkowy filtr Sobela</string>
+    <string name="video_filter_help_sobel_threshold">Rysuje ciemne kontury na białym tle. Podnieś próg, aby uwzględnić subtelniejsze krawędzie.</string>
+    <string name="video_filter_sobel_threshold">Próg Sobela</string>
     <string name="video_filter_help_isophotes">Grupuje obszary o podobnej jasności w kolorowe pasma. Ustaw liczbę pasm i wygładź ich granice.</string>
     <string name="video_filter_help_posterized_dithering">Ogranicza liczbę odcieni w każdym kanale i przywraca tony pośrednie za pomocą uporządkowanego ditheringu.</string>
     <string name="video_filter_film_burn">Prześwietlenie kliszy</string>

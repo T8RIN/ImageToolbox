@@ -10529,6 +10529,7 @@
     <string name="help_tip_video_merge_description">คลิปแรกจะตั้งค่าขนาดเอาต์พุตเริ่มต้น คลิปที่มีสัดส่วนอื่นอาจมีเส้นขอบ</string>
     <string name="help_tip_video_merge_step_1">เพิ่มรูปภาพหรือคลิปวิดีโอแล้วลากไปตามลำดับการเล่น</string>
     <string name="help_tip_video_merge_step_2">ตั้งค่าขนาดเอาต์พุตและอัตราเฟรมหากจำเป็น เล่นวิดีโอตรงรอยต่อแต่ละจุดและบันทึกวิดีโอที่รวมกัน</string>
+    <string name="help_tip_video_merge_step_3">กำหนดระยะเวลาของการเปลี่ยนฉาก แล้วดูว่าคลิปถัดไปเริ่มปรากฏเมื่อใด การเปลี่ยนฉากสั้น ๆ เหมาะกับการตัดต่อที่มีจังหวะเร็ว</string>
     <string name="help_tip_video_split_description">การแยกจะสร้างคลิปแยกกัน ขนาดเป้าหมายทำให้มีการแบ่งโดยประมาณ เนื่องจากบางฉากต้องการข้อมูลมากกว่าฉากอื่นๆ</string>
     <string name="help_tip_video_split_step_1">เลือกจำนวนคลิป ช่วงเวลา หรือขนาดเป้าหมาย สำหรับการตัดแบบกำหนดเอง ให้เลือกจุดแบ่ง</string>
     <string name="help_tip_video_split_step_2">เลื่อนไปยังแต่ละตำแหน่งที่ต้องการตัดแล้วเพิ่มจุดตัด ตรวจสอบไทม์ไลน์แล้วบันทึกคลิป</string>
@@ -10636,8 +10637,11 @@
     <string name="video_no_keyframes">ไม่มีคีย์เฟรมในช่วงเวลาที่เลือก</string>
     <string name="help_tip_video_adjust_step_1">เริ่มต้นด้วยความสว่างและคอนทราสต์</string>
     <string name="help_tip_video_adjust_step_2">ปรับแต่ละช่องสีโดยดูบริเวณที่ควรเป็นสีกลางในเฟรม</string>
+    <string name="help_tip_video_adjust_step_3">ใช้ความอิ่มตัวเพื่อควบคุมความเข้มของสี การปรับเฉดสีจะเปลี่ยนทุกสีพร้อมกัน รวมถึงโทนสีผิวด้วย</string>
     <string name="help_tip_video_filters_step_1">เพิ่มฟิลเตอร์แล้วลากเพื่อจัดลำดับตามต้องการ</string>
     <string name="help_tip_video_filters_step_2">เลือกช่วงเวลาสำหรับสายกรองทั้งหมดหรือบันทึกสายโซ่เป็นเทมเพลต</string>
+    <string name="help_tip_video_filters_step_3">ภาพขนาดย่อใช้ภาพตัวอย่าง ดูผลของเอฟเฟกต์กับวิดีโอของคุณในโปรแกรมเล่น โดยเฉพาะฉากที่มีการเคลื่อนไหว</string>
+    <string name="help_tip_video_filters_step_4">เมื่อใช้โครมาคีย์ ให้เลือกสีพื้นหลังแล้วเพิ่มช่วงความคลาดเคลื่อนของสีจนพื้นหลังหายไป ลดสีพื้นหลังที่ติดอยู่ตามขอบของตัวแบบ</string>
     <string name="help_tip_video_lut_step_1">เลือก “3D ลุต” แล้วเลือกตารางสีจากคลังหรือเปิดไฟล์ .cube</string>
     <string name="help_tip_video_lut_step_2">ปรับความเข้มแล้วตรวจดูไฮไลต์และโทนสีผิว</string>
     <string name="help_tip_video_padding_step_1">เลือก ช่องว่างภายใน จากนั้นตั้งค่าอัตราส่วนภาพที่กำหนดเองและปรับระยะขอบ</string>
@@ -10654,6 +10658,7 @@
     <string name="help_tip_video_audio_to_video_step_2">เลือกแทร็กเสียงและปรับขนาดเอาต์พุต</string>
     <string name="help_tip_video_overlay_step_1">เปิดวิดีโอหลักแล้วเลือกอีกคลิปมาซ้อน</string>
     <string name="help_tip_video_overlay_step_2">ปรับขนาด ตำแหน่ง และเวลาของการซ้อนทับ</string>
+    <string name="help_tip_video_overlay_step_3">เลือกสติกเกอร์เคลื่อนไหวเพื่อวางทับวิดีโอ ตรวจสอบตำแหน่งของสติกเกอร์ที่จุดเริ่มต้นและจุดสิ้นสุดของช่วงเวลาที่เลือก</string>
     <string name="help_tip_video_collage_step_1">เลือกวิดีโอและจัดเรียงตามลำดับที่คุณต้องการ</string>
     <string name="help_tip_video_collage_step_2">เลือกจำนวนคอลัมน์และตรวจสอบจุดสิ้นสุดของคลิปที่สั้นที่สุด</string>
     <string name="help_tip_video_motion_photo_step_1">เปิด Motion Photo ต้นฉบับที่ยังมีวิดีโออยู่</string>
@@ -10682,6 +10687,7 @@
     <string name="video_visualizer_sub">เปลี่ยนเสียงให้เป็นวิดีโอด้วยสเปกตรัมหรือรูปคลื่นแบบเคลื่อนไหว</string>
     <string name="help_tip_video_visualizer_step_1">เลือกไฟล์เสียงหรือวิดีโอพร้อมเสียง</string>
     <string name="help_tip_video_visualizer_step_2">เลือกการแสดงภาพและปรับสีระหว่างการเล่น</string>
+    <string name="help_tip_video_visualizer_step_3">ปรับแอมพลิจูดของรูปคลื่นให้เห็นยอดคลื่นแม้ในช่วงที่เสียงดัง หากใช้สเปกตรัม ให้เพิ่มจำนวนแถบความถี่เพื่อดูรายละเอียดมากขึ้น หรือเพิ่มการปรับให้เรียบเพื่อให้ภาพเคลื่อนไหวช้าลง</string>
     <string name="video_motion_photo_creator">สร้าง Motion Photo</string>
     <string name="video_motion_photo_creator_sub">รวมภาพนิ่งและวิดีโอเป็น Motion Photo</string>
     <string name="help_tip_video_motion_photo_creator_step_1">เลือกเฟรมวิดีโอบนไทม์ไลน์สำหรับหน้าปก</string>
@@ -10690,6 +10696,7 @@
     <string name="video_stabilizer_sub">ลดการสั่นไหวของกล้องและครอบตัดขอบโดยอัตโนมัติ</string>
     <string name="help_tip_video_stabilizer_step_1">ปล่อยให้เครื่องมือติดตามการเคลื่อนไหวของกล้องทั่วทั้งคลิป</string>
     <string name="help_tip_video_stabilizer_step_2">เลือกระดับการลดการสั่นไหวและตรวจสอบขอบเมื่อเปิดการครอบตัดอัตโนมัติ</string>
+    <string name="help_tip_video_stabilizer_step_3">หากการครอบตัดอัตโนมัติตัดตัวแบบออกไปบางส่วน ให้ลดการปรับให้เรียบ แล้วตรวจสอบช่วงที่กล้องเคลื่อนไหวมากที่สุด</string>
     <string name="video_heatmap">แผนที่ความร้อนของการเคลื่อนไหว</string>
     <string name="video_heatmap_sub">เน้นบริเวณที่เคลื่อนไหวด้วยแผนที่ความร้อนแบบสี</string>
     <string name="video_camera_smoothing">ช่วงเวลาปรับการเคลื่อนไหวให้ราบรื่น</string>
@@ -10762,7 +10769,11 @@
     <string name="video_filter_help_poster_edges">ทำให้ขอบมืดลงด้วยสีโปสเตอร์ เพิ่มเกณฑ์เพื่อรักษาเฉพาะโครงร่างที่แข็งแกร่งที่สุดเท่านั้น</string>
     <string name="video_filter_help_cutout">ลดความซับซ้อนของสีให้เป็นรูปทรงกระดาษตัด ปรับจำนวนระดับและจำนวนรายละเอียดที่จะลบตามขอบ</string>
     <string name="video_filter_help_pencil_portrait">ร่างเส้นขอบด้วยดินสอและแรเงาด้วยลายเส้นที่ปรับความยาวและมุมได้</string>
-    <string name="video_filter_help_local_orientation">กำหนดทิศทางของขอบให้เป็นเฉดสี การปรับให้เรียบจะลดรายละเอียดเล็กๆ น้อยๆ และเกณฑ์จะซ่อนขอบที่อ่อนแอ</string>
+    <string name="video_filter_help_local_orientation">แสดงมุมของเกรเดียนต์ในแต่ละช่องสีด้วยระดับความสว่าง การปรับให้เรียบจะลดรายละเอียดเล็ก ๆ ค่าเกณฑ์กำหนดมุมต่ำสุดที่จะแสดง</string>
+    <string name="video_filter_help_directional_sobel">ใช้สีแดงแสดงความเข้มของขอบ สีเขียวแสดงทิศทางแนวนอน และสีน้ำเงินแสดงทิศทางแนวตั้ง ลดความทึบเพื่อผสมผลลัพธ์กับภาพต้นฉบับ</string>
+    <string name="video_filter_directional_sobel">โซเบลแบบระบุทิศทาง</string>
+    <string name="video_filter_help_sobel_threshold">วาดเส้นขอบสีเข้มบนพื้นหลังสีขาว เพิ่มค่าเกณฑ์เพื่อให้เห็นขอบที่จางลงด้วย</string>
+    <string name="video_filter_sobel_threshold">เกณฑ์โซเบล</string>
     <string name="video_filter_help_isophotes">จัดกลุ่มพื้นที่ที่มีความสว่างใกล้เคียงกันเป็นแถบสี กำหนดจำนวนแบนด์และทำให้ขอบเขตเรียบขึ้น</string>
     <string name="video_filter_help_posterized_dithering">จำกัดจำนวนเฉดสีในแต่ละแชนเนล และใช้การไดเทอร์ริ่งแบบเรียงลำดับเพื่อคืนค่าโทนกลาง</string>
     <string name="video_filter_film_burn">ฟิล์มไหม้</string>
