@@ -594,6 +594,7 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
     internal fun editTemplate(name: String, layers: List<VideoFilter>) {
         cancelTemplatePreview()
         val target = editor
+        val destination = childStack.value.active
         loadExtra(
             requireSource = false,
             block = {
@@ -601,10 +602,12 @@ class FiltersVideoToolComponent @AssistedInject internal constructor(
                     template = layers,
                     editing = true
                 )
-                if (editor === target) _template.value = Preview(
-                    layers = filters,
-                    originalName = name
-                )
+                if (editor === target && childStack.value.active === destination) {
+                    _template.value = Preview(
+                        layers = filters,
+                        originalName = name
+                    )
+                }
             }
         )
     }

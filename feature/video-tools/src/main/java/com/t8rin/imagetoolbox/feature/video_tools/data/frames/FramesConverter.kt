@@ -70,11 +70,17 @@ internal object FramesConverter {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && !GlUtil.isYuvTargetExtensionSupported()
     }
 
-    suspend fun toSdr(input: Uri, info: VideoInfo, output: File) {
+    suspend fun toSdr(
+        input: Uri,
+        info: VideoInfo,
+        output: File,
+        track: Int = 0
+    ) {
         val durationUs = info.durationMs * 1000
         withAudio(
             input = input.takeIf { info.audioTracks.isNotEmpty() },
             durationUs = durationUs,
+            track = track,
             block = { audio ->
                 MediaDecoder(
                     input = input,

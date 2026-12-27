@@ -55,11 +55,13 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.FileOpen
 import com.t8rin.imagetoolbox.core.resources.icons.VideoLibrary
+import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberVideoPicker
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.widget.buttons.BottomButtonsBlock
+import com.t8rin.imagetoolbox.core.ui.widget.controls.ReorderableScreenGrid
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBadge
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
@@ -76,11 +78,18 @@ fun FileToolsContent(
     mimeType: MimeType,
     options: List<Screen>,
     selectedOptions: (List<Uri>) -> List<Screen>,
+    onReorder: (List<Screen>) -> Unit,
     onGoBack: () -> Unit,
     onNavigate: (Screen) -> Unit
 ) {
     var selection by rememberSaveable { mutableStateOf(emptyList<Uri>()) }
     var showSelection by rememberSaveable { mutableStateOf(false) }
+
+    val order = LocalSettingsState.current.groupedScreenOrder
+    val tools = remember(options, order) {
+        val positions = order.withIndex().associate { it.value to it.index }
+        options.sortedBy { positions[it.id] ?: Int.MAX_VALUE }
+    }
 
     val isVideo = mimeType == MimeType.Video
     val pickText = stringResource(if (isVideo) R.string.pick_videos else R.string.pick_files)
@@ -129,26 +138,20 @@ fun FileToolsContent(
                     .union(WindowInsets.displayCutout)
                     .only(WindowInsetsSides.Start)
             ) { contentPadding ->
-                LazyVerticalStaggeredGrid(
-                    modifier = Modifier.fillMaxHeight(),
+                ReorderableScreenGrid(
+                    screens = tools,
+                    onReorder = onReorder,
                     columns = StaggeredGridCells.Adaptive(300.dp),
-                    horizontalArrangement = Arrangement.spacedBy(
-                        space = 12.dp,
-                        alignment = Alignment.CenterHorizontally
-                    ),
-                    verticalItemSpacing = 12.dp,
                     contentPadding = contentPadding + PaddingValues(16.dp),
-                    flingBehavior = enhancedFlingBehavior()
-                ) {
-                    items(options) { screen ->
-                        PreferenceItem(
-                            title = stringResource(screen.title),
-                            subtitle = stringResource(screen.subtitle),
-                            startIcon = screen.icon,
-                            modifier = Modifier.fillMaxWidth(),
-                            onClick = { onNavigate(screen) }
-                        )
-                    }
+                    modifier = Modifier.fillMaxHeight()
+                ) { screen, modifier ->
+                    PreferenceItem(
+                        title = stringResource(screen.title),
+                        subtitle = stringResource(screen.subtitle),
+                        startIcon = screen.icon,
+                        modifier = modifier,
+                        onClick = { onNavigate(screen) }
+                    )
                 }
             }
         },
@@ -182,8 +185,9 @@ fun FileToolsContent(
                 onDispose { selection = emptyList() }
             }
 
-            val tools = remember(selection) {
-                selectedOptions(selection)
+            val availableTools = remember(selection, tools) {
+                val available = selectedOptions(selection).associateBy { it.id }
+                tools.mapNotNull { available[it.id] }
             }
 
             LazyVerticalStaggeredGrid(
@@ -196,7 +200,7 @@ fun FileToolsContent(
                 contentPadding = PaddingValues(12.dp),
                 flingBehavior = enhancedFlingBehavior()
             ) {
-                items(tools) { screen ->
+                items(availableTools) { screen ->
                     PreferenceItem(
                         title = stringResource(screen.title),
                         subtitle = stringResource(screen.subtitle),

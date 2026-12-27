@@ -299,7 +299,7 @@ private fun VideoFiltersContent(
     )
 
     val reorderItems = remember(showReorder) {
-        editorLayers.map(::UiVideoFilter)
+        if (showReorder) editorLayers.map(::UiVideoFilter) else emptyList()
     }
     FilterReorderSheet(
         filterList = reorderItems,

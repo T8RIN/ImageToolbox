@@ -414,7 +414,7 @@ internal class AndroidVideoManager @Inject constructor(
                         uri = inputs.first(),
                         animation = false
                     ) else info
-                    val ranges = params.ranges(source)
+                    val ranges = params.ranges(info)
                     ranges.forEachIndexed { index, range ->
                         ensureActive()
                         val file = numberedFile(index)
@@ -464,6 +464,21 @@ internal class AndroidVideoManager @Inject constructor(
                             output = output,
                             onProgress = onProgress
                         )
+                    } else if (params is VideoParams.Silence && info.isHdr && FramesConverter.useBitmapForHdr) {
+                        val video = File.createTempFile("sdr_", ".mp4", folder)
+                        FramesConverter.toSdr(
+                            input = input,
+                            info = info,
+                            output = video,
+                            track = params.track
+                        )
+                        exporter.export(
+                            inputs = listOf(video.toUri()),
+                            params = params.copy(track = 0),
+                            output = output,
+                            onProgress = onProgress
+                        )
+                        video.delete()
                     } else {
                         exporter.export(
                             inputs = uris,

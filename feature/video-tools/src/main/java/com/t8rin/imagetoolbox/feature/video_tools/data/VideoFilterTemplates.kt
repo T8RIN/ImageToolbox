@@ -126,7 +126,11 @@ internal suspend fun JsonParser.readVideoFilterTemplates(
             require(layer.chromaKey?.backgroundUri == null)
             require((layer.type == Type.ChromaKey) == (layer.chromaKey != null))
             require((layer.type == Type.MotionHeatmap) == (layer.heatmap != null))
-            if (layer.type != Type.LUT512x512) require((layer.type == Type.CubeLut) == (layer.lut != null))
+            when (layer.type) {
+                Type.CubeLut -> require(!layer.enabled || layer.lut != null)
+                Type.LUT512x512 -> Unit
+                else -> require(layer.lut == null)
+            }
             when (val value = layer.parameters) {
                 is Filter.ColorBalance.Value -> require(value.adjustments.size == 9)
                 is Filter.ColorMatrix3x3.Value -> require(value.matrix.size == 9)

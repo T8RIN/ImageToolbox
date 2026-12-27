@@ -214,7 +214,8 @@ internal fun rememberVideoPlayback(
             playback.clearReverse()
             player.pause()
             if (params is VideoParams.Reverse) position.longValue = 0L
-            player.setMediaItem(MediaItem.fromUri(component.editingUri(uri)), playback.positionMs)
+            val input = if (params is VideoParams.Convert) uri else component.editingUri(uri)
+            player.setMediaItem(MediaItem.fromUri(input), playback.positionMs)
             player.prepare()
         }
         val muted = component.isMuted

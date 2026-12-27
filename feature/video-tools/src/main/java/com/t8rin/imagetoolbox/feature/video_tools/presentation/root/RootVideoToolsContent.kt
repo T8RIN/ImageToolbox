@@ -34,6 +34,7 @@ fun RootVideoToolsContent(
         mimeType = MimeType.Video,
         options = Screen.VideoTools.options,
         selectedOptions = { Screen.VideoTools.options(it) },
+        onReorder = component::reorderTools,
         onGoBack = component.onGoBack,
         onNavigate = component.onNavigate
     )

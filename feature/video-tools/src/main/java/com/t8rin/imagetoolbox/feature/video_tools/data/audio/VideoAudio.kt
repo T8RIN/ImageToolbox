@@ -269,6 +269,7 @@ private suspend fun decodePcmToFile(
 internal suspend fun withAudio(
     input: Uri?,
     durationUs: Long,
+    track: Int = 0,
     offsetsUs: LongArray = longArrayOf(0L),
     reverse: (Int) -> Boolean = { false },
     onProgress: (Float) -> Unit = {},
@@ -281,7 +282,7 @@ internal suspend fun withAudio(
             var channels = 0
             decodePcmToFile(
                 input = input,
-                track = 0,
+                track = track,
                 durationUs = durationUs,
                 onProgress = onProgress,
                 onFormat = { sampleRate, channelCount ->

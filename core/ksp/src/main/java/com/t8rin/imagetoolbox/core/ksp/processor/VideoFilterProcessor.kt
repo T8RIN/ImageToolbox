@@ -96,6 +96,15 @@ internal class VideoFilterProcessor : SymbolProcessorProvider {
 
                 write(DATA, "videoFilterRegistrations") { appendRegistration(it) }
                 write(UI, "videoFilterEditors") { appendEditor(it) }
+                environment.codeGenerator.createNewFileByPath(
+                    dependencies = dependencies,
+                    path = "META-INF/proguard/video-filters",
+                    extensionName = "pro"
+                ).bufferedWriter().use { out ->
+                    definitions.mapNotNull { it.parameterType }.distinct().forEach {
+                        out.appendLine("-keep class $it { *; }")
+                    }
+                }
                 generated = true
                 return emptyList()
             }
@@ -162,9 +171,7 @@ internal class VideoFilterProcessor : SymbolProcessorProvider {
     private fun Appendable.appendRegistration(item: Registration) {
         val reference = requireNotNull(item.property.qualifiedName).asString()
         append("    Type.${item.name} to VideoFilterRegistration($reference")
-        if (item.filter != null && item.scale == 0 && item.filter != "LUT512x512") {
-            append(", parameterType = $FILTERS.domain.model.params.${item.filter}Params::class.java")
-        }
+        item.parameterType?.let { append(", parameterType = $it::class.java") }
         val implementation = item.property.type.resolve().declaration.qualifiedName?.asString()
         if (implementation != "$DATA.VideoShader" || item.filter == null) {
             appendLine("),")
@@ -213,7 +220,11 @@ internal class VideoFilterProcessor : SymbolProcessorProvider {
         val fields: List<Field>,
         val scale: Int,
         val offset: Int
-    )
+    ) {
+        val parameterType = if (filter != null && scale == 0 && filter != "LUT512x512") {
+            "$FILTERS.domain.model.params.${filter}Params"
+        } else null
+    }
 
     private companion object {
         const val FILTERS = "com.t8rin.imagetoolbox.core.filters"

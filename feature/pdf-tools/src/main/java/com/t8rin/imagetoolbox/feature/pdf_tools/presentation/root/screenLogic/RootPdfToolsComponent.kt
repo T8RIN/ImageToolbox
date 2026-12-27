@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.root.screenLogic
 
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
+import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import dagger.assisted.Assisted
@@ -29,8 +30,19 @@ class RootPdfToolsComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted val onGoBack: () -> Unit,
     @Assisted val onNavigate: (Screen) -> Unit,
+    private val settingsManager: SettingsManager,
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext) {
+
+    internal fun reorderTools(screens: List<Screen>) {
+        componentScope.launch {
+            settingsManager.reorderScreens(
+                screenIds = screens.map { it.id },
+                defaultOrder = emptyList(),
+                grouped = true
+            )
+        }
+    }
 
     @AssistedFactory
     fun interface Factory {

@@ -425,6 +425,7 @@ sealed class VideoParams(
         val skipInPreview: Boolean = true,
         override val analysis: AudioAnalysis? = null
     ) : Cut(), AudioTimeline {
+        override val hdr get() = Hdr.Original
         override fun requiresAudio(batch: Boolean) = true
         override val previewReady get() = analysis != null
         internal val cuts by lazy {
@@ -538,7 +539,9 @@ sealed class VideoParams(
 
     data class Convert(
         val settings: VideoExportParams = VideoExportParams()
-    ) : VideoParams(useComposition = settings.toneMapHdr)
+    ) : VideoParams(useComposition = settings.toneMapHdr) {
+        override val exportOriginal get() = !settings.toneMapHdr
+    }
 
     data class Images(
         val mode: VideoFrameMode = VideoFrameMode.Selected,

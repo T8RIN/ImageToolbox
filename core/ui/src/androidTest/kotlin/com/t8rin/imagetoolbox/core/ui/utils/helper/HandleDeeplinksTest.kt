@@ -101,11 +101,21 @@ class HandleDeeplinksTest {
 
         assertEquals(35, Screen.VideoTools.options.size)
         assertEquals(32, Screen.VideoTools.options(single).size)
+        assertEquals(
+            listOf(
+                Screen.VideoTools.Trim(videos.first()),
+                Screen.VideoTools.Crop(videos.first()),
+                Screen.VideoTools.Filters(single),
+                Screen.VideoTools.Adjust(single)
+            ),
+            Screen.VideoTools.options(single).take(4)
+        )
 
         val pair = Screen.VideoTools.options(videos)
         assertEquals(21, pair.size)
         assertTrue(Screen.VideoTools.Merge(videos) in pair)
         assertTrue(Screen.VideoTools.Filters(videos) in pair)
+        assertEquals(Screen.VideoTools.Filters(videos), pair.first())
 
         val batch = videos + "content://external.provider/third.mp4".toUri()
         val tools = Screen.VideoTools.options(batch)

@@ -177,6 +177,10 @@ class AndroidVideoFilterProviderTest {
                     type = Type.Glow,
                     amount = 36,
                     enabled = false
+                ),
+                VideoFilter(
+                    type = Type.CubeLut,
+                    enabled = false
                 )
             )
             val code = requireNotNull(
@@ -287,6 +291,7 @@ class AndroidVideoFilterProviderTest {
         block = { provider ->
             val key = VideoFilter.ChromaKey(backgroundUri = "content://private/video")
             val invalid = listOf(
+                VideoFilter(Type.CubeLut),
                 VideoFilter(
                     type = Type.ChromaKey,
                     chromaKey = key

@@ -50,6 +50,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Done
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.helper.LocalFilterPreviewModelProvider
 import com.t8rin.imagetoolbox.core.ui.utils.helper.isPortraitOrientationAsState
+import com.t8rin.imagetoolbox.core.ui.utils.helper.rememberPrevious
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalSheetDragHandle
@@ -105,8 +106,10 @@ internal fun VideoFilterPreviewSheet(
             playback.seek(position)
         }
     }
-    DisposableEffect(visible, playback) {
-        val temporal = layers.any { it.enabled && it.type.isAnimatedFilter }
+    val compositionKey = component.params.compositionKey
+    val previousKey = rememberPrevious(compositionKey)
+    val temporal = layers.any { it.enabled && it.type.isAnimatedFilter }
+    DisposableEffect(visible, playback, temporal) {
         if (playback != null && position != null) {
             val range = component.params.range
             val first = range?.startMs ?: 0L
@@ -115,7 +118,7 @@ internal fun VideoFilterPreviewSheet(
                 val start = position.takeIf { it in first..end - 1000 } ?: first
                 playback.preview(
                     range = start..minOf(start + 3000, end),
-                    waitForComposition = true
+                    waitForComposition = previousKey != compositionKey
                 )
             } else if (position !in first until end) {
                 playback.seek(first)

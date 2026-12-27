@@ -34,6 +34,7 @@ fun RootPdfToolsContent(
         mimeType = MimeType.Pdf,
         options = Screen.PdfTools.options,
         selectedOptions = { Screen.PdfTools.options(it) },
+        onReorder = component::reorderTools,
         onGoBack = component.onGoBack,
         onNavigate = component.onNavigate
     )

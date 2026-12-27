@@ -22,7 +22,6 @@ import android.net.Uri
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -45,7 +44,6 @@ import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -53,11 +51,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
-import androidx.compose.foundation.lazy.staggeredgrid.items
-import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -70,11 +65,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -96,22 +89,16 @@ import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.clipList
 import com.t8rin.imagetoolbox.core.ui.utils.helper.rememberClipboardData
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
-import com.t8rin.imagetoolbox.core.ui.widget.controls.rememberReorderScroll
+import com.t8rin.imagetoolbox.core.ui.widget.controls.ReorderableScreenGrid
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBadge
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedFloatingActionButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedFloatingActionButtonType
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.longPress
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.press
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.other.BoxAnimatedVisibility
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.core.utils.getString
-import sh.calvin.reorderable.ReorderableItem
-import sh.calvin.reorderable.rememberReorderableLazyStaggeredGridState
-import sh.calvin.reorderable.rememberScroller
 
 @Composable
 internal fun RowScope.ScreenPreferenceSelection(
@@ -226,43 +213,16 @@ internal fun RowScope.ScreenPreferenceSelection(
                             lastUsedTools = lastUsedTools
                         )
                     } else {
-                        val data = rememberReorderableScreenList(currentScreenList)
-                        var dragStartOrder by remember { mutableStateOf(data.value) }
-                        val gridState = rememberLazyStaggeredGridState()
-                        val reorderScroll = rememberReorderScroll(gridState)
-                        val haptics = LocalHapticFeedback.current
-                        val state = rememberReorderableLazyStaggeredGridState(
-                            lazyStaggeredGridState = gridState,
-                            scroller = rememberScroller(
-                                scrollableState = reorderScroll,
-                                pixelAmountProvider = { gridState.layoutInfo.viewportSize.height * 0.05f }
-                            ),
-                            onMove = { from, to ->
-                                val fromIndex = data.value.indexOfFirst { it.first == from.key }
-                                val toIndex = data.value.indexOfFirst { it.first == to.key }
-                                if (fromIndex >= 0 && toIndex >= 0 && fromIndex != toIndex) {
-                                    data.value = data.value.toMutableList().apply {
-                                        add(toIndex, removeAt(fromIndex))
-                                    }
-                                    haptics.press()
-                                }
-                            }
-                        )
-                        reorderScroll.LockWhileDragging(state.isAnyItemDragging)
-                        LazyVerticalStaggeredGrid(
-                            state = gridState,
-                            userScrollEnabled = !state.isAnyItemDragging,
-                            reverseLayout = showScreenSearch && screenSearchKeyword.isNotEmpty() && canSearchScreens,
-                            modifier = Modifier.fillMaxSize(),
+                        ReorderableScreenGrid(
+                            screens = currentScreenList,
+                            onReorder = onReorderScreens,
                             columns = StaggeredGridCells.Adaptive(220.dp),
-                            verticalItemSpacing = 12.dp,
-                            horizontalArrangement = Arrangement.spacedBy(
-                                space = 12.dp,
-                                alignment = Alignment.CenterHorizontally
-                            ),
                             contentPadding = contentPadding,
-                            flingBehavior = enhancedFlingBehavior(),
-                            content = {
+                            modifier = Modifier.fillMaxSize(),
+                            enabled = canReorderScreens,
+                            reverseLayout = showScreenSearch && screenSearchKeyword.isNotEmpty() && canSearchScreens,
+                            onDragStateChange = onReorderDragStateChange,
+                            header = {
                                 if (lastUsedTools.isNotEmpty()) {
                                     item(
                                         key = "lastUsedTools",
@@ -275,139 +235,104 @@ internal fun RowScope.ScreenPreferenceSelection(
                                         )
                                     }
                                 }
-                                items(
-                                    items = data.value,
-                                    key = { it.first }
-                                ) { [key, screen] ->
-                                    ReorderableItem(
-                                        state = state,
-                                        key = key,
-                                        enabled = canReorderScreens
-                                    ) { isDragging ->
-                                        PreferenceItemOverload(
-                                            onClick = {
-                                                onNavigateToScreenWithPopUpTo(screen)
+                            }
+                        ) { screen, modifier ->
+                            PreferenceItemOverload(
+                                onClick = {
+                                    onNavigateToScreenWithPopUpTo(screen)
+                                },
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                                modifier = modifier,
+                                shape = ShapeDefaults.default,
+                                title = stringResource(screen.title),
+                                subtitle = stringResource(screen.subtitle),
+                                badge = {
+                                    AnimatedVisibility(
+                                        visible = screen.isBetaFeature,
+                                        modifier = Modifier
+                                            .align(Alignment.CenterVertically)
+                                            .padding(
+                                                start = 4.dp,
+                                                bottom = 2.dp,
+                                                top = 2.dp
+                                            ),
+                                        enter = fadeIn(),
+                                        exit = fadeOut()
+                                    ) {
+                                        EnhancedBadge(
+                                            content = {
+                                                Text(stringResource(R.string.beta))
                                             },
-                                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                                            modifier = Modifier
-                                                .widthIn(min = 1.dp)
-                                                .fillMaxWidth()
-                                                .draggableHandle(
-                                                    enabled = canReorderScreens,
-                                                    dragGestureDetector = reorderScroll.detector(key),
-                                                    onDragStarted = {
-                                                        dragStartOrder = data.value
-                                                        onReorderDragStateChange(true)
-                                                        haptics.longPress()
-                                                    },
-                                                    onDragStopped = {
-                                                        val released = reorderScroll.finish(key)
-                                                        onReorderDragStateChange(false)
-                                                        if (!released) {
-                                                            data.value = dragStartOrder
-                                                        } else if (data.value != dragStartOrder) {
-                                                            onReorderScreens(data.value.map { it.second })
-                                                        }
-                                                    }
-                                                )
-                                                .scale(
-                                                    animateFloatAsState(
-                                                        if (isDragging) 1.05f else 1f
-                                                    ).value
-                                                ),
-                                            shape = ShapeDefaults.default,
-                                            title = stringResource(screen.title),
-                                            subtitle = stringResource(screen.subtitle),
-                                            badge = {
-                                                AnimatedVisibility(
-                                                    visible = screen.isBetaFeature,
-                                                    modifier = Modifier
-                                                        .align(Alignment.CenterVertically)
-                                                        .padding(
-                                                            start = 4.dp,
-                                                            bottom = 2.dp,
-                                                            top = 2.dp
-                                                        ),
-                                                    enter = fadeIn(),
-                                                    exit = fadeOut()
-                                                ) {
-                                                    EnhancedBadge(
-                                                        content = {
-                                                            Text(stringResource(R.string.beta))
-                                                        },
-                                                        containerColor = MaterialTheme.colorScheme.secondary,
-                                                        contentColor = MaterialTheme.colorScheme.onSecondary
-                                                    )
-                                                }
-                                            },
-                                            endIcon = {
-                                                Row(
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                                ) {
-                                                    if (showFavoriteControls) {
-                                                        EnhancedIconButton(
-                                                            onClick = {
-                                                                onToggleFavorite(screen)
-                                                            },
-                                                            modifier = Modifier.offset(8.dp)
-                                                        ) {
-                                                            val inFavorite by remember(
-                                                                settingsState.favoriteScreenList,
-                                                                screen
-                                                            ) {
-                                                                derivedStateOf {
-                                                                    settingsState.favoriteScreenList.find { it == screen.id } != null
-                                                                }
-                                                            }
-                                                            AnimatedContent(
-                                                                targetState = inFavorite,
-                                                                transitionSpec = {
-                                                                    (fadeIn() + scaleIn(initialScale = 0.85f))
-                                                                        .togetherWith(
-                                                                            fadeOut() + scaleOut(
-                                                                                targetScale = 0.85f
-                                                                            )
-                                                                        )
-                                                                }
-                                                            ) { isInFavorite ->
-                                                                val icon by remember(isInFavorite) {
-                                                                    derivedStateOf {
-                                                                        if (isInFavorite) Icons.Rounded.BookmarkRemove
-                                                                        else Icons.Outlined.Bookmark
-                                                                    }
-                                                                }
-                                                                Icon(
-                                                                    imageVector = icon,
-                                                                    contentDescription = null
-                                                                )
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            },
-                                            startIcon = {
-                                                AnimatedContent(
-                                                    targetState = screen.icon,
-                                                    transitionSpec = {
-                                                        (slideInVertically() + fadeIn() + scaleIn())
-                                                            .togetherWith(slideOutVertically { it / 2 } + fadeOut() + scaleOut())
-                                                            .using(SizeTransform(false))
-                                                    }
-                                                ) { icon ->
-                                                    icon?.let {
-                                                        Icon(
-                                                            imageVector = icon,
-                                                            contentDescription = null
-                                                        )
-                                                    }
-                                                }
-                                            }
+                                            containerColor = MaterialTheme.colorScheme.secondary,
+                                            contentColor = MaterialTheme.colorScheme.onSecondary
                                         )
                                     }
+                                },
+                                endIcon = {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        if (showFavoriteControls) {
+                                            EnhancedIconButton(
+                                                onClick = {
+                                                    onToggleFavorite(screen)
+                                                },
+                                                modifier = Modifier.offset(8.dp)
+                                            ) {
+                                                val inFavorite by remember(
+                                                    settingsState.favoriteScreenList,
+                                                    screen
+                                                ) {
+                                                    derivedStateOf {
+                                                        settingsState.favoriteScreenList.find { it == screen.id } != null
+                                                    }
+                                                }
+                                                AnimatedContent(
+                                                    targetState = inFavorite,
+                                                    transitionSpec = {
+                                                        (fadeIn() + scaleIn(initialScale = 0.85f))
+                                                            .togetherWith(
+                                                                fadeOut() + scaleOut(
+                                                                    targetScale = 0.85f
+                                                                )
+                                                            )
+                                                    }
+                                                ) { isInFavorite ->
+                                                    val icon by remember(isInFavorite) {
+                                                        derivedStateOf {
+                                                            if (isInFavorite) Icons.Rounded.BookmarkRemove
+                                                            else Icons.Outlined.Bookmark
+                                                        }
+                                                    }
+                                                    Icon(
+                                                        imageVector = icon,
+                                                        contentDescription = null
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                startIcon = {
+                                    AnimatedContent(
+                                        targetState = screen.icon,
+                                        transitionSpec = {
+                                            (slideInVertically() + fadeIn() + scaleIn())
+                                                .togetherWith(slideOutVertically { it / 2 } + fadeOut() + scaleOut())
+                                                .using(SizeTransform(false))
+                                        }
+                                    ) { icon ->
+                                        icon?.let {
+                                            Icon(
+                                                imageVector = icon,
+                                                contentDescription = null
+                                            )
+                                        }
+                                    }
                                 }
-                            }
-                        )
+                            )
+                        }
                     }
                 }
 
