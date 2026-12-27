@@ -2,11 +2,12 @@ name: Lines of code
 
 on:
   schedule:
-    - cron: '33 * * * *'
+    - cron: '51 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   count:
@@ -17,16 +18,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Count Kotlin lines
-        id: count
+      - name: Update lines of code badge
         shell: bash
         run: |
           lines=$(git grep -c '^' HEAD -- '*.kt' '*.kts' | awk -F: '{n += $NF} END {print n}')
-          echo "lines=$lines" >> "$GITHUB_OUTPUT"
-          echo "$lines" > lines.txt
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: lines-${{ steps.count.outputs.lines }}
-          path: lines.txt
-          retention-days: 2
+          endpoint="https://lines-of-code-badge.malik-mirov3.workers.dev/update"
+          token=$(curl -fsS --get "$ACTIONS_ID_TOKEN_REQUEST_URL" \
+            -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            --data-urlencode "audience=$endpoint/$lines" | jq -er '.value')
+          echo "::add-mask::$token"
+          curl -fsS --retry 3 -X POST "$endpoint" -H "Authorization: Bearer $token" |
+            jq -e --arg sha "$GITHUB_SHA" --argjson lines "$lines" \
+              'select(.sha == $sha and .lines == $lines)'
