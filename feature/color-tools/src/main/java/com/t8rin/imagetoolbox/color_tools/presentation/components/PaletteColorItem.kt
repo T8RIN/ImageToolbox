@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -60,8 +61,8 @@ internal fun PaletteColorItem(
             .onVisibilityChanged(minFractionVisible = 0f) { visible = it }
     ) {
         if (visible) {
-            LaunchedEffect(color) {
-                if (name.isEmpty()) {
+            LaunchedEffect(color, ColorNameParser.colorNames) {
+                if (name.isEmpty() && ColorNameParser.colorNames.isNotEmpty()) {
                     name = withContext(Dispatchers.Default) {
                         ColorNameParser.parseColorName(color)
                     }
@@ -69,7 +70,7 @@ internal fun PaletteColorItem(
             }
             ColorWithNameItem(
                 color = color,
-                name = name,
+                name = ColorNameParser.customColors[color.toArgb()]?.name ?: name,
                 containerShape = ShapeDefaults.byIndex(index = index, size = lastIndex + 1),
                 onClick = onClick,
                 onCopy = { onCopy(it.ifEmpty { ColorNameParser.parseColorName(color) }) },
@@ -81,7 +82,9 @@ internal fun PaletteColorItem(
                 lastIndex -> ShapeDefaults.bottom
                 else -> ShapeDefaults.center
             }
-            Box(Modifier.matchParentSize().background(color, shape))
+            Box(Modifier
+                .matchParentSize()
+                .background(color, shape))
         }
     }
 }

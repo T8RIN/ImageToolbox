@@ -83,6 +83,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.SearchOff
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.surfaceBackground
 import com.t8rin.imagetoolbox.core.ui.widget.color_picker.ColorPager
+import com.t8rin.imagetoolbox.core.ui.widget.color_picker.favoriteKey
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.ColorCopyFormatSelectionDialog
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedFloatingActionButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
@@ -264,10 +265,10 @@ fun ColorLibraryContent(
                     ) {
                         itemsIndexed(
                             items = colors,
-                            key = { _, color -> color.toString() }
+                            key = { _, color -> color.color.value.toLong() }
                         ) { index, colorWithName ->
                             ColorWithNameItem(
-                                isFavorite = colorWithName.name in favoriteColors,
+                                isFavorite = colorWithName.favoriteKey in favoriteColors,
                                 color = colorWithName.color,
                                 name = colorWithName.name,
                                 onClick = {

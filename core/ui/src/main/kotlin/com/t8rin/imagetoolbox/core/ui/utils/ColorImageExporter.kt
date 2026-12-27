@@ -65,9 +65,11 @@ class ColorImageExporter @Inject constructor(
             )
             ensureActive()
 
+            val name = ColorNameParser.parseColorName(color)
+                .replace(Regex("""[\\/:*?"<>|]"""), "_")
             fileController.save(
                 saveTarget = FileSaveTarget(
-                    filename = "${ColorNameParser.parseColorName(color)}(${color.hex()}).png",
+                    filename = "$name(${color.hex()}).png",
                     imageFormat = imageInfo.imageFormat,
                     originalUri = "",
                     data = data

@@ -100,7 +100,7 @@ internal fun ColorShading(
                     .fillMaxWidth()
                     .padding(12.dp),
                 endContent = {
-                    ColorPaletteExportButton(visible = expanded) {
+                    ColorToolsActionButton(visible = expanded) {
                         showExportDialog = true
                     }
                 }

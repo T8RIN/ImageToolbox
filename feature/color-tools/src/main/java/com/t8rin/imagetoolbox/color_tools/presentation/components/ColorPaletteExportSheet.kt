@@ -47,6 +47,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.t8rin.colors.parser.ColorNameParser
@@ -75,8 +76,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
-internal fun ColorPaletteExportButton(
+internal fun ColorToolsActionButton(
     visible: Boolean,
+    icon: ImageVector = Icons.Rounded.FileExport,
     onClick: () -> Unit
 ) {
     AnimatedVisibility(
@@ -90,7 +92,7 @@ internal fun ColorPaletteExportButton(
             containerColor = MaterialTheme.colorScheme.secondaryContainer
         ) {
             Icon(
-                imageVector = Icons.Rounded.FileExport,
+                imageVector = icon,
                 contentDescription = null
             )
         }

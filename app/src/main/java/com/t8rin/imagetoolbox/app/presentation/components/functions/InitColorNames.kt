@@ -22,4 +22,6 @@ import com.t8rin.imagetoolbox.app.presentation.components.ImageToolboxApplicatio
 import kotlinx.coroutines.launch
 
 internal fun ImageToolboxApplication.initColorNames() =
-    appScope.launch { ColorNameParser.init(this@initColorNames) }
+    appScope.launch {
+        ColorNameParser.init(this@initColorNames) { colorLibrary.customColors }
+    }

@@ -27,16 +27,20 @@ import com.t8rin.colors.parser.ColorWithName
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.ui.utils.BaseComponent
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toHex
-import com.t8rin.imagetoolbox.core.ui.widget.color_picker.ColorLibraryFavorites
+import com.t8rin.imagetoolbox.core.ui.widget.color_picker.ColorLibrary
+import com.t8rin.imagetoolbox.core.ui.widget.color_picker.favoriteKey
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 
 class ColorLibraryComponent @AssistedInject internal constructor(
     @Assisted componentContext: ComponentContext,
     @Assisted val onGoBack: () -> Unit,
-    private val favorites: ColorLibraryFavorites,
+    private val library: ColorLibrary,
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext) {
 
@@ -48,27 +52,27 @@ class ColorLibraryComponent @AssistedInject internal constructor(
     private val _searchKeyword: MutableState<String> = mutableStateOf("")
     val searchKeyword by _searchKeyword
 
-    val favoriteColors get() = favorites.names
+    val favoriteColors get() = library.favoriteColors
 
     init {
         componentScope.launch {
-            setColors(ColorNameParser.colorNames.values.sortedBy { it.name }.toList())
+            combine(
+                snapshotFlow { ColorNameParser.colorNames }.map { colors ->
+                    colors.values.sortedBy { it.name }
+                },
+                snapshotFlow { library.customColors },
+                snapshotFlow { favoriteColors }
+            ) { colors, custom, favorite ->
+                val all = custom.values.sortedBy { it.name } + colors
+                if (favorite.isEmpty()) return@combine all
 
-            snapshotFlow { favoriteColors }
-                .collectLatest { favorite ->
-                    setColors(
-                        baseColors.sortedBy { it.name !in favorite }
-                    )
-                    if (searchKeyword.isNotBlank()) {
-                        updateSearch()
-                    }
-                }
+                val [favorites, others] = all.partition { it.favoriteKey in favorite }
+                favorites + others
+            }.flowOn(defaultDispatcher).collectLatest {
+                baseColors = it
+                updateSearch()
+            }
         }
-    }
-
-    private fun setColors(newColors: List<ColorWithName>) {
-        baseColors = newColors
-        _colors.value = newColors
     }
 
     fun updateSearch(keyword: String) {
@@ -109,7 +113,7 @@ class ColorLibraryComponent @AssistedInject internal constructor(
     }
 
     fun toggleFavoriteColor(color: ColorWithName) {
-        favorites.toggle(color.name)
+        library.toggleFavorite(color)
     }
 
     @AssistedFactory

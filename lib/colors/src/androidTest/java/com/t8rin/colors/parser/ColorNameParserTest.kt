@@ -18,6 +18,7 @@
 package com.t8rin.colors.parser
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -27,6 +28,34 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ColorNameParserTest {
+
+    @Test
+    fun customNamesMatchExactColorsAndFollowRenames() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val mauve = Color(0xFF4E1E41)
+        val translucent = mauve.copy(alpha = 0.5f)
+        val prestige = Color(0xFF4C213D)
+        val custom = mutableMapOf<Int, ColorWithName>()
+        ColorNameParser.init(context) { custom }
+
+        try {
+            assertEquals("Prestige Mauve", ColorNameParser.parseColorName(mauve))
+            custom[mauve.toArgb()] = ColorWithName(mauve, "My Mauve")
+            assertEquals("My Mauve", ColorNameParser.parseColorName(mauve))
+            assertEquals("Prestige Mauve", ColorNameParser.parseColorName(translucent))
+            assertEquals("Prestige Mauve", ColorNameParser.parseColorName(prestige))
+
+            custom[translucent.toArgb()] = ColorWithName(translucent, "Mauve Glass")
+            custom[mauve.toArgb()] = ColorWithName(mauve, "Velvet Plum")
+            assertEquals("Velvet Plum", ColorNameParser.parseColorName(mauve))
+            assertEquals("Mauve Glass", ColorNameParser.parseColorName(translucent))
+            assertEquals(ColorNameParser.parseColorFromNameSingle("velvet plum"), mauve)
+            assertEquals(ColorNameParser.parseColorFromNameSingle("Prestige Mauve"), prestige)
+            assertTrue(ColorNameParser.parseColorFromName("My Mauve").none { it.color == mauve })
+        } finally {
+            ColorNameParser.init(context)
+        }
+    }
 
     @Test
     fun reloadingDoesNotMutatePreviouslyPublishedNames() = runBlocking {
@@ -42,7 +71,7 @@ class ColorNameParserTest {
         assertSame(black, names.getValue("#FF000000"))
         assertEquals(names, ColorNameParser.colorNames)
         assertEquals("Black", ColorNameParser.parseColorName(Color.Black))
-        assertEquals(Color.Black, ColorNameParser.parseColorFromNameSingle("black"))
+        assertEquals(ColorNameParser.parseColorFromNameSingle("black"), Color.Black)
     }
 
 }

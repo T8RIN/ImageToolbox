@@ -69,6 +69,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
@@ -76,6 +77,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.t8rin.colors.parser.ColorNameParser
 import com.t8rin.colors.parser.ColorWithName
 import com.t8rin.colors.util.ColorUtil
 import com.t8rin.colors.util.ColorUtil.hex
@@ -175,9 +177,11 @@ fun ColorPager(
                 initialPage = initialPage.coerceIn(colors.indices),
                 pageCount = { colors.size }
             )
-            val currentColor = colors[pagerState.currentPage.coerceIn(colors.indices)]
+            val pageColor = colors[pagerState.currentPage.coerceIn(colors.indices)]
+            val currentColor = ColorNameParser.customColors[pageColor.color.toArgb()] ?: pageColor
             var colorCopyTarget by remember { mutableStateOf<ColorWithName?>(null) }
             var showColorInfo by remember { mutableStateOf(false) }
+            var showLibraryDialog by remember { mutableStateOf(false) }
             var showExportDialog by remember { mutableStateOf(false) }
             var exportTarget by remember { mutableStateOf(currentColor.color) }
             var hideControls by remember(animatedPredictiveBackProgress) { mutableStateOf(false) }
@@ -319,7 +323,7 @@ fun ColorPager(
                                         contentColor = favoriteColorScheme.onPrimaryContainerFixed
                                     ) {
                                         Icon(
-                                            imageVector = if (currentColor.name in favoriteColors) {
+                                            imageVector = if (currentColor.favoriteKey in favoriteColors) {
                                                 Icons.Rounded.BookmarkRemove
                                             } else {
                                                 Icons.Outlined.Bookmark
@@ -332,6 +336,17 @@ fun ColorPager(
                             }
                         },
                         actions = {
+                            currentColor.color.libraryActionIcon?.let { icon ->
+                                EnhancedIconButton(
+                                    onClick = { showLibraryDialog = true }
+                                ) {
+                                    Icon(
+                                        imageVector = icon,
+                                        contentDescription = null,
+                                        tint = White
+                                    )
+                                }
+                            }
                             EnhancedIconButton(
                                 onClick = {
                                     exportTarget = currentColor.color
@@ -440,7 +455,13 @@ fun ColorPager(
                     predictiveBackProgress = 0f
                 },
                 enabled = visible && colorCopyTarget == null &&
-                        !showColorInfo && !showExportDialog
+                        !showColorInfo && !showExportDialog && !showLibraryDialog
+            )
+
+            ColorLibraryDialog(
+                visible = showLibraryDialog,
+                onDismiss = { showLibraryDialog = false },
+                color = currentColor.color
             )
 
             ColorInfoSheet(

@@ -81,7 +81,7 @@ internal fun ColorHarmonies(
                     .fillMaxWidth()
                     .padding(12.dp),
                 endContent = {
-                    ColorPaletteExportButton(visible = expanded) {
+                    ColorToolsActionButton(visible = expanded) {
                         onExport(R.string.color_harmonies, harmonies)
                     }
                 }

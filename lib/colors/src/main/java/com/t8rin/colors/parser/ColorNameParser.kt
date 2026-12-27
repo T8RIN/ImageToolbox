@@ -19,10 +19,12 @@ package com.t8rin.colors.parser
 
 import android.content.Context
 import android.util.JsonReader
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
-import com.t8rin.imagetoolbox.core.resources.utils.openDecodedAsset
+import androidx.compose.ui.graphics.toArgb
 import com.t8rin.colors.util.ColorUtil
 import com.t8rin.colors.util.HexUtil
+import com.t8rin.imagetoolbox.core.resources.utils.openDecodedAsset
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -30,6 +32,7 @@ import kotlin.math.sqrt
 
 interface ColorNameParser {
     val colorNames: Map<String, ColorWithName>
+    val customColors: Map<Int, ColorWithName>
 
     fun parseColorName(color: Color): String
     fun parseColorFromName(name: String): List<ColorWithName>
@@ -37,7 +40,8 @@ interface ColorNameParser {
 
     suspend fun init(
         context: Context,
-        colorsAsset: String = "color_names.json"
+        colorsAsset: String = "color_names.json",
+        customColors: () -> Map<Int, ColorWithName> = { emptyMap() }
     )
 
     companion object : ColorNameParser by ColorNameParserImpl
@@ -48,14 +52,24 @@ interface ColorNameParser {
  */
 private object ColorNameParserImpl : ColorNameParser {
 
-    @Volatile
-    override var colorNames: Map<String, ColorWithName> = emptyMap()
-        private set
+    private class ColorNames(
+        val builtIn: Map<String, ColorWithName> = emptyMap(),
+        val custom: () -> Map<Int, ColorWithName> = { emptyMap() }
+    )
+
+    private val colors = mutableStateOf(ColorNames())
+
+    override val colorNames get() = colors.value.builtIn
+    override val customColors get() = colors.value.custom()
+
+    private val allColors get() = customColors.values.asSequence() + colorNames.values
 
     /**
      * Parse name of [Color]
      */
     override fun parseColorName(color: Color): String {
+        customColors[color.toArgb()]?.let { return it.name }
+
         val hex = ColorUtil.colorToHex(color).uppercase().replace("#", "#FF")
         return colorNames[hex]?.name ?: run {
             val red = color.red
@@ -74,7 +88,7 @@ private object ColorNameParserImpl : ColorNameParser {
 
     override fun parseColorFromName(
         name: String
-    ): List<ColorWithName> = colorNames.values.filter {
+    ): List<ColorWithName> = allColors.filter {
         it.name.contains(
             other = name,
             ignoreCase = true
@@ -82,7 +96,7 @@ private object ColorNameParserImpl : ColorNameParser {
             other = it.name,
             ignoreCase = true
         )
-    }.ifEmpty {
+    }.toList().ifEmpty {
         listOf(
             ColorWithName(
                 color = Color.Black,
@@ -93,7 +107,7 @@ private object ColorNameParserImpl : ColorNameParser {
 
     override fun parseColorFromNameSingle(name: String): Color {
         val normalizedName = name.trim().lowercase()
-        val values = colorNames.values
+        val values = allColors
 
         return values.firstOrNull { color ->
             color.name.lowercase() == normalizedName
@@ -105,7 +119,8 @@ private object ColorNameParserImpl : ColorNameParser {
 
     override suspend fun init(
         context: Context,
-        colorsAsset: String
+        colorsAsset: String,
+        customColors: () -> Map<Int, ColorWithName>
     ) = withContext(Dispatchers.IO) {
         try {
             val names = colorNames.toMutableMap()
@@ -128,7 +143,7 @@ private object ColorNameParserImpl : ColorNameParser {
                 reader.endObject()
             }
             ensureActive()
-            colorNames = names
+            colors.value = ColorNames(names, customColors)
         } catch (t: Throwable) {
             ensureActive()
             t.printStackTrace()
@@ -139,7 +154,8 @@ private object ColorNameParserImpl : ColorNameParser {
 
 data class ColorWithName(
     val color: Color,
-    val name: String
+    val name: String,
+    val isCustom: Boolean = false
 ) {
     val red get() = color.red
     val green get() = color.green

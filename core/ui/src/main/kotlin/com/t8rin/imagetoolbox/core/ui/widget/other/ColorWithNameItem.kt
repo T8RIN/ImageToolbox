@@ -63,6 +63,7 @@ import com.t8rin.imagetoolbox.core.ui.theme.ImageToolboxThemeForPreview
 import com.t8rin.imagetoolbox.core.ui.theme.inverse
 import com.t8rin.imagetoolbox.core.ui.utils.animation.CombinedMutableInteractionSource
 import com.t8rin.imagetoolbox.core.ui.utils.helper.toHex
+import com.t8rin.imagetoolbox.core.ui.utils.state.derivedValueOf
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
@@ -107,7 +108,7 @@ fun ColorWithNameItem(
         pressedShape = ShapeDefaults.pressed,
         interactionSource = interactionSource
     )
-    val colorName = name ?: remember(color) {
+    val colorName = name ?: derivedValueOf(color) {
         ColorNameParser.parseColorName(color)
     }
 

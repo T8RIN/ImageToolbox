@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.color_tools.presentation.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -37,6 +38,8 @@ import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.Info
 import com.t8rin.imagetoolbox.core.ui.utils.helper.Clipboard
+import com.t8rin.imagetoolbox.core.ui.widget.color_picker.ColorLibraryDialog
+import com.t8rin.imagetoolbox.core.ui.widget.color_picker.libraryActionIcon
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.ColorCopyFormatSelectionDialog
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.other.ColorWithNameItem
@@ -56,13 +59,26 @@ internal fun ColorInfo(
     var colorCopyTarget by remember {
         mutableStateOf<ColorWithName?>(null)
     }
+    var showLibraryDialog by rememberSaveable { mutableStateOf(false) }
 
     ExpandableItem(
-        visibleContent = {
+        visibleContent = { expanded ->
             TitleItem(
                 text = stringResource(R.string.color_info),
                 icon = Icons.Rounded.Info,
-                modifier = Modifier.padding(12.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
+                endContent = {
+                    selectedColor.libraryActionIcon?.let { icon ->
+                        ColorToolsActionButton(
+                            visible = expanded,
+                            icon = icon
+                        ) {
+                            showLibraryDialog = true
+                        }
+                    }
+                }
             )
         },
         expandableContent = {
@@ -121,6 +137,12 @@ internal fun ColorInfo(
         },
         shape = ShapeDefaults.extraLarge,
         initialState = true
+    )
+
+    ColorLibraryDialog(
+        visible = showLibraryDialog,
+        onDismiss = { showLibraryDialog = false },
+        color = selectedColor
     )
 
     ColorCopyFormatSelectionDialog(

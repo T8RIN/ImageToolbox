@@ -88,7 +88,7 @@ internal fun ColorMixing(
                     .fillMaxWidth()
                     .padding(12.dp),
                 endContent = {
-                    ColorPaletteExportButton(visible = expanded) {
+                    ColorToolsActionButton(visible = expanded) {
                         onExport(R.string.color_mixing, mixedColors)
                     }
                 }

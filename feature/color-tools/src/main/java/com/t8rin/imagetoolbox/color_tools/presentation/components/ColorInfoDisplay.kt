@@ -162,7 +162,12 @@ fun ColorInfoDisplay(
 
         var isFocused by remember { mutableStateOf(false) }
 
-        LaunchedEffect(value, isFocused) {
+        LaunchedEffect(
+            value,
+            isFocused,
+            ColorNameParser.colorNames,
+            ColorNameParser.customColors[value.toArgb()]
+        ) {
             if (!isFocused) {
                 delay(200)
                 name = ColorNameParser.parseColorName(value)
@@ -235,12 +240,7 @@ private fun ColorEditableField(
     )
 }
 
-fun Color.toHex(): String {
-    val red = (red * 255).roundToInt()
-    val green = (green * 255).roundToInt()
-    val blue = (blue * 255).roundToInt()
-    return String.format("#%02X%02X%02X", red, green, blue)
-}
+fun Color.toHex(): String = getFormattedColor(this)
 
 fun String.toColor(): Color? {
     return runCatching {
