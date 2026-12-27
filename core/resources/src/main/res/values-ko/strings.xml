@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources>
+  --><resources>
     <string name="pick_image">이미지 선택</string>
     <string name="width">너비 %1$s</string>
     <string name="height">높이 %1$s</string>
@@ -87,8 +86,8 @@
     <string name="help_translate_sub">번역 실수를 수정하거나 프로젝트를 다른 언어로 현지화</string>
     <string name="nothing_found_by_search">검색어에서 아무것도 찾지 못했습니다.</string>
     <string name="search_here">여기에서 검색</string>
-    <string name="failed_to_save">%d 이미지 저장 실패</string>
-    <string name="failed_to_save_files">파일 %d개를 저장하지 못했습니다</string>
+    <string name="failed_to_save">저장에 실패한 이미지: %d</string>
+    <string name="failed_to_save_files">저장에 실패한 파일: %d</string>
     <string name="primary">기본</string>
     <string name="tertiary">제삼기</string>
     <string name="secondary">보조</string>
@@ -2345,7 +2344,7 @@
     <string name="new_shader">새로운 셰이더</string>
     <string name="shader_file">셰이더 파일</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d 매개변수</string>
+    <string name="shader_params_count">매개변수: %1$d</string>
     <string name="shader_source">셰이더 소스</string>
     <string name="shader_main_body_info">void main()의 본문만 작성합니다. UV 좌표에는 textureCoordinate를 사용하고 소스 샘플러로는 inputImageTexture를 사용합니다.</string>
     <string name="shader_helper_code">기능</string>
@@ -3779,7 +3778,7 @@
     <string name="select_all_except_best">권장사항을 제외한 모두 선택</string>
     <string name="no_duplicates_found">중복된 항목이 없습니다.</string>
     <string name="no_duplicates_found_sub">이미지를 더 추가하거나 유사성 민감도를 높여보세요.</string>
-    <string name="duplicate_analysis_errors">%1$d 이미지를 읽을 수 없습니다.</string>
+    <string name="duplicate_analysis_errors">읽지 못한 이미지: %1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s 회수 가능</string>
     <string name="duplicate_groups_summary">%1$d 그룹 • %2$s 확보 가능</string>
     <string name="duplicate_selected_summary">%1$d 선택됨 • %2$s</string>
@@ -4018,8 +4017,8 @@
     <string name="exif_preset_privacy">은둔</string>
     <string name="exif_preset_location_only">위치만</string>
     <string name="exif_preset_keep_date_copyright">날짜와 저작권을 유지하세요</string>
-    <string name="exif_tags_selected">%1$s • %2$d 태그</string>
-    <string name="exif_tag_count">%1$d 태그</string>
+    <string name="exif_tags_selected">%1$s • 태그: %2$d</string>
+    <string name="exif_tag_count">태그: %1$d</string>
     <string name="duplicate_scan_mode">스캔 모드</string>
     <string name="duplicate_scan_exact_only">정확한 사본만</string>
     <string name="duplicate_scan_exact_and_similar">정확하고 유사함</string>
@@ -4935,7 +4934,7 @@
     <string name="gmic_filter_blocks_3d">3D 블록</string>
     <string name="gmic_commands_info">명령 및 매개변수</string>
     <string name="gmic_commands_title">명령</string>
-    <string name="gmic_commands_count">%1$s · %2$d 명령</string>
+    <string name="gmic_commands_count">%1$s · 명령: %2$d</string>
     <string name="gmic_parameters">매개변수</string>
     <string name="gmic_default_value">기본값: %1$s</string>
     <string name="gmic_value_range">범위: %1$s…%2$s</string>
@@ -5153,7 +5152,7 @@
     <string name="compression_level">압축 수준</string>
     <string name="archive_contents">아카이브 내용</string>
     <string name="archive_contents_sub">추출할 파일 보기 및 선택</string>
-    <string name="archive_files_selected">%2$d 파일 중 %1$d 선택됨</string>
+    <string name="archive_files_selected">선택한 파일: %1$d / %2$d</string>
     <string name="archive_contains_no_files">아카이브에 파일이 없습니다</string>
     <string name="archive_contents_load_failed">아카이브 내용을 읽을 수 없습니다.</string>
     <string name="select_all">모두 선택</string>
@@ -5225,7 +5224,7 @@
     <string name="template_filters_count">필터: %1$d</string>
     <string name="template_copy_name">%1$s 복사</string>
     <string name="delete_templates">템플릿 삭제</string>
-    <string name="delete_templates_warning">%1$d 선택한 템플릿을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.</string>
+    <string name="delete_templates_warning">선택한 템플릿 %1$d개를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.</string>
     <string name="fractal_generation">프랙탈</string>
     <string name="fractal_generation_sub">프랙탈 이미지 생성 및 저장</string>
     <string name="search_keywords_fractal_generation">프랙탈 만델브로트 줄리아 불타는 배 트라이콘 멀티브로트 멀티콘 켈트족 버팔로 피닉스 노바 뉴턴 자석 리아푸노프 시에르핀스키 클리퍼드 드 종 이케다 팅커벨 구모프스키 미라 반즐리 알파 사인 코사인 쌍곡사인 거미 맨오워 람다 가시 깃털 선인장 주비에타 테트레이션 고사리 용 잔가지 크리스마스 트리 빅섹 피타고라스 H-트리 코흐 힐베르트 만델불브 만델박스 멩거 쿼터니언 3D RGB CMYK 무한 딥 줌 생성기</string>
@@ -8617,7 +8616,7 @@
     <string name="collage_style_summary">사진: %1$d · 간격: %2$d · 여백: %3$d · 모서리: %4$d</string>
     <string name="collage_style_apply_full">모든 것을 적용</string>
     <string name="collage_style_apply_full_sub">레이아웃, 구분선 위치 및 사진 스타일을 복원합니다.</string>
-    <string name="collage_style_apply_layout_unavailable">%1$d 사진이 필요합니다. 귀하의 콜라주에는 %2$d이 있습니다. 아래 스타일을 계속 적용할 수 있습니다.</string>
+    <string name="collage_style_apply_layout_unavailable">필요한 사진: %1$d개. 콜라주의 사진 %2$d개. 여전히 하단에서 스타일을 적용할 수 있습니다.</string>
     <string name="collage_style_apply_appearance">스타일만</string>
     <string name="collage_style_apply_appearance_sub">현재 레이아웃을 유지합니다. 슬롯 순서대로 외모와 사진 설정을 적용합니다.</string>
     <string name="gallery_style_selection">갤러리 스타일 선택</string>
@@ -8715,7 +8714,7 @@
     <string name="arcade_reset_statistics_sub">라운드 수, 최고 점수, 마지막 플레이 날짜가 삭제됩니다.</string>
     <string name="arcade_rounds_started">라운드 시작됨</string>
     <string name="arcade_rounds_finished">라운드 완료</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d 라운드</string>
+    <string name="arcade_rounds_subtitle">라운드: %1$d/%2$d</string>
     <string name="arcade_return">반품</string>
     <string name="arcade_templeescape">사원 탈출</string>
     <string name="arcade_templeescape_sub">스와이프하여 벽에서 벽으로 돌진하고 용암에 휩싸이기 전에 출구로 올라갑니다. 스파이크와 가디언을 피하고, 유물을 수집하고, 방패를 사용해 공격에서 살아남으세요.</string>
@@ -9000,7 +8999,7 @@
     <string name="font_group_outline">외곽선</string>
     <string name="font_group_techno">테크노</string>
     <string name="font_pack">다운로드할 수 있는 글꼴</string>
-    <string name="font_pack_installed">설치됨 · 글꼴 %1$d개</string>
+    <string name="font_pack_installed">설치됨 · 글꼴: %1$d</string>
     <string name="delete_font_pack_sub">다운로드한 글꼴 컬렉션을 삭제하시겠습니까? 언제든지 다시 다운로드할 수 있습니다.</string>
     <string name="font_pack_sub">글꼴 %1$d개 · %2$s\n가변, 픽셀, 컬러 및 다국어 글꼴</string>
     <string name="font_script_latin">라틴 문자</string>
