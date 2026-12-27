@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.core.data.saving
 
+import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -31,6 +32,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.RandomStringGenerator
 import com.t8rin.imagetoolbox.core.domain.saving.model.FileControllerEvent
 import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.track
+import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.di.SettingsStateEntryPoint
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.domain.model.FilenameBehavior
@@ -106,6 +108,82 @@ class SavingRegressionInstrumentedTest {
     fun tearDown() {
         appJob.cancel()
         directory.deleteRecursively()
+    }
+
+    @Test
+    fun sharedImagesKeepOriginalNameAndSuffixInSingleAndBatchExports() {
+        val settings = MutableStateFlow(
+            SettingsState.Default.copy(
+                addOriginalFilename = true,
+                addTimestampToFilename = false,
+                addSequenceNumber = false,
+                filenamePrefix = "",
+                filenameSuffix = "Cmp"
+            )
+        )
+        val creator = filenameCreator(settings)
+        listOf(
+            "The Strand",
+            "1 The Strand",
+            "Date 1 The Strand",
+            "_1 The Strand",
+            "1+2 The Strand",
+            "It doesn't seem to like numbers before The Strand",
+            "IMG__1_",
+            "20261209_74433AM65_305-4-1a1b - F012589225 - 8a Rugby Rd"
+        ).forEach { name ->
+            val uri = FileProvider.getUriForFile(
+                context,
+                context.getString(R.string.file_provider),
+                File(directory, "$name.jpg")
+            )
+            val target = ImageSaveTarget(
+                imageInfo = ImageInfo(imageFormat = ImageFormat.Jpg),
+                originalUri = uri.toString(),
+                sequenceNumber = null,
+                data = byteArrayOf()
+            )
+            val expected = "${name}_Cmp.jpg"
+            assertEquals(expected, creator.constructImageFilename(target))
+            assertEquals(expected, creator.constructImageFilename(target.copy(sequenceNumber = 2)))
+            assertEquals("$name.jpg", creator.constructImageFilename(target, pattern = "\\o.\\e"))
+        }
+    }
+
+    @Test
+    fun singleExportRespectsTimestampAndCustomPattern() {
+        val settings = MutableStateFlow(
+            SettingsState.Default.copy(
+                addOriginalFilename = true,
+                addTimestampToFilename = true,
+                addSequenceNumber = true,
+                filenamePrefix = "",
+                filenameSuffix = "Cmp"
+            )
+        )
+        val creator = filenameCreator(settings)
+        val target = ImageSaveTarget(
+            imageInfo = ImageInfo(imageFormat = ImageFormat.Jpg),
+            originalUri = File(directory, "_1 The Strand.jpg").toUri().toString(),
+            sequenceNumber = null,
+            data = byteArrayOf()
+        )
+
+        val filename = creator.constructImageFilename(target)
+        val expected = Regex("""_1 The Strand\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d_\d{4}_Cmp\.jpg""")
+        assertTrue(filename, filename.matches(expected))
+
+        assertEquals(
+            "_1 The Strand[2]_Cmp.jpg",
+            creator.constructImageFilename(target.copy(sequenceNumber = 2))
+        )
+
+        settings.value = settings.value.copy(filenamePattern = "\\o_\\s.\\e")
+        assertEquals("_1 The Strand_Cmp.jpg", creator.constructImageFilename(target))
+        assertEquals(
+            "_1 The Strand_XX.jpg",
+            creator.constructImageFilename(target, pattern = "\\o_\\r{2:[X]}.\\e")
+        )
     }
 
     @Test

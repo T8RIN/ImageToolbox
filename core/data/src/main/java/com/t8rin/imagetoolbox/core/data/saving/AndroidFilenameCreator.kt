@@ -17,10 +17,13 @@
 
 package com.t8rin.imagetoolbox.core.data.saving
 
+import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
+import android.provider.MediaStore
 import android.webkit.MimeTypeMap
 import androidx.core.net.toUri
+import androidx.documentfile.provider.DocumentFile
 import com.t8rin.imagetoolbox.core.data.utils.computeFromByteArray
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageScaleMode
@@ -61,6 +64,7 @@ import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.domain.utils.transliterate
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.domain.model.FilenameBehavior
+import com.t8rin.imagetoolbox.core.utils.UriReplacements
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.core.utils.path
 import com.t8rin.logger.makeLog
@@ -99,13 +103,7 @@ internal class AndroidFilenameCreator @Inject constructor(
                 saveTarget = saveTarget,
                 oneTimePrefix = oneTimePrefix,
                 includeSize = settingsState.addSizeInFilename && !forceNotAddSizeInFilename,
-                pattern = (pattern ?: settingsState.filenamePattern).orEmpty().ifBlank {
-                    if (settingsState.addOriginalFilename && saveTarget.sequenceNumber != null) {
-                        FilenamePattern.ForOriginal
-                    } else {
-                        FilenamePattern.Default
-                    }
-                }
+                filenamePattern = (pattern ?: settingsState.filenamePattern).orEmpty()
             )
         }.makeLog("Filename")
     }
@@ -114,11 +112,12 @@ internal class AndroidFilenameCreator @Inject constructor(
         saveTarget: ImageSaveTarget,
         oneTimePrefix: String?,
         includeSize: Boolean,
-        pattern: String
+        filenamePattern: String
     ): String {
         val extension = saveTarget.extension
 
-        val isOriginalEmpty = saveTarget.originalUri.toUri() == Uri.EMPTY
+        val originalUri = saveTarget.originalUri.toUri()
+        val isOriginalEmpty = originalUri == Uri.EMPTY
 
         val size = saveTarget.imageInfo.takeIf { includeSize }
         val originalSize = size.takeUnless { isOriginalEmpty }
@@ -127,8 +126,7 @@ internal class AndroidFilenameCreator @Inject constructor(
         val suffix = settingsState.filenameSuffix
 
         val originalName = if (settingsState.addOriginalFilename && !isOriginalEmpty) {
-            saveTarget.originalUri.toUri().filename(context)
-                ?.substringBeforeLast('.').orEmpty()
+            originalUri.originalFilename()?.substringBeforeLast('.').orEmpty()
         } else ""
 
         val presetInfo =
@@ -154,6 +152,14 @@ internal class AndroidFilenameCreator @Inject constructor(
             saveTarget.sequenceNumber?.toString().orEmpty()
         } else ""
 
+        val pattern = filenamePattern.ifBlank {
+            val useOriginal = if (saveTarget.sequenceNumber != null) {
+                settingsState.addOriginalFilename
+            } else {
+                originalName.isNotEmpty() && !settingsState.addTimestampToFilename
+            }
+            if (useOriginal) FilenamePattern.ForOriginal else FilenamePattern.Default
+        }
         var result = pattern
 
         runCatching {
@@ -261,8 +267,12 @@ internal class AndroidFilenameCreator @Inject constructor(
             it.makeLog("pattern original slice")
         }
 
+        if (originalName.isEmpty()) {
+            result = result.replace(OriginalName, "", ignoreCase = true)
+        }
+
         val parentFolder = if (isOriginalEmpty) ""
-        else saveTarget.originalUri.toUri().path()?.let { path ->
+        else originalUri.path()?.let { path ->
             if ('/' in path) {
                 path.substringBeforeLast('/').substringAfterLast('/')
             } else ""
@@ -273,7 +283,6 @@ internal class AndroidFilenameCreator @Inject constructor(
             .replace(Height, originalSize?.height?.toString().orEmpty())
             .replace(Prefix, prefix)
             .replace(Suffix, suffix)
-            .replace(OriginalName, originalName)
             .replace(Sequence, sequenceNumber)
             .replace(PresetInfo, presetInfo)
             .replace(ScaleMode, scaleModeInfo)
@@ -283,7 +292,6 @@ internal class AndroidFilenameCreator @Inject constructor(
             .replace(Uuid, UUID.random().toString())
             .replace(PrefixUpper, prefix.uppercase())
             .replace(SuffixUpper, suffix.uppercase())
-            .replace(OriginalNameUpper, originalName.uppercase())
             .replace(PresetInfoUpper, presetInfo.uppercase())
             .replace(ScaleModeUpper, scaleModeInfo.uppercase())
             .replace(ExtensionUpper, extension.uppercase())
@@ -291,6 +299,8 @@ internal class AndroidFilenameCreator @Inject constructor(
             .replace(ParentFolderUpper, parentFolder.uppercase())
             .replace(UuidUpper, UUID.random().toString().uppercase())
             .clean()
+            .replace(OriginalName, originalName)
+            .replace(OriginalNameUpper, originalName.uppercase())
             .let { filename ->
                 val filenameExtension = filename.substringAfterLast('.', "")
                 val extensionInPattern = Extension.value in pattern ||
@@ -309,7 +319,18 @@ internal class AndroidFilenameCreator @Inject constructor(
                     else -> "$name.$extension"
                 }
             }
-            .clean()
+    }
+
+    private fun Uri.originalFilename(): String? {
+        val name = filename(context)
+        if (scheme != ContentResolver.SCHEME_CONTENT || authority == MediaStore.AUTHORITY) return name
+
+        // Digits in a shared filename can match another image's MediaStore ID.
+        val pathName = lastPathSegment?.substringAfterLast('/') ?: return name
+        if (pathName == name || '.' !in pathName) return name
+
+        return DocumentFile.fromSingleUri(context, UriReplacements.resolve(this))?.name
+            ?.takeIf { it == pathName } ?: name
     }
 
     private fun String.clean(): String = this
@@ -321,6 +342,7 @@ internal class AndroidFilenameCreator @Inject constructor(
         .replace("__", "_")
         .replace("_.", ".")
         .removePrefix("_")
+        .removeSuffix("_")
 
     override fun constructRandomFilename(
         extension: String,
