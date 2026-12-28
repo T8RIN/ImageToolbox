@@ -68,8 +68,6 @@ mlkitSubjectSegmentation = "16.0.0-beta1"
 imageToolboxLibs = "9.0.1"
 imageToolboxLiteRt = "1.2.0"
 imageToolboxOpenCv = "5.1.0"
-evaluator = "1.0.0"
-fadingEdges = "1.0.4"
 quickie = "1.19.1"
 tiffDecoder = "1.1.1"
 trickle = "2.2.2"
@@ -225,8 +223,6 @@ toolbox-rawCoder = { module = "com.github.T8RIN.ImageToolboxLibs:raw-coder", ver
 
 toolbox-liteRt = { module = "com.github.T8RIN:ImageToolboxLiteRT", version.ref = "imageToolboxLiteRt" }
 toolbox-openCv = { module = "com.github.T8RIN:ImageToolboxOpenCV", version.ref = "imageToolboxOpenCv" }
-evaluator = { module = "com.github.T8RIN:KotlinEvaluator", version.ref = "evaluator" }
-fadingEdges = { module = "com.github.t8rin:ComposeFadingEdges", version.ref = "fadingEdges" }
 quickie-bundled = { module = "com.github.T8RIN.QuickieExtended:quickie-bundled", version.ref = "quickie" }
 quickie-foss = { module = "com.github.T8RIN.QuickieExtended:quickie-foss", version.ref = "quickie" }
 tiffDecoder = { module = "com.github.T8RIN:TiffDecoder", version.ref = "tiffDecoder" }

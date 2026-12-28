@@ -180,6 +180,8 @@ include(":lib:androidwm")
 include(":lib:fast-noise")
 include(":lib:gif-converter")
 include(":lib:histogram")
+include(":lib:evaluator")
+include(":lib:fading-edges")
 
 include(":benchmark")
 include(":instrumentation-tests")

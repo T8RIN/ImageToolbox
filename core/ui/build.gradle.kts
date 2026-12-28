@@ -94,7 +94,7 @@ dependencies {
 
     api(libs.kotlinx.collections.immutable)
 
-    api(libs.fadingEdges)
+    api(projects.lib.fadingEdges)
     api(libs.scrollbar)
 
     implementation(libs.androidx.datastore.preferences)
@@ -123,7 +123,7 @@ dependencies {
     api(libs.capsule)
     api(libs.squircle.shape)
 
-    api(libs.evaluator)
+    api(projects.lib.evaluator)
 
     api(libs.flinger)
 }
