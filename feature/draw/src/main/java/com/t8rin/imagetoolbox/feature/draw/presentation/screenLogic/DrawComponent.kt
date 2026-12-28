@@ -56,6 +56,7 @@ import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.savable
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.HelperGridParams
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.TransparencyCheckerMode
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawBehavior
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawLineStyle
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawMode
@@ -199,6 +200,12 @@ class DrawComponent @AssistedInject internal constructor(
         initial = HelperGridParams()
     )
     val helperGridParams: HelperGridParams by _helperGridParams
+
+    private val _transparencyCheckerMode = fileController.savable(
+        scope = componentScope,
+        initial = TransparencyCheckerMode.Auto
+    )
+    val transparencyCheckerMode by _transparencyCheckerMode
 
     init {
         componentScope.launch {
@@ -576,6 +583,10 @@ class DrawComponent @AssistedInject internal constructor(
 
     fun updateHelperGridParams(params: HelperGridParams) {
         _helperGridParams.update { params }
+    }
+
+    fun updateTransparencyCheckerMode(mode: TransparencyCheckerMode) {
+        _transparencyCheckerMode.update { mode }
     }
 
     @AssistedFactory

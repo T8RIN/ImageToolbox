@@ -20,6 +20,8 @@ package com.t8rin.imagetoolbox.core.ui.widget.modifier
 import android.graphics.Matrix
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme.LocalMaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -43,6 +45,12 @@ import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.ui.theme.blend
+
+enum class TransparencyCheckerMode(val colorScheme: ColorScheme?) {
+    Dark(darkColorScheme(surface = Color.Black, surfaceTint = Color.White)),
+    Auto(null),
+    Light(lightColorScheme(surface = Color.White, surfaceTint = Color.Black))
+}
 
 fun Modifier.transparencyChecker(
     colorScheme: ColorScheme? = null,

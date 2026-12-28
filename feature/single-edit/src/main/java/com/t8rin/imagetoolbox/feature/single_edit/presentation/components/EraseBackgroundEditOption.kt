@@ -71,12 +71,14 @@ import com.t8rin.imagetoolbox.core.ui.widget.buttons.PanModeButton
 import com.t8rin.imagetoolbox.core.ui.widget.controls.UndoRedoButtons
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.HelperGridParamsSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.MagnifierEnabledSelector
+import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.TransparencyCheckerModeSelector
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedLoadingIndicator
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBar
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedTopAppBarType
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.HelperGridParams
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.TransparencyCheckerMode
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.other.BoxAnimatedVisibility
 import com.t8rin.imagetoolbox.core.ui.widget.other.DrawLockScreenOrientation
@@ -117,6 +119,8 @@ fun EraseBackgroundEditOption(
     autoBackgroundRemover: AutoBackgroundRemover<Bitmap>,
     helperGridParams: HelperGridParams,
     onUpdateHelperGridParams: (HelperGridParams) -> Unit,
+    transparencyCheckerMode: TransparencyCheckerMode,
+    onUpdateTransparencyCheckerMode: (TransparencyCheckerMode) -> Unit,
     autoErasedBitmap: Bitmap? = null,
     isErasing: Boolean = false,
     onAutoErase: ((BgModelType, Boolean) -> Unit)? = null,
@@ -321,6 +325,15 @@ fun EraseBackgroundEditOption(
                             top = 8.dp,
                         )
                     )
+                    TransparencyCheckerModeSelector(
+                        value = transparencyCheckerMode,
+                        onValueChange = onUpdateTransparencyCheckerMode,
+                        modifier = Modifier.padding(
+                            start = 16.dp,
+                            end = 16.dp,
+                            top = 8.dp,
+                        )
+                    )
                     MagnifierEnabledSelector(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -428,7 +441,8 @@ fun EraseBackgroundEditOption(
                         drawPathMode = drawPathMode,
                         originalImagePreviewAlpha = originalImagePreviewAlpha,
                         onErased = { erasedBitmap = it },
-                        helperGridParams = helperGridParams
+                        helperGridParams = helperGridParams,
+                        transparencyCheckerMode = transparencyCheckerMode
                     )
                 }
 

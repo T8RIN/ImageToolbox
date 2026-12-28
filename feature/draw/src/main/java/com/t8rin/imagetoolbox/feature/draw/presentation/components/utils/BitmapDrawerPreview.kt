@@ -32,6 +32,7 @@ import com.t8rin.imagetoolbox.core.ui.theme.outlineVariant
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.HelperGridParams
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.TransparencyCheckerMode
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.drawHelperGrid
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.transparencyChecker
 
@@ -45,6 +46,7 @@ fun BoxScope.BitmapDrawerPreview(
     onUpdateDrawDownPosition: (Offset) -> Unit,
     drawEnabled: Boolean,
     helperGridParams: HelperGridParams,
+    transparencyCheckerMode: TransparencyCheckerMode,
     drawBitmapBorder: Boolean,
     beforeHelperGridModifier: Modifier = Modifier,
 ) {
@@ -61,7 +63,7 @@ fun BoxScope.BitmapDrawerPreview(
                 enabled = drawEnabled
             )
             .clip(ShapeDefaults.extremeSmall)
-            .transparencyChecker()
+            .transparencyChecker(colorScheme = transparencyCheckerMode.colorScheme)
             .then(beforeHelperGridModifier)
             .drawHelperGrid(helperGridParams)
             .then(

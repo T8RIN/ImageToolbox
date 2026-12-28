@@ -54,6 +54,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.BackgroundColorS
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.HelperGridParamsSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.ImageFormatSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.MagnifierEnabledSelector
+import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.TransparencyCheckerModeSelector
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.saver.ColorSaver
@@ -309,6 +310,10 @@ internal fun DrawContentControls(
             value = component.helperGridParams,
             onValueChange = component::updateHelperGridParams,
             modifier = Modifier.fillMaxWidth()
+        )
+        TransparencyCheckerModeSelector(
+            value = component.transparencyCheckerMode,
+            onValueChange = component::updateTransparencyCheckerMode
         )
         MagnifierEnabledSelector(
             modifier = Modifier.fillMaxWidth(),
