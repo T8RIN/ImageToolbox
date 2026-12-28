@@ -20,49 +20,53 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:pathData="M0 28Q16 39 22 35Q31 42 34 35Q45 33 38 23Q41 19 51 17L17 0Z"
+        android:pathData="M0 28L17 0L51 17q-10 2-13 6q3.37 4.82 2.57 7.78c-.73 .85-1.46 1.76-2.19 2.72Q36.75 34.5 34 35q-1.03 2.41-2.78 3.16q-2.24 .96-5.66-.82Q29.84 32.74 36 30q-9.45 0-13.54 5.35L22 35q-6 4-22-7Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.11" />
+        android:fillAlpha="0.164" />
     <path
-        android:pathData="M0 88Q11 66 26 73Q28 65 38 70Q43 70 42 79Q53 78 53 85Q63 72 71 76Q70 64 80 65Q88 53 101 60V108H0Z"
+        android:pathData="M51.94 81.42c-2.13-.53-4.5-1.36-7.11-2.54q5.22 .06 7.11 2.54Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.16" />
+        android:fillAlpha="0.222" />
     <path
-        android:pathData="M43 9C60 17 84 8 88 22Q72 24 78 34Q89 35 91 43L101 49L107 3Z"
+        android:pathData="M0 88Q10.45 67.1 24.51 72.37Q18.84 71.79 14 73q9 0 29 9q5.64 2.03 10 2.99L53 85l.01-.01q10.41 2.3 13.59-1.49Q68 81.84 68 79q-.31-2.51-1.22-3.93Q68.96 74.98 71 76q-.58-6.91 2.5-9.51q1.18-1 2.9-1.36Q76.92 68.34 79 70q4.67-9.34 12.84-12.58Q96.06 57.34 101 60l0 48L0 108ZM67 91q16.32-7.1 17.54-16.21Q85.03 71.07 83 67c1.09 8.19-4.37 11.61-9.23 14.65C69.72 84.19 66.09 86.46 67 91ZM26 87q6-3 17-1q-10-7-17 1ZM42.12 77.59q-8.66-3.96-16-5.02q.77-2.68 2.53-3.76Q31.78 66.89 38 70q1.28 0 2.17 .59q2.29 1.53 1.95 7ZM32 71.2q-.33 0-.57 .23q-.23 .24-.23 .57q0 .33 .23 .57q.24 .23 .57 .23q3.81 0 7.64 1.92q.3 .14 .61 .04q.32-.11 .47-.4q.14-.3 .04-.61q-.11-.32-.4-.47Q36.19 71.2 32 71.2ZM62.51 76.24c.52 .29 1.03 .84 1.49 1.76c.65 2.59-2.48 4.76-8.58 4.07q3.69-4.13 7.09-5.83Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.17" />
+        android:fillAlpha="0.222" />
+    <path
+        android:pathData="M43 9l64-6l-3.66 28.03c-11.22-2.14-17.06-1.58-22.09 3.46Q79.74 34.16 78 34q-2.32-3.87-1.35-6.54Q78.19 23.23 88 22c-2.32-8.12-11.36-8.5-21.86-8.95C58.53 12.72 50.15 12.36 43 9ZM95.81 41.78q.32 .08 .6-.09q.29-.17 .37-.5q.08-.32-.09-.6q-.17-.29-.5-.37q-3.54-.88-6.54-.46q-.8-1.27-1.95-2.28q5.17-2.89 14.96-1.17L101 49L91 43q-.22-.9-.56-1.71q2.47-.24 5.37 .49Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.234" />
     <path
         android:pathData="M0 49C18 49 29 46 38 34C44 26 50 21 57 25C63 29 56 36 51 31C56 33 58 29 55 28C48 25 43 33 40 36C26 51 21 55 0 55Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.35" />
+        android:fillAlpha="0.445" />
     <path
         android:pathData="M16 64C24 63 32 56 30 51C36 57 26 67 13 68Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.37" />
+        android:fillAlpha="0.46" />
     <path
         android:pathData="M22 36Q26 30 36 30Q27 34 22 42Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.27" />
+        android:fillAlpha="0.351" />
     <path
         android:pathData="M79 70Q74 66 78 53C80 44 89 45 93 50Q86 46 83 51Q79 56 80 62Q88 57 93 57Q84 60 79 70Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.33" />
+        android:fillAlpha="0.421" />
     <path
         android:pathData="M108 32C90 28 84 29 77 40C76 24 66 25 64 32C68 29 73 31 74 37Q76 53 84 41Q89 33 106 37Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.39" />
+        android:fillAlpha="0.46" />
     <path
         android:pathData="M14 73Q26 70 43 78C57 85 65 82 64 78C62 74 59 77 59 78Q57 77 60 74Q67 71 68 79Q68 91 43 82Q23 73 14 73Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.37" />
+        android:fillAlpha="0.46" />
     <path
         android:pathData="M26 87Q33 79 43 86Q32 84 26 87ZM67 91C65 81 85 82 83 67Q90 81 67 91Z"
         android:fillColor="@color/onPrimary"
-        android:fillAlpha="0.28" />
+        android:fillAlpha="0.363" />
     <path
         android:pathData="M8 60C20 59 24 58 26 55M52 20Q65 18 67 25M96 41Q88 39 83 44M32 72Q36 72 40 74"
         android:strokeColor="@color/onPrimary"
-        android:strokeAlpha="0.31"
+        android:strokeAlpha="0.398"
         android:strokeWidth="1.6"
         android:strokeLineJoin="round"
         android:strokeLineCap="round" />

@@ -1,0 +1,101 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0 0H108V108H0Z"
+        android:fillColor="@color/it_fluted_glass_background" />
+    <path
+        android:pathData="M34 39a42 42 0 1 1 84 0a42 42 0 1 1 -84 0Z"
+        android:fillColor="#D7E5E2" />
+    <path
+        android:pathData="M-2 46Q30 20 46 68T111 48V111H-2Z"
+        android:fillColor="#8DAFB2" />
+    <path
+        android:pathData="M0 0h8v108h-8Z"
+        android:fillColor="@color/it_fluted_glass_gradient_2" />
+    <path
+        android:pathData="M8 0h8v108h-8Z"
+        android:fillColor="@color/it_fluted_glass_gradient_3" />
+    <path
+        android:pathData="M16 0h8v108h-8Z"
+        android:fillColor="@color/it_fluted_glass_gradient_4" />
+    <path
+        android:pathData="M24 0h8v108h-8Z"
+        android:fillColor="@color/it_fluted_glass_gradient_5" />
+    <path
+        android:pathData="M32 0h8v108h-8Z"
+        android:fillColor="@color/it_fluted_glass_gradient_6" />
+    <path
+        android:pathData="M40 0h8v108h-8Z"
+        android:fillColor="@color/it_fluted_glass_gradient_7" />
+    <path
+        android:pathData="M48 0h8v108h-8Z"
+        android:fillColor="@color/it_fluted_glass_gradient_8" />
+    <path
+        android:pathData="M56 0h8v108h-8Z"
+        android:fillColor="@color/it_fluted_glass_gradient_9" />
+    <path
+        android:pathData="M64 0h8v108h-8Z"
+        android:fillColor="@color/it_fluted_glass_gradient_10" />
+    <path
+        android:pathData="M72 0h8v108h-8Z"
+        android:fillColor="@color/it_fluted_glass_gradient_11" />
+    <path
+        android:pathData="M80 0h8v108h-8Z"
+        android:fillColor="@color/it_fluted_glass_gradient_12" />
+    <path
+        android:pathData="M88 0h8v108h-8Z"
+        android:fillColor="@color/it_fluted_glass_gradient_13" />
+    <path
+        android:pathData="M96 0h8v108h-8Z"
+        android:fillColor="@color/it_fluted_glass_gradient_14" />
+    <path
+        android:pathData="M104 0h8v108h-8Z"
+        android:fillColor="@color/it_fluted_glass_gradient_15" />
+    <path
+        android:pathData="M1 0V108M9 0V108M17 0V108M25 0V108M33 0V108M41 0V108M49 0V108M57 0V108M65 0V108M73 0V108M81 0V108M89 0V108M97 0V108M105 0V108"
+        android:strokeColor="#79F1F7EF"
+        android:strokeWidth="0.85"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M7 0V108M15 0V108M23 0V108M31 0V108M39 0V108M47 0V108M55 0V108M63 0V108M71 0V108M79 0V108M87 0V108M95 0V108M103 0V108M111 0V108"
+        android:strokeColor="#8273929A"
+        android:strokeWidth="1.1"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="#243F44"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="#243F44"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="#243F44"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>

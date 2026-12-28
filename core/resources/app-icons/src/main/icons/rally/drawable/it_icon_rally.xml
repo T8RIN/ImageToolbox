@@ -50,10 +50,10 @@
         android:pathData="M13 54a41 41 0 1 1 82 0a41 41 0 1 1 -82 0Z"
         android:fillColor="@color/it_rally_gradient_2" />
     <path
-        android:pathData="M-2 104L19 86L111 58L111 64L19 92Z"
+        android:pathData="M-2 104L19 86l31.21-9.5L61 76.5q8.77 0 11.13-6.67L111 58l0 6L19 92Z"
         android:fillColor="#EC3639" />
     <path
-        android:pathData="M-2 97L19 79L111 52L111 54L19 82Z"
+        android:pathData="M-2 97L19 79l16.76-4.92q1.44 1.17 3.42 1.78L19 82ZM72.95 65.58Q73 64.82 73 64l0-.85L111 52l0 2L72.95 65.58Z"
         android:fillColor="#DBFE51" />
     <group
         android:scaleX="0.8"

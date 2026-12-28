@@ -1,0 +1,68 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0 0H108V108H0Z"
+        android:fillColor="@color/it_deckle_background" />
+    <path
+        android:pathData="M-2 70L16 70L20 74L27 75L32 77L36 76L49 81L55 79L58 80L67 75L71 76L78 68L81 69L82 66L93 66L109 51V109H-2Z"
+        android:fillColor="#CED6D6" />
+    <path
+        android:pathData="M-2 60L8 58L11 60L15 59L23 46L22 44L26 40L28 39L30 33L32 34L38 32L41 27L50 27L53 25L61 28L63 26L67 25L69 22L79 17L82 18L105 5V-2H-2Z"
+        android:fillColor="#FFFCF7" />
+    <path
+        android:pathData="M-2 56L13 56L20 45L22 45L25 40L26 40L30 32L35 32L44 26L50 25L57 26L60 25L62 26L63 24L70 22L73 19L79 16L82 15L84 17L105 3V-2H-2Z"
+        android:fillColor="#96ACB3" />
+    <path
+        android:pathData="M-2 32L10 31L12 36L20 36L24 32L29 31L37 25L48 21L55 20L64 13L70 12L73 5L76 -3H-2Z"
+        android:fillColor="#778E9B" />
+    <path
+        android:pathData="M-1 68L11 65L13 66L24 59L25 60L29 57L30 70L33 72L36 80L46 84L51 84L55 83L60 84L72 81L77 79L83 73L86 73L106 53L110 110H-1Z"
+        android:fillColor="#FBF8EF" />
+    <path
+        android:pathData="M-2 72L10 67L14 67L21 63L23 63L28 61L29 70L32 74L35 81L46 85L51 85L55 84L58 85L74 82L81 78L84 74L87 74L108 57V108H-2Z"
+        android:fillColor="#B69380" />
+    <path
+        android:pathData="M-3 85L8 82L19 85L21 84L31 86L34 89L39 90L45 89L51 91L64 83L65 84L69 82L72 78L81 75L86 68L90 68L109 55V109H-3Z"
+        android:fillColor="#8599A2" />
+    <path
+        android:pathData="M47 32l1 .2M52 29l3 .7M28 50l-1 2M56 78l3 -.4M34 71l-1 -2M79 58l.8 2M76 51l2 1M39 75l3 1M66 27l2 1"
+        android:strokeColor="#C0B4A3"
+        android:strokeWidth="0.75"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="#354759"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="#354759"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="#354759"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>
