@@ -768,7 +768,7 @@
     <string name="neutral">Neutral</string>
     <string name="vibrant">Masigla</string>
     <string name="expressive">Nagpapahayag</string>
-    <string name="rainbow">bahaghari</string>
+    <string name="rainbow">Bahaghari</string>
     <string name="fruit_salad">Fruit salad</string>
     <string name="fidelity">Katapatan</string>
     <string name="content">Nilalaman</string>
@@ -1333,7 +1333,7 @@
     <string name="save_empty_lut_sub">Una, gamitin ang iyong paboritong application sa pag-edit ng larawan upang maglapat ng filter sa neutral na LUT na maaari mong makuha dito. Para gumana ito ng maayos, hindi dapat nakadepende ang bawat kulay ng pixel sa iba pang mga pixel (hal. hindi gagana ang blur). Kapag handa na, gamitin ang iyong bagong LUT na imahe bilang input para sa 512*512 LUT filter</string>
     <string name="pop_art">Pop Art</string>
     <string name="celluloid">Celluloid</string>
-    <string name="coffee">kape</string>
+    <string name="coffee">Kape</string>
     <string name="golden_forest">Gintong Kagubatan</string>
     <string name="greenish">Maberde</string>
     <string name="retro_yellow">Retro Yellow</string>
@@ -2254,7 +2254,7 @@
     <string name="tracking">Pagsubaybay</string>
     <string name="luma_smear">Luma smear</string>
     <string name="ringing">Nagri-ring</string>
-    <string name="snow">niyebe</string>
+    <string name="snow">Niyebe</string>
     <string name="ntsc_use_field">Gamitin ang field</string>
     <string name="ntsc_filter_type">Uri ng filter</string>
     <string name="ntsc_input_luma_filter">Ipasok ang luma filter</string>
@@ -4154,7 +4154,7 @@
     <string name="gmic_filter_poincare_disk">Poincare Disk</string>
     <string name="gmic_filter_pop_shadows">Mga Pop Shadow</string>
     <string name="gmic_filter_poster_edges">Mga Gilid ng Poster</string>
-    <string name="gmic_filter_puzzle">Palaisipan</string>
+    <string name="gmic_filter_puzzle">Jigsaw puzzle</string>
     <string name="gmic_filter_quadtree">Quadtree</string>
     <string name="gmic_filter_rain_and_snow">Ulan At Niyebe</string>
     <string name="gmic_filter_random_color_array">Random Color Array</string>
@@ -5303,7 +5303,7 @@
     <string name="fractal_quaternion_z">Quaternion Z</string>
     <string name="fractal_quaternion_w">Quaternion W</string>
     <string name="fractal_palette_classic">Classic</string>
-    <string name="fractal_palette_fire">Sunog</string>
+    <string name="fractal_palette_fire">Apoy</string>
     <string name="fractal_palette_ocean">Karagatan</string>
     <string name="fractal_palette_viridis">Viridis</string>
     <string name="fractal_palette_magma">Magma</string>
@@ -5312,7 +5312,7 @@
     <string name="fractal_palette_turbo">Turbo</string>
     <string name="fractal_palette_twilight">takipsilim</string>
     <string name="fractal_palette_ice">yelo</string>
-    <string name="fractal_palette_forest">kagubatan</string>
+    <string name="fractal_palette_forest">Kagubatan</string>
     <string name="fractal_palette_neon">Neon</string>
     <string name="fractal_palette_cividis">Mga mamamayan</string>
     <string name="fractal_palette_cubehelix">Cubehelix</string>
@@ -5675,7 +5675,7 @@
     <string name="gallery_category_sports">Palakasan</string>
     <string name="gallery_category_events">Mga kaganapan</string>
     <string name="gallery_category_night">Gabi</string>
-    <string name="gallery_category_beach">dalampasigan</string>
+    <string name="gallery_category_beach">Dalampasigan</string>
     <string name="gallery_category_mountains">Mga bundok</string>
     <string name="gallery_category_sunset">Paglubog ng araw</string>
     <string name="gallery_search_auto">Semantic na paghahanap ng larawan</string>
@@ -10983,4 +10983,13 @@
     <string name="app_icon_quasar">Quasar</string>
     <string name="app_icon_vortex">Ipo-ipo</string>
     <string name="app_icon_portal">Portal</string>
+    <string name="app_icon_cat">Pusa</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Dragon</string>
+    <string name="app_icon_poker">Poker</string>
+    <string name="app_icon_piano">Piano</string>
+    <string name="app_icon_treasure">Kayamanan</string>
+    <string name="app_icon_dino">Dinosauro</string>
+    <string name="app_icon_popcorn">Popcorn</string>
 </resources>

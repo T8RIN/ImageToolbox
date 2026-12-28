@@ -3594,7 +3594,7 @@
     <string name="texture_folds">nếp gấp</string>
     <string name="texture_feathering">Lông vũ</string>
     <string name="texture_ink_balance">Cân bằng mực</string>
-    <string name="texture_spectrum">quang phổ</string>
+    <string name="texture_spectrum">Quang phổ</string>
     <string name="texture_crinkles">nếp nhăn</string>
     <string name="texture_diffraction">Nhiễu xạ</string>
     <string name="texture_arms">vũ khí</string>
@@ -4153,7 +4153,7 @@
     <string name="gmic_filter_poincare_disk">Đĩa Poincare</string>
     <string name="gmic_filter_pop_shadows">Bóng tối</string>
     <string name="gmic_filter_poster_edges">Các cạnh của áp phích</string>
-    <string name="gmic_filter_puzzle">Câu đố</string>
+    <string name="gmic_filter_puzzle">Ghép hình</string>
     <string name="gmic_filter_quadtree">phần tư</string>
     <string name="gmic_filter_rain_and_snow">Mưa Và Tuyết</string>
     <string name="gmic_filter_random_color_array">Mảng màu ngẫu nhiên</string>
@@ -9964,14 +9964,14 @@
     <string name="collage_transition_torn_paper">Giấy rách</string>
     <string name="collage_transition_light_leak">Rò rỉ ánh sáng</string>
     <string name="collage_transition_comic">truyện tranh</string>
-    <string name="collage_transition_hearts">trái tim</string>
+    <string name="collage_transition_hearts">Trái tim</string>
     <string name="collage_transition_butterflies">bướm</string>
     <string name="collage_transition_dissolve">hòa tan</string>
     <string name="collage_transition_blinds">Rèm</string>
     <string name="collage_transition_brush">Nét cọ</string>
     <string name="collage_global_transition">Sử dụng chuyển tiếp ảnh ghép</string>
     <string name="collage_transition_chevron">Chevron</string>
-    <string name="collage_transition_bubbles">bong bóng</string>
+    <string name="collage_transition_bubbles">Bong bóng</string>
     <string name="collage_transition_pinwheel">Chong chóng</string>
     <string name="collage_transition_pixels">Khối pixel</string>
     <string name="collage_transition_scales">vảy cá</string>
@@ -10982,4 +10982,13 @@
     <string name="app_icon_quasar">Chuẩn tinh</string>
     <string name="app_icon_vortex">Vòng xoáy</string>
     <string name="app_icon_portal">Cổng dịch chuyển</string>
+    <string name="app_icon_cat">Mèo</string>
+    <string name="app_icon_radar">Ra đa</string>
+    <string name="app_icon_ramen">Mì ramen</string>
+    <string name="app_icon_dragon">Rồng</string>
+    <string name="app_icon_poker">Xì phé</string>
+    <string name="app_icon_piano">Đàn piano</string>
+    <string name="app_icon_treasure">Kho báu</string>
+    <string name="app_icon_dino">Khủng long</string>
+    <string name="app_icon_popcorn">Bỏng ngô</string>
 </resources>

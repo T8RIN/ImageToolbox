@@ -9973,7 +9973,7 @@
     <string name="collage_transition_torn_paper">papel rasgado</string>
     <string name="collage_transition_light_leak">fuga de luz</string>
     <string name="collage_transition_comic">Cómic</string>
-    <string name="collage_transition_hearts">Copas</string>
+    <string name="collage_transition_hearts">Corazones</string>
     <string name="collage_transition_butterflies">mariposas</string>
     <string name="collage_transition_dissolve">Disolver</string>
     <string name="collage_transition_blinds">Persianas</string>
@@ -10982,4 +10982,13 @@
     <string name="app_icon_quasar">Cuásar</string>
     <string name="app_icon_vortex">Vórtice</string>
     <string name="app_icon_portal">Portal</string>
+    <string name="app_icon_cat">Gato</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Dragón</string>
+    <string name="app_icon_poker">Póker</string>
+    <string name="app_icon_piano">Piano</string>
+    <string name="app_icon_treasure">Tesoro</string>
+    <string name="app_icon_dino">Dinosaurio</string>
+    <string name="app_icon_popcorn">Palomitas</string>
 </resources>

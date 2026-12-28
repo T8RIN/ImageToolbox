@@ -4154,7 +4154,7 @@
     <string name="gmic_filter_poincare_disk">பாயின்கேர் வட்டு</string>
     <string name="gmic_filter_pop_shadows">பாப் நிழல்கள்</string>
     <string name="gmic_filter_poster_edges">சுவரொட்டி முனைகள்</string>
-    <string name="gmic_filter_puzzle">புதிர்</string>
+    <string name="gmic_filter_puzzle">ஜிக்சா புதிர்</string>
     <string name="gmic_filter_quadtree">நாற்கர மரம்</string>
     <string name="gmic_filter_rain_and_snow">மழை மற்றும் பனி</string>
     <string name="gmic_filter_random_color_array">சீரற்ற வண்ண வரிசை</string>
@@ -10983,4 +10983,13 @@
     <string name="app_icon_quasar">குவாசர்</string>
     <string name="app_icon_vortex">சுழல்</string>
     <string name="app_icon_portal">போர்டல்</string>
+    <string name="app_icon_cat">பூனை</string>
+    <string name="app_icon_radar">ரேடார்</string>
+    <string name="app_icon_ramen">ராமென்</string>
+    <string name="app_icon_dragon">டிராகன்</string>
+    <string name="app_icon_poker">போக்கர்</string>
+    <string name="app_icon_piano">பியானோ</string>
+    <string name="app_icon_treasure">புதையல்</string>
+    <string name="app_icon_dino">டைனோசர்</string>
+    <string name="app_icon_popcorn">பாப்கார்ன்</string>
 </resources>

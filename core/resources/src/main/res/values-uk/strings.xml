@@ -2254,7 +2254,7 @@
     <string name="tracking">Відстеження</string>
     <string name="luma_smear">Мазок Luma</string>
     <string name="ringing">Дзвінок</string>
-    <string name="snow">сніг</string>
+    <string name="snow">Сніг</string>
     <string name="ntsc_use_field">Використання поля</string>
     <string name="ntsc_filter_type">Тип фільтра</string>
     <string name="ntsc_input_luma_filter">Вхідний фільтр яскравості</string>
@@ -4142,7 +4142,7 @@
     <string name="gmic_filter_poincare_disk">Диск Пуанкаре</string>
     <string name="gmic_filter_pop_shadows">Поп тіні</string>
     <string name="gmic_filter_poster_edges">Краї плакатів</string>
-    <string name="gmic_filter_puzzle">Головоломка</string>
+    <string name="gmic_filter_puzzle">Пазл</string>
     <string name="gmic_filter_quadtree">Quadtree</string>
     <string name="gmic_filter_rain_and_snow">Дощ і сніг</string>
     <string name="gmic_filter_random_color_array">Випадковий колірний масив</string>
@@ -10983,4 +10983,13 @@
     <string name="app_icon_quasar">Квазар</string>
     <string name="app_icon_vortex">Вихор</string>
     <string name="app_icon_portal">Портал</string>
+    <string name="app_icon_cat">Кіт</string>
+    <string name="app_icon_radar">Радар</string>
+    <string name="app_icon_ramen">Рамен</string>
+    <string name="app_icon_dragon">Дракон</string>
+    <string name="app_icon_poker">Покер</string>
+    <string name="app_icon_piano">Фортепіано</string>
+    <string name="app_icon_treasure">Скарб</string>
+    <string name="app_icon_dino">Динозавр</string>
+    <string name="app_icon_popcorn">Попкорн</string>
 </resources>

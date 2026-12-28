@@ -2255,7 +2255,7 @@
     <string name="tracking">Monitoraggio</string>
     <string name="luma_smear">Striscio di luminanza</string>
     <string name="ringing">Squillo</string>
-    <string name="snow">Nevicare</string>
+    <string name="snow">Neve</string>
     <string name="ntsc_use_field">Usa il campo</string>
     <string name="ntsc_filter_type">Tipo di filtro</string>
     <string name="ntsc_input_luma_filter">Filtro luminanza in ingresso</string>
@@ -10984,4 +10984,13 @@
     <string name="app_icon_quasar">Quasar</string>
     <string name="app_icon_vortex">Vortice</string>
     <string name="app_icon_portal">Portale</string>
+    <string name="app_icon_cat">Gatto</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Drago</string>
+    <string name="app_icon_poker">Poker</string>
+    <string name="app_icon_piano">Pianoforte</string>
+    <string name="app_icon_treasure">Tesoro</string>
+    <string name="app_icon_dino">Dinosauro</string>
+    <string name="app_icon_popcorn">Popcorn</string>
 </resources>

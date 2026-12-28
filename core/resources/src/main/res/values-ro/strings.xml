@@ -9973,7 +9973,7 @@
     <string name="collage_transition_brush">Mișcări de perie</string>
     <string name="collage_global_transition">Utilizați tranziția colajului</string>
     <string name="collage_transition_chevron">Chevron</string>
-    <string name="collage_transition_bubbles">Bulele</string>
+    <string name="collage_transition_bubbles">Bule</string>
     <string name="collage_transition_pinwheel">Pinwheel</string>
     <string name="collage_transition_pixels">Blocuri de pixeli</string>
     <string name="collage_transition_scales">Solzi de pește</string>
@@ -10984,4 +10984,13 @@
     <string name="app_icon_quasar">Quasar</string>
     <string name="app_icon_vortex">Vortex</string>
     <string name="app_icon_portal">Portal</string>
+    <string name="app_icon_cat">Pisică</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Dragon</string>
+    <string name="app_icon_poker">Poker</string>
+    <string name="app_icon_piano">Pian</string>
+    <string name="app_icon_treasure">Comoară</string>
+    <string name="app_icon_dino">Dinozaur</string>
+    <string name="app_icon_popcorn">Popcorn</string>
 </resources>

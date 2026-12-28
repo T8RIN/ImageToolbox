@@ -5314,7 +5314,7 @@
     <string name="fractal_quaternion_z">Квартернион З</string>
     <string name="fractal_quaternion_w">Квартернион В</string>
     <string name="fractal_palette_classic">Классикалық</string>
-    <string name="fractal_palette_fire">Өрт</string>
+    <string name="fractal_palette_fire">От</string>
     <string name="fractal_palette_ocean">Мұхит</string>
     <string name="fractal_palette_viridis">Виридис</string>
     <string name="fractal_palette_magma">Магма</string>
@@ -10009,7 +10009,7 @@
     <string name="collage_transition_torn_paper">Жыртылған қағаз</string>
     <string name="collage_transition_light_leak">Жарық ағып кету</string>
     <string name="collage_transition_comic">Комикс</string>
-    <string name="collage_transition_hearts">Жүрек</string>
+    <string name="collage_transition_hearts">Жүректер</string>
     <string name="collage_transition_butterflies">Көбелектер</string>
     <string name="collage_transition_dissolve">Ерітіңіз</string>
     <string name="collage_transition_blinds">Жалюзи</string>
@@ -10983,4 +10983,13 @@
     <string name="app_icon_quasar">Квазар</string>
     <string name="app_icon_vortex">Құйын</string>
     <string name="app_icon_portal">Портал</string>
+    <string name="app_icon_cat">Мысық</string>
+    <string name="app_icon_radar">Радар</string>
+    <string name="app_icon_ramen">Рамен</string>
+    <string name="app_icon_dragon">Айдаһар</string>
+    <string name="app_icon_poker">Покер</string>
+    <string name="app_icon_piano">Фортепиано</string>
+    <string name="app_icon_treasure">Қазына</string>
+    <string name="app_icon_dino">Динозавр</string>
+    <string name="app_icon_popcorn">Попкорн</string>
 </resources>

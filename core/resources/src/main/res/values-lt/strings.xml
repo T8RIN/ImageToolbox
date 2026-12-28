@@ -10983,4 +10983,13 @@
     <string name="app_icon_quasar">Kvazaras</string>
     <string name="app_icon_vortex">Sūkurys</string>
     <string name="app_icon_portal">Portalas</string>
+    <string name="app_icon_cat">Katė</string>
+    <string name="app_icon_radar">Radaras</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Drakonas</string>
+    <string name="app_icon_poker">Pokeris</string>
+    <string name="app_icon_piano">Pianinas</string>
+    <string name="app_icon_treasure">Lobis</string>
+    <string name="app_icon_dino">Dinozauras</string>
+    <string name="app_icon_popcorn">Spragėsiai</string>
 </resources>

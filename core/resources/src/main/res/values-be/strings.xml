@@ -4156,7 +4156,7 @@
     <string name="gmic_filter_poincare_disk">Дыск пуанкаре</string>
     <string name="gmic_filter_pop_shadows">Поп-цені</string>
     <string name="gmic_filter_poster_edges">Краі плаката</string>
-    <string name="gmic_filter_puzzle">Галаваломка</string>
+    <string name="gmic_filter_puzzle">Пазл</string>
     <string name="gmic_filter_quadtree">Quadtree</string>
     <string name="gmic_filter_rain_and_snow">Дождж і снег</string>
     <string name="gmic_filter_random_color_array">Выпадковы каляровы масіў</string>
@@ -9967,7 +9967,7 @@
     <string name="collage_transition_torn_paper">Ірваная папера</string>
     <string name="collage_transition_light_leak">Уцечка святла</string>
     <string name="collage_transition_comic">Камічны</string>
-    <string name="collage_transition_hearts">Сэрца</string>
+    <string name="collage_transition_hearts">Сэрцайкі</string>
     <string name="collage_transition_butterflies">Матылі</string>
     <string name="collage_transition_dissolve">Растварыць</string>
     <string name="collage_transition_blinds">Жалюзі</string>
@@ -10985,4 +10985,13 @@
     <string name="app_icon_quasar">Квазар</string>
     <string name="app_icon_vortex">Віхор</string>
     <string name="app_icon_portal">Партал</string>
+    <string name="app_icon_cat">Кот</string>
+    <string name="app_icon_radar">Радар</string>
+    <string name="app_icon_ramen">Рамэн</string>
+    <string name="app_icon_dragon">Цмок</string>
+    <string name="app_icon_poker">Покер</string>
+    <string name="app_icon_piano">Фартэпіяна</string>
+    <string name="app_icon_treasure">Скарб</string>
+    <string name="app_icon_dino">Дыназаўр</string>
+    <string name="app_icon_popcorn">Папкорн</string>
 </resources>

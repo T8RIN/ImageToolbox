@@ -4154,7 +4154,7 @@
     <string name="gmic_filter_poincare_disk">Poincare disk</string>
     <string name="gmic_filter_pop_shadows">Pop skygger</string>
     <string name="gmic_filter_poster_edges">Plakat Kanter</string>
-    <string name="gmic_filter_puzzle">Gåde</string>
+    <string name="gmic_filter_puzzle">Puslespil</string>
     <string name="gmic_filter_quadtree">Quadtree</string>
     <string name="gmic_filter_rain_and_snow">Regn Og Sne</string>
     <string name="gmic_filter_random_color_array">Tilfældig farvearray</string>
@@ -5303,7 +5303,7 @@
     <string name="fractal_quaternion_z">Kvaternion Z</string>
     <string name="fractal_quaternion_w">Kvaternion W</string>
     <string name="fractal_palette_classic">Klassisk</string>
-    <string name="fractal_palette_fire">Brand</string>
+    <string name="fractal_palette_fire">Ild</string>
     <string name="fractal_palette_ocean">Ocean</string>
     <string name="fractal_palette_viridis">Viridis</string>
     <string name="fractal_palette_magma">Magma</string>
@@ -10983,4 +10983,13 @@
     <string name="app_icon_quasar">Quasar</string>
     <string name="app_icon_vortex">Hvirvel</string>
     <string name="app_icon_portal">Portal</string>
+    <string name="app_icon_cat">Kat</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Ilddrage</string>
+    <string name="app_icon_poker">Poker</string>
+    <string name="app_icon_piano">Klaver</string>
+    <string name="app_icon_treasure">Skat</string>
+    <string name="app_icon_dino">Dinosaur</string>
+    <string name="app_icon_popcorn">Popcorn</string>
 </resources>

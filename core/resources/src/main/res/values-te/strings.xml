@@ -10983,4 +10983,13 @@
     <string name="app_icon_quasar">క్వాసర్</string>
     <string name="app_icon_vortex">సుడిగుండం</string>
     <string name="app_icon_portal">పోర్టల్</string>
+    <string name="app_icon_cat">పిల్లి</string>
+    <string name="app_icon_radar">రాడార్</string>
+    <string name="app_icon_ramen">రామెన్</string>
+    <string name="app_icon_dragon">డ్రాగన్</string>
+    <string name="app_icon_poker">పోకర్</string>
+    <string name="app_icon_piano">పియానో</string>
+    <string name="app_icon_treasure">నిధి</string>
+    <string name="app_icon_dino">డైనోసార్</string>
+    <string name="app_icon_popcorn">పాప్ కార్న్</string>
 </resources>

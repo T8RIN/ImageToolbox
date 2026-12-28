@@ -1,0 +1,72 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group
+        android:translateX="-18"
+        android:translateY="-18">
+        <path
+            android:pathData="M18 54a36 36 0 1 1 72 0a36 36 0 1 1 -72 0Z"
+            android:fillColor="@color/it_piano_background" />
+        <path
+            android:pathData="M88.7 63.61C84.5 78.83 70.55 90 54 90c-13.16 0-24.67-7.06-30.95-17.6q36.49 6.96 65.65-8.79Z"
+            android:fillColor="#99152F" />
+        <path
+            android:pathData="M51 76l7.45 0l0 13.73C56.99 89.91 55.51 90 54 90c-1.01 0-2.01-.04-3-.12ZM43 76l7.45 0l0 13.83c-2.57-.25-5.07-.78-7.45-1.54ZM59 76l7.45 0l0 11.79c-2.38 .87-4.87 1.51-7.45 1.87ZM35 76l7.45 0l0 12.11c-2.63-.89-5.13-2.08-7.45-3.53ZM67 76l7.45 0l0 7.63c-2.3 1.59-4.8 2.92-7.45 3.95ZM27 76l7.45 0l0 8.23c-2.77-1.79-5.28-3.95-7.45-6.42ZM75 76l7.45 0l0 .06c-2.12 2.74-4.64 5.16-7.45 7.18ZM26.45 77.17c-.32-.38-.64-.77-.95-1.17l.95 0l0 1.17Z"
+            android:fillColor="#FFFBE3" />
+        <path
+            android:pathData="M40.6 76l4.6 0l0 7.35l-4.6 0ZM48.6 76l4.6 0l0 7.35l-4.6 0ZM64.6 76l4.6 0l0 7.35l-4.6 0ZM32.6 76l4.6 0l0 7.35l-4.05 0c-.19-.13-.37-.26-.55-.4ZM72.6 76l4.6 0l0 5.53c-.76 .64-1.54 1.24-2.35 1.82l-2.25 0Z"
+            android:fillColor="#1A1630" />
+        <path
+            android:pathData="M26 76.62c-.33-.4-.66-.82-.97-1.24l57.94 0c-.31 .42-.64 .84-.97 1.24l-56 0Z"
+            android:fillColor="#C74D42" />
+        <path
+            android:pathData="M19.26 44.52c.09-.33 .18-.65 .28-.97Q45.69 40.7 59.71 29.63l.03-.02q6.62-4.32 13.41-6.1c.36 .23 .73 .47 1.08 .71q-7.07 1.67-13.96 6.16Q45.94 41.68 19.26 44.52ZM20.58 40.59c.13-.33 .27-.66 .42-.99q23.61-2.99 37.7-14.96l.03-.02q3.78-2.71 7.79-4.38c.43 .16 .86 .32 1.28 .5q-4.39 1.69-8.51 4.63Q44.84 37.65 20.58 40.59ZM62.1 18.91q-3.53 1.86-6.81 4.46q-12.9 10.32-32.8 13.2c.2-.35 .39-.69 .6-1.04q19.15-2.92 31.62-12.9q2.89-2.28 5.96-4.01c.48 .09 .95 .19 1.43 .29Z"
+            android:fillColor="#854052" />
+        <path
+            android:pathData="M24.2 55l0-14q0-.53 .48-.74l7-3q.31-.13 .62 0q.3 .12 .44 .42q.06 .16 .06 .32l0 14q0 .33-.23 .57q-.24 .23-.57 .23q-.33 0-.57-.23q-.23-.24-.23-.57l0-12.79l-5.4 2.32L25.8 55q0 .33-.23 .57q-.24 .23-.57 .23q-.33 0-.57-.23q-.23-.24-.23-.57ZM79.2 64l0-16q0-.54 .5-.74l8.81-3.53c.16 .52 .3 1.03 .43 1.56L80.8 48.54L80.8 64q0 .33-.23 .57q-.24 .23-.57 .23q-.33 0-.57-.23q-.23-.24-.23-.57ZM45.2 29l0-9.92c.53-.13 1.06-.25 1.6-.36L46.8 29q0 .33-.23 .57q-.24 .23-.57 .23q-.33 0-.57-.23q-.23-.24-.23-.57ZM55.8 18.04l0 4.96q0 .33-.23 .57q-.24 .23-.57 .23q-.33 0-.57-.23q-.23-.24-.23-.57l0-5c.54 0 1.07 .02 1.6 .04Z"
+            android:fillColor="#FFC45E" />
+        <path
+            android:pathData="M89.2 46.42c.52 2.44 .8 4.98 .8 7.58c0 1.93-.15 3.82-.44 5.67l-.13-.1q-.23-.24-.23-.57l0-12.58Z"
+            android:fillColor="#FFC45E" />
+        <path
+            android:pathData="M50 23c0-1.22 1.34-2.2 3-2.2c1.66 0 3 .98 3 2.2c0 1.22-1.34 2.2-3 2.2c-1.66 0-3-.98-3-2.2ZM41 29c0-1.22 1.34-2.2 3-2.2c1.66 0 3 .98 3 2.2c0 1.22-1.34 2.2-3 2.2c-1.66 0-3-.98-3-2.2ZM27 52c0-1.22 1.34-2.2 3-2.2c1.66 0 3 .98 3 2.2c0 1.22-1.34 2.2-3 2.2c-1.66 0-3-.98-3-2.2ZM20 55c0-1.22 1.34-2.2 3-2.2c1.66 0 3 .98 3 2.2c0 1.22-1.34 2.2-3 2.2c-1.66 0-3-.98-3-2.2ZM75 64c0-1.22 1.34-2.2 3-2.2c1.66 0 3 .98 3 2.2c0 1.22-1.34 2.2-3 2.2c-1.66 0-3-.98-3-2.2ZM85 59c0-1.22 1.34-2.2 3-2.2c.7 0 1.34 .18 1.85 .47c-.11 1.25-.29 2.49-.53 3.7c-.39 .15-.84 .23-1.32 .23c-1.66 0-3-.98-3-2.2Z"
+            android:fillColor="#FFD477" />
+        <path
+            android:pathData="M38 30.3 38.57 32.43 40.7 33 38.57 33.57 38 35.7 37.43 33.57 35.3 33 37.43 32.43ZM78 35 78.64 37.36 81 38 78.64 38.64 78 41 77.36 38.64 75 38 77.36 37.36ZM29 63 29.71 65.29 32 66 29.71 66.71 29 69 28.29 66.71 26 66 28.29 65.29Z"
+            android:fillColor="#F6E1AA" />
+        <group
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            android:translateX="12"
+            android:translateY="11">
+            <path
+                android:fillColor="#FFF0BA"
+                android:fillType="evenOdd"
+                android:pathData="@string/it_logo_pencil" />
+            <path
+                android:fillColor="#FFF0BA"
+                android:pathData="@string/it_logo_frame" />
+            <path
+                android:fillColor="#FFF0BA"
+                android:pathData="@string/it_logo_sun" />
+        </group>
+    </group>
+</vector>

@@ -403,7 +403,7 @@
     <string name="invert_colors_sub">如果启用，将主题颜色替换为负值</string>
     <string name="fidelity">原彩还原</string>
     <string name="brush_softness">刷子柔软度</string>
-    <string name="rainbow">彩虹配色</string>
+    <string name="rainbow">彩虹</string>
     <string name="playful_scheme">一种富有表现力的配色风格-主题配色不会直接采用源颜色的色相</string>
     <string name="fading_edges">边缘褪色</string>
     <string name="vibrant_sub">色彩鲜明的配色风格，主色板拥有最高饱和度，其余色板的色彩强度也有所提升</string>
@@ -816,7 +816,7 @@
     <string name="confetti_type">彩纸类型</string>
     <string name="festive">节日</string>
     <string name="explode">爆炸</string>
-    <string name="rain">下雨</string>
+    <string name="rain">雨</string>
     <string name="corners">边角</string>
     <string name="jpeg_type_to_jxl">JPEG转JXL</string>
     <string name="select_jxl_image_to_start">选择 JXL 图片以开始</string>
@@ -4151,7 +4151,7 @@
     <string name="gmic_filter_poincare_disk">庞加莱圆盘</string>
     <string name="gmic_filter_pop_shadows">流行阴影</string>
     <string name="gmic_filter_poster_edges">海报边缘</string>
-    <string name="gmic_filter_puzzle">谜</string>
+    <string name="gmic_filter_puzzle">拼图</string>
     <string name="gmic_filter_quadtree">四叉树</string>
     <string name="gmic_filter_rain_and_snow">雨雪</string>
     <string name="gmic_filter_random_color_array">随机颜色阵列</string>
@@ -10980,4 +10980,13 @@
     <string name="app_icon_quasar">类星体</string>
     <string name="app_icon_vortex">漩涡</string>
     <string name="app_icon_portal">传送门</string>
+    <string name="app_icon_cat">猫</string>
+    <string name="app_icon_radar">雷达</string>
+    <string name="app_icon_ramen">拉面</string>
+    <string name="app_icon_dragon">龙</string>
+    <string name="app_icon_poker">扑克</string>
+    <string name="app_icon_piano">钢琴</string>
+    <string name="app_icon_treasure">宝藏</string>
+    <string name="app_icon_dino">恐龙</string>
+    <string name="app_icon_popcorn">爆米花</string>
 </resources>

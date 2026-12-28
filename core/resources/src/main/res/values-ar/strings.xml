@@ -391,7 +391,7 @@
     <string name="neutral">حيادي</string>
     <string name="vibrant">نابض بالحياة</string>
     <string name="expressive">معبرة</string>
-    <string name="rainbow">قوس المطر</string>
+    <string name="rainbow">قوس قزح</string>
     <string name="fruit_salad">سلطة فواكه</string>
     <string name="fidelity">الاخلاص</string>
     <string name="content">محتوى</string>
@@ -3599,7 +3599,7 @@
     <string name="texture_folds">طيات</string>
     <string name="texture_feathering">ريش</string>
     <string name="texture_ink_balance">توازن الحبر</string>
-    <string name="texture_spectrum">نطاق</string>
+    <string name="texture_spectrum">طيف</string>
     <string name="texture_crinkles">التجاعيد</string>
     <string name="texture_diffraction">الحيود</string>
     <string name="texture_arms">الأسلحة</string>
@@ -4158,7 +4158,7 @@
     <string name="gmic_filter_poincare_disk">قرص بوانكاريه</string>
     <string name="gmic_filter_pop_shadows">ظلال البوب</string>
     <string name="gmic_filter_poster_edges">حواف الملصق</string>
-    <string name="gmic_filter_puzzle">لغز</string>
+    <string name="gmic_filter_puzzle">أحجية الصور</string>
     <string name="gmic_filter_quadtree">كوادري</string>
     <string name="gmic_filter_rain_and_snow">المطر والثلج</string>
     <string name="gmic_filter_random_color_array">مصفوفة ألوان عشوائية</string>
@@ -10987,4 +10987,13 @@
     <string name="app_icon_quasar">كوازار</string>
     <string name="app_icon_vortex">دوامة</string>
     <string name="app_icon_portal">بوابة</string>
+    <string name="app_icon_cat">قطة</string>
+    <string name="app_icon_radar">رادار</string>
+    <string name="app_icon_ramen">رامين</string>
+    <string name="app_icon_dragon">تنين</string>
+    <string name="app_icon_poker">بوكر</string>
+    <string name="app_icon_piano">بيانو</string>
+    <string name="app_icon_treasure">كنز</string>
+    <string name="app_icon_dino">ديناصور</string>
+    <string name="app_icon_popcorn">فشار</string>
 </resources>

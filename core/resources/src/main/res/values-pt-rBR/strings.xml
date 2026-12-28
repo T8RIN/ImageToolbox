@@ -10984,4 +10984,13 @@
     <string name="app_icon_quasar">Quasar</string>
     <string name="app_icon_vortex">Vórtice</string>
     <string name="app_icon_portal">Portal</string>
+    <string name="app_icon_cat">Gato</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Dragão</string>
+    <string name="app_icon_poker">Pôquer</string>
+    <string name="app_icon_piano">Piano</string>
+    <string name="app_icon_treasure">Tesouro</string>
+    <string name="app_icon_dino">Dinossauro</string>
+    <string name="app_icon_popcorn">Pipoca</string>
 </resources>

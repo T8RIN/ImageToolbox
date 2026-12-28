@@ -4163,7 +4163,7 @@
     <string name="gmic_filter_poincare_disk">Disk Poincare</string>
     <string name="gmic_filter_pop_shadows">Bayangan Pop</string>
     <string name="gmic_filter_poster_edges">Tepi Poster</string>
-    <string name="gmic_filter_puzzle">Membingungkan</string>
+    <string name="gmic_filter_puzzle">Puzzle</string>
     <string name="gmic_filter_quadtree">pohon segi empat</string>
     <string name="gmic_filter_rain_and_snow">Hujan dan Salju</string>
     <string name="gmic_filter_random_color_array">Susunan Warna Acak</string>
@@ -10008,7 +10008,7 @@
     <string name="collage_transition_torn_paper">Kertas sobek</string>
     <string name="collage_transition_light_leak">Kebocoran ringan</string>
     <string name="collage_transition_comic">Komik</string>
-    <string name="collage_transition_hearts">hati</string>
+    <string name="collage_transition_hearts">Hati</string>
     <string name="collage_transition_butterflies">kupu-kupu</string>
     <string name="collage_transition_dissolve">Larut</string>
     <string name="collage_transition_blinds">Tirai</string>
@@ -10982,4 +10982,13 @@
     <string name="app_icon_quasar">Kuasar</string>
     <string name="app_icon_vortex">Pusaran</string>
     <string name="app_icon_portal">Portal</string>
+    <string name="app_icon_cat">Kucing</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Naga</string>
+    <string name="app_icon_poker">Poker</string>
+    <string name="app_icon_piano">Piano</string>
+    <string name="app_icon_treasure">Harta karun</string>
+    <string name="app_icon_dino">Dinosaurus</string>
+    <string name="app_icon_popcorn">Popcorn</string>
 </resources>

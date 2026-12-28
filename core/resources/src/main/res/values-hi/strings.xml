@@ -427,7 +427,7 @@
     <string name="neutral">तटस्थ</string>
     <string name="vibrant">चमकीला</string>
     <string name="expressive">अभिव्यंजक</string>
-    <string name="rainbow">मेघधनुष</string>
+    <string name="rainbow">इंद्रधनुष</string>
     <string name="fruit_salad">फल सलाड</string>
     <string name="content">सामग्री</string>
     <string name="stroke_pixelation">स्ट्रोक पिक्सलेशन</string>
@@ -4154,7 +4154,7 @@
     <string name="gmic_filter_poincare_disk">पॉइंकेयर डिस्क</string>
     <string name="gmic_filter_pop_shadows">पॉप छाया</string>
     <string name="gmic_filter_poster_edges">पोस्टर किनारे</string>
-    <string name="gmic_filter_puzzle">पहेली</string>
+    <string name="gmic_filter_puzzle">जिगसॉ पज़ल</string>
     <string name="gmic_filter_quadtree">क्वाडट्री</string>
     <string name="gmic_filter_rain_and_snow">वर्षा व बर्फ</string>
     <string name="gmic_filter_random_color_array">यादृच्छिक रंग सरणी</string>
@@ -9999,7 +9999,7 @@
     <string name="collage_transition_brush">ब्रश स्ट्रोक</string>
     <string name="collage_global_transition">कोलाज संक्रमण का प्रयोग करें</string>
     <string name="collage_transition_chevron">शहतीर</string>
-    <string name="collage_transition_bubbles">बबल</string>
+    <string name="collage_transition_bubbles">बुलबुले</string>
     <string name="collage_transition_pinwheel">पिनव्हील</string>
     <string name="collage_transition_pixels">पिक्सेल ब्लॉक</string>
     <string name="collage_transition_scales">मछली के शल्क</string>
@@ -10983,4 +10983,13 @@
     <string name="app_icon_quasar">क्वासर</string>
     <string name="app_icon_vortex">भँवर</string>
     <string name="app_icon_portal">पोर्टल</string>
+    <string name="app_icon_cat">बिल्ली</string>
+    <string name="app_icon_radar">रडार</string>
+    <string name="app_icon_ramen">रामेन</string>
+    <string name="app_icon_dragon">ड्रैगन</string>
+    <string name="app_icon_poker">पोकर</string>
+    <string name="app_icon_piano">पियानो</string>
+    <string name="app_icon_treasure">खज़ाना</string>
+    <string name="app_icon_dino">डायनासोर</string>
+    <string name="app_icon_popcorn">पॉपकॉर्न</string>
 </resources>

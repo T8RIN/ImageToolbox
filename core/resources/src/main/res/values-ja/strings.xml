@@ -10980,4 +10980,13 @@
     <string name="app_icon_quasar">クエーサー</string>
     <string name="app_icon_vortex">渦</string>
     <string name="app_icon_portal">ポータル</string>
+    <string name="app_icon_cat">猫</string>
+    <string name="app_icon_radar">レーダー</string>
+    <string name="app_icon_ramen">ラーメン</string>
+    <string name="app_icon_dragon">ドラゴン</string>
+    <string name="app_icon_poker">ポーカー</string>
+    <string name="app_icon_piano">ピアノ</string>
+    <string name="app_icon_treasure">宝箱</string>
+    <string name="app_icon_dino">恐竜</string>
+    <string name="app_icon_popcorn">ポップコーン</string>
 </resources>

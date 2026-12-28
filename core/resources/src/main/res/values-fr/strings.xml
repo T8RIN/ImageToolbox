@@ -10982,4 +10982,13 @@
     <string name="app_icon_quasar">Quasar</string>
     <string name="app_icon_vortex">Vortex</string>
     <string name="app_icon_portal">Portail</string>
+    <string name="app_icon_cat">Chat</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Dragon</string>
+    <string name="app_icon_poker">Poker</string>
+    <string name="app_icon_piano">Piano</string>
+    <string name="app_icon_treasure">Trésor</string>
+    <string name="app_icon_dino">Dinosaure</string>
+    <string name="app_icon_popcorn">Pop-corn</string>
 </resources>

@@ -5312,7 +5312,7 @@
     <string name="fractal_quaternion_z">Kvaternion Z</string>
     <string name="fractal_quaternion_w">Quaternion W</string>
     <string name="fractal_palette_classic">Klassisk</string>
-    <string name="fractal_palette_fire">Brand</string>
+    <string name="fractal_palette_fire">Eld</string>
     <string name="fractal_palette_ocean">Hav</string>
     <string name="fractal_palette_viridis">Viridis</string>
     <string name="fractal_palette_magma">Magma</string>
@@ -10982,4 +10982,13 @@
     <string name="app_icon_quasar">Kvasar</string>
     <string name="app_icon_vortex">Virvel</string>
     <string name="app_icon_portal">Portal</string>
+    <string name="app_icon_cat">Katt</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Elddrake</string>
+    <string name="app_icon_poker">Poker</string>
+    <string name="app_icon_piano">Piano</string>
+    <string name="app_icon_treasure">Skatt</string>
+    <string name="app_icon_dino">Dinosaurie</string>
+    <string name="app_icon_popcorn">Popcorn</string>
 </resources>

@@ -3594,7 +3594,7 @@
     <string name="texture_folds">Összehajt</string>
     <string name="texture_feathering">Tollazat</string>
     <string name="texture_ink_balance">Tintaegyensúly</string>
-    <string name="texture_spectrum">Spectrum</string>
+    <string name="texture_spectrum">Spektrum</string>
     <string name="texture_crinkles">Ráncok</string>
     <string name="texture_diffraction">Diffrakció</string>
     <string name="texture_arms">Fegyver</string>
@@ -4153,7 +4153,7 @@
     <string name="gmic_filter_poincare_disk">Poincare lemez</string>
     <string name="gmic_filter_pop_shadows">Pop Shadows</string>
     <string name="gmic_filter_poster_edges">Plakát szélei</string>
-    <string name="gmic_filter_puzzle">Rejtvény</string>
+    <string name="gmic_filter_puzzle">Kirakó</string>
     <string name="gmic_filter_quadtree">Quadtree</string>
     <string name="gmic_filter_rain_and_snow">Eső és Hó</string>
     <string name="gmic_filter_random_color_array">Véletlenszerű színtömb</string>
@@ -10982,4 +10982,13 @@
     <string name="app_icon_quasar">Kvazár</string>
     <string name="app_icon_vortex">Örvény</string>
     <string name="app_icon_portal">Portál</string>
+    <string name="app_icon_cat">Macska</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Sárkány</string>
+    <string name="app_icon_poker">Póker</string>
+    <string name="app_icon_piano">Zongora</string>
+    <string name="app_icon_treasure">Kincs</string>
+    <string name="app_icon_dino">Dinó</string>
+    <string name="app_icon_popcorn">Pattogatott kukorica</string>
 </resources>

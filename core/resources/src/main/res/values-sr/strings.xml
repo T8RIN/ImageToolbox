@@ -419,7 +419,7 @@
     <string name="palette_style">Палетте стиле</string>
     <string name="tonal_spot">Тонал Спот</string>
     <string name="expressive">Експресивно</string>
-    <string name="rainbow">Раинбов</string>
+    <string name="rainbow">Дуга</string>
     <string name="fruit_salad">Воћна салата</string>
     <string name="fidelity">Верност</string>
     <string name="tonal_spot_sub">Подразумевани стил палете, омогућава прилагођавање све четири боје, друге вам омогућавају да подесите само кључну боју</string>
@@ -1331,7 +1331,7 @@
     <string name="save_empty_lut_sub">Прво користите своју омиљену апликацију за уређивање фотографија да примените филтер на неутрални ЛУТ који можете добити овде. Да би ово исправно функционисало, свака боја пиксела не сме да зависи од других пиксела (нпр. замућење неће функционисати). Када будете спремни, користите своју нову ЛУТ слику као улаз за 512*512 ЛУТ филтер</string>
     <string name="pop_art">Поп Арт</string>
     <string name="celluloid">Целулоид</string>
-    <string name="coffee">кафу</string>
+    <string name="coffee">Кафа</string>
     <string name="golden_forest">Златна шума</string>
     <string name="greenish">Зеленкасто</string>
     <string name="retro_yellow">Ретро Иеллов</string>
@@ -3594,7 +3594,7 @@
     <string name="texture_folds">Преклопи</string>
     <string name="texture_feathering">Перје</string>
     <string name="texture_ink_balance">Баланс мастила</string>
-    <string name="texture_spectrum">Спецтрум</string>
+    <string name="texture_spectrum">Спектар</string>
     <string name="texture_crinkles">Цринклес</string>
     <string name="texture_diffraction">Дифракција</string>
     <string name="texture_arms">Оружје</string>
@@ -4153,7 +4153,7 @@
     <string name="gmic_filter_poincare_disk">Поинцаре Диск</string>
     <string name="gmic_filter_pop_shadows">Поп Схадовс</string>
     <string name="gmic_filter_poster_edges">Постер Едгес</string>
-    <string name="gmic_filter_puzzle">Пуззле</string>
+    <string name="gmic_filter_puzzle">Слагалица</string>
     <string name="gmic_filter_quadtree">Куадтрее</string>
     <string name="gmic_filter_rain_and_snow">Киша и снег</string>
     <string name="gmic_filter_random_color_array">Рандом Цолор Арраи</string>
@@ -5311,7 +5311,7 @@
     <string name="fractal_palette_turbo">Турбо</string>
     <string name="fractal_palette_twilight">Твилигхт</string>
     <string name="fractal_palette_ice">Ице</string>
-    <string name="fractal_palette_forest">Форест</string>
+    <string name="fractal_palette_forest">Шума</string>
     <string name="fractal_palette_neon">Неон</string>
     <string name="fractal_palette_cividis">Грађани</string>
     <string name="fractal_palette_cubehelix">Цубехелик</string>
@@ -5413,7 +5413,7 @@
     <string name="fractal_palette_abyss">Бездан</string>
     <string name="fractal_palette_electric_candy">Елецтриц Цанди</string>
     <string name="fractal_palette_black_gold">црно злато</string>
-    <string name="fractal_palette_ghost">Гхост</string>
+    <string name="fractal_palette_ghost">Дух</string>
     <string name="gradient_palette_soft_rainbow">Мека дуга</string>
     <string name="gradient_length">Дужина градијента</string>
     <string name="gradient_mirror">Миррор репеат</string>
@@ -9971,7 +9971,7 @@
     <string name="collage_transition_brush">Потези четкицом</string>
     <string name="collage_global_transition">Користите прелаз колажа</string>
     <string name="collage_transition_chevron">Цхеврон</string>
-    <string name="collage_transition_bubbles">Бубблес</string>
+    <string name="collage_transition_bubbles">Мехурићи</string>
     <string name="collage_transition_pinwheel">Пинвхеел</string>
     <string name="collage_transition_pixels">Пиксел блокови</string>
     <string name="collage_transition_scales">Рибље крљушти</string>
@@ -10982,4 +10982,13 @@
     <string name="app_icon_quasar">Квазар</string>
     <string name="app_icon_vortex">Вртлог</string>
     <string name="app_icon_portal">Портал</string>
+    <string name="app_icon_cat">Мачка</string>
+    <string name="app_icon_radar">Радар</string>
+    <string name="app_icon_ramen">Рамен</string>
+    <string name="app_icon_dragon">Ватрени змај</string>
+    <string name="app_icon_poker">Покер</string>
+    <string name="app_icon_piano">Клавир</string>
+    <string name="app_icon_treasure">Благо</string>
+    <string name="app_icon_dino">Диносаурус</string>
+    <string name="app_icon_popcorn">Кокице</string>
 </resources>

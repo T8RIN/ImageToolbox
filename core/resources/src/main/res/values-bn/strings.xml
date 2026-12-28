@@ -4152,7 +4152,7 @@
     <string name="gmic_filter_poincare_disk">পয়েন্টকেয়ার ডিস্ক</string>
     <string name="gmic_filter_pop_shadows">পপ ছায়া</string>
     <string name="gmic_filter_poster_edges">পোস্টার প্রান্ত</string>
-    <string name="gmic_filter_puzzle">ধাঁধা</string>
+    <string name="gmic_filter_puzzle">জিগস পাজল</string>
     <string name="gmic_filter_quadtree">কোয়াডট্রি</string>
     <string name="gmic_filter_rain_and_snow">বৃষ্টি এবং তুষার</string>
     <string name="gmic_filter_random_color_array">র‍্যান্ডম কালার অ্যারে</string>
@@ -10981,4 +10981,13 @@
     <string name="app_icon_quasar">কোয়াসার</string>
     <string name="app_icon_vortex">ঘূর্ণি</string>
     <string name="app_icon_portal">পোর্টাল</string>
+    <string name="app_icon_cat">বিড়াল</string>
+    <string name="app_icon_radar">রাডার</string>
+    <string name="app_icon_ramen">রামেন</string>
+    <string name="app_icon_dragon">ড্রাগন</string>
+    <string name="app_icon_poker">পোকার</string>
+    <string name="app_icon_piano">পিয়ানো</string>
+    <string name="app_icon_treasure">গুপ্তধন</string>
+    <string name="app_icon_dino">ডাইনোসর</string>
+    <string name="app_icon_popcorn">পপকর্ন</string>
 </resources>

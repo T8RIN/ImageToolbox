@@ -10981,4 +10981,13 @@
     <string name="app_icon_quasar">퀘이사</string>
     <string name="app_icon_vortex">소용돌이</string>
     <string name="app_icon_portal">포털</string>
+    <string name="app_icon_cat">고양이</string>
+    <string name="app_icon_radar">레이더</string>
+    <string name="app_icon_ramen">라멘</string>
+    <string name="app_icon_dragon">용</string>
+    <string name="app_icon_poker">포커</string>
+    <string name="app_icon_piano">피아노</string>
+    <string name="app_icon_treasure">보물</string>
+    <string name="app_icon_dino">공룡</string>
+    <string name="app_icon_popcorn">팝콘</string>
 </resources>

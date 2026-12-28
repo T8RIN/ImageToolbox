@@ -4151,7 +4151,7 @@
     <string name="gmic_filter_poincare_disk">龐加萊圓盤</string>
     <string name="gmic_filter_pop_shadows">流行陰影</string>
     <string name="gmic_filter_poster_edges">海報邊緣</string>
-    <string name="gmic_filter_puzzle">謎</string>
+    <string name="gmic_filter_puzzle">拼圖</string>
     <string name="gmic_filter_quadtree">四叉樹</string>
     <string name="gmic_filter_rain_and_snow">雨雪</string>
     <string name="gmic_filter_random_color_array">隨機顏色陣列</string>
@@ -10980,4 +10980,13 @@
     <string name="app_icon_quasar">類星體</string>
     <string name="app_icon_vortex">漩渦</string>
     <string name="app_icon_portal">傳送門</string>
+    <string name="app_icon_cat">貓</string>
+    <string name="app_icon_radar">雷達</string>
+    <string name="app_icon_ramen">拉麵</string>
+    <string name="app_icon_dragon">龍</string>
+    <string name="app_icon_poker">撲克</string>
+    <string name="app_icon_piano">鋼琴</string>
+    <string name="app_icon_treasure">寶藏</string>
+    <string name="app_icon_dino">恐龍</string>
+    <string name="app_icon_popcorn">爆米花</string>
 </resources>

@@ -4152,7 +4152,7 @@
     <string name="gmic_filter_poincare_disk">Poincare Diski</string>
     <string name="gmic_filter_pop_shadows">Pop Gölgeler</string>
     <string name="gmic_filter_poster_edges">Poster Kenarları</string>
-    <string name="gmic_filter_puzzle">Bulmaca</string>
+    <string name="gmic_filter_puzzle">Yapboz</string>
     <string name="gmic_filter_quadtree">Dörtlü ağaç</string>
     <string name="gmic_filter_rain_and_snow">Yağmur ve Kar</string>
     <string name="gmic_filter_random_color_array">Rastgele Renk Dizisi</string>
@@ -10981,4 +10981,13 @@
     <string name="app_icon_quasar">Kuasar</string>
     <string name="app_icon_vortex">Girdap</string>
     <string name="app_icon_portal">Portal</string>
+    <string name="app_icon_cat">Kedi</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Ejderha</string>
+    <string name="app_icon_poker">Poker</string>
+    <string name="app_icon_piano">Piyano</string>
+    <string name="app_icon_treasure">Hazine</string>
+    <string name="app_icon_dino">Dinozor</string>
+    <string name="app_icon_popcorn">Patlamış mısır</string>
 </resources>

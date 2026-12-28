@@ -1333,7 +1333,7 @@
     <string name="save_empty_lut_sub">Käytä ensin suosikkikuvankäsittelyohjelmaasi suodattimen lisäämiseen neutraaliin LUT:iin, jonka saat täältä. Jotta tämä toimisi oikein, jokainen pikselin väri ei saa olla riippuvainen muista pikseleistä (esim. sumeus ei toimi). Kun olet valmis, käytä uutta LUT-kuvaasi tulona 512*512 LUT-suodattimelle</string>
     <string name="pop_art">Pop Art</string>
     <string name="celluloid">Selluloidi</string>
-    <string name="coffee">Kahvia</string>
+    <string name="coffee">Kahvi</string>
     <string name="golden_forest">Kultainen metsä</string>
     <string name="greenish">Vihertävä</string>
     <string name="retro_yellow">Retro keltainen</string>
@@ -5303,7 +5303,7 @@
     <string name="fractal_quaternion_z">Quaternion Z</string>
     <string name="fractal_quaternion_w">Quaternion W</string>
     <string name="fractal_palette_classic">Klassinen</string>
-    <string name="fractal_palette_fire">Palo</string>
+    <string name="fractal_palette_fire">Tuli</string>
     <string name="fractal_palette_ocean">Valtameri</string>
     <string name="fractal_palette_viridis">Viridis</string>
     <string name="fractal_palette_magma">Magma</string>
@@ -9965,7 +9965,7 @@
     <string name="collage_transition_torn_paper">Revitty paperi</string>
     <string name="collage_transition_light_leak">Kevyt vuoto</string>
     <string name="collage_transition_comic">Koominen</string>
-    <string name="collage_transition_hearts">Sydämiä</string>
+    <string name="collage_transition_hearts">Sydämet</string>
     <string name="collage_transition_butterflies">Perhosia</string>
     <string name="collage_transition_dissolve">Liuota</string>
     <string name="collage_transition_blinds">Kaihtimet</string>
@@ -10983,4 +10983,13 @@
     <string name="app_icon_quasar">Kvasaari</string>
     <string name="app_icon_vortex">Pyörre</string>
     <string name="app_icon_portal">Portaali</string>
+    <string name="app_icon_cat">Kissa</string>
+    <string name="app_icon_radar">Tutka</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Lohikäärme</string>
+    <string name="app_icon_poker">Pokeri</string>
+    <string name="app_icon_piano">Piano</string>
+    <string name="app_icon_treasure">Aarre</string>
+    <string name="app_icon_dino">Dinosaurus</string>
+    <string name="app_icon_popcorn">Popcorn</string>
 </resources>

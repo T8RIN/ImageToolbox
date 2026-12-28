@@ -4153,7 +4153,7 @@
     <string name="gmic_filter_poincare_disk">พอยน์แคร์ดิสก์</string>
     <string name="gmic_filter_pop_shadows">ป๊อปชาโดว์</string>
     <string name="gmic_filter_poster_edges">ขอบโปสเตอร์</string>
-    <string name="gmic_filter_puzzle">ปริศนา</string>
+    <string name="gmic_filter_puzzle">จิ๊กซอว์</string>
     <string name="gmic_filter_quadtree">ควอดทรี</string>
     <string name="gmic_filter_rain_and_snow">ฝนและหิมะ</string>
     <string name="gmic_filter_random_color_array">อาร์เรย์สีแบบสุ่ม</string>
@@ -10982,4 +10982,13 @@
     <string name="app_icon_quasar">ควาซาร์</string>
     <string name="app_icon_vortex">กระแสน้ำวน</string>
     <string name="app_icon_portal">ประตูมิติ</string>
+    <string name="app_icon_cat">แมว</string>
+    <string name="app_icon_radar">เรดาร์</string>
+    <string name="app_icon_ramen">ราเมน</string>
+    <string name="app_icon_dragon">มังกร</string>
+    <string name="app_icon_poker">โป๊กเกอร์</string>
+    <string name="app_icon_piano">เปียโน</string>
+    <string name="app_icon_treasure">สมบัติ</string>
+    <string name="app_icon_dino">ไดโนเสาร์</string>
+    <string name="app_icon_popcorn">ป๊อปคอร์น</string>
 </resources>

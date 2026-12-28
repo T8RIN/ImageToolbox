@@ -9994,7 +9994,7 @@
     <string name="collage_transition_torn_paper">Podarty papier</string>
     <string name="collage_transition_light_leak">Lekki wyciek</string>
     <string name="collage_transition_comic">Komiczny</string>
-    <string name="collage_transition_hearts">Kiery</string>
+    <string name="collage_transition_hearts">Serca</string>
     <string name="collage_transition_butterflies">Motyle</string>
     <string name="collage_transition_dissolve">Rozwiązać</string>
     <string name="collage_transition_blinds">Żaluzje</string>
@@ -10983,4 +10983,13 @@
     <string name="app_icon_quasar">Kwazar</string>
     <string name="app_icon_vortex">Wir</string>
     <string name="app_icon_portal">Portal</string>
+    <string name="app_icon_cat">Kot</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Smok</string>
+    <string name="app_icon_poker">Poker</string>
+    <string name="app_icon_piano">Fortepian</string>
+    <string name="app_icon_treasure">Skarb</string>
+    <string name="app_icon_dino">Dinozaur</string>
+    <string name="app_icon_popcorn">Popcorn</string>
 </resources>

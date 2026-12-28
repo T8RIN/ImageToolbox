@@ -816,7 +816,7 @@
     <string name="confetti_type">Konfeti tüüp</string>
     <string name="festive">Pidulik</string>
     <string name="explode">Plahvata</string>
-    <string name="rain">Vihma</string>
+    <string name="rain">Vihm</string>
     <string name="corners">Nurgad</string>
     <string name="jxl_tools">JXL tööriistad</string>
     <string name="jxl_tools_sub">Tehke JXL ~ JPEG ümberkodeerimine ilma kvaliteedi kadumiseta või teisendage GIF/APNG JXL-animatsiooniks</string>
@@ -10981,4 +10981,13 @@
     <string name="app_icon_quasar">Kvaasar</string>
     <string name="app_icon_vortex">Keeris</string>
     <string name="app_icon_portal">Portaal</string>
+    <string name="app_icon_cat">Kass</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Draakon</string>
+    <string name="app_icon_poker">Pokker</string>
+    <string name="app_icon_piano">Klaver</string>
+    <string name="app_icon_treasure">Aare</string>
+    <string name="app_icon_dino">Dinosaurus</string>
+    <string name="app_icon_popcorn">Popkorn</string>
 </resources>

@@ -2254,7 +2254,7 @@
     <string name="tracking">Sledování</string>
     <string name="luma_smear">Luma stěr</string>
     <string name="ringing">Zvonění</string>
-    <string name="snow">Sněžení</string>
+    <string name="snow">Sníh</string>
     <string name="ntsc_use_field">Použít pole</string>
     <string name="ntsc_filter_type">Typ filtru</string>
     <string name="ntsc_input_luma_filter">Vstupní luma filtr</string>
@@ -4154,7 +4154,7 @@
     <string name="gmic_filter_poincare_disk">Poincare disk</string>
     <string name="gmic_filter_pop_shadows">Pop Shadows</string>
     <string name="gmic_filter_poster_edges">Okraje plakátu</string>
-    <string name="gmic_filter_puzzle">Hádanka</string>
+    <string name="gmic_filter_puzzle">Puzzle</string>
     <string name="gmic_filter_quadtree">Čtyřstrom</string>
     <string name="gmic_filter_rain_and_snow">Déšť A Sníh</string>
     <string name="gmic_filter_random_color_array">Náhodné barevné pole</string>
@@ -10983,4 +10983,13 @@
     <string name="app_icon_quasar">Kvasar</string>
     <string name="app_icon_vortex">Vír</string>
     <string name="app_icon_portal">Portál</string>
+    <string name="app_icon_cat">Kočka</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Drak</string>
+    <string name="app_icon_poker">Poker</string>
+    <string name="app_icon_piano">Klavír</string>
+    <string name="app_icon_treasure">Poklad</string>
+    <string name="app_icon_dino">Dinosaurus</string>
+    <string name="app_icon_popcorn">Popcorn</string>
 </resources>

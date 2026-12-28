@@ -9965,14 +9965,14 @@
     <string name="collage_transition_torn_paper">کاغذ پاره شده</string>
     <string name="collage_transition_light_leak">نشت نور</string>
     <string name="collage_transition_comic">طنز</string>
-    <string name="collage_transition_hearts">قلب ها</string>
+    <string name="collage_transition_hearts">قلب‌ها</string>
     <string name="collage_transition_butterflies">پروانه ها</string>
     <string name="collage_transition_dissolve">حل کند</string>
     <string name="collage_transition_blinds">پرده</string>
     <string name="collage_transition_brush">ضربه های قلم مو</string>
     <string name="collage_global_transition">از انتقال کلاژ استفاده کنید</string>
     <string name="collage_transition_chevron">شورون</string>
-    <string name="collage_transition_bubbles">حباب ها</string>
+    <string name="collage_transition_bubbles">حباب‌ها</string>
     <string name="collage_transition_pinwheel">چرخ دنده</string>
     <string name="collage_transition_pixels">بلوک های پیکسل</string>
     <string name="collage_transition_scales">فلس ماهی</string>
@@ -10983,4 +10983,13 @@
     <string name="app_icon_quasar">اختروش</string>
     <string name="app_icon_vortex">گرداب</string>
     <string name="app_icon_portal">دروازه</string>
+    <string name="app_icon_cat">گربه</string>
+    <string name="app_icon_radar">رادار</string>
+    <string name="app_icon_ramen">رامن</string>
+    <string name="app_icon_dragon">اژدها</string>
+    <string name="app_icon_poker">پوکر</string>
+    <string name="app_icon_piano">پیانو</string>
+    <string name="app_icon_treasure">گنج</string>
+    <string name="app_icon_dino">دایناسور</string>
+    <string name="app_icon_popcorn">پاپ‌کورن</string>
 </resources>

@@ -5325,7 +5325,7 @@
     <string name="fractal_palette_turbo">Turbo</string>
     <string name="fractal_palette_twilight">Súmrak</string>
     <string name="fractal_palette_ice">Ľad</string>
-    <string name="fractal_palette_forest">les</string>
+    <string name="fractal_palette_forest">Les</string>
     <string name="fractal_palette_neon">Neon</string>
     <string name="fractal_palette_cividis">Občania</string>
     <string name="fractal_palette_cubehelix">Cubehelix</string>
@@ -10985,4 +10985,13 @@
     <string name="app_icon_quasar">Kvazar</string>
     <string name="app_icon_vortex">Vír</string>
     <string name="app_icon_portal">Portál</string>
+    <string name="app_icon_cat">Mačka</string>
+    <string name="app_icon_radar">Radar</string>
+    <string name="app_icon_ramen">Ramen</string>
+    <string name="app_icon_dragon">Drak</string>
+    <string name="app_icon_poker">Poker</string>
+    <string name="app_icon_piano">Klavír</string>
+    <string name="app_icon_treasure">Poklad</string>
+    <string name="app_icon_dino">Dinosaurus</string>
+    <string name="app_icon_popcorn">Popcorn</string>
 </resources>

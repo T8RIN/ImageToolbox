@@ -822,7 +822,7 @@
     <string name="jxl_type_to_jpeg">JXL ל JPEG</string>
     <string name="festive">חגיגי</string>
     <string name="explode">מתפוצץ</string>
-    <string name="rain">גֶשֶׁם</string>
+    <string name="rain">גשם</string>
     <string name="jxl_type_to_jpeg_sub">בצע המרת קידוד ללא הפסדים מ-JXL ל-JPEG</string>
     <string name="jpeg_type_to_jxl_sub">בצע המרת קידוד ללא הפסדים מ-JPEG ל-JXL</string>
     <string name="jpeg_type_to_jxl">JPEG עד JXL</string>
@@ -4165,7 +4165,7 @@
     <string name="gmic_filter_poincare_disk">דיסק פואנקיר</string>
     <string name="gmic_filter_pop_shadows">פופ צללים</string>
     <string name="gmic_filter_poster_edges">פוסטר קצוות</string>
-    <string name="gmic_filter_puzzle">חִידָה</string>
+    <string name="gmic_filter_puzzle">פאזל</string>
     <string name="gmic_filter_quadtree">Quadtree</string>
     <string name="gmic_filter_rain_and_snow">גשם ושלג</string>
     <string name="gmic_filter_random_color_array">מערך צבעים אקראי</string>
@@ -5315,7 +5315,7 @@
     <string name="fractal_quaternion_z">קווטרניון ז</string>
     <string name="fractal_quaternion_w">קווטרניון וו</string>
     <string name="fractal_palette_classic">קלַאסִי</string>
-    <string name="fractal_palette_fire">אֵשׁ</string>
+    <string name="fractal_palette_fire">אש</string>
     <string name="fractal_palette_ocean">יָם</string>
     <string name="fractal_palette_viridis">וירידיס</string>
     <string name="fractal_palette_magma">מִקפָּה</string>
@@ -5324,7 +5324,7 @@
     <string name="fractal_palette_turbo">טורבו</string>
     <string name="fractal_palette_twilight">דִמדוּם</string>
     <string name="fractal_palette_ice">קֶרַח</string>
-    <string name="fractal_palette_forest">יַעַר</string>
+    <string name="fractal_palette_forest">יער</string>
     <string name="fractal_palette_neon">נֵאוֹן</string>
     <string name="fractal_palette_cividis">אזרחים</string>
     <string name="fractal_palette_cubehelix">Cubehelix</string>
@@ -5426,7 +5426,7 @@
     <string name="fractal_palette_abyss">תְהוֹם</string>
     <string name="fractal_palette_electric_candy">סוכריות חשמליות</string>
     <string name="fractal_palette_black_gold">זהב שחור</string>
-    <string name="fractal_palette_ghost">רוּחַ</string>
+    <string name="fractal_palette_ghost">רוח רפאים</string>
     <string name="gradient_palette_soft_rainbow">קשת בענן רכה</string>
     <string name="gradient_length">אורך שיפוע</string>
     <string name="gradient_mirror">מראה חוזר</string>
@@ -10984,4 +10984,13 @@
     <string name="app_icon_quasar">קוואזר</string>
     <string name="app_icon_vortex">מערבולת</string>
     <string name="app_icon_portal">שער</string>
+    <string name="app_icon_cat">חתול</string>
+    <string name="app_icon_radar">מכ״ם</string>
+    <string name="app_icon_ramen">ראמן</string>
+    <string name="app_icon_dragon">דרקון</string>
+    <string name="app_icon_poker">פוקר</string>
+    <string name="app_icon_piano">פסנתר</string>
+    <string name="app_icon_treasure">אוצר</string>
+    <string name="app_icon_dino">דינוזאור</string>
+    <string name="app_icon_popcorn">פופקורן</string>
 </resources>
