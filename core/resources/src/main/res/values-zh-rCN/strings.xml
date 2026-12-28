@@ -7985,7 +7985,7 @@
     <string name="help_tip_format_png_lossy_step_1">逐渐降低颜色限制并比较渐变、阴影和透明边缘。</string>
     <string name="help_tip_format_png_lossy_step_2">压缩工作会改变编码工作，而不是颜色数量。更高的努力并不能恢复量化的细节。</string>
     <string name="help_tip_format_png_lossy_step_3">当精确的颜色很重要时，请选择 PNG Lossless，或者比较 ImageQuant 以获得另一种颜色减少方法。</string>
-    <string name="help_tip_format_oxipng_title">氧化巴布亚新几内亚</string>
+    <string name="help_tip_format_oxipng_title">OxiPNG</string>
     <string name="help_tip_format_oxipng_subtitle">优化 PNG 压缩而不减少调色板</string>
     <string name="help_tip_format_oxipng_description">OxiPNG 使用无损优化器写入 PNG。当您想要较小的输出而不故意丢弃像素信息时，它对于屏幕截图、图标和图形非常有用。 Effort 0–6控制优化工作；较高的设置可能会较慢，并且不能保证每个图像的文件较小。支持Alpha并且支持EXIF可以保留。输出仍然是标准 PNG。</string>
     <string name="help_tip_format_oxipng_step_1">从适度的努力开始，在选择最慢的设置之前比较实际文件大小。</string>
