@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -117,7 +118,7 @@
     <string name="nothing_found_by_search">Deine Suchanfrage hat nichts gefunden</string>
     <string name="dynamic_colors_sub">Wenn aktiviert, werden die Farben der Anwendung an die Farben des Hintergrundbildes angepasst.</string>
     <string name="failed_to_save">Bilder nicht gespeichert: %d</string>
-    <string name="failed_to_save_files">Nicht gespeicherte Dateien: %d</string>
+    <string name="failed_to_save_files">Dateien nicht gespeichert: %d</string>
     <string name="surface">Oberfläche</string>
     <string name="values">Werte</string>
     <string name="add">Hinzufügen</string>
@@ -2344,7 +2345,7 @@
     <string name="new_shader">Neuer Shader</string>
     <string name="shader_file">Shader-Datei</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d Parameter</string>
+    <string name="shader_params_count">Parameter: %1$d</string>
     <string name="shader_source">Shader-Quelle</string>
     <string name="shader_main_body_info">Schreiben Sie nur den Hauptteil von void main(). Verwenden Sie „textureCoordinate“ für UV-Koordinaten und „inputImageTexture“ als Quellsampler.</string>
     <string name="shader_helper_code">Funktionen</string>
@@ -3177,7 +3178,7 @@
     <string name="help_tip_clipboard_privacy_description">Die Automatisierung der Zwischenablage ist praktisch, kopierter Text kann jedoch Passwörter, Links, Adressen, Token oder private Notizen enthalten. Behandeln Sie die Eingabe in der Zwischenablage als eine Geschwindigkeitsfunktion, die Ihren Gewohnheiten und Datenschutzerwartungen entsprechen sollte.</string>
     <string name="help_tip_clipboard_privacy_step_1">Deaktivieren Sie die automatische Verwendung der Zwischenablage, wenn privater Text unerwartet in Tools angezeigt wird.</string>
     <string name="help_tip_clipboard_privacy_step_2">Verwenden Sie die reine Zwischenablage nur dann, wenn Sie bewusst möchten, dass das Ergebnis nicht gespeichert wird.</string>
-    <string name="help_tip_clipboard_privacy_step_3">Löschen oder ersetzen Sie die Zwischenablage, nachdem Sie vertraulichen Text, QR-Daten oder Base64-Nutzlasten verarbeitet haben.</string>
+    <string name="help_tip_clipboard_privacy_step_3"></string>
     <string name="help_tip_color_formats_title">Farbformate</string>
     <string name="help_tip_color_formats_subtitle">Machen Sie sich mit HEX-, RGB-, HSV-, Alpha- und kopierten Farbwerten vertraut, bevor Sie sie an anderer Stelle einfügen</string>
     <string name="help_tip_color_formats_page_title">Kopieren Sie das Format, das Ziel erwartet</string>
@@ -4570,7 +4571,7 @@
     <string name="help_tip_raw_development_page_title">Wählen Sie einen zuverlässigen Ausgangspunkt</string>
     <string name="help_tip_raw_development_description">RAW-Dateien enthalten Sensordaten und kein fertiges Foto, daher hängt das erste Rendern von den Entwicklungseinstellungen ab. Der Weißabgleich, die Ausrichtung, die Helligkeit der Kamera und die eingebettete Vorschau können dazu führen, dass dieselbe Datei sehr unterschiedlich aussieht. Beginnen Sie mit Einstellungen, die das Bild originalgetreu wiedergeben, und nehmen Sie nach der Konvertierung kreative Korrekturen im Editor vor.</string>
     <string name="help_tip_raw_development_step_1">Lassen Sie den Weißabgleich und die automatische Ausrichtung der Kamera aktiviert, wenn Sie einen möglichst nahen Ausgangspunkt an das beabsichtigte Rendering der Kamera wünschen.</string>
-    <string name="help_tip_raw_development_step_2">Verwenden Sie die eingebettete Vorschau, wenn schnelles Durchsuchen wichtiger ist als die Inspektion des vollständigen entwickelten Ergebnisses. Deaktivieren Sie es, wenn Sie die tatsächliche RAW-Konvertierung auswerten.</string>
+    <string name="help_tip_raw_development_step_2"></string>
     <string name="help_tip_raw_development_step_3">Lassen Sie die automatische Helligkeit für einen neutralen ersten Durchgang eingeschaltet und verwenden Sie dann die Belichtungskorrektur, wenn das gesamte Bild eine bewusste Verschiebung erfordert.</string>
     <string name="help_tip_raw_development_page_2_title">Schützen Sie helle Details und Farben</string>
     <string name="help_tip_raw_development_page_2_description">Eine RAW-Datei enthält oft Highlight-Informationen, die durch einfaches Rendern zu früh abgeschnitten werden. Durch die Glanzlichtwiederherstellung können helle Himmel, Fenster, Metall und Stoffe erhalten bleiben, während der Ausgabefarbraum bestimmt, wie breit diese Farben im konvertierten Bild dargestellt werden. Eine starke Erholung kann Farben verändern oder Artefakte erzeugen. Überprüfen Sie daher wichtige Highlights mit einem sinnvollen Zoom.</string>
