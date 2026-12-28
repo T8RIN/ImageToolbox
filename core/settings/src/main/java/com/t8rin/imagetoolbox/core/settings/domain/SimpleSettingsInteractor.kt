@@ -21,6 +21,7 @@ import com.t8rin.imagetoolbox.core.domain.model.ColorModel
 import com.t8rin.imagetoolbox.core.domain.model.DomainAspectRatio
 import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
+import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
 import com.t8rin.imagetoolbox.core.settings.domain.model.DomainFontFamily
 import com.t8rin.imagetoolbox.core.settings.domain.model.ImageHeaderState
 import com.t8rin.imagetoolbox.core.settings.domain.model.OneTimeSaveLocation
@@ -47,6 +48,8 @@ interface SimpleSettingsInteractor {
     suspend fun setFontOrder(order: List<String>)
 
     suspend fun toggleFavoriteFont(key: String)
+
+    suspend fun toggleFavoriteAppIcon(icon: AppIcon)
 
     fun previewImageHeaderPosition(position: Int)
 

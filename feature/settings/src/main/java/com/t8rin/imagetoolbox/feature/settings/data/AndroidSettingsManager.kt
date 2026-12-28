@@ -160,6 +160,7 @@ import com.t8rin.imagetoolbox.feature.settings.data.keys.ENABLE_TOOL_EXIT_CONFIR
 import com.t8rin.imagetoolbox.feature.settings.data.keys.EXIF_WIDGET_INITIAL_STATE
 import com.t8rin.imagetoolbox.feature.settings.data.keys.FAB_ALIGNMENT
 import com.t8rin.imagetoolbox.feature.settings.data.keys.FAST_SETTINGS_SIDE
+import com.t8rin.imagetoolbox.feature.settings.data.keys.FAVORITE_APP_ICONS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.FAVORITE_ARCADE_GAMES
 import com.t8rin.imagetoolbox.feature.settings.data.keys.FAVORITE_COLORS
 import com.t8rin.imagetoolbox.feature.settings.data.keys.FAVORITE_FONTS
@@ -1031,6 +1032,10 @@ internal class AndroidSettingsManager @Inject constructor(
         key = USE_THEMED_APP_ICON,
         defaultValue = default.useThemedAppIcon
     )
+
+    override suspend fun toggleFavoriteAppIcon(icon: AppIcon) = edit {
+        it[FAVORITE_APP_ICONS] = it[FAVORITE_APP_ICONS].orEmpty().toggle(icon.name)
+    }
 
     override suspend fun toggleUseEmojiAsPrimaryColor() = toggle(
         key = USE_EMOJI_AS_PRIMARY_COLOR,

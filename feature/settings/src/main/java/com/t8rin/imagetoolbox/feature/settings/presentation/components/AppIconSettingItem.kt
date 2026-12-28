@@ -17,67 +17,89 @@
 
 package com.t8rin.imagetoolbox.feature.settings.presentation.components
 
-import android.graphics.drawable.AdaptiveIconDrawable
 import android.os.Build
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.GenericShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.asComposePath
-import androidx.compose.ui.res.colorResource
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.ArrowBack
+import com.t8rin.imagetoolbox.core.resources.icons.Bookmark
+import com.t8rin.imagetoolbox.core.resources.icons.Close
 import com.t8rin.imagetoolbox.core.resources.icons.HomeAndGarden
 import com.t8rin.imagetoolbox.core.resources.icons.Palette
-import com.t8rin.imagetoolbox.core.resources.shapes.MaterialStarShape
+import com.t8rin.imagetoolbox.core.resources.icons.Search
+import com.t8rin.imagetoolbox.core.resources.icons.SearchOff
+import com.t8rin.imagetoolbox.core.resources.shapes.AppIconShape
 import com.t8rin.imagetoolbox.core.resources.utils.animation.animateColorAsState
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
+import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSimpleSettingsInteractor
+import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.getStringEnglish
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBottomSheetDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsClickable
-import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.hapticsCombinedClickable
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.animateContentSizeNoClip
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerBorderColor
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.selectableContainerColor
+import com.t8rin.imagetoolbox.core.ui.widget.other.BoxAnimatedVisibility
 import com.t8rin.imagetoolbox.core.ui.widget.other.GradientEdge
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRow
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
+import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
+import com.t8rin.imagetoolbox.core.utils.appContext
+import com.t8rin.imagetoolbox.feature.settings.presentation.components.additional.AppIconPreview
+import kotlinx.coroutines.launch
 
 @Composable
 internal fun AppIconSettingItem(
@@ -109,58 +131,161 @@ internal fun AppIconSettingItem(
         }
     )
 
+    var isSearching by rememberSaveable(showPickerSheet) { mutableStateOf(false) }
+    var searchQuery by rememberSaveable(isSearching) { mutableStateOf("") }
+
     EnhancedModalBottomSheet(
         visible = showPickerSheet,
         onDismiss = { showPickerSheet = it },
+        confirmButton = {},
         title = {
-            TitleItem(
-                icon = Icons.Outlined.HomeAndGarden,
-                text = title,
-                subtitle = name
-            )
-        },
-        confirmButton = {
-            EnhancedButton(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                onClick = { showPickerSheet = false }
-            ) {
-                Text(stringResource(R.string.close))
+            AnimatedContent(
+                targetState = isSearching
+            ) { searching ->
+                if (searching) {
+                    BackHandler { isSearching = false }
+                    RoundedTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        hint = { Text(stringResource(R.string.search_here)) },
+                        maxLines = 1,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        shape = ShapeDefaults.circle,
+                        startIcon = {
+                            EnhancedIconButton(
+                                onClick = { isSearching = false },
+                                modifier = Modifier.padding(start = 4.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.ArrowBack,
+                                    contentDescription = stringResource(R.string.close),
+                                    tint = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        },
+                        endIcon = {
+                            AnimatedVisibility(
+                                visible = searchQuery.isNotEmpty(),
+                                enter = fadeIn() + scaleIn(),
+                                exit = fadeOut() + scaleOut()
+                            ) {
+                                EnhancedIconButton(
+                                    onClick = { searchQuery = "" },
+                                    modifier = Modifier.padding(end = 4.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Close,
+                                        contentDescription = stringResource(R.string.close),
+                                        tint = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            }
+                        }
+                    )
+                } else {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TitleItem(
+                            icon = Icons.Outlined.HomeAndGarden,
+                            text = title,
+                            subtitle = name,
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(16.dp)
+                        )
+                        EnhancedIconButton(
+                            onClick = { isSearching = true },
+                            containerColor = MaterialTheme.colorScheme.tertiaryContainer
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Search,
+                                contentDescription = null
+                            )
+                        }
+                        EnhancedButton(
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            onClick = { showPickerSheet = false }
+                        ) {
+                            Text(stringResource(R.string.close))
+                        }
+                    }
+                }
             }
         }
     ) {
-        val showSwitch = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-        if (showSwitch) {
-            PreferenceRowSwitch(
-                title = stringResource(R.string.themed_app_icon),
-                containerColor = animateColorAsState(
-                    if (themed) MaterialTheme.colorScheme.primaryContainer
-                    else MaterialTheme.colorScheme.surfaceContainer
-                ).value,
+        var selectedTab by rememberSaveable { mutableIntStateOf(0) }
+        val favorites = settings.favoriteAppIcons
+        val interactor = LocalSimpleSettingsInteractor.current
+        val scope = rememberCoroutineScope()
+
+        AnimatedVisibility(
+            visible = !isSearching,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .then(EnhancedBottomSheetDefaults.containerBackground)
                     .padding(start = 16.dp, top = 20.dp, bottom = 8.dp, end = 16.dp),
-                shape = ShapeDefaults.extremeLarge,
-                checked = themed,
-                startIcon = Icons.Outlined.Palette,
-                onClick = { onToggleUseThemedAppIcon() }
-            )
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    PreferenceRowSwitch(
+                        title = stringResource(R.string.themed_app_icon),
+                        containerColor = animateColorAsState(
+                            if (themed) MaterialTheme.colorScheme.primaryContainer
+                            else MaterialTheme.colorScheme.surfaceContainer
+                        ).value,
+                        shape = ShapeDefaults.extremeLarge,
+                        checked = themed,
+                        startIcon = Icons.Outlined.Palette,
+                        onClick = { onToggleUseThemedAppIcon() }
+                    )
+                }
+                EnhancedButtonGroup(
+                    modifier = Modifier.fillMaxWidth(),
+                    items = listOf(
+                        stringResource(R.string.all),
+                        stringResource(R.string.gallery_favorites)
+                    ),
+                    selectedIndex = selectedTab,
+                    onIndexChange = { selectedTab = it },
+                    isScrollable = false,
+                    contentPadding = PaddingValues(0.dp),
+                    inactiveButtonColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            }
+        }
+
+        val icons = remember(selectedTab, favorites) {
+            if (selectedTab == 0) AppIcon.entries
+            else AppIcon.entries.filter { it.name in favorites }
+        }
+        val keyword = searchQuery.trim()
+        val filteredIcons = if (keyword.isEmpty()) icons else {
+            val titles = remember(LocalConfiguration.current) {
+                AppIcon.entries.associateWith {
+                    "${appContext.getString(it.title)} ${appContext.getStringEnglish(it.title)}"
+                }
+            }
+            remember(icons, keyword, titles) {
+                icons.filter { titles.getValue(it).contains(keyword, ignoreCase = true) }
+            }
         }
 
         Box {
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(68.dp),
-                state = rememberLazyGridState(
-                    initialFirstVisibleItemIndex = value.ordinal
-                ),
-                modifier = Modifier.fillMaxWidth(),
+                state = rememberLazyGridState(initialFirstVisibleItemIndex = value.ordinal),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .animateContentSizeNoClip(),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 contentPadding = PaddingValues(16.dp),
                 flingBehavior = enhancedFlingBehavior()
             ) {
                 items(
-                    items = AppIcon.entries,
+                    items = filteredIcons,
                     key = AppIcon::name
                 ) { icon ->
                     val selected = icon == value
@@ -173,7 +298,13 @@ internal fun AppIconSettingItem(
                                 borderColor = selectableContainerBorderColor(selected),
                                 resultPadding = 0.dp
                             )
-                            .hapticsClickable { onValueChange(icon) },
+                            .hapticsCombinedClickable(
+                                onClick = { onValueChange(icon) },
+                                onLongClick = {
+                                    scope.launch { interactor.toggleFavoriteAppIcon(icon) }
+                                }
+                            )
+                            .animateItem(),
                         contentAlignment = Alignment.Center
                     ) {
                         AnimatedContent(targetState = themed) { isThemed ->
@@ -184,71 +315,62 @@ internal fun AppIconSettingItem(
                                 themed = isThemed
                             )
                         }
+                        BoxAnimatedVisibility(
+                            visible = icon.name in favorites,
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Bookmark,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                modifier = Modifier
+                                    .size(20.dp)
+                                    .background(
+                                        color = MaterialTheme.colorScheme.tertiaryContainer,
+                                        shape = CircleShape
+                                    )
+                                    .padding(3.dp)
+                            )
+                        }
                     }
                 }
             }
 
-            if (showSwitch) {
-                GradientEdge(
+            BoxAnimatedVisibility(visible = filteredIcons.isEmpty()) {
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(16.dp),
-                    startColor = EnhancedBottomSheetDefaults.containerColor,
-                    endColor = Color.Transparent
-                )
+                        .fillMaxHeight(0.5f)
+                        .padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)
+                ) {
+                    Text(
+                        text = stringResource(
+                            if (keyword.isEmpty()) R.string.app_icon_favorites_hint
+                            else R.string.nothing_found_by_search
+                        ),
+                        fontSize = 18.sp,
+                        textAlign = TextAlign.Center
+                    )
+                    Icon(
+                        imageVector = if (keyword.isEmpty()) Icons.Outlined.Bookmark
+                        else Icons.Outlined.SearchOff,
+                        contentDescription = null,
+                        modifier = Modifier.size(140.dp)
+                    )
+                }
             }
+
+            GradientEdge(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(16.dp),
+                startColor = EnhancedBottomSheetDefaults.containerColor,
+                endColor = Color.Transparent
+            )
         }
     }
 }
-
-@Composable
-internal fun AppIconPreview(
-    icon: AppIcon,
-    size: Dp,
-    modifier: Modifier = Modifier,
-    shape: Shape = MaterialStarShape,
-    themed: Boolean = LocalSettingsState.current.useThemedAppIcon
-) {
-    val useThemed = themed && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-    val drawable = if (useThemed) icon.monochromeDrawable else icon.previewDrawable
-    val background = if (useThemed || icon == AppIcon.Default) {
-        colorResource(R.color.ic_launcher_background)
-    } else Color.Transparent
-
-    Box(
-        modifier = modifier
-            .size(size)
-            .clip(shape)
-            .background(background),
-        contentAlignment = Alignment.Center
-    ) {
-        Picture(
-            model = drawable ?: painterResource(
-                if (icon == AppIcon.Default) R.drawable.ic_launcher_foreground
-                else R.drawable.it_logo_monochrome
-            ),
-            modifier = Modifier.requiredSize(size * 1.5f),
-            colorFilter = if (useThemed) {
-                ColorFilter.tint(colorResource(R.color.onPrimary))
-            } else null,
-            shimmerEnabled = false,
-            crossfadeEnabled = false,
-            showTransparencyChecker = false
-        )
-    }
-}
-
-private val AppIconShape = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-    val mask = AdaptiveIconDrawable(null, null).iconMask.asComposePath()
-    GenericShape { size, _ ->
-        addPath(mask)
-        transform(
-            Matrix().apply {
-                scale(
-                    x = size.width / 100f,
-                    y = size.height / 100f
-                )
-            }
-        )
-    }
-} else CircleShape

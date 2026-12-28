@@ -55,6 +55,7 @@ import com.t8rin.imagetoolbox.core.domain.model.GradientPalette
 import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
 import com.t8rin.imagetoolbox.core.settings.domain.SimpleSettingsInteractor
+import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
 import com.t8rin.imagetoolbox.core.settings.domain.model.DomainFontFamily
 import com.t8rin.imagetoolbox.core.settings.domain.model.ImageHeaderState
 import com.t8rin.imagetoolbox.core.settings.domain.model.OneTimeSaveLocation
@@ -273,6 +274,7 @@ private val FakeSettings = object : SimpleSettingsInteractor {
     override suspend fun deleteFontPack() = Unit
     override suspend fun setFontOrder(order: List<String>) = Unit
     override suspend fun toggleFavoriteFont(key: String) = Unit
+    override suspend fun toggleFavoriteAppIcon(icon: AppIcon) = Unit
     override fun previewImageHeaderPosition(position: Int) = Unit
 
     override suspend fun setImageHeaderState(state: ImageHeaderState) = Unit

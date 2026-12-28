@@ -128,7 +128,9 @@ internal fun ThemeEditorContent(
     }
 
     CompositionLocalProvider(
-        LocalSettingsState provides draft.toUiState()
+        LocalSettingsState provides draft.toUiState().copy(
+            favoriteAppIcons = applied.favoriteAppIcons
+        )
     ) {
         ImageToolboxThemeSurface {
             ThemeEditorContentImpl(
