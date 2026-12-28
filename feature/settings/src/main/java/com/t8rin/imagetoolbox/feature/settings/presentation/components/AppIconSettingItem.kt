@@ -262,7 +262,7 @@ internal fun AppIconSettingItem(
                                 ),
                                 fontSize = 13.sp
                             )
-                            if (count > 0) {
+                            AnimatedVisibility(count > 0) {
                                 EnhancedBadge(
                                     containerColor = MaterialTheme.colorScheme.tertiaryContainer
                                 ) {
