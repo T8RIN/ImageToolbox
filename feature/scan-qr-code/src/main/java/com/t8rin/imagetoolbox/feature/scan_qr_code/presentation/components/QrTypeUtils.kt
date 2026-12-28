@@ -398,7 +398,11 @@ internal fun Contact.toQrType(raw: String = ""): QrType.Contact {
         addresses = addresses.map {
             QrType.Contact.Address(
                 addressLines = it.addressLines,
-                type = it.type
+                type = when (it.type) {
+                    ContactsContract.CommonDataKinds.StructuredPostal.TYPE_HOME -> DataType.TYPE_HOME
+                    ContactsContract.CommonDataKinds.StructuredPostal.TYPE_WORK -> DataType.TYPE_WORK
+                    else -> DataType.TYPE_UNKNOWN
+                }
             )
         },
         emails = emails.map {
@@ -407,7 +411,11 @@ internal fun Contact.toQrType(raw: String = ""): QrType.Contact {
                 address = it.address,
                 body = it.body,
                 subject = it.subject,
-                type = it.type
+                type = when (it.type) {
+                    ContactsContract.CommonDataKinds.Email.TYPE_HOME -> DataType.TYPE_HOME
+                    ContactsContract.CommonDataKinds.Email.TYPE_WORK -> DataType.TYPE_WORK
+                    else -> DataType.TYPE_UNKNOWN
+                }
             )
         },
         name = QrType.Contact.PersonName(
@@ -424,7 +432,18 @@ internal fun Contact.toQrType(raw: String = ""): QrType.Contact {
             QrType.Phone(
                 raw = "",
                 number = it.number,
-                type = it.type
+                type = when (it.type) {
+                    ContactsContract.CommonDataKinds.Phone.TYPE_HOME -> DataType.TYPE_HOME
+                    ContactsContract.CommonDataKinds.Phone.TYPE_WORK -> DataType.TYPE_WORK
+                    ContactsContract.CommonDataKinds.Phone.TYPE_MOBILE,
+                    ContactsContract.CommonDataKinds.Phone.TYPE_WORK_MOBILE -> DataType.TYPE_MOBILE
+
+                    ContactsContract.CommonDataKinds.Phone.TYPE_FAX_HOME,
+                    ContactsContract.CommonDataKinds.Phone.TYPE_FAX_WORK,
+                    ContactsContract.CommonDataKinds.Phone.TYPE_OTHER_FAX -> DataType.TYPE_FAX
+
+                    else -> DataType.TYPE_UNKNOWN
+                }
             )
         },
         title = title,
