@@ -21,6 +21,7 @@ import android.content.Intent
 import androidx.compose.runtime.Composable
 import com.arkivanov.decompose.retainedComponent
 import com.t8rin.imagetoolbox.core.ui.utils.ComposeActivity
+import com.t8rin.imagetoolbox.core.ui.utils.helper.redirectAppLaunch
 import com.t8rin.imagetoolbox.feature.root.presentation.RootContent
 import com.t8rin.imagetoolbox.feature.root.presentation.screenLogic.RootComponent
 import dagger.hilt.android.AndroidEntryPoint
@@ -40,6 +41,8 @@ class AppActivity : ComposeActivity() {
             )
         }
     }
+
+    override fun onFirstLaunch() = if (!redirectAppLaunch()) super.onFirstLaunch() else Unit
 
     override fun handleIntent(intent: Intent) = component.handleDeeplinks(intent)
 

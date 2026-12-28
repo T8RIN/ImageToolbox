@@ -94,7 +94,6 @@
         <activity
             android:name=".app.presentation.AppActivity"
             android:exported="true"
-            android:launchMode="singleTask"
             android:relinquishTaskIdentity="true">
 
             <intent-filter>

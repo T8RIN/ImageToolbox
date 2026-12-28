@@ -26,12 +26,12 @@ import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
 import android.os.Build
 import androidx.core.content.getSystemService
-import com.t8rin.imagetoolbox.app.presentation.AppActivity
 import com.t8rin.imagetoolbox.app.presentation.components.ImageToolboxApplication
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
 import com.t8rin.imagetoolbox.core.settings.domain.model.SettingsState
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.helper.bringAppToFront
 import com.t8rin.logger.makeLog
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -104,11 +104,7 @@ private fun Context.updateAppIcon(icon: String) {
     val previousComponents = previous.map(::component)
     val tasks = getSystemService<ActivityManager>()?.appTasks.orEmpty()
     if (tasks.any { it.taskInfo?.baseIntent?.component in previousComponents }) {
-        startActivity(
-            Intent(this, AppActivity::class.java)
-                .setAction(Intent.ACTION_MAIN)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        )
+        bringAppToFront()
     }
 
     val changes = mutableListOf<PackageManager.ComponentEnabledSetting>()
