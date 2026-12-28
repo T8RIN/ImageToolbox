@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -68,6 +69,7 @@ import androidx.media3.transformer.CompositionPlayer
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.ui.utils.animation.animate
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.helper.toDp
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalScreenSize
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.LoadingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
@@ -305,9 +307,10 @@ private fun VideoSurface(playback: VideoPlayback) {
                 .graphicsLayer {
                     val frameHeight = maxOf(size.height, size.width / playback.ratio)
                     val side = maxOf(frameHeight, frameHeight * playback.ratio)
-                    scaleX = side / size.width
-                    scaleY = side / size.height
+                    scaleX = side / surfaceSize.width
+                    scaleY = side / surfaceSize.height
                 }
+                .requiredSize(surfaceSize.width.toDp())
         } else Modifier.aspectRatio(ratio.animate()),
         isOpaque = false,
         surfaceSize = surfaceSize
