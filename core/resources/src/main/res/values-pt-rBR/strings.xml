@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -13,9 +14,7 @@
   ~
   ~ You should have received a copy of the Apache License
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
-  -->
-
-<resources xmlns:tools="http://schemas.android.com/tools">
+  --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="smth_went_wrong">Algo deu errado: %1$s</string>
     <string name="size">Tamanho %1$s</string>
     <string name="loading">Carregando…</string>
@@ -1960,7 +1959,7 @@
     <string name="model_noise_toner_uniform_soft">Tom suave e uniforme para uma textura sutil e aparência suave.</string>
     <string name="model_repainter">Repara áreas danificadas ou irregulares repintando artefatos e melhorando a consistência da imagem.</string>
     <string name="model_debandurh_fs_ultra_lite">Modelo leve de remoção de faixas que elimina as faixas de cor com um custo mínimo de desempenho.</string>
-    <string name="model_jpeg_0_20" formatted="false">Otimiza imagens com artefatos de compressão muito elevados (qualidade de 0 a 20%) para melhorar a nitidez.</string>
+    <string name="model_jpeg_0_20" formatted="false">Otimiza imagens com artefatos de compressão muito acentuados (qualidade de 0 a 20%) para melhorar a nitidez.</string>
     <string name="model_jpeg_20_40" formatted="false">Melhora imagens com artefatos de alta compressão (20–40% de qualidade), restaurando detalhes e reduzindo o ruído.</string>
     <string name="model_jpeg_40_60" formatted="false">Melhora as imagens com compressão moderada (40–60% de qualidade), equilibrando nitidez e suavidade.</string>
     <string name="model_jpeg_60_80" formatted="false">Refina imagens com compressão leve (60–80% de qualidade) para realçar detalhes e texturas sutis.</string>
@@ -2781,7 +2780,7 @@
     <string name="help_tip_gradients_step_1">Escolha Linear para uma transição reta, Radial para anéis ao redor de um centro ou Varredura para cores ao redor de um círculo. Mova Centro X e Centro Y para reposicionar a origem.</string>
     <string name="help_tip_gradients_step_2">Em Paradas de cores, aproxime duas cores para obter uma transição mais nítida ou afaste-as para obter uma transição mais suave. Importe uma paleta para reutilizar cores de outra imagem.</string>
     <string name="help_tip_gradients_mesh">Para um gradiente de malha, Grid Size define quantos pontos você pode mover. Comece com uma grade pequena, mova um ponto para dobrar a transição e mudar sua cor. Use uma sobreposição para manter a foto original visível por baixo.</string>
-    <string name="help_tip_gradients_favorites">No editor da paleta de gradientes, toque no marcador para manter um gradiente em Favoritos. Arraste os favoritos para reordená-los. Os gradientes aplicados também aparecem em Usados ​​recentemente.</string>
+    <string name="help_tip_gradients_favorites">No editor da paleta de gradientes, toque no marcador para manter um gradiente em Favoritos. Arraste os favoritos para reordená-los. Os gradientes aplicados também aparecem em Usados recentemente.</string>
     <string name="help_tip_gradients_step_3">O Modo Ladrilho controla a área além do gradiente. Clamp estende a cor da borda, Repeated reinicia o gradiente, Mirror inverte cada repetição e Decal deixa o exterior transparente.</string>
     <string name="help_tip_color_accessibility_title">Acessibilidade de cores</string>
     <string name="help_tip_color_accessibility_subtitle">Use cores dinâmicas, contraste e opções para daltônicos quando a IU for difícil de ler</string>
