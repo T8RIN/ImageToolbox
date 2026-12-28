@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ ImageToolbox is an image editor for android
   ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
   ~
@@ -116,8 +117,8 @@
     <string name="help_translate_sub">纠正翻译错误或将项目本地化为其他语言</string>
     <string name="nothing_found_by_search">没有发现您所查询的内容</string>
     <string name="dynamic_colors_sub">如果启用，则应用颜色将更改为壁纸颜色</string>
-    <string name="failed_to_save">无法保存%d张图片</string>
-    <string name="failed_to_save_files">未保存的文件数：%d</string>
+    <string name="failed_to_save">未保存的图像：%d</string>
+    <string name="failed_to_save_files">未保存的文件：%d</string>
     <string name="add">添加</string>
     <string name="values">值</string>
     <string name="permission">权限</string>
@@ -2344,7 +2345,7 @@
     <string name="new_shader">新着色器</string>
     <string name="shader_file">着色器文件</string>
     <string name="itshader_json">.itshader JSON</string>
-    <string name="shader_params_count">%1$d 参数</string>
+    <string name="shader_params_count">参数：%1$d</string>
     <string name="shader_source">着色器源码</string>
     <string name="shader_main_body_info">只写 void main() 的主体。使用textureCoordinate作为 UV 坐标，使用 inputImageTexture 作为源采样器。</string>
     <string name="shader_helper_code">功能</string>
@@ -3776,7 +3777,7 @@
     <string name="select_all_except_best">除推荐外全部选择</string>
     <string name="no_duplicates_found">没有发现重复项</string>
     <string name="no_duplicates_found_sub">尝试添加更多图像或提高相似度敏感度</string>
-    <string name="duplicate_analysis_errors">无法读取 %1$d 图像</string>
+    <string name="duplicate_analysis_errors">无法读取图像：%1$d</string>
     <string name="duplicate_group_summary">%1$s • %2$s 可回收</string>
     <string name="duplicate_groups_summary">%1$d 组 • 可释放 %2$s</string>
     <string name="duplicate_selected_summary">已选择 %1$d • %2$s</string>
@@ -4015,8 +4016,8 @@
     <string name="exif_preset_privacy">隐私</string>
     <string name="exif_preset_location_only">仅位置</string>
     <string name="exif_preset_keep_date_copyright">保留日期和版权</string>
-    <string name="exif_tags_selected">%1$s • %2$d 标签</string>
-    <string name="exif_tag_count">%1$d 标签</string>
+    <string name="exif_tags_selected">%1$s • 标签：%2$d</string>
+    <string name="exif_tag_count">标签：%1$d</string>
     <string name="duplicate_scan_mode">扫描方式</string>
     <string name="duplicate_scan_exact_only">仅限精确副本</string>
     <string name="duplicate_scan_exact_and_similar">完全相同且相似</string>
@@ -4933,7 +4934,7 @@
     <string name="gmic_filter_blocks_3d">3D 块</string>
     <string name="gmic_commands_info">命令和参数</string>
     <string name="gmic_commands_title">命令</string>
-    <string name="gmic_commands_count">%1$s · %2$d 命令</string>
+    <string name="gmic_commands_count">%1$s · 命令：%2$d</string>
     <string name="gmic_parameters">参数</string>
     <string name="gmic_default_value">默认值：%1$s</string>
     <string name="gmic_value_range">范围：%1$s…%2$s</string>
@@ -5040,7 +5041,7 @@
     <string name="search_keywords_compression_lab">压缩基准 编解码器 编码器 批处理 文件大小 质量 SSIM PSNR AVIF WebP JPEG JXL HEIC PNG TIFF QOI</string>
     <string name="gmic_auxiliary_images">辅助图片</string>
     <string name="gmic_auxiliary_images_empty_sub">附加一张或多张图像以供命令使用</string>
-    <string name="gmic_auxiliary_images_usage_sub">处理后的图像为[0]。附件图像按显示顺序为 [1]、[2]、…</string>
+    <string name="gmic_auxiliary_images_usage_sub">处理后的图像是 [0]。附加图像按显示顺序为 [1]、[2]、…</string>
     <string name="markup_layer_text_defaults_sub">默认文本图层外观</string>
     <string name="collapsible_settings_groups">可折叠设置组</string>
     <string name="collapsible_settings_groups_sub">允许在全屏模式下展开和折叠设置组</string>
@@ -5151,7 +5152,7 @@
     <string name="compression_level">压缩级别</string>
     <string name="archive_contents">存档内容</string>
     <string name="archive_contents_sub">查看并选择要提取的文件</string>
-    <string name="archive_files_selected">已选择 %1$d 个文件（共 %2$d 个）</string>
+    <string name="archive_files_selected">已选择文件：%1$d / %2$d</string>
     <string name="archive_contains_no_files">存档不包含任何文件</string>
     <string name="archive_contents_load_failed">无法读取存档内容</string>
     <string name="select_all">选择全部</string>
@@ -5223,7 +5224,7 @@
     <string name="template_filters_count">过滤器：%1$d</string>
     <string name="template_copy_name">%1$s 复制</string>
     <string name="delete_templates">删除模板</string>
-    <string name="delete_templates_warning">删除 %1$d 选定的模板吗？此操作无法撤消。</string>
+    <string name="delete_templates_warning">删除所选模板（%1$d）？此操作无法撤销。</string>
     <string name="fractal_generation">分形</string>
     <string name="fractal_generation_sub">创建并保存分形图像</string>
     <string name="search_keywords_fractal_generation">fractal Mandelbrot Julia Burning Ship Tricorn Multibrot Multicorn Celtic Buffalo Phoenix Nova Newton Magnet Lyapunov Sierpinski Clifford De Jong Ikeda Tinkerbell Gumowski Mira Barnsley Alpha sine cosine sinh Spider Man-o-War Lambda Thorn Feather Cactus Zubieta Tetration fern dragon twig Christmas tree Vicsek Pythagoras H-Tree Koch Hilbert Mandelbulb Mandelbox Menger Quaternion 3D RGB CMYK infinite deep zoom generator</string>
@@ -8617,7 +8618,7 @@
     <string name="collage_style_summary">照片：%1$d · 间距：%2$d · 页边距：%3$d · 角：%4$d</string>
     <string name="collage_style_apply_full">应用一切</string>
     <string name="collage_style_apply_full_sub">恢复布局、分隔线位置和照片样式。</string>
-    <string name="collage_style_apply_layout_unavailable">需要 %1$d 照片；您的拼贴画有 %2$d。您仍然可以应用下面的样式。</string>
+    <string name="collage_style_apply_layout_unavailable">所需照片：%1$d。您的拼贴中有 %2$d 张。您仍可应用下方的样式。</string>
     <string name="collage_style_apply_appearance">仅款式</string>
     <string name="collage_style_apply_appearance_sub">保持当前布局。按插槽顺序应用外观和照片设置。</string>
     <string name="gallery_style_selection">画廊风格的选择</string>
@@ -8715,7 +8716,7 @@
     <string name="arcade_reset_statistics_sub">轮数、高分和最后比赛日期都将被清除。</string>
     <string name="arcade_rounds_started">回合开始</string>
     <string name="arcade_rounds_finished">回合结束</string>
-    <string name="arcade_rounds_subtitle">%1$d/%2$d 轮</string>
+    <string name="arcade_rounds_subtitle">轮次：%1$d/%2$d</string>
     <string name="arcade_return">返回</string>
     <string name="arcade_templeescape">逃离神庙</string>
     <string name="arcade_templeescape_sub">滑动屏幕，在墙壁间冲撞，赶在被岩浆追上之前攀爬至出口，躲避尖刺和守卫，收集遗物，并利用护盾抵挡一次攻击。</string>
@@ -9000,7 +9001,7 @@
     <string name="font_group_outline">空心字体</string>
     <string name="font_group_techno">科技风</string>
     <string name="font_pack">可下载字体</string>
-    <string name="font_pack_installed">已安装 · %1$d款字体</string>
+    <string name="font_pack_installed">已安装 · 字体：%1$d</string>
     <string name="delete_font_pack_sub">要删除已下载的字体包吗？您可以随时重新下载。</string>
     <string name="font_pack_sub">%1$d款字体 · %2$s\n可变、像素、彩色和多语言字体</string>
     <string name="font_script_latin">拉丁字母</string>
