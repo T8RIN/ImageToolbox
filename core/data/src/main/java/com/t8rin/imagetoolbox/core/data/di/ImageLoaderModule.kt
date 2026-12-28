@@ -50,6 +50,7 @@ import com.t8rin.imagetoolbox.core.data.coil.OpenCvDecoder
 import com.t8rin.imagetoolbox.core.data.coil.OpenRasterDecoder
 import com.t8rin.imagetoolbox.core.data.coil.OriginalUriMapper
 import com.t8rin.imagetoolbox.core.data.coil.PdfDecoder
+import com.t8rin.imagetoolbox.core.data.coil.QoiDecoder
 import com.t8rin.imagetoolbox.core.data.coil.SvgDecoderCompat
 import com.t8rin.imagetoolbox.core.data.coil.SvgFetcher
 import com.t8rin.imagetoolbox.core.data.coil.TimeMeasureInterceptor
@@ -59,7 +60,6 @@ import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.resources.BuildConfig
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.psd.coil.PsdDecoder
-import com.t8rin.qoi_coder.coil.QoiDecoder
 import com.t8rin.raw_coder.coil.RawDecoder
 import com.t8rin.tiff_coder.coil.TiffDecoder
 import dagger.Module

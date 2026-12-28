@@ -28,6 +28,6 @@ dependencies {
     implementation(projects.lib.neuralTools)
     implementation(projects.lib.apng)
     implementation(projects.lib.awebp)
-    implementation(libs.toolbox.gifConverter)
+    implementation(projects.lib.gifConverter)
     implementation(libs.awxkee.jxlCoder)
 }

@@ -18,11 +18,11 @@
 package com.t8rin.imagetoolbox.noise_generation.data
 
 import android.graphics.Bitmap
-import com.t8rin.fast_noise.FastNoise
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.noise_generation.domain.NoiseGenerator
 import com.t8rin.imagetoolbox.noise_generation.domain.model.NoiseParams
+import com.t8rin.trickle.FastNoise
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 import javax.inject.Inject

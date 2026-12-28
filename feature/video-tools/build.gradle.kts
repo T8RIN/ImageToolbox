@@ -39,7 +39,7 @@ dependencies {
     implementation(projects.lib.apng)
     implementation(projects.lib.awebp)
     implementation(projects.lib.exif)
-    implementation(libs.toolbox.gifConverter)
+    implementation(projects.lib.gifConverter)
     implementation(libs.awxkee.aire)
     implementation(libs.awxkee.jxlCoder)
     implementation(libs.androidx.media3.exoplayer)

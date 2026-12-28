@@ -29,7 +29,7 @@ dependencies {
     ksp(projects.core.ksp)
 
     implementation(libs.toolbox.gpuimage)
-    implementation(libs.toolbox.fastNoise)
+    implementation(projects.lib.fastNoise)
     implementation(libs.toolbox.jhlabs)
     implementation(libs.toolbox.gmic)
 }

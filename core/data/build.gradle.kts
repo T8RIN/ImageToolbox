@@ -51,11 +51,10 @@ dependencies {
 
     api(libs.androidx.documentfile)
 
-    implementation(libs.toolbox.gifConverter)
+    implementation(projects.lib.gifConverter)
     implementation(projects.lib.exif)
     implementation(libs.toolbox.rawCoder)
     implementation(projects.lib.tiffCoder)
-    implementation(libs.toolbox.qoiCoder)
     implementation(libs.toolbox.jp2decoder)
     implementation(projects.lib.awebp)
     implementation(projects.lib.psd)

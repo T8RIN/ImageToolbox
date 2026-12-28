@@ -27,5 +27,5 @@ dependencies {
     implementation(projects.core.ui)
     implementation(libs.coil.compose)
     implementation(libs.toolbox.gpuimage)
-    implementation(libs.toolbox.histogram)
+    implementation(projects.lib.histogram)
 }

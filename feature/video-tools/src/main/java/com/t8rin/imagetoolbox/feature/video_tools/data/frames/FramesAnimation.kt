@@ -42,6 +42,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoTransition
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 import oupson.apng.decoder.ApngDecoder
 import java.io.DataInputStream
@@ -311,9 +312,9 @@ internal suspend fun readAnimation(
         stream.reset()
         val signature = header.toString(Charsets.ISO_8859_1)
         when {
-            signature.startsWith("GIF8") -> {
-                val decoder = GifDecoder()
-                if (decoder.read(input.readMediaBytes(stream)) != GifDecoder.STATUS_OK) invalid()
+            signature.startsWith("GIF8") -> GifDecoder().use { decoder ->
+                val data = input.readMediaBytes(stream)
+                if (runInterruptible { decoder.read(data) } != GifDecoder.STATUS_OK) invalid()
                 val width = header[6].toUByte().toInt() + 256 * header[7].toUByte().toInt()
                 val height = header[8].toUByte().toInt() + 256 * header[9].toUByte().toInt()
                 info(
@@ -325,7 +326,7 @@ internal suspend fun readAnimation(
                     repeat(decoder.frameCount) {
                         decoder.advance()
                         frame(
-                            bitmap = decoder.nextFrame ?: invalid(),
+                            bitmap = runInterruptible { decoder.nextFrame } ?: invalid(),
                             delay = decoder.nextDelay
                         )
                     }
