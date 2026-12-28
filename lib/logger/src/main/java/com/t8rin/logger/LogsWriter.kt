@@ -125,6 +125,12 @@ internal class LogsWriter(
     }
 
     @Synchronized
+    fun clearLogs() {
+        logsFile?.outputStream()?.close()
+        generation++
+    }
+
+    @Synchronized
     fun readLogs(maxBytes: Int = PREVIEW_SIZE): String {
         val file = logsFile?.takeIf { it.exists() } ?: return ""
         if (maxBytes <= 0 || file.length() <= maxBytes) return file.readText()
@@ -222,7 +228,7 @@ internal class LogsWriter(
             message = "* Application Launched *",
             level = Logger.Level.Info
         )
-        internal const val MAX_SIZE = 40 * 1024 * 1024 * 8
+        internal const val MAX_SIZE = 128 * 1024 * 1024
         internal const val PREVIEW_SIZE = 512 * 1024
         private const val NEW_LINE = '\n'.code
         private const val MAX_LINE_PREVIEW = 16 * 1024

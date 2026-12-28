@@ -10860,4 +10860,10 @@
     <string name="app_icon_chromatic">Kromaattinen</string>
     <string name="app_icon_soft_relief">Pehmeä kohokuvio</string>
     <string name="themed_app_icon">Teeman mukainen kuvake</string>
+    <string name="storage_usage">Tallennustilan käyttö</string>
+    <string name="storage_free_space">Vapaa tila</string>
+    <string name="storage_other">Muut</string>
+    <string name="storage_other_data">Muut tiedot</string>
+    <string name="storage_delete_item">Poistetaanko \"%1$s\"? Tämä vapauttaa %2$s.</string>
+    <string name="object_removal">Kohteiden poisto</string>
 </resources>

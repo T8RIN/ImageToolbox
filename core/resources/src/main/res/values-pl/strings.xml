@@ -10860,4 +10860,10 @@
     <string name="app_icon_chromatic">Chromatyczna</string>
     <string name="app_icon_soft_relief">Delikatny relief</string>
     <string name="themed_app_icon">Ikona z motywem</string>
+    <string name="storage_usage">Wykorzystanie pamięci</string>
+    <string name="storage_free_space">Wolne miejsce</string>
+    <string name="storage_other">Inne</string>
+    <string name="storage_other_data">Inne dane</string>
+    <string name="storage_delete_item">Usunąć „%1$s”? To zwolni %2$s.</string>
+    <string name="object_removal">Usuwanie obiektów</string>
 </resources>

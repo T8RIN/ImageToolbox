@@ -22,6 +22,7 @@ import com.t8rin.imagetoolbox.core.domain.image.MetadataProvider
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveTarget
+import com.t8rin.imagetoolbox.core.domain.saving.model.StorageSize
 import kotlinx.coroutines.flow.Flow
 
 interface FileController : ObjectSaver, MetadataProvider {
@@ -47,6 +48,8 @@ interface FileController : ObjectSaver, MetadataProvider {
     fun clearCache(onComplete: (Long) -> Unit = {})
 
     fun getCacheSize(): Long
+
+    suspend fun getStorageSize(): StorageSize
 
     suspend fun readBytes(uri: String): ByteArray
 

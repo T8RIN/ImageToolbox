@@ -10859,4 +10859,10 @@
     <string name="app_icon_chromatic">Хроматска</string>
     <string name="app_icon_soft_relief">Благи рељеф</string>
     <string name="themed_app_icon">Тематска икона</string>
+    <string name="storage_usage">Заузети простор</string>
+    <string name="storage_free_space">Слободан простор</string>
+    <string name="storage_other">Остало</string>
+    <string name="storage_other_data">Остали подаци</string>
+    <string name="storage_delete_item">Избрисати „%1$s“? Ослободиће се %2$s.</string>
+    <string name="object_removal">Уклањање објеката</string>
 </resources>

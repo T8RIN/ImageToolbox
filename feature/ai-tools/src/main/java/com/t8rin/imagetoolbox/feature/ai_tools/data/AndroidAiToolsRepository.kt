@@ -31,6 +31,7 @@ import com.t8rin.imagetoolbox.core.data.saving.io.FileReadable
 import com.t8rin.imagetoolbox.core.data.saving.io.StreamWriteable
 import com.t8rin.imagetoolbox.core.data.utils.computeFromReadable
 import com.t8rin.imagetoolbox.core.data.utils.observeHasChanges
+import com.t8rin.imagetoolbox.core.data.utils.sizeOnDisk
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.json.JsonParser
@@ -41,6 +42,7 @@ import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
 import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
+import com.t8rin.imagetoolbox.core.domain.saving.StorageItem
 import com.t8rin.imagetoolbox.core.domain.saving.io.use
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
 import com.t8rin.imagetoolbox.core.domain.saving.track
@@ -57,10 +59,15 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.GenerationInfo
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralConstants
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralModel
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
+import com.t8rin.imagetoolbox.feature.ai_tools.presentation.components.title
 import com.t8rin.logger.makeLog
 import com.t8rin.neural_tools.LiteRtSession
+import com.t8rin.neural_tools.animation.Rife
 import com.t8rin.neural_tools.bgremover.BgRemover
 import com.t8rin.neural_tools.bgremover.GenericBackgroundRemover
+import com.t8rin.neural_tools.bgremover.MobileSAM
+import com.t8rin.neural_tools.bgremover.ViTMatte
+import com.t8rin.neural_tools.compare.Lpips
 import com.t8rin.neural_tools.diffusion.ContentBlockedException
 import com.t8rin.neural_tools.diffusion.DiffusionModel
 import com.t8rin.neural_tools.diffusion.DiffusionModels
@@ -69,6 +76,8 @@ import com.t8rin.neural_tools.inpaint.LaMaProcessor
 import com.t8rin.neural_tools.inpaint.ScratchRemovalProcessor
 import com.t8rin.neural_tools.inpaint.WatermarkRemoverProcessor
 import com.t8rin.neural_tools.scans.UvDocUnwarper
+import com.t8rin.neural_tools.stitch.LightGlue
+import com.t8rin.neural_tools.svg.UnlimitedSvg
 import com.t8rin.neural_tools.withCancellableInference
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -219,6 +228,10 @@ internal class AndroidAiToolsRepository @Inject constructor(
         override val pointerLink get() = model.downloadUrl.replace("/resolve/", "/blob/")
         override val fileCount = 1
         override val totalSize = model.downloadSize
+        override val installedSize
+            get() = if (model in DiffusionModels.downloaded.value) {
+                DiffusionModels.occupiedSize(model)
+            } else 0L
         override val remainingBytes = DiffusionModels.powerPaintBytes
 
         override suspend fun download(onProgress: suspend (Float) -> Unit) {
@@ -627,6 +640,125 @@ internal class AndroidAiToolsRepository @Inject constructor(
         }
     }
 
+    override suspend fun getStorageItems(): List<StorageItem> = buildList {
+        fun addModel(
+            name: String,
+            tool: Int,
+            size: Long,
+            imported: Boolean = false,
+            delete: suspend () -> Unit
+        ) {
+            if (size == 0L) return
+            add(
+                StorageItem(
+                    group = if (imported) {
+                        StorageItem.Group.Imported
+                    } else StorageItem.Group.Models,
+                    title = name,
+                    subtitle = getString(tool),
+                    size = size,
+                    delete = { if (!isProcessingImage) delete() }
+                )
+            )
+        }
+
+        fun addModel(
+            model: DownloadableModel,
+            tool: Int
+        ) {
+            addModel(
+                name = model.name,
+                tool = tool,
+                size = model.installedSize,
+                delete = model::deleteModel
+            )
+        }
+
+        modelsDir.listFiles().orEmpty().forEach { file ->
+            if (!file.isModelFile()) return@forEach
+            val model = NeuralModel.find(file.name)
+            if (model?.isBundled == true) return@forEach
+
+            addModel(
+                name = model?.title ?: file.name,
+                tool = model?.type?.title() ?: R.string.ai_tools,
+                size = file.length(),
+                imported = model == null
+            ) {
+                deleteModel(model ?: file.importedModel())
+            }
+        }
+        NeuralModel.entries.filter { it.isStyleTransfer }.forEach { model ->
+            addModel(
+                name = model.title,
+                tool = R.string.type_style_transfer,
+                size = StyleTransferModel.from(model).files.sumOf {
+                    File(modelsDir, it.name).length()
+                }
+            ) {
+                deleteModel(model)
+            }
+        }
+        DiffusionModels.downloaded.value.forEach { model ->
+            val neuralModel = model.asNeuralModel() ?: return@forEach
+            addModel(
+                name = neuralModel.title,
+                tool = R.string.diffusion,
+                size = neuralModel.installedSize ?: return@forEach,
+                imported = model.isImported
+            ) {
+                deleteModel(neuralModel)
+            }
+        }
+
+        addModel(
+            name = getString(R.string.lama),
+            tool = R.string.object_removal,
+            size = LaMaProcessor.installedSize,
+            delete = LaMaProcessor::deleteModel
+        )
+        addModel(
+            name = "MobileSAM",
+            tool = R.string.type_removebg,
+            size = MobileSAM.installedSize
+        ) {
+            MobileSAM.deleteModels()
+            BgRemover.getRemover(BgRemover.Type.MobileSAM).checkModel()
+        }
+        addModel(
+            model = Rife.model,
+            tool = R.string.rife_smooth_animation
+        )
+        addModel(
+            model = Lpips.model,
+            tool = R.string.compare
+        )
+        addModel(
+            model = LightGlue.model,
+            tool = R.string.lightglue_option
+        )
+        addModel(
+            model = UnlimitedSvg.model,
+            tool = R.string.unlimited_svg
+        )
+        addModel(
+            model = ViTMatte.model,
+            tool = R.string.type_removebg
+        )
+        addModel(
+            model = powerPaintModel,
+            tool = R.string.generative_inpaint
+        )
+
+        add(
+            StorageItem(
+                group = StorageItem.Group.Other,
+                title = getString(R.string.sd_history),
+                size = historyDir.sizeOnDisk()
+            )
+        )
+    }
+
     override suspend fun deleteModel(model: NeuralModel) = withContext(ioDispatcher) {
         when {
             model.diffusion != null -> DiffusionModels.delete(model.diffusion)
@@ -700,6 +832,14 @@ internal class AndroidAiToolsRepository @Inject constructor(
         return model?.copy(installedSize = DiffusionModels.occupiedSize(this))
     }
 
+    private fun File.isModelFile() = isFile && extension.equals("tflite", ignoreCase = true) &&
+            StyleTransferModel.entries.none { style -> style.files.any { it.name == name } }
+
+    private fun File.importedModel() = NeuralModel.Imported(
+        name = name,
+        checksum = HashingType.SHA_256.computeFromReadable(FileReadable(this))
+    )
+
     private suspend fun fetchDownloadedModels() = withContext(ioDispatcher) {
         val files = modelsDir.listFiles().orEmpty().filter {
             it.isFile && !it.name.endsWith(".tmp") && it.length() > 0
@@ -709,16 +849,8 @@ internal class AndroidAiToolsRepository @Inject constructor(
         }
 
         val installed = files.mapNotNull { file ->
-            val name = file.name
-            if (!name.endsWith(".tflite", ignoreCase = true)) return@mapNotNull null
-            if (StyleTransferModel.entries.any { style -> style.files.any { it.name == name } }) {
-                return@mapNotNull null
-            }
-
-            val model = NeuralModel.find(name) ?: NeuralModel.Imported(
-                name = name,
-                checksum = HashingType.SHA_256.computeFromReadable(FileReadable(file))
-            )
+            if (!file.isModelFile()) return@mapNotNull null
+            val model = NeuralModel.find(file.name) ?: file.importedModel()
             if (model.isScratchRemoval && !ScratchRemovalProcessor.isDownloaded.value) return@mapNotNull null
             if (model.isWatermarkRemover && !WatermarkRemoverProcessor.isDownloaded.value) return@mapNotNull null
             model.copy(installedSize = file.length())

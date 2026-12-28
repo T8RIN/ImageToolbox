@@ -10860,4 +10860,10 @@
     <string name="app_icon_chromatic">రంగుల మేళం</string>
     <string name="app_icon_soft_relief">సున్నితమైన ఉబ్బెత్తు నమూనా</string>
     <string name="themed_app_icon">థీమ్ ఆధారిత చిహ్నం</string>
+    <string name="storage_usage">నిల్వ వినియోగం</string>
+    <string name="storage_free_space">ఖాళీ స్థలం</string>
+    <string name="storage_other">ఇతర</string>
+    <string name="storage_other_data">ఇతర డేటా</string>
+    <string name="storage_delete_item">“%1$s”ని తొలగించాలా? దీంతో %2$s స్థలం ఖాళీ అవుతుంది.</string>
+    <string name="object_removal">వస్తువుల తొలగింపు</string>
 </resources>

@@ -56,6 +56,8 @@ object MobileSAM : NeuralTool() {
         val positive: Boolean
     )
 
+    val installedSize get() = models.installedSize
+
     fun isDownloaded() = models.isDownloaded()
     suspend fun download(onProgress: suspend (Float) -> Unit) = models.download(onProgress)
     fun deleteModels() = models.delete()

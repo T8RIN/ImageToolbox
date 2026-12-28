@@ -120,10 +120,8 @@ object PaddleOCR : NeuralTool() {
 
     private var processor: OcrProcessor? = null
 
-    private val directory: File
-        get() = File(context.filesDir, "ai_models/paddleocr").apply(File::mkdirs)
-
-    private fun modelDirectory(model: Model): File = File(directory, model.name).apply(File::mkdirs)
+    private fun modelDirectory(model: Model) =
+        File(context.filesDir, "ai_models/paddleocr/${model.name}")
 
     private fun modelUrl(model: Model): String =
         "$HF_ORIGIN$HF_LITERT_PATH".replace("*", "paddleocr/${model.fileName}?download=true")
@@ -157,6 +155,11 @@ object PaddleOCR : NeuralTool() {
         if (files == null) close()
     }
 
+    fun installedSize(model: Model): Long = modelFiles(model)?.run {
+        detectionModel.length() + recognitionModel.length() +
+                classificationModel.length() + dictionaryFile.length()
+    } ?: 0L
+
     fun deleteModel(model: Model) {
         if (processor?.model == model) close()
         modelDirectory(model).deleteRecursively()
@@ -172,7 +175,7 @@ object PaddleOCR : NeuralTool() {
             return@channelFlow
         }
 
-        val targetDirectory = modelDirectory(model)
+        val targetDirectory = modelDirectory(model).apply(File::mkdirs)
         val zipFile = File(targetDirectory, "${model.fileName}.tmp")
         try {
             downloader.download(

@@ -29,6 +29,8 @@ import coil3.size.Scale
 import coil3.toBitmap
 import com.t8rin.imagetoolbox.core.data.image.utils.static
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
+import com.t8rin.imagetoolbox.core.domain.saving.StorageItem
+import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.feature.media_picker.domain.GalleryOcrRepository
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.GalleryOcrState
@@ -55,6 +57,21 @@ internal class AndroidGalleryOcrRepository @Inject constructor(
     private val models = GalleryOcrModels(File(context.filesDir, "gallery-ocr"))
     private val _state = MutableStateFlow(GalleryOcrState(modelsReady = models.isInstalled))
     override val state = _state.asStateFlow()
+
+    override suspend fun getStorageItems() = listOf(
+        StorageItem(
+            group = StorageItem.Group.Recognition,
+            title = context.getString(R.string.gallery_ocr),
+            subtitle = context.getString(R.string.gallery_picker),
+            size = models.installedSize,
+            delete = if (settings.getSettingsState().isGalleryOcrEnabled) null else ::deleteModels
+        )
+    )
+
+    private suspend fun deleteModels() {
+        if (state.value.isIndexing || state.value.isDownloading) return
+        if (models.delete()) _state.update { it.copy(modelsReady = false) }
+    }
 
     override fun updateWorkState(isQueued: Boolean?, isWaitingForPermission: Boolean?) {
         _state.update {

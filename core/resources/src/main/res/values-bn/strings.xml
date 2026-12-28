@@ -10858,4 +10858,10 @@
     <string name="app_icon_chromatic">বর্ণময়</string>
     <string name="app_icon_soft_relief">হালকা উঁচু নকশা</string>
     <string name="themed_app_icon">থিমযুক্ত আইকন</string>
+    <string name="storage_usage">স্টোরেজ ব্যবহার</string>
+    <string name="storage_free_space">খালি জায়গা</string>
+    <string name="storage_other">অন্যান্য</string>
+    <string name="storage_other_data">অন্যান্য ডেটা</string>
+    <string name="storage_delete_item">\"%1$s\" মুছবেন? এটি %2$s খালি করবে।</string>
+    <string name="object_removal">বস্তু অপসারণ</string>
 </resources>

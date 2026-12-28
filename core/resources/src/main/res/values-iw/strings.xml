@@ -10861,4 +10861,10 @@
     <string name="app_icon_chromatic">צבעוני</string>
     <string name="app_icon_soft_relief">תבליט עדין</string>
     <string name="themed_app_icon">סמל לפי ערכת הנושא</string>
+    <string name="storage_usage">שימוש באחסון</string>
+    <string name="storage_free_space">מקום פנוי</string>
+    <string name="storage_other">אחר</string>
+    <string name="storage_other_data">נתונים אחרים</string>
+    <string name="storage_delete_item">למחוק את ״%1$s״? פעולה זו תפנה %2$s.</string>
+    <string name="object_removal">הסרת אובייקטים</string>
 </resources>

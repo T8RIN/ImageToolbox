@@ -73,6 +73,8 @@ object LaMaProcessor : NeuralTool() {
     private val modelFile
         get() = File(directory, MODEL_NAME)
 
+    val installedSize get() = modelFile.length()
+
     private var sessionHolder: FloatModel? = null
     private var sessionThreads = 4
     private val session: FloatModel

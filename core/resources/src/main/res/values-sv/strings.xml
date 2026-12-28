@@ -10859,4 +10859,10 @@
     <string name="app_icon_chromatic">Kromatisk</string>
     <string name="app_icon_soft_relief">Mjuk relief</string>
     <string name="themed_app_icon">Ikon med tema</string>
+    <string name="storage_usage">Lagringsanvändning</string>
+    <string name="storage_free_space">Ledigt utrymme</string>
+    <string name="storage_other">Övrigt</string>
+    <string name="storage_other_data">Övriga data</string>
+    <string name="storage_delete_item">Ta bort \"%1$s\"? Detta frigör %2$s.</string>
+    <string name="object_removal">Objektborttagning</string>
 </resources>

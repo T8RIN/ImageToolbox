@@ -10860,4 +10860,10 @@
     <string name="app_icon_chromatic">வண்ணமயம்</string>
     <string name="app_icon_soft_relief">மென்மையான புடைப்பு</string>
     <string name="themed_app_icon">தீமுக்கு ஏற்ற ஐகான்</string>
+    <string name="storage_usage">சேமிப்பக பயன்பாடு</string>
+    <string name="storage_free_space">காலி இடம்</string>
+    <string name="storage_other">மற்றவை</string>
+    <string name="storage_other_data">பிற தரவு</string>
+    <string name="storage_delete_item">“%1$s” ஐ நீக்கவா? இதனால் %2$s இடம் கிடைக்கும்.</string>
+    <string name="object_removal">பொருட்களை அகற்றுதல்</string>
 </resources>

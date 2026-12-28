@@ -18,10 +18,11 @@
 package com.t8rin.imagetoolbox.feature.assistant.domain
 
 import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
+import com.t8rin.imagetoolbox.core.domain.saving.StorageProvider
 import com.t8rin.neural_tools.assistant.AssistantModels
 import kotlinx.coroutines.flow.StateFlow
 
-interface AssistantRepository {
+interface AssistantRepository : StorageProvider {
     val messages: StateFlow<List<AssistantMessage>>
     val installations: StateFlow<List<AssistantModels.ModelState>>
     val isLoading: StateFlow<Boolean>

@@ -89,7 +89,11 @@ object Pix2TextOcr {
         }
     }
 
+    val installedSize get() = files.installedSize
+
     fun isDownloaded() = files.isDownloaded()
+
+    suspend fun deleteModel() = files.deleteModel()
 
     fun startDownload() = channelFlow {
         files.download {

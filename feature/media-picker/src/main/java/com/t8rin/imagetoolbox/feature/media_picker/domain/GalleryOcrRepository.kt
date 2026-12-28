@@ -17,11 +17,12 @@
 
 package com.t8rin.imagetoolbox.feature.media_picker.domain
 
+import com.t8rin.imagetoolbox.core.domain.saving.StorageProvider
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.GalleryOcrState
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.Media
 import kotlinx.coroutines.flow.StateFlow
 
-interface GalleryOcrRepository {
+interface GalleryOcrRepository : StorageProvider {
 
     val state: StateFlow<GalleryOcrState>
 

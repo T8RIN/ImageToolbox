@@ -29,7 +29,9 @@ import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadManager
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
+import com.t8rin.imagetoolbox.core.domain.saving.StorageItem
 import com.t8rin.imagetoolbox.core.domain.saving.track
+import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.feature.emoji_kitchen.domain.EmojiKitchenCollection
 import com.t8rin.imagetoolbox.feature.emoji_kitchen.domain.EmojiKitchenCombination
 import com.t8rin.imagetoolbox.feature.emoji_kitchen.domain.EmojiKitchenFavorite
@@ -284,6 +286,25 @@ internal class AndroidEmojiKitchenRepository @Inject constructor(
             _state.update { it.copy(progress = null) }
         }
         operation?.start()
+    }
+
+    override suspend fun getStorageItems(): List<StorageItem> {
+        val current = state.first { !it.isLoading }
+        val collection = current.collection ?: return emptyList()
+
+        return listOf(
+            StorageItem(
+                group = StorageItem.Group.Other,
+                title = context.getString(R.string.emoji_kitchen),
+                size = collection.size,
+                delete = if (current.progress == null) {
+                    {
+                        deleteCollection()
+                        operation?.join()
+                    }
+                } else null
+            )
+        )
     }
 
     @Synchronized

@@ -295,5 +295,6 @@ private fun Screen.searchKeywordsRes(): Int? = when (this) {
     is Help,
     is UsageStatistics,
     is Screen.ArcadeGames,
+    is Screen.StorageUsage,
     is Screen.ArcadeStatistics -> null
 }

@@ -10858,4 +10858,10 @@
     <string name="app_icon_chromatic">다채로운 빛</string>
     <string name="app_icon_soft_relief">부드러운 양각</string>
     <string name="themed_app_icon">테마가 적용된 아이콘</string>
+    <string name="storage_usage">저장공간 사용량</string>
+    <string name="storage_free_space">사용 가능한 공간</string>
+    <string name="storage_other">기타</string>
+    <string name="storage_other_data">기타 데이터</string>
+    <string name="storage_delete_item">“%1$s” 항목을 삭제하시겠습니까? %2$s의 공간이 확보됩니다.</string>
+    <string name="object_removal">개체 제거</string>
 </resources>

@@ -10859,4 +10859,10 @@
     <string name="app_icon_chromatic">Kromatik</string>
     <string name="app_icon_soft_relief">Relief halus</string>
     <string name="themed_app_icon">Ikon bertema</string>
+    <string name="storage_usage">Penggunaan penyimpanan</string>
+    <string name="storage_free_space">Ruang kosong</string>
+    <string name="storage_other">Lainnya</string>
+    <string name="storage_other_data">Data lainnya</string>
+    <string name="storage_delete_item">Hapus “%1$s”? Ruang sebesar %2$s akan tersedia.</string>
+    <string name="object_removal">Penghapusan objek</string>
 </resources>

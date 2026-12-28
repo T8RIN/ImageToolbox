@@ -10860,4 +10860,10 @@
     <string name="app_icon_chromatic">Хроматикалық</string>
     <string name="app_icon_soft_relief">Нәзік бедер</string>
     <string name="themed_app_icon">Тақырыптық белгіше</string>
+    <string name="storage_usage">Жадты пайдалану</string>
+    <string name="storage_free_space">Бос орын</string>
+    <string name="storage_other">Басқа</string>
+    <string name="storage_other_data">Басқа деректер</string>
+    <string name="storage_delete_item">«%1$s» жойылсын ба? %2$s орын босайды.</string>
+    <string name="object_removal">Нысандарды жою</string>
 </resources>

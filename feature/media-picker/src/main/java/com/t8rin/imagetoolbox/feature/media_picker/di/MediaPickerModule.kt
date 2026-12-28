@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.media_picker.di
 
+import com.t8rin.imagetoolbox.core.domain.saving.StorageProvider
 import com.t8rin.imagetoolbox.feature.media_picker.data.AndroidGalleryIndexScheduler
 import com.t8rin.imagetoolbox.feature.media_picker.data.AndroidGalleryOcrRepository
 import com.t8rin.imagetoolbox.feature.media_picker.data.AndroidMediaActionsManager
@@ -31,6 +32,7 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.IntoSet
 import javax.inject.Singleton
 
 @Module
@@ -63,5 +65,13 @@ internal interface MediaPickerModule {
     fun semanticSearchRepository(
         impl: AndroidSemanticSearchRepository
     ): SemanticSearchRepository
+
+    @Binds
+    @IntoSet
+    fun galleryOcrStorage(impl: GalleryOcrRepository): StorageProvider
+
+    @Binds
+    @IntoSet
+    fun semanticSearchStorage(impl: SemanticSearchRepository): StorageProvider
 
 }

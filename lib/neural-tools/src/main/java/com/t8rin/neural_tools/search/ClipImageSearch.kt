@@ -71,6 +71,8 @@ object ClipImageSearch : NeuralTool() {
 
     private var tokenizer = SoftReference<ClipTokenizer>(null)
 
+    val installedSize get() = models.installedSize
+
     fun isDownloaded(): Boolean = models.isDownloaded()
 
     suspend fun download(onProgress: suspend (Float) -> Unit) = models.download(onProgress)

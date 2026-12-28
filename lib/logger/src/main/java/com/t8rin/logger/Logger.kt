@@ -69,6 +69,12 @@ data object Logger {
 
     fun getLogsFile(): Uri = logWriter?.logsFile?.toUri() ?: throw LogsWriterNotInitialized()
 
+    fun getLogsSize(): Long = logWriter?.logsFile?.length() ?: 0L
+
+    fun clearLogs() {
+        logWriter?.clearLogs()
+    }
+
     fun readLogLineReferences(
         previous: LogLinesSnapshot = LogLinesSnapshot.Empty,
         query: String = ""

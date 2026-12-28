@@ -10859,4 +10859,10 @@
     <string name="app_icon_chromatic">Đa sắc</string>
     <string name="app_icon_soft_relief">Phù điêu nhẹ</string>
     <string name="themed_app_icon">Biểu tượng theo chủ đề</string>
+    <string name="storage_usage">Mức sử dụng bộ nhớ</string>
+    <string name="storage_free_space">Dung lượng trống</string>
+    <string name="storage_other">Khác</string>
+    <string name="storage_other_data">Dữ liệu khác</string>
+    <string name="storage_delete_item">Xóa “%1$s”? Điều này sẽ giải phóng %2$s.</string>
+    <string name="object_removal">Xóa vật thể</string>
 </resources>

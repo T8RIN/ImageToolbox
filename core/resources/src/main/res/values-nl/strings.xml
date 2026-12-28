@@ -10858,4 +10858,10 @@
     <string name="app_icon_chromatic">Chromatisch</string>
     <string name="app_icon_soft_relief">Zacht reliëf</string>
     <string name="themed_app_icon">Pictogram met thema</string>
+    <string name="storage_usage">Opslaggebruik</string>
+    <string name="storage_free_space">Vrije ruimte</string>
+    <string name="storage_other">Overig</string>
+    <string name="storage_other_data">Andere gegevens</string>
+    <string name="storage_delete_item">“%1$s” verwijderen? Hierdoor wordt %2$s vrijgemaakt.</string>
+    <string name="object_removal">Objecten verwijderen</string>
 </resources>

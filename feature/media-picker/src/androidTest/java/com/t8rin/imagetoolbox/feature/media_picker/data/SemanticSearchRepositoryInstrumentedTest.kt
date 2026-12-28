@@ -26,6 +26,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import coil3.ImageLoader
 import coil3.request.allowHardware
 import com.t8rin.imagetoolbox.core.data.testImageGetter
+import com.t8rin.imagetoolbox.core.data.testSettingsProvider
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.Media
@@ -88,6 +89,7 @@ class SemanticSearchRepositoryInstrumentedTest {
             imageScaler = semanticSearchImageScaler(),
             imageCompressor = semanticSearchImageCompressor(),
             referenceStore = semanticSearchReferenceStore(context, imageGetter, dispatchers),
+            settingsProvider = testSettingsProvider(),
             dispatchersHolder = dispatchers
         )
         val cached = media(1)

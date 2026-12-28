@@ -10858,4 +10858,10 @@
     <string name="app_icon_chromatic">Kromatik</string>
     <string name="app_icon_soft_relief">Yumuşak kabartma</string>
     <string name="themed_app_icon">Temalı simge</string>
+    <string name="storage_usage">Depolama kullanımı</string>
+    <string name="storage_free_space">Boş alan</string>
+    <string name="storage_other">Diğer</string>
+    <string name="storage_other_data">Diğer veriler</string>
+    <string name="storage_delete_item">“%1$s” silinsin mi? %2$s yer açılacak.</string>
+    <string name="object_removal">Nesne kaldırma</string>
 </resources>

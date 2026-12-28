@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.ai_tools.domain
 
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadableModel
+import com.t8rin.imagetoolbox.core.domain.saving.StorageProvider
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.AiDetectionResult
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.GenerationInfo
@@ -27,7 +28,7 @@ import com.t8rin.imagetoolbox.feature.ai_tools.domain.model.NeuralParams
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
-interface AiToolsRepository<Image> {
+interface AiToolsRepository<Image> : StorageProvider {
     val occupiedStorageSize: StateFlow<Long>
 
     val downloadedModels: StateFlow<List<NeuralModel>>

@@ -17,12 +17,14 @@
 
 package com.t8rin.imagetoolbox.feature.emoji_kitchen.di
 
+import com.t8rin.imagetoolbox.core.domain.saving.StorageProvider
 import com.t8rin.imagetoolbox.feature.emoji_kitchen.data.AndroidEmojiKitchenRepository
 import com.t8rin.imagetoolbox.feature.emoji_kitchen.domain.EmojiKitchenRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.IntoSet
 import javax.inject.Singleton
 
 @Module
@@ -31,4 +33,8 @@ internal interface EmojiKitchenModule {
     @Binds
     @Singleton
     fun repository(impl: AndroidEmojiKitchenRepository): EmojiKitchenRepository
+
+    @Binds
+    @IntoSet
+    fun emojiKitchenStorage(impl: EmojiKitchenRepository): StorageProvider
 }

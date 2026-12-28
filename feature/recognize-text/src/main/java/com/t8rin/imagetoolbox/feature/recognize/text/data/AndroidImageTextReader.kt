@@ -29,6 +29,7 @@ import com.t8rin.imagetoolbox.core.domain.image.ShareProvider
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadManager
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
 import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
+import com.t8rin.imagetoolbox.core.domain.saving.StorageItem
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.utils.createZip
@@ -254,6 +255,56 @@ internal class AndroidImageTextReader @Inject constructor(
         type = type,
         languageCode = languageCode
     ).exists()
+
+    override suspend fun getStorageItems(): List<StorageItem> = buildList {
+        RecognitionType.entries.forEach { type ->
+            val variant = getString(
+                when (type) {
+                    RecognitionType.Fast -> R.string.fast
+                    RecognitionType.Standard -> R.string.standard
+                    RecognitionType.Best -> R.string.best
+                }
+            )
+            File(getPathFromMode(type), "tessdata").listFiles().orEmpty().forEach { file ->
+                if (file.isFile && file.extension == "traineddata") {
+                    add(
+                        StorageItem(
+                            group = StorageItem.Group.Recognition,
+                            title = getDisplayName(
+                                lang = file.nameWithoutExtension,
+                                useDefaultLocale = true
+                            ),
+                            subtitle = "${getString(R.string.tesseract)} · $variant",
+                            size = file.length()
+                        ) { file.delete() }
+                    )
+                }
+            }
+        }
+
+        PaddleOCRModel.entries.forEach { model ->
+            val size = PaddleOCR.installedSize(model.toNeural())
+            if (size > 0) {
+                add(
+                    StorageItem(
+                        group = StorageItem.Group.Recognition,
+                        title = model.englishName,
+                        subtitle = getString(R.string.paddle_ocr),
+                        size = size
+                    ) { deletePaddleOCRModel(model) }
+                )
+            }
+        }
+        add(
+            StorageItem(
+                group = StorageItem.Group.Recognition,
+                title = "Pix2Text",
+                subtitle = getString(R.string.latex),
+                size = Pix2TextOcr.installedSize,
+                delete = Pix2TextOcr::deleteModel
+            )
+        )
+    }
 
     override suspend fun getLanguages(
         type: RecognitionType

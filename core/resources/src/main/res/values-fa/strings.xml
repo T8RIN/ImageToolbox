@@ -10860,4 +10860,10 @@
     <string name="app_icon_chromatic">رنگارنگ</string>
     <string name="app_icon_soft_relief">نقش برجستهٔ ظریف</string>
     <string name="themed_app_icon">نماد مطابق با طرح زمینه</string>
+    <string name="storage_usage">استفاده از فضای ذخیره‌سازی</string>
+    <string name="storage_free_space">فضای آزاد</string>
+    <string name="storage_other">سایر</string>
+    <string name="storage_other_data">سایر داده‌ها</string>
+    <string name="storage_delete_item">«%1$s» حذف شود؟ با این کار %2$s فضا آزاد می‌شود.</string>
+    <string name="object_removal">حذف اشیا</string>
 </resources>

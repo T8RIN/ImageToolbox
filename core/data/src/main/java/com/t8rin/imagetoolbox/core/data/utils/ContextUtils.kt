@@ -18,19 +18,26 @@
 package com.t8rin.imagetoolbox.core.data.utils
 
 import android.Manifest
+import android.app.usage.StorageStatsManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.Process
+import android.os.StatFs
 import androidx.compose.ui.unit.Density
 import androidx.core.content.ContextCompat
+import androidx.core.content.getSystemService
+import com.t8rin.imagetoolbox.core.domain.saving.model.StorageSize
 import com.t8rin.imagetoolbox.core.domain.utils.FileMode
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withContext
+import java.io.File
 import java.io.OutputStream
 
 fun Context.isExternalStorageWritable(): Boolean {
-    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) true
-    else ContextCompat.checkSelfPermission(
+    return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU || ContextCompat.checkSelfPermission(
         this,
         Manifest.permission.WRITE_EXTERNAL_STORAGE
     ) == PackageManager.PERMISSION_GRANTED
@@ -85,6 +92,35 @@ internal fun Context.cacheSize(): Long = runCatching {
     size
 }.getOrNull() ?: 0
 
+internal suspend fun Context.storageSize(): StorageSize = withContext(Dispatchers.IO) {
+    val info = applicationInfo
+    val free = StatFs(filesDir.absolutePath).availableBytes
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        runCatching {
+            getSystemService<StorageStatsManager>()?.queryStatsForPackage(
+                info.storageUuid,
+                packageName,
+                Process.myUserHandle()
+            )
+        }.getOrNull()?.let {
+            return@withContext StorageSize(
+                app = it.appBytes,
+                data = it.dataBytes,
+                free = free
+            )
+        }
+    }
+
+    StorageSize(
+        app = File(info.sourceDir).length() + info.splitSourceDirs.orEmpty().sumOf {
+            File(it).length()
+        },
+        data = dataDir.sizeOnDisk() +
+                getExternalFilesDirs(null).filterNotNull().sumOf(File::sizeOnDisk) +
+                externalCacheDirs.filterNotNull().sumOf(File::sizeOnDisk),
+        free = free
+    )
+}
 
 fun Context.isInstalledFromPlayStore(): Boolean = verifyInstallerId(
     listOf(

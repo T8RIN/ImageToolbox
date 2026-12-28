@@ -44,6 +44,11 @@ fun testJsonParser(): JsonParser = MoshiParser(JsonModule.moshi())
 
 fun testResourceManager(context: Context): ResourceManager = AndroidResourceManager(context)
 
+fun testSettingsProvider(): SettingsProvider = object : SettingsProvider {
+    override val settingsState = MutableStateFlow(SettingsState.Default)
+    override suspend fun getSettingsState() = settingsState.value
+}
+
 fun testImageGetter(
     context: Context,
     imageLoader: ImageLoader,
@@ -61,9 +66,6 @@ fun testImageGetter(
         override fun sendNoConnection() = Unit
     },
     metadataProvider = { MetadataProvider { null } },
-    settingsProvider = object : SettingsProvider {
-        override val settingsState = MutableStateFlow(SettingsState.Default)
-        override suspend fun getSettingsState() = settingsState.value
-    },
+    settingsProvider = testSettingsProvider(),
     dispatchersHolder = dispatchers
 )

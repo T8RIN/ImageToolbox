@@ -110,6 +110,12 @@ sealed class Setting(
     )
 
     @Serializable
+    data object StorageUsage : Setting(
+        title = R.string.storage_usage,
+        subtitle = R.string.storage
+    )
+
+    @Serializable
     data object ClearCache : Setting(
         title = R.string.cache,
         subtitle = R.string.cache_size

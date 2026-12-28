@@ -28,6 +28,9 @@ import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
 import com.t8rin.imagetoolbox.core.domain.image.ImageScaler
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
+import com.t8rin.imagetoolbox.core.domain.saving.StorageItem
+import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.settings.domain.model.SemanticSearchSettings
 import com.t8rin.imagetoolbox.core.utils.tryExtractOriginal
 import com.t8rin.imagetoolbox.feature.media_picker.data.utils.getMediaFromCursor
@@ -62,6 +65,7 @@ internal class AndroidSemanticSearchRepository @Inject constructor(
     private val imageScaler: ImageScaler<Bitmap>,
     private val imageCompressor: ImageCompressor<Bitmap>,
     private val referenceStore: SemanticSearchReferenceStore,
+    private val settingsProvider: SettingsProvider,
     dispatchersHolder: DispatchersHolder
 ) : SemanticSearchRepository, DispatchersHolder by dispatchersHolder {
 
@@ -622,6 +626,47 @@ internal class AndroidSemanticSearchRepository @Inject constructor(
                 }
         }
         return result
+    }
+
+    override suspend fun getStorageItems(): List<StorageItem> {
+        val settings = settingsProvider.getSettingsState()
+        val searchEnabled = settings.isSemanticSearchEnabled
+        return listOf(
+            StorageItem(
+                group = StorageItem.Group.Models,
+                title = "CLIP",
+                subtitle = context.getString(R.string.gallery_search_contents),
+                size = ClipImageSearch.installedSize,
+                delete = if (searchEnabled) null else ::deleteSearchModels
+            ),
+            StorageItem(
+                group = StorageItem.Group.Models,
+                title = "ArcFace",
+                subtitle = context.getString(R.string.gallery_category_people),
+                size = ArcFace.installedSize,
+                delete = if (searchEnabled && settings.semanticSearchSettings.groupPeople) {
+                    null
+                } else ::deleteFaceModels
+            )
+        )
+    }
+
+    private suspend fun deleteSearchModels() = perform(indexMutex) {
+        searchMutex.withLock {
+            modelMutex.withLock {
+                ClipImageSearch.deleteModels()
+                _state.update { it.copy(modelsReady = false) }
+            }
+        }
+    }
+
+    private suspend fun deleteFaceModels() = perform(indexMutex) {
+        modelMutex.withLock {
+            faceSearchMutex.withLock {
+                ArcFace.deleteModels()
+                _state.update { it.copy(faceModelsReady = false) }
+            }
+        }
     }
 
     override suspend fun clear() = perform(indexMutex) {

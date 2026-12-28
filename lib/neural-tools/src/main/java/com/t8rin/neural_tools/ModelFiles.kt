@@ -51,6 +51,7 @@ internal class ModelFiles(
     private val directory get() = directoryOverride ?: File(context.filesDir, "ai_models/$folder")
     override val fileCount get() = models.size
     override val totalSize = models.sumOf(Model::size)
+    override val installedSize get() = models.sumOf { file(it.name).length() }
     private val lock = Mutex()
     private val verified = ConcurrentHashMap<Model, Long>()
 

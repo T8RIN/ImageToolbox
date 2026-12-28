@@ -18,9 +18,10 @@
 package com.t8rin.imagetoolbox.feature.recognize.text.domain
 
 import com.t8rin.imagetoolbox.core.domain.remote.DownloadProgress
+import com.t8rin.imagetoolbox.core.domain.saving.StorageProvider
 import kotlinx.coroutines.flow.Flow
 
-interface ImageTextReader {
+interface ImageTextReader : StorageProvider {
 
     suspend fun getTextFromImage(
         type: RecognitionType,

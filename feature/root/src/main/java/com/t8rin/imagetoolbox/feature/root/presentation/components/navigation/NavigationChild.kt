@@ -212,8 +212,10 @@ import com.t8rin.imagetoolbox.feature.svg_tools.presentation.root.screenLogic.Ro
 import com.t8rin.imagetoolbox.feature.tiff_tools.presentation.TiffToolsContent
 import com.t8rin.imagetoolbox.feature.tiff_tools.presentation.screenLogic.TiffToolsComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.ArcadeStatisticsContent
+import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.StorageUsageContent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.UsageStatisticsContent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.ArcadeStatisticsComponent
+import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.StorageUsageComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.UsageStatisticsComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.adjust.AdjustVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.adjust.screenLogic.AdjustVideoToolComponent
@@ -1256,6 +1258,11 @@ internal sealed interface NavigationChild {
     class AppLogs(private val component: AppLogsComponent) : NavigationChild {
         @Composable
         override fun Content() = AppLogsContent(component)
+    }
+
+    class StorageUsage(private val component: StorageUsageComponent) : NavigationChild {
+        @Composable
+        override fun Content() = StorageUsageContent(component)
     }
 
     class UsageStatistics(private val component: UsageStatisticsComponent) : NavigationChild {

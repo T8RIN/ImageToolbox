@@ -17,9 +17,10 @@
 
 package com.t8rin.imagetoolbox.feature.emoji_kitchen.domain
 
+import com.t8rin.imagetoolbox.core.domain.saving.StorageProvider
 import kotlinx.coroutines.flow.StateFlow
 
-interface EmojiKitchenRepository {
+interface EmojiKitchenRepository : StorageProvider {
     val state: StateFlow<EmojiKitchenState>
     val favorites: StateFlow<Set<EmojiKitchenFavorite>>
 

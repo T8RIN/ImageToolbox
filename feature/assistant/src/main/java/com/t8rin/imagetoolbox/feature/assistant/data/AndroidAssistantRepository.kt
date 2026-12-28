@@ -25,6 +25,7 @@ import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
 import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
 import com.t8rin.imagetoolbox.core.domain.resource.ResourceManager
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
+import com.t8rin.imagetoolbox.core.domain.saving.StorageItem
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
@@ -974,6 +975,19 @@ internal class AndroidAssistantRepository @Inject constructor(
     override fun cancelDownload(model: AssistantModel) {
         models.cancelDownload(model)
     }
+
+    override suspend fun getStorageItems() = models.installations(verifyFiles = false)
+        .filter { it.installed }
+        .map { model ->
+            StorageItem(
+                group = StorageItem.Group.Models,
+                title = model.variant.displayName,
+                subtitle = resources.getString(R.string.ai_assistant),
+                size = model.installedSize
+            ) {
+                if (!isBusy && !isDownloading(model.variant)) models.delete(model.variant)
+            }
+        }
 
     override fun deleteModel(model: AssistantModel) {
         if (isGenerating.value || isDownloading(model)) return

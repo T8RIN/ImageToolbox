@@ -10860,4 +10860,10 @@
     <string name="app_icon_chromatic">Kromatisk</string>
     <string name="app_icon_soft_relief">Blødt relief</string>
     <string name="themed_app_icon">Ikon med tema</string>
+    <string name="storage_usage">Lagerforbrug</string>
+    <string name="storage_free_space">Ledig plads</string>
+    <string name="storage_other">Andet</string>
+    <string name="storage_other_data">Andre data</string>
+    <string name="storage_delete_item">Vil du slette \"%1$s\"? Dette frigør %2$s.</string>
+    <string name="object_removal">Fjernelse af objekter</string>
 </resources>

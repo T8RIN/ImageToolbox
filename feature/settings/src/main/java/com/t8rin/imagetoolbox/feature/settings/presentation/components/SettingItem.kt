@@ -182,6 +182,16 @@ internal fun SettingItem(
                 ChangeLanguageSettingItem()
             }
 
+            Setting.StorageUsage -> {
+                LaunchedEffect(rememberCurrentLifecycleEvent()) {
+                    component.updateStorageSize()
+                }
+                StorageUsageSettingItem(
+                    size = component.storageSize,
+                    onClick = { component.onNavigate(Screen.StorageUsage) }
+                )
+            }
+
             Setting.ClearCache -> {
                 val lifecycleEvent = rememberCurrentLifecycleEvent()
                 ClearCacheSettingItem(

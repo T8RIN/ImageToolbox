@@ -22,6 +22,7 @@ interface DownloadableModel {
     val pointerLink: String
     val fileCount: Int
     val totalSize: Long
+    val installedSize: Long
     val remainingBytes: StateFlow<Long>
 
     suspend fun download(onProgress: suspend (Float) -> Unit)

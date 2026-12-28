@@ -10858,4 +10858,10 @@
     <string name="app_icon_chromatic">Chromatisch</string>
     <string name="app_icon_soft_relief">Sanftes Relief</string>
     <string name="themed_app_icon">Symbol im Systemdesign</string>
+    <string name="storage_usage">Speicherbelegung</string>
+    <string name="storage_free_space">Freier Speicherplatz</string>
+    <string name="storage_other">Sonstiges</string>
+    <string name="storage_other_data">Sonstige Daten</string>
+    <string name="storage_delete_item">„%1$s“ löschen? Dadurch wird %2$s freigegeben.</string>
+    <string name="object_removal">Objektentfernung</string>
 </resources>

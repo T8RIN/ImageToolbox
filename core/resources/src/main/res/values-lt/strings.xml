@@ -10860,4 +10860,10 @@
     <string name="app_icon_chromatic">Spalvota</string>
     <string name="app_icon_soft_relief">Švelnus reljefas</string>
     <string name="themed_app_icon">Teminė piktograma</string>
+    <string name="storage_usage">Saugyklos naudojimas</string>
+    <string name="storage_free_space">Laisva vieta</string>
+    <string name="storage_other">Kita</string>
+    <string name="storage_other_data">Kiti duomenys</string>
+    <string name="storage_delete_item">Ištrinti „%1$s“? Tai atlaisvins %2$s.</string>
+    <string name="object_removal">Objektų šalinimas</string>
 </resources>

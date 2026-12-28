@@ -10858,4 +10858,10 @@
     <string name="app_icon_chromatic">Kromaatiline</string>
     <string name="app_icon_soft_relief">Pehme reljeef</string>
     <string name="themed_app_icon">Teemaga ikoon</string>
+    <string name="storage_usage">Salvestusruumi kasutamine</string>
+    <string name="storage_free_space">Vaba ruum</string>
+    <string name="storage_other">Muu</string>
+    <string name="storage_other_data">Muud andmed</string>
+    <string name="storage_delete_item">Kas kustutada „%1$s”? See vabastab %2$s.</string>
+    <string name="object_removal">Objektide eemaldamine</string>
 </resources>

@@ -24,6 +24,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import java.io.File
 
+fun File.sizeOnDisk(): Long = walkTopDown().filter(File::isFile).sumOf(File::length)
+
 fun File.observeHasChanges(
     flags: Int = DEFAULT_FLAGS
 ): Flow<Unit> = callbackFlow {

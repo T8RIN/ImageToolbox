@@ -10861,4 +10861,10 @@
     <string name="app_icon_chromatic">Cromatic</string>
     <string name="app_icon_soft_relief">Relief fin</string>
     <string name="themed_app_icon">Pictogramă cu temă</string>
+    <string name="storage_usage">Spațiu utilizat</string>
+    <string name="storage_free_space">Spațiu liber</string>
+    <string name="storage_other">Altele</string>
+    <string name="storage_other_data">Alte date</string>
+    <string name="storage_delete_item">Ștergeți „%1$s”? Se vor elibera %2$s.</string>
+    <string name="object_removal">Eliminarea obiectelor</string>
 </resources>

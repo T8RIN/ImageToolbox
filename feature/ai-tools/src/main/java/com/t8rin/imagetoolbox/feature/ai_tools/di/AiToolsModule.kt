@@ -18,12 +18,14 @@
 package com.t8rin.imagetoolbox.feature.ai_tools.di
 
 import android.graphics.Bitmap
+import com.t8rin.imagetoolbox.core.domain.saving.StorageProvider
 import com.t8rin.imagetoolbox.feature.ai_tools.data.AndroidAiToolsRepository
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiToolsRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.IntoSet
 import javax.inject.Singleton
 
 @Module
@@ -33,5 +35,9 @@ internal interface AiToolsModule {
     @Binds
     @Singleton
     fun repository(impl: AndroidAiToolsRepository): AiToolsRepository<Bitmap>
+
+    @Binds
+    @IntoSet
+    fun aiToolsStorage(impl: AiToolsRepository<Bitmap>): StorageProvider
 
 }

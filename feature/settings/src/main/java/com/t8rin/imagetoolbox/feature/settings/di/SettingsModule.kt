@@ -19,6 +19,7 @@ package com.t8rin.imagetoolbox.feature.settings.di
 
 import androidx.datastore.core.DataMigration
 import androidx.datastore.preferences.core.Preferences
+import com.t8rin.imagetoolbox.core.domain.saving.StorageProvider
 import com.t8rin.imagetoolbox.core.settings.domain.AutoCacheCleanupUseCase
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsInteractor
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
@@ -55,6 +56,10 @@ internal interface SettingsModule {
     fun provideSettingsManager(
         repository: AndroidSettingsManager
     ): SettingsManager
+
+    @Binds
+    @IntoSet
+    fun settingsStorage(impl: SettingsManager): StorageProvider
 
     @Singleton
     @Binds

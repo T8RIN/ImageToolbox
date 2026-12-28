@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.media_picker.domain
 
+import com.t8rin.imagetoolbox.core.domain.saving.StorageProvider
 import com.t8rin.imagetoolbox.core.settings.domain.model.SemanticSearchSettings
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.AllowedMedia
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.Media
@@ -24,7 +25,7 @@ import com.t8rin.imagetoolbox.feature.media_picker.domain.model.SemanticSearchCa
 import com.t8rin.imagetoolbox.feature.media_picker.domain.model.SemanticSearchState
 import kotlinx.coroutines.flow.StateFlow
 
-interface SemanticSearchRepository {
+interface SemanticSearchRepository : StorageProvider {
 
     val state: StateFlow<SemanticSearchState>
 

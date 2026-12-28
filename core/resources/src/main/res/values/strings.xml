@@ -10907,4 +10907,10 @@
     <string name="app_icon_soft_relief">Soft relief</string>
     <string name="app_icon_amoled" translatable="false">AMOLED</string>
     <string name="themed_app_icon">Themed icon</string>
+    <string name="storage_usage">Storage usage</string>
+    <string name="storage_free_space">Free space</string>
+    <string name="storage_other">Other</string>
+    <string name="storage_other_data">Other data</string>
+    <string name="storage_delete_item">Delete “%1$s”? This will free up %2$s.</string>
+    <string name="object_removal">Object removal</string>
 </resources>

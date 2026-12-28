@@ -10860,4 +10860,10 @@
     <string name="app_icon_chromatic">रंगीन</string>
     <string name="app_icon_soft_relief">हल्का उभार</string>
     <string name="themed_app_icon">थीम वाला आइकन</string>
+    <string name="storage_usage">स्टोरेज का इस्तेमाल</string>
+    <string name="storage_free_space">खाली जगह</string>
+    <string name="storage_other">अन्य</string>
+    <string name="storage_other_data">अन्य डेटा</string>
+    <string name="storage_delete_item">“%1$s” हटाएँ? इससे %2$s जगह खाली होगी।</string>
+    <string name="object_removal">ऑब्जेक्ट हटाना</string>
 </resources>

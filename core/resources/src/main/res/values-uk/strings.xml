@@ -10860,4 +10860,10 @@
     <string name="app_icon_chromatic">Хроматична</string>
     <string name="app_icon_soft_relief">М\'який рельєф</string>
     <string name="themed_app_icon">Тематичний значок</string>
+    <string name="storage_usage">Зайняте місце</string>
+    <string name="storage_free_space">Вільне місце</string>
+    <string name="storage_other">Інше</string>
+    <string name="storage_other_data">Інші дані</string>
+    <string name="storage_delete_item">Видалити «%1$s»? Звільниться %2$s.</string>
+    <string name="object_removal">Видалення об’єктів</string>
 </resources>

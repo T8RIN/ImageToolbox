@@ -10860,4 +10860,10 @@
     <string name="app_icon_chromatic">Makulay</string>
     <string name="app_icon_soft_relief">Banayad na umbok</string>
     <string name="themed_app_icon">Icon na may tema</string>
+    <string name="storage_usage">Paggamit ng storage</string>
+    <string name="storage_free_space">Bakanteng espasyo</string>
+    <string name="storage_other">Iba pa</string>
+    <string name="storage_other_data">Iba pang data</string>
+    <string name="storage_delete_item">Tanggalin ang “%1$s”? Maglalaan ito ng %2$s na espasyo.</string>
+    <string name="object_removal">Pag-alis ng mga bagay</string>
 </resources>

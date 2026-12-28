@@ -251,6 +251,7 @@ import com.t8rin.imagetoolbox.feature.svg_tools.presentation.optimizer.screenLog
 import com.t8rin.imagetoolbox.feature.svg_tools.presentation.root.screenLogic.RootSvgToolsComponent
 import com.t8rin.imagetoolbox.feature.tiff_tools.presentation.screenLogic.TiffToolsComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.ArcadeStatisticsComponent
+import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.StorageUsageComponent
 import com.t8rin.imagetoolbox.feature.usage_statistics.presentation.screenLogic.UsageStatisticsComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.adjust.screenLogic.AdjustVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.audio_to_video.screenLogic.AudioToVideoToolComponent
@@ -394,6 +395,7 @@ internal class ChildProvider @Inject constructor(
     private val colorToolsComponentFactory: ColorToolsComponent.Factory,
     private val librariesInfoComponentFactory: LibrariesInfoComponent.Factory,
     private val appLogsComponentFactory: AppLogsComponent.Factory,
+    private val storageUsageComponentFactory: StorageUsageComponent.Factory,
     private val usageStatisticsComponentFactory: UsageStatisticsComponent.Factory,
     private val mainComponentFactory: MainComponent.Factory,
     private val mediaPickerComponentFactory: MediaPickerComponent.Factory,
@@ -1314,6 +1316,13 @@ internal class ChildProvider @Inject constructor(
 
         Screen.AppLogs -> AppLogs(
             appLogsComponentFactory(
+                componentContext = componentContext,
+                onGoBack = ::navigateBack
+            )
+        )
+
+        Screen.StorageUsage -> NavigationChild.StorageUsage(
+            storageUsageComponentFactory(
                 componentContext = componentContext,
                 onGoBack = ::navigateBack
             )

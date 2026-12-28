@@ -10859,4 +10859,10 @@
     <string name="app_icon_chromatic">Kromatikus</string>
     <string name="app_icon_soft_relief">Finom domborminta</string>
     <string name="themed_app_icon">Témához igazított ikon</string>
+    <string name="storage_usage">Tárhelyhasználat</string>
+    <string name="storage_free_space">Szabad hely</string>
+    <string name="storage_other">Egyéb</string>
+    <string name="storage_other_data">Egyéb adatok</string>
+    <string name="storage_delete_item">Törli ezt az elemet: „%1$s”? Ezzel %2$s hely szabadul fel.</string>
+    <string name="object_removal">Objektumok eltávolítása</string>
 </resources>

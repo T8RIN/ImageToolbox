@@ -143,6 +143,11 @@ class SettingsComponent @AssistedInject internal constructor(
     private val _backupTitle = mutableIntStateOf(R.string.backup_creating)
     val backupTitle by _backupTitle
 
+    private val _storageSize = mutableStateOf<Long?>(null)
+    val storageSize by _storageSize
+
+    private var storageSizeJob by smartJob()
+
     private val _fullBackupSize = mutableStateOf<Long?>(null)
     val fullBackupSize by _fullBackupSize
 
@@ -241,10 +246,17 @@ class SettingsComponent @AssistedInject internal constructor(
         }
     }
 
+    fun updateStorageSize() {
+        storageSizeJob = componentScope.launch {
+            _storageSize.value = fileController.getStorageSize().used
+        }
+    }
+
     fun getReadableCacheSize(): String = humanFileSize(fileController.getCacheSize())
 
     fun clearCache(onComplete: (String) -> Unit = {}) = fileController.clearCache {
-        onComplete(getReadableCacheSize())
+        onComplete(humanFileSize(it))
+        updateStorageSize()
     }
 
     fun toggleAddSequenceNumber() = settingsScope { toggleAddSequenceNumber() }

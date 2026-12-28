@@ -34,6 +34,7 @@ import com.arkivanov.essenty.lifecycle.destroy
 import com.t8rin.imagetoolbox.core.di.entryPoint
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.model.AssistantModel
+import com.t8rin.imagetoolbox.core.domain.saving.StorageItem
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.di.SettingsStateEntryPoint
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
@@ -145,6 +146,7 @@ class AssistantGalleryInstrumentedTest {
         },
         ocr = object : GalleryOcrRepository {
             override val state = MutableStateFlow(GalleryOcrState())
+            override suspend fun getStorageItems() = emptyList<StorageItem>()
             override fun updateWorkState(isQueued: Boolean?, isWaitingForPermission: Boolean?) =
                 Unit
 

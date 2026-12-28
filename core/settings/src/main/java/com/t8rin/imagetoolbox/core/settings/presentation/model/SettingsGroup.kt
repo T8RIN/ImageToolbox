@@ -276,6 +276,7 @@ sealed class SettingsGroup(
         icon = Icons.Rounded.Database,
         titleId = R.string.storage,
         settingsList = listOf(
+            Setting.StorageUsage,
             Setting.ClearCache,
             Setting.AutoCacheClear,
             Setting.CacheAutoClearLimit,

@@ -331,6 +331,7 @@ internal fun Screen.simpleName(): String = when (this) {
     is ShaderStudio -> "Shader_Studio"
     is Help -> "Help_Tips"
     is UsageStatistics -> "Usage_Statistics"
+    is Screen.StorageUsage -> "Storage_Usage"
     is Screen.ArcadeStatistics -> "Arcade_Statistics"
     is PdfTools.Merge -> "PdfTools_Merge"
     is PdfTools.Split -> "PdfTools_Split"
@@ -377,6 +378,7 @@ internal fun Screen.icon(): ImageVector? = when (this) {
     is LibraryDetails,
     is Help,
     is UsageStatistics,
+    is Screen.StorageUsage,
     is Screen.ArcadeStatistics -> null
 
     is SingleEdit -> Icons.Outlined.ImageEdit
@@ -523,6 +525,7 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is LibraryDetails,
     is Help,
     is UsageStatistics,
+    is Screen.StorageUsage,
     is Screen.ArcadeStatistics -> null
 
     is SingleEdit -> Icons.TwoTone.ImageEdit

@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.assistant.di
 
+import com.t8rin.imagetoolbox.core.domain.saving.StorageProvider
 import com.t8rin.imagetoolbox.feature.assistant.data.AndroidAssistantConversationStore
 import com.t8rin.imagetoolbox.feature.assistant.data.AndroidAssistantGallerySearch
 import com.t8rin.imagetoolbox.feature.assistant.data.AndroidAssistantKnowledge
@@ -29,6 +30,7 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.IntoSet
 import javax.inject.Singleton
 
 @Module
@@ -37,6 +39,10 @@ internal interface AssistantModule {
     @Binds
     @Singleton
     fun repository(impl: AndroidAssistantRepository): AssistantRepository
+
+    @Binds
+    @IntoSet
+    fun assistantStorage(impl: AssistantRepository): StorageProvider
 
     @Binds
     fun knowledge(impl: AndroidAssistantKnowledge): AssistantKnowledge

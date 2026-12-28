@@ -10857,4 +10857,10 @@
     <string name="app_icon_chromatic">幻彩</string>
     <string name="app_icon_soft_relief">淺浮雕</string>
     <string name="themed_app_icon">主題圖示</string>
+    <string name="storage_usage">儲存空間用量</string>
+    <string name="storage_free_space">可用空間</string>
+    <string name="storage_other">其他</string>
+    <string name="storage_other_data">其他資料</string>
+    <string name="storage_delete_item">刪除「%1$s」？這將釋放 %2$s 的空間。</string>
+    <string name="object_removal">移除物件</string>
 </resources>

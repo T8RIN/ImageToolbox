@@ -10860,4 +10860,10 @@
     <string name="app_icon_chromatic">Chromatický</string>
     <string name="app_icon_soft_relief">Jemný reliéf</string>
     <string name="themed_app_icon">Tematická ikona</string>
+    <string name="storage_usage">Využití úložiště</string>
+    <string name="storage_free_space">Volné místo</string>
+    <string name="storage_other">Ostatní</string>
+    <string name="storage_other_data">Ostatní data</string>
+    <string name="storage_delete_item">Smazat „%1$s“? Tím se uvolní %2$s.</string>
+    <string name="object_removal">Odstranění objektů</string>
 </resources>

@@ -28,6 +28,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import com.t8rin.imagetoolbox.core.data.utils.isInstalledFromPlayStore
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
+import com.t8rin.imagetoolbox.core.data.utils.sizeOnDisk
 import com.t8rin.imagetoolbox.core.domain.BACKUP_FILE_EXT
 import com.t8rin.imagetoolbox.core.domain.coroutines.AppScope
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
@@ -45,6 +46,7 @@ import com.t8rin.imagetoolbox.core.domain.model.HashingType
 import com.t8rin.imagetoolbox.core.domain.model.PerformanceClass
 import com.t8rin.imagetoolbox.core.domain.model.SystemBarsVisibility
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
+import com.t8rin.imagetoolbox.core.domain.saving.StorageItem
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
 import com.t8rin.imagetoolbox.core.domain.updateHuggingFaceHost
@@ -52,6 +54,7 @@ import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.toggle
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.domain.utils.timestamp
 import com.t8rin.imagetoolbox.core.domain.utils.toHuggingFaceHostOrNull
+import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.FontLibrary
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsManager
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppBackground
@@ -930,6 +933,21 @@ internal class AndroidSettingsManager @Inject constructor(
         it[INITIAL_OCR_CODES] = list.joinToString(separator = "+")
     }
 
+    override suspend fun getStorageItems() = listOf(
+        StorageItem(
+            group = StorageItem.Group.Other,
+            title = context.getString(R.string.font_pack),
+            size = fontPackDirectory.sizeOnDisk(),
+            delete = ::deleteFontPack
+        ),
+        StorageItem(
+            group = StorageItem.Group.Other,
+            title = context.getString(R.string.app_logs),
+            size = Logger.getLogsSize(),
+            delete = Logger::clearLogs
+        )
+    )
+
     override suspend fun createLogsExport(): String = withContext(ioDispatcher) {
         "Start Logs Export".makeLog("SettingsManager")
         DeviceInfo.getAsString().makeLog("DeviceInfo Logs export")
@@ -1533,6 +1551,8 @@ internal class AndroidSettingsManager @Inject constructor(
             }
         }
 
+    private val fontPackDirectory get() = File(context.filesDir, "fontPack")
+
     override suspend fun setFontPackEnabled(enabled: Boolean) {
         if (!enabled) resetDownloadedFont()
         edit { it[FONT_PACK_ENABLED] = enabled }
@@ -1584,7 +1604,7 @@ internal class AndroidSettingsManager @Inject constructor(
                             )
                         }
                     }
-                    val packDirectory = File(context.filesDir, "fontPack").canonicalFile
+                    val packDirectory = fontPackDirectory.canonicalFile
                     fontLibrary.get().getFonts().forEach { font ->
                         val file = File(font.filePath).canonicalFile
                         if (file.isFile) {

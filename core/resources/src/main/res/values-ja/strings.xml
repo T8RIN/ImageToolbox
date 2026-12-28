@@ -10857,4 +10857,10 @@
     <string name="app_icon_chromatic">クロマチック</string>
     <string name="app_icon_soft_relief">繊細な浮き彫り</string>
     <string name="themed_app_icon">テーマに合わせたアイコン</string>
+    <string name="storage_usage">ストレージ使用量</string>
+    <string name="storage_free_space">空き容量</string>
+    <string name="storage_other">その他</string>
+    <string name="storage_other_data">その他のデータ</string>
+    <string name="storage_delete_item">「%1$s」を削除しますか？ %2$s の空き容量が増えます。</string>
+    <string name="object_removal">オブジェクトの除去</string>
 </resources>

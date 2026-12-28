@@ -10864,4 +10864,10 @@
     <string name="app_icon_chromatic">متعدد الألوان</string>
     <string name="app_icon_soft_relief">نقش بارز ناعم</string>
     <string name="themed_app_icon">أيقونة حسب المظهر</string>
+    <string name="storage_usage">استخدام التخزين</string>
+    <string name="storage_free_space">المساحة المتاحة</string>
+    <string name="storage_other">أخرى</string>
+    <string name="storage_other_data">بيانات أخرى</string>
+    <string name="storage_delete_item">هل تريد حذف \"%1$s\"؟ سيؤدي هذا إلى تحرير %2$s.</string>
+    <string name="object_removal">إزالة العناصر</string>
 </resources>

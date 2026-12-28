@@ -113,6 +113,20 @@ class LogsWriterTest {
     }
 
     @Test
+    fun clearingLogsInvalidatesOldLinesAndAllowsNewWrites() {
+        val writer = writer()
+        val previous = writer.readLogLineReferences()
+
+        writer.clearLogs()
+
+        assertEquals(0L, file.length())
+        writer.writeLog(log("updated"))
+        assertEquals("", writer.readLogLine(previous.lines.single()))
+        val current = writer.readLogLineReferences(previous)
+        assertEquals("updated", writer.readLogLine(current.lines.single()))
+    }
+
+    @Test
     fun nullLimitKeepsAllEntries() {
         val writer = writer(limit = null)
         val message = "message ".repeat(LIMIT)

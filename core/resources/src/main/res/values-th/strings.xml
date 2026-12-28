@@ -10859,4 +10859,10 @@
     <string name="app_icon_chromatic">หลากสี</string>
     <string name="app_icon_soft_relief">ลายนูนอ่อน</string>
     <string name="themed_app_icon">ไอคอนตามธีม</string>
+    <string name="storage_usage">การใช้พื้นที่เก็บข้อมูล</string>
+    <string name="storage_free_space">พื้นที่ว่าง</string>
+    <string name="storage_other">อื่นๆ</string>
+    <string name="storage_other_data">ข้อมูลอื่นๆ</string>
+    <string name="storage_delete_item">ลบ “%1$s” หรือไม่ พื้นที่ว่างจะเพิ่มขึ้น %2$s</string>
+    <string name="object_removal">ลบวัตถุ</string>
 </resources>

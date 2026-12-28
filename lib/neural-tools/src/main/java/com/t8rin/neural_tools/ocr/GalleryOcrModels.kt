@@ -35,6 +35,10 @@ class GalleryOcrModels(private val directory: File) : NeuralTool() {
         get() = File(root, ".complete").isFile
 
     private val root get() = File(directory, VERSION)
+    val installedSize get() = root.walkTopDown().filter(File::isFile).sumOf(File::length)
+
+    fun delete() = root.deleteRecursively()
+
     internal val detector get() = File(root, DETECTOR)
     internal val router get() = File(root, ROUTER)
     internal val labels
