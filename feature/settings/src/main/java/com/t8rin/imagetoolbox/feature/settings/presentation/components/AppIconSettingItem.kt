@@ -31,7 +31,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -98,6 +97,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRow
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
 import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
+import com.t8rin.imagetoolbox.core.ui.widget.text.marquee
 import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.settings.presentation.components.additional.AppIconPreview
 import kotlinx.coroutines.launch
@@ -312,7 +312,6 @@ internal fun AppIconSettingItem(
 
                     Box(
                         modifier = Modifier
-                            .aspectRatio(1f)
                             .container(
                                 color = selectableContainerColor(selected),
                                 borderColor = selectableContainerBorderColor(selected),
@@ -327,12 +326,25 @@ internal fun AppIconSettingItem(
                             .animateItem(),
                         contentAlignment = Alignment.Center
                     ) {
-                        AnimatedContent(targetState = themed) { isThemed ->
-                            AppIconPreview(
-                                icon = icon,
-                                size = 48.dp,
-                                shape = AppIconShape,
-                                themed = isThemed
+                        Column(
+                            modifier = Modifier.padding(8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            AnimatedContent(targetState = themed) { isThemed ->
+                                AppIconPreview(
+                                    icon = icon,
+                                    size = 48.dp,
+                                    shape = AppIconShape,
+                                    themed = isThemed
+                                )
+                            }
+                            Text(
+                                text = stringResource(icon.title),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontSize = 10.sp,
+                                maxLines = 1,
+                                modifier = Modifier.marquee()
                             )
                         }
                         BoxAnimatedVisibility(
