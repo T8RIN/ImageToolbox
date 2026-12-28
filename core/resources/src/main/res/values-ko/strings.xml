@@ -221,7 +221,7 @@
     <string name="cga_colorspace">GCA 색상 공간</string>
     <string name="gaussian_blur">가우스 흐림</string>
     <string name="box_blur">상자 흐림</string>
-    <string name="bilaterial_blur">양자 흐림</string>
+    <string name="bilaterial_blur">양방향 흐림</string>
     <string name="emboss">양각</string>
     <string name="laplacian">라플라시안</string>
     <string name="vignette">삽화</string>
