@@ -11009,4 +11009,13 @@
     <string name="video_repair_partial">قد تفقد بعض الإطارات أو جزءًا من الصوت. تحقّق من التشغيل والتزامن قبل الحفظ.</string>
     <string name="help_tip_video_repair_step_1">حدد التسجيل التالف. سيحاول التطبيق استعادته تلقائيًا.</string>
     <string name="help_tip_video_repair_step_2">إذا لم تظهر نتيجة أو لم يعمل الفيديو بشكل صحيح، فاختر فيديو سليمًا مسجّلًا بالكاميرا نفسها وبالإعدادات نفسها. احفظ النسخة المستعادة بعد التحقق منها.</string>
+    <string name="app_icon_lanterns">فوانيس</string>
+    <string name="app_icon_donuts">دونات</string>
+    <string name="app_icon_potion">جرعة سحرية</string>
+    <string name="app_icon_raven">غراب</string>
+    <string name="app_icon_sushi">سوشي</string>
+    <string name="app_icon_panda">باندا</string>
+    <string name="app_icon_ducklings">فراخ البط</string>
+    <string name="app_icon_tulips">توليب</string>
+    <string name="app_icon_yarn">خيوط الصوف</string>
 </resources>

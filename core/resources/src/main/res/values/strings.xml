@@ -11052,4 +11052,13 @@
     <string name="video_repair_partial">Some frames or audio may be missing. Check playback and timing before saving.</string>
     <string name="help_tip_video_repair_step_1">Select the damaged recording. The app will try to recover it automatically.</string>
     <string name="help_tip_video_repair_step_2">If the result is missing or plays incorrectly, select a working video from the same camera with the same settings. Save the recovered copy after checking it.</string>
+    <string name="app_icon_lanterns">Lanterns</string>
+    <string name="app_icon_donuts">Donuts</string>
+    <string name="app_icon_potion">Potion</string>
+    <string name="app_icon_raven">Raven</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Ducklings</string>
+    <string name="app_icon_tulips">Tulips</string>
+    <string name="app_icon_yarn">Yarn</string>
 </resources>

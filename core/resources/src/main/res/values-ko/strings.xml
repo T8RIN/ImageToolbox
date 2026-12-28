@@ -11003,4 +11003,13 @@
     <string name="video_repair_partial">일부 프레임이나 오디오가 누락될 수 있습니다. 저장하기 전에 재생 상태와 영상 및 음성의 동기화를 확인하세요.</string>
     <string name="help_tip_video_repair_step_1">손상된 동영상을 선택하세요. 앱이 자동으로 복구를 시도합니다.</string>
     <string name="help_tip_video_repair_step_2">복구되지 않거나 제대로 재생되지 않으면 같은 카메라와 설정으로 촬영한 정상적인 동영상을 선택하세요. 복구된 사본을 확인한 후 저장하세요.</string>
+    <string name="app_icon_lanterns">종이등</string>
+    <string name="app_icon_donuts">도넛</string>
+    <string name="app_icon_potion">물약</string>
+    <string name="app_icon_raven">큰까마귀</string>
+    <string name="app_icon_sushi">스시</string>
+    <string name="app_icon_panda">판다</string>
+    <string name="app_icon_ducklings">아기 오리</string>
+    <string name="app_icon_tulips">튤립</string>
+    <string name="app_icon_yarn">털실</string>
 </resources>

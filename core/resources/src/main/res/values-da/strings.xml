@@ -11005,4 +11005,13 @@
     <string name="video_repair_partial">Der kan mangle enkelte billeder eller dele af lyden. Tjek afspilning og synkronisering, før du gemmer.</string>
     <string name="help_tip_video_repair_step_1">Vælg den beskadigede optagelse. Appen vil forsøge at gendanne den automatisk.</string>
     <string name="help_tip_video_repair_step_2">Hvis resultatet mangler eller afspilles forkert, skal du vælge en fungerende video fra det samme kamera med de samme indstillinger. Gem den gendannede kopi efter at have kontrolleret den.</string>
+    <string name="app_icon_lanterns">Lanterner</string>
+    <string name="app_icon_donuts">Donuts</string>
+    <string name="app_icon_potion">Trylledrik</string>
+    <string name="app_icon_raven">Ravn</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Ællinger</string>
+    <string name="app_icon_tulips">Tulipaner</string>
+    <string name="app_icon_yarn">Garn</string>
 </resources>

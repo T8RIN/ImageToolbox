@@ -11004,4 +11004,13 @@
     <string name="video_repair_partial">Beberapa frame atau bagian audio mungkin hilang. Periksa pemutaran dan sinkronisasi sebelum menyimpan.</string>
     <string name="help_tip_video_repair_step_1">Pilih rekaman yang rusak. Aplikasi akan mencoba memulihkannya secara otomatis.</string>
     <string name="help_tip_video_repair_step_2">Jika video tidak berhasil dipulihkan atau tidak diputar dengan benar, pilih video yang dapat diputar dengan baik dan direkam dengan kamera serta pengaturan yang sama. Periksa salinan hasil pemulihan sebelum menyimpannya.</string>
+    <string name="app_icon_lanterns">Lentera</string>
+    <string name="app_icon_donuts">Donat</string>
+    <string name="app_icon_potion">Ramuan</string>
+    <string name="app_icon_raven">Gagak</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Anak bebek</string>
+    <string name="app_icon_tulips">Tulip</string>
+    <string name="app_icon_yarn">Benang</string>
 </resources>

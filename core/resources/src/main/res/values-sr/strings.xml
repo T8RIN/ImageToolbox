@@ -11004,4 +11004,13 @@
     <string name="video_repair_partial">Неки кадрови или звук можда недостају. Пре чувања проверите репродукцију и синхронизацију.</string>
     <string name="help_tip_video_repair_step_1">Изаберите оштећени снимак. Апликација ће покушати да га аутоматски опорави.</string>
     <string name="help_tip_video_repair_step_2">Ако нема резултата или се видео не репродукује исправно, изаберите исправан видео снимљен истом камером са истим подешавањима. Проверите опорављену копију и сачувајте је.</string>
+    <string name="app_icon_lanterns">Лампиони</string>
+    <string name="app_icon_donuts">Крофне</string>
+    <string name="app_icon_potion">Чаробни напитак</string>
+    <string name="app_icon_raven">Гавран</string>
+    <string name="app_icon_sushi">Суши</string>
+    <string name="app_icon_panda">Панда</string>
+    <string name="app_icon_ducklings">Пачићи</string>
+    <string name="app_icon_tulips">Лале</string>
+    <string name="app_icon_yarn">Предиво</string>
 </resources>

@@ -11005,4 +11005,13 @@
     <string name="video_repair_partial">சில ஃப்ரேம்கள் அல்லது ஒலி விடுபட்டிருக்கலாம். சேமிப்பதற்கு முன் வீடியோ சரியாக இயங்குகிறதா, ஒலியும் காட்சியும் ஒத்திசைகின்றனவா எனச் சரிபார்க்கவும்.</string>
     <string name="help_tip_video_repair_step_1">சேதமடைந்த பதிவைத் தேர்ந்தெடுக்கவும். பயன்பாடு தானாகவே அதை மீட்டெடுக்க முயற்சிக்கும்.</string>
     <string name="help_tip_video_repair_step_2">வீடியோ மீட்கப்படவில்லை அல்லது சரியாக இயங்கவில்லை என்றால், அதே கேமராவில் அதே அமைப்புகளுடன் பதிவுசெய்து சரியாக இயங்கும் வீடியோவைத் தேர்ந்தெடுக்கவும். மீட்டெடுத்த நகலைச் சரிபார்த்த பிறகு சேமிக்கவும்.</string>
+    <string name="app_icon_lanterns">காகித விளக்குகள்</string>
+    <string name="app_icon_donuts">டோனட்ஸ்</string>
+    <string name="app_icon_potion">மந்திரப் பானம்</string>
+    <string name="app_icon_raven">அண்டங்காக்கை</string>
+    <string name="app_icon_sushi">சுஷி</string>
+    <string name="app_icon_panda">பாண்டா</string>
+    <string name="app_icon_ducklings">வாத்துக் குஞ்சுகள்</string>
+    <string name="app_icon_tulips">ட்யூலிப் மலர்கள்</string>
+    <string name="app_icon_yarn">கம்பளி நூல்</string>
 </resources>

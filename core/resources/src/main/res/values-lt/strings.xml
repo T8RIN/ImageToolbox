@@ -11005,4 +11005,13 @@
     <string name="video_repair_partial">Gali trūkti kai kurių kadrų ar dalies garso. Prieš išsaugodami patikrinkite atkūrimą ir sinchronizavimą.</string>
     <string name="help_tip_video_repair_step_1">Pasirinkite sugadintą įrašą. Programa bandys jį atkurti automatiškai.</string>
     <string name="help_tip_video_repair_step_2">Jei įrašo nepavyksta atkurti arba jis rodomas netinkamai, pasirinkite nesugadintą vaizdo įrašą, nufilmuotą ta pačia kamera ir naudojant tuos pačius nustatymus. Patikrinkite atkurtą kopiją ir ją išsaugokite.</string>
+    <string name="app_icon_lanterns">Žibintai</string>
+    <string name="app_icon_donuts">Spurgos</string>
+    <string name="app_icon_potion">Eliksyras</string>
+    <string name="app_icon_raven">Varnas</string>
+    <string name="app_icon_sushi">Sušiai</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Ančiukai</string>
+    <string name="app_icon_tulips">Tulpės</string>
+    <string name="app_icon_yarn">Verpalai</string>
 </resources>

@@ -11003,4 +11003,13 @@
     <string name="video_repair_partial">Bazı kareler veya sesler eksik olabilir. Kaydetmeden önce oynatmayı ve zamanlamayı kontrol edin.</string>
     <string name="help_tip_video_repair_step_1">Hasarlı kaydı seçin. Uygulama kaydı otomatik olarak kurtarmayı dener.</string>
     <string name="help_tip_video_repair_step_2">Video kurtarılamazsa veya düzgün oynatılmazsa aynı kamerayla aynı ayarlarda kaydedilmiş, sorunsuz oynatılan bir video seçin. Kurtarılan kopyayı kontrol ettikten sonra kaydedin.</string>
+    <string name="app_icon_lanterns">Kâğıt fenerler</string>
+    <string name="app_icon_donuts">Donutlar</string>
+    <string name="app_icon_potion">İksir</string>
+    <string name="app_icon_raven">Kuzgun</string>
+    <string name="app_icon_sushi">Suşi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Ördek yavruları</string>
+    <string name="app_icon_tulips">Laleler</string>
+    <string name="app_icon_yarn">Örgü ipi</string>
 </resources>

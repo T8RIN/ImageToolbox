@@ -11005,4 +11005,13 @@
     <string name="video_repair_partial">ممکن است تعدادی از فریم‌ها یا بخشی از صدا از دست رفته باشد. پیش از ذخیره، پخش و هماهنگی صدا و تصویر را بررسی کنید.</string>
     <string name="help_tip_video_repair_step_1">ضبط آسیب‌دیده را انتخاب کنید. برنامه سعی می‌کند آن را به‌طور خودکار بازیابی کند.</string>
     <string name="help_tip_video_repair_step_2">اگر ویدیو بازیابی نشد یا درست پخش نشد، ویدیوی سالمی را انتخاب کنید که با همان دوربین و همان تنظیمات ضبط شده باشد. نسخهٔ بازیابی‌شده را پس از بررسی ذخیره کنید.</string>
+    <string name="app_icon_lanterns">فانوس‌ها</string>
+    <string name="app_icon_donuts">دونات</string>
+    <string name="app_icon_potion">معجون</string>
+    <string name="app_icon_raven">غراب</string>
+    <string name="app_icon_sushi">سوشی</string>
+    <string name="app_icon_panda">پاندا</string>
+    <string name="app_icon_ducklings">جوجه‌اردک‌ها</string>
+    <string name="app_icon_tulips">لاله‌ها</string>
+    <string name="app_icon_yarn">کاموا</string>
 </resources>

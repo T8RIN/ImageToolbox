@@ -11005,4 +11005,13 @@
     <string name="video_repair_partial">Кейбір кадрлар немесе дыбыстың бір бөлігі жоғалуы мүмкін. Сақтамас бұрын бейнені ойнатып, дыбыс пен кескіннің сәйкестігін тексеріңіз.</string>
     <string name="help_tip_video_repair_step_1">Зақымдалған жазбаны таңдаңыз. Қолданба оны автоматты түрде қалпына келтіруге тырысады.</string>
     <string name="help_tip_video_repair_step_2">Бейне қалпына келмесе немесе дұрыс ойнатылмаса, сол камерамен дәл сондай параметрлерді қолданып түсірілген жарамды бейнені таңдаңыз. Қалпына келтірілген көшірмені тексеріп, сақтаңыз.</string>
+    <string name="app_icon_lanterns">Қағаз шамдар</string>
+    <string name="app_icon_donuts">Донаттар</string>
+    <string name="app_icon_potion">Сиқырлы сусын</string>
+    <string name="app_icon_raven">Құзғын</string>
+    <string name="app_icon_sushi">Суши</string>
+    <string name="app_icon_panda">Панда</string>
+    <string name="app_icon_ducklings">Үйрек балапандары</string>
+    <string name="app_icon_tulips">Қызғалдақтар</string>
+    <string name="app_icon_yarn">Тоқыма жіп</string>
 </resources>

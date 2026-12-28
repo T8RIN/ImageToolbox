@@ -11006,4 +11006,13 @@
     <string name="video_repair_partial">Alguns quadros ou o áudio podem estar ausentes. Confira a reprodução e a sincronização antes de salvar.</string>
     <string name="help_tip_video_repair_step_1">Selecione a gravação danificada. O aplicativo tentará recuperá-la automaticamente.</string>
     <string name="help_tip_video_repair_step_2">Se não houver resultado ou a reprodução apresentar problemas, selecione um vídeo que funcione e tenha sido gravado com a mesma câmera e as mesmas configurações. Confira a cópia recuperada e salve-a.</string>
+    <string name="app_icon_lanterns">Lanternas</string>
+    <string name="app_icon_donuts">Donuts</string>
+    <string name="app_icon_potion">Poção</string>
+    <string name="app_icon_raven">Corvo</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Patinhos</string>
+    <string name="app_icon_tulips">Tulipas</string>
+    <string name="app_icon_yarn">Fio de lã</string>
 </resources>

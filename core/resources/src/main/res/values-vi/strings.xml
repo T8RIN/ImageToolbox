@@ -11004,4 +11004,13 @@
     <string name="video_repair_partial">Có thể thiếu một số khung hình hoặc âm thanh. Hãy kiểm tra quá trình phát và độ đồng bộ giữa hình ảnh và âm thanh trước khi lưu.</string>
     <string name="help_tip_video_repair_step_1">Chọn bản ghi bị hỏng. Ứng dụng sẽ cố gắng tự động khôi phục bản ghi.</string>
     <string name="help_tip_video_repair_step_2">Nếu không khôi phục được video hoặc video phát không đúng, hãy chọn một video phát bình thường được quay bằng cùng máy quay với cùng chế độ cài đặt. Kiểm tra bản sao đã khôi phục rồi lưu lại.</string>
+    <string name="app_icon_lanterns">Đèn lồng</string>
+    <string name="app_icon_donuts">Bánh donut</string>
+    <string name="app_icon_potion">Thuốc phép</string>
+    <string name="app_icon_raven">Quạ đen</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Gấu trúc</string>
+    <string name="app_icon_ducklings">Vịt con</string>
+    <string name="app_icon_tulips">Hoa tulip</string>
+    <string name="app_icon_yarn">Sợi len</string>
 </resources>

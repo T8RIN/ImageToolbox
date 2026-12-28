@@ -11005,4 +11005,13 @@
     <string name="video_repair_partial">కొన్ని ఫ్రేమ్‌లు లేదా ఆడియో లేకపోవచ్చు. సేవ్ చేసే ముందు వీడియో సరిగ్గా ప్లే అవుతోందో, ఆడియో వీడియోకు సరిపోతోందో తనిఖీ చేయండి.</string>
     <string name="help_tip_video_repair_step_1">దెబ్బతిన్న రికార్డింగ్‌ను ఎంచుకోండి. యాప్ దాన్ని స్వయంచాలకంగా పునరుద్ధరించడానికి ప్రయత్నిస్తుంది.</string>
     <string name="help_tip_video_repair_step_2">వీడియోను పునరుద్ధరించలేకపోతే లేదా అది సరిగ్గా ప్లే కాకపోతే, అదే కెమెరాతో అవే సెట్టింగ్‌లను ఉపయోగించి రికార్డ్ చేసిన, సరిగ్గా ప్లే అయ్యే వీడియోను ఎంచుకోండి. పునరుద్ధరించిన కాపీని తనిఖీ చేసి సేవ్ చేయండి.</string>
+    <string name="app_icon_lanterns">లాంతర్లు</string>
+    <string name="app_icon_donuts">డోనట్స్</string>
+    <string name="app_icon_potion">మంత్ర పానీయం</string>
+    <string name="app_icon_raven">రేవెన్ పక్షి</string>
+    <string name="app_icon_sushi">సుషీ</string>
+    <string name="app_icon_panda">పాండా</string>
+    <string name="app_icon_ducklings">బాతు పిల్లలు</string>
+    <string name="app_icon_tulips">ట్యూలిప్‌లు</string>
+    <string name="app_icon_yarn">నూలు</string>
 </resources>

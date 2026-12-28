@@ -11005,4 +11005,13 @@
     <string name="video_repair_partial">Może brakować niektórych klatek lub dźwięku. Przed zapisaniem sprawdź odtwarzanie i synchronizację.</string>
     <string name="help_tip_video_repair_step_1">Wybierz uszkodzone nagranie. Aplikacja spróbuje je odzyskać automatycznie.</string>
     <string name="help_tip_video_repair_step_2">Jeśli nie udało się odzyskać filmu lub odtwarza się on nieprawidłowo, wybierz sprawny film nagrany tą samą kamerą z tymi samymi ustawieniami. Po sprawdzeniu zapisz odzyskaną kopię.</string>
+    <string name="app_icon_lanterns">Lampiony</string>
+    <string name="app_icon_donuts">Donuty</string>
+    <string name="app_icon_potion">Eliksir</string>
+    <string name="app_icon_raven">Kruk</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Kaczątka</string>
+    <string name="app_icon_tulips">Tulipany</string>
+    <string name="app_icon_yarn">Włóczka</string>
 </resources>

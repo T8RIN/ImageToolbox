@@ -11004,4 +11004,13 @@
     <string name="video_repair_partial">Vissa bildrutor eller ljud kan saknas. Kontrollera uppspelningen och synkroniseringen innan du sparar.</string>
     <string name="help_tip_video_repair_step_1">Välj den skadade inspelningen. Appen kommer att försöka återställa den automatiskt.</string>
     <string name="help_tip_video_repair_step_2">Om resultatet saknas eller spelas upp felaktigt, välj en fungerande video från samma kamera med samma inställningar. Spara den återställda kopian efter att ha kontrollerat den.</string>
+    <string name="app_icon_lanterns">Lyktor</string>
+    <string name="app_icon_donuts">Munkar</string>
+    <string name="app_icon_potion">Trolldryck</string>
+    <string name="app_icon_raven">Korp</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Ankungar</string>
+    <string name="app_icon_tulips">Tulpaner</string>
+    <string name="app_icon_yarn">Garn</string>
 </resources>

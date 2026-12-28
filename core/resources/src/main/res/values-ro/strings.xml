@@ -11006,4 +11006,13 @@
     <string name="video_repair_partial">Este posibil să lipsească unele cadre sau sunetul. Verificați redarea și sincronizarea înainte de a salva.</string>
     <string name="help_tip_video_repair_step_1">Selectați înregistrarea deteriorată. Aplicația va încerca să o recupereze automat.</string>
     <string name="help_tip_video_repair_step_2">Dacă rezultatul lipsește sau este redat incorect, selectați un videoclip funcțional de la aceeași cameră cu aceleași setări. Salvați copia recuperată după ce o verificați.</string>
+    <string name="app_icon_lanterns">Lampioane</string>
+    <string name="app_icon_donuts">Gogoși</string>
+    <string name="app_icon_potion">Poțiune</string>
+    <string name="app_icon_raven">Corb</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Rățuște</string>
+    <string name="app_icon_tulips">Lalele</string>
+    <string name="app_icon_yarn">Fir de lână</string>
 </resources>

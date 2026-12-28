@@ -2174,7 +2174,7 @@ or click one of the badges below.
     - Color inversion
     - Contrast adjusting
 - Saved app themes with quick switching and theme file import and export
-- Choose from 200 app icons
+- Choose from 210 app icons
 - App backgrounds from gradients or photos
 - Controlling borders thickness
 - Enabling and disabling each existing shadow

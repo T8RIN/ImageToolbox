@@ -11004,4 +11004,13 @@
     <string name="video_repair_partial">Es posible que falten fotogramas o parte del audio. Compruebe la reproducción y la sincronización antes de guardar.</string>
     <string name="help_tip_video_repair_step_1">Seleccione la grabación dañada. La aplicación intentará recuperarla automáticamente.</string>
     <string name="help_tip_video_repair_step_2">Si el vídeo no se recupera o se reproduce mal, elija un vídeo en buen estado grabado con la misma cámara y los mismos ajustes. Compruebe la copia recuperada y guárdela.</string>
+    <string name="app_icon_lanterns">Farolillos</string>
+    <string name="app_icon_donuts">Donas</string>
+    <string name="app_icon_potion">Poción</string>
+    <string name="app_icon_raven">Cuervo</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Patitos</string>
+    <string name="app_icon_tulips">Tulipanes</string>
+    <string name="app_icon_yarn">Lana</string>
 </resources>

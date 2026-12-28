@@ -11002,4 +11002,13 @@
     <string name="video_repair_partial">一部のフレームや音声が欠けている場合があります。保存前に再生し、映像と音声のずれがないか確認してください。</string>
     <string name="help_tip_video_repair_step_1">破損した動画を選択します。アプリが自動的に復元を試みます。</string>
     <string name="help_tip_video_repair_step_2">復元できない場合や正しく再生できない場合は、同じカメラと設定で撮影した正常な動画を選んでください。復元したコピーを確認してから保存します。</string>
+    <string name="app_icon_lanterns">提灯</string>
+    <string name="app_icon_donuts">ドーナツ</string>
+    <string name="app_icon_potion">ポーション</string>
+    <string name="app_icon_raven">ワタリガラス</string>
+    <string name="app_icon_sushi">寿司</string>
+    <string name="app_icon_panda">パンダ</string>
+    <string name="app_icon_ducklings">アヒルの子</string>
+    <string name="app_icon_tulips">チューリップ</string>
+    <string name="app_icon_yarn">毛糸</string>
 </resources>

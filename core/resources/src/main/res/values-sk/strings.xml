@@ -11007,4 +11007,13 @@
     <string name="video_repair_partial">Niektoré snímky alebo zvuk môžu chýbať. Pred uložením skontrolujte prehrávanie a načasovanie.</string>
     <string name="help_tip_video_repair_step_1">Vyberte poškodenú nahrávku. Aplikácia sa ju pokúsi automaticky obnoviť.</string>
     <string name="help_tip_video_repair_step_2">Ak sa video nepodarí obnoviť alebo sa prehráva nesprávne, vyberte funkčné video nahrané rovnakou kamerou s rovnakými nastaveniami. Po kontrole obnovenú kópiu uložte.</string>
+    <string name="app_icon_lanterns">Lampióny</string>
+    <string name="app_icon_donuts">Šišky</string>
+    <string name="app_icon_potion">Elixír</string>
+    <string name="app_icon_raven">Krkavec</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Káčatká</string>
+    <string name="app_icon_tulips">Tulipány</string>
+    <string name="app_icon_yarn">Priadza</string>
 </resources>

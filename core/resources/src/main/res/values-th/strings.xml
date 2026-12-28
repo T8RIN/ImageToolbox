@@ -11004,4 +11004,13 @@
     <string name="video_repair_partial">บางเฟรมหรือเสียงอาจหายไป ตรวจสอบการเล่นและความตรงกันของภาพกับเสียงก่อนบันทึก</string>
     <string name="help_tip_video_repair_step_1">เลือกวิดีโอที่เสียหาย แอปจะพยายามกู้คืนโดยอัตโนมัติ</string>
     <string name="help_tip_video_repair_step_2">หากกู้คืนไม่ได้หรือวิดีโอเล่นผิดปกติ ให้เลือกวิดีโอที่เล่นได้ตามปกติซึ่งบันทึกด้วยกล้องตัวเดียวกันและใช้การตั้งค่าเดียวกัน ตรวจสอบสำเนาที่กู้คืนแล้วจึงบันทึก</string>
+    <string name="app_icon_lanterns">โคมกระดาษ</string>
+    <string name="app_icon_donuts">โดนัท</string>
+    <string name="app_icon_potion">ยาวิเศษ</string>
+    <string name="app_icon_raven">อีกา</string>
+    <string name="app_icon_sushi">ซูชิ</string>
+    <string name="app_icon_panda">แพนด้า</string>
+    <string name="app_icon_ducklings">ลูกเป็ด</string>
+    <string name="app_icon_tulips">ทิวลิป</string>
+    <string name="app_icon_yarn">ไหมพรม</string>
 </resources>

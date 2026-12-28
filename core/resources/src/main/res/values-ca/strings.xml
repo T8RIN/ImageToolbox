@@ -11004,4 +11004,13 @@
     <string name="video_repair_partial">Pot ser que faltin fotogrames o part de l’àudio. Comproveu la reproducció i la sincronització abans de desar el vídeo.</string>
     <string name="help_tip_video_repair_step_1">Seleccioneu la gravació malmesa. L’aplicació intentarà recuperar-la automàticament.</string>
     <string name="help_tip_video_repair_step_2">Si el vídeo no es recupera o es reprodueix malament, trieu un vídeo en bon estat gravat amb la mateixa càmera i els mateixos ajustos. Comproveu la còpia recuperada i deseu-la.</string>
+    <string name="app_icon_lanterns">Fanalets</string>
+    <string name="app_icon_donuts">Donuts</string>
+    <string name="app_icon_potion">Poció</string>
+    <string name="app_icon_raven">Corb</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Aneguets</string>
+    <string name="app_icon_tulips">Tulipes</string>
+    <string name="app_icon_yarn">Fil de llana</string>
 </resources>

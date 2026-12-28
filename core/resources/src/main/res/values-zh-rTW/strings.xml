@@ -11002,4 +11002,13 @@
     <string name="video_repair_partial">可能會缺少部分畫面或音訊。儲存前請檢查播放是否正常、影音是否同步。</string>
     <string name="help_tip_video_repair_step_1">選擇損壞的影片，應用程式會嘗試自動復原。</string>
     <string name="help_tip_video_repair_step_2">如果無法復原影片或播放異常，請選擇使用同一台相機和相同設定錄製且可正常播放的影片。檢查復原後的副本，然後儲存。</string>
+    <string name="app_icon_lanterns">燈籠</string>
+    <string name="app_icon_donuts">甜甜圈</string>
+    <string name="app_icon_potion">藥水</string>
+    <string name="app_icon_raven">渡鴉</string>
+    <string name="app_icon_sushi">壽司</string>
+    <string name="app_icon_panda">貓熊</string>
+    <string name="app_icon_ducklings">小鴨子</string>
+    <string name="app_icon_tulips">鬱金香</string>
+    <string name="app_icon_yarn">毛線</string>
 </resources>

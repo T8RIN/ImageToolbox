@@ -11005,4 +11005,13 @@
     <string name="video_repair_partial">Некоторые кадры или звук могут отсутствовать. Перед сохранением проверьте воспроизведение и синхронизацию звука с видео.</string>
     <string name="help_tip_video_repair_step_1">Выберите повреждённую запись. Приложение попробует восстановить её автоматически.</string>
     <string name="help_tip_video_repair_step_2">Если видео не удалось восстановить или оно воспроизводится с ошибками, выберите для образца исправное видео, снятое той же камерой с теми же настройками. Проверьте восстановленную копию и сохраните её.</string>
+    <string name="app_icon_lanterns">Фонарики</string>
+    <string name="app_icon_donuts">Пончики</string>
+    <string name="app_icon_potion">Зелье</string>
+    <string name="app_icon_raven">Ворон</string>
+    <string name="app_icon_sushi">Суши</string>
+    <string name="app_icon_panda">Панда</string>
+    <string name="app_icon_ducklings">Утята</string>
+    <string name="app_icon_tulips">Тюльпаны</string>
+    <string name="app_icon_yarn">Пряжа</string>
 </resources>

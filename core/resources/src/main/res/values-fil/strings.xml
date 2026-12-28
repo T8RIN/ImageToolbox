@@ -11005,4 +11005,13 @@
     <string name="video_repair_partial">Maaaring nawawala ang ilang frame o audio. Suriin ang pag-playback at timing bago i-save.</string>
     <string name="help_tip_video_repair_step_1">Piliin ang nasirang recording. Susubukan ng app na i-recover ito nang awtomatiko.</string>
     <string name="help_tip_video_repair_step_2">Kung walang lumabas na resulta o hindi maayos ang pag-play, pumili ng gumaganang video na na-record gamit ang parehong camera at mga setting. Suriin ang na-recover na kopya bago ito i-save.</string>
+    <string name="app_icon_lanterns">Mga parol</string>
+    <string name="app_icon_donuts">Mga donut</string>
+    <string name="app_icon_potion">Gayuma</string>
+    <string name="app_icon_raven">Uwak</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Mga bibe</string>
+    <string name="app_icon_tulips">Mga tulip</string>
+    <string name="app_icon_yarn">Sinulid</string>
 </resources>

@@ -11005,4 +11005,13 @@
     <string name="video_repair_partial">Osa kuvista tai äänestä saattaa puuttua. Tarkista toisto ja ajoitus ennen tallentamista.</string>
     <string name="help_tip_video_repair_step_1">Valitse vaurioitunut tallenne. Sovellus yrittää palauttaa sen automaattisesti.</string>
     <string name="help_tip_video_repair_step_2">Jos tulos puuttuu tai toistetaan väärin, valitse toimiva video samasta kamerasta samoilla asetuksilla. Tallenna palautettu kopio tarkistamisen jälkeen.</string>
+    <string name="app_icon_lanterns">Lyhdyt</string>
+    <string name="app_icon_donuts">Donitsit</string>
+    <string name="app_icon_potion">Taikajuoma</string>
+    <string name="app_icon_raven">Korppi</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Ankanpojat</string>
+    <string name="app_icon_tulips">Tulppaanit</string>
+    <string name="app_icon_yarn">Lanka</string>
 </resources>

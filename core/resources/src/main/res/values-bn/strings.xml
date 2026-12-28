@@ -11003,4 +11003,13 @@
     <string name="video_repair_partial">কিছু ফ্রেম বা অডিওর কিছু অংশ অনুপস্থিত থাকতে পারে। সংরক্ষণের আগে ভিডিও চালিয়ে ছবি ও শব্দের সময় মিলছে কি না দেখুন।</string>
     <string name="help_tip_video_repair_step_1">ক্ষতিগ্রস্ত রেকর্ডিং বেছে নিন। অ্যাপটি স্বয়ংক্রিয়ভাবে তা পুনরুদ্ধারের চেষ্টা করবে।</string>
     <string name="help_tip_video_repair_step_2">ভিডিওটি ফিরে না পেলে বা ঠিকমতো না চললে একই ক্যামেরা ও একই সেটিংসে রেকর্ড করা সচল ভিডিও বেছে নিন। পুনরুদ্ধার করা কপিটি যাচাই করে সংরক্ষণ করুন।</string>
+    <string name="app_icon_lanterns">লণ্ঠন</string>
+    <string name="app_icon_donuts">ডোনাট</string>
+    <string name="app_icon_potion">জাদুর ওষুধ</string>
+    <string name="app_icon_raven">রেভেন</string>
+    <string name="app_icon_sushi">সুশি</string>
+    <string name="app_icon_panda">পান্ডা</string>
+    <string name="app_icon_ducklings">হাঁসের বাচ্চা</string>
+    <string name="app_icon_tulips">টিউলিপ</string>
+    <string name="app_icon_yarn">সুতা</string>
 </resources>

@@ -11007,4 +11007,13 @@
     <string name="video_repair_partial">Могуць адсутнічаць некаторыя кадры або частка гуку. Перад захаваннем праверце прайграванне і сінхранізацыю.</string>
     <string name="help_tip_video_repair_step_1">Выберыце пашкоджаны запіс. Праграма паспрабуе аднавіць яго аўтаматычна.</string>
     <string name="help_tip_video_repair_step_2">Калі відэа не аднавілася або прайграецца няправільна, выберыце спраўнае відэа, запісанае той жа камерай з тымі ж наладамі. Праверце адноўленую копію і захавайце яе.</string>
+    <string name="app_icon_lanterns">Ліхтарыкі</string>
+    <string name="app_icon_donuts">Пончыкі</string>
+    <string name="app_icon_potion">Зелле</string>
+    <string name="app_icon_raven">Крумкач</string>
+    <string name="app_icon_sushi">Сушы</string>
+    <string name="app_icon_panda">Панда</string>
+    <string name="app_icon_ducklings">Качаняты</string>
+    <string name="app_icon_tulips">Цюльпаны</string>
+    <string name="app_icon_yarn">Пража</string>
 </resources>

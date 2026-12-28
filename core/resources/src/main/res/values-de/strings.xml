@@ -11003,4 +11003,13 @@
     <string name="video_repair_partial">Einzelne Bilder oder Teile der Tonspur können fehlen. Prüfen Sie vor dem Speichern die Wiedergabe und die Synchronität von Bild und Ton.</string>
     <string name="help_tip_video_repair_step_1">Wählen Sie die beschädigte Aufnahme aus. Die App versucht, sie automatisch wiederherzustellen.</string>
     <string name="help_tip_video_repair_step_2">Wenn die Wiederherstellung fehlschlägt oder die Wiedergabe fehlerhaft ist, wählen Sie ein intaktes Video, das mit derselben Kamera und denselben Einstellungen aufgenommen wurde. Prüfen Sie die wiederhergestellte Kopie und speichern Sie sie.</string>
+    <string name="app_icon_lanterns">Laternen</string>
+    <string name="app_icon_donuts">Donuts</string>
+    <string name="app_icon_potion">Zaubertrank</string>
+    <string name="app_icon_raven">Rabe</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Entenküken</string>
+    <string name="app_icon_tulips">Tulpen</string>
+    <string name="app_icon_yarn">Garn</string>
 </resources>

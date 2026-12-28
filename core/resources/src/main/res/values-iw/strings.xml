@@ -11006,4 +11006,13 @@
     <string name="video_repair_partial">ייתכן שיחסרו פריימים או חלקים מפסקול הסרטון. בדוק את ההפעלה ואת הסנכרון לפני השמירה.</string>
     <string name="help_tip_video_repair_step_1">בחר את ההקלטה הפגומה. האפליקציה תנסה לשחזר אותה אוטומטית.</string>
     <string name="help_tip_video_repair_step_2">אם השחזור נכשל או שהסרטון אינו מתנגן כראוי, בחר סרטון תקין שצולם באותה מצלמה ובאותן הגדרות. בדוק את העותק המשוחזר ושמור אותו.</string>
+    <string name="app_icon_lanterns">עששיות</string>
+    <string name="app_icon_donuts">דונאטס</string>
+    <string name="app_icon_potion">שיקוי</string>
+    <string name="app_icon_raven">עורב</string>
+    <string name="app_icon_sushi">סושי</string>
+    <string name="app_icon_panda">פנדה</string>
+    <string name="app_icon_ducklings">ברווזונים</string>
+    <string name="app_icon_tulips">צבעונים</string>
+    <string name="app_icon_yarn">חוט צמר</string>
 </resources>

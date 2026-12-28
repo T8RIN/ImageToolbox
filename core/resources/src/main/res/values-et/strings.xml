@@ -11003,4 +11003,13 @@
     <string name="video_repair_partial">Mõni kaader või osa helist võib puududa. Enne salvestamist kontrollige taasesitust ja sünkroonsust.</string>
     <string name="help_tip_video_repair_step_1">Valige kahjustatud salvestis. Rakendus proovib seda automaatselt taastada.</string>
     <string name="help_tip_video_repair_step_2">Kui tulemus puudub või esitatakse valesti, valige töötav video samast kaamerast samade sätetega. Pärast kontrollimist salvestage taastatud koopia.</string>
+    <string name="app_icon_lanterns">Laternad</string>
+    <string name="app_icon_donuts">Sõõrikud</string>
+    <string name="app_icon_potion">Võlujook</string>
+    <string name="app_icon_raven">Ronk</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Pardipojad</string>
+    <string name="app_icon_tulips">Tulbid</string>
+    <string name="app_icon_yarn">Lõng</string>
 </resources>

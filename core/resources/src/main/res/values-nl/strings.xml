@@ -11003,4 +11003,13 @@
     <string name="video_repair_partial">Sommige frames of audio ontbreken mogelijk. Controleer het afspelen en de timing voordat u opslaat.</string>
     <string name="help_tip_video_repair_step_1">Selecteer de beschadigde opname. De app probeert deze automatisch te herstellen.</string>
     <string name="help_tip_video_repair_step_2">Als het resultaat ontbreekt of niet goed wordt afgespeeld, selecteert u een werkende video van dezelfde camera met dezelfde instellingen. Sla de herstelde kopie op nadat u deze hebt gecontroleerd.</string>
+    <string name="app_icon_lanterns">Lampionnen</string>
+    <string name="app_icon_donuts">Donuts</string>
+    <string name="app_icon_potion">Toverdrank</string>
+    <string name="app_icon_raven">Raaf</string>
+    <string name="app_icon_sushi">Sushi</string>
+    <string name="app_icon_panda">Panda</string>
+    <string name="app_icon_ducklings">Eendjes</string>
+    <string name="app_icon_tulips">Tulpen</string>
+    <string name="app_icon_yarn">Garen</string>
 </resources>
