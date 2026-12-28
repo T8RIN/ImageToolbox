@@ -342,7 +342,8 @@ internal fun AppIconSettingItem(
                             Text(
                                 text = stringResource(icon.title),
                                 style = MaterialTheme.typography.labelSmall,
-                                fontSize = 10.sp,
+                                fontSize = 9.sp,
+                                lineHeight = 14.sp,
                                 maxLines = 1,
                                 modifier = Modifier.marquee()
                             )
