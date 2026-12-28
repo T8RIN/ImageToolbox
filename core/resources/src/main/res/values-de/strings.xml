@@ -3178,7 +3178,6 @@
     <string name="help_tip_clipboard_privacy_description">Die Automatisierung der Zwischenablage ist praktisch, kopierter Text kann jedoch Passwörter, Links, Adressen, Token oder private Notizen enthalten. Behandeln Sie die Eingabe in der Zwischenablage als eine Geschwindigkeitsfunktion, die Ihren Gewohnheiten und Datenschutzerwartungen entsprechen sollte.</string>
     <string name="help_tip_clipboard_privacy_step_1">Deaktivieren Sie die automatische Verwendung der Zwischenablage, wenn privater Text unerwartet in Tools angezeigt wird.</string>
     <string name="help_tip_clipboard_privacy_step_2">Verwenden Sie die reine Zwischenablage nur dann, wenn Sie bewusst möchten, dass das Ergebnis nicht gespeichert wird.</string>
-    <string name="help_tip_clipboard_privacy_step_3"></string>
     <string name="help_tip_color_formats_title">Farbformate</string>
     <string name="help_tip_color_formats_subtitle">Machen Sie sich mit HEX-, RGB-, HSV-, Alpha- und kopierten Farbwerten vertraut, bevor Sie sie an anderer Stelle einfügen</string>
     <string name="help_tip_color_formats_page_title">Kopieren Sie das Format, das Ziel erwartet</string>
@@ -4571,7 +4570,6 @@
     <string name="help_tip_raw_development_page_title">Wählen Sie einen zuverlässigen Ausgangspunkt</string>
     <string name="help_tip_raw_development_description">RAW-Dateien enthalten Sensordaten und kein fertiges Foto, daher hängt das erste Rendern von den Entwicklungseinstellungen ab. Der Weißabgleich, die Ausrichtung, die Helligkeit der Kamera und die eingebettete Vorschau können dazu führen, dass dieselbe Datei sehr unterschiedlich aussieht. Beginnen Sie mit Einstellungen, die das Bild originalgetreu wiedergeben, und nehmen Sie nach der Konvertierung kreative Korrekturen im Editor vor.</string>
     <string name="help_tip_raw_development_step_1">Lassen Sie den Weißabgleich und die automatische Ausrichtung der Kamera aktiviert, wenn Sie einen möglichst nahen Ausgangspunkt an das beabsichtigte Rendering der Kamera wünschen.</string>
-    <string name="help_tip_raw_development_step_2"></string>
     <string name="help_tip_raw_development_step_3">Lassen Sie die automatische Helligkeit für einen neutralen ersten Durchgang eingeschaltet und verwenden Sie dann die Belichtungskorrektur, wenn das gesamte Bild eine bewusste Verschiebung erfordert.</string>
     <string name="help_tip_raw_development_page_2_title">Schützen Sie helle Details und Farben</string>
     <string name="help_tip_raw_development_page_2_description">Eine RAW-Datei enthält oft Highlight-Informationen, die durch einfaches Rendern zu früh abgeschnitten werden. Durch die Glanzlichtwiederherstellung können helle Himmel, Fenster, Metall und Stoffe erhalten bleiben, während der Ausgabefarbraum bestimmt, wie breit diese Farben im konvertierten Bild dargestellt werden. Eine starke Erholung kann Farben verändern oder Artefakte erzeugen. Überprüfen Sie daher wichtige Highlights mit einem sinnvollen Zoom.</string>
