@@ -1,0 +1,69 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group
+        android:translateX="-18"
+        android:translateY="-18">
+        <path
+            android:pathData="M18 54a36 36 0 1 1 72 0a36 36 0 1 1 -72 0Z"
+            android:fillColor="#EADFC4" />
+        <path
+            android:pathData="M45.34 19.05C46.97 20.51 48 22.64 48 25c0 4.42-3.58 8-8 8c-4.25 0-7.73-3.32-7.99-7.51c3.89-3 8.42-5.23 13.33-6.44Z"
+            android:fillColor="#CD492A" />
+        <path
+            android:pathData="M79.95 78.95C73.4 85.76 64.2 90 54 90c-14.3 0-26.65-8.33-32.46-20.41Q30.48 78.16 47 80q14.35 5.22 32.95-1.05ZM77 53l12.68-3.8c.07 .52 .13 1.05 .18 1.58L80 56ZM26.2 31.12c.61-.74 1.25-1.46 1.92-2.14L43 26L28 31l-1.8 .12Z"
+            android:fillColor="#BEBCAA" />
+        <path
+            android:pathData="M83 60q1-26-13-31q-9.18-4.29-12.37-10.82c15.66 1.57 28.36 13.17 31.58 28.28ZM39.79 20.91L27 32l3 0L20 45l2 5l-3.92 1.6c.91-13.8 9.59-25.48 21.71-30.69Z"
+            android:fillColor="#A8A39A" />
+        <path
+            android:pathData="M45 25q9.49-1.9 18.98-5.6c3.35 .97 6.5 2.41 9.38 4.24L71 26q1.78-.71 3.56-1.55c.29 .2 .58 .4 .86 .61L70 29q-9 3-17 0l-7 1Z"
+            android:fillColor="#FFFAE7" />
+        <path
+            android:pathData="M77 63L88.7 44.38c.58 2.09 .97 4.25 1.16 6.46L87 58l2.93-1.67c-.05 .79-.13 1.58-.23 2.36L83 66l5.46-1.56c-.45 1.49-.99 2.93-1.62 4.33L79 74ZM46 25q6 1 7 4l-8 1L26.54 34.62L19.35 44.2c1.83-6.49 5.44-12.23 10.26-16.68L27 31l3-1l-3.06 4.07ZM66 30l1-4l10.92 1.09c.33 .3 .66 .6 .98 .91L69 28l13.55 4.06c.23 .31 .47 .62 .69 .94ZM54 27q2.37-2.37 8.93-7.88c2.12 .54 4.16 1.26 6.1 2.16Q63.92 25.02 54 27Z"
+            android:fillColor="#1A2A36" />
+        <path
+            android:pathData="M61 86q10.57-6.04 18.29-6.38c-2.58 2.54-5.53 4.7-8.78 6.38ZM40 29q2.72-4.35 6.02-4.86Q48.8 23.72 52 26Z"
+            android:fillColor="#BD483A" />
+        <path
+            android:pathData="M69.09 86.7c-.92 .42-1.86 .81-2.81 1.15L42.05 85.78l3.57 3.24c-3.36-.8-6.54-2.07-9.46-3.74l.53 .04l-.54-.05c-3.74-2.14-7.06-4.93-9.8-8.22L39 76q12.77 0 17.82 8.69Q69.7 82.64 78 76L69.09 86.7ZM55.69 84.85L39 83l2.82 2.57q7.48 .19 13.87-.72ZM19 54l2 7l3-5l4 18q-2.72-1.05-4.88-1.48c-2.96-4.93-4.77-10.62-5.08-16.71Z"
+            android:fillColor="#566764" />
+        <path
+            android:pathData="M19.7 64.96c-.26-.82-.5-1.65-.7-2.5l0-16.92c.23-.97 .51-1.92 .81-2.86L23 61l7-9L25 71l7-7L27 75L19.7 64.96ZM71.41 85.52c-2.58 1.42-5.34 2.54-8.25 3.31q3.5-3.88 8.25-3.31Z"
+            android:fillColor="#879077" />
+        <group
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            android:translateX="12"
+            android:translateY="11">
+            <path
+                android:fillColor="#1B2934"
+                android:fillType="evenOdd"
+                android:pathData="@string/it_logo_pencil" />
+            <path
+                android:fillColor="#1B2934"
+                android:pathData="@string/it_logo_frame" />
+            <path
+                android:fillColor="#1B2934"
+                android:pathData="@string/it_logo_sun" />
+        </group>
+    </group>
+</vector>

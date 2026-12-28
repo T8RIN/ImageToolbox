@@ -79,6 +79,7 @@ import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSimpleSettingsInteractor
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.getStringEnglish
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBadge
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedBottomSheetDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
@@ -214,6 +215,9 @@ internal fun AppIconSettingItem(
     ) {
         var selectedTab by rememberSaveable { mutableIntStateOf(0) }
         val favorites = settings.favoriteAppIcons
+        val favoriteIcons = remember(favorites) {
+            AppIcon.entries.filter { it.name in favorites }
+        }
         val interactor = LocalSimpleSettingsInteractor.current
         val scope = rememberCoroutineScope()
 
@@ -243,11 +247,30 @@ internal fun AppIconSettingItem(
                 }
                 EnhancedButtonGroup(
                     modifier = Modifier.fillMaxWidth(),
-                    items = listOf(
-                        stringResource(R.string.all),
-                        stringResource(R.string.gallery_favorites)
-                    ),
+                    itemCount = 2,
                     selectedIndex = selectedTab,
+                    itemContent = { index ->
+                        val count = if (index == 0) AppIcon.entries.size else favoriteIcons.size
+
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    if (index == 0) R.string.all else R.string.gallery_favorites
+                                ),
+                                fontSize = 13.sp
+                            )
+                            if (count > 0) {
+                                EnhancedBadge(
+                                    containerColor = MaterialTheme.colorScheme.tertiaryContainer
+                                ) {
+                                    Text(count.toString())
+                                }
+                            }
+                        }
+                    },
                     onIndexChange = { selectedTab = it },
                     isScrollable = false,
                     contentPadding = PaddingValues(0.dp),
@@ -256,10 +279,7 @@ internal fun AppIconSettingItem(
             }
         }
 
-        val icons = remember(selectedTab, favorites) {
-            if (selectedTab == 0) AppIcon.entries
-            else AppIcon.entries.filter { it.name in favorites }
-        }
+        val icons = if (selectedTab == 0) AppIcon.entries else favoriteIcons
         val keyword = searchQuery.trim()
         val filteredIcons = if (keyword.isEmpty()) icons else {
             val titles = remember(LocalConfiguration.current) {
