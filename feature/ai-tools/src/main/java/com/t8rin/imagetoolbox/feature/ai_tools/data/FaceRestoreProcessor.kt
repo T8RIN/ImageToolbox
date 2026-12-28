@@ -32,7 +32,7 @@ import com.t8rin.imagetoolbox.feature.ai_tools.data.model.TensorSize
 import com.t8rin.imagetoolbox.feature.ai_tools.data.utils.toModelInput
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiProgressListener
 import com.t8rin.neural_tools.LiteRtSession
-import com.t8rin.opencv_tools.face.YuNetFaceDetector
+import com.t8rin.neural_tools.faces.YuNetFaceDetector
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
 import javax.inject.Inject

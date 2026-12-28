@@ -67,7 +67,7 @@ class LegacyModelsTest {
             "ai_models/diffusion/model/weights.pb",
             "gallery-ocr/0.2.0/models/detector/pp-ocrv5-mobile-det.tflite",
             "assistant/conversation.json",
-            "face_detection_yunet_2026may.onnx",
+            "face_detection_yunet_2026may.tflite",
             "imports/original.onnx"
         ).map(::install)
         val encoder = install("ai_models/clip_search/visual_quant.onnx")

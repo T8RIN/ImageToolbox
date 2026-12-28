@@ -23,7 +23,7 @@ plugins {
 android.namespace = "com.t8rin.opencv_tools"
 
 dependencies {
-    api(libs.opencv)
+    api(libs.toolbox.openCv)
     implementation(libs.coil.compose)
     implementation(projects.lib.exif)
     implementation(projects.lib.image)

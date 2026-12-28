@@ -26,7 +26,7 @@ import com.t8rin.imagetoolbox.feature.draw.domain.DrawMode
 import com.t8rin.imagetoolbox.feature.draw.domain.DrawPathMode
 import com.t8rin.imagetoolbox.feature.draw.presentation.components.UiPathPaint
 import com.t8rin.neural_tools.faces.UltraFaceDetector
-import com.t8rin.opencv_tools.face.YuNetFaceDetector
+import com.t8rin.neural_tools.faces.YuNetFaceDetector
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 

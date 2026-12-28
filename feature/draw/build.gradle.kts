@@ -29,7 +29,6 @@ dependencies {
     implementation(libs.awxkee.aire)
 
     implementation(projects.lib.neuralTools)
-    implementation(projects.lib.opencvTools)
     implementation(projects.core.filters)
     implementation(projects.feature.pickColor)
 }

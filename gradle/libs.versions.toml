@@ -67,6 +67,7 @@ mlkitSubjectSegmentation = "16.0.0-beta1"
 # T8RIN
 imageToolboxLibs = "9.0.0"
 imageToolboxLiteRt = "1.2.0"
+imageToolboxOpenCv = "5.1.0"
 evaluator = "1.0.0"
 fadingEdges = "1.0.4"
 quickie = "1.19.1"
@@ -99,7 +100,6 @@ coil = "3.7.0"
 coilResvg = "1.3.0"
 
 awebp = "3.0.5"
-opencv = "5.1.0"
 tesseract = "4.9.0"
 zxingCore = "3.6.0"
 
@@ -230,6 +230,7 @@ toolbox-qoiCoder = { module = "com.github.T8RIN.ImageToolboxLibs:qoi-coder", ver
 toolbox-rawCoder = { module = "com.github.T8RIN.ImageToolboxLibs:raw-coder", version.ref = "imageToolboxLibs" }
 
 toolbox-liteRt = { module = "com.github.T8RIN:ImageToolboxLiteRT", version.ref = "imageToolboxLiteRt" }
+toolbox-openCv = { module = "com.github.T8RIN:ImageToolboxOpenCV", version.ref = "imageToolboxOpenCv" }
 evaluator = { module = "com.github.T8RIN:KotlinEvaluator", version.ref = "evaluator" }
 fadingEdges = { module = "com.github.t8rin:ComposeFadingEdges", version.ref = "fadingEdges" }
 quickie-bundled = { module = "com.github.T8RIN.QuickieExtended:quickie-bundled", version.ref = "quickie" }
@@ -270,7 +271,6 @@ coil-video = { module = "io.coil-kt.coil3:coil-video", version.ref = "coil" }
 
 animation-awebp = { module = "com.github.penfeizhou.android.animation:awebp", version.ref = "awebp" }
 animation-awebp-encoder = { module = "com.github.penfeizhou.android.animation:awebpencoder", version.ref = "awebp" }
-opencv = { module = "org.opencv:opencv", version.ref = "opencv" }
 tesseract = { module = "cz.adaptech.tesseract4android:tesseract4android", version.ref = "tesseract" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxingCore" }
 

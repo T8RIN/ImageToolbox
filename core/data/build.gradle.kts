@@ -42,7 +42,7 @@ dependencies {
     implementation(libs.awxkee.jxlCoder)
     implementation(libs.awxkee.jixelCoder)
 
-    implementation(libs.opencv)
+    implementation(libs.toolbox.openCv)
     implementation(libs.awxkee.aire)
     implementation(libs.awxkee.jpegliCoder)
 
