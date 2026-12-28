@@ -1,0 +1,81 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group
+        android:translateX="-18"
+        android:translateY="-18">
+        <path
+            android:pathData="M18 54a36 36 0 1 1 72 0a36 36 0 1 1 -72 0Z"
+            android:fillColor="@color/it_olympus_background" />
+        <path
+            android:pathData="M23.9 54a30.1 30.1 0 1 1 60.2 0a30.1 30.1 0 1 1 -60.2 0Z"
+            android:strokeColor="#552534"
+            android:strokeWidth="9.25"
+            android:strokeLineJoin="round"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M80.6 54A26.6 26.6 0 0 1 79 63.1L83.38 64.69A31.27 31.27 0 0 0 84.59 60.5L82.46 60.05A29.1 29.1 0 0 1 82 61.92M80.6 54L87.47 54A33.47 33.47 0 0 1 84.58 67.61M78.3 64.82A26.6 26.6 0 0 1 73.13 72.48L76.49 75.72A31.27 31.27 0 0 0 79.3 72.38L77.54 71.1A29.1 29.1 0 0 1 76.36 72.63M78.3 64.82L84.58 67.61A33.47 33.47 0 0 1 76.4 78.87M71.8 73.77A26.6 26.6 0 0 1 63.96 78.66L65.71 82.99A31.27 31.27 0 0 0 69.64 81.08L68.55 79.2A29.1 29.1 0 0 1 66.85 80.11M71.8 73.77L76.4 78.87A33.47 33.47 0 0 1 64.34 85.83M62.22 79.3A26.6 26.6 0 0 1 53.07 80.58L52.91 85.25A31.27 31.27 0 0 0 57.27 85.1L57.04 82.94A29.1 29.1 0 0 1 55.12 83.08M62.22 79.3L64.34 85.83A33.47 33.47 0 0 1 50.5 87.29"
+            android:strokeColor="#FFD39A"
+            android:strokeWidth="1.25"
+            android:strokeLineJoin="round"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M51.22 80.45A26.6 26.6 0 0 1 42.34 77.91L40.29 82.11A31.27 31.27 0 0 0 44.34 83.74L45.01 81.68A29.1 29.1 0 0 1 43.19 81.02M51.22 80.45L50.5 87.29A33.47 33.47 0 0 1 37.27 82.99M40.7 77.04A26.6 26.6 0 0 1 33.62 71.1L30.05 74.1A31.27 31.27 0 0 0 33.08 77.24L34.53 75.63A29.1 29.1 0 0 1 33.14 74.29M40.7 77.04L37.27 82.99A33.47 33.47 0 0 1 26.92 73.67M32.48 69.64A26.6 26.6 0 0 1 28.43 61.33L23.94 62.62A31.27 31.27 0 0 0 25.43 66.72L27.42 65.84A29.1 29.1 0 0 1 26.69 64.05M32.48 69.64L26.92 73.67A33.47 33.47 0 0 1 21.26 60.96M27.98 59.53A26.6 26.6 0 0 1 27.66 50.3L23.03 49.65A31.27 31.27 0 0 0 22.73 54L24.9 54A29.1 29.1 0 0 1 24.96 52.07M27.98 59.53L21.26 60.96A33.47 33.47 0 0 1 21.26 47.04"
+            android:strokeColor="#FFD39A"
+            android:strokeWidth="1.25"
+            android:strokeLineJoin="round"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M27.98 48.47A26.6 26.6 0 0 1 31.44 39.9L27.48 37.43A31.27 31.27 0 0 0 25.43 41.28L27.42 42.16A29.1 29.1 0 0 1 28.26 40.43M27.98 48.47L21.26 47.04A33.47 33.47 0 0 1 26.92 34.33M32.48 38.36A26.6 26.6 0 0 1 39.13 31.95L36.51 28.08A31.27 31.27 0 0 0 33.08 30.76L34.53 32.37A29.1 29.1 0 0 1 36 31.13M32.48 38.36L26.92 34.33A33.47 33.47 0 0 1 37.26 25.01M40.7 30.96A26.6 26.6 0 0 1 49.38 27.8L48.57 23.21A31.27 31.27 0 0 0 44.34 24.26L45.01 26.32A29.1 29.1 0 0 1 46.86 25.79M40.7 30.96L37.26 25.01A33.47 33.47 0 0 1 50.5 20.71M51.22 27.55A26.6 26.6 0 0 1 60.44 28.19L61.56 23.66A31.27 31.27 0 0 0 57.27 22.9L57.04 25.06A29.1 29.1 0 0 1 58.95 25.32M51.22 27.55L50.5 20.71A33.47 33.47 0 0 1 64.34 22.17"
+            android:strokeColor="#FFD39A"
+            android:strokeWidth="1.25"
+            android:strokeLineJoin="round"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M62.22 28.7A26.6 26.6 0 0 1 70.38 33.04L73.25 29.36A31.27 31.27 0 0 0 69.64 26.92L68.55 28.8A29.1 29.1 0 0 1 70.19 29.82M62.22 28.7L64.34 22.17A33.47 33.47 0 0 1 76.4 29.13M71.8 34.23A26.6 26.6 0 0 1 77.49 41.51L81.61 39.32A31.27 31.27 0 0 0 79.3 35.62L77.54 36.9A29.1 29.1 0 0 1 78.62 38.49M71.8 34.23L76.4 29.13A33.47 33.47 0 0 1 84.58 40.39M78.3 43.18A26.6 26.6 0 0 1 80.54 52.14L85.19 51.82A31.27 31.27 0 0 0 84.59 47.5L82.46 47.95A29.1 29.1 0 0 1 82.8 49.85M78.3 43.18L84.58 40.39A33.47 33.47 0 0 1 87.47 54"
+            android:strokeColor="#FFD39A"
+            android:strokeWidth="1.25"
+            android:strokeLineJoin="round"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M29.65 54a24.35 24.35 0 1 1 48.7 0a24.35 24.35 0 1 1 -48.7 0Z"
+            android:strokeColor="#53283C"
+            android:strokeWidth="0.65"
+            android:strokeLineJoin="round"
+            android:strokeLineCap="round" />
+        <group
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            android:translateX="12"
+            android:translateY="11">
+            <path
+                android:fillColor="#242331"
+                android:fillType="evenOdd"
+                android:pathData="@string/it_logo_pencil" />
+            <path
+                android:fillColor="#242331"
+                android:pathData="@string/it_logo_frame" />
+            <path
+                android:fillColor="#242331"
+                android:pathData="@string/it_logo_sun" />
+        </group>
+    </group>
+</vector>

@@ -1,0 +1,50 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.4"
+        android:pathData="M35.4,29a6.6,6.6 0,1 1 13.2,0a6.6,6.6 0,1 1 -13.2,0Z" />
+    <path
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.095"
+        android:pathData="M0,40L13,32 25,44 32,41 48,54 67,47 73,43 86,35 94,39 108,31V108H0Z" />
+    <path
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.11"
+        android:pathData="M0,39L12,43 24,53 28,51 42,61 51,64 66,52 71,55 86,45 108,34V108H0Z" />
+    <path
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.12"
+        android:pathData="M0,42C12,46 22,69 47,68S82,56 108,48V108H0Z" />
+    <path
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.15"
+        android:pathData="M0,48C17,52 30,74 57,73S90,70 108,56V108H0Z" />
+    <path
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.185"
+        android:pathData="M0,70Q27,67 48,78T108,78V108H0Z" />
+    <path
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.195"
+        android:pathData="M0,87Q44,91 78,78T108,70V108H0Z" />
+</vector>

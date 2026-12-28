@@ -1,0 +1,218 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M48.75 25.4a5.25 5.25 0 1 1 10.5 0a5.25 5.25 0 1 1 -10.5 0Z"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.25"
+        android:strokeWidth="0.95"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M63.9 29.23a4.4 4.4 0 1 1 8.8 0a4.4 4.4 0 1 1 -8.8 0Z"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.25"
+        android:strokeWidth="0.95"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M68.3 24.83c5.87 0 5.87 8.8 0 8.8c3.56 0 3.56 -8.8 0 -8.8Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.39" />
+    <path
+        android:pathData="M74.37 39.7a4.4 4.4 0 1 1 8.8 0a4.4 4.4 0 1 1 -8.8 0Z"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.25"
+        android:strokeWidth="0.95"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M78.77 35.3c5.87 0 5.87 8.8 0 8.8c1.78 0 1.78 -8.8 0 -8.8Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.39" />
+    <path
+        android:pathData="M77.35 54a5.25 5.25 0 1 1 10.5 0a5.25 5.25 0 1 1 -10.5 0Z"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.25"
+        android:strokeWidth="0.95"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M82.6 48.75c7 0 7 10.5 0 10.5c0 0 0 -10.5 0 -10.5Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.39" />
+    <path
+        android:pathData="M74.37 68.3a4.4 4.4 0 1 1 8.8 0a4.4 4.4 0 1 1 -8.8 0Z"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.25"
+        android:strokeWidth="0.95"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M78.77 63.9c5.87 0 5.87 8.8 0 8.8c-1.78 0 -1.78 -8.8 0 -8.8Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.39" />
+    <path
+        android:pathData="M63.9 78.77a4.4 4.4 0 1 1 8.8 0a4.4 4.4 0 1 1 -8.8 0Z"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.25"
+        android:strokeWidth="0.95"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M68.3 74.37c5.87 0 5.87 8.8 0 8.8c-3.56 0 -3.56 -8.8 0 -8.8Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.39" />
+    <path
+        android:pathData="M48.75 82.6a5.25 5.25 0 1 1 10.5 0a5.25 5.25 0 1 1 -10.5 0Z"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.25"
+        android:strokeWidth="0.95"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M48.75 82.6a5.25 5.25 0 1 1 10.5 0a5.25 5.25 0 1 1 -10.5 0Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.39" />
+    <path
+        android:pathData="M35.3 78.77a4.4 4.4 0 1 1 8.8 0a4.4 4.4 0 1 1 -8.8 0Z"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.25"
+        android:strokeWidth="0.95"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M39.7 74.37c-5.87 0 -5.87 8.8 0 8.8c3.56 0 3.56 -8.8 0 -8.8Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.39" />
+    <path
+        android:pathData="M24.83 68.3a4.4 4.4 0 1 1 8.8 0a4.4 4.4 0 1 1 -8.8 0Z"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.25"
+        android:strokeWidth="0.95"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M29.23 63.9c-5.87 0 -5.87 8.8 0 8.8c1.78 0 1.78 -8.8 0 -8.8Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.39" />
+    <path
+        android:pathData="M20.15 54a5.25 5.25 0 1 1 10.5 0a5.25 5.25 0 1 1 -10.5 0Z"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.25"
+        android:strokeWidth="0.95"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M25.4 48.75c-7 0 -7 10.5 0 10.5c0 0 0 -10.5 0 -10.5Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.39" />
+    <path
+        android:pathData="M24.83 39.7a4.4 4.4 0 1 1 8.8 0a4.4 4.4 0 1 1 -8.8 0Z"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.25"
+        android:strokeWidth="0.95"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M29.23 35.3c-5.87 0 -5.87 8.8 0 8.8c-1.78 0 -1.78 -8.8 0 -8.8Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.39" />
+    <path
+        android:pathData="M35.3 29.23a4.4 4.4 0 1 1 8.8 0a4.4 4.4 0 1 1 -8.8 0Z"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.25"
+        android:strokeWidth="0.95"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M39.7 24.83c-5.87 0 -5.87 8.8 0 8.8c-3.56 0 -3.56 -8.8 0 -8.8Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.39" />
+    <path
+        android:pathData="M54 22 54.85 24.55 57.4 25.4 54.85 26.25 54 28.8 53.15 26.25 50.6 25.4 53.15 24.55Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.44" />
+    <path
+        android:pathData="M61.71 23.89 61.98 24.95 63.04 25.22 61.98 25.49 61.71 26.55 61.44 25.49 60.38 25.22 61.44 24.95Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.34" />
+    <path
+        android:pathData="M75.07 31.6 75.34 32.66 76.4 32.93 75.34 33.2 75.07 34.26 74.8 33.2 73.74 32.93 74.8 32.66Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.34" />
+    <path
+        android:pathData="M82.78 44.96 83.05 46.02 84.11 46.29 83.05 46.56 82.78 47.62 82.51 46.56 81.45 46.29 82.51 46.02Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.34" />
+    <path
+        android:pathData="M82.78 60.38 83.05 61.44 84.11 61.71 83.05 61.98 82.78 63.04 82.51 61.98 81.45 61.71 82.51 61.44Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.34" />
+    <path
+        android:pathData="M75.07 73.74 75.34 74.8 76.4 75.07 75.34 75.34 75.07 76.4 74.8 75.34 73.74 75.07 74.8 74.8Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.34" />
+    <path
+        android:pathData="M61.71 81.45 61.98 82.51 63.04 82.78 61.98 83.05 61.71 84.11 61.44 83.05 60.38 82.78 61.44 82.51Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.34" />
+    <path
+        android:pathData="M46.29 81.45 46.56 82.51 47.62 82.78 46.56 83.05 46.29 84.11 46.02 83.05 44.96 82.78 46.02 82.51Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.34" />
+    <path
+        android:pathData="M32.93 73.74 33.2 74.8 34.26 75.07 33.2 75.34 32.93 76.4 32.66 75.34 31.6 75.07 32.66 74.8Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.34" />
+    <path
+        android:pathData="M25.22 60.38 25.49 61.44 26.55 61.71 25.49 61.98 25.22 63.04 24.95 61.98 23.89 61.71 24.95 61.44Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.34" />
+    <path
+        android:pathData="M25.22 44.96 25.49 46.02 26.55 46.29 25.49 46.56 25.22 47.62 24.95 46.56 23.89 46.29 24.95 46.02Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.34" />
+    <path
+        android:pathData="M32.93 31.6 33.2 32.66 34.26 32.93 33.2 33.2 32.93 34.26 32.66 33.2 31.6 32.93 32.66 32.66Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.34" />
+    <path
+        android:pathData="M46.29 23.89 46.56 24.95 47.62 25.22 46.56 25.49 46.29 26.55 46.02 25.49 44.96 25.22 46.02 24.95Z"
+        android:fillColor="@color/onPrimary"
+        android:fillAlpha="0.34" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="@color/onPrimary"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="@color/onPrimary"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="@color/onPrimary"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>

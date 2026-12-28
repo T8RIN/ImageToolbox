@@ -140,6 +140,7 @@ include(":feature:root")
 
 include(":core:settings")
 include(":core:resources")
+include(":core:resources:app-icons")
 include(":core:data")
 include(":core:domain")
 include(":core:ui")

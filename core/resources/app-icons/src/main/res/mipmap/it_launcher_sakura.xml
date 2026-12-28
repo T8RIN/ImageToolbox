@@ -1,0 +1,138 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group
+        android:translateX="-18"
+        android:translateY="-18">
+        <path
+            android:pathData="M18 54a36 36 0 1 1 72 0a36 36 0 1 1 -72 0Z"
+            android:fillColor="@color/it_sakura_background" />
+        <path
+            android:pathData="M18 54c0-2.46 .25-4.87 .72-7.19Q22.98 39 28 38l15-9l6.92-10.77c1.14-.13 2.29-.21 3.46-.22L46 30l19-8l1.7-1.7c.95 .36 1.89 .76 2.8 1.2L66 25L45 33L29 42L20 53l-1.92 3.41c-.05-.79-.08-1.6-.08-2.41Z"
+            android:fillColor="#803651" />
+        <path
+            android:pathData="M60.65 89.39c-.57 .1-1.14 .2-1.72 .28l1.96-4.91l-6.68 1.96q-.3 .09-.57-.06q-.27-.15-.36-.45q-.09-.3 .06-.57q.15-.27 .45-.36l9.37-2.76l8.09-4.35l0-12.17q0-.31 .22-.53q.22-.22 .53-.22q.31 0 .53 .22q.22 .22 .22 .53l0 11.36l1.72-.93L87.09 56.04L81.4 48.45q-.19-.25-.14-.56q.04-.3 .29-.49q.25-.19 .56-.14q.3 .04 .49 .29l6 8q.31 .41 .04 .84L77.29 74.72l10.79-9.08c-.34 .99-.73 1.97-1.15 2.92L71.48 81.57q-.12 .11-.27 .15l-7.48 2.2l-1.13 .61l-1.95 4.86ZM70.13 80.47l.51-.15l.41-.34l-.92 .49ZM46.78 29.28q10.49-3.14 14.81 2.25q.19 .24 .16 .55q-.04 .31-.28 .51q-.24 .19-.55 .16q-.31-.04-.51-.28q-3.68-4.61-13.19-1.75q-.3 .09-.58-.06q-.27-.15-.36-.44q-.09-.3 .06-.58q.15-.27 .44-.36Z"
+            android:fillColor="#A74968" />
+        <path
+            android:pathData="M64.16 23.27l12.37 2.65c.66 .53 1.31 1.09 1.93 1.67l-.05 .04q-.26 .17-.57 .1l-14-3q-.3-.06-.47-.32q-.17-.26-.1-.57q.06-.3 .32-.47q.26-.17 .57-.1ZM28.27 39.84q1.23-5.56-.29-10.72c.39-.4 .79-.8 1.2-1.19q1.97 5.87 .55 12.23q-.07 .31-.33 .47q-.26 .17-.56 .1q-.31-.07-.47-.33q-.17-.26-.1-.56Z"
+            android:fillColor="#A74968" />
+        <path
+            android:pathData="M32.87 24.85c.2-.14 .4-.29 .6-.43c.13-.07 .25-.14 .39-.21l1.09 1.3l.87-1.57c2.35 .46 3.11 2 2.95 3.76c1.46-1.02 3.29-1.12 4.92 .55l-.9 1.44l1.77 .34c.29 2.38-.94 3.57-2.66 3.97c1.42 1.07 2.08 2.78 1 4.85l-1.65-.41l.23 1.78c-2.18 1.01-3.7 .21-4.61-1.3c-.58 1.68-1.99 2.84-4.3 2.45l-.12-1.69l-1.63 .76c-1.63-1.76-1.34-3.45-.18-4.78c-1.78-.04-3.32-1.03-3.66-3.34l1.57-.63l-1.23-1.32c1.17-2.09 2.87-2.34 4.49-1.64c-.42-1.4-.19-2.83 1.06-3.88Z"
+            android:fillColor="@color/it_sakura_gradient_2" />
+        <path
+            android:pathData="M36 33Q34.47 30.85 35.37 28.54Q36.86 30.42 36 33ZM36 33Q37.57 30.88 40.04 31.03Q38.72 33.03 36 33ZM36 33Q38.5 33.84 39.13 36.24Q36.81 35.59 36 33ZM36 33Q35.97 35.64 33.89 36.97Q33.79 34.58 36 33ZM36 33Q33.48 33.79 31.57 32.22Q33.82 31.38 36 33Z"
+            android:fillColor="#FFF5DB" />
+        <path
+            android:pathData="M34.38 33a1.62 1.62 0 1 1 3.24 0a1.62 1.62 0 1 1 -3.24 0Z"
+            android:fillColor="#FFB143" />
+        <path
+            android:pathData="M18.41 48.55c.24-1.59 .59-3.15 1.03-4.66c.04-.16 .09-.31 .14-.46c.48-1.56 1.06-3.07 1.73-4.53c1.02 .11 1.65 .8 1.96 1.73c.68-1.12 1.87-1.74 3.47-1.11l-.18 1.23l1.29-.3c.9 1.51 .43 2.68-.6 3.46c1.27 .3 2.23 1.24 2.12 2.95l-1.23 .22l.68 1.13c-1.15 1.32-2.41 1.24-3.47 .49c.11 1.3-.49 2.5-2.15 2.93l-.59-1.1l-.86 1c-1.62-.69-1.93-1.91-1.55-3.15c-.59 .25-1.21 .33-1.79 .17Z"
+            android:fillColor="@color/it_sakura_gradient_3" />
+        <path
+            android:pathData="M23 45Q23.42 43.11 25.12 42.47Q24.83 44.21 23 45ZM23 45Q24.92 44.82 26.06 46.24Q24.32 46.49 23 45ZM23 45Q23.77 46.77 22.77 48.29Q21.99 46.72 23 45ZM23 45Q21.55 46.28 19.8 45.8Q21.06 44.57 23 45ZM23 45Q21.34 44.02 21.25 42.2Q22.81 43.02 23 45Z"
+            android:fillColor="#EF6790" />
+        <path
+            android:pathData="M21.81 45a1.19 1.19 0 1 1 2.38 0a1.19 1.19 0 1 1 -2.38 0Z"
+            android:fillColor="#FFB143" />
+        <path
+            android:pathData="M49 24C47 22.95 45.95 19.85 48.5 19L49 19.8 49.6 19C52.2 19.9 50.7 22.8 49 24ZM49 24C49.38 21.77 52 19.82 53.6 21.98L52.99 22.7 53.94 23.03C53.89 25.78 50.67 25.25 49 24ZM49 24C51.24 23.67 53.91 25.56 52.34 27.75L51.47 27.4 51.45 28.4C48.82 29.2 48.33 25.97 49 24ZM49 24C50 26.03 49.03 29.15 46.47 28.34L46.53 27.4 45.58 27.69C44 25.44 46.92 23.97 49 24ZM49 24C47.38 25.58 44.11 25.62 44.09 22.93L45.01 22.7 44.43 21.88C46.09 19.69 48.38 22.01 49 24Z"
+            android:fillColor="@color/it_sakura_gradient_4" />
+        <path
+            android:pathData="M49 24Q48.33 22.7 49 21.5Q49.67 22.65 49 24ZM49 24Q50.03 22.96 51.38 23.23Q50.49 24.22 49 24ZM49 24Q50.31 24.65 50.47 26.02Q49.25 25.49 49 24ZM49 24Q48.78 25.45 47.53 26.02Q47.66 24.7 49 24ZM49 24Q47.56 24.24 46.62 23.23Q47.92 22.94 49 24Z"
+            android:fillColor="#FFF5DB" />
+        <path
+            android:pathData="M48.1 24a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0Z"
+            android:fillColor="#FFB143" />
+        <path
+            android:pathData="M59.05 23.98c-1.17-.95-1.68-2.4-.7-4.12l1.38 .4l-.14-1.52c.21-.09 .41-.16 .6-.21c.86 .15 1.71 .33 2.54 .54c.28 .25 .51 .56 .71 .91c.08-.23 .19-.44 .32-.64c1.96 .55 3.85 1.26 5.66 2.12c-.12 .53-.41 1.02-.82 1.45c1.5 .09 2.77 .97 2.99 2.93l-1.35 .49l1 1.14c-1.05 1.73-2.48 1.89-3.83 1.26c.38 1.45-.06 2.93-1.86 3.75l-.88-1.13l-.78 1.3c-1.98-.46-2.57-1.78-2.39-3.25c-1.26 .81-2.8 .84-4.13-.61l.8-1.19l-1.48-.34c-.17-2.02 .9-2.99 2.36-3.28Z"
+            android:fillColor="@color/it_sakura_gradient_5" />
+        <path
+            android:pathData="M64 25Q64.1 22.78 65.9 21.71Q65.91 23.74 64 25ZM64 25Q66.15 24.41 67.72 25.79Q65.79 26.43 64 25ZM64 25Q65.23 26.86 64.4 28.78Q63.19 27.15 64 25ZM64 25Q62.61 26.74 60.53 26.55Q61.71 24.9 64 25ZM64 25Q61.92 24.22 61.46 22.18Q63.39 22.79 64 25Z"
+            android:fillColor="#FFF5DB" />
+        <path
+            android:pathData="M62.63 25a1.37 1.37 0 1 1 2.74 0a1.37 1.37 0 1 1 -2.74 0Z"
+            android:fillColor="#FFB143" />
+        <path
+            android:pathData="M78.59 80.29c-.48 .46-.98 .9-1.49 1.32c-1.62-.3-2.39-1.45-2.59-2.88c-1.18 1.3-2.92 1.81-4.87 .56l.55-1.59l-1.78 .07c-.81-2.23 .11-3.65 1.68-4.42c-1.6-.72-2.62-2.21-2.04-4.45l1.68 .03l-.61-1.67c1.87-1.46 3.51-1.02 4.72 .23c.19-1.75 1.29-3.18 3.6-3.32l.49 1.61l1.41-1.1c1.96 1.33 2.06 3.02 1.23 4.56c1.72-.35 3.42 .26 4.27 2.41l-1.37 .96l.95 .64c-.65 1.03-1.35 2.02-2.1 2.97c-.42 .07-.87 .05-1.33-.03c.2 .36 .36 .73 .45 1.11c-.83 .98-1.7 1.9-2.63 2.78l-.13-.1l-.09 .31Z"
+            android:fillColor="@color/it_sakura_gradient_6" />
+        <path
+            android:pathData="M76 73Q75.44 70.45 77.15 68.7Q77.78 70.99 76 73ZM76 73Q78.25 71.68 80.44 72.77Q78.46 74.07 76 73ZM76 73Q77.95 74.73 77.59 77.15Q75.74 75.67 76 73ZM76 73Q74.96 75.39 72.54 75.8Q73.38 73.58 76 73ZM76 73Q73.4 72.75 72.27 70.58Q74.64 70.68 76 73Z"
+            android:fillColor="#EF6790" />
+        <path
+            android:pathData="M74.4 73a1.6 1.6 0 1 1 3.2 0a1.6 1.6 0 1 1 -3.2 0Z"
+            android:fillColor="#FFB143" />
+        <path
+            android:pathData="M65.03 88.28c-1.93 .62-3.93 1.08-5.99 1.37c-.12-.48-.1-1.01 .02-1.54c-1.34 .68-2.88 .55-4.05-1.04l.92-1.1l-1.44-.49c.04-2.02 1.21-2.88 2.69-3.01c-1.06-1.06-1.41-2.57-.26-4.17l1.33 .54l.02-1.52c1.94-.59 3.11 .26 3.69 1.63c.69-1.34 2.01-2.15 3.89-1.55l-.1 1.44l1.45-.45c1.16 1.66 .72 3.04-.4 4.01c1.48 .25 2.65 1.25 2.66 3.23l-1.39 .34l.63 .9c-1.12 .5-2.27 .95-3.45 1.34c-.08-.05-.17-.09-.25-.14c.01 .07 .02 .14 .03 .21Z"
+            android:fillColor="@color/it_sakura_gradient_7" />
+        <path
+            android:pathData="M62 84Q62.33 81.8 64.23 80.93Q64.04 82.94 62 84ZM62 84Q64.2 83.63 65.61 85.17Q63.63 85.61 62 84ZM62 84Q63.03 85.98 62 87.8Q60.97 86.05 62 84ZM62 84Q60.44 85.59 58.39 85.17Q59.73 83.66 62 84ZM62 84Q60.01 83 59.77 80.93Q61.62 81.74 62 84Z"
+            android:fillColor="#FFF5DB" />
+        <path
+            android:pathData="M60.63 84a1.37 1.37 0 1 1 2.74 0a1.37 1.37 0 1 1 -2.74 0Z"
+            android:fillColor="#FFB143" />
+        <path
+            android:pathData="M84 57C82.3 55.25 82.25 51.72 85.16 51.7L85.4 52.69 86.28 52.06C88.66 53.86 86.15 56.33 84 57ZM84 57C85.13 54.84 88.48 53.71 89.4 56.46L88.54 57 89.4 57.65C88.43 60.46 85.3 58.84 84 57ZM84 57C86.4 57.41 88.52 60.24 86.18 61.97L85.4 61.31 85.05 62.34C82.08 62.28 82.65 58.8 84 57ZM84 57C84.35 59.41 82.31 62.3 79.95 60.61L80.33 59.67 79.25 59.65C78.39 56.81 81.87 56.28 84 57ZM84 57C81.81 58.08 78.44 57.03 79.31 54.26L80.33 54.33 80.01 53.3C82.45 51.6 84.03 54.75 84 57Z"
+            android:fillColor="@color/it_sakura_gradient_8" />
+        <path
+            android:pathData="M84 57Q83.74 55.44 84.83 54.43Q85.14 55.84 84 57ZM84 57Q85.4 56.27 86.7 57Q85.46 57.73 84 57ZM84 57Q85.13 58.11 84.83 59.57Q83.76 58.61 84 57ZM84 57Q83.29 58.42 81.82 58.59Q82.39 57.27 84 57ZM84 57Q82.44 56.76 81.82 55.41Q83.25 55.55 84 57Z"
+            android:fillColor="#FFF5DB" />
+        <path
+            android:pathData="M83.03 57a0.97 0.97 0 1 1 1.94 0a0.97 0.97 0 1 1 -1.94 0Z"
+            android:fillColor="#FFB143" />
+        <path
+            android:pathData="M20 62Q18.92 57.95 22.72 56.65Q23.97 60.38 20 62Z"
+            android:fillColor="#F77A9D" />
+        <path
+            android:pathData="M40 79Q35.93 77.98 36.64 74.03Q40.51 74.75 40 79Z"
+            android:fillColor="#F77A9D" />
+        <path
+            android:pathData="M30 73Q28.92 68.95 32.72 67.65Q33.97 71.38 30 73Z"
+            android:fillColor="#F77A9D" />
+        <path
+            android:pathData="M71 42Q73.23 38.45 76.77 40.35Q74.89 43.8 71 42Z"
+            android:fillColor="#F77A9D" />
+        <path
+            android:pathData="M76 54Q74.64 50.03 78.34 48.48Q79.84 52.11 76 54Z"
+            android:fillColor="#F77A9D" />
+        <path
+            android:pathData="M54 35Q55.44 31.06 59.3 32.18Q58.18 35.95 54 35Z"
+            android:fillColor="#F77A9D" />
+        <path
+            android:pathData="M46 87Q46.73 82.87 50.73 83.31Q50.28 87.21 46 87Z"
+            android:fillColor="#F77A9D" />
+        <group
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            android:translateX="12"
+            android:translateY="11">
+            <path
+                android:fillColor="#721334"
+                android:fillType="evenOdd"
+                android:pathData="@string/it_logo_pencil" />
+            <path
+                android:fillColor="#721334"
+                android:pathData="@string/it_logo_frame" />
+            <path
+                android:fillColor="#721334"
+                android:pathData="@string/it_logo_sun" />
+        </group>
+    </group>
+</vector>

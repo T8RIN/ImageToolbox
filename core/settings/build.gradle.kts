@@ -33,5 +33,6 @@ dependencies {
     implementation(projects.lib.dynamicTheme)
     implementation(projects.core.domain)
     implementation(projects.core.resources)
+    implementation(projects.core.resources.appIcons)
     implementation(projects.core.di)
 }
