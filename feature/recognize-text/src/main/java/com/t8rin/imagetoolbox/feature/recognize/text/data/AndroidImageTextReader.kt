@@ -438,7 +438,7 @@ internal class AndroidImageTextReader @Inject constructor(
             else locale
         ).replaceFirstChar { it.uppercase(locale) }
 
-        return if (lang.endsWith("_vert")) {
+        return if (useDefaultLocale && lang.endsWith("_vert")) {
             "$name · ${getString(R.string.vertical)}"
         } else name
     }
