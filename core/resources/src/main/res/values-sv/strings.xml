@@ -11017,4 +11017,5 @@
     <string name="video_repair_auto_failed">Det gick inte att reparera den här videon automatiskt.</string>
     <string name="video_dual_crop_first_sub">Välj området för det första klippet</string>
     <string name="video_dual_crop_second_sub">Välj området för det andra klippet</string>
+    <string name="app_icon_favorites_hint">Tryck och håll ned en ikon för att lägga till den i favoriter</string>
 </resources>

@@ -11016,4 +11016,5 @@
     <string name="video_repair_auto_failed">Kan deze video niet automatisch repareren.</string>
     <string name="video_dual_crop_first_sub">Selecteer het gebied voor de eerste clip</string>
     <string name="video_dual_crop_second_sub">Selecteer het gebied voor de tweede clip</string>
+    <string name="app_icon_favorites_hint">Houd een pictogram ingedrukt om het aan je favorieten toe te voegen</string>
 </resources>

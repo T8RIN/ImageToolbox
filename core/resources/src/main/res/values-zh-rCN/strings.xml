@@ -11015,4 +11015,5 @@
     <string name="video_repair_auto_failed">无法自动修复该视频。</string>
     <string name="video_dual_crop_first_sub">选择第一个片段的区域</string>
     <string name="video_dual_crop_second_sub">选择第二个片段的区域</string>
+    <string name="app_icon_favorites_hint">长按图标即可将其添加到收藏夹</string>
 </resources>

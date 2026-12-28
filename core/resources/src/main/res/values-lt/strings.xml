@@ -11018,4 +11018,5 @@
     <string name="video_repair_auto_failed">Nepavyko automatiškai pataisyti šio vaizdo įrašo.</string>
     <string name="video_dual_crop_first_sub">Pasirinkite pirmosios ištraukos sritį</string>
     <string name="video_dual_crop_second_sub">Pasirinkite antrosios ištraukos sritį</string>
+    <string name="app_icon_favorites_hint">Palieskite ir palaikykite piktogramą, kad pridėtumėte ją prie mėgstamiausių</string>
 </resources>

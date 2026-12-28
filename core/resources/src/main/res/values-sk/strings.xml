@@ -11020,4 +11020,5 @@
     <string name="video_repair_auto_failed">Toto video sa nepodarilo automaticky opraviť.</string>
     <string name="video_dual_crop_first_sub">Vyberte oblasť pre prvý klip</string>
     <string name="video_dual_crop_second_sub">Vyberte oblasť pre druhý klip</string>
+    <string name="app_icon_favorites_hint">Podržaním ikony ju pridáte medzi obľúbené</string>
 </resources>

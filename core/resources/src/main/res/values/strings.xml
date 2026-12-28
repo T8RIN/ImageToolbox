@@ -11065,4 +11065,5 @@
     <string name="video_repair_auto_failed">Could not repair this video automatically.</string>
     <string name="video_dual_crop_first_sub">Select the area for the first clip</string>
     <string name="video_dual_crop_second_sub">Select the area for the second clip</string>
+    <string name="app_icon_favorites_hint">Touch and hold an icon to add it to favorites</string>
 </resources>

@@ -11022,4 +11022,5 @@
     <string name="video_repair_auto_failed">تعذّرت استعادة هذا الفيديو تلقائيًا.</string>
     <string name="video_dual_crop_first_sub">حدد المنطقة للمقطع الأول</string>
     <string name="video_dual_crop_second_sub">حدد المنطقة للمقطع الثاني</string>
+    <string name="app_icon_favorites_hint">المس أيقونة مع الاستمرار لإضافتها إلى المفضلة</string>
 </resources>

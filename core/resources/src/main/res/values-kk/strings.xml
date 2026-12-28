@@ -11018,4 +11018,5 @@
     <string name="video_repair_auto_failed">Бұл бейнені автоматты түрде қалпына келтіру мүмкін болмады.</string>
     <string name="video_dual_crop_first_sub">Бірінші үзінді үшін аймақты таңдаңыз</string>
     <string name="video_dual_crop_second_sub">Екінші үзінді үшін аймақты таңдаңыз</string>
+    <string name="app_icon_favorites_hint">Таңдаулыларға қосу үшін белгішені басып тұрыңыз</string>
 </resources>

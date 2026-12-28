@@ -11018,4 +11018,5 @@
     <string name="video_repair_auto_failed">Tätä videota ei voitu korjata automaattisesti.</string>
     <string name="video_dual_crop_first_sub">Valitse ensimmäisen leikkeen alue</string>
     <string name="video_dual_crop_second_sub">Valitse toisen leikkeen alue</string>
+    <string name="app_icon_favorites_hint">Lisää kuvake suosikkeihin painamalla sitä pitkään</string>
 </resources>

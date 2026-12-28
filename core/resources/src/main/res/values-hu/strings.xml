@@ -11017,4 +11017,5 @@
     <string name="video_repair_auto_failed">Nem sikerült automatikusan kijavítani ezt a videót.</string>
     <string name="video_dual_crop_first_sub">Válassza ki az első részlet területét</string>
     <string name="video_dual_crop_second_sub">Válassza ki a második részlet területét</string>
+    <string name="app_icon_favorites_hint">Érintse meg és tartsa lenyomva az ikont, hogy hozzáadja a kedvencekhez</string>
 </resources>

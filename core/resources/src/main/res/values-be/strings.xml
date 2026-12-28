@@ -11020,4 +11020,5 @@
     <string name="video_repair_auto_failed">Не ўдалося аднавіць гэта відэа аўтаматычна.</string>
     <string name="video_dual_crop_first_sub">Выберыце вобласць для першага фрагмента</string>
     <string name="video_dual_crop_second_sub">Выберыце вобласць для другога фрагмента</string>
+    <string name="app_icon_favorites_hint">Утрымлівайце значок, каб дадаць яго ў выбранае</string>
 </resources>

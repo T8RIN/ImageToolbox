@@ -11016,4 +11016,5 @@
     <string name="video_repair_auto_failed">이 동영상을 자동으로 복구하지 못했습니다.</string>
     <string name="video_dual_crop_first_sub">첫 번째 클립에 사용할 영역을 선택하세요</string>
     <string name="video_dual_crop_second_sub">두 번째 클립에 사용할 영역을 선택하세요</string>
+    <string name="app_icon_favorites_hint">아이콘을 길게 터치하여 즐겨찾기에 추가하세요.</string>
 </resources>

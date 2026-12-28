@@ -11019,4 +11019,5 @@
     <string name="video_repair_auto_failed">Impossibile riparare questo video automaticamente.</string>
     <string name="video_dual_crop_first_sub">Seleziona l’area per il primo segmento</string>
     <string name="video_dual_crop_second_sub">Seleziona l’area per il secondo segmento</string>
+    <string name="app_icon_favorites_hint">Tocca e tieni premuta un\'icona per aggiungerla ai preferiti</string>
 </resources>

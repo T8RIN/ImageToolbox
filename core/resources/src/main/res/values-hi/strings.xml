@@ -11018,4 +11018,5 @@
     <string name="video_repair_auto_failed">यह वीडियो अपने आप रिकवर नहीं हो सका।</string>
     <string name="video_dual_crop_first_sub">पहली क्लिप के लिए क्षेत्र का चयन करें</string>
     <string name="video_dual_crop_second_sub">दूसरी क्लिप के लिए क्षेत्र का चयन करें</string>
+    <string name="app_icon_favorites_hint">पसंदीदा में जोड़ने के लिए किसी आइकन को स्पर्श करके रखें</string>
 </resources>

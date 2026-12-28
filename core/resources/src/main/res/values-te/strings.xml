@@ -11018,4 +11018,5 @@
     <string name="video_repair_auto_failed">ఈ వీడియోను స్వయంచాలకంగా పునరుద్ధరించలేకపోయాం.</string>
     <string name="video_dual_crop_first_sub">మొదటి క్లిప్ కోసం ప్రాంతాన్ని ఎంచుకోండి</string>
     <string name="video_dual_crop_second_sub">రెండవ క్లిప్ కోసం ప్రాంతాన్ని ఎంచుకోండి</string>
+    <string name="app_icon_favorites_hint">ఇష్టమైన వాటికి జోడించడానికి చిహ్నాన్ని తాకి, పట్టుకోండి</string>
 </resources>

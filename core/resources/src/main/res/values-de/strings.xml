@@ -11016,4 +11016,5 @@
     <string name="video_repair_auto_failed">Dieses Video konnte nicht automatisch repariert werden.</string>
     <string name="video_dual_crop_first_sub">Wählen Sie den Bereich für den ersten Ausschnitt</string>
     <string name="video_dual_crop_second_sub">Wählen Sie den Bereich für den zweiten Ausschnitt</string>
+    <string name="app_icon_favorites_hint">Halten Sie ein Symbol gedrückt, um es zu den Favoriten hinzuzufügen</string>
 </resources>

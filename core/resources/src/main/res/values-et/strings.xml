@@ -11016,4 +11016,5 @@
     <string name="video_repair_auto_failed">Seda videot ei saanud automaatselt parandada.</string>
     <string name="video_dual_crop_first_sub">Valige esimese klipi ala</string>
     <string name="video_dual_crop_second_sub">Valige teise klipi ala</string>
+    <string name="app_icon_favorites_hint">Puudutage pikalt ikooni, et lisada see lemmikute hulka</string>
 </resources>

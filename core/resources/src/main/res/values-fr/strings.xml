@@ -11017,4 +11017,5 @@
     <string name="video_repair_auto_failed">Impossible de réparer cette vidéo automatiquement.</string>
     <string name="video_dual_crop_first_sub">Sélectionnez la zone pour le premier extrait</string>
     <string name="video_dual_crop_second_sub">Sélectionnez la zone pour le deuxième extrait</string>
+    <string name="app_icon_favorites_hint">Appuyez longuement sur une icône pour l\'ajouter aux favoris</string>
 </resources>

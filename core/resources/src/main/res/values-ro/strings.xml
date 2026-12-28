@@ -11019,4 +11019,5 @@
     <string name="video_repair_auto_failed">Acest videoclip nu a putut fi reparat automat.</string>
     <string name="video_dual_crop_first_sub">Selectați zona pentru primul fragment</string>
     <string name="video_dual_crop_second_sub">Selectați zona pentru al doilea fragment</string>
+    <string name="app_icon_favorites_hint">Atingeți lung o pictogramă pentru a o adăuga la favorite</string>
 </resources>

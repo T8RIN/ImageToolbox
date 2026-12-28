@@ -11016,4 +11016,5 @@
     <string name="video_repair_auto_failed">Bu video otomatik olarak onarılamadı.</string>
     <string name="video_dual_crop_first_sub">İlk klibin alanını seçin</string>
     <string name="video_dual_crop_second_sub">İkinci klibin alanını seçin</string>
+    <string name="app_icon_favorites_hint">Favorilere eklemek için bir simgeye dokunup basılı tutun</string>
 </resources>

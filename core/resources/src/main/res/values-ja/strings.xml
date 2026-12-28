@@ -11015,4 +11015,5 @@
     <string name="video_repair_auto_failed">この動画を自動で修復できませんでした。</string>
     <string name="video_dual_crop_first_sub">1 番目のクリップの領域を選択します</string>
     <string name="video_dual_crop_second_sub">2 番目のクリップの領域を選択します</string>
+    <string name="app_icon_favorites_hint">アイコンを長押ししてお気に入りに追加します</string>
 </resources>

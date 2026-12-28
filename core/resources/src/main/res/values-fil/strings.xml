@@ -11018,4 +11018,5 @@
     <string name="video_repair_auto_failed">Hindi na-recover nang awtomatiko ang video na ito.</string>
     <string name="video_dual_crop_first_sub">Piliin ang lugar para sa unang clip</string>
     <string name="video_dual_crop_second_sub">Piliin ang lugar para sa pangalawang clip</string>
+    <string name="app_icon_favorites_hint">Pindutin nang matagal ang isang icon upang idagdag ito sa mga paborito</string>
 </resources>

@@ -11018,4 +11018,5 @@
     <string name="video_repair_auto_failed">இந்த வீடியோவைத் தானாக மீட்டெடுக்க முடியவில்லை.</string>
     <string name="video_dual_crop_first_sub">முதல் கிளிப்புக்கான பகுதியைத் தேர்ந்தெடுக்கவும்</string>
     <string name="video_dual_crop_second_sub">இரண்டாவது கிளிப்புக்கான பகுதியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="app_icon_favorites_hint">பிடித்தவற்றில் சேர்க்க ஐகானைத் தொட்டுப் பிடிக்கவும்</string>
 </resources>

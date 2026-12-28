@@ -11019,4 +11019,5 @@
     <string name="video_repair_auto_failed">לא ניתן לשחזר את הסרטון באופן אוטומטי.</string>
     <string name="video_dual_crop_first_sub">בחר את האזור עבור הקטע הראשון</string>
     <string name="video_dual_crop_second_sub">בחר את האזור עבור הקטע השני</string>
+    <string name="app_icon_favorites_hint">לחצו לחיצה ארוכה על סמל כדי להוסיף אותו למועדפים</string>
 </resources>

@@ -11017,4 +11017,5 @@
     <string name="video_repair_auto_failed">Không thể tự động khôi phục video này.</string>
     <string name="video_dual_crop_first_sub">Chọn vùng cho đoạn video đầu tiên</string>
     <string name="video_dual_crop_second_sub">Chọn vùng cho đoạn video thứ hai</string>
+    <string name="app_icon_favorites_hint">Nhấn giữ biểu tượng để thêm vào mục yêu thích</string>
 </resources>

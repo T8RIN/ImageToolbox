@@ -11018,4 +11018,5 @@
     <string name="video_repair_auto_failed">این ویدیو به‌طور خودکار بازیابی نشد.</string>
     <string name="video_dual_crop_first_sub">ناحیهٔ مورد نظر را برای بخش اول انتخاب کنید</string>
     <string name="video_dual_crop_second_sub">ناحیهٔ مورد نظر را برای بخش دوم انتخاب کنید</string>
+    <string name="app_icon_favorites_hint">یک نماد را لمس کنید و نگه دارید تا به موارد دلخواه اضافه شود</string>
 </resources>

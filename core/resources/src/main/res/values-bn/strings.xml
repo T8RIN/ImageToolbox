@@ -11016,4 +11016,5 @@
     <string name="video_repair_auto_failed">এই ভিডিওটি স্বয়ংক্রিয়ভাবে পুনরুদ্ধার করা যায়নি।</string>
     <string name="video_dual_crop_first_sub">প্রথম অংশের জন্য এলাকা নির্বাচন করুন</string>
     <string name="video_dual_crop_second_sub">দ্বিতীয় অংশের জন্য এলাকা নির্বাচন করুন</string>
+    <string name="app_icon_favorites_hint">পছন্দের তালিকায় যোগ করতে একটি আইকন চেপে ধরে রাখুন</string>
 </resources>

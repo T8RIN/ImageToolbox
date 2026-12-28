@@ -11017,4 +11017,5 @@
     <string name="video_repair_auto_failed">ไม่สามารถกู้คืนวิดีโอนี้โดยอัตโนมัติได้</string>
     <string name="video_dual_crop_first_sub">เลือกพื้นที่สำหรับคลิปแรก</string>
     <string name="video_dual_crop_second_sub">เลือกพื้นที่สำหรับคลิปที่สอง</string>
+    <string name="app_icon_favorites_hint">แตะไอคอนค้างไว้เพื่อเพิ่มลงในรายการโปรด</string>
 </resources>

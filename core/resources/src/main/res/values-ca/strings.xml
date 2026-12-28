@@ -11017,4 +11017,5 @@
     <string name="video_repair_auto_failed">No s’ha pogut recuperar automàticament aquest vídeo.</string>
     <string name="video_dual_crop_first_sub">Seleccioneu l’àrea per al primer fragment</string>
     <string name="video_dual_crop_second_sub">Seleccioneu l’àrea per al segon fragment</string>
+    <string name="app_icon_favorites_hint">Manteniu premuda una icona per afegir-la als preferits</string>
 </resources>

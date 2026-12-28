@@ -11017,4 +11017,5 @@
     <string name="video_repair_auto_failed">Аутоматски опоравак овог видеа није успео.</string>
     <string name="video_dual_crop_first_sub">Изаберите област за први исечак</string>
     <string name="video_dual_crop_second_sub">Изаберите област за други исечак</string>
+    <string name="app_icon_favorites_hint">Додирните и задржите икону да бисте је додали у омиљене</string>
 </resources>

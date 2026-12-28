@@ -11018,4 +11018,5 @@
     <string name="video_repair_auto_failed">Video se nepodařilo automaticky obnovit.</string>
     <string name="video_dual_crop_first_sub">Vyberte oblast pro první klip</string>
     <string name="video_dual_crop_second_sub">Vyberte oblast pro druhý klip</string>
+    <string name="app_icon_favorites_hint">Podržením ikony ji přidáte do oblíbených</string>
 </resources>
