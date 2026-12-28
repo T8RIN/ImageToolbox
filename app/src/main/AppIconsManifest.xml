@@ -3032,8 +3032,8 @@
         </activity-alias>
 
         <activity-alias android:name="${applicationId}.launcher.themed.Amoled"
-            android:enabled="false" android:exported="true" android:icon="@mipmap/it_themed_plain"
-            android:roundIcon="@mipmap/it_themed_plain"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/it_themed_amoled"
+            android:roundIcon="@mipmap/it_themed_amoled"
             android:targetActivity=".app.presentation.AppActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -3053,8 +3053,8 @@
         </activity-alias>
 
         <activity-alias android:name="${applicationId}.launcher.themed.Obsidian"
-            android:enabled="false" android:exported="true" android:icon="@mipmap/it_themed_plain"
-            android:roundIcon="@mipmap/it_themed_plain"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/it_themed_obsidian"
+            android:roundIcon="@mipmap/it_themed_obsidian"
             android:targetActivity=".app.presentation.AppActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -3085,8 +3085,8 @@
         </activity-alias>
 
         <activity-alias android:name="${applicationId}.launcher.themed.Neon" android:enabled="false"
-            android:exported="true" android:icon="@mipmap/it_themed_plain"
-            android:roundIcon="@mipmap/it_themed_plain"
+            android:exported="true" android:icon="@mipmap/it_themed_neon"
+            android:roundIcon="@mipmap/it_themed_neon"
             android:targetActivity=".app.presentation.AppActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -3116,8 +3116,8 @@
         </activity-alias>
 
         <activity-alias android:name="${applicationId}.launcher.themed.Prism"
-            android:enabled="false" android:exported="true" android:icon="@mipmap/it_themed_plain"
-            android:roundIcon="@mipmap/it_themed_plain"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/it_themed_prism"
+            android:roundIcon="@mipmap/it_themed_prism"
             android:targetActivity=".app.presentation.AppActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -3501,8 +3501,8 @@
         </activity-alias>
 
         <activity-alias android:name="${applicationId}.launcher.themed.Porcelain"
-            android:enabled="false" android:exported="true" android:icon="@mipmap/it_themed_plain"
-            android:roundIcon="@mipmap/it_themed_plain"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/it_themed_porcelain"
+            android:roundIcon="@mipmap/it_themed_porcelain"
             android:targetActivity=".app.presentation.AppActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -3511,8 +3511,8 @@
         </activity-alias>
 
         <activity-alias android:name="${applicationId}.launcher.themed.Monochrome"
-            android:enabled="false" android:exported="true" android:icon="@mipmap/it_themed_plain"
-            android:roundIcon="@mipmap/it_themed_plain"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/it_themed_monochrome"
+            android:roundIcon="@mipmap/it_themed_monochrome"
             android:targetActivity=".app.presentation.AppActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -3521,8 +3521,8 @@
         </activity-alias>
 
         <activity-alias android:name="${applicationId}.launcher.themed.Chromatic"
-            android:enabled="false" android:exported="true" android:icon="@mipmap/it_themed_plain"
-            android:roundIcon="@mipmap/it_themed_plain"
+            android:enabled="false" android:exported="true" android:icon="@mipmap/it_themed_chromatic"
+            android:roundIcon="@mipmap/it_themed_chromatic"
             android:targetActivity=".app.presentation.AppActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

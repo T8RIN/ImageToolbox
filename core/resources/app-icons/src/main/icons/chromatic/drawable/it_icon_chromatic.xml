@@ -1,0 +1,65 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0 0H108V108H0Z"
+        android:fillColor="#F7F6F3" />
+    <path
+        android:pathData="M-9 68.15C35 82.15 4 -3.85 115 40.15 M117 39.85C73 25.85 104 111.85 -7 67.85"
+        android:strokeColor="@color/it_chromatic_gradient_1"
+        android:strokeWidth="3.1"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M-9 63.3C35 77.3 4 -8.7 115 35.3 M117 44.7C73 30.7 104 116.7 -7 72.7"
+        android:strokeColor="@color/it_chromatic_gradient_2"
+        android:strokeWidth="3.1"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M-9 58.45C35 72.45 4 -13.55 115 30.45 M117 49.55C73 35.55 104 121.55 -7 77.55"
+        android:strokeColor="@color/it_chromatic_gradient_3"
+        android:strokeWidth="3.1"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M-9 53.6C35 67.6 4 -18.4 115 25.6 M117 54.4C73 40.4 104 126.4 -7 82.4"
+        android:strokeColor="@color/it_chromatic_gradient_4"
+        android:strokeWidth="3.1"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="@color/it_chromatic_pencil"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="@color/it_chromatic_frame"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="@color/it_chromatic_sun"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>

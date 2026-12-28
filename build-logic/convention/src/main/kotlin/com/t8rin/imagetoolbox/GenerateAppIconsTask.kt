@@ -49,28 +49,21 @@ abstract class GenerateAppIconsTask : DefaultTask() {
         val monochrome = common.resolve("launcher_monochrome.xml.template").readText()
         val themed = common.resolve("themed.xml.template").readText()
 
-        fun writeThemed(name: String, drawable: String) {
-            v33.resolve("it_themed_$name.xml").writeText(
-                themed.replace("@drawable/monochrome", drawable)
-            )
-        }
-
-        val logo = "@drawable/it_logo_monochrome"
-        writeThemed("plain", logo)
         source.listFiles().orEmpty().forEach { folder ->
             if (!folder.isDirectory || folder == common) return@forEach
 
             val name = folder.name
             val file = "it_launcher_$name.xml"
             val artwork = "@drawable/it_icon_$name"
-            val mask = if (folder.resolve("drawable/it_mono_$name.xml").isFile) {
-                "@drawable/it_mono_$name".also { writeThemed(name, it) }
-            } else logo
+            val mask = "@drawable/it_mono_$name"
 
             v26.resolve(file).writeText(launcher.replace("@drawable/artwork", artwork))
             v33.resolve(file).writeText(
                 monochrome.replace("@drawable/artwork", artwork)
                     .replace("@drawable/monochrome", mask)
+            )
+            v33.resolve("it_themed_$name.xml").writeText(
+                themed.replace("@drawable/monochrome", mask)
             )
         }
     }

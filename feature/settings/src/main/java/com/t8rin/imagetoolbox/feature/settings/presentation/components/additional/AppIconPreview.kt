@@ -60,10 +60,7 @@ internal fun AppIconPreview(
         contentAlignment = Alignment.Center
     ) {
         Picture(
-            model = drawable ?: painterResource(
-                if (icon == AppIcon.Default) R.drawable.ic_launcher_foreground
-                else R.drawable.it_logo_monochrome
-            ),
+            model = drawable ?: painterResource(R.drawable.ic_launcher_foreground),
             modifier = Modifier.requiredSize(size * 1.5f),
             colorFilter = if (useThemed) {
                 ColorFilter.tint(colorResource(R.color.onPrimary))

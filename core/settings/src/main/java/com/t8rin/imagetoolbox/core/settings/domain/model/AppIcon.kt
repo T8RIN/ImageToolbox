@@ -37,7 +37,8 @@ enum class AppIcon(
     ),
     Amoled(
         title = R.string.app_icon_amoled,
-        previewDrawable = AppIconResources.drawable.it_icon_amoled
+        previewDrawable = AppIconResources.drawable.it_icon_amoled,
+        monochromeDrawable = AppIconResources.drawable.it_mono_amoled
     ),
     BlackMarble(
         title = R.string.app_icon_black_marble,
@@ -46,7 +47,8 @@ enum class AppIcon(
     ),
     Obsidian(
         title = R.string.app_icon_obsidian,
-        previewDrawable = AppIconResources.drawable.it_icon_obsidian
+        previewDrawable = AppIconResources.drawable.it_icon_obsidian,
+        monochromeDrawable = AppIconResources.drawable.it_mono_obsidian
     ),
     Starlight(
         title = R.string.app_icon_starlight,
@@ -60,7 +62,8 @@ enum class AppIcon(
     ),
     Neon(
         title = R.string.neon,
-        previewDrawable = AppIconResources.drawable.it_icon_neon
+        previewDrawable = AppIconResources.drawable.it_icon_neon,
+        monochromeDrawable = AppIconResources.drawable.it_mono_neon
     ),
     Ember(
         title = R.string.code_background_ember,
@@ -79,7 +82,8 @@ enum class AppIcon(
     ),
     Prism(
         title = R.string.app_icon_prism,
-        previewDrawable = AppIconResources.drawable.it_icon_prism
+        previewDrawable = AppIconResources.drawable.it_icon_prism,
+        monochromeDrawable = AppIconResources.drawable.it_mono_prism
     ),
     Lapis(
         title = R.string.app_icon_lapis,
@@ -1508,15 +1512,18 @@ enum class AppIcon(
     ),
     Porcelain(
         title = R.string.app_icon_porcelain,
-        previewDrawable = AppIconResources.drawable.it_icon_porcelain
+        previewDrawable = AppIconResources.drawable.it_icon_porcelain,
+        monochromeDrawable = AppIconResources.drawable.it_mono_porcelain
     ),
     Monochrome(
         title = R.string.monochrome,
-        previewDrawable = AppIconResources.drawable.it_icon_monochrome
+        previewDrawable = AppIconResources.drawable.it_icon_monochrome,
+        monochromeDrawable = AppIconResources.drawable.it_mono_monochrome
     ),
     Chromatic(
         title = R.string.app_icon_chromatic,
-        previewDrawable = AppIconResources.drawable.it_icon_chromatic
+        previewDrawable = AppIconResources.drawable.it_icon_chromatic,
+        monochromeDrawable = AppIconResources.drawable.it_mono_chromatic
     );
 
     companion object {

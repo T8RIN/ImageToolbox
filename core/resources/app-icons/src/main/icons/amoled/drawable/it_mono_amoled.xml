@@ -1,0 +1,80 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M40 30v.08M45.6 30v.08M51.2 30v.08M56.8 30v.08M62.4 30v.08M37.2 34.8v.08M34.4 39.6v.08M31.6 44.4v.08M76.4 44.4v.08M28.8 49.2v.08M79.2 49.2v.08M28.8 58.8v.08M79.2 58.8v.08M31.6 63.6v.08M76.4 63.6v.08M34.4 68.4v.08M73.6 68.4v.08M37.2 73.2v.08M70.8 73.2v.08M40 78v.08M45.6 78v.08M51.2 78v.08M56.8 78v.08M62.4 78v.08M68 78v.08"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.22"
+        android:strokeWidth="1.42"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M42.8 25.2v.08M48.4 25.2v.08M54 25.2v.08M59.6 25.2v.08M65.2 25.2v.08M34.4 30v.08M31.6 34.8v.08M28.8 39.6v.08M79.2 39.6v.08M26 44.4v.08M82 44.4v.08M23.2 49.2v.08M84.8 49.2v.08M26 54v.08M82 54v.08M23.2 58.8v.08M84.8 58.8v.08M26 63.6v.08M82 63.6v.08M28.8 68.4v.08M79.2 68.4v.08M31.6 73.2v.08M76.4 73.2v.08M34.4 78v.08M73.6 78v.08M42.8 82.8v.08M48.4 82.8v.08M54 82.8v.08M59.6 82.8v.08M65.2 82.8v.08"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.3"
+        android:strokeWidth="1.85"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M45.6 20.4v.08M51.2 20.4v.08M56.8 20.4v.08M62.4 20.4v.08M37.2 25.2v.08M70.8 25.2v.08M28.8 30v.08M79.2 30v.08M26 34.8v.08M82 34.8v.08M23.2 39.6v.08M84.8 39.6v.08M20.4 44.4v.08M87.6 44.4v.08M20.4 54v.08M87.6 54v.08M20.4 63.6v.08M87.6 63.6v.08M23.2 68.4v.08M84.8 68.4v.08M26 73.2v.08M82 73.2v.08M28.8 78v.08M79.2 78v.08M37.2 82.8v.08M70.8 82.8v.08M45.6 87.6v.08M51.2 87.6v.08M56.8 87.6v.08M62.4 87.6v.08"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.405"
+        android:strokeWidth="2.52"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M37.2 6v.08M42.8 6v.08M48.4 6v.08M54 6v.08M59.6 6v.08M65.2 6v.08M70.8 6v.08M28.8 10.8v.08M34.4 10.8v.08M40 10.8v.08M45.6 10.8v.08M51.2 10.8v.08M56.8 10.8v.08M62.4 10.8v.08M68 10.8v.08M73.6 10.8v.08M79.2 10.8v.08M20.4 15.6v.08M26 15.6v.08M31.6 15.6v.08M37.2 15.6v.08M42.8 15.6v.08M48.4 15.6v.08M54 15.6v.08M59.6 15.6v.08M65.2 15.6v.08M70.8 15.6v.08M76.4 15.6v.08M82 15.6v.08M87.6 15.6v.08M17.6 20.4v.08M23.2 20.4v.08M28.8 20.4v.08M34.4 20.4v.08M40 20.4v.08M68 20.4v.08M73.6 20.4v.08M79.2 20.4v.08M84.8 20.4v.08M90.4 20.4v.08M14.8 25.2v.08M20.4 25.2v.08M26 25.2v.08M31.6 25.2v.08M76.4 25.2v.08M82 25.2v.08M87.6 25.2v.08M93.2 25.2v.08M12 30v.08M17.6 30v.08M23.2 30v.08M84.8 30v.08M90.4 30v.08M96 30v.08M9.2 34.8v.08M14.8 34.8v.08M20.4 34.8v.08M87.6 34.8v.08"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.52"
+        android:strokeWidth="3.1"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M93.2 34.8v.08M98.8 34.8v.08M6.4 39.6v.08M12 39.6v.08M17.6 39.6v.08M90.4 39.6v.08M96 39.6v.08M101.6 39.6v.08M3.6 44.4v.08M9.2 44.4v.08M14.8 44.4v.08M93.2 44.4v.08M98.8 44.4v.08M104.4 44.4v.08M6.4 49.2v.08M12 49.2v.08M17.6 49.2v.08M90.4 49.2v.08M96 49.2v.08M101.6 49.2v.08M3.6 54v.08M9.2 54v.08M14.8 54v.08M93.2 54v.08M98.8 54v.08M104.4 54v.08M6.4 58.8v.08M12 58.8v.08M17.6 58.8v.08M90.4 58.8v.08M96 58.8v.08M101.6 58.8v.08M3.6 63.6v.08M9.2 63.6v.08M14.8 63.6v.08M93.2 63.6v.08M98.8 63.6v.08M104.4 63.6v.08M6.4 68.4v.08M12 68.4v.08M17.6 68.4v.08M90.4 68.4v.08M96 68.4v.08M101.6 68.4v.08M9.2 73.2v.08M14.8 73.2v.08M20.4 73.2v.08M87.6 73.2v.08M93.2 73.2v.08M98.8 73.2v.08M12 78v.08M17.6 78v.08M23.2 78v.08M84.8 78v.08M90.4 78v.08M96 78v.08M14.8 82.8v.08"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.52"
+        android:strokeWidth="3.1"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M20.4 82.8v.08M26 82.8v.08M31.6 82.8v.08M76.4 82.8v.08M82 82.8v.08M87.6 82.8v.08M93.2 82.8v.08M17.6 87.6v.08M23.2 87.6v.08M28.8 87.6v.08M34.4 87.6v.08M40 87.6v.08M68 87.6v.08M73.6 87.6v.08M79.2 87.6v.08M84.8 87.6v.08M90.4 87.6v.08M20.4 92.4v.08M26 92.4v.08M31.6 92.4v.08M37.2 92.4v.08M42.8 92.4v.08M48.4 92.4v.08M54 92.4v.08M59.6 92.4v.08M65.2 92.4v.08M70.8 92.4v.08M76.4 92.4v.08M82 92.4v.08M87.6 92.4v.08M28.8 97.2v.08M34.4 97.2v.08M40 97.2v.08M45.6 97.2v.08M51.2 97.2v.08M56.8 97.2v.08M62.4 97.2v.08M68 97.2v.08M73.6 97.2v.08M79.2 97.2v.08M37.2 102v.08M42.8 102v.08M48.4 102v.08M54 102v.08M59.6 102v.08M65.2 102v.08M70.8 102v.08"
+        android:strokeColor="@color/onPrimary"
+        android:strokeAlpha="0.52"
+        android:strokeWidth="3.1"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="@color/onPrimary"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="@color/onPrimary"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="@color/onPrimary"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>
