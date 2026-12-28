@@ -10992,4 +10992,17 @@
     <string name="app_icon_treasure">నిధి</string>
     <string name="app_icon_dino">డైనోసార్</string>
     <string name="app_icon_popcorn">పాప్ కార్న్</string>
+    <string name="video_dual_crop">రెండు ప్రాంతాల కత్తిరింపు</string>
+    <string name="video_dual_crop_sub">ఒకే వీడియోలోని రెండు ప్రాంతాలను నిలువు 9:16 ఫ్రేమ్‌లో ఒకదాని కింద మరొకటి అమర్చండి</string>
+    <string name="video_top_height">పై భాగం ఎత్తు</string>
+    <string name="help_tip_video_dual_crop_step_1">ముందుగా పై ప్రాంతాన్ని, ఆపై కింది ప్రాంతాన్ని ఎంచుకోండి. ప్రతి ఎంపిక ఫ్రేమ్‌ను తరలించి, దాని పరిమాణాన్ని మార్చండి.</string>
+    <string name="help_tip_video_dual_crop_step_2">పై భాగం ఎత్తును సర్దుబాటు చేయండి. అవసరమైతే రెండు ప్రాంతాల స్థానాలను మార్చి ప్రివ్యూను చూడండి.</string>
+    <string name="video_repair">వీడియో మరమ్మతు</string>
+    <string name="video_repair_sub">దెబ్బతిన్న MP4 లేదా MOV ఫైల్ నుండి ప్లే చేయగల ఫుటేజీని పునరుద్ధరించండి</string>
+    <string name="video_repair_reference">నమూనా వీడియో</string>
+    <string name="video_repair_reference_sub">అదే కెమెరాతో అవే సెట్టింగ్‌లను ఉపయోగించి రికార్డ్ చేసిన, సరిగ్గా ప్లే అయ్యే వీడియోను ఎంచుకోండి</string>
+    <string name="video_repair_failed">వీడియోను పునరుద్ధరించలేకపోయాం. మరో నమూనా వీడియోతో ప్రయత్నించండి.</string>
+    <string name="video_repair_partial">కొన్ని ఫ్రేమ్‌లు లేదా ఆడియో లేకపోవచ్చు. సేవ్ చేసే ముందు వీడియో సరిగ్గా ప్లే అవుతోందో, ఆడియో వీడియోకు సరిపోతోందో తనిఖీ చేయండి.</string>
+    <string name="help_tip_video_repair_step_1">దెబ్బతిన్న రికార్డింగ్‌ను ఎంచుకోండి. యాప్ దాన్ని స్వయంచాలకంగా పునరుద్ధరించడానికి ప్రయత్నిస్తుంది.</string>
+    <string name="help_tip_video_repair_step_2">వీడియోను పునరుద్ధరించలేకపోతే లేదా అది సరిగ్గా ప్లే కాకపోతే, అదే కెమెరాతో అవే సెట్టింగ్‌లను ఉపయోగించి రికార్డ్ చేసిన, సరిగ్గా ప్లే అయ్యే వీడియోను ఎంచుకోండి. పునరుద్ధరించిన కాపీని తనిఖీ చేసి సేవ్ చేయండి.</string>
 </resources>

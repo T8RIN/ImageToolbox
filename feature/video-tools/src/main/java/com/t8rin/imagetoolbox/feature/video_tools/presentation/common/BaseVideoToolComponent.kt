@@ -83,14 +83,14 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
     dispatchersHolder: DispatchersHolder
 ) : BaseComponent(dispatchersHolder, componentContext) {
 
-    val initiallyPicked = !initialUris.isNullOrEmpty()
+    open val initiallyPicked = !initialUris.isNullOrEmpty()
     private val _uris = mutableStateOf<List<Uri>>(emptyList())
     val uris by _uris
 
     private val _selectedUri = mutableStateOf<Uri?>(null)
     val selectedUri by _selectedUri
     protected val sources = mutableStateMapOf<Uri, VideoInfo>()
-    private val prepared = mutableMapOf<Uri, File>()
+    private val prepared = mutableStateMapOf<Uri, File>()
     private val previews = mutableStateMapOf<Uri, File>()
     protected val ranges = mutableStateMapOf<Uri, VideoRange>()
 
@@ -199,10 +199,19 @@ abstract class BaseVideoToolComponent<P : VideoParams> internal constructor(
                 else saving.invokeOnCompletion { videoManager.releaseFiles(files) }
             }
         }
-        if (initiallyPicked) loadUris(initialUris.orEmpty())
+        if (!initialUris.isNullOrEmpty()) loadUris(initialUris)
     }
 
     open fun setUris(files: List<Uri>) = loadUris(files)
+
+    protected fun setPreparedSource(uri: Uri, file: File, info: VideoInfo) {
+        releaseInput(uri)
+        prepared[uri] = file
+        sources[uri] = info
+        _uris.value = listOf(uri)
+        _selectedUri.value = uri
+        registerChanges()
+    }
 
     protected fun loadExtra(
         requireSource: Boolean = true,

@@ -10992,4 +10992,17 @@
     <string name="app_icon_treasure">Aarre</string>
     <string name="app_icon_dino">Dinosaurus</string>
     <string name="app_icon_popcorn">Popcorn</string>
+    <string name="video_dual_crop">Kaksoisrajaus</string>
+    <string name="video_dual_crop_sub">Aseta kaksi saman videon aluetta päällekkäin pystysuuntaiseen 9:16-kuvaan</string>
+    <string name="video_top_height">Yläosan korkeus</string>
+    <string name="help_tip_video_dual_crop_step_1">Valitse ylä- ja alaosa vuorotellen. Siirrä kumpaakin kehystä ja säädä sen kokoa.</string>
+    <string name="help_tip_video_dual_crop_step_2">Säädä yläosan korkeutta, vaihda tarvittaessa alueiden paikkoja ja tarkista esikatselu.</string>
+    <string name="video_repair">Videon korjaus</string>
+    <string name="video_repair_sub">Palauta toistettava materiaali vahingoittuneesta MP4- tai MOV-tiedostosta</string>
+    <string name="video_repair_reference">Viitevideo</string>
+    <string name="video_repair_reference_sub">Valitse toimiva video, joka on tallennettu samalla kameralla ja samoilla asetuksilla</string>
+    <string name="video_repair_failed">Videota ei voitu palauttaa. Kokeile toista viitevideota.</string>
+    <string name="video_repair_partial">Osa kuvista tai äänestä saattaa puuttua. Tarkista toisto ja ajoitus ennen tallentamista.</string>
+    <string name="help_tip_video_repair_step_1">Valitse vaurioitunut tallenne. Sovellus yrittää palauttaa sen automaattisesti.</string>
+    <string name="help_tip_video_repair_step_2">Jos tulos puuttuu tai toistetaan väärin, valitse toimiva video samasta kamerasta samoilla asetuksilla. Tallenna palautettu kopio tarkistamisen jälkeen.</string>
 </resources>

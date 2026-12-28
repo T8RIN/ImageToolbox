@@ -461,6 +461,51 @@ class MediaCompositionInstrumentedTest {
     }
 
     @Test
+    fun dualCropStacksSelectedAreasAndKeepsAudio() = runBlocking(Dispatchers.IO) {
+        val input = context.createTestVideo(
+            luma = { _, x, y ->
+                when {
+                    x < 160 && y < 120 -> 26
+                    x < 160 -> 96
+                    y < 120 -> 164
+                    else -> 226
+                }
+            }
+        ).also(files::add).toUri()
+        val params = VideoParams.DualCrop(
+            top = VideoParams.Crop(left = 0.65f, top = 0.4f, right = 0.95f, bottom = 0.6f),
+            bottom = VideoParams.Crop(left = 0.05f, top = 0.25f, right = 0.35f, bottom = 0.75f),
+            topHeight = 30
+        )
+        val result = export(
+            params = params,
+            inputs = listOf(input)
+        )
+        val info = result.videoInfo()
+        assertEquals(180, info.width)
+        assertEquals(320, info.height)
+        assertEquals(1, info.audioTracks.size)
+        assertTrue(abs(info.durationMs - 2000) <= 150)
+        assertTrue(result.peak(300..700) > 5000)
+        result.checkFrame(
+            timeMs = 600,
+            check = { frame ->
+                fun red(y: Int) = Color.red(frame.getPixel(90, y))
+                assertTrue(red(24) in 135..200)
+                assertTrue(red(76) > 205)
+                assertTrue(red(110) < 60)
+                assertTrue(red(260) in 65..125)
+            }
+        )
+        val [top, bottom] = params.swapped(input.videoInfo()).previewAt(
+            timeMs = 600,
+            inputs = listOf(input),
+            vertical = true
+        )
+        assertTrue("top=$top bottom=$bottom", top < 60 && bottom > 205)
+    }
+
+    @Test
     fun framingKeepsFullCanvasAndDecoratesOnlyTheBorder() = runBlocking(Dispatchers.IO) {
         val input = video()
         val params = VideoParams.Framing(
@@ -932,6 +977,7 @@ class MediaCompositionInstrumentedTest {
     private suspend fun VideoParams.previewAt(
         timeMs: Long,
         inputs: List<Uri>,
+        vertical: Boolean = false,
         untilFrame: ((Int, Int) -> Boolean)? = null
     ): Pair<Int, Int> {
         val preview = exporter.buildComposition(
@@ -953,11 +999,12 @@ class MediaCompositionInstrumentedTest {
                     { source ->
                         source.acquireLatestImage()?.use { image ->
                             val plane = image.planes.first()
-                            fun red(x: Int): Int = plane.buffer.get(
-                                120 * plane.rowStride + x * plane.pixelStride
+                            fun red(x: Int, y: Int): Int = plane.buffer.get(
+                                y * plane.rowStride + x * plane.pixelStride
                             ).toInt() and 255
 
-                            val colors = red(80) to red(240)
+                            val colors = if (vertical) red(160, 18) to red(160, 222)
+                            else red(80, 120) to red(240, 120)
                             samples.add(colors)
                             if (untilFrame == null || untilFrame(colors.first, colors.second)) {
                                 frame.complete(colors)

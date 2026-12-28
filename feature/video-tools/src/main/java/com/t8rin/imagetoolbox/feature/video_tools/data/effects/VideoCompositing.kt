@@ -33,6 +33,8 @@ import androidx.media3.effect.GlEffect
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.crops
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.dualCropSize
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.outputSize
 
 internal abstract class CompositingProgram(
@@ -64,6 +66,51 @@ internal fun Int.rgb() = floatArrayOf(
     Color.green(this) / 255f,
     Color.blue(this) / 255f
 )
+
+internal fun VideoParams.DualCrop.dualCropEffect(
+    info: VideoInfo,
+    preview: (() -> VideoPreviewFrame)?
+): GlEffect {
+    val [width, height] = info.dualCropSize()
+    return GlEffect { _, hdr ->
+        object : CompositingProgram(hdr, DUAL_CROP_SHADER) {
+            private var previous: VideoParams.DualCrop? = null
+
+            override fun configure(inputWidth: Int, inputHeight: Int) = Size(width, height)
+
+            override fun GlProgram.update(timeUs: Long) {
+                val params =
+                    preview?.invoke()?.params as? VideoParams.DualCrop ?: this@dualCropEffect
+                if (params === previous) return
+                previous = params
+                val [top, bottom] = params.crops(info)
+                setFloatsUniform("uTop", top.coordinates())
+                setFloatsUniform("uBottom", bottom.coordinates())
+                setFloatUniform("uSplit", params.topHeight / 100f)
+            }
+
+            private fun VideoParams.Crop.coordinates() = floatArrayOf(left, top, right, bottom)
+        }
+    }
+}
+
+private const val DUAL_CROP_SHADER = """
+precision highp float;
+uniform sampler2D uTexSampler;
+varying vec2 vTexSamplingCoord;
+uniform vec4 uTop;
+uniform vec4 uBottom;
+uniform float uSplit;
+
+void main() {
+    vec2 p = vec2(vTexSamplingCoord.x, 1.0 - vTexSamplingCoord.y);
+    bool upper = p.y < uSplit;
+    vec4 rect = upper ? uTop : uBottom;
+    p.y = upper ? p.y / uSplit : (p.y - uSplit) / (1.0 - uSplit);
+    vec2 uv = mix(rect.xy, rect.zw, p);
+    gl_FragColor = texture2D(uTexSampler, vec2(uv.x, 1.0 - uv.y));
+}
+"""
 
 internal fun VideoParams.Framing.framingEffect(
     info: VideoInfo,

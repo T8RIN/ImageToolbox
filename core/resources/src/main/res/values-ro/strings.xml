@@ -10993,4 +10993,17 @@
     <string name="app_icon_treasure">Comoară</string>
     <string name="app_icon_dino">Dinozaur</string>
     <string name="app_icon_popcorn">Popcorn</string>
+    <string name="video_dual_crop">Decupare dublă</string>
+    <string name="video_dual_crop_sub">Așezați două zone din același videoclip una deasupra celeilalte într-un cadru vertical de 9:16</string>
+    <string name="video_top_height">Înălțimea secțiunii superioare</string>
+    <string name="help_tip_video_dual_crop_step_1">Selectați pe rând zona de sus și cea de jos. Mutați și redimensionați fiecare selecție.</string>
+    <string name="help_tip_video_dual_crop_step_2">Reglați înălțimea secțiunii superioare, inversați zonele dacă este necesar și verificați previzualizarea.</string>
+    <string name="video_repair">Reparare video</string>
+    <string name="video_repair_sub">Recuperați secvențe care pot fi redate dintr-un fișier MP4 sau MOV deteriorat</string>
+    <string name="video_repair_reference">Videoclip de referință</string>
+    <string name="video_repair_reference_sub">Alegeți un videoclip funcțional înregistrat cu aceeași cameră și aceleași setări</string>
+    <string name="video_repair_failed">Nu s-a putut recupera videoclipul. Încercați un alt videoclip de referință.</string>
+    <string name="video_repair_partial">Este posibil să lipsească unele cadre sau sunetul. Verificați redarea și sincronizarea înainte de a salva.</string>
+    <string name="help_tip_video_repair_step_1">Selectați înregistrarea deteriorată. Aplicația va încerca să o recupereze automat.</string>
+    <string name="help_tip_video_repair_step_2">Dacă rezultatul lipsește sau este redat incorect, selectați un videoclip funcțional de la aceeași cameră cu aceleași setări. Salvați copia recuperată după ce o verificați.</string>
 </resources>

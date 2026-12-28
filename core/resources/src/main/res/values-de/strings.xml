@@ -10990,4 +10990,17 @@
     <string name="app_icon_treasure">Schatz</string>
     <string name="app_icon_dino">Dino</string>
     <string name="app_icon_popcorn">Popcorn</string>
+    <string name="video_dual_crop">Doppelter Zuschnitt</string>
+    <string name="video_dual_crop_sub">Zwei Ausschnitte desselben Videos im Hochformat 9:16 übereinander anordnen</string>
+    <string name="video_top_height">Höhe des oberen Abschnitts</string>
+    <string name="help_tip_video_dual_crop_step_1">Wählen Sie nacheinander den oberen und den unteren Ausschnitt aus. Verschieben Sie die Rahmen und passen Sie ihre Größe an.</string>
+    <string name="help_tip_video_dual_crop_step_2">Passen Sie die Höhe des oberen Abschnitts an, vertauschen Sie bei Bedarf die Ausschnitte und überprüfen Sie die Vorschau.</string>
+    <string name="video_repair">Videoreparatur</string>
+    <string name="video_repair_sub">Abspielbare Abschnitte einer beschädigten MP4- oder MOV-Datei wiederherstellen</string>
+    <string name="video_repair_reference">Referenzvideo</string>
+    <string name="video_repair_reference_sub">Wählen Sie ein funktionierendes Video, das mit derselben Kamera und denselben Einstellungen aufgenommen wurde</string>
+    <string name="video_repair_failed">Das Video konnte nicht wiederhergestellt werden. Versuchen Sie es mit einem anderen Referenzvideo.</string>
+    <string name="video_repair_partial">Einzelne Bilder oder Teile der Tonspur können fehlen. Prüfen Sie vor dem Speichern die Wiedergabe und die Synchronität von Bild und Ton.</string>
+    <string name="help_tip_video_repair_step_1">Wählen Sie die beschädigte Aufnahme aus. Die App versucht, sie automatisch wiederherzustellen.</string>
+    <string name="help_tip_video_repair_step_2">Wenn die Wiederherstellung fehlschlägt oder die Wiedergabe fehlerhaft ist, wählen Sie ein intaktes Video, das mit derselben Kamera und denselben Einstellungen aufgenommen wurde. Prüfen Sie die wiederhergestellte Kopie und speichern Sie sie.</string>
 </resources>

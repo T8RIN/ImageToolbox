@@ -387,6 +387,7 @@ sealed class Screen(
             add(Fade(uris))
             if (single) add(Freeze(uri))
             if (single) add(Overlay(uri))
+            if (single) add(DualCrop(uri))
             add(Collage(uris))
             add(Framing(uris))
             add(Watermark(uris))
@@ -405,6 +406,7 @@ sealed class Screen(
             if (single) add(Visualizer(uri))
             if (uris.isNullOrEmpty()) add(MotionPhoto())
             if (single) add(MotionPhotoCreator(uri))
+            if (single) add(Repair(uri))
             add(Metadata(uris))
         }
 
@@ -523,6 +525,15 @@ sealed class Screen(
             id = 106,
             title = R.string.watermark_video,
             subtitle = R.string.watermark_video_sub
+        )
+
+        @Serializable
+        data class Repair(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 134,
+            title = R.string.video_repair,
+            subtitle = R.string.video_repair_sub
         )
 
         @Serializable
@@ -685,6 +696,15 @@ sealed class Screen(
             id = 120,
             title = R.string.video_overlay,
             subtitle = R.string.video_overlay_sub
+        )
+
+        @Serializable
+        data class DualCrop(
+            val uri: Uri? = null
+        ) : Screen(
+            id = 133,
+            title = R.string.video_dual_crop,
+            subtitle = R.string.video_dual_crop_sub
         )
 
         @Serializable

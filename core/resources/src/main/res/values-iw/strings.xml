@@ -10993,4 +10993,17 @@
     <string name="app_icon_treasure">אוצר</string>
     <string name="app_icon_dino">דינוזאור</string>
     <string name="app_icon_popcorn">פופקורן</string>
+    <string name="video_dual_crop">חיתוך כפול</string>
+    <string name="video_dual_crop_sub">מקמים שני אזורים מאותו סרטון זה מעל זה במסגרת אנכית ביחס 9:16</string>
+    <string name="video_top_height">גובה החלק העליון</string>
+    <string name="help_tip_video_dual_crop_step_1">בחר תחילה את האזור העליון ולאחר מכן את התחתון. הזז כל מסגרת והתאם את גודלה.</string>
+    <string name="help_tip_video_dual_crop_step_2">התאם את גובה החלק העליון, החלף בין האזורים במידת הצורך ובדוק את התצוגה המקדימה.</string>
+    <string name="video_repair">תיקון וידאו</string>
+    <string name="video_repair_sub">שחזור קטעים שניתן להפעיל מתוך קובץ MP4 או MOV פגום</string>
+    <string name="video_repair_reference">סרטון לדוגמה</string>
+    <string name="video_repair_reference_sub">בחר סרטון תקין שצולם באותה מצלמה ובאותן הגדרות</string>
+    <string name="video_repair_failed">לא ניתן לשחזר את הסרטון. נסה סרטון אחר לדוגמה.</string>
+    <string name="video_repair_partial">ייתכן שיחסרו פריימים או חלקים מפסקול הסרטון. בדוק את ההפעלה ואת הסנכרון לפני השמירה.</string>
+    <string name="help_tip_video_repair_step_1">בחר את ההקלטה הפגומה. האפליקציה תנסה לשחזר אותה אוטומטית.</string>
+    <string name="help_tip_video_repair_step_2">אם השחזור נכשל או שהסרטון אינו מתנגן כראוי, בחר סרטון תקין שצולם באותה מצלמה ובאותן הגדרות. בדוק את העותק המשוחזר ושמור אותו.</string>
 </resources>

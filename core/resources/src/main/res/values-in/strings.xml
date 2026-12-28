@@ -10991,4 +10991,17 @@
     <string name="app_icon_treasure">Harta karun</string>
     <string name="app_icon_dino">Dinosaurus</string>
     <string name="app_icon_popcorn">Popcorn</string>
+    <string name="video_dual_crop">Pangkas Ganda</string>
+    <string name="video_dual_crop_sub">Susun dua bagian dari video yang sama secara bertingkat dalam bingkai vertikal 9:16</string>
+    <string name="video_top_height">Tinggi bagian atas</string>
+    <string name="help_tip_video_dual_crop_step_1">Pilih area atas dan bawah secara bergantian. Geser setiap bingkai dan sesuaikan ukurannya.</string>
+    <string name="help_tip_video_dual_crop_step_2">Sesuaikan tinggi bagian atas, tukar posisi kedua area jika perlu, lalu periksa pratinjau.</string>
+    <string name="video_repair">Perbaikan Video</string>
+    <string name="video_repair_sub">Pulihkan rekaman yang dapat diputar dari file MP4 atau MOV yang rusak</string>
+    <string name="video_repair_reference">Video referensi</string>
+    <string name="video_repair_reference_sub">Pilih video yang dapat diputar dengan baik dan direkam dengan kamera serta pengaturan yang sama</string>
+    <string name="video_repair_failed">Tidak dapat memulihkan video. Coba video referensi lain.</string>
+    <string name="video_repair_partial">Beberapa frame atau bagian audio mungkin hilang. Periksa pemutaran dan sinkronisasi sebelum menyimpan.</string>
+    <string name="help_tip_video_repair_step_1">Pilih rekaman yang rusak. Aplikasi akan mencoba memulihkannya secara otomatis.</string>
+    <string name="help_tip_video_repair_step_2">Jika video tidak berhasil dipulihkan atau tidak diputar dengan benar, pilih video yang dapat diputar dengan baik dan direkam dengan kamera serta pengaturan yang sama. Periksa salinan hasil pemulihan sebelum menyimpannya.</string>
 </resources>

@@ -68,7 +68,12 @@ internal suspend fun Uri.extractMotionVideo(output: File): MotionPhotoInfo {
 }
 
 @OptIn(UnstableApi::class)
-internal suspend fun Uri.copyPart(start: Long, size: Long, output: File) {
+internal suspend fun Uri.copyPart(
+    start: Long,
+    size: Long,
+    output: File,
+    onProgress: (Float) -> Unit = {}
+) {
     val source = DefaultDataSource.Factory(appContext).createDataSource()
     val spec = DataSpec.Builder().setUri(this).setPosition(start).setLength(size).build()
     DataSourceInputStream(source, spec).use { input ->
@@ -79,6 +84,7 @@ internal suspend fun Uri.copyPart(start: Long, size: Long, output: File) {
                 val count = input.read(buffer)
                 if (count < 0) throw EOFException()
                 stream.write(buffer, 0, count)
+                onProgress(input.bytesRead().toFloat() / size)
             }
         }
     }

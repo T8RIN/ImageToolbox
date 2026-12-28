@@ -10992,4 +10992,17 @@
     <string name="app_icon_treasure">Lobis</string>
     <string name="app_icon_dino">Dinozauras</string>
     <string name="app_icon_popcorn">Spragėsiai</string>
+    <string name="video_dual_crop">Dvigubas apkarpymas</string>
+    <string name="video_dual_crop_sub">Dvi to paties vaizdo įrašo sritis išdėstykite vieną virš kitos vertikaliame 9:16 kadre</string>
+    <string name="video_top_height">Viršutinės dalies aukštis</string>
+    <string name="help_tip_video_dual_crop_step_1">Paeiliui pasirinkite viršutinę ir apatinę sritis. Pakoreguokite kiekvieno rėmelio padėtį ir dydį.</string>
+    <string name="help_tip_video_dual_crop_step_2">Sureguliuokite viršutinės dalies aukštį, jei reikia, sukeiskite sritis vietomis ir patikrinkite peržiūrą.</string>
+    <string name="video_repair">Vaizdo įrašų taisymas</string>
+    <string name="video_repair_sub">Atkurkite tinkamas leisti sugadinto MP4 arba MOV failo dalis</string>
+    <string name="video_repair_reference">Pavyzdinis vaizdo įrašas</string>
+    <string name="video_repair_reference_sub">Pasirinkite nesugadintą vaizdo įrašą, nufilmuotą ta pačia kamera ir naudojant tuos pačius nustatymus</string>
+    <string name="video_repair_failed">Nepavyko atkurti vaizdo įrašo. Išbandykite kitą pavyzdinį vaizdo įrašą.</string>
+    <string name="video_repair_partial">Gali trūkti kai kurių kadrų ar dalies garso. Prieš išsaugodami patikrinkite atkūrimą ir sinchronizavimą.</string>
+    <string name="help_tip_video_repair_step_1">Pasirinkite sugadintą įrašą. Programa bandys jį atkurti automatiškai.</string>
+    <string name="help_tip_video_repair_step_2">Jei įrašo nepavyksta atkurti arba jis rodomas netinkamai, pasirinkite nesugadintą vaizdo įrašą, nufilmuotą ta pačia kamera ir naudojant tuos pačius nustatymus. Patikrinkite atkurtą kopiją ir ją išsaugokite.</string>
 </resources>

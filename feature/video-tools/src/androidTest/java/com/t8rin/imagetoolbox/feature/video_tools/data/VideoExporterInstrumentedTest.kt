@@ -53,6 +53,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.input.cameraPath
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.copyPart
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.extractMotionVideo
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.videoInfo
+import com.t8rin.imagetoolbox.feature.video_tools.data.repair.repairVideo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.AudioFormat
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.CameraPath
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.Mp4Mode
@@ -1007,6 +1008,114 @@ class VideoExporterInstrumentedTest {
             expectedChannels = 1,
             expectedPeak = 3500..9000
         )
+    }
+
+    @Test
+    fun repairRebuildsMissingIndexFromReference() = runBlocking {
+        val recording = input(withAudio = false)
+        val bytes = recording.toFile().readBytes()
+        val atoms = bytes.toString(Charsets.ISO_8859_1)
+        val mdat = atoms.indexOf("mdat")
+        val moov = atoms.indexOf("moov")
+        assertTrue(mdat in 4 until moov)
+        val broken = createFile("mp4")
+        broken.writeBytes(bytes.copyOf(moov - 4))
+        val reference = context.createTestVideo(
+            withAudio = false,
+            durationMs = 1_000,
+            luma = { _, _, _ -> 100 }
+        ).also(files::add)
+        val output = createFile("mp4")
+        broken.toUri().repairVideo(reference.toUri(), output) {}
+        output.toUri().videoInfo().checkDuration(2_000)
+        for (time in listOf(0L, 900L, 1800L)) {
+            assertEquals(recording.maxLuma(time), output.toUri().maxLuma(time))
+        }
+        assertTrue(bytes.copyOf(moov - 4).contentEquals(broken.readBytes()))
+    }
+
+    @Test
+    fun repairReadsInlineAvcHeadersWithoutReference() = runBlocking {
+        val recording = context.createTestVideo(withAudio = false, fps = 30).also(files::add)
+        val bytes = recording.readBytes()
+        val atoms = bytes.toString(Charsets.ISO_8859_1)
+        val mdat = atoms.indexOf("mdat")
+        val moov = atoms.indexOf("moov")
+        assertTrue(mdat in 4 until moov)
+        val extended = ByteBuffer.wrap(bytes).getInt(mdat - 4) == 1
+        val start = mdat + if (extended) 12 else 4
+        val broken = createFile("mp4")
+        broken.outputStream().use { stream ->
+            stream.write(byteArrayOf(0, 0, 0, 0) + "mdat".toByteArray())
+            MediaDecoder(input = recording.toUri(), video = true).use { decoder ->
+                for (key in listOf("csd-0", "csd-1")) {
+                    val header = checkNotNull(decoder.format.getByteBuffer(key)).duplicate()
+                    assertEquals(1, header.int)
+                    stream.write(ByteBuffer.allocate(4).putInt(header.remaining()).array())
+                    stream.write(ByteArray(header.remaining()).also { header.get(it) })
+                }
+            }
+            stream.write(bytes, start, moov - 4 - start)
+        }
+        val output = createFile("mp4")
+        broken.toUri().repairVideo(null, output) {}
+        output.toUri().videoInfo().checkDuration(2_000)
+        assertEquals(recording.toUri().maxLuma(1800), output.toUri().maxLuma(1800))
+    }
+
+    @Test
+    fun repairKeepsCompleteFramesWhenFastStartRecordingIsCutShort() = runBlocking {
+        val recording = export(
+            input = input(),
+            params = VideoParams.Convert(VideoExportParams(mp4Mode = Mp4Mode.FastStart))
+        )
+        val bytes = recording.toFile().readBytes()
+        val broken = createFile("mp4")
+        val payload = bytes.toString(Charsets.ISO_8859_1).indexOf("mdat") + 4
+        assertTrue(payload in 8 until bytes.size)
+        broken.writeBytes(bytes.copyOf(payload + (bytes.size - payload) * 4 / 5))
+        val output = createFile("mp4")
+        broken.toUri().repairVideo(null, output) {}
+        val info = output.toUri().videoInfo()
+        assertTrue(info.durationMs in 500L until recording.videoInfo().durationMs)
+        assertTrue(info.audioTracks.isNotEmpty())
+        assertEquals(recording.maxLuma(200), output.toUri().maxLuma(200))
+    }
+
+    @Test
+    fun repairRecoversVideoAcrossFragments() = runBlocking {
+        val source = input(withAudio = false)
+        val recording = export(
+            input = source,
+            params = VideoParams.Convert(
+                VideoExportParams(mp4Mode = Mp4Mode.Fragmented, keyframeInterval = 1)
+            )
+        )
+        val bytes = recording.toFile().readBytes()
+        val atoms = bytes.toString(Charsets.ISO_8859_1)
+        val moov = atoms.indexOf("moov")
+        assertTrue(moov > 0)
+        val start = atoms.indexOf("moof") - 4
+        assertTrue(start > moov)
+        val broken = createFile("mp4")
+        broken.writeBytes(bytes.copyOfRange(start, bytes.size))
+        for (file in listOf(recording, broken.toUri())) {
+            val output = createFile("mp4")
+            file.repairVideo(recording.takeUnless { file == recording }, output) {}
+            output.toUri().videoInfo().checkDuration(2_000)
+            assertEquals(recording.maxLuma(1800), output.toUri().maxLuma(1800))
+        }
+    }
+
+    @Test
+    fun repairRejectsAnEmptyMediaBoxEvenWithAReference() = runBlocking {
+        val broken = createFile("mp4")
+        broken.writeBytes(byteArrayOf(0, 0, 0, 8) + "mdat".toByteArray())
+        val output = createFile("mp4")
+        val reference = input()
+        val result = runCatching { broken.toUri().repairVideo(reference, output) {} }
+        assertTrue(result.isFailure)
+        assertEquals(0L, output.length())
     }
 
     @Test

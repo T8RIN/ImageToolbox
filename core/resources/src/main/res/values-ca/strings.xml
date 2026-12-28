@@ -10991,4 +10991,17 @@
     <string name="app_icon_treasure">Tresor</string>
     <string name="app_icon_dino">Dinosaure</string>
     <string name="app_icon_popcorn">Crispetes</string>
+    <string name="video_dual_crop">Retall doble</string>
+    <string name="video_dual_crop_sub">Col·loqueu dues zones del mateix vídeo l’una damunt de l’altra en un marc vertical de 9:16</string>
+    <string name="video_top_height">Alçada de la part superior</string>
+    <string name="help_tip_video_dual_crop_step_1">Seleccioneu primer la zona superior i després la inferior. Moveu cada marc i ajusteu-ne la mida.</string>
+    <string name="help_tip_video_dual_crop_step_2">Ajusteu l’alçada de la part superior, intercanvieu les zones si cal i comproveu la vista prèvia.</string>
+    <string name="video_repair">Reparació de vídeo</string>
+    <string name="video_repair_sub">Recupereu els fragments que es poden reproduir d’un fitxer MP4 o MOV malmès</string>
+    <string name="video_repair_reference">Vídeo de referència</string>
+    <string name="video_repair_reference_sub">Trieu un vídeo en bon estat gravat amb la mateixa càmera i els mateixos ajustos</string>
+    <string name="video_repair_failed">No s’ha pogut recuperar el vídeo. Proveu un altre vídeo de referència.</string>
+    <string name="video_repair_partial">Pot ser que faltin fotogrames o part de l’àudio. Comproveu la reproducció i la sincronització abans de desar el vídeo.</string>
+    <string name="help_tip_video_repair_step_1">Seleccioneu la gravació malmesa. L’aplicació intentarà recuperar-la automàticament.</string>
+    <string name="help_tip_video_repair_step_2">Si el vídeo no es recupera o es reprodueix malament, trieu un vídeo en bon estat gravat amb la mateixa càmera i els mateixos ajustos. Comproveu la còpia recuperada i deseu-la.</string>
 </resources>

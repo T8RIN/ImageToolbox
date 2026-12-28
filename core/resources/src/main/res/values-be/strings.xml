@@ -10994,4 +10994,17 @@
     <string name="app_icon_treasure">Скарб</string>
     <string name="app_icon_dino">Дыназаўр</string>
     <string name="app_icon_popcorn">Папкорн</string>
+    <string name="video_dual_crop">Падвойнае кадраванне</string>
+    <string name="video_dual_crop_sub">Размясціць дзве вобласці аднаго відэа адна над адной у вертыкальным кадры 9:16</string>
+    <string name="video_top_height">Вышыня верхняй часткі</string>
+    <string name="help_tip_video_dual_crop_step_1">Па чарзе выберыце верхнюю і ніжнюю вобласці. Перамясціце кожную рамку і змяніце яе памер.</string>
+    <string name="help_tip_video_dual_crop_step_2">Адрэгулюйце вышыню верхняй часткі. Пры неабходнасці памяняйце вобласці месцамі і праверце вынік у папярэднім праглядзе.</string>
+    <string name="video_repair">Аднаўленне відэа</string>
+    <string name="video_repair_sub">Аднавіць прыдатныя для прайгравання фрагменты пашкоджанага файла MP4 або MOV</string>
+    <string name="video_repair_reference">Узор відэа</string>
+    <string name="video_repair_reference_sub">Выберыце спраўнае відэа, запісанае той жа камерай з тымі ж наладамі</string>
+    <string name="video_repair_failed">Не ўдалося аднавіць відэа. Паспрабуйце іншы ўзор відэа.</string>
+    <string name="video_repair_partial">Могуць адсутнічаць некаторыя кадры або частка гуку. Перад захаваннем праверце прайграванне і сінхранізацыю.</string>
+    <string name="help_tip_video_repair_step_1">Выберыце пашкоджаны запіс. Праграма паспрабуе аднавіць яго аўтаматычна.</string>
+    <string name="help_tip_video_repair_step_2">Калі відэа не аднавілася або прайграецца няправільна, выберыце спраўнае відэа, запісанае той жа камерай з тымі ж наладамі. Праверце адноўленую копію і захавайце яе.</string>
 </resources>

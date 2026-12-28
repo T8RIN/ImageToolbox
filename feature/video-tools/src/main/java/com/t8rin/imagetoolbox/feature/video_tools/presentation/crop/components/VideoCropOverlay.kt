@@ -24,23 +24,24 @@ import com.t8rin.cropper.CropOverlay
 import com.t8rin.cropper.settings.CropDefaults
 import com.t8rin.imagetoolbox.core.domain.model.DomainAspectRatio
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.crop.screenLogic.CropVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 
 @Composable
 internal fun VideoCropOverlay(
-    component: CropVideoToolComponent
+    params: VideoParams.Crop,
+    fixedAspectRatio: Boolean = params.aspectRatio != DomainAspectRatio.Free,
+    onChange: (VideoParams.Crop) -> Unit
 ) {
-    val params = component.params
     CropOverlay(
         rect = Rect(params.left, params.top, params.right, params.bottom),
-        fixedAspectRatio = params.aspectRatio != DomainAspectRatio.Free,
+        fixedAspectRatio = fixedAspectRatio,
         cropStyle = CropDefaults.style(
             overlayColor = MaterialTheme.colorScheme.primaryFixed.copy(0.5f),
             handleColor = MaterialTheme.colorScheme.primaryFixed
         ),
         isOverlayDraggable = LocalSettingsState.current.cropOverlayDraggable,
         onRectChange = { rect ->
-            component.updateParams(
+            onChange(
                 params.copy(
                     left = rect.left,
                     top = rect.top,

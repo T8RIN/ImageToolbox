@@ -39,7 +39,12 @@ fun CropVideoToolContent(
             VideoPreview(
                 playback = playback,
                 modifier = Modifier,
-                overlay = { VideoCropOverlay(component = component) }
+                overlay = {
+                    VideoCropOverlay(
+                        params = component.params,
+                        onChange = component::updateParams
+                    )
+                }
             )
         },
         controls = { info, _ ->

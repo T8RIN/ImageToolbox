@@ -389,6 +389,45 @@ class VideoSequenceTest {
     }
 
     @Test
+    fun dualCropFillsEachPartWithoutStretching() {
+        val landscape = portrait.copy(width = 1920, height = 1080)
+        assertEquals(1080 to 1920, landscape.dualCropSize())
+        val params = VideoParams.DualCrop()
+        assertEquals(
+            VideoParams.Crop(bottom = 0.5f) to VideoParams.Crop(top = 0.5f),
+            params.crops(portrait)
+        )
+        for (info in listOf(portrait, landscape, photo)) {
+            for (height in 30..70) {
+                val [top, bottom] = params.copy(topHeight = height).crops(info)
+                for ([crop, percent] in listOf(top to height, bottom to 100 - height)) {
+                    assertTrue(crop.left >= 0f && crop.right <= 1f)
+                    assertTrue(crop.top >= 0f && crop.bottom <= 1f)
+                    val widthPx = (crop.right - crop.left) * info.width
+                    val heightPx = (crop.bottom - crop.top) * info.height
+                    assertEquals(9f * 100 / (16 * percent), widthPx / heightPx, 0.0001f)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun dualCropSwapsSelectionsTogetherWithTheirHeights() {
+        val params = VideoParams.DualCrop(
+            top = VideoParams.Crop(left = 0.75f, top = 0.8f),
+            topHeight = 30
+        )
+        val [upper, lower] = params.crops(portrait)
+        assertEquals(0.75f, upper.left, 0.0001f)
+        assertEquals(0.3f, lower.top, 0.0001f)
+        val swapped = params.swapped(portrait)
+        assertEquals(70, swapped.topHeight)
+        assertEquals(lower, swapped.top)
+        assertEquals(upper, swapped.bottom)
+        assertEquals(params.compositionKey, swapped.compositionKey)
+    }
+
+    @Test
     fun framingKeepsTheLongSideAndOnlyRebuildsForCanvasChanges() {
         val original = VideoParams.Framing()
         assertEquals(1080 to 1920, original.outputSize(portrait))

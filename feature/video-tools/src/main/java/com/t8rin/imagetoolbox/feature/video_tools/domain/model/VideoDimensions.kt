@@ -64,6 +64,40 @@ internal fun VideoParams.Framing.outputSize(info: VideoInfo): Pair<Int, Int> {
     return dimension(minOf(ratio, 1f)) to dimension(minOf(1f / ratio, 1f))
 }
 
+internal fun VideoInfo.dualCropSize(): Pair<Int, Int> {
+    val scale = (maxOf(width, height) / 32f).roundToInt().coerceAtLeast(1)
+    return 18 * scale to 32 * scale
+}
+
+internal fun VideoParams.DualCrop.crops(info: VideoInfo): Pair<VideoParams.Crop, VideoParams.Crop> {
+    val horizontal = info.width > info.height
+    val split = topHeight / 100f
+    val ratio = 9f * info.height / (16f * info.width)
+
+    fun region(crop: VideoParams.Crop?, upper: Boolean): VideoParams.Crop {
+        val part = if (upper) split else 1f - split
+        val aspect = ratio / part
+        val area = crop ?: when {
+            horizontal && upper -> VideoParams.Crop(right = 0.5f)
+            horizontal -> VideoParams.Crop(left = 0.5f)
+            upper -> VideoParams.Crop(bottom = split)
+            else -> VideoParams.Crop(top = split)
+        }
+        val maxHeight = if (crop == null) area.bottom - area.top else 1f
+        val width = minOf(area.right - area.left, maxHeight * aspect)
+        val height = (width / aspect).coerceAtMost(maxHeight)
+        val left = ((area.left + area.right - width) / 2).coerceIn(0f, 1f - width)
+        val top = ((area.top + area.bottom - height) / 2).coerceIn(0f, 1f - height)
+        return VideoParams.Crop(
+            left = left,
+            top = top,
+            right = left + width,
+            bottom = top + height
+        )
+    }
+    return region(top, true) to region(bottom, false)
+}
+
 internal fun VideoParams.Resize.outputSize(info: VideoInfo): Pair<Int, Int> {
     val scale = when {
         width > 0 -> width.toFloat() / info.width

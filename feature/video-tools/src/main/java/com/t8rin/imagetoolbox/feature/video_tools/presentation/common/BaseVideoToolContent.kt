@@ -120,6 +120,11 @@ internal fun BaseVideoToolContent(
     val includeImages = params.input == VideoParams.Input.VideoOrImage
     val mode = if (component.multiple) Picker.Multiple else Picker.Single
     val picker = when {
+        params == VideoParams.Repair -> rememberFilePicker(
+            type = FileType.Single,
+            onSuccess = component::setUris
+        )
+
         isAudio -> rememberFilePicker(
             type = FileType.Single,
             mimeType = MimeType.Audio + MimeType.Video,
@@ -294,12 +299,13 @@ internal fun BaseVideoToolContent(
                     isPrimaryButtonVisible = component.canSave,
                     secondaryButtonIcon = when {
                         isAudio -> Icons.Rounded.MusicAdd
-                        isAnimation -> Icons.Rounded.FileOpen
+                        isAnimation || params == VideoParams.Repair -> Icons.Rounded.FileOpen
                         isImage -> Icons.Rounded.AddPhotoAlt
                         else -> Icons.Rounded.VideoLibrary
                     },
                     secondaryButtonText = stringResource(
                         when {
+                            params == VideoParams.Repair -> R.string.pick_file
                             isAudio -> R.string.video_pick_audio
                             isAnimation -> R.string.pick_files
                             includeImages -> R.string.pick_images_and_videos

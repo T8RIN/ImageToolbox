@@ -10990,4 +10990,17 @@
     <string name="app_icon_treasure">Hazine</string>
     <string name="app_icon_dino">Dinozor</string>
     <string name="app_icon_popcorn">Patlamış mısır</string>
+    <string name="video_dual_crop">Çift Kırpma</string>
+    <string name="video_dual_crop_sub">Aynı videonun iki bölgesini dikey 9:16 çerçevede alt alta yerleştirin</string>
+    <string name="video_top_height">Üst bölüm yüksekliği</string>
+    <string name="help_tip_video_dual_crop_step_1">Önce üst, sonra alt alanı seçin. Her çerçeveyi taşıyın ve yeniden boyutlandırın.</string>
+    <string name="help_tip_video_dual_crop_step_2">Üst bölümün yüksekliğini ayarlayın, gerekirse alanların yerini değiştirin ve önizlemeyi kontrol edin.</string>
+    <string name="video_repair">Video Onarımı</string>
+    <string name="video_repair_sub">Hasarlı bir MP4 veya MOV dosyasından oynatılabilir görüntüleri kurtarın</string>
+    <string name="video_repair_reference">Referans videosu</string>
+    <string name="video_repair_reference_sub">Aynı kamerayla aynı ayarlarda kaydedilmiş, sorunsuz oynatılan bir video seçin</string>
+    <string name="video_repair_failed">Video kurtarılamadı. Başka bir referans videosunu deneyin.</string>
+    <string name="video_repair_partial">Bazı kareler veya sesler eksik olabilir. Kaydetmeden önce oynatmayı ve zamanlamayı kontrol edin.</string>
+    <string name="help_tip_video_repair_step_1">Hasarlı kaydı seçin. Uygulama kaydı otomatik olarak kurtarmayı dener.</string>
+    <string name="help_tip_video_repair_step_2">Video kurtarılamazsa veya düzgün oynatılmazsa aynı kamerayla aynı ayarlarda kaydedilmiş, sorunsuz oynatılan bir video seçin. Kurtarılan kopyayı kontrol ettikten sonra kaydedin.</string>
 </resources>

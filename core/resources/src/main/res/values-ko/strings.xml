@@ -10990,4 +10990,17 @@
     <string name="app_icon_treasure">보물</string>
     <string name="app_icon_dino">공룡</string>
     <string name="app_icon_popcorn">팝콘</string>
+    <string name="video_dual_crop">이중 자르기</string>
+    <string name="video_dual_crop_sub">같은 영상의 두 영역을 9:16 세로 화면에 위아래로 배치합니다</string>
+    <string name="video_top_height">위쪽 영역 높이</string>
+    <string name="help_tip_video_dual_crop_step_1">위쪽과 아래쪽 영역을 차례로 선택한 후 각 선택 틀의 위치와 크기를 조절하세요.</string>
+    <string name="help_tip_video_dual_crop_step_2">위쪽 영역의 높이를 조절하고 필요하면 두 영역의 위치를 바꾼 후 미리보기를 확인하세요.</string>
+    <string name="video_repair">동영상 복구</string>
+    <string name="video_repair_sub">손상된 MP4 또는 MOV 파일에서 재생 가능한 영상을 복구하세요</string>
+    <string name="video_repair_reference">참조 동영상</string>
+    <string name="video_repair_reference_sub">같은 카메라와 설정으로 촬영한 정상적인 동영상을 선택하세요</string>
+    <string name="video_repair_failed">동영상을 복구할 수 없습니다. 다른 참조 동영상으로 시도해 보세요.</string>
+    <string name="video_repair_partial">일부 프레임이나 오디오가 누락될 수 있습니다. 저장하기 전에 재생 상태와 영상 및 음성의 동기화를 확인하세요.</string>
+    <string name="help_tip_video_repair_step_1">손상된 동영상을 선택하세요. 앱이 자동으로 복구를 시도합니다.</string>
+    <string name="help_tip_video_repair_step_2">복구되지 않거나 제대로 재생되지 않으면 같은 카메라와 설정으로 촬영한 정상적인 동영상을 선택하세요. 복구된 사본을 확인한 후 저장하세요.</string>
 </resources>

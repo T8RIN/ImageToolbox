@@ -10993,4 +10993,17 @@
     <string name="app_icon_treasure">Tesoro</string>
     <string name="app_icon_dino">Dinosauro</string>
     <string name="app_icon_popcorn">Popcorn</string>
+    <string name="video_dual_crop">Doppio ritaglio</string>
+    <string name="video_dual_crop_sub">Disponi due aree dello stesso video una sopra l’altra in un’inquadratura verticale 9:16</string>
+    <string name="video_top_height">Altezza della sezione superiore</string>
+    <string name="help_tip_video_dual_crop_step_1">Seleziona prima l’area superiore e poi quella inferiore. Sposta e ridimensiona ciascun riquadro.</string>
+    <string name="help_tip_video_dual_crop_step_2">Regola l’altezza della sezione superiore, scambia le aree se necessario e controlla l’anteprima.</string>
+    <string name="video_repair">Riparazione video</string>
+    <string name="video_repair_sub">Recupera le parti riproducibili di un file MP4 o MOV danneggiato</string>
+    <string name="video_repair_reference">Video di riferimento</string>
+    <string name="video_repair_reference_sub">Scegli un video funzionante registrato con la stessa fotocamera e le stesse impostazioni</string>
+    <string name="video_repair_failed">Impossibile recuperare il video. Prova un altro video di riferimento.</string>
+    <string name="video_repair_partial">Potrebbero mancare alcuni fotogrammi o parte dell’audio. Verifica la riproduzione e la sincronizzazione prima di salvare.</string>
+    <string name="help_tip_video_repair_step_1">Seleziona la registrazione danneggiata. L’app proverà a recuperarla automaticamente.</string>
+    <string name="help_tip_video_repair_step_2">Se il recupero non riesce o la riproduzione non è corretta, scegli un video funzionante registrato con la stessa fotocamera e le stesse impostazioni. Verifica la copia recuperata e salvala.</string>
 </resources>

@@ -65,6 +65,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Gradient
 import com.t8rin.imagetoolbox.core.resources.icons.GraphicEq
 import com.t8rin.imagetoolbox.core.resources.icons.GridOn
 import com.t8rin.imagetoolbox.core.resources.icons.HashTag
+import com.t8rin.imagetoolbox.core.resources.icons.HorizontalSplit
 import com.t8rin.imagetoolbox.core.resources.icons.HouseholdSupplies
 import com.t8rin.imagetoolbox.core.resources.icons.Hub
 import com.t8rin.imagetoolbox.core.resources.icons.ImageCombine
@@ -263,6 +264,7 @@ internal fun Screen.simpleName(): String = when (this) {
     is VideoTools.ExtractAudio -> "VideoTools_ExtractAudio"
     is VideoTools.ReplaceAudio -> "VideoTools_ReplaceAudio"
     is VideoTools.Watermark -> "VideoTools_Watermark"
+    is VideoTools.Repair -> "VideoTools_Repair"
     is VideoTools.Metadata -> "VideoTools_Metadata"
     is VideoTools.Images -> "VideoTools_Images"
     is VideoTools.ContactSheet -> "VideoTools_ContactSheet"
@@ -281,6 +283,7 @@ internal fun Screen.simpleName(): String = when (this) {
     is VideoTools.Volume -> "VideoTools_Volume"
     is VideoTools.AudioToVideo -> "VideoTools_AudioToVideo"
     is VideoTools.Overlay -> "VideoTools_Overlay"
+    is VideoTools.DualCrop -> "VideoTools_DualCrop"
     is VideoTools.Collage -> "VideoTools_Collage"
     is VideoTools.MotionPhoto -> "VideoTools_MotionPhoto"
     is VideoTools.Freeze -> "VideoTools_Freeze"
@@ -422,6 +425,7 @@ internal fun Screen.icon(): ImageVector? = when (this) {
     is VideoTools.ExtractAudio -> Icons.Outlined.AudioFile
     is VideoTools.ReplaceAudio -> Icons.Rounded.ReplaceAudio
     is VideoTools.Watermark -> Icons.Outlined.Watermark
+    is VideoTools.Repair -> Icons.Outlined.Build
     is VideoTools.Metadata -> Icons.Outlined.TagText
     is VideoTools.Images -> Icons.Outlined.ArtTrack
     is VideoTools.ContactSheet -> Icons.Outlined.GridOn
@@ -440,6 +444,7 @@ internal fun Screen.icon(): ImageVector? = when (this) {
     is VideoTools.Volume -> Icons.Outlined.GraphicEq
     is VideoTools.AudioToVideo -> Icons.Rounded.MusicAdd
     is VideoTools.Overlay -> Icons.Outlined.ImageOverlay
+    is VideoTools.DualCrop -> Icons.Rounded.HorizontalSplit
     is VideoTools.Collage -> Icons.Outlined.Collage
     is VideoTools.MotionPhoto -> Icons.Outlined.MotionPhotosOn
     is VideoTools.Freeze -> Icons.Outlined.PauseCircle
@@ -569,6 +574,7 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is VideoTools.ExtractAudio -> Icons.TwoTone.AudioFile
     is VideoTools.ReplaceAudio -> Icons.Rounded.ReplaceAudio
     is VideoTools.Watermark -> Icons.TwoTone.Watermark
+    is VideoTools.Repair -> Icons.TwoTone.Build
     is VideoTools.Metadata -> Icons.TwoTone.TagText
     is VideoTools.Images -> Icons.TwoTone.ArtTrack
     is VideoTools.ContactSheet -> Icons.TwoTone.GridOn
@@ -587,6 +593,7 @@ internal fun Screen.twoToneIcon(): ImageVector? = when (this) {
     is VideoTools.Volume -> Icons.Outlined.GraphicEq
     is VideoTools.AudioToVideo -> Icons.Rounded.MusicAdd
     is VideoTools.Overlay -> Icons.TwoTone.ImageOverlay
+    is VideoTools.DualCrop -> Icons.Rounded.HorizontalSplit
     is VideoTools.Collage -> Icons.TwoTone.Collage
     is VideoTools.MotionPhoto -> Icons.TwoTone.MotionPhotosOn
     is VideoTools.Freeze -> Icons.TwoTone.PauseCircle

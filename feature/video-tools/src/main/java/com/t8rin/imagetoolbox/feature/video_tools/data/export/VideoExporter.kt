@@ -81,6 +81,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.audio.soundEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.audio.soundtrackEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.codec.audioMimeType
 import com.t8rin.imagetoolbox.feature.video_tools.data.codec.muxerFactory
+import com.t8rin.imagetoolbox.feature.video_tools.data.effects.dualCropEffect
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.framingEffect
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.previewEffects
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.resizeEffects
@@ -410,6 +411,13 @@ internal class VideoExporter(
                     params.right * 2 - 1,
                     1 - params.bottom * 2,
                     1 - params.top * 2
+                )
+            )
+
+            is VideoParams.DualCrop -> add(
+                params.dualCropEffect(
+                    info = info,
+                    preview = preview
                 )
             )
 

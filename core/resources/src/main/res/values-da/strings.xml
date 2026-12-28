@@ -10992,4 +10992,17 @@
     <string name="app_icon_treasure">Skat</string>
     <string name="app_icon_dino">Dinosaur</string>
     <string name="app_icon_popcorn">Popcorn</string>
+    <string name="video_dual_crop">Dobbelt beskæring</string>
+    <string name="video_dual_crop_sub">Placer to udsnit af samme video over hinanden i en lodret 9:16-ramme</string>
+    <string name="video_top_height">Højde på øverste del</string>
+    <string name="help_tip_video_dual_crop_step_1">Vælg det øverste og det nederste udsnit efter tur. Flyt og tilpas størrelsen på hver ramme.</string>
+    <string name="help_tip_video_dual_crop_step_2">Juster højden på den øverste del, byt om på udsnittene efter behov, og tjek forhåndsvisningen.</string>
+    <string name="video_repair">Videoreparation</string>
+    <string name="video_repair_sub">Gendan afspilbare optagelser fra en beskadiget MP4- eller MOV-fil</string>
+    <string name="video_repair_reference">Referencevideo</string>
+    <string name="video_repair_reference_sub">Vælg en intakt video optaget med samme kamera og samme indstillinger</string>
+    <string name="video_repair_failed">Kunne ikke gendanne videoen. Prøv en anden referencevideo.</string>
+    <string name="video_repair_partial">Der kan mangle enkelte billeder eller dele af lyden. Tjek afspilning og synkronisering, før du gemmer.</string>
+    <string name="help_tip_video_repair_step_1">Vælg den beskadigede optagelse. Appen vil forsøge at gendanne den automatisk.</string>
+    <string name="help_tip_video_repair_step_2">Hvis resultatet mangler eller afspilles forkert, skal du vælge en fungerende video fra det samme kamera med de samme indstillinger. Gem den gendannede kopi efter at have kontrolleret den.</string>
 </resources>

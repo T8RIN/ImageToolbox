@@ -133,6 +133,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.DeleteExif
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.DocumentScanner
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.Draw
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.DualCropVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.DuplicateFinder
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.EasterEgg
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.EditExif
@@ -196,6 +197,7 @@ import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.Na
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RemoveAnnotationsPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RemovePagesPdfTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RepairPdfTool
+import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.RepairVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ReplaceAudioVideoTool
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ResizeAndConvert
 import com.t8rin.imagetoolbox.feature.root.presentation.components.navigation.NavigationChild.ResizePdfPagesTool
@@ -260,6 +262,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.compress.screenLo
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.contact_sheet.screenLogic.ContactSheetVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.convert.screenLogic.ConvertVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.crop.screenLogic.CropVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.dual_crop.screenLogic.DualCropVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_audio.screenLogic.ExtractAudioVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_subtitles.screenLogic.ExtractSubtitlesVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.fade.screenLogic.FadeVideoToolComponent
@@ -274,6 +277,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo.scre
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.motion_photo_creator.screenLogic.MotionPhotoCreatorVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.mute.screenLogic.MuteVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.overlay.screenLogic.OverlayVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.repair.screenLogic.RepairVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.replace_audio.screenLogic.ReplaceAudioVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.resize.screenLogic.ResizeVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.reverse.screenLogic.ReverseVideoToolComponent
@@ -349,6 +353,7 @@ internal class ChildProvider @Inject constructor(
     private val extractAudioVideoToolComponentFactory: ExtractAudioVideoToolComponent.Factory,
     private val replaceAudioVideoToolComponentFactory: ReplaceAudioVideoToolComponent.Factory,
     private val watermarkVideoToolComponentFactory: WatermarkVideoToolComponent.Factory,
+    private val repairVideoToolComponentFactory: RepairVideoToolComponent.Factory,
     private val metadataVideoToolComponentFactory: MetadataVideoToolComponent.Factory,
     private val imagesVideoToolComponentFactory: ImagesVideoToolComponent.Factory,
     private val contactSheetVideoToolComponentFactory: ContactSheetVideoToolComponent.Factory,
@@ -367,6 +372,7 @@ internal class ChildProvider @Inject constructor(
     private val volumeVideoToolComponentFactory: VolumeVideoToolComponent.Factory,
     private val audioToVideoToolComponentFactory: AudioToVideoToolComponent.Factory,
     private val overlayVideoToolComponentFactory: OverlayVideoToolComponent.Factory,
+    private val dualCropVideoToolComponentFactory: DualCropVideoToolComponent.Factory,
     private val collageVideoToolComponentFactory: CollageVideoToolComponent.Factory,
     private val motionPhotoVideoToolComponentFactory: MotionPhotoVideoToolComponent.Factory,
     private val freezeVideoToolComponentFactory: FreezeVideoToolComponent.Factory,
@@ -919,6 +925,15 @@ internal class ChildProvider @Inject constructor(
             )
         )
 
+        is Screen.VideoTools.Repair -> RepairVideoTool(
+            repairVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
         is Screen.VideoTools.Metadata -> MetadataVideoTool(
             metadataVideoToolComponentFactory(
                 screen = config,
@@ -1074,6 +1089,15 @@ internal class ChildProvider @Inject constructor(
 
         is Screen.VideoTools.Overlay -> OverlayVideoTool(
             overlayVideoToolComponentFactory(
+                screen = config,
+                componentContext = componentContext,
+                onGoBack = ::navigateBack,
+                onNavigate = ::replaceTo
+            )
+        )
+
+        is Screen.VideoTools.DualCrop -> DualCropVideoTool(
+            dualCropVideoToolComponentFactory(
                 screen = config,
                 componentContext = componentContext,
                 onGoBack = ::navigateBack,

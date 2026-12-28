@@ -10996,4 +10996,17 @@
     <string name="app_icon_treasure">كنز</string>
     <string name="app_icon_dino">ديناصور</string>
     <string name="app_icon_popcorn">فشار</string>
+    <string name="video_dual_crop">اقتصاص مزدوج</string>
+    <string name="video_dual_crop_sub">ضع منطقتين من الفيديو نفسه إحداهما فوق الأخرى في إطار عمودي بنسبة 9:16</string>
+    <string name="video_top_height">ارتفاع القسم العلوي</string>
+    <string name="help_tip_video_dual_crop_step_1">حدّد المنطقتين العلوية والسفلية بالتتابع. حرّك كل إطار وغيّر حجمه.</string>
+    <string name="help_tip_video_dual_crop_step_2">اضبط ارتفاع القسم العلوي وبدّل موضعي المنطقتين عند الحاجة، ثم راجع المعاينة.</string>
+    <string name="video_repair">إصلاح الفيديو</string>
+    <string name="video_repair_sub">استعادة الأجزاء القابلة للتشغيل من ملف MP4 أو MOV تالف</string>
+    <string name="video_repair_reference">الفيديو المرجعي</string>
+    <string name="video_repair_reference_sub">اختر فيديو سليمًا مسجّلًا بالكاميرا نفسها وبالإعدادات نفسها</string>
+    <string name="video_repair_failed">تعذّرت استعادة الفيديو. جرّب فيديو مرجعيًا آخر.</string>
+    <string name="video_repair_partial">قد تفقد بعض الإطارات أو جزءًا من الصوت. تحقّق من التشغيل والتزامن قبل الحفظ.</string>
+    <string name="help_tip_video_repair_step_1">حدد التسجيل التالف. سيحاول التطبيق استعادته تلقائيًا.</string>
+    <string name="help_tip_video_repair_step_2">إذا لم تظهر نتيجة أو لم يعمل الفيديو بشكل صحيح، فاختر فيديو سليمًا مسجّلًا بالكاميرا نفسها وبالإعدادات نفسها. احفظ النسخة المستعادة بعد التحقق منها.</string>
 </resources>

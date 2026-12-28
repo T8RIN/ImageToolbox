@@ -10990,4 +10990,17 @@
     <string name="app_icon_treasure">গুপ্তধন</string>
     <string name="app_icon_dino">ডাইনোসর</string>
     <string name="app_icon_popcorn">পপকর্ন</string>
+    <string name="video_dual_crop">দ্বৈত ক্রপ</string>
+    <string name="video_dual_crop_sub">একই ভিডিওর দুটি অংশ একটি উল্লম্ব 9:16 ফ্রেমে ওপর-নিচে সাজান</string>
+    <string name="video_top_height">ওপরের অংশের উচ্চতা</string>
+    <string name="help_tip_video_dual_crop_step_1">ওপরের ও নিচের অংশ দুটি একে একে বেছে নিন। প্রতিটি ফ্রেম সরান এবং তার আকার বদলান।</string>
+    <string name="help_tip_video_dual_crop_step_2">ওপরের অংশের উচ্চতা ঠিক করুন, প্রয়োজনে অংশ দুটির স্থান অদলবদল করুন এবং প্রিভিউ দেখুন।</string>
+    <string name="video_repair">ভিডিও মেরামত</string>
+    <string name="video_repair_sub">ক্ষতিগ্রস্ত MP4 বা MOV ফাইল থেকে ভিডিওর চালানো যায় এমন অংশ উদ্ধার করুন</string>
+    <string name="video_repair_reference">রেফারেন্স ভিডিও</string>
+    <string name="video_repair_reference_sub">একই ক্যামেরা ও একই সেটিংসে রেকর্ড করা সচল ভিডিও বেছে নিন</string>
+    <string name="video_repair_failed">ভিডিওটি পুনরুদ্ধার করা যায়নি। অন্য একটি রেফারেন্স ভিডিও দিয়ে চেষ্টা করুন।</string>
+    <string name="video_repair_partial">কিছু ফ্রেম বা অডিওর কিছু অংশ অনুপস্থিত থাকতে পারে। সংরক্ষণের আগে ভিডিও চালিয়ে ছবি ও শব্দের সময় মিলছে কি না দেখুন।</string>
+    <string name="help_tip_video_repair_step_1">ক্ষতিগ্রস্ত রেকর্ডিং বেছে নিন। অ্যাপটি স্বয়ংক্রিয়ভাবে তা পুনরুদ্ধারের চেষ্টা করবে।</string>
+    <string name="help_tip_video_repair_step_2">ভিডিওটি ফিরে না পেলে বা ঠিকমতো না চললে একই ক্যামেরা ও একই সেটিংসে রেকর্ড করা সচল ভিডিও বেছে নিন। পুনরুদ্ধার করা কপিটি যাচাই করে সংরক্ষণ করুন।</string>
 </resources>

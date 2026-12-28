@@ -10992,4 +10992,17 @@
     <string name="app_icon_treasure">खज़ाना</string>
     <string name="app_icon_dino">डायनासोर</string>
     <string name="app_icon_popcorn">पॉपकॉर्न</string>
+    <string name="video_dual_crop">दोहरा क्रॉप</string>
+    <string name="video_dual_crop_sub">एक ही वीडियो के दो हिस्सों को 9:16 के वर्टिकल फ़्रेम में एक के नीचे एक रखें</string>
+    <string name="video_top_height">ऊपरी हिस्से की ऊँचाई</string>
+    <string name="help_tip_video_dual_crop_step_1">ऊपर और नीचे के क्षेत्रों को बारी-बारी से चुनें। प्रत्येक फ़्रेम को स्थानांतरित करें और उसका आकार बदलें।</string>
+    <string name="help_tip_video_dual_crop_step_2">ऊपरी हिस्से की ऊँचाई तय करें, ज़रूरत हो तो दोनों हिस्सों की जगह बदलें और प्रीव्यू देखें।</string>
+    <string name="video_repair">वीडियो की मरम्मत</string>
+    <string name="video_repair_sub">क्षतिग्रस्त MP4 या MOV फ़ाइल से चलाने योग्य फ़ुटेज पुनर्प्राप्त करें</string>
+    <string name="video_repair_reference">संदर्भ वीडियो</string>
+    <string name="video_repair_reference_sub">उसी कैमरे और उन्हीं सेटिंग्स से रिकॉर्ड किया गया ऐसा वीडियो चुनें जो ठीक से चलता हो</string>
+    <string name="video_repair_failed">वीडियो रिकवर नहीं हो सका। कोई दूसरा संदर्भ वीडियो आज़माएँ।</string>
+    <string name="video_repair_partial">कुछ फ़्रेम या ऑडियो के हिस्से गायब हो सकते हैं। सेव करने से पहले वीडियो चलाकर जाँचें कि आवाज़ और तस्वीर का तालमेल सही है।</string>
+    <string name="help_tip_video_repair_step_1">क्षतिग्रस्त रिकॉर्डिंग चुनें। ऐप इसे अपने आप रिकवर करने की कोशिश करेगा।</string>
+    <string name="help_tip_video_repair_step_2">अगर वीडियो रिकवर नहीं होता या ठीक से नहीं चलता, तो उसी कैमरे और उन्हीं सेटिंग्स से रिकॉर्ड किया गया कोई सही वीडियो चुनें। रिकवर की गई कॉपी जाँचने के बाद सेव करें।</string>
 </resources>

@@ -10992,4 +10992,17 @@
     <string name="app_icon_treasure">புதையல்</string>
     <string name="app_icon_dino">டைனோசர்</string>
     <string name="app_icon_popcorn">பாப்கார்ன்</string>
+    <string name="video_dual_crop">இரட்டைச் செதுக்கல்</string>
+    <string name="video_dual_crop_sub">ஒரே வீடியோவின் இரண்டு பகுதிகளைச் செங்குத்தான 9:16 சட்டகத்தில் ஒன்றன்கீழ் ஒன்றாக வைக்கவும்</string>
+    <string name="video_top_height">மேல் பகுதியின் உயரம்</string>
+    <string name="help_tip_video_dual_crop_step_1">முதலில் மேல் பகுதியையும் பிறகு கீழ் பகுதியையும் தேர்ந்தெடுக்கவும். ஒவ்வொரு தேர்வுப் பெட்டியையும் நகர்த்தி அதன் அளவை மாற்றவும்.</string>
+    <string name="help_tip_video_dual_crop_step_2">மேல் பகுதியின் உயரத்தைச் சரிசெய்யவும். தேவைப்பட்டால் பகுதிகளின் இடங்களை மாற்றி முன்னோட்டத்தைச் சரிபார்க்கவும்.</string>
+    <string name="video_repair">வீடியோவைச் சரிசெய்தல்</string>
+    <string name="video_repair_sub">சேதமடைந்த MP4 அல்லது MOV கோப்பிலிருந்து இயக்கக்கூடிய காட்சிகளை மீட்டெடுக்கவும்</string>
+    <string name="video_repair_reference">மாதிரி வீடியோ</string>
+    <string name="video_repair_reference_sub">அதே கேமராவில் அதே அமைப்புகளுடன் பதிவுசெய்து சரியாக இயங்கும் வீடியோவைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="video_repair_failed">வீடியோவை மீட்டெடுக்க முடியவில்லை. வேறொரு மாதிரி வீடியோவை முயற்சிக்கவும்.</string>
+    <string name="video_repair_partial">சில ஃப்ரேம்கள் அல்லது ஒலி விடுபட்டிருக்கலாம். சேமிப்பதற்கு முன் வீடியோ சரியாக இயங்குகிறதா, ஒலியும் காட்சியும் ஒத்திசைகின்றனவா எனச் சரிபார்க்கவும்.</string>
+    <string name="help_tip_video_repair_step_1">சேதமடைந்த பதிவைத் தேர்ந்தெடுக்கவும். பயன்பாடு தானாகவே அதை மீட்டெடுக்க முயற்சிக்கும்.</string>
+    <string name="help_tip_video_repair_step_2">வீடியோ மீட்கப்படவில்லை அல்லது சரியாக இயங்கவில்லை என்றால், அதே கேமராவில் அதே அமைப்புகளுடன் பதிவுசெய்து சரியாக இயங்கும் வீடியோவைத் தேர்ந்தெடுக்கவும். மீட்டெடுத்த நகலைச் சரிபார்த்த பிறகு சேமிக்கவும்.</string>
 </resources>

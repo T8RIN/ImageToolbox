@@ -10991,4 +10991,17 @@
     <string name="app_icon_treasure">Tesoro</string>
     <string name="app_icon_dino">Dinosaurio</string>
     <string name="app_icon_popcorn">Palomitas</string>
+    <string name="video_dual_crop">Recorte doble</string>
+    <string name="video_dual_crop_sub">Colocar dos zonas del mismo vídeo una encima de la otra en un encuadre vertical de 9:16</string>
+    <string name="video_top_height">Altura de la sección superior</string>
+    <string name="help_tip_video_dual_crop_step_1">Seleccione primero la zona superior y después la inferior. Ajuste la posición y el tamaño de cada marco.</string>
+    <string name="help_tip_video_dual_crop_step_2">Ajuste la altura de la sección superior, intercambie las áreas si es necesario y verifique la vista previa.</string>
+    <string name="video_repair">Reparación de vídeo</string>
+    <string name="video_repair_sub">Recuperar los fragmentos que se puedan reproducir de un archivo MP4 o MOV dañado</string>
+    <string name="video_repair_reference">Vídeo de referencia</string>
+    <string name="video_repair_reference_sub">Elija un vídeo en buen estado grabado con la misma cámara y los mismos ajustes</string>
+    <string name="video_repair_failed">No se pudo recuperar el vídeo. Pruebe con otro vídeo de referencia.</string>
+    <string name="video_repair_partial">Es posible que falten fotogramas o parte del audio. Compruebe la reproducción y la sincronización antes de guardar.</string>
+    <string name="help_tip_video_repair_step_1">Seleccione la grabación dañada. La aplicación intentará recuperarla automáticamente.</string>
+    <string name="help_tip_video_repair_step_2">Si el vídeo no se recupera o se reproduce mal, elija un vídeo en buen estado grabado con la misma cámara y los mismos ajustes. Compruebe la copia recuperada y guárdela.</string>
 </resources>

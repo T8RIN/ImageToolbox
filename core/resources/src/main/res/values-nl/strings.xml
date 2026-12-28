@@ -10990,4 +10990,17 @@
     <string name="app_icon_treasure">Schat</string>
     <string name="app_icon_dino">Dino</string>
     <string name="app_icon_popcorn">Popcorn</string>
+    <string name="video_dual_crop">Dubbele uitsnede</string>
+    <string name="video_dual_crop_sub">Plaats twee delen van dezelfde video boven elkaar in een verticaal 9:16-frame</string>
+    <string name="video_top_height">Hoogte van het bovenste deel</string>
+    <string name="help_tip_video_dual_crop_step_1">Selecteer eerst het bovenste en dan het onderste gebied. Verplaats elk kader en pas de grootte aan.</string>
+    <string name="help_tip_video_dual_crop_step_2">Pas de hoogte van het bovenste deel aan, wissel de gebieden zo nodig om en bekijk het voorbeeld.</string>
+    <string name="video_repair">Videoreparatie</string>
+    <string name="video_repair_sub">Herstel afspeelbare beelden van een beschadigd MP4- of MOV-bestand</string>
+    <string name="video_repair_reference">Referentievideo</string>
+    <string name="video_repair_reference_sub">Kies een werkende video die met dezelfde camera en instellingen is opgenomen</string>
+    <string name="video_repair_failed">Kan de video niet herstellen. Probeer een andere referentievideo.</string>
+    <string name="video_repair_partial">Sommige frames of audio ontbreken mogelijk. Controleer het afspelen en de timing voordat u opslaat.</string>
+    <string name="help_tip_video_repair_step_1">Selecteer de beschadigde opname. De app probeert deze automatisch te herstellen.</string>
+    <string name="help_tip_video_repair_step_2">Als het resultaat ontbreekt of niet goed wordt afgespeeld, selecteert u een werkende video van dezelfde camera met dezelfde instellingen. Sla de herstelde kopie op nadat u deze hebt gecontroleerd.</string>
 </resources>

@@ -10989,4 +10989,17 @@
     <string name="app_icon_treasure">宝藏</string>
     <string name="app_icon_dino">恐龙</string>
     <string name="app_icon_popcorn">爆米花</string>
+    <string name="video_dual_crop">双区域裁剪</string>
+    <string name="video_dual_crop_sub">将同一视频的两个区域上下排列在 9:16 竖屏画面中</string>
+    <string name="video_top_height">上半部分高度</string>
+    <string name="help_tip_video_dual_crop_step_1">依次选择上方和下方的区域。分别移动两个选框并调整大小。</string>
+    <string name="help_tip_video_dual_crop_step_2">调整上半部分的高度，根据需要对调两个区域的位置，然后查看预览。</string>
+    <string name="video_repair">视频修复</string>
+    <string name="video_repair_sub">从损坏的 MP4 或 MOV 文件中恢复可播放的素材</string>
+    <string name="video_repair_reference">参考视频</string>
+    <string name="video_repair_reference_sub">选择使用同一台相机和相同设置录制且能正常播放的视频</string>
+    <string name="video_repair_failed">无法恢复视频。请尝试其他参考视频。</string>
+    <string name="video_repair_partial">部分画面或音频可能缺失。保存前请检查播放是否正常、音画是否同步。</string>
+    <string name="help_tip_video_repair_step_1">选择损坏的视频，应用会尝试自动恢复。</string>
+    <string name="help_tip_video_repair_step_2">如果无法恢复视频或播放异常，请选择使用同一台相机和相同设置录制且能正常播放的视频。检查恢复后的副本，然后保存。</string>
 </resources>

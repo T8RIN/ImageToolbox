@@ -42,6 +42,12 @@ internal interface VideoManager<Image, Preview, Output> {
 
     suspend fun motionVideo(uri: String): Pair<Output, MotionPhotoInfo>
 
+    suspend fun repair(
+        uri: String,
+        reference: String?,
+        onProgress: (Float) -> Unit
+    ): Pair<Output, VideoInfo>
+
     suspend fun cameraPath(uri: String, onProgress: (Float) -> Unit): CameraPath
 
     suspend fun prepareForEditing(uri: String, info: VideoInfo, params: VideoParams): Output?

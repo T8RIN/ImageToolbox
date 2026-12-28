@@ -10994,4 +10994,17 @@
     <string name="app_icon_treasure">Poklad</string>
     <string name="app_icon_dino">Dinosaurus</string>
     <string name="app_icon_popcorn">Popcorn</string>
+    <string name="video_dual_crop">Dvojité orezanie</string>
+    <string name="video_dual_crop_sub">Umiestnite dve oblasti toho istého videa nad seba do zvislého záberu s pomerom strán 9:16</string>
+    <string name="video_top_height">Výška hornej časti</string>
+    <string name="help_tip_video_dual_crop_step_1">Postupne vyberte hornú a spodnú oblasť. Upravte polohu a veľkosť každého rámčeka.</string>
+    <string name="help_tip_video_dual_crop_step_2">Upravte výšku hornej časti, v prípade potreby vymeňte oblasti a skontrolujte náhľad.</string>
+    <string name="video_repair">Oprava videa</string>
+    <string name="video_repair_sub">Obnovte prehrávateľný záznam z poškodeného súboru MP4 alebo MOV</string>
+    <string name="video_repair_reference">Referenčné video</string>
+    <string name="video_repair_reference_sub">Vyberte funkčné video nahrané rovnakou kamerou s rovnakými nastaveniami</string>
+    <string name="video_repair_failed">Video sa nepodarilo obnoviť. Skúste iné referenčné video.</string>
+    <string name="video_repair_partial">Niektoré snímky alebo zvuk môžu chýbať. Pred uložením skontrolujte prehrávanie a načasovanie.</string>
+    <string name="help_tip_video_repair_step_1">Vyberte poškodenú nahrávku. Aplikácia sa ju pokúsi automaticky obnoviť.</string>
+    <string name="help_tip_video_repair_step_2">Ak sa video nepodarí obnoviť alebo sa prehráva nesprávne, vyberte funkčné video nahrané rovnakou kamerou s rovnakými nastaveniami. Po kontrole obnovenú kópiu uložte.</string>
 </resources>

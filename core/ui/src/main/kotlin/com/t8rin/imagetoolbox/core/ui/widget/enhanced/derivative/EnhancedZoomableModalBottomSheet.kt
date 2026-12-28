@@ -75,11 +75,12 @@ fun EnhancedZoomableModalBottomSheet(
     },
     title: @Composable RowScope.() -> Unit,
     selectable: Boolean = false,
+    zoomEnabled: Boolean = true,
     content: @Composable BoxScope.() -> Unit
 ) {
     EnhancedModalBottomSheet(
         sheetContent = {
-            val currentZoomState = zoomState ?: rememberZoomState()
+            val currentZoomState = if (zoomEnabled) zoomState ?: rememberZoomState() else null
 
             Column(
                 modifier = Modifier
@@ -97,9 +98,12 @@ fun EnhancedZoomableModalBottomSheet(
                                 .clip(ShapeDefaults.extraSmall)
                                 .transparencyChecker()
                                 .clipToBounds()
-                                .zoomable(
-                                    zoomState = currentZoomState,
-                                    transformContent = !selectable
+                                .then(
+                                    if (currentZoomState == null) Modifier
+                                    else Modifier.zoomable(
+                                        zoomState = currentZoomState,
+                                        transformContent = !selectable
+                                    )
                                 ),
                             contentAlignment = Alignment.Center,
                             content = content
@@ -110,10 +114,12 @@ fun EnhancedZoomableModalBottomSheet(
                     } else {
                         zoomableContent()
                     }
-                    ZoomBadge(
-                        zoomLevel = currentZoomState.scale,
-                        modifier = Modifier.align(Alignment.TopStart)
-                    )
+                    if (currentZoomState != null) {
+                        ZoomBadge(
+                            zoomLevel = currentZoomState.scale,
+                            modifier = Modifier.align(Alignment.TopStart)
+                        )
+                    }
                 }
                 Row(
                     modifier = Modifier.padding(8.dp),

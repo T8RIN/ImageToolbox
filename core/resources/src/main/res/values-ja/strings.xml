@@ -10989,4 +10989,17 @@
     <string name="app_icon_treasure">宝箱</string>
     <string name="app_icon_dino">恐竜</string>
     <string name="app_icon_popcorn">ポップコーン</string>
+    <string name="video_dual_crop">デュアルクロップ</string>
+    <string name="video_dual_crop_sub">同じ動画の2か所を切り抜き、縦長の9:16の画面に上下に並べます</string>
+    <string name="video_top_height">上段の高さ</string>
+    <string name="help_tip_video_dual_crop_step_1">上段と下段の範囲を順に選択し、それぞれの枠の位置と大きさを調整します。</string>
+    <string name="help_tip_video_dual_crop_step_2">上段の高さを調整し、必要に応じて上下を入れ替えて、プレビューを確認します。</string>
+    <string name="video_repair">動画の修復</string>
+    <string name="video_repair_sub">破損したMP4またはMOVファイルから再生可能な映像を復元します</string>
+    <string name="video_repair_reference">参照用の動画</string>
+    <string name="video_repair_reference_sub">同じカメラと設定で撮影した、正常に再生できる動画を選択してください</string>
+    <string name="video_repair_failed">動画を復元できませんでした。別の参照用の動画をお試しください。</string>
+    <string name="video_repair_partial">一部のフレームや音声が欠けている場合があります。保存前に再生し、映像と音声のずれがないか確認してください。</string>
+    <string name="help_tip_video_repair_step_1">破損した動画を選択します。アプリが自動的に復元を試みます。</string>
+    <string name="help_tip_video_repair_step_2">復元できない場合や正しく再生できない場合は、同じカメラと設定で撮影した正常な動画を選んでください。復元したコピーを確認してから保存します。</string>
 </resources>

@@ -11039,4 +11039,17 @@
     <string name="app_icon_treasure">Treasure</string>
     <string name="app_icon_dino">Dino</string>
     <string name="app_icon_popcorn">Popcorn</string>
+    <string name="video_dual_crop">Dual Crop</string>
+    <string name="video_dual_crop_sub">Stack two areas of the same video in a vertical 9:16 frame</string>
+    <string name="video_top_height">Top section height</string>
+    <string name="help_tip_video_dual_crop_step_1">Select the top and bottom areas in turn. Move and resize each frame.</string>
+    <string name="help_tip_video_dual_crop_step_2">Adjust the height of the top section, swap the areas if needed and check the preview.</string>
+    <string name="video_repair">Video Repair</string>
+    <string name="video_repair_sub">Recover playable footage from a damaged MP4 or MOV file</string>
+    <string name="video_repair_reference">Reference video</string>
+    <string name="video_repair_reference_sub">Choose a working video recorded with the same camera and settings</string>
+    <string name="video_repair_failed">Could not recover the video. Try another reference video.</string>
+    <string name="video_repair_partial">Some frames or audio may be missing. Check playback and timing before saving.</string>
+    <string name="help_tip_video_repair_step_1">Select the damaged recording. The app will try to recover it automatically.</string>
+    <string name="help_tip_video_repair_step_2">If the result is missing or plays incorrectly, select a working video from the same camera with the same settings. Save the recovered copy after checking it.</string>
 </resources>

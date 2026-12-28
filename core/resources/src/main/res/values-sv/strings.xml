@@ -10991,4 +10991,17 @@
     <string name="app_icon_treasure">Skatt</string>
     <string name="app_icon_dino">Dinosaurie</string>
     <string name="app_icon_popcorn">Popcorn</string>
+    <string name="video_dual_crop">Dubbel beskärning</string>
+    <string name="video_dual_crop_sub">Stapla två områden av samma video i en vertikal 9:16-bildruta</string>
+    <string name="video_top_height">Höjd på den övre delen</string>
+    <string name="help_tip_video_dual_crop_step_1">Välj först det övre och sedan det nedre området. Flytta varje ram och ändra storleken.</string>
+    <string name="help_tip_video_dual_crop_step_2">Justera höjden på den övre delen, låt områdena byta plats om det behövs och kontrollera förhandsgranskningen.</string>
+    <string name="video_repair">Videoreparation</string>
+    <string name="video_repair_sub">Återställ spelbart videomaterial från en skadad MP4- eller MOV-fil</string>
+    <string name="video_repair_reference">Referensvideo</string>
+    <string name="video_repair_reference_sub">Välj en fungerande video inspelad med samma kamera och inställningar</string>
+    <string name="video_repair_failed">Det gick inte att återställa videon. Prova en annan referensvideo.</string>
+    <string name="video_repair_partial">Vissa bildrutor eller ljud kan saknas. Kontrollera uppspelningen och synkroniseringen innan du sparar.</string>
+    <string name="help_tip_video_repair_step_1">Välj den skadade inspelningen. Appen kommer att försöka återställa den automatiskt.</string>
+    <string name="help_tip_video_repair_step_2">Om resultatet saknas eller spelas upp felaktigt, välj en fungerande video från samma kamera med samma inställningar. Spara den återställda kopian efter att ha kontrollerat den.</string>
 </resources>

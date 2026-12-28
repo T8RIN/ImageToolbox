@@ -126,6 +126,8 @@ fun Screen.searchText(resolveString: (Int) -> String): String {
             R.string.video_transition_duration
         )
 
+        is Screen.VideoTools.DualCrop -> listOf(R.string.video_top_height)
+        is Screen.VideoTools.Repair -> listOf(R.string.video_repair_reference)
         is Screen.VideoTools.Overlay -> listOf(R.string.video_sticker)
         is Screen.VideoTools.Visualizer -> listOf(
             R.string.waveform,
@@ -260,6 +262,7 @@ private fun Screen.searchKeywordsRes(): Int? = when (this) {
     is Screen.VideoTools.ExtractAudio,
     is Screen.VideoTools.ReplaceAudio,
     is Screen.VideoTools.Watermark,
+    is Screen.VideoTools.Repair,
     is Screen.VideoTools.Metadata,
     is Screen.VideoTools.Images,
     is Screen.VideoTools.ContactSheet,
@@ -278,6 +281,7 @@ private fun Screen.searchKeywordsRes(): Int? = when (this) {
     is Screen.VideoTools.Volume,
     is Screen.VideoTools.AudioToVideo,
     is Screen.VideoTools.Overlay,
+    is Screen.VideoTools.DualCrop,
     is Screen.VideoTools.Collage,
     is Screen.VideoTools.MotionPhoto,
     is Screen.VideoTools.Freeze,

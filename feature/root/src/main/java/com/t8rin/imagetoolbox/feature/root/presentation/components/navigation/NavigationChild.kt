@@ -232,6 +232,8 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.convert.ConvertVi
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.convert.screenLogic.ConvertVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.crop.CropVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.crop.screenLogic.CropVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.dual_crop.DualCropVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.dual_crop.screenLogic.DualCropVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_audio.ExtractAudioVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_audio.screenLogic.ExtractAudioVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.extract_subtitles.ExtractSubtitlesVideoToolContent
@@ -260,6 +262,8 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.mute.MuteVideoToo
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.mute.screenLogic.MuteVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.overlay.OverlayVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.overlay.screenLogic.OverlayVideoToolComponent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.repair.RepairVideoToolContent
+import com.t8rin.imagetoolbox.feature.video_tools.presentation.repair.screenLogic.RepairVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.replace_audio.ReplaceAudioVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.replace_audio.screenLogic.ReplaceAudioVideoToolComponent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.resize.ResizeVideoToolContent
@@ -880,6 +884,13 @@ internal sealed interface NavigationChild {
         override fun Content() = WatermarkVideoToolContent(component)
     }
 
+    class RepairVideoTool(
+        component: RepairVideoToolComponent
+    ) : VideoTool<RepairVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = RepairVideoToolContent(component)
+    }
+
     class MetadataVideoTool(
         component: MetadataVideoToolComponent
     ) : VideoTool<MetadataVideoToolComponent>(component) {
@@ -1004,6 +1015,13 @@ internal sealed interface NavigationChild {
     ) : VideoTool<OverlayVideoToolComponent>(component) {
         @Composable
         override fun Content() = OverlayVideoToolContent(component)
+    }
+
+    class DualCropVideoTool(
+        component: DualCropVideoToolComponent
+    ) : VideoTool<DualCropVideoToolComponent>(component) {
+        @Composable
+        override fun Content() = DualCropVideoToolContent(component)
     }
 
     class CollageVideoTool(

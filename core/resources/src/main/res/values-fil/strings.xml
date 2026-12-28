@@ -10992,4 +10992,17 @@
     <string name="app_icon_treasure">Kayamanan</string>
     <string name="app_icon_dino">Dinosauro</string>
     <string name="app_icon_popcorn">Popcorn</string>
+    <string name="video_dual_crop">Dobleng pag-crop</string>
+    <string name="video_dual_crop_sub">Pagpatungin ang dalawang bahagi ng iisang video sa patayong 9:16 na frame</string>
+    <string name="video_top_height">Taas ng bahaging nasa itaas</string>
+    <string name="help_tip_video_dual_crop_step_1">Piliin nang paisa-isa ang bahagi sa itaas at sa ibaba. Ilipat at baguhin ang laki ng bawat frame.</string>
+    <string name="help_tip_video_dual_crop_step_2">Ayusin ang taas ng bahaging nasa itaas, pagpalitin ang dalawang bahagi kung kailangan at tingnan ang preview.</string>
+    <string name="video_repair">Pag-aayos ng Video</string>
+    <string name="video_repair_sub">I-recover ang nape-play na footage mula sa isang nasirang MP4 o MOV file</string>
+    <string name="video_repair_reference">Video na sanggunian</string>
+    <string name="video_repair_reference_sub">Pumili ng gumaganang video na na-record gamit ang parehong camera at mga setting</string>
+    <string name="video_repair_failed">Hindi ma-recover ang video. Subukan ang ibang video na sanggunian.</string>
+    <string name="video_repair_partial">Maaaring nawawala ang ilang frame o audio. Suriin ang pag-playback at timing bago i-save.</string>
+    <string name="help_tip_video_repair_step_1">Piliin ang nasirang recording. Susubukan ng app na i-recover ito nang awtomatiko.</string>
+    <string name="help_tip_video_repair_step_2">Kung walang lumabas na resulta o hindi maayos ang pag-play, pumili ng gumaganang video na na-record gamit ang parehong camera at mga setting. Suriin ang na-recover na kopya bago ito i-save.</string>
 </resources>

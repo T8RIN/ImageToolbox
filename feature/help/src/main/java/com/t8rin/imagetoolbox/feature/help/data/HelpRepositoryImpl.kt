@@ -6483,6 +6483,13 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             R.string.help_tip_video_watermark_step_2
         )
         video(
+            "repair",
+            Screen.VideoTools.Repair(),
+            R.string.video_repair_sub,
+            R.string.help_tip_video_repair_step_1,
+            R.string.help_tip_video_repair_step_2
+        )
+        video(
             "metadata",
             Screen.VideoTools.Metadata(),
             R.string.help_tip_video_metadata_description,
@@ -6619,6 +6626,13 @@ internal class HelpRepositoryImpl @Inject constructor() : HelpRepository {
             R.string.help_tip_video_overlay_step_1,
             R.string.help_tip_video_overlay_step_2,
             R.string.help_tip_video_overlay_step_3
+        )
+        video(
+            "dual-crop",
+            Screen.VideoTools.DualCrop(),
+            R.string.video_dual_crop_sub,
+            R.string.help_tip_video_dual_crop_step_1,
+            R.string.help_tip_video_dual_crop_step_2
         )
         video(
             "collage",

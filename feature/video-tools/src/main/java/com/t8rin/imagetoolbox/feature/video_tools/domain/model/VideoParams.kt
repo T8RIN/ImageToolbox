@@ -143,6 +143,24 @@ sealed class VideoParams(
         val aspectRatio: DomainAspectRatio = DomainAspectRatio.Free
     ) : VideoParams()
 
+    data class DualCrop(
+        val top: Crop? = null,
+        val bottom: Crop? = null,
+        val topHeight: Int = 50
+    ) : VideoParams(useComposition = true) {
+        override val hdr get() = Hdr.ConvertToSdr
+        override val compositionKey get() = Unit
+
+        internal fun swapped(info: VideoInfo): DualCrop {
+            val [upper, lower] = crops(info)
+            return copy(
+                top = lower,
+                bottom = upper,
+                topHeight = 100 - topHeight
+            )
+        }
+    }
+
     data class MotionPhotoCreator(
         val cover: String? = null,
         val positionMs: Long = 0
@@ -512,6 +530,10 @@ sealed class VideoParams(
     ) : VideoParams(useComposition = true) {
         override val usesPlaybackPosition get() = true
         override val compositionKey get() = params
+    }
+
+    data object Repair : VideoParams() {
+        override val hdr get() = Hdr.Original
     }
 
     data class Metadata(

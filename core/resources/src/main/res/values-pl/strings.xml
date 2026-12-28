@@ -10992,4 +10992,17 @@
     <string name="app_icon_treasure">Skarb</string>
     <string name="app_icon_dino">Dinozaur</string>
     <string name="app_icon_popcorn">Popcorn</string>
+    <string name="video_dual_crop">Podwójne kadrowanie</string>
+    <string name="video_dual_crop_sub">Ułóż dwa obszary tego samego filmu jeden nad drugim w pionowym kadrze 9:16</string>
+    <string name="video_top_height">Wysokość górnej części</string>
+    <string name="help_tip_video_dual_crop_step_1">Wybierz kolejno górny i dolny obszar. Przesuń każdą ramkę i dostosuj jej rozmiar.</string>
+    <string name="help_tip_video_dual_crop_step_2">Dostosuj wysokość górnej części, w razie potrzeby zamień obszary miejscami i sprawdź podgląd.</string>
+    <string name="video_repair">Naprawa wideo</string>
+    <string name="video_repair_sub">Odzyskaj odtwarzalny materiał z uszkodzonego pliku MP4 lub MOV</string>
+    <string name="video_repair_reference">Film referencyjny</string>
+    <string name="video_repair_reference_sub">Wybierz sprawny film nagrany tą samą kamerą z tymi samymi ustawieniami</string>
+    <string name="video_repair_failed">Nie udało się odzyskać filmu. Wypróbuj inny film referencyjny.</string>
+    <string name="video_repair_partial">Może brakować niektórych klatek lub dźwięku. Przed zapisaniem sprawdź odtwarzanie i synchronizację.</string>
+    <string name="help_tip_video_repair_step_1">Wybierz uszkodzone nagranie. Aplikacja spróbuje je odzyskać automatycznie.</string>
+    <string name="help_tip_video_repair_step_2">Jeśli nie udało się odzyskać filmu lub odtwarza się on nieprawidłowo, wybierz sprawny film nagrany tą samą kamerą z tymi samymi ustawieniami. Po sprawdzeniu zapisz odzyskaną kopię.</string>
 </resources>

@@ -10991,4 +10991,17 @@
     <string name="app_icon_treasure">Kincs</string>
     <string name="app_icon_dino">Dinó</string>
     <string name="app_icon_popcorn">Pattogatott kukorica</string>
+    <string name="video_dual_crop">Kettős körbevágás</string>
+    <string name="video_dual_crop_sub">Egy videó két részletének elhelyezése egymás alatt egy álló, 9:16 arányú keretben</string>
+    <string name="video_top_height">Felső rész magassága</string>
+    <string name="help_tip_video_dual_crop_step_1">Jelölje ki egymás után a felső és az alsó területet. Állítsa be mindkét keret helyét és méretét.</string>
+    <string name="help_tip_video_dual_crop_step_2">Állítsa be a felső rész magasságát, szükség esetén cserélje fel a területeket, majd ellenőrizze az előnézetet.</string>
+    <string name="video_repair">Videó javítása</string>
+    <string name="video_repair_sub">Lejátszható részletek helyreállítása sérült MP4- vagy MOV-fájlból</string>
+    <string name="video_repair_reference">Referenciavideó</string>
+    <string name="video_repair_reference_sub">Válasszon egy ép videót, amelyet ugyanazzal a kamerával és ugyanazokkal a beállításokkal rögzítettek</string>
+    <string name="video_repair_failed">Nem sikerült visszaállítani a videót. Próbáljon ki egy másik referenciavideót.</string>
+    <string name="video_repair_partial">Előfordulhat, hogy néhány képkocka vagy hang hiányzik. Mentés előtt ellenőrizze a lejátszást és az időzítést.</string>
+    <string name="help_tip_video_repair_step_1">Válassza ki a sérült felvételt. Az alkalmazás megpróbálja automatikusan visszaállítani.</string>
+    <string name="help_tip_video_repair_step_2">Ha a videót nem sikerül helyreállítani, vagy hibásan játszható le, válasszon egy ép videót, amelyet ugyanazzal a kamerával és azonos beállításokkal rögzítettek. Az ellenőrzés után mentse a helyreállított másolatot.</string>
 </resources>

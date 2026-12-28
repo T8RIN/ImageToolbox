@@ -10991,4 +10991,17 @@
     <string name="app_icon_treasure">Благо</string>
     <string name="app_icon_dino">Диносаурус</string>
     <string name="app_icon_popcorn">Кокице</string>
+    <string name="video_dual_crop">Двоструко опсецање</string>
+    <string name="video_dual_crop_sub">Поставите две области истог видеа једну изнад друге у усправни кадар 9:16</string>
+    <string name="video_top_height">Висина горњег дела</string>
+    <string name="help_tip_video_dual_crop_step_1">Изаберите редом горњу и доњу област. Прилагодите положај и величину сваког оквира.</string>
+    <string name="help_tip_video_dual_crop_step_2">Подесите висину горњег дела, по потреби замените положаје две области и проверите преглед.</string>
+    <string name="video_repair">Поправка видеа</string>
+    <string name="video_repair_sub">Опоравите снимак који се може репродуковати из оштећене датотеке формата MP4 или MOV</string>
+    <string name="video_repair_reference">Референтни видео</string>
+    <string name="video_repair_reference_sub">Изаберите исправан видео снимљен истом камером са истим подешавањима</string>
+    <string name="video_repair_failed">Није могуће опоравити видео. Пробајте други референтни видео.</string>
+    <string name="video_repair_partial">Неки кадрови или звук можда недостају. Пре чувања проверите репродукцију и синхронизацију.</string>
+    <string name="help_tip_video_repair_step_1">Изаберите оштећени снимак. Апликација ће покушати да га аутоматски опорави.</string>
+    <string name="help_tip_video_repair_step_2">Ако нема резултата или се видео не репродукује исправно, изаберите исправан видео снимљен истом камером са истим подешавањима. Проверите опорављену копију и сачувајте је.</string>
 </resources>

@@ -99,8 +99,11 @@ class HandleDeeplinksTest {
             .putParcelableArrayListExtra(Intent.EXTRA_STREAM, videos)
         assertRoute(multiple, uris = videos, extraData = ExtraDataType.Video)
 
-        assertEquals(35, Screen.VideoTools.options.size)
-        assertEquals(32, Screen.VideoTools.options(single).size)
+        assertEquals(37, Screen.VideoTools.options.size)
+        val singleTools = Screen.VideoTools.options(single)
+        assertEquals(34, singleTools.size)
+        assertTrue(Screen.VideoTools.DualCrop(videos.first()) in singleTools)
+        assertTrue(Screen.VideoTools.Repair(videos.first()) in singleTools)
         assertEquals(
             listOf(
                 Screen.VideoTools.Trim(videos.first()),
@@ -108,7 +111,7 @@ class HandleDeeplinksTest {
                 Screen.VideoTools.Filters(single),
                 Screen.VideoTools.Adjust(single)
             ),
-            Screen.VideoTools.options(single).take(4)
+            singleTools.take(4)
         )
 
         val pair = Screen.VideoTools.options(videos)

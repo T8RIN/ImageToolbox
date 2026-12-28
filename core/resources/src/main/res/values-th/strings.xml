@@ -10991,4 +10991,17 @@
     <string name="app_icon_treasure">สมบัติ</string>
     <string name="app_icon_dino">ไดโนเสาร์</string>
     <string name="app_icon_popcorn">ป๊อปคอร์น</string>
+    <string name="video_dual_crop">ครอบตัดคู่</string>
+    <string name="video_dual_crop_sub">วางสองส่วนของวิดีโอเดียวกันเรียงกันบนล่างในกรอบแนวตั้ง 9:16</string>
+    <string name="video_top_height">ความสูงของส่วนบน</string>
+    <string name="help_tip_video_dual_crop_step_1">เลือกพื้นที่ด้านบนแล้วเลือกพื้นที่ด้านล่าง ย้ายและปรับขนาดกรอบที่เลือกแต่ละกรอบ</string>
+    <string name="help_tip_video_dual_crop_step_2">ปรับความสูงของส่วนบน สลับตำแหน่งของทั้งสองส่วนหากจำเป็น แล้วตรวจสอบตัวอย่าง</string>
+    <string name="video_repair">ซ่อมวิดีโอ</string>
+    <string name="video_repair_sub">กู้คืนฟุตเทจที่สามารถเล่นได้จากไฟล์ MP4 หรือ MOV ที่เสียหาย</string>
+    <string name="video_repair_reference">วิดีโออ้างอิง</string>
+    <string name="video_repair_reference_sub">เลือกวิดีโอที่ใช้งานได้ซึ่งบันทึกด้วยกล้องและการตั้งค่าเดียวกัน</string>
+    <string name="video_repair_failed">ไม่สามารถกู้คืนวิดีโอได้ ลองวิดีโออ้างอิงอื่น</string>
+    <string name="video_repair_partial">บางเฟรมหรือเสียงอาจหายไป ตรวจสอบการเล่นและความตรงกันของภาพกับเสียงก่อนบันทึก</string>
+    <string name="help_tip_video_repair_step_1">เลือกวิดีโอที่เสียหาย แอปจะพยายามกู้คืนโดยอัตโนมัติ</string>
+    <string name="help_tip_video_repair_step_2">หากกู้คืนไม่ได้หรือวิดีโอเล่นผิดปกติ ให้เลือกวิดีโอที่เล่นได้ตามปกติซึ่งบันทึกด้วยกล้องตัวเดียวกันและใช้การตั้งค่าเดียวกัน ตรวจสอบสำเนาที่กู้คืนแล้วจึงบันทึก</string>
 </resources>

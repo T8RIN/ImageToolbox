@@ -10991,4 +10991,17 @@
     <string name="app_icon_treasure">Kho báu</string>
     <string name="app_icon_dino">Khủng long</string>
     <string name="app_icon_popcorn">Bỏng ngô</string>
+    <string name="video_dual_crop">Cắt kép</string>
+    <string name="video_dual_crop_sub">Xếp hai vùng của cùng một video theo chiều từ trên xuống dưới trong khung dọc 9:16</string>
+    <string name="video_top_height">Chiều cao phần trên</string>
+    <string name="help_tip_video_dual_crop_step_1">Chọn lần lượt vùng trên và vùng dưới. Di chuyển và thay đổi kích thước từng khung chọn.</string>
+    <string name="help_tip_video_dual_crop_step_2">Điều chỉnh chiều cao phần trên, hoán đổi hai vùng nếu cần và kiểm tra bản xem trước.</string>
+    <string name="video_repair">Sửa video</string>
+    <string name="video_repair_sub">Khôi phục cảnh quay có thể phát được từ tệp MP4 hoặc MOV bị hỏng</string>
+    <string name="video_repair_reference">Video mẫu</string>
+    <string name="video_repair_reference_sub">Chọn một video phát bình thường được quay bằng cùng máy quay với cùng chế độ cài đặt</string>
+    <string name="video_repair_failed">Không thể khôi phục video. Hãy thử một video mẫu khác.</string>
+    <string name="video_repair_partial">Có thể thiếu một số khung hình hoặc âm thanh. Hãy kiểm tra quá trình phát và độ đồng bộ giữa hình ảnh và âm thanh trước khi lưu.</string>
+    <string name="help_tip_video_repair_step_1">Chọn bản ghi bị hỏng. Ứng dụng sẽ cố gắng tự động khôi phục bản ghi.</string>
+    <string name="help_tip_video_repair_step_2">Nếu không khôi phục được video hoặc video phát không đúng, hãy chọn một video phát bình thường được quay bằng cùng máy quay với cùng chế độ cài đặt. Kiểm tra bản sao đã khôi phục rồi lưu lại.</string>
 </resources>

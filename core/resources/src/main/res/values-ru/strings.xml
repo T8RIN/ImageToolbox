@@ -10992,4 +10992,17 @@
     <string name="app_icon_treasure">Сокровища</string>
     <string name="app_icon_dino">Динозавр</string>
     <string name="app_icon_popcorn">Попкорн</string>
+    <string name="video_dual_crop">Двойное кадрирование</string>
+    <string name="video_dual_crop_sub">Расположите две области одного видео друг над другом в вертикальном кадре 9:16</string>
+    <string name="video_top_height">Высота верхней части</string>
+    <string name="help_tip_video_dual_crop_step_1">По очереди выберите верхнюю и нижнюю области. Настройте положение и размер каждой рамки.</string>
+    <string name="help_tip_video_dual_crop_step_2">Отрегулируйте высоту верхней части и при необходимости поменяйте области местами. Проверьте результат в окне предпросмотра.</string>
+    <string name="video_repair">Восстановление видео</string>
+    <string name="video_repair_sub">Восстановите видео из повреждённого файла MP4 или MOV</string>
+    <string name="video_repair_reference">Видео для образца</string>
+    <string name="video_repair_reference_sub">Выберите исправное видео, снятое той же камерой с теми же настройками</string>
+    <string name="video_repair_failed">Не удалось восстановить видео. Попробуйте другой образец.</string>
+    <string name="video_repair_partial">Некоторые кадры или звук могут отсутствовать. Перед сохранением проверьте воспроизведение и синхронизацию звука с видео.</string>
+    <string name="help_tip_video_repair_step_1">Выберите повреждённую запись. Приложение попробует восстановить её автоматически.</string>
+    <string name="help_tip_video_repair_step_2">Если видео не удалось восстановить или оно воспроизводится с ошибками, выберите для образца исправное видео, снятое той же камерой с теми же настройками. Проверьте восстановленную копию и сохраните её.</string>
 </resources>

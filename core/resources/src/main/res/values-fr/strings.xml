@@ -10991,4 +10991,17 @@
     <string name="app_icon_treasure">Trésor</string>
     <string name="app_icon_dino">Dinosaure</string>
     <string name="app_icon_popcorn">Pop-corn</string>
+    <string name="video_dual_crop">Double recadrage</string>
+    <string name="video_dual_crop_sub">Placer deux zones d’une même vidéo l’une au-dessus de l’autre dans un cadre vertical 9:16</string>
+    <string name="video_top_height">Hauteur de la partie supérieure</string>
+    <string name="help_tip_video_dual_crop_step_1">Sélectionnez tour à tour la zone du haut et celle du bas. Déplacez et redimensionnez chaque cadre.</string>
+    <string name="help_tip_video_dual_crop_step_2">Ajustez la hauteur de la partie supérieure, permutez les zones si nécessaire et vérifiez l’aperçu.</string>
+    <string name="video_repair">Réparation vidéo</string>
+    <string name="video_repair_sub">Récupérer les séquences lisibles d’un fichier MP4 ou MOV endommagé</string>
+    <string name="video_repair_reference">Vidéo de référence</string>
+    <string name="video_repair_reference_sub">Choisissez une vidéo en bon état enregistrée avec le même appareil et les mêmes réglages</string>
+    <string name="video_repair_failed">Impossible de récupérer la vidéo. Essayez une autre vidéo de référence.</string>
+    <string name="video_repair_partial">Certaines images ou une partie du son peuvent manquer. Vérifiez la lecture et la synchronisation avant d’enregistrer.</string>
+    <string name="help_tip_video_repair_step_1">Sélectionnez l’enregistrement endommagé. L’application tentera de le récupérer automatiquement.</string>
+    <string name="help_tip_video_repair_step_2">Si la récupération échoue ou si la lecture est incorrecte, sélectionnez une vidéo en bon état enregistrée avec le même appareil et les mêmes réglages. Vérifiez la copie récupérée, puis enregistrez-la.</string>
 </resources>

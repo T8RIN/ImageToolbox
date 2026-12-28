@@ -58,6 +58,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.data.input.imageVideoFrame
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.imageVideoInfoOrNull
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.maxMediaBufferSize
 import com.t8rin.imagetoolbox.feature.video_tools.data.input.videoInfo
+import com.t8rin.imagetoolbox.feature.video_tools.data.repair.repairVideo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.VideoManager
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.CameraPath
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoCapabilities
@@ -120,6 +121,19 @@ internal class AndroidVideoManager @Inject constructor(
         write = { folder ->
             val file = File(folder, "motion.mp4")
             file to uri.toUri().extractMotionVideo(file)
+        }
+    )
+
+    override suspend fun repair(
+        uri: String,
+        reference: String?,
+        onProgress: (Float) -> Unit
+    ) = cacheVideoPreview(
+        dispatcher = ioDispatcher,
+        write = { folder ->
+            val file = File(folder, "repaired.mp4")
+            uri.toUri().repairVideo(reference?.toUri(), file, onProgress)
+            file to inspect(file.toUri().toString(), animation = false)
         }
     )
 
@@ -340,6 +354,16 @@ internal class AndroidVideoManager @Inject constructor(
 
         try {
             when (params) {
+                VideoParams.Repair -> {
+                    input.copyPart(
+                        start = 0,
+                        size = info.sizeBytes,
+                        output = output,
+                        onProgress = onProgress
+                    )
+                    publish(output)
+                }
+
                 is VideoParams.MotionPhotoCreator -> {
                     val cover = params.cover?.toUri()?.let { uri ->
                         val limit = maxMediaBufferSize()

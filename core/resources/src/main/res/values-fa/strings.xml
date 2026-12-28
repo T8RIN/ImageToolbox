@@ -10992,4 +10992,17 @@
     <string name="app_icon_treasure">گنج</string>
     <string name="app_icon_dino">دایناسور</string>
     <string name="app_icon_popcorn">پاپ‌کورن</string>
+    <string name="video_dual_crop">برش دوگانه</string>
+    <string name="video_dual_crop_sub">دو ناحیه از یک ویدیو را در قابی عمودی با نسبت 9:16 زیر هم قرار دهید</string>
+    <string name="video_top_height">ارتفاع بخش بالایی</string>
+    <string name="help_tip_video_dual_crop_step_1">ناحیهٔ بالا و پایین را به‌ترتیب انتخاب کنید. هر کادر را جابه‌جا کنید و اندازه‌اش را تغییر دهید.</string>
+    <string name="help_tip_video_dual_crop_step_2">ارتفاع بخش بالایی را تنظیم کنید، در صورت نیاز جای دو ناحیه را عوض کنید و پیش‌نمایش را بررسی کنید.</string>
+    <string name="video_repair">تعمیر ویدیو</string>
+    <string name="video_repair_sub">بازیابی بخش‌های قابل پخش از فایل MP4 یا MOV آسیب‌دیده</string>
+    <string name="video_repair_reference">ویدیوی مرجع</string>
+    <string name="video_repair_reference_sub">ویدیوی سالمی را که با همان دوربین و همان تنظیمات ضبط شده است انتخاب کنید</string>
+    <string name="video_repair_failed">ویدیو بازیابی نشد. ویدیوی مرجع دیگری را امتحان کنید.</string>
+    <string name="video_repair_partial">ممکن است تعدادی از فریم‌ها یا بخشی از صدا از دست رفته باشد. پیش از ذخیره، پخش و هماهنگی صدا و تصویر را بررسی کنید.</string>
+    <string name="help_tip_video_repair_step_1">ضبط آسیب‌دیده را انتخاب کنید. برنامه سعی می‌کند آن را به‌طور خودکار بازیابی کند.</string>
+    <string name="help_tip_video_repair_step_2">اگر ویدیو بازیابی نشد یا درست پخش نشد، ویدیوی سالمی را انتخاب کنید که با همان دوربین و همان تنظیمات ضبط شده باشد. نسخهٔ بازیابی‌شده را پس از بررسی ذخیره کنید.</string>
 </resources>
