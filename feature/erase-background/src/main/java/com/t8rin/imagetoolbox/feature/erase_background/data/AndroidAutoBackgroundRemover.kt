@@ -64,20 +64,25 @@ internal class AndroidAutoBackgroundRemover @Inject constructor(
     ) {
         appScope.launch {
             runSuspendCatching {
-                val cutout = backendFactory.create(modelType)
-                    .performBackgroundRemove(image)
-                    .getOrThrow()
+                val backend = backendFactory.create(modelType)
+                val cutout = backend.performBackgroundRemove(image).getOrThrow()
+                fun recycleCutout() {
+                    if (cutout !== image && !cutout.isRecycled) cutout.recycle()
+                }
+
                 try {
                     if (refineEdges) {
+                        backend.close()
                         ViTMatte.refine(
                             source = image,
-                            cutout = cutout
+                            cutout = cutout,
+                            onTrimapReady = ::recycleCutout
                         )
                     } else {
                         null
                     } ?: cutout.healAlpha(image)
                 } finally {
-                    if (cutout !== image) cutout.recycle()
+                    recycleCutout()
                 }
             }.onSuccess(onSuccess).onFailure {
                 onFailure(it.makeLog())
@@ -85,9 +90,6 @@ internal class AndroidAutoBackgroundRemover @Inject constructor(
         }
     }
 
-    override fun cleanup() {
-        BgRemover.closeAll()
-        appScope.launch { ViTMatte.close() }
-    }
+    override fun cleanup() = BgRemover.closeAll()
 
 }

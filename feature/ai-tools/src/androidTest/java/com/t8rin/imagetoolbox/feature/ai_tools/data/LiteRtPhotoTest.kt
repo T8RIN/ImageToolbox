@@ -47,6 +47,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -159,7 +160,8 @@ class LiteRtPhotoTest {
         val source = createBitmap(233, 173).apply { eraseColor(Color.RED) }
         val cutout = createBitmap(source.width, source.height)
         try {
-            assertEquals(null, ViTMatte.refine(source, cutout))
+            assertEquals(null, ViTMatte.refine(source, cutout) { cutout.recycle() })
+            assertFalse(cutout.isRecycled)
             val pixels = IntArray(source.width * source.height) { index ->
                 if (index % source.width < 117) Color.RED else Color.TRANSPARENT
             }
@@ -169,12 +171,12 @@ class LiteRtPhotoTest {
             assertEquals(source.height, refined.height)
             assertEquals(Color.RED, refined.getPixel(12, 12))
             assertEquals(0, Color.alpha(refined.getPixel(200, 80)))
-            val repeated = requireNotNull(ViTMatte.refine(source, cutout))
+            val repeated = requireNotNull(ViTMatte.refine(source, cutout) { cutout.recycle() })
+            assertTrue(cutout.isRecycled)
             assertTrue(refined.sameAs(repeated))
             repeated.recycle()
             refined.recycle()
         } finally {
-            ViTMatte.close()
             source.recycle()
             cutout.recycle()
         }
