@@ -10991,10 +10991,9 @@
     <string name="app_icon_dino">공룡</string>
     <string name="app_icon_popcorn">팝콘</string>
     <string name="video_dual_crop">이중 자르기</string>
-    <string name="video_dual_crop_sub">같은 영상의 두 영역을 9:16 세로 화면에 위아래로 배치합니다</string>
-    <string name="video_top_height">위쪽 영역 높이</string>
-    <string name="help_tip_video_dual_crop_step_1">위쪽과 아래쪽 영역을 차례로 선택한 후 각 선택 틀의 위치와 크기를 조절하세요.</string>
-    <string name="help_tip_video_dual_crop_step_2">위쪽 영역의 높이를 조절하고 필요하면 두 영역의 위치를 바꾼 후 미리보기를 확인하세요.</string>
+    <string name="video_dual_crop_sub">같은 동영상의 두 영역을 좌우 또는 위아래로 배치합니다</string>
+    <string name="help_tip_video_dual_crop_step_1">세로 또는 가로 배치를 선택하세요. 각 영역을 탭해 자르기 프레임을 이동하거나 크기를 조정하세요.</string>
+    <string name="help_tip_video_dual_crop_step_2">필요하면 두 영역의 위치를 바꾸고 미리보기를 확인하세요. 각 영역의 가로세로 비율은 유지됩니다.</string>
     <string name="video_repair">동영상 복구</string>
     <string name="video_repair_sub">손상된 MP4 또는 MOV 파일에서 재생 가능한 영상을 복구하세요</string>
     <string name="video_repair_reference">참조 동영상</string>
@@ -11012,4 +11011,9 @@
     <string name="app_icon_ducklings">아기 오리</string>
     <string name="app_icon_tulips">튤립</string>
     <string name="app_icon_yarn">털실</string>
+    <string name="left">왼쪽</string>
+    <string name="right">오른쪽</string>
+    <string name="video_repair_auto_failed">이 동영상을 자동으로 복구하지 못했습니다.</string>
+    <string name="video_dual_crop_first_sub">첫 번째 클립에 사용할 영역을 선택하세요</string>
+    <string name="video_dual_crop_second_sub">두 번째 클립에 사용할 영역을 선택하세요</string>
 </resources>

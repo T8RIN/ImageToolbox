@@ -64,38 +64,38 @@ internal fun VideoParams.Framing.outputSize(info: VideoInfo): Pair<Int, Int> {
     return dimension(minOf(ratio, 1f)) to dimension(minOf(1f / ratio, 1f))
 }
 
-internal fun VideoInfo.dualCropSize(): Pair<Int, Int> {
-    val scale = (maxOf(width, height) / 32f).roundToInt().coerceAtLeast(1)
-    return 18 * scale to 32 * scale
-}
-
-internal fun VideoParams.DualCrop.crops(info: VideoInfo): Pair<VideoParams.Crop, VideoParams.Crop> {
-    val horizontal = info.width > info.height
-    val split = topHeight / 100f
-    val ratio = 9f * info.height / (16f * info.width)
-
-    fun region(crop: VideoParams.Crop?, upper: Boolean): VideoParams.Crop {
-        val part = if (upper) split else 1f - split
-        val aspect = ratio / part
-        val area = crop ?: when {
-            horizontal && upper -> VideoParams.Crop(right = 0.5f)
-            horizontal -> VideoParams.Crop(left = 0.5f)
-            upper -> VideoParams.Crop(bottom = split)
-            else -> VideoParams.Crop(top = split)
-        }
-        val maxHeight = if (crop == null) area.bottom - area.top else 1f
-        val width = minOf(area.right - area.left, maxHeight * aspect)
-        val height = (width / aspect).coerceAtMost(maxHeight)
-        val left = ((area.left + area.right - width) / 2).coerceIn(0f, 1f - width)
-        val top = ((area.top + area.bottom - height) / 2).coerceIn(0f, 1f - height)
-        return VideoParams.Crop(
-            left = left,
-            top = top,
-            right = left + width,
-            bottom = top + height
-        )
+internal fun VideoParams.DualCrop.crops(info: VideoInfo): Pair<VideoParams.Crop, VideoParams.Crop> =
+    if (info.width > info.height) {
+        (first ?: VideoParams.Crop(right = 0.5f)) to (second ?: VideoParams.Crop(left = 0.5f))
+    } else {
+        (first ?: VideoParams.Crop(bottom = 0.5f)) to (second ?: VideoParams.Crop(top = 0.5f))
     }
-    return region(top, true) to region(bottom, false)
+
+internal data class DualCropLayout(
+    val size: Pair<Int, Int>,
+    val split: Float
+)
+
+internal fun VideoParams.DualCrop.layout(info: VideoInfo): DualCropLayout {
+    val [start, end] = crops(info)
+    fun VideoParams.Crop.width() = (right - left) * info.width
+    fun VideoParams.Crop.height() = (bottom - top) * info.height
+
+    val common = if (horizontal) maxOf(start.height(), end.height())
+    else maxOf(start.width(), end.width())
+
+    fun VideoParams.Crop.length() = if (horizontal) common * width() / height()
+    else common * height() / width()
+
+    val firstLength = start.length()
+    val total = firstLength + end.length()
+    val scale = minOf(1f, maxOf(info.width, info.height) / maxOf(common, total))
+    fun even(value: Float) = (value * scale / 2).roundToInt().coerceAtLeast(1) * 2
+
+    return DualCropLayout(
+        size = if (horizontal) even(total) to even(common) else even(common) to even(total),
+        split = firstLength / total
+    )
 }
 
 internal fun VideoParams.Resize.outputSize(info: VideoInfo): Pair<Int, Int> {

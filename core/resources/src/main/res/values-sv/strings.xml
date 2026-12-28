@@ -10992,10 +10992,9 @@
     <string name="app_icon_dino">Dinosaurie</string>
     <string name="app_icon_popcorn">Popcorn</string>
     <string name="video_dual_crop">Dubbel beskärning</string>
-    <string name="video_dual_crop_sub">Stapla två områden av samma video i en vertikal 9:16-bildruta</string>
-    <string name="video_top_height">Höjd på den övre delen</string>
-    <string name="help_tip_video_dual_crop_step_1">Välj först det övre och sedan det nedre området. Flytta varje ram och ändra storleken.</string>
-    <string name="help_tip_video_dual_crop_step_2">Justera höjden på den övre delen, låt områdena byta plats om det behövs och kontrollera förhandsgranskningen.</string>
+    <string name="video_dual_crop_sub">Placera två områden av samma video sida vid sida eller ovanför varandra</string>
+    <string name="help_tip_video_dual_crop_step_1">Välj en vertikal eller horisontell layout. Tryck på varje område för att flytta eller ändra storlek på dess beskärningsram.</string>
+    <string name="help_tip_video_dual_crop_step_2">Låt områdena byta plats vid behov och kontrollera förhandsgranskningen. Varje område behåller sina proportioner.</string>
     <string name="video_repair">Videoreparation</string>
     <string name="video_repair_sub">Återställ spelbart videomaterial från en skadad MP4- eller MOV-fil</string>
     <string name="video_repair_reference">Referensvideo</string>
@@ -11013,4 +11012,9 @@
     <string name="app_icon_ducklings">Ankungar</string>
     <string name="app_icon_tulips">Tulpaner</string>
     <string name="app_icon_yarn">Garn</string>
+    <string name="left">Vänster</string>
+    <string name="right">Höger</string>
+    <string name="video_repair_auto_failed">Det gick inte att reparera den här videon automatiskt.</string>
+    <string name="video_dual_crop_first_sub">Välj området för det första klippet</string>
+    <string name="video_dual_crop_second_sub">Välj området för det andra klippet</string>
 </resources>

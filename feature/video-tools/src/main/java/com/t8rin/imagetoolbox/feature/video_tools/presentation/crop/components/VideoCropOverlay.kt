@@ -29,12 +29,11 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 @Composable
 internal fun VideoCropOverlay(
     params: VideoParams.Crop,
-    fixedAspectRatio: Boolean = params.aspectRatio != DomainAspectRatio.Free,
     onChange: (VideoParams.Crop) -> Unit
 ) {
     CropOverlay(
         rect = Rect(params.left, params.top, params.right, params.bottom),
-        fixedAspectRatio = fixedAspectRatio,
+        fixedAspectRatio = params.aspectRatio != DomainAspectRatio.Free,
         cropStyle = CropDefaults.style(
             overlayColor = MaterialTheme.colorScheme.primaryFixed.copy(0.5f),
             handleColor = MaterialTheme.colorScheme.primaryFixed

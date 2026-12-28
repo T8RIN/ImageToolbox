@@ -10992,10 +10992,9 @@
     <string name="app_icon_dino">Dinó</string>
     <string name="app_icon_popcorn">Pattogatott kukorica</string>
     <string name="video_dual_crop">Kettős körbevágás</string>
-    <string name="video_dual_crop_sub">Egy videó két részletének elhelyezése egymás alatt egy álló, 9:16 arányú keretben</string>
-    <string name="video_top_height">Felső rész magassága</string>
-    <string name="help_tip_video_dual_crop_step_1">Jelölje ki egymás után a felső és az alsó területet. Állítsa be mindkét keret helyét és méretét.</string>
-    <string name="help_tip_video_dual_crop_step_2">Állítsa be a felső rész magasságát, szükség esetén cserélje fel a területeket, majd ellenőrizze az előnézetet.</string>
+    <string name="video_dual_crop_sub">Helyezze el ugyanannak a videónak két területét egymás mellé vagy egymás fölé</string>
+    <string name="help_tip_video_dual_crop_step_1">Válasszon függőleges vagy vízszintes elrendezést. Érintse meg az egyes területeket a vágási keret mozgatásához vagy átméretezéséhez.</string>
+    <string name="help_tip_video_dual_crop_step_2">Szükség esetén cserélje fel a területeket, és ellenőrizze az előnézetet. Minden terület megtartja az arányait.</string>
     <string name="video_repair">Videó javítása</string>
     <string name="video_repair_sub">Lejátszható részletek helyreállítása sérült MP4- vagy MOV-fájlból</string>
     <string name="video_repair_reference">Referenciavideó</string>
@@ -11013,4 +11012,9 @@
     <string name="app_icon_ducklings">Kiskacsák</string>
     <string name="app_icon_tulips">Tulipánok</string>
     <string name="app_icon_yarn">Fonal</string>
+    <string name="left">Bal</string>
+    <string name="right">Jobb</string>
+    <string name="video_repair_auto_failed">Nem sikerült automatikusan kijavítani ezt a videót.</string>
+    <string name="video_dual_crop_first_sub">Válassza ki az első részlet területét</string>
+    <string name="video_dual_crop_second_sub">Válassza ki a második részlet területét</string>
 </resources>

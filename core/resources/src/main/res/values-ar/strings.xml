@@ -10997,10 +10997,9 @@
     <string name="app_icon_dino">ديناصور</string>
     <string name="app_icon_popcorn">فشار</string>
     <string name="video_dual_crop">اقتصاص مزدوج</string>
-    <string name="video_dual_crop_sub">ضع منطقتين من الفيديو نفسه إحداهما فوق الأخرى في إطار عمودي بنسبة 9:16</string>
-    <string name="video_top_height">ارتفاع القسم العلوي</string>
-    <string name="help_tip_video_dual_crop_step_1">حدّد المنطقتين العلوية والسفلية بالتتابع. حرّك كل إطار وغيّر حجمه.</string>
-    <string name="help_tip_video_dual_crop_step_2">اضبط ارتفاع القسم العلوي وبدّل موضعي المنطقتين عند الحاجة، ثم راجع المعاينة.</string>
+    <string name="video_dual_crop_sub">ضع منطقتين من نفس الفيديو جنبًا إلى جنب أو واحدة فوق الأخرى</string>
+    <string name="help_tip_video_dual_crop_step_1">اختر تخطيطًا رأسيًا أو أفقيًا. اضغط على كل منطقة لتحريك إطار الاقتصاص الخاص بها أو تغيير حجمه.</string>
+    <string name="help_tip_video_dual_crop_step_2">بدّل موضعي المنطقتين عند الحاجة وتحقق من المعاينة. تحافظ كل منطقة على أبعادها النسبية.</string>
     <string name="video_repair">إصلاح الفيديو</string>
     <string name="video_repair_sub">استعادة الأجزاء القابلة للتشغيل من ملف MP4 أو MOV تالف</string>
     <string name="video_repair_reference">الفيديو المرجعي</string>
@@ -11018,4 +11017,9 @@
     <string name="app_icon_ducklings">فراخ البط</string>
     <string name="app_icon_tulips">توليب</string>
     <string name="app_icon_yarn">خيوط الصوف</string>
+    <string name="left">يسار</string>
+    <string name="right">يمين</string>
+    <string name="video_repair_auto_failed">تعذّرت استعادة هذا الفيديو تلقائيًا.</string>
+    <string name="video_dual_crop_first_sub">حدد المنطقة للمقطع الأول</string>
+    <string name="video_dual_crop_second_sub">حدد المنطقة للمقطع الثاني</string>
 </resources>

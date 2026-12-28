@@ -10990,10 +10990,9 @@
     <string name="app_icon_dino">恐龍</string>
     <string name="app_icon_popcorn">爆米花</string>
     <string name="video_dual_crop">雙區域裁切</string>
-    <string name="video_dual_crop_sub">將同一部影片的兩個區域上下排列在 9:16 直式畫面中</string>
-    <string name="video_top_height">上半部高度</string>
-    <string name="help_tip_video_dual_crop_step_1">依序選取上方和下方的區域。分別移動兩個選取框並調整大小。</string>
-    <string name="help_tip_video_dual_crop_step_2">調整上半部的高度，視需要對調兩個區域的位置，然後查看預覽。</string>
+    <string name="video_dual_crop_sub">將同一部影片的兩個區域左右或上下排列</string>
+    <string name="help_tip_video_dual_crop_step_1">選擇垂直或水平配置。輕觸各個區域即可移動裁切框或調整其大小。</string>
+    <string name="help_tip_video_dual_crop_step_2">如有需要，可互換兩個區域的位置，再查看預覽。每個區域的長寬比維持不變。</string>
     <string name="video_repair">影片修復</string>
     <string name="video_repair_sub">從損壞的 MP4 或 MOV 檔案中復原可播放的影片片段</string>
     <string name="video_repair_reference">參考影片</string>
@@ -11011,4 +11010,9 @@
     <string name="app_icon_ducklings">小鴨子</string>
     <string name="app_icon_tulips">鬱金香</string>
     <string name="app_icon_yarn">毛線</string>
+    <string name="left">左側</string>
+    <string name="right">右側</string>
+    <string name="video_repair_auto_failed">無法自動修復該影片。</string>
+    <string name="video_dual_crop_first_sub">選取第一個片段的區域</string>
+    <string name="video_dual_crop_second_sub">選取第二個片段的區域</string>
 </resources>

@@ -10993,10 +10993,9 @@
     <string name="app_icon_dino">डायनासोर</string>
     <string name="app_icon_popcorn">पॉपकॉर्न</string>
     <string name="video_dual_crop">दोहरा क्रॉप</string>
-    <string name="video_dual_crop_sub">एक ही वीडियो के दो हिस्सों को 9:16 के वर्टिकल फ़्रेम में एक के नीचे एक रखें</string>
-    <string name="video_top_height">ऊपरी हिस्से की ऊँचाई</string>
-    <string name="help_tip_video_dual_crop_step_1">ऊपर और नीचे के क्षेत्रों को बारी-बारी से चुनें। प्रत्येक फ़्रेम को स्थानांतरित करें और उसका आकार बदलें।</string>
-    <string name="help_tip_video_dual_crop_step_2">ऊपरी हिस्से की ऊँचाई तय करें, ज़रूरत हो तो दोनों हिस्सों की जगह बदलें और प्रीव्यू देखें।</string>
+    <string name="video_dual_crop_sub">एक ही वीडियो के दो क्षेत्रों को अगल-बगल या एक को दूसरे के ऊपर रखें</string>
+    <string name="help_tip_video_dual_crop_step_1">लंबवत या क्षैतिज लेआउट चुनें। क्रॉप फ़्रेम को खिसकाने या उसका आकार बदलने के लिए हर क्षेत्र पर टैप करें।</string>
+    <string name="help_tip_video_dual_crop_step_2">ज़रूरत पड़ने पर दोनों क्षेत्रों की जगह बदलें और प्रीव्यू देखें। हर क्षेत्र का अनुपात बना रहता है।</string>
     <string name="video_repair">वीडियो की मरम्मत</string>
     <string name="video_repair_sub">क्षतिग्रस्त MP4 या MOV फ़ाइल से चलाने योग्य फ़ुटेज पुनर्प्राप्त करें</string>
     <string name="video_repair_reference">संदर्भ वीडियो</string>
@@ -11014,4 +11013,9 @@
     <string name="app_icon_ducklings">बत्तख के बच्चे</string>
     <string name="app_icon_tulips">ट्यूलिप</string>
     <string name="app_icon_yarn">ऊन</string>
+    <string name="left">बाईं ओर</string>
+    <string name="right">दाईं ओर</string>
+    <string name="video_repair_auto_failed">यह वीडियो अपने आप रिकवर नहीं हो सका।</string>
+    <string name="video_dual_crop_first_sub">पहली क्लिप के लिए क्षेत्र का चयन करें</string>
+    <string name="video_dual_crop_second_sub">दूसरी क्लिप के लिए क्षेत्र का चयन करें</string>
 </resources>

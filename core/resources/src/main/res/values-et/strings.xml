@@ -10991,10 +10991,9 @@
     <string name="app_icon_dino">Dinosaurus</string>
     <string name="app_icon_popcorn">Popkorn</string>
     <string name="video_dual_crop">Kahekordne kärpimine</string>
-    <string name="video_dual_crop_sub">Paigutage kaks sama video ala teineteise kohale püstises 9:16 kaadris</string>
-    <string name="video_top_height">Ülemise osa kõrgus</string>
-    <string name="help_tip_video_dual_crop_step_1">Valige kordamööda ülemine ja alumine ala. Liigutage kumbagi raami ja muutke selle suurust.</string>
-    <string name="help_tip_video_dual_crop_step_2">Reguleerige ülemise osa kõrgust, vajadusel vahetage alasid ja kontrollige eelvaadet.</string>
+    <string name="video_dual_crop_sub">Asetage sama video kaks ala kõrvuti või üksteise kohale</string>
+    <string name="help_tip_video_dual_crop_step_1">Valige vertikaalne või horisontaalne paigutus. Puudutage iga ala kärpimisraami liigutamiseks või suuruse muutmiseks.</string>
+    <string name="help_tip_video_dual_crop_step_2">Vajaduse korral vahetage alade asukohad ja kontrollige eelvaadet. Iga ala säilitab oma proportsioonid.</string>
     <string name="video_repair">Video parandamine</string>
     <string name="video_repair_sub">Taastage taasesitatav materjal kahjustatud MP4- või MOV-failist</string>
     <string name="video_repair_reference">Näidisvideo</string>
@@ -11012,4 +11011,9 @@
     <string name="app_icon_ducklings">Pardipojad</string>
     <string name="app_icon_tulips">Tulbid</string>
     <string name="app_icon_yarn">Lõng</string>
+    <string name="left">Vasakul</string>
+    <string name="right">Paremal</string>
+    <string name="video_repair_auto_failed">Seda videot ei saanud automaatselt parandada.</string>
+    <string name="video_dual_crop_first_sub">Valige esimese klipi ala</string>
+    <string name="video_dual_crop_second_sub">Valige teise klipi ala</string>
 </resources>

@@ -126,7 +126,7 @@ fun Screen.searchText(resolveString: (Int) -> String): String {
             R.string.video_transition_duration
         )
 
-        is Screen.VideoTools.DualCrop -> listOf(R.string.video_top_height)
+        is Screen.VideoTools.DualCrop -> listOf(R.string.vertical, R.string.horizontal)
         is Screen.VideoTools.Repair -> listOf(R.string.video_repair_reference)
         is Screen.VideoTools.Overlay -> listOf(R.string.video_sticker)
         is Screen.VideoTools.Visualizer -> listOf(

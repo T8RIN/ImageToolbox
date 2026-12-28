@@ -10993,10 +10993,9 @@
     <string name="app_icon_dino">Dinosauro</string>
     <string name="app_icon_popcorn">Popcorn</string>
     <string name="video_dual_crop">Dobleng pag-crop</string>
-    <string name="video_dual_crop_sub">Pagpatungin ang dalawang bahagi ng iisang video sa patayong 9:16 na frame</string>
-    <string name="video_top_height">Taas ng bahaging nasa itaas</string>
-    <string name="help_tip_video_dual_crop_step_1">Piliin nang paisa-isa ang bahagi sa itaas at sa ibaba. Ilipat at baguhin ang laki ng bawat frame.</string>
-    <string name="help_tip_video_dual_crop_step_2">Ayusin ang taas ng bahaging nasa itaas, pagpalitin ang dalawang bahagi kung kailangan at tingnan ang preview.</string>
+    <string name="video_dual_crop_sub">Ilagay ang dalawang bahagi ng iisang video nang magkatabi o magkapatong</string>
+    <string name="help_tip_video_dual_crop_step_1">Pumili ng patayo o pahalang na layout. I-tap ang bawat bahagi para ilipat o baguhin ang laki ng crop frame nito.</string>
+    <string name="help_tip_video_dual_crop_step_2">Pagpalitin ang mga bahagi kung kailangan at tingnan ang preview. Mananatili ang proporsyon ng bawat bahagi.</string>
     <string name="video_repair">Pag-aayos ng Video</string>
     <string name="video_repair_sub">I-recover ang nape-play na footage mula sa isang nasirang MP4 o MOV file</string>
     <string name="video_repair_reference">Video na sanggunian</string>
@@ -11014,4 +11013,9 @@
     <string name="app_icon_ducklings">Mga bibe</string>
     <string name="app_icon_tulips">Mga tulip</string>
     <string name="app_icon_yarn">Sinulid</string>
+    <string name="left">Kaliwa</string>
+    <string name="right">Kanan</string>
+    <string name="video_repair_auto_failed">Hindi na-recover nang awtomatiko ang video na ito.</string>
+    <string name="video_dual_crop_first_sub">Piliin ang lugar para sa unang clip</string>
+    <string name="video_dual_crop_second_sub">Piliin ang lugar para sa pangalawang clip</string>
 </resources>

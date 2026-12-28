@@ -10993,10 +10993,9 @@
     <string name="app_icon_dino">Dinosaurus</string>
     <string name="app_icon_popcorn">Popcorn</string>
     <string name="video_dual_crop">Kaksoisrajaus</string>
-    <string name="video_dual_crop_sub">Aseta kaksi saman videon aluetta päällekkäin pystysuuntaiseen 9:16-kuvaan</string>
-    <string name="video_top_height">Yläosan korkeus</string>
-    <string name="help_tip_video_dual_crop_step_1">Valitse ylä- ja alaosa vuorotellen. Siirrä kumpaakin kehystä ja säädä sen kokoa.</string>
-    <string name="help_tip_video_dual_crop_step_2">Säädä yläosan korkeutta, vaihda tarvittaessa alueiden paikkoja ja tarkista esikatselu.</string>
+    <string name="video_dual_crop_sub">Aseta saman videon kaksi aluetta vierekkäin tai päällekkäin</string>
+    <string name="help_tip_video_dual_crop_step_1">Valitse pysty- tai vaaka-asettelu. Napauta kutakin aluetta siirtääksesi sen rajauskehystä tai muuttaaksesi sen kokoa.</string>
+    <string name="help_tip_video_dual_crop_step_2">Vaihda tarvittaessa alueiden paikkaa ja tarkista esikatselu. Jokainen alue säilyttää mittasuhteensa.</string>
     <string name="video_repair">Videon korjaus</string>
     <string name="video_repair_sub">Palauta toistettava materiaali vahingoittuneesta MP4- tai MOV-tiedostosta</string>
     <string name="video_repair_reference">Viitevideo</string>
@@ -11014,4 +11013,9 @@
     <string name="app_icon_ducklings">Ankanpojat</string>
     <string name="app_icon_tulips">Tulppaanit</string>
     <string name="app_icon_yarn">Lanka</string>
+    <string name="left">Vasen</string>
+    <string name="right">Oikea</string>
+    <string name="video_repair_auto_failed">Tätä videota ei voitu korjata automaattisesti.</string>
+    <string name="video_dual_crop_first_sub">Valitse ensimmäisen leikkeen alue</string>
+    <string name="video_dual_crop_second_sub">Valitse toisen leikkeen alue</string>
 </resources>

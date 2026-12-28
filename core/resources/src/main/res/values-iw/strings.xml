@@ -10994,10 +10994,9 @@
     <string name="app_icon_dino">דינוזאור</string>
     <string name="app_icon_popcorn">פופקורן</string>
     <string name="video_dual_crop">חיתוך כפול</string>
-    <string name="video_dual_crop_sub">מקמים שני אזורים מאותו סרטון זה מעל זה במסגרת אנכית ביחס 9:16</string>
-    <string name="video_top_height">גובה החלק העליון</string>
-    <string name="help_tip_video_dual_crop_step_1">בחר תחילה את האזור העליון ולאחר מכן את התחתון. הזז כל מסגרת והתאם את גודלה.</string>
-    <string name="help_tip_video_dual_crop_step_2">התאם את גובה החלק העליון, החלף בין האזורים במידת הצורך ובדוק את התצוגה המקדימה.</string>
+    <string name="video_dual_crop_sub">מקם שני אזורים מאותו סרטון זה לצד זה או זה מעל זה</string>
+    <string name="help_tip_video_dual_crop_step_1">בחר פריסה אנכית או אופקית. הקש על כל אזור כדי להזיז את מסגרת החיתוך שלו או לשנות את גודלה.</string>
+    <string name="help_tip_video_dual_crop_step_2">במידת הצורך החלף בין מיקומי האזורים ובדוק את התצוגה המקדימה. כל אזור שומר על הפרופורציות שלו.</string>
     <string name="video_repair">תיקון וידאו</string>
     <string name="video_repair_sub">שחזור קטעים שניתן להפעיל מתוך קובץ MP4 או MOV פגום</string>
     <string name="video_repair_reference">סרטון לדוגמה</string>
@@ -11015,4 +11014,9 @@
     <string name="app_icon_ducklings">ברווזונים</string>
     <string name="app_icon_tulips">צבעונים</string>
     <string name="app_icon_yarn">חוט צמר</string>
+    <string name="left">שמאל</string>
+    <string name="right">ימין</string>
+    <string name="video_repair_auto_failed">לא ניתן לשחזר את הסרטון באופן אוטומטי.</string>
+    <string name="video_dual_crop_first_sub">בחר את האזור עבור הקטע הראשון</string>
+    <string name="video_dual_crop_second_sub">בחר את האזור עבור הקטע השני</string>
 </resources>

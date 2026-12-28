@@ -10993,10 +10993,9 @@
     <string name="app_icon_dino">Dinosaurus</string>
     <string name="app_icon_popcorn">Popcorn</string>
     <string name="video_dual_crop">Dvojité oříznutí</string>
-    <string name="video_dual_crop_sub">Umístěte dvě oblasti téhož videa nad sebe do svislého záběru 9:16</string>
-    <string name="video_top_height">Výška horní části</string>
-    <string name="help_tip_video_dual_crop_step_1">Postupně vyberte horní a dolní oblast. U každého rámečku upravte polohu a velikost.</string>
-    <string name="help_tip_video_dual_crop_step_2">Upravte výšku horní části, podle potřeby prohoďte oblasti a zkontrolujte náhled.</string>
+    <string name="video_dual_crop_sub">Umístěte dvě oblasti stejného videa vedle sebe nebo jednu nad druhou</string>
+    <string name="help_tip_video_dual_crop_step_1">Vyberte svislé nebo vodorovné rozvržení. Klepnutím na každou oblast přesunete nebo změníte velikost jejího rámečku oříznutí.</string>
+    <string name="help_tip_video_dual_crop_step_2">V případě potřeby oblasti vyměňte a zkontrolujte náhled. Každá oblast si zachovává své proporce.</string>
     <string name="video_repair">Oprava videa</string>
     <string name="video_repair_sub">Obnovte přehratelné části poškozeného souboru MP4 nebo MOV</string>
     <string name="video_repair_reference">Referenční video</string>
@@ -11014,4 +11013,9 @@
     <string name="app_icon_ducklings">Kachňata</string>
     <string name="app_icon_tulips">Tulipány</string>
     <string name="app_icon_yarn">Příze</string>
+    <string name="left">Vlevo</string>
+    <string name="right">Vpravo</string>
+    <string name="video_repair_auto_failed">Video se nepodařilo automaticky obnovit.</string>
+    <string name="video_dual_crop_first_sub">Vyberte oblast pro první klip</string>
+    <string name="video_dual_crop_second_sub">Vyberte oblast pro druhý klip</string>
 </resources>

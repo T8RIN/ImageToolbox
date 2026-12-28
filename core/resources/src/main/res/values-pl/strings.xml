@@ -10993,10 +10993,9 @@
     <string name="app_icon_dino">Dinozaur</string>
     <string name="app_icon_popcorn">Popcorn</string>
     <string name="video_dual_crop">Podwójne kadrowanie</string>
-    <string name="video_dual_crop_sub">Ułóż dwa obszary tego samego filmu jeden nad drugim w pionowym kadrze 9:16</string>
-    <string name="video_top_height">Wysokość górnej części</string>
-    <string name="help_tip_video_dual_crop_step_1">Wybierz kolejno górny i dolny obszar. Przesuń każdą ramkę i dostosuj jej rozmiar.</string>
-    <string name="help_tip_video_dual_crop_step_2">Dostosuj wysokość górnej części, w razie potrzeby zamień obszary miejscami i sprawdź podgląd.</string>
+    <string name="video_dual_crop_sub">Umieść dwa obszary tego samego filmu obok siebie lub jeden nad drugim</string>
+    <string name="help_tip_video_dual_crop_step_1">Wybierz układ pionowy lub poziomy. Dotknij każdego obszaru, aby przesunąć ramkę przycinania lub zmienić jej rozmiar.</string>
+    <string name="help_tip_video_dual_crop_step_2">W razie potrzeby zamień obszary miejscami i sprawdź podgląd. Każdy obszar zachowuje swoje proporcje.</string>
     <string name="video_repair">Naprawa wideo</string>
     <string name="video_repair_sub">Odzyskaj odtwarzalny materiał z uszkodzonego pliku MP4 lub MOV</string>
     <string name="video_repair_reference">Film referencyjny</string>
@@ -11014,4 +11013,9 @@
     <string name="app_icon_ducklings">Kaczątka</string>
     <string name="app_icon_tulips">Tulipany</string>
     <string name="app_icon_yarn">Włóczka</string>
+    <string name="left">Po lewej</string>
+    <string name="right">Po prawej</string>
+    <string name="video_repair_auto_failed">Nie można automatycznie naprawić tego filmu.</string>
+    <string name="video_dual_crop_first_sub">Wybierz obszar dla pierwszego fragmentu</string>
+    <string name="video_dual_crop_second_sub">Wybierz obszar dla drugiego fragmentu</string>
 </resources>

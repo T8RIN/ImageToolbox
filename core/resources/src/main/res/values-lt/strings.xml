@@ -10993,10 +10993,9 @@
     <string name="app_icon_dino">Dinozauras</string>
     <string name="app_icon_popcorn">Spragėsiai</string>
     <string name="video_dual_crop">Dvigubas apkarpymas</string>
-    <string name="video_dual_crop_sub">Dvi to paties vaizdo įrašo sritis išdėstykite vieną virš kitos vertikaliame 9:16 kadre</string>
-    <string name="video_top_height">Viršutinės dalies aukštis</string>
-    <string name="help_tip_video_dual_crop_step_1">Paeiliui pasirinkite viršutinę ir apatinę sritis. Pakoreguokite kiekvieno rėmelio padėtį ir dydį.</string>
-    <string name="help_tip_video_dual_crop_step_2">Sureguliuokite viršutinės dalies aukštį, jei reikia, sukeiskite sritis vietomis ir patikrinkite peržiūrą.</string>
+    <string name="video_dual_crop_sub">Padėkite dvi to paties vaizdo įrašo sritis greta arba vieną virš kitos</string>
+    <string name="help_tip_video_dual_crop_step_1">Pasirinkite vertikalų arba horizontalų išdėstymą. Bakstelėkite kiekvieną sritį, kad perkeltumėte jos apkarpymo rėmelį arba pakeistumėte jo dydį.</string>
+    <string name="help_tip_video_dual_crop_step_2">Jei reikia, sukeiskite sritis vietomis ir patikrinkite peržiūrą. Kiekviena sritis išlaiko savo proporcijas.</string>
     <string name="video_repair">Vaizdo įrašų taisymas</string>
     <string name="video_repair_sub">Atkurkite tinkamas leisti sugadinto MP4 arba MOV failo dalis</string>
     <string name="video_repair_reference">Pavyzdinis vaizdo įrašas</string>
@@ -11014,4 +11013,9 @@
     <string name="app_icon_ducklings">Ančiukai</string>
     <string name="app_icon_tulips">Tulpės</string>
     <string name="app_icon_yarn">Verpalai</string>
+    <string name="left">Kairėje</string>
+    <string name="right">Dešinėje</string>
+    <string name="video_repair_auto_failed">Nepavyko automatiškai pataisyti šio vaizdo įrašo.</string>
+    <string name="video_dual_crop_first_sub">Pasirinkite pirmosios ištraukos sritį</string>
+    <string name="video_dual_crop_second_sub">Pasirinkite antrosios ištraukos sritį</string>
 </resources>

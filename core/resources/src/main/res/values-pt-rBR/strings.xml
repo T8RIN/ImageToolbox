@@ -10994,10 +10994,9 @@
     <string name="app_icon_dino">Dinossauro</string>
     <string name="app_icon_popcorn">Pipoca</string>
     <string name="video_dual_crop">Recorte duplo</string>
-    <string name="video_dual_crop_sub">Coloque duas áreas do mesmo vídeo uma sobre a outra em um quadro vertical de 9:16</string>
-    <string name="video_top_height">Altura da seção superior</string>
-    <string name="help_tip_video_dual_crop_step_1">Selecione primeiro a área superior e depois a inferior. Mova e redimensione cada seleção.</string>
-    <string name="help_tip_video_dual_crop_step_2">Ajuste a altura da seção superior, troque as áreas de posição se necessário e confira a prévia.</string>
+    <string name="video_dual_crop_sub">Coloque duas áreas do mesmo vídeo lado a lado ou uma acima da outra</string>
+    <string name="help_tip_video_dual_crop_step_1">Escolha um layout vertical ou horizontal. Toque em cada área para mover ou redimensionar a moldura de corte.</string>
+    <string name="help_tip_video_dual_crop_step_2">Se necessário, inverta a posição das áreas e confira a prévia. Cada área mantém suas proporções.</string>
     <string name="video_repair">Reparo de vídeo</string>
     <string name="video_repair_sub">Recupere imagens reproduzíveis de um arquivo MP4 ou MOV danificado</string>
     <string name="video_repair_reference">Vídeo de referência</string>
@@ -11015,4 +11014,9 @@
     <string name="app_icon_ducklings">Patinhos</string>
     <string name="app_icon_tulips">Tulipas</string>
     <string name="app_icon_yarn">Fio de lã</string>
+    <string name="left">Esquerda</string>
+    <string name="right">Direita</string>
+    <string name="video_repair_auto_failed">Não foi possível reparar este vídeo automaticamente.</string>
+    <string name="video_dual_crop_first_sub">Selecione a área para o primeiro trecho</string>
+    <string name="video_dual_crop_second_sub">Selecione a área para o segundo trecho</string>
 </resources>

@@ -17,27 +17,34 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.repair
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.Delete
 import com.t8rin.imagetoolbox.core.resources.icons.FileOpen
 import com.t8rin.imagetoolbox.core.resources.icons.MiniEdit
 import com.t8rin.imagetoolbox.core.resources.icons.VideoLibrary
+import com.t8rin.imagetoolbox.core.ui.utils.animation.fancySlideTransition
 import com.t8rin.imagetoolbox.core.ui.utils.content_pickers.rememberFilePicker
+import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalScreenSize
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.LoadingDialog
-import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.image.FileNotPickedWidget
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
-import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.other.InfoContainer
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
+import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItemOverload
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolContent
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.repair.screenLogic.RepairVideoToolComponent
 
@@ -45,81 +52,86 @@ import com.t8rin.imagetoolbox.feature.video_tools.presentation.repair.screenLogi
 fun RepairVideoToolContent(
     component: RepairVideoToolComponent
 ) {
-    val picker = rememberFilePicker(
-        onSuccess = component::repair
-    )
-    val controls = @Composable {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            EnhancedButtonGroup(
-                items = listOf(
-                    stringResource(R.string.auto),
-                    stringResource(R.string.video_repair_reference)
-                ),
-                selectedIndex = if (component.referenceName == null) 0 else 1,
-                onIndexChange = {
-                    if (it == 0) component.repair(null)
-                    else picker.pickFile()
-                },
-                isScrollable = false,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .container(ShapeDefaults.extraLarge)
-            )
-            if (component.referenceName != null) {
-                PreferenceItem(
-                    title = component.referenceName.orEmpty(),
-                    subtitle = stringResource(R.string.video_repair_reference_sub),
-                    startIcon = Icons.Outlined.VideoLibrary,
-                    endIcon = Icons.Rounded.MiniEdit,
-                    onClick = picker::pickFile,
-                    shape = ShapeDefaults.extraLarge,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-            if (component.failed || component.info != null) {
-                InfoContainer(
-                    text = stringResource(
-                        when {
-                            !component.failed -> R.string.video_repair_partial
-                            component.info == null && component.referenceName == null -> R.string.video_repair_reference_sub
-                            else -> R.string.video_repair_failed
-                        }
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-        }
-    }
-    key(component.selectedUri?.let(component::editingUri)) {
-        BaseVideoToolContent(
-            component = component,
-            noDataControls = { onPickFile ->
-                if (component.inputName == null) {
-                    FileNotPickedWidget(
-                        text = stringResource(R.string.pick_file_to_start),
-                        onPickFile = onPickFile
+    BaseVideoToolContent(
+        component = component,
+        showBottomBar = component.inputName != null,
+        noDataControls = { onPickFile ->
+            val screenWidthPx = LocalScreenSize.current.widthPx
+            AnimatedContent(
+                targetState = component.inputName,
+                transitionSpec = {
+                    fancySlideTransition(
+                        isForward = targetState != null,
+                        screenWidthPx = screenWidthPx
                     )
+                }
+            ) { inputName ->
+                if (inputName == null) {
+                    FileNotPickedWidget(onPickFile = onPickFile)
                 } else {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         PreferenceItem(
-                            title = component.inputName.orEmpty(),
-                            subtitle = stringResource(R.string.video_repair_sub),
+                            title = stringResource(R.string.original),
+                            subtitle = inputName,
                             startIcon = Icons.Rounded.FileOpen,
                             endIcon = Icons.Rounded.MiniEdit,
                             onClick = onPickFile,
+                            shape = ShapeDefaults.top,
                             modifier = Modifier.fillMaxWidth()
                         )
-                        controls()
+                        ReferenceVideoPicker(
+                            component = component,
+                            shape = ShapeDefaults.bottom
+                        )
                     }
                 }
-            },
-            controls = { _, _ -> controls() }
-        )
-    }
+            }
+        },
+        controls = { _, _ ->
+            ReferenceVideoPicker(
+                component = component,
+                shape = ShapeDefaults.extraLarge
+            )
+            InfoContainer(
+                text = stringResource(R.string.video_repair_partial),
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+    )
     LoadingDialog(
         visible = component.repairProgress != null,
         progress = { component.repairProgress ?: 0f },
         onCancelLoading = component::cancelRepair,
         isForSaving = false
+    )
+}
+
+@Composable
+private fun ReferenceVideoPicker(
+    component: RepairVideoToolComponent,
+    shape: Shape
+) {
+    val picker = rememberFilePicker(
+        mimeType = MimeType.Video,
+        onSuccess = component::repair
+    )
+    PreferenceItemOverload(
+        title = stringResource(R.string.video_repair_reference),
+        subtitle = component.referenceName ?: stringResource(R.string.video_repair_reference_sub),
+        startIcon = { Icon(Icons.Outlined.VideoLibrary, null) },
+        endIcon = {
+            if (component.referenceName != null) {
+                EnhancedIconButton(
+                    onClick = { component.repair(null) },
+                    containerColor = MaterialTheme.colorScheme.errorContainer.copy(0.4f),
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer
+                ) {
+                    Icon(Icons.Outlined.Delete, null)
+                }
+            } else Icon(Icons.Rounded.MiniEdit, null)
+        },
+        onClick = picker::pickFile,
+        shape = shape,
+        modifier = Modifier.fillMaxWidth()
     )
 }

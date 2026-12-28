@@ -10995,10 +10995,9 @@
     <string name="app_icon_dino">Dinosaurus</string>
     <string name="app_icon_popcorn">Popcorn</string>
     <string name="video_dual_crop">Dvojité orezanie</string>
-    <string name="video_dual_crop_sub">Umiestnite dve oblasti toho istého videa nad seba do zvislého záberu s pomerom strán 9:16</string>
-    <string name="video_top_height">Výška hornej časti</string>
-    <string name="help_tip_video_dual_crop_step_1">Postupne vyberte hornú a spodnú oblasť. Upravte polohu a veľkosť každého rámčeka.</string>
-    <string name="help_tip_video_dual_crop_step_2">Upravte výšku hornej časti, v prípade potreby vymeňte oblasti a skontrolujte náhľad.</string>
+    <string name="video_dual_crop_sub">Umiestnite dve oblasti toho istého videa vedľa seba alebo jednu nad druhú</string>
+    <string name="help_tip_video_dual_crop_step_1">Vyberte vertikálne alebo horizontálne rozloženie. Klepnutím na každú oblasť presuniete alebo zmeníte veľkosť jej rámčeka orezania.</string>
+    <string name="help_tip_video_dual_crop_step_2">V prípade potreby vymeňte poradie oblastí a skontrolujte náhľad. Každá oblasť si zachová svoje proporcie.</string>
     <string name="video_repair">Oprava videa</string>
     <string name="video_repair_sub">Obnovte prehrávateľný záznam z poškodeného súboru MP4 alebo MOV</string>
     <string name="video_repair_reference">Referenčné video</string>
@@ -11016,4 +11015,9 @@
     <string name="app_icon_ducklings">Káčatká</string>
     <string name="app_icon_tulips">Tulipány</string>
     <string name="app_icon_yarn">Priadza</string>
+    <string name="left">Vľavo</string>
+    <string name="right">Vpravo</string>
+    <string name="video_repair_auto_failed">Toto video sa nepodarilo automaticky opraviť.</string>
+    <string name="video_dual_crop_first_sub">Vyberte oblasť pre prvý klip</string>
+    <string name="video_dual_crop_second_sub">Vyberte oblasť pre druhý klip</string>
 </resources>

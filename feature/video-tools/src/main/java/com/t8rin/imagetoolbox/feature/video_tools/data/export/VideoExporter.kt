@@ -414,12 +414,7 @@ internal class VideoExporter(
                 )
             )
 
-            is VideoParams.DualCrop -> add(
-                params.dualCropEffect(
-                    info = info,
-                    preview = preview
-                )
-            )
+            is VideoParams.DualCrop -> add(params.dualCropEffect(info))
 
             is VideoParams.Resize -> addAll(
                 params.resizeEffects(

@@ -473,36 +473,48 @@ class MediaCompositionInstrumentedTest {
             }
         ).also(files::add).toUri()
         val params = VideoParams.DualCrop(
-            top = VideoParams.Crop(left = 0.65f, top = 0.4f, right = 0.95f, bottom = 0.6f),
-            bottom = VideoParams.Crop(left = 0.05f, top = 0.25f, right = 0.35f, bottom = 0.75f),
-            topHeight = 30
+            first = VideoParams.Crop(left = 0.55f, top = 0.25f, right = 0.95f, bottom = 0.65f),
+            second = VideoParams.Crop(left = 0.05f, top = 0.25f, right = 0.35f, bottom = 0.85f)
         )
-        val result = export(
-            params = params,
-            inputs = listOf(input)
-        )
-        val info = result.videoInfo()
-        assertEquals(180, info.width)
-        assertEquals(320, info.height)
-        assertEquals(1, info.audioTracks.size)
-        assertTrue(abs(info.durationMs - 2000) <= 150)
-        assertTrue(result.peak(300..700) > 5000)
-        result.checkFrame(
-            timeMs = 600,
-            check = { frame ->
-                fun red(y: Int) = Color.red(frame.getPixel(90, y))
-                assertTrue(red(24) in 135..200)
-                assertTrue(red(76) > 205)
-                assertTrue(red(110) < 60)
-                assertTrue(red(260) in 65..125)
+        for (layout in listOf(params, params.copy(horizontal = true))) {
+            val result = export(
+                params = layout,
+                inputs = listOf(input)
+            )
+            val info = result.videoInfo()
+            assertEquals(if (layout.horizontal) 288 else 128, info.width)
+            assertEquals(if (layout.horizontal) 144 else 288, info.height)
+            assertEquals(1, info.audioTracks.size)
+            assertTrue(abs(info.durationMs - 2000) <= 150)
+            assertTrue(result.peak(300..700) > 5000)
+            result.checkFrame(
+                timeMs = 600,
+                check = { frame ->
+                    fun red(x: Int, y: Int) = Color.red(frame.getPixel(x, y))
+                    if (layout.horizontal) {
+                        assertTrue(red(176, 72) in 135..200)
+                        assertTrue(red(176, 116) > 205)
+                        assertTrue(red(208, 28) < 60)
+                        assertTrue(red(208, 72) in 65..125)
+                    } else {
+                        assertTrue(red(64, 44) in 135..200)
+                        assertTrue(red(64, 80) > 205)
+                        assertTrue(red(64, 112) < 60)
+                        assertTrue(red(64, 212) in 65..125)
+                    }
+                }
+            )
+            val [first, second] = layout.swapped(input.videoInfo()).previewAt(
+                timeMs = 600,
+                inputs = listOf(input),
+                vertical = !layout.horizontal
+            )
+            if (layout.horizontal) {
+                assertTrue("left=$first right=$second", first in 65..125 && second in 135..200)
+            } else {
+                assertTrue("top=$first bottom=$second", first < 60 && second > 205)
             }
-        )
-        val [top, bottom] = params.swapped(input.videoInfo()).previewAt(
-            timeMs = 600,
-            inputs = listOf(input),
-            vertical = true
-        )
-        assertTrue("top=$top bottom=$bottom", top < 60 && bottom > 205)
+        }
     }
 
     @Test

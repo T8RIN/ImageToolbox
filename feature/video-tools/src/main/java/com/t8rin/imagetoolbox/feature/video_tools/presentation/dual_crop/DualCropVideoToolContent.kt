@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.video_tools.presentation.dual_crop
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,6 +31,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.stringResource
@@ -38,23 +40,25 @@ import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.BorderBottom
+import com.t8rin.imagetoolbox.core.resources.icons.BorderLeft
+import com.t8rin.imagetoolbox.core.resources.icons.BorderRight
 import com.t8rin.imagetoolbox.core.resources.icons.BorderTop
-import com.t8rin.imagetoolbox.core.resources.icons.HorizontalSplit
 import com.t8rin.imagetoolbox.core.resources.icons.MiniEdit
 import com.t8rin.imagetoolbox.core.resources.icons.SwapVerticalCircle
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.safeAspectRatio
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalScreenSize
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedLoadingIndicator
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.derivative.EnhancedZoomableModalBottomSheet
 import com.t8rin.imagetoolbox.core.ui.widget.image.Picture
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceItem
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.crops
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.BaseVideoToolContent
-import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.controls.VideoIntSlider
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.common.preview.VideoPlayback
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.crop.components.VideoCropOverlay
 import com.t8rin.imagetoolbox.feature.video_tools.presentation.dual_crop.screenLogic.DualCropVideoToolComponent
@@ -72,21 +76,37 @@ fun DualCropVideoToolContent(
                     component.info?.let { component.updateParams(params.swapped(it)) }
                 }
             ) {
-                Icon(Icons.Outlined.SwapVerticalCircle, null)
+                val rotation by animateFloatAsState(if (params.horizontal) 90f else 0f)
+                Icon(
+                    imageVector = Icons.Outlined.SwapVerticalCircle,
+                    contentDescription = null,
+                    modifier = Modifier.rotate(rotation)
+                )
             }
         },
         controls = { _, playback ->
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                CropAreaItem(component, playback, upper = true)
-                CropAreaItem(component, playback, upper = false)
-                VideoIntSlider(
-                    value = params.topHeight,
-                    title = stringResource(R.string.video_top_height),
-                    range = 30..70,
-                    icon = Icons.Rounded.HorizontalSplit,
-                    suffix = "%",
-                    shape = ShapeDefaults.bottom,
-                    onChange = { component.updateParams(params.copy(topHeight = it)) }
+                EnhancedButtonGroup(
+                    items = listOf(
+                        stringResource(R.string.vertical),
+                        stringResource(R.string.horizontal)
+                    ),
+                    selectedIndex = if (params.horizontal) 1 else 0,
+                    onIndexChange = { component.updateParams(params.copy(horizontal = it == 1)) },
+                    isScrollable = false,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .container(ShapeDefaults.top)
+                )
+                CropAreaItem(
+                    component = component,
+                    playback = playback,
+                    first = true
+                )
+                CropAreaItem(
+                    component = component,
+                    playback = playback,
+                    first = false
                 )
             }
         }
@@ -97,19 +117,33 @@ fun DualCropVideoToolContent(
 private fun CropAreaItem(
     component: DualCropVideoToolComponent,
     playback: VideoPlayback?,
-    upper: Boolean
+    first: Boolean
 ) {
     val uri = component.selectedUri ?: return
     val info = component.info ?: return
     var position by rememberSaveable(uri) { mutableStateOf<Long?>(null) }
-    val title = stringResource(if (upper) R.string.top else R.string.bottom)
-    val icon = if (upper) Icons.Rounded.BorderTop else Icons.Rounded.BorderBottom
+    val horizontal = component.params.horizontal
+    val title = stringResource(
+        when {
+            horizontal -> if (first) R.string.left else R.string.right
+            first -> R.string.top
+            else -> R.string.bottom
+        }
+    )
+    val icon = when {
+        horizontal -> if (first) Icons.Rounded.BorderLeft else Icons.Rounded.BorderRight
+        first -> Icons.Rounded.BorderTop
+        else -> Icons.Rounded.BorderBottom
+    }
 
     PreferenceItem(
         title = title,
+        subtitle = stringResource(
+            if (first) R.string.video_dual_crop_first_sub else R.string.video_dual_crop_second_sub
+        ),
         startIcon = icon,
         endIcon = Icons.Rounded.MiniEdit,
-        shape = if (upper) ShapeDefaults.top else ShapeDefaults.center,
+        shape = if (first) ShapeDefaults.center else ShapeDefaults.bottom,
         modifier = Modifier.fillMaxWidth(),
         onClick = {
             playback?.pause()
@@ -151,13 +185,12 @@ private fun CropAreaItem(
                 modifier = Modifier.matchParentSize()
             )
             val params = component.params
-            val [top, bottom] = params.crops(info)
+            val [start, end] = params.crops(info)
             VideoCropOverlay(
-                params = if (upper) top else bottom,
-                fixedAspectRatio = true,
+                params = if (first) start else end,
                 onChange = {
                     component.updateParams(
-                        if (upper) params.copy(top = it) else params.copy(bottom = it)
+                        if (first) params.copy(first = it) else params.copy(second = it)
                     )
                 }
             )

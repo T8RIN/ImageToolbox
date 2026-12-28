@@ -10993,10 +10993,9 @@
     <string name="app_icon_dino">Динозавр</string>
     <string name="app_icon_popcorn">Попкорн</string>
     <string name="video_dual_crop">Подвійне кадрування</string>
-    <string name="video_dual_crop_sub">Розташуйте дві області одного відео одна над одною у вертикальному кадрі 9:16</string>
-    <string name="video_top_height">Висота верхньої частини</string>
-    <string name="help_tip_video_dual_crop_step_1">По черзі виберіть верхню й нижню області. Налаштуйте положення та розмір кожної рамки.</string>
-    <string name="help_tip_video_dual_crop_step_2">Відрегулюйте висоту верхньої частини та за потреби поміняйте області місцями. Перевірте результат у вікні попереднього перегляду.</string>
+    <string name="video_dual_crop_sub">Розташуйте дві області одного відео поруч або одну над одною</string>
+    <string name="help_tip_video_dual_crop_step_1">Виберіть вертикальне або горизонтальне розташування. Торкніться кожної області, щоб перемістити рамку кадрування або змінити її розмір.</string>
+    <string name="help_tip_video_dual_crop_step_2">За потреби поміняйте області місцями та перевірте результат у вікні попереднього перегляду. Пропорції кожної області зберігаються.</string>
     <string name="video_repair">Відновлення відео</string>
     <string name="video_repair_sub">Відновіть відео з пошкодженого файлу MP4 або MOV</string>
     <string name="video_repair_reference">Відео для зразка</string>
@@ -11014,4 +11013,9 @@
     <string name="app_icon_ducklings">Каченята</string>
     <string name="app_icon_tulips">Тюльпани</string>
     <string name="app_icon_yarn">Пряжа</string>
+    <string name="left">Ліворуч</string>
+    <string name="right">Праворуч</string>
+    <string name="video_repair_auto_failed">Не вдалося відновити це відео автоматично.</string>
+    <string name="video_dual_crop_first_sub">Виберіть область для першого фрагмента</string>
+    <string name="video_dual_crop_second_sub">Виберіть область для другого фрагмента</string>
 </resources>

@@ -10991,10 +10991,9 @@
     <string name="app_icon_dino">Dino</string>
     <string name="app_icon_popcorn">Popcorn</string>
     <string name="video_dual_crop">Doppelter Zuschnitt</string>
-    <string name="video_dual_crop_sub">Zwei Ausschnitte desselben Videos im Hochformat 9:16 übereinander anordnen</string>
-    <string name="video_top_height">Höhe des oberen Abschnitts</string>
-    <string name="help_tip_video_dual_crop_step_1">Wählen Sie nacheinander den oberen und den unteren Ausschnitt aus. Verschieben Sie die Rahmen und passen Sie ihre Größe an.</string>
-    <string name="help_tip_video_dual_crop_step_2">Passen Sie die Höhe des oberen Abschnitts an, vertauschen Sie bei Bedarf die Ausschnitte und überprüfen Sie die Vorschau.</string>
+    <string name="video_dual_crop_sub">Platzieren Sie zwei Bereiche desselben Videos nebeneinander oder übereinander</string>
+    <string name="help_tip_video_dual_crop_step_1">Wählen Sie ein vertikales oder horizontales Layout. Tippen Sie auf jeden Bereich, um den Zuschneiderahmen zu verschieben oder seine Größe zu ändern.</string>
+    <string name="help_tip_video_dual_crop_step_2">Vertauschen Sie bei Bedarf die Bereiche und prüfen Sie die Vorschau. Jeder Bereich behält seine Proportionen.</string>
     <string name="video_repair">Videoreparatur</string>
     <string name="video_repair_sub">Abspielbare Abschnitte einer beschädigten MP4- oder MOV-Datei wiederherstellen</string>
     <string name="video_repair_reference">Referenzvideo</string>
@@ -11012,4 +11011,9 @@
     <string name="app_icon_ducklings">Entenküken</string>
     <string name="app_icon_tulips">Tulpen</string>
     <string name="app_icon_yarn">Garn</string>
+    <string name="left">Links</string>
+    <string name="right">Rechts</string>
+    <string name="video_repair_auto_failed">Dieses Video konnte nicht automatisch repariert werden.</string>
+    <string name="video_dual_crop_first_sub">Wählen Sie den Bereich für den ersten Ausschnitt</string>
+    <string name="video_dual_crop_second_sub">Wählen Sie den Bereich für den zweiten Ausschnitt</string>
 </resources>

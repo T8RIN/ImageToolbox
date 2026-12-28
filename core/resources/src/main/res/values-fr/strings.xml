@@ -10992,10 +10992,9 @@
     <string name="app_icon_dino">Dinosaure</string>
     <string name="app_icon_popcorn">Pop-corn</string>
     <string name="video_dual_crop">Double recadrage</string>
-    <string name="video_dual_crop_sub">Placer deux zones d’une même vidéo l’une au-dessus de l’autre dans un cadre vertical 9:16</string>
-    <string name="video_top_height">Hauteur de la partie supérieure</string>
-    <string name="help_tip_video_dual_crop_step_1">Sélectionnez tour à tour la zone du haut et celle du bas. Déplacez et redimensionnez chaque cadre.</string>
-    <string name="help_tip_video_dual_crop_step_2">Ajustez la hauteur de la partie supérieure, permutez les zones si nécessaire et vérifiez l’aperçu.</string>
+    <string name="video_dual_crop_sub">Placez deux zones d\'une même vidéo côte à côte ou l\'une au-dessus de l\'autre</string>
+    <string name="help_tip_video_dual_crop_step_1">Choisissez une disposition verticale ou horizontale. Appuyez sur chaque zone pour déplacer ou redimensionner son cadre de recadrage.</string>
+    <string name="help_tip_video_dual_crop_step_2">Inversez les zones si nécessaire et vérifiez l\'aperçu. Chaque zone conserve ses proportions.</string>
     <string name="video_repair">Réparation vidéo</string>
     <string name="video_repair_sub">Récupérer les séquences lisibles d’un fichier MP4 ou MOV endommagé</string>
     <string name="video_repair_reference">Vidéo de référence</string>
@@ -11013,4 +11012,9 @@
     <string name="app_icon_ducklings">Canetons</string>
     <string name="app_icon_tulips">Tulipes</string>
     <string name="app_icon_yarn">Fil de laine</string>
+    <string name="left">Gauche</string>
+    <string name="right">Droite</string>
+    <string name="video_repair_auto_failed">Impossible de réparer cette vidéo automatiquement.</string>
+    <string name="video_dual_crop_first_sub">Sélectionnez la zone pour le premier extrait</string>
+    <string name="video_dual_crop_second_sub">Sélectionnez la zone pour le deuxième extrait</string>
 </resources>

@@ -10993,10 +10993,9 @@
     <string name="app_icon_dino">డైనోసార్</string>
     <string name="app_icon_popcorn">పాప్ కార్న్</string>
     <string name="video_dual_crop">రెండు ప్రాంతాల కత్తిరింపు</string>
-    <string name="video_dual_crop_sub">ఒకే వీడియోలోని రెండు ప్రాంతాలను నిలువు 9:16 ఫ్రేమ్‌లో ఒకదాని కింద మరొకటి అమర్చండి</string>
-    <string name="video_top_height">పై భాగం ఎత్తు</string>
-    <string name="help_tip_video_dual_crop_step_1">ముందుగా పై ప్రాంతాన్ని, ఆపై కింది ప్రాంతాన్ని ఎంచుకోండి. ప్రతి ఎంపిక ఫ్రేమ్‌ను తరలించి, దాని పరిమాణాన్ని మార్చండి.</string>
-    <string name="help_tip_video_dual_crop_step_2">పై భాగం ఎత్తును సర్దుబాటు చేయండి. అవసరమైతే రెండు ప్రాంతాల స్థానాలను మార్చి ప్రివ్యూను చూడండి.</string>
+    <string name="video_dual_crop_sub">ఒకే వీడియోలోని రెండు ప్రాంతాలను పక్కపక్కనే లేదా ఒకదానిపై ఒకటి ఉంచండి</string>
+    <string name="help_tip_video_dual_crop_step_1">నిలువు లేదా అడ్డం లేఅవుట్‌ను ఎంచుకోండి. క్రాప్ ఫ్రేమ్‌ను తరలించడానికి లేదా దాని పరిమాణాన్ని మార్చడానికి ప్రతి ప్రాంతంపై నొక్కండి.</string>
+    <string name="help_tip_video_dual_crop_step_2">అవసరమైతే రెండు ప్రాంతాల స్థానాలను మార్చి, ప్రివ్యూను తనిఖీ చేయండి. ప్రతి ప్రాంతం వెడల్పు, ఎత్తుల నిష్పత్తి మారదు.</string>
     <string name="video_repair">వీడియో మరమ్మతు</string>
     <string name="video_repair_sub">దెబ్బతిన్న MP4 లేదా MOV ఫైల్ నుండి ప్లే చేయగల ఫుటేజీని పునరుద్ధరించండి</string>
     <string name="video_repair_reference">నమూనా వీడియో</string>
@@ -11014,4 +11013,9 @@
     <string name="app_icon_ducklings">బాతు పిల్లలు</string>
     <string name="app_icon_tulips">ట్యూలిప్‌లు</string>
     <string name="app_icon_yarn">నూలు</string>
+    <string name="left">ఎడమ</string>
+    <string name="right">కుడి</string>
+    <string name="video_repair_auto_failed">ఈ వీడియోను స్వయంచాలకంగా పునరుద్ధరించలేకపోయాం.</string>
+    <string name="video_dual_crop_first_sub">మొదటి క్లిప్ కోసం ప్రాంతాన్ని ఎంచుకోండి</string>
+    <string name="video_dual_crop_second_sub">రెండవ క్లిప్ కోసం ప్రాంతాన్ని ఎంచుకోండి</string>
 </resources>

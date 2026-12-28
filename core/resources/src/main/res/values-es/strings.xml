@@ -10992,10 +10992,9 @@
     <string name="app_icon_dino">Dinosaurio</string>
     <string name="app_icon_popcorn">Palomitas</string>
     <string name="video_dual_crop">Recorte doble</string>
-    <string name="video_dual_crop_sub">Colocar dos zonas del mismo vídeo una encima de la otra en un encuadre vertical de 9:16</string>
-    <string name="video_top_height">Altura de la sección superior</string>
-    <string name="help_tip_video_dual_crop_step_1">Seleccione primero la zona superior y después la inferior. Ajuste la posición y el tamaño de cada marco.</string>
-    <string name="help_tip_video_dual_crop_step_2">Ajuste la altura de la sección superior, intercambie las áreas si es necesario y verifique la vista previa.</string>
+    <string name="video_dual_crop_sub">Coloque dos áreas del mismo vídeo una al lado de la otra o una encima de la otra</string>
+    <string name="help_tip_video_dual_crop_step_1">Elija un diseño vertical u horizontal. Toque cada área para mover o cambiar el tamaño de su marco de recorte.</string>
+    <string name="help_tip_video_dual_crop_step_2">Intercambie las áreas si es necesario y compruebe la vista previa. Cada área conserva sus proporciones.</string>
     <string name="video_repair">Reparación de vídeo</string>
     <string name="video_repair_sub">Recuperar los fragmentos que se puedan reproducir de un archivo MP4 o MOV dañado</string>
     <string name="video_repair_reference">Vídeo de referencia</string>
@@ -11013,4 +11012,9 @@
     <string name="app_icon_ducklings">Patitos</string>
     <string name="app_icon_tulips">Tulipanes</string>
     <string name="app_icon_yarn">Lana</string>
+    <string name="left">Izquierda</string>
+    <string name="right">Derecha</string>
+    <string name="video_repair_auto_failed">No se pudo reparar este vídeo automáticamente.</string>
+    <string name="video_dual_crop_first_sub">Seleccione el área para el primer fragmento</string>
+    <string name="video_dual_crop_second_sub">Seleccione el área para el segundo fragmento</string>
 </resources>

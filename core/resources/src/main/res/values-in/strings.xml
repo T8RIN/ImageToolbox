@@ -10992,10 +10992,9 @@
     <string name="app_icon_dino">Dinosaurus</string>
     <string name="app_icon_popcorn">Popcorn</string>
     <string name="video_dual_crop">Pangkas Ganda</string>
-    <string name="video_dual_crop_sub">Susun dua bagian dari video yang sama secara bertingkat dalam bingkai vertikal 9:16</string>
-    <string name="video_top_height">Tinggi bagian atas</string>
-    <string name="help_tip_video_dual_crop_step_1">Pilih area atas dan bawah secara bergantian. Geser setiap bingkai dan sesuaikan ukurannya.</string>
-    <string name="help_tip_video_dual_crop_step_2">Sesuaikan tinggi bagian atas, tukar posisi kedua area jika perlu, lalu periksa pratinjau.</string>
+    <string name="video_dual_crop_sub">Tempatkan dua area dari video yang sama secara berdampingan atau satu di atas yang lain</string>
+    <string name="help_tip_video_dual_crop_step_1">Pilih tata letak vertikal atau horizontal. Ketuk setiap area untuk memindahkan atau mengubah ukuran bingkai pangkasnya.</string>
+    <string name="help_tip_video_dual_crop_step_2">Tukar posisi kedua area jika perlu dan periksa pratinjau. Proporsi setiap area tetap terjaga.</string>
     <string name="video_repair">Perbaikan Video</string>
     <string name="video_repair_sub">Pulihkan rekaman yang dapat diputar dari file MP4 atau MOV yang rusak</string>
     <string name="video_repair_reference">Video referensi</string>
@@ -11013,4 +11012,9 @@
     <string name="app_icon_ducklings">Anak bebek</string>
     <string name="app_icon_tulips">Tulip</string>
     <string name="app_icon_yarn">Benang</string>
+    <string name="left">Kiri</string>
+    <string name="right">Kanan</string>
+    <string name="video_repair_auto_failed">Tidak dapat memperbaiki video ini secara otomatis.</string>
+    <string name="video_dual_crop_first_sub">Pilih area untuk klip pertama</string>
+    <string name="video_dual_crop_second_sub">Pilih area untuk klip kedua</string>
 </resources>

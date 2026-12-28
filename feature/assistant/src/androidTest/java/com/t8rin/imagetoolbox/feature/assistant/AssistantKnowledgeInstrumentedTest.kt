@@ -689,7 +689,8 @@ class AssistantKnowledgeInstrumentedTest {
         val controls = listOf(
             Screen.VideoTools.Trim() to R.string.video_fast_trim,
             Screen.VideoTools.Merge() to R.string.video_transition_duration,
-            Screen.VideoTools.DualCrop() to R.string.video_top_height,
+            Screen.VideoTools.DualCrop() to R.string.vertical,
+            Screen.VideoTools.DualCrop() to R.string.horizontal,
             Screen.VideoTools.Repair() to R.string.video_repair_reference,
             Screen.VideoTools.Overlay() to R.string.video_sticker,
             Screen.VideoTools.Visualizer() to R.string.video_radial_spectrum,

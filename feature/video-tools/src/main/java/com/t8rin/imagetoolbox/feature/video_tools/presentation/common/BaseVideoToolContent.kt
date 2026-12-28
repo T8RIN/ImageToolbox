@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -104,6 +105,7 @@ internal fun BaseVideoToolContent(
     analysis: VideoAnalysisComponent<*, *>? = null,
     previewParams: VideoParams = component.params,
     titleBadgeCount: Int? = null,
+    showBottomBar: Boolean = false,
     noDataControls: (@Composable (onPickFile: () -> Unit) -> Unit)? = null,
     middleFab: (@Composable ColumnScope.() -> Unit)? = null,
     extraActions: @Composable RowScope.(VideoPlayback?) -> Unit = {},
@@ -148,10 +150,15 @@ internal fun BaseVideoToolContent(
     }
     val isPortrait by isPortraitOrientationAsState()
     var showPreviewSheet by rememberSaveable { mutableStateOf(false) }
-    val preview = rememberVideoPlayback(
-        component = component,
-        params = previewParams
-    )
+    val repairedUri = if (params == VideoParams.Repair) {
+        component.selectedUri?.let(component::editingUri)
+    } else null
+    val preview = key(repairedUri) {
+        rememberVideoPlayback(
+            component = component,
+            params = previewParams
+        )
+    }
     val playback = preview?.getOrNull()
     val unsupported = component.info?.canPreview == false || preview?.isFailure == true
     val sticky = showImagePreviewAsStickyHeader && !unsupported
@@ -275,10 +282,12 @@ internal fun BaseVideoToolContent(
                                     .animateContentSizeNoClip()
                             }
                         ) {
-                            VideoTimeline(
-                                component = component,
-                                playback = playback
-                            )
+                            key(repairedUri) {
+                                VideoTimeline(
+                                    component = component,
+                                    playback = playback
+                                )
+                            }
                         }
 
                         controls(info, playback)
@@ -296,6 +305,7 @@ internal fun BaseVideoToolContent(
             buttons = { bottomActions ->
                 BottomButtonsBlock(
                     isNoData = !canShowScreenData,
+                    showNullDataButtonAsContainer = showBottomBar,
                     isPrimaryButtonVisible = component.canSave,
                     secondaryButtonIcon = when {
                         isAudio -> Icons.Rounded.MusicAdd

@@ -10992,10 +10992,9 @@
     <string name="app_icon_dino">ไดโนเสาร์</string>
     <string name="app_icon_popcorn">ป๊อปคอร์น</string>
     <string name="video_dual_crop">ครอบตัดคู่</string>
-    <string name="video_dual_crop_sub">วางสองส่วนของวิดีโอเดียวกันเรียงกันบนล่างในกรอบแนวตั้ง 9:16</string>
-    <string name="video_top_height">ความสูงของส่วนบน</string>
-    <string name="help_tip_video_dual_crop_step_1">เลือกพื้นที่ด้านบนแล้วเลือกพื้นที่ด้านล่าง ย้ายและปรับขนาดกรอบที่เลือกแต่ละกรอบ</string>
-    <string name="help_tip_video_dual_crop_step_2">ปรับความสูงของส่วนบน สลับตำแหน่งของทั้งสองส่วนหากจำเป็น แล้วตรวจสอบตัวอย่าง</string>
+    <string name="video_dual_crop_sub">วางพื้นที่สองส่วนจากวิดีโอเดียวกันไว้ข้างกันหรือเรียงจากบนลงล่าง</string>
+    <string name="help_tip_video_dual_crop_step_1">เลือกเค้าโครงแนวตั้งหรือแนวนอน แตะแต่ละพื้นที่เพื่อย้ายหรือปรับขนาดกรอบครอบตัด</string>
+    <string name="help_tip_video_dual_crop_step_2">สลับตำแหน่งของทั้งสองส่วนหากจำเป็น แล้วตรวจสอบภาพตัวอย่าง แต่ละส่วนจะคงสัดส่วนเดิมไว้</string>
     <string name="video_repair">ซ่อมวิดีโอ</string>
     <string name="video_repair_sub">กู้คืนฟุตเทจที่สามารถเล่นได้จากไฟล์ MP4 หรือ MOV ที่เสียหาย</string>
     <string name="video_repair_reference">วิดีโออ้างอิง</string>
@@ -11013,4 +11012,9 @@
     <string name="app_icon_ducklings">ลูกเป็ด</string>
     <string name="app_icon_tulips">ทิวลิป</string>
     <string name="app_icon_yarn">ไหมพรม</string>
+    <string name="left">ซ้าย</string>
+    <string name="right">ขวา</string>
+    <string name="video_repair_auto_failed">ไม่สามารถกู้คืนวิดีโอนี้โดยอัตโนมัติได้</string>
+    <string name="video_dual_crop_first_sub">เลือกพื้นที่สำหรับคลิปแรก</string>
+    <string name="video_dual_crop_second_sub">เลือกพื้นที่สำหรับคลิปที่สอง</string>
 </resources>

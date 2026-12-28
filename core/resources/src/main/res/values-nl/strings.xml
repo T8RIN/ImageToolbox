@@ -10991,10 +10991,9 @@
     <string name="app_icon_dino">Dino</string>
     <string name="app_icon_popcorn">Popcorn</string>
     <string name="video_dual_crop">Dubbele uitsnede</string>
-    <string name="video_dual_crop_sub">Plaats twee delen van dezelfde video boven elkaar in een verticaal 9:16-frame</string>
-    <string name="video_top_height">Hoogte van het bovenste deel</string>
-    <string name="help_tip_video_dual_crop_step_1">Selecteer eerst het bovenste en dan het onderste gebied. Verplaats elk kader en pas de grootte aan.</string>
-    <string name="help_tip_video_dual_crop_step_2">Pas de hoogte van het bovenste deel aan, wissel de gebieden zo nodig om en bekijk het voorbeeld.</string>
+    <string name="video_dual_crop_sub">Plaats twee gebieden van dezelfde video naast of boven elkaar</string>
+    <string name="help_tip_video_dual_crop_step_1">Kies een verticale of horizontale lay-out. Tik op elk gebied om het bijsnijdkader te verplaatsen of de grootte ervan te wijzigen.</string>
+    <string name="help_tip_video_dual_crop_step_2">Verwissel de gebieden indien nodig en bekijk het voorbeeld. Elk gebied behoudt zijn beeldverhouding.</string>
     <string name="video_repair">Videoreparatie</string>
     <string name="video_repair_sub">Herstel afspeelbare beelden van een beschadigd MP4- of MOV-bestand</string>
     <string name="video_repair_reference">Referentievideo</string>
@@ -11012,4 +11011,9 @@
     <string name="app_icon_ducklings">Eendjes</string>
     <string name="app_icon_tulips">Tulpen</string>
     <string name="app_icon_yarn">Garen</string>
+    <string name="left">Links</string>
+    <string name="right">Rechts</string>
+    <string name="video_repair_auto_failed">Kan deze video niet automatisch repareren.</string>
+    <string name="video_dual_crop_first_sub">Selecteer het gebied voor de eerste clip</string>
+    <string name="video_dual_crop_second_sub">Selecteer het gebied voor de tweede clip</string>
 </resources>

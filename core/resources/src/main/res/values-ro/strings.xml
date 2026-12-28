@@ -10994,10 +10994,9 @@
     <string name="app_icon_dino">Dinozaur</string>
     <string name="app_icon_popcorn">Popcorn</string>
     <string name="video_dual_crop">Decupare dublă</string>
-    <string name="video_dual_crop_sub">Așezați două zone din același videoclip una deasupra celeilalte într-un cadru vertical de 9:16</string>
-    <string name="video_top_height">Înălțimea secțiunii superioare</string>
-    <string name="help_tip_video_dual_crop_step_1">Selectați pe rând zona de sus și cea de jos. Mutați și redimensionați fiecare selecție.</string>
-    <string name="help_tip_video_dual_crop_step_2">Reglați înălțimea secțiunii superioare, inversați zonele dacă este necesar și verificați previzualizarea.</string>
+    <string name="video_dual_crop_sub">Plasați două zone ale aceluiași videoclip una lângă alta sau una deasupra celeilalte</string>
+    <string name="help_tip_video_dual_crop_step_1">Alegeți o dispunere verticală sau orizontală. Atingeți fiecare zonă pentru a muta sau redimensiona cadrul de decupare.</string>
+    <string name="help_tip_video_dual_crop_step_2">Dacă este necesar, inversați pozițiile zonelor și verificați previzualizarea. Fiecare zonă își păstrează proporțiile.</string>
     <string name="video_repair">Reparare video</string>
     <string name="video_repair_sub">Recuperați secvențe care pot fi redate dintr-un fișier MP4 sau MOV deteriorat</string>
     <string name="video_repair_reference">Videoclip de referință</string>
@@ -11015,4 +11014,9 @@
     <string name="app_icon_ducklings">Rățuște</string>
     <string name="app_icon_tulips">Lalele</string>
     <string name="app_icon_yarn">Fir de lână</string>
+    <string name="left">Stânga</string>
+    <string name="right">Dreapta</string>
+    <string name="video_repair_auto_failed">Acest videoclip nu a putut fi reparat automat.</string>
+    <string name="video_dual_crop_first_sub">Selectați zona pentru primul fragment</string>
+    <string name="video_dual_crop_second_sub">Selectați zona pentru al doilea fragment</string>
 </resources>

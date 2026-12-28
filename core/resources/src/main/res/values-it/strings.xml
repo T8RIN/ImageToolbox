@@ -10994,10 +10994,9 @@
     <string name="app_icon_dino">Dinosauro</string>
     <string name="app_icon_popcorn">Popcorn</string>
     <string name="video_dual_crop">Doppio ritaglio</string>
-    <string name="video_dual_crop_sub">Disponi due aree dello stesso video una sopra l’altra in un’inquadratura verticale 9:16</string>
-    <string name="video_top_height">Altezza della sezione superiore</string>
-    <string name="help_tip_video_dual_crop_step_1">Seleziona prima l’area superiore e poi quella inferiore. Sposta e ridimensiona ciascun riquadro.</string>
-    <string name="help_tip_video_dual_crop_step_2">Regola l’altezza della sezione superiore, scambia le aree se necessario e controlla l’anteprima.</string>
+    <string name="video_dual_crop_sub">Posiziona due aree dello stesso video una accanto all\'altra o una sopra l\'altra</string>
+    <string name="help_tip_video_dual_crop_step_1">Scegli un layout verticale o orizzontale. Tocca ciascuna area per spostare o ridimensionare la relativa cornice di ritaglio.</string>
+    <string name="help_tip_video_dual_crop_step_2">Scambia le aree se necessario e controlla l\'anteprima. Ogni area mantiene le sue proporzioni.</string>
     <string name="video_repair">Riparazione video</string>
     <string name="video_repair_sub">Recupera le parti riproducibili di un file MP4 o MOV danneggiato</string>
     <string name="video_repair_reference">Video di riferimento</string>
@@ -11015,4 +11014,9 @@
     <string name="app_icon_ducklings">Anatroccoli</string>
     <string name="app_icon_tulips">Tulipani</string>
     <string name="app_icon_yarn">Filato</string>
+    <string name="left">Sinistra</string>
+    <string name="right">Destra</string>
+    <string name="video_repair_auto_failed">Impossibile riparare questo video automaticamente.</string>
+    <string name="video_dual_crop_first_sub">Seleziona l’area per il primo segmento</string>
+    <string name="video_dual_crop_second_sub">Seleziona l’area per il secondo segmento</string>
 </resources>

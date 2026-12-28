@@ -27,6 +27,8 @@ import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.domain.utils.smartJob
+import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.utils.filename
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
@@ -68,9 +70,6 @@ class RepairVideoToolComponent @AssistedInject internal constructor(
     private val _inputName = mutableStateOf<String?>(null)
     val inputName by _inputName
 
-    private val _failed = mutableStateOf(false)
-    val failed by _failed
-
     private val _referenceName = mutableStateOf<String?>(null)
     val referenceName by _referenceName
 
@@ -95,7 +94,6 @@ class RepairVideoToolComponent @AssistedInject internal constructor(
     fun repair(reference: Uri?) {
         if (isSaving) return
         cancelRepair()
-        _failed.value = false
         val uri = input ?: return
         _repairProgress.value = 0f
         repairJob = componentScope.launch {
@@ -104,17 +102,21 @@ class RepairVideoToolComponent @AssistedInject internal constructor(
                     uri.filename() to reference?.filename()
                 }
                 _inputName.value = name ?: uri.lastPathSegment ?: uri.toString()
-                val referenceName = sample ?: reference?.lastPathSegment ?: reference?.toString()
-                if (info == null) _referenceName.value = referenceName
                 val [file, info] = videoManager.repair(
                     uri = uri.toString(),
                     reference = reference?.toString(),
                     onProgress = { if (isActive) _repairProgress.value = it }
                 )
-                _referenceName.value = referenceName
+                _referenceName.value = sample ?: reference?.lastPathSegment ?: reference?.toString()
                 setPreparedSource(uri, file, info)
             }.onFailure {
-                _failed.value = true
+                if (reference == null) {
+                    super.setUris(emptyList())
+                    _referenceName.value = null
+                    AppToastHost.showFailureToast(R.string.video_repair_auto_failed)
+                } else {
+                    AppToastHost.showFailureToast(R.string.video_repair_failed)
+                }
             }
             _repairProgress.value = null
         }

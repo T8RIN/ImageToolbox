@@ -144,20 +144,15 @@ sealed class VideoParams(
     ) : VideoParams()
 
     data class DualCrop(
-        val top: Crop? = null,
-        val bottom: Crop? = null,
-        val topHeight: Int = 50
+        val first: Crop? = null,
+        val second: Crop? = null,
+        val horizontal: Boolean = false
     ) : VideoParams(useComposition = true) {
         override val hdr get() = Hdr.ConvertToSdr
-        override val compositionKey get() = Unit
 
         internal fun swapped(info: VideoInfo): DualCrop {
-            val [upper, lower] = crops(info)
-            return copy(
-                top = lower,
-                bottom = upper,
-                topHeight = 100 - topHeight
-            )
+            val [start, end] = crops(info)
+            return copy(first = end, second = start)
         }
     }
 

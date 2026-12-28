@@ -10992,10 +10992,9 @@
     <string name="app_icon_dino">Dinosaure</string>
     <string name="app_icon_popcorn">Crispetes</string>
     <string name="video_dual_crop">Retall doble</string>
-    <string name="video_dual_crop_sub">Col·loqueu dues zones del mateix vídeo l’una damunt de l’altra en un marc vertical de 9:16</string>
-    <string name="video_top_height">Alçada de la part superior</string>
-    <string name="help_tip_video_dual_crop_step_1">Seleccioneu primer la zona superior i després la inferior. Moveu cada marc i ajusteu-ne la mida.</string>
-    <string name="help_tip_video_dual_crop_step_2">Ajusteu l’alçada de la part superior, intercanvieu les zones si cal i comproveu la vista prèvia.</string>
+    <string name="video_dual_crop_sub">Col·loqueu dues àrees del mateix vídeo una al costat de l\'altra o una damunt de l\'altra</string>
+    <string name="help_tip_video_dual_crop_step_1">Trieu una disposició vertical o horitzontal. Toqueu cada àrea per moure o canviar la mida del marc de retall.</string>
+    <string name="help_tip_video_dual_crop_step_2">Si cal, intercanvieu les àrees i comproveu la vista prèvia. Cada àrea conserva les proporcions.</string>
     <string name="video_repair">Reparació de vídeo</string>
     <string name="video_repair_sub">Recupereu els fragments que es poden reproduir d’un fitxer MP4 o MOV malmès</string>
     <string name="video_repair_reference">Vídeo de referència</string>
@@ -11013,4 +11012,9 @@
     <string name="app_icon_ducklings">Aneguets</string>
     <string name="app_icon_tulips">Tulipes</string>
     <string name="app_icon_yarn">Fil de llana</string>
+    <string name="left">Esquerra</string>
+    <string name="right">Dreta</string>
+    <string name="video_repair_auto_failed">No s’ha pogut recuperar automàticament aquest vídeo.</string>
+    <string name="video_dual_crop_first_sub">Seleccioneu l’àrea per al primer fragment</string>
+    <string name="video_dual_crop_second_sub">Seleccioneu l’àrea per al segon fragment</string>
 </resources>

@@ -10993,10 +10993,9 @@
     <string name="app_icon_dino">دایناسور</string>
     <string name="app_icon_popcorn">پاپ‌کورن</string>
     <string name="video_dual_crop">برش دوگانه</string>
-    <string name="video_dual_crop_sub">دو ناحیه از یک ویدیو را در قابی عمودی با نسبت 9:16 زیر هم قرار دهید</string>
-    <string name="video_top_height">ارتفاع بخش بالایی</string>
-    <string name="help_tip_video_dual_crop_step_1">ناحیهٔ بالا و پایین را به‌ترتیب انتخاب کنید. هر کادر را جابه‌جا کنید و اندازه‌اش را تغییر دهید.</string>
-    <string name="help_tip_video_dual_crop_step_2">ارتفاع بخش بالایی را تنظیم کنید، در صورت نیاز جای دو ناحیه را عوض کنید و پیش‌نمایش را بررسی کنید.</string>
+    <string name="video_dual_crop_sub">دو قسمت از یک ویدیو را در کنار هم یا یکی بالای دیگری قرار دهید</string>
+    <string name="help_tip_video_dual_crop_step_1">یک طرح عمودی یا افقی را انتخاب کنید. برای جابجایی یا تغییر اندازه قاب برش روی هر ناحیه ضربه بزنید.</string>
+    <string name="help_tip_video_dual_crop_step_2">در صورت نیاز جای دو ناحیه را عوض کنید و پیش‌نمایش را بررسی کنید. نسبت ابعاد هر ناحیه حفظ می‌شود.</string>
     <string name="video_repair">تعمیر ویدیو</string>
     <string name="video_repair_sub">بازیابی بخش‌های قابل پخش از فایل MP4 یا MOV آسیب‌دیده</string>
     <string name="video_repair_reference">ویدیوی مرجع</string>
@@ -11014,4 +11013,9 @@
     <string name="app_icon_ducklings">جوجه‌اردک‌ها</string>
     <string name="app_icon_tulips">لاله‌ها</string>
     <string name="app_icon_yarn">کاموا</string>
+    <string name="left">سمت چپ</string>
+    <string name="right">سمت راست</string>
+    <string name="video_repair_auto_failed">این ویدیو به‌طور خودکار بازیابی نشد.</string>
+    <string name="video_dual_crop_first_sub">ناحیهٔ مورد نظر را برای بخش اول انتخاب کنید</string>
+    <string name="video_dual_crop_second_sub">ناحیهٔ مورد نظر را برای بخش دوم انتخاب کنید</string>
 </resources>

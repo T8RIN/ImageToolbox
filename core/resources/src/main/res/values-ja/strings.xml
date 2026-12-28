@@ -10990,10 +10990,9 @@
     <string name="app_icon_dino">恐竜</string>
     <string name="app_icon_popcorn">ポップコーン</string>
     <string name="video_dual_crop">デュアルクロップ</string>
-    <string name="video_dual_crop_sub">同じ動画の2か所を切り抜き、縦長の9:16の画面に上下に並べます</string>
-    <string name="video_top_height">上段の高さ</string>
-    <string name="help_tip_video_dual_crop_step_1">上段と下段の範囲を順に選択し、それぞれの枠の位置と大きさを調整します。</string>
-    <string name="help_tip_video_dual_crop_step_2">上段の高さを調整し、必要に応じて上下を入れ替えて、プレビューを確認します。</string>
+    <string name="video_dual_crop_sub">同じ動画の 2 つの領域を左右または上下に並べます</string>
+    <string name="help_tip_video_dual_crop_step_1">縦並びまたは横並びを選択します。各領域をタップして、切り抜き枠の位置やサイズを調整します。</string>
+    <string name="help_tip_video_dual_crop_step_2">必要に応じて 2 つの領域を入れ替え、プレビューを確認します。各領域の縦横比は維持されます。</string>
     <string name="video_repair">動画の修復</string>
     <string name="video_repair_sub">破損したMP4またはMOVファイルから再生可能な映像を復元します</string>
     <string name="video_repair_reference">参照用の動画</string>
@@ -11011,4 +11010,9 @@
     <string name="app_icon_ducklings">アヒルの子</string>
     <string name="app_icon_tulips">チューリップ</string>
     <string name="app_icon_yarn">毛糸</string>
+    <string name="left">左</string>
+    <string name="right">右</string>
+    <string name="video_repair_auto_failed">この動画を自動で修復できませんでした。</string>
+    <string name="video_dual_crop_first_sub">1 番目のクリップの領域を選択します</string>
+    <string name="video_dual_crop_second_sub">2 番目のクリップの領域を選択します</string>
 </resources>

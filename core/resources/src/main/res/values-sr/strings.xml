@@ -10992,10 +10992,9 @@
     <string name="app_icon_dino">Диносаурус</string>
     <string name="app_icon_popcorn">Кокице</string>
     <string name="video_dual_crop">Двоструко опсецање</string>
-    <string name="video_dual_crop_sub">Поставите две области истог видеа једну изнад друге у усправни кадар 9:16</string>
-    <string name="video_top_height">Висина горњег дела</string>
-    <string name="help_tip_video_dual_crop_step_1">Изаберите редом горњу и доњу област. Прилагодите положај и величину сваког оквира.</string>
-    <string name="help_tip_video_dual_crop_step_2">Подесите висину горњег дела, по потреби замените положаје две области и проверите преглед.</string>
+    <string name="video_dual_crop_sub">Поставите две области истог видеа једну поред друге или једну изнад друге</string>
+    <string name="help_tip_video_dual_crop_step_1">Изаберите вертикални или хоризонтални распоред. Додирните сваку област да бисте померили оквир за исецање или променили његову величину.</string>
+    <string name="help_tip_video_dual_crop_step_2">По потреби замените места областима и проверите преглед. Свака област задржава своје пропорције.</string>
     <string name="video_repair">Поправка видеа</string>
     <string name="video_repair_sub">Опоравите снимак који се може репродуковати из оштећене датотеке формата MP4 или MOV</string>
     <string name="video_repair_reference">Референтни видео</string>
@@ -11013,4 +11012,9 @@
     <string name="app_icon_ducklings">Пачићи</string>
     <string name="app_icon_tulips">Лале</string>
     <string name="app_icon_yarn">Предиво</string>
+    <string name="left">Лево</string>
+    <string name="right">Десно</string>
+    <string name="video_repair_auto_failed">Аутоматски опоравак овог видеа није успео.</string>
+    <string name="video_dual_crop_first_sub">Изаберите област за први исечак</string>
+    <string name="video_dual_crop_second_sub">Изаберите област за други исечак</string>
 </resources>

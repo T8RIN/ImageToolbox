@@ -34,7 +34,7 @@ import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoPreviewFrame
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.crops
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.dualCropSize
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.layout
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.outputSize
 
 internal abstract class CompositingProgram(
@@ -67,29 +67,25 @@ internal fun Int.rgb() = floatArrayOf(
     Color.blue(this) / 255f
 )
 
-internal fun VideoParams.DualCrop.dualCropEffect(
-    info: VideoInfo,
-    preview: (() -> VideoPreviewFrame)?
-): GlEffect {
-    val [width, height] = info.dualCropSize()
+internal fun VideoParams.DualCrop.dualCropEffect(info: VideoInfo): GlEffect {
+    val [start, end] = crops(info)
+    val [size, split] = layout(info)
+    fun VideoParams.Crop.coordinates() = floatArrayOf(left, top, right, bottom)
+
     return GlEffect { _, hdr ->
         object : CompositingProgram(hdr, DUAL_CROP_SHADER) {
-            private var previous: VideoParams.DualCrop? = null
+            private val firstRect = start.coordinates()
+            private val secondRect = end.coordinates()
 
-            override fun configure(inputWidth: Int, inputHeight: Int) = Size(width, height)
+            override fun configure(inputWidth: Int, inputHeight: Int) =
+                Size(size.first, size.second)
 
             override fun GlProgram.update(timeUs: Long) {
-                val params =
-                    preview?.invoke()?.params as? VideoParams.DualCrop ?: this@dualCropEffect
-                if (params === previous) return
-                previous = params
-                val [top, bottom] = params.crops(info)
-                setFloatsUniform("uTop", top.coordinates())
-                setFloatsUniform("uBottom", bottom.coordinates())
-                setFloatUniform("uSplit", params.topHeight / 100f)
+                setFloatsUniform("uFirst", firstRect)
+                setFloatsUniform("uSecond", secondRect)
+                setFloatUniform("uSplit", split)
+                setFloatUniform("uHorizontal", if (horizontal) 1f else 0f)
             }
-
-            private fun VideoParams.Crop.coordinates() = floatArrayOf(left, top, right, bottom)
         }
     }
 }
@@ -98,15 +94,19 @@ private const val DUAL_CROP_SHADER = """
 precision highp float;
 uniform sampler2D uTexSampler;
 varying vec2 vTexSamplingCoord;
-uniform vec4 uTop;
-uniform vec4 uBottom;
+uniform vec4 uFirst;
+uniform vec4 uSecond;
 uniform float uSplit;
+uniform float uHorizontal;
 
 void main() {
     vec2 p = vec2(vTexSamplingCoord.x, 1.0 - vTexSamplingCoord.y);
-    bool upper = p.y < uSplit;
-    vec4 rect = upper ? uTop : uBottom;
-    p.y = upper ? p.y / uSplit : (p.y - uSplit) / (1.0 - uSplit);
+    float position = uHorizontal > 0.5 ? p.x : p.y;
+    bool first = position < uSplit;
+    vec4 rect = first ? uFirst : uSecond;
+    float local = first ? position / uSplit : (position - uSplit) / (1.0 - uSplit);
+    if (uHorizontal > 0.5) p.x = local;
+    else p.y = local;
     vec2 uv = mix(rect.xy, rect.zw, p);
     gl_FragColor = texture2D(uTexSampler, vec2(uv.x, 1.0 - uv.y));
 }

@@ -10991,10 +10991,9 @@
     <string name="app_icon_dino">Dinozor</string>
     <string name="app_icon_popcorn">Patlamış mısır</string>
     <string name="video_dual_crop">Çift Kırpma</string>
-    <string name="video_dual_crop_sub">Aynı videonun iki bölgesini dikey 9:16 çerçevede alt alta yerleştirin</string>
-    <string name="video_top_height">Üst bölüm yüksekliği</string>
-    <string name="help_tip_video_dual_crop_step_1">Önce üst, sonra alt alanı seçin. Her çerçeveyi taşıyın ve yeniden boyutlandırın.</string>
-    <string name="help_tip_video_dual_crop_step_2">Üst bölümün yüksekliğini ayarlayın, gerekirse alanların yerini değiştirin ve önizlemeyi kontrol edin.</string>
+    <string name="video_dual_crop_sub">Aynı videonun iki alanını yan yana veya üst üste yerleştirin</string>
+    <string name="help_tip_video_dual_crop_step_1">Dikey veya yatay bir düzen seçin. Kırpma çerçevesini taşımak veya yeniden boyutlandırmak için her alana dokunun.</string>
+    <string name="help_tip_video_dual_crop_step_2">Gerekirse alanların yerini değiştirin ve önizlemeyi kontrol edin. Her alanın en boy oranı korunur.</string>
     <string name="video_repair">Video Onarımı</string>
     <string name="video_repair_sub">Hasarlı bir MP4 veya MOV dosyasından oynatılabilir görüntüleri kurtarın</string>
     <string name="video_repair_reference">Referans videosu</string>
@@ -11012,4 +11011,9 @@
     <string name="app_icon_ducklings">Ördek yavruları</string>
     <string name="app_icon_tulips">Laleler</string>
     <string name="app_icon_yarn">Örgü ipi</string>
+    <string name="left">Sol</string>
+    <string name="right">Sağ</string>
+    <string name="video_repair_auto_failed">Bu video otomatik olarak onarılamadı.</string>
+    <string name="video_dual_crop_first_sub">İlk klibin alanını seçin</string>
+    <string name="video_dual_crop_second_sub">İkinci klibin alanını seçin</string>
 </resources>

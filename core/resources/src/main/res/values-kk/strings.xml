@@ -10993,10 +10993,9 @@
     <string name="app_icon_dino">Динозавр</string>
     <string name="app_icon_popcorn">Попкорн</string>
     <string name="video_dual_crop">Бейнені қосарлап қиып алу</string>
-    <string name="video_dual_crop_sub">Бір бейненің екі аймағын 9:16 пішіміндегі тік кадрға бірінің астына бірін орналастырыңыз</string>
-    <string name="video_top_height">Жоғарғы бөліктің биіктігі</string>
-    <string name="help_tip_video_dual_crop_step_1">Жоғарғы және төменгі аймақтарды кезекпен таңдаңыз. Әр жақтауды жылжытып, өлшемін өзгертіңіз.</string>
-    <string name="help_tip_video_dual_crop_step_2">Жоғарғы бөліктің биіктігін реттеңіз. Қажет болса, аймақтардың орнын ауыстырып, нәтижені алдын ала қарап шығыңыз.</string>
+    <string name="video_dual_crop_sub">Бір бейненің екі аймағын қатар немесе бірінің үстіне бірін орналастырыңыз</string>
+    <string name="help_tip_video_dual_crop_step_1">Тік немесе көлденең орналасуды таңдаңыз. Кесу жақтауын жылжыту немесе өлшемін өзгерту үшін әр аймақты түртіңіз.</string>
+    <string name="help_tip_video_dual_crop_step_2">Қажет болса, аймақтардың орнын ауыстырып, нәтижені алдын ала көріңіз. Әр аймақтың енінің биіктігіне қатынасы сақталады.</string>
     <string name="video_repair">Бейнені қалпына келтіру</string>
     <string name="video_repair_sub">Зақымдалған MP4 немесе MOV файлынан ойнатуға болатын үзінділерді қалпына келтіріңіз</string>
     <string name="video_repair_reference">Үлгі бейне</string>
@@ -11014,4 +11013,9 @@
     <string name="app_icon_ducklings">Үйрек балапандары</string>
     <string name="app_icon_tulips">Қызғалдақтар</string>
     <string name="app_icon_yarn">Тоқыма жіп</string>
+    <string name="left">Сол жақ</string>
+    <string name="right">Оң жақ</string>
+    <string name="video_repair_auto_failed">Бұл бейнені автоматты түрде қалпына келтіру мүмкін болмады.</string>
+    <string name="video_dual_crop_first_sub">Бірінші үзінді үшін аймақты таңдаңыз</string>
+    <string name="video_dual_crop_second_sub">Екінші үзінді үшін аймақты таңдаңыз</string>
 </resources>

@@ -48,9 +48,9 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoInfo
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoParams
-import com.t8rin.imagetoolbox.feature.video_tools.domain.model.dualCropSize
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.exportSettings
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.frameSize
+import com.t8rin.imagetoolbox.feature.video_tools.domain.model.layout
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.outputSize
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.previewStartMs
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.range
@@ -471,7 +471,7 @@ internal class VideoPlayback(
 internal fun Composition.previewRatio(params: VideoParams, info: VideoInfo): Float {
     val [width, height] = when (params) {
         is VideoParams.Sequence -> params.outputSize(info)
-        is VideoParams.DualCrop -> info.dualCropSize()
+        is VideoParams.DualCrop -> params.layout(info).size
         is VideoParams.Framing -> params.outputSize(info)
         is VideoParams.AudioToVideo -> params.outputSize(info)
         is VideoParams.Overlay -> info.width to info.height

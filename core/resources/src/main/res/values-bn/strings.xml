@@ -10991,10 +10991,9 @@
     <string name="app_icon_dino">ডাইনোসর</string>
     <string name="app_icon_popcorn">পপকর্ন</string>
     <string name="video_dual_crop">দ্বৈত ক্রপ</string>
-    <string name="video_dual_crop_sub">একই ভিডিওর দুটি অংশ একটি উল্লম্ব 9:16 ফ্রেমে ওপর-নিচে সাজান</string>
-    <string name="video_top_height">ওপরের অংশের উচ্চতা</string>
-    <string name="help_tip_video_dual_crop_step_1">ওপরের ও নিচের অংশ দুটি একে একে বেছে নিন। প্রতিটি ফ্রেম সরান এবং তার আকার বদলান।</string>
-    <string name="help_tip_video_dual_crop_step_2">ওপরের অংশের উচ্চতা ঠিক করুন, প্রয়োজনে অংশ দুটির স্থান অদলবদল করুন এবং প্রিভিউ দেখুন।</string>
+    <string name="video_dual_crop_sub">একই ভিডিওর দুটি অংশ পাশাপাশি বা একটির উপরে অন্যটি রাখুন</string>
+    <string name="help_tip_video_dual_crop_step_1">উল্লম্ব বা অনুভূমিক বিন্যাস বেছে নিন। ক্রপ ফ্রেম সরাতে বা তার আকার বদলাতে প্রতিটি অংশে ট্যাপ করুন।</string>
+    <string name="help_tip_video_dual_crop_step_2">প্রয়োজনে দুটি অংশের স্থান অদলবদল করুন এবং প্রিভিউ দেখুন। প্রতিটি অংশের অনুপাত বজায় থাকে।</string>
     <string name="video_repair">ভিডিও মেরামত</string>
     <string name="video_repair_sub">ক্ষতিগ্রস্ত MP4 বা MOV ফাইল থেকে ভিডিওর চালানো যায় এমন অংশ উদ্ধার করুন</string>
     <string name="video_repair_reference">রেফারেন্স ভিডিও</string>
@@ -11012,4 +11011,9 @@
     <string name="app_icon_ducklings">হাঁসের বাচ্চা</string>
     <string name="app_icon_tulips">টিউলিপ</string>
     <string name="app_icon_yarn">সুতা</string>
+    <string name="left">বাম</string>
+    <string name="right">ডান</string>
+    <string name="video_repair_auto_failed">এই ভিডিওটি স্বয়ংক্রিয়ভাবে পুনরুদ্ধার করা যায়নি।</string>
+    <string name="video_dual_crop_first_sub">প্রথম অংশের জন্য এলাকা নির্বাচন করুন</string>
+    <string name="video_dual_crop_second_sub">দ্বিতীয় অংশের জন্য এলাকা নির্বাচন করুন</string>
 </resources>

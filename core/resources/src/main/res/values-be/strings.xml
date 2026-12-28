@@ -10995,10 +10995,9 @@
     <string name="app_icon_dino">Дыназаўр</string>
     <string name="app_icon_popcorn">Папкорн</string>
     <string name="video_dual_crop">Падвойнае кадраванне</string>
-    <string name="video_dual_crop_sub">Размясціць дзве вобласці аднаго відэа адна над адной у вертыкальным кадры 9:16</string>
-    <string name="video_top_height">Вышыня верхняй часткі</string>
-    <string name="help_tip_video_dual_crop_step_1">Па чарзе выберыце верхнюю і ніжнюю вобласці. Перамясціце кожную рамку і змяніце яе памер.</string>
-    <string name="help_tip_video_dual_crop_step_2">Адрэгулюйце вышыню верхняй часткі. Пры неабходнасці памяняйце вобласці месцамі і праверце вынік у папярэднім праглядзе.</string>
+    <string name="video_dual_crop_sub">Размясціце дзве вобласці аднаго і таго ж відэа побач або адну над адной</string>
+    <string name="help_tip_video_dual_crop_step_1">Выберыце вертыкальнае або гарызантальнае размяшчэнне. Націсніце на кожную вобласць, каб перамясціць рамку абрэзкі або змяніць яе памер.</string>
+    <string name="help_tip_video_dual_crop_step_2">Пры неабходнасці памяняйце вобласці месцамі і праверце папярэдні прагляд. Прапорцыі кожнай вобласці захоўваюцца.</string>
     <string name="video_repair">Аднаўленне відэа</string>
     <string name="video_repair_sub">Аднавіць прыдатныя для прайгравання фрагменты пашкоджанага файла MP4 або MOV</string>
     <string name="video_repair_reference">Узор відэа</string>
@@ -11016,4 +11015,9 @@
     <string name="app_icon_ducklings">Качаняты</string>
     <string name="app_icon_tulips">Цюльпаны</string>
     <string name="app_icon_yarn">Пража</string>
+    <string name="left">Злева</string>
+    <string name="right">Справа</string>
+    <string name="video_repair_auto_failed">Не ўдалося аднавіць гэта відэа аўтаматычна.</string>
+    <string name="video_dual_crop_first_sub">Выберыце вобласць для першага фрагмента</string>
+    <string name="video_dual_crop_second_sub">Выберыце вобласць для другога фрагмента</string>
 </resources>

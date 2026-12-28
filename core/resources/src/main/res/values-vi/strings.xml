@@ -10992,10 +10992,9 @@
     <string name="app_icon_dino">Khủng long</string>
     <string name="app_icon_popcorn">Bỏng ngô</string>
     <string name="video_dual_crop">Cắt kép</string>
-    <string name="video_dual_crop_sub">Xếp hai vùng của cùng một video theo chiều từ trên xuống dưới trong khung dọc 9:16</string>
-    <string name="video_top_height">Chiều cao phần trên</string>
-    <string name="help_tip_video_dual_crop_step_1">Chọn lần lượt vùng trên và vùng dưới. Di chuyển và thay đổi kích thước từng khung chọn.</string>
-    <string name="help_tip_video_dual_crop_step_2">Điều chỉnh chiều cao phần trên, hoán đổi hai vùng nếu cần và kiểm tra bản xem trước.</string>
+    <string name="video_dual_crop_sub">Đặt hai vùng của cùng một video cạnh nhau hoặc vùng này ở trên vùng kia</string>
+    <string name="help_tip_video_dual_crop_step_1">Chọn bố cục dọc hoặc ngang. Nhấn vào từng vùng để di chuyển hoặc thay đổi kích thước khung cắt.</string>
+    <string name="help_tip_video_dual_crop_step_2">Hoán đổi vị trí hai vùng nếu cần và kiểm tra bản xem trước. Mỗi vùng giữ nguyên tỷ lệ khung hình.</string>
     <string name="video_repair">Sửa video</string>
     <string name="video_repair_sub">Khôi phục cảnh quay có thể phát được từ tệp MP4 hoặc MOV bị hỏng</string>
     <string name="video_repair_reference">Video mẫu</string>
@@ -11013,4 +11012,9 @@
     <string name="app_icon_ducklings">Vịt con</string>
     <string name="app_icon_tulips">Hoa tulip</string>
     <string name="app_icon_yarn">Sợi len</string>
+    <string name="left">Bên trái</string>
+    <string name="right">Bên phải</string>
+    <string name="video_repair_auto_failed">Không thể tự động khôi phục video này.</string>
+    <string name="video_dual_crop_first_sub">Chọn vùng cho đoạn video đầu tiên</string>
+    <string name="video_dual_crop_second_sub">Chọn vùng cho đoạn video thứ hai</string>
 </resources>
