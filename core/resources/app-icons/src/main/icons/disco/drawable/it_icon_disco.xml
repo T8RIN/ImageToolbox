@@ -1,0 +1,68 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0 0H108V108H0Z"
+        android:fillColor="@color/it_disco_background" />
+    <path
+        android:pathData="M15.42 15.42h4.16v4.16h-4.16ZM15.42 30.42h4.16v4.16h-4.16ZM15.42 48.42h4.16v6.16h-4.16ZM15.42 69.42h4.16v7.16h-4.16ZM15.42 88.42h4.16v4.16h-4.16ZM20.42 20.42h4.16v4.16h-4.16ZM20.42 55.42h4.16v6.16h-4.16ZM31.42 30.42h6.16v4.16h-6.16ZM38.42 20.42h7.16v4.16h-7.16ZM38.42 77.42h7.16v5.16h-7.16ZM54.42 15.42h7.16v4.16h-7.16ZM54.42 30.42h7.16v4.16h-7.16ZM54.42 88.42h7.16v4.16h-7.16ZM62.42 20.42h5.16v4.16h-5.16ZM74.42 69.42h5.16v7.16h-5.16ZM80.42 20.42h4.16v4.16h-4.16ZM80.42 35.42h4.16v5.16h-4.16ZM80.42 55.42h4.16v6.16h-4.16ZM80.42 77.42h4.16v5.16h-4.16ZM90.42 15.42h4.16v4.16h-4.16ZM90.42 30.42h4.16v4.16h-4.16ZM90.42 48.42h4.16v6.16h-4.16ZM90.42 69.42h4.16v7.16h-4.16ZM90.42 88.42h4.16v4.16h-4.16Z"
+        android:fillColor="#242970" />
+    <path
+        android:pathData="M20.42 15.42h4.16v4.16h-4.16ZM20.42 48.42h4.16v6.16h-4.16ZM20.42 88.42h4.16v4.16h-4.16ZM31.42 77.42h6.16v5.16h-6.16ZM62.42 15.42h5.16v4.16h-5.16ZM62.42 88.42h5.16v4.16h-5.16ZM74.42 77.42h5.16v5.16h-5.16Z"
+        android:fillColor="#543ADD" />
+    <path
+        android:pathData="M10.42 10.42h4.16v4.16h-4.16ZM10.42 20.42h4.16v4.16h-4.16ZM10.42 30.42h4.16v4.16h-4.16ZM10.42 41.42h4.16v6.16h-4.16ZM10.42 55.42h4.16v6.16h-4.16ZM10.42 69.42h4.16v7.16h-4.16ZM10.42 83.42h4.16v4.16h-4.16ZM15.42 10.42h4.16v4.16h-4.16ZM15.42 25.42h4.16v4.16h-4.16ZM15.42 41.42h4.16v6.16h-4.16ZM15.42 62.42h4.16v6.16h-4.16ZM15.42 83.42h4.16v4.16h-4.16ZM20.42 10.42h4.16v4.16h-4.16ZM20.42 41.42h4.16v6.16h-4.16ZM20.42 83.42h4.16v4.16h-4.16ZM25.42 10.42h5.16v4.16h-5.16ZM25.42 15.42h5.16v4.16h-5.16ZM25.42 20.42h5.16v4.16h-5.16ZM25.42 25.42h5.16v4.16h-5.16ZM25.42 30.42h5.16v4.16h-5.16ZM25.42 35.42h5.16v5.16h-5.16ZM25.42 41.42h5.16v6.16h-5.16ZM25.42 48.42h5.16v6.16h-5.16ZM25.42 55.42h5.16v6.16h-5.16ZM25.42 62.42h5.16v6.16h-5.16ZM25.42 69.42h5.16v7.16h-5.16Z"
+        android:fillColor="#A5C3FF" />
+    <path
+        android:pathData="M25.42 77.42h5.16v5.16h-5.16ZM25.42 83.42h5.16v4.16h-5.16ZM25.42 88.42h5.16v4.16h-5.16ZM31.42 10.42h6.16v4.16h-6.16ZM31.42 83.42h6.16v4.16h-6.16ZM38.42 10.42h7.16v4.16h-7.16ZM38.42 25.42h7.16v4.16h-7.16ZM38.42 83.42h7.16v4.16h-7.16ZM46.42 10.42h7.16v4.16h-7.16ZM46.42 20.42h7.16v4.16h-7.16ZM46.42 30.42h7.16v4.16h-7.16ZM46.42 83.42h7.16v4.16h-7.16ZM54.42 10.42h7.16v4.16h-7.16ZM54.42 25.42h7.16v4.16h-7.16ZM54.42 83.42h7.16v4.16h-7.16ZM62.42 10.42h5.16v4.16h-5.16ZM62.42 83.42h5.16v4.16h-5.16ZM68.42 10.42h5.16v4.16h-5.16ZM68.42 15.42h5.16v4.16h-5.16ZM68.42 20.42h5.16v4.16h-5.16ZM68.42 25.42h5.16v4.16h-5.16ZM68.42 77.42h5.16v5.16h-5.16ZM68.42 83.42h5.16v4.16h-5.16ZM68.42 88.42h5.16v4.16h-5.16ZM74.42 10.42h5.16v4.16h-5.16ZM74.42 83.42h5.16v4.16h-5.16Z"
+        android:fillColor="#A5C3FF" />
+    <path
+        android:pathData="M80.42 10.42h4.16v4.16h-4.16ZM80.42 25.42h4.16v4.16h-4.16ZM80.42 41.42h4.16v6.16h-4.16ZM80.42 62.42h4.16v6.16h-4.16ZM80.42 83.42h4.16v4.16h-4.16ZM85.42 10.42h4.16v4.16h-4.16ZM85.42 20.42h4.16v4.16h-4.16ZM85.42 30.42h4.16v4.16h-4.16ZM85.42 41.42h4.16v6.16h-4.16ZM85.42 55.42h4.16v6.16h-4.16ZM85.42 69.42h4.16v7.16h-4.16ZM85.42 83.42h4.16v4.16h-4.16ZM90.42 10.42h4.16v4.16h-4.16ZM90.42 25.42h4.16v4.16h-4.16ZM90.42 41.42h4.16v6.16h-4.16ZM90.42 62.42h4.16v6.16h-4.16ZM90.42 83.42h4.16v4.16h-4.16Z"
+        android:fillColor="#A5C3FF" />
+    <path
+        android:pathData="M20.42 35.42h4.16v5.16h-4.16ZM20.42 77.42h4.16v5.16h-4.16ZM31.42 15.42h6.16v4.16h-6.16ZM31.42 88.42h6.16v4.16h-6.16ZM62.42 77.42h5.16v5.16h-5.16ZM74.42 15.42h5.16v4.16h-5.16ZM74.42 48.42h5.16v6.16h-5.16ZM74.42 88.42h5.16v4.16h-5.16Z"
+        android:fillColor="#C533B1" />
+    <path
+        android:pathData="M15.42 20.42h4.16v4.16h-4.16ZM15.42 35.42h4.16v5.16h-4.16ZM15.42 55.42h4.16v6.16h-4.16ZM15.42 77.42h4.16v5.16h-4.16ZM20.42 30.42h4.16v4.16h-4.16ZM20.42 69.42h4.16v7.16h-4.16ZM31.42 20.42h6.16v4.16h-6.16ZM38.42 15.42h7.16v4.16h-7.16ZM38.42 30.42h7.16v4.16h-7.16ZM38.42 88.42h7.16v4.16h-7.16ZM54.42 20.42h7.16v4.16h-7.16ZM54.42 77.42h7.16v5.16h-7.16ZM74.42 20.42h5.16v4.16h-5.16ZM74.42 55.42h5.16v6.16h-5.16ZM80.42 15.42h4.16v4.16h-4.16ZM80.42 30.42h4.16v4.16h-4.16ZM80.42 48.42h4.16v6.16h-4.16ZM80.42 69.42h4.16v7.16h-4.16ZM80.42 88.42h4.16v4.16h-4.16ZM90.42 20.42h4.16v4.16h-4.16ZM90.42 35.42h4.16v5.16h-4.16ZM90.42 55.42h4.16v6.16h-4.16ZM90.42 77.42h4.16v5.16h-4.16Z"
+        android:fillColor="#0CA2EB" />
+    <path
+        android:pathData="M10.42 15.42h4.16v4.16h-4.16ZM10.42 25.42h4.16v4.16h-4.16ZM10.42 35.42h4.16v5.16h-4.16ZM10.42 48.42h4.16v6.16h-4.16ZM10.42 62.42h4.16v6.16h-4.16ZM10.42 77.42h4.16v5.16h-4.16ZM10.42 88.42h4.16v4.16h-4.16ZM20.42 25.42h4.16v4.16h-4.16ZM20.42 62.42h4.16v6.16h-4.16ZM31.42 25.42h6.16v4.16h-6.16ZM46.42 15.42h7.16v4.16h-7.16ZM46.42 25.42h7.16v4.16h-7.16ZM46.42 77.42h7.16v5.16h-7.16ZM46.42 88.42h7.16v4.16h-7.16ZM62.42 25.42h5.16v4.16h-5.16ZM74.42 25.42h5.16v4.16h-5.16ZM74.42 62.42h5.16v6.16h-5.16ZM85.42 15.42h4.16v4.16h-4.16ZM85.42 25.42h4.16v4.16h-4.16ZM85.42 35.42h4.16v5.16h-4.16ZM85.42 48.42h4.16v6.16h-4.16ZM85.42 62.42h4.16v6.16h-4.16ZM85.42 77.42h4.16v5.16h-4.16ZM85.42 88.42h4.16v4.16h-4.16Z"
+        android:fillColor="#6424BF" />
+    <path
+        android:pathData="M29 27.4 30.17 32.83 35.6 34 30.17 35.17 29 40.6 27.83 35.17 22.4 34 27.83 32.83ZM79 60.2 79.95 64.05 83.8 65 79.95 65.95 79 69.8 78.05 65.95 74.2 65 78.05 64.05ZM53 19.3 53.71 23.29 57.7 24 53.71 24.71 53 28.7 52.29 24.71 48.3 24 52.29 23.29ZM44 78.4 44.64 81.36 47.6 82 44.64 82.64 44 85.6 43.36 82.64 40.4 82 43.36 81.36Z"
+        android:fillColor="#FFFEE3" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="#FFF9FF"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="#FFF9FF"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="#FFF9FF"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>

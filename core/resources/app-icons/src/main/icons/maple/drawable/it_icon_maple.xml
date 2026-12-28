@@ -1,0 +1,137 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0 0H108V108H0Z"
+        android:fillColor="@color/it_maple_background" />
+    <path
+        android:pathData="M8 8Q73 51 101 1L5 0ZM-4 53Q31 78 82 96L4 113ZM86 74Q68 90 64 108L108 108V28Z"
+        android:fillColor="#FFB221" />
+    <path
+        android:pathData="M10 22Q44 46 86 17M16 59Q16 85 68 91M68 87Q89 78 87 66"
+        android:strokeColor="#FFF9A2"
+        android:strokeWidth="1"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M39.54 30a1.46 1.46 0 1 1 2.92 0a1.46 1.46 0 1 1 -2.92 0ZM59.9 22a1.1 1.1 0 1 1 2.2 0a1.1 1.1 0 1 1 -2.2 0ZM30.88 55a1.12 1.12 0 1 1 2.24 0a1.12 1.12 0 1 1 -2.24 0ZM74.6 68a1.4 1.4 0 1 1 2.8 0a1.4 1.4 0 1 1 -2.8 0ZM78.1 61a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0ZM46.6 78a1.4 1.4 0 1 1 2.8 0a1.4 1.4 0 1 1 -2.8 0ZM54.16 81a0.84 0.84 0 1 1 1.68 0a0.84 0.84 0 1 1 -1.68 0Z"
+        android:fillColor="#FB7B24" />
+    <path
+        android:pathData="M21.78 27.52L25.71 29.28L26.88 27.04L30.19 31.63L30.27 27.1L31.38 28.25L33.7 24.9L35.33 28.89L37.04 28.35L35.23 34.54L37.47 35.71L32.89 39.03L29.42 43.49L28.33 41.21L22.07 42.8L22.67 41.11L18.74 39.35L22.17 37.14L21.06 35.99L25.59 36.07L21.12 32.6L23.4 31.51Z"
+        android:fillColor="#CD2427" />
+    <path
+        android:pathData="M32.89 39.03L21.78 27.52L25.71 29.28L26.88 27.04L30.19 31.63L30.27 27.1L31.38 28.25L33.7 24.9L35.33 28.89L37.04 28.35L35.23 34.54L37.47 35.71Z"
+        android:fillColor="#5FB00D25" />
+    <path
+        android:pathData="M35.67 41.91L24.55 30.4M31.78 37.88L33.07 28.85M31.78 37.88L22.71 38.85"
+        android:strokeColor="#CD2427"
+        android:strokeWidth="0.92"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M94.32 53.41L89.59 54.22L89.91 57.02L84 54.85L86.74 59.07L85 58.7L84.95 63.24L80.96 60.58L79.72 62.13L77.54 55.3L74.74 55.61L76.91 49.7L77.33 43.43L79.76 44.85L84.53 39.5L85.04 41.42L89.76 40.61L87.96 44.78L89.7 45.15L85.48 47.89L91.76 48.31L90.33 50.74Z"
+        android:fillColor="#FF7521" />
+    <path
+        android:pathData="M76.91 49.7L94.32 53.41L89.59 54.22L89.91 57.02L84 54.85L86.74 59.07L85 58.7L84.95 63.24L80.96 60.58L79.72 62.13L77.54 55.3L74.74 55.61Z"
+        android:fillColor="#5FB00D25" />
+    <path
+        android:pathData="M72.55 48.78L89.96 52.48M78.65 50.07L83.08 59.21M78.65 50.07L86.41 43.54"
+        android:strokeColor="#FF7521"
+        android:strokeWidth="1.02"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M19.85 69.03L23.83 68.76L23.81 66.42L28.51 68.73L26.61 65L28.01 65.46L28.45 61.71L31.52 64.26L32.68 63.08L33.89 68.92L36.23 68.9L33.93 73.6L33.03 78.76L31.15 77.37L26.73 81.38L26.48 79.74L22.51 80.01L24.36 76.72L22.95 76.26L26.68 74.36L21.52 73.46L22.91 71.58Z"
+        android:fillColor="#F45712" />
+    <path
+        android:pathData="M33.93 73.6L19.85 69.03L23.83 68.76L23.81 66.42L28.51 68.73L26.61 65L28.01 65.46L28.45 61.71L31.52 64.26L32.68 63.08L33.89 68.92L36.23 68.9Z"
+        android:fillColor="#5FB00D25" />
+    <path
+        android:pathData="M37.45 74.74L23.37 70.17M32.52 73.14L29.65 65.21M32.52 73.14L25.53 77.88"
+        android:strokeColor="#F45712"
+        android:strokeWidth="0.85"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M52.31 94.05L51.8 89.77L49.27 89.92L51.49 84.72L47.58 86.98L47.99 85.43L43.92 85.17L46.5 81.72L45.16 80.54L51.4 78.89L51.25 76.37L56.45 78.59L62.07 79.27L60.67 81.38L65.25 85.92L63.5 86.28L64.01 90.56L60.35 88.75L59.94 90.29L57.68 86.37L57 91.99L54.89 90.6Z"
+        android:fillColor="#DF3E27" />
+    <path
+        android:pathData="M56.45 78.59L52.31 94.05L51.8 89.77L49.27 89.92L51.49 84.72L47.58 86.98L47.99 85.43L43.92 85.17L46.5 81.72L45.16 80.54L51.4 78.89L51.25 76.37Z"
+        android:fillColor="#5FB00D25" />
+    <path
+        android:pathData="M57.48 74.73L53.34 90.18M56.04 80.14L47.63 83.68M56.04 80.14L61.54 87.41"
+        android:strokeColor="#DF3E27"
+        android:strokeWidth="0.92"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M52.77 15.25L54.59 18.42L56.52 17.47L56.5 22.27L58.82 19.2L59.01 20.55L62.28 19.4L61.41 22.96L62.85 23.44L58.51 26.8L59.47 28.72L54.66 28.71L50.04 30.05L50.43 27.93L45.34 25.9L46.59 25.04L44.77 21.86L48.23 22.06L48.05 20.72L51.12 23.03L49.78 18.41L51.9 18.8Z"
+        android:fillColor="#F36E0C" />
+    <path
+        android:pathData="M54.66 28.71L52.77 15.25L54.59 18.42L56.52 17.47L56.5 22.27L58.82 19.2L59.01 20.55L62.28 19.4L61.41 22.96L62.85 23.44L58.51 26.8L59.47 28.72Z"
+        android:fillColor="#5FB00D25" />
+    <path
+        android:pathData="M55.14 32.08L53.24 18.61M54.47 27.37L59.87 21.8M54.47 27.37L47.75 23.5"
+        android:strokeColor="#F36E0C"
+        android:strokeWidth="0.78"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M96.71 95.63L92.19 91.8L89.79 94.32L87.15 87.01L85.33 92.96L84.3 91.02L79.96 94.57L79.32 88.68L76.86 88.74L81.59 81.24L79.07 78.84L86.39 76.2L92.67 71.62L93.25 75.05L102.11 75.32L100.68 77.32L105.21 81.14L99.84 82.75L100.87 84.7L94.92 82.88L99.5 89.16L96.07 89.74Z"
+        android:fillColor="#BD2C23" />
+    <path
+        android:pathData="M86.39 76.2L96.71 95.63L92.19 91.8L89.79 94.32L87.15 87.01L85.33 92.96L84.3 91.02L79.96 94.57L79.32 88.68L76.86 88.74L81.59 81.24L79.07 78.84Z"
+        android:fillColor="#5FB00D25" />
+    <path
+        android:pathData="M83.8 71.35L94.13 90.77M87.42 78.14L82.29 89.59M87.42 78.14L99.77 80.29"
+        android:strokeColor="#BD2C23"
+        android:strokeWidth="1.26"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M11.73 99.6L9.43 93.56L5.81 94.69L7.16 86.32L2.28 91.03L2.32 88.63L-3.7 89.73L-1.2 83.77L-3.58 82.53L4.91 77.88L3.77 74.25L12.15 75.6L20.57 74.55L19.3 78.13L27.62 83.07L25.2 84.23L27.49 90.27L21.51 88.97L21.47 91.37L16.76 86.48L17.81 94.9L14.23 93.64Z"
+        android:fillColor="#DA3321" />
+    <path
+        android:pathData="M12.15 75.6L11.73 99.6L9.43 93.56L5.81 94.69L7.16 86.32L2.28 91.03L2.32 88.63L-3.7 89.73L-1.2 83.77L-3.58 82.53L4.91 77.88L3.77 74.25Z"
+        android:fillColor="#5FB00D25" />
+    <path
+        android:pathData="M12.25 69.6L11.83 93.6M12.1 78L1.16 86.21M12.1 78L22.76 86.59"
+        android:strokeColor="#DA3321"
+        android:strokeWidth="1.38"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="#55192B"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="#55192B"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="#55192B"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>

@@ -1,0 +1,101 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M0 0H108V108H0Z"
+        android:fillColor="#FFEAB9" />
+    <path
+        android:pathData="M-2 44H13C23 44 20 36 28 28S44 23 44 13V-2"
+        android:strokeColor="#2A526F"
+        android:strokeWidth="2.65"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M110 54H91C79 54 81 65 73 73S54 79 54 91V110"
+        android:strokeColor="#B93A32"
+        android:strokeWidth="2.65"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M-2 46.5H14C24.5 46.5 21.75 37.75 29.75 29.75S46.5 24.5 46.5 14V-2"
+        android:strokeColor="#388C8B"
+        android:strokeWidth="2.65"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M110 56.5H92C80.5 56.5 82.75 66.75 74.75 74.75S56.5 80.5 56.5 92V110"
+        android:strokeColor="#F27734"
+        android:strokeWidth="2.65"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M-2 49H15C26 49 23.5 39.5 31.5 31.5S49 26 49 15V-2"
+        android:strokeColor="#FFB83B"
+        android:strokeWidth="2.65"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M110 59H93C82 59 84.5 68.5 76.5 76.5S59 82 59 93V110"
+        android:strokeColor="#FFB83B"
+        android:strokeWidth="2.65"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M-2 51.5H16C27.5 51.5 25.25 41.25 33.25 33.25S51.5 27.5 51.5 16V-2"
+        android:strokeColor="#F27734"
+        android:strokeWidth="2.65"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M110 61.5H94C83.5 61.5 86.25 70.25 78.25 78.25S61.5 83.5 61.5 94V110"
+        android:strokeColor="#388C8B"
+        android:strokeWidth="2.65"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M-2 54H17C29 54 27 43 35 35S54 29 54 17V-2"
+        android:strokeColor="#B93A32"
+        android:strokeWidth="2.65"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M110 64H95C85 64 88 72 80 80S64 85 64 95V110"
+        android:strokeColor="#2A526F"
+        android:strokeWidth="2.65"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round" />
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="12"
+        android:translateY="11">
+        <path
+            android:fillColor="#331A16"
+            android:fillType="evenOdd"
+            android:pathData="@string/it_logo_pencil" />
+        <path
+            android:fillColor="#331A16"
+            android:pathData="@string/it_logo_frame" />
+        <path
+            android:fillColor="#331A16"
+            android:pathData="@string/it_logo_sun" />
+    </group>
+</vector>

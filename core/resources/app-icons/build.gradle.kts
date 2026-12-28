@@ -15,11 +15,36 @@
  * along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
  */
 
+import com.t8rin.imagetoolbox.GenerateAppIconsTask
+
 plugins {
     id("image.toolbox.library")
 }
 
-android.namespace = "com.t8rin.imagetoolbox.core.resources.app_icons"
+val icons = layout.projectDirectory.dir("src/main/icons")
+val appIconsDirectory = layout.buildDirectory.dir("generated/appIcons/res")
+val generateAppIcons = tasks.register<GenerateAppIconsTask>("generateAppIcons") {
+    description = "Generates adaptive and themed launcher icons."
+    sourceDirectory.set(icons)
+    outputDirectory.set(appIconsDirectory)
+}
+
+android {
+    namespace = "com.t8rin.imagetoolbox.core.resources.app_icons"
+
+    sourceSets.named("main") {
+        res.directories.add(appIconsDirectory.get().asFile.path)
+        res.directories.addAll(
+            icons.asFile.listFiles().orEmpty()
+                .filter { it.isDirectory && it.name != "common" }
+                .map(File::getPath)
+        )
+    }
+}
+
+tasks.named("preBuild") {
+    dependsOn(generateAppIcons)
+}
 
 dependencies {
     implementation(projects.core.resources)

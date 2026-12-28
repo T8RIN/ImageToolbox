@@ -1,0 +1,78 @@
+<!--
+  ~ ImageToolbox is an image editor for android
+  ~ Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  ~ You should have received a copy of the Apache License
+  ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group
+        android:translateX="-18"
+        android:translateY="-18">
+        <path
+            android:pathData="M18 54a36 36 0 1 1 72 0a36 36 0 1 1 -72 0Z"
+            android:fillColor="#252437" />
+        <path
+            android:pathData="M83.94 34L24.06 34C30.52 24.35 41.52 18 54 18c12.48 0 23.48 6.35 29.94 16Z"
+            android:fillColor="#FF884F" />
+        <path
+            android:pathData="M76.63 26c1.85 1.5 3.55 3.17 5.07 5L26.3 31c1.52-1.83 3.22-3.5 5.07-5l45.26 0Z"
+            android:fillColor="#FF4972" />
+        <path
+            android:pathData="M80.83 30c.58 .65 1.14 1.31 1.67 2l-57 0c.53-.69 1.09-1.35 1.67-2l53.66 0Z"
+            android:fillColor="#DD3068" />
+        <path
+            android:pathData="M18 54c0-8.28 2.8-15.92 7.5-22l57 0C87.2 38.08 90 45.72 90 54c0 9.22-3.47 17.63-9.17 24L27.17 78C21.47 71.63 18 63.22 18 54Z"
+            android:fillColor="#FFEDBA" />
+        <path
+            android:pathData="M75.8 52c0-4.53 3.67-8.2 8.2-8.2c1.88 0 3.61 .63 4.99 1.69C89.65 48.22 90 51.07 90 54c0 1.28-.07 2.55-.2 3.79c-1.48 1.49-3.53 2.41-5.8 2.41c-4.53 0-8.2-3.67-8.2-8.2ZM18 54c0-2.93 .35-5.78 1.01-8.51c1.38-1.06 3.11-1.69 4.99-1.69c4.53 0 8.2 3.67 8.2 8.2c0 4.53-3.67 8.2-8.2 8.2c-2.27 0-4.32-.92-5.8-2.41c-.13-1.24-.2-2.51-.2-3.79Z"
+            android:fillColor="#372842" />
+        <path
+            android:pathData="M18.5 52a5.5 5.5 0 1 1 11 0a5.5 5.5 0 1 1 -11 0ZM78.5 52a5.5 5.5 0 1 1 11 0a5.5 5.5 0 1 1 -11 0Z"
+            android:fillColor="#F55771" />
+        <path
+            android:pathData="M27.1 52a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0ZM87.1 52a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0ZM25.1 55.46a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0ZM85.1 55.46a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0ZM21.1 55.46a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0ZM81.1 55.46a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0ZM19.1 52a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0ZM79.1 52a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0ZM21.1 48.54a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0ZM81.1 48.54a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0ZM25.1 48.54a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0ZM85.1 48.54a0.9 0.9 0 1 1 1.8 0a0.9 0.9 0 1 1 -1.8 0Z"
+            android:fillColor="#FEF4C4" />
+        <path
+            android:pathData="M21.35 52a2.65 2.65 0 1 1 5.3 0a2.65 2.65 0 1 1 -5.3 0ZM81.35 52a2.65 2.65 0 1 1 5.3 0a2.65 2.65 0 1 1 -5.3 0Z"
+            android:fillColor="#2A263E" />
+        <path
+            android:pathData="M76.22 82.33C70.1 87.13 62.38 90 54 90c-8.38 0-16.1-2.87-22.22-7.67L34 79l40 0l2.22 3.33Z"
+            android:fillColor="#6C506F" />
+        <path
+            android:pathData="M39.8 84a3.2 3.2 0 1 1 6.4 0a3.2 3.2 0 1 1 -6.4 0ZM61.8 84a3.2 3.2 0 1 1 6.4 0a3.2 3.2 0 1 1 -6.4 0ZM49 81h10v3h-10Z"
+            android:fillColor="#211E34" />
+        <path
+            android:pathData="M70.51 22c.5 .26 1 .53 1.49 .82l0 .48l-36 0l0-.48c.49-.29 .99-.56 1.49-.82l33.02 0ZM39 25l30 0l0 .7l-30 0Z"
+            android:fillColor="#573552" />
+        <group
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            android:translateX="12"
+            android:translateY="11">
+            <path
+                android:fillColor="#212235"
+                android:fillType="evenOdd"
+                android:pathData="@string/it_logo_pencil" />
+            <path
+                android:fillColor="#212235"
+                android:pathData="@string/it_logo_frame" />
+            <path
+                android:fillColor="#212235"
+                android:pathData="@string/it_logo_sun" />
+        </group>
+    </group>
+</vector>
