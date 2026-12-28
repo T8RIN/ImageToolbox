@@ -94,7 +94,12 @@
         <activity
             android:name=".app.presentation.AppActivity"
             android:exported="true"
-            android:launchMode="singleTop">
+            android:launchMode="singleTask"
+            android:relinquishTaskIdentity="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+            </intent-filter>
 
             <intent-filter android:label="@string/app_launcher_name">
                 <action android:name="android.intent.action.VIEW" />
@@ -211,12 +216,6 @@
                 <data android:mimeType="*/*" />
             </intent-filter>
         </activity>
-
-        <activity
-            android:name=".app.presentation.LauncherActivity"
-            android:exported="false"
-            android:relinquishTaskIdentity="true"
-            android:theme="@android:style/Theme.NoDisplay" />
 
         <receiver
             android:name=".app.presentation.components.LauncherShortcutsReceiver"

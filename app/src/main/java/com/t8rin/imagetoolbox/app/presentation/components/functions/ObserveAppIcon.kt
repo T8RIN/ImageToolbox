@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.app.presentation.components.functions
 
+import android.app.ActivityManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -25,6 +26,7 @@ import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
 import android.os.Build
 import androidx.core.content.getSystemService
+import com.t8rin.imagetoolbox.app.presentation.AppActivity
 import com.t8rin.imagetoolbox.app.presentation.components.ImageToolboxApplication
 import com.t8rin.imagetoolbox.core.domain.utils.runSuspendCatching
 import com.t8rin.imagetoolbox.core.settings.domain.model.AppIcon
@@ -98,8 +100,19 @@ private fun Context.updateAppIcon(icon: String) {
         return
     }
 
+    val previous = active - icon
+    val previousComponents = previous.map(::component)
+    val tasks = getSystemService<ActivityManager>()?.appTasks.orEmpty()
+    if (tasks.any { it.taskInfo?.baseIntent?.component in previousComponents }) {
+        startActivity(
+            Intent(this, AppActivity::class.java)
+                .setAction(Intent.ACTION_MAIN)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
+    }
+
     val changes = mutableListOf<PackageManager.ComponentEnabledSetting>()
-    (listOf(icon) + (active - icon)).forEach { item ->
+    (listOf(icon) + previous).forEach { item ->
         val state = when {
             item == icon && item != AppIcon.Default.name -> PackageManager.COMPONENT_ENABLED_STATE_ENABLED
             item != icon && item == AppIcon.Default.name -> PackageManager.COMPONENT_ENABLED_STATE_DISABLED
