@@ -20,9 +20,11 @@ package com.t8rin.imagetoolbox.core.ui.widget.enhanced
 import androidx.compose.foundation.OverscrollEffect
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.FlingBehavior
+import androidx.compose.foundation.gestures.ScrollScope
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.t8rin.imagetoolbox.core.settings.domain.model.FlingType
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
@@ -32,19 +34,33 @@ import io.iamjosephmj.flinger.behaviours.FlingPresets
 @Composable
 fun enhancedFlingBehavior(
     flingType: FlingType = LocalSettingsState.current.flingType
-): FlingBehavior = when (flingType) {
-    FlingType.DEFAULT -> FlingPresets.androidNative()
-    FlingType.SMOOTH -> FlingPresets.smooth()
-    FlingType.IOS_STYLE -> FlingPresets.iOSStyle()
-    FlingType.SMOOTH_CURVE -> FlingPresets.smoothCurve()
-    FlingType.QUICK_STOP -> FlingPresets.quickStop()
-    FlingType.BOUNCY -> FlingPresets.bouncy()
-    FlingType.FLOATY -> FlingPresets.floaty()
-    FlingType.SNAPPY -> FlingPresets.snappy()
-    FlingType.ULTRA_SMOOTH -> FlingPresets.ultraSmooth()
-    FlingType.ADAPTIVE -> FlingPresets.adaptive(AdaptiveMode.Precision)
-    FlingType.ACCESSIBILITY_AWARE -> FlingPresets.accessibilityAware()
-    FlingType.REDUCED_MOTION -> FlingPresets.reducedMotion()
+): FlingBehavior {
+    val behavior = when (flingType) {
+        FlingType.DEFAULT -> return FlingPresets.androidNative()
+        FlingType.SMOOTH -> FlingPresets.smooth()
+        FlingType.IOS_STYLE -> FlingPresets.iOSStyle()
+        FlingType.SMOOTH_CURVE -> FlingPresets.smoothCurve()
+        FlingType.QUICK_STOP -> FlingPresets.quickStop()
+        FlingType.BOUNCY -> FlingPresets.bouncy()
+        FlingType.FLOATY -> FlingPresets.floaty()
+        FlingType.SNAPPY -> FlingPresets.snappy()
+        FlingType.ULTRA_SMOOTH -> FlingPresets.ultraSmooth()
+        FlingType.ADAPTIVE -> FlingPresets.adaptive(AdaptiveMode.Precision)
+        FlingType.ACCESSIBILITY_AWARE -> FlingPresets.accessibilityAware()
+        FlingType.REDUCED_MOTION -> FlingPresets.reducedMotion()
+    }
+
+    return remember(behavior) {
+        object : FlingBehavior {
+            override suspend fun ScrollScope.performFling(initialVelocity: Float): Float {
+                if (!initialVelocity.isFinite()) return 0f
+
+                // Flinger can return NaN when a slow fling rounds down to 0 ms.
+                val remainingVelocity = with(behavior) { performFling(initialVelocity) }
+                return if (remainingVelocity.isFinite()) remainingVelocity else 0f
+            }
+        }
+    }
 }
 
 @Composable
