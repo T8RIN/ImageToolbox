@@ -71,7 +71,7 @@ imageToolboxOpenCv = "5.1.0"
 quickie = "1.19.1"
 tiffDecoder = "1.1.1"
 trickle = "2.2.2"
-pdfBox = "2.0.37"
+pdfBox = "3.0.8"
 
 # UI
 backdrop = "2.0.2"

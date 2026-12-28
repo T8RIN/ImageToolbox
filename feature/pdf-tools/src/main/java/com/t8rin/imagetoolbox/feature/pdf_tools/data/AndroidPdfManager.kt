@@ -26,7 +26,6 @@ import com.t8rin.archive.ArchiveEngine
 import com.t8rin.archive.ArchivePath
 import com.t8rin.imagetoolbox.core.data.saving.io.ByteArrayReadable
 import com.t8rin.imagetoolbox.core.data.saving.io.StreamWriteable
-import com.t8rin.imagetoolbox.core.data.saving.io.UriReadable
 import com.t8rin.imagetoolbox.core.data.saving.io.shielded
 import com.t8rin.imagetoolbox.core.data.utils.computeFromReadable
 import com.t8rin.imagetoolbox.core.data.utils.outputStream
@@ -466,11 +465,11 @@ internal class AndroidPdfManager @Inject constructor(
     override suspend fun mergePdfs(uris: List<String>): String = catchPdf {
         PDFMergerUtility().run {
             uris.forEach { uri ->
-                addSource(UriReadable(uri.toUri(), context).stream)
+                addSource(context, uri.toUri())
             }
             shareProvider.cacheDataOrThrow(filename = tempName("merged")) { output ->
                 destinationStream = output.outputStream()
-                mergeDocuments(BaseMemoryConfig)
+                mergeDocuments(BaseMemoryConfig.streamCache)
             }
         }
     }

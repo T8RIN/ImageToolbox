@@ -34,6 +34,7 @@ import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.asXObject
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.getAllImages
 import com.t8rin.trickle.colorProfile
+import com.tom_roush.pdfbox.Loader
 import com.tom_roush.pdfbox.cos.COSArray
 import com.tom_roush.pdfbox.cos.COSName
 import com.tom_roush.pdfbox.cos.COSStream
@@ -67,7 +68,7 @@ class PdfImageScalingTest {
                 PDPageContentStream(document, page).use { it.drawImage(image, 0f, 0f) }
                 document.save(output)
             }
-            PDDocument.load(output.toByteArray()).use { document ->
+            Loader.loadPDF(output.toByteArray()).use { document ->
                 val image = document.getAllImages().single()
                 val colorSpace = image.cosObject.getDictionaryObject(COSName.COLORSPACE) as COSArray
                 assertEquals(COSName.ICCBASED, colorSpace.getObject(0))
@@ -119,7 +120,7 @@ class PdfImageScalingTest {
                     scaleDirection = direction,
                     addTextLayer = null
                 )
-                PDDocument.load(output.toByteArray()).use { document ->
+                Loader.loadPDF(output.toByteArray()).use { document ->
                     assertEquals(images.size, document.numberOfPages)
                     document.pages.forEachIndexed { index, page ->
                         val expected = expectedSizes[direction.ordinal][index]

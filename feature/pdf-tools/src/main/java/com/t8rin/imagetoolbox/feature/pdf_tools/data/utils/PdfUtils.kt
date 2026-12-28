@@ -31,7 +31,9 @@ import com.t8rin.imagetoolbox.core.utils.appContext
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMetadata
 import com.t8rin.logger.makeLog
 import com.t8rin.trickle.colorProfile
+import com.tom_roush.fontbox.ttf.TTFParser
 import com.tom_roush.harmony.awt.AWTColor
+import com.tom_roush.pdfbox.Loader
 import com.tom_roush.pdfbox.contentstream.operator.Operator
 import com.tom_roush.pdfbox.contentstream.operator.OperatorName
 import com.tom_roush.pdfbox.cos.COSArray
@@ -40,6 +42,7 @@ import com.tom_roush.pdfbox.cos.COSDictionary
 import com.tom_roush.pdfbox.cos.COSName
 import com.tom_roush.pdfbox.cos.COSNull
 import com.tom_roush.pdfbox.io.MemoryUsageSetting
+import com.tom_roush.pdfbox.io.RandomAccessReadBufferedFile
 import com.tom_roush.pdfbox.pdfparser.PDFStreamParser
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDDocumentInformation
@@ -116,10 +119,14 @@ internal fun PDDocument.setMetadata(value: PdfMetadata?) {
     }
 }
 
-internal val PDDocument.defaultFont
-    get() = PDType0Font.load(
-        this, appContext.defaultPdfFontFile.inputStream()
-    )
+internal val PDDocument.defaultFont: PDType0Font
+    get() {
+        val font = TTFParser().parse(RandomAccessReadBufferedFile(appContext.defaultPdfFontFile))
+        // This font substitutes digits and punctuation with glyphs missing from ToUnicode.
+        font.isEnableGsub = false
+        registerTrueTypeFontForClosing(font)
+        return PDType0Font.load(this, font, true)
+    }
 
 internal fun PDDocument.getPageSafe(index: Int): PDPage = getPage(
     index.coerceIn(
@@ -272,15 +279,10 @@ internal fun safeOpenPdf(
     password: String?
 ): PDDocument {
     val inputUri = uri.toUri()
-    fun load(memoryUsage: MemoryUsageSetting): PDDocument {
-        val input = try {
-            appContext.contentResolver.openInputStream(inputUri)
-        } catch (e: FileNotFoundException) {
-            throw InputFileNotFoundException(e)
-        }
-        return (input ?: throw InputFileNotFoundException()).use { stream ->
-            PDDocument.load(stream, password.orEmpty(), memoryUsage)
-        }
+    fun load(memoryUsage: MemoryUsageSetting): PDDocument = try {
+        Loader.loadPDF(appContext, inputUri, password.orEmpty(), memoryUsage.streamCache)
+    } catch (e: FileNotFoundException) {
+        throw InputFileNotFoundException(e)
     }
 
     return try {
@@ -314,10 +316,10 @@ internal fun Bitmap.asXObject(
 }
 
 internal fun PDDocument.getAllImages(): List<PDImageXObject> =
-    pages.flatMap { it.getResources().getImages() }
+    pages.flatMap { it.resources.getImages() }
 
 internal inline fun <T> createPdf(action: (PDDocument) -> T) =
-    PDDocument(BaseMemoryConfig).use(action)
+    PDDocument(BaseMemoryConfig.streamCache).use(action)
 
 internal fun List<Int>?.orAll(document: PDDocument) = orEmpty().ifEmpty { document.pageIndices }
 
@@ -390,7 +392,7 @@ private fun PDResources.getImages(): List<PDImageXObject> {
         val xObject = getXObject(xObjectName)
 
         if (xObject is PDFormXObject) {
-            images.addAll(xObject.getResources().getImages())
+            images.addAll(xObject.resources.getImages())
         } else if (xObject is PDImageXObject) {
             images.add(xObject)
         }
