@@ -1,6 +1,6 @@
 [versions]
-versionName = "4.4.0-alpha02"
-versionCode = "292"
+versionName = "4.4.0-alpha03"
+versionCode = "293"
 
 androidMinSdk = "24"
 androidTargetSdk = "37"
