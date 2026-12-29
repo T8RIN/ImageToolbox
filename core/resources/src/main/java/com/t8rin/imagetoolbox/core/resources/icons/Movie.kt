@@ -185,7 +185,7 @@ val Icons.Rounded.Movie: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
         viewportWidth = 24f,
         viewportHeight = 24f
     ).apply {
-        path(fill = SolidColor(Color(0xFFE3E3E3))) {
+        path(fill = SolidColor(Color.Black)) {
             moveTo(4f, 4f)
             lineTo(5.63f, 7.25f)
             quadTo(5.8f, 7.6f, 6.13f, 7.8f)
