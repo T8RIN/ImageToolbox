@@ -20,18 +20,18 @@ package com.t8rin.imagetoolbox.feature.video_tools.presentation.filters.componen
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiFilter.Group
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
-import com.t8rin.imagetoolbox.core.resources.icons.MotionPlay
+import com.t8rin.imagetoolbox.core.resources.icons.MotionPhotosAuto
 import com.t8rin.imagetoolbox.core.resources.icons.Movie
 import com.t8rin.imagetoolbox.feature.video_tools.data.effects.filters.registration
 import com.t8rin.imagetoolbox.feature.video_tools.domain.model.VideoFilter.Type
 
 internal data object Cinema : Group.Custom(
-    icon = Icons.TwoTone.Movie,
+    icon = Icons.Rounded.Movie,
     title = R.string.video_filter_cinema
 )
 
 internal data object Temporal : Group.Custom(
-    icon = Icons.Outlined.MotionPlay,
+    icon = Icons.Rounded.MotionPhotosAuto,
     title = R.string.video_filter_temporal
 )
 
