@@ -2157,7 +2157,7 @@
     <string name="crop_pdf">Kärbi PDF-i</string>
     <string name="crop_pdf_sub">Kärbi dokumendi lehti suvaliste piirideni</string>
     <string name="flatten_pdf">Lamendada PDF</string>
-    <string name="flatten_pdf_sub">Muutke PDF-i muutmatuks, rasterdades dokumendi lehekülgi</string>
+    <string name="flatten_pdf_sub">Liida vormiväljad ja märkused lehekülje sisuga või rasterda terved leheküljed</string>
     <string name="camera_failed_to_open">Kaamerat ei saanud käivitada. Kontrollige õigusi ja veenduge, et seda ei kasutaks mõni teine rakendus.</string>
     <string name="extract_images">Ekstrakti pildid</string>
     <string name="extract_images_sub">Eraldage PDF-failidesse manustatud pildid nende algse eraldusvõimega</string>
@@ -2698,7 +2698,7 @@
     <string name="help_tip_pdf_annotations_page_title">Kontrollige, mis jääb nähtavaks</string>
     <string name="help_tip_pdf_annotations_description">Märkused võivad olla kommentaarid, esiletõstmised, joonised, vormimärgid või muud täiendavad PDF-objektid. Mõned vaatajad kuvavad neid erinevalt, nii et nende eemaldamine või tasandamine võib muuta jagatud dokumendid prognoositavamaks.</string>
     <string name="help_tip_pdf_annotations_step_1">Eemaldage märkused, kui jagatud koopiasse ei tohiks lisada kommentaare, esiletõstetud või arvustusmärke.</string>
-    <string name="help_tip_pdf_annotations_step_2">Tasandage, kui nähtavad märgid peaksid lehele jääma, kuid ei käitu enam redigeeritavate märkustena.</string>
+    <string name="help_tip_pdf_annotations_step_2">Liitke märkused lehekülje sisuga, et märgistused jääksid nähtavaks ilma lehekülge pildiks muutmata.</string>
     <string name="help_tip_pdf_annotations_step_3">Hoidke originaalkoopia alles, sest märkuste eemaldamist või tasandamist võib olla raske tagasi pöörata.</string>
     <string name="help_tip_ocr_title">Tunne teksti ära</string>
     <string name="help_tip_ocr_subtitle">Valitavate OCR-mootorite ja keelte abil saate piltidelt teksti eraldada</string>
@@ -3136,9 +3136,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Metaandmed, lamendamine ja prindiväljund</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Muutke dokumendi atribuute, rastereerige lehti või valmistage ette kohandatud prindipaigutusi</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Valige lõppdokumendi toiming</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">PDF-i metaandmed, lamendamine ja trükiettevalmistus lahendavad erinevaid viimase etapi probleeme. Metaandmed juhivad dokumendi atribuute, Flatten PDF rastereerib lehed vähem redigeeritavaks väljundiks ja Print PDF valmistab ette uue paigutuse lehe suuruse, suuna, veerise ja lehekülgede kohta lehel juhtelementidega.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Muutke dokumendi atribuute, liitke vormid ja märkused lehekülje sisuga või paigutage leheküljed printimiseks.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Kasutage metaandmeid, kui autor, pealkiri, märksõnad, tootja või privaatsuse puhastamine on olulised.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Kasutage PDF-i lamedamaks muutmist, kui nähtava lehe sisu eraldi PDF-objektidena on raskem redigeerida.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Rasterdage lehti ainult siis, kui te ei vaja enam valitavat teksti.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Kasutage PDF-i printimist, kui vajate kohandatud lehe suurust, suunda, veerisid või mitut lehekülge lehel.</string>
     <string name="help_tip_ocr_preprocessing_title">Valmistage pildid OCR-i jaoks ette</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Kasutage enne OCR-i teksti lugemiseks palumist kärpimist, pööramist, kontrasti, müra summutamist ja skaalat</string>
@@ -6225,9 +6225,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Valige kahjustatud PDF-fail ja kasutage originaali koopiat.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Kui dokumenti saab töödelda, salvestage taastatud tulemus.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Avage see ja kontrollige kõiki olulisi lehti. Edukalt kirjutatud fail ei tõenda, et kõik algsed objektid säilisid.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten renderdab iga PDF-i lehe ja loob uue pildipõhise PDF-faili. See stabiliseerib selle nähtavat välimust, kuid valitavat teksti, redigeeritavaid objekte ja interaktiivseid elemente sellisena ei säilitata.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Teksti valimise võimaluse säilitamiseks liitke lehekülje sisuga ainult vormiväljad või märkused. Rasterdamine muudab iga lehekülje pildiks.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Kui vajate hiljem otsitavat teksti, vorme või redigeeritavat sisu, säilitage algne PDF.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Reguleerige kvaliteeti: suurem väärtus suurendab renderdamise eraldusvõimet ja võib toota suuremaid faile.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Lehekülgede rasterdamisel suurendab kõrgem kvaliteet eraldusvõimet ja faili suurust.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Salvestage lamendatud koopia ja suumige väikest teksti ja ridu. Kui vajate uut tekstikihti, kasutage otsitavat PDF-OCR-i eraldi.</string>
     <string name="help_tip_pdf_split_zip_description">PDF to ZIP jagab järjestikused leheküljed PDF-failideks ja pakib tulemused ühte arhiivi. Intervall on lehekülgede arv igas osas, mitte pildi ekspordi säte.</string>
     <string name="help_tip_pdf_split_zip_step_1">Avage PDF ja valige intervall. Kasutage 1 ühe PDF-i jaoks lehekülje kohta.</string>
@@ -6237,10 +6237,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Valige arhiiv ja sisestage vajadusel selle parool. Määrake lehe suurus või säilitage automaatne.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Lubage kaheleheliseks laiutamiseks jagatud laiad lehed ja valige vasakult paremale või paremalt vasakule lugemine.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Kasutage Pööratud lehekülgede järjekorda või Jäta kaas vahele ainult siis, kui see on selle arhiivi jaoks sobiv. Salvestage ja kontrollige esimesi lehti ja jagatud levi.</string>
-    <string name="help_tip_pdf_print_layout_description">Print PDF loob uue paigutuse, kus igal lehel on üks või mitu lähtelehte. See renderdab lehti piltidena, nii et väljundkvaliteet mõjutab nii loetavust kui ka faili suurust.</string>
+    <string name="help_tip_pdf_print_layout_description">Paigutage mitu lehekülge ühele paberilehele või järjestage need volditava vihiku jaoks.</string>
     <string name="help_tip_pdf_print_layout_step_1">Valige lehed lehe kohta, paberi suurus ja suund. Rohkem lehekülgi lehel muudab iga lehe väiksemaks.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Määrake veerised ja kvaliteet, seejärel kontrollige eelvaates väikest teksti.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Salvestage või jagage ettevalmistatud PDF-faili ja kontrollige seda enne printimist. Kui vaja on valida teksti, säilita originaal.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Määrake veerised ja kontrollige, kas väike tekst on loetav.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Salvestage, jagage või printige valmis dokument.</string>
     <string name="help_tip_pdf_preview_search_description">Eelvaade võimaldab teil enne toimingu valimist PDF-faili kontrollida. Tekstiotsing sõltub tekstikihist; leht, mis on ainult skannitud, võib tunduda loetav, kuid sellel pole midagi otsida.</string>
     <string name="help_tip_pdf_preview_search_step_1">Avage PDF ja kontrollige lehe orientatsiooni, veerisid ja peeneid detaile.</string>
     <string name="help_tip_pdf_preview_search_step_2">Kasutage teksti sisaldavate dokumentide otsinguvälja. Kui tulemust ei leitud, kontrollige õigekirja.</string>
@@ -11196,4 +11196,15 @@
     <string name="app_icon_teddy_bear">Kaisukaru</string>
     <string name="app_icon_ballet">Ballett</string>
     <string name="app_icon_picnic">Piknik</string>
+    <string name="pdf_max_image_dpi">Maksimaalne pildi eraldusvõime (DPI)</string>
+    <string name="pdf_include_annotations">Kaasa märkused</string>
+    <string name="pdf_booklet">Vihik</string>
+    <string name="pdf_rasterize_pages">Rasterda leheküljed</string>
+    <string name="pdf_forms_and_annotations">Vormid ja märkused</string>
+    <string name="pdf_system_print">Prindi</string>
+    <string name="pdf_booklet_sub">Paigutage leheküljed kahepoolseks printimiseks ja pooleks voltimiseks</string>
+    <string name="pdf_rasterize_pages_sub">Teisendage iga lehekülg pildiks. Teksti ei saa enam valida</string>
+    <string name="pdf_lossless_sub">Vähendage PDF-i suurust ilma pilte uuesti tihendamata</string>
+    <string name="pdf_include_annotations_sub">Kuvage eksporditud piltidel esiletõstud, kommentaarid ja muud märkused</string>
+    <string name="pdf_system_print_sub">Printeri valimiseks ja paigutuse ülevaatamiseks avage süsteemi printimise dialoog</string>
 </resources>

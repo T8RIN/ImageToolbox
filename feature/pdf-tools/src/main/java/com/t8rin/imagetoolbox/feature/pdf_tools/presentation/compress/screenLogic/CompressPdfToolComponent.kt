@@ -19,16 +19,15 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.compress.screenLog
 
 import android.graphics.Bitmap
 import android.net.Uri
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
-import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCompressionParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolComponent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -54,17 +53,19 @@ class CompressPdfToolComponent @AssistedInject internal constructor(
     fileController = fileController,
     filenameKey = "compressed"
 ) {
-    private val _quality: MutableState<Float> = mutableFloatStateOf(0.8f)
-    val quality by _quality
+    private val _params = mutableStateOf(PdfCompressionParams())
+    val params by _params
 
-    fun updateQuality(quality: Float) {
+    fun updateParams(params: PdfCompressionParams) {
+        _params.value = params
         registerChanges()
-        _quality.update { quality }
     }
 
     override suspend fun processPdf(uri: String): String = pdfManager.compressPdf(
         uri = uri,
-        quality = quality
+        quality = params.quality,
+        maxDpi = params.maxDpi,
+        lossless = params.lossless
     )
 
     @AssistedFactory

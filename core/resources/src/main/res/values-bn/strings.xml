@@ -2157,7 +2157,7 @@
     <string name="crop_pdf">পিডিএফ ক্রপ করুন</string>
     <string name="crop_pdf_sub">দস্তাবেজ পৃষ্ঠাগুলিকে যে কোনও সীমা পর্যন্ত কাটুন</string>
     <string name="flatten_pdf">পিডিএফ সমতল করুন</string>
-    <string name="flatten_pdf_sub">ডকুমেন্ট পেজ রাস্টার করে পিডিএফকে পরিবর্তনযোগ্য করুন</string>
+    <string name="flatten_pdf_sub">ফর্মের ঘর ও টীকা পৃষ্ঠার সঙ্গে একীভূত করুন অথবা পুরো পৃষ্ঠা রাস্টারাইজ করুন</string>
     <string name="camera_failed_to_open">ক্যামেরা চালু করা যায়নি। অনুগ্রহ করে অনুমতি পরীক্ষা করুন এবং নিশ্চিত করুন যে এটি অন্য অ্যাপ ব্যবহার করছে না।</string>
     <string name="extract_images">ইমেজ এক্সট্র্যাক্ট</string>
     <string name="extract_images_sub">পিডিএফ-এ এমবেড করা ছবিগুলো তাদের আসল রেজোলিউশনে বের করুন</string>
@@ -2698,7 +2698,7 @@
     <string name="help_tip_pdf_annotations_page_title">যা দৃশ্যমান থাকে তা নিয়ন্ত্রণ করুন</string>
     <string name="help_tip_pdf_annotations_description">টীকাগুলি মন্তব্য, হাইলাইট, অঙ্কন, ফর্ম চিহ্ন বা অন্যান্য অতিরিক্ত PDF বস্তু হতে পারে। কিছু দর্শক সেগুলিকে ভিন্নভাবে প্রদর্শন করে, তাই সেগুলি সরানো বা সমতল করা শেয়ার করা নথিগুলিকে আরও অনুমানযোগ্য করে তুলতে পারে৷</string>
     <string name="help_tip_pdf_annotations_step_1">মন্তব্য, হাইলাইট, বা পর্যালোচনা চিহ্ন শেয়ার করা অনুলিপিতে অন্তর্ভুক্ত করা উচিত নয় তখন টীকাগুলি সরান৷</string>
-    <string name="help_tip_pdf_annotations_step_2">যখন দৃশ্যমান চিহ্নগুলি পৃষ্ঠায় থাকা উচিত তখন সমতল করুন কিন্তু সম্পাদনাযোগ্য টীকাগুলির মতো আচরণ করবে না৷</string>
+    <string name="help_tip_pdf_annotations_step_2">পৃষ্ঠাটিকে ছবিতে না বদলে চিহ্নগুলো দৃশ্যমান রাখতে টীকাগুলো পৃষ্ঠার সঙ্গে একীভূত করুন।</string>
     <string name="help_tip_pdf_annotations_step_3">একটি আসল কপি রাখুন কারণ টীকাগুলি সরানো বা সমতল করা বিপরীত করা কঠিন হতে পারে।</string>
     <string name="help_tip_ocr_title">পাঠ্য চিনুন</string>
     <string name="help_tip_ocr_subtitle">নির্বাচনযোগ্য OCR ইঞ্জিন এবং ভাষা সহ চিত্রগুলি থেকে পাঠ্য বের করুন</string>
@@ -3136,9 +3136,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">মেটাডেটা, সমতল, এবং মুদ্রণ আউটপুট</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">নথির বৈশিষ্ট্য সম্পাদনা করুন, পৃষ্ঠাগুলি রাস্টারাইজ করুন বা ইচ্ছাকৃতভাবে কাস্টম প্রিন্ট লেআউট প্রস্তুত করুন</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">চূড়ান্ত-ডকুমেন্ট অ্যাকশন বেছে নিন</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">পিডিএফ মেটাডেটা, সমতলকরণ, এবং মুদ্রণ প্রস্তুতি বিভিন্ন চূড়ান্ত-পর্যায়ের সমস্যার সমাধান করে। মেটাডেটা নথির বৈশিষ্ট্য নিয়ন্ত্রণ করে, সমতল PDF পৃষ্ঠাগুলিকে কম সম্পাদনাযোগ্য আউটপুটে রাস্টারাইজ করে এবং প্রিন্ট PDF পৃষ্ঠার আকার, ওরিয়েন্টেশন, মার্জিন এবং পৃষ্ঠা-প্রতি-শীট নিয়ন্ত্রণ সহ একটি নতুন লেআউট প্রস্তুত করে।</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">নথির বৈশিষ্ট্য সম্পাদনা করুন, ফর্ম ও টীকা পৃষ্ঠার সঙ্গে একীভূত করুন অথবা প্রিন্ট করার জন্য পৃষ্ঠাগুলো সাজান।</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">মেটাডেটা ব্যবহার করুন যখন লেখক, শিরোনাম, কীওয়ার্ড, প্রযোজক, বা গোপনীয়তা ক্লিনআপ গুরুত্বপূর্ণ।</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">যখন দৃশ্যমান পৃষ্ঠার বিষয়বস্তু আলাদা PDF অবজেক্ট হিসাবে সম্পাদনা করা কঠিন হয়ে যায় তখন সমতল PDF ব্যবহার করুন।</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">লেখা নির্বাচন করার প্রয়োজন না থাকলেই কেবল পৃষ্ঠাগুলো রাস্টারাইজ করুন।</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">আপনার কাস্টম পৃষ্ঠার আকার, ওরিয়েন্টেশন, মার্জিন বা শীট প্রতি একাধিক পৃষ্ঠার প্রয়োজন হলে প্রিন্ট PDF ব্যবহার করুন।</string>
     <string name="help_tip_ocr_preprocessing_title">OCR এর জন্য ছবি প্রস্তুত করুন</string>
     <string name="help_tip_ocr_preprocessing_subtitle">পাঠ্য পড়তে OCR বলার আগে ক্রপ, ঘূর্ণন, বৈসাদৃশ্য, ডিনোয়েজ এবং স্কেল ব্যবহার করুন</string>
@@ -6225,9 +6225,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">ক্ষতিগ্রস্ত PDF নির্বাচন করুন এবং আসলটির একটি অনুলিপি নিয়ে কাজ করুন।</string>
     <string name="help_tip_pdf_repair_structure_step_2">যদি নথিটি প্রক্রিয়া করা যায় তবে পুনর্নির্মিত ফলাফল সংরক্ষণ করুন।</string>
     <string name="help_tip_pdf_repair_structure_step_3">এটি খুলুন এবং সমস্ত গুরুত্বপূর্ণ পৃষ্ঠাগুলি পরিদর্শন করুন। একটি সফলভাবে লিখিত ফাইল প্রমাণ নয় যে প্রতিটি আসল বস্তু বেঁচে ছিল।</string>
-    <string name="help_tip_pdf_flatten_pages_description">সমতল প্রতিটি PDF পৃষ্ঠা রেন্ডার করে এবং একটি নতুন ছবি-ভিত্তিক PDF তৈরি করে। এটি এর দৃশ্যমান চেহারাকে স্থিতিশীল করে, তবে নির্বাচনযোগ্য পাঠ্য, সম্পাদনাযোগ্য বস্তু এবং ইন্টারেক্টিভ উপাদানগুলি যেমন ধরে রাখা হয় না।</string>
+    <string name="help_tip_pdf_flatten_pages_description">লেখা নির্বাচন করার সুবিধা রাখতে শুধু ফর্মের ঘর বা টীকা পৃষ্ঠার সঙ্গে একীভূত করুন। রাস্টারাইজ করলে প্রতিটি পৃষ্ঠা ছবিতে পরিণত হয়।</string>
     <string name="help_tip_pdf_flatten_pages_step_1">আপনার যদি পরে অনুসন্ধানযোগ্য পাঠ্য, ফর্ম বা সম্পাদনাযোগ্য সামগ্রীর প্রয়োজন হয় তবে আসল পিডিএফটি রাখুন।</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">মান সামঞ্জস্য করুন: একটি উচ্চ মান রেন্ডারিং রেজোলিউশন বাড়ায় এবং বড় ফাইল তৈরি করতে পারে।</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">পৃষ্ঠাগুলো রাস্টারাইজ করার সময় গুণমান বাড়ালে রেজোলিউশন ও ফাইলের আকার বাড়ে।</string>
     <string name="help_tip_pdf_flatten_pages_step_3">সমতল অনুলিপি সংরক্ষণ করুন এবং ছোট পাঠ্য এবং লাইনগুলিতে জুম করুন। একটি নতুন পাঠ্য স্তর প্রয়োজন হলে আলাদাভাবে অনুসন্ধানযোগ্য-পিডিএফ ওসিআর ব্যবহার করুন।</string>
     <string name="help_tip_pdf_split_zip_description">পিডিএফ টু জিপ ধারাবাহিক পৃষ্ঠাগুলিকে পিডিএফ ফাইলগুলিতে বিভক্ত করে এবং ফলাফলগুলিকে একটি সংরক্ষণাগারে প্যাক করে। ব্যবধান হল প্রতিটি অংশে পৃষ্ঠার সংখ্যা, ছবি রপ্তানি সেটিং নয়।</string>
     <string name="help_tip_pdf_split_zip_step_1">পিডিএফ খুলুন এবং ব্যবধান নির্বাচন করুন। প্রতি পৃষ্ঠায় একটি পিডিএফের জন্য 1 ব্যবহার করুন।</string>
@@ -6237,10 +6237,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">সংরক্ষণাগারটি নির্বাচন করুন এবং প্রয়োজনে এর পাসওয়ার্ড লিখুন। পৃষ্ঠার আকার সেট করুন বা অটো রাখুন।</string>
     <string name="help_tip_pdf_comic_archive_step_2">দুই-পৃষ্ঠা স্প্রেডের জন্য স্প্লিট ওয়াইড পৃষ্ঠাগুলি সক্ষম করুন এবং বাম-থেকে-ডান বা ডান-থেকে-বাম পঠন বেছে নিন।</string>
     <string name="help_tip_pdf_comic_archive_step_3">এই আর্কাইভের জন্য উপযুক্ত হলেই রিভার্স পেজ অর্ডার বা স্কিপ কভার ব্যবহার করুন। প্রথম পৃষ্ঠাগুলি এবং একটি বিভক্ত স্প্রেড সংরক্ষণ করুন এবং পরীক্ষা করুন।</string>
-    <string name="help_tip_pdf_print_layout_description">প্রিন্ট PDF প্রতিটি শীটে এক বা একাধিক উৎস পৃষ্ঠা সহ একটি নতুন লেআউট তৈরি করে। এটি পৃষ্ঠাগুলিকে চিত্র হিসাবে রেন্ডার করে, তাই আউটপুট গুণমান পঠনযোগ্যতা এবং ফাইলের আকার উভয়কেই প্রভাবিত করে।</string>
+    <string name="help_tip_pdf_print_layout_description">এক শিটে একাধিক পৃষ্ঠা রাখুন অথবা ভাঁজ করে পুস্তিকা তৈরির জন্য পৃষ্ঠাগুলো সাজান।</string>
     <string name="help_tip_pdf_print_layout_step_1">শীট প্রতি পৃষ্ঠা, কাগজ আকার এবং অভিযোজন চয়ন করুন. শীট প্রতি আরও পৃষ্ঠা প্রতিটি পৃষ্ঠাকে ছোট করে।</string>
-    <string name="help_tip_pdf_print_layout_step_2">মার্জিন এবং গুণমান সেট করুন, তারপর প্রিভিউতে ছোট পাঠ্য পরীক্ষা করুন।</string>
-    <string name="help_tip_pdf_print_layout_step_3">প্রস্তুত পিডিএফ সংরক্ষণ করুন বা শেয়ার করুন এবং মুদ্রণের আগে এটি পরীক্ষা করুন। নির্বাচনযোগ্য পাঠ্যের প্রয়োজন হলে আসলটি রাখুন।</string>
+    <string name="help_tip_pdf_print_layout_step_2">মার্জিন ঠিক করুন এবং ছোট অক্ষরের লেখা পড়া যাচ্ছে কি না দেখুন।</string>
+    <string name="help_tip_pdf_print_layout_step_3">তৈরি নথিটি সংরক্ষণ, শেয়ার বা প্রিন্ট করুন।</string>
     <string name="help_tip_pdf_preview_search_description">পূর্বরূপ আপনাকে একটি অপারেশন নির্বাচন করার আগে একটি PDF পরিদর্শন করতে দেয়। পাঠ্য অনুসন্ধান একটি পাঠ্য স্তরের উপর নির্ভর করে; একটি পৃষ্ঠা যেটি শুধুমাত্র একটি স্ক্যান, পাঠযোগ্য মনে হতে পারে কিন্তু অনুসন্ধান করার কিছু নেই৷</string>
     <string name="help_tip_pdf_preview_search_step_1">PDF খুলুন এবং পৃষ্ঠার অভিযোজন, মার্জিন এবং সূক্ষ্ম বিবরণ পরিদর্শন করুন।</string>
     <string name="help_tip_pdf_preview_search_step_2">টেক্সট ধারণকারী নথির জন্য অনুসন্ধান ক্ষেত্র ব্যবহার করুন. কোন ফলাফল না পাওয়া গেলে বানান পরীক্ষা করুন।</string>
@@ -11196,4 +11196,15 @@
     <string name="app_icon_teddy_bear">টেডি বিয়ার</string>
     <string name="app_icon_ballet">ব্যালে</string>
     <string name="app_icon_picnic">পিকনিক</string>
+    <string name="pdf_max_image_dpi">ছবির সর্বোচ্চ রেজোলিউশন (DPI)</string>
+    <string name="pdf_include_annotations">টীকা অন্তর্ভুক্ত করুন</string>
+    <string name="pdf_booklet">পুস্তিকা</string>
+    <string name="pdf_rasterize_pages">পৃষ্ঠা রাস্টারাইজ করুন</string>
+    <string name="pdf_forms_and_annotations">ফর্ম এবং টীকা</string>
+    <string name="pdf_system_print">প্রিন্ট করুন</string>
+    <string name="pdf_booklet_sub">দুই পিঠে ছাপিয়ে মাঝখানে ভাঁজ করার জন্য পৃষ্ঠাগুলি সাজান</string>
+    <string name="pdf_rasterize_pages_sub">প্রতিটি পৃষ্ঠাকে ছবিতে রূপান্তর করুন। এরপর আর পাঠ্য নির্বাচন করা যাবে না</string>
+    <string name="pdf_lossless_sub">ছবিগুলো আবার সংকুচিত না করে PDF ফাইলের আকার কমান</string>
+    <string name="pdf_include_annotations_sub">এক্সপোর্ট করা ছবিগুলিতে হাইলাইট, মন্তব্য এবং অন্যান্য টীকা দেখান</string>
+    <string name="pdf_system_print_sub">প্রিন্টার বেছে নিতে ও পৃষ্ঠার বিন্যাস দেখতে সিস্টেমের প্রিন্ট ডায়ালগ খুলুন</string>
 </resources>

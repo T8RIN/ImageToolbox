@@ -2160,7 +2160,7 @@
     <string name="crop_pdf">Decupați PDF</string>
     <string name="crop_pdf_sub">Decupați paginile documentului la orice limite</string>
     <string name="flatten_pdf">Aplatizați PDF</string>
-    <string name="flatten_pdf_sub">Faceți PDF nemodificabil prin rasterizarea paginilor documentului</string>
+    <string name="flatten_pdf_sub">Aplatizați câmpurile de formular și adnotările sau rasterizați pagini întregi</string>
     <string name="camera_failed_to_open">Camera nu a putut porni. Verificați permisiunile și asigurați-vă că nu este folosit de altă aplicație.</string>
     <string name="extract_images">Extrage imagini</string>
     <string name="extract_images_sub">Extrageți imagini încorporate în PDF-uri la rezoluția lor originală</string>
@@ -2701,7 +2701,7 @@
     <string name="help_tip_pdf_annotations_page_title">Controlează ceea ce rămâne vizibil</string>
     <string name="help_tip_pdf_annotations_description">Adnotările pot fi comentarii, evidențieri, desene, semne de formular sau alte obiecte PDF suplimentare. Unii vizualizatori le afișează diferit, astfel încât eliminarea sau aplatizarea lor poate face documentele partajate mai previzibile.</string>
     <string name="help_tip_pdf_annotations_step_1">Eliminați adnotările atunci când comentariile, evidențierile sau semnele de recenzie nu ar trebui incluse în copia partajată.</string>
-    <string name="help_tip_pdf_annotations_step_2">Aplatizați atunci când semnele vizibile ar trebui să rămână pe pagină, dar nu se mai comportă ca niște adnotări editabile.</string>
+    <string name="help_tip_pdf_annotations_step_2">Aplatizați adnotările pentru ca marcajele să rămână vizibile fără a transforma pagina într-o imagine.</string>
     <string name="help_tip_pdf_annotations_step_3">Păstrați o copie originală, deoarece eliminarea sau aplatizarea adnotărilor poate fi dificil de inversat.</string>
     <string name="help_tip_ocr_title">Recunoașteți textul</string>
     <string name="help_tip_ocr_subtitle">Extrageți text din imagini cu motoare OCR și limbi selectabile</string>
@@ -3139,9 +3139,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Metadate, aplatizare și imprimare</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Editați proprietățile documentului, rasterizați paginile sau pregătiți în mod intenționat machete de imprimare personalizate</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Alegeți acțiunea finală a documentului</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">Metadatele PDF, aplatizarea și pregătirea pentru imprimare rezolvă diferite probleme din etapa finală. Metadatele controlează proprietățile documentului, Flatten PDF rasterizează paginile în rezultate mai puțin editabile, iar Print PDF pregătește un nou aspect cu controale pentru dimensiunea paginii, orientarea, marginea și pagini-pe-coală.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Editați proprietățile documentului, aplatizați formularele și adnotările sau aranjați paginile pentru imprimare.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Folosiți metadatele atunci când contează autorul, titlul, cuvintele cheie, producătorul sau curățarea confidențialității.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Utilizați Aplatizare PDF atunci când conținutul paginii vizibil ar trebui să devină mai greu de editat ca obiecte PDF separate.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Rasterizați paginile numai dacă nu mai aveți nevoie de text selectabil.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Utilizați Print PDF atunci când aveți nevoie de dimensiune personalizată a paginii, orientare, margini sau mai multe pagini pe coală.</string>
     <string name="help_tip_ocr_preprocessing_title">Pregătiți imagini pentru OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Utilizați decuparea, rotația, contrastul, reducerea zgomotului și scalarea înainte de a cere OCR să citească text</string>
@@ -6228,9 +6228,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Selectați PDF-ul deteriorat și lucrați cu o copie a originalului.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Salvați rezultatul reconstruit dacă documentul poate fi procesat.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Deschideți-l și inspectați toate paginile importante. Un fișier scris cu succes nu este dovada că fiecare obiect original a supraviețuit.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten redă fiecare pagină PDF și creează un nou PDF bazat pe imagini. Acest lucru îi stabilizează aspectul vizibil, dar textul selectabil, obiectele editabile și elementele interactive nu sunt păstrate ca atare.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Pentru a putea selecta în continuare textul, aplatizați doar câmpurile de formular sau adnotările. Rasterizarea transformă fiecare pagină într-o imagine.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Păstrați PDF-ul original dacă aveți nevoie de text, formulare sau conținut editabil mai târziu.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Ajustați calitatea: o valoare mai mare crește rezoluția de randare și poate produce fișiere mai mari.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Pentru paginile rasterizate, calitatea superioară crește rezoluția și dimensiunea fișierului.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Salvați copia aplatizată și măriți textul și liniile mici. Utilizați separat OCR PDF care poate fi căutat dacă este necesar un nou strat de text.</string>
     <string name="help_tip_pdf_split_zip_description">PDF to ZIP împarte paginile succesive în fișiere PDF și împachetează rezultatele într-o arhivă. Intervalul este numărul de pagini din fiecare parte, nu o setare de export de imagine.</string>
     <string name="help_tip_pdf_split_zip_step_1">Deschideți PDF-ul și alegeți intervalul. Utilizați 1 pentru un PDF pe pagină.</string>
@@ -6240,10 +6240,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Alegeți arhiva și introduceți parola, dacă este necesar. Setați dimensiunea paginii sau păstrați Auto.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Activați Divizarea paginilor late pentru întinderi de două pagini și alegeți citirea de la stânga la dreapta sau de la dreapta la stânga.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Utilizați Ordine inversă a paginilor sau Omite copertă numai atunci când este cazul pentru această arhivă. Salvați și verificați primele pagini și o distribuție divizată.</string>
-    <string name="help_tip_pdf_print_layout_description">Print PDF creează un nou aspect cu una sau mai multe pagini sursă pe fiecare foaie. Redă paginile ca imagini, astfel încât calitatea ieșirii afectează atât lizibilitatea, cât și dimensiunea fișierului.</string>
+    <string name="help_tip_pdf_print_layout_description">Așezați mai multe pagini pe o foaie sau aranjați-le pentru o broșură pliată.</string>
     <string name="help_tip_pdf_print_layout_step_1">Alegeți pagini pe coală, dimensiunea hârtiei și orientarea. Mai multe pagini pe coală fac fiecare pagină mai mică.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Setați marginile și calitatea, apoi inspectați textul mic din previzualizare.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Salvați sau partajați PDF-ul pregătit și verificați-l înainte de imprimare. Păstrați originalul dacă este nevoie de text selectabil.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Setați marginile și verificați dacă textul mic este lizibil.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Salvați, partajați sau imprimați documentul finalizat.</string>
     <string name="help_tip_pdf_preview_search_description">Previzualizarea vă permite să inspectați un PDF înainte de a alege o operațiune. Căutarea textului depinde de un strat de text; o pagină care este doar o scanare poate părea lizibilă, dar nu are ce căuta.</string>
     <string name="help_tip_pdf_preview_search_step_1">Deschideți PDF-ul și inspectați orientarea paginii, marginile și detaliile fine.</string>
     <string name="help_tip_pdf_preview_search_step_2">Utilizați câmpul de căutare pentru documente care conțin text. Verificați ortografia dacă nu se găsește niciun rezultat.</string>
@@ -11199,4 +11199,15 @@
     <string name="app_icon_teddy_bear">Ursuleț de pluș</string>
     <string name="app_icon_ballet">Balet</string>
     <string name="app_icon_picnic">Picnic</string>
+    <string name="pdf_max_image_dpi">Rezoluția maximă a imaginii (DPI)</string>
+    <string name="pdf_include_annotations">Includeți adnotări</string>
+    <string name="pdf_booklet">Broșură</string>
+    <string name="pdf_rasterize_pages">Rasterizați paginile</string>
+    <string name="pdf_forms_and_annotations">Formulare și adnotări</string>
+    <string name="pdf_system_print">Imprimare</string>
+    <string name="pdf_booklet_sub">Aranjați paginile pentru imprimare față-verso și pliere în două</string>
+    <string name="pdf_rasterize_pages_sub">Convertiți fiecare pagină într-o imagine. Textul nu va mai putea fi selectat</string>
+    <string name="pdf_lossless_sub">Reduceți dimensiunea fișierului PDF fără a recomprima imaginile</string>
+    <string name="pdf_include_annotations_sub">Afișați evidențieri, comentarii și alte adnotări pe imaginile exportate</string>
+    <string name="pdf_system_print_sub">Deschideți fereastra de imprimare a sistemului pentru a alege o imprimantă și a verifica așezarea în pagină</string>
 </resources>

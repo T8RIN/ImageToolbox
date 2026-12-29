@@ -2157,7 +2157,7 @@
     <string name="crop_pdf">PDF\'yi kırp</string>
     <string name="crop_pdf_sub">Belge sayfalarını istediğiniz sınırlara göre kırpın</string>
     <string name="flatten_pdf">PDF\'yi düzleştir</string>
-    <string name="flatten_pdf_sub">Belge sayfalarını tarayarak PDF\'yi değiştirilemez hale getirin</string>
+    <string name="flatten_pdf_sub">Form alanlarını ve ek açıklamaları düzleştirin veya tüm sayfaları rasterleştirin</string>
     <string name="camera_failed_to_open">Kamera başlatılamadı. Lütfen izinleri kontrol edin ve başka bir uygulama tarafından kullanılmadığından emin olun.</string>
     <string name="extract_images">Görüntüleri Çıkart</string>
     <string name="extract_images_sub">PDF\'lere gömülü görüntüleri orijinal çözünürlüklerinde çıkarın</string>
@@ -2698,7 +2698,7 @@
     <string name="help_tip_pdf_annotations_page_title">Nelerin görünür kalacağını kontrol edin</string>
     <string name="help_tip_pdf_annotations_description">Ek açıklamalar; yorumlar, vurgular, çizimler, form işaretleri veya diğer ekstra PDF nesneleri olabilir. Bazı görüntüleyenler bunları farklı şekilde görüntüler; bu nedenle bunların kaldırılması veya düzleştirilmesi, paylaşılan belgeleri daha öngörülebilir hale getirebilir.</string>
     <string name="help_tip_pdf_annotations_step_1">Paylaşılan kopyaya yorumların, vurgulamaların veya inceleme işaretlerinin dahil edilmemesi gerektiğinde ek açıklamaları kaldırın.</string>
-    <string name="help_tip_pdf_annotations_step_2">Görünür işaretlerin sayfada kalması ancak artık düzenlenebilir ek açıklamalar gibi davranmaması gerektiğinde düzleştirin.</string>
+    <string name="help_tip_pdf_annotations_step_2">Sayfayı bir görüntüye dönüştürmeden işaretleri görünür tutmak için ek açıklamaları düzleştirin.</string>
     <string name="help_tip_pdf_annotations_step_3">Ek açıklamaların kaldırılması veya düzleştirilmesinin geri alınması zor olabileceğinden orijinal bir kopyayı saklayın.</string>
     <string name="help_tip_ocr_title">Metni tanı</string>
     <string name="help_tip_ocr_subtitle">Seçilebilir OCR motorları ve dilleriyle resimlerden metin çıkarın</string>
@@ -3136,9 +3136,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Meta veriler, düzleştirme ve yazdırma çıktısı</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Belge özelliklerini düzenleyin, sayfaları rasterleştirin veya özel yazdırma düzenlerini kasıtlı olarak hazırlayın</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Son belge eylemini seçin</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">PDF meta verileri, düzleştirme ve baskı hazırlığı, farklı son aşama sorunlarını çözer. Meta veriler belge özelliklerini kontrol eder, Düzleştir PDF, sayfaları daha az düzenlenebilir çıktılar halinde rasterleştirir ve PDF Yazdır, sayfa boyutu, yönlendirme, kenar boşluğu ve sayfa başına sayfa kontrolleriyle yeni bir düzen hazırlar.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Belge özelliklerini düzenleyin, formları ve ek açıklamaları düzleştirin veya sayfaları yazdırılacak şekilde düzenleyin.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Yazar, başlık, anahtar kelimeler, yapımcı veya gizlilik temizliği önemli olduğunda Meta Verileri kullanın.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Görünür sayfa içeriğinin ayrı PDF nesneleri olarak düzenlenmesi zorlaştığında PDF\'yi Düzleştir seçeneğini kullanın.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Sayfaları yalnızca metni seçmeniz gerekmiyorsa rasterleştirin.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Özel sayfa boyutuna, yönlendirmeye, kenar boşluklarına veya yaprak başına birden fazla sayfaya ihtiyacınız olduğunda PDF Yazdır\'ı kullanın.</string>
     <string name="help_tip_ocr_preprocessing_title">Görüntüleri OCR için hazırlama</string>
     <string name="help_tip_ocr_preprocessing_subtitle">OCR\'dan metni okumasını istemeden önce kırpma, döndürme, kontrast, gürültü giderme ve ölçekleme özelliklerini kullanın</string>
@@ -6225,9 +6225,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Hasarlı PDF\'yi seçin ve orijinalin bir kopyasıyla çalışın.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Belge işlenebiliyorsa yeniden oluşturulan sonucu kaydedin.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Açın ve tüm önemli sayfaları inceleyin. Başarılı bir şekilde yazılmış bir dosya, her orijinal nesnenin hayatta kaldığının kanıtı değildir.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Düzleştir, her PDF sayfasını işler ve yeni bir görüntü tabanlı PDF oluşturur. Bu, görünür görünümünü sabitler ancak seçilebilir metin, düzenlenebilir nesneler ve etkileşimli öğeler bu şekilde korunmaz.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Metnin seçilebilir kalması için yalnızca form alanlarını veya ek açıklamaları düzleştirin. Rasterleştirme, her sayfayı bir görüntüye dönüştürür.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Daha sonra aranabilir metin, form veya düzenlenebilir içeriğe ihtiyacınız olursa orijinal PDF\'yi saklayın.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Kaliteyi ayarlayın: Daha yüksek bir değer, oluşturma çözünürlüğünü artırır ve daha büyük dosyalar üretebilir.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Rasterleştirilmiş sayfalarda yüksek kalite, çözünürlüğü ve dosya boyutunu artırır.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Düzleştirilmiş kopyayı kaydedin ve küçük metin ve satırları yakınlaştırın. Yeni bir metin katmanı gerekiyorsa aranabilir PDF OCR\'yi ayrı olarak kullanın.</string>
     <string name="help_tip_pdf_split_zip_description">PDF to ZIP, ardışık sayfaları PDF dosyalarına böler ve sonuçları tek bir arşivde paketler. Aralık, bir görüntü dışa aktarma ayarı değil, her parçadaki sayfa sayısıdır.</string>
     <string name="help_tip_pdf_split_zip_step_1">PDF\'yi açın ve aralığı seçin. Sayfa başına bir PDF için 1\'i kullanın.</string>
@@ -6237,10 +6237,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Arşivi seçin ve gerekiyorsa şifresini girin. Sayfa boyutunu ayarlayın veya Otomatik\'i koruyun.</string>
     <string name="help_tip_pdf_comic_archive_step_2">İki sayfaya yayılmak için Geniş sayfaları böl seçeneğini etkinleştirin ve soldan sağa veya sağdan sola okumayı seçin.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Yalnızca bu arşiv için uygun olduğunda Ters sayfa sırasını veya Kapağı atla seçeneğini kullanın. İlk sayfaları ve bölünmüş formayı kaydedin ve kontrol edin.</string>
-    <string name="help_tip_pdf_print_layout_description">PDF Yazdır, her sayfada bir veya daha fazla kaynak sayfa içeren yeni bir düzen oluşturur. Sayfaları görüntü olarak işler, böylece çıktı kalitesi hem okunabilirliği hem de dosya boyutunu etkiler.</string>
+    <string name="help_tip_pdf_print_layout_description">Tek bir yaprağa birden fazla sayfa yerleştirin veya sayfaları katlanabilir bir kitapçık için sıralayın.</string>
     <string name="help_tip_pdf_print_layout_step_1">Yaprak başına sayfayı, kâğıt boyutunu ve yönünü seçin. Yaprak başına daha fazla sayfa, her sayfayı küçültür.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Kenar boşluklarını ve kaliteyi ayarlayın, ardından önizlemede küçük metni inceleyin.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Hazırlanan PDF\'yi kaydedin veya paylaşın ve yazdırmadan önce kontrol edin. Seçilebilir metin gerekiyorsa orijinali saklayın.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Kenar boşluklarını ayarlayın ve küçük yazıların okunaklı olduğundan emin olun.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Hazırladığınız belgeyi kaydedin, paylaşın veya yazdırın.</string>
     <string name="help_tip_pdf_preview_search_description">Önizleme, bir işlemi seçmeden önce PDF\'yi incelemenizi sağlar. Metin araması bir metin katmanına bağlıdır; Yalnızca taramadan oluşan bir sayfa okunabilir görünebilir ancak aranacak hiçbir şeyi olmayabilir.</string>
     <string name="help_tip_pdf_preview_search_step_1">PDF\'yi açın ve sayfa yönünü, kenar boşluklarını ve ince ayrıntıları inceleyin.</string>
     <string name="help_tip_pdf_preview_search_step_2">Metin içeren belgeler için arama alanını kullanın. Sonuç bulunamazsa yazımı kontrol edin.</string>
@@ -11196,4 +11196,15 @@
     <string name="app_icon_teddy_bear">Oyuncak ayı</string>
     <string name="app_icon_ballet">Bale</string>
     <string name="app_icon_picnic">Piknik</string>
+    <string name="pdf_max_image_dpi">Maksimum görüntü çözünürlüğü (DPI)</string>
+    <string name="pdf_include_annotations">Ek açıklamaları dahil et</string>
+    <string name="pdf_booklet">Kitapçık</string>
+    <string name="pdf_rasterize_pages">Sayfaları rasterleştir</string>
+    <string name="pdf_forms_and_annotations">Formlar ve ek açıklamalar</string>
+    <string name="pdf_system_print">Yazdır</string>
+    <string name="pdf_booklet_sub">Sayfaları çift taraflı yazdırma ve ikiye katlama için düzenleyin</string>
+    <string name="pdf_rasterize_pages_sub">Her sayfayı bir resme dönüştürün. Artık metni seçemezsiniz</string>
+    <string name="pdf_lossless_sub">Görüntüleri yeniden sıkıştırmadan PDF boyutunu küçültün</string>
+    <string name="pdf_include_annotations_sub">Dışa aktarılan görüntülerde vurgulamaları, yorumları ve diğer ek açıklamaları gösterin</string>
+    <string name="pdf_system_print_sub">Yazıcı seçmek ve sayfa düzenini kontrol etmek için sistemin yazdırma penceresini açın</string>
 </resources>

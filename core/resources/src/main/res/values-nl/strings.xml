@@ -2157,7 +2157,7 @@
     <string name="crop_pdf">PDF bijsnijden</string>
     <string name="crop_pdf_sub">Snijd documentpagina\'s bij tot de gewenste grenzen</string>
     <string name="flatten_pdf">PDF plat maken</string>
-    <string name="flatten_pdf_sub">Maak PDF onaanpasbaar door documentpagina\'s te rasteren</string>
+    <string name="flatten_pdf_sub">Maak formuliervelden en annotaties plat of raster hele pagina\'s</string>
     <string name="camera_failed_to_open">Kan de camera niet starten. Controleer de rechten en zorg ervoor dat deze niet door een andere app wordt gebruikt.</string>
     <string name="extract_images">Afbeeldingen extraheren</string>
     <string name="extract_images_sub">Extraheer afbeeldingen die zijn ingesloten in PDF\'s met hun oorspronkelijke resolutie</string>
@@ -2702,7 +2702,7 @@
     <string name="help_tip_pdf_annotations_page_title">Beheers wat zichtbaar blijft</string>
     <string name="help_tip_pdf_annotations_description">Annotaties kunnen opmerkingen, markeringen, tekeningen, formuliermarkeringen of andere extra PDF-objecten zijn. Sommige kijkers geven ze anders weer, dus als je ze verwijdert of plat maakt, kunnen gedeelde documenten voorspelbaarder worden.</string>
     <string name="help_tip_pdf_annotations_step_1">Verwijder annotaties wanneer opmerkingen, markeringen of recensiemarkeringen niet in de gedeelde kopie mogen worden opgenomen.</string>
-    <string name="help_tip_pdf_annotations_step_2">Afvlakken wanneer zichtbare markeringen op de pagina moeten blijven staan, maar zich niet langer gedragen als bewerkbare annotaties.</string>
+    <string name="help_tip_pdf_annotations_step_2">Maak annotaties plat om markeringen zichtbaar te houden zonder de pagina in een afbeelding te veranderen.</string>
     <string name="help_tip_pdf_annotations_step_3">Bewaar een originele kopie, omdat het moeilijk kan zijn om annotaties ongedaan te maken of af te vlakken.</string>
     <string name="help_tip_ocr_title">Herken tekst</string>
     <string name="help_tip_ocr_subtitle">Extraheer tekst uit afbeeldingen met selecteerbare OCR-engines en talen</string>
@@ -3146,9 +3146,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Metagegevens, afvlakking en afdrukuitvoer</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Bewerk documenteigenschappen, raster pagina\'s of bereid opzettelijk aangepaste afdruklay-outs voor</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Kies de actie voor het definitieve document</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">PDF-metagegevens, afvlakking en afdrukvoorbereiding lossen verschillende problemen in de laatste fase op. Metagegevens bepalen de documenteigenschappen, Flatten PDF rastert pagina\'s in minder bewerkbare uitvoer, en Print PDF bereidt een nieuwe lay-out voor met opties voor paginaformaat, oriëntatie, marge en pagina\'s per vel.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Bewerk documenteigenschappen, maak formulieren en annotaties plat of rangschik pagina\'s voor het afdrukken.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Gebruik metadata wanneer auteur, titel, trefwoorden, producent of opschoning van de privacy van belang zijn.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Gebruik Flatten PDF wanneer zichtbare pagina-inhoud moeilijker te bewerken is als afzonderlijke PDF-objecten.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Raster pagina\'s alleen als u geen tekst meer hoeft te kunnen selecteren.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Gebruik Print PDF als u een aangepast paginaformaat, afdrukstand, marges of meerdere pagina\'s per vel nodig heeft.</string>
     <string name="help_tip_ocr_preprocessing_title">Afbeeldingen voorbereiden voor OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Gebruik bijsnijden, roteren, contrast, ruis verwijderen en schalen voordat u OCR vraagt om tekst te lezen</string>
@@ -6245,9 +6245,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Selecteer de beschadigde PDF en werk met een kopie van het origineel.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Sla het opnieuw opgebouwde resultaat op als het document kan worden verwerkt.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Open het en inspecteer alle belangrijke pagina\'s. Een succesvol geschreven bestand is geen bewijs dat elk origineel object overleefd heeft.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten rendert elke PDF-pagina en bouwt een nieuwe, op afbeeldingen gebaseerde PDF. Dit stabiliseert het zichtbare uiterlijk, maar selecteerbare tekst, bewerkbare objecten en interactieve elementen blijven niet als zodanig behouden.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Houd tekst selecteerbaar door alleen formuliervelden of annotaties plat te maken. Bij het rasteren wordt elke pagina een afbeelding.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Bewaar de originele PDF als u later doorzoekbare tekst, formulieren of bewerkbare inhoud nodig heeft.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Pas de kwaliteit aan: een hogere waarde verhoogt de weergaveresolutie en kan grotere bestanden produceren.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Voor gerasterde pagina\'s verhoogt een hogere kwaliteit de resolutie en de bestandsgrootte.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Sla de afgeplatte kopie op en zoom in op kleine tekst en lijnen. Gebruik doorzoekbare PDF OCR afzonderlijk als een nieuwe tekstlaag vereist is.</string>
     <string name="help_tip_pdf_split_zip_description">PDF to ZIP splitst opeenvolgende pagina\'s in PDF-bestanden en verpakt de resultaten in één archief. Het interval is het aantal pagina\'s in elk deel, niet een instelling voor het exporteren van afbeeldingen.</string>
     <string name="help_tip_pdf_split_zip_step_1">Open de PDF en kies het interval. Gebruik 1 voor één PDF per pagina.</string>
@@ -6257,10 +6257,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Kies het archief en voer indien nodig het wachtwoord in. Stel het paginaformaat in of behoud Auto.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Schakel Brede pagina\'s splitsen in voor spreads van twee pagina\'s en kies voor lezen van links naar rechts of van rechts naar links.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Gebruik Omgekeerde paginavolgorde of Omslag overslaan alleen als dit voor dit archief geschikt is. Bewaar en controleer de eerste pagina\'s en een gesplitste spread.</string>
-    <string name="help_tip_pdf_print_layout_description">Print PDF bouwt een nieuwe lay-out op met een of meer bronpagina\'s op elk blad. Het geeft pagina\'s weer als afbeeldingen, zodat de uitvoerkwaliteit zowel de leesbaarheid als de bestandsgrootte beïnvloedt.</string>
+    <string name="help_tip_pdf_print_layout_description">Plaats meerdere pagina\'s op een vel of rangschik ze voor een gevouwen boekje.</string>
     <string name="help_tip_pdf_print_layout_step_1">Kies pagina\'s per vel, papierformaat en richting. Meer pagina\'s per vel maken elke pagina kleiner.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Stel de marges en kwaliteit in en inspecteer vervolgens de kleine tekst in het voorbeeld.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Bewaar of deel de voorbereide PDF en controleer deze voordat u deze afdrukt. Bewaar het origineel als selecteerbare tekst nodig is.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Stel marges in en controleer of kleine tekst leesbaar is.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Sla het voltooide document op, deel het of druk het af.</string>
     <string name="help_tip_pdf_preview_search_description">Met Preview kunt u een PDF inspecteren voordat u een bewerking kiest. Tekst zoeken is afhankelijk van een tekstlaag; een pagina die slechts een scan is, ziet er mogelijk leesbaar uit, maar heeft niets om te doorzoeken.</string>
     <string name="help_tip_pdf_preview_search_step_1">Open de PDF en inspecteer de paginarichting, marges en fijne details.</string>
     <string name="help_tip_pdf_preview_search_step_2">Gebruik het zoekveld voor documenten die tekst bevatten. Controleer de spelling als er geen resultaat wordt gevonden.</string>
@@ -11196,4 +11196,15 @@
     <string name="app_icon_teddy_bear">Teddybeer</string>
     <string name="app_icon_ballet">Ballet</string>
     <string name="app_icon_picnic">Picknick</string>
+    <string name="pdf_max_image_dpi">Maximale beeldresolutie (DPI)</string>
+    <string name="pdf_include_annotations">Annotaties opnemen</string>
+    <string name="pdf_booklet">Boekje</string>
+    <string name="pdf_rasterize_pages">Pagina\'s rasteren</string>
+    <string name="pdf_forms_and_annotations">Formulieren en annotaties</string>
+    <string name="pdf_system_print">Afdrukken</string>
+    <string name="pdf_booklet_sub">Rangschik pagina\'s voor dubbelzijdig afdrukken en dubbelvouwen</string>
+    <string name="pdf_rasterize_pages_sub">Zet elke pagina om in een afbeelding. De tekst is daarna niet meer te selecteren</string>
+    <string name="pdf_lossless_sub">Verklein het PDF-bestand zonder afbeeldingen opnieuw te comprimeren</string>
+    <string name="pdf_include_annotations_sub">Toon markeringen, opmerkingen en andere annotaties op geëxporteerde afbeeldingen</string>
+    <string name="pdf_system_print_sub">Open het afdrukvenster van het systeem om een printer te kiezen en de lay-out te controleren</string>
 </resources>

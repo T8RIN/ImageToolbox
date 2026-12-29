@@ -20,6 +20,7 @@ package com.t8rin.imagetoolbox.feature.pdf_tools.data
 import android.graphics.Bitmap
 import android.graphics.Color
 import androidx.core.content.FileProvider
+import androidx.core.net.toFile
 import androidx.core.net.toUri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -34,32 +35,46 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.getAllImages
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.removeText
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.safeOpenPdf
 import com.t8rin.imagetoolbox.feature.pdf_tools.data.utils.writePage
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.ExtractPagesAction
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PageSize
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfAnnotationType
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCheckResult
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCropParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfExtractPagesParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfMetadata
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageNumbersParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageRenderMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfRemoveAnnotationParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfResizeParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfSanitizeParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PrintPdfParams
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import com.tom_roush.pdfbox.cos.COSName
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
+import com.tom_roush.pdfbox.pdmodel.PDResources
 import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
 import com.tom_roush.pdfbox.pdmodel.font.PDType1Font
 import com.tom_roush.pdfbox.pdmodel.font.Standard14Fonts
+import com.tom_roush.pdfbox.pdmodel.graphics.color.PDColor
+import com.tom_roush.pdfbox.pdmodel.graphics.color.PDDeviceRGB
 import com.tom_roush.pdfbox.pdmodel.graphics.image.LosslessFactory
+import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject
 import com.tom_roush.pdfbox.pdmodel.interactive.action.PDActionJavaScript
 import com.tom_roush.pdfbox.pdmodel.interactive.action.PDActionURI
+import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationHighlight
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationLink
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationText
+import com.tom_roush.pdfbox.pdmodel.interactive.form.PDAcroForm
+import com.tom_roush.pdfbox.pdmodel.interactive.form.PDTextField
 import com.tom_roush.pdfbox.rendering.PDFRenderer
+import com.tom_roush.pdfbox.util.Matrix
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.single
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
@@ -138,6 +153,61 @@ class PdfDocumentOperationsTest {
     fun tearDown() {
         scope.cancel()
         directory.deleteRecursively()
+    }
+
+    @Test
+    fun textExtractionPreservesEmptyPagesAndRotatedWords() = runBlocking {
+        val source = File(directory, "vertical.pdf")
+        safeOpenPdf(uri, null).use { document ->
+            document.pages.insertBefore(PDPage(), document.getPage(1))
+            val page = PDPage().also(document::addPage)
+            PDPageContentStream(document, page).use {
+                it.beginText()
+                it.setFont(PDType1Font(Standard14Fonts.FontName.HELVETICA), 20f)
+                it.setTextMatrix(Matrix.getRotateInstance(Math.PI / 2, 50f, 100f))
+                it.showText("Vertical")
+                it.endText()
+            }
+            document.addPage(PDPage())
+            document.save(source)
+        }
+        assertEquals(
+            listOf("One", "", "Two", "Three", "Vertical", ""),
+            manager.stripText(source.toUri().toString())
+        )
+    }
+
+    @Test
+    fun textExtractionKeepsWordsTogetherAcrossPageAndTextRotations() = runBlocking {
+        val source = File(directory, "rotated-text.pdf")
+        val angles = listOf(0, 90, 180, 270)
+        val expected = mutableListOf<String>()
+        PDDocument().use { document ->
+            val font = PDType1Font(Standard14Fonts.FontName.HELVETICA)
+            for (pageRotation in angles) {
+                for (angle in angles) {
+                    val page = PDPage().apply { rotation = pageRotation }
+                    document.addPage(page)
+                    val word = "Example${pageRotation}x$angle"
+                    expected.add(word)
+                    document.writePage(page) {
+                        beginText()
+                        setFont(font, 20f)
+                        setTextMatrix(
+                            Matrix.getRotateInstance(
+                                Math.toRadians(angle.toDouble()),
+                                300f,
+                                300f
+                            )
+                        )
+                        showText(word)
+                        endText()
+                    }
+                }
+            }
+            document.save(source)
+        }
+        assertEquals(expected, manager.stripText(source.toUri().toString()))
     }
 
     @Test
@@ -370,6 +440,50 @@ class PdfDocumentOperationsTest {
     }
 
     @Test
+    fun exportingPagesRendersMissingFieldAppearancesOnlyWithAnnotations() = runBlocking {
+        val source = File(directory, "field.pdf")
+        PDDocument().use { document ->
+            val page = PDPage(PDRectangle(120f, 48f)).apply { userUnit = 2f }
+            document.addPage(page)
+            val form = PDAcroForm(document)
+            document.documentCatalog.acroForm = form
+            val resources = PDResources()
+            val font = resources.add(PDType1Font(Standard14Fonts.FontName.HELVETICA))
+            form.defaultResources = resources
+            form.defaultAppearance = "/${font.name} 12 Tf 0 g"
+            val field = PDTextField(form).apply { partialName = "Name" }
+            form.fields.add(field)
+            val widget = field.widgets.single()
+            widget.page = page
+            widget.rectangle = PDRectangle(10f, 10f, 100f, 28f)
+            page.annotations = listOf(widget)
+            form.needAppearances = true
+            field.cosObject.setString(COSName.V, "Malik")
+            document.save(source)
+        }
+
+        suspend fun hasText(includeAnnotations: Boolean): Boolean {
+            val result = manager.extractPages(
+                uri = source.toUri().toString(),
+                params = PdfExtractPagesParams(
+                    mode = PdfPageRenderMode.Color,
+                    includeAnnotations = includeAnnotations
+                )
+            ).filterIsInstance<ExtractPagesAction.Progress>().single()
+            val bitmap = result.image as Bitmap
+            assertEquals(240, bitmap.width)
+            assertEquals(96, bitmap.height)
+            val pixels = IntArray(bitmap.width * bitmap.height)
+            bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+            bitmap.recycle()
+            return pixels.any { it != Color.WHITE }
+        }
+
+        assertTrue(hasText(includeAnnotations = true))
+        assertFalse(hasText(includeAnnotations = false))
+    }
+
+    @Test
     fun flattenRemovesInteractiveAnnotationsAndKeepsPageContentVisible() = runBlocking {
         val source = File(directory, "annotated.pdf")
         safeOpenPdf(uri, null).use { document ->
@@ -400,6 +514,68 @@ class PdfDocumentOperationsTest {
     }
 
     @Test
+    fun flattenAndPrintKeepHighlightsOnRotatedCroppedPages() = runBlocking {
+        val source = File(directory, "highlighted.pdf")
+        PDDocument().use { document ->
+            val page = PDPage(PDRectangle(400f, 500f)).apply {
+                cropBox = PDRectangle(50f, 100f, 100f, 200f)
+                rotation = 90
+            }
+            document.addPage(page)
+            page.annotations = listOf(PDAnnotationHighlight().apply {
+                isPrinted = true
+                rectangle = PDRectangle(70f, 140f, 30f, 20f)
+                quadPoints = floatArrayOf(70f, 160f, 100f, 160f, 70f, 140f, 100f, 140f)
+                color = PDColor(floatArrayOf(1f, 1f, 0f), PDDeviceRGB.INSTANCE)
+                constructAppearances(document)
+            })
+            document.save(source)
+        }
+
+        val inputUri = source.toUri().toString()
+        listOf(
+            manager.flattenPdf(
+                uri = inputUri,
+                quality = 1f
+            ),
+            manager.printPdf(
+                uri = inputUri,
+                params = PrintPdfParams()
+            ),
+            manager.printPdf(
+                uri = inputUri,
+                params = PrintPdfParams(
+                    quality = 1f,
+                    rasterize = true
+                )
+            )
+        ).forEach { output ->
+            safeOpenPdf(output, null).use { document ->
+                assertTrue(document.getPage(0).annotations.isEmpty())
+                val image = PDFRenderer(document).renderImage(0)
+                assertEquals(200, image.width)
+                assertEquals(100, image.height)
+                assertEquals(Color.YELLOW, image.getPixel(50, 35))
+            }
+        }
+    }
+
+    @Test
+    fun losslessCompressionNeverEnlargesTheDocumentOrChangesTheSource() = runBlocking {
+        val original = input.readBytes()
+        val output = manager.compressPdf(
+            uri = uri,
+            quality = 1f,
+            lossless = true
+        )
+        val compressed = output.toUri().toFile().readBytes()
+        assertTrue(compressed.size <= original.size)
+        if (compressed.size == original.size) assertArrayEquals(original, compressed)
+        assertArrayEquals(original, input.readBytes())
+        assertEquals(pageTexts, manager.stripText(output))
+    }
+
+    @Test
     fun compressionReencodesTheRasterAndPreservesTextAndColor() = runBlocking {
         val source = File(directory, "color.pdf")
         val random = Random(42)
@@ -418,7 +594,7 @@ class PdfDocumentOperationsTest {
         val compressed = manager.compressPdf(source.toUri().toString(), quality = 0.5f)
         assertEquals(pageTexts, manager.stripText(compressed))
         safeOpenPdf(compressed, null).use { document ->
-            val image = document.getAllImages().single()
+            val image = document.getAllImages().single() as PDImageXObject
             assertEquals(COSName.DCT_DECODE, image.cosObject.getItem(COSName.FILTER))
             assertTrue(image.cosObject.length < originalSize)
             val result = image.image

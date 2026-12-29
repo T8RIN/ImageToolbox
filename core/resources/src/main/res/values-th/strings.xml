@@ -2158,7 +2158,7 @@
     <string name="crop_pdf">ครอบตัด PDF</string>
     <string name="crop_pdf_sub">ครอบตัดหน้าเอกสารเป็นขอบเขตใดก็ได้</string>
     <string name="flatten_pdf">แผ่ PDF</string>
-    <string name="flatten_pdf_sub">ทำให้ PDF ไม่สามารถแก้ไขได้โดยการแรสเตอร์หน้าเอกสาร</string>
+    <string name="flatten_pdf_sub">รวมช่องแบบฟอร์มและคำอธิบายประกอบเข้ากับเนื้อหาหน้า หรือแปลงทั้งหน้าเป็นรูปภาพ</string>
     <string name="camera_failed_to_open">ไม่สามารถสตาร์ทกล้องได้ โปรดตรวจสอบการอนุญาตและให้แน่ใจว่าแอปอื่นไม่ได้ใช้งานอยู่</string>
     <string name="extract_images">แยกรูปภาพ</string>
     <string name="extract_images_sub">แยกภาพที่ฝังอยู่ใน PDF ด้วยความละเอียดดั้งเดิม</string>
@@ -2699,7 +2699,7 @@
     <string name="help_tip_pdf_annotations_page_title">ควบคุมสิ่งที่ยังคงมองเห็นได้</string>
     <string name="help_tip_pdf_annotations_description">คำอธิบายประกอบอาจเป็นความคิดเห็น ไฮไลท์ ภาพวาด เครื่องหมายแบบฟอร์ม หรือวัตถุ PDF พิเศษอื่นๆ ผู้ดูบางคนแสดงเอกสารเหล่านี้แตกต่างออกไป ดังนั้นการลบออกหรือทำให้เอกสารเรียบลงสามารถทำให้เอกสารที่แชร์คาดเดาได้ง่ายขึ้น</string>
     <string name="help_tip_pdf_annotations_step_1">ลบคำอธิบายประกอบเมื่อไม่ควรรวมความคิดเห็น ไฮไลต์ หรือเครื่องหมายวิจารณ์ไว้ในสำเนาที่แชร์</string>
-    <string name="help_tip_pdf_annotations_step_2">เรียบเมื่อเครื่องหมายที่มองเห็นควรอยู่บนหน้าแต่ไม่ทำงานเหมือนคำอธิบายประกอบที่แก้ไขได้อีกต่อไป</string>
+    <string name="help_tip_pdf_annotations_step_2">รวมคำอธิบายประกอบเข้ากับเนื้อหาหน้าเพื่อให้เครื่องหมายยังคงปรากฏอยู่โดยไม่ต้องแปลงหน้าเป็นรูปภาพ</string>
     <string name="help_tip_pdf_annotations_step_3">เก็บสำเนาต้นฉบับไว้ เนื่องจากการนำคำอธิบายประกอบออกหรือทำให้ราบเรียบอาจย้อนกลับได้ยาก</string>
     <string name="help_tip_ocr_title">จดจำข้อความ</string>
     <string name="help_tip_ocr_subtitle">แยกข้อความออกจากรูปภาพด้วยเครื่องมือ OCR และภาษาที่เลือกได้</string>
@@ -3137,9 +3137,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">ข้อมูลเมตา การทำให้เรียบ และเอาต์พุตการพิมพ์</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">แก้ไขคุณสมบัติของเอกสาร แรสเตอร์หน้า หรือเตรียมเค้าโครงการพิมพ์แบบกำหนดเองตามความตั้งใจ</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">เลือกการดำเนินการกับเอกสารขั้นสุดท้าย</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">ข้อมูลเมตา PDF การทำให้เรียบ และการเตรียมการพิมพ์ช่วยแก้ปัญหาในขั้นตอนสุดท้ายที่แตกต่างกัน ข้อมูลเมตาควบคุมคุณสมบัติของเอกสาร Flatten PDF จะทำให้หน้าเป็นเอาต์พุตที่แก้ไขได้น้อยลง และ Print PDF เตรียมเค้าโครงใหม่ด้วยขนาดหน้า การวางแนว ระยะขอบ และการควบคุมจำนวนหน้าต่อแผ่น</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">แก้ไขคุณสมบัติเอกสาร รวมแบบฟอร์มและคำอธิบายประกอบเข้ากับเนื้อหาหน้า หรือจัดเรียงหน้าสำหรับพิมพ์</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">ใช้ข้อมูลเมตาเมื่อผู้เขียน ชื่อเรื่อง คำสำคัญ ผู้ผลิต หรือการล้างข้อมูลความเป็นส่วนตัว</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">ใช้ Flatten PDF เมื่อเนื้อหาหน้าที่มองเห็นได้กลายเป็นเรื่องยากที่จะแก้ไขเป็นออบเจ็กต์ PDF แยกกัน</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">แปลงหน้าเป็นรูปภาพเฉพาะเมื่อไม่จำเป็นต้องเลือกข้อความอีกต่อไป</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">ใช้พิมพ์ PDF เมื่อคุณต้องการขนาดหน้ากระดาษ การวางแนว ระยะขอบ หรือหลายหน้าต่อแผ่นแบบกำหนดเอง</string>
     <string name="help_tip_ocr_preprocessing_title">เตรียมภาพสำหรับ OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">ใช้การครอบตัด การหมุน คอนทราสต์ ลดขนาด และมาตราส่วนก่อนที่จะขอให้ OCR อ่านข้อความ</string>
@@ -6226,9 +6226,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">เลือก PDF ที่เสียหายและทำงานกับสำเนาต้นฉบับ</string>
     <string name="help_tip_pdf_repair_structure_step_2">บันทึกผลลัพธ์ที่สร้างใหม่หากสามารถประมวลผลเอกสารได้</string>
     <string name="help_tip_pdf_repair_structure_step_3">เปิดและตรวจสอบหน้าสำคัญทั้งหมด ไฟล์ที่เขียนได้สำเร็จไม่ใช่ข้อพิสูจน์ว่าวัตถุต้นฉบับทุกชิ้นจะยังคงอยู่ได้</string>
-    <string name="help_tip_pdf_flatten_pages_description">ปรับให้เรียบเพื่อแสดงผลแต่ละหน้า PDF และสร้าง PDF ที่ใช้รูปภาพใหม่ สิ่งนี้ทำให้รูปลักษณ์ที่มองเห็นได้คงที่ แต่ข้อความที่เลือกได้ วัตถุที่แก้ไขได้ และองค์ประกอบเชิงโต้ตอบจะไม่คงไว้เช่นนั้น</string>
+    <string name="help_tip_pdf_flatten_pages_description">หากต้องการให้ยังเลือกข้อความได้ ให้รวมเฉพาะช่องแบบฟอร์มหรือคำอธิบายประกอบเข้ากับเนื้อหาหน้า การแปลงเป็นภาพแรสเตอร์จะเปลี่ยนแต่ละหน้าเป็นรูปภาพ</string>
     <string name="help_tip_pdf_flatten_pages_step_1">เก็บไฟล์ PDF ต้นฉบับไว้ หากคุณต้องการข้อความ แบบฟอร์ม หรือเนื้อหาที่แก้ไขได้ในภายหลัง</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">ปรับคุณภาพ: ค่าที่สูงขึ้นจะเพิ่มความละเอียดในการเรนเดอร์และสามารถสร้างไฟล์ขนาดใหญ่ขึ้นได้</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">เมื่อแปลงหน้าเป็นรูปภาพ การเพิ่มคุณภาพจะเพิ่มทั้งความละเอียดและขนาดไฟล์</string>
     <string name="help_tip_pdf_flatten_pages_step_3">บันทึกสำเนาที่แบนแล้วและขยายข้อความและบรรทัดขนาดเล็ก ใช้ OCR แบบ PDF ที่ค้นหาได้แยกกันหากจำเป็นต้องมีเลเยอร์ข้อความใหม่</string>
     <string name="help_tip_pdf_split_zip_description">PDF เป็น ZIP แบ่งหน้าที่ต่อเนื่องกันเป็นไฟล์ PDF และรวมผลลัพธ์ไว้ในไฟล์เก็บถาวรเดียว ช่วงเวลาคือจำนวนหน้าในแต่ละส่วน ไม่ใช่การตั้งค่าการส่งออกรูปภาพ</string>
     <string name="help_tip_pdf_split_zip_step_1">เปิด PDF และเลือกช่วงเวลา ใช้ 1 ต่อหนึ่ง PDF ต่อหน้า</string>
@@ -6238,10 +6238,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">เลือกไฟล์เก็บถาวรและป้อนรหัสผ่านหากจำเป็น ตั้งค่าขนาดหน้าหรือคงอัตโนมัติ</string>
     <string name="help_tip_pdf_comic_archive_step_2">เปิดใช้งานการแบ่งหน้ากว้างสำหรับการแพร่กระจายสองหน้า และเลือกการอ่านจากซ้ายไปขวาหรือจากขวาไปซ้าย</string>
     <string name="help_tip_pdf_comic_archive_step_3">ใช้ลำดับหน้าย้อนกลับหรือข้ามหน้าปกเฉพาะเมื่อเหมาะสมสำหรับการเก็บถาวรนี้ บันทึกและตรวจสอบหน้าแรกและสเปรดแบบแยก</string>
-    <string name="help_tip_pdf_print_layout_description">พิมพ์ PDF จะสร้างเค้าโครงใหม่โดยมีหน้าต้นฉบับตั้งแต่หนึ่งหน้าขึ้นไปในแต่ละแผ่นงาน โดยแสดงหน้าต่างๆ ในรูปแบบรูปภาพ ดังนั้นคุณภาพผลงานจึงส่งผลต่อทั้งความสามารถในการอ่านและขนาดไฟล์</string>
+    <string name="help_tip_pdf_print_layout_description">จัดวางหลายหน้าในกระดาษแผ่นเดียว หรือเรียงหน้าสำหรับพิมพ์เป็นหนังสือเล่มเล็กแบบพับ</string>
     <string name="help_tip_pdf_print_layout_step_1">เลือกหน้าต่อแผ่น ขนาดกระดาษ และการวางแนว จำนวนหน้าต่อแผ่นมากขึ้นทำให้แต่ละหน้าเล็กลง</string>
-    <string name="help_tip_pdf_print_layout_step_2">ตั้งค่าระยะขอบและคุณภาพ จากนั้นตรวจสอบข้อความขนาดเล็กในหน้าตัวอย่าง</string>
-    <string name="help_tip_pdf_print_layout_step_3">บันทึกหรือแชร์ PDF ที่เตรียมไว้และตรวจสอบก่อนพิมพ์ เก็บต้นฉบับไว้หากต้องการข้อความที่เลือกได้</string>
+    <string name="help_tip_pdf_print_layout_step_2">ตั้งค่าระยะขอบและตรวจสอบว่าข้อความขนาดเล็กอ่านได้ชัดเจน</string>
+    <string name="help_tip_pdf_print_layout_step_3">บันทึก แชร์ หรือพิมพ์เอกสารที่เสร็จแล้ว</string>
     <string name="help_tip_pdf_preview_search_description">การแสดงตัวอย่างช่วยให้คุณตรวจสอบ PDF ก่อนที่จะเลือกการดำเนินการ การค้นหาข้อความขึ้นอยู่กับเลเยอร์ข้อความ หน้าที่เป็นเพียงการสแกนอาจดูอ่านได้แต่ไม่มีอะไรให้ค้นหา</string>
     <string name="help_tip_pdf_preview_search_step_1">เปิด PDF และตรวจสอบการวางแนวของหน้า ระยะขอบ และรายละเอียดปลีกย่อย</string>
     <string name="help_tip_pdf_preview_search_step_2">ใช้ช่องค้นหาเอกสารที่มีข้อความ ตรวจสอบการสะกดหากไม่พบผลลัพธ์</string>
@@ -11197,4 +11197,15 @@
     <string name="app_icon_teddy_bear">ตุ๊กตาหมี</string>
     <string name="app_icon_ballet">บัลเล่ต์</string>
     <string name="app_icon_picnic">ปิกนิก</string>
+    <string name="pdf_max_image_dpi">ความละเอียดภาพสูงสุด (DPI)</string>
+    <string name="pdf_include_annotations">รวมคำอธิบายประกอบ</string>
+    <string name="pdf_booklet">หนังสือเล่มเล็ก</string>
+    <string name="pdf_rasterize_pages">แปลงหน้าเป็นรูปภาพ</string>
+    <string name="pdf_forms_and_annotations">แบบฟอร์มและคำอธิบายประกอบ</string>
+    <string name="pdf_system_print">พิมพ์</string>
+    <string name="pdf_booklet_sub">จัดเรียงหน้าสำหรับการพิมพ์สองด้านและพับครึ่ง</string>
+    <string name="pdf_rasterize_pages_sub">แปลงแต่ละหน้าเป็นรูปภาพ จากนั้นจะเลือกข้อความไม่ได้อีก</string>
+    <string name="pdf_lossless_sub">ลดขนาด PDF โดยไม่ต้องบีบอัดรูปภาพใหม่</string>
+    <string name="pdf_include_annotations_sub">แสดงไฮไลท์ ความคิดเห็น และคำอธิบายประกอบอื่นๆ บนภาพที่ส่งออก</string>
+    <string name="pdf_system_print_sub">เปิดกล่องโต้ตอบการพิมพ์ของระบบเพื่อเลือกเครื่องพิมพ์และตรวจสอบเค้าโครง</string>
 </resources>

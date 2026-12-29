@@ -26,6 +26,7 @@ import com.arkivanov.decompose.ComponentContext
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
+import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
@@ -34,6 +35,7 @@ import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfTool
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
+import kotlinx.coroutines.withContext
 
 class PrintPdfToolComponent @AssistedInject internal constructor(
     @Assisted initialUris: List<Uri>?,
@@ -62,6 +64,38 @@ class PrintPdfToolComponent @AssistedInject internal constructor(
     fun updateParams(params: PrintPdfParams) {
         registerChanges()
         _params.update { params }
+    }
+
+    internal fun prepareForPrinting(
+        onReady: (uri: String, name: String, pageCount: Int, onFinish: () -> Unit) -> Unit
+    ) {
+        val pdfs = selectedPdfs
+        val settings = params
+        val temporaryFiles = mutableSetOf<String>()
+        processPdfs(
+            process = {
+                pdfManager.printPdf(
+                    uri = it,
+                    params = settings
+                ).also(temporaryFiles::add)
+            },
+            onSuccess = { outputs ->
+                if (outputs.size == pdfs.size) {
+                    val uri = outputs.singleOrNull()
+                        ?: pdfManager.mergePdfs(outputs).also(temporaryFiles::add)
+                    val name = createFilename(pdfs.singleOrNull()?.originalUri)
+                    val count = pdfs.sumOf { settings.sheetPages(it.pageCount).size }
+                    withContext(uiDispatcher) {
+                        onReady(uri, name, count) { pdfManager.clearPdfCache(uri) }
+                        temporaryFiles.remove(uri)
+                    }
+                }
+            },
+            onFailure = AppToastHost::showFailureToast
+        )
+        savingJob?.invokeOnCompletion {
+            temporaryFiles.forEach(pdfManager::clearPdfCache)
+        }
     }
 
     override suspend fun processPdf(uri: String): String = pdfManager.printPdf(

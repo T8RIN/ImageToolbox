@@ -2156,7 +2156,7 @@
     <string name="crop_pdf">PDFのトリミング</string>
     <string name="crop_pdf_sub">ドキュメントページを任意の境界にトリミング</string>
     <string name="flatten_pdf">PDF を平坦化する</string>
-    <string name="flatten_pdf_sub">文書ページをラスター化して PDF を変更不可能にする</string>
+    <string name="flatten_pdf_sub">フォームの入力欄や注釈を平坦化するか、ページ全体をラスタライズします</string>
     <string name="camera_failed_to_open">カメラを起動できませんでした。権限を確認し、別のアプリによって使用されていないことを確認してください。</string>
     <string name="extract_images">画像の抽出</string>
     <string name="extract_images_sub">PDFに埋め込まれた画像を元の解像度で抽出します</string>
@@ -2697,7 +2697,7 @@
     <string name="help_tip_pdf_annotations_page_title">表示されたままにするものを制御する</string>
     <string name="help_tip_pdf_annotations_description">注釈には、コメント、ハイライト、描画、フォームマーク、その他の追加の PDF オブジェクトを使用できます。一部のビューアでは表示方法が異なるため、それらを削除またはフラット化すると、共有ドキュメントがより予測しやすくなります。</string>
     <string name="help_tip_pdf_annotations_step_1">コメント、ハイライト、またはレビュー マークを共有コピーに含めるべきでない場合は、注釈を削除します。</string>
-    <string name="help_tip_pdf_annotations_step_2">表示マークをフラット化するとページ上に残りますが、編集可能な注釈のように動作しなくなります。</string>
+    <string name="help_tip_pdf_annotations_step_2">注釈を平坦化すると、ページを画像に変換せずに書き込みを残せます。</string>
     <string name="help_tip_pdf_annotations_step_3">注釈を削除または平坦化すると元に戻すのが難しい場合があるため、元のコピーを保管しておいてください。</string>
     <string name="help_tip_ocr_title">テキストを認識する</string>
     <string name="help_tip_ocr_subtitle">選択可能な OCR エンジンと言語で画像からテキストを抽出</string>
@@ -3135,9 +3135,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">メタデータ、フラット化、および印刷出力</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">ドキュメントのプロパティを編集したり、ページをラスタライズしたり、カスタム印刷レイアウトを意図的に準備したりする</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">最終文書アクションを選択してください</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">PDF メタデータ、フラット化、印刷準備により、最終段階のさまざまな問題が解決されます。メタデータはドキュメントのプロパティを制御し、Flatten PDF はページを編集しにくい出力にラスタライズし、Print PDF はページ サイズ、方向、余白、およびシートあたりのページ数を制御する新しいレイアウトを準備します。</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">文書のプロパティを編集したり、フォームや注釈を平坦化したり、印刷用にページを配置したりできます。</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">著者、タイトル、キーワード、プロデューサー、プライバシーのクリーンアップが重要な場合は、メタデータを使用します。</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">表示されているページ コンテンツを個別の PDF オブジェクトとして編集することが難しくなる場合は、フラット化 PDF を使用します。</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">選択可能なテキストが必要なくなった場合にのみ、ページをラスタライズします。</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">カスタムのページ サイズ、方向、余白、または 1 枚のシートに複数のページが必要な場合は、Print PDF を使用します。</string>
     <string name="help_tip_ocr_preprocessing_title">OCR用の画像を準備する</string>
     <string name="help_tip_ocr_preprocessing_subtitle">OCR にテキストの読み取りを依頼する前に、トリミング、回転、コントラスト、ノイズ除去、スケールを使用します。</string>
@@ -6214,9 +6214,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">破損した PDF を選択し、元の PDF のコピーを操作します。</string>
     <string name="help_tip_pdf_repair_structure_step_2">ドキュメントを処理できる場合は、再構築した結果を保存します。</string>
     <string name="help_tip_pdf_repair_structure_step_3">それを開いてすべての重要なページを調べます。ファイルが正常に書き込まれたからといって、元のオブジェクトがすべて生き残ったという証拠にはなりません。</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten は各 PDF ページをレンダリングし、新しい画像ベースの PDF を構築します。これにより、表示される外観は安定しますが、選択可能なテキスト、編集可能なオブジェクト、およびインタラクティブな要素はそのままでは保持されません。</string>
+    <string name="help_tip_pdf_flatten_pages_description">フォームの入力欄や注釈だけを平坦化すると、引き続きテキストを選択できます。ラスタライズすると、各ページが画像に変換されます。</string>
     <string name="help_tip_pdf_flatten_pages_step_1">後で検索可能なテキスト、フォーム、または編集可能なコンテンツが必要になる場合は、元の PDF を保存しておいてください。</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">品質を調整: 値を大きくすると、レンダリング解像度が向上し、より大きなファイルが生成される可能性があります。</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">ページをラスタライズするときに画質を上げると、解像度が高くなり、ファイルサイズが大きくなります。</string>
     <string name="help_tip_pdf_flatten_pages_step_3">平坦化したコピーを保存し、小さなテキストや線を拡大します。新しいテキスト レイヤーが必要な場合は、検索可能な PDF OCR を別途使用してください。</string>
     <string name="help_tip_pdf_split_zip_description">PDF to ZIP は、連続するページを PDF ファイルに分割し、結果を 1 つのアーカイブにパックします。間隔は各パートのページ数であり、画像のエクスポート設定ではありません。</string>
     <string name="help_tip_pdf_split_zip_step_1">PDF を開いて間隔を選択します。ページごとに 1 つの PDF に 1 を使用します。</string>
@@ -6226,10 +6226,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">アーカイブを選択し、必要に応じてそのパスワードを入力します。ページ サイズを設定するか、自動のままにします。</string>
     <string name="help_tip_pdf_comic_archive_step_2">見開き 2 ページの場合は [ワイド ページを分割] を有効にし、左から右へ読むか右から左へ読むかを選択します。</string>
     <string name="help_tip_pdf_comic_archive_step_3">このアーカイブに適切な場合にのみ、ページ順序を逆にするか、表紙をスキップしてください。最初のページと見開きを分割して保存して確認します。</string>
-    <string name="help_tip_pdf_print_layout_description">Print PDF は、各シートに 1 つ以上のソース ページを含む新しいレイアウトを構築します。ページを画像としてレンダリングするため、出力品質は読みやすさとファイル サイズの両方に影響します。</string>
+    <string name="help_tip_pdf_print_layout_description">1 枚の用紙に複数のページを配置したり、二つ折りの小冊子用にページを並べ替えたりできます。</string>
     <string name="help_tip_pdf_print_layout_step_1">1 枚あたりのページ数、用紙サイズ、向きを選択します。 1 シートあたりのページ数が増えると、各ページが小さくなります。</string>
-    <string name="help_tip_pdf_print_layout_step_2">余白と品質を設定し、プレビューで小さなテキストを検査します。</string>
-    <string name="help_tip_pdf_print_layout_step_3">作成した PDF を保存または共有し、印刷前に確認してください。選択可能なテキストが必要な場合は、オリジナルを保存してください。</string>
+    <string name="help_tip_pdf_print_layout_step_2">余白を設定し、小さな文字が判読できることを確認します。</string>
+    <string name="help_tip_pdf_print_layout_step_3">完成したドキュメントを保存、共有、または印刷します。</string>
     <string name="help_tip_pdf_preview_search_description">プレビューを使用すると、操作を選択する前に PDF を検査できます。テキスト検索はテキスト レイヤーに依存します。スキャンしただけのページは読めるように見えますが、検索するものは何もありません。</string>
     <string name="help_tip_pdf_preview_search_step_1">PDF を開いて、ページの向き、余白、細部を確認します。</string>
     <string name="help_tip_pdf_preview_search_step_2">テキストを含むドキュメントの検索フィールドを使用します。結果が見つからない場合はスペルをチェックしてください。</string>
@@ -11195,4 +11195,15 @@
     <string name="app_icon_teddy_bear">テディベア</string>
     <string name="app_icon_ballet">バレエ</string>
     <string name="app_icon_picnic">ピクニック</string>
+    <string name="pdf_max_image_dpi">最大画像解像度 (DPI)</string>
+    <string name="pdf_include_annotations">注釈を含める</string>
+    <string name="pdf_booklet">小冊子</string>
+    <string name="pdf_rasterize_pages">ページをラスタライズする</string>
+    <string name="pdf_forms_and_annotations">フォームと注釈</string>
+    <string name="pdf_system_print">印刷する</string>
+    <string name="pdf_booklet_sub">両面印刷して二つ折りにできるようにページを並べます</string>
+    <string name="pdf_rasterize_pages_sub">各ページを画像に変換します。テキストは選択できなくなります</string>
+    <string name="pdf_lossless_sub">画像を再圧縮せずに PDF のファイルサイズを小さくします</string>
+    <string name="pdf_include_annotations_sub">書き出した画像にハイライトやコメントなどの注釈を表示します</string>
+    <string name="pdf_system_print_sub">システムの印刷画面を開いてプリンターを選択し、レイアウトを確認します</string>
 </resources>

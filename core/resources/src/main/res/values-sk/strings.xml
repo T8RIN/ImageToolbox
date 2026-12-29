@@ -2161,7 +2161,7 @@
     <string name="crop_pdf">Orezať PDF</string>
     <string name="crop_pdf_sub">Orezanie stránok dokumentu na ľubovoľné rozmery</string>
     <string name="flatten_pdf">Zjednotiť PDF</string>
-    <string name="flatten_pdf_sub">Urobte PDF nezmeniteľný rastrovaním strán dokumentu</string>
+    <string name="flatten_pdf_sub">Zjednoťte polia formulárov a anotácie alebo rastrujte celé strany</string>
     <string name="camera_failed_to_open">Nepodarilo sa spustiť fotoaparát. Skontrolujte povolenia a uistite sa, že ho nepoužíva iná aplikácia.</string>
     <string name="extract_images">Extrahovať obrázky</string>
     <string name="extract_images_sub">Extrahovať obrázky vložené do súborov PDF v ich pôvodnom rozlíšení</string>
@@ -2706,7 +2706,7 @@
     <string name="help_tip_pdf_annotations_page_title">Ovládajte, čo zostáva viditeľné</string>
     <string name="help_tip_pdf_annotations_description">Anotácie môžu byť komentáre, zvýraznenia, kresby, značky formulárov alebo iné ďalšie objekty PDF. Niektorí používatelia ich zobrazujú odlišne, takže ich odstránením alebo sploštením môžu byť zdieľané dokumenty predvídateľnejšie.</string>
     <string name="help_tip_pdf_annotations_step_1">Odstráňte poznámky, ak sa komentáre, zvýraznenia alebo značky na kontrolu nemajú zahrnúť do zdieľanej kópie.</string>
-    <string name="help_tip_pdf_annotations_step_2">Funkcia „Zjednotiť“ sa použije vtedy, keď majú viditeľné značky zostať na strane, ale už sa nemajú správať ako upraviteľné poznámky.</string>
+    <string name="help_tip_pdf_annotations_step_2">Zjednoťte anotácie, aby značky zostali viditeľné aj bez prevodu strany na obrázok.</string>
     <string name="help_tip_pdf_annotations_step_3">Ponechajte si originálnu kópiu, pretože odstránenie alebo sploštenie anotácií môže byť ťažké vrátiť späť.</string>
     <string name="help_tip_ocr_title">Rozpoznať text</string>
     <string name="help_tip_ocr_subtitle">Extrahujte text z obrázkov pomocou voliteľných nástrojov OCR a jazykov</string>
@@ -3150,9 +3150,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Metadáta, zjednodušenie a tlačový výstup</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Upravujte vlastnosti dokumentu, rastrovo spracúvajte stránky alebo pripravujte vlastné rozloženia na tlač podľa potreby</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Vyberte akciu posledného dokumentu</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">Metadáta PDF, zjednotenie vrstiev a príprava na tlač riešia rôzne problémy v záverečnej fáze. Metadáta riadia vlastnosti dokumentu, funkcia „Zjednotiť PDF“ prevádza stránky na rastrový obraz, čím vzniká výstup, ktorý je menej upraviteľný, a funkcia „Tlač PDF“ pripravuje nové rozloženie s nastaveniami veľkosti stránky, orientácie, okrajov a počtu strán na list.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Upravte vlastnosti dokumentu, zjednoťte formuláre a anotácie alebo usporiadajte strany na tlač.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Metadáta použite v prípadoch, keď je dôležitý autor, názov, kľúčové slová, producent alebo úprava súvisiaca so súkromím.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Zlúčiť PDF použite vtedy, keď by malo byť ťažšie upravovať viditeľný obsah stránky ako samostatné objekty PDF.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Rastrujte strany iba vtedy, ak už nepotrebujete označovať text.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Použite Print PDF, keď potrebujete vlastnú veľkosť strany, orientáciu, okraje alebo viac strán na hárok.</string>
     <string name="help_tip_ocr_preprocessing_title">Pripravte obrázky na OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Pred požiadaním OCR na čítanie textu použite orezanie, otočenie, kontrast, odšumenie a mierku</string>
@@ -6249,9 +6249,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Vyberte poškodený súbor PDF a pracujte s kópiou originálu.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Uložte prestavaný výsledok, ak je možné dokument spracovať.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Otvorte ho a skontrolujte všetky dôležité stránky. Úspešne napísaný súbor nie je dôkazom, že každý pôvodný objekt prežil.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten vykreslí každú stránku PDF a vytvorí nové PDF založené na obrázkoch. Tým sa stabilizuje jeho viditeľný vzhľad, ale voliteľný text, upraviteľné objekty a interaktívne prvky sa ako také nezachovajú.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Ak chcete aj naďalej označovať text, zjednoťte len polia formulárov alebo anotácie. Rastrovaním sa každá strana zmení na obrázok.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Ak budete neskôr potrebovať vyhľadávateľný text, formuláre alebo upraviteľný obsah, ponechajte si pôvodný súbor PDF.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Úprava kvality: vyššia hodnota zvyšuje rozlíšenie vykresľovania a môže vytvárať väčšie súbory.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Pri rastrovaných stranách vyššia kvalita zvyšuje rozlíšenie a veľkosť súboru.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Uložte sploštenú kópiu a priblížte malý text a čiary. Ak je potrebná nová textová vrstva, použite OCR s možnosťou vyhľadávania vo formáte PDF samostatne.</string>
     <string name="help_tip_pdf_split_zip_description">PDF do ZIP rozdelí po sebe nasledujúce strany do súborov PDF a výsledky zbalí do jedného archívu. Interval je počet strán v každej časti, nie nastavenie exportu obrázka.</string>
     <string name="help_tip_pdf_split_zip_step_1">Otvorte súbor PDF a vyberte interval. Použite 1 pre jeden PDF na stranu.</string>
@@ -6261,10 +6261,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Vyberte archív a v prípade potreby zadajte jeho heslo. Nastavte veľkosť strany alebo ponechajte možnosť Auto.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Povoľte možnosť Rozdeliť široké strany pre dvojstrany a vyberte čítanie zľava doprava alebo sprava doľava.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Použite Obrátené poradie strán alebo Preskočiť obálku len vtedy, keď je to vhodné pre tento archív. Uložte a skontrolujte prvé strany a rozdelenú nátierku.</string>
-    <string name="help_tip_pdf_print_layout_description">Tlačiť PDF vytvorí nové rozloženie s jednou alebo viacerými zdrojovými stranami na každom hárku. Stránky vykresľuje ako obrázky, takže kvalita výstupu ovplyvňuje čitateľnosť aj veľkosť súboru.</string>
+    <string name="help_tip_pdf_print_layout_description">Umiestnite viacero strán na jeden hárok alebo ich usporiadajte na tlač skladanej brožúry.</string>
     <string name="help_tip_pdf_print_layout_step_1">Vyberte počet strán na hárok, veľkosť papiera a orientáciu. Viac strán na list zmenší každú stranu.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Nastavte okraje a kvalitu a potom skontrolujte malý text v ukážke.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Uložte alebo zdieľajte pripravené PDF a skontrolujte ho pred tlačou. Ak je potrebný voliteľný text, ponechajte si originál.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Nastavte okraje a skontrolujte, či je malý text čitateľný.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Uložte, zdieľajte alebo vytlačte hotový dokument.</string>
     <string name="help_tip_pdf_preview_search_description">Náhľad vám umožňuje skontrolovať PDF pred výberom operácie. Textové vyhľadávanie závisí od textovej vrstvy; stránka, ktorá je len naskenovaná, môže vyzerať čitateľne, ale nemá čo hľadať.</string>
     <string name="help_tip_pdf_preview_search_step_1">Otvorte PDF a skontrolujte orientáciu strany, okraje a jemné detaily.</string>
     <string name="help_tip_pdf_preview_search_step_2">Pre dokumenty obsahujúce text použite vyhľadávacie pole. Ak sa nenájde žiadny výsledok, skontrolujte pravopis.</string>
@@ -11200,4 +11200,15 @@
     <string name="app_icon_teddy_bear">Plyšový medvedík</string>
     <string name="app_icon_ballet">Balet</string>
     <string name="app_icon_picnic">Piknik</string>
+    <string name="pdf_max_image_dpi">Maximálne rozlíšenie obrazu (DPI)</string>
+    <string name="pdf_include_annotations">Zahrnúť anotácie</string>
+    <string name="pdf_booklet">Brožúra</string>
+    <string name="pdf_rasterize_pages">Rastrovať strany</string>
+    <string name="pdf_forms_and_annotations">Formuláre a anotácie</string>
+    <string name="pdf_system_print">Tlačiť</string>
+    <string name="pdf_booklet_sub">Usporiadajte strany na obojstrannú tlač a preloženie na polovicu</string>
+    <string name="pdf_rasterize_pages_sub">Preveďte každú stranu na obrázok. Text už nebude možné vybrať</string>
+    <string name="pdf_lossless_sub">Zmenšite veľkosť PDF bez opätovnej kompresie obrázkov</string>
+    <string name="pdf_include_annotations_sub">Zobrazte na exportovaných obrázkoch zvýraznenia, komentáre a ďalšie anotácie</string>
+    <string name="pdf_system_print_sub">Otvorte systémové okno tlače, vyberte tlačiareň a skontrolujte rozloženie</string>
 </resources>

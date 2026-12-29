@@ -34,6 +34,7 @@ import com.t8rin.trickle.colorProfile
 import com.tom_roush.fontbox.ttf.TTFParser
 import com.tom_roush.harmony.awt.AWTColor
 import com.tom_roush.pdfbox.Loader
+import com.tom_roush.pdfbox.contentstream.PDContentStream
 import com.tom_roush.pdfbox.contentstream.operator.Operator
 import com.tom_roush.pdfbox.contentstream.operator.OperatorName
 import com.tom_roush.pdfbox.cos.COSArray
@@ -62,6 +63,7 @@ import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject
 import com.tom_roush.pdfbox.pdmodel.graphics.state.PDExtendedGraphicsState
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotation
 import java.io.FileNotFoundException
+import java.nio.ByteBuffer
 import java.util.Calendar
 import kotlin.math.roundToInt
 
@@ -139,7 +141,7 @@ internal fun PDDocument.importPagesForSplit(sourcePages: List<PDPage>) {
     importPagesForCopy(sourcePages).forEach { it.removeUnusedXObjects() }
 }
 
-private fun PDPage.removeUnusedXObjects() {
+internal fun PDContentStream.removeUnusedXObjects() {
     val dictionary = resources?.cosObject ?: return
     val objects = dictionary.getCOSDictionary(COSName.XOBJECT) ?: return
     if (objects.size() == 0) return
@@ -149,8 +151,9 @@ private fun PDPage.removeUnusedXObjects() {
     }
 
     val used = COSDictionary()
+    var parser: PDFStreamParser? = null
     try {
-        val parser = PDFStreamParser(this)
+        parser = PDFStreamParser(this)
         var previous: Any? = null
         while (true) {
             val token = parser.parseNextToken() ?: break
@@ -169,12 +172,18 @@ private fun PDPage.removeUnusedXObjects() {
         }
     } catch (_: Exception) {
         return
+    } finally {
+        parser?.close()
     }
 
     if (used.size() == objects.size()) return
-    resources = PDResources(COSDictionary(dictionary).apply {
+    val filtered = PDResources(COSDictionary(dictionary).apply {
         setItem(COSName.XOBJECT, used)
     })
+    when (this) {
+        is PDPage -> resources = filtered
+        is PDFormXObject -> resources = filtered
+    }
 }
 
 internal fun PDDocument.importPagesForCopy(sourcePages: List<PDPage>): List<PDPage> {
@@ -303,20 +312,37 @@ internal fun Bitmap.asXObject(
     LosslessFactory.createFromImage(document, this)
 } else {
     JPEGFactory.createFromImage(document, this, quality.coerceAtLeast(0f)).apply {
-        colorProfile()?.let { icc ->
-            val profile = PDStream(document, icc.inputStream(), COSName.FLATE_DECODE)
-            profile.cosObject.setInt(COSName.N, 3)
-            profile.cosObject.setItem(COSName.ALTERNATE, COSName.DEVICERGB)
-            cosObject.setItem(COSName.COLORSPACE, COSArray().apply {
-                add(COSName.ICCBASED)
-                add(profile.cosObject)
-            })
+        colorProfile()?.let {
+            setColorProfile(
+                document = document,
+                icc = it
+            )
         }
     }
 }
 
-internal fun PDDocument.getAllImages(): List<PDImageXObject> =
-    pages.flatMap { it.resources.getImages() }
+internal fun PDImageXObject.setColorProfile(
+    document: PDDocument,
+    icc: ByteArray
+) {
+    if (icc.size < 132 || ByteBuffer.wrap(icc).int != icc.size) return
+    if (icc.decodeToString(36, 40) != "acsp") return
+    val [alternate, channels] = when (icc.decodeToString(16, 20)) {
+        "GRAY" -> COSName.DEVICEGRAY to 1
+        "RGB " -> COSName.DEVICERGB to 3
+        "CMYK" -> COSName.DEVICECMYK to 4
+        else -> return
+    }
+    if (cosObject.getCOSName(COSName.COLORSPACE) != alternate) return
+
+    val profile = PDStream(document, icc.inputStream(), COSName.FLATE_DECODE)
+    profile.cosObject.setInt(COSName.N, channels)
+    profile.cosObject.setItem(COSName.ALTERNATE, alternate)
+    cosObject.setItem(COSName.COLORSPACE, COSArray().apply {
+        add(COSName.ICCBASED)
+        add(profile.cosObject)
+    })
+}
 
 internal inline fun <T> createPdf(action: (PDDocument) -> T) =
     PDDocument(BaseMemoryConfig.streamCache).use(action)
@@ -383,20 +409,4 @@ internal fun PDRectangle.crop(
             (rect.bottom - rect.top) * height
         )
     }
-}
-
-private fun PDResources.getImages(): List<PDImageXObject> {
-    val images: MutableList<PDImageXObject> = mutableListOf()
-
-    for (xObjectName in xObjectNames) {
-        val xObject = getXObject(xObjectName)
-
-        if (xObject is PDFormXObject) {
-            images.addAll(xObject.resources.getImages())
-        } else if (xObject is PDImageXObject) {
-            images.add(xObject)
-        }
-    }
-
-    return images
 }

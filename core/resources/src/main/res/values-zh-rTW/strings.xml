@@ -2156,7 +2156,7 @@
     <string name="crop_pdf">裁切 PDF</string>
     <string name="crop_pdf_sub">將文件頁面裁切到任意範圍</string>
     <string name="flatten_pdf">拼合 PDF</string>
-    <string name="flatten_pdf_sub">通過光柵化文件頁面使 PDF 不可修改</string>
+    <string name="flatten_pdf_sub">平面化表單欄位和註解，或將整頁點陣化</string>
     <string name="camera_failed_to_open">無法啟動相機。請檢查權限並確保它未被其他應用程式使用。</string>
     <string name="extract_images">提取圖像</string>
     <string name="extract_images_sub">以原始解析度提取 PDF 中內嵌的圖片</string>
@@ -2687,7 +2687,7 @@
     <string name="help_tip_pdf_annotations_page_title">控制仍然可見的內容</string>
     <string name="help_tip_pdf_annotations_description">註釋可以是註釋、突出顯示、繪圖、表單標記或其他額外的 PDF 物件。有些檢視者以不同的方式顯示它們，因此刪除或拼合它們可以使共用文件更容易預測。</string>
     <string name="help_tip_pdf_annotations_step_1">當共用副本中不應包含註解、反白或審閱標記時，請刪除註解。</string>
-    <string name="help_tip_pdf_annotations_step_2">當可見標記應保留在頁面上但不再像可編輯註釋時進行扁平化。</string>
+    <string name="help_tip_pdf_annotations_step_2">將註解平面化可保留可見的標記，而不必將頁面轉成影像。</string>
     <string name="help_tip_pdf_annotations_step_3">保留原始副本，因為刪除或展平註釋可能很難逆轉。</string>
     <string name="help_tip_ocr_title">辨識文字</string>
     <string name="help_tip_ocr_subtitle">使用可選的 OCR 引擎和語言從圖像中提取文本</string>
@@ -3135,9 +3135,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">詮釋資料、扁平化和列印輸出</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">編輯文件屬性、光柵化頁面或有意準備自訂列印佈局</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">選擇最終文檔操作</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">PDF 詮釋資料、拼合與列印準備能解決最後階段的不同問題。詮釋資料用於控制文件屬性，拼合 PDF 會將頁面點陣化為較不易編輯的輸出，而列印 PDF 則可透過頁面大小、方向、邊界與每張紙列印頁數等控制項目來準備全新的版面配置。</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">編輯文件屬性、將表單和註解平面化，或調整頁面配置以便列印。</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">當作者、標題、關鍵字、製作人或隱私清理很重要時使用詮釋資料。</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">當可見頁面內容難以以單獨的 PDF 物件編輯時，請使用拼合 PDF。</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">只有在不再需要選取文字時，才將頁面點陣化。</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">當您需要自訂頁面大小、方向、邊距或每張多頁時，請使用列印 PDF。</string>
     <string name="help_tip_ocr_preprocessing_title">準備 OCR 影像</string>
     <string name="help_tip_ocr_preprocessing_subtitle">在要求 OCR 讀取文字之前使用裁剪、旋轉、對比、降噪和縮放</string>
@@ -6207,9 +6207,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">選擇損壞的 PDF 並使用原件的副本。</string>
     <string name="help_tip_pdf_repair_structure_step_2">如果文件可以處理，則儲存重建結果。</string>
     <string name="help_tip_pdf_repair_structure_step_3">打開它並檢查所有重要頁面。成功寫入的文件並不能證明每個原始物件都倖存下來。</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten 渲染每個 PDF 頁面並建立一個新的基於圖像的 PDF。這穩定了其可見外觀，但可選擇的文字、可編輯的物件和互動元素不會被保留。</string>
+    <string name="help_tip_pdf_flatten_pages_description">如果還需要選取文字，請只將表單欄位或註解平面化。點陣化會將每一頁轉成影像。</string>
     <string name="help_tip_pdf_flatten_pages_step_1">如果您以後需要可搜尋的文字、表格或可編輯的內容，請保留原始 PDF。</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">調整品質：較高的值會提高渲染解析度並可以產生更大的檔案。</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">將頁面點陣化時，品質越高，解析度就越高，檔案也越大。</string>
     <string name="help_tip_pdf_flatten_pages_step_3">儲存拼合的副本並放大小文字和線條。如果需要新的文字圖層，請單獨使用可搜尋 PDF OCR。</string>
     <string name="help_tip_pdf_split_zip_description">PDF 到 ZIP 將連續頁面拆分為 PDF 文件，並將結果打包到一個檔案中。間隔是每個部分的頁數，而不是影像匯出設定。</string>
     <string name="help_tip_pdf_split_zip_step_1">開啟 PDF 並選擇間隔。每頁使用 1 個 PDF。</string>
@@ -6219,10 +6219,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">選擇存檔並根據需要輸入密碼。設定頁面大小或保持自動。</string>
     <string name="help_tip_pdf_comic_archive_step_2">啟用「分割寬頁」以進行兩頁跨頁，並選擇從左到右或從右到左閱讀。</string>
     <string name="help_tip_pdf_comic_archive_step_3">僅當適合此存檔時才使用反向頁面順序或跳過封面。儲存並檢查第一頁和分頁。</string>
-    <string name="help_tip_pdf_print_layout_description">列印 PDF 會在每張紙上建立一個包含一個或多個來源頁面的新佈局。它將頁面呈現為圖像，因此輸出品質會影響可讀性和檔案大小。</string>
+    <string name="help_tip_pdf_print_layout_description">在一張紙上排入多頁，或依照對摺裝訂成小冊子的順序排列頁面。</string>
     <string name="help_tip_pdf_print_layout_step_1">選擇每張紙的頁數、紙張尺寸和方向。每張紙的頁數越多，每頁就越小。</string>
-    <string name="help_tip_pdf_print_layout_step_2">設定邊距和質量，然後檢查預覽中的小文字。</string>
-    <string name="help_tip_pdf_print_layout_step_3">儲存或分享準備好的 PDF 並在列印前檢查。如果需要可選文本，請保留原件。</string>
+    <string name="help_tip_pdf_print_layout_step_2">設定頁面邊界，並檢查小字是否清晰易讀。</string>
+    <string name="help_tip_pdf_print_layout_step_3">儲存、分享或列印完成的文件。</string>
     <string name="help_tip_pdf_preview_search_description">預覽可讓您在選擇操作之前檢查 PDF。文字搜尋依賴文字圖層；僅掃描的頁面可能看起來可讀，但沒有任何內容可供搜尋。</string>
     <string name="help_tip_pdf_preview_search_step_1">開啟 PDF 並檢查頁面方向、邊距和細節。</string>
     <string name="help_tip_pdf_preview_search_step_2">使用搜尋欄位尋找包含文字的文件。如果未找到結果，請檢查拼字。</string>
@@ -11195,4 +11195,15 @@
     <string name="app_icon_teddy_bear">玩具熊</string>
     <string name="app_icon_ballet">芭蕾舞</string>
     <string name="app_icon_picnic">野餐</string>
+    <string name="pdf_max_image_dpi">最大影像解析度 (DPI)</string>
+    <string name="pdf_include_annotations">包含註解</string>
+    <string name="pdf_booklet">小冊子</string>
+    <string name="pdf_rasterize_pages">將頁面點陣化</string>
+    <string name="pdf_forms_and_annotations">表單和註解</string>
+    <string name="pdf_system_print">列印</string>
+    <string name="pdf_booklet_sub">調整頁面順序，方便雙面列印後對摺</string>
+    <string name="pdf_rasterize_pages_sub">將每頁轉換為圖片。轉換後將無法選取文字</string>
+    <string name="pdf_lossless_sub">縮小 PDF 檔案，不重新壓縮圖片</string>
+    <string name="pdf_include_annotations_sub">在匯出的圖片上顯示醒目提示的文字、留言和其他註解</string>
+    <string name="pdf_system_print_sub">開啟系統列印對話方塊，選擇印表機並檢查頁面配置</string>
 </resources>

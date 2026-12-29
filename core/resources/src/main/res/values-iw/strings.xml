@@ -2160,7 +2160,7 @@
     <string name="crop_pdf">חיתוך PDF</string>
     <string name="crop_pdf_sub">חתוך דפי מסמכים לכל גבול</string>
     <string name="flatten_pdf">שטח PDF</string>
-    <string name="flatten_pdf_sub">הפוך את PDF לבלתי ניתן לשינוי על ידי רסטר דפי מסמכים</string>
+    <string name="flatten_pdf_sub">שטח את שדות הטופס וההערות או המר דפים שלמים לתמונות</string>
     <string name="camera_failed_to_open">לא ניתן להפעיל את המצלמה. אנא בדוק הרשאות וודא שהיא לא בשימוש על ידי אפליקציה אחרת.</string>
     <string name="extract_images">חלץ תמונות</string>
     <string name="extract_images_sub">חלץ תמונות המוטבעות בקובצי PDF ברזולוציה המקורית שלהן</string>
@@ -2705,7 +2705,7 @@
     <string name="help_tip_pdf_annotations_page_title">שליטה במה שנשאר גלוי</string>
     <string name="help_tip_pdf_annotations_description">הערות יכולות להיות הערות, הדגשות, שרטוטים, סימני טופס או אובייקטי PDF נוספים אחרים. חלק מהצופים מציגים אותם בצורה שונה, כך שהסרה או רידוד שלהם יכולה להפוך את המסמכים המשותפים לצפויים יותר.</string>
     <string name="help_tip_pdf_annotations_step_1">הסר הערות כאשר אין לכלול הערות, הדגשות או סימני ביקורת בעותק המשותף.</string>
-    <string name="help_tip_pdf_annotations_step_2">השטח כאשר סימנים גלויים צריכים להישאר בדף אך אינם מתנהגים עוד כמו הערות הניתנות לעריכה.</string>
+    <string name="help_tip_pdf_annotations_step_2">שטח את ההערות כדי שהסימונים יישארו גלויים בלי להפוך את הדף לתמונה.</string>
     <string name="help_tip_pdf_annotations_step_3">שמור עותק מקורי מכיוון שהסרה או שיטוח של הערות עשויות להיות קשות לביטול.</string>
     <string name="help_tip_ocr_title">זיהוי טקסט</string>
     <string name="help_tip_ocr_subtitle">חלץ טקסט מתמונות עם מנועי OCR ושפות לבחירה</string>
@@ -3149,9 +3149,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">מטא נתונים, שיטוח ופלט הדפסה</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">ערוך מאפייני מסמך, רסטר דפים או הכן פריסות הדפסה מותאמות אישית בכוונה</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">בחר את פעולת המסמך הסופי</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">מטא נתונים של PDF, שיטוח והכנת הדפסה פותרים בעיות שונות בשלב הסופי. Metadata שולט במאפייני המסמך, Flatten PDF מסדר דפים ברסטר לפלט פחות ניתן לעריכה, ו-Print PDF מכין פריסה חדשה עם בקרות גודל, כיוון, שוליים ועמודים לגיליון.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">ערוך את מאפייני המסמך, שטח טפסים והערות או סדר את הדפים להדפסה.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">השתמש במטא נתונים כאשר מחבר, כותרת, מילות מפתח, מפיק או ניקוי פרטיות חשובים.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">השתמש בשטח PDF כאשר תוכן עמוד גלוי אמור להיות קשה יותר לעריכה כאובייקטי PDF נפרדים.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">המר דפים לתמונות רק אם אין לך עוד צורך לבחור טקסט.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">השתמש ב-Print PDF כאשר אתה צריך גודל עמוד, כיוון, שוליים או עמודים מרובים בכל גיליון.</string>
     <string name="help_tip_ocr_preprocessing_title">הכן תמונות עבור OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">השתמש בחיתוך, סיבוב, ניגודיות, דנויז וקנה מידה לפני שאתה מבקש מ-OCR לקרוא טקסט</string>
@@ -6244,9 +6244,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">בחר את ה-PDF הפגום ועבוד עם עותק של המקור.</string>
     <string name="help_tip_pdf_repair_structure_step_2">שמור את התוצאה המחודשת אם ניתן לעבד את המסמך.</string>
     <string name="help_tip_pdf_repair_structure_step_3">פתח אותו ובדוק את כל הדפים החשובים. קובץ שנכתב בהצלחה אינו הוכחה לכך שכל חפץ מקורי שרד.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten מעבד כל עמוד PDF ובונה PDF חדש מבוסס תמונה. זה מייצב את המראה הגלוי שלו, אך טקסט הניתן לבחירה, אובייקטים הניתנים לעריכה ואלמנטים אינטראקטיביים אינם נשמרים ככאלה.</string>
+    <string name="help_tip_pdf_flatten_pages_description">כדי לשמור על האפשרות לבחור טקסט, שטח רק את שדות הטופס או את ההערות. המרה לתמונות הופכת כל דף לתמונה.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">שמור את ה-PDF המקורי אם אתה צריך טקסט הניתן לחיפוש, טפסים או תוכן הניתן לעריכה מאוחר יותר.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">התאם איכות: ערך גבוה יותר מגדיל את רזולוציית העיבוד ויכול לייצר קבצים גדולים יותר.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">בהמרת דפים לתמונות, בחירה באיכות גבוהה יותר מגדילה את הרזולוציה ואת גודל הקובץ.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">שמור את העותק המשוטח והתקרב לטקסט וקווים קטנים. השתמש בנפרד ב-PDF OCR הניתן לחיפוש אם נדרשת שכבת טקסט חדשה.</string>
     <string name="help_tip_pdf_split_zip_description">PDF ל-ZIP מפצל דפים עוקבים לקובצי PDF ואורז את התוצאות לארכיון אחד. המרווח הוא מספר העמודים בכל חלק, לא הגדרת ייצוא תמונה.</string>
     <string name="help_tip_pdf_split_zip_step_1">פתח את ה-PDF ובחר את המרווח. השתמש ב-1 עבור PDF אחד בכל עמוד.</string>
@@ -6256,10 +6256,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">בחר את הארכיון והזן את הסיסמה שלו במידת הצורך. הגדר את גודל העמוד או השאר את האוטומטי.</string>
     <string name="help_tip_pdf_comic_archive_step_2">אפשר פיצול עמודים רחבים עבור כפולות של שני עמודים ובחר קריאה משמאל לימין או מימין לשמאל.</string>
     <string name="help_tip_pdf_comic_archive_step_3">השתמש בסדר דפים הפוך או דלג על כריכה רק כאשר מתאים לארכיון זה. שמור ובדוק את העמודים הראשונים וכפולה מפוצלת.</string>
-    <string name="help_tip_pdf_print_layout_description">הדפס PDF בונה פריסה חדשה עם עמוד מקור אחד או יותר בכל גיליון. הוא מעבד דפים כתמונות, כך שאיכות הפלט משפיעה הן על הקריאה והן על גודל הקובץ.</string>
+    <string name="help_tip_pdf_print_layout_description">מקם כמה עמודים על גיליון אחד או סדר אותם להדפסת חוברת מתקפלת.</string>
     <string name="help_tip_pdf_print_layout_step_1">בחר עמודים לגיליון, גודל נייר וכיוון. יותר עמודים לגיליון מקטין כל עמוד.</string>
-    <string name="help_tip_pdf_print_layout_step_2">הגדר שוליים ואיכות ולאחר מכן בדוק טקסט קטן בתצוגה המקדימה.</string>
-    <string name="help_tip_pdf_print_layout_step_3">שמור או שתף את ה-PDF המוכן ובדוק אותו לפני ההדפסה. שמור את המקור אם יש צורך בטקסט הניתן לבחירה.</string>
+    <string name="help_tip_pdf_print_layout_step_2">הגדר שוליים ובדוק שהטקסט הקטן קריא.</string>
+    <string name="help_tip_pdf_print_layout_step_3">שמור, שתף או הדפס את המסמך המוגמר.</string>
     <string name="help_tip_pdf_preview_search_description">תצוגה מקדימה מאפשרת לך לבדוק קובץ PDF לפני בחירת פעולה. חיפוש טקסט תלוי בשכבת טקסט; עמוד שהוא רק סריקה עשוי להיראות קריא אבל אין לו מה לחפש.</string>
     <string name="help_tip_pdf_preview_search_step_1">פתח את ה-PDF ובדוק את כיוון העמוד, השוליים והפרטים הקטנים.</string>
     <string name="help_tip_pdf_preview_search_step_2">השתמש בשדה החיפוש עבור מסמכים המכילים טקסט. בדוק איות אם לא נמצאה תוצאה.</string>
@@ -11199,4 +11199,15 @@
     <string name="app_icon_teddy_bear">דוּבּוֹן</string>
     <string name="app_icon_ballet">בַּלֶט</string>
     <string name="app_icon_picnic">פִּיקנִיק</string>
+    <string name="pdf_max_image_dpi">רזולוציית תמונה מקסימלית (DPI)</string>
+    <string name="pdf_include_annotations">כלול הערות</string>
+    <string name="pdf_booklet">חוברת</string>
+    <string name="pdf_rasterize_pages">המר דפים לתמונות</string>
+    <string name="pdf_forms_and_annotations">טפסים והערות</string>
+    <string name="pdf_system_print">הדפס</string>
+    <string name="pdf_booklet_sub">סדר את העמודים להדפסה דו-צדדית ולקיפול לשניים</string>
+    <string name="pdf_rasterize_pages_sub">המר כל עמוד לתמונה. לא ניתן יהיה לסמן את הטקסט</string>
+    <string name="pdf_lossless_sub">הקטן את קובץ ה-PDF בלי לדחוס שוב את התמונות</string>
+    <string name="pdf_include_annotations_sub">הצג הדגשות, הערות וסימונים אחרים בתמונות המיוצאות</string>
+    <string name="pdf_system_print_sub">פתח את חלון ההדפסה של המערכת כדי לבחור מדפסת ולבדוק את פריסת העמודים</string>
 </resources>

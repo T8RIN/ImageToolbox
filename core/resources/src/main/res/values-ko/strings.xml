@@ -2157,7 +2157,7 @@
     <string name="crop_pdf">PDF 자르기</string>
     <string name="crop_pdf_sub">문서 페이지를 원하는 대로 자르기</string>
     <string name="flatten_pdf">PDF를 병합</string>
-    <string name="flatten_pdf_sub">문서 페이지를 래스터링하여 PDF를 수정할 수 없게 만듭니다.</string>
+    <string name="flatten_pdf_sub">양식 필드 및 주석을 병합하거나 전체 페이지를 래스터화합니다.</string>
     <string name="camera_failed_to_open">카메라를 시작할 수 없습니다. 권한을 확인하고 다른 앱에서 사용하고 있지 않은지 확인하세요.</string>
     <string name="extract_images">이미지 추출</string>
     <string name="extract_images_sub">PDF에 포함된 이미지를 원래 해상도로 추출</string>
@@ -2698,7 +2698,7 @@
     <string name="help_tip_pdf_annotations_page_title">계속 표시되는 항목 제어</string>
     <string name="help_tip_pdf_annotations_description">주석은 주석, 강조 표시, 그림, 양식 표시 또는 기타 추가 PDF 개체일 수 있습니다. 일부 뷰어는 이를 다르게 표시하므로 이를 제거하거나 병합하면 공유 문서를 더 예측하기 쉽게 만들 수 있습니다.</string>
     <string name="help_tip_pdf_annotations_step_1">공유 사본에 주석, 강조 표시 또는 검토 표시를 포함하지 않아야 하는 경우 주석을 제거하십시오.</string>
-    <string name="help_tip_pdf_annotations_step_2">표시되는 표시가 페이지에 유지되어야 하지만 더 이상 편집 가능한 주석처럼 작동하지 않을 때 병합합니다.</string>
+    <string name="help_tip_pdf_annotations_step_2">주석을 페이지에 병합하면 페이지를 이미지로 변환하지 않고도 표시를 남길 수 있습니다.</string>
     <string name="help_tip_pdf_annotations_step_3">주석을 제거하거나 병합하면 되돌리기 어려울 수 있으므로 원본을 보관하세요.</string>
     <string name="help_tip_ocr_title">텍스트 인식</string>
     <string name="help_tip_ocr_subtitle">선택 가능한 OCR 엔진 및 언어를 사용하여 이미지에서 텍스트 추출</string>
@@ -3136,9 +3136,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">메타데이터, 병합 및 인쇄 출력</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">문서 속성을 편집하고, 페이지를 래스터화하거나 의도적으로 사용자 정의 인쇄 레이아웃을 준비합니다.</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">최종 문서 작업 선택</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">PDF 메타데이터, 병합 및 인쇄 준비는 다양한 최종 단계 문제를 해결합니다. 메타데이터는 문서 속성을 제어하고, Flatten PDF는 페이지를 래스터화하여 편집하기 어려운 출력으로 만들고, PDF 인쇄는 페이지 크기, 방향, 여백 및 시트당 페이지 제어를 통해 새로운 레이아웃을 준비합니다.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">문서 속성을 편집하거나 양식과 주석을 병합하거나 인쇄할 페이지를 배치할 수 있습니다.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">작성자, 제목, 키워드, 제작자 또는 개인정보 정리가 중요한 경우 메타데이터를 사용하세요.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">표시되는 페이지 내용이 별도의 PDF 개체로 편집하기 어려워지면 PDF 병합을 사용하세요.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">선택 가능한 텍스트가 더 이상 필요하지 않은 경우에만 페이지를 래스터화하세요.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">사용자 정의 페이지 크기, 방향, 여백 또는 시트당 여러 페이지가 필요한 경우 PDF 인쇄를 사용하십시오.</string>
     <string name="help_tip_ocr_preprocessing_title">OCR용 이미지 준비</string>
     <string name="help_tip_ocr_preprocessing_subtitle">OCR에 텍스트 읽기를 요청하기 전에 자르기, 회전, 대비, 노이즈 제거 및 크기 조정을 사용하십시오.</string>
@@ -6225,9 +6225,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">손상된 PDF를 선택하고 원본 사본으로 작업하십시오.</string>
     <string name="help_tip_pdf_repair_structure_step_2">문서를 처리할 수 있으면 재구성된 결과를 저장하십시오.</string>
     <string name="help_tip_pdf_repair_structure_step_3">그것을 열고 모든 중요한 페이지를 검사하십시오. 성공적으로 작성된 파일이 모든 원본 개체가 살아 남았다는 증거는 아닙니다.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten은 각 PDF 페이지를 렌더링하고 새로운 이미지 기반 PDF를 작성합니다. 이렇게 하면 시각적인 모양이 안정화되지만 선택 가능한 텍스트, 편집 가능한 개체 및 대화형 요소는 그대로 유지되지 않습니다.</string>
+    <string name="help_tip_pdf_flatten_pages_description">양식 필드나 주석만 병합하여 텍스트를 선택 가능하게 유지하세요. 래스터화하면 각 페이지가 이미지로 변환됩니다.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">나중에 검색 가능한 텍스트, 양식 또는 편집 가능한 콘텐츠가 필요한 경우 원본 PDF를 보관하세요.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">품질 조정: 값이 높을수록 렌더링 해상도가 증가하고 더 큰 파일을 생성할 수 있습니다.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">래스터화된 페이지의 경우 품질이 높을수록 해상도와 파일 크기가 늘어납니다.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">병합된 복사본을 저장하고 작은 텍스트와 선을 확대합니다. 새 텍스트 레이어가 필요한 경우 검색 가능한 PDF OCR을 별도로 사용하세요.</string>
     <string name="help_tip_pdf_split_zip_description">PDF to ZIP은 연속 페이지를 PDF 파일로 분할하고 결과를 하나의 아카이브로 압축합니다. 간격은 이미지 내보내기 설정이 아닌 각 부분의 페이지 수입니다.</string>
     <string name="help_tip_pdf_split_zip_step_1">PDF를 열고 간격을 선택하십시오. 페이지당 하나의 PDF에 대해 1을 사용합니다.</string>
@@ -6237,10 +6237,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">아카이브를 선택하고 필요한 경우 해당 비밀번호를 입력하십시오. 페이지 크기를 설정하거나 자동을 유지하세요.</string>
     <string name="help_tip_pdf_comic_archive_step_2">두 페이지로 된 페이지 분할을 활성화하고 왼쪽에서 오른쪽으로 또는 오른쪽에서 왼쪽으로 읽기를 선택합니다.</string>
     <string name="help_tip_pdf_comic_archive_step_3">이 아카이브에 적합한 경우에만 페이지 순서 역순 또는 표지 건너뛰기를 사용하십시오. 첫 페이지와 분할 스프레드를 저장하고 확인하세요.</string>
-    <string name="help_tip_pdf_print_layout_description">PDF 인쇄는 각 시트에 하나 이상의 소스 페이지가 포함된 새로운 레이아웃을 만듭니다. 페이지를 이미지로 렌더링하므로 출력 품질은 가독성과 파일 크기 모두에 영향을 미칩니다.</string>
+    <string name="help_tip_pdf_print_layout_description">한 장에 여러 페이지를 배치하거나 종이를 접어 소책자를 만들 수 있도록 페이지를 정렬하세요.</string>
     <string name="help_tip_pdf_print_layout_step_1">시트당 페이지 수, 용지 크기 및 방향을 선택합니다. 시트당 페이지 수가 많아지면 각 페이지가 작아집니다.</string>
-    <string name="help_tip_pdf_print_layout_step_2">여백과 품질을 설정한 다음 미리보기에서 작은 텍스트를 검사하세요.</string>
-    <string name="help_tip_pdf_print_layout_step_3">준비된 PDF를 저장하거나 공유하고 인쇄하기 전에 확인하세요. 선택 가능한 텍스트가 필요한 경우 원본을 유지하십시오.</string>
+    <string name="help_tip_pdf_print_layout_step_2">여백을 설정하고 작은 글씨가 잘 보이는지 확인하세요.</string>
+    <string name="help_tip_pdf_print_layout_step_3">완성된 문서를 저장, 공유 또는 인쇄하세요.</string>
     <string name="help_tip_pdf_preview_search_description">미리보기를 사용하면 작업을 선택하기 전에 PDF를 검사할 수 있습니다. 텍스트 검색은 텍스트 레이어에 따라 다릅니다. 스캔만 된 페이지는 읽을 수는 있지만 검색할 내용이 없을 수 있습니다.</string>
     <string name="help_tip_pdf_preview_search_step_1">PDF를 열고 페이지 방향, 여백 및 세부 사항을 검사합니다.</string>
     <string name="help_tip_pdf_preview_search_step_2">텍스트가 포함된 문서에 대한 검색 필드를 사용하세요. 결과가 없으면 철자를 확인하세요.</string>
@@ -11196,4 +11196,15 @@
     <string name="app_icon_teddy_bear">곰 인형</string>
     <string name="app_icon_ballet">발레</string>
     <string name="app_icon_picnic">피크닉</string>
+    <string name="pdf_max_image_dpi">최대 이미지 해상도(DPI)</string>
+    <string name="pdf_include_annotations">주석 포함</string>
+    <string name="pdf_booklet">소책자</string>
+    <string name="pdf_rasterize_pages">페이지 래스터화</string>
+    <string name="pdf_forms_and_annotations">양식 및 주석</string>
+    <string name="pdf_system_print">인쇄</string>
+    <string name="pdf_booklet_sub">양면 인쇄 후 반으로 접을 수 있도록 페이지를 배치합니다</string>
+    <string name="pdf_rasterize_pages_sub">각 페이지를 이미지로 변환합니다. 더 이상 텍스트를 선택할 수 없습니다</string>
+    <string name="pdf_lossless_sub">이미지를 다시 압축하지 않고 PDF 파일 크기를 줄입니다</string>
+    <string name="pdf_include_annotations_sub">내보낸 이미지에 강조 표시, 댓글 및 기타 주석을 표시합니다</string>
+    <string name="pdf_system_print_sub">시스템 인쇄 창을 열어 프린터를 선택하고 레이아웃을 확인합니다</string>
 </resources>

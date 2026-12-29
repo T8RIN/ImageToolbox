@@ -17,12 +17,20 @@
 
 package com.t8rin.imagetoolbox.feature.pdf_tools.presentation.flatten
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
+import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.Panorama
+import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.DataSelector
 import com.t8rin.imagetoolbox.core.ui.widget.controls.selection.QualitySelector
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfFlattenMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BatchPdfToolContent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.flatten.screenLogic.FlattenPdfToolComponent
 import kotlin.math.roundToInt
@@ -35,14 +43,35 @@ fun FlattenPdfToolContent(
         component = component,
         title = stringResource(R.string.flatten_pdf),
         controls = {
-            QualitySelector(
-                imageFormat = ImageFormat.Jpg,
-                quality = Quality.Base((component.quality * 100).roundToInt()),
-                onQualityChange = {
-                    component.updateQuality(it.qualityValue / 100f)
+            DataSelector(
+                value = component.mode,
+                onValueChange = component::updateMode,
+                entries = PdfFlattenMode.entries,
+                title = stringResource(R.string.mode),
+                titleIcon = Icons.Outlined.Panorama,
+                itemContentText = {
+                    stringResource(
+                        when (it) {
+                            PdfFlattenMode.Rasterize -> R.string.pdf_rasterize_pages
+                            PdfFlattenMode.Forms -> R.string.pdf_forms
+                            PdfFlattenMode.Annotations -> R.string.annotations
+                            PdfFlattenMode.FormsAndAnnotations -> R.string.pdf_forms_and_annotations
+                        }
+                    )
                 },
-                autoCoerce = false
+                spanCount = 1
             )
+            AnimatedVisibility(component.mode == PdfFlattenMode.Rasterize) {
+                QualitySelector(
+                    modifier = Modifier.padding(top = 8.dp),
+                    imageFormat = ImageFormat.Jpg,
+                    quality = Quality.Base((component.quality * 100).roundToInt()),
+                    onQualityChange = {
+                        component.updateQuality(it.qualityValue / 100f)
+                    },
+                    autoCoerce = false
+                )
+            }
         }
     )
 }

@@ -2159,7 +2159,7 @@
     <string name="crop_pdf">Rajaa PDF</string>
     <string name="crop_pdf_sub">Rajaa asiakirjan sivut mihin tahansa reunaan</string>
     <string name="flatten_pdf">Litistä PDF</string>
-    <string name="flatten_pdf_sub">Tee PDF-tiedostosta muokkaamaton rasteroimalla asiakirjan sivut</string>
+    <string name="flatten_pdf_sub">Yhdistä lomakekentät ja huomautukset sivun sisältöön tai rasteroi kokonaiset sivut</string>
     <string name="camera_failed_to_open">Kameraa ei voitu käynnistää. Tarkista käyttöoikeudet ja varmista, että toinen sovellus ei käytä sitä.</string>
     <string name="extract_images">Pura kuvat</string>
     <string name="extract_images_sub">Pura PDF-tiedostoihin upotetut kuvat alkuperäisellä tarkkuudellaan</string>
@@ -2700,7 +2700,7 @@
     <string name="help_tip_pdf_annotations_page_title">Hallitse, mikä jää näkyviin</string>
     <string name="help_tip_pdf_annotations_description">Huomautukset voivat olla kommentteja, korostuksia, piirroksia, lomakemerkkejä tai muita ylimääräisiä PDF-objekteja. Jotkut katsojat näyttävät ne eri tavalla, joten niiden poistaminen tai litistäminen voi tehdä jaetuista asiakirjoista ennakoitavampia.</string>
     <string name="help_tip_pdf_annotations_step_1">Poista merkinnät, kun kommentteja, korostuksia tai arvostelumerkkejä ei pitäisi sisällyttää jaettuun kopioon.</string>
-    <string name="help_tip_pdf_annotations_step_2">Tasoita, kun näkyvien merkintöjen pitäisi pysyä sivulla, mutta ne eivät enää toimi muokattavien merkintöjen tavoin.</string>
+    <string name="help_tip_pdf_annotations_step_2">Yhdistä huomautukset sivun sisältöön, jotta merkinnät pysyvät näkyvissä muuttamatta sivua kuvaksi.</string>
     <string name="help_tip_pdf_annotations_step_3">Säilytä alkuperäinen kopio, koska huomautusten poistaminen tai litistäminen voi olla vaikea kääntää.</string>
     <string name="help_tip_ocr_title">Tunnista teksti</string>
     <string name="help_tip_ocr_subtitle">Poimi tekstiä kuvista valittavissa olevilla OCR-moottoreilla ja kielillä</string>
@@ -3138,9 +3138,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Metatiedot, litistys ja tulostus</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Muokkaa asiakirjan ominaisuuksia, rasteroi sivuja tai valmistele mukautettuja tulostusasetteluja tarkoituksella</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Valitse lopullisen asiakirjan toiminto</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">PDF-metatiedot, tasoitus ja tulostuksen valmistelu ratkaisevat erilaisia loppuvaiheen ongelmia. Metadata hallitsee asiakirjan ominaisuuksia, Flatten PDF rasteroi sivut vähemmän muokattavaksi tulosteiksi ja Print PDF valmistelee uuden asettelun sivun koon, suunnan, marginaalin ja sivuja arkilta -säätimillä.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Muokkaa asiakirjan ominaisuuksia, yhdistä lomakkeet ja huomautukset sivun sisältöön tai järjestä sivut tulostusta varten.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Käytä metatietoja, kun tekijällä, otsikolla, avainsanoilla, tuottajalla tai yksityisyyden puhdistamisella on merkitystä.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Käytä Flatten PDF -toimintoa, kun näkyvän sivun sisällön pitäisi olla vaikeampaa muokata erillisinä PDF-objekteina.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Rasteroi sivut vain, jos tekstiä ei enää tarvitse voida valita.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Käytä Tulosta PDF -toimintoa, kun tarvitset mukautetun sivukoon, suunnan, marginaalit tai useita sivuja arkille.</string>
     <string name="help_tip_ocr_preprocessing_title">Valmistele kuvat tekstintunnistusta varten</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Käytä rajausta, kiertoa, kontrastia, kohinaa ja skaalausta ennen kuin pyydät tekstintunnistusta lukemaan tekstiä</string>
@@ -6227,9 +6227,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Valitse vaurioitunut PDF ja käytä kopiota alkuperäisestä.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Tallenna uudelleen rakennettu tulos, jos asiakirja voidaan käsitellä.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Avaa se ja tarkista kaikki tärkeät sivut. Onnistuneesti kirjoitettu tiedosto ei ole todiste siitä, että jokainen alkuperäinen objekti on säilynyt.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten renderöi jokaisen PDF-sivun ja rakentaa uuden kuvapohjaisen PDF-tiedoston. Tämä vakauttaa sen näkyvän ulkoasun, mutta valittavissa olevaa tekstiä, muokattavia objekteja ja interaktiivisia elementtejä ei säilytetä sellaisenaan.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Jos haluat säilyttää tekstin valittavana, yhdistä sivun sisältöön vain lomakekentät tai huomautukset. Rasterointi muuttaa jokaisen sivun kuvaksi.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Säilytä alkuperäinen PDF, jos tarvitset myöhemmin haettavaa tekstiä, lomakkeita tai muokattavaa sisältöä.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Säädä laatua: suurempi arvo lisää renderöintiresoluutiota ja voi tuottaa suurempia tiedostoja.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Rasteroiduilla sivuilla korkeampi laatu lisää resoluutiota ja tiedostokokoa.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Tallenna litteä kopio ja lähennä pientä tekstiä ja viivoja. Käytä haettavissa olevaa PDF OCR:ää erikseen, jos tarvitaan uusi tekstitaso.</string>
     <string name="help_tip_pdf_split_zip_description">PDF to ZIP jakaa peräkkäiset sivut PDF-tiedostoiksi ja pakkaa tulokset yhteen arkistoon. Aikaväli on kunkin osan sivujen lukumäärä, ei kuvan vientiasetus.</string>
     <string name="help_tip_pdf_split_zip_step_1">Avaa PDF ja valitse väli. Käytä 1 yhtä PDF-tiedostoa kohden sivua kohti.</string>
@@ -6239,10 +6239,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Valitse arkisto ja kirjoita sen salasana tarvittaessa. Aseta sivun koko tai säilytä automaattinen.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Ota käyttöön Leveät sivut kahdelle sivulle ja valitse vasemmalta oikealle tai oikealta vasemmalle lukeminen.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Käytä Käänteinen sivujärjestys tai Ohita kansi vain, jos se sopii tälle arkistolle. Tallenna ja tarkista ensimmäiset sivut ja jaettu aukeama.</string>
-    <string name="help_tip_pdf_print_layout_description">Tulosta PDF rakentaa uuden asettelun, jossa kullakin arkilla on yksi tai useampi lähdesivu. Se hahmontaa sivut kuvina, joten tulostuslaatu vaikuttaa sekä luettavuuteen että tiedostokokoon.</string>
+    <string name="help_tip_pdf_print_layout_description">Aseta useita sivuja yhdelle arkille tai järjestä ne taitettavaa vihkoa varten.</string>
     <string name="help_tip_pdf_print_layout_step_1">Valitse sivut arkille, paperin koko ja suunta. Enemmän sivuja arkille pienentää jokaista sivua.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Aseta marginaalit ja laatu ja tarkista sitten esikatselussa oleva pieni teksti.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Tallenna tai jaa valmis PDF ja tarkista se ennen tulostusta. Säilytä alkuperäinen, jos valittavissa olevaa tekstiä tarvitaan.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Aseta marginaalit ja tarkista, että pieni teksti on luettavissa.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Tallenna, jaa tai tulosta valmis asiakirja.</string>
     <string name="help_tip_pdf_preview_search_description">Esikatselun avulla voit tarkistaa PDF-tiedoston ennen toiminnon valitsemista. Tekstihaku riippuu tekstitasosta; sivu, joka on vain skannattu, voi näyttää luettavalta, mutta siinä ei ole mitään haettavaa.</string>
     <string name="help_tip_pdf_preview_search_step_1">Avaa PDF ja tarkista sivun suunta, marginaalit ja pienet yksityiskohdat.</string>
     <string name="help_tip_pdf_preview_search_step_2">Käytä hakukenttää tekstiä sisältäville asiakirjoille. Tarkista oikeinkirjoitus, jos tulosta ei löydy.</string>
@@ -11198,4 +11198,15 @@
     <string name="app_icon_teddy_bear">Nalle</string>
     <string name="app_icon_ballet">Baletti</string>
     <string name="app_icon_picnic">Piknik</string>
+    <string name="pdf_max_image_dpi">Kuvan enimmäistarkkuus (DPI)</string>
+    <string name="pdf_include_annotations">Sisällytä huomautukset</string>
+    <string name="pdf_booklet">Vihko</string>
+    <string name="pdf_rasterize_pages">Rasteroi sivut</string>
+    <string name="pdf_forms_and_annotations">Lomakkeet ja huomautukset</string>
+    <string name="pdf_system_print">Tulosta</string>
+    <string name="pdf_booklet_sub">Järjestä sivut kaksipuolista tulostusta ja kahtia taittamista varten</string>
+    <string name="pdf_rasterize_pages_sub">Muunna jokainen sivu kuvaksi. Tekstiä ei voi enää valita</string>
+    <string name="pdf_lossless_sub">Pienennä PDF-tiedoston kokoa pakkaamatta kuvia uudelleen</string>
+    <string name="pdf_include_annotations_sub">Näytä korostukset, kommentit ja muut merkinnät viedyissä kuvissa</string>
+    <string name="pdf_system_print_sub">Avaa järjestelmän tulostusikkuna, valitse tulostin ja tarkista asettelu</string>
 </resources>

@@ -2159,7 +2159,7 @@
     <string name="crop_pdf">Beskær PDF</string>
     <string name="crop_pdf_sub">Beskær dokumentsider til enhver grænse</string>
     <string name="flatten_pdf">Udglat PDF</string>
-    <string name="flatten_pdf_sub">Gør PDF uændret ved at rastere dokumentsider</string>
+    <string name="flatten_pdf_sub">Flet formularfelter og anmærkninger ind i siden, eller rasteriser hele sider</string>
     <string name="camera_failed_to_open">Kunne ikke starte kameraet. Tjek venligst tilladelser og sørg for, at den ikke bliver brugt af en anden app.</string>
     <string name="extract_images">Uddrag billeder</string>
     <string name="extract_images_sub">Uddrag billeder indlejret i PDF-filer i deres originale opløsning</string>
@@ -2700,7 +2700,7 @@
     <string name="help_tip_pdf_annotations_page_title">Styr, hvad der forbliver synligt</string>
     <string name="help_tip_pdf_annotations_description">Annoteringer kan være kommentarer, fremhævelser, tegninger, formularmærker eller andre ekstra PDF-objekter. Nogle fremvisere viser dem anderledes, så fjernelse eller udjævning af dem kan gøre delte dokumenter mere forudsigelige.</string>
     <string name="help_tip_pdf_annotations_step_1">Fjern anmærkninger, når kommentarer, fremhævninger eller anmeldelsesmærker ikke skal medtages i den delte kopi.</string>
-    <string name="help_tip_pdf_annotations_step_2">Flad ud, når synlige mærker skal forblive på siden, men ikke længere opfører sig som redigerbare annoteringer.</string>
+    <string name="help_tip_pdf_annotations_step_2">Flet anmærkninger ind i siden, så markeringerne forbliver synlige, uden at siden bliver til et billede.</string>
     <string name="help_tip_pdf_annotations_step_3">Behold en originalkopi, fordi det kan være vanskeligt at fjerne eller udjævne anmærkninger.</string>
     <string name="help_tip_ocr_title">Genkend tekst</string>
     <string name="help_tip_ocr_subtitle">Uddrag tekst fra billeder med valgbare OCR-motorer og sprog</string>
@@ -3138,9 +3138,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Metadata, udfladning og printoutput</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Rediger dokumentegenskaber, raster sider, eller klargør brugerdefinerede printlayouts med vilje</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Vælg handlingen for det endelige dokument</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">PDF-metadata, udfladning og udskriftsforberedelse løser forskellige problemer i sidste fase. Metadata styrer dokumentegenskaber, Flatten PDF rasteriserer sider til mindre redigerbare output, og Print PDF forbereder et nyt layout med sidestørrelse, retning, margen og sider pr. ark-kontroller.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Rediger dokumentets egenskaber, flet formularer og anmærkninger ind i siderne, eller arranger sider til udskrivning.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Brug Metadata, når forfatter, titel, søgeord, producent eller privatlivsrensning er vigtige.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Brug flad PDF, når synligt sideindhold skulle blive sværere at redigere som separate PDF-objekter.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Rasteriser kun siderne, hvis du ikke længere skal kunne markere tekst.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Brug Udskriv PDF, når du har brug for tilpasset sidestørrelse, orientering, margener eller flere sider pr. ark.</string>
     <string name="help_tip_ocr_preprocessing_title">Forbered billeder til OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Brug beskæring, rotation, kontrast, denoise og skalering, før du beder OCR om at læse tekst</string>
@@ -6227,9 +6227,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Vælg den beskadigede PDF og arbejd med en kopi af originalen.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Gem det genopbyggede resultat, hvis dokumentet kan behandles.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Åbn den og inspicer alle vigtige sider. En vellykket skrevet fil er ikke et bevis på, at alle originale objekter overlevede.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten gengiver hver PDF-side og bygger en ny billedbaseret PDF. Dette stabiliserer dets synlige udseende, men valgbar tekst, redigerbare objekter og interaktive elementer bevares ikke som sådan.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Flet kun formularfelter eller anmærkninger ind i siden, hvis du stadig vil kunne markere tekst. Rasterisering omdanner hver side til et billede.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Behold den originale PDF, hvis du har brug for søgbar tekst, formularer eller redigerbart indhold senere.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Juster kvalitet: En højere værdi øger gengivelsesopløsningen og kan producere større filer.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">For rasteriserede sider øger højere kvalitet opløsning og filstørrelse.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Gem den fladtrykte kopi og zoom ind på små tekster og linjer. Brug søgbar-PDF OCR separat, hvis et nyt tekstlag er påkrævet.</string>
     <string name="help_tip_pdf_split_zip_description">PDF til ZIP opdeler på hinanden følgende sider i PDF-filer og pakker resultaterne i ét arkiv. Intervallet er antallet af sider i hver del, ikke en billedeksportindstilling.</string>
     <string name="help_tip_pdf_split_zip_step_1">Åbn PDF\'en, og vælg intervallet. Brug 1 for én PDF pr. side.</string>
@@ -6239,10 +6239,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Vælg arkivet, og indtast dets adgangskode, hvis det kræves. Indstil sidestørrelse eller behold Auto.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Aktiver Split brede sider for to-siders opslag, og vælg venstre mod højre eller højre mod venstre læsning.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Brug kun omvendt siderækkefølge eller Spring over forside, når det er passende for dette arkiv. Gem og tjek de første sider og et opdelt opslag.</string>
-    <string name="help_tip_pdf_print_layout_description">Udskriv PDF bygger et nyt layout med en eller flere kildesider på hvert ark. Det gengiver sider som billeder, så outputkvaliteten påvirker både læsbarheden og filstørrelsen.</string>
+    <string name="help_tip_pdf_print_layout_description">Placer flere sider på ét ark, eller arranger dem til et foldet hæfte.</string>
     <string name="help_tip_pdf_print_layout_step_1">Vælg sider pr. ark, papirstørrelse og retning. Flere sider pr. ark gør hver side mindre.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Indstil margener og kvalitet, og inspicér derefter lille tekst i forhåndsvisningen.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Gem eller del den forberedte PDF og tjek den før udskrivning. Behold originalen, hvis der er behov for valgbar tekst.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Indstil margenerne, og kontrollér, at den lille tekst er læselig.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Gem, del eller udskriv det færdige dokument.</string>
     <string name="help_tip_pdf_preview_search_description">Preview giver dig mulighed for at inspicere en PDF, før du vælger en handling. Tekstsøgning afhænger af et tekstlag; en side, der kun er en scanning, kan se læsbar ud, men har ikke noget at søge efter.</string>
     <string name="help_tip_pdf_preview_search_step_1">Åbn PDF\'en og inspicer sideretning, margener og fine detaljer.</string>
     <string name="help_tip_pdf_preview_search_step_2">Brug søgefeltet til dokumenter, der indeholder tekst. Kontroller stavningen, hvis der ikke findes noget resultat.</string>
@@ -11198,4 +11198,15 @@
     <string name="app_icon_teddy_bear">Bamse</string>
     <string name="app_icon_ballet">Ballet</string>
     <string name="app_icon_picnic">Picnic</string>
+    <string name="pdf_max_image_dpi">Maksimal billedopløsning (DPI)</string>
+    <string name="pdf_include_annotations">Medtag anmærkninger</string>
+    <string name="pdf_booklet">Hæfte</string>
+    <string name="pdf_rasterize_pages">Rasteriser sider</string>
+    <string name="pdf_forms_and_annotations">Formularer og anmærkninger</string>
+    <string name="pdf_system_print">Udskriv</string>
+    <string name="pdf_booklet_sub">Arranger siderne til dobbeltsidet udskrivning og foldning på midten</string>
+    <string name="pdf_rasterize_pages_sub">Konverter hver side til et billede. Teksten kan ikke længere markeres</string>
+    <string name="pdf_lossless_sub">Reducer PDF-størrelsen uden at komprimere billeder igen</string>
+    <string name="pdf_include_annotations_sub">Vis fremhævninger, kommentarer og andre anmærkninger på eksporterede billeder</string>
+    <string name="pdf_system_print_sub">Åbn systemets udskriftsdialog for at vælge en printer og kontrollere layoutet</string>
 </resources>

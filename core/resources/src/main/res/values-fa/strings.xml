@@ -2159,7 +2159,7 @@
     <string name="crop_pdf">برش PDF</string>
     <string name="crop_pdf_sub">صفحات سند را به هر حدی برش دهید</string>
     <string name="flatten_pdf">PDF را صاف کنید</string>
-    <string name="flatten_pdf_sub">PDF را با شطرنجی کردن صفحات سند غیرقابل تغییر کنید</string>
+    <string name="flatten_pdf_sub">فیلدهای فرم و حاشیه‌نویسی‌ها را با محتوای صفحه ادغام کنید یا کل صفحات را به تصویر تبدیل کنید</string>
     <string name="camera_failed_to_open">نمی توان دوربین را راه اندازی کرد. لطفاً مجوزها را بررسی کنید و مطمئن شوید که توسط برنامه دیگری استفاده نمی‌شود.</string>
     <string name="extract_images">استخراج تصاویر</string>
     <string name="extract_images_sub">تصاویر جاسازی شده در PDF را با وضوح اصلی خود استخراج کنید</string>
@@ -2700,7 +2700,7 @@
     <string name="help_tip_pdf_annotations_page_title">آنچه را که قابل مشاهده است کنترل کنید</string>
     <string name="help_tip_pdf_annotations_description">حاشیه‌نویسی‌ها می‌توانند نظرات، نکات برجسته، نقاشی‌ها، علامت‌های فرم یا سایر اشیاء PDF اضافی باشند. برخی از بینندگان آنها را متفاوت نشان می دهند، بنابراین حذف یا صاف کردن آنها می تواند اسناد مشترک را قابل پیش بینی تر کند.</string>
     <string name="help_tip_pdf_annotations_step_1">وقتی نظرات، نکات برجسته یا علامت های مرور نباید در کپی مشترک گنجانده شود، حاشیه نویسی را حذف کنید.</string>
-    <string name="help_tip_pdf_annotations_step_2">زمانی که علائم قابل مشاهده باید در صفحه باقی بمانند، صاف کنید اما دیگر مانند حاشیه نویسی قابل ویرایش رفتار نمی کنند.</string>
+    <string name="help_tip_pdf_annotations_step_2">حاشیه‌نویسی‌ها را با محتوای صفحه ادغام کنید تا علامت‌ها بدون تبدیل صفحه به تصویر، قابل مشاهده بمانند.</string>
     <string name="help_tip_pdf_annotations_step_3">یک کپی اصلی را نگه دارید زیرا حذف یا صاف کردن حاشیه نویسی ممکن است به سختی قابل برگشت باشد.</string>
     <string name="help_tip_ocr_title">متن را تشخیص دهید</string>
     <string name="help_tip_ocr_subtitle">متن را از تصاویر با موتورهای OCR و زبان های قابل انتخاب استخراج کنید</string>
@@ -3138,9 +3138,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">فراداده، صاف کردن، و خروجی چاپ</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">ویژگی‌های سند را ویرایش کنید، صفحات را شطرنجی کنید، یا طرح‌بندی‌های چاپ سفارشی را عمداً آماده کنید</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">اقدام سند نهایی را انتخاب کنید</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">فراداده PDF، مسطح کردن، و آماده سازی چاپ مشکلات مختلف مرحله نهایی را حل می کند. فراداده ویژگی‌های سند را کنترل می‌کند، Flatten PDF صفحات را به خروجی کمتر قابل ویرایش تبدیل می‌کند، و Print PDF یک طرح‌بندی جدید با کنترل‌های اندازه صفحه، جهت، حاشیه، و صفحات در هر صفحه آماده می‌کند.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">ویژگی‌های سند را ویرایش کنید، فرم‌ها و حاشیه‌نویسی‌ها را با محتوای صفحه ادغام کنید یا صفحات را برای چاپ بچینید.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">هنگامی که نویسنده، عنوان، کلمات کلیدی، تولیدکننده یا پاکسازی حریم خصوصی اهمیت دارد، از فراداده استفاده کنید.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">هنگامی که ویرایش محتوای صفحه قابل مشاهده به عنوان اشیاء PDF جداگانه دشوارتر می شود، از Flatten PDF استفاده کنید.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">فقط زمانی صفحات را به تصویر تبدیل کنید که دیگر نیازی به انتخاب متن ندارید.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">هنگامی که به اندازه صفحه، جهت، حاشیه یا چندین صفحه در هر برگ نیاز دارید، از Print PDF استفاده کنید.</string>
     <string name="help_tip_ocr_preprocessing_title">تصاویر را برای OCR آماده کنید</string>
     <string name="help_tip_ocr_preprocessing_subtitle">قبل از درخواست از OCR برای خواندن متن، از برش، چرخش، کنتراست، حذف نویز و مقیاس استفاده کنید</string>
@@ -6227,9 +6227,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">PDF آسیب دیده را انتخاب کنید و با یک کپی از نسخه اصلی کار کنید.</string>
     <string name="help_tip_pdf_repair_structure_step_2">اگر سند قابل پردازش باشد، نتیجه بازسازی شده را ذخیره کنید.</string>
     <string name="help_tip_pdf_repair_structure_step_3">آن را باز کنید و تمام صفحات مهم را بررسی کنید. یک فایل با موفقیت نوشته شده دلیلی بر زنده ماندن هر شی اصلی نیست.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten هر صفحه PDF را رندر می کند و یک PDF مبتنی بر تصویر جدید می سازد. این امر ظاهر قابل مشاهده آن را تثبیت می کند، اما متن قابل انتخاب، اشیاء قابل ویرایش و عناصر تعاملی به این صورت حفظ نمی شوند.</string>
+    <string name="help_tip_pdf_flatten_pages_description">برای حفظ امکان انتخاب متن، فقط فیلدهای فرم یا حاشیه‌نویسی‌ها را با محتوای صفحه ادغام کنید. با رستری کردن، هر صفحه به یک تصویر تبدیل می‌شود.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">اگر بعداً به متن، فرم‌ها یا محتوای قابل ویرایش نیاز دارید، PDF اصلی را نگه دارید.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">تنظیم کیفیت: مقدار بالاتر وضوح رندر را افزایش می‌دهد و می‌تواند فایل‌های بزرگ‌تری تولید کند.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">هنگام تبدیل صفحات به تصویر، کیفیت بالاتر باعث افزایش وضوح و حجم فایل می‌شود.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">کپی مسطح را ذخیره کنید و روی متن و خطوط کوچک زوم کنید. در صورت نیاز به لایه متنی جدید، از OCR PDF قابل جستجو به طور جداگانه استفاده کنید.</string>
     <string name="help_tip_pdf_split_zip_description">PDF به ZIP صفحات متوالی را به فایل های PDF تقسیم می کند و نتایج را در یک آرشیو بسته بندی می کند. فاصله تعداد صفحات در هر قسمت است، نه تنظیم صادرات تصویر.</string>
     <string name="help_tip_pdf_split_zip_step_1">PDF را باز کرده و فاصله را انتخاب کنید. از 1 برای یک پی دی اف در هر صفحه استفاده کنید.</string>
@@ -6239,10 +6239,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">آرشیو را انتخاب کنید و در صورت نیاز رمز عبور آن را وارد کنید. اندازه صفحه را تنظیم کنید یا خودکار را نگه دارید.</string>
     <string name="help_tip_pdf_comic_archive_step_2">تقسیم صفحات گسترده برای دو صفحه را فعال کنید و خواندن از چپ به راست یا راست به چپ را انتخاب کنید.</string>
     <string name="help_tip_pdf_comic_archive_step_3">از ترتیب معکوس صفحه یا رد شدن از روی جلد فقط در صورت مناسب برای این آرشیو استفاده کنید. صفحات اول و تقسیم بندی را ذخیره و بررسی کنید.</string>
-    <string name="help_tip_pdf_print_layout_description">Print PDF یک طرح بندی جدید با یک یا چند صفحه منبع در هر صفحه ایجاد می کند. صفحات را به صورت تصویر رندر می کند، بنابراین کیفیت خروجی هم بر خوانایی و هم اندازه فایل تاثیر می گذارد.</string>
+    <string name="help_tip_pdf_print_layout_description">چند صفحه را روی یک برگه قرار دهید یا آن‌ها را برای چاپ کتابچه‌ای تاشو بچینید.</string>
     <string name="help_tip_pdf_print_layout_step_1">صفحات را در هر برگ، اندازه کاغذ و جهت انتخاب کنید. تعداد صفحات بیشتر در هر برگه، هر صفحه را کوچکتر می کند.</string>
-    <string name="help_tip_pdf_print_layout_step_2">حاشیه ها و کیفیت را تنظیم کنید، سپس متن کوچک را در پیش نمایش بررسی کنید.</string>
-    <string name="help_tip_pdf_print_layout_step_3">PDF آماده شده را ذخیره یا به اشتراک بگذارید و قبل از چاپ آن را بررسی کنید. در صورت نیاز به متن قابل انتخاب، اصل را نگه دارید.</string>
+    <string name="help_tip_pdf_print_layout_step_2">حاشیه‌ها را تنظیم کنید و مطمئن شوید که نوشته‌های ریز خوانا هستند.</string>
+    <string name="help_tip_pdf_print_layout_step_3">سند نهایی را ذخیره یا چاپ کنید یا به اشتراک بگذارید.</string>
     <string name="help_tip_pdf_preview_search_description">پیش‌نمایش به شما امکان می‌دهد قبل از انتخاب عملیات، یک PDF را بررسی کنید. جستجوی متن به لایه متن بستگی دارد. صفحه ای که فقط یک اسکن است ممکن است خوانا به نظر برسد اما چیزی برای جستجو نداشته باشد.</string>
     <string name="help_tip_pdf_preview_search_step_1">PDF را باز کنید و جهت گیری صفحه، حاشیه ها و جزئیات دقیق را بررسی کنید.</string>
     <string name="help_tip_pdf_preview_search_step_2">از فیلد جستجو برای اسناد حاوی متن استفاده کنید. اگر نتیجه ای پیدا نشد، املا را بررسی کنید.</string>
@@ -11198,4 +11198,15 @@
     <string name="app_icon_teddy_bear">خرس عروسکی</string>
     <string name="app_icon_ballet">باله</string>
     <string name="app_icon_picnic">پیک‌نیک</string>
+    <string name="pdf_max_image_dpi">حداکثر وضوح تصویر (DPI)</string>
+    <string name="pdf_include_annotations">گنجاندن حاشیه‌نویسی‌ها</string>
+    <string name="pdf_booklet">کتابچه</string>
+    <string name="pdf_rasterize_pages">تبدیل صفحات به تصویر</string>
+    <string name="pdf_forms_and_annotations">فرم‌ها و حاشیه‌نویسی‌ها</string>
+    <string name="pdf_system_print">چاپ</string>
+    <string name="pdf_booklet_sub">صفحه‌ها را برای چاپ دورو و تا کردن از وسط مرتب کنید</string>
+    <string name="pdf_rasterize_pages_sub">هر صفحه را به تصویر تبدیل کنید. دیگر نمی‌توانید متن را انتخاب کنید</string>
+    <string name="pdf_lossless_sub">حجم فایل PDF را بدون فشرده‌سازی دوبارهٔ تصاویر کاهش دهید</string>
+    <string name="pdf_include_annotations_sub">متن‌های برجسته‌شده، نظرات و سایر حاشیه‌نویسی‌ها را روی تصاویر خروجی نشان دهید</string>
+    <string name="pdf_system_print_sub">برای انتخاب چاپگر و بررسی چیدمان صفحه، پنجرهٔ چاپ سیستم را باز کنید</string>
 </resources>

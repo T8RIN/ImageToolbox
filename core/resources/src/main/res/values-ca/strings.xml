@@ -2158,7 +2158,7 @@
     <string name="crop_pdf">Retalla PDF</string>
     <string name="crop_pdf_sub">Retalla les pàgines del document fins a qualsevol límit</string>
     <string name="flatten_pdf">Aplanar PDF</string>
-    <string name="flatten_pdf_sub">Feu que els PDF no siguin modificables rasteritzant les pàgines del document</string>
+    <string name="flatten_pdf_sub">Aplana els camps de formulari i les anotacions o rasteritza pàgines senceres</string>
     <string name="camera_failed_to_open">No s\'ha pogut iniciar la càmera. Comproveu els permisos i assegureu-vos que no l\'utilitzi una altra aplicació.</string>
     <string name="extract_images">Extreu Imatges</string>
     <string name="extract_images_sub">Extraieu imatges incrustades en PDF amb la seva resolució original</string>
@@ -2699,7 +2699,7 @@
     <string name="help_tip_pdf_annotations_page_title">Controla allò que queda visible</string>
     <string name="help_tip_pdf_annotations_description">Les anotacions poden ser comentaris, ressaltats, dibuixos, marques de formulari o altres objectes PDF addicionals. Alguns visors els mostren de manera diferent, de manera que si els elimineu o aplaneu, es pot fer que els documents compartits siguin més previsibles.</string>
     <string name="help_tip_pdf_annotations_step_1">Elimineu les anotacions quan no s\'hagin d\'incloure comentaris, ressaltats o marques de ressenya a la còpia compartida.</string>
-    <string name="help_tip_pdf_annotations_step_2">Aplana quan les marques visibles han de romandre a la pàgina però ja no es comporten com anotacions editables.</string>
+    <string name="help_tip_pdf_annotations_step_2">Aplaneu les anotacions per mantenir les marques visibles sense convertir la pàgina en una imatge.</string>
     <string name="help_tip_pdf_annotations_step_3">Conserveu una còpia original perquè eliminar o aplanar les anotacions pot ser difícil de revertir.</string>
     <string name="help_tip_ocr_title">Reconeix el text</string>
     <string name="help_tip_ocr_subtitle">Extreu text d\'imatges amb motors i idiomes OCR seleccionables</string>
@@ -3137,9 +3137,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Metadades, aplanament i sortida d\'impressió</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Editeu les propietats del document, rasteritzeu pàgines o prepareu dissenys d\'impressió personalitzats de manera intencionada</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Trieu l\'acció del document final</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">Les metadades de PDF, l\'aplanament i la preparació d\'impressió resolen diferents problemes de la fase final. Les metadades controlen les propietats del document, Flatten PDF rasteritza les pàgines en una sortida menys editable i Print PDF prepara un nou disseny amb controls de mida de pàgina, orientació, marge i pàgines per full.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Editeu les propietats del document, aplaneu formularis i anotacions o organitzeu pàgines per imprimir-les.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Utilitzeu les metadades quan l\'autor, el títol, les paraules clau, el productor o la neteja de privadesa siguin importants.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Utilitzeu Flatten PDF quan el contingut de la pàgina visible sigui més difícil d\'editar com a objectes PDF separats.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Rasteritzeu les pàgines només si ja no us cal poder seleccionar el text.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Utilitzeu Print PDF quan necessiteu una mida de pàgina personalitzada, una orientació, marges o diverses pàgines per full.</string>
     <string name="help_tip_ocr_preprocessing_title">Prepareu imatges per OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Utilitzeu retall, rotació, contrast, reducció de soroll i escala abans de demanar a OCR que llegeixi el text</string>
@@ -6226,9 +6226,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Seleccioneu el PDF danyat i treballeu amb una còpia de l\'original.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Deseu el resultat reconstruït si el document es pot processar.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Obriu-lo i inspeccioneu totes les pàgines importants. Un fitxer escrit amb èxit no és una prova que tots els objectes originals hagin sobreviscut.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten representa cada pàgina PDF i crea un nou PDF basat en imatges. Això estabilitza la seva aparença visible, però el text seleccionable, els objectes editables i els elements interactius no es conserven com a tals.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Per poder continuar seleccionant el text, aplaneu només els camps de formulari o les anotacions. La rasterització converteix cada pàgina en una imatge.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Conserveu el PDF original si necessiteu text, formularis o contingut editable més tard.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Ajusta la qualitat: un valor més alt augmenta la resolució de renderització i pot produir fitxers més grans.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Per a pàgines rasteritzades, una qualitat més alta augmenta la resolució i la mida del fitxer.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Deseu la còpia aplanada i amplieu el text i les línies petits. Utilitzeu l\'OCR de PDF cercable per separat si cal una nova capa de text.</string>
     <string name="help_tip_pdf_split_zip_description">PDF to ZIP divideix pàgines successives en fitxers PDF i empaqueta els resultats en un sol arxiu. L\'interval és el nombre de pàgines de cada part, no una configuració d\'exportació d\'imatges.</string>
     <string name="help_tip_pdf_split_zip_step_1">Obriu el PDF i trieu l\'interval. Utilitzeu 1 per a un PDF per pàgina.</string>
@@ -6238,10 +6238,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Trieu l\'arxiu i introduïu la seva contrasenya si cal. Estableix la mida de la pàgina o mantén Auto.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Activeu Dividir pàgines amples per a desplegaments de dues pàgines i trieu lectura d\'esquerra a dreta o de dreta a esquerra.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Utilitzeu l\'ordre invers de les pàgines o Omet la portada només quan sigui adequat per a aquest arxiu. Deseu i comproveu les primeres pàgines i una difusió dividida.</string>
-    <string name="help_tip_pdf_print_layout_description">Print PDF crea un disseny nou amb una o més pàgines d\'origen a cada full. Representa les pàgines com a imatges, de manera que la qualitat de sortida afecta tant la llegibilitat com la mida del fitxer.</string>
+    <string name="help_tip_pdf_print_layout_description">Col·loqueu diverses pàgines en un full o ordeneu-les per fer un llibret plegat.</string>
     <string name="help_tip_pdf_print_layout_step_1">Trieu pàgines per full, mida del paper i orientació. Més pàgines per full fan que cada pàgina sigui més petita.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Establiu els marges i la qualitat i, a continuació, inspeccioneu el text petit a la vista prèvia.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Deseu o compartiu el PDF preparat i comproveu-lo abans d\'imprimir. Conserveu l\'original si cal un text seleccionable.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Establiu els marges i comproveu que el text petit sigui llegible.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Deseu, compartiu o imprimiu el document acabat.</string>
     <string name="help_tip_pdf_preview_search_description">La vista prèvia us permet inspeccionar un PDF abans de triar una operació. La cerca de text depèn d\'una capa de text; una pàgina que només és una exploració pot semblar llegible però no té res a cercar.</string>
     <string name="help_tip_pdf_preview_search_step_1">Obriu el PDF i inspeccioneu l\'orientació de la pàgina, els marges i els detalls detallats.</string>
     <string name="help_tip_pdf_preview_search_step_2">Utilitzeu el camp de cerca per als documents que continguin text. Comproveu l\'ortografia si no es troba cap resultat.</string>
@@ -11197,4 +11197,15 @@
     <string name="app_icon_teddy_bear">Osset de peluix</string>
     <string name="app_icon_ballet">Ballet</string>
     <string name="app_icon_picnic">Pícnic</string>
+    <string name="pdf_max_image_dpi">Resolució màxima d\'imatge (DPI)</string>
+    <string name="pdf_include_annotations">Inclou anotacions</string>
+    <string name="pdf_booklet">Llibret</string>
+    <string name="pdf_rasterize_pages">Rasteritza les pàgines</string>
+    <string name="pdf_forms_and_annotations">Formularis i anotacions</string>
+    <string name="pdf_system_print">Imprimeix</string>
+    <string name="pdf_booklet_sub">Organitzeu les pàgines per imprimir-les a doble cara i plegar-les per la meitat</string>
+    <string name="pdf_rasterize_pages_sub">Convertiu cada pàgina en una imatge. El text ja no es podrà seleccionar</string>
+    <string name="pdf_lossless_sub">Reduïu la mida del PDF sense tornar a comprimir les imatges</string>
+    <string name="pdf_include_annotations_sub">Mostreu el text ressaltat, els comentaris i altres anotacions a les imatges exportades</string>
+    <string name="pdf_system_print_sub">Obriu el diàleg d\'impressió del sistema per triar una impressora i revisar la disposició de les pàgines</string>
 </resources>

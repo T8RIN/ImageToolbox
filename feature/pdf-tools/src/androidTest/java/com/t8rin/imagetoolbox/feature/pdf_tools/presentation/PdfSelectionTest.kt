@@ -17,7 +17,9 @@
 
 package com.t8rin.imagetoolbox.feature.pdf_tools.presentation
 
+import android.graphics.Bitmap
 import android.net.Uri
+import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
 import androidx.test.platform.app.InstrumentationRegistry
 import com.arkivanov.decompose.DefaultComponentContext
@@ -25,25 +27,44 @@ import com.arkivanov.essenty.lifecycle.Lifecycle
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.lifecycle.destroy
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
+import com.t8rin.imagetoolbox.core.domain.image.ImageCompressor
+import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
+import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
 import com.t8rin.imagetoolbox.core.domain.image.ShareProvider
+import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
+import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
+import com.t8rin.imagetoolbox.core.domain.model.MimeType
+import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.io.Writeable
+import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
+import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
+import com.t8rin.imagetoolbox.core.domain.saving.model.SaveTarget
 import com.t8rin.imagetoolbox.core.utils.initAppContext
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.ExtractPagesAction
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCheckResult
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfCompareParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfExtractPagesParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageRenderMode
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PrintPdfParams
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.compare.screenLogic.ComparePdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.compress.screenLogic.CompressPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.extract_images.screenLogic.ExtractImagesPdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.extract_pages.screenLogic.ExtractPagesPdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.merge.screenLogic.MergePdfToolComponent
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.ocr.screenLogic.OCRPdfToolComponent
+import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.print.screenLogic.PrintPdfToolComponent
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.lang.reflect.Proxy
 
@@ -66,7 +87,12 @@ class PdfSelectionTest {
             } else PdfCheckResult.Protected.NeedsPassword
         }
 
-        override suspend fun compressPdf(uri: String, quality: Float): String = "$uri-compressed"
+        override suspend fun compressPdf(
+            uri: String,
+            quality: Float,
+            maxDpi: Int,
+            lossless: Boolean
+        ): String = "$uri-compressed"
 
         override suspend fun mergePdfs(uris: List<String>): String {
             mergedInputs = uris
@@ -223,6 +249,229 @@ class PdfSelectionTest {
             lifecycle.destroy()
         }
     }
+
+    @Test
+    fun printingABatchKeepsOnlyTheMergedPdfUntilTheDialogCloses() = runBlocking(Dispatchers.Main) {
+        val inputs = listOf(plain, "file:///second.pdf".toUri())
+        val component = PrintPdfToolComponent(
+            initialUris = inputs,
+            componentContext = DefaultComponentContext(lifecycle),
+            onGoBack = {},
+            onNavigate = {},
+            pdfManager = object : PdfManager by manager {
+                override suspend fun checkPdf(
+                    uri: String,
+                    password: String?
+                ) = PdfCheckResult.Open(5)
+
+                override fun createTempName(
+                    key: String,
+                    uri: String?
+                ) = "$key.pdf"
+
+                override suspend fun printPdf(
+                    uri: String,
+                    params: PrintPdfParams
+                ): String = "$uri-printed"
+            },
+            shareProvider = unused(),
+            fileController = unused(),
+            dispatchersHolder = object : DispatchersHolder by unused<DispatchersHolder>() {
+                override val uiDispatcher = Dispatchers.Main
+            }
+        )
+        try {
+            await { component.canProcess }
+            component.updateParams(PrintPdfParams(booklet = true))
+            val finish = CompletableDeferred<() -> Unit>()
+            component.prepareForPrinting { uri, name, pageCount, onFinish ->
+                assertEquals("file:///merged.pdf", uri)
+                assertEquals("printed.pdf", name)
+                assertEquals(8, pageCount)
+                finish.complete(onFinish)
+            }
+            await { finish.isCompleted && cleared.size == 2 }
+            assertEquals(inputs.map { "$it-printed" }, mergedInputs)
+            assertEquals(mergedInputs, cleared)
+            finish.await().invoke()
+            assertEquals(mergedInputs + "file:///merged.pdf", cleared)
+        } finally {
+            lifecycle.destroy()
+        }
+    }
+
+    @Test
+    fun exportedPagesNeverOverwriteThePdfOrInheritItsFormat() = runBlocking(Dispatchers.Main) {
+        InstrumentationRegistry.getInstrumentation().targetContext.initAppContext()
+        val bitmap = createBitmap(16, 8)
+        val encoded = mutableListOf<ImageInfo>()
+        val saved = mutableListOf<Pair<SaveTarget, Boolean>>()
+        val shared = mutableListOf<ImageInfo>()
+        val component = ExtractPagesPdfToolComponent(
+            initialUri = plain,
+            componentContext = DefaultComponentContext(lifecycle),
+            onGoBack = {},
+            onNavigate = {},
+            pdfManager = object : PdfManager by manager {
+                override fun setMasterPassword(password: String?) = Unit
+
+                override suspend fun checkPdf(uri: String) = PdfCheckResult.Open(2)
+
+                override fun extractPages(
+                    uri: String,
+                    params: PdfExtractPagesParams
+                ) = flowOf(
+                    ExtractPagesAction.PagesCount(2),
+                    ExtractPagesAction.Progress(0, bitmap),
+                    ExtractPagesAction.Progress(1, bitmap)
+                )
+            },
+            imageGetter = object : ImageGetter<Bitmap> by unused<ImageGetter<Bitmap>>() {
+                override suspend fun getImage(
+                    data: Any,
+                    originalSize: Boolean
+                ) = data as Bitmap
+            },
+            imageCompressor = object :
+                ImageCompressor<Bitmap> by unused<ImageCompressor<Bitmap>>() {
+                override suspend fun compressAndTransform(
+                    image: Bitmap,
+                    imageInfo: ImageInfo,
+                    onImageReadyToCompressInterceptor: suspend (Bitmap) -> Bitmap,
+                    applyImageTransformations: Boolean
+                ): ByteArray {
+                    encoded += imageInfo
+                    return byteArrayOf(1)
+                }
+            },
+            fileController = object : FileController by unused<FileController>() {
+                override suspend fun save(
+                    saveTarget: SaveTarget,
+                    keepOriginalMetadata: Boolean,
+                    oneTimeSaveLocationUri: String?,
+                    allowOverwrite: Boolean,
+                    replaceExif: Boolean
+                ): SaveResult {
+                    saved += saveTarget to allowOverwrite
+                    return if (saved.size == 2) SaveResult.Error.MissingPermissions
+                    else SaveResult.Success(savingPath = "Pictures")
+                }
+            },
+            shareProvider = object :
+                ImageShareProvider<Bitmap> by unused<ImageShareProvider<Bitmap>>() {
+                override suspend fun cacheImage(
+                    image: Bitmap,
+                    imageInfo: ImageInfo,
+                    filename: String?
+                ): String? {
+                    shared += imageInfo
+                    return if (shared.size == 2) null else "file:///page${shared.size}.png"
+                }
+            },
+            dispatchersHolder = unused()
+        )
+        try {
+            component.updateMode(PdfPageRenderMode.Transparent)
+            component.save(null)
+            await { saved.size == 2 && !component.isSaving }
+            assertTrue(component.haveChanges)
+            saved.forEach { [target, overwrite] ->
+                assertFalse(overwrite)
+                assertEquals("", target.originalUri)
+                assertEquals(ImageFormat.Png.Lossless, (target as ImageSaveTarget).imageFormat)
+            }
+
+            val failed = component.prepareOutput()
+            await { failed.isCompleted && !component.isSaving }
+            assertTrue(failed.isCancelled)
+            assertTrue(component.haveChanges)
+            val output = withTimeout(5_000) { component.prepareOutput().await() }
+            await { !component.isSaving }
+            assertFalse(component.haveChanges)
+            assertEquals(listOf("page3.png", "page4.png"), output.map { it.lastPathSegment })
+            assertEquals(2, encoded.size)
+            (encoded + shared).forEach {
+                assertNull(it.originalUri)
+                assertEquals(ImageFormat.Png.Lossless, it.imageFormat)
+            }
+        } finally {
+            bitmap.recycle()
+            lifecycle.destroy()
+        }
+    }
+
+    @Test
+    fun extractedArchivesFollowSelectionOrderAndSaveWithOriginalNames() =
+        runBlocking(Dispatchers.Main) {
+            InstrumentationRegistry.getInstrumentation().targetContext.initAppContext()
+            val locked = "file:///scan.01.pdf".toUri()
+            val extracted = mutableListOf<String>()
+            val transfers = mutableListOf<Pair<String, String>>()
+            val component = ExtractImagesPdfToolComponent(
+                initialUris = null,
+                componentContext = DefaultComponentContext(lifecycle),
+                onGoBack = {},
+                onNavigate = {},
+                pdfManager = object : PdfManager by manager {
+                    override suspend fun extractImagesFromPdf(uri: String): String {
+                        extracted += uri
+                        return "file:///cache/${uri.toUri().lastPathSegment}.zip"
+                    }
+                },
+                shareProvider = unused(),
+                fileController = object : FileController by unused<FileController>() {
+                    override suspend fun transferBytes(
+                        fromUri: String,
+                        toUri: String
+                    ): SaveResult {
+                        transfers += fromUri to toUri
+                        return SaveResult.Success(savingPath = toUri)
+                    }
+                },
+                dispatchersHolder = unused()
+            )
+            try {
+                component.setUris(listOf(locked, plain, locked))
+                await { component.passwordUri == locked }
+                component.setPassword("scan.01.pdf")
+                await { component.canProcess }
+                assertEquals(MimeType.Zip, component.mimeType)
+                assertEquals(listOf(locked, plain), component.uris)
+                component.selectUri(plain)
+                assertEquals("plain_extracted.zip", component.createTargetFilename())
+
+                val output = withTimeout(5_000) { component.prepareOutput().await() }
+                await { !component.isSaving }
+                assertEquals(listOf("$locked-unlocked", plain.toString()), extracted)
+                assertEquals(
+                    listOf("scan.01.pdf-unlocked.zip", "plain.pdf.zip"),
+                    output.map { it.lastPathSegment }
+                )
+                assertEquals(2, component.done)
+                assertTrue(cleared.isEmpty())
+
+                component.uris.forEachIndexed { index, uri ->
+                    component.setUris(listOf(uri))
+                    await { component.canProcess }
+                    val name = component.createTargetFilename()
+                    component.saveTo("file:///saved/$name".toUri())
+                    await { transfers.size == index + 1 && !component.isSaving }
+                }
+                assertEquals(
+                    output.map(Uri::toString),
+                    cleared.filter { it?.endsWith(".zip") == true }
+                )
+                assertEquals(
+                    listOf(
+                        output.first().toString() to "file:///saved/scan.01_extracted.zip",
+                        output.last().toString() to "file:///saved/plain_extracted.zip"
+                    ),
+                    transfers
+                )
+            } finally {
+                lifecycle.destroy()
+            }
+        }
 
     @Test
     fun sharingAfterOnePdfFailsSendsTheOtherAndReportsTheFailure() = runBlocking(Dispatchers.Main) {

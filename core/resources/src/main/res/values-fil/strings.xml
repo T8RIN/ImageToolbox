@@ -2159,7 +2159,7 @@
     <string name="crop_pdf">I-crop ang PDF</string>
     <string name="crop_pdf_sub">I-crop ang mga pahina ng dokumento sa anumang mga hangganan</string>
     <string name="flatten_pdf">I-flatte ang PDF</string>
-    <string name="flatten_pdf_sub">Gawing hindi nababago ang PDF sa pamamagitan ng pag-raster ng mga pahina ng dokumento</string>
+    <string name="flatten_pdf_sub">I-flatten ang mga field ng form at mga anotasyon o i-rasterize ang mga buong pahina</string>
     <string name="camera_failed_to_open">Hindi masimulan ang camera. Pakisuri ang mga pahintulot at tiyaking hindi ito ginagamit ng ibang app.</string>
     <string name="extract_images">I-extract ang mga Larawan</string>
     <string name="extract_images_sub">I-extract ang mga larawang naka-embed sa mga PDF sa orihinal na resolution ng mga ito</string>
@@ -2700,7 +2700,7 @@
     <string name="help_tip_pdf_annotations_page_title">Kontrolin kung ano ang nananatiling nakikita</string>
     <string name="help_tip_pdf_annotations_description">Ang mga anotasyon ay maaaring mga komento, mga highlight, mga guhit, mga marka ng form, o iba pang mga karagdagang PDF na bagay. Ang ilang mga manonood ay nagpapakita ng mga ito nang iba, kaya ang pag-alis o pag-flatte sa mga ito ay maaaring gawing mas predictable ang mga nakabahaging dokumento.</string>
     <string name="help_tip_pdf_annotations_step_1">Alisin ang mga anotasyon kapag ang mga komento, highlight, o marka ng pagsusuri ay hindi dapat isama sa nakabahaging kopya.</string>
-    <string name="help_tip_pdf_annotations_step_2">I-flatte kapag ang mga nakikitang marka ay dapat manatili sa page ngunit hindi na kumikilos tulad ng mga nae-edit na anotasyon.</string>
+    <string name="help_tip_pdf_annotations_step_2">I-flatten ang mga anotasyon upang panatilihing nakikita ang mga marka nang hindi ginagawang larawan ang pahina.</string>
     <string name="help_tip_pdf_annotations_step_3">Panatilihin ang isang orihinal na kopya dahil ang pag-alis o pag-flatte ng mga anotasyon ay maaaring mahirap ibalik.</string>
     <string name="help_tip_ocr_title">Kilalanin ang teksto</string>
     <string name="help_tip_ocr_subtitle">I-extract ang text mula sa mga larawang may mga napiling OCR engine at wika</string>
@@ -3138,9 +3138,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Metadata, pag-flatte, at output ng pag-print</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">I-edit ang mga katangian ng dokumento, i-rasterize ang mga page, o ihanda ang mga custom na layout ng pag-print nang sinasadya</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Piliin ang aksyong panghuling dokumento</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">Ang PDF metadata, pag-flatte, at paghahanda sa pag-print ay malulutas ang iba\'t ibang mga problema sa huling yugto. Kinokontrol ng metadata ang mga katangian ng dokumento, ang Flatten PDF ay nagra-raster ng mga pahina sa hindi gaanong nae-edit na output, at ang Print PDF ay naghahanda ng bagong layout na may mga kontrol sa laki, oryentasyon, margin, at page-per-sheet.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">I-edit ang mga katangian ng dokumento, i-flatten ang mga form at anotasyon, o ayusin ang mga pahina para sa pag-print.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Gumamit ng Metadata kapag ang may-akda, pamagat, mga keyword, producer, o paglilinis ng privacy ay mahalaga.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Gumamit ng Flatten PDF kapag ang nakikitang nilalaman ng pahina ay dapat na maging mas mahirap i-edit bilang hiwalay na mga PDF object.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">I-rasterize lang ang mga pahina kung hindi mo na kailangang pumili ng teksto.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Gamitin ang Print PDF kapag kailangan mo ng custom na laki ng page, oryentasyon, margin, o maramihang page sa bawat sheet.</string>
     <string name="help_tip_ocr_preprocessing_title">Maghanda ng mga larawan para sa OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Gumamit ng crop, rotation, contrast, denoise, at scale bago hilingin sa OCR na basahin ang text</string>
@@ -6235,9 +6235,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Piliin ang nasirang PDF at magtrabaho kasama ang isang kopya ng orihinal.</string>
     <string name="help_tip_pdf_repair_structure_step_2">I-save ang muling itinayong resulta kung maproseso ang dokumento.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Buksan ito at suriin ang lahat ng mahahalagang pahina. Ang isang matagumpay na naisulat na file ay hindi patunay na ang bawat orihinal na bagay ay nakaligtas.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Nire-render ng Flatten ang bawat PDF page at bumubuo ng bagong PDF na nakabatay sa imahe. Pinapatatag nito ang nakikitang anyo nito, ngunit hindi pinapanatili ang mapipiling teksto, mga nae-edit na bagay at mga interactive na elemento.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Para mapili pa rin ang teksto, i-flatten lang ang mga field ng form o mga anotasyon. Ginagawang larawan ng pag-rasterize ang bawat pahina.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Panatilihin ang orihinal na PDF kung kailangan mo ng mahahanap na teksto, mga form o nae-edit na nilalaman sa ibang pagkakataon.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Isaayos ang kalidad: pinapataas ng mas mataas na halaga ang resolution ng pag-render at maaaring makagawa ng mas malalaking file.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Kapag nag-rasterize ng mga pahina, tumataas ang resolution at lumalaki ang file kapag mas mataas ang kalidad.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">I-save ang naka-flatten na kopya at mag-zoom in sa maliit na teksto at mga linya. Gumamit ng nahahanap-PDF OCR nang hiwalay kung kinakailangan ang isang bagong layer ng teksto.</string>
     <string name="help_tip_pdf_split_zip_description">Hinahati ng PDF hanggang ZIP ang mga sunud-sunod na pahina sa mga PDF file at i-pack ang mga resulta sa isang archive. Ang pagitan ay ang bilang ng mga pahina sa bawat bahagi, hindi isang setting ng pag-export ng larawan.</string>
     <string name="help_tip_pdf_split_zip_step_1">Buksan ang PDF at piliin ang pagitan. Gumamit ng 1 para sa isang PDF bawat pahina.</string>
@@ -6247,10 +6247,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Piliin ang archive at ilagay ang password nito kung kinakailangan. Itakda ang laki ng page o panatilihin ang Auto.</string>
     <string name="help_tip_pdf_comic_archive_step_2">I-enable ang Split wide page para sa dalawang-page na spread at piliin ang left-to-right o right-to-left reading.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Gamitin ang Reverse page order o Laktawan ang cover kapag naaangkop lang sa archive na ito. I-save at suriin ang mga unang pahina at isang split spread.</string>
-    <string name="help_tip_pdf_print_layout_description">Ang Print PDF ay bubuo ng bagong layout na may isa o higit pang source page sa bawat sheet. Nagre-render ito ng mga pahina bilang mga imahe, kaya ang kalidad ng output ay nakakaapekto sa parehong pagiging madaling mabasa at laki ng file.</string>
+    <string name="help_tip_pdf_print_layout_description">Maglagay ng ilang pahina sa isang papel o ayusin ang mga ito para sa isang ititiklop na buklet.</string>
     <string name="help_tip_pdf_print_layout_step_1">Pumili ng mga pahina sa bawat sheet, laki ng papel at oryentasyon. Ang mas maraming pahina sa bawat sheet ay nagpapaliit sa bawat pahina.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Magtakda ng mga margin at kalidad, pagkatapos ay suriin ang maliit na text sa preview.</string>
-    <string name="help_tip_pdf_print_layout_step_3">I-save o ibahagi ang inihandang PDF at suriin ito bago i-print. Panatilihin ang orihinal kung kailangan ang mapipiling text.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Itakda ang mga margin at tiyaking nababasa ang maliliit na letra.</string>
+    <string name="help_tip_pdf_print_layout_step_3">I-save, ibahagi o i-print ang natapos na dokumento.</string>
     <string name="help_tip_pdf_preview_search_description">Hinahayaan ka ng Preview na suriin ang isang PDF bago pumili ng isang operasyon. Ang paghahanap ng teksto ay nakasalalay sa isang layer ng teksto; ang isang pahina na isang pag-scan lamang ay maaaring mukhang nababasa ngunit walang hahanapin.</string>
     <string name="help_tip_pdf_preview_search_step_1">Buksan ang PDF at suriin ang oryentasyon ng pahina, mga margin at pinong detalye.</string>
     <string name="help_tip_pdf_preview_search_step_2">Gamitin ang field ng paghahanap para sa mga dokumentong naglalaman ng text. Suriin ang spelling kung walang nakitang resulta.</string>
@@ -11198,4 +11198,15 @@
     <string name="app_icon_teddy_bear">Osong laruan</string>
     <string name="app_icon_ballet">Ballet</string>
     <string name="app_icon_picnic">Piknik</string>
+    <string name="pdf_max_image_dpi">Pinakamataas na resolution ng larawan (DPI)</string>
+    <string name="pdf_include_annotations">Isama ang mga anotasyon</string>
+    <string name="pdf_booklet">Buklet</string>
+    <string name="pdf_rasterize_pages">I-rasterize ang mga pahina</string>
+    <string name="pdf_forms_and_annotations">Mga form at anotasyon</string>
+    <string name="pdf_system_print">I-print</string>
+    <string name="pdf_booklet_sub">Ayusin ang mga pahina para sa pag-print sa magkabilang panig at pagtupi sa gitna</string>
+    <string name="pdf_rasterize_pages_sub">Gawing larawan ang bawat pahina. Hindi na mapipili ang teksto</string>
+    <string name="pdf_lossless_sub">Bawasan ang laki ng PDF nang hindi muling kino-compress ang mga larawan</string>
+    <string name="pdf_include_annotations_sub">Ipakita ang mga highlight, komento at iba pang anotasyon sa mga na-export na larawan</string>
+    <string name="pdf_system_print_sub">Buksan ang dialog ng pag-print ng system para pumili ng printer at suriin ang layout</string>
 </resources>

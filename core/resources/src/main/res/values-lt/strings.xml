@@ -2159,7 +2159,7 @@
     <string name="crop_pdf">Apkarpyti PDF</string>
     <string name="crop_pdf_sub">Apkarpykite dokumento puslapius iki bet kokių ribų</string>
     <string name="flatten_pdf">Išlyginti PDF</string>
-    <string name="flatten_pdf_sub">Padarykite PDF nekeičiamą rastruodami dokumento puslapius</string>
+    <string name="flatten_pdf_sub">Išlyginkite formos laukus ir anotacijas arba rastruokite ištisus puslapius</string>
     <string name="camera_failed_to_open">Nepavyko paleisti fotoaparato. Patikrinkite leidimus ir įsitikinkite, kad jo nenaudoja kita programa.</string>
     <string name="extract_images">Ištraukite vaizdus</string>
     <string name="extract_images_sub">Ištraukite į PDF failus įterptus vaizdus pradine raiška</string>
@@ -2701,7 +2701,7 @@
     <string name="help_tip_pdf_annotations_page_title">Valdykite, kas lieka matoma</string>
     <string name="help_tip_pdf_annotations_description">Komentarai gali būti komentarai, paryškinimai, brėžiniai, formų ženklai ar kiti papildomi PDF objektai. Kai kurie žiūrovai juos rodo skirtingai, todėl juos pašalinus arba išlyginus bendrinamus dokumentus gali būti lengviau nuspėjami.</string>
     <string name="help_tip_pdf_annotations_step_1">Pašalinkite komentarus, kai komentarai, paryškinimai ar peržiūros ženklai neturėtų būti įtraukti į bendrinamą kopiją.</string>
-    <string name="help_tip_pdf_annotations_step_2">Išlyginkite, kai matomi ženklai turėtų likti puslapyje, bet nebeveikti kaip redaguojami komentarai.</string>
+    <string name="help_tip_pdf_annotations_step_2">Išlyginkite anotacijas, kad žymės liktų matomos nepaverčiant puslapio vaizdu.</string>
     <string name="help_tip_pdf_annotations_step_3">Išsaugokite originalų kopiją, nes panaikinus arba išlyginus komentarus gali būti sunku atšaukti.</string>
     <string name="help_tip_ocr_title">Atpažinti tekstą</string>
     <string name="help_tip_ocr_subtitle">Ištraukite tekstą iš vaizdų naudodami pasirenkamus OCR variklius ir kalbas</string>
@@ -3139,9 +3139,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Metaduomenys, išlyginimas ir spausdinimo išvestis</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Sąmoningai redaguokite dokumento ypatybes, rastruokite puslapius arba paruoškite pasirinktinius spausdinimo maketus</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Pasirinkite veiksmą su galutiniu dokumentu</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">PDF metaduomenys, išlyginimas ir spausdinimo paruošimas išsprendžia įvairias galutinio etapo problemas. Metaduomenys valdo dokumento ypatybes, „Flatten PDF“ rastrizuoja puslapius į mažiau redaguojamą išvestį, o „Print PDF“ parengia naują maketą su puslapio dydžio, orientacijos, paraštės ir puslapių lape valdikliais.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Redaguokite dokumento ypatybes, išlyginkite formas ir anotacijas arba išdėstykite puslapius spausdinimui.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Naudokite metaduomenis, kai svarbu autorius, pavadinimas, raktiniai žodžiai, gamintojas ar privatumo išvalymas.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Naudokite išlygintą PDF, kai matomą puslapio turinį turėtų būti sunkiau redaguoti kaip atskirus PDF objektus.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Rastruokite puslapius tik tada, kai nebereikia galimybės pažymėti teksto.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Naudokite Print PDF, kai reikia pasirinktinio puslapio dydžio, orientacijos, paraščių arba kelių puslapių viename lape.</string>
     <string name="help_tip_ocr_preprocessing_title">Paruoškite vaizdus OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Prieš prašydami OCR skaityti tekstą, naudokite apkarpymą, pasukimą, kontrastą, triukšmą ir mastelį</string>
@@ -6229,9 +6229,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Pasirinkite sugadintą PDF failą ir dirbkite su originalo kopija.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Išsaugokite atkurtą rezultatą, jei dokumentą galima apdoroti.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Atidarykite jį ir patikrinkite visus svarbius puslapius. Sėkmingai parašytas failas nėra įrodymas, kad kiekvienas originalus objektas išliko.</string>
-    <string name="help_tip_pdf_flatten_pages_description">„Flatten“ atvaizduoja kiekvieną PDF puslapį ir sukuria naują PDF formatu. Tai stabilizuoja matomą išvaizdą, tačiau pasirenkamas tekstas, redaguojami objektai ir interaktyvūs elementai neišsaugomi.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Jei norite ir toliau žymėti tekstą, išlyginkite tik formos laukus arba anotacijas. Rastruojant kiekvienas puslapis paverčiamas vaizdu.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Išsaugokite originalų PDF, jei vėliau prireiks ieškomo teksto, formų ar redaguojamo turinio.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Koreguokite kokybę: didesnė vertė padidina atvaizdavimo skyrą ir gali sukurti didesnius failus.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Rastruojant puslapius, geresnė kokybė padidina raišką ir failo dydį.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Išsaugokite išlygintą kopiją ir priartinkite mažą tekstą bei eilutes. Jei reikia naujo teksto sluoksnio, naudokite ieškomą PDF OCR atskirai.</string>
     <string name="help_tip_pdf_split_zip_description">PDF į ZIP padalija nuoseklius puslapius į PDF failus ir supakuoja rezultatus į vieną archyvą. Intervalas yra kiekvienos dalies puslapių skaičius, o ne vaizdo eksporto nustatymas.</string>
     <string name="help_tip_pdf_split_zip_step_1">Atidarykite PDF ir pasirinkite intervalą. Viename puslapyje naudokite 1 vienam PDF formatui.</string>
@@ -6241,10 +6241,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Pasirinkite archyvą ir, jei reikia, įveskite jo slaptažodį. Nustatykite puslapio dydį arba palikite Automatinį.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Įgalinkite perskaidytus plačius puslapius, kad išskleistumėte du puslapius, ir pasirinkite skaitymą iš kairės į dešinę arba iš dešinės į kairę.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Naudokite Atvirkščia puslapių tvarka arba Praleisti viršelį tik tada, kai tinka šiam archyvui. Išsaugokite ir patikrinkite pirmuosius puslapius ir padalintą sklaidą.</string>
-    <string name="help_tip_pdf_print_layout_description">Spausdinti PDF sukuria naują maketą su vienu ar daugiau šaltinio puslapių kiekviename lape. Puslapiai pateikiami kaip vaizdai, todėl išvesties kokybė turi įtakos ir skaitomumui, ir failo dydžiui.</string>
+    <string name="help_tip_pdf_print_layout_description">Viename lape išdėstykite kelis puslapius arba paruoškite juos lankstomai knygelei spausdinti.</string>
     <string name="help_tip_pdf_print_layout_step_1">Pasirinkite puslapius lape, popieriaus dydį ir orientaciją. Daugiau puslapių lape kiekvienas puslapis tampa mažesnis.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Nustatykite paraštes ir kokybę, tada peržiūrėkite mažą tekstą peržiūroje.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Išsaugokite arba bendrinkite paruoštą PDF ir patikrinkite jį prieš spausdindami. Išsaugokite originalą, jei reikia pasirinktino teksto.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Nustatykite paraštes ir patikrinkite, ar mažas tekstas yra įskaitomas.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Išsaugokite paruoštą dokumentą, bendrinkite jį arba spausdinkite.</string>
     <string name="help_tip_pdf_preview_search_description">Peržiūra leidžia patikrinti PDF prieš pasirenkant operaciją. Teksto paieška priklauso nuo teksto sluoksnio; puslapis, kuris yra tik nuskaitytas, gali atrodyti skaitomas, bet neturi ko ieškoti.</string>
     <string name="help_tip_pdf_preview_search_step_1">Atidarykite PDF ir patikrinkite puslapio orientaciją, paraštes ir smulkias detales.</string>
     <string name="help_tip_pdf_preview_search_step_2">Naudokite paieškos lauką dokumentams, kuriuose yra tekstas. Patikrinkite rašybą, jei rezultato nerasta.</string>
@@ -11198,4 +11198,15 @@
     <string name="app_icon_teddy_bear">Pliušinis meškiukas</string>
     <string name="app_icon_ballet">Baletas</string>
     <string name="app_icon_picnic">Piknikas</string>
+    <string name="pdf_max_image_dpi">Didžiausia vaizdo raiška (DPI)</string>
+    <string name="pdf_include_annotations">Įtraukti anotacijas</string>
+    <string name="pdf_booklet">Knygelė</string>
+    <string name="pdf_rasterize_pages">Rastruoti puslapius</string>
+    <string name="pdf_forms_and_annotations">Formos ir anotacijos</string>
+    <string name="pdf_system_print">Spausdinti</string>
+    <string name="pdf_booklet_sub">Išdėstykite puslapius dvipusiam spausdinimui ir perlenkimui per pusę</string>
+    <string name="pdf_rasterize_pages_sub">Konvertuokite kiekvieną puslapį į vaizdą. Teksto nebebus galima pažymėti</string>
+    <string name="pdf_lossless_sub">Sumažinkite PDF dydį nesuglaudindami vaizdų iš naujo</string>
+    <string name="pdf_include_annotations_sub">Eksportuotuose vaizduose rodykite paryškinimus, komentarus ir kitas anotacijas</string>
+    <string name="pdf_system_print_sub">Atidarykite sistemos spausdinimo langą, pasirinkite spausdintuvą ir patikrinkite maketą</string>
 </resources>

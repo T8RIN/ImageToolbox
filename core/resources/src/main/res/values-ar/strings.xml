@@ -2163,7 +2163,7 @@
     <string name="crop_pdf">قص ملف PDF</string>
     <string name="crop_pdf_sub">قص صفحات المستند إلى أي حدود</string>
     <string name="flatten_pdf">سطح PDF</string>
-    <string name="flatten_pdf_sub">اجعل ملف PDF غير قابل للتعديل عن طريق تنقيط صفحات المستند</string>
+    <string name="flatten_pdf_sub">ادمج حقول النماذج والشروح في محتوى الصفحات أو حوّل الصفحات بالكامل إلى صور</string>
     <string name="camera_failed_to_open">تعذر تشغيل الكاميرا. يُرجى التحقق من الأذونات والتأكد من عدم استخدامها بواسطة تطبيق آخر.</string>
     <string name="extract_images">استخرج صور</string>
     <string name="extract_images_sub">استخرج الصور المضمّنة في ملفات PDF بدقتها الأصلية</string>
@@ -2704,7 +2704,7 @@
     <string name="help_tip_pdf_annotations_page_title">السيطرة على ما يبقى مرئيا</string>
     <string name="help_tip_pdf_annotations_description">يمكن أن تكون التعليقات التوضيحية عبارة عن تعليقات أو تمييزات أو رسومات أو علامات نموذج أو كائنات PDF إضافية أخرى. يعرضها بعض المشاهدين بشكل مختلف، لذا فإن إزالتها أو تسويتها يمكن أن تجعل المستندات المشتركة أكثر قابلية للتنبؤ بها.</string>
     <string name="help_tip_pdf_annotations_step_1">قم بإزالة التعليقات التوضيحية عندما لا ينبغي تضمين التعليقات أو التمييزات أو علامات المراجعة في النسخة المشتركة.</string>
-    <string name="help_tip_pdf_annotations_step_2">التسوية عندما يجب أن تظل العلامات المرئية على الصفحة ولكنها لم تعد تتصرف مثل التعليقات التوضيحية القابلة للتحرير.</string>
+    <string name="help_tip_pdf_annotations_step_2">ادمج الشروح في محتوى الصفحة لتبقى العلامات ظاهرة دون تحويل الصفحة إلى صورة.</string>
     <string name="help_tip_pdf_annotations_step_3">احتفظ بنسخة أصلية لأن إزالة التعليقات التوضيحية أو تسويتها قد يكون من الصعب التراجع عنها.</string>
     <string name="help_tip_ocr_title">التعرف على النص</string>
     <string name="help_tip_ocr_subtitle">استخرج النص من الصور باستخدام محركات ولغات التعرف الضوئي على الحروف القابلة للتحديد</string>
@@ -3142,9 +3142,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">البيانات الوصفية، والتسطيح، ومخرجات الطباعة</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">قم بتحرير خصائص المستند أو تنقيط الصفحات أو إعداد تخطيطات طباعة مخصصة عن عمد</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">اختر إجراء المستند النهائي</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">تعمل بيانات تعريف PDF والتسوية وإعداد الطباعة على حل مشكلات المرحلة النهائية المختلفة. تتحكم البيانات التعريفية في خصائص المستند، ويعمل خيار Flatten PDF على تحويل الصفحات إلى مخرجات أقل قابلية للتحرير، ويعمل خيار Print PDF على إعداد تخطيط جديد مع حجم الصفحة، والاتجاه، والهامش، وعناصر التحكم لكل صفحة في الورقة.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">عدّل خصائص المستند أو ادمج النماذج والشروح في محتوى الصفحات أو رتّب الصفحات للطباعة.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">استخدم بيانات التعريف عندما يكون المؤلف أو العنوان أو الكلمات الرئيسية أو المنتج أو تنظيف الخصوصية أمرًا مهمًا.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">استخدم Flatten PDF عندما يصبح من الصعب تحرير محتوى الصفحة المرئي ككائنات PDF منفصلة.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">لا تحوّل الصفحات إلى صور إلا إذا لم تعد بحاجة إلى تحديد النص.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">استخدم طباعة PDF عندما تحتاج إلى حجم صفحة مخصّص أو اتجاه أو هوامش أو صفحات متعدّدة لكل ورقة.</string>
     <string name="help_tip_ocr_preprocessing_title">تحضير الصور للتعرف الضوئي على الحروف</string>
     <string name="help_tip_ocr_preprocessing_subtitle">استخدم الاقتصاص والتدوير والتباين وتقليل التشويش وتغيير الحجم قبل أن تطلب التعرف الضوئي على الحروف لقراءة النص</string>
@@ -6231,9 +6231,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">حدد ملف PDF التالف واعمل مع نسخة من النسخة الأصلية.</string>
     <string name="help_tip_pdf_repair_structure_step_2">احفظ النتيجة المعاد بناؤها إذا كان من الممكن معالجة المستند.</string>
     <string name="help_tip_pdf_repair_structure_step_3">افتحه وتفحص جميع الصفحات المهمة. إن الملف المكتوب بنجاح ليس دليلاً على بقاء كل كائن أصلي.</string>
-    <string name="help_tip_pdf_flatten_pages_description">يقوم الخيار Flatten بعرض كل صفحة PDF وإنشاء ملف PDF جديد قائم على الصور. يؤدي هذا إلى استقرار مظهره المرئي، ولكن لا يتم الاحتفاظ بالنص القابل للتحديد والكائنات القابلة للتحرير والعناصر التفاعلية على هذا النحو.</string>
+    <string name="help_tip_pdf_flatten_pages_description">لإبقاء النص قابلاً للتحديد، ادمج حقول النماذج أو الشروح فقط في محتوى الصفحة. يحوّل التنقيط كل صفحة إلى صورة.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">احتفظ بملف PDF الأصلي إذا كنت بحاجة إلى نص أو نماذج أو محتوى قابل للتحرير يمكن البحث فيه لاحقًا.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">ضبط الجودة: القيمة الأعلى تزيد من دقة العرض ويمكن أن تنتج ملفات أكبر.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">بالنسبة للصفحات النقطية، تؤدي الجودة الأعلى إلى زيادة الدقة وحجم الملف.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">احفظ النسخة المسطحة وقم بتكبير النص والسطور الصغيرة. استخدم تقنية التعرف الضوئي على الحروف لملفات PDF القابلة للبحث بشكل منفصل إذا كانت هناك حاجة إلى طبقة نص جديدة.</string>
     <string name="help_tip_pdf_split_zip_description">يقوم PDF to ZIP بتقسيم الصفحات المتعاقبة إلى ملفات PDF وحزم النتائج في أرشيف واحد. الفاصل الزمني هو عدد الصفحات في كل جزء، وليس إعداد تصدير الصورة.</string>
     <string name="help_tip_pdf_split_zip_step_1">افتح ملف PDF واختر الفاصل الزمني. استخدم 1 لملف PDF واحد لكل صفحة.</string>
@@ -6243,10 +6243,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">اختر الأرشيف وأدخل كلمة المرور الخاصة به إذا لزم الأمر. اضبط حجم الصفحة أو احتفظ تلقائيًا.</string>
     <string name="help_tip_pdf_comic_archive_step_2">قم بتمكين تقسيم الصفحات العريضة لصفحتين واختر القراءة من اليسار إلى اليمين أو من اليمين إلى اليسار.</string>
     <string name="help_tip_pdf_comic_archive_step_3">استخدم ترتيب الصفحات العكسي أو تخطي الغلاف فقط عندما يكون ذلك مناسبًا لهذا الأرشيف. احفظ وتحقق من الصفحات الأولى وانتشار الانقسام.</string>
-    <string name="help_tip_pdf_print_layout_description">تقوم ميزة Print PDF بإنشاء تخطيط جديد يحتوي على صفحة مصدر واحدة أو أكثر في كل ورقة. فهو يعرض الصفحات كصور، وبالتالي تؤثر جودة الإخراج على سهولة القراءة وحجم الملف.</string>
+    <string name="help_tip_pdf_print_layout_description">ضع عدة صفحات على ورقة واحدة أو رتّبها لطباعة كتيّب مطوي.</string>
     <string name="help_tip_pdf_print_layout_step_1">اختر الصفحات لكل ورقة وحجم الورق واتجاهه. المزيد من الصفحات في كل ورقة يجعل كل صفحة أصغر.</string>
-    <string name="help_tip_pdf_print_layout_step_2">قم بتعيين الهوامش والجودة، ثم افحص النص الصغير في المعاينة.</string>
-    <string name="help_tip_pdf_print_layout_step_3">احفظ أو شارك ملف PDF المُجهز وتحقق منه قبل الطباعة. احتفظ بالأصل إذا كانت هناك حاجة إلى نص قابل للتحديد.</string>
+    <string name="help_tip_pdf_print_layout_step_2">اضبط الهوامش وتأكد من وضوح النص الصغير.</string>
+    <string name="help_tip_pdf_print_layout_step_3">احفظ المستند النهائي أو شاركه أو اطبعه.</string>
     <string name="help_tip_pdf_preview_search_description">تتيح لك المعاينة فحص ملف PDF قبل اختيار العملية. يعتمد البحث عن النص على طبقة النص؛ قد تبدو الصفحة التي تم مسحها ضوئيًا فقط قابلة للقراءة ولكن ليس لديها ما تبحث عنه.</string>
     <string name="help_tip_pdf_preview_search_step_1">افتح ملف PDF وافحص اتجاه الصفحة والهوامش والتفاصيل الدقيقة.</string>
     <string name="help_tip_pdf_preview_search_step_2">استخدم حقل البحث عن المستندات التي تحتوي على نص. التدقيق الإملائي إذا لم يتم العثور على نتيجة.</string>
@@ -11202,4 +11202,15 @@
     <string name="app_icon_teddy_bear">دمية دب</string>
     <string name="app_icon_ballet">الباليه</string>
     <string name="app_icon_picnic">نزهة</string>
+    <string name="pdf_max_image_dpi">الحد الأقصى لدقة الصورة (DPI)</string>
+    <string name="pdf_include_annotations">تضمين الشروح</string>
+    <string name="pdf_booklet">كتيّب</string>
+    <string name="pdf_rasterize_pages">تحويل الصفحات إلى صور</string>
+    <string name="pdf_forms_and_annotations">النماذج والشروح</string>
+    <string name="pdf_system_print">طباعة</string>
+    <string name="pdf_booklet_sub">رتّب الصفحات للطباعة على الوجهين وطيّها من المنتصف</string>
+    <string name="pdf_rasterize_pages_sub">حوّل كل صفحة إلى صورة. لن تتمكن من تحديد النص بعد ذلك</string>
+    <string name="pdf_lossless_sub">قلّل حجم ملف PDF دون إعادة ضغط الصور</string>
+    <string name="pdf_include_annotations_sub">أظهر النص المميز والتعليقات والشروح الأخرى على الصور المصدّرة</string>
+    <string name="pdf_system_print_sub">افتح نافذة الطباعة في النظام لاختيار طابعة ومراجعة تخطيط الصفحة</string>
 </resources>

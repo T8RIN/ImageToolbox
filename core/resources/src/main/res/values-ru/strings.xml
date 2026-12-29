@@ -2726,7 +2726,7 @@
     <string name="crop_pdf">Обрезать PDF</string>
     <string name="crop_pdf_sub">Обрежьте страницы документа до любых границ</string>
     <string name="flatten_pdf">Свести PDF</string>
-    <string name="flatten_pdf_sub">Сделайте PDF неизменяемым, растрируя страницы документа</string>
+    <string name="flatten_pdf_sub">Свести поля форм и аннотации или растрировать страницы целиком</string>
     <string name="camera_failed_to_open">Не удалось запустить камеру. Пожалуйста, проверьте разрешения и убедитесь, что она не используется другим приложением.</string>
     <string name="extract_images">Извлечь изображения</string>
     <string name="extract_images_sub">Извлекайте изображения, встроенные в PDF-файлы, в исходном разрешении.</string>
@@ -3302,7 +3302,7 @@
     <string name="help_tip_pdf_annotations_page_title">Контролируйте то, что остается видимым</string>
     <string name="help_tip_pdf_annotations_description">Аннотации — это комментарии, выделения, рисунки и другие объекты PDF. Удаление аннотаций убирает выбранные типы объектов. Сведение PDF работает иначе: оно отрисовывает всю страницу в изображение вместе с видимыми пометками.</string>
     <string name="help_tip_pdf_annotations_step_1">Удалите аннотации, если комментарии, выделения или отметки обзора не должны быть включены в общую копию.</string>
-    <string name="help_tip_pdf_annotations_step_2">Используйте сведение, если нужно зафиксировать отрисованный вид: текст и объекты станут пикселями, и их нельзя будет отдельно редактировать или выделять как текст.</string>
+    <string name="help_tip_pdf_annotations_step_2">Сведите аннотации, чтобы пометки остались видны без преобразования страницы в изображение.</string>
     <string name="help_tip_pdf_annotations_step_3">Сохраните оригинал, потому что удаление или сведение аннотаций сложно откатить.</string>
     <string name="help_tip_ocr_title">Распознать текст</string>
     <string name="help_tip_ocr_subtitle">Извлекайте текст из изображений с помощью выбираемых механизмов оптического распознавания символов и языков.</string>
@@ -3758,9 +3758,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Метаданные, сведение и печать</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Редактируйте свойства документа, растрируйте страницы или готовьте макеты для печати.</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Выберите финальное действие с документом</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">Метаданные, сведение и подготовка к печати решают разные задачи. Metadata меняет свойства документа, Flatten PDF растрирует страницы и делает их менее редактируемыми, а Print PDF готовит новый макет с размером страницы, ориентацией, полями и количеством страниц на листе.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Изменяйте свойства документа, сводите формы и аннотации или готовьте страницы к печати.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Используйте Metadata, когда важны автор, заголовок, ключевые слова, producer или очистка приватной информации.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Сведение PDF превращает каждую страницу в изображение. Выберите качество для читаемого текста и оставьте оригинал, если нужны поиск, формы или редактируемые объекты.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Растрируйте страницы, только если вам больше не нужно выделять текст.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Используйте «Печать PDF», если вам нужен нестандартный размер страницы, ориентация, поля или несколько страниц на листе.</string>
     <string name="help_tip_ocr_preprocessing_title">Подготовьте изображения для OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Используйте обрезку, вращение, контрастность, шумоподавление и масштабирование, прежде чем просить OCR прочитать текст.</string>
@@ -6795,9 +6795,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Выберите повреждённый PDF, сохранив исходный файл.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Если обработка прошла, сохраните восстановленный документ.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Откройте его и проверьте важные страницы. Успешная запись сама по себе не подтверждает сохранность всех исходных объектов.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Сведение отрисовывает страницы и собирает новый PDF из изображений. Так фиксируется внешний вид, но выделяемый текст, редактируемые объекты и интерактивные элементы не сохраняются в исходном виде.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Чтобы текст можно было выделять, сведите только поля форм или аннотации. При растрировании каждая страница превращается в изображение.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Оставьте исходный PDF, если позже потребуются поиск по тексту, формы или редактирование.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Настройте качество: большее значение повышает разрешение отрисовки и может увеличить файл.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Чем выше качество растрирования, тем больше разрешение страниц и размер файла.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Сохраните сведённую копию и проверьте мелкий текст и линии при увеличении. Если нужен новый текстовый слой, отдельно выполните OCR в PDF с поиском.</string>
     <string name="help_tip_pdf_split_zip_description">PDF в ZIP разбивает последовательные страницы на PDF-файлы и упаковывает их в архив. Интервал означает число страниц в одной части, а не настройку экспорта изображений.</string>
     <string name="help_tip_pdf_split_zip_step_1">Откройте PDF и задайте интервал. Значение 1 создаёт отдельный PDF для каждой страницы.</string>
@@ -6807,10 +6807,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Выберите архив и при необходимости введите пароль. Укажите размер страницы или оставьте автоматический.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Включите разделение широких страниц для разворотов и выберите чтение слева направо или справа налево.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Обратный порядок и пропуск обложки включайте по необходимости. После сохранения проверьте начало и разделённый разворот.</string>
-    <string name="help_tip_pdf_print_layout_description">Подготовка к печати собирает новый макет с одной или несколькими исходными страницами на листе. Страницы отрисовываются в изображения, поэтому качество влияет на читаемость и размер файла.</string>
+    <string name="help_tip_pdf_print_layout_description">Разместите несколько страниц на одном листе или расположите их так, чтобы после сгибания листов получилась брошюра.</string>
     <string name="help_tip_pdf_print_layout_step_1">Выберите число страниц на листе, размер бумаги и ориентацию. Чем больше страниц на листе, тем мельче каждая из них.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Настройте поля и качество, затем проверьте мелкий текст в предпросмотре.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Сохраните подготовленный PDF и проверьте его перед печатью. Оставьте оригинал, если требуется выделение текста.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Установите поля и убедитесь, что мелкий текст читается.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Сохраните готовый документ, поделитесь им или отправьте на печать.</string>
     <string name="help_tip_pdf_preview_search_description">Просмотр помогает проверить PDF до обработки. Поиск зависит от наличия текстового слоя: читаемый на вид скан может не содержать текста для поиска.</string>
     <string name="help_tip_pdf_preview_search_step_1">Откройте PDF и проверьте ориентацию, поля и мелкие детали.</string>
     <string name="help_tip_pdf_preview_search_step_2">Для документов с текстом используйте строку поиска. Если совпадений нет, проверьте запрос.</string>
@@ -11198,4 +11198,15 @@
     <string name="app_icon_teddy_bear">Плюшевый мишка</string>
     <string name="app_icon_ballet">Балет</string>
     <string name="app_icon_picnic">Пикник</string>
+    <string name="pdf_max_image_dpi">Максимальное разрешение изображения (DPI)</string>
+    <string name="pdf_include_annotations">Включить аннотации</string>
+    <string name="pdf_booklet">Брошюра</string>
+    <string name="pdf_rasterize_pages">Растрировать страницы</string>
+    <string name="pdf_forms_and_annotations">Формы и аннотации</string>
+    <string name="pdf_system_print">Распечатать</string>
+    <string name="pdf_booklet_sub">Расположить страницы для двусторонней печати и сгиба пополам</string>
+    <string name="pdf_rasterize_pages_sub">Преобразовать каждую страницу в изображение. Текст нельзя будет выделить</string>
+    <string name="pdf_lossless_sub">Уменьшить размер PDF без повторного сжатия изображений</string>
+    <string name="pdf_include_annotations_sub">Показывать выделения, комментарии и другие пометки на изображениях</string>
+    <string name="pdf_system_print_sub">Открыть системное окно печати для выбора принтера и проверки макета</string>
 </resources>

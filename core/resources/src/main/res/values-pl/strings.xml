@@ -2159,7 +2159,7 @@
     <string name="crop_pdf">Przytnij plik PDF</string>
     <string name="crop_pdf_sub">Przytnij strony dokumentu do dowolnych granic</string>
     <string name="flatten_pdf">Spłaszcz plik PDF</string>
-    <string name="flatten_pdf_sub">Spraw, aby plik PDF nie był modyfikowalny, rastrując strony dokumentu</string>
+    <string name="flatten_pdf_sub">Spłaszcz pola formularzy i adnotacje lub rasteryzuj całe strony</string>
     <string name="camera_failed_to_open">Nie można uruchomić aparatu. Sprawdź uprawnienia i upewnij się, że nie jest używana przez inną aplikację.</string>
     <string name="extract_images">Wyodrębnij obrazy</string>
     <string name="extract_images_sub">Wyodrębnij obrazy osadzone w plikach PDF w ich oryginalnej rozdzielczości</string>
@@ -2700,7 +2700,7 @@
     <string name="help_tip_pdf_annotations_page_title">Kontroluj to, co pozostaje widoczne</string>
     <string name="help_tip_pdf_annotations_description">Adnotacjami mogą być komentarze, wyróżnienia, rysunki, znaki formularzy lub inne dodatkowe obiekty PDF. Niektórzy przeglądarki wyświetlają je inaczej, więc ich usunięcie lub spłaszczenie może sprawić, że udostępniane dokumenty będą bardziej przewidywalne.</string>
     <string name="help_tip_pdf_annotations_step_1">Usuń adnotacje, jeśli komentarze, wyróżnienia lub oceny nie powinny być zawarte w udostępnianej kopii.</string>
-    <string name="help_tip_pdf_annotations_step_2">Spłaszcz, gdy widoczne znaczniki powinny pozostać na stronie, ale nie powinny już zachowywać się jak edytowalne adnotacje.</string>
+    <string name="help_tip_pdf_annotations_step_2">Spłaszcz adnotacje, aby zachować widoczne oznaczenia bez zamiany strony w obraz.</string>
     <string name="help_tip_pdf_annotations_step_3">Zachowaj oryginalną kopię, ponieważ usunięcie lub spłaszczenie adnotacji może być trudne do odwrócenia.</string>
     <string name="help_tip_ocr_title">Rozpoznaj tekst</string>
     <string name="help_tip_ocr_subtitle">Wyodrębnij tekst z obrazów za pomocą wybranych silników i języków OCR</string>
@@ -3140,9 +3140,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Metadane, spłaszczanie i wydruki</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Edytuj właściwości dokumentu, rasteryzuj strony lub celowo przygotowuj niestandardowe układy wydruku</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Wybierz akcję końcową dokumentu</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">Metadane PDF, spłaszczanie i przygotowanie do druku rozwiązują różne problemy na ostatnim etapie. Metadane kontrolują właściwości dokumentu, Flatten PDF rasteryzuje strony w mniej edytowalny sposób, a Print PDF przygotowuje nowy układ z elementami sterującymi rozmiarem strony, orientacją, marginesem i liczbą stron na arkusz.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Edytuj właściwości dokumentu, spłaszcz formularze i adnotacje lub przygotuj układ stron do druku.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Używaj metadanych, gdy liczy się autor, tytuł, słowa kluczowe, producent lub czyszczenie prywatności.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Użyj opcji Spłaszcz PDF, jeśli widoczna zawartość strony powinna być trudniejsza do edycji jako oddzielnych obiektów PDF.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Rasteryzuj strony tylko wtedy, gdy nie potrzebujesz już możliwości zaznaczania tekstu.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Użyj opcji Drukuj PDF, jeśli potrzebujesz niestandardowego rozmiaru strony, orientacji, marginesów lub wielu stron na arkuszu.</string>
     <string name="help_tip_ocr_preprocessing_title">Przygotuj obrazy do OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Użyj przycinania, obracania, kontrastu, usuwania szumów i skalowania, zanim poprosisz OCR o przeczytanie tekstu</string>
@@ -6233,9 +6233,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Wybierz uszkodzony plik PDF i pracuj z kopią oryginału.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Zapisz przebudowany wynik, jeśli dokument może zostać przetworzony.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Otwórz go i sprawdź wszystkie ważne strony. Pomyślnie zapisany plik nie jest dowodem na to, że przetrwał każdy oryginalny obiekt.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten renderuje każdą stronę PDF i tworzy nowy plik PDF oparty na obrazie. Stabilizuje to jego widoczny wygląd, ale wybieralny tekst, edytowalne obiekty i elementy interaktywne nie są zachowywane jako takie.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Zachowaj możliwość zaznaczania tekstu, spłaszczając tylko pola formularzy lub adnotacje. Rasteryzacja konwertuje każdą stronę na obraz.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Zachowaj oryginalny plik PDF, jeśli będziesz potrzebować później tekstu, formularzy lub treści edytowalnych z możliwością przeszukiwania.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Dostosuj jakość: wyższa wartość zwiększa rozdzielczość renderowania i może tworzyć większe pliki.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">W przypadku stron rastrowych wyższa jakość zwiększa rozdzielczość i rozmiar pliku.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Zapisz spłaszczoną kopię i powiększ mały tekst i linie. Jeśli wymagana jest nowa warstwa tekstowa, użyj oddzielnie funkcji OCR w formacie PDF z możliwością przeszukiwania.</string>
     <string name="help_tip_pdf_split_zip_description">PDF to ZIP dzieli kolejne strony na pliki PDF i pakuje wyniki w jedno archiwum. Interwał to liczba stron w każdej części, a nie ustawienie eksportu obrazu.</string>
     <string name="help_tip_pdf_split_zip_step_1">Otwórz plik PDF i wybierz interwał. Użyj 1 dla jednego pliku PDF na stronę.</string>
@@ -6245,10 +6245,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Wybierz archiwum i w razie potrzeby wprowadź jego hasło. Ustaw rozmiar strony lub zachowaj Auto.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Włącz opcję Podziel szerokie strony w przypadku rozkładówek dwustronicowych i wybierz czytanie od lewej do prawej lub od prawej do lewej.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Użyj opcji Odwróć kolejność stron lub Pomiń okładkę tylko wtedy, gdy jest to odpowiednie dla tego archiwum. Zapisz i sprawdź pierwsze strony oraz podzieloną rozkładówkę.</string>
-    <string name="help_tip_pdf_print_layout_description">Opcja Drukuj PDF tworzy nowy układ z jedną lub większą liczbą stron źródłowych na każdym arkuszu. Renderuje strony jako obrazy, więc jakość wydruku wpływa zarówno na czytelność, jak i na rozmiar pliku.</string>
+    <string name="help_tip_pdf_print_layout_description">Rozmieść kilka stron na jednym arkuszu lub ułóż je do druku w formie składanej broszury.</string>
     <string name="help_tip_pdf_print_layout_step_1">Wybierz liczbę stron na arkusz, rozmiar papieru i orientację. Więcej stron na arkusz oznacza, że każda strona jest mniejsza.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Ustaw marginesy i jakość, a następnie sprawdź mały tekst w podglądzie.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Zapisz lub udostępnij przygotowany plik PDF i sprawdź go przed drukowaniem. Zachowaj oryginał, jeśli potrzebny jest tekst do zaznaczenia.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Ustaw marginesy i sprawdź, czy mały tekst jest czytelny.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Zapisz, udostępnij lub wydrukuj gotowy dokument.</string>
     <string name="help_tip_pdf_preview_search_description">Podgląd umożliwia sprawdzenie pliku PDF przed wybraniem operacji. Wyszukiwanie tekstowe zależy od warstwy tekstowej; strona będąca tylko skanem może wyglądać na czytelną, ale nie zawiera niczego do przeszukiwania.</string>
     <string name="help_tip_pdf_preview_search_step_1">Otwórz plik PDF i sprawdź orientację strony, marginesy i drobne szczegóły.</string>
     <string name="help_tip_pdf_preview_search_step_2">Skorzystaj z pola wyszukiwania w przypadku dokumentów zawierających tekst. Sprawdź pisownię, jeśli nie znaleziono żadnego wyniku.</string>
@@ -11198,4 +11198,15 @@
     <string name="app_icon_teddy_bear">Miś</string>
     <string name="app_icon_ballet">Balet</string>
     <string name="app_icon_picnic">Piknik</string>
+    <string name="pdf_max_image_dpi">Maksymalna rozdzielczość obrazu (DPI)</string>
+    <string name="pdf_include_annotations">Dołącz adnotacje</string>
+    <string name="pdf_booklet">Broszura</string>
+    <string name="pdf_rasterize_pages">Rasteryzuj strony</string>
+    <string name="pdf_forms_and_annotations">Formularze i adnotacje</string>
+    <string name="pdf_system_print">Drukuj</string>
+    <string name="pdf_booklet_sub">Ułóż strony do druku dwustronnego i złożenia na pół</string>
+    <string name="pdf_rasterize_pages_sub">Konwertuj każdą stronę na obraz. Tekstu nie będzie już można zaznaczyć</string>
+    <string name="pdf_lossless_sub">Zmniejsz rozmiar pliku PDF bez ponownej kompresji obrazów</string>
+    <string name="pdf_include_annotations_sub">Pokaż wyróżnienia tekstu, komentarze i inne adnotacje na eksportowanych obrazach</string>
+    <string name="pdf_system_print_sub">Otwórz systemowe okno drukowania, aby wybrać drukarkę i sprawdzić układ stron</string>
 </resources>

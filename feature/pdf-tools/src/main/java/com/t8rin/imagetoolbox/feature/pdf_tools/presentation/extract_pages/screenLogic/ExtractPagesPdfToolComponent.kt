@@ -29,30 +29,30 @@ import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.domain.image.ImageCompressor
 import com.t8rin.imagetoolbox.core.domain.image.ImageGetter
 import com.t8rin.imagetoolbox.core.domain.image.ImageShareProvider
-import com.t8rin.imagetoolbox.core.domain.image.ImageTransformer
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageInfo
 import com.t8rin.imagetoolbox.core.domain.image.model.Preset
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
+import com.t8rin.imagetoolbox.core.domain.image.model.alphaContainedEntries
 import com.t8rin.imagetoolbox.core.domain.model.ExtraDataType
 import com.t8rin.imagetoolbox.core.domain.saving.FileController
 import com.t8rin.imagetoolbox.core.domain.saving.KeepAliveService
 import com.t8rin.imagetoolbox.core.domain.saving.model.ImageSaveTarget
 import com.t8rin.imagetoolbox.core.domain.saving.model.SaveResult
-import com.t8rin.imagetoolbox.core.domain.saving.model.onSuccess
 import com.t8rin.imagetoolbox.core.domain.saving.updateProgress
+import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.utils.navigation.Screen
 import com.t8rin.imagetoolbox.core.ui.utils.state.update
+import com.t8rin.imagetoolbox.core.utils.getString
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.PdfManager
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.ExtractPagesAction
 import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfExtractPagesParams
+import com.t8rin.imagetoolbox.feature.pdf_tools.domain.model.PdfPageRenderMode
 import com.t8rin.imagetoolbox.feature.pdf_tools.presentation.common.BasePdfToolComponent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.onCompletion
 
 class ExtractPagesPdfToolComponent @AssistedInject internal constructor(
     @Assisted val initialUri: Uri?,
@@ -60,7 +60,6 @@ class ExtractPagesPdfToolComponent @AssistedInject internal constructor(
     @Assisted onGoBack: () -> Unit,
     @Assisted onNavigate: (Screen) -> Unit,
     private val imageGetter: ImageGetter<Bitmap>,
-    private val imageTransformer: ImageTransformer<Bitmap>,
     private val imageCompressor: ImageCompressor<Bitmap>,
     private val pdfManager: PdfManager,
     private val shareProvider: ImageShareProvider<Bitmap>,
@@ -148,6 +147,19 @@ class ExtractPagesPdfToolComponent @AssistedInject internal constructor(
         registerChanges()
     }
 
+    fun updateMode(mode: PdfPageRenderMode) {
+        _params.update { it.copy(mode = mode) }
+        if (mode == PdfPageRenderMode.Transparent && imageInfo.imageFormat !in ImageFormat.alphaContainedEntries) {
+            updateImageFormat(ImageFormat.Png.Lossless)
+        }
+        registerChanges()
+    }
+
+    fun updateIncludeAnnotations(includeAnnotations: Boolean) {
+        _params.update { it.copy(includeAnnotations = includeAnnotations) }
+        registerChanges()
+    }
+
     fun updateImageFormat(imageFormat: ImageFormat) {
         _imageInfo.update {
             it.copy(imageFormat = imageFormat)
@@ -172,30 +184,25 @@ class ExtractPagesPdfToolComponent @AssistedInject internal constructor(
     ) {
         doSharing(
             action = {
-                extractPages(
-                    onPage = { bitmap, imageInfo ->
-                        fileController.save(
-                            saveTarget = ImageSaveTarget(
-                                imageInfo = imageInfo,
-                                metadata = null,
-                                originalUri = uri?.toString().orEmpty(),
-                                sequenceNumber = null,
-                                data = imageCompressor.compressAndTransform(
-                                    image = bitmap,
-                                    imageInfo = imageInfo
-                                )
-                            ),
-                            keepOriginalMetadata = false,
-                            oneTimeSaveLocationUri = oneTimeSaveLocationUri
-                        )
-                    },
-                    onSuccess = {
-                        parseSaveResults(it.onSuccess(::registerSave))
-                    },
-                    onFailure = {
-                        parseSaveResults(listOf(SaveResult.Error.Exception(it)))
-                    }
-                )
+                val results = extractPages { bitmap, imageInfo ->
+                    fileController.save(
+                        saveTarget = ImageSaveTarget(
+                            imageInfo = imageInfo,
+                            metadata = null,
+                            originalUri = "",
+                            sequenceNumber = null,
+                            data = imageCompressor.compressAndTransform(
+                                image = bitmap,
+                                imageInfo = imageInfo
+                            )
+                        ),
+                        keepOriginalMetadata = false,
+                        oneTimeSaveLocationUri = oneTimeSaveLocationUri,
+                        allowOverwrite = false
+                    )
+                }
+                if (results.all { it is SaveResult.Success }) registerSave()
+                parseSaveResults(results)
             },
             onFailure = {
                 parseSaveResults(listOf(SaveResult.Error.Exception(it)))
@@ -214,7 +221,6 @@ class ExtractPagesPdfToolComponent @AssistedInject internal constructor(
         prepareForSharing(
             onSuccess = {
                 shareProvider.shareUris(it.map(Uri::toString))
-                registerSave()
                 onSuccess()
             },
             onFailure = onFailure
@@ -227,26 +233,22 @@ class ExtractPagesPdfToolComponent @AssistedInject internal constructor(
     ) {
         doSharing(
             action = {
-                extractPages(
-                    onPage = { bitmap, imageInfo ->
-                        shareProvider.cacheImage(
-                            imageInfo = imageInfo,
-                            image = bitmap
-                        )?.toUri()
-                    },
-                    onSuccess = onSuccess,
-                    onFailure = onFailure
-                )
+                val images = extractPages { bitmap, imageInfo ->
+                    shareProvider.cacheImage(
+                        imageInfo = imageInfo,
+                        image = bitmap
+                    )?.toUri() ?: error(getString(R.string.error_while_saving))
+                }
+                onSuccess(images)
+                registerSave()
             },
             onFailure = onFailure
         )
     }
 
     private suspend fun <T : Any> KeepAliveService.extractPages(
-        onPage: suspend (Bitmap, ImageInfo) -> T?,
-        onSuccess: suspend (List<T>) -> Unit,
-        onFailure: (Throwable) -> Unit
-    ) {
+        onPage: suspend (Bitmap, ImageInfo) -> T
+    ): List<T> {
         var done = 0
         var left = 1
 
@@ -255,26 +257,19 @@ class ExtractPagesPdfToolComponent @AssistedInject internal constructor(
         pdfManager.extractPages(
             uri = uri.toString(),
             params = params
-        ).onCompletion {
-            onSuccess(results)
-            registerSave()
-        }.catch {
-            onFailure(it)
-        }.collect { action ->
+        ).collect { action ->
             when (action) {
                 is ExtractPagesAction.PagesCount -> left = action.count
 
                 is ExtractPagesAction.Progress -> {
-                    val bitmap = imageGetter.getImage(action.image) ?: return@collect
-                    val imageInfo = imageTransformer.applyPresetBy(
-                        image = bitmap,
-                        preset = params.preset,
-                        currentInfo = imageInfo
-                    ).copy(
-                        originalUri = uri?.toString()
+                    val bitmap = imageGetter.getImage(action.image)
+                        ?: error(getString(R.string.processing_failed))
+                    val imageInfo = imageInfo.copy(
+                        width = bitmap.width,
+                        height = bitmap.height
                     )
 
-                    onPage(bitmap, imageInfo)?.let(results::add)
+                    results.add(onPage(bitmap, imageInfo))
 
                     done += 1
                     updateProgress(
@@ -284,6 +279,8 @@ class ExtractPagesPdfToolComponent @AssistedInject internal constructor(
                 }
             }
         }
+        check(results.isNotEmpty()) { getString(R.string.processing_failed) }
+        return results
     }
 
     @AssistedFactory

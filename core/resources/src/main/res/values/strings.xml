@@ -728,7 +728,7 @@
     <string name="help_tip_pdf_annotations_page_title">Control what remains visible</string>
     <string name="help_tip_pdf_annotations_description">Annotations are comments, highlights, drawings and other PDF objects. Remove Annotations deletes selected annotation types. Flatten PDF is different: it renders the entire page into an image, including the visible marks.</string>
     <string name="help_tip_pdf_annotations_step_1">Remove annotations when comments, highlights, or review marks should not be included in the shared copy.</string>
-    <string name="help_tip_pdf_annotations_step_2">Use Flatten PDF when the rendered appearance should remain, accepting that text and page objects become pixels and are no longer individually editable or selectable.</string>
+    <string name="help_tip_pdf_annotations_step_2">Flatten annotations to keep marks visible without turning the page into an image.</string>
     <string name="help_tip_pdf_annotations_step_3">Keep an original copy because removing or flattening annotations can be difficult to reverse.</string>
     <string name="help_tip_pdf_optimize_repair_title">Compress, grayscale, or repair PDFs</string>
     <string name="help_tip_pdf_optimize_repair_subtitle">Use one-file PDF operations for lighter, printable, or rebuilt document copies</string>
@@ -747,9 +747,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Metadata, flattening, and print output</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Edit document properties, rasterize pages, or prepare custom print layouts intentionally</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Choose the final-document action</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">PDF metadata, flattening, and print preparation solve different final-stage problems. Metadata controls document properties, Flatten PDF rasterizes pages into less editable output, and Print PDF prepares a new layout with page size, orientation, margin, and pages-per-sheet controls.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Edit document properties, flatten forms and annotations, or arrange pages for printing.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Use Metadata when author, title, keywords, producer, or privacy cleanup matters.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Flatten PDF renders each page as an image. Set quality for readable text and keep the original when search, forms or editable objects are still needed.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Rasterize pages only if you no longer need selectable text.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Use Print PDF when you need custom page size, orientation, margins, or multiple pages per sheet.</string>
     <string name="help_tip_ocr_title">Recognize text</string>
     <string name="help_tip_ocr_subtitle">Extract text from images with selectable OCR engines and languages</string>
@@ -3843,7 +3843,7 @@
     <string name="delete_crop_preset">Delete crop preset</string>
     <string name="delete_crop_preset_sub">Do you want to delete crop preset "%1$s"?</string>
     <string name="flatten_pdf">Flatten PDF</string>
-    <string name="flatten_pdf_sub">Make PDF unmodifiable by rastering document pages</string>
+    <string name="flatten_pdf_sub">Flatten form fields and annotations or rasterize entire pages</string>
     <string name="camera_failed_to_open">Could not start the camera. Please check permissions and make sure it\'s not being used by another app.</string>
     <string name="extract_images">Extract Images</string>
     <string name="extract_images_sub">Extract images embedded in PDFs at their original resolution</string>
@@ -6826,9 +6826,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Select the damaged PDF and work with a copy of the original.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Save the rebuilt result if the document can be processed.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Open it and inspect all important pages. A successfully written file is not proof that every original object survived.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten renders each PDF page and builds a new image-based PDF. This stabilizes its visible appearance, but selectable text, editable objects and interactive elements are not retained as such.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Keep text selectable by flattening only form fields or annotations. Rasterizing converts each page to an image.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Keep the original PDF if you need searchable text, forms or editable content later.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Adjust quality: a higher value increases rendering resolution and can produce larger files.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">For rasterized pages, higher quality increases resolution and file size.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Save the flattened copy and zoom in on small text and lines. Use searchable-PDF OCR separately if a new text layer is required.</string>
     <string name="help_tip_pdf_split_zip_description">PDF to ZIP splits successive pages into PDF files and packs the results into one archive. The interval is the number of pages in each part, not an image export setting.</string>
     <string name="help_tip_pdf_split_zip_step_1">Open the PDF and choose the interval. Use 1 for one PDF per page.</string>
@@ -6838,10 +6838,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Choose the archive and enter its password if required. Set page size or keep Auto.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Enable Split wide pages for two-page spreads and choose left-to-right or right-to-left reading.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Use Reverse page order or Skip cover only when appropriate for this archive. Save and check the first pages and a split spread.</string>
-    <string name="help_tip_pdf_print_layout_description">Print PDF builds a new layout with one or more source pages on each sheet. It renders pages as images, so output quality affects both readability and file size.</string>
+    <string name="help_tip_pdf_print_layout_description">Place several pages on a sheet or arrange them for a folded booklet.</string>
     <string name="help_tip_pdf_print_layout_step_1">Choose pages per sheet, paper size and orientation. More pages per sheet make each page smaller.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Set margins and quality, then inspect small text in the preview.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Save or share the prepared PDF and check it before printing. Keep the original if selectable text is needed.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Set margins and check that small text is legible.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Save, share or print the finished document.</string>
     <string name="help_tip_pdf_preview_search_description">Preview lets you inspect a PDF before choosing an operation. Text search depends on a text layer; a page that is only a scan may look readable but have nothing to search.</string>
     <string name="help_tip_pdf_preview_search_step_1">Open the PDF and inspect page orientation, margins and fine details.</string>
     <string name="help_tip_pdf_preview_search_step_2">Use the search field for documents containing text. Check spelling if no result is found.</string>
@@ -11245,4 +11245,15 @@
     <string name="app_icon_teddy_bear">Teddy bear</string>
     <string name="app_icon_ballet">Ballet</string>
     <string name="app_icon_picnic">Picnic</string>
+    <string name="pdf_max_image_dpi">Maximum image resolution (DPI)</string>
+    <string name="pdf_include_annotations">Include annotations</string>
+    <string name="pdf_booklet">Booklet</string>
+    <string name="pdf_rasterize_pages">Rasterize pages</string>
+    <string name="pdf_forms_and_annotations">Forms and annotations</string>
+    <string name="pdf_system_print">Print</string>
+    <string name="pdf_booklet_sub">Arrange pages for double-sided printing and folding in half</string>
+    <string name="pdf_rasterize_pages_sub">Convert each page to an image. Text will no longer be selectable</string>
+    <string name="pdf_lossless_sub">Reduce the PDF size without recompressing images</string>
+    <string name="pdf_include_annotations_sub">Show highlights, comments and other annotations on exported images</string>
+    <string name="pdf_system_print_sub">Open the system print dialog to choose a printer and review the layout</string>
 </resources>

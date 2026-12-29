@@ -2158,7 +2158,7 @@
     <string name="crop_pdf">Cắt PDF</string>
     <string name="crop_pdf_sub">Cắt các trang tài liệu theo bất kỳ giới hạn nào</string>
     <string name="flatten_pdf">Làm phẳng PDF</string>
-    <string name="flatten_pdf_sub">Làm cho PDF không thể sửa đổi bằng cách rastering các trang tài liệu</string>
+    <string name="flatten_pdf_sub">Làm phẳng các trường biểu mẫu và chú thích hoặc chuyển toàn bộ trang thành ảnh</string>
     <string name="camera_failed_to_open">Không thể khởi động máy ảnh. Vui lòng kiểm tra quyền và đảm bảo rằng nó không được ứng dụng khác sử dụng.</string>
     <string name="extract_images">Trích xuất hình ảnh</string>
     <string name="extract_images_sub">Trích xuất hình ảnh được nhúng trong tệp PDF ở độ phân giải gốc</string>
@@ -2699,7 +2699,7 @@
     <string name="help_tip_pdf_annotations_page_title">Kiểm soát những gì vẫn hiển thị</string>
     <string name="help_tip_pdf_annotations_description">Chú thích có thể là nhận xét, đánh dấu, hình vẽ, dấu biểu mẫu hoặc các đối tượng PDF bổ sung khác. Một số trình xem hiển thị chúng theo cách khác nhau nên việc loại bỏ hoặc làm phẳng chúng có thể giúp tài liệu được chia sẻ dễ dự đoán hơn.</string>
     <string name="help_tip_pdf_annotations_step_1">Xóa chú thích khi không nên đưa nhận xét, đánh dấu hoặc dấu đánh giá vào bản sao được chia sẻ.</string>
-    <string name="help_tip_pdf_annotations_step_2">Làm phẳng khi các dấu hiển thị sẽ vẫn ở trên trang nhưng không còn hoạt động giống như các chú thích có thể chỉnh sửa.</string>
+    <string name="help_tip_pdf_annotations_step_2">Làm phẳng chú thích để các phần đánh dấu vẫn hiển thị mà không cần chuyển trang thành ảnh.</string>
     <string name="help_tip_pdf_annotations_step_3">Giữ một bản gốc vì việc xóa hoặc làm phẳng các chú thích có thể khó đảo ngược.</string>
     <string name="help_tip_ocr_title">Nhận dạng văn bản</string>
     <string name="help_tip_ocr_subtitle">Trích xuất văn bản từ hình ảnh bằng các công cụ và ngôn ngữ OCR có thể lựa chọn</string>
@@ -3137,9 +3137,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Siêu dữ liệu, làm phẳng và in đầu ra</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Chỉnh sửa thuộc tính tài liệu, sắp xếp các trang hoặc cố ý chuẩn bị bố cục in tùy chỉnh</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Chọn hành động tài liệu cuối cùng</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">Siêu dữ liệu PDF, làm phẳng và chuẩn bị in giải quyết các vấn đề khác nhau ở giai đoạn cuối. Siêu dữ liệu kiểm soát các thuộc tính tài liệu, Flatten PDF sắp xếp các trang thành đầu ra ít chỉnh sửa hơn và Print PDF chuẩn bị bố cục mới với các điều khiển kích thước trang, hướng, lề và số trang trên mỗi trang.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Chỉnh sửa thuộc tính tài liệu, làm phẳng biểu mẫu và chú thích hoặc sắp xếp các trang để in.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Sử dụng Siêu dữ liệu khi tác giả, tiêu đề, từ khóa, nhà sản xuất hoặc việc dọn dẹp quyền riêng tư có vấn đề.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Sử dụng Flatten PDF khi nội dung trang hiển thị trở nên khó chỉnh sửa hơn dưới dạng các đối tượng PDF riêng biệt.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Chỉ chuyển trang thành ảnh khi bạn không còn cần chọn văn bản.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Sử dụng In PDF khi bạn cần tùy chỉnh kích thước trang, hướng, lề hoặc nhiều trang trên mỗi tờ.</string>
     <string name="help_tip_ocr_preprocessing_title">Chuẩn bị hình ảnh cho OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Sử dụng cắt, xoay, độ tương phản, khử nhiễu và chia tỷ lệ trước khi yêu cầu OCR đọc văn bản</string>
@@ -6226,9 +6226,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Chọn tệp PDF bị hỏng và làm việc với bản sao của bản gốc.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Lưu kết quả được xây dựng lại nếu tài liệu có thể được xử lý.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Mở nó và kiểm tra tất cả các trang quan trọng. Một tập tin được ghi thành công không phải là bằng chứng cho thấy mọi đối tượng ban đầu đều tồn tại.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Làm phẳng hiển thị từng trang PDF và xây dựng một tệp PDF dựa trên hình ảnh mới. Điều này giúp ổn định hình thức hiển thị của nó nhưng văn bản có thể chọn, các đối tượng có thể chỉnh sửa và các phần tử tương tác không được giữ lại như vậy.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Để vẫn chọn được văn bản, hãy chỉ làm phẳng các trường biểu mẫu hoặc chú thích. Quá trình raster hóa sẽ chuyển mỗi trang thành một hình ảnh.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Giữ bản PDF gốc nếu bạn cần văn bản, biểu mẫu hoặc nội dung có thể chỉnh sửa sau này.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Điều chỉnh chất lượng: giá trị cao hơn sẽ tăng độ phân giải kết xuất và có thể tạo ra các tệp lớn hơn.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Khi chuyển trang thành ảnh, chất lượng càng cao thì độ phân giải và kích thước tệp càng lớn.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Lưu bản sao đã được làm phẳng và phóng to văn bản và dòng nhỏ. Sử dụng riêng OCR PDF có thể tìm kiếm nếu cần một lớp văn bản mới.</string>
     <string name="help_tip_pdf_split_zip_description">PDF to ZIP chia các trang liên tiếp thành các tệp PDF và đóng gói kết quả vào một kho lưu trữ. Khoảng thời gian là số trang trong mỗi phần, không phải cài đặt xuất hình ảnh.</string>
     <string name="help_tip_pdf_split_zip_step_1">Mở tệp PDF và chọn khoảng thời gian. Sử dụng 1 cho một bản PDF trên mỗi trang.</string>
@@ -6238,10 +6238,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Chọn kho lưu trữ và nhập mật khẩu của nó nếu được yêu cầu. Đặt kích thước trang hoặc giữ Tự động.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Bật Chia trang rộng cho hai trang trải rộng và chọn đọc từ trái sang phải hoặc từ phải sang trái.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Sử dụng Thứ tự đảo ngược trang hoặc Chỉ bỏ qua trang bìa khi thích hợp cho kho lưu trữ này. Lưu và kiểm tra các trang đầu tiên và trang chia nhỏ.</string>
-    <string name="help_tip_pdf_print_layout_description">In PDF xây dựng bố cục mới với một hoặc nhiều trang nguồn trên mỗi trang. Nó hiển thị các trang dưới dạng hình ảnh, do đó chất lượng đầu ra ảnh hưởng đến cả khả năng đọc và kích thước tệp.</string>
+    <string name="help_tip_pdf_print_layout_description">Đặt nhiều trang trên một tờ giấy hoặc sắp xếp các trang để in thành tập sách gấp đôi.</string>
     <string name="help_tip_pdf_print_layout_step_1">Chọn trang trên mỗi tờ, khổ giấy và hướng. Nhiều trang hơn trên mỗi tờ làm cho mỗi trang nhỏ hơn.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Đặt lề và chất lượng, sau đó kiểm tra văn bản nhỏ trong bản xem trước.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Lưu hoặc chia sẻ bản PDF đã chuẩn bị và kiểm tra nó trước khi in. Giữ bản gốc nếu cần văn bản có thể lựa chọn.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Đặt lề và kiểm tra xem chữ nhỏ có dễ đọc không.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Lưu, chia sẻ hoặc in tài liệu đã hoàn thành.</string>
     <string name="help_tip_pdf_preview_search_description">Xem trước cho phép bạn kiểm tra tệp PDF trước khi chọn thao tác. Tìm kiếm văn bản phụ thuộc vào một lớp văn bản; một trang chỉ được quét có thể trông có thể đọc được nhưng không có gì để tìm kiếm.</string>
     <string name="help_tip_pdf_preview_search_step_1">Mở tệp PDF và kiểm tra hướng trang, lề và các chi tiết nhỏ.</string>
     <string name="help_tip_pdf_preview_search_step_2">Sử dụng trường tìm kiếm cho các tài liệu có chứa văn bản. Kiểm tra chính tả nếu không tìm thấy kết quả.</string>
@@ -11197,4 +11197,15 @@
     <string name="app_icon_teddy_bear">Gấu bông</string>
     <string name="app_icon_ballet">Múa ba-lê</string>
     <string name="app_icon_picnic">Dã ngoại</string>
+    <string name="pdf_max_image_dpi">Độ phân giải hình ảnh tối đa (DPI)</string>
+    <string name="pdf_include_annotations">Bao gồm chú thích</string>
+    <string name="pdf_booklet">Tập sách nhỏ</string>
+    <string name="pdf_rasterize_pages">Chuyển trang thành ảnh</string>
+    <string name="pdf_forms_and_annotations">Biểu mẫu và chú thích</string>
+    <string name="pdf_system_print">In</string>
+    <string name="pdf_booklet_sub">Sắp xếp các trang để in hai mặt và gấp làm đôi</string>
+    <string name="pdf_rasterize_pages_sub">Chuyển từng trang thành ảnh. Sau đó, bạn sẽ không thể chọn văn bản</string>
+    <string name="pdf_lossless_sub">Giảm dung lượng tệp PDF mà không nén lại hình ảnh</string>
+    <string name="pdf_include_annotations_sub">Hiển thị phần văn bản được tô sáng, nhận xét và các chú thích khác trên ảnh đã xuất</string>
+    <string name="pdf_system_print_sub">Mở hộp thoại in hệ thống để chọn máy in và xem lại bố cục</string>
 </resources>

@@ -2158,7 +2158,7 @@
     <string name="crop_pdf">Изрежите ПДФ</string>
     <string name="crop_pdf_sub">Опсеците странице документа на било коју границу</string>
     <string name="flatten_pdf">Изравнајте ПДФ</string>
-    <string name="flatten_pdf_sub">Учините ПДФ непромењивим растером страница документа</string>
+    <string name="flatten_pdf_sub">Спојите поља обрасца и напомене са садржајем странице или растеризујте целе странице</string>
     <string name="camera_failed_to_open">Није могуће покренути камеру. Проверите дозволе и уверите се да је не користи друга апликација.</string>
     <string name="extract_images">Ектрацт Имагес</string>
     <string name="extract_images_sub">Извуците слике уграђене у ПДФ-ове у њиховој оригиналној резолуцији</string>
@@ -2699,7 +2699,7 @@
     <string name="help_tip_pdf_annotations_page_title">Контролишите оно што остаје видљиво</string>
     <string name="help_tip_pdf_annotations_description">Напомене могу бити коментари, истакнути делови, цртежи, ознаке обрасца или други додатни ПДФ објекти. Неки гледаоци их приказују другачије, тако да њихово уклањање или изравнавање може учинити дељене документе предвидљивијим.</string>
     <string name="help_tip_pdf_annotations_step_1">Уклоните напомене када коментари, истакнути делови или ознаке рецензије не треба да буду укључени у дељену копију.</string>
-    <string name="help_tip_pdf_annotations_step_2">Поравнајте када су видљиве ознаке треба да остану на страници, али се више не понашају као белешке које се могу уређивати.</string>
+    <string name="help_tip_pdf_annotations_step_2">Спојите напомене са садржајем странице да би ознаке остале видљиве без претварања странице у слику.</string>
     <string name="help_tip_pdf_annotations_step_3">Задржите оригиналну копију јер уклањање или изравнавање напомена може бити тешко поништити.</string>
     <string name="help_tip_ocr_title">Препознајте текст</string>
     <string name="help_tip_ocr_subtitle">Издвојите текст из слика помоћу ОЦР механизама и језика који се могу изабрати</string>
@@ -3137,9 +3137,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Метаподаци, изравнавање и штампање</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Уредите својства документа, растеризујте странице или намерно припремите прилагођене распореде штампања</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Изаберите радњу завршног документа</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">ПДФ метаподаци, изравнавање и припрема за штампу решавају различите проблеме у завршној фази. Метаподаци контролишу својства документа, Флаттен ПДФ растеризује странице у излаз који се мање може уређивати, а Принт ПДФ припрема нови изглед са величином странице, оријентацијом, маргинама и контролама страница по листу.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Уредите својства документа, спојите обрасце и напомене са садржајем страница или распоредите странице за штампање.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Користите метаподатке када су аутор, наслов, кључне речи, произвођач или чишћење приватности важни.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Користите Флаттен ПДФ када би видљиви садржај странице требало да буде теже уређивати као засебне ПДФ објекте.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Растеризујте странице само ако више не морате да бирате текст.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Користите Принт ПДФ када вам је потребна прилагођена величина странице, оријентација, маргине или више страница по листу.</string>
     <string name="help_tip_ocr_preprocessing_title">Припремите слике за ОЦР</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Користите исецање, ротацију, контраст, смањење шума и размеру пре него што затражите од ОЦР-а да прочита текст</string>
@@ -6226,9 +6226,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Изаберите оштећени ПДФ и радите са копијом оригинала.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Сачувајте обновљени резултат ако се документ може обрадити.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Отворите га и прегледајте све важне странице. Успешно написана датотека није доказ да је сваки оригинални објекат преживео.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Флаттен приказује сваку ПДФ страницу и прави нови ПДФ заснован на слици. Ово стабилизује његов видљиви изглед, али текст који се може изабрати, објекти који се могу уређивати и интерактивни елементи се не задржавају као такви.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Да бисте и даље могли да бирате текст, спојите са садржајем странице само поља обрасца или напомене. Растеризација претвара сваку страницу у слику.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Задржите оригинални ПДФ ако су вам касније потребни текст, обрасци или садржај који се може уређивати.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Подесите квалитет: већа вредност повећава резолуцију рендеровања и може да произведе веће датотеке.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">При растеризацији страница виши квалитет повећава резолуцију и величину датотеке.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Сачувајте спљоштену копију и зумирајте мали текст и редове. Користите претражив-ПДФ ОЦР одвојено ако је потребан нови слој текста.</string>
     <string name="help_tip_pdf_split_zip_description">ПДФ у ЗИП дели узастопне странице у ПДФ датотеке и пакује резултате у једну архиву. Интервал је број страница у сваком делу, а не поставка за извоз слике.</string>
     <string name="help_tip_pdf_split_zip_step_1">Отворите ПДФ и изаберите интервал. Користите 1 за један ПДФ по страници.</string>
@@ -6238,10 +6238,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Изаберите архиву и унесите њену лозинку ако је потребно. Подесите величину странице или задржите Ауто.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Омогућите Подели широке странице за ширење на две странице и изаберите читање слева надесно или здесна налево.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Користите Обрнути редослед страница или Прескочи корице само када је то прикладно за ову архиву. Сачувајте и проверите прве странице и подељени намаз.</string>
-    <string name="help_tip_pdf_print_layout_description">Принт ПДФ прави нови изглед са једном или више изворних страница на сваком листу. Он приказује странице као слике, тако да квалитет излаза утиче и на читљивост и на величину датотеке.</string>
+    <string name="help_tip_pdf_print_layout_description">Поставите више страница на један лист или их распоредите за штампање књижице која се пресавија.</string>
     <string name="help_tip_pdf_print_layout_step_1">Изаберите странице по листу, величину папира и оријентацију. Више страница по листу чини сваку страницу мањом.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Подесите маргине и квалитет, а затим прегледајте мали текст у прегледу.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Сачувајте или поделите припремљени ПДФ и проверите га пре штампања. Задржите оригинал ако је потребан текст који се може изабрати.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Подесите маргине и проверите да ли је ситан текст читљив.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Сачувајте, поделите или одштампајте готов документ.</string>
     <string name="help_tip_pdf_preview_search_description">Преглед вам омогућава да прегледате ПДФ пре него што изаберете операцију. Претраживање текста зависи од текстуалног слоја; страница која је само скенирана може изгледати читљиво, али нема шта да тражи.</string>
     <string name="help_tip_pdf_preview_search_step_1">Отворите ПДФ и проверите оријентацију странице, маргине и фине детаље.</string>
     <string name="help_tip_pdf_preview_search_step_2">Користите поље за претрагу за документе који садрже текст. Проверите правопис ако није пронађен резултат.</string>
@@ -11197,4 +11197,15 @@
     <string name="app_icon_teddy_bear">Плишани меда</string>
     <string name="app_icon_ballet">Балет</string>
     <string name="app_icon_picnic">Пикник</string>
+    <string name="pdf_max_image_dpi">Максимална резолуција слике (DPI)</string>
+    <string name="pdf_include_annotations">Укључи напомене</string>
+    <string name="pdf_booklet">Књижица</string>
+    <string name="pdf_rasterize_pages">Растеризуј странице</string>
+    <string name="pdf_forms_and_annotations">Обрасци и напомене</string>
+    <string name="pdf_system_print">Штампај</string>
+    <string name="pdf_booklet_sub">Распоредите странице за двострано штампање и пресавијање на пола</string>
+    <string name="pdf_rasterize_pages_sub">Претворите сваку страницу у слику. Текст више неће моћи да се означи</string>
+    <string name="pdf_lossless_sub">Смањите величину ПДФ-а без поновног компресовања слика</string>
+    <string name="pdf_include_annotations_sub">Прикажите истакнути текст, коментаре и друге напомене на извезеним сликама</string>
+    <string name="pdf_system_print_sub">Отворите системски прозор за штампање да бисте изабрали штампач и проверили распоред страница</string>
 </resources>

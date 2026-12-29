@@ -2157,7 +2157,7 @@
     <string name="crop_pdf">PDF zuschneiden</string>
     <string name="crop_pdf_sub">Beschneiden Sie Dokumentseiten auf beliebige Grenzen</string>
     <string name="flatten_pdf">PDF reduzieren</string>
-    <string name="flatten_pdf_sub">Machen Sie PDFs durch Rastern von Dokumentseiten unveränderbar</string>
+    <string name="flatten_pdf_sub">Formularfelder und Anmerkungen in den Seiteninhalt einbetten oder ganze Seiten rastern</string>
     <string name="camera_failed_to_open">Die Kamera konnte nicht gestartet werden. Bitte überprüfen Sie die Berechtigungen und stellen Sie sicher, dass sie nicht von einer anderen App verwendet wird.</string>
     <string name="extract_images">Bilder extrahieren</string>
     <string name="extract_images_sub">Extrahieren Sie in PDFs eingebettete Bilder in ihrer Originalauflösung</string>
@@ -2698,7 +2698,7 @@
     <string name="help_tip_pdf_annotations_page_title">Kontrollieren Sie, was sichtbar bleibt</string>
     <string name="help_tip_pdf_annotations_description">Anmerkungen können Kommentare, Hervorhebungen, Zeichnungen, Formularmarkierungen oder andere zusätzliche PDF-Objekte sein. Bei manchen Betrachtern werden sie anders angezeigt, sodass das Entfernen oder Reduzieren geteilter Dokumente die Vorhersehbarkeit gemeinsamer Dokumente erhöhen kann.</string>
     <string name="help_tip_pdf_annotations_step_1">Entfernen Sie Anmerkungen, wenn Kommentare, Hervorhebungen oder Bewertungsmarkierungen nicht in der freigegebenen Kopie enthalten sein sollen.</string>
-    <string name="help_tip_pdf_annotations_step_2">Reduzieren, wenn sichtbare Markierungen auf der Seite bleiben sollen, sich aber nicht mehr wie bearbeitbare Anmerkungen verhalten.</string>
+    <string name="help_tip_pdf_annotations_step_2">Betten Sie Anmerkungen in den Seiteninhalt ein, damit Markierungen sichtbar bleiben, ohne die Seite in ein Bild umzuwandeln.</string>
     <string name="help_tip_pdf_annotations_step_3">Behalten Sie eine Originalkopie, da sich das Entfernen oder Reduzieren von Anmerkungen nur schwer rückgängig machen lässt.</string>
     <string name="help_tip_ocr_title">Text erkennen</string>
     <string name="help_tip_ocr_subtitle">Extrahieren Sie Text aus Bildern mit auswählbaren OCR-Engines und Sprachen</string>
@@ -3136,9 +3136,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Metadaten, Reduzierung und Druckausgabe</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Bearbeiten Sie Dokumenteigenschaften, rastern Sie Seiten oder erstellen Sie gezielt benutzerdefinierte Drucklayouts</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Wählen Sie die Aktion „Abschließendes Dokument“.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">PDF-Metadaten, Reduzierung und Druckvorbereitung lösen verschiedene Probleme im Endstadium. Metadaten steuern Dokumenteigenschaften, Flatten PDF rastern Seiten in eine weniger bearbeitbare Ausgabe und Print PDF bereitet ein neues Layout mit Seitengröße, Ausrichtung, Rand und Seiten-pro-Blatt-Steuerelementen vor.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Bearbeiten Sie die Dokumenteigenschaften, betten Sie Formulare und Anmerkungen in den Seiteninhalt ein oder ordnen Sie Seiten zum Drucken an.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Verwenden Sie Metadaten, wenn Autor, Titel, Schlüsselwörter, Produzent oder Datenschutzbereinigung wichtig sind.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Verwenden Sie „PDF reduzieren“, wenn sichtbare Seiteninhalte schwieriger als separate PDF-Objekte bearbeitet werden sollen.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Rastern Sie Seiten nur, wenn Sie keinen auswählbaren Text mehr benötigen.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Verwenden Sie „PDF drucken“, wenn Sie eine benutzerdefinierte Seitengröße, Ausrichtung, Ränder oder mehrere Seiten pro Blatt benötigen.</string>
     <string name="help_tip_ocr_preprocessing_title">Bereiten Sie Bilder für OCR vor</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Verwenden Sie Zuschneiden, Drehen, Kontrast, Rauschunterdrückung und Skalierung, bevor Sie OCR zum Lesen von Text auffordern</string>
@@ -6225,9 +6225,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Wählen Sie das beschädigte PDF aus und arbeiten Sie mit einer Kopie des Originals.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Speichern Sie das neu erstellte Ergebnis, wenn das Dokument verarbeitet werden kann.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Öffnen Sie es und überprüfen Sie alle wichtigen Seiten. Eine erfolgreich geschriebene Datei ist kein Beweis dafür, dass jedes Originalobjekt überlebt hat.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten rendert jede PDF-Seite und erstellt ein neues bildbasiertes PDF. Dadurch wird das sichtbare Erscheinungsbild stabilisiert, auswählbarer Text, bearbeitbare Objekte und interaktive Elemente bleiben jedoch nicht als solche erhalten.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Betten Sie nur Formularfelder oder Anmerkungen in den Seiteninhalt ein, damit der Text auswählbar bleibt. Beim Rastern wird jede Seite in ein Bild umgewandelt.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Behalten Sie das Original-PDF, wenn Sie später durchsuchbaren Text, Formulare oder bearbeitbare Inhalte benötigen.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Qualität anpassen: Ein höherer Wert erhöht die Rendering-Auflösung und kann zu größeren Dateien führen.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Bei gerasterten Seiten erhöht eine höhere Qualität die Auflösung und die Dateigröße.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Speichern Sie die reduzierte Kopie und vergrößern Sie kleine Texte und Linien. Verwenden Sie die durchsuchbare PDF-OCR separat, wenn eine neue Textebene erforderlich ist.</string>
     <string name="help_tip_pdf_split_zip_description">PDF to ZIP teilt aufeinanderfolgende Seiten in PDF-Dateien auf und packt die Ergebnisse in ein Archiv. Das Intervall ist die Anzahl der Seiten in jedem Teil und keine Einstellung für den Bildexport.</string>
     <string name="help_tip_pdf_split_zip_step_1">Öffnen Sie das PDF und wählen Sie das Intervall aus. Verwenden Sie 1 für ein PDF pro Seite.</string>
@@ -6237,10 +6237,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Wählen Sie das Archiv aus und geben Sie bei Bedarf sein Passwort ein. Stellen Sie die Seitengröße ein oder behalten Sie „Automatisch“ bei.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Aktivieren Sie „Breite Seiten teilen“ für Doppelseiten und wählen Sie die Leserichtung von links nach rechts oder von rechts nach links.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Verwenden Sie „Seitenreihenfolge umkehren“ oder „Cover überspringen“ nur, wenn dies für dieses Archiv angemessen ist. Speichern und überprüfen Sie die ersten Seiten und eine geteilte Doppelseite.</string>
-    <string name="help_tip_pdf_print_layout_description">„PDF drucken“ erstellt ein neues Layout mit einer oder mehreren Quellseiten auf jedem Blatt. Es stellt Seiten als Bilder dar, sodass sich die Ausgabequalität sowohl auf die Lesbarkeit als auch auf die Dateigröße auswirkt.</string>
+    <string name="help_tip_pdf_print_layout_description">Platzieren Sie mehrere Seiten auf einem Blatt oder ordnen Sie sie für eine gefaltete Broschüre an.</string>
     <string name="help_tip_pdf_print_layout_step_1">Wählen Sie Seiten pro Blatt, Papierformat und Ausrichtung. Durch mehr Seiten pro Blatt wird jede Seite kleiner.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Legen Sie Ränder und Qualität fest und überprüfen Sie dann den kleinen Text in der Vorschau.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Speichern oder teilen Sie das vorbereitete PDF und überprüfen Sie es vor dem Drucken. Behalten Sie das Original, wenn auswählbarer Text benötigt wird.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Legen Sie Ränder fest und prüfen Sie, ob kleiner Text lesbar ist.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Speichern, teilen oder drucken Sie das fertige Dokument.</string>
     <string name="help_tip_pdf_preview_search_description">Mit der Vorschau können Sie ein PDF prüfen, bevor Sie einen Vorgang auswählen. Die Textsuche hängt von einer Textebene ab. Eine Seite, die nur ein Scan ist, sieht möglicherweise lesbar aus, enthält aber nichts zum Durchsuchen.</string>
     <string name="help_tip_pdf_preview_search_step_1">Öffnen Sie die PDF-Datei und überprüfen Sie die Seitenausrichtung, die Ränder und die feinen Details.</string>
     <string name="help_tip_pdf_preview_search_step_2">Verwenden Sie das Suchfeld für Dokumente, die Text enthalten. Überprüfen Sie die Rechtschreibung, wenn kein Ergebnis gefunden wird.</string>
@@ -11196,4 +11196,15 @@
     <string name="app_icon_teddy_bear">Teddybär</string>
     <string name="app_icon_ballet">Ballett</string>
     <string name="app_icon_picnic">Picknick</string>
+    <string name="pdf_max_image_dpi">Maximale Bildauflösung (DPI)</string>
+    <string name="pdf_include_annotations">Anmerkungen einbeziehen</string>
+    <string name="pdf_booklet">Broschüre</string>
+    <string name="pdf_rasterize_pages">Seiten rastern</string>
+    <string name="pdf_forms_and_annotations">Formulare und Anmerkungen</string>
+    <string name="pdf_system_print">Drucken</string>
+    <string name="pdf_booklet_sub">Seiten für beidseitigen Druck und mittiges Falten anordnen</string>
+    <string name="pdf_rasterize_pages_sub">Jede Seite in ein Bild umwandeln. Der Text lässt sich dann nicht mehr markieren</string>
+    <string name="pdf_lossless_sub">PDF verkleinern, ohne die Bilder erneut zu komprimieren</string>
+    <string name="pdf_include_annotations_sub">Hervorhebungen, Kommentare und andere Anmerkungen auf exportierten Bildern anzeigen</string>
+    <string name="pdf_system_print_sub">Druckdialog des Systems öffnen, um einen Drucker auszuwählen und das Layout zu prüfen</string>
 </resources>

@@ -2161,7 +2161,7 @@
     <string name="crop_pdf">Абрэзаць PDF</string>
     <string name="crop_pdf_sub">Абрэжце старонкі дакумента да любых межаў</string>
     <string name="flatten_pdf">Звесці PDF</string>
-    <string name="flatten_pdf_sub">Зрабіце PDF-файл нязменным, растравіўшы старонкі дакумента</string>
+    <string name="flatten_pdf_sub">Звесці палі формы і анатацыі або растрыраваць старонкі цалкам</string>
     <string name="camera_failed_to_open">Не атрымалася запусціць камеру. Калі ласка, праверце дазволы і пераканайцеся, што ён не выкарыстоўваецца іншай праграмай.</string>
     <string name="extract_images">Выманне малюнкаў</string>
     <string name="extract_images_sub">Выманне малюнкаў, убудаваных у PDF-файлы, у іх зыходным раздзяленні</string>
@@ -2702,7 +2702,7 @@
     <string name="help_tip_pdf_annotations_page_title">Кантралюйце тое, што застаецца бачным</string>
     <string name="help_tip_pdf_annotations_description">Анатацыі могуць быць каментарыямі, вылучэннямі, малюнкамі, знакамі формы або іншымі дадатковымі аб\'ектамі PDF. Некаторыя праграмы прагляду адлюстроўваюць іх па-рознаму, таму іх выдаленне або звядзенне можа зрабіць агульныя дакументы больш прадказальнымі.</string>
     <string name="help_tip_pdf_annotations_step_1">Выдаліце анатацыі, калі каментарыі, вылучэнні або адзнакі рэцэнзіі не павінны быць уключаны ў агульную копію.</string>
-    <string name="help_tip_pdf_annotations_step_2">Згладзіць, калі бачныя пазнакі павінны заставацца на старонцы, але больш не паводзіць сябе як анатацыі, якія можна рэдагаваць.</string>
+    <string name="help_tip_pdf_annotations_step_2">Звядзіце анатацыі, каб пазнакі засталіся бачнымі без пераўтварэння старонкі ў выяву.</string>
     <string name="help_tip_pdf_annotations_step_3">Захоўвайце арыгінальную копію, таму што выдаленне або згладжванне анатацый можа быць цяжка адмяніць.</string>
     <string name="help_tip_ocr_title">Распазнаць тэкст</string>
     <string name="help_tip_ocr_subtitle">Выцягвайце тэкст з малюнкаў з дапамогай механізмаў OCR і моў, якія можна выбраць</string>
@@ -3140,9 +3140,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Метададзеныя, звядзенне і друк</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Рэдагуйце ўласцівасці дакумента, растэрызуйце старонкі або наўмысна падрыхтуйце ўласныя макеты друку</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Выберыце дзеянне канчатковага дакумента</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">Метададзеныя PDF, звядзенне і падрыхтоўка да друку вырашаюць розныя праблемы канчатковай стадыі. Метададзеныя кантралююць уласцівасці дакумента, Flatten PDF растэрызуе старонкі ў менш прыдатныя для рэдагавання вынікі, а Print PDF рыхтуе новы макет з элементамі кіравання памерам старонкі, арыентацыяй, палямі і колькасцю старонак на аркушы.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Змяняйце ўласцівасці дакумента, зводзьце формы і анатацыі або размяшчайце старонкі для друку.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Выкарыстоўвайце метаданыя, калі важныя аўтар, назва, ключавыя словы, вытворца або ачыстка прыватнасці.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Выкарыстоўвайце Flatten PDF, калі бачнае змесціва старонкі стане цяжэй рэдагаваць як асобныя аб\'екты PDF.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Растрыруйце старонкі, толькі калі вам больш не трэба вылучаць тэкст.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Выкарыстоўвайце Print PDF, калі вам патрэбны нестандартны памер старонкі, арыентацыя, палі або некалькі старонак на аркушы.</string>
     <string name="help_tip_ocr_preprocessing_title">Падрыхтуйце выявы для OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Выкарыстоўвайце абрэзку, паварот, кантраснасць, выдаленне шумоў і маштаб, перш чым запытваць OCR для чытання тэксту</string>
@@ -6229,9 +6229,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Выберыце пашкоджаны PDF і працуйце з копіяй арыгінала.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Захавайце перабудаваны вынік, калі дакумент можна апрацаваць.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Адкрыйце яго і агледзіце ўсе важныя старонкі. Паспяхова запісаны файл не з\'яўляецца доказам таго, што кожны арыгінальны аб\'ект выжыў.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten адлюстроўвае кожную старонку PDF і стварае новы PDF на аснове выявы. Гэта стабілізуе яго бачны выгляд, але тэкст, які можна выбіраць, аб\'екты, якія можна рэдагаваць, і інтэрактыўныя элементы як такія не захоўваюцца.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Каб тэкст можна было вылучаць, звядзіце толькі палі формы або анатацыі. Пры растрыраванні кожная старонка ператвараецца ў выяву.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Захавайце арыгінальны PDF, калі пазней вам спатрэбіцца тэкст з магчымасцю пошуку, формы або кантэнт, які можна рэдагаваць.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Адрэгулюйце якасць: больш высокае значэнне павялічвае раздзяляльнасць візуалізацыі і можа ствараць файлы большага памеру.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Пры растрыраванні старонак павышэнне якасці павялічвае раздзяляльнасць і памер файла.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Захавайце згладжаную копію і павялічце невялікі тэкст і лініі. Калі патрабуецца новы пласт тэксту, выкарыстоўвайце OCR PDF з магчымасцю пошуку асобна.</string>
     <string name="help_tip_pdf_split_zip_description">PDF у ZIP разбівае паслядоўныя старонкі на файлы PDF і пакуе вынікі ў адзін архіў. Інтэрвал - гэта колькасць старонак у кожнай частцы, а не параметр экспарту выявы.</string>
     <string name="help_tip_pdf_split_zip_step_1">Адкрыйце PDF і абярыце інтэрвал. Выкарыстоўвайце 1 для аднаго PDF-файла на старонку.</string>
@@ -6241,10 +6241,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Выберыце архіў і пры неабходнасці ўвядзіце яго пароль. Усталюйце памер старонкі або захавайце Аўта.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Уключыце раздзяленне шырокіх старонак для двухстаронкавых разваротаў і выбар чытання злева направа або справа налева.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Выкарыстоўвайце Зваротны парадак старонак або Прапусціць вокладку толькі тады, калі гэта патрэбна для гэтага архіва. Захавайце і праверце першыя старонкі і раздзелены разварот.</string>
-    <string name="help_tip_pdf_print_layout_description">Print PDF стварае новы макет з адной або некалькімі зыходнымі старонкамі на кожным аркушы. Ён адлюстроўвае старонкі ў выглядзе малюнкаў, таму якасць вываду ўплывае як на чытальнасць, так і на памер файла.</string>
+    <string name="help_tip_pdf_print_layout_description">Размясціце некалькі старонак на адным аркушы або ўпарадкуйце іх для друку буклета са згібам.</string>
     <string name="help_tip_pdf_print_layout_step_1">Выберыце колькасць старонак на аркушы, памер паперы і арыентацыю. Больш старонак на аркушы робіць кожную старонку меншай.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Усталюйце палі і якасць, затым праверце невялікі тэкст у папярэднім праглядзе.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Захавайце або падзяліцеся падрыхтаваным PDF і праверце яго перад друкам. Захоўвайце арыгінал, калі патрэбны тэкст для выбару.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Усталюйце палі і пераканайцеся, што дробны тэкст разборлівы.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Захавайце гатовы дакумент, падзяліцеся ім або раздрукуйце яго.</string>
     <string name="help_tip_pdf_preview_search_description">Папярэдні прагляд дазваляе правяраць PDF перад выбарам аперацыі. Тэкставы пошук залежыць ад тэкставага пласта; старонка, якая з\'яўляецца толькі сканіраванай, можа выглядаць чытэльнай, але ў ёй няма чаго шукаць.</string>
     <string name="help_tip_pdf_preview_search_step_1">Адкрыйце PDF і праверце арыентацыю старонкі, палі і дробныя дэталі.</string>
     <string name="help_tip_pdf_preview_search_step_2">Выкарыстоўвайце поле пошуку для дакументаў, якія змяшчаюць тэкст. Калі вынік не знойдзены, праверце правапіс.</string>
@@ -11200,4 +11200,15 @@
     <string name="app_icon_teddy_bear">Плюшавы мішка</string>
     <string name="app_icon_ballet">Балет</string>
     <string name="app_icon_picnic">Пікнік</string>
+    <string name="pdf_max_image_dpi">Максімальная раздзяляльнасць выявы (DPI)</string>
+    <string name="pdf_include_annotations">Уключыць анатацыі</string>
+    <string name="pdf_booklet">Буклет</string>
+    <string name="pdf_rasterize_pages">Растрыраваць старонкі</string>
+    <string name="pdf_forms_and_annotations">Формы і анатацыі</string>
+    <string name="pdf_system_print">Раздрукаваць</string>
+    <string name="pdf_booklet_sub">Размесціце старонкі для двухбаковага друку і складання напалову</string>
+    <string name="pdf_rasterize_pages_sub">Пераўтварыце кожную старонку ў выяву. Тэкст больш нельга будзе вылучыць</string>
+    <string name="pdf_lossless_sub">Паменшыце памер PDF без паўторнага сціскання выяў</string>
+    <string name="pdf_include_annotations_sub">Паказвайце вылучэнні, каментарыі і іншыя пазнакі на экспартаваных выявах</string>
+    <string name="pdf_system_print_sub">Адкрыйце сістэмнае акно друку, каб выбраць прынтар і праверыць макет</string>
 </resources>

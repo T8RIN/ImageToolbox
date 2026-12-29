@@ -2158,7 +2158,7 @@
     <string name="crop_pdf">Pangkas PDF</string>
     <string name="crop_pdf_sub">Pangkas halaman dokumen hingga batas apa pun</string>
     <string name="flatten_pdf">Ratakan PDF</string>
-    <string name="flatten_pdf_sub">Jadikan PDF tidak dapat dimodifikasi dengan melakukan raster pada halaman dokumen</string>
+    <string name="flatten_pdf_sub">Satukan kolom formulir dan anotasi dengan isi halaman atau rasterisasi seluruh halaman</string>
     <string name="camera_failed_to_open">Tidak dapat memulai kamera. Silakan periksa izin dan pastikan itu tidak digunakan oleh aplikasi lain.</string>
     <string name="extract_images">Ekstrak Gambar</string>
     <string name="extract_images_sub">Ekstrak gambar yang tertanam dalam PDF pada resolusi aslinya</string>
@@ -2703,7 +2703,7 @@
     <string name="help_tip_pdf_annotations_page_title">Kendalikan apa yang masih terlihat</string>
     <string name="help_tip_pdf_annotations_description">Anotasi dapat berupa komentar, sorotan, gambar, tanda formulir, atau objek PDF tambahan lainnya. Beberapa penampil menampilkannya secara berbeda, jadi menghapus atau meratakannya dapat membuat dokumen bersama lebih mudah diprediksi.</string>
     <string name="help_tip_pdf_annotations_step_1">Hapus anotasi ketika komentar, sorotan, atau tanda ulasan tidak boleh disertakan dalam salinan yang dibagikan.</string>
-    <string name="help_tip_pdf_annotations_step_2">Ratakan ketika tanda yang terlihat tetap berada di halaman tetapi tidak lagi berfungsi seperti anotasi yang dapat diedit.</string>
+    <string name="help_tip_pdf_annotations_step_2">Satukan anotasi dengan isi halaman agar tanda tetap terlihat tanpa mengubah halaman menjadi gambar.</string>
     <string name="help_tip_pdf_annotations_step_3">Simpan salinan asli karena menghapus atau meratakan anotasi mungkin sulit untuk dibatalkan.</string>
     <string name="help_tip_ocr_title">Kenali teks</string>
     <string name="help_tip_ocr_subtitle">Ekstrak teks dari gambar dengan mesin dan bahasa OCR yang dapat dipilih</string>
@@ -3147,9 +3147,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Metadata, perataan, dan hasil cetak</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Edit properti dokumen, rasterisasi halaman, atau persiapkan tata letak cetak khusus dengan sengaja</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Pilih tindakan dokumen terakhir</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">Metadata PDF, perataan, dan persiapan pencetakan memecahkan berbagai masalah tahap akhir. Metadata mengontrol properti dokumen, Ratakan PDF meraster halaman menjadi keluaran yang lebih sedikit dapat diedit, dan Cetak PDF menyiapkan tata letak baru dengan ukuran halaman, orientasi, margin, dan kontrol halaman per lembar.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Edit properti dokumen, satukan formulir dan anotasi dengan isi halaman, atau atur halaman untuk dicetak.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Gunakan Metadata ketika penulis, judul, kata kunci, produser, atau pembersihan privasi penting.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Gunakan Ratakan PDF ketika konten halaman yang terlihat menjadi lebih sulit untuk diedit sebagai objek PDF terpisah.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Rasterisasi halaman hanya jika Anda tidak lagi memerlukan teks yang dapat dipilih.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Gunakan Cetak PDF saat Anda memerlukan ukuran halaman khusus, orientasi, margin, atau beberapa halaman per lembar.</string>
     <string name="help_tip_ocr_preprocessing_title">Siapkan gambar untuk OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Gunakan krop, rotasi, kontras, denoise, dan skala sebelum meminta OCR membaca teks</string>
@@ -6246,9 +6246,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Pilih PDF yang rusak dan kerjakan dengan salinan aslinya.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Simpan hasil yang dibangun kembali jika dokumen dapat diproses.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Buka dan periksa semua halaman penting. File yang berhasil ditulis bukanlah bukti bahwa setiap objek asli selamat.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Ratakan render setiap halaman PDF dan buat PDF berbasis gambar baru. Ini menstabilkan tampilan yang terlihat, namun teks yang dapat dipilih, objek yang dapat diedit, dan elemen interaktif tidak dipertahankan seperti itu.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Agar teks tetap dapat dipilih, satukan hanya kolom formulir atau anotasi dengan isi halaman. Rasterisasi mengubah setiap halaman menjadi gambar.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Simpan PDF asli jika Anda memerlukan teks, formulir, atau konten yang dapat diedit nanti.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Sesuaikan kualitas: nilai yang lebih tinggi meningkatkan resolusi rendering dan dapat menghasilkan file yang lebih besar.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Untuk halaman raster, kualitas yang lebih tinggi akan meningkatkan resolusi dan ukuran file.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Simpan salinan yang diratakan dan perbesar teks dan garis kecil. Gunakan OCR PDF yang dapat dicari secara terpisah jika diperlukan lapisan teks baru.</string>
     <string name="help_tip_pdf_split_zip_description">PDF ke ZIP membagi halaman berturut-turut menjadi file PDF dan mengemas hasilnya ke dalam satu arsip. Intervalnya adalah jumlah halaman di setiap bagian, bukan pengaturan ekspor gambar.</string>
     <string name="help_tip_pdf_split_zip_step_1">Buka PDF dan pilih intervalnya. Gunakan 1 untuk satu PDF per halaman.</string>
@@ -6258,10 +6258,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Pilih arsip dan masukkan kata sandinya jika diperlukan. Tetapkan ukuran halaman atau pertahankan Otomatis.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Aktifkan Pisahkan halaman lebar untuk penyebaran dua halaman dan pilih pembacaan dari kiri ke kanan atau kanan ke kiri.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Gunakan Urutan halaman terbalik atau Lewati sampul hanya bila sesuai untuk arsip ini. Simpan dan periksa halaman pertama dan split spread.</string>
-    <string name="help_tip_pdf_print_layout_description">Cetak PDF membuat tata letak baru dengan satu atau lebih halaman sumber di setiap lembar. Ini menjadikan halaman sebagai gambar, sehingga kualitas keluaran memengaruhi keterbacaan dan ukuran file.</string>
+    <string name="help_tip_pdf_print_layout_description">Tempatkan beberapa halaman pada satu lembar kertas atau susun untuk dicetak sebagai buklet lipat.</string>
     <string name="help_tip_pdf_print_layout_step_1">Pilih halaman per lembar, ukuran dan orientasi kertas. Lebih banyak halaman per lembar membuat setiap halaman lebih kecil.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Tetapkan margin dan kualitas, lalu periksa teks kecil di pratinjau.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Simpan atau bagikan PDF yang telah disiapkan dan periksa sebelum mencetak. Simpan yang asli jika diperlukan teks yang dapat dipilih.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Tetapkan margin dan periksa apakah teks kecil dapat terbaca.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Simpan, bagikan, atau cetak dokumen yang sudah jadi.</string>
     <string name="help_tip_pdf_preview_search_description">Pratinjau memungkinkan Anda memeriksa PDF sebelum memilih operasi. Pencarian teks bergantung pada lapisan teks; halaman yang hanya berupa pindaian mungkin terlihat dapat dibaca tetapi tidak ada yang perlu dicari.</string>
     <string name="help_tip_pdf_preview_search_step_1">Buka PDF dan periksa orientasi halaman, margin, dan detail halus.</string>
     <string name="help_tip_pdf_preview_search_step_2">Gunakan kolom pencarian untuk dokumen yang berisi teks. Periksa ejaan jika tidak ada hasil yang ditemukan.</string>
@@ -11197,4 +11197,15 @@
     <string name="app_icon_teddy_bear">Boneka beruang</string>
     <string name="app_icon_ballet">Balet</string>
     <string name="app_icon_picnic">Piknik</string>
+    <string name="pdf_max_image_dpi">Resolusi gambar maksimum (DPI)</string>
+    <string name="pdf_include_annotations">Sertakan anotasi</string>
+    <string name="pdf_booklet">Buklet</string>
+    <string name="pdf_rasterize_pages">Rasterisasi halaman</string>
+    <string name="pdf_forms_and_annotations">Formulir dan anotasi</string>
+    <string name="pdf_system_print">Cetak</string>
+    <string name="pdf_booklet_sub">Susun halaman agar dapat dicetak bolak-balik dan dilipat dua</string>
+    <string name="pdf_rasterize_pages_sub">Konversikan setiap halaman menjadi gambar. Teks tidak lagi dapat dipilih</string>
+    <string name="pdf_lossless_sub">Kurangi ukuran PDF tanpa mengompresi ulang gambar</string>
+    <string name="pdf_include_annotations_sub">Tampilkan sorotan, komentar, dan anotasi lainnya pada gambar yang diekspor</string>
+    <string name="pdf_system_print_sub">Buka dialog pencetakan sistem untuk memilih printer dan meninjau tata letaknya</string>
 </resources>

@@ -2158,7 +2158,7 @@
     <string name="crop_pdf">PDF vágása</string>
     <string name="crop_pdf_sub">A dokumentum oldalainak levágása tetszőleges határig</string>
     <string name="flatten_pdf">PDF lapítása</string>
-    <string name="flatten_pdf_sub">A PDF-et módosíthatatlanná teheti a dokumentumoldalak raszterezésével</string>
+    <string name="flatten_pdf_sub">Az űrlapmezők és az annotációk beolvasztása az oldal tartalmába vagy a teljes oldalak raszterezése</string>
     <string name="camera_failed_to_open">Nem sikerült elindítani a kamerát. Kérjük, ellenőrizze az engedélyeket, és győződjön meg arról, hogy más alkalmazás nem használja.</string>
     <string name="extract_images">Képek kibontása</string>
     <string name="extract_images_sub">Kivonja a PDF-be ágyazott képeket eredeti felbontásukban</string>
@@ -2699,7 +2699,7 @@
     <string name="help_tip_pdf_annotations_page_title">Irányítsd, mi marad látható</string>
     <string name="help_tip_pdf_annotations_description">A megjegyzések lehetnek megjegyzések, kiemelések, rajzok, űrlapjelek vagy egyéb extra PDF-objektumok. Egyes nézők eltérően jelenítik meg őket, így eltávolításuk vagy lapításuk kiszámíthatóbbá teheti a megosztott dokumentumokat.</string>
     <string name="help_tip_pdf_annotations_step_1">Távolítsa el a megjegyzéseket, kiemeléseket vagy felülvizsgálati jeleket, ha a megosztott példányban nem szerepelhet.</string>
-    <string name="help_tip_pdf_annotations_step_2">Egyenítse ki, ha a látható jelek az oldalon maradnak, de már nem viselkednek szerkeszthető kommentárként.</string>
+    <string name="help_tip_pdf_annotations_step_2">Olvassza be az annotációkat az oldal tartalmába, hogy a jelölések az oldal képpé alakítása nélkül is láthatók maradjanak.</string>
     <string name="help_tip_pdf_annotations_step_3">Őrizze meg az eredeti másolatot, mert a megjegyzések eltávolítása vagy kisimítása nehézkes lehet.</string>
     <string name="help_tip_ocr_title">Szöveg felismerése</string>
     <string name="help_tip_ocr_subtitle">Vágjon ki szöveget a képekből a választható OCR motorokkal és nyelvekkel</string>
@@ -3137,9 +3137,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Metaadatok, lapítás és nyomtatási kimenet</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Szándékosan szerkessze a dokumentum tulajdonságait, raszterizálja az oldalakat, vagy készítsen egyedi nyomtatási elrendezéseket</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Válassza ki a végső dokumentum műveletét</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">A PDF-metaadatok, a lapítás és a nyomtatás előkészítése különböző végső szakaszbeli problémákat old meg. A metaadatok szabályozzák a dokumentum tulajdonságait, a Flatten PDF raszterizálja az oldalakat kevésbé szerkeszthető kimenetekké, a Print PDF pedig új elrendezést készít oldalméret, tájolás, margó és laponkénti vezérlőkkel.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Szerkessze a dokumentum tulajdonságait, olvassza be az űrlapokat és az annotációkat az oldalak tartalmába, vagy rendezze el az oldalakat nyomtatáshoz.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Használja a metaadatokat, ha a szerző, a cím, a kulcsszavak, a producer vagy az adatvédelmi törlés számít.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Használja a PDF egyesítését, ha a látható oldaltartalom különálló PDF-objektumként nehezebbé válik.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Csak akkor raszterezze az oldalakat, ha már nem kell szöveget kijelölnie.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Használja a PDF nyomtatása funkciót, ha egyéni oldalméretre, tájolásra, margókra vagy laponként több oldalra van szüksége.</string>
     <string name="help_tip_ocr_preprocessing_title">Készítse elő a képeket az OCR-hez</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Használjon körbevágást, forgatást, kontrasztot, zajtalanítást és skálázást, mielőtt szövegfelolvasásra kérné az OCR-t</string>
@@ -6228,9 +6228,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Válassza ki a sérült PDF-fájlt, és dolgozzon az eredeti másolatával.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Mentse el az újraépített eredményt, ha a dokumentum feldolgozható.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Nyissa meg, és ellenőrizze az összes fontos oldalt. Egy sikeresen megírt fájl nem bizonyítja, hogy minden eredeti objektum fennmaradt.</string>
-    <string name="help_tip_pdf_flatten_pages_description">A Flatten minden PDF-oldalt renderel, és új képalapú PDF-et készít. Ez stabilizálja látható megjelenését, de a kiválasztható szöveg, a szerkeszthető objektumok és az interaktív elemek nem maradnak meg ilyenek.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Ha továbbra is szeretne szöveget kijelölni, csak az űrlapmezőket vagy az annotációkat olvassza be az oldal tartalmába. A raszterezés minden oldalt képpé alakít.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Ha később kereshető szövegre, űrlapokra vagy szerkeszthető tartalomra van szüksége, őrizze meg az eredeti PDF-et.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Állítsa be a minőséget: a nagyobb érték növeli a renderelési felbontást, és nagyobb fájlokat hozhat létre.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Raszterezett oldalak esetén a jobb minőség növeli a felbontást és a fájlméretet.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Mentse el az összelapított másolatot, és nagyítsa ki a kis szöveget és vonalakat. Használja külön a kereshető PDF OCR-t, ha új szövegrétegre van szükség.</string>
     <string name="help_tip_pdf_split_zip_description">A PDF to ZIP az egymást követő oldalakat PDF-fájlokká osztja, és az eredményeket egyetlen archívumba csomagolja. Az intervallum az egyes részekben lévő oldalak száma, nem egy képexportálási beállítás.</string>
     <string name="help_tip_pdf_split_zip_step_1">Nyissa meg a PDF-fájlt, és válassza ki az intervallumot. Oldalanként egy PDF-hez használjon 1-et.</string>
@@ -6240,10 +6240,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Válassza ki az archívumot, és szükség esetén adja meg a jelszavát. Állítsa be az oldalméretet, vagy tartsa az Automatikus beállítást.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Engedélyezze az osztott széles oldalakat a kétoldalas szóráshoz, és válasszon balról jobbra vagy jobbról balra olvasást.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Csak akkor használja a Fordított oldalsorrendet vagy a Borító átugrása lehetőséget, ha ez az archívum számára megfelelő. Mentse el és ellenőrizze az első oldalakat és az osztott terítéket.</string>
-    <string name="help_tip_pdf_print_layout_description">A Print PDF új elrendezést hoz létre egy vagy több forrásoldallal minden lapon. Az oldalakat képként jeleníti meg, így a kimeneti minőség az olvashatóságot és a fájlméretet egyaránt befolyásolja.</string>
+    <string name="help_tip_pdf_print_layout_description">Helyezzen több oldalt egy lapra, vagy rendezze el őket összehajtható füzet nyomtatásához.</string>
     <string name="help_tip_pdf_print_layout_step_1">Válassza ki az oldalakat laponként, a papírméretet és a tájolást. Laponként több oldal minden oldalt kisebbé tesz.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Állítsa be a margókat és a minőséget, majd ellenőrizze a kis szöveget az előnézetben.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Mentse vagy ossza meg az elkészített PDF-fájlt, és ellenőrizze azt nyomtatás előtt. Ha kiválasztható szövegre van szükség, őrizze meg az eredetit.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Állítsa be a margókat, és ellenőrizze, hogy az apró betűs szöveg olvasható-e.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Mentse, ossza meg vagy nyomtassa ki a kész dokumentumot.</string>
     <string name="help_tip_pdf_preview_search_description">Az előnézet segítségével ellenőrizheti a PDF-fájlt, mielőtt kiválasztana egy műveletet. A szöveges keresés egy szövegrétegtől függ; egy olyan oldal, amely csak beolvasott, olvashatónak tűnhet, de nincs keresnivalója.</string>
     <string name="help_tip_pdf_preview_search_step_1">Nyissa meg a PDF-fájlt, és ellenőrizze az oldal tájolását, a margókat és a finom részleteket.</string>
     <string name="help_tip_pdf_preview_search_step_2">Szöveget tartalmazó dokumentumokhoz használja a keresőmezőt. Ellenőrizze a helyesírást, ha nem található eredmény.</string>
@@ -11197,4 +11197,15 @@
     <string name="app_icon_teddy_bear">Plüssmackó</string>
     <string name="app_icon_ballet">Balett</string>
     <string name="app_icon_picnic">Piknik</string>
+    <string name="pdf_max_image_dpi">Maximális képfelbontás (DPI)</string>
+    <string name="pdf_include_annotations">Annotációk megjelenítése</string>
+    <string name="pdf_booklet">Füzet</string>
+    <string name="pdf_rasterize_pages">Oldalak raszterezése</string>
+    <string name="pdf_forms_and_annotations">Űrlapok és annotációk</string>
+    <string name="pdf_system_print">Nyomtatás</string>
+    <string name="pdf_booklet_sub">Rendezze el az oldalakat kétoldalas nyomtatáshoz és félbehajtáshoz</string>
+    <string name="pdf_rasterize_pages_sub">Alakítson minden oldalt képpé. A szöveget ezután nem lehet kijelölni</string>
+    <string name="pdf_lossless_sub">Csökkentse a PDF méretét a képek újratömörítése nélkül</string>
+    <string name="pdf_include_annotations_sub">Jelenítse meg a kiemeléseket, megjegyzéseket és egyéb jelöléseket az exportált képeken</string>
+    <string name="pdf_system_print_sub">Nyissa meg a rendszer nyomtatási ablakát, válasszon nyomtatót, és ellenőrizze az elrendezést</string>
 </resources>

@@ -2159,7 +2159,7 @@
     <string name="crop_pdf">PDF қию</string>
     <string name="crop_pdf_sub">Құжат беттерін кез келген шекке қию</string>
     <string name="flatten_pdf">PDF файлын тегістеңіз</string>
-    <string name="flatten_pdf_sub">Құжат беттерін растирлеу арқылы PDF файлын өзгертілмейтін етіңіз</string>
+    <string name="flatten_pdf_sub">Пішін өрістері мен аннотацияларды бетке біріктіріңіз немесе беттерді толығымен растрлаңыз</string>
     <string name="camera_failed_to_open">Камераны іске қосу мүмкін болмады. Рұқсаттарды тексеріп, оны басқа қолданба пайдаланбайтынына көз жеткізіңіз.</string>
     <string name="extract_images">Суреттерді шығару</string>
     <string name="extract_images_sub">PDF файлдарына ендірілген кескіндерді бастапқы ажыратымдылығымен шығарып алыңыз</string>
@@ -2704,7 +2704,7 @@
     <string name="help_tip_pdf_annotations_page_title">Көрінетін нәрсені басқарыңыз</string>
     <string name="help_tip_pdf_annotations_description">Аннотациялар түсініктемелер, ерекшеліктер, сызбалар, пішін белгілері немесе басқа қосымша PDF нысандары болуы мүмкін. Кейбір көрушілер оларды басқаша көрсетеді, сондықтан оларды жою немесе тегістеу ортақ құжаттарды болжауға болады.</string>
     <string name="help_tip_pdf_annotations_step_1">Түсініктемелер, ерекшеліктер немесе шолу белгілері ортақ көшірмеге қосылмауы керек кезде аннотацияларды алып тастаңыз.</string>
-    <string name="help_tip_pdf_annotations_step_2">Көрінетін белгілер бетте қалуы керек, бірақ өңделетін аннотациялар сияқты әрекет етпейтін кезде тегістеңіз.</string>
+    <string name="help_tip_pdf_annotations_step_2">Бетті кескінге айналдырмай, белгілерді көрінетін күйде сақтау үшін аннотацияларды бетке біріктіріңіз.</string>
     <string name="help_tip_pdf_annotations_step_3">Түпнұсқа көшірмені сақтаңыз, себебі аннотацияларды жою немесе тегістеу кері қайтару қиын болуы мүмкін.</string>
     <string name="help_tip_ocr_title">Мәтінді тану</string>
     <string name="help_tip_ocr_subtitle">Таңдалатын OCR қозғалтқыштары мен тілдері бар суреттерден мәтінді шығарып алыңыз</string>
@@ -3148,9 +3148,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Метадеректер, тегістеу және басып шығару шығысы</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Құжат сипаттарын өңдеңіз, беттерді растризациялаңыз немесе реттелетін басып шығару макеттерін әдейі дайындаңыз</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Соңғы құжат әрекетін таңдаңыз</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">PDF метадеректері, тегістеу және басып шығаруды дайындау соңғы кезеңдегі әртүрлі мәселелерді шешеді. Метадеректер құжат сипаттарын басқарады, PDF тегістеу беттерді аз өңделетін шығарылымға растрлайды және PDF басып шығару бет өлшемі, бағдары, жиегі және парақтағы беттерді басқару элементтері бар жаңа орналасуды дайындайды.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Құжат сипаттарын өңдеңіз, пішіндер мен аннотацияларды бетке біріктіріңіз немесе беттерді басып шығаруға дайындаңыз.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Автор, тақырып, кілт сөздер, өндіруші немесе құпиялылықты тазалау маңызды болғанда метадеректерді пайдаланыңыз.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Көрінетін бет мазмұнын бөлек PDF нысандары ретінде өңдеу қиынға соғатын кезде PDF Flatten пайдаланыңыз.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Мәтінді таңдау қажет болмаса ғана беттерді растрлаңыз.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Теңшелетін бет өлшемі, бағдары, шеттері немесе бір параққа бірнеше бет қажет болғанда PDF басып шығаруды пайдаланыңыз.</string>
     <string name="help_tip_ocr_preprocessing_title">OCR үшін кескіндерді дайындаңыз</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Мәтінді оқу үшін OCR сұрамас бұрын, қиюды, айналдыруды, контрастты, сызуды және масштабты пайдаланыңыз</string>
@@ -6247,9 +6247,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Зақымдалған PDF файлын таңдап, түпнұсқаның көшірмесімен жұмыс істеңіз.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Құжатты өңдеуге болатын болса, қайта жасалған нәтижені сақтаңыз.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Оны ашып, барлық маңызды беттерді тексеріңіз. Сәтті жазылған файл әрбір бастапқы нысанның аман қалғанының дәлелі емес.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten әрбір PDF бетін көрсетеді және кескінге негізделген жаңа PDF жасайды. Бұл оның көрінетін көрінісін тұрақтандырады, бірақ таңдалатын мәтін, өңделетін нысандар және интерактивті элементтер сақталмайды.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Мәтінді таңдау мүмкіндігін сақтау үшін тек пішін өрістерін немесе аннотацияларды бетке біріктіріңіз. Растрлау кезінде әр бет кескінге айналады.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Кейінірек іздеуге болатын мәтін, пішіндер немесе өңделетін мазмұн қажет болса, түпнұсқа PDF файлын сақтаңыз.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Сапаны реттеу: жоғарырақ мән көрсету ажыратымдылығын арттырады және үлкенірек файлдарды жасай алады.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Растрланған беттер үшін жоғары сапа ажыратымдылық пен файл өлшемін арттырады.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Тегіс көшірмені сақтаңыз және шағын мәтін мен жолдарды үлкейтіңіз. Жаңа мәтін қабаты қажет болса, іздеуге болатын PDF OCR пайдаланыңыз.</string>
     <string name="help_tip_pdf_split_zip_description">PDF to ZIP файлы келесі беттерді PDF файлдарына бөледі және нәтижелерді бір мұрағатқа жинайды. Аралық - кескін экспорттау параметрі емес, әр бөліктегі беттер саны.</string>
     <string name="help_tip_pdf_split_zip_step_1">PDF файлын ашып, аралықты таңдаңыз. Бір бетке бір PDF үшін 1 пайдаланыңыз.</string>
@@ -6259,10 +6259,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Мұрағатты таңдап, қажет болса, оның құпия сөзін енгізіңіз. Бет өлшемін орнатыңыз немесе Auto күйін сақтаңыз.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Екі беттік спред үшін Кең беттерді бөлу мүмкіндігін қосыңыз және солдан оңға немесе оңнан солға оқуды таңдаңыз.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Осы мұрағатқа сәйкес болғанда ғана \"Кері бет реті\" немесе \"Мұқабаны өткізіп жіберу\" опциясын пайдаланыңыз. Алғашқы беттерді және бөлінген спредті сақтаңыз және тексеріңіз.</string>
-    <string name="help_tip_pdf_print_layout_description">PDF басып шығару әр парақта бір немесе бірнеше бастапқы беттері бар жаңа орналасуды жасайды. Ол беттерді кескін ретінде көрсетеді, сондықтан шығыс сапасы оқылу мүмкіндігіне де, файл өлшеміне де әсер етеді.</string>
+    <string name="help_tip_pdf_print_layout_description">Бір параққа бірнеше бетті орналастырыңыз немесе беттерді бүктелетін кітапша етіп басып шығаруға дайындаңыз.</string>
     <string name="help_tip_pdf_print_layout_step_1">Әр параққа беттерді, қағаз өлшемін және бағытын таңдаңыз. Әр параққа көбірек беттер әр бетті кішірейтеді.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Жиектер мен сапаны орнатыңыз, содан кейін алдын ала қарауда шағын мәтінді тексеріңіз.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Дайындалған PDF файлын сақтаңыз немесе бөлісіңіз және басып шығару алдында оны тексеріңіз. Таңдалатын мәтін қажет болса, түпнұсқаны сақтаңыз.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Жиектерді реттеп, ұсақ мәтіннің анық оқылатынын тексеріңіз.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Дайын құжатты сақтаңыз, бөлісіңіз немесе басып шығарыңыз.</string>
     <string name="help_tip_pdf_preview_search_description">Алдын ала қарау PDF файлын операцияны таңдаудан бұрын тексеруге мүмкіндік береді. Мәтінді іздеу мәтіндік қабатқа байланысты; тек сканерленген бет оқылатын болып көрінуі мүмкін, бірақ іздейтін ештеңе жоқ.</string>
     <string name="help_tip_pdf_preview_search_step_1">PDF файлын ашып, бет бағытын, шеттерін және егжей-тегжейлерін тексеріңіз.</string>
     <string name="help_tip_pdf_preview_search_step_2">Мәтіні бар құжаттар үшін іздеу өрісін пайдаланыңыз. Нәтиже табылмаса, емлені тексеріңіз.</string>
@@ -11198,4 +11198,15 @@
     <string name="app_icon_teddy_bear">Тедди қонжығы</string>
     <string name="app_icon_ballet">Балет</string>
     <string name="app_icon_picnic">Пикник</string>
+    <string name="pdf_max_image_dpi">Кескіннің ең жоғары ажыратымдылығы (DPI)</string>
+    <string name="pdf_include_annotations">Аннотацияларды қосу</string>
+    <string name="pdf_booklet">Кітапша</string>
+    <string name="pdf_rasterize_pages">Беттерді растрлау</string>
+    <string name="pdf_forms_and_annotations">Пішіндер мен аннотациялар</string>
+    <string name="pdf_system_print">Басып шығару</string>
+    <string name="pdf_booklet_sub">Екі жағына басып шығарып, екіге бүктеу үшін беттерді реттеңіз</string>
+    <string name="pdf_rasterize_pages_sub">Әр бетті суретке түрлендіріңіз. Бұдан кейін мәтінді белгілеу мүмкін болмайды</string>
+    <string name="pdf_lossless_sub">Суреттерді қайта сығымдамай, PDF файлының көлемін азайтыңыз</string>
+    <string name="pdf_include_annotations_sub">Экспортталған суреттерде ерекшеленген мәтінді, пікірлерді және басқа белгілерді көрсетіңіз</string>
+    <string name="pdf_system_print_sub">Принтерді таңдап, беттердің орналасуын тексеру үшін жүйенің басып шығару терезесін ашыңыз</string>
 </resources>

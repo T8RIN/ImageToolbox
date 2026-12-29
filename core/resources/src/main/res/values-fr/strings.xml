@@ -2158,7 +2158,7 @@
     <string name="crop_pdf">Recadrer le PDF</string>
     <string name="crop_pdf_sub">Recadrer les pages du document à n\'importe quelle limite</string>
     <string name="flatten_pdf">Aplatir le PDF</string>
-    <string name="flatten_pdf_sub">Rendre le PDF non modifiable en pixellisant les pages du document</string>
+    <string name="flatten_pdf_sub">Aplatissez les champs de formulaire et les annotations ou rastérisez des pages entières</string>
     <string name="camera_failed_to_open">Impossible de démarrer la caméra. Veuillez vérifier les autorisations et vous assurer qu\'elle n\'est pas utilisée par une autre application.</string>
     <string name="extract_images">Extraire des images</string>
     <string name="extract_images_sub">Extrayez les images intégrées dans des PDF à leur résolution d\'origine</string>
@@ -2701,7 +2701,7 @@
     <string name="help_tip_pdf_annotations_page_title">Contrôlez ce qui reste visible</string>
     <string name="help_tip_pdf_annotations_description">Les annotations peuvent être des commentaires, des surlignages, des dessins, des marques de forme ou d\'autres objets PDF supplémentaires. Certains visualiseurs les affichent différemment, donc les supprimer ou les aplatir peut rendre les documents partagés plus prévisibles.</string>
     <string name="help_tip_pdf_annotations_step_1">Supprimez les annotations lorsque les commentaires, les surlignages ou les marques de révision ne doivent pas être inclus dans la copie partagée.</string>
-    <string name="help_tip_pdf_annotations_step_2">Aplatir lorsque les marques visibles doivent rester sur la page mais ne plus se comporter comme des annotations modifiables.</string>
+    <string name="help_tip_pdf_annotations_step_2">Aplatissez les annotations pour garder les marques visibles sans transformer la page en image.</string>
     <string name="help_tip_pdf_annotations_step_3">Conservez une copie originale, car la suppression ou l\'aplatissement des annotations peut être difficile à inverser.</string>
     <string name="help_tip_ocr_title">Reconnaître le texte</string>
     <string name="help_tip_ocr_subtitle">Extrayez le texte des images avec des moteurs et des langues OCR sélectionnables</string>
@@ -3143,9 +3143,9 @@
     <string name="help_tip_pdf_metadata_flatten_print_title">Métadonnées, aplatissement et sortie d\'impression</string>
     <string name="help_tip_pdf_metadata_flatten_print_subtitle">Modifiez les propriétés du document, rastérisez les pages ou préparez intentionnellement des mises en page d\'impression personnalisées.</string>
     <string name="help_tip_pdf_metadata_flatten_print_page_title">Choisissez l\'action du document final</string>
-    <string name="help_tip_pdf_metadata_flatten_print_description">Les métadonnées PDF, l\'aplatissement et la préparation à l\'impression résolvent différents problèmes de la phase finale. Les métadonnées contrôlent les propriétés du document, Flatten PDF rastérise les pages en une sortie moins modifiable et Print PDF prépare une nouvelle mise en page avec des contrôles de taille de page, d\'orientation, de marge et de pages par feuille.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_description">Modifiez les propriétés du document, aplatissez les formulaires et les annotations ou organisez les pages pour l\'impression.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_1">Utilisez les métadonnées lorsque l\'auteur, le titre, les mots-clés, le producteur ou le nettoyage de la confidentialité sont importants.</string>
-    <string name="help_tip_pdf_metadata_flatten_print_step_2">Utilisez Flatten PDF lorsque le contenu de la page visible devrait devenir plus difficile à modifier en tant qu\'objets PDF distincts.</string>
+    <string name="help_tip_pdf_metadata_flatten_print_step_2">Ne rastérisez les pages que si vous n’avez plus besoin de sélectionner le texte.</string>
     <string name="help_tip_pdf_metadata_flatten_print_step_3">Utilisez Imprimer PDF lorsque vous avez besoin d\'un format de page, d\'une orientation, de marges ou de plusieurs pages par feuille personnalisées.</string>
     <string name="help_tip_ocr_preprocessing_title">Préparer les images pour l\'OCR</string>
     <string name="help_tip_ocr_preprocessing_subtitle">Utilisez le recadrage, la rotation, le contraste, le débruitage et l\'échelle avant de demander à l\'OCR de lire le texte</string>
@@ -6241,9 +6241,9 @@
     <string name="help_tip_pdf_repair_structure_step_1">Sélectionnez le PDF endommagé et travaillez avec une copie de l\'original.</string>
     <string name="help_tip_pdf_repair_structure_step_2">Enregistrez le résultat reconstruit si le document peut être traité.</string>
     <string name="help_tip_pdf_repair_structure_step_3">Ouvrez-le et inspectez toutes les pages importantes. Un fichier écrit avec succès ne constitue pas une preuve que chaque objet original a survécu.</string>
-    <string name="help_tip_pdf_flatten_pages_description">Flatten restitue chaque page PDF et crée un nouveau PDF basé sur une image. Cela stabilise son apparence visible, mais le texte sélectionnable, les objets modifiables et les éléments interactifs ne sont pas conservés en tant que tels.</string>
+    <string name="help_tip_pdf_flatten_pages_description">Pour pouvoir continuer à sélectionner le texte, aplatissez uniquement les champs de formulaire ou les annotations. La rastérisation convertit chaque page en image.</string>
     <string name="help_tip_pdf_flatten_pages_step_1">Conservez le PDF original si vous avez besoin de texte consultable, de formulaires ou de contenu modifiable ultérieurement.</string>
-    <string name="help_tip_pdf_flatten_pages_step_2">Ajuster la qualité : une valeur plus élevée augmente la résolution du rendu et peut produire des fichiers plus volumineux.</string>
+    <string name="help_tip_pdf_flatten_pages_step_2">Pour les pages rastérisées, une qualité supérieure augmente la résolution et la taille du fichier.</string>
     <string name="help_tip_pdf_flatten_pages_step_3">Enregistrez la copie aplatie et zoomez sur les petits textes et les lignes. Utilisez l\'OCR PDF consultable séparément si un nouveau calque de texte est requis.</string>
     <string name="help_tip_pdf_split_zip_description">PDF to ZIP divise les pages successives en fichiers PDF et regroupe les résultats dans une seule archive. L\'intervalle correspond au nombre de pages dans chaque partie et non à un paramètre d\'exportation d\'image.</string>
     <string name="help_tip_pdf_split_zip_step_1">Ouvrez le PDF et choisissez l\'intervalle. Utilisez 1 pour un PDF par page.</string>
@@ -6253,10 +6253,10 @@
     <string name="help_tip_pdf_comic_archive_step_1">Choisissez l\'archive et entrez son mot de passe si nécessaire. Définissez la taille de la page ou conservez Auto.</string>
     <string name="help_tip_pdf_comic_archive_step_2">Activez Diviser les pages larges pour les doubles pages et choisissez la lecture de gauche à droite ou de droite à gauche.</string>
     <string name="help_tip_pdf_comic_archive_step_3">Utilisez Inverser l’ordre des pages ou Ignorer la couverture uniquement lorsque cela est approprié pour cette archive. Enregistrez et vérifiez les premières pages et une planche divisée.</string>
-    <string name="help_tip_pdf_print_layout_description">Imprimer PDF crée une nouvelle mise en page avec une ou plusieurs pages source sur chaque feuille. Il restitue les pages sous forme d\'images, de sorte que la qualité de sortie affecte à la fois la lisibilité et la taille du fichier.</string>
+    <string name="help_tip_pdf_print_layout_description">Placez plusieurs pages sur une feuille ou disposez-les pour former un livret plié.</string>
     <string name="help_tip_pdf_print_layout_step_1">Choisissez les pages par feuille, le format du papier et l\'orientation. Plus de pages par feuille rendent chaque page plus petite.</string>
-    <string name="help_tip_pdf_print_layout_step_2">Définissez les marges et la qualité, puis inspectez le petit texte dans l\'aperçu.</string>
-    <string name="help_tip_pdf_print_layout_step_3">Enregistrez ou partagez le PDF préparé et vérifiez-le avant de l\'imprimer. Conservez l’original si un texte sélectionnable est nécessaire.</string>
+    <string name="help_tip_pdf_print_layout_step_2">Définissez les marges et vérifiez que les petits caractères sont lisibles.</string>
+    <string name="help_tip_pdf_print_layout_step_3">Enregistrez, partagez ou imprimez le document terminé.</string>
     <string name="help_tip_pdf_preview_search_description">Aperçu vous permet d\'inspecter un PDF avant de choisir une opération. La recherche de texte dépend d\'un calque de texte ; une page qui n\'est qu\'une analyse peut sembler lisible mais n\'avoir rien à rechercher.</string>
     <string name="help_tip_pdf_preview_search_step_1">Ouvrez le PDF et inspectez l\'orientation de la page, les marges et les détails fins.</string>
     <string name="help_tip_pdf_preview_search_step_2">Utilisez le champ de recherche pour les documents contenant du texte. Vérifiez l\'orthographe si aucun résultat n\'est trouvé.</string>
@@ -11197,4 +11197,15 @@
     <string name="app_icon_teddy_bear">Ours en peluche</string>
     <string name="app_icon_ballet">Ballet</string>
     <string name="app_icon_picnic">Pique-nique</string>
+    <string name="pdf_max_image_dpi">Résolution d\'image maximale (DPI)</string>
+    <string name="pdf_include_annotations">Inclure les annotations</string>
+    <string name="pdf_booklet">Livret</string>
+    <string name="pdf_rasterize_pages">Rastériser les pages</string>
+    <string name="pdf_forms_and_annotations">Formulaires et annotations</string>
+    <string name="pdf_system_print">Imprimer</string>
+    <string name="pdf_booklet_sub">Disposer les pages pour une impression recto verso et un pliage en deux</string>
+    <string name="pdf_rasterize_pages_sub">Convertir chaque page en image. Le texte ne pourra plus être sélectionné</string>
+    <string name="pdf_lossless_sub">Réduire la taille du PDF sans recompresser les images</string>
+    <string name="pdf_include_annotations_sub">Afficher les surlignages, les commentaires et les autres annotations sur les images exportées</string>
+    <string name="pdf_system_print_sub">Ouvrir la fenêtre d\'impression du système pour choisir une imprimante et vérifier la mise en page</string>
 </resources>
